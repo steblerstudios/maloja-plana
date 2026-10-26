@@ -51,6 +51,7 @@ export const ExportVorschau = ({ palette, t, art, quelle, onWeiter, onZurueck })
         reminders: gespeicherteAnzahl('or5_reminders'),
         contacts: gespeicherteAnzahl('or5_contacts'),
         merkliste: gespeicherteAnzahl('or5_merkliste'),
+        haus: gespeicherteAnzahl('or5_haus'),
         ...quelle,
       }
     : (quelle || {});

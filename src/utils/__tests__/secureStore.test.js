@@ -108,7 +108,7 @@ describe('secureStore', { timeout: 30_000 }, () => {
   });
 
   it('deckt genau die Spec-Stores ab', () => {
-    expect(TRESOR_STORES).toEqual(['or5_data', 'or5_docs', 'or5_reminders', 'or5_merkliste', 'or5_contacts']);
+    expect(TRESOR_STORES).toEqual(['or5_data', 'or5_docs', 'or5_reminders', 'or5_merkliste', 'or5_contacts', 'or5_haus']);
   });
 
   // ─── 🔴 Vorbedingung 1: Dokument-Blobs werden mitverschlüsselt ───

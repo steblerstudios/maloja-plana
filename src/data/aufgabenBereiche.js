@@ -46,6 +46,8 @@ export const KATEGORIE_BEREICH = {
 // Bereich einer Verknüpfung — oder null (Aussenfach, ohne Verknüpfung, unbekannt).
 export const merkpunktBereich = (link) => {
   if (!link) return null;
+  // «Mein Zuhause» steht in keinem Register, sondern im Kapitel Wohnen (Entscheid 26.10.2026).
+  if (link === 'zuhause') return 'wohnen';
   const w = WERKZEUGE.find((x) => x.view === link);
   if (w) return FACH_BEREICH[w.fach] || null;
   const ablauf = ablaufBereich(link);

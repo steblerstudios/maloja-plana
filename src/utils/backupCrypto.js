@@ -59,6 +59,7 @@ export function collectBackupData() {
   try { backup.reminders = JSON.parse(localStorage.getItem('or5_reminders') || '[]'); } catch { backup.reminders = []; }
   try { backup.contacts = JSON.parse(localStorage.getItem('or5_contacts') || '[]'); } catch { backup.contacts = []; }
   try { backup.merkliste = JSON.parse(localStorage.getItem('or5_merkliste') || '[]'); } catch { backup.merkliste = []; }
+  try { backup.haus = JSON.parse(localStorage.getItem('or5_haus') || '[]'); } catch { backup.haus = []; }
 
   // K94: wie die Zeilen darüber — gesperrter Speicher → Meta ohne Werte statt Absturz.
   const lies = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
@@ -253,6 +254,11 @@ export async function applyBackup(backup) {
     if (backup.merkliste !== undefined) {
       localStorage.setItem('or5_merkliste', JSON.stringify(backup.merkliste));
       restored.push('or5_merkliste');
+    }
+    // «Mein Zuhause» (seit 26.10.2026): ältere Sicherungen ohne Feld lassen den Stand unberührt.
+    if (backup.haus !== undefined) {
+      localStorage.setItem('or5_haus', JSON.stringify(backup.haus));
+      restored.push('or5_haus');
     }
     if (backup.meta) {
       if (backup.meta.theme) localStorage.setItem('or5_theme', backup.meta.theme);

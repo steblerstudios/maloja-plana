@@ -12,7 +12,7 @@ export function createPreRestoreSnapshot() {
   // Fehler weitergeworfen — kein Schnappschuss aus zwei Ständen.
   const snapshot = {};
   const writes = [];
-  for (const key of ['or5_data', 'or5_docs', 'or5_reminders', 'or5_contacts', 'or5_merkliste']) {
+  for (const key of ['or5_data', 'or5_docs', 'or5_reminders', 'or5_contacts', 'or5_merkliste', 'or5_haus']) {
     const val = localStorage.getItem(key);
     if (val) {
       writes.push([key + '_prerestore', val]);

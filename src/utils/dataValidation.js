@@ -178,17 +178,58 @@ export function validateMerkliste(items) {
   return { valid: errors.length === 0, errors, sanitized };
 }
 
+/**
+ * Validate or5_haus shape («Mein Zuhause», utils/haus.js).
+ * Expected: array of { id, art: 'ablauf'|'ding', raum, titel, naechsterTag?, garantieBis?, erledigtAm? }.
+ */
+export function validateHaus(items) {
+  const errors = [];
+
+  if (!Array.isArray(items)) {
+    return { valid: false, errors: ['or5_haus is not an array'], sanitized: [] };
+  }
+
+  const sanitized = items.filter((h, idx) => {
+    if (!isPlainObject(h)) {
+      errors.push('haus[' + idx + '] is not an object');
+      return false;
+    }
+    if (!h.id) {
+      errors.push('haus[' + idx + '] missing id');
+      return false;
+    }
+    if (h.art !== 'ablauf' && h.art !== 'ding') {
+      errors.push('haus[' + idx + '] unknown art');
+      return false;
+    }
+    if (!isString(h.titel)) {
+      errors.push('haus[' + idx + '] titel is not a string');
+      return false;
+    }
+    // Daten nur als 'YYYY-MM-DD' (null = einmalig erledigt) — sonst Feld weg statt Absturz.
+    for (const feld of ['naechsterTag', 'garantieBis', 'erledigtAm']) {
+      if (h[feld] !== undefined && h[feld] !== null && !(isString(h[feld]) && /^\d{4}-\d{2}-\d{2}$/.test(h[feld]))) {
+        errors.push('haus[' + idx + '] ' + feld + ' is not a date');
+        delete h[feld];
+      }
+    }
+    return true;
+  });
+
+  return { valid: errors.length === 0, errors, sanitized };
+}
+
 // Anzahl-Obergrenzen für Listen im Backup — grosszügig, aber endlich.
 // Zweck: eine manipulierte oder kaputte Datei darf den Restore nicht mit
 // Millionen Einträgen in localStorage/IndexedDB treiben. Die Werte liegen
 // weit über dem, was ein Lebensordner real enthält:
 // - docs 2000: ~200 Scans/Jahr über 10 Jahre (Lohnabrechnungen, Policen, Verfügungen).
 // - reminders 5000: Kalender-Einträge inkl. Wiederholungen über Jahre.
-// - contacts/merkliste 2000: Adressen bzw. Notizen — real Dutzende, nicht Tausende.
+// - contacts/merkliste/haus 2000: Adressen, Notizen bzw. Hausabläufe — real Dutzende, nicht Tausende.
 // - schulden/betreibung/verlustscheine 1000: ein Betreibungsregister-Auszug
 //   hat Dutzende Posten; 1000 ist die Grössenordnung „kann nicht echt sein".
 export const BACKUP_LIST_LIMITS = {
-  docs: 2000, reminders: 5000, contacts: 2000, merkliste: 2000,
+  docs: 2000, reminders: 5000, contacts: 2000, merkliste: 2000, haus: 2000,
   schulden: 1000, betreibung: 1000, verlustscheine: 1000,
 };
 
@@ -236,6 +277,7 @@ export function validateBackupPayload(payload) {
     ['reminders', validateReminders],
     ['contacts', validateContacts],
     ['merkliste', validateMerkliste],
+    ['haus', validateHaus],
   ];
   for (const [key, validate] of lists) {
     if (payload[key] === undefined) continue;

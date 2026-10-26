@@ -270,6 +270,8 @@ export function leiteKategorienAb(art, q = {}) {
       if (kontakte) out.push({ id: 'kontakte', count: kontakte });
       const merkliste = zahl(q.merkliste);
       if (merkliste) out.push({ id: 'merkliste', count: merkliste });
+      const zuhause = zahl(q.haus);
+      if (zuhause) out.push({ id: 'zuhause', count: zuhause });
       out.push({ id: 'einstellungen' });
       return { form: 'datei', verschluesselt: art === 'sicherungVerschluesselt', kategorien: out };
     }

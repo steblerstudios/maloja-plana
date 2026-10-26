@@ -38,7 +38,8 @@ export const TRESOR_MIN_PASSPHRASE = 12;
 // Alle persönlichen Stores, die der Tresor schützt (Spec §2). Rohe Strings —
 // bewusst nicht JSON.parse/-stringify, um Serialisierungs-Drift zu vermeiden.
 // Ausnahme: or5_docs wird beim Sammeln mit den IndexedDB-Blobs hydriert.
-export const TRESOR_STORES = ['or5_data', 'or5_docs', 'or5_reminders', 'or5_merkliste', 'or5_contacts'];
+// or5_haus («Mein Zuhause», 26.10.2026) steht hinten: fehlt er in einem älteren Tresor, wird er übersprungen.
+export const TRESOR_STORES = ['or5_data', 'or5_docs', 'or5_reminders', 'or5_merkliste', 'or5_contacts', 'or5_haus'];
 const DOCS_STORE = 'or5_docs';
 
 // ── base64 ⇄ Bytes (Chiffretext muss als String in localStorage) ──
