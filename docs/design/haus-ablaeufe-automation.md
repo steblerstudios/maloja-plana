@@ -4,7 +4,11 @@
 SOP und nach Automation aufbauen.» Entscheide vom 26.10.: Räume **und** Abläufe kombiniert ·
 Automation in drei Stufen, Smart Home zuletzt · Konzept, Kern und Bau in Phasen.*
 
-> Status: **Konzept, nicht gebaut.** Nichts hiervon ist in `main` oder live.
+> Status: **GEPARKT (26.10.2026, Sophie).** Phase 1 ist auf diesem Zweig gebaut, gehört aber in die
+> **Haushalts-App** (Kompass-Familie), nicht in Maloja — Abgrenzung vom 23.10. in
+> `stebler-studios/ZUORDNUNG-my-life-2026-10-23.md`. Konzept und `haus.js` liegen als Startmaterial in
+> `stebler-studios/bauplaene/haushaltsapp/`. Zweig nicht mergen; nicht löschen (möglicher kleiner
+> Verwaltungsteil für Maloja später, kein Entscheid).
 
 ---
 
