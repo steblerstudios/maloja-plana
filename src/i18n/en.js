@@ -1406,6 +1406,7 @@ export default {
     flyer: 'Flyer to share',
     export: 'Export',
     merkliste: 'My checklist',
+    zuhause: 'My home',
     umzug: 'Moving home',
     unfallkrankheit: 'Accident or illness',
     neuerjob: 'New job',
@@ -1499,6 +1500,7 @@ export default {
       zusatzwechsel: 'Separate rules and deadlines',
       calendar: 'Deadlines & dates',
       merkliste: 'Notes & next steps',
+      zuhause: 'Rooms, things and recurring routines',
       umzug: 'Address, municipality, notice',
       unfallkrankheit: 'What to do — and who pays',
       neuerjob: 'Contract, pension, taxes, deadlines',
@@ -6854,7 +6856,6 @@ export default {
   // «Mein Zuhause» (Kapitel Wohnen, 26.10.2026) — docs/design/haus-ablaeufe-automation.md. Bewusst ohne Anrede.
   zuhause: {
     title: 'My home',
-    sub: 'Rooms, things and recurring routines',
     intro: 'Decide once what comes up regularly instead of keeping it in your head: room by room, with a rhythm. Maloja only suggests — nothing happens on its own.',
     raum: {
       ganze: 'Whole home',

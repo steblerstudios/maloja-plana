@@ -1404,6 +1404,7 @@ export default {
     flyer: 'Flyer à partager',
     export: 'Export',
     merkliste: 'Mon aide-mémoire',
+    zuhause: 'Mon chez-moi',
     umzug: 'Déménagement',
     unfallkrankheit: 'Accident ou maladie',
     neuerjob: 'Nouvel emploi',
@@ -1499,6 +1500,7 @@ export default {
       zusatzwechsel: 'Règles et délais distincts',
       calendar: 'Délais & rendez-vous',
       merkliste: 'Notes & prochaines étapes',
+      zuhause: 'Pièces, objets et tâches récurrentes',
       umzug: 'Adresse, commune, résiliation',
       unfallkrankheit: 'Que faire — et qui paie',
       neuerjob: 'Contrat, prévoyance, impôts, délais',
@@ -6854,7 +6856,6 @@ export default {
   // «Mein Zuhause» (Kapitel Wohnen, 26.10.2026) — docs/design/haus-ablaeufe-automation.md. Bewusst ohne Anrede.
   zuhause: {
     title: 'Mon chez-moi',
-    sub: 'Pièces, objets et tâches récurrentes',
     intro: 'Fixer une fois ce qui revient régulièrement, au lieu de tout garder en tête : pièce par pièce, avec un rythme. Maloja se contente de proposer — rien ne se fait tout seul.',
     raum: {
       ganze: 'Tout le logement',

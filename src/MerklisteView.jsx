@@ -26,7 +26,7 @@ export const LINK_TARGETS = [
   { view: 'tresor', label: 'nav.tresor' },
   { view: 'calendar', label: 'nav.wasAnsteht' },
   { view: 'direktlinks', label: 'nav.direktlinks' },
-  { view: 'zuhause', label: 'zuhause.title' },
+  { view: 'zuhause', label: 'nav.zuhause' },
 ];
 
 // «Entfernt · Rückgängig» bleibt rund fünf Sekunden stehen (Entscheid C, §15).

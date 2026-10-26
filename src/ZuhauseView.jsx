@@ -75,7 +75,7 @@ export const ZuhauseView = ({ palette, t, onNavigate }) => {
     raumKnopf: { display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '4px', minHeight: '64px', padding: space.md + 'px', background: palette.up, border: '1px solid ' + palette.border, borderRadius: radius.sm + 'px', cursor: 'pointer', fontFamily: 'inherit', textAlign: 'left', color: palette.text },
     raumName: { fontSize: text.body, fontWeight: weight.semi, color: palette.text },
     raumZahl: (f) => ({ fontSize: text.xs, color: f ? (palette.sageDeep || palette.text) : palette.mid, fontWeight: f ? weight.semi : weight.normal }),
-    zurueck: { background: 'none', border: 'none', padding: '0', minHeight: '44px', cursor: 'pointer', fontFamily: 'inherit', fontSize: text.sm, color: palette.sageDeep || palette.text },
+    zurueck: { display: 'block', background: 'none', border: 'none', padding: '0', minHeight: '44px', cursor: 'pointer', fontFamily: 'inherit', fontSize: text.sm, color: palette.sageDeep || palette.text },
     sectionTitle: { fontSize: text.xs, fontWeight: weight.semi, color: palette.mid, textTransform: 'uppercase', letterSpacing: '0.5px', margin: space.lg + 'px 0 ' + space.sm + 'px' },
     row: { display: 'flex', alignItems: 'flex-start', gap: space.sm + 'px', padding: space.sm + 'px 0', borderBottom: '1px solid ' + palette.border + '66' },
     spalte: { flex: 1, minWidth: 0 },

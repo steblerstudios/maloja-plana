@@ -74,7 +74,7 @@ export const SEARCH_VIEWS = [
   { view: 'bestattung', nav: 'nav.bestattung', icon: 'document', aliases: ['bestattung', 'beerdigung', 'kremation', 'abdankung', 'obsèques', 'funerale', 'funeral'] },
   { view: 'mietzins', nav: 'nav.mietzins', sub: 'nav.sub.mietzins', icon: 'home', aliases: ['mietzins', 'mietzinsbeitrag', 'mietzinsrechner', 'miete', 'mietzuschuss', 'wohnbeihilfe', 'aide au loyer', 'aides au loyer', 'sussidio affitto', 'rent subsidy'] },
   // «Mein Zuhause» (Kapitel Wohnen, Entscheid 26.10.2026): Räume, Dinge, Hausabläufe.
-  { view: 'zuhause', nav: 'zuhause.title', sub: 'zuhause.sub', icon: 'home', aliases: ['zuhause', 'haushalt', 'hausablauf', 'putzplan', 'routine', 'garantie', 'rauchmelder', 'entkalken', 'maison', 'ménage', 'casa', 'economia domestica', 'home', 'household', 'chores'] },
+  { view: 'zuhause', nav: 'nav.zuhause', sub: 'nav.sub.zuhause', icon: 'home', aliases: ['zuhause', 'haushalt', 'hausablauf', 'putzplan', 'routine', 'garantie', 'rauchmelder', 'entkalken', 'maison', 'ménage', 'casa', 'economia domestica', 'home', 'household', 'chores'] },
   // Seiten, die das Dashboard und die Kapitel ansteuern, die aber weder Werkzeug noch
   // Ablauf sind. Befund 23.10.2026: wer «Notfallkarte» eintippte, bekam nichts — die
   // Karte auf dem Dashboard führt in `notfalleinstieg`, und keine dieser Seiten stand hier.

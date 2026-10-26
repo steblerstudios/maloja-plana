@@ -1407,6 +1407,7 @@ export default {
     asyl: 'Asyl & Schutz',
     flyer: 'Flyer zum Teilen',
     merkliste: 'Merkliste',
+    zuhause: 'Mein Zuhause',
     umzug: 'Umzug',
     unfallkrankheit: 'Unfall oder Krankheit',
     neuerjob: 'Neuer Job',
@@ -1501,6 +1502,7 @@ export default {
       asyl: 'Orientierung im Asylverfahren',
       flyer: 'Druckbarer QR-Flyer',
       merkliste: 'Notizen & nächste Schritte',
+      zuhause: 'Räume, Dinge und wiederkehrende Abläufe',
       umzug: 'Adresse, Gemeinde, Kündigung',
       unfallkrankheit: 'Was tun — und wer zahlt',
       neuerjob: 'Vertrag, Vorsorge, Steuern, Fristen',
@@ -6945,7 +6947,6 @@ export default {
   // «Mein Zuhause» (Kapitel Wohnen, 26.10.2026) — docs/design/haus-ablaeufe-automation.md. Bewusst ohne Anrede.
   zuhause: {
     title: 'Mein Zuhause',
-    sub: 'Räume, Dinge und wiederkehrende Abläufe',
     intro: 'Was regelmässig ansteht, einmal festlegen statt im Kopf tragen: Raum für Raum, mit Rhythmus. Maloja schlägt nur vor — von selbst geschieht nichts.',
     raum: {
       ganze: 'Ganze Wohnung',

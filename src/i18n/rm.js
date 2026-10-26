@@ -1660,6 +1660,7 @@ export default {
     flyer: 'Flyer per derasar',
     export: 'Export',
     merkliste: 'Mia glista da memoria',
+    zuhause: 'Mia chasa',
     umzug: 'Midada da domicil',
     unfallkrankheit: 'Accident u malsauna',
     neuerjob: 'Nov job',
@@ -1761,6 +1762,7 @@ export default {
       zusatzwechsel: 'Reglas e termins separads',
       calendar: 'Termins & scadenzas',
       merkliste: 'Notizias & proxims pass',
+      zuhause: 'Stanzas, objects ed lavurs che sa repetan',
       umzug: 'Adressa, vischnanca, disditga',
       unfallkrankheit: 'Tge far — e tgi paja',
       neuerjob: 'Contract, prevenziun, taglias, termins',
@@ -7550,7 +7552,6 @@ export default {
   // «Mein Zuhause» (Kapitel Wohnen, 26.10.2026) — docs/design/haus-ablaeufe-automation.md. Bewusst ohne Anrede.
   zuhause: {
     title: 'Mia chasa',
-    sub: 'Stanzas, objects ed lavurs che sa repetan',
     intro: 'Fixar ina giada quai che vegn regularmain, empè da tegnair tut en il chau: stanza per stanza, cun in ritmus. Maloja fa mo propostas — nagut na capita da sasez.',
     raum: {
       ganze: 'Tut l’abitaziun',

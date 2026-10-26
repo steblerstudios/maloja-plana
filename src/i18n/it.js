@@ -1406,6 +1406,7 @@ export default {
     installApp: 'Installare come app',
     flyer: 'Volantino da condividere',
     merkliste: 'Promemoria',
+    zuhause: 'Casa mia',
     umzug: 'Trasloco',
     unfallkrankheit: 'Infortunio o malattia',
     neuerjob: 'Nuovo lavoro',
@@ -1499,6 +1500,7 @@ export default {
       zusatzwechsel: 'Regole e scadenze separate',
       flyer: 'Volantino QR stampabile',
       merkliste: 'Note e prossimi passi',
+      zuhause: 'Locali, oggetti e compiti ricorrenti',
       umzug: 'Indirizzo, comune, disdetta',
       unfallkrankheit: 'Cosa fare — e chi paga',
       neuerjob: 'Contratto, previdenza, imposte, scadenze',
@@ -6860,7 +6862,6 @@ export default {
   // «Mein Zuhause» (Kapitel Wohnen, 26.10.2026) — docs/design/haus-ablaeufe-automation.md. Bewusst ohne Anrede.
   zuhause: {
     title: 'Casa mia',
-    sub: 'Locali, oggetti e compiti ricorrenti',
     intro: 'Fissare una volta ciò che torna regolarmente, invece di tenerlo a mente: locale per locale, con un ritmo. Maloja si limita a proporre — nulla avviene da sé.',
     raum: {
       ganze: 'Tutta l’abitazione',

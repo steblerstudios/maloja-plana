@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { validateBackupPayload, validateMerkliste, BACKUP_LIST_LIMITS } from '../dataValidation.js';
+import { validateBackupPayload, validateMerkliste, validateHaus, BACKUP_LIST_LIMITS } from '../dataValidation.js';
 
 // Ein minimal gültiges Backup, wie collectBackupData() es erzeugt.
 const okBackup = (extra = {}) => ({
@@ -70,7 +70,7 @@ describe('validateBackupPayload — Anzahl-Obergrenzen', () => {
       expect(v, k).toBeGreaterThanOrEqual(500);
     }
     expect(Object.keys(BACKUP_LIST_LIMITS).sort()).toEqual(
-      ['betreibung', 'contacts', 'docs', 'merkliste', 'reminders', 'schulden', 'verlustscheine']
+      ['betreibung', 'contacts', 'docs', 'haus', 'merkliste', 'reminders', 'schulden', 'verlustscheine']
     );
   });
 
@@ -98,5 +98,29 @@ describe('validateBackupPayload — Anzahl-Obergrenzen', () => {
     expect(r.valid).toBe(false);
     // Genau EIN Cap-Fehler für docs — nicht limit+5 „missing id"-Zeilen dazu.
     expect(r.errors.filter(e => e.startsWith('docs:')).length).toBe(1);
+  });
+});
+
+// «Mein Zuhause» (or5_haus, 26.10.2026): Einträge brauchen art + titel, darum eigene Liste.
+describe('validateBackupPayload — or5_haus', () => {
+  const haus = (n) => Array.from({ length: n }, (_, i) => ({ id: 'h' + i, art: 'ablauf', raum: 'bad', titel: 'X', rhythmus: 'monatlich', naechsterTag: '2026-10-26' }));
+
+  it('Cap greift (Limit → ok, Limit + 1 → Fehler)', () => {
+    const limit = BACKUP_LIST_LIMITS.haus;
+    expect(validateBackupPayload(okBackup({ haus: haus(limit) })).valid).toBe(true);
+    expect(validateBackupPayload(okBackup({ haus: haus(limit + 1) })).valid).toBe(false);
+  });
+
+  it('weist unbekannte Art und fehlenden Titel ab, entfernt kaputte Daten', () => {
+    const r = validateHaus([
+      { id: 'a', art: 'ablauf', raum: 'bad', titel: 'Entkalken', naechsterTag: '26.10.2026' },
+      { id: 'b', art: 'auto', raum: 'bad', titel: 'X' },
+      { id: 'c', art: 'ding', raum: 'bad' },
+      { id: 'd', art: 'ablauf', raum: 'bad', titel: 'Einmal', naechsterTag: null },
+    ]);
+    expect(r.valid).toBe(false);
+    expect(r.sanitized.map((h) => h.id)).toEqual(['a', 'd']);
+    expect(r.sanitized[0]).not.toHaveProperty('naechsterTag');
+    expect(r.sanitized[1].naechsterTag).toBeNull();
   });
 });
