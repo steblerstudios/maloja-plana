@@ -1,3 +1,4 @@
+import { ipvUnterMindestbetrag } from '../config/ipvMindestbetrag.js';
 import React from 'react';
 import { Icon, hinweisZeichen, erledigtZeichen } from '../IconSystem.jsx';
 import { hatAusweisFNS } from '../data/ausweis.js';
@@ -197,12 +198,12 @@ export const druckAbschnitte = (t, w) => {
   if (ipvAnnahmen.length) {
     zeilen.push({ label: t('tax.annahmenLabel'), html: '<tr><td colspan="2" style="font-size:12px;color:#6B6560">' + ipvAnnahmen.map(escapeHtml).join('<br>') + '</td></tr>' });
   }
-  zeilen.push({ label: t('finanzUebersicht.sozialhilfe'), html: '<tr><td>' + t('finanzUebersicht.sozialhilfe') + '</td><td class="r">' + (w.sozialhilfe.eligible ? fmt(w.sozialhilfe.deficit) + ' ' + t('common.perMonth') + (w.sozialhilfe.effectiveRent > 0 ? ' (' + t('sozialhilfe.mitGanzerMiete') + ')' : '') : w.sozialhilfe.efbEntscheidet ? t('dashboard.anspruchMoeglich') : w.sozialhilfe.anspruchOffen ? t(w.sozialhilfe.offenText) : t('sozialhilfe.notEntitled')) + '</td></tr>' });
+  zeilen.push({ label: t('finanzUebersicht.sozialhilfe'), html: '<tr><td>' + t('finanzUebersicht.sozialhilfe') + '</td><td class="r">' + (w.sozialhilfe.einkommenFehlt ? t('sozialhilfe.einkommenNichtErfasst') : w.sozialhilfe.eligible ? fmt(w.sozialhilfe.deficit) + ' ' + t('common.perMonth') + (w.sozialhilfe.effectiveRent > 0 ? ' (' + t('sozialhilfe.mitGanzerMiete') + ')' : '') : w.sozialhilfe.efbEntscheidet ? t('dashboard.anspruchMoeglich') : w.sozialhilfe.anspruchOffen ? t(w.sozialhilfe.offenText) : t('sozialhilfe.notEntitled')) + '</td></tr>' });
   if (w.sozialhilfe.ansatzTiefer) zeilen.push({ label: t('finanzUebersicht.sozialhilfe'), html: '<tr><td colspan="2" style="font-size:12px;color:#6B6560">' + escapeHtml(t('pegel.ansatzTiefer')) + '</td></tr>' });
   if (w.sozialhilfe.vorBeitraegen) zeilen.push({ label: t('finanzUebersicht.sozialhilfe'), html: '<tr><td colspan="2" style="font-size:12px;color:#6B6560">' + escapeHtml(t('pegel.vorBeitraegen')) + '</td></tr>' });
   if (w.sozialhilfe.ohneFreibetrag) zeilen.push({ label: t('finanzUebersicht.sozialhilfe'), html: '<tr><td colspan="2" style="font-size:12px;color:#6B6560">' + escapeHtml(t('pegel.ohneFreibetrag')) + '</td></tr>' });
   for (const k of w.sozialhilfe.hinweise || []) zeilen.push({ label: t('finanzUebersicht.sozialhilfe'), html: '<tr><td colspan="2" style="font-size:12px;color:#6B6560">' + escapeHtml(t(k)) + '</td></tr>' });
-  zeilen.push({ label: t('finanzUebersicht.el'), html: '<tr><td>' + t('finanzUebersicht.el') + '</td><td class="r">' + (w.el.eligible ? fmt(w.el.deficit) + ' ' + t('common.perMonth') : t('finanzUebersicht.notApplicable')) + '</td></tr>' });
+  zeilen.push({ label: t('finanzUebersicht.el'), html: '<tr><td>' + t('finanzUebersicht.el') + '</td><td class="r">' + (w.el.eligible ? t('sozialhilfe.elPossible') : w.el.isAHVIV ? t('behoerdenDossier.elKeinHinweis') : t('finanzUebersicht.notApplicable')) + '</td></tr>' });
 
   if (w.hasAssets) {
     zeilen.push({ label: t('finanzUebersicht.assets'), html: '<tr class="sep"><td>' + t('finanzUebersicht.assets') + '</td><td class="r">' + fmt(w.totalAssets) + '</td></tr>' });
@@ -471,7 +472,7 @@ export const ipvKarte = ({ palette, t, onNavigate, w }) => {
       ? erledigtZeichen(true, formatCHF(ipv.amount) + ' ' + t('common.perMonth'))
       : ipv.belegt === false
         ? t('ipv.statusOffen')
-        : t('finanzUebersicht.notEligible'),
+        : t(ipvUnterMindestbetrag(ipv) ? 'premium.keineAuszahlung' : 'finanzUebersicht.notEligible'),
     statusColor: ipvVerfuegung != null || ipvOhneJahr != null || ipv.eligible ? (palette.sageDeep || palette.sage) : palette.mid,
     // Kein Jahresbetrag aus der Verfügung: sie kann unterjährig beginnen, «× 12» wäre geraten.
     detail: ipvVerfuegung != null
@@ -484,13 +485,10 @@ export const ipvKarte = ({ palette, t, onNavigate, w }) => {
         + (w.ipvRuht ? '. ' + t('ipv.ruhtMitSozialhilfe') : '')
       : ipv.belegt === false
         ? t(ipv.noteKey, ipv.noteParams)
-        // Ohne amtlich publizierte Grenze (AG) darf hier keine behauptet werden — sonst steht
-        // in der Kachel «Einkommen über Grenze (CHF )», eine Grenze ohne Zahl. Dann sagt der
-        // Kanton selbst, warum es keinen Anspruch gibt (Befund Fachprüfung 20.09.2026).
+        // Der Kanton sagt selbst, warum es keinen Anspruch gibt. «Über der Grenze» nur, wo sein Modul das meldet:
+        // Das Nein kann auch vom Selbstbehalt oder Mindestbetrag kommen, und nicht jeder Kanton hat eine Grenze.
         : ipv.canton
-          ? (ipv.cantonData?.maxIncome != null
-            ? t('ipv.incomeAboveLimit', { value: ipv.cantonData.maxIncome })
-            : t(ipv.noteKey, ipv.noteParams))
+          ? t(ipv.noteKey, ipv.noteParams)
           : t('finanzUebersicht.selectCanton'),
     onClick: () => onNavigate('premium'),
   });
@@ -533,9 +531,8 @@ export const elKarte = ({ palette, t, onNavigate, w }) => {
       ? t('sozialhilfe.elPossible')
       : el.noteKey === 'elCalc.onlyAhvIv'
         ? t('sozialhilfe.elOnlyAhvIv')
-        : t('finanzUebersicht.notApplicable'),
+        : t('behoerdenDossier.elKeinHinweis'),
     statusColor: el.eligible ? (palette.goldDeep || palette.gold) : palette.mid,
-    detail: el.eligible ? formatCHF(el.deficit) + ' ' + t('common.perMonth') : null,
     onClick: () => onNavigate('ergaenzungsleistungen'),
   });
 };
@@ -633,7 +630,7 @@ export const FinanzenImKapitel = ({ teil, palette, t, data, onNavigate, isDarkMo
   }
   const fruechte = chapters.length ? bereichsFruechte(chapters, data, astFarben(chapters, palette, isDarkMode)) : [];
   // Offen, sobald ein Anspruch möglich ist — dieselben Signale wie die Karten selbst.
-  const anspruch = !!(w.sozialhilfe.eligible || w.sozialhilfe.efbEntscheidet || w.sozialhilfe.anspruchOffen || w.el.eligible);
+  const anspruch = !!((w.sozialhilfe.eligible && !w.sozialhilfe.einkommenFehlt) || w.sozialhilfe.efbEntscheidet || w.sozialhilfe.anspruchOffen || w.el.eligible);
   const titel = { margin: '0 0 ' + space.sm + 'px', fontSize: text.sm, fontWeight: weight.semi, color: palette.text };
   return React.createElement('div', { id: 'mp-finanz-auswertung', 'data-teil': 'auswertung', style: { marginTop: space.xl + 'px', scrollMarginTop: 'var(--mp-sprungabstand)' } },
     // Gleiches Aussehen wie der Knopf über den Rechnern (main.jsx, SANDBOX_VIEWS).
