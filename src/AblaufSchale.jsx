@@ -370,7 +370,7 @@ const ablaufFrucht = (palette, name) => {
   if (!b || !b.fruit || !hexGrund(palette)) return null;
   const eintrag = ABLAEUFE.find((x) => x.view === name);
   // Als Stempel unten rechts am Blatt (wie Skizze H), auf einer runden Unterlage in der Kartenfarbe.
-  return React.createElement('span', { 'aria-hidden': 'true', 'data-teil': 'themenfrucht', style: { position: 'absolute', right: '-14px', bottom: '-12px', width: '34px', height: '34px', borderRadius: '50%', background: palette.up, display: 'grid', placeItems: 'center' } },
+  return React.createElement('span', { 'aria-hidden': 'true', 'data-teil': 'themenfrucht', style: { position: 'absolute', right: '-18px', bottom: '-14px', width: '32px', height: '32px', borderRadius: '50%', background: palette.up, display: 'grid', placeItems: 'center' } },
     React.createElement(FruchtMitIcon, { fruit: b.fruit, iconName: eintrag && eintrag.icon, color: bereichColor(key, dunkelGrund(palette)), size: 46 }));
 };
 // Blatt und Text nebeneinander, links in der Karte.
