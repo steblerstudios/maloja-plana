@@ -369,13 +369,15 @@ const ablaufFrucht = (palette, name) => {
   const b = key && getBereich(key);
   if (!b || !b.fruit || !hexGrund(palette)) return null;
   const eintrag = ABLAEUFE.find((x) => x.view === name);
-  return React.createElement('span', { 'aria-hidden': 'true', 'data-teil': 'themenfrucht', style: { display: 'inline-flex', flexShrink: 0 } },
-    React.createElement(FruchtMitIcon, { fruit: b.fruit, iconName: eintrag && eintrag.icon, color: bereichColor(key, dunkelGrund(palette)), size: 56 }));
+  // Als Stempel unten rechts am Blatt (wie Skizze H), auf einer runden Unterlage in der Kartenfarbe.
+  return React.createElement('span', { 'aria-hidden': 'true', 'data-teil': 'themenfrucht', style: { position: 'absolute', right: '-14px', bottom: '-12px', width: '34px', height: '34px', borderRadius: '50%', background: palette.up, display: 'grid', placeItems: 'center' } },
+    React.createElement(FruchtMitIcon, { fruit: b.fruit, iconName: eintrag && eintrag.icon, color: bereichColor(key, dunkelGrund(palette)), size: 46 }));
 };
 // Blatt und Text nebeneinander, links in der Karte.
 const mitBlatt = (palette, t, iso, vorbei, inhalt, name) => React.createElement('div', { style: { display: 'flex', alignItems: 'center', gap: space.md + 'px', minWidth: 0, flex: '1 1 14rem' } },
-  React.createElement(Kalenderblatt, { iso, palette, locale: blattOrt(t), vorbei }),
-  ablaufFrucht(palette, name),
+  React.createElement('div', { style: { position: 'relative', flexShrink: 0, marginRight: '6px' } },
+    React.createElement(Kalenderblatt, { iso, palette, locale: blattOrt(t), vorbei }),
+    ablaufFrucht(palette, name)),
   inhalt);
 export const FristButton = ({ palette, t, art, buttonLabel, doneLabel, calendarLabel, reminder: reminderRoh, onNavigate, onSaved, kompakt = false }) => {
   const s = styles(palette);
