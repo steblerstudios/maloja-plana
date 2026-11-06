@@ -370,7 +370,7 @@ const ablaufFrucht = (palette, name) => {
   if (!b || !b.fruit || !hexGrund(palette)) return null;
   const eintrag = ABLAEUFE.find((x) => x.view === name);
   return React.createElement('span', { 'aria-hidden': 'true', 'data-teil': 'themenfrucht', style: { display: 'inline-flex', flexShrink: 0 } },
-    React.createElement(FruchtMitIcon, { fruit: b.fruit, iconName: eintrag && eintrag.icon, color: bereichColor(key, dunkelGrund(palette)), size: 34 }));
+    React.createElement(FruchtMitIcon, { fruit: b.fruit, iconName: eintrag && eintrag.icon, color: bereichColor(key, dunkelGrund(palette)), size: 56 }));
 };
 // Blatt und Text nebeneinander, links in der Karte.
 const mitBlatt = (palette, t, iso, vorbei, inhalt, name) => React.createElement('div', { style: { display: 'flex', alignItems: 'center', gap: space.md + 'px', minWidth: 0, flex: '1 1 14rem' } },
