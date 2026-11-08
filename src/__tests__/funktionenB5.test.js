@@ -52,3 +52,20 @@ describe('B5b · Leiste, Schulden-Reiter, Lebensmappe', () => {
     expect(lies('IconSystem.jsx')).toMatch(/fill: 'var\(--mp-ast-person, #5A7868\)'/);
   });
 });
+
+// Bauplan B5c (08.11.2026): Kalender mit Abzeichen (Punkt 8 «C»).
+describe('B5c · Kalender mit Abzeichen', () => {
+  it('«Frist erfassen» = Kalender + Plus (leer); überfällig = rotes !, heute fällig = blaue Sanduhr', () => {
+    expect(lies('main.jsx')).toMatch(/key: 'calendar', label: t\('nav\.capFrist'\), icon: 'kalenderPlus'/);
+    expect(lies('OverdueBanner.jsx')).toMatch(/name: overdue\.length > 0 \? 'kalenderUeberfaellig' : 'kalenderFrist'/);
+    expect(lies('OverdueBanner.jsx')).not.toMatch(/'cowbell'/);
+  });
+  it('Rollenfarben aus der Palette: Blau = Fristen, Rot = warnen', () => {
+    expect(lies('main.jsx')).toMatch(/setProperty\('--mp-frist', palette\.sky\); document\.documentElement\.style\.setProperty\('--mp-warnen', palette\.rose\)/);
+    expect(lies('IconKern.jsx')).toMatch(/zeichen: 'sanduhr', farbe: 'var\(--mp-frist/);
+    expect(lies('IconKern.jsx')).toMatch(/zeichen: 'ausruf', farbe: 'var\(--mp-warnen/);
+  });
+  it('der kleine Knopf «Frist eintragen» (16 px) bleibt beim einfachen Kalender (unter 20 px einfach, 4b)', () => {
+    expect(lies('AblaufSchale.jsx')).toMatch(/const zeichen = React\.createElement\(Icon, \{ name: 'calendar', size: 16 \}\);/);
+  });
+});
