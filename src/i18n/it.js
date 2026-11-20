@@ -2207,7 +2207,7 @@ export default {
         jahrBleiben: "Ogni anno restano",
         jahrFehlen: "Ogni anno mancano",
         jahrHinweis: "Il mese × 12. Una 13a mensilità non è inclusa.",
-        teil: { wohnen: "Abitazione", versicherungen: "Assicurazioni", steuern: "Imposte", vorsorge: "Previdenza", uebriges: "Altro" },
+        teil: { wohnen: "Abitazione", versicherungen: "Assicurazioni", steuern: "Imposte", uebriges: "Altro" },
       },
       passend: {
         titel: "Collegato a questo ambito",

@@ -2224,7 +2224,7 @@ export default {
         jahrBleiben: "Jedes Jahr bleiben",
         jahrFehlen: "Jedes Jahr fehlen",
         jahrHinweis: "Der Monat × 12. Ein 13. Monatslohn ist nicht eingerechnet.",
-        teil: { wohnen: "Wohnen", versicherungen: "Versicherungen", steuern: "Steuern", vorsorge: "Vorsorge", uebriges: "Übriges" },
+        teil: { wohnen: "Wohnen", versicherungen: "Versicherungen", steuern: "Steuern", uebriges: "Übriges" },
       },
       passend: {
         titel: "Passend zu diesem Bereich",

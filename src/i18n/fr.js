@@ -2206,7 +2206,7 @@ export default {
         jahrBleiben: "Il reste chaque année",
         jahrFehlen: "Il manque chaque année",
         jahrHinweis: "Le mois × 12. Un 13e salaire n’est pas compté.",
-        teil: { wohnen: "Logement", versicherungen: "Assurances", steuern: "Impôts", vorsorge: "Prévoyance", uebriges: "Autres" },
+        teil: { wohnen: "Logement", versicherungen: "Assurances", steuern: "Impôts", uebriges: "Autres" },
       },
       passend: {
         titel: "En lien avec ce domaine",

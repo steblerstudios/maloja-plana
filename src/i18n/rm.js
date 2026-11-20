@@ -2467,7 +2467,7 @@ export default {
         jahrBleiben: "Mintga onn restan",
         jahrFehlen: "Mintga onn mancan",
         jahrHinweis: "Il mais × 12. In 13avel salari n’è betg quintà.",
-        teil: { wohnen: "Abitar", versicherungen: "Assicuranzas", steuern: "Taglias", vorsorge: "Prevenziun", uebriges: "Ulteriur" },
+        teil: { wohnen: "Abitar", versicherungen: "Assicuranzas", steuern: "Taglias", uebriges: "Ulteriur" },
       },
       passend: {
         // rm ungeprüft F5

@@ -1,6 +1,7 @@
 import React from 'react';
 import { INSTRUMENT_GROESSE } from '../../config/tokens.js';
 import { bereichFillColor } from '../../data/lebensbereiche.js';
+import { finanzen as iconMuenze } from '../../IconMuenzen.jsx';
 
 // Lebensbereich Finanzen · die Bilder (Bauplan Lebensbereich, Entwurf Stebler Studios 20.11.2026: «Mischung aus S2 und S3»,
 // Skizze _werkbank/entwuerfe/finanzen-mischung.html). Finanzen spricht in Fünflibern. Rein Bild: Zahlen und Sätze stehen
@@ -14,13 +15,12 @@ import { bereichFillColor } from '../../data/lebensbereiche.js';
 
 const gold = (palette, isDarkMode) => bereichFillColor('finanzen', isDarkMode) || palette.gold;
 
+// Die Münze ist unsere Icon-Münze (der Fünfliber des Kapitels Finanzen, IconMuenzen.jsx), in Finanzen-Gold
+// (Stebler Studios 20.11.2026: «hier oben wollen wir wirklich unsere Icon-Münze»). Leer = nur der Rand.
 export const Fuenfliber = ({ palette, cx, cy, r, isDarkMode, leer = false }) => {
   const h = React.createElement;
   if (leer) return h('circle', { cx, cy, r: r - 1, fill: 'none', stroke: palette.border, strokeWidth: 1.5 });
-  return h('g', null,
-    h('circle', { cx, cy, r, fill: gold(palette, isDarkMode) }),
-    h('circle', { cx, cy, r: r * 0.78, fill: 'none', stroke: palette.bg, strokeOpacity: 0.35, strokeWidth: Math.max(1, r * 0.08) }),
-    r >= 9 && h('text', { x: cx, y: cy + r * 0.32, textAnchor: 'middle', fontSize: r * 0.9, fontWeight: 700, fill: palette.bg, fillOpacity: 0.45 }, '5'));
+  return React.cloneElement(iconMuenze(), { x: cx - r, y: cy - r, width: 2 * r, height: 2 * r, 'data-muenze': 'icon', style: { color: gold(palette, isDarkMode) } });
 };
 
 // Lohn: vier Zonen à vier Münzen. Gefüllt bis zum Lohn, ein Strich beim Median (zwischen Zone 2 und 3).

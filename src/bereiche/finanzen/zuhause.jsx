@@ -30,7 +30,7 @@ import { ladeIPVModelle } from '../../config/cantonalData.js';
 // Gesundheit), IPV-Bild in der Krankenkassen-Logik, Ort des Tachos.
 const zahlStil = { fontSize: text['2xl'], fontWeight: weight.semi, lineHeight: 1.1, fontVariantNumeric: 'tabular-nums' };
 
-export const FinanzenSzene = ({ palette, t, data, isDarkMode, onNavigate, einkommen, verplant, titel, titelJahr, zahl: bleibt, kopf }) => {
+export const FinanzenSzene = ({ palette, t, data, isDarkMode, onNavigate, einkommen, verplant, titel, titelJahr, zahl: bleibt, kopf, offenAm = null }) => {
   const h = React.createElement;
   // Die IPV-Kantonsmodelle laden nach (wie FinanzenImKapitel): danach einmal neu zeichnen.
   const [, setIpvGeladen] = useState(0);
@@ -64,18 +64,18 @@ export const FinanzenSzene = ({ palette, t, data, isDarkMode, onNavigate, einkom
     wohnen: wohnen && wohnen.anteil != null ? h(DrittelHaus, { palette, t, anteil: wohnen.anteil, ueberDrittel: wohnen.ueberDrittel, fuell: bereichFillColor('wohnen', isDarkMode), groesse: 'klein',
       tuer: hilfe ? { programm: hilfe.programm, fass: hilfe.fass, farbe: bereichFillColor('behoerden', isDarkMode) || palette.mid } : null }) : null,
     versicherungen: h(NetzSchild, { palette, t, versicherungen: v, ...netzOpts, groesse: 'klein' }),
+    // Der Steuerstapel steht neben seiner Zeile wie Haus und Schild (Stebler Studios 20.11.2026).
+    steuern: steuer ? h(SteuerMuenzen, { palette, isDarkMode, anteil: steuer.anteilEinkommen, bundAnteil: steuer.bundAnteilEinkommen, px: 24 }) : null,
   };
   const praemie = Number(v.kkPremium) || 0;
   const unter = {
     // Wohnen: ist ein Mietzinsbeitrag möglich, steht der Wegweiser unter der Zeile (die Tür sitzt im Mini-Haus).
     wohnen: hilfe && hilfe.moeglich && onNavigate ? h(MoeglichKnopf, { palette, t, onNavigate: () => onNavigate('chapter', CHAPTER_KEYS.indexOf('wohnen')), kurz: true }) : null,
-    // Steuer als Münzstapel (eine Münze = 1 % vom Einkommen, Bund grau unten), daneben Jahr, Anteil und Legende.
-    steuern: steuer ? h('div', { 'data-teil': 'steuer-muenzen-zeile', style: { display: 'flex', alignItems: 'flex-end', gap: space.sm + 'px', margin: space.xs + 'px 0' } },
-      h(SteuerMuenzen, { palette, isDarkMode, anteil: steuer.anteilEinkommen, bundAnteil: steuer.bundAnteilEinkommen }),
-      h('div', { style: { minWidth: 0 } },
-        h('div', { 'data-instrument-zahl': 'steuer', style: { fontSize: text.sm, color: palette.text } },
-          t('instrumente.steuerMuenzZeile', { betrag: betrag(steuer.total), pct: zahl(steuer.anteilEinkommen * 100, { hoechstens: 0 }) })),
-        h('div', { style: { fontSize: text.xs, color: palette.mid } }, t('instrumente.steuerMuenzLegende') + ' · ' + t('instrumente.steuerSatz')))) : null,
+    // Unter der Steuer-Zeile (aufgeklappt): Jahr, Anteil und Legende zum Stapel daneben.
+    steuern: steuer ? h('div', { 'data-teil': 'steuer-muenzen-zeile', style: { margin: space.xs + 'px 0' } },
+      h('div', { 'data-instrument-zahl': 'steuer', style: { fontSize: text.sm, color: palette.text } },
+        t('instrumente.steuerMuenzZeile', { betrag: betrag(steuer.total), pct: zahl(steuer.anteilEinkommen * 100, { hoechstens: 0 }) })),
+      h('div', { style: { fontSize: text.xs, color: palette.mid } }, t('instrumente.steuerMuenzLegende') + ' · ' + t('instrumente.steuerSatz'))) : null,
     // Satz aus dem KK-Spiegel (KKLastCard), der bis 20.11. als eigene Karte unten stand. Das Bild der KK-Last folgt erst
     // nach Gesundheit (FINANZEN-BAUPLAN-2026-11-20.md).
     versicherungen: praemie > 0 && verplant > 0 ? t(Math.round(versicherungenSumme(monatsAusgaben(data))) <= Math.round(praemie) ? 'kkLast.spiegelSatzAllein' : 'kkLast.spiegelSatz',
@@ -94,7 +94,7 @@ export const FinanzenSzene = ({ palette, t, data, isDarkMode, onNavigate, einkom
         lohn.brutto && satz('≈ ' + betrag(lohn.brutto) + ' ' + t('einkommensfeld.brutto')),
         weg(t('lohnEinordnung.title'), () => onNavigate('chapter', CHAPTER_KEYS.indexOf('ausbildung'))))),
     // Der Ring
-    h(Monatsring, { palette, t, data, einkommen, verplant, titel, titelJahr, zahl: bleibt, kopf, bilder, unter, steuerEigen: true }),
+    h(Monatsring, { palette, t, data, einkommen, verplant, titel, titelJahr, zahl: bleibt, kopf, bilder, unter, steuerEigen: true, offenAm }),
     // Was bleibt → Sparschwein
     tank.show && tank.mode === 'months' && block('szene-sparschwein',
       h(Sparschwein, { palette, isDarkMode, monate: tank.months, empfohlen: tank.recommendMonths, voll: tank.fullMonths }),

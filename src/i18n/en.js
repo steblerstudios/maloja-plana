@@ -2207,7 +2207,7 @@ export default {
         jahrBleiben: "Left over each year",
         jahrFehlen: "Missing each year",
         jahrHinweis: "The month × 12. A 13th salary is not included.",
-        teil: { wohnen: "Housing", versicherungen: "Insurance", steuern: "Taxes", vorsorge: "Pension savings", uebriges: "Other" },
+        teil: { wohnen: "Housing", versicherungen: "Insurance", steuern: "Taxes", uebriges: "Other" },
       },
       passend: {
         titel: "Related to this area",

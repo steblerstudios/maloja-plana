@@ -18,13 +18,18 @@ const t = createT({ de }, 'de', 'sie');
 const SRC = path.resolve(__dirname, '..');
 const lies = (f) => fs.readFileSync(path.join(SRC, f), 'utf8');
 const zaehle = (html, attr, wert) => (html.match(new RegExp(attr + '="' + wert + '"', 'g')) || []).length;
-const szene = (d) => renderToStaticMarkup(React.createElement(FinanzenSzene, {
-  palette: LIGHT_PALETTE, t, data: d, isDarkMode: false, onNavigate: () => {},
+const szene = (d, offenAm = null) => renderToStaticMarkup(React.createElement(FinanzenSzene, {
+  palette: LIGHT_PALETTE, t, data: d, isDarkMode: false, onNavigate: () => {}, offenAm,
   einkommen: 6200, verplant: 3965, titel: 'Jeden Monat bleiben', titelJahr: 'Jedes Jahr bleiben', zahl: 2235, kopf: () => null,
 }));
 
 describe('Bauplan Finanzen · jedes Bild einmal in der Szene', () => {
   const html = szene(DEMO_DATA);
+  it('die Münzleiste ist aus unserer Icon-Münze', () => {
+    const lohn = html.slice(html.indexOf('data-bild="muenz-lohn"'), html.indexOf('data-instrument-zahl="lohn"'));
+    expect(lohn).toContain('data-muenze="icon"');
+    expect(lohn).toContain('5 FR.');
+  });
   it('Münz-Lohn, Steuer-Münzen, Sparschwein, Drittel-Haus, Thermometer und Kalenderblatt je genau einmal', () => {
     expect(zaehle(html, 'data-bild', 'muenz-lohn')).toBe(1);
     expect(zaehle(html, 'data-bild', 'steuer-muenzen')).toBe(1);
@@ -37,15 +42,22 @@ describe('Bauplan Finanzen · jedes Bild einmal in der Szene', () => {
     expect(zaehle(html, 'data-bild', 'vermoegen-stapel')).toBe(1);
     expect(zaehle(html, 'data-teil', 'tuer')).toBe(1);
   });
-  it('die Bilder hängen an ihren Ring-Stücken: Wohnen und Versicherungen davor, die Steuer-Münzen darunter', () => {
-    for (const k of ['wohnen', 'versicherungen']) expect(html).toContain('data-ring-bild="' + k + '"');
+  // 20.11.2026: «der Steuern-Balken sollte neben dran sein wie das Haus … und das Schild»; die Zeilen darunter klappen auf.
+  it('die Bilder hängen neben ihren Ring-Stücken: Haus, Schild und Steuerstapel', () => {
+    for (const k of ['wohnen', 'versicherungen', 'steuern']) expect(html).toContain('data-ring-bild="' + k + '"');
     expect(html).not.toContain('data-ring-bild="uebriges"');
-    const unter = html.slice(html.indexOf('data-teil="ring-unter-steuern"'));
-    expect(unter.indexOf('data-bild="steuer-muenzen"')).toBeGreaterThan(-1);
-    expect(unter.indexOf('data-bild="steuer-muenzen"')).toBeLessThan(unter.indexOf('data-gruppe='));
+    const steuern = html.slice(html.indexOf('data-ring-bild="steuern"'));
+    expect(steuern.indexOf('data-bild="steuer-muenzen"')).toBeGreaterThan(-1);
+    expect(steuern.indexOf('data-bild="steuer-muenzen"')).toBeLessThan(steuern.indexOf('data-gruppe="steuern"'));
+  });
+  it('die Zeilen darunter sind zugeklappt und erscheinen erst beim Aufklappen', () => {
+    expect(html).not.toContain('data-teil="ring-unter-');
+    expect(szene(DEMO_DATA, 'steuern')).toContain('data-teil="ring-unter-steuern"');
+    expect(html).toMatch(/data-gruppe="steuern"[^>]*><button[^>]*aria-expanded="false"/);
   });
   it('«Was sich daraus ergibt» fliesst ein: IPV am Versicherungs-Stück, Vermögen am Sparschwein, Gesundheitskosten am Thermometer', () => {
-    expect(html.slice(html.indexOf('data-teil="ring-unter-versicherungen"'))).toContain('Prämienverbilligung');
+    const offen = szene(DEMO_DATA, 'versicherungen');
+    expect(offen.slice(offen.indexOf('data-teil="ring-unter-versicherungen"'))).toContain('Prämienverbilligung');
     const schwein = html.slice(html.indexOf('data-teil="szene-sparschwein"'), html.indexOf('data-teil="szene-rand"'));
     expect(schwein).toContain('Vermögen');
     expect(html.slice(html.indexOf('data-rand="franchise"'))).toContain('Bezahlte Gesundheitskosten');
@@ -59,9 +71,10 @@ describe('Bauplan Finanzen · jedes Bild einmal in der Szene', () => {
   it('unter der Münzleiste: Brutto und der Weg nach Ausbildung & Arbeit (F7-K4-1), dazu die Steuer am Steuerfranken', () => {
     expect(html).toContain('Wo steht Ihr Lohn? ›');
     expect(html).toContain('brutto');
-    expect(html).toContain('data-teil="ring-unter-steuern"');
-    expect(html).toContain('So viel Einkommenssteuer im Jahr, grob geschätzt');
-    expect(html).toContain('Eine Münze = 1 %');
+    const offen = szene(DEMO_DATA, 'steuern');
+    expect(offen).toContain('data-teil="ring-unter-steuern"');
+    expect(offen).toContain('So viel Einkommenssteuer im Jahr, grob geschätzt');
+    expect(offen).toContain('Eine Münze = 1 %');
   });
   it('Hauptzahlen stehen unter bzw. neben ihrem Bild (Regel «Zahl»)', () => {
     expect(html.indexOf('data-instrument-zahl="lohn"')).toBeGreaterThan(html.indexOf('data-bild="muenz-lohn"'));
@@ -103,14 +116,20 @@ describe('Bauplan Finanzen · Stapel, Schwein, Ring-Stück, Tür', () => {
     expect(s).toMatch(/<clipPath[^>]*><circle/);
     expect(s).toContain('data-anteil="78"');
   });
-  it('die Steuer ist ein eigenes Ring-Stück, die Vorsorge steht daneben (nicht im Übrigen)', () => {
+  it('die Steuer ist ein eigenes Ring-Stück; Versicherungen & Vorsorge ein Stück mit zwei Farben im Balken', () => {
     expect(html).toContain('data-gruppe="steuern"');
     expect(html).not.toContain('Steuern &amp; Vorsorge');
+    expect(html).toContain('Versicherungen &amp; Vorsorge');
     const r = ringDaten({ data: DEMO_DATA, t, palette: LIGHT_PALETTE, einkommen: 6200, verplant: 3965, steuerEigen: true });
     const steuern = r.gruppen.find((g) => g.key === 'steuern');
     expect(steuern.posten.map((p) => p.key)).toEqual(['tax']);
-    const vorsorge = r.gruppen.find((g) => g.key === 'vorsorge');
-    if (vorsorge) expect(vorsorge.posten.every((p) => ['pension3a', 'ahvSelbst', 'bvgSelbst'].includes(p.key))).toBe(true);
+    expect(r.gruppen.some((g) => g.key === 'vorsorge')).toBe(false);
+    const vers = r.gruppen.find((g) => g.key === 'versicherungen');
+    expect(vers.posten.some((p) => p.key === 'pension3a')).toBe(true);
+    expect(vers.teile).toHaveLength(2);
+    expect(vers.teile[0].farbe).not.toBe(vers.teile[1].farbe);
+    const balken = html.slice(html.indexOf('data-gruppe="versicherungen"'));
+    expect(balken.slice(0, balken.indexOf('</button>'))).toContain('data-balken-teil="1"');
     expect(r.gruppen.find((g) => g.key === 'uebriges')?.posten.some((p) => p.key === 'pension3a') ?? false).toBe(false);
     // ohne Schalter bleibt die alte Gruppe (Monatsbudget F8-F1)
     const alt = ringDaten({ data: DEMO_DATA, t, palette: LIGHT_PALETTE, einkommen: 6200, verplant: 3965 });
