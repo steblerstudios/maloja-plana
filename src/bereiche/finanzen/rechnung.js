@@ -36,6 +36,8 @@ export function steuerFranken(data) {
   if (!((Number(f.monthlyIncome) || 0) > 0)) return null;
   try {
     const st = steuernFuerProfil(steuerEingabenAusDaten(data));
+    // Mögliche Quellensteuer sperrt die Rechnung (wie die Kachel): dann kein Betrag, nur der Fall (Bild je Fall, 21.11.2026).
+    if (String(st?.grund || '').startsWith('quellensteuer')) return { quelle: true };
     if (!st?.bund || !st.kanton?.kantonal) return null;
     const total = st.kanton.kantonal.total;
     const bund = Math.round(st.bund.steuer);

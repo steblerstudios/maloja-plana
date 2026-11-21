@@ -13,7 +13,7 @@ import { DEMO_DATA } from '../config/demoData.js';
 import { FinanzenSzene, lohnMuenzen, steuerFranken, notgroschen, vermoegenMuenzen, VermoegenStapel, SteuerMuenzen, Sparschwein, LOHN_GRENZEN, VERMOEGEN_HOECHST } from '../bereiche/finanzen/finanzen.js';
 import { ringDaten } from '../components/Monatsring.jsx';
 import { InstrumentePanel } from '../components/InstrumentePanel.jsx';
-import FinanzenVerstehen, { GOLD_STUFEN } from '../bereiche/finanzen/verstehen.jsx';
+import FinanzenVerstehen, { GOLD_STUFEN, FinanzenKarten } from '../bereiche/finanzen/verstehen.jsx';
 import { KARTEN } from '../data/kantonskarten.js';
 
 const t = createT({ de }, 'de', 'sie');
@@ -161,7 +161,13 @@ describe('Bauplan Finanzen · Kacheln wie das Kapitel', () => {
 
 // Stebler Studios 20.11.2026: «Zum Verstehen» und «Auf der Karte» abgebildet, im Münz-Design (Vorschau l2b, B1 «both gold»).
 describe('Bauplan Finanzen · Verstehen und Karte als Bild', () => {
-  const html = renderToStaticMarkup(React.createElement(FinanzenVerstehen, { palette: LIGHT_PALETTE, t, kanton: 'ZH', isDarkMode: false }));
+  // Seit 21.11.2026: unten nur die Kacheln, die Karten unter «Mehr dazu» der Szene (FinanzenKarten).
+  const kacheln = renderToStaticMarkup(React.createElement(FinanzenVerstehen, { palette: LIGHT_PALETTE, t, isDarkMode: false }));
+  const html = kacheln + renderToStaticMarkup(React.createElement(FinanzenKarten, { palette: LIGHT_PALETTE, t, kanton: 'ZH', isDarkMode: false }));
+  it('unten nur die zwei Seitenzeichen-Kacheln, keine Karte', () => {
+    expect(kacheln).toContain('href="/sozialhilfe/"');
+    expect(kacheln).not.toContain('muenz-kachelkarte');
+  });
   it('zwei Seitenzeichen-Kacheln und zwei Münz-Kachelkarten mit allen 26 Kantonen', () => {
     expect(zaehle(html, 'data-teil', 'muenz-kachelkarte')).toBe(2);
     expect((html.match(/data-kanton="/g) || []).length).toBe(52);
@@ -183,6 +189,41 @@ describe('Bauplan Finanzen · Verstehen und Karte als Bild', () => {
     const e = lies('components/ErklaerseiteLink.jsx');
     expect(e).toContain("import('../bereiche/finanzen/verstehen.jsx')");
     expect(e).not.toMatch(/import [^;]*kantonskarten/);
+  });
+});
+
+// Stebler Studios 21.11.2026: «schau mal, wie es Wohnen gemacht hat … verschiedene Varianten» → alle vier.
+describe('Bauplan Finanzen · Varianten wie Wohnen', () => {
+  it('«Mehr dazu» ist zugeklappt und trägt den Regler «anderer Lohn»; die Karten laden erst beim Aufklappen', () => {
+    const html = szene(DEMO_DATA);
+    expect(html).toMatch(/<details data-teil="finanzen-mehr"(?![^>]*open)/);
+    expect(html).toContain('id="finanzen-lohn-regler"');
+    expect(html).not.toContain('muenz-kachelkarte');
+    expect(lies('bereiche/finanzen/zuhause.jsx')).toMatch(/mehr && h\(Suspense/);
+  });
+  it('Ausprobieren: ein anderer Lohn bewegt Münzleiste, Steuerstapel und «bleiben»; nichts wird gespeichert', () => {
+    const probe = (lohn) => renderToStaticMarkup(React.createElement(FinanzenSzene, {
+      palette: LIGHT_PALETTE, t, data: DEMO_DATA, isDarkMode: false, onNavigate: () => {}, probeAm: lohn,
+      einkommen: 6200, verplant: 3965, titel: 'Jeden Monat bleiben', titelJahr: 'Jedes Jahr bleiben', kopf: () => null,
+    }));
+    const prozent = (html) => Number(html.match(/data-bild="steuer-muenzen" data-prozent="(\d+)"/)[1]);
+    const tief = probe(4000), hoch = probe(9000);
+    expect(prozent(hoch)).toBeGreaterThan(prozent(tief));
+    expect(hoch).toContain('CHF 5’035');
+    expect(tief).toContain('CHF 35');
+    expect(hoch).toContain('Zurück auf den heutigen Lohn');
+    expect(szene(DEMO_DATA)).not.toContain('Zurück auf den heutigen Lohn');
+    expect(DEMO_DATA.finanzen.monthlyIncome).toBe('6200');
+  });
+  it('Bild je Fall: mögliche Quellensteuer → leerer Stapel und der Satz, keine erfundene Höhe', () => {
+    const quelle = { ...DEMO_DATA, ausbildung: { ...DEMO_DATA.ausbildung, workPermit: 'b' } };
+    expect(steuerFranken(quelle)).toEqual({ quelle: true });
+    expect(szene(quelle)).toContain('data-bild="steuer-muenzen" data-prozent="0"');
+    expect(szene(quelle, 'steuern')).toContain('data-teil="steuer-quelle"');
+  });
+  it('Grösse je Ort: derselbe Steuerstapel im Steuerrechner (mittel), in der Kachel (klein) und im Kapitel', () => {
+    expect(lies('TaxCalculator.jsx')).toMatch(/React\.createElement\(SteuerMuenzen, \{[^}]*px: 40/);
+    expect(lies('components/InstrumentePanel.jsx')).toMatch(/h\(SteuerMuenzen, \{[^}]*px: 24/);
   });
 });
 

@@ -2044,6 +2044,9 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
         React.createElement(FinanzenSzene, {
           palette, t: tr, data: { ...(allData || {}), finanzen: data }, einkommen: m.einkommen, verplant: m.verplant,
           titel: tr(titelKey), titelJahr: tr('chapters.finanzen.monat.' + (plus ? 'jahrBleiben' : 'jahrFehlen')), zahl: m.bleibt, kopf,
+          // «Ausprobieren: anderer Lohn» (21.11.2026): Titel und Kopf folgen dem probierten Einkommen.
+          titelJe: (p) => ({ titel: tr('chapters.finanzen.monat.' + (h ? (p ? 'eigenBleiben' : 'eigenFehlen') : (p ? 'bleiben' : 'fehlen'))), titelJahr: tr('chapters.finanzen.monat.' + (p ? 'jahrBleiben' : 'jahrFehlen')) }),
+          kopfMit: (eink) => (faktor) => eink > 0 ? React.createElement('span', null, ...mitBetrag(allesNetto ? 'chapters.finanzen.monat.einkommenNetto' : 'chapters.finanzen.monat.einkommen', eink * faktor, betrag)) : null,
           isDarkMode, onNavigate: onNavigate || (() => {}),
         })
       ),

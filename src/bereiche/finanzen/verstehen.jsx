@@ -73,7 +73,7 @@ export const MuenzKachelkarte = ({ palette, t, karte, kanton, isDarkMode }) => {
 
 const SEITEN_VIEW = { '/sozialhilfe/': 'sozialhilfe', '/steuern/': 'tax' };
 
-export default function FinanzenVerstehen({ palette, t, kanton, isDarkMode }) {
+export default function FinanzenVerstehen({ palette, t, isDarkMode }) {
   const h = React.createElement;
   const z = ZUM_VERSTEHEN.finanzen;
   const gold = bereichFillColor('finanzen', isDarkMode) || palette.gold;
@@ -83,9 +83,17 @@ export default function FinanzenVerstehen({ palette, t, kanton, isDarkMode }) {
     key: href, t, href, hrefLang: 'de', lang: 'de',
     style: { display: 'flex', alignItems: 'center', gap: space.ms + 'px', minHeight: '64px', padding: space.sm + 'px ' + space.ms + 'px', border: '1px solid ' + palette.border, borderRadius: radius.md, color: palette.text, textDecoration: 'none', fontSize: text.sm, fontWeight: weight.medium },
   }, h('span', { 'aria-hidden': 'true', style: { color: gold, display: 'inline-flex' } }, h(Icon, { name: 'seite:' + (SEITEN_VIEW[href] || 'tax'), size: 40 })), name);
+  // Die Karten stehen seit 21.11.2026 in der Szene unter «Mehr dazu» (wie die Kantonskarte bei Wohnen): FinanzenKarten.
   return h('section', { 'data-teil': 'zum-verstehen', 'data-bild': 'finanzen-verstehen', style: { marginTop: space.lg + 'px' } },
     titel('erklaerseite.zumVerstehen'),
-    h('div', { style: raster(160) }, z.seiten.map(kachel)),
-    titel('erklaerseite.aufDerKarte'),
-    h('div', { style: raster(260) }, z.karten.map(([href]) => h(MuenzKachelkarte, { key: href, palette, t, karte: href.split('#karte-')[1], kanton, isDarkMode }))));
+    h('div', { style: raster(160) }, z.seiten.map(kachel)));
 }
+
+// «Auf der Karte»: die zwei Münz-Kachelkarten, für «Mehr dazu» in der Finanzen-Szene.
+export const FinanzenKarten = ({ palette, t, kanton, isDarkMode }) => {
+  const h = React.createElement;
+  return h('div', { 'data-teil': 'finanzen-karten', style: { marginTop: space.sm + 'px' } },
+    h('h4', { style: { margin: space.sm + 'px 0', fontSize: text.sm, fontWeight: weight.semi, color: palette.text } }, t('erklaerseite.aufDerKarte')),
+    h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: space.sm + 'px' } },
+      ZUM_VERSTEHEN.finanzen.karten.map(([href]) => h(MuenzKachelkarte, { key: href, palette, t, karte: href.split('#karte-')[1], kanton, isDarkMode }))));
+};

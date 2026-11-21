@@ -7762,6 +7762,9 @@ export default {
     steuerMuenzLegende: 'Ina munaida = 1 % · grisch: Confederaziun',
     vermoegenMuenzZeile: '≈ {pct} % da las entradas annualas', // rm: Gegenlese offen (20.11.2026)
     muenzRegel: 'Ina munaida = 1 % da las entradas annualas', // rm: Gegenlese offen (20.11.2026)
+    lohnAusprobieren: 'Empruvar: in auter salari', // rm: Gegenlese offen (21.11.2026)
+    lohnReglerLabel: 'Salari net per mais', // rm: Gegenlese offen (21.11.2026)
+    lohnZurueck: 'Enavos al salari actual', // rm: Gegenlese offen (21.11.2026)
     steuerKarteSatz: { sie: 'Quintà per 80\'000 francs brut, nunmaridà, en la chapitala — perquai betg la medema cifra sco Vossa pigna survart.', du: 'Quintà per 80\'000 francs brut, nunmaridà, en la chapitala — perquai betg la medema cifra sco tia pigna survart.' }, // rm: Gegenlese offen (20.11.2026)
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
     title: { sie: 'Voss instruments', du: 'Tes instruments' },
