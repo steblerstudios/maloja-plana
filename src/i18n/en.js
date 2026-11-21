@@ -6552,6 +6552,7 @@ export default {
     steuerMuenzLegende: 'One coin = 1 % · grey: federal',
     vermoegenMuenzZeile: '≈ {pct} % of annual income',
     muenzRegel: 'One coin = 1 % of annual income',
+    steuerKarteSatz: 'Calculated for CHF 80,000 gross, single, in the cantonal capital — so not the same figure as your stack above.',
     title: 'Your instruments',
     intro: 'Four calm self-checks at a glance — tap one.',
     tacho: 'Deductible cross',

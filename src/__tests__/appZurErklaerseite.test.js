@@ -104,7 +104,8 @@ describe('Werkzeuge verlinken ihre Erklärseite', () => {
 
     it('die Kapitelseite zeigt den Baustein unter «Passend»', () => {
       const cv = quelle('ChapterView.jsx');
-      expect(cv).toContain("React.createElement(ZumVerstehen, { palette, t: tr, kapitel: chapter.key })");
+      // Seit 20.11.2026 mit Kanton und Modus: Finanzen zeigt die Karten als Münz-Kachelkarte (bereiche/finanzen/verstehen.jsx).
+      expect(cv).toContain("React.createElement(ZumVerstehen, { palette, t: tr, kapitel: chapter.key, kanton: (allData || data)?.basis?.canton, isDarkMode })");
       expect(cv.indexOf('React.createElement(ZumVerstehen')).toBeGreaterThan(cv.indexOf('    renderPassend(),'));
     });
 

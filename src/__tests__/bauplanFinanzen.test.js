@@ -13,6 +13,8 @@ import { DEMO_DATA } from '../config/demoData.js';
 import { FinanzenSzene, lohnMuenzen, steuerFranken, notgroschen, vermoegenMuenzen, VermoegenStapel, SteuerMuenzen, Sparschwein, LOHN_GRENZEN, VERMOEGEN_HOECHST } from '../bereiche/finanzen/finanzen.js';
 import { ringDaten } from '../components/Monatsring.jsx';
 import { InstrumentePanel } from '../components/InstrumentePanel.jsx';
+import FinanzenVerstehen, { GOLD_STUFEN } from '../bereiche/finanzen/verstehen.jsx';
+import { KARTEN } from '../data/kantonskarten.js';
 
 const t = createT({ de }, 'de', 'sie');
 const SRC = path.resolve(__dirname, '..');
@@ -154,6 +156,33 @@ describe('Bauplan Finanzen · Kacheln wie das Kapitel', () => {
   it('keine Säule und kein Tank mehr in der Kachel', () => {
     const q = lies('components/InstrumentePanel.jsx');
     expect(q).not.toMatch(/miniSaeule\(|h\(ReserveTank|import \{ ReserveTank/);
+  });
+});
+
+// Stebler Studios 20.11.2026: «Zum Verstehen» und «Auf der Karte» abgebildet, im Münz-Design (Vorschau l2b, B1 «both gold»).
+describe('Bauplan Finanzen · Verstehen und Karte als Bild', () => {
+  const html = renderToStaticMarkup(React.createElement(FinanzenVerstehen, { palette: LIGHT_PALETTE, t, kanton: 'ZH', isDarkMode: false }));
+  it('zwei Seitenzeichen-Kacheln und zwei Münz-Kachelkarten mit allen 26 Kantonen', () => {
+    expect(zaehle(html, 'data-teil', 'muenz-kachelkarte')).toBe(2);
+    expect((html.match(/data-kanton="/g) || []).length).toBe(52);
+    expect(html).toContain('href="/sozialhilfe/"');
+    expect(html).toContain('href="/steuern/"');
+    expect(html).toContain('href="/kantonsatlas/#karte-steuer"');
+    expect(html).toContain('href="/kantonsatlas/#karte-sozialhilfe"');
+  });
+  it('Werte und Stufen aus dem Atlas, Zürich markiert, beide Karten in Finanzen-Gold', () => {
+    for (const k of ['steuer', 'sozialhilfe']) {
+      const teil = html.slice(html.indexOf('data-karte="' + k + '"'));
+      expect(teil).toContain('data-kanton="ZH" data-stufe="' + KARTEN[k].werte.ZH.s + '" data-ihr="ja"');
+      expect(teil).toContain(KARTEN[k].werte.ZH.text);
+      expect(teil).toContain('fill="' + GOLD_STUFEN.hell[KARTEN[k].werte.ZH.s] + '"');
+    }
+    expect(html).toContain('nicht dieselbe Zahl wie Ihr Stapel');
+  });
+  it('nachgeladen: die Atlas-Daten stehen nicht in ErklaerseiteLink (und damit nicht in der Startdatei)', () => {
+    const e = lies('components/ErklaerseiteLink.jsx');
+    expect(e).toContain("import('../bereiche/finanzen/verstehen.jsx')");
+    expect(e).not.toMatch(/import [^;]*kantonskarten/);
   });
 });
 

@@ -6525,6 +6525,7 @@ export default {
     steuerMuenzLegende: 'Una moneta = 1 % · in grigio: Confederazione',
     vermoegenMuenzZeile: '≈ {pct} % del reddito annuo',
     muenzRegel: 'Una moneta = 1 % del reddito annuo',
+    steuerKarteSatz: { sie: 'Calcolato per 80\'000 franchi lordi, celibe o nubile, nel capoluogo — perciò non è la stessa cifra della Sua pila qui sopra.', du: 'Calcolato per 80\'000 franchi lordi, celibe o nubile, nel capoluogo — perciò non è la stessa cifra della tua pila qui sopra.' },
     title: { sie: 'I Suoi strumenti', du: 'I tuoi strumenti' },
     intro: { sie: 'Quattro controlli tranquilli a colpo d\'occhio — ne tocchi uno.', du: 'Quattro controlli tranquilli a colpo d\'occhio — toccane uno.' },
     tacho: 'Croce della franchigia',

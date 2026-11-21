@@ -6551,6 +6551,7 @@ export default {
     steuerMuenzLegende: 'Une pièce = 1 % · en gris : Confédération',
     vermoegenMuenzZeile: '≈ {pct} % du revenu annuel',
     muenzRegel: 'Une pièce = 1 % du revenu annuel',
+    steuerKarteSatz: { sie: 'Calculé pour 80\'000 francs bruts, célibataire, au chef-lieu — c\'est pourquoi ce n\'est pas le même chiffre que votre pile ci-dessus.', du: 'Calculé pour 80\'000 francs bruts, célibataire, au chef-lieu — c\'est pourquoi ce n\'est pas le même chiffre que ta pile ci-dessus.' },
     title: { sie: 'Vos instruments', du: 'Tes instruments' },
     intro: { sie: 'Quatre auto-vérifications en un coup d\'œil — touchez-en une.', du: 'Quatre auto-vérifications en un coup d\'œil — touches-en une.' },
     tacho: 'Croix de franchise',

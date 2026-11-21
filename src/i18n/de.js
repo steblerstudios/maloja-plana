@@ -6639,6 +6639,7 @@ export default {
     steuerMuenzLegende: 'Eine Münze = 1 % · grau: Bund',
     vermoegenMuenzZeile: '≈ {pct} % vom Einkommen im Jahr',
     muenzRegel: 'Eine Münze = 1 % vom Einkommen im Jahr',
+    steuerKarteSatz: { sie: 'Gerechnet für 80\'000 Franken brutto, ledig, im Hauptort — darum nicht dieselbe Zahl wie Ihr Stapel oben.', du: 'Gerechnet für 80\'000 Franken brutto, ledig, im Hauptort — darum nicht dieselbe Zahl wie dein Stapel oben.' },
     title: { sie: 'Ihre Instrumente', du: 'Deine Instrumente' },
     intro: { sie: 'Vier ruhige Selbstchecks auf einen Blick — tippen Sie eines an.', du: 'Vier ruhige Selbstchecks auf einen Blick — tippe eines an.' },
     tacho: 'Franchise-Kreuz',
