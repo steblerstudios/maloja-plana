@@ -276,6 +276,12 @@ describe('Bauplan Behörden · Tür = Gemeinde', () => {
     for (const ikon of ['steuern', 'ereignisBetreibungsauszug', 'ereignisAusweis', 'wohnen', 'legal']) expect(html, ikon).toContain('data-fenster-ikon="' + ikon + '"');
     for (const alt of ['quittung', 'contacts', 'home']) expect(html, alt).not.toContain('data-fenster-ikon="' + alt + '"');
   });
+  // Stebler Studios 28.11.2026, «Ja, mit Kerze»: das Testament am Rand trägt Helvetia mit der Kerze («Abschied»), violett.
+  it('Rand: das Testament trägt die Kerze im Abzeichen, nicht Stift oder Blatt', () => {
+    const rand = kapitel().split('data-rand="fall-der-faelle"')[1].split('data-rand=')[0];
+    expect(rand).toContain('data-zeichen="testament"');
+    expect(rand).toContain('var(--mp-ast-vorsorge');
+  });
   it('im Kapitel ist die Tür ein Knopf, auch bevor der Name geladen ist', () => {
     expect(kapitel()).toMatch(/data-teil="tuer-treffer"[^>]*aria-label="Tür: Gemeinde"/);
   });

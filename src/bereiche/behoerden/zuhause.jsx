@@ -9,6 +9,8 @@ import { useEinkommen } from '../../components/EinkommenFeld.jsx';
 import { ladeIPVModelle } from '../../config/cantonalData.js';
 import { getCantonName } from '../../config/kantonPLZ.js';
 import { Icon } from '../../IconSystem.jsx';
+import { FamilienZeichen } from '../../IconAbzeichen.jsx';
+import { LEITFORM_KAPITEL, astVariable } from '../../config/seitenZeichen.js';
 import { steuerfristLage, gaengeLage, leistungenLage, WEG_NAME, sichereWebsite } from './rechnung.js';
 import { CHAPTER_KEYS } from '../../config/constants.js';
 import { Gemeindehaus, Wegweiser } from './bilder.jsx';
@@ -360,8 +362,9 @@ const BehoerdenKapitel = ({ palette, t, behoerden, allData, onNavigate, checked 
   // 3 · Rand: was kein Gang und keine Frist ist, mit eigenem Zeichen (wie Wohndauer, Versicherung, Vermieterschaft).
   // Oben ausgerichtet (Zeichendurchgang 28.11.2026): seit den Fäden sind die Stücke höher, mittig schwebte das Zeichen neben
   // der Adresse statt neben der Überschrift.
+  // `icon`: Name im Register (IconSystem) oder ein fertiges Bild (das Testament trägt ein Seiten-Zeichen mit Abzeichen).
   const randStueck = (teil, icon, ...inhalt) => h('div', { 'data-rand': teil, style: { display: 'flex', gap: space.sm + 'px', alignItems: 'flex-start', flex: '1 1 220px', minWidth: 0 } },
-    h('div', { 'aria-hidden': 'true', style: { flex: '0 0 auto', display: 'flex', color: palette.text, marginTop: '2px' } }, h(Icon, { name: icon, size: 36 })),
+    h('div', { 'aria-hidden': 'true', style: { flex: '0 0 auto', display: 'flex', color: palette.text, marginTop: '2px' } }, typeof icon === 'string' ? h(Icon, { name: icon, size: 36 }) : icon),
     h('div', { style: { minWidth: 0 } }, ...inhalt));
   const randZahl = (s) => h('div', { style: { fontSize: text.lg, fontWeight: weight.semi, color: palette.text, overflowWrap: 'anywhere' } }, s);
   const randSatz = (s) => s && h('div', { style: { fontSize: text.sm, color: palette.mid, lineHeight: leading.normal } }, s);
@@ -391,8 +394,11 @@ const BehoerdenKapitel = ({ palette, t, behoerden, allData, onNavigate, checked 
         fadenZeile('faeden-schlichtung',
           faden('mietesteigt', t('nav.mietesteigt'), () => onNavigate('mietesteigt')),
           faden('wohnunggekuendigt', t('nav.wohnunggekuendigt'), () => onNavigate('wohnunggekuendigt'))))),
-    // Zeichendurchgang 28.11.2026: das Testament ist ein Dokument (vorher «edit», das Zeichen für «bearbeiten»).
-    randStueck('fall-der-faelle', 'document',
+    // Testament mit der Kerze (Stebler Studios 28.11.2026, «Ja, mit Kerze»; vorher «edit» = bearbeiten, kurz «document»).
+    // Nach dem Seiten-Zeichen-System (config/seitenZeichen.js): Leitform = Kapitel Behörden (Helvetia), Abzeichen = Kerze
+    // («Abschied», wie Todesfall und Bestattungswünsche), Farbe = Vorsorge spielt mit (violett, wie Bestattungswünsche).
+    randStueck('fall-der-faelle', h(FamilienZeichen, { 'data-zeichen': 'testament', leitform: LEITFORM_KAPITEL.behoerden, zeichen: 'kerze', art: 'voll',
+      farbe: astVariable('vorsorge'), formFarbe: astVariable('behoerden'), width: 36, height: 36 }),
       randZahl(t('behördenStatus.will') + ': ' + (testament || t('behoerdenInstrument.nichtErfasst'))),
       randSatz(t('behoerdenInstrument.fallSatz')),
       zeile(weg(t('behoerdenInstrument.vorsorgeImNotfall'), () => onNavigate('notfallvorsorge'), 'vorsorge'))),
