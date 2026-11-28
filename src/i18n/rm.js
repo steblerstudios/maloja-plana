@@ -5898,6 +5898,11 @@ export default {
       zustimmungText: 'Jau dun explicitamain mes consentiment a questa disditga sco conjugada, conjugà, partenaria registrada u partenari registrà (OR art. 266m).',
         // TODO(rm): provisorisch — Gegenlese (Übersetzung aus de, 16.11.2026)
       zustimmungUnterschrift: 'Num, lieu, data e suttascripziun',
+      // TODO(rm): provisorisch — Gegenlese (Briefe-Prüfung 29.11.2026)
+      felder: {
+        mietobjekt: { label: 'Abitaziun disditga (via e numer)', hilfe: 'L’abitaziun che vegn disditga. Sch’il profil cuntegna gia la nova adressa, inscriva qua la veglia.' },
+        vermieter: { label: 'Locatur u administraziun', hilfe: 'Tgi che dat a fit l’abitaziun disditga, betg il nov locatur.' },
+      },
         // TODO(rm): provisorisch — Gegenlese (Übersetzung aus de, 16.11.2026)
       hinweis: {
         title: 'Avant la spediziun',

@@ -4200,6 +4200,10 @@ export default {
       zustimmungTitel: 'Consenso alla disdetta dell’abitazione familiare (CO art. 266m)',
       zustimmungText: 'Acconsento espressamente a questa disdetta in qualità di coniuge o di partner registrata o registrato (CO art. 266m).',
       zustimmungUnterschrift: 'Nome, luogo, data e firma',
+      felder: {
+        mietobjekt: { label: 'Abitazione disdetta (via e numero)', hilfe: 'L’abitazione che viene disdetta. Se nel profilo c’è già il nuovo indirizzo, inserire qui quello vecchio.' },
+        vermieter: { label: 'Locatore o amministrazione', hilfe: 'Chi affitta l’abitazione disdetta, non il nuovo locatore.' },
+      },
       hinweis: {
         title: 'Prima dell’invio',
         zustimmung: { sie: 'Se è sposata o sposato o vive in unione domestica registrata e l’abitazione è quella della famiglia, la disdetta richiede il consenso espresso dell’altra persona; senza di esso è nulla (CO art. 266m, 266o). La lettera prevede una seconda firma. Se il consenso non può essere ottenuto o è rifiutato senza valido motivo, ci si può rivolgere al giudice (CO art. 266m cpv. 2 e 3, CC art. 169 cpv. 2, LUD art. 14 cpv. 2).', du: 'Se sei sposata o sposato o vivi in unione domestica registrata e l’abitazione è quella della famiglia, la disdetta richiede il consenso espresso dell’altra persona; senza di esso è nulla (CO art. 266m, 266o). La lettera prevede una seconda firma. Se il consenso non può essere ottenuto o è rifiutato senza valido motivo, ci si può rivolgere al giudice (CO art. 266m cpv. 2 e 3, CC art. 169 cpv. 2, LUD art. 14 cpv. 2).' },

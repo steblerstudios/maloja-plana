@@ -4199,6 +4199,10 @@ export default {
       zustimmungTitel: 'Consentement à la résiliation du logement de la famille (CO art. 266m)',
       zustimmungText: 'Je consens expressément à cette résiliation en tant qu’épouse, époux, partenaire enregistrée ou partenaire enregistré (CO art. 266m).',
       zustimmungUnterschrift: 'Nom, lieu, date et signature',
+      felder: {
+        mietobjekt: { label: 'Logement résilié (rue et numéro)', hilfe: 'Le logement qui est résilié. Si le profil contient déjà la nouvelle adresse, indiquer ici l’ancienne.' },
+        vermieter: { label: 'Bailleur ou gérance', hilfe: 'Qui loue le logement résilié, pas le nouveau bailleur.' },
+      },
       hinweis: {
         title: 'Avant l’envoi',
         zustimmung: { sie: 'Si vous êtes marié·e ou en partenariat enregistré et que le logement est celui de la famille, la résiliation exige le consentement exprès de l’autre personne ; sans lui, elle est nulle (CO art. 266m, 266o). La lettre prévoit une deuxième signature. Si le consentement ne peut être obtenu ou est refusé sans motif légitime, le tribunal peut être saisi (CO art. 266m al. 2 et 3, CC art. 169 al. 2, LPart art. 14 al. 2).', du: 'Si tu es marié·e ou en partenariat enregistré et que le logement est celui de la famille, la résiliation exige le consentement exprès de l’autre personne ; sans lui, elle est nulle (CO art. 266m, 266o). La lettre prévoit une deuxième signature. Si le consentement ne peut être obtenu ou est refusé sans motif légitime, le tribunal peut être saisi (CO art. 266m al. 2 et 3, CC art. 169 al. 2, LPart art. 14 al. 2).' },

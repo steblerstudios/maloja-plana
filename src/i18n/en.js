@@ -4200,6 +4200,10 @@ export default {
       zustimmungTitel: 'Consent to terminating the family home (OR Art. 266m)',
       zustimmungText: 'I expressly consent to this termination as spouse or registered partner (OR Art. 266m).',
       zustimmungUnterschrift: 'Name, place, date and signature',
+      felder: {
+        mietobjekt: { label: 'Flat being terminated (street and number)', hilfe: 'The flat you are giving notice on. If the profile already holds the new address, enter the old one here.' },
+        vermieter: { label: 'Landlord or property management', hilfe: 'Whoever rents out the flat being terminated, not the new landlord.' },
+      },
       hinweis: {
         title: 'Before sending',
         zustimmung: 'If you are married or in a registered partnership and the flat is the family home, the termination needs the express consent of the other person; without it, it is void (OR Art. 266m, 266o). The letter has a second signature for this. If consent cannot be obtained or is refused without good reason, you can apply to the court (OR Art. 266m para. 2 and 3, ZGB Art. 169 para. 2, PartG Art. 14 para. 2).',
