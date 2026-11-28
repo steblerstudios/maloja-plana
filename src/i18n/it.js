@@ -6322,6 +6322,12 @@ export default {
     geraetUnbekannt: 'Non è stato possibile riconoscere con certezza questo dispositivo. Per questo sono elencati tutti i percorsi — quello giusto è fra questi.',
     andereZeigen: 'Mostrare i passaggi per altri dispositivi',
     andereVerbergen: 'Nascondere gli altri dispositivi',
+    fuehrung: {
+      alsFuehrung: 'Passo dopo passo',
+      alsListe: 'Tutti i passi come elenco',
+      vonVorn: 'Ricominciare',
+      bildHinweis: 'L\'immagine indica solo dove toccare. A seconda della versione il pulsante può apparire diverso: fa stato il testo.',
+    },
 
     geraet: {
       ios: 'iPhone e iPad',

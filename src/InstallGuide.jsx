@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { PageTitle, PanelTitle } from './components/Heading.jsx';
 import { PrimaryButton, knopfStil, linkStil } from './components/PrimaryButton.jsx';
 import { text, weight, leading, space, radius } from './config/tokens.js';
@@ -7,6 +7,7 @@ import { GERAETE, aktuellesGeraet, laeuftAlsApp } from './utils/geraetErkennung.
 // Eine Quelle für «jetzt installieren» — sie liegt beim Dashboard-Hinweis,
 // weil beide Nutzer nachgeladen sind und nichts davon ins Startbundle darf.
 import { installAusloesen } from './InstallHinweis.jsx';
+import { InstallBild, hatBilder } from './components/InstallBilder.jsx';
 
 // ─── Als App installieren ─────────────────────────────────────────────────────
 //
@@ -49,9 +50,98 @@ const Schritte = ({ items, palette }) =>
     }, zeile)
   ));
 
+// ─── Geführt: ein Schritt nach dem anderen, mit Bild ──────────────────────────
+//
+// Rundgang Grössen/Weissraum (28.11.2026): «So geht es» soll sich wie der Start
+// anfühlen — ein Schritt, ein kleines Handy mit der markierten Stelle, Punkte für
+// den Weg, «Weiter»/«Zurück». Bedienmuster aus dem Willkommens-Rundgang (Tour.jsx),
+// aber in der Seite statt als Overlay: die Anleitung ist zum Lesen da, nicht zum
+// Wegklicken. Der Text ist derselbe wie in der Liste (`install.schritte.*`) — das
+// Bild deutet nur an, der Text bleibt die genaue Anleitung.
+//
+// Tastatur: die Knöpfe sind normale Knöpfe; dazu wechseln ← und → den Schritt,
+// solange der Fokus in der Führung liegt. Der Fokus bleibt beim Wechsel auf dem
+// Knopf, der ihn ausgelöst hat; verschwindet «Zurück» (erster Schritt), geht er
+// auf «Weiter». Der neue Schritt wird über `aria-live` vorgelesen.
+export const Fuehrung = ({ kennung, schritte, t, palette }) => {
+  const [i, setI] = useState(0);
+  const vorRef = useRef(null);
+  const anzahl = schritte.length;
+  const istLetzter = i === anzahl - 1;
+
+  const vor = () => setI((n) => (n >= anzahl - 1 ? 0 : n + 1)); // am Schluss: von vorn
+  const zurueck = () => {
+    if (i === 0) return;
+    if (i === 1) {
+      // «Zurück» verschwindet gleich — den Fokus nicht ins Leere fallen lassen.
+      setTimeout(() => vorRef.current && vorRef.current.focus(), 0);
+    }
+    setI(i - 1);
+  };
+  const taste = (e) => {
+    if (e.key === 'ArrowRight' && !istLetzter) { e.preventDefault(); setI(i + 1); }
+    if (e.key === 'ArrowLeft' && i > 0) { e.preventDefault(); zurueck(); }
+  };
+
+  const punkt = (an, idx) => React.createElement('span', {
+    key: idx,
+    style: {
+      width: an ? '9px' : '7px', height: an ? '9px' : '7px', borderRadius: '50%',
+      display: 'inline-block', background: idx <= i ? palette.sageDeep : palette.border,
+    },
+  });
+
+  return React.createElement('div', {
+    role: 'group', 'aria-label': t('install.fuehrung.alsFuehrung'),
+    'data-testid': 'install-fuehrung',
+    onKeyDown: taste,
+  },
+    React.createElement('div', {
+      style: { display: 'flex', flexWrap: 'wrap', gap: space.md + 'px', alignItems: 'center', justifyContent: 'center' },
+    },
+      React.createElement(InstallBild, { kennung, schritt: i, palette }),
+      React.createElement('div', { style: { flex: '1 1 160px', minWidth: 0 } },
+        React.createElement('div', { 'aria-live': 'polite', 'aria-atomic': 'true' },
+          React.createElement('div', {
+            style: { fontSize: text.sm, color: palette.mid, marginBottom: space.xs + 'px' },
+          }, t('onboarding.stepOf', { current: i + 1, total: anzahl })),
+          React.createElement('p', {
+            'data-testid': 'install-fuehrung-text',
+            style: { margin: 0, fontSize: text.body, color: palette.text, lineHeight: leading.relaxed },
+          }, schritte[i])
+        ),
+        React.createElement('div', {
+          'aria-hidden': 'true',
+          style: { display: 'flex', gap: '8px', alignItems: 'center', margin: space.md + 'px 0' },
+        }, schritte.map((_, idx) => punkt(idx === i, idx)))
+      )
+    ),
+    React.createElement('div', {
+      style: { display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'flex-end', gap: space.xs + 'px', marginTop: space.sm + 'px' },
+    },
+      i > 0 && React.createElement('button', {
+        key: 'zurueck', type: 'button', onClick: zurueck,
+        style: knopfStil(palette, 'neben'),
+      }, t('tour.back')),
+      React.createElement('button', {
+        key: 'vor', type: 'button', onClick: vor, ref: vorRef,
+        style: knopfStil(palette),
+      }, istLetzter ? t('install.fuehrung.vonVorn') : t('tour.next'))
+    ),
+    React.createElement('p', {
+      style: { margin: space.sm + 'px 0 0', fontSize: text.sm, color: palette.mid, lineHeight: leading.relaxed },
+    }, t('install.fuehrung.bildHinweis'))
+  );
+};
+
 const Geraetblock = ({ kennung, t, palette, hervorgehoben }) => {
   const schritte = t('install.schritte.' + kennung);
   const hinweis = t('install.hinweis.' + kennung);
+  // Geführt nur für das Gerät in der Hand und nur, wo es Bilder gibt (iPhone,
+  // Android). Die Liste bleibt einen Tipp entfernt — für alle, die lieber lesen.
+  const fuehrbar = hervorgehoben && hatBilder(kennung) && Array.isArray(schritte) && schritte.length > 1;
+  const [alsListe, setAlsListe] = useState(false);
+  const gefuehrt = fuehrbar && !alsListe;
   return React.createElement('div', {
     style: {
       marginBottom: space.lg + 'px',
@@ -72,7 +162,16 @@ const Geraetblock = ({ kennung, t, palette, hervorgehoben }) => {
         marginBottom: space.sm + 'px',
       },
     }, t('install.geraet.' + kennung)),
-    Array.isArray(schritte) ? React.createElement(Schritte, { items: schritte, palette }) : null,
+    // Der Umschalter steht in beiden Fassungen an derselben Stelle (gleicher
+    // Schlüssel) — so behält er den Fokus, wenn man umschaltet.
+    fuehrbar && React.createElement('button', {
+      key: 'umschalter', type: 'button',
+      onClick: () => setAlsListe(!alsListe),
+      style: { ...linkStil(palette), minHeight: '44px', fontSize: text.sm, marginBottom: space.xs + 'px' },
+    }, alsListe ? t('install.fuehrung.alsFuehrung') : t('install.fuehrung.alsListe')),
+    gefuehrt
+      ? React.createElement(Fuehrung, { kennung, schritte, t, palette })
+      : (Array.isArray(schritte) ? React.createElement(Schritte, { items: schritte, palette }) : null),
     // Nicht jedes Gerät hat einen Zusatzhinweis — fehlt der Schlüssel, gibt t()
     // ihn selbst zurück; dann zeigen wir nichts statt eines rohen Schlüssels.
     typeof hinweis === 'string' && !hinweis.startsWith('install.')
