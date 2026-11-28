@@ -699,6 +699,22 @@ export default {
     footerNote: 'You don’t have to go through this alone — the conciliation authority advises on tenancy matters, and the tenants’ association supports its members. This is orientation, not legal advice; cantonal forms and procedures differ.',
     quelle: 'Sources: [[OR Art. 266l|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_266_l]], [[OR Art. 266n|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_266_n]], [[OR Art. 266o|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_266_o]], [[OR Art. 271|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_271]], [[OR Art. 271a|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_271_a]], [[OR Art. 272|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_272]], [[OR Art. 272a|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_272_a]], [[OR Art. 272b|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_272_b]], [[OR Art. 273|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_273]], [[ZPO Art. 95|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_95]], [[ZPO Art. 106|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_106]], [[ZPO Art. 113|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_113]], [[ZPO Art. 114|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_114]], [[ZPO Art. 130|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_130]], [[ZPO Art. 200|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_200]], [[ZPO Art. 201|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_201]], [[ZPO Art. 202|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_202]], [[ZPO Art. 206|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_206]], [[ZPO Art. 209|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_209]], [[ZPO Art. 210|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_210]], [[ZPO Art. 211|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_211]], [[VMWG Art. 9|https://www.fedlex.admin.ch/eli/cc/1990/835_835_835/de#art_9]]; receipt: [[BGE 143 III 15|https://relevancy.bger.ch/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F143-III-15%3Ade&lang=de&type=show_document]] (German text where no English exists, checked November 2026).',
   },
+  // Behörden-Fäden (28.11.2026): Wege zwischen Wohnen und Behörden, je mit kleinem Zeichen der anderen Seite
+  // (components/Faden.jsx). Schlichtung: OR Art. 270b Abs. 1 (Mietzinserhöhung), Art. 273 Abs. 1 (Kündigung).
+  faeden: {
+    gemeinde: 'Municipality of {name}',
+    wohnsitzOffen: 'Residence confirmation: open',
+    wohnsitzGeholt: 'Residence confirmation: obtained',
+    schlichtung: 'Challenging a rent increase or a notice goes first to the conciliation authority (OR Art. 270b para. 1, Art. 273 para. 1).',
+    mietbeitraege: 'Rent subsidies',
+    mietbeitraegeSatz: 'An application to an office, so it is also under Authorities.',
+    mietbeitraegeWohnen: 'Rent subsidies under Housing',
+    wohnadresse: 'Home address: {adresse}',
+    fuerAdresse: 'For the address under Housing: {adresse}',
+    adresseBeiWohnen: 'Address under Housing',
+    adresseErgaenzen: 'Add the address under Housing',
+    umzugMelden: 'Report a move',
+  },
   // Schlichtung in Mietsachen — Sätze, die für «Wohnung gekündigt» UND «Die Miete steigt» gleich gelten
   // (Fachprüfung 23.11.2026). Nur hier ändern, damit die beiden Abläufe nicht auseinanderlaufen.
   schlichtungMiete: {
