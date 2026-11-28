@@ -4869,7 +4869,8 @@ export default {
       satz: "maximalmain da pajar sez, da {gesamt} en total",
       zusatzOffen: "Ultra da quai vaccinaziuns senza import documentà (assicuranza supplementara, HPV, avant il 2026 u pajader avert).",
       leer: "Anc nagins pretschs registrads. Cun registrar ina vaccinaziun pon ins endatar vaccin e taxa.",
-      wer: "Dapi il 2026 paja l’assicuranza da basa vaccinaziuns recumandadas senza franchisa; la participaziun da 10 % resta. Quai vala per la vaccinaziun en la pratica medicala u en l’ospital. En l’apoteca na paja ella betg il vaccinar, cun recept medical mo il vaccin. Vaccinaziuns da viadi u professiunalas na paja ella betg; tschertas assicuranzas supplementaras gea: verifitgar la polizza.",
+      // TODO(rm): provisorisch — Gegenlese (Impf-Liste BAG, 28.11.2026)
+      wer: "Dapi il 2026 paja l’assicuranza da basa las vaccinaziuns sin la glista da l’UFSP (art. 12a OPAS) senza franchisa; la participaziun da 10 % resta. Betg tut las vaccinaziuns recumandadas èn sin questa glista. Quai vala per la vaccinaziun en la pratica medicala u en l’ospital. En l’apoteca na paja ella betg il vaccinar, cun recept medical mo il vaccin. Vaccinaziuns da viadi u professiunalas na paja ella betg; tschertas assicuranzas supplementaras gea: verifitgar la polizza.",
       ausblenden: "Zuppentar ils custs",
       zeigen: "Mussar ils custs",
       eigen: "da pajar sez: maximalmain {betrag}",
@@ -6780,7 +6781,8 @@ export default {
     impfBag: "Tenor il plan da vaccinaziun da l'UFSP",
     impfungenDetail1: 'Vaccinaziuns da basa (uffants): difteria, tetanus, tuss chanina, poliomielitis, Hib, hepatitis B, pneumococs, ravglia-uraglias-rubeola, meningococs e varikellas.',
     impfungenDetail2: 'Giuvenils: HPV (11–14 onns, recuperaziun fin 26) e revaccinaziun dTpa. Creschids: revaccinaziuns regularas cunter difteria/tetanus (tuss chanina ina giada cun 25).',
-    impfungenDetail3: "Dapi il 2026 surpiglia l’assicuranza da basa las vaccinaziuns recumandadas senza franchisa; la participaziun da 10 % resta. HPV mo en il program chantunal. Vaccinaziuns da viadi u professiunalas na surpiglia ella betg.",
+    // TODO(rm): provisorisch — Gegenlese (Impf-Liste BAG, 28.11.2026)
+    impfungenDetail3: "Dapi il 2026 surpiglia l’assicuranza da basa las vaccinaziuns sin la glista da l’UFSP (art. 12a OPAS) senza franchisa; la participaziun da 10 % resta. HPV mo en il program chantunal. Vaccinaziuns da viadi u professiunalas na surpiglia ella betg.",
     // TODO(rm): provisorisch — Gegenlese (Quelle an de angeglichen, 16.11.2026)
     impfungenDetailQuelle: 'Funtauna: document da referenza «Vaccinaziuns profilacticas» da l’UFSP, versiun dals 1. fanadur 2026 (KLV Art. 12a).',
     checkup: 'Check-up general',
