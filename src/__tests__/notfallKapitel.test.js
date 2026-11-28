@@ -8,7 +8,8 @@ import path from 'node:path';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { ChapterViewComplete } from '../ChapterView.jsx';
-import { NotfallImKapitel, NotfallErnstfallKnopf, NOTFALL_ANKER, knopfRot, NOTFALL_ANGABEN, SCENARIOS, bereitschaft, vorsorgeGeregelt, HILFE_IN_DER_KRISE, VORSORGE } from '../components/NotfallImKapitel.jsx';
+import { NotfallImKapitel, NotfallErnstfallKnopf, NOTFALL_ANKER, knopfRot, HILFE_IN_DER_KRISE } from '../components/NotfallImKapitel.jsx';
+import { NOTFALL_ANGABEN, SCENARIOS, bereitschaft, vorsorgeGeregelt, VORSORGE } from '../bereiche/notfall/notfall.js';
 import { VALID_VIEWS, UMLEITUNGEN } from '../utils/hashRouter.js';
 import { getChapters, LIGHT_PALETTE } from '../config/constants.js';
 import { stufen } from '../config/brotkrumePfade.js';
@@ -33,7 +34,8 @@ const ort = (allData = DEMO_DATA, extra = {}) => renderToStaticMarkup(React.crea
 }));
 // Maria ohne Medikament: so stand das Beispiel bis F7-K6-2 (27.10.2026). Bleibt für die Wege, die ein fehlendes
 // Medikament zeigen — das Beispiel selbst hat seither «Euthyrox 50 µg».
-const OHNE_MEDI = { ...DEMO_DATA, notfall: { ...DEMO_DATA.notfall, medicationsList: [] } };
+// chronicDiseases leer: Maria hat seit 19.11.2026 einen Eintrag, der Fall «nicht erfasst» wird hier gebaut.
+const OHNE_MEDI = { ...DEMO_DATA, notfall: { ...DEMO_DATA.notfall, medicationsList: [], chronicDiseases: '' } };
 const QUELLE = (datei) => fs.readFileSync(path.resolve(__dirname, '..', datei), 'utf8');
 
 describe('Bereit für den Ernstfall', () => {
