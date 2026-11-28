@@ -471,6 +471,9 @@ const AppInner = ({ demo }) => {
   // Unter dieser Breite passt die volle Kopfzeile (Logo + 5 Bedienelemente + Menü)
   // nicht mehr in eine Reihe → Sekundär-Bedienelemente wandern ins ☰-Menü.
   const isMobile = vw < 560;
+  // Unter 360 px (z. B. iPhone SE 1) Logo 150 statt 180 und etwas weniger Abstand, damit Logo und drei
+  // Kopfknöpfe auf eine Zeile passen (Sophie 28.11.2026: «Logo etwas schmaler»): 8+150+8+3·44+2·6+8 = 318.
+  const eng = vw < 360;
   const contentMax = vw >= 1024 ? '780px' : isTablet ? '680px' : '520px';
 
   // ─── Kopfhöhe als CSS-Variable ───────────────────────────────────────────
@@ -564,6 +567,16 @@ const AppInner = ({ demo }) => {
 
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  // Startbildschirm-Zeichen in der Kopfzeile, nur am Handy (Sophie 28.11.2026, Variante D): das
+  // Kärtchen im Bergbild rutschte bei langem Titel (320 px, fr) auf die Stationen. Das Zeichen führt
+  // zur Anleitung und geht danach weg; der Weg bleibt im Menü. Nicht, wenn Maloja schon als App läuft
+  // oder das Kärtchen früher weggeklickt wurde. Bewusst ohne geraetErkennung.js (Startbündel).
+  const [startbildZeichen, setStartbildZeichen] = useState(() => {
+    try {
+      return !(navigator.standalone === true || matchMedia('(display-mode: standalone)').matches)
+        && !localStorage.getItem('or5_install_gesehen') && localStorage.getItem('or5_install_hinweis') !== 'weg';
+    } catch { return false; }
+  });
   const [legalSection, setLegalSection] = useState('privacy');
   // Reiter bzw. Auswahl einer Seite, die frühere Seiten bündelt (F7, 27.10.2026): «Merkliste» in «Was ansteht»,
   // «Alles / Für ein Amt / Für den Notfall» in «Unterlagen drucken». Kommt aus UMLEITUNGEN (`wahl`) oder `extra`.
@@ -1346,7 +1359,7 @@ const AppInner = ({ demo }) => {
         onLater: () => setTourOpen(false),
       })
     ),
-    React.createElement('header', { role: 'banner', style: { background: palette.surface, borderBottom: '1px solid ' + palette.border, padding: '16px 12px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: space.sm, flexWrap: 'wrap', position: 'sticky', top: 0, zIndex: 10 } },
+    React.createElement('header', { role: 'banner', style: { background: palette.surface, borderBottom: '1px solid ' + palette.border, padding: eng ? '16px 8px' : '16px 12px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: space.sm, flexWrap: 'wrap', position: 'sticky', top: 0, zIndex: 10 } },
       // Das h1 bleibt eine ECHTE Überschrift. Vorher trug es `role="link"` — eine
       // ARIA-Rolle ersetzt die native Semantik, damit hatte die Seite für
       // Screenreader gar kein h1 mehr (WCAG 1.3.1). Das Anklickbare ist jetzt ein
@@ -1369,16 +1382,32 @@ const AppInner = ({ demo }) => {
           }
         },
           // Logo aus EINER Quelle (MarkenLogo.jsx) — Bildmarke + Schriftzug, Name als versteckter Text
-          React.createElement(MarkenLogo, { palette, breite: 180 })
+          React.createElement(MarkenLogo, { palette, breite: eng ? 150 : 180 })
         )
       ),
-      React.createElement('div', { style: { display: 'flex', gap: space.sm, alignItems: 'center', flexWrap: 'wrap', justifyContent: 'flex-end' } },
+      React.createElement('div', { style: { display: 'flex', gap: eng ? '6px' : space.sm, alignItems: 'center', flexWrap: 'wrap', justifyContent: 'flex-end' } },
         // Oben rechts, Handy wie Desktop: Lupe (Suche) und Zahnrad (Einstellungen-Schublade).
         // Die Lupe sitzt seit 23.10.2026 hier statt in der Fusszeile (dort waren sieben Plätze
         // zu viel). Am Desktop ersetzt das Zahnrad die frühere Barrierefreiheits-Figur — sie
         // öffnete dieselbe Schublade; Barrierefreiheit ist dort eine eigene Gruppe, der Tooltip
         // nennt sie. Desktop zusätzlich: Sprache + Erscheinungsbild inline und Hamburger; am
         // Handy liegt die Navigation am Boden-Anker.
+        isMobile && startbildZeichen && React.createElement('button', {
+          key: 'startbild',
+          'aria-label': t('install.navSub'),
+          'data-testid': 'kopf-startbildschirm',
+          onClick: () => {
+            // Privatmodus: dann gilt «angeschaut» nur für diese Sitzung.
+            try { localStorage.setItem('or5_install_gesehen', '1'); } catch { /* */ }
+            setStartbildZeichen(false);
+            handleNavigate('installApp');
+          },
+          style: { position: 'relative', padding: '8px 12px', minWidth: '44px', minHeight: '44px', background: 'transparent', color: palette.text, border: '1px solid ' + palette.border, borderRadius: radius.md, cursor: 'pointer', lineHeight: 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }
+        },
+          // Handy aus dem Zeichen-Register (IconKern, wie das Kärtchen); der Punkt sagt «neu», bis man es einmal geöffnet hat.
+          zeichen('handy', 18, 1.5),
+          React.createElement('span', { 'aria-hidden': 'true', style: { position: 'absolute', top: '6px', right: '8px', width: '8px', height: '8px', borderRadius: '50%', background: palette.sandDeep } })
+        ),
         React.createElement('button', {
           key: 'search',
           'aria-label': t('nav.search'),
@@ -1572,7 +1601,8 @@ const AppInner = ({ demo }) => {
           hatDokumente: (docs || []).length > 0,
           dokumente: docs,
           // Gruppe A D (11.11.2026): erst der Rundgang, dann die Karte — nie beide zugleich auf dem Bild.
-          installKarte: !tourOpen && ((klein) => React.createElement(React.Suspense, { fallback: null },
+          // Am Handy steht der Weg seit 28.11.2026 als Zeichen in der Kopfzeile (Variante D), nicht im Bild.
+          installKarte: !tourOpen && !isMobile && ((klein) => React.createElement(React.Suspense, { fallback: null },
             React.createElement(InstallHinweis, {
               palette, t, onNavigate: handleNavigate, installPrompt, klein,
               onPromptWeg: () => setInstallPrompt(null),
