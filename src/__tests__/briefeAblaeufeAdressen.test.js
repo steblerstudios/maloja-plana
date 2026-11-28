@@ -70,6 +70,69 @@ describe('Mietkündigung — Wohnung und Vermieterschaft', () => {
   });
 });
 
+describe('Adressänderung', () => {
+  const body = (html) => html.match(/<div class="body-text">([\s\S]*?)<\/div>/)[1];
+
+  it('meldet die erfasste Adresse als neue, mit PLZ und Ort', () => {
+    const html = generateLetter('addressChange', neu, t);
+    expect(body(html)).toContain('Neugasse 9, 8001 Zürich');
+    expect(html).toContain('Zürich, ');
+  });
+
+  it('ohne Adresse: «[bitte ergänzen]», nie eine geratene', () => {
+    const html = generateLetter('addressChange', { basis: neu.basis }, t);
+    expect(body(html)).toContain(t('briefe.fillIn'));
+  });
+
+  it('escaped die Adresse genau einmal', () => {
+    const html = generateLetter('addressChange', { wohnen: { address: 'Hof & <Gasse> 1' } }, t);
+    expect(html).toContain('Hof &amp; &lt;Gasse&gt; 1');
+    expect(html).not.toContain('&amp;amp;');
+    expect(html).not.toContain('<Gasse>');
+  });
+
+  it('Empfänger bleibt Platzhalter — die Stelle wählt die Person', () => {
+    expect(empfaenger(generateLetter('addressChange', neu, t))).toContain('class="placeholder"');
+  });
+
+  it('Brief steht in jeder Sprache ohne fehlenden Schlüssel', () => {
+    for (const lang of ['de', 'en', 'fr', 'it', 'rm']) {
+      const tl = createT({ de, en, fr, it: itTranslations, rm }, lang);
+      expect(generateLetter('addressChange', neu, tl), lang).not.toMatch(/briefe\.addressChange\./);
+    }
+  });
+});
+
+describe('Rechtsvorschlag — Betreibungsamt', () => {
+  const profil = { ...neu, behoerden: { registryOffice: 'Betreibungsamt Zürich 4' } };
+
+  it('Vorbelegung aus Behörden › Betreibungsamt', () => {
+    expect(briefVorbelegung('debtObjection', profil)).toEqual({ betreibungsamt: 'Betreibungsamt Zürich 4' });
+  });
+
+  it('Amt im Sichtfenster, Adresse bleibt Lücke', () => {
+    const block = empfaenger(generateLetter('debtObjection', profil, t, { angaben: { betreibungsamt: 'Betreibungsamt Zürich 4 & Co' } }));
+    expect(block).toContain('Betreibungsamt Zürich 4 &amp; Co');
+    expect(block).toContain(t('briefe.fillIn'));
+  });
+
+  it('ohne Amt: der bisherige Hinweis «steht auf dem Zahlungsbefehl»', () => {
+    const block = empfaenger(generateLetter('debtObjection', profil, t, { angaben: {} }));
+    expect(block).toContain(t('briefe.debtObjection.recipient'));
+  });
+
+  it('Feld hat Label und Hilfe in allen fünf Sprachen', () => {
+    for (const lang of ['de', 'en', 'fr', 'it', 'rm']) {
+      const tl = createT({ de, en, fr, it: itTranslations, rm }, lang);
+      for (const teil of ['label', 'hilfe']) {
+        const key = `briefe.debtObjection.felder.betreibungsamt.${teil}`;
+        expect(tl(key), `${lang} ${key}`).not.toBe(key);
+      }
+      for (const k of ['unpaidWage', 'kkReklamation']) expect(tl('briefe.ablaufLink.' + k), lang).not.toBe('briefe.ablaufLink.' + k);
+    }
+  });
+});
+
 describe('Abläufe öffnen den passenden Brief vorgewählt', () => {
   const faelle = [
     ['UmzugAblauf.jsx', "onNavigate('briefe', undefined, 'addressChange')"],
@@ -77,13 +140,15 @@ describe('Abläufe öffnen den passenden Brief vorgewählt', () => {
     ['Wegzug.jsx', "onNavigate('briefe', undefined, 'addressChange')"],
     ['KVGWechsel.jsx', "onNavigate('briefe', undefined, 'insuranceSwitch')"],
     ['TaxCalculator.jsx', "onNavigate('briefe', undefined, 'taxExtension')"],
+    ['StelleVerloren.jsx', "onNavigate('briefe', undefined, 'unpaidWage')"],
+    ['KVGLeistungen.jsx', "onNavigate('briefe', undefined, 'kkReklamation')"],
   ];
   it.each(faelle)('%s → %s', (datei, aufruf) => {
     expect(lies(datei)).toContain(aufruf);
   });
 
   it('jede Vorwahl in den Ablauf-Dateien nennt eine Vorlage, die es gibt', () => {
-    const dateien = ['UmzugAblauf.jsx', 'Wegzug.jsx', 'KVGWechsel.jsx', 'TaxCalculator.jsx', 'StelleVerloren.jsx',
+    const dateien = ['UmzugAblauf.jsx', 'Wegzug.jsx', 'KVGWechsel.jsx', 'TaxCalculator.jsx', 'StelleVerloren.jsx', 'KVGLeistungen.jsx',
       'BetreibungErhalten.jsx', 'Todesfall.jsx', 'SelbstMahnen.jsx', 'MahnungErhalten.jsx'];
     const re = /onNavigate\('briefe', undefined, (?:'(\w+)'|\{ template: '(\w+)')/g;
     let gefunden = 0;

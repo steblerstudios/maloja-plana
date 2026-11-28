@@ -4302,6 +4302,8 @@ export default {
       rmDeutsch: 'Questa lettera non è ancora stata rivista in romancio. La lettera stessa viene quindi redatta in tedesco.',
     },
     ablaufLink: {
+      unpaidWage: 'Lettera: sollecitare il salario non pagato',
+      kkReklamation: 'Lettera: contestare un conteggio delle prestazioni',
       workReference: 'Lettera: richiedere un certificato di lavoro',
       dismissalObjection: 'Lettera: opposizione alla disdetta',
       debtObjection: 'Lettera: fare opposizione',
@@ -4378,6 +4380,7 @@ export default {
       title: 'Fare opposizione',
       description: 'Contestare un precetto esecutivo — entro 10 giorni dalla notificazione, senza motivazione.',
       felder: {
+        betreibungsamt: { label: 'Ufficio d’esecuzione (figura sul precetto esecutivo)', hilfe: 'Precompilato dal capitolo Autorità. Fa stato l’ufficio indicato sul precetto esecutivo.' },
         betreibungsnummer: { label: 'Numero dell’esecuzione (figura sul precetto esecutivo)' },
         zustelldatum: { label: 'Giorno della notificazione del precetto esecutivo' },
         glaeubiger: { label: 'Parte procedente (figura sul precetto esecutivo)' },

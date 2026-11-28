@@ -277,7 +277,7 @@ const BriefGenerator = ({ palette, t, data, onNavigate, initialTemplate, initial
   // und Vermieterschaft der Mietkündigung). `data` bewusst NICHT in den Abhängigkeiten: eine
   // Profiländerung im Hintergrund soll Eingetipptes nicht überschreiben.
   useEffect(() => {
-    setAngaben(selected && selected === initialTemplate && initialAngaben ? { ...initialAngaben } : briefVorbelegung(selected, data));
+    setAngaben(selected && selected === initialTemplate && initialAngaben ? { ...briefVorbelegung(selected, data), ...initialAngaben } : briefVorbelegung(selected, data));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selected, initialTemplate, initialAngaben]);
   // Für den Reklamationsbrief: vom Nutzer gewählte Belege (kein Auto-Raten).

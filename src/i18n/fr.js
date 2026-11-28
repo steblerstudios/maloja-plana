@@ -4301,6 +4301,8 @@ export default {
       rmDeutsch: 'Cette lettre n’a pas encore été relue en romanche. La lettre elle-même est donc établie en allemand.',
     },
     ablaufLink: {
+      unpaidWage: 'Lettre : réclamer un salaire impayé',
+      kkReklamation: 'Lettre : contester un décompte de prestations',
       workReference: 'Lettre : demander un certificat de travail',
       dismissalObjection: 'Lettre : opposition au congé',
       debtObjection: 'Lettre : former opposition',
@@ -4377,6 +4379,7 @@ export default {
       title: 'Former opposition',
       description: 'Contester un commandement de payer — dans les 10 jours après la notification, sans motivation.',
       felder: {
+        betreibungsamt: { label: 'Office des poursuites (figure sur le commandement de payer)', hilfe: 'Prérempli depuis le chapitre Autorités. Fait foi l’office indiqué sur le commandement de payer.' },
         betreibungsnummer: { label: 'Numéro de poursuite (figure sur le commandement de payer)' },
         zustelldatum: { label: 'Jour de la notification du commandement de payer' },
         glaeubiger: { label: 'Partie poursuivante (figure sur le commandement de payer)' },

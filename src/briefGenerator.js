@@ -750,6 +750,8 @@ export const BRIEF_ANGABEN = {
     { key: 'einschaetzung', type: 'text' },
   ],
   debtObjection: [
+    // Briefe-Prüfung 29.11.2026: vorbelegt aus Behörden › Betreibungsamt (briefVorbelegung).
+    { key: 'betreibungsamt', type: 'text' },
     { key: 'betreibungsnummer', type: 'text' },
     { key: 'zustelldatum', type: 'date' },
     { key: 'glaeubiger', type: 'text' },
@@ -802,6 +804,10 @@ export function briefVorbelegung(templateKey, data) {
       mietobjekt: String(data?.wohnen?.address || '').trim(),
       vermieter: String(data?.wohnen?.landlord || '').trim(),
     };
+  }
+  // Massgebend ist das Amt auf dem Zahlungsbefehl — das Profil ist nur der Vorschlag (Hilfetext).
+  if (templateKey === 'debtObjection') {
+    return { betreibungsamt: String(data?.behoerden?.registryOffice || '').trim() };
   }
   return {};
 }
@@ -955,8 +961,12 @@ function generateDebtObjection(data, t, options = {}) {
   const datum = formatDate(a.zustelldatum) || fill;
   const glaeubiger = a.glaeubiger || fill;
   const teil = a.umfang === 'teil';
+  // Amt bekannt → Name ins Sichtfenster, die Adresse bleibt Lücke (sie steht auf dem Zahlungsbefehl).
+  const recipientHtml = a.betreibungsamt
+    ? `${esc(a.betreibungsamt)}<div class="placeholder">${esc(fill)}</div>`
+    : `<div class="placeholder">${esc(t(k + 'recipient'))}</div>`;
   return briefGeruest(data, t, {
-    recipientHtml: `<div class="placeholder">${esc(t(k + 'recipient'))}</div>`,
+    recipientHtml,
     subject: t(k + 'subject', { number: nummer }),
     absaetze: [
       t(k + 'salutation'),

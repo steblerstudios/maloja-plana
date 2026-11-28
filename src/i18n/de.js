@@ -4365,6 +4365,8 @@ export default {
       rmDeutsch: 'Auf Rätoromanisch ist dieser Brief noch nicht gegengelesen. Der Brief selbst wird deshalb auf Deutsch erstellt.',
     },
     ablaufLink: {
+      unpaidWage: 'Brief: ausstehenden Lohn einfordern',
+      kkReklamation: 'Brief: Leistungsabrechnung beanstanden',
       workReference: 'Brief: Arbeitszeugnis anfordern',
       dismissalObjection: 'Brief: Einsprache gegen die Kündigung',
       debtObjection: 'Brief: Rechtsvorschlag erheben',
@@ -4441,6 +4443,7 @@ export default {
       title: 'Rechtsvorschlag erheben',
       description: 'Einen Zahlungsbefehl bestreiten — innert 10 Tagen nach der Zustellung, ohne Begründung.',
       felder: {
+        betreibungsamt: { label: 'Betreibungsamt (steht auf dem Zahlungsbefehl)', hilfe: 'Vorbelegt aus dem Kapitel Behörden. Massgebend ist das Amt, das auf dem Zahlungsbefehl steht.' },
         betreibungsnummer: { label: 'Betreibungsnummer (steht auf dem Zahlungsbefehl)' },
         zustelldatum: { label: 'Tag der Zustellung des Zahlungsbefehls' },
         glaeubiger: { label: 'Betreibende Partei (steht auf dem Zahlungsbefehl)' },

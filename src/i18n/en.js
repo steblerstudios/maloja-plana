@@ -4302,6 +4302,8 @@ export default {
       rmDeutsch: 'This letter has not yet been proofread in Romansh. The letter itself is therefore produced in German.',
     },
     ablaufLink: {
+      unpaidWage: 'Letter: claim unpaid wages',
+      kkReklamation: 'Letter: dispute a benefits statement',
       workReference: 'Letter: request a reference',
       dismissalObjection: 'Letter: object to a dismissal',
       debtObjection: 'Letter: file an objection to a payment order',
@@ -4378,6 +4380,7 @@ export default {
       title: 'File an objection (Rechtsvorschlag)',
       description: 'Dispute a payment order — within 10 days of service, no reasons needed.',
       felder: {
+        betreibungsamt: { label: 'Debt collection office (on the payment order)', hilfe: 'Pre-filled from the Authorities chapter. The office named on the payment order is the one that counts.' },
         betreibungsnummer: { label: 'Debt collection number (on the payment order)' },
         zustelldatum: { label: 'Day the payment order was served' },
         glaeubiger: { label: 'Creditor party (on the payment order)' },
