@@ -945,7 +945,7 @@ export default {
     gemeinde: 'Gemeinde {name}', // TODO(rm): provisorisch — deutscher Rückfall (Behörden-Fäden, 28.11.2026)
     wohnsitzOffen: 'Wohnsitzbestätigung: offen', // TODO(rm): provisorisch — deutscher Rückfall (Behörden-Fäden, 28.11.2026)
     wohnsitzGeholt: 'Wohnsitzbestätigung: geholt', // TODO(rm): provisorisch — deutscher Rückfall (Behörden-Fäden, 28.11.2026)
-    schlichtung: 'Eine Mietzinserhöhung oder eine Kündigung anfechten: Das geht zuerst an die Schlichtungsbehörde (OR Art. 270b Abs. 1, Art. 273 Abs. 1).', // TODO(rm): provisorisch — deutscher Rückfall (Behörden-Fäden, 28.11.2026)
+    schlichtung: 'Eine Mietzinserhöhung oder eine Kündigung anfechten: Das geht zuerst an die Schlichtungsbehörde, innert 30 Tagen (OR Art. 270b Abs. 1, Art. 273 Abs. 1).', // TODO(rm): provisorisch — deutscher Rückfall (Behörden-Fäden, 28.11.2026)
     mietbeitraege: 'Mietbeiträge', // TODO(rm): provisorisch — deutscher Rückfall (Behörden-Fäden, 28.11.2026)
     mietbeitraegeSatz: 'Ein Gesuch bei einer Stelle, darum auch unter Behörden.', // TODO(rm): provisorisch — deutscher Rückfall (Behörden-Fäden, 28.11.2026)
     mietbeitraegeWohnen: 'Mietbeiträge bei Wohnen', // TODO(rm): provisorisch — deutscher Rückfall (Behörden-Fäden, 28.11.2026)

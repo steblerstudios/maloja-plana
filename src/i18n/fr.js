@@ -705,7 +705,7 @@ export default {
     gemeinde: 'Commune de {name}',
     wohnsitzOffen: 'Attestation de domicile : pas encore obtenue',
     wohnsitzGeholt: 'Attestation de domicile : obtenue',
-    schlichtung: 'Contester une hausse de loyer ou une résiliation : la demande va d’abord à l’autorité de conciliation (CO art. 270b al. 1, art. 273 al. 1).',
+    schlichtung: 'Contester une hausse de loyer ou un congé : la requête va d’abord à l’autorité de conciliation, dans les 30 jours (CO art. 270b al. 1, art. 273 al. 1).',
     mietbeitraege: 'Aides au loyer',
     mietbeitraegeSatz: 'Une demande auprès d’un office, donc aussi sous Autorités.',
     mietbeitraegeWohnen: 'Aides au loyer sous Logement',

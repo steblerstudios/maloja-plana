@@ -42,7 +42,7 @@ describe('Behörden-Fäden · Wohnen trägt das Gemeindehaus', () => {
     expect(html).toContain('Wohnsitzbestätigung: offen ›');
     expect(html).toContain('data-faden="mietesteigt"');
     expect(html).toContain('data-faden="wohnunggekuendigt"');
-    expect(html).toContain('Schlichtungsbehörde (OR Art. 270b Abs. 1, Art. 273 Abs. 1)');
+    expect(html).toContain('Schlichtungsbehörde, innert 30 Tagen (OR Art. 270b Abs. 1, Art. 273 Abs. 1)');
     // Bei Wohnen nur das Gemeindehaus, nie das Haus.
     expect(faeden(html, 'haus')).toBe(0);
     expect(faeden(html, 'amt')).toBeGreaterThanOrEqual(4);
