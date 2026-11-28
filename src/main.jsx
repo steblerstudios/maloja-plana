@@ -471,6 +471,9 @@ const AppInner = ({ demo }) => {
   // Unter dieser Breite passt die volle Kopfzeile (Logo + 5 Bedienelemente + Menü)
   // nicht mehr in eine Reihe → Sekundär-Bedienelemente wandern ins ☰-Menü.
   const isMobile = vw < 560;
+  // Unter 360 px (z. B. iPhone SE 1) Logo 150 statt 180 und etwas weniger Abstand, damit Logo und drei
+  // Kopfknöpfe auf eine Zeile passen (Sophie 28.11.2026: «Logo etwas schmaler»): 8+150+8+3·44+2·6+8 = 318.
+  const eng = vw < 360;
   const contentMax = vw >= 1024 ? '780px' : isTablet ? '680px' : '520px';
 
   // ─── Kopfhöhe als CSS-Variable ───────────────────────────────────────────
@@ -1356,7 +1359,7 @@ const AppInner = ({ demo }) => {
         onLater: () => setTourOpen(false),
       })
     ),
-    React.createElement('header', { role: 'banner', style: { background: palette.surface, borderBottom: '1px solid ' + palette.border, padding: '16px 12px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: space.sm, flexWrap: 'wrap', position: 'sticky', top: 0, zIndex: 10 } },
+    React.createElement('header', { role: 'banner', style: { background: palette.surface, borderBottom: '1px solid ' + palette.border, padding: eng ? '16px 8px' : '16px 12px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: space.sm, flexWrap: 'wrap', position: 'sticky', top: 0, zIndex: 10 } },
       // Das h1 bleibt eine ECHTE Überschrift. Vorher trug es `role="link"` — eine
       // ARIA-Rolle ersetzt die native Semantik, damit hatte die Seite für
       // Screenreader gar kein h1 mehr (WCAG 1.3.1). Das Anklickbare ist jetzt ein
@@ -1379,10 +1382,10 @@ const AppInner = ({ demo }) => {
           }
         },
           // Logo aus EINER Quelle (MarkenLogo.jsx) — Bildmarke + Schriftzug, Name als versteckter Text
-          React.createElement(MarkenLogo, { palette, breite: 180 })
+          React.createElement(MarkenLogo, { palette, breite: eng ? 150 : 180 })
         )
       ),
-      React.createElement('div', { style: { display: 'flex', gap: space.sm, alignItems: 'center', flexWrap: 'wrap', justifyContent: 'flex-end' } },
+      React.createElement('div', { style: { display: 'flex', gap: eng ? '6px' : space.sm, alignItems: 'center', flexWrap: 'wrap', justifyContent: 'flex-end' } },
         // Oben rechts, Handy wie Desktop: Lupe (Suche) und Zahnrad (Einstellungen-Schublade).
         // Die Lupe sitzt seit 23.10.2026 hier statt in der Fusszeile (dort waren sieben Plätze
         // zu viel). Am Desktop ersetzt das Zahnrad die frühere Barrierefreiheits-Figur — sie

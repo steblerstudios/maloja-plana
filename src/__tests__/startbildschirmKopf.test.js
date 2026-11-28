@@ -36,6 +36,13 @@ describe('Startbildschirm-Zeichen in der Kopfzeile', () => {
     expect(knopf).toContain("'aria-label': t('install.navSub')");
     for (const sprache of [de, fr, it_, rm, en]) expect(sprache.install.navSub).toBeTruthy();
   });
+  it('unter 360 px Logo 150 und Abstand 6, damit Logo und drei Knöpfe auf eine Zeile passen', () => {
+    // Sophie 28.11.2026 «Logo etwas schmaler»: 8 + 150 + 8 + 3 × 44 + 2 × 6 + 8 = 318 ≤ 320.
+    expect(main).toMatch(/const eng = vw < 360;/);
+    expect(main).toMatch(/MarkenLogo, \{ palette, breite: eng \? 150 : 180 \}/);
+    expect(main).toMatch(/padding: eng \? '16px 8px' : '16px 12px'/);
+    expect(main).toMatch(/gap: eng \? '6px' : space\.sm/);
+  });
   it('Tippfläche 44 × 44, Farbe gesetzt (Dunkelmodus)', () => {
     expect(knopf).toMatch(/minWidth: '44px', minHeight: '44px'/);
     expect(knopf).toMatch(/color: palette\.text/);
