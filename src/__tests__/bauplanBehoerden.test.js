@@ -272,7 +272,9 @@ describe('Bauplan Behörden · Tür = Gemeinde', () => {
   });
   it('im Kapitel trägt jedes Fenster das Icon seines Gangs', () => {
     const html = kapitel();
-    for (const ikon of ['steuern', 'quittung', 'contacts', 'home', 'legal']) expect(html, ikon).toContain('data-fenster-ikon="' + ikon + '"');
+    // Zeichendurchgang 28.11.2026: je Gang das Zeichen seiner Bedeutung im Register (config/iconInventar.js).
+    for (const ikon of ['steuern', 'ereignisBetreibungsauszug', 'ereignisAusweis', 'wohnen', 'legal']) expect(html, ikon).toContain('data-fenster-ikon="' + ikon + '"');
+    for (const alt of ['quittung', 'contacts', 'home']) expect(html, alt).not.toContain('data-fenster-ikon="' + alt + '"');
   });
   it('im Kapitel ist die Tür ein Knopf, auch bevor der Name geladen ist', () => {
     expect(kapitel()).toMatch(/data-teil="tuer-treffer"[^>]*aria-label="Tür: Gemeinde"/);

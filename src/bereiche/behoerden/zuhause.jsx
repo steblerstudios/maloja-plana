@@ -34,7 +34,10 @@ import { PROGRAMM_KANTONE } from '../../data/mietzinsbeitraege.js';
 // Kalenderblatt und belegtem Hinweis bei verpasster Frist, Gänge mit Steuerjahr-Vorschlag, Testament mit Weg zur Vorsorge.
 
 // Icon je Gang im Fenster des Gemeindehauses (Stebler Studios 23.11.2026, «vlt die icons in den fenstern»), aus dem Register.
-const GANG_IKON = { steuererklaerung: 'steuern', betreibungsauszug: 'quittung', ausweisRenewal: 'contacts', wohnsitzbestaetigung: 'home', strafregisterauszug: 'legal' };
+// Zeichendurchgang 28.11.2026 (Stebler Studios: «alle Icons durchgehen, ob alles stimmt»), je nach Bedeutung im Register
+// (config/iconInventar.js, «eine Bedeutung = ein Zeichen»): vorher Quittung («Beleg erfassen»), Kontakte («Personen») und
+// das Haus der Startseite («home»). Jetzt Betreibungsauszug und Ausweis mit ihren eigenen Zeichen, Wohnsitz mit dem Chalet.
+const GANG_IKON = { steuererklaerung: 'steuern', betreibungsauszug: 'ereignisBetreibungsauszug', ausweisRenewal: 'ereignisAusweis', wohnsitzbestaetigung: 'wohnen', strafregisterauszug: 'legal' };
 const SPRACHE = { de: 'de-CH', fr: 'fr-CH', it: 'it-CH', en: 'en-GB', rm: 'de-CH' };
 const zahlStil = { fontSize: text['2xl'], fontWeight: weight.semi, lineHeight: 1.1, fontVariantNumeric: 'tabular-nums' };
 // Spaltenbreite wie Wohnen gross (bereiche/wohnen/zuhause.jsx, BILDHOEHE.gross). Seit dem Raster-Haus (28.11.2026) ist das
@@ -97,17 +100,8 @@ export const BehoerdenStrasse = ({ palette, t, frist, gaenge, leistungen, isDark
   const kalender = frist ? { iso: frist.iso, vorbei: frist.vorbei, aktiv: aktiv === 'frist', onWaehle: onKalender,
     label: t('behoerdenInstrument.faellig', { datum: fristDatum }) } : null;
   return h('div', { 'data-teil': 'behoerden-strasse', style: { display: 'flex', alignItems: 'flex-start', gap: '0 ' + space.lg + 'px', flexWrap: 'wrap', margin: '0 0 ' + space.xs + 'px' } },
-    // Frage C · Wegweiser, der Kompass sitzt auf dem Schild
-    h('div', spalte('strasse-wegweiser'),
-      h('div', { style: boden }, h(Wegweiser, { palette, kompass: leistungen, farbe, breite: 120 })),
-      leistungen.state === 'found' && zahlDiv('leistungen', String(leistungen.anzahl)),
-      // Der Bezug wie in der Übersicht (Wächter bauplanBehoerden: Kapitel und Übersicht zeigen dasselbe). Ohne Weg steht
-      // der ganze Satz nicht mehr darunter («weitere Wege» stand sonst zweimal), sondern in «Warum ›».
-      bezug(kompassUnter(t, leistungen), 'kompass-unter'),
-      detail(leistungen.state === 'found' ? t('behoerdenZuhause.hinweis') : '', 'kompass-detail'),
-      unterLeistungen),
-    // Frage B und A · Gemeindehaus: die Fenster sind die Gänge, über der Tür die Steuerfrist. Zuletzt (dritte Runde): auf dem
-    // Telefon steht so die Karte gleich darunter, das angetippte Fenster oder Blatt bleibt mit ihr im Blick.
+    // Frage B und A · Gemeindehaus: die Fenster sind die Gänge, über der Tür die Steuerfrist. Seit 28.11.2026 links, der
+    // Wegweiser rechts daneben wie bei Wohnen (vorher stand das Haus zuletzt, damit die Karte auf dem Telefon gleich folgt).
     h('div', spalte('strasse-gemeindehaus', HAUS_BREITE),
       h('div', { style: boden }, h('div', { style: { width: '100%' } },
         h(Gemeindehaus, { palette, fenster, aktiv: typeof aktiv === 'number' ? aktiv : null, onWaehle, farbe, label: t('behoerdenZuhause.hausAria'), kalender,
@@ -121,7 +115,16 @@ export const BehoerdenStrasse = ({ palette, t, frist, gaenge, leistungen, isDark
           frist.zeigen && zahlDiv('steuerfrist', fristZahl(t, frist.abstand)),
           frist.zeigen && bezug(t(frist.vorbei ? 'instrumente.steuerfristVorbeiSatz' : 'instrumente.steuerfristSatz'), 'frist-unter'),
           // Nur das Datum: die offenen Erklärungen stehen schon im Kopf.
-          detail(fristDatum, 'frist-detail'))))
+          detail(fristDatum, 'frist-detail')))),
+    // Frage C · Wegweiser rechts vom Haus, wie bei Wohnen in der Strasse (Stebler Studios 28.11.2026); der Kompass sitzt auf dem Schild
+    h('div', spalte('strasse-wegweiser'),
+      h('div', { style: boden }, h(Wegweiser, { palette, kompass: leistungen, farbe, breite: 120 })),
+      leistungen.state === 'found' && zahlDiv('leistungen', String(leistungen.anzahl)),
+      // Der Bezug wie in der Übersicht (Wächter bauplanBehoerden: Kapitel und Übersicht zeigen dasselbe). Ohne Weg steht
+      // der ganze Satz nicht mehr darunter («weitere Wege» stand sonst zweimal), sondern in «Warum ›».
+      bezug(kompassUnter(t, leistungen), 'kompass-unter'),
+      detail(leistungen.state === 'found' ? t('behoerdenZuhause.hinweis') : '', 'kompass-detail'),
+      unterLeistungen)
   );
 };
 
@@ -355,8 +358,10 @@ const BehoerdenKapitel = ({ palette, t, behoerden, allData, onNavigate, checked 
         t('behoerdenZuhause.kurz.' + x.id))));
 
   // 3 · Rand: was kein Gang und keine Frist ist, mit eigenem Zeichen (wie Wohndauer, Versicherung, Vermieterschaft).
-  const randStueck = (teil, icon, ...inhalt) => h('div', { 'data-rand': teil, style: { display: 'flex', gap: space.sm + 'px', alignItems: 'center', flex: '1 1 220px', minWidth: 0 } },
-    h('div', { 'aria-hidden': 'true', style: { flex: '0 0 auto', display: 'flex', color: palette.text } }, h(Icon, { name: icon, size: 36 })),
+  // Oben ausgerichtet (Zeichendurchgang 28.11.2026): seit den Fäden sind die Stücke höher, mittig schwebte das Zeichen neben
+  // der Adresse statt neben der Überschrift.
+  const randStueck = (teil, icon, ...inhalt) => h('div', { 'data-rand': teil, style: { display: 'flex', gap: space.sm + 'px', alignItems: 'flex-start', flex: '1 1 220px', minWidth: 0 } },
+    h('div', { 'aria-hidden': 'true', style: { flex: '0 0 auto', display: 'flex', color: palette.text, marginTop: '2px' } }, h(Icon, { name: icon, size: 36 })),
     h('div', { style: { minWidth: 0 } }, ...inhalt));
   const randZahl = (s) => h('div', { style: { fontSize: text.lg, fontWeight: weight.semi, color: palette.text, overflowWrap: 'anywhere' } }, s);
   const randSatz = (s) => s && h('div', { style: { fontSize: text.sm, color: palette.mid, lineHeight: leading.normal } }, s);
@@ -367,7 +372,8 @@ const BehoerdenKapitel = ({ palette, t, behoerden, allData, onNavigate, checked 
   const telefon = String(d.representativePhone || '').trim();
   const testament = auswahlLabel('behoerden', 'willMade', d.willMade, t);
   const rand = [
-    randStueck('betreibung', 'document',
+    // Zeichendurchgang 28.11.2026: dasselbe Zeichen wie das Fenster «Betreibung» (vorher «document», ein beliebiges Blatt).
+    randStueck('betreibung', 'ereignisBetreibungsauszug',
       randZahl(feldName(t, 'betreibungsStatus') + (betreibung ? ': ' + betreibung : '')),
       randSatz([String(d.registryOffice || '').trim() && feldName(t, 'registryOffice') + ': ' + String(d.registryOffice).trim(),
         gericht && t('behördenStatus.courtCases') + ': ' + gericht].filter(Boolean).join(' · ') || (betreibung ? '' : t('wohnenKopf.nochLeer'))),
@@ -385,7 +391,8 @@ const BehoerdenKapitel = ({ palette, t, behoerden, allData, onNavigate, checked 
         fadenZeile('faeden-schlichtung',
           faden('mietesteigt', t('nav.mietesteigt'), () => onNavigate('mietesteigt')),
           faden('wohnunggekuendigt', t('nav.wohnunggekuendigt'), () => onNavigate('wohnunggekuendigt'))))),
-    randStueck('fall-der-faelle', 'edit',
+    // Zeichendurchgang 28.11.2026: das Testament ist ein Dokument (vorher «edit», das Zeichen für «bearbeiten»).
+    randStueck('fall-der-faelle', 'document',
       randZahl(t('behördenStatus.will') + ': ' + (testament || t('behoerdenInstrument.nichtErfasst'))),
       randSatz(t('behoerdenInstrument.fallSatz')),
       zeile(weg(t('behoerdenInstrument.vorsorgeImNotfall'), () => onNavigate('notfallvorsorge'), 'vorsorge'))),
