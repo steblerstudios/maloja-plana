@@ -6349,6 +6349,12 @@ export default {
     geraetUnbekannt: 'Cet appareil n\'a pas pu être identifié avec certitude. Tous les chemins figurent donc ici — le bon en fait partie.',
     andereZeigen: 'Afficher les étapes pour d\'autres appareils',
     andereVerbergen: 'Masquer les autres appareils',
+    fuehrung: {
+      alsFuehrung: 'Étape par étape',
+      alsListe: 'Toutes les étapes sous forme de liste',
+      vonVorn: 'Recommencer',
+      bildHinweis: 'L\'image indique seulement où toucher. Selon la version, le bouton peut avoir un autre aspect : le texte fait foi.',
+    },
 
     geraet: {
       ios: 'iPhone et iPad',

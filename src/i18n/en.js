@@ -6350,6 +6350,12 @@ export default {
     geraetUnbekannt: 'This device could not be identified with certainty, so all the paths are listed here — the right one is among them.',
     andereZeigen: 'Show the steps for other devices',
     andereVerbergen: 'Hide other devices',
+    fuehrung: {
+      alsFuehrung: 'Step by step',
+      alsListe: 'All steps as a list',
+      vonVorn: 'Start over',
+      bildHinweis: 'The picture only hints at where to tap. Depending on the version, the button may look different — the text is what counts.',
+    },
 
     geraet: {
       ios: 'iPhone and iPad',

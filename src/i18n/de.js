@@ -6422,6 +6422,12 @@ export default {
     geraetUnbekannt: 'Dieses Gerät liess sich nicht eindeutig zuordnen. Darum stehen hier alle Wege — der passende ist dabei.',
     andereZeigen: 'Wege auf anderen Geräten anzeigen',
     andereVerbergen: 'Andere Geräte ausblenden',
+    fuehrung: {
+      alsFuehrung: 'Schritt für Schritt',
+      alsListe: 'Alle Schritte als Liste',
+      vonVorn: 'Von vorn',
+      bildHinweis: 'Das Bild deutet nur an, wo getippt wird. Je nach Version sieht der Knopf anders aus — massgebend ist der Text.',
+    },
 
     geraet: {
       ios: 'iPhone und iPad',
