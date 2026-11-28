@@ -699,6 +699,22 @@ export default {
     footerNote: { sie: 'Non deve affrontarlo da solo/a — l’autorità di conciliazione consiglia in materia di locazione e l’associazione inquilini accompagna i membri. Questo è un orientamento, non una consulenza giuridica; moduli e procedure cantonali differiscono.', du: 'Non devi affrontarlo da solo/a — l’autorità di conciliazione consiglia in materia di locazione e l’associazione inquilini accompagna i membri. Questo è un orientamento, non una consulenza giuridica; moduli e procedure cantonali differiscono.' },
     quelle: 'Fonti: [[CO art. 266l|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/it#art_266_l]], [[CO art. 266n|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/it#art_266_n]], [[CO art. 266o|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/it#art_266_o]], [[CO art. 271|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/it#art_271]], [[CO art. 271a|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/it#art_271_a]], [[CO art. 272|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/it#art_272]], [[CO art. 272a|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/it#art_272_a]], [[CO art. 272b|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/it#art_272_b]], [[CO art. 273|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/it#art_273]], [[CPC art. 95|https://www.fedlex.admin.ch/eli/cc/2010/262/it#art_95]], [[CPC art. 106|https://www.fedlex.admin.ch/eli/cc/2010/262/it#art_106]], [[CPC art. 113|https://www.fedlex.admin.ch/eli/cc/2010/262/it#art_113]], [[CPC art. 114|https://www.fedlex.admin.ch/eli/cc/2010/262/it#art_114]], [[CPC art. 130|https://www.fedlex.admin.ch/eli/cc/2010/262/it#art_130]], [[CPC art. 200|https://www.fedlex.admin.ch/eli/cc/2010/262/it#art_200]], [[CPC art. 201|https://www.fedlex.admin.ch/eli/cc/2010/262/it#art_201]], [[CPC art. 202|https://www.fedlex.admin.ch/eli/cc/2010/262/it#art_202]], [[CPC art. 206|https://www.fedlex.admin.ch/eli/cc/2010/262/it#art_206]], [[CPC art. 209|https://www.fedlex.admin.ch/eli/cc/2010/262/it#art_209]], [[CPC art. 210|https://www.fedlex.admin.ch/eli/cc/2010/262/it#art_210]], [[CPC art. 211|https://www.fedlex.admin.ch/eli/cc/2010/262/it#art_211]], [[OLAL art. 9|https://www.fedlex.admin.ch/eli/cc/1990/835_835_835/it#art_9]]; ricezione: [[BGE 143 III 15|https://relevancy.bger.ch/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F143-III-15%3Ade&lang=de&type=show_document]] (verificato a novembre 2026).',
   },
+  // Behörden-Fäden (28.11.2026): Wege zwischen Wohnen und Behörden, je mit kleinem Zeichen der anderen Seite
+  // (components/Faden.jsx). Schlichtung: OR Art. 270b Abs. 1 (Mietzinserhöhung), Art. 273 Abs. 1 (Kündigung).
+  faeden: {
+    gemeinde: 'Comune di {name}',
+    wohnsitzOffen: 'Conferma di domicilio: da ottenere',
+    wohnsitzGeholt: 'Conferma di domicilio: ottenuta',
+    schlichtung: 'Contestare un aumento della pigione o una disdetta: la richiesta va prima all’autorità di conciliazione, entro 30 giorni (CO art. 270b cpv. 1, art. 273 cpv. 1).',
+    mietbeitraege: 'Sussidi per l’affitto',
+    mietbeitraegeSatz: 'Una domanda presso un ufficio, quindi anche sotto Autorità.',
+    mietbeitraegeWohnen: 'Sussidi per l’affitto sotto Abitazione',
+    wohnadresse: 'Indirizzo: {adresse}',
+    fuerAdresse: 'Per l’indirizzo sotto Abitazione: {adresse}',
+    adresseBeiWohnen: 'Indirizzo sotto Abitazione',
+    adresseErgaenzen: 'Completare l’indirizzo sotto Abitazione',
+    umzugMelden: 'Annunciare un trasloco',
+  },
   // Schlichtung in Mietsachen — Sätze, die für «Wohnung gekündigt» UND «Die Miete steigt» gleich gelten
   // (Fachprüfung 23.11.2026). Nur hier ändern, damit die beiden Abläufe nicht auseinanderlaufen.
   schlichtungMiete: {

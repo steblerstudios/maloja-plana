@@ -217,7 +217,9 @@ describe('Bauplan Behörden · Tür = Gemeinde', () => {
     expect(gemeindeLage(lookupPLZ('8004'))).toMatchObject({ state: 'eindeutig', gemeinde: 'Zürich', kanton: 'ZH' });
     for (const plz of ['1008', '1015', '1032', '1700', '8152']) expect(gemeindeLage(lookupPLZ(plz)).state, plz).toBe('mehrdeutig');
     expect(gemeindeLage(lookupPLZ('0000')).state).toBe('ohne');
-    expect(lies('bereiche/behoerden/zuhause.jsx')).toContain('gemeindeLage(plz.lookupPLZ(plzWert))');
+    // Seit den Behörden-Fäden (28.11.2026) über hooks/useGemeinde.js, denselben Weg wie bei Wohnen.
+    expect(lies('bereiche/behoerden/zuhause.jsx')).toContain('useGemeinde(wohnen.postalCode)');
+    expect(lies('hooks/useGemeinde.js')).toContain('gemeindeLage(plz.lookupPLZ(wert))');
   });
   it('Website nur http(s): kein javascript:, data:, ftp:, keine Leerzeichen; www.… bekommt https://', () => {
     expect(sichereWebsite('www.musterhausen.ch')).toBe('https://www.musterhausen.ch/');
