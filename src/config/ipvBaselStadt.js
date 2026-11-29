@@ -1,4 +1,4 @@
-// Prämienverbilligung (IPV) Kanton Basel-Stadt — amtliche Stufentabelle, Jahr 2026 (K31).
+// Prämienverbilligung (IPV) Kanton Basel-Stadt — amtliche Stufentabelle, Jahre 2026 und 2027 (K31).
 //
 // Belege (an der Quelle gelesen 28.09.2026, alle über die API der Gesetzessammlung bzw. als
 // PDF des Amts; Gegenprobe je mit erfundener Nummer → HTTP 404). Wortlaute in
@@ -11,6 +11,7 @@
 //       Anhang 2 (Anhang zu § 22 Abs. 2) «in der Fassung vom 21. Oktober 2025 (KB 25.10.2025)».
 //       Eine künftige Version 6935 (in Kraft ab 01.01.2027, Beschluss 15.09.2026) ist
 //       publiziert, trägt aber noch denselben Anhang 2 — die Beiträge 2027 stehen noch aus.
+//       ⟨überholt 29.11.2026, siehe [6]: Version 7120 trägt den Anhang 2 für 2027.⟩
 //   [2] Harmonisierungsgesetz Sozialleistungen (SoHaG), SG 890.700, Version 6622 «in Kraft
 //       seit: 01.07.2025». § 5: Haushaltseinheit · § 6 Abs. 2 lit. d: massgebliches Einkommen
 //       für die Prämienverbilligung · § 7: anrechenbares Einkommen, Abs. 4 hypothetisches
@@ -24,6 +25,24 @@
 //       amtlichem Berechnungsbeispiel — der Prüfstein der Tests.
 //   [5] ASB, «Merkblatt Prämienverbilligung (Ausgabe 01.2026)»: Antrag, Haushaltseinheit,
 //       Anspruch «ab dem Monat nach der Antragstellung».
+//   [6] KVO (SG 834.410), Version 7120 «Zukünftige Version in Kraft ab: 01.01.2027
+//       (Beschlussdatum: 03.11.2026)», «Stand 1. Januar 2027», gelesen 29.11.2026:
+//       https://www.gesetzessammlung.bs.ch/api/de/versions/7120/pdf_file (Anhänge:
+//       https://www.gesetzessammlung.bs.ch/api/de/versions/7120/annexes; Gegenprobe
+//       versions/9999999/pdf_file → HTTP 404). Anhang 2 (Anhang zu § 22 Abs. 2) «Fassung vom
+//       3. November 2026 (KB 07.11.2026)», Änderungstabelle «03.11.2026 01.01.2027 Anhang 2 Inhalt
+//       geändert». T 1 (Leistungsgrenzen) unverändert gegenüber 2026, T 3/T 4 neu. § 21 und § 22
+//       Abs. 1/2 im Wortlaut wie [1] (Fr. 4'000 je weitere Person ab neun Personen).
+//   [7] ASB, «Einkommensgruppen, -grenzen und IPV-Beiträge ab 1. Januar 2027 (Gemäss Beschluss des
+//       Regierungsrates vom 3. November 2026)», PDF erstellt 17.11.2026, geändert 24.11.2026, gelesen
+//       29.11.2026: https://media.bs.ch/original_file/76833565c8a5354a120f59538e2a9ec4226b731a/pv-beitragstabelle-berechnungsbeispiel-2027.pdf
+//       — Tabelle deckt sich Zahl für Zahl mit [6] (auch Gruppe 09, T 4 Erwachsene: 249 in beiden),
+//       Berechnungsbeispiel 2027 (62'000, 4 PH → Gruppe 5; 2 × 339 / 256 / 130, mit AVM 2 × 369 /
+//       262 / 136) — der Prüfstein der Tests 2027. Dazu ASB, «Merkblatt Prämienverbilligung (Ausgabe
+//       01.2027)», https://media.bs.ch/original_file/7fcd72fdd2d66327ced88ad069da42d22003beb3/pv-merkblatt-2027.pdf.
+//   SoHaG [2] und SoHaV [3] (Vermögensanteil, Freibeträge, hypothetisches Einkommen) gelten 2027
+//   unverändert: am 29.11.2026 über die API (texts_of_law/890.700 und 890.710) je aktuelle Version
+//   6622 bzw. 5476 ohne Enddatum und ohne künftige Version.
 //
 // DAS MODELL IN EINEM SATZ
 // Das massgebliche Einkommen des Haushalts bestimmt eine von 22 Beitragsgruppen, und jede
@@ -173,6 +192,38 @@ export const IPV_BS = {
   betreuungBisAlter: 16,
 };
 
+// Werte 2027, wörtlich aus [6] Anhang 2 (Fassung vom 3. November 2026), gegengeprüft an [7].
+// T 1 (`grenzen`) ist in [6] Zahl für Zahl dieselbe wie 2026 (auch hier «85.000» in Gruppe 16, 4 PH;
+// [7] druckt 85'000) — darum übernommen. Vermögen und hypothetisches Einkommen stehen in der SoHaV
+// [3], die 2027 unverändert gilt (siehe Kopf).
+export const IPV_BS_2027 = {
+  ...IPV_BS,
+  jahr: 2027,
+  // T 3, Gruppe 01–22. Fussnote b (Kinder ab Gruppe 05): «mind. 80 % der Richtprämie», Fussnote c
+  // (junge Erwachsene ab Gruppe 07): «mind. 50 % der Richtprämie».
+  standard: {
+    erwachsene: [464, 433, 402, 367, 339, 309, 278, 247, 219, 187, 155, 123, 95, 64, 45, 39, 34, 31, 27, 24, 21, 18],
+    jungeErwachsene: [341, 319, 299, 276, 256, 241, 237, 237, 237, 237, 237, 237, 237, 237, 237, 237, 237, 237, 237, 237, 237, 237],
+    kinder: [165, 153, 144, 135, 130, 130, 130, 130, 130, 130, 130, 130, 130, 130, 130, 130, 130, 130, 130, 130, 130, 130],
+  },
+  // T 4 — besondere Versicherungsform. Gruppe 22 wie 2026 mit eigenem Muster (Erwachsene 27, junge
+  // Erwachsene und Kinder wie T 3: 237 / 130).
+  alternativ: {
+    erwachsene: [494, 463, 432, 397, 369, 339, 308, 277, 249, 217, 185, 153, 125, 94, 75, 69, 64, 61, 57, 54, 51, 27],
+    jungeErwachsene: [347, 325, 305, 282, 262, 247, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 237],
+    kinder: [171, 159, 150, 141, 136, 136, 136, 136, 136, 136, 136, 136, 136, 136, 136, 136, 136, 136, 136, 136, 136, 130],
+  },
+};
+
+// Werte je Anspruchsjahr, gewählt nach dem Kalenderjahr (Muster wie IPV_SZ_JAHRE). Fehlt ein Jahr,
+// rechnet die App nicht — der Jahres-Riegel. Für 2028: erst eintragen, wenn der Regierungsrat den
+// Anhang 2 beschlossen hat.
+export const IPV_BS_JAHRE = { 2026: IPV_BS, 2027: IPV_BS_2027 };
+
+export function bsWerte(jahr = new Date().getFullYear()) {
+  return IPV_BS_JAHRE[jahr] || null;
+}
+
 // Die Mindestgrenze, unter der die App die Frage nach dem hypothetischen Einkommen stellt.
 // 36'000 × 80 % = 28'800 — dieselbe Zahl, die § 25 Abs. 1 lit. a für Selbständige ausschreibt.
 export const BS_HYPOTHETISCH_SCHWELLE = IPV_BS.hypothetisch.vollzeitNetto * IPV_BS.hypothetisch.mindestgrad;
@@ -180,11 +231,12 @@ export const BS_HYPOTHETISCH_SCHWELLE = IPV_BS.hypothetisch.vollzeitNetto * IPV_
 // Leistungsgrenzen einer Haushaltsgrösse: die Spalte aus T 1, ab neun Personen je weitere
 // Person + 4'000 auf jede Gruppengrenze (§ 22 Abs. 1 [1]; die Spalten 5–8 PH zeigen genau
 // dieses Muster, und SoHaV § 11 Abs. 2 beschreibt es für «jede weitere Person»).
-export function bsGrenzen(personen) {
+// `werte`: Datensatz des Anspruchsjahres (Vorgabe 2026).
+export function bsGrenzen(personen, werte = IPV_BS) {
   const p = Math.max(1, Math.round(personen));
   const spalte = Math.min(p, 8) - 1;
-  const zuschlag = Math.max(0, p - 8) * IPV_BS.jeWeiterePerson;
-  return IPV_BS.grenzen.map((zeile) => zeile[spalte] + zuschlag);
+  const zuschlag = Math.max(0, p - 8) * werte.jeWeiterePerson;
+  return werte.grenzen.map((zeile) => zeile[spalte] + zuschlag);
 }
 
 // Beitragsgruppe (0-basiert) zum massgeblichen Einkommen, oder `null` über der Leistungs-
@@ -193,8 +245,8 @@ export function bsGrenzen(personen) {
 // [4] (62'000 bei 4 PH → Gruppe 5, weil 61'000 < 62'000 ≤ 63'000) liegt nicht auf einer Grenze;
 // die Lesart ist darum gewählt, nicht am Beispiel bestätigt. Gestützt wird sie vom DWSU-Bericht
 // 2026, S. 4: «Für die Einkommensgruppe 22 liegt die Obergrenze bei 49'375».
-export function bsGruppe(me, personen) {
-  const i = bsGrenzen(personen).findIndex((g) => Math.max(0, me) <= g);
+export function bsGruppe(me, personen, werte = IPV_BS) {
+  const i = bsGrenzen(personen, werte).findIndex((g) => Math.max(0, me) <= g);
   return i === -1 ? null : i;
 }
 
@@ -202,10 +254,11 @@ export function bsGruppe(me, personen) {
 // `personen`: 'e' Erwachsene, 'j' junge Erwachsene, 'k' Kinder; die Haushaltsgrösse ist ihre
 // Zahl. Liefert Monatsbeträge ohne und mit Zuschlag (T 3 / T 4), die Jahresbeträge, den Anteil
 // der Erwachsenen (für den Deckel) und die Leistungsgrenze des Haushalts.
-export function ipvBaselStadtRechnen({ personen, me }) {
-  const grenzen = bsGrenzen(personen.length);
+// `werte`: Datensatz des Anspruchsjahres (Vorgabe 2026, wie das Beispiel [4]; 2027: IPV_BS_2027, Beispiel [7]).
+export function ipvBaselStadtRechnen({ personen, me, werte = IPV_BS }) {
+  const grenzen = bsGrenzen(personen.length, werte);
   const grenze = grenzen[grenzen.length - 1];
-  const gruppe = bsGruppe(me, personen.length);
+  const gruppe = bsGruppe(me, personen.length, werte);
   const kat = { e: 'erwachsene', j: 'jungeErwachsene', k: 'kinder' };
   const summe = (tabelle, i, nur) => personen
     .filter((c) => !nur || c === nur)
@@ -213,23 +266,23 @@ export function ipvBaselStadtRechnen({ personen, me }) {
   if (gruppe === null) {
     return {
       gruppe, grenze, monat: 0, monatAlternativ: 0, annual: 0, erwachseneAnnual: 0, annualAlternativ: 0, erwachseneAnnualAlternativ: 0,
-      maximal: summe(IPV_BS.standard, 0) * 12, erwachseneMaximal: summe(IPV_BS.standard, 0, 'e') * 12,
-      maximalAlternativ: summe(IPV_BS.alternativ, 0) * 12, erwachseneMaximalAlternativ: summe(IPV_BS.alternativ, 0, 'e') * 12,
+      maximal: summe(werte.standard, 0) * 12, erwachseneMaximal: summe(werte.standard, 0, 'e') * 12,
+      maximalAlternativ: summe(werte.alternativ, 0) * 12, erwachseneMaximalAlternativ: summe(werte.alternativ, 0, 'e') * 12,
     };
   }
-  const monat = summe(IPV_BS.standard, gruppe);
-  const monatAlternativ = summe(IPV_BS.alternativ, gruppe);
+  const monat = summe(werte.standard, gruppe);
+  const monatAlternativ = summe(werte.alternativ, gruppe);
   return {
     gruppe, grenze, monat, monatAlternativ,
     annual: monat * 12,
-    erwachseneAnnual: summe(IPV_BS.standard, gruppe, 'e') * 12,
+    erwachseneAnnual: summe(werte.standard, gruppe, 'e') * 12,
     annualAlternativ: monatAlternativ * 12,
-    erwachseneAnnualAlternativ: summe(IPV_BS.alternativ, gruppe, 'e') * 12,
+    erwachseneAnnualAlternativ: summe(werte.alternativ, gruppe, 'e') * 12,
     // Vergleichsgrösse «höchstens möglich»: Gruppe 01 ohne Zuschlag.
-    maximal: summe(IPV_BS.standard, 0) * 12,
-    erwachseneMaximal: summe(IPV_BS.standard, 0, 'e') * 12,
-    maximalAlternativ: summe(IPV_BS.alternativ, 0) * 12,
-    erwachseneMaximalAlternativ: summe(IPV_BS.alternativ, 0, 'e') * 12,
+    maximal: summe(werte.standard, 0) * 12,
+    erwachseneMaximal: summe(werte.standard, 0, 'e') * 12,
+    maximalAlternativ: summe(werte.alternativ, 0) * 12,
+    erwachseneMaximalAlternativ: summe(werte.alternativ, 0, 'e') * 12,
   };
 }
 
@@ -298,9 +351,13 @@ export function bsModell(kkModel) {
 export function ipvBaselStadt(data, hh, ipvData, youngAdultsCount, orientierung) {
   const b = data.basis || {};
   const f = data.finanzen || {};
-  const jahr = IPV_BS.jahr;
-  // Die Beiträge legt der Regierungsrat jährlich fest (KVO Anhang 2). Für 2027 sind sie am
-  // 28.09.2026 noch nicht publiziert — ab dem 01.01. des Folgejahres darum keine Zahl.
+  // Die Beiträge legt der Regierungsrat jährlich fest (KVO Anhang 2). Anspruchsjahr = laufendes
+  // Kalenderjahr (bsWerte); 2027 ist seit 29.11.2026 eingetragen ([6], [7]). Für ein Jahr ohne
+  // Eintrag keine Zahl.
+  const p = bsWerte();
+  if (!p) return orientierung('jahr');
+  const jahr = p.jahr;
+  // Zweite Sicherung, falls je ein Datensatz eines vergangenen Jahres hereingereicht wird.
   if (jahrVorbei(jahr)) return orientierung('jahr');
   // SoHaG § 5 Abs. 2 lit. a/b [2]: Ehe, eingetragene Partnerschaft und gefestigte faktische
   // Lebensgemeinschaft gehören zur Haushaltseinheit. Das zweite Einkommen kennt die App nicht.
@@ -346,8 +403,8 @@ export function ipvBaselStadt(data, hh, ipvData, youngAdultsCount, orientierung)
   // Selbständige: wie ohne Wochenstunden (die ersten drei Jahre sind nach § 23 Abs. 1 lit. d
   // ausgenommen — das weiss die App nicht, darum unter 28'800 keine Zahl statt einer Anrechnung).
   const erwerb = Number(f.monthlyIncome || 0) * hauptlohnMonate(f.dreizehnter) + Number(f.sideIncome || 0) * 12;
-  const ueber60 = (jahr - 1) - geburt >= IPV_BS.rechtfertigungAlter + 1;
-  const kleinesKind = kinderJahre.some((a) => a < IPV_BS.betreuungBisAlter);
+  const ueber60 = (jahr - 1) - geburt >= p.rechtfertigungAlter + 1;
+  const kleinesKind = kinderJahre.some((a) => a < p.betreuungBisAlter);
   const ausnahme = ueber60 || kleinesKind;
   const selbstaendig = ['selfEmployed', 'freelance'].includes(f.employmentType);
   // Haupt- und Nebenerwerb zusammen (N1); Nebenerwerb ohne Stunden → Pensum unbekannt.
@@ -397,7 +454,7 @@ export function ipvBaselStadt(data, hh, ipvData, youngAdultsCount, orientierung)
     return orientierung('saeule3aUeberEinkommen');
   }
   const meOhne = Math.max(0, basis - (abzugOhne ?? Math.max(0, Number(f.pension3a) || 0)));
-  if (mitSaeule2 === null && bsGruppe(meMit, personen.length) !== bsGruppe(meOhne, personen.length)) {
+  if (mitSaeule2 === null && bsGruppe(meMit, personen.length, p) !== bsGruppe(meOhne, personen.length, p)) {
     return orientierung('bsSaeule3a');
   }
   const me = mitSaeule2 === false ? meOhne : meMit;
@@ -406,7 +463,7 @@ export function ipvBaselStadt(data, hh, ipvData, youngAdultsCount, orientierung)
   const praemie = praemieJahr(data);
   if (praemieFehlt(praemie)) return orientierung('praemie');
 
-  const r = ipvBaselStadtRechnen({ personen, me });
+  const r = ipvBaselStadtRechnen({ personen, me, werte: p });
   // Die Leistungsgrenze ist amtlich als Zahl publiziert (T 1) — je Haushaltsgrösse.
   const cantonData = { ...ipvData, maxIncome: r.grenze };
   const gemeinsam = {

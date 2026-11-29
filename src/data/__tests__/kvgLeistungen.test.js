@@ -10,6 +10,7 @@ import rm from '../../i18n/rm.js';
 // K14: TARDOC-Taxpunktwerte 2026, amtlich geprüft (abgerufen 15.09.2026):
 //   ZH 0.91 — RRB ZH Nr. 1299/2025, Dispositiv I.1
 //             https://www.zh.ch/bin/zhweb/publish/regierungsratsbeschluss-unterlagen./2025/1299/RRB-2025-1299.pdf
+//             (seit 29.11.2026 verlinkt: RRB ZH 1051/2026, genehmigt, siehe kvgLeistungen.js)
 //   BE 0.86 — GSI BE, Verfügung 2025.GSI.2252 vom 22.01.2026
 //             https://www.gsi.be.ch/content/dam/gsi/dokumente-bilder/de/themen/gesundheit/gesundheitsversorger/verfuegung-prov-tpw-tardoc-2026-de.pdf
 //   BS 0.91 — Regierungsrat BS, Bulletin 10.02.2026

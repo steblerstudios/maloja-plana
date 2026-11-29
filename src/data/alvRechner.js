@@ -24,6 +24,12 @@ import { werteFuerStichtag } from './jahrestabelle.js';
 //   die Lohn- und Preisentwicklung bei der AHV/IV … vor.» Die AHV passt 2027 an (+1,587 %). Eine
 //   Verordnung des WBF für 2027 ist am 21.10.2026 nicht gefunden. Der Wert bleibt, bis sie belegt
 //   ist — nicht hochgerechnet.
+//   Nachgeprüft 29.11.2026: Fedlex-Abfrage (SPARQL) aller AS-Erlasse mit Inkrafttreten 1.12.2026–1.2.2027
+//   enthält keine Verordnung des WBF zum Grenzbetrag und keine Änderung von AVIG/AVIV; die AHV-Anpassung
+//   (V vom 2.10.2026, AS 2026 542) regelt nur AHV/IV/EO. Titelsuche «Grenzbetrag»/«Mindestansatz» ab
+//   6/2025: kein Treffer. Weil AVIG Art. 22 Abs. 3 die Anpassung «in der Regel alle zwei Jahre … nach
+//   den Grundsätzen der AHV» vorsieht, ist «nicht gefunden» kein Beleg für «unverändert» — die AS kann
+//   bis Ende Dezember noch publizieren. 2027 bleibt darum offen; nach dem 1.1.2027 erneut prüfen.
 export const ALV_QUELLE_JE_JAHR = Object.freeze({
   2026: Object.freeze({ quelle: 'AVIG/AVIV, UVV Art. 22 (Stand 1.1.2026)' }),
   2027: Object.freeze({ quelle: 'AVIG/AVIV, UVV Art. 22 (Stand 1.1.2027)' }),
