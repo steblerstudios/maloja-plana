@@ -2300,6 +2300,8 @@ export default {
     link: 'So funktioniert das, ausführlich erklärt',
     // Ergänzung A (07.11.2026): zur passenden Karte im Kantonsatlas.
     karte: 'Wie ist das in anderen Kantonen? Zur Karte',
+    // Kantonswege (29.11.2026): aus dem Werkzeug Prämienverbilligung direkt zur Kantonsseite.
+    kantonsseite: 'Prämienverbilligung im Kanton {kanton}: Braucht es einen Antrag?',
     zumVerstehen: 'Zum Verstehen',
     aufDerKarte: 'Auf der Karte',
     mehrDazu: 'Mehr dazu:',

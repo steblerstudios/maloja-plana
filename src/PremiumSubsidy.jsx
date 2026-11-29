@@ -622,7 +622,7 @@ export const PremiumSubsidy = ({ palette, t, data: profil, onNavigate, onUpdateD
     // D1 (06.11.2026): zur öffentlichen Erklärseite «Prämienverbilligung: wer Anspruch hat».
     // C (09.11.2026): Prämienlast nach Verbilligung auf der Karte, der eigene Kanton markiert.
     React.createElement(VerstehenImWerkzeug, { palette, t, view: 'premium', kanton: canton }),
-    React.createElement(ErklaerseiteLink, { palette, t, view: 'premium' }),
+    React.createElement(ErklaerseiteLink, { palette, t, view: 'premium', kanton: canton, kantonName: kantonName(canton) }),
 
     // ── Ihr IPV-Weg ───────────────────────────────────────────────────────
     renderLebenslinie(),

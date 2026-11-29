@@ -198,6 +198,8 @@ const stil = `
     /* Kantonsliste auf der Hauptseite: zweispaltig, solange Platz ist (24 Einträge). */
     ul.kantone{ columns:2; column-gap:32px }
     ul.kantone li{ break-inside:avoid }
+    /* Eigenständige Linkliste: 44 px Zielhöhe (a11y-Prüfung 29.11.2026, Hauptseite und Kantonsatlas). */
+    ul.kantone a{ display:inline-flex; align-items:center; min-height:44px }
     @media (max-width:600px){ h1{ font-size:28px } .vorspann{ font-size:16px } h2{ font-size:19px; margin-top:32px }
       .karte{ padding:24px } ul.kantone{ columns:1 } }`;
 
@@ -1056,6 +1058,7 @@ ${k.quellen.map((q) => (q.url
       <ul>
           <li><a href="/${haupt.pfad}/">${esc(haupt.brotkrume)}: so funktioniert sie in der ganzen Schweiz</a></li>
           <li><a href="/${haupt.pfad}/#kantone">Prämienverbilligung in den anderen Kantonen</a></li>
+          <li><a href="/kantonsatlas/#karte-lastnachipv">Kantonsatlas: die Prämienlast nach der Verbilligung in allen Kantonen</a></li>
           <li><a href="${pfadIntern('rechtliches', sprache)}">${esc(R.rechtlichesLink)}</a></li>
       </ul>
     </main>

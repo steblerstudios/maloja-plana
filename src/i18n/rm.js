@@ -2311,6 +2311,8 @@ export default {
     link: 'Co che quai funcziuna, explitgà en detagl (en tudestg)',
     // TODO(rm): provisorisch — Gegenlese (Ergänzung A, 07.11.2026)
     karte: 'Co èsi en ils auters chantuns? Tar la charta (en tudestg)',
+    // TODO(rm): provisorisch — Gegenlese (Kantonswege, 29.11.2026)
+    kantonsseite: 'Reducziun da las premias en quest chantun: {kanton}. Dovri ina dumonda? (en tudestg)',
     // TODO(rm): provisorisch — Gegenlese (C-A, D-A, 07.11.2026)
     zumVerstehen: 'Per chapir (paginas en tudestg)',
     aufDerKarte: 'Sin la charta (en tudestg)',
