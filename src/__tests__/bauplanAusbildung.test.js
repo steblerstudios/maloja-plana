@@ -257,6 +257,19 @@ describe('Bauplan Ausbildung & Arbeit · Fäden F1–F4 (29.11.2026)', () => {
   });
 });
 
+describe('Bauplan Ausbildung & Arbeit · Fäden F5–F6 (30.11.2026)', () => {
+  it('F5: mit Pensionskasse der Weg zum Vorsorge-Rechner, ohne keiner', () => {
+    const html = kapitel(DEMO_DATA);
+    expect(html).toMatch(/data-faden="vorsorge"[\s\S]*?data-faden-zeichen="schild"[\s\S]*?Vorsorge-Rechner ›/);
+    expect(kapitel(mit({ versicherungen: { bvgInsurer: '' } }))).not.toContain('data-faden="vorsorge"');
+  });
+  it('F6: nur in der Lehre der Weg zu den Stipendien', () => {
+    expect(kapitel(DEMO_DATA)).not.toContain('data-faden="stipendien"');
+    const lehre = kapitel(mit({ finanzen: { employmentType: 'apprentice' } }));
+    expect(lehre).toMatch(/data-faden="stipendien"[\s\S]*?data-faden-zeichen="muenze"[\s\S]*?Stipendien ›/);
+  });
+});
+
 describe('Bauplan Ausbildung & Arbeit · Mindestlohn ist hier zu Hause', () => {
   it('Basel-Stadt unter dem Mindestlohn: «!» am Meterstab und die Mindestlohn-Zeile offen', () => {
     const html = kapitel(BS_TIEF);

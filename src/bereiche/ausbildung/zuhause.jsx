@@ -369,7 +369,11 @@ export const AusbildungZuhause = ({ palette, t, ausbildung, allData, onNavigate,
       return h(React.Fragment, null,
         h('div', { 'data-teil': 'ausbildung-rand', style: { display: 'flex', flexWrap: 'wrap', gap: space.md + 'px ' + space.xl + 'px', borderTop: '1px solid ' + palette.border + '88', paddingTop: space.sm + 'px', marginTop: space.md + 'px' } },
           randStueck('ausbildung', 'ausbildung', abschluss || feldName(t, 'educationLevel'), schule || leer,
-            weg(t('ausbildungZuhause.rand.lebenslaufWeg'), () => onNavigate('cv'), 'cv'), aendern(abschluss || schule ? 'aendern' : 'ergaenzen', 'schoolName', feldName(t, 'educationLevel'))),
+            weg(t('ausbildungZuhause.rand.lebenslaufWeg'), () => onNavigate('cv'), 'cv'), aendern(abschluss || schule ? 'aendern' : 'ergaenzen', 'schoolName', feldName(t, 'educationLevel')),
+            // F6 (Stebler Studios 30.11.2026, «Ja, Fäden bauen»): solange eine Ausbildung läuft, der Weg zu den Stipendien.
+            // «Läuft» erkennt die App nur an der Lehre (Anstellungstyp «In Lehre», utils/anstellung.js); ein Studium ohne Stelle
+            // ist nicht erfasst, darum dort kein Faden statt einer Vermutung.
+            lernend && faden('stipendien', 'muenze', 'finanzen', t('nav.stipendien'), () => onNavigate('stipendien'))),
           randStueck('sprachen', 'globe', feldName(t, 'languages'), sprachen || leer, aendern(sprachen ? 'aendern' : 'ergaenzen', 'languages', feldName(t, 'languages'))),
           randStueck('bewilligung', 'ereignisBewilligung', feldName(t, 'workPermit'), bewilligung || leer, aendern(bewilligung ? 'aendern' : 'ergaenzen', 'employer', feldName(t, 'workPermit')),
             // F1 · mit einer Bewilligung (nicht bei Schweizer Bürgerrecht) der Weg zu Behörden.
@@ -381,7 +385,9 @@ export const AusbildungZuhause = ({ palette, t, ausbildung, allData, onNavigate,
           // nur Namen, der Weg führt zu Versicherungen & Vorsorge. Nur mit Angaben.
           versichert.length > 0 && randStueck('ueber-stelle-versichert', 'versicherungen', t('ausbildungZuhause.rand.versichertTitel'),
             versichert.map((k) => t('ausbildungZuhause.rand.versichert.' + k)).join(' · '),
-            faden('zu-versicherungen', 'schild', 'versicherungen', t('chapters.versicherungen.title'), () => onNavigate('chapter', CHAPTER_KEYS.indexOf('versicherungen'))))),
+            faden('zu-versicherungen', 'schild', 'versicherungen', t('chapters.versicherungen.title'), () => onNavigate('chapter', CHAPTER_KEYS.indexOf('versicherungen'))),
+            // F5 (30.11.2026): mit einer Pensionskasse der Weg zum Vorsorge-Rechner (was die 2. Säule bringt).
+            versichert.includes('bvg') && faden('vorsorge', 'schild', 'versicherungen', t('nav.vorsorge'), () => onNavigate('vorsorge')))),
         formular('schoolName'), formular('languages'));
     })());
 };
