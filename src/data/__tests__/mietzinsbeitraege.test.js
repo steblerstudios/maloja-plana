@@ -72,6 +72,12 @@ describe('ZG: Vermögensgrenze je Haushalt', () => {
     expect(mietzinsVermoegensgrenze(zg, 3, 1, [{ age: 19 }])).toBe(184000);
     expect(mietzinsVermoegensgrenze(zg, 4, 2, [{ age: 19 }, { age: 10 }])).toBe(144000 + 16900 + 40000);
   });
+  it('Kind mit Geburtsdatum: das Alter kommt aus birthDate, nicht aus dem gesperrten age 0', () => {
+    // feste Testuhr 22.10.2026: geboren 2006 → volljährig; geboren 2015 → minderjährig
+    expect(mietzinsVermoegensgrenze(zg, 2, 1, [{ age: 0, birthDate: '2006-03-01' }])).toBe(144000);
+    expect(mietzinsVermoegensgrenze(zg, 2, 1, [{ age: 0, birthDate: '2015-03-01' }])).toBe(160900);
+    expect(mietzinsIncomeLimit(zg, 2, 1, [{ age: 0, birthDate: '2006-03-01' }])).toBe(60000);
+  });
   it('ohne Programmgrenze: null', () => {
     expect(mietzinsVermoegensgrenze(zgProgramm('GE'), 2, 0, [])).toBeNull();
   });

@@ -121,6 +121,19 @@ const PROGRAMS = {
         url: 'https://zg.ch/de/soziales/wohnungswesen/foerderinstrumente/fuer-privatpersonen' },
 };
 
+// Alter eines Kindes für die ZG-Zählung (minderjährig / volljährig): aus `birthDate`, sonst aus `age`.
+// Mit Geburtsdatum bleibt `age` gesperrt auf 0 (ChapterView) — nur `age` zu lesen, zählte ein 20-jähriges
+// Kind als minderjährig und machte die Grenzen zu hoch (Befund swiss-precision-pruefer 29.11.2026).
+// Stichtag heute; ohne Angabe gilt das Kind als minderjährig (wie bisher).
+function kindVolljaehrig(c, heute = new Date()) {
+  if (/^\d{4}-\d{2}-\d{2}/.test(c?.birthDate || '')) {
+    const g = new Date(c.birthDate.slice(0, 10) + 'T00:00:00');
+    const achtzehn = new Date(g.getFullYear() + 18, g.getMonth(), g.getDate());
+    return heute >= achtzehn;
+  }
+  return Number(c?.age) >= 18;
+}
+
 // Liefert Verfügbarkeit + Eckwerte für einen Kanton (Fallback: 'check' ohne Programm-Daten).
 export function getMietzinsbeitraege(canton) {
   const p = PROGRAMS[canton];
@@ -141,7 +154,7 @@ export function mietzinsIncomeLimit(program, householdSize = 1, childrenCount = 
   // ZG: +2'500 je MINDERJÄHRIGES Kind; volljährige «Kinder» zählen als erwachsene Personen
   // (Merkblatt Sept. 2025; Abschluss-Prüfung 25.09.2026 — vorher bekam jedes Kind +2'500 und
   // nie +20'000, bis 17'500 zu streng). Ohne Altersangabe: minderjährig.
-  const volljaehrig = children ? children.filter((c) => Number(c?.age) >= 18).length : 0;
+  const volljaehrig = children ? children.filter((c) => kindVolljaehrig(c)).length : 0;
   const minderjaehrig = childrenCount - volljaehrig;
   if (program.incomePerChild) limit += program.incomePerChild * minderjaehrig;
   if (program.incomePerAdult) {
@@ -156,10 +169,11 @@ export function mietzinsIncomeLimit(program, householdSize = 1, childrenCount = 
 // ZG: Reinvermögens-Grenze für den Haushalt — Grundbetrag, +assetPerChild je MINDERJÄHRIGES Kind, +assetPerAdult je
 // volljährige Person ab der dritten (Merkblatt Sept. 2025). Dieselbe Zählung wie mietzinsIncomeLimit; ohne
 // Altersangabe gilt ein Kind als minderjährig. Die Zuschläge für Betagte/IV (+25 %) und bestehende Mietverhältnisse
-// (+10 %) kennt die App nicht — die Grenze ist darum eher zu tief (vorsichtig), nie zu hoch.
+// (+10 %) rechnet die App nicht ein — die Anzeige nennt sie (vorausVermoegenJeKind). Rechtsgrundlage: WFV ZG § 2 Abs. 1
+// verweist auf das Bundesrecht, Bundes-WFV SR 842.1 Art. 18 (wortgleich mit dem Merkblatt).
 export function mietzinsVermoegensgrenze(program, householdSize, childrenCount, children) {
   if (!program || !program.assetLimit) return null;
-  const volljaehrig = children ? children.filter((c) => Number(c?.age) >= 18).length : 0;
+  const volljaehrig = children ? children.filter((c) => kindVolljaehrig(c)).length : 0;
   const minderjaehrig = Math.max(0, childrenCount - volljaehrig);
   const adults = Math.max(1, householdSize - childrenCount) + volljaehrig;
   return program.assetLimit

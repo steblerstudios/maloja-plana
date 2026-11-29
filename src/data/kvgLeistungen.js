@@ -48,7 +48,8 @@ export function berechneFranchise(franchise, kosten, selbstbehaltMax = SELBSTBEH
 //             https://www.zh.ch/bin/zhweb/publish/regierungsratsbeschluss-unterlagen./2025/1299/RRB-2025-1299.pdf
 //             ⟨Nachtrag 29.11.2026⟩ Inzwischen genehmigt: RRB ZH Nr. 1051/2026 vom 30.09.2026, Ziff. 7–9
 //             (AGZ ↔ CSS, HSK, santéservices, «Ambulante ärztliche Leistungen, Taxpunktwert TARDOC und
-//             Ambulante Pauschalen», bisher «*0.91», neu «0.91», «ab 1. Januar 2026», ohne Enddatum),
+//             Ambulante Pauschalen», bisher «*0.91» — der Stern heisst laut Legende «Verrechnung nach TARMED» —,
+//             neu «0.91», «ab 1. Januar 2026», ohne Enddatum),
 //             https://www.zh.ch/bin/zhweb/publish/regierungsratsbeschluss-unterlagen./2026/1051/RRB-2026-1051.pdf
 //             (pdftotext, abgerufen 29.11.2026). Wert unverändert; die verlinkte Quelle ist jetzt dieser RRB.
 //   BE 0.86 — GSI BE, Verfügung 2025.GSI.2252 vom 22.01.2026: für die BEKAG am 9.12.2025
@@ -222,8 +223,8 @@ export function berechneFranchise(franchise, kosten, selbstbehaltMax = SELBSTBEH
 // ist kein eigener Wert 2027 und wird hier nicht als solcher geführt:
 //   ZH 0.91 — RRB ZH Nr. 1051/2026 vom 30.09.2026 (Sammelbeschluss September 2026), Ziff. 7–9: AGZ mit CSS,
 //             HSK und santéservices, «Ambulante ärztliche Leistungen, Taxpunktwert TARDOC und Ambulante
-//             Pauschalen», bisher *0.91 (prov.), vereinbart 0.91, «ab 1. Januar 2026». Damit ist ZH 2026 nicht
-//             mehr nur provisorisch (Quelle oben noch RRB 1299/2025 — Nachführung offen, eigene Runde)
+//             Pauschalen», bisher 0.91 nach TARMED verrechnet («*» laut Legende), vereinbart 0.91, «ab 1. Januar
+//             2026». Damit ist ZH 2026 nicht mehr nur provisorisch (Quelle oben und in TAXPUNKTWERT_QUELLEN nachgeführt)
 //             https://www.zh.ch/bin/zhweb/publish/regierungsratsbeschluss-unterlagen./2026/1051/RRB-2026-1051.pdf
 //   BE 0.86 — RRB BE Nr. 284/2026 vom 25.03.2026 (2026.GSI.66, Sammelbeschluss 1/2026), Ziff. 7 (Aerzte-
 //             gesellschaft BE ↔ santéservices) und Ziff. 8 (↔ HSK): «ab 1.1.2026 CHF 0.86». ⚠️ Die Zeile lautet
