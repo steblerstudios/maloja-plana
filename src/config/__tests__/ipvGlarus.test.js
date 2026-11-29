@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeAll, afterEach, vi } from 'vitest';
-import { IPV_GL, glSatz, glAnrechenbaresEinkommen, ipvGlarusRechnen } from '../ipvGlarus.js';
+import { IPV_GL, IPV_GL_2027, IPV_GL_JAHRE, glWerte, glSatz, glAnrechenbaresEinkommen, ipvGlarusRechnen } from '../ipvGlarus.js';
 import { SAEULE_3A, ERWACHSEN } from '../kantonsModell.js';
 import { calculateIPV, preloadPLZ, CANTONAL_IPV, IPV_MODULE } from '../cantonalData.js';
 
@@ -11,6 +11,9 @@ import { calculateIPV, preloadPLZ, CANTONAL_IPV, IPV_MODULE } from '../cantonalD
 //   [4] Fachstelle IPV, «Richtprämien … 2026», 18.11.2025
 //   [5] Fachstelle IPV, «Erläuterungen und Berechnungsbeispiele zur IPV 2026» — der Prüfstein
 //   [7] Steuergesetz GL (GS VI C/1/1), Stand 01.01.2024, Art. 45
+// 2027 (gelesen 29.11.2026, Online-Schalter gl.ch, Ordner IPV/2027 — URLs im Kopf von ipvGlarus.js):
+//   [8] Fachstelle IPV, «Richtprämien … 2027», 18.10.2026 · [9] «Erläuterungen und Berechnungsbeispiele zur
+//   IPV 2027» — der Prüfstein 2027 · [10] Merkblatt 2027 · [11] StG GL Version 2516 (Stand 01.01.2025) Art. 45
 
 describe('K31 calculateIPV für GL, bevor das GL-Modul geladen ist', () => {
   it('Orientierung ohne Betrag (Grund «laden»), nie ein geratener Betrag', () => {
@@ -51,7 +54,7 @@ describe('K31 GL: die Zahlen 2026, wörtlich', () => {
   it('[2] Art. 1 Selbstbehalte 9–14 % in 10 000er-Stufen, «bis» einschliesslich', () => {
     expect(IPV_GL.selbstbehalt.map((s) => s.satz)).toEqual([0.09, 0.10, 0.11, 0.12, 0.13, 0.14]);
     expect(IPV_GL.selbstbehalt.map((s) => s.bis)).toEqual([40000, 50000, 60000, 70000, 80000, Infinity]);
-    expect([0, 40000, 40001, 50000, 80000, 80001].map(glSatz)).toEqual([0.09, 0.09, 0.10, 0.10, 0.13, 0.14]);
+    expect([0, 40000, 40001, 50000, 80000, 80001].map((ae) => glSatz(ae))).toEqual([0.09, 0.09, 0.10, 0.10, 0.13, 0.14]);
   });
   it('[2] Art. 2–4, [3] Art. 9 Abs. 3, [7] Art. 45', () => {
     expect(IPV_GL.vermoegenAnteil).toBe(0.10);
@@ -250,9 +253,78 @@ describe('K31 calculateIPV für GL (App-Angaben → Modell)', () => {
       vi.setSystemTime(new Date('2026-02-01T00:00:01'));
       expect(calculateIPV(person())).toMatchObject({ noteKey: 'ipv.glFristVorbei', anmeldefristVorbei: true });
     });
-    it('ab 2027 keine Zahl mehr', () => {
-      vi.useFakeTimers(); vi.setSystemTime(new Date('2027-01-01T12:00:00'));
+    it('⟨bis 29.11.2026: «ab 2027 keine Zahl mehr»⟩ — jetzt erst ab 2028 keine Zahl', () => {
+      vi.useFakeTimers(); vi.setSystemTime(new Date('2028-01-01T12:00:00'));
       expect(calculateIPV(person())).toMatchObject({ belegt: false, amount: null, offen: 'jahr' });
     });
+  });
+
+  // Werte 2027 ([8] Richtprämien 2027, [9] Erläuterungen 2027, [10] Merkblatt 2027, [11] StG Version 2516).
+  describe('Jahr 2027 — Umschaltung nach Kalenderjahr', () => {
+    it('31.12.2026: noch 2026 (3 287, Basisjahr 2024); 01.01.2027: 2027 (5 579 − 2 160 = 3 419, Basisjahr 2025)', () => {
+      vi.useFakeTimers(); vi.setSystemTime(new Date('2026-12-31T23:59:00'));
+      expect(calculateIPV(person())).toMatchObject({ annual: 3287, jahr: 2026, basisjahr: 2024, maxAnnual: 5447 });
+      vi.setSystemTime(new Date('2027-01-01T00:00:01'));
+      expect(calculateIPV(person())).toMatchObject({
+        belegt: true, eligible: true, annual: 3419, amount: 285, jahr: 2027, basisjahr: 2025, maxAnnual: 5579,
+        vorbehaltKey: 'ipv.vorbehaltGL', jahrKey: 'ipv.jahrGL',
+      });
+    });
+    it('[11] Freibetrag 77 300 (Steuerperiode 2025): 176 300 → + 9 900 → AE 33 900 → 5 579 − 3 051 = 2 528', () => {
+      vi.useFakeTimers(); vi.setSystemTime(new Date('2027-03-01T12:00:00'));
+      expect(calculateIPV(person({ finanzen: { savingsAccount: 176300 } })).annual).toBe(2528);
+    });
+    it('[10] Frist 31.01.2027: 23:59 läuft, 01.02.2027 vorbei', () => {
+      vi.useFakeTimers(); vi.setSystemTime(new Date('2027-01-31T23:59:00'));
+      expect(calculateIPV(person())).toMatchObject({ noteKey: 'ipv.glFristLaeuft', anmeldefristVorbei: false, noteParams: { jahr: 2027, folgejahr: 2028 } });
+      vi.setSystemTime(new Date('2027-02-01T00:00:01'));
+      expect(calculateIPV(person())).toMatchObject({ noteKey: 'ipv.glFristVorbei', anmeldefristVorbei: true });
+    });
+    it('Jahrgang: 2000 ist 2027 erwachsen (31.12.2026 über 25), 2001 nicht; Kind 2027 geboren zählt nicht', () => {
+      vi.useFakeTimers(); vi.setSystemTime(new Date('2027-03-01T12:00:00'));
+      expect(calculateIPV(person({ dob: '2000-12-31' })).belegt).toBe(true);
+      expect(calculateIPV(person({ dob: '2001-01-01' }))).toMatchObject({ offen: 'alter' });
+      expect(calculateIPV(person({ children: [{ birthDate: '2027-02-01' }] })).annual).toBe(3419);
+    });
+  });
+});
+
+describe('K31 GL 2027: die amtlichen Berechnungsbeispiele [9] — jede Zahl', () => {
+  it('Alleinstehende Person: 35 000, 9 % → 5 579 − 3 150 = 2 429', () => {
+    const r = ipvGlarusRechnen({ ae: 35000, werte: IPV_GL_2027 });
+    expect(r.satz).toBe(0.09);
+    expect(r.summe).toBe(5579);
+    expect(r.selbstbehalt).toBeCloseTo(3150, 9);
+    expect(r.differenz).toBeCloseTo(2429, 9);
+  });
+  it('Eltern mit 2 Kindern: 65 000, 12 % → 14 278 − 7 800 = 6 478 — wieder nur Lesart (a)', () => {
+    const r = ipvGlarusRechnen({ ae: 65000, kinderZahl: 2, erwachsene: 2, werte: IPV_GL_2027 });
+    expect(r.summe).toBe(14278);
+    expect(r.satz).toBe(0.12);
+    expect(r.selbstbehalt).toBeCloseTo(7800, 9);
+    expect(r.differenz).toBeCloseTo(6478, 9);
+    const total = (v) => 2 * v.erwachsen + 2 * v.kind;
+    expect(total(r.varianten.a)).toBeCloseTo(6478, 6);
+    expect(Math.round(total(r.varianten.b))).toBe(7558);
+  });
+  it('die Zahlen 2027 wörtlich; was gleich bleibt, ist ausdrücklich gleich', () => {
+    expect(IPV_GL_2027.jahr).toBe(2027);
+    expect(IPV_GL_2027.richtpraemie).toEqual({ e: 5579, j: 4029, k: 1560 });
+    expect(IPV_GL_2027.vermoegenFrei).toEqual({ allein: 77300, alleinMitKindern: 154600, jeKind: 25800 });
+    expect(IPV_GL_2027.selbstbehalt).toEqual(IPV_GL.selbstbehalt);
+    expect([IPV_GL_2027.vermoegenAnteil, IPV_GL_2027.kinderabzug, IPV_GL_2027.mindestanteilKind, IPV_GL_2027.grenzbetragKinder])
+      .toEqual([0.10, 5000, 0.8, 85000]);
+    expect([IPV_GL_2027.mindestbetragJePerson, IPV_GL_2027.basisjahrAbstand]).toEqual([12, 2]);
+    expect(IPV_GL_2027.frist).toEqual({ monat: 1, tag: 31 });
+  });
+  it('2026 unverändert; Auswahl nach Kalenderjahr, 2028 ohne Eintrag', () => {
+    expect(IPV_GL.jahr).toBe(2026);
+    expect(IPV_GL.richtpraemie).toEqual({ e: 5447, j: 3896, k: 1500 });
+    expect(IPV_GL_JAHRE).toEqual({ 2026: IPV_GL, 2027: IPV_GL_2027 });
+    expect(glWerte(2026)).toBe(IPV_GL);
+    expect(glWerte(2027)).toBe(IPV_GL_2027);
+    expect(glWerte(2028)).toBe(null);
+    // Feste Testuhr 22.10.2026 → 2026.
+    expect(glWerte()).toBe(IPV_GL);
   });
 });

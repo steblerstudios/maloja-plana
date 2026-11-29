@@ -1,4 +1,4 @@
-// Prämienverbilligung (IPV) Kanton Glarus — Richtprämie minus Selbstbehalt in Stufen, Jahr 2026 (K31).
+// Prämienverbilligung (IPV) Kanton Glarus — Richtprämie minus Selbstbehalt in Stufen, Jahre 2026 und 2027 (K31).
 //
 // Belege (an der Quelle gelesen 28.09.2026; Gesetzessammlung über die API gesetze.gl.ch,
 // Gegenprobe erfundene Nummer «VIII D/21/77» → HTTP 404; Dokumente der Fachstelle IPV über den
@@ -32,6 +32,35 @@
 //       gehört (gelesen 28.09.2026, `versions/2445/pdf_file_with_annexes`, «Version in Kraft von:
 //       01.01.2024 bis: 31.12.2024 (Beschlussdatum: 03.10.2023)»; Gegenprobe `versions/99999` → 404
 //       und `VI C/1/77` → 404; Wortlaut in Version 2668 «in Kraft seit: 01.01.2026» gleich).
+//
+// Belege für 2027 (an der Quelle gelesen 29.11.2026, curl von diesem Rechner; Dokumente über den Online-Schalter
+// gl.ch, Ordner «Steuerverwaltung / IPV Prämienverbilligung / 2027»,
+// https://www.gl.ch/verwaltung/finanzen-und-gesundheit/online-schalter.html/511/opendcategory/4655):
+//   [8] Fachstelle IPV, «Richtprämien für die Berechnung der Prämienverbilligung 2027», «8750 Glarus,
+//       18. Oktober 2026» (PDF erstellt 03.11.2026),
+//       https://www.gl.ch/public/upload/assets/67760/03%20Richtpr%C3%A4mien%202027.pdf:
+//       «a. für Erwachsene (über 25 Jahre): 5’579 Fr. b. für junge Erwachsene (18–25 Jahre): 4’029 Fr.
+//       c. für Kinder: 1’560 Fr.»
+//   [9] Fachstelle IPV, «Erläuterungen und Berechnungsbeispiele zur IPV 2027 — Gültig für das Jahr 2027» (PDF
+//       erstellt 03.11.2026), https://www.gl.ch/public/upload/assets/67755/04%20Erl%C3%A4uterungen%20und%20Berechnungsbeispiele%202027.pdf:
+//       «für das Jahr 2027 folgende Selbstbehalte» — dieselben sechs Stufen 9 %–14 % wie [2] Art. 1; Richtprämien
+//       wie [8]; anrechenbares Einkommen mit «10% des steuerbaren Vermögen», «Abzüge für Kinder bis 18 Jahre
+//       5000 pro Kind», bezahlte Alimente, «definitiven Steuerveranlagung 2025»; Grenzbetrag «CHF 85'000.00»,
+//       Kinder «mindestens 80 Prozent der Richtprämie». Zwei amtliche Beispiele, Prüfstein der Tests 2027:
+//       Alleinstehend 35'000, 9 % → 5'579 − 3'150 = 2'429; Eltern mit 2 Kindern 65'000, 12 % → 14'278 − 7'800 = 6'478.
+//   [10] Fachstelle IPV, «Merkblatt für das Jahr 2027» (PDF erstellt 03.11.2026),
+//       https://www.gl.ch/public/upload/assets/67759/02%20Merkblatt%20IPV%202027.pdf: Antrag «bis spätestens am
+//       31. Januar 2027»; «Die IPV muss dieses Jahr neu beantragt werden. Ab 2028 erhalten berechtigte Personen
+//       die IPV automatisch.»; «am 1. Januar 2027 im Kanton Glarus gemeldet»; Steuerveranlagung 2025.
+//   [11] Steuergesetz GL, GS VI C/1/1, Version 2516 «Version in Kraft von: 01.01.2025 bis: 31.12.2025
+//       (Beschlussdatum: 01.10.2024)» (https://gesetze.gl.ch/api/de/versions/2516/pdf_file_with_annexes), Art. 45
+//       Abs. 1: «77 300 Franken für alleinstehende Steuerpflichtige» · «154 600 Franken für … Steuerpflichtige, die
+//       allein mit Kindern … zusammenleben» · «25 800 Franken für jedes minderjährige … Kind» — Steuerperiode 2025
+//       = Bemessungsjahr 2027.
+//   Gesetzessammlung (API gesetze.gl.ch, 29.11.2026): EG KVG [1] Version 2683 «Stand 1. Januar 2027» ändert nur
+//   Art. 1 Abs. 1 und hebt Art. 27 auf (Landsgemeinde 03.05.2026, SBE 2026 45) — die IPV-Artikel 10–17 sind
+//   wortgleich mit Version 2376. PVV [2] (Version 2130) und VV PV [3] (Version 2133) haben keine künftige
+//   Version: Art. 1–4 PVV und Art. 6, 9 Abs. 3, 10 VV PV gelten 2027 unverändert.
 //
 // ⟨korrigiert 28.09.2026⟩ Die Erhebung vom 16.09. hatte die Richtprämien nur abgeleitet
 // (85 % × 6'408 = 5'446.80), weil gl.ch mit 403 antwortete. Amtlich publiziert sind sie
@@ -103,6 +132,7 @@ import {
 } from './kantonsModell.js';
 
 // Werte 2026, wörtlich aus [1]–[4], [7]. Beträge in CHF je Jahr.
+// Ab 2027 auch IPV_GL_2027 (unten); welches Jahr gilt, entscheidet glWerte() nach dem Kalenderjahr.
 export const IPV_GL = {
   jahr: 2026,
   // [1] Art. 12 Abs. 3: «definitive Veranlagung … der vorletzten Steuerperiode».
@@ -133,9 +163,30 @@ export const IPV_GL = {
   frist: { monat: 1, tag: 31 },
 };
 
+// Werte 2027, wörtlich aus [8]–[11]. Selbstbehalte, Vermögensanteil, Kinderabzug, Kindergarantie und
+// Grenzbetrag nennt [9] ausdrücklich für 2027; der Mindestbetrag je Person ([3] Art. 9 Abs. 3) und die Frist
+// ([3] Art. 6 Abs. 1, [10]) gelten unverändert (VV PV ohne künftige Version).
+export const IPV_GL_2027 = {
+  ...IPV_GL,
+  jahr: 2027,
+  // [8] Ziff. 1 lit. a–c; [9] «Richtprämien 2027».
+  richtpraemie: { e: 5579, j: 4029, k: 1560 },
+  // [11] Art. 45 Abs. 1 Ziff. 1–3 (Stand 01.01.2025 — Steuerperiode 2025, vgl. [9] «Steuerveranlagung 2025»).
+  vermoegenFrei: { allein: 77300, alleinMitKindern: 154600, jeKind: 25800 },
+};
+
+// Werte je Anspruchsjahr, gewählt nach dem Kalenderjahr (Muster wie IPV_SZ_JAHRE). Fehlt ein Jahr, rechnet die
+// App nicht — der Jahres-Riegel. 2028: [10] kündigt den Automatismus an (Landsgemeinde 03.05.2026, EG KVG
+// Version 2686) — dann neu prüfen, nicht einfach fortschreiben.
+export const IPV_GL_JAHRE = { 2026: IPV_GL, 2027: IPV_GL_2027 };
+
+export function glWerte(jahr = new Date().getFullYear()) {
+  return IPV_GL_JAHRE[jahr] || null;
+}
+
 // Selbstbehalt-Satz nach [2] Art. 1 — «bis» einschliesslich, wie im Wortlaut.
-export function glSatz(ae) {
-  return IPV_GL.selbstbehalt.find((s) => Math.max(0, ae) <= s.bis).satz;
+export function glSatz(ae, werte = IPV_GL) {
+  return werte.selbstbehalt.find((s) => Math.max(0, ae) <= s.bis).satz;
 }
 
 // Anrechenbares Einkommen nach [1] Art. 15, [2] Art. 2/3.
@@ -148,8 +199,9 @@ export function glSatz(ae) {
 // ⟨28.09.2026, Re-Review #487 🛑 R1⟩
 export function glAnrechenbaresEinkommen({
   totalEinkuenfte, vermoegen, kinderZahl, alimenteBezahlt = 0, alimenteErhalten = 0, familienzulagen = 0,
+  werte = IPV_GL,
 }) {
-  const p = IPV_GL;
+  const p = werte;
   const frei = (kinderZahl > 0 ? p.vermoegenFrei.alleinMitKindern : p.vermoegenFrei.allein)
     + p.vermoegenFrei.jeKind * kinderZahl;
   const steuerbar = Math.max(0, Math.max(0, vermoegen) - frei);
@@ -170,11 +222,13 @@ export function glAnrechenbaresEinkommen({
 // Das amtliche Beispiel [5] (65'000, zwei Kinder, 6'094) passt nur zu (a) — oder es lässt die
 // Garantie weg, obwohl 65'000 unter 85'000 liegt; der Satz direkt darunter nennt sie ausdrücklich.
 // Nach (b) wären es 7'178. Die App rechnet beide und zeigt eine Zahl nur, wo sie übereinstimmen.
-export function ipvGlarusRechnen({ kinderZahl = 0, ae, erwachsene = 1 }) {
-  const p = IPV_GL;
+// 2027 dasselbe Bild: [9] 65'000, zwei Kinder → 6'478 passt nur zu (a); nach (b) wären es 7'558.
+// `werte`: Datensatz des Anspruchsjahres (Vorgabe 2026, wie die Beispiele [5]).
+export function ipvGlarusRechnen({ kinderZahl = 0, ae, erwachsene = 1, werte = IPV_GL }) {
+  const p = werte;
   const rp = p.richtpraemie;
   const ae0 = Math.max(0, ae);
-  const satz = glSatz(ae0);
+  const satz = glSatz(ae0, p);
   const selbstbehalt = satz * ae0;
   const summe = erwachsene * rp.e + kinderZahl * rp.k;
   const differenz = Math.max(0, summe - selbstbehalt);
@@ -198,16 +252,20 @@ export function ipvGlarusRechnen({ kinderZahl = 0, ae, erwachsene = 1 }) {
 }
 
 // Summe nach [3] Art. 9 Abs. 3 — je Person unter 12 Franken nichts.
-function proPerson(v) {
-  return v < IPV_GL.mindestbetragJePerson ? 0 : v;
+function proPerson(v, p) {
+  return v < p.mindestbetragJePerson ? 0 : v;
 }
 
 export function ipvGlarus(data, hh, ipvData, youngAdultsCount, orientierung) {
   const b = data.basis || {};
   const f = data.finanzen || {};
-  const jahr = IPV_GL.jahr;
-  const basisjahr = jahr - IPV_GL.basisjahrAbstand;
-  // Richtprämien 2027 publiziert die Fachstelle im November 2026 — ab 01.01.2027 keine Zahl.
+  // Anspruchsjahr = laufendes Kalenderjahr (glWerte). 2027 seit 29.11.2026 eingetragen ([8]–[11]); für ein
+  // Jahr ohne Eintrag keine Zahl.
+  const p = glWerte();
+  if (!p) return orientierung('jahr');
+  const jahr = p.jahr;
+  const basisjahr = jahr - p.basisjahrAbstand;
+  // Zweite Sicherung, falls je ein Datensatz eines vergangenen Jahres hereingereicht wird.
   if (jahrVorbei(jahr)) return orientierung('jahr');
   // [1] Art. 10 lit. a/b: gemeinsam Besteuerte und eheähnliche Gemeinschaft = Gesamtanspruch.
   if (mehrereErwachsene(hh, b)) return orientierung('haushalt');
@@ -235,6 +293,7 @@ export function ipvGlarus(data, hh, ipvData, youngAdultsCount, orientierung) {
     // [7] Art. 23 Abs. 1 Ziff. 6 und Art. 17 Abs. 1 — siehe Kopf «TOTAL DER EINKÜNFTE».
     alimenteErhalten: jaehrlich(f.alimenteReceived),
     familienzulagen: jaehrlich(f.familienzulagen),
+    werte: p,
   });
 
   // [1] Art. 14 Abs. 1: «höchstens aber der effektiven Jahresprämie … der anspruchsberechtigten
@@ -242,16 +301,16 @@ export function ipvGlarus(data, hh, ipvData, youngAdultsCount, orientierung) {
   const praemie = praemieJahr(data);
   if (praemieFehlt(praemie)) return orientierung('praemie');
 
-  const r = ipvGlarusRechnen({ kinderZahl, ae });
+  const r = ipvGlarusRechnen({ kinderZahl, ae, werte: p });
   // [3] Art. 9 Abs. 3 zählt, was an den Versicherer geht — also NACH dem Deckel: eine Prämie unter
   // 12 Franken im Jahr ergibt keine Auszahlung. ⟨28.09.2026, Fachprüfung #487 ⚠️2: vorher vor dem
   // Deckel, und die Regel war in keinem erreichbaren Fall wirksam (Mutant überlebte).⟩
-  const nachDeckel = (v) => Math.round(proPerson(Math.min(v.erwachsen, praemie)) + kinderZahl * proPerson(v.kind));
+  const nachDeckel = (v) => Math.round(proPerson(Math.min(v.erwachsen, praemie), p) + kinderZahl * proPerson(v.kind, p));
   const va = nachDeckel(r.varianten.a);
   const vb = nachDeckel(r.varianten.b);
   if (va !== vb) return orientierung('mindestanspruch');
   const annual = vb;
-  const maxAnnual = deckelnProPerson(r.maximal, IPV_GL.richtpraemie.e, praemie);
+  const maxAnnual = deckelnProPerson(r.maximal, p.richtpraemie.e, praemie);
   // Keine publizierte Einkommensgrenze — sie ergäbe sich nur aus der Rechnung. Der Grenzbetrag
   // 85'000 gilt nur für die Kindergarantie.
   const cantonData = { ...ipvData, maxIncome: null };
