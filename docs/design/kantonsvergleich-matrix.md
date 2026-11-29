@@ -170,3 +170,20 @@ Vorbehalte aus Abschnitt 1 bestätigt (Alimente VD 980 Fr., Fassung 1.7.2024; Fe
   **nicht** (sonst doppelt); Vorsorge braucht drei eigene Vergleiche.
 
 Stand Behörden damit: Sozialhilfe ✅ · EL ✅ · dritter offen.
+
+⟨29.11.2026 abends, Auswahl-Dialog, zweite Runde, nach der Prüfung in 5b⟩
+- **Finanzen:** «Beide (Empfohlen)» → Steuern bei 80'000 (Münzstapel-Rang) · **Spanne günstigste bis teuerste
+  Gemeinde** (Strich von–bis) · **Steuern bei 50'000 / 120'000** (Karte in Stufen). Alles Aprikose/Gold.
+  **Vorbedingung:** TI in `kantonsatlas/daten/steuern.json` korrigieren (9,9 / 12,4, Personalsteuer in der
+  Aufteilung); bei Gleichständen keinen einzelnen Gemeindenamen. → Finanzen hat damit **drei**.
+- **Gesundheit:** «Ja, mit Vorbehalt» → Prämie (Kachelkarte Koffer) · Prämienlast (Prämien-Thermometer) ·
+  **Bezugsquote Prämienverbilligung** (Rangfolge, Hagebutte), mit Satz: zählt auch Auszahlungen für Vorjahre,
+  keine Wertung gut/schlecht. → Gesundheit hat **drei**.
+- **Versicherungen:** «Ja/Nein-Karte erheben» → je Kanton belegen, ob es eine kantonale Gebäudeversicherung
+  gibt (Zwei-Gruppen-Karte, Heidelbeere). Gibt **einen**; zwei weitere offen.
+- **Ausbildung & Arbeit:** «beides» → mit der Sitzung «ausbildung-arbeit» abstimmen **und** Feiertage als
+  Liste des eigenen Kantons vormerken (keine Rangfolge, Hinweis: dem Sonntag gleichgestellt, nicht bezahlt;
+  AI unsicher). → Arbeitslosenquote · Mindestlohn · Feiertage = **drei**, vorbehaltlich Abstimmung.
+
+**Noch offen:** Behörden (dritter) · Versicherungen (zwei weitere) · Vorsorge (alle drei, EL zählt nicht) ·
+Ort des Sets für Familie und Vorsorge.
