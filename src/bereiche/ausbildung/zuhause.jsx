@@ -92,7 +92,8 @@ export const AusbildungTreppenhaus = ({ palette, t, lohn, treppe, ferien, pensum
       detail(lohnWerte, 'lohn-detail'),
       // Stundenlohn (29.11.2026, «1 und 2 bauen»): der Mindestlohn gilt je Stunde. Bei Netto als Schätzung beschriftet.
       s && stunde && h('div', { 'data-teil': 'lohn-stunde', 'data-geschaetzt': stunde.geschaetzt ? 'ja' : 'nein', style: { fontSize: text.sm, color: palette.text, marginTop: '2px', lineHeight: leading.normal } },
-        t(stunde.geschaetzt ? 'ausbildungZuhause.stundeGeschaetzt' : 'ausbildungZuhause.stundeBrutto', { chf: zahl(stunde.chf, { stellen: 2 }) })),
+        // Fachprüfung 29.11.2026: die Schätzung aus Netto ist nicht rappengenau — ganze Franken, mit dem Weg zum genauen Vergleich.
+        t(stunde.geschaetzt ? 'ausbildungZuhause.stundeGeschaetzt' : 'ausbildungZuhause.stundeBrutto', { chf: stunde.geschaetzt ? zahl(Math.round(stunde.chf)) : zahl(stunde.chf, { stellen: 2 }) })),
       detail(pensumZeile, 'pensum-zeile'),
       s && h(LohnMindestlohnZeilen, { palette, t, state: s }),
       unterLohn),
@@ -152,7 +153,7 @@ const BranchenWahl = ({ palette, t, eigene, gewaehlt, onWaehle, vergleichsLohn }
 // Rangfolge, sondern die Liste des eigenen Kantons (Daten: data/feiertage.js = Kantonsatlas, SECO Stand 2024). Wo der Kanton
 // nicht einheitlich ist (FR, SO, AG, NE), steht keine Liste, nur der Hinweis; wo die Angabe nicht bestätigt ist (AI), ein
 // Vorbehalt. Gezählt sind die dem Sonntag gleichgestellten Feiertage, nicht alle freien Tage.
-export const AusbildungFeiertage = ({ palette, t, kanton, lang = 'de', heute = new Date() }) => {
+export const AusbildungFeiertage = ({ palette, t, kanton, lang = 'de', heute = new Date(), angenommen = null }) => {
   const h = React.createElement;
   const f = kanton ? FEIERTAGE[kanton] : null;
   const klein = { fontSize: text.xs, color: palette.mid, lineHeight: leading.normal, margin: space.xs + 'px 0 0' };
@@ -161,8 +162,10 @@ export const AusbildungFeiertage = ({ palette, t, kanton, lang = 'de', heute = n
     f ? t('ausbildungZuhause.feiertage.titel', { kanton: name }) : t('ausbildungZuhause.feiertage.titelOhne'));
   if (!f) return h('div', { 'data-teil': 'ausbildung-feiertage', 'data-feiertage': 'ohne-kanton' }, titel, h('p', { style: klein }, t('ausbildungZuhause.feiertage.ohneKanton')));
   const quelle = f.url.includes('seco.admin.ch') ? t('ausbildungZuhause.feiertage.quelleSeco', { url: f.url }) : t('ausbildungZuhause.feiertage.quelleKanton', { kanton: name, url: f.url });
+  // Fachprüfung 29.11.2026: ohne erfassten Arbeitsort gilt der Wohnkanton nur als Annahme — das steht dabei (`angenommen`).
   return h('div', { 'data-teil': 'ausbildung-feiertage', 'data-feiertage': f.uneinheitlich ? 'uneinheitlich' : 'liste' },
     titel,
+    angenommen,
     f.uneinheitlich
       ? h('p', { 'data-teil': 'feiertage-uneinheitlich', style: { ...klein, color: palette.text, fontSize: text.sm } }, t('ausbildungZuhause.feiertage.uneinheitlich', { kanton: name }))
       : h(React.Fragment, null,
@@ -206,6 +209,8 @@ export const AusbildungZuhause = ({ palette, t, ausbildung, allData, onNavigate,
   const daten = { ...allData, ausbildung: d };
   // Ausprobieren (Runde 6, wie «andere Miete» bei Wohnen): ein anderer Bruttolohn im Monat, nur angesehen, nie gespeichert.
   const [probe, setProbe] = useState(null);
+  // Arbeitsort (Mindestlohn und Feiertage gelten dort). Ohne Angabe: Wohnkanton, ausdrücklich als Annahme (Fachprüfung 29.11.2026).
+  const ort = arbeitsKanton(allData);
   const lohnEcht = lohnLage(daten);
   const lohn = probe != null && lohnEcht.vergleichbar ? lohnLage({ ...daten, finanzen: { ...daten.finanzen, monthlyIncome: String(probe), incomeType: 'brutto' } }) : lohnEcht;
   // Lehrvertrag: eigene Regeln (OR 344a, 346), dieselbe Prüfung wie die Kachel (utils/anstellung.js).
@@ -280,6 +285,9 @@ export const AusbildungZuhause = ({ palette, t, ausbildung, allData, onNavigate,
     ferien: ergaenzen('ferien'),
   };
 
+  const ortAnnahme = ort.angenommen && ort.kanton ? h('p', { 'data-teil': 'arbeitsort-annahme', style: { ...klein, margin: space.xs + 'px 0' } },
+    t('ausbildungZuhause.arbeitsortAnnahme', { kanton: getCantonName(ort.kanton, t) }), ' ',
+    weg(t('chapters.finanzen.short'), () => onNavigate('chapter', CHAPTER_KEYS.indexOf('finanzen')), 'arbeitsort-ergaenzen')) : null;
   return h('div', { 'data-teil': 'ausbildung-zuhause', style: { marginBottom: space.lg + 'px' } },
     kopf,
     h(AusbildungTreppenhaus, { palette, t, lohn, treppe, ferien, pensum, isDarkMode, lang, unterLohn, unterTreppe, unterFerien, branche: s ? gewaehlt : null, leerWege,
@@ -289,17 +297,19 @@ export const AusbildungZuhause = ({ palette, t, ausbildung, allData, onNavigate,
     // Feiertage gleich unter der Szene (Runde 6, Stebler Studios 29.11.2026: «Gleich unter die Szene»), nah bei der Sonne der
     // Ferien; die Kantonskarten folgen danach.
     h('div', { style: { marginTop: space.md + 'px', borderTop: '1px solid ' + palette.border + '88', paddingTop: space.sm + 'px' } },
-      h(AusbildungFeiertage, { palette, t, kanton: arbeitsKanton(allData).kanton || '', lang, heute })),
+      h(AusbildungFeiertage, { palette, t, kanton: ort.kanton || '', lang, heute, angenommen: ortAnnahme })),
     // 4 · Kanton im Vergleich (C1, 29.11.2026): Kacheln mit kleiner Karte wie bei Behörden. Der Mindestlohn gilt am Arbeitsort.
     // Formen (29.11.2026): Häuschen nur bei Wohnen, Münzen nur bei der Steuer — hier die Waage (Zeichen des Mindestlohns)
     // und der Helm (Leitform des Kapitels), in Haselnuss.
     h('div', { 'data-teil': 'ausbildung-vergleich', style: { marginTop: space.md + 'px' } },
       h('h3', { 'data-teil': 'vergleich-titel', style: { margin: space.lg + 'px 0 ' + space.xs + 'px', fontSize: text.sm, fontWeight: weight.semi, color: palette.text } }, t('ausbildungZuhause.vergleich.titel')),
-      h(KantonsVergleich, { palette, t, kanton: arbeitsKanton(allData).kanton || '', isDarkMode, ebenen: ['mindestlohn', 'alq'], formen: { mindestlohn: 'waage', alq: 'helm' },
+      ortAnnahme,
+      h(KantonsVergleich, { palette, t, kanton: ort.kanton || '', isDarkMode, ebenen: ['mindestlohn', 'alq'], formen: { mindestlohn: 'waage', alq: 'helm' },
         texte: 'ausbildungZuhause.vergleich', ohneRang: ['mindestlohn'],
         // Die Atlastexte sind deutsch: Wörter aus den Übersetzungen, Zahlen aus dem Atlas.
-        wertText: (key, v) => key !== 'mindestlohn' ? v.text : v.s === 1 ? t('ausbildungZuhause.vergleich.keinMindestlohn')
-          : t('ausbildungZuhause.vergleich.proStunde', { wert: (String(v.text).match(/\d+(?:\.\d+)?/) || [''])[0] }),
+        // Tessin (Fachprüfung 29.11.2026): der Satz hängt von der Branche ab (20.00–20.50, lohnCheck.js), 20.00 ist der untere Wert.
+        wertText: (key, v, kt) => key !== 'mindestlohn' ? v.text : v.s === 1 ? t('ausbildungZuhause.vergleich.keinMindestlohn')
+          : t(kt === 'TI' ? 'ausbildungZuhause.vergleich.proStundeAb' : 'ausbildungZuhause.vergleich.proStunde', { wert: (String(v.text).match(/\d+(?:\.\d+)?/) || [''])[0] }),
         spanneText: (key, sp) => key === 'mindestlohn'
           ? t(sp.s === 1 ? 'ausbildungZuhause.vergleich.ohneMindestlohn' : 'ausbildungZuhause.vergleich.mitMindestlohn', { n: (String(sp.text).match(/\d+/) || [''])[0] })
           : String(sp.text).replace(' bis ', ' ' + t('ausbildungZuhause.vergleich.bis') + ' ') }),

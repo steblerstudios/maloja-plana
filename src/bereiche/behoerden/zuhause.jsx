@@ -155,7 +155,7 @@ export const KantonsVergleich = ({ palette, t, kanton, isDarkMode, ebenen = VERG
     const gold = key === 'steuer' ? GOLD[isDarkMode ? 'dunkel' : 'hell'] : null;
     const stufen = gold || daten.STUFEN_FARBEN[k.frucht]?.[isDarkMode ? 'dunkel' : 'hell'] || {};
     const farbe = (c) => { const x = k.werte[c]; return x ? { fill: stufen[x.s], s: x.s, hellSchrift: x.s >= (gold ? gold.hellAb : 3), rand: gold ? gold.rand : null } : null; };
-    const ihr = kanton && k.werte[kanton] ? (wertText ? wertText(key, k.werte[kanton]) : k.werte[kanton].text) : null;
+    const ihr = kanton && k.werte[kanton] ? (wertText ? wertText(key, k.werte[kanton], kanton) : k.werte[kanton].text) : null;
     const titel = t(texte + '.' + key);
     // Ihr Kanton deutlicher (Stebler Studios 23.11.2026): wie viele Kantone tiefer liegen, ohne Wertung «gut/schlecht».
     const zahlVon = (v) => Number(String(v ?? '').replace(/[’'\s%]/g, '').replace(',', '.'));

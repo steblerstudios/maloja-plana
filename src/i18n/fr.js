@@ -2856,7 +2856,7 @@ export default {
   // Namen der Feiertage (Schlüssel aus src/data/feiertage.js, Kantonsatlas/SECO).
   feiertage: {
     neujahr: "Nouvel An",
-    berchtold: "Saint-Berthold",
+    berchtold: "Saint-Berchtold",
     dreikoenig: "Épiphanie",
     josef: "Saint-Joseph",
     karfreitag: "Vendredi saint",
@@ -2879,6 +2879,7 @@ export default {
     naefelserFahrt: "Näfelser Fahrt (pèlerinage de Näfels)",
   },
   ausbildungZuhause: {
+    arbeitsortAnnahme: { sie: "Lieu de travail non saisi : affiché pour le canton de domicile ({kanton}). Vous pouvez le saisir ici :", du: "Lieu de travail non saisi : affiché pour le canton de domicile ({kanton}). Tu peux le saisir ici :" },
     arbeitgeberOffen: "Aucun emploi saisi pour l’instant",
     fristSatz: "Délai de congé légal, sauf autre règle du contrat ou de la CCT",
     fristProbezeit: "Délai de congé pendant le temps d’essai, sauf autre accord",
@@ -2900,10 +2901,11 @@ export default {
     meterSie: { sie: "Vous", du: "Toi" },
     meterAuf100: "calculé à 100 %",
     stundeBrutto: "CHF {chf} par heure (salaire mensuel ÷ heures)",
-    stundeGeschaetzt: "≈ CHF {chf} par heure, à partir du salaire brut estimé",
+    stundeGeschaetzt: "≈ CHF {chf} par heure, à partir du salaire brut estimé. Pour comparer avec le salaire minimum, saisir le salaire brut.",
     meterBis: "jusqu’à {b}",
     meterAb: "dès {b}",
     vergleich: {
+      proStundeAb: "dès CHF {wert} par heure, selon la branche",
       titel: "Salaire minimum et marché du travail en comparaison",
       einstieg: "{kanton} en comparaison : le canton a-t-il un salaire minimum légal, et combien de personnes actives sont inscrites au chômage auprès de l’ORP ?",
       einstiegOhne: "Les cantons en comparaison : salaire minimum légal et taux de chômage.",
@@ -2932,7 +2934,7 @@ export default {
       anzahl: "{n} jours fériés en {jahr}",
       anzahlNoch: "{n} jours fériés en {jahr}, encore {m}",
       ohneDatum: "Date à vérifier auprès du canton",
-      andereJahre: "Les autres années, il y en a {n}. En 2026, certains sont supprimés parce qu’ils tombent certains jours de la semaine.",
+      andereJahre: "La plupart des autres années, il y en a {n}. En 2026, certains sont supprimés parce qu’ils tombent certains jours de la semaine.",
       uneinheitlich: "{kanton} : les jours fériés ne sont pas les mêmes partout, ils varient selon la commune ou le district. Merci de vérifier auprès de la commune.",
       unsicher: "Cette liste n’est pas confirmée par une source du canton. Merci de vérifier auprès du canton.",
       erklaerung: "Sont comptés les jours fériés assimilés au dimanche, pas tous les jours de congé. Le contrat ou la CCT règle s’ils sont payés ; le 1er août est payé (Cst. art. 110, al. 3).",

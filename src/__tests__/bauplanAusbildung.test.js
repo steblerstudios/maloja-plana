@@ -189,7 +189,7 @@ describe('Bauplan Ausbildung & Arbeit · Feiertage am Arbeitsort (dritter Vergle
   it('AI: Vorbehalt «nicht bestätigt»; AR: 2026 nur 7, sonst 8', () => {
     expect(ft('AI')).toContain('data-teil="feiertage-unsicher"');
     expect(ft('AR')).toContain('7 Feiertage 2026, noch');
-    expect(ft('AR')).toContain('In anderen Jahren sind es 8');
+    expect(ft('AR')).toContain('In den meisten anderen Jahren sind es 8');
     expect(ft('ZH')).not.toContain('feiertage-andere-jahre');
   });
   it('Glarus: Näfelser Fahrt ohne erfundenes Datum', () => {
@@ -203,7 +203,7 @@ describe('Bauplan Ausbildung & Arbeit · Feiertage am Arbeitsort (dritter Vergle
 describe('Bauplan Ausbildung & Arbeit · Ideen 1 und 2 (29.11.2026)', () => {
   it('Stundenlohn unter dem Meterstab: bei Netto (Maria) als Schätzung, bei Brutto ohne', () => {
     const netto = kapitel(DEMO_DATA);
-    expect(netto).toMatch(/data-teil="lohn-stunde" data-geschaetzt="ja"[^>]*>≈ CHF [\d.]+ pro Stunde, aus dem geschätzten Bruttolohn/);
+    expect(netto).toMatch(/data-teil="lohn-stunde" data-geschaetzt="ja"[^>]*>≈ CHF \d+ pro Stunde, aus dem geschätzten Bruttolohn\. Für einen Vergleich mit dem Mindestlohn den Bruttolohn erfassen\./);
     const brutto = kapitel(mit({ finanzen: { monthlyIncome: '7000', incomeType: 'brutto' } }));
     expect(brutto).toMatch(/data-teil="lohn-stunde" data-geschaetzt="nein"[^>]*>CHF 38\.46 pro Stunde/);
   });
@@ -214,6 +214,15 @@ describe('Bauplan Ausbildung & Arbeit · Ideen 1 und 2 (29.11.2026)', () => {
     expect(rand).toContain('data-weg="zu-versicherungen"');
     const ohne = kapitel(mit({ versicherungen: { uvg: 'private', ktg: 'none', bvgInsurer: '' } }));
     expect(ohne).not.toContain('data-rand="ueber-stelle-versichert"');
+  });
+});
+
+describe('Bauplan Ausbildung & Arbeit · Fachprüfung 29.11.2026', () => {
+  it('ohne Arbeitsort: Wohnkanton nur als Annahme, mit Weg nach Finanzen', () => {
+    const html = kapitel(mit({ finanzen: { workCanton: '' } }));
+    expect(html).toContain('data-teil="arbeitsort-annahme"');
+    expect(html).toContain('gezeigt für den Wohnkanton Zürich');
+    expect(kapitel(DEMO_DATA)).not.toContain('data-teil="arbeitsort-annahme"');
   });
 });
 
