@@ -60,7 +60,8 @@ export const Meterstab = ({ palette, state = null, groesse = 'gross', fillColor,
   }
   if (state) {
     if (brancheLohn && brancheLohn < max) kinder.push(h('line', { key: 'branche', 'data-teil': 'meterstab-branche', x1: G.x - 6, x2: G.x + G.b + 6, y1: y(brancheLohn), y2: y(brancheLohn), stroke: palette.text, strokeWidth: klein ? 1 : 2, strokeDasharray: klein ? undefined : '4 2' }));
-    const punkt = state.rel === 'above' ? palette.sage : state.rel === 'below' ? palette.gold : palette.mid;
+    // A11y-Prüfung 29.11.2026: die dunklen Varianten halten 3:1 als Grafik (gold hell nur 2,19:1).
+    const punkt = state.rel === 'above' ? (palette.sageDeep || palette.sage) : state.rel === 'below' ? (palette.goldDeep || palette.gold) : palette.mid;
     kinder.push(h('circle', { key: 'median', 'data-teil': 'meterstab-median', cx: G.punktX, cy: y(state.median), r: G.r, fill: punkt, stroke: palette.surface, strokeWidth: 2 }));
     if (!klein && state.mindestlohn && state.mindestlohn.monat < max) {
       kinder.push(h('text', { key: 'ml', 'data-teil': 'meterstab-mindestlohn', x: G.x - 10, y: y(state.mindestlohn.monat) + 7, textAnchor: 'middle', fontSize: 20, fontWeight: 700,
@@ -70,25 +71,25 @@ export const Meterstab = ({ palette, state = null, groesse = 'gross', fillColor,
   // Beschriftungen (gross, mit Lohn). Links: Ihr Lohn, Mindestlohn, Bereichsnamen. Rechts: Median, Branche, P90, P10.
   if (!klein && state && beschriftung) {
     const b = beschriftung;
-    const schrift = (teil, s, x, yy, anker, farbe, fett = false, gr = 11) => h('text', { key: 'b-' + teil, 'data-beschriftung': teil, x, y: yy, textAnchor: anker, fontSize: gr, fontWeight: fett ? 600 : 400, fill: farbe }, s);
+    const schrift = (teil, s, x, yy, anker, farbe, fett = false, gr = 12) => h('text', { key: 'b-' + teil, 'data-beschriftung': teil, x, y: yy, textAnchor: anker, fontSize: gr, fontWeight: fett ? 600 : 400, fill: farbe }, s);
     const links = [{ teil: 'sie', y: y(state.incomeVergleich) }];
     if (state.mindestlohn && state.mindestlohn.monat < max) links.push({ teil: 'mindestlohn', y: y(state.mindestlohn.monat) });
     const grenzen = [min, p10, state.median, p90, max];
     b.zonen.forEach((_, i) => links.push({ teil: 'zone' + i, y: y((grenzen[i] + grenzen[i + 1]) / 2), i }));
-    for (const m of ohneUeberlappung(links, 28)) {
+    for (const m of ohneUeberlappung(links, 32)) {
       if (m.teil === 'sie') {
-        kinder.push(schrift('sie', b.sie + ' ' + betrag(state.incomeVergleich), G.x - 10, m.y + 4, 'end', palette.text, true, 12));
-        kinder.push(schrift('sie-100', b.auf100, G.x - 10, m.y + 17, 'end', palette.mid, false, 10));
-      } else if (m.teil === 'mindestlohn') kinder.push(schrift('mindestlohn', b.mindestlohn, G.x - 24, m.y + 4, 'end', palette.mid, false, 10));
+        kinder.push(schrift('sie', b.sie + ' ' + betrag(state.incomeVergleich), G.x - 10, m.y + 4, 'end', palette.text, true, 13));
+        kinder.push(schrift('sie-100', b.auf100, G.x - 10, m.y + 18, 'end', palette.mid, false, 11));
+      } else if (m.teil === 'mindestlohn') kinder.push(schrift('mindestlohn', b.mindestlohn, G.x - 24, m.y + 4, 'end', palette.mid, false, 12));
       else {
         // Bereich mit seinen Beträgen darunter (Stebler Studios 29.11.2026: «bei den oberen Zehntel, unterer Bereich gerne noch Zahlen dazu»).
-        kinder.push(schrift(m.teil, b.zonen[m.i], G.x - 10, m.y, 'end', palette.mid, false, 10));
-        if (b.spannen) kinder.push(schrift(m.teil + '-betrag', b.spannen[m.i], G.x - 10, m.y + 12, 'end', palette.mid, false, 9));
+        kinder.push(schrift(m.teil, b.zonen[m.i], G.x - 10, m.y, 'end', palette.mid, false, 12));
+        if (b.spannen) kinder.push(schrift(m.teil + '-betrag', b.spannen[m.i], G.x - 10, m.y + 14, 'end', palette.mid, false, 11));
       }
     }
     const rechts = [{ teil: 'median', y: y(state.median) - 8 }];
     if (brancheLohn && brancheLohn < max) rechts.push({ teil: 'branche', y: y(brancheLohn) + 14 });
-    for (const m of ohneUeberlappung(rechts, 14)) {
+    for (const m of ohneUeberlappung(rechts, 16)) {
       if (m.teil === 'median') kinder.push(schrift('median', b.median + ' ' + betrag(state.median), G.punktX + 12, m.y, 'start', palette.text, true));
       else if (m.teil === 'branche') kinder.push(schrift('branche', b.branche + ' ' + betrag(brancheLohn), G.punktX + 12, m.y, 'start', palette.mid));
     }
@@ -117,7 +118,7 @@ export const Treppe = ({ palette, lage = null, groesse = 'gross', fillColor }) =
       key: 's' + i, 'data-stufe': i, 'data-erreicht': erreicht ? 'ja' : 'nein', ...(absatz ? { 'data-absatz': i } : {}),
       x, y: G.boden - G.sh * i, width: w, height: G.sh * i,
       fill: erreicht ? fill : 'none', opacity: erreicht && !heute ? 0.7 : 1,
-      stroke: erreicht ? fill : palette.border, strokeWidth: klein ? 0.6 : 1.2, strokeDasharray: erreicht ? undefined : (klein ? '1.5 1.5' : '3 3'),
+      stroke: erreicht ? fill : palette.mid, strokeWidth: klein ? 0.6 : 1.2, strokeDasharray: erreicht ? undefined : (klein ? '1.5 1.5' : '3 3'),
     }));
     if (heute) punkt = { cx: x + w / 2, cy: G.boden - G.sh * i - G.r - 1 };
     x += w;
@@ -141,7 +142,9 @@ export const Sonne = ({ palette, ferien = null, farbe }) => {
   const breite = anzahl > 30 ? 3 : anzahl > 16 ? 4 : 6;
   const strahlen = Array.from({ length: anzahl }, (_, i) => {
     const w = -Math.PI / 2 + i * 2 * Math.PI / anzahl, c = Math.cos(w), s = Math.sin(w), bezogen = i < grau;
-    return h('line', { key: 's' + i, 'data-strahl': i, 'data-bezogen': bezogen ? 'ja' : 'nein', x1: cx + (r + 8) * c, y1: cy + (r + 8) * s, x2: cx + (r + 34) * c, y2: cy + (r + 34) * s,
+    // Bezogene Strahlen grau UND kürzer (A11y-Prüfung 29.11.2026: nicht nur über die Farbe).
+    const lang_ = bezogen ? 18 : 34;
+    return h('line', { key: 's' + i, 'data-strahl': i, 'data-bezogen': bezogen ? 'ja' : 'nein', x1: cx + (r + 8) * c, y1: cy + (r + 8) * s, x2: cx + (r + lang_) * c, y2: cy + (r + lang_) * s,
       stroke: !ferien || bezogen ? palette.border : gold, strokeWidth: breite, strokeLinecap: 'round', strokeDasharray: ferien ? undefined : '3 4' });
   });
   return h('svg', { viewBox: '0 0 140 140', 'aria-hidden': 'true', 'data-teil': 'sonne', 'data-leer': ferien ? 'nein' : 'ja', 'data-strahlen': anzahl, style: svgStil('gross', 160) },

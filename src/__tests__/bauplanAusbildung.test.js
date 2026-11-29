@@ -170,8 +170,12 @@ describe('Bauplan Ausbildung & Arbeit · Feiertage am Arbeitsort (dritter Vergle
     expect((html.match(/data-teil="kalenderblatt"/g) || []).length).toBe(9);
     expect((html.match(/data-vorbei="ja"/g) || []).length).toBe(7);
     expect(html).toMatch(/data-feiertag="weihnacht" data-vorbei="nein" data-naechster="ja"/);
+    // A11y-Prüfung 29.11.2026: Datum und Zustand für Screenreader, der Name bleibt lesbar (nur das Blatt ist blass).
+    expect(html).toContain('Freitag, 25. Dezember, nächster Feiertag');
+    expect(html).toContain('Donnerstag, 1. Januar, vorbei');
+    expect(html).toContain('role="list"');
     expect((html.match(/data-feiertag="/g) || []).length).toBe(9);
-    for (const n of ['Neujahrstag', 'Tag der Arbeit (1. Mai)', 'Stephanstag']) expect(html).toContain(n);
+    for (const n of ['Neujahrstag', 'Tag der Arbeit', 'Stephanstag']) expect(html).toContain(n);
     expect(html).toContain('dem Sonntag gleichgestellt');
     expect(html).toContain('data-belege');
   });
@@ -185,7 +189,7 @@ describe('Bauplan Ausbildung & Arbeit · Feiertage am Arbeitsort (dritter Vergle
   it('AI: Vorbehalt «nicht bestätigt»; AR: 2026 nur 7, sonst 8', () => {
     expect(ft('AI')).toContain('data-teil="feiertage-unsicher"');
     expect(ft('AR')).toContain('7 Feiertage 2026, noch');
-    expect(ft('AR')).toContain('In anderen Jahren 8');
+    expect(ft('AR')).toContain('In anderen Jahren sind es 8');
     expect(ft('ZH')).not.toContain('feiertage-andere-jahre');
   });
   it('Glarus: Näfelser Fahrt ohne erfundenes Datum', () => {

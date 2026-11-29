@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { text, weight, space, leading, radius } from '../../config/tokens.js';
+import { text, weight, space, leading, radius, visuallyHiddenStyle } from '../../config/tokens.js';
 import { bereichFillColor } from '../../data/lebensbereiche.js';
 import { CHAPTER_KEYS } from '../../config/constants.js';
 import { BRANCHENLOHN } from '../../data/branchenLohn.js';
@@ -50,7 +50,7 @@ export const AusbildungTreppenhaus = ({ palette, t, lohn, treppe, ferien, pensum
   const loc = SPRACHE[lang] || 'de-CH';
   const boden = { height: HOCH + 'px', display: 'flex', alignItems: 'flex-end', justifyContent: 'center', borderBottom: '1px solid ' + palette.mid };
   const spalte = (teil, breite = BILD) => ({ 'data-teil': teil, style: { flex: '0 1 ' + breite + 'px', minWidth: 0, display: 'flex', flexDirection: 'column', marginBottom: space.md + 'px' } });
-  const zahlDiv = (key, wert) => h('div', { 'data-instrument-zahl': key, 'aria-live': 'polite', style: { ...zahlStil, color: palette.text, marginTop: space.xs + 'px', overflowWrap: 'anywhere' } }, wert);
+  const zahlDiv = (key, wert) => h('div', { 'data-instrument-zahl': key, style: { ...zahlStil, color: palette.text, marginTop: space.xs + 'px', overflowWrap: 'anywhere' } }, wert);
   const bezug = (s, teil) => s && h('div', { 'data-teil': teil, style: { fontSize: text.sm, color: palette.text, marginTop: '2px', lineHeight: leading.tight } }, s);
   const detail = (s, teil) => s && h('div', { 'data-teil': teil, style: { fontSize: text.xs, color: palette.mid, marginTop: '2px', lineHeight: leading.normal } }, s);
   const datum = (iso) => new Date(iso + 'T12:00:00').toLocaleDateString(loc, { day: 'numeric', month: 'long', year: 'numeric' });
@@ -157,7 +157,7 @@ export const AusbildungFeiertage = ({ palette, t, kanton, lang = 'de', heute = n
   const f = kanton ? FEIERTAGE[kanton] : null;
   const klein = { fontSize: text.xs, color: palette.mid, lineHeight: leading.normal, margin: space.xs + 'px 0 0' };
   const name = kanton ? getCantonName(kanton, t) : '';
-  const titel = h('div', { 'data-teil': 'feiertage-titel', style: { fontSize: text.sm, fontWeight: weight.semi, color: palette.text } },
+  const titel = h('h3', { 'data-teil': 'feiertage-titel', style: { margin: 0, fontSize: text.sm, fontWeight: weight.semi, color: palette.text } },
     f ? t('ausbildungZuhause.feiertage.titel', { kanton: name }) : t('ausbildungZuhause.feiertage.titelOhne'));
   if (!f) return h('div', { 'data-teil': 'ausbildung-feiertage', 'data-feiertage': 'ohne-kanton' }, titel, h('p', { style: klein }, t('ausbildungZuhause.feiertage.ohneKanton')));
   const quelle = f.url.includes('seco.admin.ch') ? t('ausbildungZuhause.feiertage.quelleSeco', { url: f.url }) : t('ausbildungZuhause.feiertage.quelleKanton', { kanton: name, url: f.url });
@@ -176,15 +176,19 @@ export const AusbildungFeiertage = ({ palette, t, kanton, lang = 'de', heute = n
             h('div', { 'data-teil': 'feiertage-anzahl', style: { fontSize: text.lg, fontWeight: weight.semi, color: palette.text, marginTop: space.xs + 'px' } },
               t(String(heute.getFullYear()) === String(FEIERTAGE_JAHR) ? 'ausbildungZuhause.feiertage.anzahlNoch' : 'ausbildungZuhause.feiertage.anzahl', { n: f.n26, jahr: FEIERTAGE_JAHR, m: kommend.length })),
             f.n !== f.n26 && h('p', { 'data-teil': 'feiertage-andere-jahre', style: klein }, t('ausbildungZuhause.feiertage.andereJahre', { n: f.n })),
-            h('ul', { 'data-teil': 'feiertage-liste', style: { listStyle: 'none', padding: 0, margin: space.sm + 'px 0 0', display: 'flex', flexWrap: 'wrap', gap: space.sm + 'px' } },
+            h('ul', { 'data-teil': 'feiertage-liste', role: 'list', style: { listStyle: 'none', padding: 0, margin: space.sm + 'px 0 0', display: 'flex', flexWrap: 'wrap', gap: space.sm + 'px' } },
               tage.map(({ k, iso }) => {
                 const vorbei = !!iso && iso < heuteIso;
+                const datum = iso ? new Date(iso + 'T12:00:00').toLocaleDateString(SPRACHE[lang] || 'de-CH', { weekday: 'long', day: 'numeric', month: 'long' }) : '';
+                // A11y-Prüfung 29.11.2026: das Datum steht im Kalenderblatt (aria-hidden) — darum als versteckter Text dazu, ebenso
+                // «vorbei» und «nächster Feiertag». Blass wird nur das Blatt; der Name bleibt lesbar und ist bei «vorbei» durchgestrichen.
                 return h('li', { key: k, 'data-feiertag': k, 'data-vorbei': vorbei ? 'ja' : 'nein', ...(k === naechster ? { 'data-naechster': 'ja' } : {}),
-                  style: { width: '88px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px', opacity: vorbei ? 0.45 : 1 } },
-                  h('div', { style: { padding: '3px', borderRadius: radius.md + 'px', border: '2px solid ' + (k === naechster ? palette.text : 'transparent') } },
+                  style: { width: '88px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px' } },
+                  h('div', { style: { padding: '3px', borderRadius: radius.md + 'px', border: '2px solid ' + (k === naechster ? palette.text : 'transparent'), opacity: vorbei ? 0.45 : 1 } },
                     iso ? h(Kalenderblatt, { iso, palette, locale: SPRACHE[lang] || 'de-CH', klein: true })
                       : h('div', { style: { width: '48px', height: '56px', border: '1px dashed ' + palette.border, borderRadius: radius.sm + 'px' } })),
-                  h('span', { lang, style: { fontSize: text.xs, color: palette.text, textAlign: 'center', lineHeight: leading.tight, maxWidth: '100%', overflowWrap: 'anywhere', hyphens: 'auto' } }, t('feiertage.' + k)),
+                  h('span', { lang, style: { fontSize: text.xs, color: vorbei ? palette.mid : palette.text, textDecoration: vorbei ? 'line-through' : 'none', textAlign: 'center', lineHeight: leading.tight, maxWidth: '100%', overflowWrap: 'anywhere', hyphens: 'auto' } }, t('feiertage.' + k)),
+                  h('span', { style: visuallyHiddenStyle }, [datum, vorbei && t('ausbildungZuhause.feiertage.vorbeiSr'), k === naechster && t('ausbildungZuhause.feiertage.naechsterSr')].filter(Boolean).join(', ')),
                   !iso && h('span', { style: { fontSize: text.xs, color: palette.mid, textAlign: 'center', lineHeight: leading.tight } }, t('ausbildungZuhause.feiertage.ohneDatum')));
               })));
         })()),
@@ -221,8 +225,9 @@ export const AusbildungZuhause = ({ palette, t, ausbildung, allData, onNavigate,
     type: 'button', className: 'mp-link', 'data-weg': key, onClick: ziel,
     style: { ...linkStil(palette), minHeight: '44px', fontSize: text.sm, padding: 0, textAlign: 'left' },
   }, label + ' ›');
-  const aendern = (wort = 'aendern', k = 'employer') => angaben && !angaben.offen(k) && h('button', {
-    type: 'button', className: 'mp-link', 'data-aendern': k, onClick: () => angaben.umschalten(k),
+  // `wofuer`: was geändert wird, für Screenreader (A11y-Prüfung 29.11.2026: fünfmal «ändern ›» war nicht unterscheidbar).
+  const aendern = (wort = 'aendern', k = 'employer', wofuer = null) => angaben && !angaben.offen(k) && h('button', {
+    type: 'button', className: 'mp-link', 'data-aendern': k, onClick: () => angaben.umschalten(k), ...(wofuer ? { 'aria-label': wofuer + ': ' + t('wohnenKopf.' + wort) } : {}),
     style: { ...linkStil(palette), minHeight: '44px', fontSize: text.sm, padding: 0, fontWeight: weight.semi, color: palette.sandDeep || palette.goldDeep, textDecoration: 'none' },
   }, t('wohnenKopf.' + wort) + ' ›');
   const formular = (k = 'employer') => angaben && angaben.offen(k) && h('div', { key: 'f-' + k, 'data-szene-formular': k, style: { margin: space.sm + 'px 0' } }, angaben.formular(k));
@@ -289,7 +294,7 @@ export const AusbildungZuhause = ({ palette, t, ausbildung, allData, onNavigate,
     // Formen (29.11.2026): Häuschen nur bei Wohnen, Münzen nur bei der Steuer — hier die Waage (Zeichen des Mindestlohns)
     // und der Helm (Leitform des Kapitels), in Haselnuss.
     h('div', { 'data-teil': 'ausbildung-vergleich', style: { marginTop: space.md + 'px' } },
-      h('div', { 'data-teil': 'vergleich-titel', style: { margin: space.lg + 'px 0 ' + space.xs + 'px', fontSize: text.sm, fontWeight: weight.semi, color: palette.text } }, t('ausbildungZuhause.vergleich.titel')),
+      h('h3', { 'data-teil': 'vergleich-titel', style: { margin: space.lg + 'px 0 ' + space.xs + 'px', fontSize: text.sm, fontWeight: weight.semi, color: palette.text } }, t('ausbildungZuhause.vergleich.titel')),
       h(KantonsVergleich, { palette, t, kanton: arbeitsKanton(allData).kanton || '', isDarkMode, ebenen: ['mindestlohn', 'alq'], formen: { mindestlohn: 'waage', alq: 'helm' },
         texte: 'ausbildungZuhause.vergleich', ohneRang: ['mindestlohn'],
         // Die Atlastexte sind deutsch: Wörter aus den Übersetzungen, Zahlen aus dem Atlas.
@@ -301,16 +306,18 @@ export const AusbildungZuhause = ({ palette, t, ausbildung, allData, onNavigate,
 ),
     // 5 · Ausprobieren (Runde 6, wie «andere Miete» bei Wohnen): der Meterstab oben folgt; nichts wird gespeichert.
     lohnEcht.vergleichbar && h('div', { 'data-teil': 'lohn-ausprobieren', style: { marginTop: space.md + 'px', borderTop: '1px solid ' + palette.border + '88', paddingTop: space.sm + 'px' } },
-      h('div', { style: { fontSize: text.sm, fontWeight: weight.semi, color: palette.text } }, t('ausbildungZuhause.probe.titel')),
+      h('h3', { style: { margin: 0, fontSize: text.sm, fontWeight: weight.semi, color: palette.text } }, t('ausbildungZuhause.probe.titel')),
       h('label', { htmlFor: 'ausbildung-probe', style: { display: 'block', fontSize: text.xs, color: palette.mid, marginTop: space.xs + 'px' } }, t('ausbildungZuhause.probe.label')),
       h('div', { style: { display: 'flex', alignItems: 'center', gap: space.sm + 'px', flexWrap: 'wrap' } },
+        // A11y-Prüfung 29.11.2026: Betrag als Wert ansagen, Hinweis verknüpfen, Sand dunkel (Kontrast), 44 px hoch; kein zweites aria-live.
         h('input', { id: 'ausbildung-probe', type: 'range', min: 3000, max: 13000, step: 50, value: probe ?? Math.round(lohnEcht.state.income / 50) * 50,
-          onChange: (e) => setProbe(Number(e.target.value)), style: { flex: '1 1 200px', accentColor: palette.sand } }),
-        h('span', { 'data-teil': 'probe-wert', 'aria-live': 'polite', style: { fontSize: text.lg, fontWeight: weight.semi, color: palette.text, fontVariantNumeric: 'tabular-nums' } },
+          'aria-valuetext': betrag(probe ?? Math.round(lohnEcht.state.income / 50) * 50), 'aria-describedby': 'ausbildung-probe-hinweis',
+          onChange: (e) => setProbe(Number(e.target.value)), style: { flex: '1 1 200px', minHeight: '44px', accentColor: palette.sandDeep || palette.sand } }),
+        h('span', { 'data-teil': 'probe-wert', style: { fontSize: text.lg, fontWeight: weight.semi, color: palette.text, fontVariantNumeric: 'tabular-nums' } },
           betrag(probe ?? Math.round(lohnEcht.state.income / 50) * 50)),
         probe != null && h('button', { type: 'button', className: 'mp-link', 'data-teil': 'probe-zurueck', onClick: () => setProbe(null),
           style: { ...linkStil(palette), minHeight: '44px', fontSize: text.sm, padding: 0 } }, t('ausbildungZuhause.probe.zurueck') + ' ›')),
-      h('p', { style: { ...klein, margin: space.xs + 'px 0 0' } }, t('ausbildungZuhause.probe.hinweis'))),
+      h('p', { id: 'ausbildung-probe-hinweis', style: { ...klein, margin: space.xs + 'px 0 0' } }, t('ausbildungZuhause.probe.hinweis'))),
     // 6 · Rand wie Wohnen (Runde 6, 29.11.2026): die eigenen Angaben mit Zeichen, je «ändern ›» am Ort. Die Wege zu anderen
     // Seiten stehen wie bei Wohnen unter «Passend».
     (() => {
@@ -331,10 +338,10 @@ export const AusbildungZuhause = ({ palette, t, ausbildung, allData, onNavigate,
       return h(React.Fragment, null,
         h('div', { 'data-teil': 'ausbildung-rand', style: { display: 'flex', flexWrap: 'wrap', gap: space.md + 'px ' + space.xl + 'px', borderTop: '1px solid ' + palette.border + '88', paddingTop: space.sm + 'px', marginTop: space.md + 'px' } },
           randStueck('ausbildung', 'ausbildung', abschluss || feldName(t, 'educationLevel'), schule || leer,
-            weg(t('ausbildungZuhause.rand.lebenslaufWeg'), () => onNavigate('cv'), 'cv'), aendern(abschluss || schule ? 'aendern' : 'ergaenzen', 'schoolName')),
-          randStueck('sprachen', 'globe', feldName(t, 'languages'), sprachen || leer, aendern(sprachen ? 'aendern' : 'ergaenzen', 'languages')),
-          randStueck('bewilligung', 'document', feldName(t, 'workPermit'), bewilligung || leer, aendern(bewilligung ? 'aendern' : 'ergaenzen')),
-          randStueck('arbeitgeber-adresse', 'home', feldName(t, 'employerAddress'), adresse || leer, aendern(adresse ? 'aendern' : 'ergaenzen')),
+            weg(t('ausbildungZuhause.rand.lebenslaufWeg'), () => onNavigate('cv'), 'cv'), aendern(abschluss || schule ? 'aendern' : 'ergaenzen', 'schoolName', feldName(t, 'educationLevel'))),
+          randStueck('sprachen', 'globe', feldName(t, 'languages'), sprachen || leer, aendern(sprachen ? 'aendern' : 'ergaenzen', 'languages', feldName(t, 'languages'))),
+          randStueck('bewilligung', 'document', feldName(t, 'workPermit'), bewilligung || leer, aendern(bewilligung ? 'aendern' : 'ergaenzen', 'employer', feldName(t, 'workPermit'))),
+          randStueck('arbeitgeber-adresse', 'home', feldName(t, 'employerAddress'), adresse || leer, aendern(adresse ? 'aendern' : 'ergaenzen', 'employer', feldName(t, 'employerAddress'))),
           // Spiegel (29.11.2026, «1 und 2 bauen»), wie «Hausrat · Haftpflicht versichert» bei Wohnen: was die Stelle mitbringt,
           // nur Namen, der Weg führt zu Versicherungen & Vorsorge. Nur mit Angaben.
           versichert.length > 0 && randStueck('ueber-stelle-versichert', 'versicherungen', t('ausbildungZuhause.rand.versichertTitel'),
