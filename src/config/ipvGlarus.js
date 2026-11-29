@@ -331,7 +331,9 @@ export function ipvGlarus(data, hh, ipvData, youngAdultsCount, orientierung) {
   return ergebnisMitAnspruch({
     ...gemeinsam, annual, maxAnnual, youngAdultsCount,
     extra: { ...gemeinsam.extra, anmeldefristVorbei: fristVorbei, fristNichtAbgezogenKey: 'ipv.glFristNichtAbgezogen' },
-    noteKey: fristVorbei ? 'ipv.glFristVorbei' : 'ipv.glFristLaeuft',
+    // Ab 2028 automatisch (Merkblatt IPV 2027, Ziff. 8: Landsgemeinde 3.5.2026) — nach der Frist 2027 darf der Text
+    // keinen Antrag bis 31. Januar 2028 ankündigen (swiss-precision-pruefer 29.11.2026).
+    noteKey: fristVorbei ? (jahr >= 2027 ? 'ipv.glFristVorbeiAuto' : 'ipv.glFristVorbei') : 'ipv.glFristLaeuft',
     noteParams: { jahr, folgejahr: jahr + 1 },
   });
 }

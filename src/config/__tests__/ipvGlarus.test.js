@@ -278,7 +278,8 @@ describe('K31 calculateIPV für GL (App-Angaben → Modell)', () => {
       vi.useFakeTimers(); vi.setSystemTime(new Date('2027-01-31T23:59:00'));
       expect(calculateIPV(person())).toMatchObject({ noteKey: 'ipv.glFristLaeuft', anmeldefristVorbei: false, noteParams: { jahr: 2027, folgejahr: 2028 } });
       vi.setSystemTime(new Date('2027-02-01T00:00:01'));
-      expect(calculateIPV(person())).toMatchObject({ noteKey: 'ipv.glFristVorbei', anmeldefristVorbei: true });
+      // Ab 2028 automatisch (Merkblatt IPV 2027, Ziff. 8): kein Hinweis auf eine Frist 31.01.2028.
+      expect(calculateIPV(person())).toMatchObject({ noteKey: 'ipv.glFristVorbeiAuto', anmeldefristVorbei: true, noteParams: { jahr: 2027, folgejahr: 2028 } });
     });
     it('Jahrgang: 2000 ist 2027 erwachsen (31.12.2026 über 25), 2001 nicht; Kind 2027 geboren zählt nicht', () => {
       vi.useFakeTimers(); vi.setSystemTime(new Date('2027-03-01T12:00:00'));
