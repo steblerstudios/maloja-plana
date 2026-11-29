@@ -172,3 +172,10 @@ gesenkt** (formAbweichung 2 → 1, ohneZuhause 5 → 4). Der Satz «≈ 8'431 im
 steht als grosse Zahl der Kachel, «davon Bund» im Text. Wächter +2 Tests (Gegenprobe rot), drei alte Tests auf den Entscheid
 nachgeführt. Volltest 10'415 grün, Lint 0 Fehler, Build ok. Browser Maria: Übersicht hell und dunkel (Stapel 24 × 77, Schwein 64 px).
 Die Lohn-Kachel (Ausbildung & Arbeit) bleibt Barometer, solange das Lohn-Zuhause offen ist.⟩
+
+⟨29.11.2026, Stebler Studios, nach der Skizze `docs/design/finanzen-mehr-dazu.html`: **«Mehr dazu» auflösen wie Wohnen.**
+**1B** — der Regler «anderer Lohn» steht offen unter Sparschwein und Rand. **2A** — Dreier-Set «Kanton im Vergleich» mit
+**Steuern bei 80'000 · Prämie Erwachsene · Prämienlast nach Verbilligung** (alle drei mit Wert für jeden Kanton).
+Mindestlohn **nicht** bei Finanzen: er gehört zum Lohn-Zuhause, der Auftrag für Ausbildung & Arbeit läuft im Überblick.
+**Offen:** die Visualisierung des Sets ist «noch nicht ideal» — vor dem Bauen eine zweite Skizze. Vorher auf `main` nachgezogen
+(Merge `4e0bef38`, 4 Konflikte, Volltest grün).⟩
