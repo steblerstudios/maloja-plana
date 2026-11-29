@@ -249,11 +249,41 @@ Die zweite steht darunter: **offen, wenn sie zur Person passt, sonst zugeklappt*
 |---|---|---|---|
 | Basis | **Person**: neu, 3 fehlen | **Familie**: Kinderzulage · Kita-Abzug · Alimente | 3 |
 | Versicherungen | **Versicherungen**: Gebäudeversicherung + 2 fehlen | **Vorsorge**: Kapitalbezug · Pflegeheim + 1 fehlt | 3 |
-| Ausbildung & Arbeit | **Ausbildung**: neu, 3 fehlen | **Arbeit**: Arbeitslosenquote · Mindestlohn · Feiertage | 3 |
+| Ausbildung & Arbeit | **Arbeit**: Arbeitslosenquote · Mindestlohn · Feiertage | **Ausbildung**: neu, 3 fehlen | 3 |
 | Gesundheit (`notfall`) | **Gesundheit**: Prämie · Prämienlast · IPV-Bezugsquote | **Notfall**: neu, 3 fehlen | 3 |
 
 Welche Reihe oben steht und wann «passend» gilt (Kinder erfasst, Alter, in Ausbildung …), legt der Bau fest. Hier ist nur
 der Vorschlag notiert. Die Reihenfolge Ausbildung/Arbeit ist offen.
+
+### 10b · Prüfung der Kandidaten für die neuen Reihen (2 × swiss-precision-pruefer, 29.11.2026 abends)
+
+Werte gesichert in `docs/design/kantonsvergleich-daten/` (eine JSON je Kandidat, mit Quelle, URL, Definition).
+
+| Reihe | Nr | Kandidat | alle 26 | Stand | Spanne (CH) | Falle | Empfehlung |
+|---|---|---|---|---|---|---|---|
+| Person | P1 | Amtssprache(n) | nein, keine Übersicht | – | – | Sprache des Kantons ≠ Sprache der Gemeinde (BE, FR, VS, GR) | erst nach Erhebung aus 26 Verfassungen |
+| Person | P2 | Anmeldefrist nach Umzug | nein | – | – | je Kanton oder Gemeinde verschieden | nur nach 26 Gesetzen |
+| Person | P3 | Lebenserwartung bei Geburt | ja, BFS | 2018/2023 | 80,5–83,7 J. (CH M 81,6 / F 85,5) | nur getrennt nach Männern und Frauen; BE mit Moutier | **ja** |
+| Person | P4 | Ausländeranteil | ja, BFS STATPOP (selbst gerechnet) | 31.12.2025 | 13,0–41,9 % (27,7 %) | schwache Aussage, heikel | eher nein |
+| Notfall | N1 | Ärzt:innen Grundversorgung pro 1000 | ja, BFS MAS (selbst gerechnet) | 2024 | 0,60–1,73 (1,08) | nur Praxen, nach Kanton der Praxis | **ja** |
+| Notfall | N2 | Akutbetten pro 1000 | **nein, 21/26** (UR, OW, NW, SH, AI gesperrt) | 2025 | – | Zentrumsspitäler | **nein** |
+| Notfall | N3 | Nutzung der Notfallstationen pro 1000 | ja, Obsan | 2025 | 109–383 (237) | Nutzung, keine Qualität; mehr ist nicht besser | **ja**, mit Erklärsatz |
+| Notfall | N4 | Rettungsdienst | nein | – | – | – | nein |
+| Notfall | N5 | Apotheken pro 100'000 | ja, BFS T 14.04.05.02 | 2023 | 2,6–58,1 (20,5) | Selbstdispensation in der Deutschschweiz | **ja**, mit Erklärsatz |
+| Ausbildung | A1 | Gymnasiale Maturitätsquote | ja, BFS | Mittel 2023–2025 | 12,8–34,4 % (23,5 %) | keine Qualitätsaussage (Lehre vs. Gymnasium) | **ja** |
+| Ausbildung | A2 | Stipendien: Anteil Bezüger:innen | ja, BFS | 2025 | 2,7–14,3 % (7,1 %) | viele Bezüger:innen ≠ hohe Beträge | **ja** (evtl. mit Median-Betrag) |
+| Ausbildung | A3 | Gymnasium 3 oder 4 Jahre | nicht belegt (EDK/IDES gesperrt) | – | – | – | nein |
+| Ausbildung | A4 | Abschlussquote Sek II | ja, BFS (**Vorergebnisse**) | Mittel 2023–2025 | 86,0–95,1 % (90,8 %) | enge Spanne | möglich |
+| Ausbildung | A5 | Berufsmaturitätsquote | ja, BFS | 2024 | 8,8–22,0 % (15,2 %) | läuft gegen A1; nur zusammen mit A1 | möglich |
+| Versicherungen | S1 | Hausrat gegen Feuer obligatorisch | nein, nur VD und NW belegt | 2026 | – | Rest nicht belegt | erst nach 26 Gesetzen |
+| Versicherungen | S2 | Elementar-/Erdbebendeckung | keine Unterscheidung | – | – | Elementar überall; Erdbeben-Pool freiwillig | **nein** |
+| Versicherungen | S3 | Motorfahrzeugsteuer | nicht belegt amtlich | – | – | nur TCS (privat) | nein |
+| Vorsorge | V7 | Anteil ab 65 | ja, BFS (selbst gerechnet) | 31.12.2025 | 16,7–24,3 % (19,8 %) | hilft Einzelnen wenig | möglich |
+| Vorsorge | V10 | Pflegeheimplätze je 1000 ab 80 | ja, BFS SOMED + STATPOP (selbst gerechnet) | 1.1.2025 | 139,2–289,7 (186,7) | nach Kanton des Heims (AR hoch) | **ja**, mit Hinweis |
+
+**Stand:** Notfall und Ausbildung haben je drei belegte Kandidaten. Bei Vorsorge reicht V10 für drei. Person hat nur einen
+fertig belegten Kandidaten (P3), dazu zwei Erhebungsaufträge (P1, P2). Versicherungen hat ausser der Gebäudeversicherung
+**keinen** belegbaren zweiten oder dritten.
 
 ## 9 · Vorarbeiten vor dem Bau (Stand 29.11.2026, abends)
 

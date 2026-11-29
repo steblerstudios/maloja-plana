@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kantonsvergleich · zwei Reihen · Kandidaten</title>
+<style>
+  :root { --text:#2B2F36; --mid:#5E6670; --bg:#FAF8F4; --karte:#FFFFFF; --linie:#E4E0D8; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:24px 16px 40px; background:var(--bg); color:var(--text);
+         font:15px/1.45 -apple-system, "Segoe UI", system-ui, sans-serif; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  .unter { color:var(--mid); margin:0 0 18px; max-width:78ch; }
+  .kapitel { background:var(--karte); border:1px solid var(--linie); border-radius:12px; padding:14px; margin-bottom:16px; }
+  .kapitel h2 { font-size:16px; margin:0 0 10px; display:flex; align-items:center; gap:8px; }
+  .kapitel h2 i { width:14px; height:14px; border-radius:50%; display:inline-block; }
+  .reihe { margin:8px 0 4px; }
+  .reihe-kopf { font-size:13px; color:var(--mid); margin:0 0 6px; }
+  .reihe-kopf b { color:var(--text); }
+  .karten { display:grid; grid-template-columns:repeat(auto-fill, minmax(190px, 1fr)); gap:8px; }
+  .k { border:1px solid var(--linie); border-left:5px solid var(--f); border-radius:9px; padding:8px 10px; font-size:13px; background:#fff; }
+  .k b { display:block; font-size:13.5px; }
+  .k .z { color:var(--mid); }
+  .k.aus { opacity:.55; border-style:dashed; border-left-style:solid; }
+  .m { display:inline-block; margin-top:5px; font-size:11px; padding:1px 7px; border-radius:9px; }
+  .fest { background:#E4EBD8; color:#3B4A1A; }
+  .neu { background:#DCE7F2; color:#22415E; }
+  .erh { background:#F5E6CF; color:#6B4512; }
+  .nein { background:#EEE; color:#555; }
+  details.zu { border-top:1px dashed var(--linie); margin-top:10px; padding-top:8px; }
+  details.zu summary { cursor:pointer; font-size:13px; color:var(--mid); }
+  .fuss { margin-top:12px; font-size:13px; color:var(--mid); }
+</style>
+</head>
+<body>
+<h1>Zwei Reihen · was in die neuen Reihen kommt</h1>
+<p class="unter">Stand 29.11.2026 abends. Die erste Reihe gilt für alle. Die zweite steht darunter, offen wenn sie passt,
+sonst zugeklappt. Neue Kandidaten sind geprüft: <span class="m neu">Vorschlag</span> = belegt, für alle 26 Kantone ·
+<span class="m erh">erheben</span> = gut, aber erst aus 26 Gesetzen zusammentragen · <span class="m nein">fällt weg</span>.
+<span class="m fest">gesetzt</span> = schon entschieden. Zahlen: Spanne der Kantone, in Klammern die Schweiz.</p>
+
+<div id="seite"></div>
+
+<p class="fuss">Ausführlich mit Quellen: docs/design/kantonsvergleich-matrix.md, Abschnitt 10b. Werte: docs/design/kantonsvergleich-daten/.</p>
+
+<script>
+const F = { apfel:'#5A7868', kirsche:'#B96470', heidel:'#6E90B0', traube:'#7E6E93', baumnuss:'#8A6D4B', haselnuss:'#A8895E', hagebutte:'#C67A4A', vogelbeere:'#B0524C' };
+const K = [
+  ['Basis', F.apfel, [
+    ['Person · für alle', F.apfel, [
+      ['Lebenserwartung bei Geburt','80,5–83,7 Jahre (M 81,6 / F 85,5), BFS 2018/2023','neu'],
+      ['Amtssprache(n) des Kantons','aus 26 Verfassungen; Kanton ≠ Gemeinde','erh'],
+      ['Frist für die Anmeldung nach dem Umzug','aus 26 Gesetzen','erh'],
+      ['Ausländeranteil','13,0–41,9 % (27,7 %), schwach und heikel','nein']]],
+    ['Familie · offen mit Kindern', F.kirsche, [
+      ['Kinderzulage','',"fest"],['Abzug für Kinderbetreuung','','fest'],['Alimentenbevorschussung','','fest']], true]]],
+  ['Versicherungen', F.heidel, [
+    ['Versicherungen · für alle', F.heidel, [
+      ['Gebäudeversicherung ja/nein','7 Kantone ohne','fest'],
+      ['Hausrat gegen Feuer obligatorisch','nur VD und NW belegt; 24 Gesetze lesen','erh'],
+      ['Elementar- / Erdbebendeckung','überall gleich, würde doppeln','nein'],
+      ['Motorfahrzeugsteuer','keine amtliche Übersicht','nein']]],
+    ['Vorsorge · offen ab einem Alter', F.traube, [
+      ["Steuer auf Kapitalbezug 100'000 / 500'000",'','fest'],
+      ['Pflegeheim: Gesamtkosten pro Tag','','fest'],
+      ['Pflegeheimplätze je 1000 ab 80','139–290 (187), nach Kanton des Heims','neu'],
+      ['Anteil ab 65','16,7–24,3 % (19,8 %), sagt Einzelnen wenig','neu2']], true]]],
+  ['Ausbildung & Arbeit', F.baumnuss, [
+    ['Arbeit · für alle', F.haselnuss, [
+      ['Arbeitslosenquote','Helm','fest'],['Mindestlohn','Waage','fest'],['Feiertage','Liste','fest']]],
+    ['Ausbildung · offen in Ausbildung', F.baumnuss, [
+      ['Gymnasiale Maturitätsquote','12,8–34,4 % (23,5 %); keine Qualitätsaussage','neu'],
+      ['Stipendien: Anteil Bezüger:innen','2,7–14,3 % (7,1 %)','neu'],
+      ['Abschlussquote Sekundarstufe II','86,0–95,1 % (90,8 %), Vorergebnisse, enge Spanne','neu'],
+      ['Berufsmaturitätsquote','8,8–22,0 % (15,2 %), nur mit Matur zusammen','neu2']], true]]],
+  ['Gesundheit', F.hagebutte, [
+    ['Gesundheit · für alle', F.hagebutte, [
+      ['Prämie Erwachsene','Koffer','fest'],['Prämienlast','Thermometer','fest'],['Bezugsquote Prämienverbilligung','','fest']]],
+    ['Notfall · zugeklappt, bis man ihn braucht', F.vogelbeere, [
+      ['Hausärzt:innen pro 1000','0,60–1,73 (1,08), BFS 2024','neu'],
+      ['Nutzung der Notfallstationen pro 1000','109–383 (237), Obsan 2025; mehr ist nicht besser','neu'],
+      ['Apotheken pro 100 000','2,6–58,1 (20,5), BFS 2023','neu'],
+      ['Spitalbetten','5 Kantone gesperrt','nein']], true]]],
+];
+const MK = { fest:['fest','gesetzt'], neu:['neu','Vorschlag'], neu2:['neu','Reserve'], erh:['erh','erheben'], nein:['nein','fällt weg'] };
+const reihe = ([titel, farbe, karten]) => `<div class="reihe"><p class="reihe-kopf"><b>${titel}</b></p><div class="karten">` +
+  karten.map(([t, z, s]) => `<div class="k ${s==='nein'?'aus':''}" style="--f:${farbe}"><b>${t}</b>${z?`<span class="z">${z}</span><br>`:''}<span class="m ${MK[s][0]}">${MK[s][1]}</span></div>`).join('') + `</div></div>`;
+document.getElementById('seite').innerHTML = K.map(([name, farbe, reihen]) =>
+  `<section class="kapitel"><h2><i style="background:${farbe}"></i>${name}</h2>` +
+  reihen.map((r) => r[3] ? `<details class="zu" open><summary>zweite Reihe (zugeklappt, wenn sie nicht passt)</summary>${reihe(r)}</details>` : reihe(r)).join('') +
+  `</section>`).join('');
+</script>
+</body>
+</html>
