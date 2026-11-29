@@ -235,6 +235,20 @@ Formen-Stand damit: Behörden Schirm, Puzzle · Gesundheit Koffer · Arbeit Waag
 **Formen:** Wohnen Häuser · Finanzen Münzstapel · Gesundheit Koffer · Arbeit Helm, Waage · Behörden Schirm, Puzzle. Offen
 sind die Formen für SKOS, Pflegeheim, Alimente und die Gebäudeversicherung. Keine darf eine schon vergebene wiederholen.
 
+## 9 · Vorarbeiten vor dem Bau (Stand 29.11.2026, abends)
+
+- ✅ **TI in `steuern.json` korrigiert.** Günstigste Gemeinde 9,9 %, teuerste 12,4 %, nach ESTV-Abruf vom 29.11.2026.
+  Kantonsatlas-Commit `3bf6fc2`, Seite neu erzeugt. Die App liest diese Felder nicht (geprüft per grep).
+  Gegenprobe über alle 26 Kantone: Sonst stimmen alle Tiefst- und Höchstwerte mit der ESTV überein. **Gleichstände
+  gibt es in 10 Kantonen**, nicht in 8: ZH, SZ, GL, GR, AG, TI, VS, NE, GE, JU. Dort beim Bau keinen einzelnen Namen nennen.
+  Die TI-Personalsteuer (20 Fr.) bleibt als offene Frage im Atlas-README vermerkt.
+- ⚠️ **B4 «Anzahl Gemeinden»: Zahlen nicht übernehmen.** Die Prüfung nannte BFS-Werte je Kanton, z. B. ZH 151 und AG 231.
+  Die ESTV zählt für 2026 aber ZH 160 und AG 196, bei gleichem Total von 2110. Die Zuordnung je Kanton ist damit
+  fraglich. B4 ist nicht gewählt. Die Skizze `behoerden-dritter-vergleich.html` zeigt diese Zahlen nur zur Wahl.
+- 📝 **SKOS-Anfrage als Entwurf:** `docs/design/skos-anfrage-entwurf.md`. Nicht gesendet, senden kann nur Stebler Studios.
+- ⏳ **Pflegeheim-Vollkosten:** Der `swiss-precision-pruefer` rechnet nach, nur für Alters- und Pflegeheime, und sucht
+  einen amtlich veröffentlichten Wert.
+
 ## 7 · Volle Kandidatenlisten (alle ⚪, nichts geprüft)
 
 ⟨29.11.2026 abends, Stebler Studios auf den Vorschlag «B1, B3, V5 dazu»: «alle oder» → **alle Kandidaten B1–B7 und
