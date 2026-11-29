@@ -7,6 +7,8 @@ import {
   vergleicheTarife,
   STEUER_PARAMS,
   STEUER_DATA_VERSION,
+  STEUER_TARIF_JE_JAHR,
+  steuerTarifStand,
 } from '../steuerRechner.js';
 
 describe('steuerRechner', () => {
@@ -310,6 +312,64 @@ describe('steuerRechner', () => {
 
     it('exports data version', () => {
       expect(STEUER_DATA_VERSION).toBe('2026');
+    });
+  });
+
+  // Tarif 2027: V EFD vom 11.9.2026 über die kalte Progression (AS 2026 486), in Kraft ab 1.1.2027.
+  // Anker sind die Beträge aus Art. 2 der Verordnung, aufs Wort.
+  describe('Tarif 2027 (AS 2026 486)', () => {
+    it('gilt erst ab 1.1.2027 — die feste Testuhr (22.10.2026) rechnet mit 2026', () => {
+      expect(steuerTarifStand().jahr).toBe(2026);
+      expect(steuerTarifStand('2026-12-31').jahr).toBe(2026);
+      expect(steuerTarifStand('2027-01-01').jahr).toBe(2027);
+      expect(steuerTarifStand(2027).belegt).toBe(true);
+    });
+
+    it('Grundtarif: Stufenbeträge der Verordnung', () => {
+      expect(bundessteuerAlleinstehend(15300, 2027)).toBe(0);
+      expect(bundessteuerAlleinstehend(33400, 2027)).toBe(139.35);
+      expect(bundessteuerAlleinstehend(43700, 2027)).toBe(229.95);
+      expect(bundessteuerAlleinstehend(58300, 2027)).toBe(615.35);
+      expect(bundessteuerAlleinstehend(76500, 2027)).toBe(1155.85);
+      expect(bundessteuerAlleinstehend(82400, 2027)).toBe(1506.30);
+      expect(bundessteuerAlleinstehend(109400, 2027)).toBe(3288.30);
+      expect(bundessteuerAlleinstehend(142200, 2027)).toBe(6174.70);
+      expect(bundessteuerAlleinstehend(185900, 2027)).toBe(10981.70);
+      expect(bundessteuerAlleinstehend(797400, 2027)).toBe(91699.70);
+      expect(bundessteuerAlleinstehend(797500, 2027)).toBe(91712.50);
+    });
+
+    it('Verheiratetentarif: Stufenbeträge der Verordnung', () => {
+      expect(bundessteuerVerheiratet(29900, 2027)).toBe(0);
+      expect(bundessteuerVerheiratet(53700, 2027)).toBe(238.00);
+      expect(bundessteuerVerheiratet(95400, 2027)).toBe(1569.00);
+      expect(bundessteuerVerheiratet(153100, 2027)).toBe(5714.00);
+      expect(bundessteuerVerheiratet(945900, 2027)).toBe(108778.00);
+      expect(bundessteuerVerheiratet(946000, 2027)).toBe(108790.00);
+    });
+
+    it('jede Stufe trifft die nächste (Kette der Grundsteuern, auf 5 Rp. abgerundet)', () => {
+      for (const art of ['grundtarif', 'verheiratet']) {
+        const st = STEUER_TARIF_JE_JAHR[2027][art];
+        for (let i = 1; i < st.length; i++) {
+          const roh = st[i - 1].grundsteuer + (st[i].ab - st[i - 1].ab) * st[i - 1].satz;
+          expect(Math.floor(Math.round(roh * 100) / 5) * 5 / 100).toBe(st[i].grundsteuer);
+        }
+      }
+    });
+
+    it('Elterntarif: 264 Franken je Kind ab 2027 (Art. 2 Abs. 3)', () => {
+      const a = berechneBundessteuer({ bruttoEinkommen: 100000, verheiratet: true, kinder: 1, stichtag: 2027 });
+      expect(a.kinderabzug).toBe(264);
+      expect(a.steuer).toBe(1799.00 - 264); // 1 569 + 46 × 5 = 1 799
+      expect(berechneBundessteuer({ bruttoEinkommen: 100000, verheiratet: true, kinder: 1 }).kinderabzug).toBe(263);
+    });
+
+    it('Grenzsteuersatz und Weiterbildungsabzug 2027', () => {
+      expect(grenzsteuersatz(15200, false, 2027)).toBe(0);
+      expect(grenzsteuersatz(797450, false, 2027)).toBe(11.5);
+      expect(STEUER_TARIF_JE_JAHR[2027].weiterbildungMax).toBe(13100);
+      expect(STEUER_TARIF_JE_JAHR[2027].quelle).toMatch(/AS 2026 486/);
     });
   });
 });
