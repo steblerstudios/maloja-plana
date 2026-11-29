@@ -141,6 +141,23 @@ aufgelöst; für Familie (Kirsche) ist sie offen.
 
 Fachaussagen dazu gehen vor dem Bau an den `swiss-precision-pruefer`.
 
+## 5b · Prüfung der Kandidaten (swiss-precision-pruefer, 29.11.2026 abends)
+
+Steuerwerte nachgerechnet am ESTV-Endpunkt (`POST https://swisstaxcalculator.estv.admin.ch/delegate/ost-integration/v1/maps/income-tax-values/DE`,
+2026, ledig, ohne Konfession, 2110 Gemeinden).
+
+| Kandidat | 26 Kantone | Befund | Empfehlung |
+|---|---|---|---|
+| Steuern bei 50'000 / 120'000 (`p50`, `p120`) | ja | stimmen in allen 26 Kantonen (OW 12,25 nur Rundung) | **aufnehmen** |
+| Spanne günstigste bis teuerste Gemeinde | ja | **TI falsch in `steuern.json`**: ESTV 9,9 und 12,4 statt 9,8 und 12,2. Bei TI fehlt ausserdem die Personalsteuer (20 Fr.) in der Aufteilung. **Gleichstände** in ZH, SZ, GL, GR, AG, TI, GE und JU: mehrere Gemeinden teilen sich Tiefst- oder Höchstwert. Dort keinen einzelnen Namen nennen | mit Vorbehalt, **erst nach TI-Korrektur** |
+| Feiertage | ja, AI unklar | SECO-Anhang Feiertage (Stand 2024). Gezählt sind Feiertage, die nach ArG dem Sonntag gleichgestellt sind, **keine bezahlten freien Tage**. 21 Kantone haben 9, eine Rangfolge sagt wenig. AR und NE haben 2026 nur 7 | nur mit Vorbehalt, besser als Liste |
+| IPV-Bezugsquote (BAG T 4.02) | ja (`last.json`, `ipvQuote`) | zählt auch Auszahlungen für Vorjahre; Leserichtung (gut/schlecht) offen | mit Vorbehalt |
+| Gebäudeversicherung (VKG) | **nein** | VKG nennt 19 kantonale Gebäudeversicherungen; welche 7 Kantone fehlen, steht nicht im abrufbaren Text; «Monopol» ≠ Versicherungspflicht | ja/nein-Karte nur nach Erhebung; Prämiensatz: **nicht** |
+| Einbürgerung | unklar | BüG Art. 18: «Mindestaufenthaltsdauer von zwei bis fünf Jahren», Kanton und Gemeinde getrennt. Werte je Kanton nicht erhoben | nur nach Erhebung |
+| Weitere Haushalte, Vermögenssteuer, Kapitalleistungen, Erbschaft, Maturität, Stipendien | – | Quelle nicht erreicht oder Endpunkt liefert Fehler | **nicht belegt** |
+
+Vorbehalte aus Abschnitt 1 bestätigt (Alimente VD 980 Fr., Fassung 1.7.2024; Feiertage AI `sicher: false`).
+
 ## 6 · Entscheide (Stebler Studios)
 
 ⟨29.11.2026 abends, Auswahl-Dialog, erste Runde⟩
