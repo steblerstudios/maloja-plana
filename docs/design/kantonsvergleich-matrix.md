@@ -143,4 +143,13 @@ Fachaussagen dazu gehen vor dem Bau an den `swiss-precision-pruefer`.
 
 ## 6 · Entscheide (Stebler Studios)
 
-*Noch offen. Wird hier nachgetragen, mit Datum und Wortlaut.*
+⟨29.11.2026 abends, Auswahl-Dialog, erste Runde⟩
+- **Steuer bei 80'000:** «nur finanzen oder und dan bei behörden finden wir noch was drittes oder?» → Steuer
+  **nur bei Finanzen**. Behörden gibt die Münzkarte ab und bekommt einen neuen dritten Vergleich (Suche offen).
+- **Familie und Vorsorge:** «beides?» → in den Werkzeugen bleiben **und** ein eigenes Dreier-Set bekommen.
+  Wo das Set in der App steht, ist offen (keine eigenen Kapitel in `CHAPTER_KEYS`).
+- **Versicherungen:** «Gebäudeversicherung prüfen (Empfohlen)» → VKG-Quelle prüfen, bevor entschieden wird.
+- **EL:** «Bleibt bei Behörden, Zwetschge» → EL bleibt bei Behörden, in Zwetschge. Für Vorsorge zählt EL damit
+  **nicht** (sonst doppelt); Vorsorge braucht drei eigene Vergleiche.
+
+Stand Behörden damit: Sozialhilfe ✅ · EL ✅ · dritter offen.
