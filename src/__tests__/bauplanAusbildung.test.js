@@ -98,6 +98,9 @@ describe('Bauplan Ausbildung & Arbeit · Aufbau wie Wohnen und Behörden', () =>
     expect(rand).toContain('Deutsch, Englisch, Französisch');
     expect(rand).toContain('data-weg="cv"');
     for (const k of ['schoolName', 'languages']) expect(rand, k).toContain('data-aendern="' + k + '"');
+    // Zeichen nach Register (29.11.2026, wie Behörden #932): nie «home» (Startseite) oder «document» (ein Blatt) für Angaben.
+    const z = lies('bereiche/ausbildung/zuhause.jsx');
+    for (const [teil, zeichen] of [['ausbildung', 'ausbildung'], ['sprachen', 'globe'], ['bewilligung', 'ereignisBewilligung'], ['arbeitgeber-adresse', 'helm']]) expect(z, teil).toContain("randStueck('" + teil + "', '" + zeichen + "'");
   });
   it('die Wege stehen wie bei Wohnen unter «Passend», nicht am Rand; keine Lebenslauf-Vorschau, kein Satz über dem Kopf', () => {
     const k = lies('ChapterView.jsx');

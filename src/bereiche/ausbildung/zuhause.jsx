@@ -334,7 +334,9 @@ export const AusbildungZuhause = ({ palette, t, ausbildung, allData, onNavigate,
           style: { ...linkStil(palette), minHeight: '44px', fontSize: text.sm, padding: 0 } }, t('ausbildungZuhause.probe.zurueck') + ' ›')),
       h('p', { id: 'ausbildung-probe-hinweis', style: { ...klein, margin: space.xs + 'px 0 0' } }, t('ausbildungZuhause.probe.hinweis'))),
     // 6 · Rand wie Wohnen (Runde 6, 29.11.2026): die eigenen Angaben mit Zeichen, je «ändern ›» am Ort. Die Wege zu anderen
-    // Seiten stehen wie bei Wohnen unter «Passend».
+    // Seiten stehen wie bei Wohnen unter «Passend». Zeichen nach Register (config/iconInventar.js, «eine Bedeutung = ein
+    // Zeichen», wie Behörden #932): Ausbildung = Schulhut, Sprachen = Globus, Bewilligung = «Aufenthalt & Bewilligung»,
+    // Arbeitgeber = Helm (Ast Arbeit); vorher «document» (ein Blatt) und «home» (Startseite).
     (() => {
       const randStueck = (teil, icon, titel, satzText, ...wege) => h('div', { key: teil, 'data-rand': teil, style: { display: 'flex', gap: space.sm + 'px', alignItems: 'center', flex: '1 1 220px', minWidth: 0 } },
         // Der Spiegel trägt die Farbe seines Kapitels (wie bei Wohnen), die eigenen Angaben die Textfarbe.
@@ -355,8 +357,8 @@ export const AusbildungZuhause = ({ palette, t, ausbildung, allData, onNavigate,
           randStueck('ausbildung', 'ausbildung', abschluss || feldName(t, 'educationLevel'), schule || leer,
             weg(t('ausbildungZuhause.rand.lebenslaufWeg'), () => onNavigate('cv'), 'cv'), aendern(abschluss || schule ? 'aendern' : 'ergaenzen', 'schoolName', feldName(t, 'educationLevel'))),
           randStueck('sprachen', 'globe', feldName(t, 'languages'), sprachen || leer, aendern(sprachen ? 'aendern' : 'ergaenzen', 'languages', feldName(t, 'languages'))),
-          randStueck('bewilligung', 'document', feldName(t, 'workPermit'), bewilligung || leer, aendern(bewilligung ? 'aendern' : 'ergaenzen', 'employer', feldName(t, 'workPermit'))),
-          randStueck('arbeitgeber-adresse', 'home', feldName(t, 'employerAddress'), adresse || leer, aendern(adresse ? 'aendern' : 'ergaenzen', 'employer', feldName(t, 'employerAddress'))),
+          randStueck('bewilligung', 'ereignisBewilligung', feldName(t, 'workPermit'), bewilligung || leer, aendern(bewilligung ? 'aendern' : 'ergaenzen', 'employer', feldName(t, 'workPermit'))),
+          randStueck('arbeitgeber-adresse', 'helm', feldName(t, 'employerAddress'), adresse || leer, aendern(adresse ? 'aendern' : 'ergaenzen', 'employer', feldName(t, 'employerAddress'))),
           // Spiegel (29.11.2026, «1 und 2 bauen»), wie «Hausrat · Haftpflicht versichert» bei Wohnen: was die Stelle mitbringt,
           // nur Namen, der Weg führt zu Versicherungen & Vorsorge. Nur mit Angaben.
           versichert.length > 0 && randStueck('ueber-stelle-versichert', 'versicherungen', t('ausbildungZuhause.rand.versichertTitel'),
