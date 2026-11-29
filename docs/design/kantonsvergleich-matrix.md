@@ -207,6 +207,10 @@ Steuer bei Finanzen. Für Arbeit braucht es zwei andere Formen in Haselnuss.
 Formen als Münzen und Häuser, in Haselnuss. Welche, skizziert die Sitzung «ausbildung-arbeit» (Auftrag weitergegeben).
 Skizze dort: Mindestlohn M1 Uhr (Empfehlung) oder M2 Meterstab-Glied; Arbeitslosenquote A1 Haselnuss (Empfehlung) oder
 A2 Helm (Artefakt https://claude.ai/artifact/246ehFF6z3UREJyqiS9WHA). Wahl und Bau-Ja holt jene Sitzung ein.
+→ Gemeldet von der Sitzung «ausbildung-arbeit», 29.11.2026 abends: Stebler Studios hat dort entschieden: **Mindestlohn =
+Waage** (bestehendes Zeichen aus `seitenZeichen.js`), **Arbeitslosenquote = Helm**, beide in Haselnuss. Gebaut in #940
+(`ce27d9a1`), die Kachelkarte kennt die Formen `waage` und `helm`. Das Bau-Ja für die Feiertage-Liste ist noch offen.
+Formen-Stand damit: Behörden Schirm, Puzzle · Gesundheit Koffer · Arbeit Waage, Helm · Finanzen Münzstapel · Wohnen Häuser.
 
 ## 7 · Volle Kandidatenlisten (alle ⚪, nichts geprüft)
 
