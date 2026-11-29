@@ -305,7 +305,10 @@ describe('LU 2027 (vorbereitet): amtliches Beispiel [6] und Abschneiden des Proz
   it('Prozentsatz 2027 wird abgeschnitten (3.745 → 3.74), 2026 nicht', () => {
     expect(luProzentsatz(53500, W)).toBe(13.74);
     expect(luProzentsatz(53500)).toBeCloseTo(13.21, 10); // 2026: 10 + 0.00006 × 53'500, ungerundet
-    expect(luProzentsatz(10000, W)).toBe(10.7);
+    expect(luProzentsatz(10000, W)).toBe(10.7); // WAS-Rechner zeigt hier 10.69 (Gleitkomma), siehe luProzentsatz
+    // Rappen-Beträge exakt abgeschnitten (Befund swiss-precision-pruefer: 714.28 → 10.04, 71 428.57 → 14.99)
+    expect(luProzentsatz(714.28, W)).toBe(10.04);
+    expect(luProzentsatz(71428.57, W)).toBe(14.99);
     expect(luProzentsatz(0, W)).toBe(10);
   });
 
@@ -315,6 +318,10 @@ describe('LU 2027 (vorbereitet): amtliches Beispiel [6] und Abschneiden des Proz
     expect(Math.round(r.eigenanteil * 100) / 100).toBe(7350.9);
     expect(Math.round(r.anrechenbar * 100) / 100).toBe(12283.2); // 2 × 5'868 + 2 × 0.2 × 1'368
     expect(Math.round(r.total * 100) / 100).toBe(7121.1);
+    // Seite 2 des Beispiels: Monatsbeträge auf 5 Rappen aufgerundet, Jahrestotal 7 123.20
+    expect(monatlichAufgerundet(r.anteilErwachsen)).toBe(196.4);
+    expect(monatlichAufgerundet(r.anteilKind)).toBe(100.4);
+    expect(Math.round((2 * 196.4 + 2 * 100.4) * 12 * 100) / 100).toBe(7123.2);
   });
 
   it('nicht scharf: ohne belegten Mindestbetrag kein Urteil, und die App rechnet 2027 nicht mit diesen Werten', () => {

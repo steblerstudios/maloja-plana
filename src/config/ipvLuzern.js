@@ -101,8 +101,11 @@ export const IPV_LU = {
 // unten rechnet nur mit IPV_LU. Es fehlt EIN Wert: § 7 der Prämienverbilligungsverordnung 2027 (Mindestbetrag,
 // 2026: «unter 100 Franken … nicht ausbezahlt»). Die Verordnungsänderung 2027 ist am 29.11.2026 weder in der
 // SRL (866a: keine künftige Version) noch in der Gesetzessammlung (letzte Lieferung 11 vom 31.10.2026)
-// publiziert. Sobald sie vorliegt: `mindestbetrag` aus § 7 eintragen, `jahr: 2027` setzen und den Selektor
-// auf das Kalenderjahr umstellen (Muster IPV_SZ_JAHRE) — Quelle bei jedem Wert:
+// publiziert. Sobald sie vorliegt: `mindestbetrag` aus § 7 eintragen, `jahr: 2027` setzen, die Werte gegen den
+// Verordnungstext 2027 (§§ 2, 2a, 3, 7) abgleichen und in `ipvLuzern` das Jahr an EINEM Ort wählen (Muster
+// IPV_SZ_JAHRE / szWerte). `ipvLuzern` liest IPV_LU heute an mehreren Stellen direkt (jahr, vermoegen,
+// vermoegenAnteil, pauschalbetragKind, Aufruf von ipvLuzernRechnen ohne `werte`, richtpraemie für maxAnnual) —
+// alle auf das gewählte Objekt umstellen, sonst mischt die App 2026 und 2027. Quelle bei jedem Wert:
 //   [5] WAS Ausgleichskasse Luzern, «Richtprämien 2027 für die Berechnung der Prämienverbilligung im Kanton LU»
 //       (PDF, «Luzern, November 2026», erstellt 04.11.2026), https://www.was-luzern.ch/sites/default/files/documents/2027_Richtpr%C3%A4mien_Pr%C3%A4mienregion.pdf
 //   [6] WAS, «Berechnungsbeispiel Prämienverbilligung / Anspruch Prämienverbilligung 2027» (PDF, erstellt
@@ -142,13 +145,18 @@ export function luRegion(bfsNr) {
 
 // Der Prozentsatz in PROZENTPUNKTEN. § 2 Abs. 1 [1].
 // `werte.prozentAbschneiden` (nur 2027): der Zuwachs wird auf zwei Nachkommastellen abgeschnitten, wie im
-// amtlichen Beispiel 2027 [6]. Erst auf 1e-6 runden, damit 3.745 nicht als 3.7449999… zu 3.74 kippt, wo es
-// 3.75 wäre — und umgekehrt.
+// amtlichen Beispiel 2027 [6]. Exakt in ganzen Zahlen (Rappen × Satz je 100 000 Franken), ohne Gleitkomma-
+// Kippen (Befund swiss-precision-pruefer 29.11.2026: ein Runden auf 1e-6 kippte bei 921 Rappen-Beträgen).
+// ⚠️ Der WAS-Online-Rechner rechnet `parseInt(7e-6 × Einkommen × 1e3) / 100` in Gleitkomma und zeigt darum bei
+// 90 runden Beträgen bis 1 Mio. einen Hundertstel weniger (10 000 → 10.69 statt 10.70; höchstens rund 10 Fr.
+// im Jahr, Maloja dann tiefer). Mathematisch ist das Abschneiden hier richtig; wie die Verfügungen rechnen,
+// ist eine Frage an die WAS (FRAGEN-AN-DIE-AEMTER).
 export function luProzentsatz(me, werte = IPV_LU) {
-  const zuwachs = werte.satz.jeFranken * Math.max(0, me);
-  if (!werte.prozentAbschneiden) return werte.satz.fix + zuwachs;
-  const sauber = Math.round(zuwachs * 1e6) / 1e6;
-  return werte.satz.fix + Math.floor(sauber * 100 + 1e-9) / 100;
+  const me0 = Math.max(0, me);
+  if (!werte.prozentAbschneiden) return werte.satz.fix + werte.satz.jeFranken * me0;
+  const jeHunderttausend = Math.round(werte.satz.jeFranken * 1e5); // 0,00007 → 7
+  const rappen = Math.round(me0 * 100);
+  return werte.satz.fix + Math.floor((rappen * jeHunderttausend) / 1e5) / 100;
 }
 
 // Die Rechnung selbst — ohne App-Daten, damit die Tests sie gegen das amtliche Beispiel prüfen
@@ -283,6 +291,8 @@ export function ipvLuzern(data, hh, ipvData, youngAdultsCount, orientierung, loo
 
   const r = ipvLuzernRechnen({ region, kinderZahl, me });
   if (r.unklar) return orientierung('mindestanspruch');
+  // Ohne belegten Mindestbetrag (§ 7) kein Urteil — nie «kein Anspruch» (Befund swiss-precision-pruefer 29.11.2026).
+  if (r.grund === 'mindestbetragUnbelegt') return orientierung('jahr');
 
   // § 7 Abs. 7 [2]: «Die Prämienverbilligung darf die im Kalenderjahr geschuldeten Prämien
   // … nicht übersteigen.» Die App kennt nur die Prämie der erwachsenen Person — also wird nur
