@@ -702,6 +702,22 @@ export default {
     footerNote: { sie: 'Sie müssen das nicht allein durchstehen — die Schlichtungsbehörde berät in Mietsachen, und der Mieterverband begleitet Mitglieder. Dies ist Orientierung, keine Rechtsberatung; kantonale Formulare und Abläufe unterscheiden sich.', du: 'Du musst das nicht allein durchstehen — die Schlichtungsbehörde berät in Mietsachen, und der Mieterverband begleitet Mitglieder. Dies ist Orientierung, keine Rechtsberatung; kantonale Formulare und Abläufe unterscheiden sich.' },
     quelle: 'Quellen: [[OR Art. 266l|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_266_l]], [[OR Art. 266n|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_266_n]], [[OR Art. 266o|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_266_o]], [[OR Art. 271|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_271]], [[OR Art. 271a|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_271_a]], [[OR Art. 272|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_272]], [[OR Art. 272a|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_272_a]], [[OR Art. 272b|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_272_b]], [[OR Art. 273|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_273]], [[ZPO Art. 95|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_95]], [[ZPO Art. 106|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_106]], [[ZPO Art. 113|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_113]], [[ZPO Art. 114|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_114]], [[ZPO Art. 130|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_130]], [[ZPO Art. 200|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_200]], [[ZPO Art. 201|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_201]], [[ZPO Art. 202|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_202]], [[ZPO Art. 206|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_206]], [[ZPO Art. 209|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_209]], [[ZPO Art. 210|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_210]], [[ZPO Art. 211|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_211]], [[VMWG Art. 9|https://www.fedlex.admin.ch/eli/cc/1990/835_835_835/de#art_9]]; Empfang: [[BGE 143 III 15|https://relevancy.bger.ch/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F143-III-15%3Ade&lang=de&type=show_document]] (geprüft im November 2026).',
   },
+  // Behörden-Fäden (28.11.2026): Wege zwischen Wohnen und Behörden, je mit kleinem Zeichen der anderen Seite
+  // (components/Faden.jsx). Schlichtung: OR Art. 270b Abs. 1 (Mietzinserhöhung), Art. 273 Abs. 1 (Kündigung).
+  faeden: {
+    gemeinde: 'Gemeinde {name}',
+    wohnsitzOffen: 'Wohnsitzbestätigung: offen',
+    wohnsitzGeholt: 'Wohnsitzbestätigung: geholt',
+    schlichtung: 'Eine Mietzinserhöhung oder eine Kündigung anfechten: Das geht zuerst an die Schlichtungsbehörde, innert 30 Tagen (OR Art. 270b Abs. 1, Art. 273 Abs. 1).',
+    mietbeitraege: 'Mietbeiträge',
+    mietbeitraegeSatz: 'Ein Gesuch bei einer Stelle, darum auch unter Behörden.',
+    mietbeitraegeWohnen: 'Mietbeiträge bei Wohnen',
+    wohnadresse: 'Wohnadresse: {adresse}',
+    fuerAdresse: 'Für die Adresse bei Wohnen: {adresse}',
+    adresseBeiWohnen: 'Adresse bei Wohnen',
+    adresseErgaenzen: 'Adresse bei Wohnen ergänzen',
+    umzugMelden: 'Umzug melden',
+  },
   // Schlichtung in Mietsachen — Sätze, die für «Wohnung gekündigt» UND «Die Miete steigt» gleich gelten
   // (Fachprüfung 23.11.2026). Nur hier ändern, damit die beiden Abläufe nicht auseinanderlaufen.
   schlichtungMiete: {

@@ -26,8 +26,9 @@ const kapitel = (key, data, allData = DEMO_DATA) => nurText(renderToStaticMarkup
   palette: LIGHT_PALETTE, t, chapter: chapters.find((c) => c.key === key), data, allData: { ...allData, [key]: data },
   onUpdate: () => {}, onUpdateIn: () => {}, onNavigate: () => {},
 })));
-const instrument = (behoerden = DEMO_DATA.behoerden, checked = {}) => nurText(renderToStaticMarkup(React.createElement(BehoerdenInstrument, {
-  palette: LIGHT_PALETTE, t, behoerden, onNavigate: () => {}, checked, onToggle: () => {},
+// `wahlAnfang`: seit 28.11.2026 zeigt die Karte unter dem Haus anfangs die Steuerfrist; 0 zeigt den ersten Gang.
+const instrument = (behoerden = DEMO_DATA.behoerden, checked = {}, wahlAnfang = null) => nurText(renderToStaticMarkup(React.createElement(BehoerdenInstrument, {
+  palette: LIGHT_PALETTE, t, behoerden, onNavigate: () => {}, checked, onToggle: () => {}, wahlAnfang,
 })));
 const QUELLE = fs.readFileSync(path.resolve(__dirname, '../ChapterView.jsx'), 'utf8');
 
@@ -81,7 +82,7 @@ describe('Instrument oben', () => {
     expect(gangErledigt('steuererklaerung', {}, { pendingTaxReturns: '0' })).toBe(false);
     expect(gangErledigt('steuererklaerung', { steuererklaerung: false }, { pendingTaxReturns: '0', taxFilingDeadline: '2027-03-31' })).toBe(false);
     expect(gangErledigt('steuererklaerung', {}, { pendingTaxReturns: '1' })).toBe(false);
-    expect(instrument()).toContain('1 von 5 erledigt.');
+    expect(instrument(DEMO_DATA.behoerden, {}, 0)).toContain('1 von 5 erledigt.');
   });
   // Seit der zweiten Runde am Rand, mit dem Satz «Ihr Testament gehört hierher …».
   it('«Für den Fall der Fälle»: nur das Testament, die Vorsorge steht im Notfall (F7-K5-2)', () => {
@@ -161,7 +162,7 @@ describe('Nachprüfung: Steuerjahr und leere Werte', () => {
     expect(kapitel('behoerden', { ...DEMO_DATA.behoerden, pendingTaxReturns: null })).not.toContain('Keine offene Steuererklärung');
   });
   it('Maria: «Steuererklärung 2025 eingereicht» mit Hinweis auf den Vorschlag', () => {
-    const text = instrument();
+    const text = instrument(DEMO_DATA.behoerden, {}, 0);
     expect(text).toContain('Steuererklärung 2025 eingereicht');
     expect(text).toContain('Vorgeschlagen, weil 0 offene Steuererklärungen erfasst sind');
   });

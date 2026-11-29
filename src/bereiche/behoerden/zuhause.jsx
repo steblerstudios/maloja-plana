@@ -9,12 +9,18 @@ import { useEinkommen } from '../../components/EinkommenFeld.jsx';
 import { ladeIPVModelle } from '../../config/cantonalData.js';
 import { getCantonName } from '../../config/kantonPLZ.js';
 import { Icon } from '../../IconSystem.jsx';
-import { steuerfristLage, gaengeLage, leistungenLage, WEG_NAME, gemeindeLage, sichereWebsite } from './rechnung.js';
+import { FamilienZeichen } from '../../IconAbzeichen.jsx';
+import { LEITFORM_KAPITEL, astVariable } from '../../config/seitenZeichen.js';
+import { steuerfristLage, gaengeLage, leistungenLage, WEG_NAME, sichereWebsite } from './rechnung.js';
 import { CHAPTER_KEYS } from '../../config/constants.js';
-import { Anschlagbrett, Gemeindehaus, Wegweiser } from './bilder.jsx';
+import { Gemeindehaus, Wegweiser } from './bilder.jsx';
 import { Kachelkarte } from '../wohnen/bilder.jsx';
 import { Belege } from '../../components/Belege.jsx';
 import { ExternerLink } from '../../components/ExternerLink.jsx';
+import { FadenWeg } from '../../components/Faden.jsx';
+import { useGemeinde } from '../../hooks/useGemeinde.js';
+import { wohnadresse } from '../../utils/gemeinde.js';
+import { PROGRAMM_KANTONE } from '../../data/mietzinsbeitraege.js';
 
 // Lebensbereich Behörden · der Ort (Bauplan Lebensbereich, Stebler Studios 18.11.2026; Behörden 21.11.2026).
 // Erste Runde: Skizze _werkbank/entwuerfe/behoerden-kapitel.html, PR #916. Zweite Runde (23.11.2026, «hmm ja guter anfang»
@@ -23,18 +29,25 @@ import { ExternerLink } from '../../components/ExternerLink.jsx';
 //   2 Fenster antippen: jedes Fenster ist ein Gang; die Karte darunter zeigt ihn mit Haken und Weg (statt der Liste).
 //   3 Rand: Betreibungsregister, Rechtsbeistand, Testament, je mit eigenem Zeichen.
 //   4 Erklärungen am Bild: Frist und Leistungen klappen unter der Szene auf; keine Abschnitte, kein «Mehr dazu».
-//   BehoerdenStrasse  die Szene: Anschlagbrett (A) · Wegweiser mit Kompass (C) · Gemeindehaus (B, zuletzt, über der Gang-Karte), Zahl unter jedem Teil.
+//   BehoerdenStrasse  die Szene: Wegweiser mit Kompass auf dem Schild (C) · Gemeindehaus (B) mit dem Kalenderblatt der Steuerfrist
+//                     über der Tür (A, seit 28.11.2026, vorher ein Anschlagbrett daneben); unter dem Haus zwei Zahlen, Gänge und Frist.
 //   BehoerdenZuhause  Kapitel Behörden, gross 256.
 // Ersetzt components/BehoerdenInstrument.jsx (Fassung 6, Runde 9 AD). Dessen Texte und Regeln bleiben: Frist mit
 // Kalenderblatt und belegtem Hinweis bei verpasster Frist, Gänge mit Steuerjahr-Vorschlag, Testament mit Weg zur Vorsorge.
 
 // Icon je Gang im Fenster des Gemeindehauses (Stebler Studios 23.11.2026, «vlt die icons in den fenstern»), aus dem Register.
-const GANG_IKON = { steuererklaerung: 'steuern', betreibungsauszug: 'quittung', ausweisRenewal: 'contacts', wohnsitzbestaetigung: 'home', strafregisterauszug: 'legal' };
+// Zeichendurchgang 28.11.2026 (Stebler Studios: «alle Icons durchgehen, ob alles stimmt»), je nach Bedeutung im Register
+// (config/iconInventar.js, «eine Bedeutung = ein Zeichen»): vorher Quittung («Beleg erfassen»), Kontakte («Personen») und
+// das Haus der Startseite («home»). Jetzt Betreibungsauszug und Ausweis mit ihren eigenen Zeichen, Wohnsitz mit dem Chalet.
+const GANG_IKON = { steuererklaerung: 'steuern', betreibungsauszug: 'ereignisBetreibungsauszug', ausweisRenewal: 'ereignisAusweis', wohnsitzbestaetigung: 'wohnen', strafregisterauszug: 'legal' };
 const SPRACHE = { de: 'de-CH', fr: 'fr-CH', it: 'it-CH', en: 'en-GB', rm: 'de-CH' };
 // Grösser, wie bei Ausbildung & Arbeit (Stebler Studios 29.11.2026: «die Zahlen grösser» → «Ja, angleichen»).
 const zahlStil = { fontSize: text['3xl'], fontWeight: weight.semi, lineHeight: 1.1, fontVariantNumeric: 'tabular-nums' };
-// Bildhöhe und Spaltenbreite wie Wohnen gross (bereiche/wohnen/zuhause.jsx, BILDHOEHE.gross).
+// Spaltenbreite wie Wohnen gross (bereiche/wohnen/zuhause.jsx, BILDHOEHE.gross). Seit dem Raster-Haus (28.11.2026) ist das
+// Gemeindehaus höher und breiter: eigene Spalte und Bodenhöhe, damit Turm und Wegweiser auf demselben Boden stehen.
 const BILD = 190;
+const HAUS_BREITE = 240;
+const BODEN = 236;
 
 // «in 4 Monaten», «heute», «vor 12 Tagen»: dieselben Texte wie bisher im Kapitel.
 const relativ = (t, ab) => {
@@ -67,34 +80,46 @@ const feldName = (t, k) => { const v = t('chapters.behoerden.fields.' + k); retu
 const gangName = (t, g) => (g.jahr != null ? t('behoerdenInstrument.steuererklaerungJahr', { jahr: g.jahr }) : t(g.key));
 
 // Dritte Runde (Stebler Studios 23.11.2026 abends, «schau mal beim Wohnen, was es noch zu verbessern gibt»), Muster
-// WohnenStrasse: jedes Bild in einer Spalte von 190 px, auf dem Telefon rutschen sie untereinander. Unter jedem Bild die
-// Zahl gross, darunter in Textfarbe, was sie heisst (Bezug), dann klein die Werte, aus denen sie kommt (Detail), und die
-// Erklärung zum Aufklappen (`unterFrist`, `unterLeistungen`, je ein <details> wie «Warum ein Drittel? ›»).
+// WohnenStrasse: jedes Bild in seiner Spalte, auf dem Telefon rutschen sie untereinander. Unter jedem Bild die Zahl gross,
+// darunter in Textfarbe, was sie heisst (Bezug), dann klein die Werte, aus denen sie kommt (Detail).
 // Der Wegweiser bekommt eine Zahl nur bei gefundenen Wegen: eine grosse «0» läse sich als «Nein» (anspruchWege.js: nie
 // ein Nein-Verdikt). Ohne Weg trägt der Bezug den Satz und das Detail den Hinweis auf weitere Wege.
-// `tuer`: { name, onTuer, aktiv, label } für die Tür im Gemeindehaus (die eigene Gemeinde), oder null.
-export const BehoerdenStrasse = ({ palette, t, frist, gaenge, leistungen, isDarkMode, lang = 'de', aktiv = null, onWaehle = null, unterFrist = null, unterLeistungen = null, tuer = null }) => {
+// Seit 28.11.2026 (Skizze behoerden-anschlagkasten.html, «vorerst so bauen»): die Steuerfrist hängt als Kalenderblatt über der
+// Tür; unter dem Haus stehen zwei Zahlen nebeneinander, links die Gänge, rechts die Frist. Das Blatt antippen (`onKalender`)
+// zeigt die Frist in der Karte unter dem Haus, wie ein Fenster seinen Gang.
+// `aktiv`: 'frist' | 'tuer' | Index des Gangs. `tuer`: { name, onTuer, label } für die Tür (die eigene Gemeinde), oder null.
+export const BehoerdenStrasse = ({ palette, t, frist, gaenge, leistungen, isDarkMode, lang = 'de', aktiv = null, onWaehle = null, onKalender = null, unterLeistungen = null, tuer = null }) => {
   const h = React.createElement;
   const farbe = bereichFillColor('behoerden', isDarkMode) || palette.mid;
   const loc = SPRACHE[lang] || 'de-CH';
-  const boden = { height: BILD + 'px', display: 'flex', alignItems: 'flex-end', justifyContent: 'center', borderBottom: '1px solid ' + palette.mid };
-  const spalte = (teil) => ({ 'data-teil': teil, style: { flex: '0 1 ' + BILD + 'px', minWidth: 0, display: 'flex', flexDirection: 'column', marginBottom: space.md + 'px' } });
+  const boden = { height: BODEN + 'px', display: 'flex', alignItems: 'flex-end', justifyContent: 'center', borderBottom: '1px solid ' + palette.mid };
+  const spalte = (teil, breite = BILD) => ({ 'data-teil': teil, style: { flex: '0 1 ' + breite + 'px', minWidth: 0, display: 'flex', flexDirection: 'column', marginBottom: space.md + 'px' } });
   const zahlDiv = (key, wert) => h('div', { 'data-instrument-zahl': key, 'aria-live': 'polite', style: { ...zahlStil, color: palette.text, marginTop: space.xs + 'px', overflowWrap: 'anywhere' } }, wert);
   const bezug = (s, teil) => h('div', { 'data-teil': teil, style: { fontSize: text.sm, color: palette.text, marginTop: '2px', lineHeight: leading.tight } }, s);
   const detail = (s, teil) => s && h('div', { 'data-teil': teil, style: { fontSize: text.xs, color: palette.mid, marginTop: '2px', lineHeight: leading.normal } }, s);
   const fenster = gaenge.liste.map((g) => ({ an: g.erledigt, ikon: GANG_IKON[g.id], label: gangName(t, g) + ', ' + t(g.erledigt ? 'behoerdenZuhause.erledigt' : 'behoerdenZuhause.offenWort') }));
   const offeneGaenge = gaenge.liste.filter((g) => !g.erledigt).map((g) => t('behoerdenZuhause.kurz.' + g.id));
   const fristDatum = frist && new Date(frist.iso + 'T12:00:00').toLocaleDateString(loc, { day: 'numeric', month: 'long', year: 'numeric' });
+  const kalender = frist ? { iso: frist.iso, vorbei: frist.vorbei, aktiv: aktiv === 'frist', onWaehle: onKalender,
+    label: t('behoerdenInstrument.faellig', { datum: fristDatum }) } : null;
   return h('div', { 'data-teil': 'behoerden-strasse', style: { display: 'flex', alignItems: 'flex-start', gap: '0 ' + space.lg + 'px', flexWrap: 'wrap', margin: '0 0 ' + space.xs + 'px' } },
-    // Frage A · Anschlagbrett
-    frist && h('div', spalte('strasse-frist'),
-      h('div', { style: boden }, h(Anschlagbrett, { palette, iso: frist.iso, locale: loc, vorbei: frist.vorbei, pfosten: 80, klein: false })),
-      frist.zeigen && zahlDiv('steuerfrist', fristZahl(t, frist.abstand)),
-      frist.zeigen && bezug(t(frist.vorbei ? 'instrumente.steuerfristVorbeiSatz' : 'instrumente.steuerfristSatz'), 'frist-unter'),
-      // Nur das Datum: die offenen Erklärungen stehen schon im Kopf.
-      detail(fristDatum, 'frist-detail'),
-      unterFrist),
-    // Frage C · Wegweiser mit Kompass
+    // Frage B und A · Gemeindehaus: die Fenster sind die Gänge, über der Tür die Steuerfrist. Seit 28.11.2026 links, der
+    // Wegweiser rechts daneben wie bei Wohnen (vorher stand das Haus zuletzt, damit die Karte auf dem Telefon gleich folgt).
+    h('div', spalte('strasse-gemeindehaus', HAUS_BREITE),
+      h('div', { style: boden }, h('div', { style: { width: '100%' } },
+        h(Gemeindehaus, { palette, fenster, aktiv: typeof aktiv === 'number' ? aktiv : null, onWaehle, farbe, label: t('behoerdenZuhause.hausAria'), kalender,
+          ...(tuer ? { gemeinde: tuer.name, onTuer: tuer.onTuer, tuerAktiv: aktiv === 'tuer', tuerLabel: tuer.label } : {}) }))),
+      h('div', { 'data-teil': 'haus-zahlen', style: { display: 'grid', gridTemplateColumns: frist ? '1fr 1fr' : '1fr', gap: '0 ' + space.md + 'px' } },
+        h('div', { 'data-teil': 'zahl-gaenge', style: { minWidth: 0 } },
+          zahlDiv('gaenge', gaenge.erledigt + '/' + gaenge.total),
+          bezug(t('instrumente.gaengeSatz'), 'gaenge-unter'),
+          detail(offeneGaenge.length ? t('behoerdenZuhause.offenListe', { liste: offeneGaenge.join(' · ') }) : t('behoerdenZuhause.alleErledigt'), 'gaenge-detail')),
+        frist && h('div', { 'data-teil': 'strasse-frist', style: { minWidth: 0 } },
+          frist.zeigen && zahlDiv('steuerfrist', fristZahl(t, frist.abstand)),
+          frist.zeigen && bezug(t(frist.vorbei ? 'instrumente.steuerfristVorbeiSatz' : 'instrumente.steuerfristSatz'), 'frist-unter'),
+          // Nur das Datum: die offenen Erklärungen stehen schon im Kopf.
+          detail(fristDatum, 'frist-detail')))),
+    // Frage C · Wegweiser rechts vom Haus, wie bei Wohnen in der Strasse (Stebler Studios 28.11.2026); der Kompass sitzt auf dem Schild
     h('div', spalte('strasse-wegweiser'),
       h('div', { style: boden }, h(Wegweiser, { palette, kompass: leistungen, farbe, breite: 120 })),
       leistungen.state === 'found' && zahlDiv('leistungen', String(leistungen.anzahl)),
@@ -102,16 +127,7 @@ export const BehoerdenStrasse = ({ palette, t, frist, gaenge, leistungen, isDark
       // der ganze Satz nicht mehr darunter («weitere Wege» stand sonst zweimal), sondern in «Warum ›».
       bezug(kompassUnter(t, leistungen), 'kompass-unter'),
       detail(leistungen.state === 'found' ? t('behoerdenZuhause.hinweis') : '', 'kompass-detail'),
-      unterLeistungen),
-    // Frage B · Gemeindehaus, die Fenster sind die Gänge. Zuletzt (dritte Runde): auf dem Telefon steht so die Gang-Karte
-    // gleich darunter, das angetippte Fenster und sein Gang bleiben zusammen im Blick.
-    h('div', spalte('strasse-gemeindehaus'),
-      h('div', { style: boden }, h('div', { style: { width: '100%' } },
-        h(Gemeindehaus, { palette, fenster, aktiv, onWaehle, farbe, label: t('behoerdenZuhause.hausAria'),
-          ...(tuer ? { gemeinde: tuer.name, onTuer: tuer.onTuer, tuerAktiv: tuer.aktiv, tuerLabel: tuer.label } : {}) }))),
-      zahlDiv('gaenge', gaenge.erledigt + '/' + gaenge.total),
-      bezug(t('instrumente.gaengeSatz'), 'gaenge-unter'),
-      detail(offeneGaenge.length ? t('behoerdenZuhause.offenListe', { liste: offeneGaenge.join(' · ') }) : t('behoerdenZuhause.alleErledigt'), 'gaenge-detail'))
+      unterLeistungen)
   );
 };
 
@@ -211,7 +227,8 @@ export const KantonsVergleich = ({ palette, t, kanton, isDarkMode, ebenen = VERG
 // ── Kapitel Behörden (Zuhause, gross) ───────────────────────────────────────────────────────────────────────────────
 // `angaben` (aus ChapterView, wie bei Wohnen): { offen(k), umschalten(k), formular(k) }. Die Abschnitte Steuern
 // ('cantoneOfTaxation'), Recht ('registryOffice') und Vertretung ('legalRepresentative') öffnen ihr Formular am Bild.
-const BehoerdenKapitel = ({ palette, t, behoerden, allData, onNavigate, checked = {}, onToggle, lang = 'de', isDarkMode, angaben = null }) => {
+// `wahlAnfang`: was die Karte unter dem Haus anfangs zeigt ('frist', 'tuer' oder Index eines Gangs); ohne Angabe die Frist.
+const BehoerdenKapitel = ({ palette, t, behoerden, allData, onNavigate, checked = {}, onToggle, lang = 'de', isDarkMode, angaben = null, wahlAnfang = null }) => {
   const h = React.createElement;
   const d = behoerden || {};
   const heute = new Date();
@@ -226,22 +243,14 @@ const BehoerdenKapitel = ({ palette, t, behoerden, allData, onNavigate, checked 
     ladeIPVModelle().then(ende, ende);
     return () => { aktiv = false; };
   }, []);
-  // Anfangs gewählt: der erste Gang, wie in der Skizze (die Steuererklärung mit ihrem Jahr und dem Vorschlag).
-  const [gangIndex, setGangIndex] = useState(0);
-  // Tür im Gemeindehaus (23.11.2026): angetippt zeigt die Karte darunter die Gemeinde statt eines Gangs. Das Verzeichnis
-  // der Postleitzahlen (167 kB) kommt nachgeladen wie beim Umzug; bis es da ist und bei einem Ladefehler steht kein Name.
-  const [tuerOffen, setTuerOffen] = useState(false);
-  const [plz, setPlz] = useState(null);
-  useEffect(() => {
-    let lebt = true;
-    import('../../data/plzGemeinde.js').then((m) => { if (lebt) setPlz(m); }).catch(() => {});
-    return () => { lebt = false; };
-  }, []);
+  // Was die Karte unter dem Haus zeigt: 'frist' (das Kalenderblatt über der Tür), 'tuer' (die Gemeinde, 23.11.2026) oder den
+  // Index eines Gangs (ein Fenster). Anfangs die Frist, wie in der Skizze vom 28.11.2026; ohne Frist der erste Gang.
+  const [wahlRoh, setWahl] = useState(() => wahlAnfang ?? (frist ? 'frist' : 0));
+  const wahl = wahlRoh === 'frist' && !frist ? 0 : wahlRoh;
   const wohnen = allData?.wohnen || {};
-  const plzWert = String(wohnen.postalCode || '').trim();
-  const gemeinde = !plzWert ? { state: 'keinePlz' } : plz ? gemeindeLage(plz.lookupPLZ(plzWert)) : { state: 'laden' };
+  // Seit den Behörden-Fäden (28.11.2026) über hooks/useGemeinde.js, denselben Weg wie die Gemeinde bei Wohnen.
+  const gemeinde = useGemeinde(wohnen.postalCode);
   const gemeindeName = gemeinde.state === 'eindeutig' ? gemeinde.gemeinde : null;
-  const waehleGang = (i) => { setGangIndex(i); setTuerOffen(false); };
   const profil = { ...allData, finanzen: { ...allData?.finanzen, monthlyIncome: e.nettoMonat, incomeType: 'netto' } };
   const leistungen = { ...leistungenLage(profil, { fertig }), artOffen: e.offen };
   const loc = SPRACHE[lang] || 'de-CH';
@@ -270,6 +279,17 @@ const BehoerdenKapitel = ({ palette, t, behoerden, allData, onNavigate, checked 
   }, t('wohnenKopf.' + wort) + ' ›');
   const formular = (k) => angaben && angaben.offen(k) && h('div', { key: 'f-' + k, 'data-szene-formular': k, style: { margin: space.sm + 'px 0' } }, angaben.formular(k));
 
+  // Behörden-Fäden (Stebler Studios 28.11.2026, «Alle vier bauen»): was an der Wohnung hängt, trägt das kleine Haus in
+  // Wohnenfarbe vor dem Weg. Gegenstücke in bereiche/wohnen/zuhause.jsx (kleines Gemeindehaus in Behördenfarbe).
+  const wohnenFarbe = bereichFillColor('wohnen', isDarkMode) || palette.sage;
+  const zuWohnen = () => onNavigate('chapter', CHAPTER_KEYS.indexOf('wohnen'));
+  const faden = (teil, label, ziel) => onNavigate && h(FadenWeg, { key: teil, palette, art: 'haus', farbe: wohnenFarbe, label, onClick: ziel, teil });
+  const fadenZeile = (teil, ...kinder) => h('div', { 'data-teil': teil, style: { display: 'flex', gap: '0 ' + space.md + 'px', flexWrap: 'wrap' } }, ...kinder);
+  const adresse = wohnadresse(wohnen);
+  // Eigentum wie bei Wohnen (wohnkostenRechnung: mit Hypothek): dann kein Faden zur Schlichtung im Mietrecht.
+  const eigentum = wohnen.mortgageStatus !== 'no' && (Number(wohnen.mortgagePayment) || 0) > 0;
+  const wohnkanton = allData?.basis?.canton || '';
+
   // 1 · Kopf: wo die Steuern laufen, gross.
   const kantonCode = d.cantoneOfTaxation || allData?.basis?.canton || '';
   const offen = frist ? frist.offen : null;
@@ -296,8 +316,9 @@ const BehoerdenKapitel = ({ palette, t, behoerden, allData, onNavigate, checked 
     h('summary', { style: { cursor: 'pointer', minHeight: '44px', display: 'flex', alignItems: 'center', fontSize: text.sm, fontWeight: weight.semi, color: palette.goldDeep, listStyle: 'none' } }, titel + ' ›'),
     h('div', { style: { paddingBottom: space.xs + 'px' } }, ...inhalt));
   const datum = frist ? new Date(frist.iso + 'T12:00:00') : null;
-  const erklaerungFrist = frist && erklaerung('steuerfrist', t('behoerdenZuhause.fristMehr'),
-    h('p', { style: satz }, t('behoerdenInstrument.faellig', { datum: datum.toLocaleDateString(loc, { day: 'numeric', month: 'long', year: 'numeric' }) })),
+  // Die Frist in der Karte unter dem Haus (seit 28.11.2026; vorher «Frist ›» unter dem Anschlagbrett). Wortlaut unverändert.
+  const fristInhalt = frist && h('div', { 'data-teil': 'steuerfrist', 'aria-live': 'polite' },
+    h('p', { style: { ...satz, fontWeight: weight.medium } }, t('behoerdenInstrument.faellig', { datum: datum.toLocaleDateString(loc, { day: 'numeric', month: 'long', year: 'numeric' }) })),
     h('p', { style: { ...klein, margin: '2px 0 0' } }, relativ(t, frist.abstand)),
     onNavigate && h('div', { style: { marginTop: space.sm + 'px' } },
       zeilenKnopf('steuern', t('behoerdenInstrument.allesSteuern'), t('behoerdenInstrument.allesSteuernSub'), () => onNavigate('tax')),
@@ -311,11 +332,15 @@ const BehoerdenKapitel = ({ palette, t, behoerden, allData, onNavigate, checked 
     h('p', { 'data-teil': 'leistungen-satz', style: satz }, leistungenSatz(t, leistungen)),
     onNavigate && h('div', { style: { marginTop: space.sm + 'px' } },
       zeilenKnopf('situationen', t('dashboard.anspruchTitle'), t('behoerdenZuhause.anspruchSub'), () => onNavigate('situationen')),
-      zeilenKnopf('sozialhilfe', t('nav.sozialhilfe'), t('behoerdenInstrument.zuFinanzenSub'), () => onNavigate('sozialhilfe'))));
+      zeilenKnopf('sozialhilfe', t('nav.sozialhilfe'), t('behoerdenInstrument.zuFinanzenSub'), () => onNavigate('sozialhilfe'))),
+    // Faden 2: Mietbeiträge, nur wo der Wohnkanton ein Programm hat (data/mietzinsbeitraege.js, wie die Tür bei Wohnen).
+    !eigentum && PROGRAMM_KANTONE.includes(wohnkanton) && fadenZeile('faeden-leistungen',
+      faden('mietbeitraege', t('faeden.mietbeitraegeWohnen'), () => onNavigate('mietzins'))));
 
-  // 2 · Gang-Karte: der gewählte Gang mit Haken und Weg; die Leiste erreicht jeden Gang auch ohne Bild.
-  const g = gaenge.liste[Math.min(gangIndex, gaenge.liste.length - 1)];
-  const gangKarte = g && h('div', { 'data-teil': 'behoerdengaenge', style: { marginTop: space.sm + 'px', border: '1px solid ' + palette.border, borderRadius: radius.lg + 'px', padding: space.sm + 'px ' + space.md + 'px' } },
+  // 2 · Die Karte unter dem Haus: die Frist, der gewählte Gang mit Haken und Weg, oder die Gemeinde (Tür). Die Leiste darunter
+  // erreicht Frist und jeden Gang auch ohne Bild (Tastatur, Vorlesen).
+  const g = typeof wahl === 'number' ? gaenge.liste[Math.min(wahl, gaenge.liste.length - 1)] : null;
+  const gangInhalt = g && h('div', null,
     h('div', { 'data-teil': 'gang-karte', 'data-gang': g.id, 'aria-live': 'polite', style: { display: 'flex', alignItems: 'center', gap: space.sm + 'px', flexWrap: 'wrap' } },
       h('label', { style: { display: 'flex', alignItems: 'center', gap: space.sm + 'px', flex: '1 1 200px', minWidth: 0, minHeight: '44px', cursor: 'pointer', fontSize: text.sm, color: palette.text } },
         h('input', { type: 'checkbox', checked: g.erledigt, onChange: () => onToggle && onToggle(g.id, !g.erledigt), style: { accentColor: palette.sand, flexShrink: 0, width: '20px', height: '20px' } }),
@@ -323,21 +348,31 @@ const BehoerdenKapitel = ({ palette, t, behoerden, allData, onNavigate, checked 
           gangName(t, g),
           g.vorschlag && h('small', { style: { display: 'block', fontSize: text.xs, color: palette.mid, fontWeight: weight.normal } }, t('behoerdenInstrument.vorschlag')))),
       g.weg && weg(t(g.wegKey), () => onNavigate(g.weg), 'gang-' + g.id)),
-    h('p', { style: { ...klein, margin: space.xs + 'px 0 0' } }, t('behoerdenInstrument.vonErledigt', { n: gaenge.erledigt, total: gaenge.total }) + ' ' + t('behoerdenZuhause.fensterTipp')),
+    // Faden 4: die Wohnsitzbestätigung gilt für die Adresse bei Wohnen.
+    g.id === 'wohnsitzbestaetigung' && h('div', { 'data-teil': 'faden-wohnsitz' },
+      adresse && h('p', { style: { ...satz, margin: space.xs + 'px 0 0' } }, t('faeden.fuerAdresse', { adresse })),
+      fadenZeile('faeden-wohnsitz', faden('wohnsitz', t(adresse ? 'faeden.adresseBeiWohnen' : 'faeden.adresseErgaenzen'), zuWohnen))),
+    h('p', { style: { ...klein, margin: space.xs + 'px 0 0' } }, t('behoerdenInstrument.vonErledigt', { n: gaenge.erledigt, total: gaenge.total }) + ' ' + t('behoerdenZuhause.fensterTipp')));
+  const knopfStil = (an) => ({ ...auswahlStil(palette, an), minHeight: '44px', padding: '0 ' + space.sm + 'px', fontSize: text.xs, fontWeight: weight.normal, display: 'inline-flex', alignItems: 'center', gap: space.xs + 'px', flexShrink: 0, whiteSpace: 'nowrap' });
+  const leiste = h('div', { role: 'group', 'aria-label': t('behoerdenZuhause.gangWaehlen'), 'data-teil': 'gang-leiste', style: { display: 'flex', gap: space.xs + 'px', flexWrap: 'wrap', marginTop: space.xs + 'px' } },
+    frist && h('button', { key: 'frist', type: 'button', 'data-wahl-knopf': 'frist', 'aria-pressed': wahl === 'frist' ? 'true' : 'false', onClick: () => setWahl('frist'), style: knopfStil(wahl === 'frist') },
+      t('behoerdenZuhause.fristMehr')),
     // Dritte Runde geprüft: auf 375 px passen fünf Knöpfe nicht in eine Zeile; seitlich schieben versteckte zwei Gänge.
     // Darum bricht die Leiste um (alle fünf bleiben sichtbar), mit knapperem Innenabstand.
-    h('div', { role: 'group', 'aria-label': t('behoerdenZuhause.gangWaehlen'), 'data-teil': 'gang-leiste', style: { display: 'flex', gap: space.xs + 'px', flexWrap: 'wrap', marginTop: space.xs + 'px' } },
-      gaenge.liste.map((x, i) => h('button', {
-        key: x.id, type: 'button', 'data-gang-knopf': x.id, 'aria-label': gangName(t, x) + ', ' + t(x.erledigt ? 'behoerdenZuhause.erledigt' : 'behoerdenZuhause.offenWort'), 'aria-pressed': i === gangIndex ? 'true' : 'false', onClick: () => setGangIndex(i),
-        style: { ...auswahlStil(palette, i === gangIndex), minHeight: '44px', padding: '0 ' + space.sm + 'px', fontSize: text.xs, fontWeight: weight.normal, display: 'inline-flex', alignItems: 'center', gap: space.xs + 'px', flexShrink: 0, whiteSpace: 'nowrap' },
+    ...gaenge.liste.map((x, i) => h('button', {
+        key: x.id, type: 'button', 'data-gang-knopf': x.id, 'aria-label': gangName(t, x) + ', ' + t(x.erledigt ? 'behoerdenZuhause.erledigt' : 'behoerdenZuhause.offenWort'), 'aria-pressed': i === wahl ? 'true' : 'false', onClick: () => setWahl(i),
+        style: knopfStil(i === wahl),
       },
         // Erledigt: ein kleines Fenster in Sand wie am Haus (kein Zeichen im Text, Wächter glyphenImText).
         h('span', { 'aria-hidden': 'true', style: { width: '10px', height: '10px', borderRadius: radius.hair + 'px', flexShrink: 0, background: x.erledigt ? palette.sand : 'transparent', border: '1.5px solid ' + (x.erledigt ? palette.sand : palette.mid) } }),
-        t('behoerdenZuhause.kurz.' + x.id)))));
+        t('behoerdenZuhause.kurz.' + x.id))));
 
   // 3 · Rand: was kein Gang und keine Frist ist, mit eigenem Zeichen (wie Wohndauer, Versicherung, Vermieterschaft).
-  const randStueck = (teil, icon, ...inhalt) => h('div', { 'data-rand': teil, style: { display: 'flex', gap: space.sm + 'px', alignItems: 'center', flex: '1 1 220px', minWidth: 0 } },
-    h('div', { 'aria-hidden': 'true', style: { flex: '0 0 auto', display: 'flex', color: palette.text } }, h(Icon, { name: icon, size: 36 })),
+  // Oben ausgerichtet (Zeichendurchgang 28.11.2026): seit den Fäden sind die Stücke höher, mittig schwebte das Zeichen neben
+  // der Adresse statt neben der Überschrift.
+  // `icon`: Name im Register (IconSystem) oder ein fertiges Bild (das Testament trägt ein Seiten-Zeichen mit Abzeichen).
+  const randStueck = (teil, icon, ...inhalt) => h('div', { 'data-rand': teil, style: { display: 'flex', gap: space.sm + 'px', alignItems: 'flex-start', flex: '1 1 220px', minWidth: 0 } },
+    h('div', { 'aria-hidden': 'true', style: { flex: '0 0 auto', display: 'flex', color: palette.text, marginTop: '2px' } }, typeof icon === 'string' ? h(Icon, { name: icon, size: 36 }) : icon),
     h('div', { style: { minWidth: 0 } }, ...inhalt));
   const randZahl = (s) => h('div', { style: { fontSize: text.lg, fontWeight: weight.semi, color: palette.text, overflowWrap: 'anywhere' } }, s);
   const randSatz = (s) => s && h('div', { style: { fontSize: text.sm, color: palette.mid, lineHeight: leading.normal } }, s);
@@ -348,7 +383,8 @@ const BehoerdenKapitel = ({ palette, t, behoerden, allData, onNavigate, checked 
   const telefon = String(d.representativePhone || '').trim();
   const testament = auswahlLabel('behoerden', 'willMade', d.willMade, t);
   const rand = [
-    randStueck('betreibung', 'document',
+    // Zeichendurchgang 28.11.2026: dasselbe Zeichen wie das Fenster «Betreibung» (vorher «document», ein beliebiges Blatt).
+    randStueck('betreibung', 'ereignisBetreibungsauszug',
       randZahl(feldName(t, 'betreibungsStatus') + (betreibung ? ': ' + betreibung : '')),
       randSatz([String(d.registryOffice || '').trim() && feldName(t, 'registryOffice') + ': ' + String(d.registryOffice).trim(),
         gericht && t('behördenStatus.courtCases') + ': ' + gericht].filter(Boolean).join(' · ') || (betreibung ? '' : t('wohnenKopf.nochLeer'))),
@@ -359,8 +395,18 @@ const BehoerdenKapitel = ({ palette, t, behoerden, allData, onNavigate, checked 
       randZahl(feldName(t, 'legalRepresentative') + (beistand ? ': ' + beistand : '')),
       randSatz(beistand ? telefon : t('wohnenKopf.nochLeer')),
       zeile(telefon && h('a', { href: 'tel:' + telefon.replace(/[^+\d]/g, ''), className: 'mp-link', style: { ...linkStil(palette), display: 'inline-flex', alignItems: 'center', minHeight: '44px', fontSize: text.sm } }, t('wohnenKopf.anrufen') + ' ›'),
-        aendern('legalRepresentative', beistand ? 'aendern' : 'ergaenzen'))),
-    randStueck('fall-der-faelle', 'edit',
+        aendern('legalRepresentative', beistand ? 'aendern' : 'ergaenzen')),
+      // Faden 3: Streit um die Miete geht zuerst an die Schlichtungsbehörde. Nur zur Miete.
+      !eigentum && onNavigate && h('div', { 'data-teil': 'faden-schlichtung' },
+        randSatz(t('faeden.schlichtung')),
+        fadenZeile('faeden-schlichtung',
+          faden('mietesteigt', t('nav.mietesteigt'), () => onNavigate('mietesteigt')),
+          faden('wohnunggekuendigt', t('nav.wohnunggekuendigt'), () => onNavigate('wohnunggekuendigt'))))),
+    // Testament mit der Kerze (Stebler Studios 28.11.2026, «Ja, mit Kerze»; vorher «edit» = bearbeiten, kurz «document»).
+    // Nach dem Seiten-Zeichen-System (config/seitenZeichen.js): Leitform = Kapitel Behörden (Helvetia), Abzeichen = Kerze
+    // («Abschied», wie Todesfall und Bestattungswünsche), Farbe = Vorsorge spielt mit (violett, wie Bestattungswünsche).
+    randStueck('fall-der-faelle', h(FamilienZeichen, { 'data-zeichen': 'testament', leitform: LEITFORM_KAPITEL.behoerden, zeichen: 'kerze', art: 'voll',
+      farbe: astVariable('vorsorge'), formFarbe: astVariable('behoerden'), width: 36, height: 36 }),
       randZahl(t('behördenStatus.will') + ': ' + (testament || t('behoerdenInstrument.nichtErfasst'))),
       randSatz(t('behoerdenInstrument.fallSatz')),
       zeile(weg(t('behoerdenInstrument.vorsorgeImNotfall'), () => onNavigate('notfallvorsorge'), 'vorsorge'))),
@@ -370,12 +416,17 @@ const BehoerdenKapitel = ({ palette, t, behoerden, allData, onNavigate, checked 
   // Ohne PLZ bei Wohnen ein Weg dorthin; bei mehreren Gemeinden für die PLZ ein Satz, warum kein Name steht.
   const website = sichereWebsite(d.gemeindeWebsite);
   const wohnenName = t('chapters.wohnen.short');
-  const gemeindeKarte = h('div', { 'data-teil': 'gemeinde-karte', 'data-gemeinde': gemeinde.state, 'aria-live': 'polite', style: { marginTop: space.sm + 'px', border: '1px solid ' + palette.border, borderRadius: radius.lg + 'px', padding: space.sm + 'px ' + space.md + 'px' } },
+  const gemeindeKarte = h('div', { 'data-teil': 'gemeinde-karte', 'data-gemeinde': gemeinde.state, 'aria-live': 'polite' },
     h('div', { style: { fontSize: text.lg, fontWeight: weight.semi, color: palette.text } },
       gemeindeName ? t('behoerdenZuhause.gemeinde.titel', { name: gemeindeName }) : t('behoerdenZuhause.gemeinde.titelOhne')),
     gemeinde.state === 'keinePlz' && h('p', { style: { ...klein, margin: '2px 0 0' } }, t('behoerdenZuhause.gemeinde.plzFehlt', { wohnen: wohnenName })),
     gemeinde.state === 'mehrdeutig' && h('p', { style: { ...klein, margin: '2px 0 0' } }, t('behoerdenZuhause.gemeinde.mehrdeutig', { wohnen: wohnenName })),
     h('p', { 'data-teil': 'gemeinde-satz', style: { ...satz, margin: space.xs + 'px 0 0' } }, t('behoerdenZuhause.gemeinde.satz')),
+    // Faden 1: die Wohnadresse, von der die Gemeinde kommt, und die Wege zurück zu Wohnen und zum Umzug.
+    adresse && h('p', { 'data-teil': 'gemeinde-adresse', style: { ...satz, margin: space.xs + 'px 0 0' } }, t('faeden.wohnadresse', { adresse })),
+    adresse && fadenZeile('faeden-gemeinde',
+      faden('adresse', t('faeden.adresseBeiWohnen'), zuWohnen),
+      faden('umzug', t('faeden.umzugMelden'), () => onNavigate('umzug'))),
     h('div', { style: { display: 'flex', gap: space.md + 'px', flexWrap: 'wrap', alignItems: 'center' } },
       // Projektbauteil für externe Links (rel immer gesetzt, Zeichen und Ankündigung «neuer Tab»); der Hostname steht
       // dabei, damit sichtbar ist, wohin der Link führt (Sicherheitsprüfung 23.11.2026).
@@ -393,11 +444,13 @@ const BehoerdenKapitel = ({ palette, t, behoerden, allData, onNavigate, checked 
   return h('div', { 'data-teil': 'behoerden-instrument', style: { marginBottom: space.lg + 'px' } },
     kopf,
     fristVorbeiHinweis,
-    h(BehoerdenStrasse, { palette, t, frist, gaenge, leistungen, isDarkMode, lang, aktiv: tuerOffen ? null : gangIndex, onWaehle: waehleGang,
-      unterFrist: erklaerungFrist, unterLeistungen: erklaerungLeistungen,
-      tuer: { name: gemeindeName, onTuer: () => setTuerOffen(true), aktiv: tuerOffen,
+    h(BehoerdenStrasse, { palette, t, frist, gaenge, leistungen, isDarkMode, lang, aktiv: wahl, onWaehle: (i) => setWahl(i), onKalender: () => setWahl('frist'),
+      unterLeistungen: erklaerungLeistungen,
+      tuer: { name: gemeindeName, onTuer: () => setWahl('tuer'),
         label: gemeindeName ? t('behoerdenZuhause.gemeinde.tuerAria', { name: gemeindeName }) : t('behoerdenZuhause.gemeinde.tuerAriaOhne') } }),
-    tuerOffen ? gemeindeKarte : gangKarte,
+    h('div', { 'data-teil': 'behoerdengaenge', style: { marginTop: space.sm + 'px', border: '1px solid ' + palette.border, borderRadius: radius.lg + 'px', padding: space.sm + 'px ' + space.md + 'px' } },
+      wahl === 'frist' ? fristInhalt : wahl === 'tuer' ? gemeindeKarte : gangInhalt,
+      leiste),
     // Dritte Runde: der Kanton im Vergleich, wie «Mietbeiträge und Wohnungsmarkt» bei Wohnen.
     h('div', { 'data-teil': 'behoerden-vergleich', style: { marginTop: space.md + 'px' } },
       // Keine Überschrift (Kapitel 6 B: keine Überschriften unter der Kapitelüberschrift), nur die Zeile im selben Stil.

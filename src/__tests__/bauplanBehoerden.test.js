@@ -80,13 +80,19 @@ describe('Bauplan Behörden · drei Fragen, je eine Rechnung', () => {
 describe('Bauplan Behörden · jedes Bild einmal, die Zahl darunter', () => {
   beforeAll(() => ladeIPVModelle(), 30000);
   const TIEF = mitLohn(2000);
-  it('ein Anschlagbrett, ein Gemeindehaus, ein Wegweiser, ein Kalenderblatt', () => {
+  // Seit 28.11.2026 (Skizze behoerden-anschlagkasten.html, «vorerst so bauen»): kein Anschlagbrett mehr, das Kalenderblatt
+  // hängt über der Tür des Gemeindehauses.
+  it('ein Gemeindehaus mit dem Kalenderblatt über der Tür, ein Wegweiser; kein Anschlagbrett', () => {
     const html = kapitel();
-    for (const teil of ['anschlagbrett', 'gemeindehaus', 'wegweiser', 'kalenderblatt']) expect(zaehle(html, teil), teil).toBe(1);
+    for (const teil of ['gemeindehaus', 'wegweiser', 'kalenderblatt']) expect(zaehle(html, teil), teil).toBe(1);
+    expect(html).not.toContain('anschlagbrett');
+    const haus = html.slice(html.indexOf('data-teil="gemeindehaus"'), html.indexOf('data-teil="haus-zahlen"'));
+    expect(haus).toContain('data-teil="kalenderblatt"');
+    expect(haus).toMatch(/data-teil="kalender-treffer"[^>]*role="button"[^>]*aria-label="Steuererklärung fällig am 31\. März 2027"[^>]*aria-pressed="true"/);
   });
   it('je eine Hauptzahl, jede unter ihrem Bild', () => {
     const html = kapitel(TIEF.behoerden, {}, TIEF);
-    for (const [zahl, bild] of [['steuerfrist', 'anschlagbrett'], ['gaenge', 'gemeindehaus'], ['leistungen', 'wegweiser']]) {
+    for (const [zahl, bild] of [['steuerfrist', 'gemeindehaus'], ['gaenge', 'gemeindehaus'], ['leistungen', 'wegweiser']]) {
       expect((html.match(new RegExp('data-instrument-zahl="' + zahl + '"', 'g')) || []).length, zahl).toBe(1);
       expect(html.indexOf('data-instrument-zahl="' + zahl + '"'), zahl).toBeGreaterThan(html.indexOf('data-teil="' + bild + '"'));
     }
@@ -94,7 +100,8 @@ describe('Bauplan Behörden · jedes Bild einmal, die Zahl darunter', () => {
   // Zweite Runde (Stebler Studios 23.11.2026, «Ja, so bauen», Skizze behoerden-kapitel-2.html).
   it('Aufbau wie Wohnen: Kopf, Szene, Erklärungen am Bild, Gang-Karte, Rand; kein «Mehr dazu»', () => {
     const html = kapitel();
-    const reihe = ['behoerden-kopf', 'behoerden-strasse', 'steuerfrist', 'leistungen', 'behoerdengaenge', 'behoerden-rand'].map((x) => html.indexOf('data-teil="' + x + '"'));
+    // Seit 28.11.2026 steht die Frist in der Karte unter dem Haus (anfangs gewählt), nicht mehr unter einem eigenen Bild.
+    const reihe = ['behoerden-kopf', 'behoerden-strasse', 'leistungen', 'behoerdengaenge', 'steuerfrist', 'behoerden-rand'].map((x) => html.indexOf('data-teil="' + x + '"'));
     expect(reihe.every((x) => x >= 0)).toBe(true);
     expect([...reihe].sort((a, b) => a - b)).toEqual(reihe);
     expect(html).not.toContain('behoerden-mehr');
@@ -118,17 +125,23 @@ describe('Bauplan Behörden · jedes Bild einmal, die Zahl darunter', () => {
     expect((html.match(/data-fenster="\d" data-an="(ja|nein)"[^>]*role="button"/g) || []).length).toBe(5);
     expect(html).toContain('aria-label="Steuererklärung 2025 eingereicht, erledigt"');
     expect(html).toContain('aria-label="Betreibungsauszug bestellt, offen"');
-    expect(html).toMatch(/data-teil="gang-karte" data-gang="steuererklaerung"[\s\S]*Vorgeschlagen, weil 0 offene Steuererklärungen erfasst sind/);
+    // Anfangs zeigt die Karte die Frist; die Leiste führt zu Frist und jedem Gang. Ohne Frist zeigt sie den ersten Gang.
+    expect(html).toMatch(/data-wahl-knopf="frist" aria-pressed="true"/);
     expect((html.match(/data-gang-knopf=/g) || []).length).toBe(5);
+    expect(html).not.toContain('data-teil="gang-karte"');
+    const ohneFrist = kapitel({ ...DEMO_DATA.behoerden, taxFilingDeadline: '' });
+    expect(ohneFrist).toMatch(/data-teil="gang-karte" data-gang="steuererklaerung"/);
+    expect(ohneFrist).not.toContain('data-wahl-knopf="frist"');
+    expect(ohneFrist).not.toContain('data-teil="kalenderblatt"');
   });
   // Dritte Runde (23.11.2026 abends, wie «Warum ein Drittel? ›» bei Wohnen): je unter ihrem Bild ein <details>, zu.
-  it('Erklärungen: unter ihrem Bild zum Aufklappen, zu, aber im Dokument; eine verpasste Frist steht offen da', () => {
+  it('Erklärungen: Leistungen unter dem Wegweiser zum Aufklappen; die Frist in der Karte; eine verpasste Frist steht offen da', () => {
     const html = kapitel();
-    for (const [teil, bild] of [['steuerfrist', 'strasse-frist'], ['leistungen', 'strasse-wegweiser']]) {
-      expect(html, teil).toMatch(new RegExp('<details data-teil="' + teil + '"'));
-      expect(html, teil).not.toMatch(new RegExp('<details data-teil="' + teil + '"[^>]* open'));
-      expect(html.indexOf('data-teil="' + teil + '"'), teil).toBeGreaterThan(html.indexOf('data-teil="' + bild + '"'));
-    }
+    expect(html).toMatch(/<details data-teil="leistungen"/);
+    expect(html).not.toMatch(/<details data-teil="leistungen"[^>]* open/);
+    expect(html.indexOf('data-teil="leistungen"')).toBeGreaterThan(html.indexOf('data-teil="strasse-wegweiser"'));
+    expect(html).not.toMatch(/<details data-teil="steuerfrist"/);
+    expect(html).toMatch(/data-teil="steuerfrist"[\s\S]*Steuererklärung fällig am 31\. März 2027[\s\S]*data-weg="steuern"/);
     const vorbei = kapitel({ ...DEMO_DATA.behoerden, taxFilingDeadline: '2020-03-31', pendingTaxReturns: '1' });
     expect(vorbei).toMatch(/data-teil="frist-vorbei"[^>]*>Die erfasste Frist ist vorbei/);
   });
@@ -219,7 +232,9 @@ describe('Bauplan Behörden · Tür = Gemeinde', () => {
     expect(gemeindeLage(lookupPLZ('8004'))).toMatchObject({ state: 'eindeutig', gemeinde: 'Zürich', kanton: 'ZH' });
     for (const plz of ['1008', '1015', '1032', '1700', '8152']) expect(gemeindeLage(lookupPLZ(plz)).state, plz).toBe('mehrdeutig');
     expect(gemeindeLage(lookupPLZ('0000')).state).toBe('ohne');
-    expect(lies('bereiche/behoerden/zuhause.jsx')).toContain('gemeindeLage(plz.lookupPLZ(plzWert))');
+    // Seit den Behörden-Fäden (28.11.2026) über hooks/useGemeinde.js, denselben Weg wie bei Wohnen.
+    expect(lies('bereiche/behoerden/zuhause.jsx')).toContain('useGemeinde(wohnen.postalCode)');
+    expect(lies('hooks/useGemeinde.js')).toContain('gemeindeLage(plz.lookupPLZ(wert))');
   });
   it('Website nur http(s): kein javascript:, data:, ftp:, keine Leerzeichen; www.… bekommt https://', () => {
     expect(sichereWebsite('www.musterhausen.ch')).toBe('https://www.musterhausen.ch/');
@@ -243,7 +258,8 @@ describe('Bauplan Behörden · Tür = Gemeinde', () => {
     const haus = (p) => renderToStaticMarkup(React.createElement(Gemeindehaus, { palette: LIGHT_PALETTE, ...p }));
     const html = haus({ gemeinde: 'Zürich', onTuer: () => {}, tuerLabel: 'Tür: Gemeinde Zürich', farbe: '#5a6472' });
     expect(html).toMatch(/data-teil="gemeinde-name"[^>]*fill="#FFFFFF"[^>]*><tspan[^>]*>Zürich</);
-    expect(html).toMatch(/d="M66 160 L66 128/);
+    // Im Kapitel das Raster-Haus (28.11.2026): Tür auf der Mittelachse 105.
+    expect(html).toMatch(/d="M86 190 L86 160/);
     expect(html).toMatch(/data-teil="tuer-treffer"[^>]*role="button"[^>]*aria-label="Tür: Gemeinde Zürich"/);
     expect(haus({ gemeinde: 'Zürich', groesse: 'klein' })).not.toContain('gemeinde-name');
     expect(haus({ groesse: 'klein' })).toMatch(/d="M73 160 L73 124/);
@@ -258,7 +274,15 @@ describe('Bauplan Behörden · Tür = Gemeinde', () => {
   });
   it('im Kapitel trägt jedes Fenster das Icon seines Gangs', () => {
     const html = kapitel();
-    for (const ikon of ['steuern', 'quittung', 'contacts', 'home', 'legal']) expect(html, ikon).toContain('data-fenster-ikon="' + ikon + '"');
+    // Zeichendurchgang 28.11.2026: je Gang das Zeichen seiner Bedeutung im Register (config/iconInventar.js).
+    for (const ikon of ['steuern', 'ereignisBetreibungsauszug', 'ereignisAusweis', 'wohnen', 'legal']) expect(html, ikon).toContain('data-fenster-ikon="' + ikon + '"');
+    for (const alt of ['quittung', 'contacts', 'home']) expect(html, alt).not.toContain('data-fenster-ikon="' + alt + '"');
+  });
+  // Stebler Studios 28.11.2026, «Ja, mit Kerze»: das Testament am Rand trägt Helvetia mit der Kerze («Abschied»), violett.
+  it('Rand: das Testament trägt die Kerze im Abzeichen, nicht Stift oder Blatt', () => {
+    const rand = kapitel().split('data-rand="fall-der-faelle"')[1].split('data-rand=')[0];
+    expect(rand).toContain('data-zeichen="testament"');
+    expect(rand).toContain('var(--mp-ast-vorsorge');
   });
   it('im Kapitel ist die Tür ein Knopf, auch bevor der Name geladen ist', () => {
     expect(kapitel()).toMatch(/data-teil="tuer-treffer"[^>]*aria-label="Tür: Gemeinde"/);
