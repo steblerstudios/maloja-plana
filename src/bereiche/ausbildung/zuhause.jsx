@@ -338,9 +338,10 @@ export const AusbildungZuhause = ({ palette, t, ausbildung, allData, onNavigate,
     // Zeichen», wie Behörden #932): Ausbildung = Schulhut, Sprachen = Globus, Bewilligung = «Aufenthalt & Bewilligung»,
     // Arbeitgeber = Helm (Ast Arbeit); vorher «document» (ein Blatt) und «home» (Startseite).
     (() => {
-      const randStueck = (teil, icon, titel, satzText, ...wege) => h('div', { key: teil, 'data-rand': teil, style: { display: 'flex', gap: space.sm + 'px', alignItems: 'center', flex: '1 1 220px', minWidth: 0 } },
+      // Oben ausgerichtet wie bei Behörden #932 (Zeichen auf der Höhe des Titels).
+      const randStueck = (teil, icon, titel, satzText, ...wege) => h('div', { key: teil, 'data-rand': teil, style: { display: 'flex', gap: space.sm + 'px', alignItems: 'flex-start', flex: '1 1 220px', minWidth: 0 } },
         // Der Spiegel trägt die Farbe seines Kapitels (wie bei Wohnen), die eigenen Angaben die Textfarbe.
-        h('div', { 'aria-hidden': 'true', style: { flex: '0 0 auto', display: 'flex', color: teil === 'ueber-stelle-versichert' ? (bereichFillColor('versicherungen', isDarkMode) || palette.text) : palette.text } }, h(Icon, { name: icon, size: 36 })),
+        h('div', { 'aria-hidden': 'true', style: { flex: '0 0 auto', display: 'flex', marginTop: '2px', color: teil === 'ueber-stelle-versichert' ? (bereichFillColor('versicherungen', isDarkMode) || palette.text) : palette.text } }, h(Icon, { name: icon, size: 36 })),
         h('div', { style: { minWidth: 0 } },
           h('div', { style: { fontSize: text.body, fontWeight: weight.semi, color: palette.text, overflowWrap: 'anywhere' } }, titel),
           h('div', { style: { fontSize: text.sm, color: palette.mid, lineHeight: leading.normal, overflowWrap: 'anywhere' } }, satzText),
