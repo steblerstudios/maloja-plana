@@ -235,6 +235,26 @@ Formen-Stand damit: Behörden Schirm, Puzzle · Gesundheit Koffer · Arbeit Waag
 **Formen:** Wohnen Häuser · Finanzen Münzstapel · Gesundheit Koffer · Arbeit Helm, Waage · Behörden Schirm, Puzzle. Offen
 sind die Formen für SKOS, Pflegeheim, Alimente und die Gebäudeversicherung. Keine darf eine schon vergebene wiederholen.
 
+## 10 · Zwei Reihen für Kapitel mit zwei Lebensbereichen
+
+⟨29.11.2026 abends, Stebler Studios⟩ «was passiert wenn jemand keine kinder hat der braucht auch drei basis angaben und die
+kinder können dann zweite reihe machen darunter dass selbe bei der kat gesundheit und versicherung statt drei sind dann 6
+… dito mit ausbildung und arbeit». Auf die Rückfrage: **«Ja, genau so»**. Zur Anzeige: **«wenn sie passt dann auf, wenn
+nicht dann zugeklappt»**.
+
+**Regel:** Ein Kapitel mit zwei Lebensbereichen hat **zwei Reihen mit je drei Vergleichen**. Die erste Reihe gilt für alle.
+Die zweite steht darunter: **offen, wenn sie zur Person passt, sonst zugeklappt** (nie versteckt).
+
+| Kapitel | Reihe 1 (alle) | Reihe 2 (offen, wenn passend) | fehlt |
+|---|---|---|---|
+| Basis | **Person**: neu, 3 fehlen | **Familie**: Kinderzulage · Kita-Abzug · Alimente | 3 |
+| Versicherungen | **Versicherungen**: Gebäudeversicherung + 2 fehlen | **Vorsorge**: Kapitalbezug · Pflegeheim + 1 fehlt | 3 |
+| Ausbildung & Arbeit | **Ausbildung**: neu, 3 fehlen | **Arbeit**: Arbeitslosenquote · Mindestlohn · Feiertage | 3 |
+| Gesundheit (`notfall`) | **Gesundheit**: Prämie · Prämienlast · IPV-Bezugsquote | **Notfall**: neu, 3 fehlen | 3 |
+
+Welche Reihe oben steht und wann «passend» gilt (Kinder erfasst, Alter, in Ausbildung …), legt der Bau fest. Hier ist nur
+der Vorschlag notiert. Die Reihenfolge Ausbildung/Arbeit ist offen.
+
 ## 9 · Vorarbeiten vor dem Bau (Stand 29.11.2026, abends)
 
 - ✅ **TI in `steuern.json` korrigiert.** Günstigste Gemeinde 9,9 %, teuerste 12,4 %, nach ESTV-Abruf vom 29.11.2026.
