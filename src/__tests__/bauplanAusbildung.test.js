@@ -268,6 +268,10 @@ describe('Bauplan Ausbildung & Arbeit · Fäden F5–F6 (30.11.2026)', () => {
     const lehre = kapitel(mit({ finanzen: { employmentType: 'apprentice' } }));
     expect(lehre).toMatch(/data-faden="stipendien"[\s\S]*?data-faden-zeichen="muenze"[\s\S]*?Stipendien ›/);
   });
+  it('F7: der Weg zur EO steht bei der Stelle immer', () => {
+    expect(kapitel(DEMO_DATA)).toMatch(/data-rand="arbeitgeber-adresse"[\s\S]*?data-faden="eo"[\s\S]*?data-faden-zeichen="schild"[\s\S]*?Erwerbsersatz \(EO\) ›/);
+    expect(kapitel(mit({ ausbildung: { employer: '' } }))).toContain('data-faden="eo"');
+  });
 });
 
 describe('Bauplan Ausbildung & Arbeit · Mindestlohn ist hier zu Hause', () => {

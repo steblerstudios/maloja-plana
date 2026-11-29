@@ -380,7 +380,10 @@ export const AusbildungZuhause = ({ palette, t, ausbildung, allData, onNavigate,
             d.workPermit && d.workPermit !== 'swiss' && faden('bewilligung-behoerden', 'amt', 'behoerden', t('nav.bewilligung'), () => onNavigate('bewilligung')),
             // F2 · ohne Niederlassungsbewilligung (C) wird in der Regel Quellensteuer abgezogen (DBG Art. 83, Seite Quellensteuer).
             d.workPermit && !['swiss', 'c'].includes(d.workPermit) && faden('quellensteuer', 'muenze', 'finanzen', t('nav.quellensteuer'), () => onNavigate('quellensteuer'))),
-          randStueck('arbeitgeber-adresse', 'helm', feldName(t, 'employerAddress'), adresse || leer, aendern(adresse ? 'aendern' : 'ergaenzen', 'employer', feldName(t, 'employerAddress'))),
+          randStueck('arbeitgeber-adresse', 'helm', feldName(t, 'employerAddress'), adresse || leer, aendern(adresse ? 'aendern' : 'ergaenzen', 'employer', feldName(t, 'employerAddress')),
+            // F7 (Stebler Studios 30.11.2026, «Immer zeigen»): der Weg zur EO steht bei der Stelle immer. Ein Feld «Kind
+            // erwartet» gibt es nicht; die EO gilt neben Mutterschaft und Vaterschaft auch für Dienst, darum ohne Bedingung.
+            faden('eo', 'schild', 'versicherungen', t('nav.eo'), () => onNavigate('eo'))),
           // Spiegel (29.11.2026, «1 und 2 bauen»), wie «Hausrat · Haftpflicht versichert» bei Wohnen: was die Stelle mitbringt,
           // nur Namen, der Weg führt zu Versicherungen & Vorsorge. Nur mit Angaben.
           versichert.length > 0 && randStueck('ueber-stelle-versichert', 'versicherungen', t('ausbildungZuhause.rand.versichertTitel'),
