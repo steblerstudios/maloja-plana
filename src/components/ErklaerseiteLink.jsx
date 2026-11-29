@@ -60,7 +60,8 @@ export const ErklaerseiteLink = ({ palette, t, view }) => {
 const ATLAS = '/kantonsatlas/#karte-';
 export const ZUM_VERSTEHEN = {
   basis: { seiten: [], karten: [[ATLAS + 'kinderzulage', 'Kinderzulage'], [ATLAS + 'kita', 'Abzug für Kinderbetreuung']] },
-  wohnen: { seiten: [], karten: [[ATLAS + 'miete', 'Miete 3 Zimmer'], [ATLAS + 'leer', 'Leerwohnungsziffer']] },
+  // Wohnen: Miete und Leerwohnungen stehen seit 20.11.2026 als Bilder im Kapitel (Dreier-Set, bereiche/wohnen/zuhause.jsx).
+  wohnen: { seiten: [], karten: [] },
   finanzen: {
     seiten: [['/sozialhilfe/', 'Sozialhilfe'], ['/steuern/', 'Steuern']],
     karten: [[ATLAS + 'steuer', "Steuern bei 80'000 Fr. Lohn"], [ATLAS + 'sozialhilfe', 'Sozialhilfequote']],
@@ -88,7 +89,7 @@ class TextRueckfall extends React.Component {
 
 export const ZumVerstehen = ({ palette, t, kapitel, kanton, isDarkMode }) => {
   const z = ZUM_VERSTEHEN[kapitel];
-  if (!z) return null;
+  if (!z || z.seiten.length + z.karten.length === 0) return null;
   if (kapitel === 'finanzen') {
     const text = React.createElement(ZumVerstehenText, { palette, t, z });
     return React.createElement(TextRueckfall, { rueckfall: text },

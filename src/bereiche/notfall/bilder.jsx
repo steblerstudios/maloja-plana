@@ -6,7 +6,7 @@ import { betrag, zahl } from '../../utils/geld.js';
 
 // Franchise-Stand als Fieberthermometer (Stebler Studios 11.11.2026). Koffer-Logik Gesundheit: ein Gegenstand aus dem
 // Arztkoffer. Das Thermometer trägt nur diese Bedeutung; das geplante Fach für Fieber heisst darum «Fiebertagebuch».
-// Seit 18.11.2026 nach dem Wohnen-Konzept (Sophie: «warum ist der termometer nicht orange und hoch und nicht liegend»):
+// Seit 18.11.2026 nach dem Wohnen-Konzept (Stebler Studios: «warum ist der termometer nicht orange und hoch und nicht liegend»):
 // EINE Gestalt in allen Grössen, immer stehend, in der Farbe des Lebensbereichs Gesundheit (Hagebutte) — wie das
 // Drittel-Haus, das überall gleich dasteht. Nur die Grösse wechselt (Brand Book §7b):
 //   klein 64   — Kachel. Nur die Franchise, Strich oben. Keine Wörter.
@@ -52,7 +52,7 @@ export const FranchiseThermometer = ({ palette, stand, groesse = 'klein', t, fue
   return h('svg', { viewBox: '0 0 40 160', height: px, ...daten, style: { height: px + 'px', width: 'auto', display: 'block', overflow: 'visible' } }, ...zeichnung);
 };
 
-// Ablesung am Thermometer (Sophie 18.11.2026, Auswahl «A · Skala am Thermometer»): die Werte stehen auf der Höhe, die
+// Ablesung am Thermometer (Stebler Studios 18.11.2026, Auswahl «A · Skala am Thermometer»): die Werte stehen auf der Höhe, die
 // sie im Thermometer meinen — Selbstbehalt oben, Franchise am Strich, darunter was noch offen ist, unten was erreicht
 // ist. Ersetzt die Textzeile «Franchise verbraucht · Franchise offen … Selbstbehalt … Maximum» unter dem Bild.
 // Nur mittel 128 (KVG-Reiter) und gross 256 (Arztkoffer); die Kachel bleibt ohne Wörter. Beträge über betrag(),
@@ -67,7 +67,7 @@ export const FranchiseAblesung = ({ palette, t, stand, groesse = 'mittel', fuell
   const yOffen = yStrich + zeile;
   const yFuell = Math.round((128 - 76 * a) * k - zeile / 2);
   const yErreicht = Math.min(Math.round(128 * k), Math.max(yOffen + zeile + 2, yFuell));
-  const marke = (teil, top, inhalt, stark) => h('div', { key: teil, 'data-teil': teil, style: { position: 'absolute', left: 0, top: top + 'px', whiteSpace: 'nowrap', fontSize: '13px', lineHeight: zeile + 'px', color: stark ? palette.text : palette.mid, fontWeight: stark ? 600 : 400 } }, inhalt);
+  const marke = (teil, top, inhalt, stark) => h('div', { key: teil, 'data-teil': teil, style: { position: 'absolute', left: 0, top: top + 'px', whiteSpace: 'nowrap', fontSize: '13px', lineHeight: zeile + 'px', color: stark ? palette.text : palette.mid, fontWeight: stark ? 600 : 400 } }, ...inhalt); // gespreizt: als Liste fehlte der key (Konsole, 20.11.2026)
   const wert = (n) => h('span', { style: { color: palette.text, fontVariantNumeric: 'tabular-nums' } }, betrag(n, { hoechstens: 2 }));
   return h('div', { 'data-teil': 'franchise-ablesung', 'data-groesse': groesse, style: { display: 'flex', gap: '10px', alignItems: 'flex-start' } },
     h(FranchiseThermometer, { palette, stand, groesse, fuell }),
@@ -111,4 +111,100 @@ export const HerzPuls = ({ palette, lagen = [], groesse = 'klein', t }) => {
   return h('div', { style: { maxWidth: px + 'px' } }, svg,
     h('div', { 'aria-hidden': true, style: { display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', fontSize: '13px', color: palette.mid, textAlign: 'center', marginTop: '2px', gap: '4px' } },
       lagen.map((l) => h('span', { key: l.key, 'data-teil': 'lage-name', style: { color: l.voll ? palette.text : palette.mid, overflowWrap: 'anywhere', hyphens: 'auto', WebkitHyphens: 'auto', lineHeight: 1.3 } }, t('notfallEinstieg.' + l.key + '.title')))));
+};
+
+// Wer behandelt mich? als Karteikasten (Stebler Studios 19.11.2026, Auswahl «B · Karteikasten»). Ein Gegenstand aus dem
+// Arztkoffer, in der Farbe Gesundheit. Je Fachrichtung ein Reiter (`reiter` aus karteikarten(data), höchstens fünf
+// gezeichnet, je als stehende Karte). Ohne Karten: der leere Kasten. Keine Wörter im Bild:
+// die Zahl und die Fachrichtungen stehen darunter (Regel «Zahl»). Ruhig: eine Farbe, die Hausärztin (erster Reiter,
+// Notfall-Angabe) gefüllt, die anderen Reiter nur umrandet.
+export const KARTEI_REITER_MAX = 5;
+export const KARTEI_KANTEN_MAX = 12;
+export const Karteikasten = ({ palette, reiter = [], anzahl = 0, groesse = 'mittel' }) => {
+  const h = React.createElement;
+  const farbe = gesundheitFarbe(palette);
+  const px = INSTRUMENT_GROESSE[groesse] || INSTRUMENT_GROESSE.mittel;
+  const gezeigt = reiter.slice(0, KARTEI_REITER_MAX);
+  const kanten = Math.min(anzahl, KARTEI_KANTEN_MAX);
+  // Zeichnung 160 × 112: je Reiter eine stehende Karte (hinten zuerst), gestaffelt nach vorn und unten; der Reiter
+  // sitzt oben auf der Karte, nach rechts versetzt. Davor die niedrige Vorderwand mit Griff. Ohne Karten: leerer Kasten.
+  const kartenZeichnung = gezeigt.map((fach, i) => {
+    const y = 34 + i * 7, rx = 22 + i * 22;
+    return h('g', { key: fach, 'data-teil': 'reiter', 'data-fach': fach },
+      h('path', { d: 'M' + rx + ' ' + y + ' v-10 q0 -4 4 -4 h18 q4 0 4 4 v10', fill: i === 0 && fach === 'hausarzt' ? farbe : palette.surface || '#fff', stroke: farbe, strokeWidth: 2, strokeLinejoin: 'round' }),
+      h('rect', { x: 18, y, width: 124, height: 96 - y, rx: 3, fill: palette.surface || '#fff', stroke: palette.mid || farbe, strokeWidth: 1.5 }));
+  });
+  return h('svg', { viewBox: '0 0 160 112', width: '100%', 'aria-hidden': true, 'data-teil': 'karteikasten', 'data-groesse': groesse,
+    'data-reiter': gezeigt.length, 'data-karten': kanten, style: { maxWidth: px + 'px', height: 'auto', display: 'block', overflow: 'visible' } },
+    h('path', { 'data-teil': 'kasten', d: 'M10 46 L10 104 Q10 108 14 108 L146 108 Q150 108 150 104 L150 46', fill: 'none', stroke: farbe, strokeWidth: 3, strokeLinejoin: 'round' }),
+    ...kartenZeichnung,
+    h('rect', { 'data-teil': 'vorderwand', x: 10, y: 74, width: 140, height: 34, rx: 4, fill: palette.surface || '#fff', stroke: farbe, strokeWidth: 3 }),
+    h('rect', { 'data-teil': 'griff', x: 66, y: 86, width: 28, height: 8, rx: 4, fill: 'none', stroke: farbe, strokeWidth: 2 }));
+};
+
+// Was nehme ich wann? als Blisterpackung (Stebler Studios 20.11.2026, Auswahl «A · Wochenblister»). Ein Gegenstand aus dem
+// Arztkoffer, in der Farbe Gesundheit: 7 Tage (Spalten) × 4 Zeiten (Zeilen). Je Mulde so viele Tabletten, wie
+// Medikamente zu dieser Zeit an diesem Tag eingetragen sind (höchstens drei gezeichnet). Leere Mulde = nichts.
+// `raster` aus wochenblister(data). Die Ablesewörter (Tage, Zeiten) sind übersetzt und stehen am Rand, nicht in den
+// Mulden; die Zahl steht UNTER dem Bild (Regel «Zahl»). Ruhig: eine Farbe, kein «heute», nichts zum Abhaken.
+// viewBox in echten Pixeln (256 breit), Schrift 13 px wie die Ablesung am Thermometer.
+export const BLISTER_TABLETTEN_MAX = 3;
+export const Blisterpackung = ({ palette, t, raster = [], groesse = 'gross' }) => {
+  const h = React.createElement;
+  const farbe = gesundheitFarbe(palette);
+  const px = INSTRUMENT_GROESSE[groesse] || INSTRUMENT_GROESSE.gross;
+  const links = 56, oben = 20, zelle = 28, mulde = 23; // Zeiten ausgeschrieben («Morgen»): kein «Mo» wie Montag
+  const breite = links + 7 * zelle, hoehe = oben + 4 * zelle + 4;
+  const beschriftung = (key, x, y, inhalt, anker) => h('text', { key, x, y, fontSize: 13, fill: palette.mid, textAnchor: anker }, inhalt);
+  const mulden = [];
+  for (let tag = 0; tag < 7; tag++) {
+    for (let z = 0; z < 4; z++) {
+      const n = (raster[tag] && raster[tag][z]) || 0;
+      const x = links + tag * zelle + (zelle - mulde) / 2, y = oben + z * zelle + (zelle - mulde) / 2;
+      const gezeigt = Math.min(n, BLISTER_TABLETTEN_MAX);
+      mulden.push(h('g', { key: tag + '-' + z, 'data-teil': 'mulde', 'data-anzahl': n },
+        h('rect', { x, y, width: mulde, height: mulde, rx: 7, fill: 'none', stroke: n ? farbe : palette.border, strokeWidth: n ? 2 : 1.5 }),
+        ...Array.from({ length: gezeigt }, (_, i) => h('circle', { key: i, 'data-teil': 'tablette', cx: x + mulde / 2 + (i - (gezeigt - 1) / 2) * 6.5, cy: y + mulde / 2, r: gezeigt > 1 ? 2.8 : 4.5, fill: farbe }))));
+    }
+  }
+  return h('svg', { viewBox: '0 0 ' + breite + ' ' + hoehe, width: '100%', 'aria-hidden': true, 'data-teil': 'blisterpackung', 'data-groesse': groesse,
+    style: { maxWidth: px + 'px', height: 'auto', display: 'block', overflow: 'visible' } },
+    h('rect', { 'data-teil': 'folie', x: links - 4, y: oben - 2, width: 7 * zelle + 8, height: 4 * zelle + 6, rx: 10, fill: 'none', stroke: farbe, strokeWidth: 3 }),
+    t && [1, 2, 3, 4, 5, 6, 7].map((tag, i) => beschriftung('t' + tag, links + i * zelle + zelle / 2, oben - 7, t('blister.tageKurz.' + tag), 'middle')),
+    t && ['morgens', 'mittags', 'abends', 'nachts'].map((z, i) => beschriftung('z' + z, links - 8, oben + i * zelle + zelle / 2 + 4, t('blister.zeitenKurz.' + z), 'end')),
+    ...mulden);
+};
+
+// Wie ging es mir die letzten Tage? als Fieberkurve auf einem Kalenderstreifen (Stebler Studios 20.11.2026, Auswahl «A · Kurve
+// auf Kalender»). KEIN Thermometer: das bedeutet in der App nur die Franchise (11.11.2026). Unten 7 Tage als Streifen
+// (Wochentage übersetzt, im Feld), darüber je Tag die höchste eingetragene Temperatur als Punkt; Punkte benachbarter
+// Tage mit einer Linie verbunden, ein Tag ohne Messung unterbricht die Linie (nichts erfinden). Unter dem Streifen ein
+// Strich für Tage mit Symptomen. Feste Höhe 36–40 °C (geklemmt), damit kleine Schwankungen nicht gross aussehen.
+// Ruhig: eine Farbe, keine Grenzlinie «ab hier Fieber», keine Ampel, keine Zahlen im Bild (Regel «Zahl»).
+// `tage` aus fiebertagebuch(data).
+export const FIEBER_SKALA = [36, 40];
+export const Fieberkurve = ({ palette, t, tage = [], groesse = 'gross' }) => {
+  const h = React.createElement;
+  const farbe = gesundheitFarbe(palette);
+  const px = INSTRUMENT_GROESSE[groesse] || INSTRUMENT_GROESSE.gross;
+  const zelle = 36, links = 2, oben = 10, kurve = 64, streifen = 26;
+  const breite = links * 2 + 7 * zelle, yStreifen = oben + kurve + 10, hoehe = yStreifen + streifen + 12;
+  const [tief, hoch] = FIEBER_SKALA;
+  const yVon = (temp) => oben + kurve - ((Math.min(hoch, Math.max(tief, temp)) - tief) / (hoch - tief)) * kurve;
+  const xVon = (i) => links + i * zelle + zelle / 2;
+  const linien = [];
+  tage.forEach((d, i) => {
+    const vor = tage[i - 1];
+    if (i > 0 && d.hoechste != null && vor && vor.hoechste != null) {
+      linien.push(h('line', { key: 'l' + i, 'data-teil': 'kurvenstueck', x1: xVon(i - 1), y1: yVon(vor.hoechste), x2: xVon(i), y2: yVon(d.hoechste), stroke: farbe, strokeWidth: 2.5, strokeLinecap: 'round' }));
+    }
+  });
+  return h('svg', { viewBox: '0 0 ' + breite + ' ' + hoehe, width: '100%', 'aria-hidden': true, 'data-teil': 'fieberkurve', 'data-groesse': groesse,
+    style: { maxWidth: px + 'px', height: 'auto', display: 'block', overflow: 'visible' } },
+    ...linien,
+    ...tage.map((d, i) => d.hoechste != null && h('circle', { key: 'p' + i, 'data-teil': 'messpunkt', 'data-temp': d.hoechste, cx: xVon(i), cy: yVon(d.hoechste), r: 4.5, fill: farbe })),
+    h('rect', { 'data-teil': 'kalenderstreifen', x: links, y: yStreifen, width: 7 * zelle, height: streifen, rx: 6, fill: 'none', stroke: farbe, strokeWidth: 2 }),
+    ...tage.slice(1).map((_, i) => h('line', { key: 's' + i, x1: links + (i + 1) * zelle, y1: yStreifen, x2: links + (i + 1) * zelle, y2: yStreifen + streifen, stroke: palette.border, strokeWidth: 1 })),
+    ...(t ? tage.map((d, i) => h('text', { key: 't' + i, x: xVon(i), y: yStreifen + streifen / 2 + 4.5, fontSize: 13, fill: palette.mid, textAnchor: 'middle' }, t('blister.tageKurz.' + d.wochentag))) : []),
+    ...tage.map((d, i) => d.symptome && h('line', { key: 'y' + i, 'data-teil': 'symptomstrich', x1: xVon(i) - 8, y1: yStreifen + streifen + 7, x2: xVon(i) + 8, y2: yStreifen + streifen + 7, stroke: farbe, strokeWidth: 3, strokeLinecap: 'round' })));
 };

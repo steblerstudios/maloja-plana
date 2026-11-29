@@ -18,7 +18,7 @@
     "teile": [
       "netz-schild",
       "grundmauer",
-      "akten"
+      "gemeindehaus"
     ],
     "anteil": [
       "drittel-haus",
@@ -155,9 +155,9 @@
     "gaenge": {
       "kapitel": "behoerden",
       "frage": "teile",
-      "form": "akten",
+      "form": "gemeindehaus",
       "rechnung": "src/utils/behoerdenGaenge.js#gangErledigt",
-      "zuhause": null
+      "zuhause": "behoerden"
     },
     "bereit": {
       "kapitel": "notfall",
@@ -184,8 +184,7 @@
     "ohneZuhause": {
       "ausweis": "Zuhause Basis fehlt (Matrix §4c)",
       "referenz": "Zuhause Basis fehlt",
-      "grundordnung": "Zuhause Basis fehlt",
-      "gaenge": "Zuhause Behörden-Gänge fehlt"
+      "grundordnung": "Zuhause Basis fehlt"
     }
   }
 }
