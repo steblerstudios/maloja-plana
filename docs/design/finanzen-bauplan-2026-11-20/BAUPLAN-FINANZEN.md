@@ -186,3 +186,17 @@ Ausbildung & Arbeit = «Ist mein Lohn fair?» mit Barometer, Mindestlohn-Boden, 
 Finanzen zeigt kein Barometer mehr, höchstens eine Spiegel-Kachel mit Weg zu Arbeit. Stand im Branch: das Kapitel zeigt schon nur
 noch den Armuts-Befund (`LohnStandort nurArmutsbefund`), das Barometer steht nicht mehr da. **Überschneidung:** dieser Branch ändert
 `FinanzAuswertung.jsx` und `InstrumentePanel.jsx`; Ausbildung fasst beide beim Bau minimal an. Wer zuerst auf main kommt, sagt es.⟩
+
+⟨29.11.2026 nachmittags, Stebler Studios, nach den Skizzen `finanzen-set-bildarten-2.html`, `finanzen-praemie-thermometer.html`,
+`finanzen-praemie-koffer.html`: **Set «Kanton im Vergleich» bei Finanzen, Stand der Entscheide.**
+- **Steuern bei 80'000 Fr.** = **Rangfolge aus Münzstapeln** in Gold («die steuern sind schon mal gut»). Keine Linie «Schweiz»
+  (Atlas: ch null, nicht erfinden). Beim Bauen dieselben runden Münzen wie der Steuerstapel im Ring, nicht flache Balken.
+  Behörden behält die Steuer als Karte → keine Doppelung.
+- **Prämie Erwachsene** = **Kachelkarte mit Arztkoffern in Gesundheit-Orange** («Ja, Koffer»). Kreuz wie Leitform (ausgestanzt,
+  kurze Arme, nie rot; Rechts-Prüfung 07.11.), auch auf der grossen Karte. Dunkelste Stufe wärmer als in der Skizze; Kontrast
+  aller Stufen hell/dunkel vor dem Bauen rechnen. Weg «zur Krankenkasse» ins Kapitel Gesundheit.
+- **Thermometer für die Prämie: nein** im Set (zweites Thermometer neben der Franchise, Formenlehre «verbrauch»).
+- **Prämienlast + Prämienverbilligung** → Idee **Prämien-Thermometer bei Gesundheit** (wie Franchise/Selbstbehalt gebaut:
+  Last vor der Verbilligung gefüllt, Entlastung hell, Strich danach). Eigene Arbeit im Kapitel Gesundheit, noch nicht skizziert.
+- **Dritte Kachel** im Finanzen-Set: offen (zwei Kacheln oder ein Spiegel des Thermometers).
+- Regler «anderer Lohn» offen (1B) bleibt entschieden.⟩
