@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import {
   bundessteuerAlleinstehend,
   bundessteuerVerheiratet,
@@ -8,6 +8,7 @@ import {
   STEUER_PARAMS,
   STEUER_DATA_VERSION,
   STEUER_TARIF_JE_JAHR,
+  STEUERJAHR_RECHNER,
   steuerTarifStand,
 } from '../steuerRechner.js';
 
@@ -318,8 +319,8 @@ describe('steuerRechner', () => {
   // Tarif 2027: V EFD vom 11.9.2026 über die kalte Progression (AS 2026 486), in Kraft ab 1.1.2027.
   // Anker sind die Beträge aus Art. 2 der Verordnung, aufs Wort.
   describe('Tarif 2027 (AS 2026 486)', () => {
-    it('gilt erst ab 1.1.2027 — die feste Testuhr (22.10.2026) rechnet mit 2026', () => {
-      expect(steuerTarifStand().jahr).toBe(2026);
+    it('mit Stichtag: 2027 erst ab 1.1.2027; ohne Stichtag das Steuerjahr des Rechners', () => {
+      expect(steuerTarifStand().jahr).toBe(STEUERJAHR_RECHNER);
       expect(steuerTarifStand('2026-12-31').jahr).toBe(2026);
       expect(steuerTarifStand('2027-01-01').jahr).toBe(2027);
       expect(steuerTarifStand(2027).belegt).toBe(true);
@@ -370,6 +371,26 @@ describe('steuerRechner', () => {
       expect(grenzsteuersatz(797450, false, 2027)).toBe(11.5);
       expect(STEUER_TARIF_JE_JAHR[2027].weiterbildungMax).toBe(13100);
       expect(STEUER_TARIF_JE_JAHR[2027].quelle).toMatch(/AS 2026 486/);
+    });
+  });
+
+  // Bund, Kanton und Abzüge ergeben eine Summe: sie müssen dasselbe Steuerjahr tragen, auch nach Silvester.
+  describe('Gleichlauf der Steuerjahre (swiss-precision-pruefer 29.11.2026)', () => {
+    it('Bundestarif ohne Stichtag = Steuerjahr der Kantonstabelle', async () => {
+      const { KANTONSSTEUER_STEUERJAHR } = await import('../kantonssteuerTabelle.js');
+      expect(STEUERJAHR_RECHNER).toBe(KANTONSSTEUER_STEUERJAHR);
+      expect(STEUER_DATA_VERSION).toBe(String(KANTONSSTEUER_STEUERJAHR));
+    });
+
+    it('am 2.1.2027 schaltet der Rechner NICHT still auf den Tarif 2027', async () => {
+      vi.useFakeTimers({ toFake: ['Date'] });
+      vi.setSystemTime(new Date('2027-01-02T10:00:00'));
+      try {
+        expect(bundessteuerAlleinstehend(100000)).toBe(2684.35); // Tarif 2026
+        expect(berechneBundessteuer({ bruttoEinkommen: 100000, verheiratet: true, kinder: 1 }).kinderabzug).toBe(263);
+      } finally {
+        vi.useRealTimers();
+      }
     });
   });
 });

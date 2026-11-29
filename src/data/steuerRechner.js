@@ -1,6 +1,6 @@
 // Steuerrechner – Direkte Bundessteuer (DBG Art. 36)
 // Tarif JE STEUERJAHR (Werte 2027, 29.11.2026): Jahrestabelle nach data/jahrestabelle.js — der Tarif 2027
-// ist beschlossen, gilt aber erst ab 1.1.2027; bis dahin rechnet die App mit 2026 und schaltet selbst um.
+// ist beschlossen (gilt ab Steuerjahr 2027). Welches Jahr der Rechner ohne Angabe nimmt: STEUERJAHR_RECHNER.
 //   2026: V EFD vom 10.9.2025 über die kalte Progression (VKP, AS 2025 579), in Kraft seit 1.1.2026.
 //   2027: V EFD vom 11.9.2026 über die kalte Progression (VKP, AS 2026 486), in Kraft ab 1.1.2027,
 //         Art. 2 Abs. 1–3 (Tarife, 264 Franken je Kind), Art. 5 Abs. 1 (Weiterbildung 13 100 Franken).
@@ -90,8 +90,19 @@ export const STEUER_TARIF_JE_JAHR = Object.freeze({
   }),
 });
 
-// { grundtarif, verheiratet, …, quelle, jahr, belegt } für den Stichtag (Standard: heute).
-export const steuerTarifStand = (stichtag) => werteFuerStichtag(STEUER_TARIF_JE_JAHR, stichtag);
+// Steuerjahr, mit dem der Rechner OHNE ausdrücklichen Stichtag rechnet — bewusst NICHT der Kalender
+// (swiss-precision-pruefer 29.11.2026): Der Steuerrechner setzt Bund (hier), Kanton
+// (KANTONSSTEUER_STEUERJAHR in kantonssteuerTabelle.js) und die Abzüge (ESTV_ABZUEGE_2026 in
+// kantonaleSteuerdaten.js) zu EINER Summe zusammen, und der 3a-Höchstabzug im TaxCalculator hängt an
+// STEUER_DATA_VERSION. Schaltete nur der Bundestarif am 1.1.2027 still um, mischte die Seite zwei
+// Steuerjahre — ausgerechnet, während die meisten die Steuererklärung 2026 ausfüllen. Umstellen auf 2027
+// erst zusammen mit Kantonstabelle und Abzügen (Test steuerRechner.test.js prüft den Gleichlauf).
+// Der Tarif 2027 ist eingetragen und mit `stichtag` (z. B. 2027) abrufbar.
+export const STEUERJAHR_RECHNER = 2026;
+
+// { grundtarif, verheiratet, …, quelle, jahr, belegt } für das Steuerjahr/den Stichtag
+// (ohne Angabe: STEUERJAHR_RECHNER).
+export const steuerTarifStand = (stichtag) => werteFuerStichtag(STEUER_TARIF_JE_JAHR, stichtag ?? STEUERJAHR_RECHNER);
 const TARIF_HEUTE = steuerTarifStand();
 
 const FLAT_SATZ = 0.115; // Art. 36 Abs. 1 und 2: 11.50 je 100 Franken über der Obergrenze
@@ -364,7 +375,7 @@ export function vergleicheTarife(steuerBaresEinkommen, kinder = 0, elterntarif =
   };
 }
 
-// Werte des heute geltenden Steuerjahrs (beim Laden der App, wie ALV_PARAMS in alvRechner.js).
+// Werte des Steuerjahrs STEUERJAHR_RECHNER (gleich für die ganze Seite, kein Wechsel über Silvester).
 export const STEUER_PARAMS = {
   kinderabzugProKind: TARIF_HEUTE.kinderabzugProKind,
   grundtarifFlatGrenze: TARIF_HEUTE.grundtarifFlatGrenze,
