@@ -2855,20 +2855,14 @@ export default {
   // Capitolo Autorità secondo il piano (21.11.2026, scena «casa comunale»).
   // Finanzen · «Kanton im Vergleich» (Stebler Studios 29.11.2026, BAUPLAN-FINANZEN.md)
   finanzenVergleich: {
-    titel: "Imposte e premi a confronto",
-    einstieg: "{kanton} a confronto: quante imposte paga una persona non sposata con un salario lordo di 80 000 franchi, e il premio mensile medio per adulti.",
-    einstiegOhne: "I cantoni a confronto: imposte su un salario di 80 000 franchi e premio per adulti.",
-    fehler: "Il confronto non può essere caricato al momento.",
-    praemie: "Premio adulti",
-    praemieSatz: "Svizzera {ch} al mese",
-    praemieWert: "{wert} al mese",
-    praemieLegende: "Premio mensile medio per adulti nel 2027, con tutte le franchigie e tutti i modelli. Più la valigetta è scura e grande, più il premio è alto.",
+    titel: "Imposte a confronto",
+    einstieg: "{kanton} a confronto: quante imposte paga una persona non sposata con un salario lordo di 80 000 franchi.",
+    einstiegOhne: "I cantoni a confronto: imposte su un salario di 80 000 franchi.",
     steuerAria: "Imposte su un salario di 80 000 franchi, tutti i cantoni in ordine di altezza, {kanton}: {wert}",
     steuerRangLegende: "Ogni pila è un cantone, in ordine di altezza. Qui non c’è un valore per tutta la Svizzera.",
     hoeher: "{n} cantoni su {von} sono più alti.",
     hoeherEins: "Un cantone su {von} è più alto.",
     hoechster: "Nessun cantone è più alto.",
-    zurGesundheit: "Alla salute",
   },
   behoerdenZuhause: {
     leistungen: "Prestazioni",

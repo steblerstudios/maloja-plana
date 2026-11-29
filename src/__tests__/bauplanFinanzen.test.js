@@ -8,12 +8,12 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import de from '../i18n/de.js';
 import { createT } from '../i18n/index.js';
-import { LIGHT_PALETTE, DARK_PALETTE } from '../config/constants.js';
+import { LIGHT_PALETTE } from '../config/constants.js';
 import { DEMO_DATA } from '../config/demoData.js';
 import { FinanzenSzene, lohnMuenzen, steuerFranken, notgroschen, vermoegenMuenzen, VermoegenStapel, SteuerMuenzen, Sparschwein, LOHN_GRENZEN, VERMOEGEN_HOECHST } from '../bereiche/finanzen/finanzen.js';
 import { ringDaten } from '../components/Monatsring.jsx';
 import { InstrumentePanel } from '../components/InstrumentePanel.jsx';
-import FinanzenVerstehen, { FinanzenVergleich, ORANGE_STUFEN, rangLage } from '../bereiche/finanzen/verstehen.jsx';
+import FinanzenVerstehen, { FinanzenVergleich, rangLage } from '../bereiche/finanzen/verstehen.jsx';
 import { MuenzRang } from '../bereiche/finanzen/bilder.jsx';
 import { KARTEN } from '../data/kantonskarten.js';
 
@@ -177,32 +177,28 @@ describe('Bauplan Finanzen · Verstehen als Bild', () => {
   });
 });
 
-// Stebler Studios 29.11.2026 (Skizzen finanzen-set-bildarten-2.html, finanzen-praemie-koffer.html; BAUPLAN-FINANZEN.md):
-// «Kanton im Vergleich» wie Wohnen und Behörden, je Kachel eine eigene Bildart.
-describe('Bauplan Finanzen · Kanton im Vergleich', () => {
-  const set = (props = {}) => renderToStaticMarkup(React.createElement(FinanzenVergleich, { palette: LIGHT_PALETTE, t, kanton: 'ZH', isDarkMode: false, onNavigate: () => {}, ...props }));
-  const html = set();
-  it('zwei Kacheln: Steuern als Rangfolge aus Münzstapeln, Prämie als Karte aus Arztkoffern', () => {
-    expect(html).toContain('data-kachel="steuer"');
-    expect(html).toContain('data-kachel="praemie"');
-    expect(html).toContain('data-bild="muenz-rang-mini"');
-    expect(html).toContain('data-form="koffer"');
-    expect(html).not.toContain('data-form="haus"');
-    expect(html).not.toContain('data-kachel="sozialhilfe"');
+// Stebler Studios 29.11.2026 (Skizze finanzen-set-bildarten-2.html; BAUPLAN-FINANZEN.md): Steuern im Vergleich als Rangfolge
+// aus Münzstapeln. Abends: «nur steuern» — Prämie und Prämienlast gehören zur Gesundheit, darum kein Set mit Kacheln.
+describe('Bauplan Finanzen · Steuern im Vergleich', () => {
+  const vergleich = (props = {}) => renderToStaticMarkup(React.createElement(FinanzenVergleich, { palette: LIGHT_PALETTE, t, kanton: 'ZH', isDarkMode: false, ...props }));
+  const html = vergleich();
+  it('nur die Steuern: eine Rangfolge aus Münzstapeln, keine Kacheln, keine Prämie', () => {
+    expect(html).toContain('data-bild="muenz-rang"');
+    expect(html).not.toContain('data-kachel=');
+    expect(html).not.toMatch(/Prämie|data-form="koffer"/);
+    expect(lies('bereiche/finanzen/verstehen.jsx')).not.toMatch(/KARTEN\.(praemie|lastNachIpv|sozialhilfe)/);
   });
-  it('Steuern angetippt: 26 Stapel, Zürich markiert, Rang aus den Atlas-Werten, keine erfundene Linie «Schweiz»', () => {
-    const offen = html.slice(html.indexOf('data-teil="vergleich-offen"'));
-    expect((offen.match(/<g data-kanton="/g) || []).length).toBe(26);
-    expect(offen).toContain('data-kanton="ZH"');
-    expect(offen).toMatch(/data-kanton="ZH" data-muenzen="\d+" data-ihr="ja"/);
+  it('26 Stapel, Zürich markiert, Rang aus den Atlas-Werten, keine erfundene Linie «Schweiz»', () => {
+    expect((html.match(/<g data-kanton="/g) || []).length).toBe(26);
+    expect(html).toMatch(/data-kanton="ZH" data-muenzen="\d+" data-ihr="ja"/);
     expect(KARTEN.steuer.ch).toBeNull();
-    expect(offen).not.toContain('rang-schweiz');
+    expect(html).not.toContain('rang-schweiz');
     const zahlen = Object.fromEntries(Object.entries(KARTEN.steuer.werte).map(([k, v]) => [k, Number(v.text.replace(/[ %]/g, '').replace(',', '.'))]));
     const r = rangLage(zahlen, 'ZH');
-    expect(r.hoeher + r.tiefer).toBeLessThanOrEqual(25);
-    expect(offen).toContain(r.hoeher + ' von 26 Kantonen liegen höher.');
-    expect(offen).toContain(KARTEN.steuer.werte.ZH.text);
-    expect(offen).toContain('nicht dieselbe Zahl wie Ihr Stapel');
+    expect(html).toContain('Zürich: ' + KARTEN.steuer.werte.ZH.text + '.');
+    expect(html).toContain(r.hoeher + ' von 26 Kantonen liegen höher.');
+    expect(html).toContain('nicht dieselbe Zahl wie Ihr Stapel');
+    expect(html).toContain(KARTEN.steuer.quellen[0].text.slice(0, 30));
   });
   it('höchster Stapel links, die Höhen folgen den Werten', () => {
     const rang = renderToStaticMarkup(React.createElement(MuenzRang, { palette: LIGHT_PALETTE, werte: { A: 10, B: 5, C: 2.5 }, kanton: 'B' }));
@@ -211,33 +207,11 @@ describe('Bauplan Finanzen · Kanton im Vergleich', () => {
     expect(rang).toContain('data-kanton="B" data-muenzen="8"');
     expect(rang).toContain('data-kanton="C" data-muenzen="4"');
   });
-  it('Prämie: Stufen aus dem Atlas in Gesundheit-Orange, Kreuz ausgestanzt, nie rot, Weg zur Gesundheit', () => {
-    const p = set({ offenAm: 'praemie' });
-    const gross = p.slice(p.indexOf('data-teil="vergleich-offen"'));
-    expect(gross).toContain('data-offen="praemie"');
-    expect(gross).toContain('data-kanton="ZH" data-ihr="ja" data-stufe="' + KARTEN.praemie.werte.ZH.s + '"');
-    expect(gross).toContain('fill="' + ORANGE_STUFEN.hell[KARTEN.praemie.werte.ZH.s] + '"');
-    expect((gross.match(/data-teil="koffer-kreuz"/g) || []).length).toBe(26);
-    expect(gross).toContain('Zürich: ' + KARTEN.praemie.werte.ZH.text + ' im Monat.');
-    expect(gross).toContain('Zur Gesundheit ›');
-    expect(p).not.toMatch(/#(E3000F|FF0000|D52B1E)/i);
-    expect(lies('bereiche/finanzen/verstehen.jsx')).toContain("'data-weg': 'zur-gesundheit'");
-  });
-  it('Stufenfarben halten 4,5:1 mit der gewählten Schrift, hell und dunkel', () => {
-    const lum = (hex) => { const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
-    const kontrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
-    for (const [modus, pal] of [['hell', LIGHT_PALETTE], ['dunkel', DARK_PALETTE]]) {
-      const o = ORANGE_STUFEN[modus];
-      for (const s of [1, 2, 3, 4]) {
-        const schrift = s >= o.hellAb ? pal.surface : pal.text;
-        expect(kontrast(o[s], schrift), modus + ' ' + s).toBeGreaterThanOrEqual(4.5);
-      }
-    }
-  });
-  it('ohne Kanton: kein «Ihr Kanton», die Schweiz als Zahl der Prämie', () => {
-    const ohne = set({ kanton: '' });
+  it('ohne Kanton: kein «Ihr Kanton», trotzdem alle Stapel', () => {
+    const ohne = vergleich({ kanton: '' });
     expect(ohne).not.toContain('data-ihr="ja"');
-    expect(ohne).toContain('CH ' + KARTEN.praemie.ch);
+    expect(ohne).not.toContain('data-teil="vergleich-ihr"');
+    expect((ohne.match(/<g data-kanton="/g) || []).length).toBe(26);
   });
 });
 

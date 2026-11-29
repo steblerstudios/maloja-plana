@@ -2855,20 +2855,14 @@ export default {
   // Authorities chapter by blueprint (21.11.2026, scene "town hall").
   // Finanzen · «Kanton im Vergleich» (Stebler Studios 29.11.2026, BAUPLAN-FINANZEN.md)
   finanzenVergleich: {
-    titel: "Taxes and premiums compared",
-    einstieg: "{kanton} compared: how much tax a single person pays on a gross salary of CHF 80,000, and the average monthly premium for adults.",
-    einstiegOhne: "The cantons compared: taxes on a CHF 80,000 salary and the premium for adults.",
-    fehler: "The comparison cannot be loaded right now.",
-    praemie: "Adult premium",
-    praemieSatz: "Switzerland {ch} per month",
-    praemieWert: "{wert} per month",
-    praemieLegende: "Average monthly premium for adults in 2027, across all deductibles and models. The darker and larger the case, the higher the premium.",
+    titel: "Taxes compared",
+    einstieg: "{kanton} compared: how much tax a single person pays on a gross salary of CHF 80,000.",
+    einstiegOhne: "The cantons compared: taxes on a CHF 80,000 salary.",
     steuerAria: "Taxes on a CHF 80,000 salary, all cantons ranked by height, {kanton}: {wert}",
     steuerRangLegende: "Each stack is one canton, ranked by height. There is no figure for Switzerland as a whole here.",
     hoeher: "{n} of {von} cantons are higher.",
     hoeherEins: "One of {von} cantons is higher.",
     hoechster: "No canton is higher.",
-    zurGesundheit: "To Health",
   },
   behoerdenZuhause: {
     leistungen: "Benefits",

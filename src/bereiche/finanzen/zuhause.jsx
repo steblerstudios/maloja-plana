@@ -132,11 +132,11 @@ export const FinanzenSzene = ({ palette, t, data: erfasst, isDarkMode, onNavigat
           satz(t('finanzUebersicht.assets') + ': ' + formatCHF(w.totalAssets)
             + (vm ? ' · ' + t('instrumente.vermoegenMuenzZeile', { pct: zahl(vm.anteil * 100, { hoechstens: 0 }) }) : '')),
           vm && h('div', { style: { fontSize: text.xs, color: palette.mid } }, t('instrumente.muenzRegel'))))),
-    // Kanton im Vergleich (wie Wohnen und Behörden): Steuern als Rangfolge, Prämie als Karte aus Arztkoffern.
+    // Steuern im Vergleich (wie der Kantonsvergleich bei Wohnen und Behörden): Rangfolge aus Münzstapeln.
     h('div', { 'data-teil': 'finanzen-vergleich', style: { marginTop: space.md + 'px' } },
       h('div', { 'data-teil': 'vergleich-titel', style: { margin: space.lg + 'px 0 ' + space.xs + 'px', fontSize: text.sm, fontWeight: weight.semi, color: palette.text } }, t('finanzenVergleich.titel')),
-      h(VergleichRueckfall, { rueckfall: h('p', { 'data-teil': 'vergleich-fehler', role: 'status', style: { fontSize: text.xs, color: palette.mid, margin: 0 } }, t('finanzenVergleich.fehler')) },
-        h(Suspense, { fallback: null }, h(FinanzenVergleich, { palette, t, kanton: erfasst?.basis?.canton, isDarkMode, onNavigate })))),
+      h(VergleichRueckfall, { rueckfall: h('p', { 'data-teil': 'vergleich-fehler', role: 'status', style: { fontSize: text.xs, color: palette.mid, margin: 0 } }, t('behoerdenZuhause.vergleich.fehler')) },
+        h(Suspense, { fallback: null }, h(FinanzenVergleich, { palette, t, kanton: erfasst?.basis?.canton, isDarkMode })))),
     // Regler «anderer Lohn», offen wie «andere Miete» bei Wohnen (Stebler Studios 29.11.2026, 1B). Nichts wird gespeichert.
     lohnHeute > 0 && h('div', { 'data-teil': 'lohn-ausprobieren', style: trenner },
       h('div', { style: { fontSize: text.sm, fontWeight: weight.semi, color: palette.text } }, t('instrumente.lohnAusprobieren')),

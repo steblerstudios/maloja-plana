@@ -209,3 +209,15 @@ Münz-Kachelkarten (Steuer, Sozialhilfe) sind weg; Sozialhilfe steht bei Behörd
 (**rm: Gegenlese offen**). Kontrast aller Orange-Stufen ≥ 4,5:1 hell/dunkel (Wächter). Volltest 10'666 grün, Lint 0, Startdatei
 62,96 / 65 kB. Browser (Beispiel Maria, Zürich): hell, dunkel, 375 px ohne Querlauf. Nicht gepusht.
 **Offen:** dritte Kachel · Prämien-Thermometer bei Gesundheit · Kürzel unter den Stapeln auf 375 px klein (wie Wohnen).⟩
+
+⟨29.11.2026 spätabends, Stebler Studios: «ja nur steuern». Prämie und Prämienlast gehören zur Gesundheit, nicht zu Finanzen.
+Im Kantonsatlas ist «Steuern bei 80'000» die **einzige** Ebene, die zu Finanzen gehört (Miete → Wohnen, Sozialhilfe/EL →
+Behörden, Mindestlohn/ALQ → Arbeit, Kinderzulage/Kita-Abzug/Alimente → Familie, Prämie/Prämienlast → Gesundheit).
+**Gebaut:** Finanzen zeigt «Steuern im Vergleich» als ein Bild mit Satz (Rangfolge aus Münzstapeln), kein Set mit Kacheln.
+Die Koffer-Karte und `ORANGE_STUFEN` (Kontrast geprüft) sind wieder entfernt; sie stehen in Commit `47254e02` zum
+Wiederverwenden bei Gesundheit. Texte `finanzenVergleich.*` gekürzt (5 Sprachen). Volltest grün, Startdatei 62,96 / 65 kB,
+Browser hell geprüft.
+**Ideen für weitere Finanzen-Ebenen** (noch nicht im Atlas, darum nicht gebaut; erst mit Quelle aufnehmen und fachlich prüfen
+lassen, swiss-precision-pruefer): Steuerbelastung für weitere Haushalte (verheiratet, mit Kindern, im Ruhestand) und andere
+Einkommen · Vermögenssteuer · Steuer auf Kapitalbezug aus der Vorsorge · Erbschafts- und Schenkungssteuer. Vorhanden, aber nur
+für Familien: Abzug für Kinderbetreuung (könnte erscheinen, wenn Kinder erfasst sind).⟩
