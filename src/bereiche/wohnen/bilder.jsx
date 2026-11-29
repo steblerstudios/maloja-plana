@@ -186,9 +186,16 @@ const kachelForm = (form, x, oben) => {
   if (form === 'schirm') return { d: 'M' + x + ' ' + (y0 + 15) + 'Q' + x + ' ' + y0 + ' ' + mx + ' ' + y0 + 'Q' + (x + KACHEL.b) + ' ' + y0 + ' ' + (x + KACHEL.b) + ' ' + (y0 + 15) + 'Z',
     textY: y0 + 12, griff: 'M' + mx + ' ' + (y0 + 15) + 'V' + (y1 - 2) + 'Q' + mx + ' ' + y1 + ' ' + (mx - 3) + ' ' + y1 };
   if (form === 'helm') {
-    // Kuppel mit Krempe, in der Zelle stehend; das Kürzel in der Kuppel.
-    return { d: 'M' + x + ' ' + y1 + 'H' + (x + KACHEL.b) + 'V' + (y1 - 4) + 'H' + (x + KACHEL.b - 3) + 'Q' + (x + KACHEL.b - 3) + ' ' + y0 + ' ' + mx + ' ' + y0
-      + 'Q' + (x + 3) + ' ' + y0 + ' ' + (x + 3) + ' ' + (y1 - 4) + 'H' + x + 'Z', textY: (y0 + y1) / 2 + 2 };
+    // Die Helm-Leitform der App (IconMuenzen.jsx `helm`, 24er-Raster) in die Zelle gesetzt (Stebler Studios 29.11.2026, «die
+    // helme sollen auch besser sein wie der helm icon»): Kuppel und Krempe gefüllt, der Grat oben als Linie, das Kürzel in
+    // der Kuppel unter dem Grat.
+    const m = 24 / 20.8, X = (v) => +(x + 1 + (v - 1.6) * m).toFixed(2), Y = (v) => +(y1 - (18.2 - v) * m).toFixed(2);
+    return {
+      d: 'M' + X(3.6) + ' ' + Y(15.2) + 'Q' + X(3.6) + ' ' + Y(6) + ' ' + X(12) + ' ' + Y(6) + 'Q' + X(20.4) + ' ' + Y(6) + ' ' + X(20.4) + ' ' + Y(15.2) + 'Z'
+        + 'M' + X(1.6) + ' ' + Y(15.4) + 'H' + X(22.4) + 'Q' + X(22.4) + ' ' + Y(18.2) + ' ' + X(20) + ' ' + Y(18.2) + 'H' + X(4) + 'Q' + X(1.6) + ' ' + Y(18.2) + ' ' + X(1.6) + ' ' + Y(15.4) + 'Z',
+      griff: 'M' + X(12) + ' ' + Y(5.4) + 'V' + Y(9.6),
+      textY: Y(11.8),
+    };
   }
   if (form === 'waage') {
     // Zwei Schalen gefüllt, Balken, Säule und Schnüre als Linie (griff); das Kürzel unter den Schalen (ohne Fuss, sonst
