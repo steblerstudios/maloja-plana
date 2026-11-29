@@ -114,8 +114,8 @@ export const DATENSAETZE = [
     async () => ausStempel((await import('./regionaleVerguenstigungen.js')).REGIO_DATA_VERSION)),
   D('stipendien', 'Stipendien', 'src/data/stipendienData.js', ['STIPENDIEN_DATA_VERSION'],
     async () => ausStempel((await import('./stipendienData.js')).STIPENDIEN_DATA_VERSION)),
-  D('asyl', 'Asyl', 'src/data/asylData.js', ['ASYL_DATA_VERSION'],
-    async () => ausStempel((await import('./asylData.js')).ASYL_DATA_VERSION)),
+  D('asyl', 'Asyl', 'src/data/asylData.js', ['ASYL_GEPRUEFT_JE_JAHR', 'ASYL_DATA_VERSION'],
+    async () => ausTabelle((await import('./asylData.js')).ASYL_GEPRUEFT_JE_JAHR)),
   D('plz', 'Postleitzahlen und Gemeinden', 'src/data/plzGemeinde.js', ['PLZ_DATA_VERSION'],
     async () => ausStempel((await import('./plzGemeinde.js')).PLZ_DATA_VERSION)),
   // Eigener Turnus (siehe Kopf): 4 Monate ab dem Stand der SL-Publikation.

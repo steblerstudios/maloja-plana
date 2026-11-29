@@ -1,3 +1,4 @@
+import { werteFuerStichtag } from './jahrestabelle.js';
 // Asyl-Orientierung — verifizierte Grunddaten (Stand September 2026; Fristen, Familiennachzug
 // und Reisen am 24.09.2026 gegen den Gesetzeswortlaut geprüft, Rechtsprüfung).
 // Quellen: SEM (sem.admin.ch), Schweizerische Flüchtlingshilfe (fluechtlingshilfe.ch),
@@ -117,4 +118,15 @@ export function counselingForCanton(canton) {
   return id ? { id, ...ASYL_COUNSELING[id] } : null;
 }
 
-export const ASYL_DATA_VERSION = '2026';
+// Geprüft JE JAHR (Werte 2027, 29.11.2026). Die Fristen, der Familiennachzug und die Reiseregeln hängen an
+// AsylG Art. 108, AIG Art. 85c und RDV Art. 9. Gegenprobe 2027: Fedlex-Abfrage (SPARQL, 29.11.2026) aller
+// Erlasse der AS mit Inkrafttreten 1.12.2026–1.2.2027. Asylbezogen sind darunter nur:
+//   • Entlastungspaket 2027 (AS 2026 393): ändert im AsylG Art. 88, 104, 111b, 111c und im AIG Art. 6, 58,
+//     64a bis, 87, 108d — nicht AsylG Art. 108, nicht AIG Art. 85c;
+//   • AsylV 1, Anhang 3 (Verteilschlüssel, AS 2026 649) und AsylV 2 (Finanzierung, AS 2026 646).
+//   Eine Änderung der RDV ist nicht darunter. Die hier geführten Angaben gelten 2027 unverändert.
+export const ASYL_GEPRUEFT_JE_JAHR = Object.freeze({
+  2026: Object.freeze({ quelle: 'AsylG Art. 108, AIG Art. 85c, RDV Art. 9 (Wortlaut geprüft 24.09.2026)' }),
+  2027: Object.freeze({ quelle: 'AsylG Art. 108, AIG Art. 85c, RDV Art. 9 — keine Änderung per 1.1.2027 (AS 2026 393, 646, 649 geprüft 29.11.2026)' }),
+});
+export const ASYL_DATA_VERSION = String(werteFuerStichtag(ASYL_GEPRUEFT_JE_JAHR).jahr);
