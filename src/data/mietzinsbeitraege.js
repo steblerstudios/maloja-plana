@@ -105,6 +105,10 @@ const PROGRAMS = {
         // +16'900 je Kind: wie cantonNote_ZG (Merkblatt Sept. 2025); die Liste W2 nannte nur 144'000 und
         // stufte Familien zu streng ein. Betrag hier nicht neu am Merkblatt nachgelesen.
         assetPerChild: 16900,
+        // +40'000 je volljährige Person ab der dritten — Merkblatt Mietzinsbeiträge Sept. 2025: «Bei Haushalten mit
+        // mehr als zwei volljährigen Personen erhöht sich die Vermögensgrenze um Fr. 40'000.– pro zusätzliche Person.»
+        // (gelesen 29.11.2026, pdftotext). Fehlte bis dahin; dieselbe Zählung wie beim Einkommen (incomePerAdult).
+        assetPerAdult: 40000,
         // Nur für Wohnungen, die dem WFG unterstellt sind (Merkblatt Sept. 2025; zg.ch: «rund 1900
         // Wohnungen»). Entscheid Stebler Studios 25.09.2026: der Rechner FRAGT danach (wohnen.wfgWohnung,
         // 'ja' | 'nein' | 'weissNicht'). «nein» → kein Anspruch; offen/«weiss nicht» → Hinweis beim Ergebnis.
@@ -147,6 +151,20 @@ export function mietzinsIncomeLimit(program, householdSize = 1, childrenCount = 
     limit += program.incomePerAdult * Math.max(0, adults - 2);
   }
   return limit;
+}
+
+// ZG: Reinvermögens-Grenze für den Haushalt — Grundbetrag, +assetPerChild je MINDERJÄHRIGES Kind, +assetPerAdult je
+// volljährige Person ab der dritten (Merkblatt Sept. 2025). Dieselbe Zählung wie mietzinsIncomeLimit; ohne
+// Altersangabe gilt ein Kind als minderjährig. Die Zuschläge für Betagte/IV (+25 %) und bestehende Mietverhältnisse
+// (+10 %) kennt die App nicht — die Grenze ist darum eher zu tief (vorsichtig), nie zu hoch.
+export function mietzinsVermoegensgrenze(program, householdSize, childrenCount, children) {
+  if (!program || !program.assetLimit) return null;
+  const volljaehrig = children ? children.filter((c) => Number(c?.age) >= 18).length : 0;
+  const minderjaehrig = Math.max(0, childrenCount - volljaehrig);
+  const adults = Math.max(1, householdSize - childrenCount) + volljaehrig;
+  return program.assetLimit
+    + (program.assetPerChild || 0) * minderjaehrig
+    + (program.assetPerAdult || 0) * Math.max(0, adults - 2);
 }
 
 // BS: Grundeinkommen + 36'000 (Merkblatt 01.2026 Ziff. 13, Werte oben beim Programm).

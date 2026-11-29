@@ -54,3 +54,25 @@ describe('mietzinsbeitraege', () => {
     expect(getMietzinsbeitraege('ZG').einkommensBasis).toBe('steuerbar');
   });
 });
+
+// ZG-Vermögensgrenze (Merkblatt Mietzinsbeiträge Sept. 2025): 144 000, +16 900 je minderjähriges Kind,
+// +40 000 je volljährige Person ab der dritten (fehlte bis 29.11.2026).
+import { mietzinsVermoegensgrenze, getMietzinsbeitraege as zgProgramm } from '../mietzinsbeitraege.js';
+describe('ZG: Vermögensgrenze je Haushalt', () => {
+  const zg = zgProgramm('ZG');
+  it('eine oder zwei erwachsene Personen ohne Kind: 144 000', () => {
+    expect(mietzinsVermoegensgrenze(zg, 1, 0, [])).toBe(144000);
+    expect(mietzinsVermoegensgrenze(zg, 2, 0, [])).toBe(144000);
+  });
+  it('zwei Kinder: +2 × 16 900', () => {
+    expect(mietzinsVermoegensgrenze(zg, 4, 2, [{ age: 5 }, { age: 9 }])).toBe(177800);
+  });
+  it('drei Erwachsene: +40 000; ein volljähriges Kind zählt als erwachsene Person', () => {
+    expect(mietzinsVermoegensgrenze(zg, 3, 0, [])).toBe(184000);
+    expect(mietzinsVermoegensgrenze(zg, 3, 1, [{ age: 19 }])).toBe(184000);
+    expect(mietzinsVermoegensgrenze(zg, 4, 2, [{ age: 19 }, { age: 10 }])).toBe(144000 + 16900 + 40000);
+  });
+  it('ohne Programmgrenze: null', () => {
+    expect(mietzinsVermoegensgrenze(zgProgramm('GE'), 2, 0, [])).toBeNull();
+  });
+});
