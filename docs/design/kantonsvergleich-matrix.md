@@ -261,3 +261,17 @@ den nur Stebler Studios auslöst. Wortwahl: «wie fest verankert», nicht «verb
 | V6 | Lebenserwartung mit 65 | BFS, Lebenserwartung nach Kanton | Karte in Stufen | ob BFS das je Kanton führt: prüfen |
 | V7 | Anteil Menschen über 65 | BFS STATPOP | Karte in Stufen | sicher, Aussage für Einzelne schwach |
 | V8 | Gebäudeversicherung ja/nein | VKG + kantonale Gesetze | Zwei-Gruppen-Karte | **schon entschieden** (Versicherungen) |
+
+**Prüfung 7b** (swiss-precision-pruefer, 29.11.2026 abends). Rohdaten lagen nur im Scratchpad. Neu abrufbar über die
+genannten Endpunkte.
+
+| Nr | alle 26 | Befund | Empfehlung |
+|---|---|---|---|
+| V1 Kapitalbezug | **ja** | ESTV-Endpunkt `POST https://swisstaxcalculator.estv.admin.ch/delegate/ost-integration/v1/maps/capital-tax-values/DE`, Körper `{"massExportModelId":1,"taxGroup":99,"years":[2026],"capitals":[100000,500000],"confession1":4,"confession2":4,"belastungsVergleich":2,"output":1}`. Fester Fall: «Lediger Mann (ohne Kinder), Auszahlung mit 65», ohne Konfession, Kantonshauptort. **Die Rangfolge kippt mit dem Betrag** (bei 100'000 Fr. ist SZ am günstigsten, bei 500'000 Fr. liegt SZ im Mittelfeld). Die Bundessteuer ist überall gleich. Bei 100'000 Fr.: am günstigsten SZ 1'926, ZG 2'734, SH 3'079; am teuersten AR 7'937, TG 6'561, JU 6'174. Bei 500'000 Fr.: am günstigsten AI 25'701, SH 26'242, NW 27'546; am teuersten AR 49'543, JU 48'183, BS 47'251 | **aufnehmen**, Betrag und Fall im Titel |
+| V2 Pflegeheim/Tag | ja, aber selbst gerechnet | BFS SOMED 2025 (px-x-1404010100_305 Buchhaltung ÷ _303 Pflegetage). Ergibt **Vollkosten** inkl. KVG-Anteil, nicht den Betrag auf der Rechnung, etwa 294 (UR) bis 458 (GE) Fr. Zähler und Nenner sind nicht deckungsgleich. Einen amtlichen Wert «Kosten pro Tag» gibt es nicht | mit Vorbehalt |
+| V3 EL-Zuschüsse | nein | ELG Art. 2 Abs. 2 erlaubt sie nur; es gibt keine Übersicht | **nicht** |
+| V4 Heim mit EL | – | wäre doppelt zur EL bei Behörden | **nicht** |
+| V5 Eigenanteil Pflege | nein | belegt ist nur die Obergrenze des Bundes: KVG Art. 25a Abs. 5, 20 % von 115.20 Fr. (KLV Art. 7a) = 23.04 Fr./Tag. Die BFS-«Pflegetaxen» messen etwas anderes | **nicht** |
+| V6 Lebenserwartung 65 | nein | je Kanton nur ab Geburt, oder in einer alten Tabelle von 2013–2016 | **nicht** |
+| V7 Anteil 65+ | ja | BFS STATPOP 2025 (px-x-0102010000_101) | mit Vorbehalt, Aussage schwach |
+| V8 Gebäudeversicherung | ja | VKG: «Die 19 Kantonalen Gebäudeversicherungen». Liste mit 18 Namen + GVB Bern. **Ohne kantonale Gebäudeversicherung: AI, GE, OW, SZ, TI, UR, VS**. Belegt nur durch Ausschluss, eine direkte Bestätigung je Kanton fehlt. Ob es dort eine Pflicht bei privaten Versicherern gibt, ist nicht belegt | **aufnehmen**, ja/nein, ohne Prämien |
