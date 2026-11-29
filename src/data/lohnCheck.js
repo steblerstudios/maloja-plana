@@ -35,10 +35,17 @@ const MINDESTLOHN_JE_JAHR = {
   //     (Conseil d'État, Communiqué hebdomadaire du 7 octobre 2026).
   //   BS 22.50 — bs.ch Medienmitteilung WSU 26.10.2026: «Per 1. Januar 2027 beträgt der kantonale
   //     Mindestlohn 22.50 Franken brutto pro Arbeitsstunde» (§ 3 Abs. 2 Mindestlohngesetz, Mischindex).
-  // Noch nicht veröffentlicht (gemessen 14.11.2026): NE (Teuerung Nov.), TI (neues Gesetz 2027,
-  // Decreto ausstehend), JU (Regierungsentscheid). Für sie greift ab 1.1.2027 der Jahres-Riegel.
+  //   NE 21.52 — ne.ch, «Informations brèves de la séance du Conseil d'État du 25 novembre 2026»
+  //     (publiziert 26.11.2026, abgerufen 29.11.2026), «Salaire minimum 2027»: «Dès le 1er janvier 2027,
+  //     le salaire minimum de base s'élèvera à 21.52 francs/heure» (Landwirtschaft/Wein-/Gartenbau
+  //     18.30 nach RSalMin Art. 4 und 5 — hier nicht abgebildet, wie 2026).
+  //     https://www.ne.ch/communiques-de-presse/informations-breves-de-la-seance-du-conseil-detat-du-25-novembre-2026
+  // Noch nicht veröffentlicht (gemessen 29.11.2026): TI (neues Gesetz 2027, Decreto esecutivo mit den
+  // Beträgen nicht gefunden — Medien nennen nur eine Spanne 20.50–21.00), JU (keine Anpassung 2027
+  // gefunden). Für sie greift ab 1.1.2027 der Jahres-Riegel. LOHNCHECK_DATA_VERSION bleibt darum 2026.
   2027: {
     GE: { chfStunde: 24.73, indexiert: true },
+    NE: { chfStunde: 21.52, indexiert: true },
     BS: { chfStunde: 22.50, indexiert: true },
   },
 };
