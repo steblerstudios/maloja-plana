@@ -49,9 +49,8 @@ describe('Kapitel: «Passend zu diesem Bereich»', () => {
   it('Persönliche Basis führt zu «18 werden»', () => {
     expect(fall('basis')).toContain("weg('volljaehrig')");
   });
-  // Seit dem Bauplan (29.11.2026, «D1»): «Lehre & Stipendien» steht am Rand des Treppenhauses (bereiche/ausbildung), nicht mehr unter «Passend».
-  it('Ausbildung & Arbeit führt zu «Lehre beginnen» (Rand) und «Selbständig werden» (Passend)', () => {
-    expect(readFileSync(resolve(__dirname, '../bereiche/ausbildung/zuhause.jsx'), 'utf8')).toContain("['lehre', 'ereignisLehre', 'lehre',");
+  it('Ausbildung & Arbeit führt zu «Lehre beginnen» und «Selbständig werden»', () => {
+    expect(fall('ausbildung')).toContain("weg('lehre')");
     expect(fall('ausbildung')).toContain("weg('selbstaendigkeit')");
   });
 });

@@ -2935,6 +2935,8 @@ export default {
       titel: "Jours fériés : {kanton}",
       titelOhne: "Jours fériés au lieu de travail",
       anzahl: "{n} jours fériés en {jahr}",
+      anzahlNoch: "{n} jours fériés en {jahr}, encore {m}",
+      ohneDatum: "Date à vérifier auprès du canton",
       andereJahre: "Les autres années {n} : en 2026, certains tombent en raison des jours de la semaine.",
       uneinheitlich: "{kanton} : les jours fériés ne sont pas les mêmes partout, ils varient selon la commune ou le district. Merci de vérifier auprès de la commune.",
       unsicher: "Cette liste n’est pas confirmée par une source du canton. Merci de vérifier auprès du canton.",
@@ -2942,6 +2944,13 @@ export default {
       ohneKanton: { sie: "Avec votre lieu de travail ou votre canton de domicile, la liste de vos jours fériés figure ici.", du: "Avec ton lieu de travail ou ton canton de domicile, la liste de tes jours fériés figure ici." },
       quelleSeco: "Source : [[SECO, annexe jours fériés (état 2024)|{url}]].",
       quelleKanton: "Source : [[Canton {kanton}|{url}]].",
+    },
+    // Ausprobieren (Runde 6, 29.11.2026).
+    probe: {
+      titel: "Essayer : un autre salaire",
+      label: "Salaire brut par mois",
+      zurueck: { sie: "revenir à votre salaire", du: "revenir à ton salaire" },
+      hinweis: "Pour essayer — rien n’est enregistré. Le mètre pliant ci-dessus suit.",
     },
   },
   behoerdenZuhause: {

@@ -37,3 +37,30 @@ export function treppeLage(employmentStart, heute = new Date()) {
     naechsterWechsel,
   };
 }
+
+// ── Feiertage: Datum im Jahr ─────────────────────────────────────────────────────────────────────────────────────────
+// Für die Kalenderblätter der Feiertage (Stebler Studios 29.11.2026, «F1 Kalenderblätter»). Feste Tage aus dem Kalender,
+// bewegliche aus Ostern (gregorianisch, Gauss/Meeus). Bettagsmontag: Montag nach dem dritten Sonntag im September
+// (Eidg. Dank-, Buss- und Bettag). Jeûne genevois: Donnerstag nach dem ersten Sonntag im September. Die Näfelser Fahrt
+// hat eine Sonderregel bei der Karwoche, die hier nicht an einer Quelle geprüft ist: kein Datum (null), kein erfundener Tag.
+const iso = (y, m, d) => [y, String(m).padStart(2, '0'), String(d).padStart(2, '0')].join('-');
+const mitTagen = (y, m, d, n) => { const x = new Date(y, m - 1, d + n, 12); return iso(x.getFullYear(), x.getMonth() + 1, x.getDate()); };
+export function osterSonntag(y) {
+  const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25);
+  const g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4;
+  const l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const monat = Math.floor((h + l - 7 * m + 114) / 31), tag = ((h + l - 7 * m + 114) % 31) + 1;
+  return iso(y, monat, tag);
+}
+// Erster Sonntag im September, dann n Wochen und t Tage weiter.
+const septemberSonntag = (y, woche, plus) => { const erster = new Date(y, 8, 1, 12); const so = 1 + ((7 - erster.getDay()) % 7); return mitTagen(y, 9, so, (woche - 1) * 7 + plus); };
+const FEST = { neujahr: [1, 1], berchtold: [1, 2], dreikoenig: [1, 6], instauration: [3, 1], josef: [3, 19], tagDerArbeit: [5, 1], tagDerArbeitNachmittag: [5, 1],
+  bundesfeier: [8, 1], mariaHimmelfahrt: [8, 15], allerheiligen: [11, 1], mariaEmpfaengnis: [12, 8], weihnacht: [12, 25], stephan: [12, 26], restauration: [12, 31] };
+const NACH_OSTERN = { karfreitag: -2, ostermontag: 1, auffahrt: 39, pfingstmontag: 50, fronleichnam: 60 };
+export function feiertagDatum(key, y) {
+  if (FEST[key]) return iso(y, FEST[key][0], FEST[key][1]);
+  if (key in NACH_OSTERN) { const [oy, om, od] = osterSonntag(y).split('-').map(Number); return mitTagen(oy, om, od, NACH_OSTERN[key]); }
+  if (key === 'bettagsmontag') return septemberSonntag(y, 3, 1);
+  if (key === 'jeuneGenevois') return septemberSonntag(y, 1, 4);
+  return null;
+}

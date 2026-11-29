@@ -5237,6 +5237,8 @@ export default {
       titel: "Dis da festa: {kanton}",
       titelOhne: "Dis da festa al lieu da lavur",
       anzahl: "{n} dis da festa l’onn {jahr}",
+      anzahlNoch: "{n} dis da festa {jahr}, anc {m}",
+      ohneDatum: "Examinar la data tar il chantun",
       andereJahre: "En auters onns {n}: il 2026 crodan singuls ora pervi dals dis da l’emna.",
       uneinheitlich: "{kanton}: ils dis da festa n’èn betg dapertut ils medems, tenor la vischnanca u il district auters. Examinai per plaschair tar la vischnanca.",
       unsicher: "Questa glista n’è betg confermada d’ina funtauna dal chantun. Examinai per plaschair tar il chantun.",
@@ -5246,6 +5248,13 @@ export default {
       quelleSeco: "Quellen: [[SECO, Anhang Feiertage (Stand 2024)|{url}]].",
       // TODO(rm): provisorisch — Quellenangabe deutsch wie die übrigen OR-/SECO-Zeilen, Gegenlesung offen.
       quelleKanton: "Quellen: [[Kanton {kanton}|{url}]].",
+    },
+    // Ausprobieren (Runde 6, 29.11.2026).
+    probe: {
+      titel: "Empruvar: in’autra paja",
+      label: "Paja bruttà per mais",
+      zurueck: { sie: "enavos tar Vossa paja", du: "enavos tar tia paja" },
+      hinweis: "Per empruvar — nagut na vegn memorisà. Il meter sura suonda.",
     },
   },
   behoerdenZuhause: {

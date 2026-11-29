@@ -2954,6 +2954,8 @@ export default {
       titel: "Feiertage in {kanton}",
       titelOhne: "Feiertage am Arbeitsort",
       anzahl: "{n} Feiertage im Jahr {jahr}",
+      anzahlNoch: "{n} Feiertage {jahr}, noch {m}",
+      ohneDatum: "Datum beim Kanton prüfen",
       andereJahre: "In anderen Jahren {n}: 2026 entfallen einzelne wegen der Wochentage.",
       uneinheitlich: "In {kanton} gelten nicht überall dieselben Feiertage, je nach Gemeinde oder Bezirk andere. Bitte bei der Gemeinde prüfen.",
       unsicher: "Diese Liste ist nicht an einer Quelle des Kantons bestätigt. Bitte beim Kanton prüfen.",
@@ -2961,6 +2963,13 @@ export default {
       ohneKanton: { sie: "Mit Ihrem Arbeitsort oder Wohnkanton steht hier die Liste Ihrer Feiertage.", du: "Mit deinem Arbeitsort oder Wohnkanton steht hier die Liste deiner Feiertage." },
       quelleSeco: "Quelle: [[SECO, Anhang Feiertage (Stand 2024)|{url}]].",
       quelleKanton: "Quelle: [[Kanton {kanton}|{url}]].",
+    },
+    // Ausprobieren (Runde 6, 29.11.2026).
+    probe: {
+      titel: "Ausprobieren: anderer Lohn",
+      label: "Bruttolohn pro Monat",
+      zurueck: { sie: "zurück zu Ihrem Lohn", du: "zurück zu deinem Lohn" },
+      hinweis: "Zum Durchspielen — es wird nichts gespeichert. Der Meterstab oben folgt.",
     },
   },
   behoerdenZuhause: {

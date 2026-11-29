@@ -2936,6 +2936,8 @@ export default {
       titel: "Giorni festivi: {kanton}",
       titelOhne: "Giorni festivi nel luogo di lavoro",
       anzahl: "{n} giorni festivi nel {jahr}",
+      anzahlNoch: "{n} giorni festivi nel {jahr}, ancora {m}",
+      ohneDatum: "Data da verificare presso il cantone",
       andereJahre: "Negli altri anni {n}: nel 2026 alcuni cadono a causa dei giorni della settimana.",
       uneinheitlich: "{kanton}: i giorni festivi non sono gli stessi ovunque, variano secondo il comune o il distretto. Verificare presso il comune.",
       unsicher: "Questa lista non è confermata da una fonte del cantone. Verificare presso il cantone.",
@@ -2943,6 +2945,13 @@ export default {
       ohneKanton: { sie: "Con il Suo luogo di lavoro o cantone di domicilio, qui trova la lista dei Suoi giorni festivi.", du: "Con il tuo luogo di lavoro o cantone di domicilio, qui trovi la lista dei tuoi giorni festivi." },
       quelleSeco: "Fonte: [[SECO, allegato giorni festivi (stato 2024)|{url}]].",
       quelleKanton: "Fonte: [[Cantone {kanton}|{url}]].",
+    },
+    // Ausprobieren (Runde 6, 29.11.2026).
+    probe: {
+      titel: "Provare: un altro salario",
+      label: "Salario lordo al mese",
+      zurueck: { sie: "tornare al Suo salario", du: "tornare al tuo salario" },
+      hinweis: "Per provare — non viene salvato nulla. Il metro qui sopra segue.",
     },
   },
   behoerdenZuhause: {

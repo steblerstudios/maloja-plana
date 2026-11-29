@@ -71,36 +71,34 @@ describe('Bauplan Ausbildung & Arbeit · jedes Bild einmal, die Zahl darunter', 
 describe('Bauplan Ausbildung & Arbeit · Aufbau wie Wohnen und Behörden', () => {
   it('Kopf mit Arbeitgeber gross, Funktion, seit, Pensum klein; dann Szene, Quellen, Kanton im Vergleich, Rand', () => {
     const html = kapitel(DEMO_DATA, { angaben });
-    const reihe = ['ausbildung-kopf', 'ausbildung-treppenhaus', 'treppenhaus-quellen', 'ausbildung-vergleich', 'ausbildung-rand'].map((x) => html.indexOf('data-teil="' + x + '"'));
+    const reihe = ['ausbildung-kopf', 'ausbildung-treppenhaus', 'treppenhaus-quellen', 'ausbildung-vergleich', 'lohn-ausprobieren', 'ausbildung-rand'].map((x) => html.indexOf('data-teil="' + x + '"'));
     expect(reihe.every((i) => i >= 0)).toBe(true);
     expect([...reihe].sort((a, b) => a - b)).toEqual(reihe);
     expect(html).toMatch(/data-teil="kopf-arbeitgeber"[^>]*>Kantonsspital Zürich</);
     for (const k of ['funktion', 'seit', 'pensum']) expect(html, k).toContain('data-kopf-teil="' + k + '"');
     expect(html).toContain('data-aendern="employer"');
-    expect(html).toContain('data-weg="stundenlohn"');
   });
-  it('Rand (D1, 29.11.2026): Lebenslauf, Stundenlohn, Stelle verloren, Lehre — je mit Zeichen und Weg', () => {
-    const rand = kapitel(DEMO_DATA).split('data-teil="ausbildung-rand"')[1];
-    for (const [teil, ziel] of [['lebenslauf', 'cv'], ['stundenlohn', 'stundenlohn'], ['stelleverloren', 'stelleverloren'], ['lehre', 'lehre']]) {
-      expect(rand, teil).toMatch(new RegExp('data-rand="' + teil + '"[\\s\\S]*?<svg[\\s\\S]*?data-weg="' + ziel + '"'));
-    }
+  it('Rand wie Wohnen (Runde 6): eigene Angaben mit Zeichen — Ausbildung, Sprachen, Bewilligung, Adresse Arbeitgeber', () => {
+    const rand = kapitel(DEMO_DATA, { angaben }).split('data-teil="ausbildung-rand"')[1];
+    for (const teil of ['ausbildung', 'sprachen', 'bewilligung', 'arbeitgeber-adresse']) expect(rand, teil).toContain('data-rand="' + teil + '"');
+    expect(rand).toContain('Bachelor');
+    expect(rand).toContain('ZHAW · CAS Notfallpflege');
+    expect(rand).toContain('Deutsch, Englisch, Französisch');
+    expect(rand).toContain('data-weg="cv"');
+    for (const k of ['schoolName', 'languages']) expect(rand, k).toContain('data-aendern="' + k + '"');
   });
-  it('Passend wiederholt den Rand nicht', () => {
+  it('die Wege stehen wie bei Wohnen unter «Passend», nicht am Rand; keine Lebenslauf-Vorschau, kein Satz über dem Kopf', () => {
     const k = lies('ChapterView.jsx');
     const passend = k.slice(k.indexOf("case 'ausbildung': return ["), k.indexOf("case 'behoerden':"));
-    for (const w of ["weg('cv'", "weg('stundenlohn'", "weg('stelleverloren'", "weg('lehre'"]) expect(passend, w).not.toContain(w);
+    for (const w of ["weg('cv'", "weg('stundenlohn'", "weg('stelleverloren'", "weg('lehre'"]) expect(passend, w).toContain(w);
+    expect(k).not.toMatch(/LebenslaufVorschau, \{ palette, t: tr, ausbildung: data/);
+    expect(k).toContain("chapter.key !== 'ausbildung' && React.createElement(MirrorCards");
+    expect(kapitel(DEMO_DATA)).not.toContain('data-rand="stundenlohn"');
   });
-  it('Erklärungen unter ihrem Bild zum Aufklappen (zu, aber im Dokument)', () => {
+  it('Ausprobieren (Runde 6): Regler für einen anderen Bruttolohn, nichts gespeichert', () => {
     const html = kapitel(DEMO_DATA);
-    expect(html).toMatch(/<details data-teil="lohn-so-gerechnet"/);
-    expect(html).toMatch(/<details data-teil="treppe-erklaerung"/);
-    expect(html).toMatch(/<details data-teil="ferien-erklaerung"/);
-    expect(html).not.toMatch(/<details[^>]* open/);
-    expect(html).toContain('OR Art. 335c');
-  });
-  it('Quellen in einer Zeile im Hausstil: Lohnstrukturerhebung, OR 335c, OR 329a', () => {
-    const q = kapitel(DEMO_DATA).split('data-teil="treppenhaus-quellen"')[1];
-    expect(q).toContain('data-belege="liste"');
+    expect(html).toMatch(/data-teil="lohn-ausprobieren"[\s\S]*?type="range"/);
+    expect(html).toContain('es wird nichts gespeichert');
   });
 });
 
@@ -149,15 +147,18 @@ describe('Bauplan Ausbildung & Arbeit · Vergleich ohne Rang', () => {
 });
 
 describe('Bauplan Ausbildung & Arbeit · Feiertage am Arbeitsort (dritter Vergleich)', () => {
-  const ft = (kanton) => renderToStaticMarkup(React.createElement(AusbildungFeiertage, { palette: LIGHT_PALETTE, t, kanton }));
+  const ft = (kanton) => renderToStaticMarkup(React.createElement(AusbildungFeiertage, { palette: LIGHT_PALETTE, t, kanton, heute: HEUTE }));
   it('im Kapitel unter dem Kartenvergleich, für den Arbeitsort', () => {
     const html = kapitel(DEMO_DATA);
     expect(html.indexOf('data-teil="ausbildung-feiertage"')).toBeGreaterThan(html.indexOf('data-teil="ausbildung-vergleich"'));
     expect(html.indexOf('data-teil="ausbildung-feiertage"')).toBeLessThan(html.indexOf('data-teil="ausbildung-rand"'));
   });
-  it('Zürich: 9 Feiertage 2026 als Liste mit Namen, Erklärung und Quelle', () => {
+  it('Zürich: 9 Feiertage 2026 als Kalenderblätter (F1), vorbei blass, der nächste umrandet, mit Erklärung und Quelle', () => {
     const html = ft('ZH');
-    expect(html).toContain('9 Feiertage im Jahr 2026');
+    expect(html).toContain('9 Feiertage 2026, noch 2');
+    expect((html.match(/data-teil="kalenderblatt"/g) || []).length).toBe(9);
+    expect((html.match(/data-vorbei="ja"/g) || []).length).toBe(7);
+    expect(html).toMatch(/data-feiertag="weihnacht" data-vorbei="nein" data-naechster="ja"/);
     expect((html.match(/data-feiertag="/g) || []).length).toBe(9);
     for (const n of ['Neujahrstag', 'Tag der Arbeit (1. Mai)', 'Stephanstag']) expect(html).toContain(n);
     expect(html).toContain('dem Sonntag gleichgestellt');
@@ -172,9 +173,12 @@ describe('Bauplan Ausbildung & Arbeit · Feiertage am Arbeitsort (dritter Vergle
   });
   it('AI: Vorbehalt «nicht bestätigt»; AR: 2026 nur 7, sonst 8', () => {
     expect(ft('AI')).toContain('data-teil="feiertage-unsicher"');
-    expect(ft('AR')).toContain('7 Feiertage im Jahr 2026');
+    expect(ft('AR')).toContain('7 Feiertage 2026, noch');
     expect(ft('AR')).toContain('In anderen Jahren 8');
     expect(ft('ZH')).not.toContain('feiertage-andere-jahre');
+  });
+  it('Glarus: Näfelser Fahrt ohne erfundenes Datum', () => {
+    expect(ft('GL')).toMatch(/data-feiertag="naefelserFahrt"[\s\S]*?Datum beim Kanton prüfen/);
   });
   it('ohne Kanton: kein erfundener Stand', () => {
     expect(ft('')).toContain('data-feiertage="ohne-kanton"');

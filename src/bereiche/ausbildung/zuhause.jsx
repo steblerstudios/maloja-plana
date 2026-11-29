@@ -9,7 +9,8 @@ import { linkStil, auswahlStil } from '../../components/PrimaryButton.jsx';
 import { lohnLage, lohnLageWert, lohnBasisHinweis, LohnMindestlohnZeilen, LohnSoGerechnet } from '../../components/LohnEinordnung.jsx';
 import { Belege } from '../../components/Belege.jsx';
 import { istLernend } from '../../utils/anstellung.js';
-import { treppeLage, ferienLage, pensumLage } from './rechnung.js';
+import { treppeLage, ferienLage, pensumLage, feiertagDatum } from './rechnung.js';
+import { Kalenderblatt } from '../../components/Kalenderblatt.jsx';
 import { Meterstab, Treppe, Sonne } from './bilder.jsx';
 import { Icon } from '../../IconSystem.jsx';
 import { KantonsVergleich } from '../behoerden/behoerden.js';
@@ -148,7 +149,7 @@ const BranchenWahl = ({ palette, t, eigene, gewaehlt, onWaehle, vergleichsLohn }
 // Rangfolge, sondern die Liste des eigenen Kantons (Daten: data/feiertage.js = Kantonsatlas, SECO Stand 2024). Wo der Kanton
 // nicht einheitlich ist (FR, SO, AG, NE), steht keine Liste, nur der Hinweis; wo die Angabe nicht bestätigt ist (AI), ein
 // Vorbehalt. Gezählt sind die dem Sonntag gleichgestellten Feiertage, nicht alle freien Tage.
-export const AusbildungFeiertage = ({ palette, t, kanton }) => {
+export const AusbildungFeiertage = ({ palette, t, kanton, lang = 'de', heute = new Date() }) => {
   const h = React.createElement;
   const f = kanton ? FEIERTAGE[kanton] : null;
   const klein = { fontSize: text.xs, color: palette.mid, lineHeight: leading.normal, margin: space.xs + 'px 0 0' };
@@ -162,11 +163,28 @@ export const AusbildungFeiertage = ({ palette, t, kanton }) => {
     f.uneinheitlich
       ? h('p', { 'data-teil': 'feiertage-uneinheitlich', style: { ...klein, color: palette.text, fontSize: text.sm } }, t('ausbildungZuhause.feiertage.uneinheitlich', { kanton: name }))
       : h(React.Fragment, null,
-        h('div', { 'data-teil': 'feiertage-anzahl', style: { fontSize: text.lg, fontWeight: weight.semi, color: palette.text, marginTop: space.xs + 'px' } },
-          t('ausbildungZuhause.feiertage.anzahl', { n: f.n26, jahr: FEIERTAGE_JAHR })),
-        f.n !== f.n26 && h('p', { 'data-teil': 'feiertage-andere-jahre', style: klein }, t('ausbildungZuhause.feiertage.andereJahre', { n: f.n })),
-        h('ul', { 'data-teil': 'feiertage-liste', style: { listStyle: 'none', padding: 0, margin: space.sm + 'px 0 0', display: 'flex', flexWrap: 'wrap', gap: space.xs + 'px' } },
-          f.liste.map((k) => h('li', { key: k, 'data-feiertag': k, style: { fontSize: text.xs, color: palette.text, border: '1px solid ' + palette.border, borderRadius: radius.full + 'px', padding: '4px 10px' } }, t('feiertage.' + k))))),
+        // F1 (Stebler Studios 29.11.2026, Runde 6): je Feiertag ein Kalenderblatt mit Datum, vorbei blass, der nächste umrandet.
+        (() => {
+          const heuteIso = [heute.getFullYear(), String(heute.getMonth() + 1).padStart(2, '0'), String(heute.getDate()).padStart(2, '0')].join('-');
+          const tage = f.liste.map((k) => ({ k, iso: feiertagDatum(k, FEIERTAGE_JAHR) }));
+          const kommend = tage.filter((x) => x.iso && x.iso >= heuteIso);
+          const naechster = kommend[0]?.k || null;
+          return h(React.Fragment, null,
+            h('div', { 'data-teil': 'feiertage-anzahl', style: { fontSize: text.lg, fontWeight: weight.semi, color: palette.text, marginTop: space.xs + 'px' } },
+              t(String(heute.getFullYear()) === String(FEIERTAGE_JAHR) ? 'ausbildungZuhause.feiertage.anzahlNoch' : 'ausbildungZuhause.feiertage.anzahl', { n: f.n26, jahr: FEIERTAGE_JAHR, m: kommend.length })),
+            f.n !== f.n26 && h('p', { 'data-teil': 'feiertage-andere-jahre', style: klein }, t('ausbildungZuhause.feiertage.andereJahre', { n: f.n })),
+            h('ul', { 'data-teil': 'feiertage-liste', style: { listStyle: 'none', padding: 0, margin: space.sm + 'px 0 0', display: 'flex', flexWrap: 'wrap', gap: space.sm + 'px' } },
+              tage.map(({ k, iso }) => {
+                const vorbei = !!iso && iso < heuteIso;
+                return h('li', { key: k, 'data-feiertag': k, 'data-vorbei': vorbei ? 'ja' : 'nein', ...(k === naechster ? { 'data-naechster': 'ja' } : {}),
+                  style: { width: '88px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px', opacity: vorbei ? 0.45 : 1 } },
+                  h('div', { style: { padding: '3px', borderRadius: radius.md + 'px', border: '2px solid ' + (k === naechster ? palette.text : 'transparent') } },
+                    iso ? h(Kalenderblatt, { iso, palette, locale: SPRACHE[lang] || 'de-CH', klein: true })
+                      : h('div', { style: { width: '48px', height: '56px', border: '1px dashed ' + palette.border, borderRadius: radius.sm + 'px' } })),
+                  h('span', { lang, style: { fontSize: text.xs, color: palette.text, textAlign: 'center', lineHeight: leading.tight, maxWidth: '100%', overflowWrap: 'anywhere', hyphens: 'auto' } }, t('feiertage.' + k)),
+                  !iso && h('span', { style: { fontSize: text.xs, color: palette.mid, textAlign: 'center', lineHeight: leading.tight } }, t('ausbildungZuhause.feiertage.ohneDatum')));
+              })));
+        })()),
     !f.sicher && h('p', { 'data-teil': 'feiertage-unsicher', role: 'note', style: { ...klein, color: palette.text } }, t('ausbildungZuhause.feiertage.unsicher')),
     h('p', { 'data-teil': 'feiertage-erklaerung', style: klein }, t('ausbildungZuhause.feiertage.erklaerung')),
     h(Belege, { palette, t, zeile: quelle, style: { marginTop: space.xs + 'px' } }));
@@ -179,7 +197,10 @@ export const AusbildungZuhause = ({ palette, t, ausbildung, allData, onNavigate,
   const h = React.createElement;
   const d = ausbildung || {};
   const daten = { ...allData, ausbildung: d };
-  const lohn = lohnLage(daten);
+  // Ausprobieren (Runde 6, wie «andere Miete» bei Wohnen): ein anderer Bruttolohn im Monat, nur angesehen, nie gespeichert.
+  const [probe, setProbe] = useState(null);
+  const lohnEcht = lohnLage(daten);
+  const lohn = probe != null && lohnEcht.vergleichbar ? lohnLage({ ...daten, finanzen: { ...daten.finanzen, monthlyIncome: String(probe), incomeType: 'brutto' } }) : lohnEcht;
   // Lehrvertrag: eigene Regeln (OR 344a, 346), dieselbe Prüfung wie die Kachel (utils/anstellung.js).
   const lernend = istLernend(allData?.finanzen);
   const tl = treppeLage(d.employmentStart, heute);
@@ -197,11 +218,11 @@ export const AusbildungZuhause = ({ palette, t, ausbildung, allData, onNavigate,
     type: 'button', className: 'mp-link', 'data-weg': key, onClick: ziel,
     style: { ...linkStil(palette), minHeight: '44px', fontSize: text.sm, padding: 0, textAlign: 'left' },
   }, label + ' ›');
-  const aendern = (wort = 'aendern') => angaben && !angaben.offen('employer') && h('button', {
-    type: 'button', className: 'mp-link', 'data-aendern': 'employer', onClick: () => angaben.umschalten('employer'),
+  const aendern = (wort = 'aendern', k = 'employer') => angaben && !angaben.offen(k) && h('button', {
+    type: 'button', className: 'mp-link', 'data-aendern': k, onClick: () => angaben.umschalten(k),
     style: { ...linkStil(palette), minHeight: '44px', fontSize: text.sm, padding: 0, fontWeight: weight.semi, color: palette.sandDeep || palette.goldDeep, textDecoration: 'none' },
   }, t('wohnenKopf.' + wort) + ' ›');
-  const formular = () => angaben && angaben.offen('employer') && h('div', { key: 'f-employer', 'data-szene-formular': 'employer', style: { margin: space.sm + 'px 0' } }, angaben.formular('employer'));
+  const formular = (k = 'employer') => angaben && angaben.offen(k) && h('div', { key: 'f-' + k, 'data-szene-formular': k, style: { margin: space.sm + 'px 0' } }, angaben.formular(k));
 
   // 1 · Kopf
   const arbeitgeber = String(d.employer || '').trim();
@@ -270,18 +291,41 @@ export const AusbildungZuhause = ({ palette, t, ausbildung, allData, onNavigate,
           ? t(sp.s === 1 ? 'ausbildungZuhause.vergleich.ohneMindestlohn' : 'ausbildungZuhause.vergleich.mitMindestlohn', { n: (String(sp.text).match(/\d+/) || [''])[0] })
           : String(sp.text).replace(' bis ', ' ' + t('ausbildungZuhause.vergleich.bis') + ' ') }),
       h('div', { style: { marginTop: space.md + 'px', borderTop: '1px solid ' + palette.border + '88', paddingTop: space.sm + 'px' } },
-        h(AusbildungFeiertage, { palette, t, kanton: arbeitsKanton(allData).kanton || '' }))),
-    // 5 · Rand (D1, 29.11.2026): je Weg das Zeichen, das die Seite in der App trägt, eine Zeile und der Weg.
-    h('div', { 'data-teil': 'ausbildung-rand', style: { display: 'flex', flexWrap: 'wrap', gap: space.md + 'px ' + space.xl + 'px', borderTop: '1px solid ' + palette.border + '88', paddingTop: space.sm + 'px', marginTop: space.md + 'px' } },
-      ...[
-        ['lebenslauf', 'lebenslauf', 'cv', [String(d.jobTitle || '').trim(), allData?.ausbildung?.educationLevel ? auswahlText(t, 'educationLevel', d.educationLevel) : ''].filter(Boolean).join(' · ') || t('ausbildungZuhause.rand.lebenslaufSatz')],
-        ['stundenlohn', 'money', 'stundenlohn', t('ausbildungZuhause.rand.stundenlohnSatz')],
-        ['stelleverloren', 'ereignisStelleweg', 'stelleverloren', t('ausbildungZuhause.rand.stelleSatz')],
-        ['lehre', 'ereignisLehre', 'lehre', t('ausbildungZuhause.rand.lehreSatz')],
-      ].map(([teil, icon, ziel, satzText]) => h('div', { key: teil, 'data-rand': teil, style: { display: 'flex', gap: space.sm + 'px', alignItems: 'center', flex: '1 1 220px', minWidth: 0 } },
+        h(AusbildungFeiertage, { palette, t, kanton: arbeitsKanton(allData).kanton || '', lang, heute }))),
+    // 5 · Ausprobieren (Runde 6, wie «andere Miete» bei Wohnen): der Meterstab oben folgt; nichts wird gespeichert.
+    lohnEcht.vergleichbar && h('div', { 'data-teil': 'lohn-ausprobieren', style: { marginTop: space.md + 'px', borderTop: '1px solid ' + palette.border + '88', paddingTop: space.sm + 'px' } },
+      h('div', { style: { fontSize: text.sm, fontWeight: weight.semi, color: palette.text } }, t('ausbildungZuhause.probe.titel')),
+      h('label', { htmlFor: 'ausbildung-probe', style: { display: 'block', fontSize: text.xs, color: palette.mid, marginTop: space.xs + 'px' } }, t('ausbildungZuhause.probe.label')),
+      h('div', { style: { display: 'flex', alignItems: 'center', gap: space.sm + 'px', flexWrap: 'wrap' } },
+        h('input', { id: 'ausbildung-probe', type: 'range', min: 3000, max: 13000, step: 50, value: probe ?? Math.round(lohnEcht.state.income / 50) * 50,
+          onChange: (e) => setProbe(Number(e.target.value)), style: { flex: '1 1 200px', accentColor: palette.sand } }),
+        h('span', { 'data-teil': 'probe-wert', 'aria-live': 'polite', style: { fontSize: text.lg, fontWeight: weight.semi, color: palette.text, fontVariantNumeric: 'tabular-nums' } },
+          betrag(probe ?? Math.round(lohnEcht.state.income / 50) * 50)),
+        probe != null && h('button', { type: 'button', className: 'mp-link', 'data-teil': 'probe-zurueck', onClick: () => setProbe(null),
+          style: { ...linkStil(palette), minHeight: '44px', fontSize: text.sm, padding: 0 } }, t('ausbildungZuhause.probe.zurueck') + ' ›')),
+      h('p', { style: { ...klein, margin: space.xs + 'px 0 0' } }, t('ausbildungZuhause.probe.hinweis'))),
+    // 6 · Rand wie Wohnen (Runde 6, 29.11.2026): die eigenen Angaben mit Zeichen, je «ändern ›» am Ort. Die Wege zu anderen
+    // Seiten stehen wie bei Wohnen unter «Passend».
+    (() => {
+      const randStueck = (teil, icon, titel, satzText, ...wege) => h('div', { key: teil, 'data-rand': teil, style: { display: 'flex', gap: space.sm + 'px', alignItems: 'center', flex: '1 1 220px', minWidth: 0 } },
         h('div', { 'aria-hidden': 'true', style: { flex: '0 0 auto', display: 'flex', color: palette.text } }, h(Icon, { name: icon, size: 36 })),
         h('div', { style: { minWidth: 0 } },
-          h('div', { style: { fontSize: text.body, fontWeight: weight.semi, color: palette.text } }, t('ausbildungZuhause.rand.' + teil)),
-          h('div', { style: { fontSize: text.sm, color: palette.mid, lineHeight: leading.normal } }, satzText),
-          weg(t('ausbildungZuhause.rand.' + teil + 'Weg'), () => onNavigate(ziel), ziel))))));
+          h('div', { style: { fontSize: text.body, fontWeight: weight.semi, color: palette.text, overflowWrap: 'anywhere' } }, titel),
+          h('div', { style: { fontSize: text.sm, color: palette.mid, lineHeight: leading.normal, overflowWrap: 'anywhere' } }, satzText),
+          h('div', { style: { display: 'flex', gap: space.md + 'px', flexWrap: 'wrap' } }, ...wege.filter(Boolean))));
+      const leer = t('wohnenKopf.nochLeer');
+      const abschluss = auswahlText(t, 'educationLevel', d.educationLevel);
+      const schule = [String(d.schoolName || '').trim(), String(d.certifications || '').trim()].filter(Boolean).join(' · ');
+      const sprachen = String(d.languages || '').trim();
+      const bewilligung = auswahlText(t, 'workPermit', d.workPermit);
+      const adresse = String(d.employerAddress || '').trim();
+      return h(React.Fragment, null,
+        h('div', { 'data-teil': 'ausbildung-rand', style: { display: 'flex', flexWrap: 'wrap', gap: space.md + 'px ' + space.xl + 'px', borderTop: '1px solid ' + palette.border + '88', paddingTop: space.sm + 'px', marginTop: space.md + 'px' } },
+          randStueck('ausbildung', 'ausbildung', abschluss || feldName(t, 'educationLevel'), schule || leer,
+            weg(t('ausbildungZuhause.rand.lebenslaufWeg'), () => onNavigate('cv'), 'cv'), aendern(abschluss || schule ? 'aendern' : 'ergaenzen', 'schoolName')),
+          randStueck('sprachen', 'globe', feldName(t, 'languages'), sprachen || leer, aendern(sprachen ? 'aendern' : 'ergaenzen', 'languages')),
+          randStueck('bewilligung', 'document', feldName(t, 'workPermit'), bewilligung || leer, aendern(bewilligung ? 'aendern' : 'ergaenzen')),
+          randStueck('arbeitgeber-adresse', 'home', feldName(t, 'employerAddress'), adresse || leer, aendern(adresse ? 'aendern' : 'ergaenzen'))),
+        formular('schoolName'), formular('languages'));
+    })());
 };

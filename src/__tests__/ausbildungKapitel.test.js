@@ -16,6 +16,7 @@ import fr from '../i18n/fr.js';
 import it_ from '../i18n/it.js';
 import rm from '../i18n/rm.js';
 import { DEMO_DATA } from '../config/demoData.js';
+import { MirrorCards } from '../MirrorCards.jsx';
 
 const t = createT({ de }, 'de', 'sie');
 const chapters = getChapters(t);
@@ -27,13 +28,19 @@ const kapitel = (ausbildung = DEMO_DATA.ausbildung, allData = DEMO_DATA) => nurT
 })));
 const QUELLE = fs.readFileSync(path.resolve(__dirname, '../ChapterView.jsx'), 'utf8');
 
+// Runde 6 (Stebler Studios 29.11.2026, «Satz über dem Kopf weg»): der Satz steht nicht mehr auf der Kapitelseite; der
+// Baustein (MirrorCards) bleibt und wird hier direkt geprüft.
+const satz = (ausbildung = DEMO_DATA.ausbildung) => nurText(renderToStaticMarkup(React.createElement(MirrorCards, { chapterKey: 'ausbildung', data: ausbildung, allData: { ...DEMO_DATA, ausbildung }, palette: LIGHT_PALETTE, t })));
 describe('Zusammenfassung', () => {
+  it('steht nicht mehr über dem Kopf der Kapitelseite', () => {
+    expect(kapitel()).not.toContain('Aktuell tätig als');
+  });
   it('Maria: Arbeitgeber, seit wann, wie lange, Stunden', () => {
-    expect(kapitel()).toMatch(/Bachelor\. Aktuell tätig als Pflegefachfrau FH — bei Kantonsspital Zürich seit 01\.04\.2019 \(\d+ Jahre(, \d+ Monate?)?\), 42 Std\.\/Woche\./);
+    expect(satz()).toMatch(/Bachelor\. Aktuell tätig als Pflegefachfrau FH — bei Kantonsspital Zürich seit 01\.04\.2019 \(\d+ Jahre(, \d+ Monate?)?\), 42 Std\.\/Woche\./);
   });
   it('ohne Datum und Stunden: nur der Grundsatz mit Arbeitgeber', () => {
     const a = { ...DEMO_DATA.ausbildung, employmentStart: '', workHoursPerWeek: '' };
-    expect(kapitel(a)).toContain('Bachelor. Aktuell tätig als Pflegefachfrau FH — bei Kantonsspital Zürich.');
+    expect(satz(a)).toContain('Bachelor. Aktuell tätig als Pflegefachfrau FH — bei Kantonsspital Zürich.');
   });
 });
 

@@ -2936,6 +2936,8 @@ export default {
       titel: "Public holidays in {kanton}",
       titelOhne: "Public holidays at your place of work",
       anzahl: "{n} public holidays in {jahr}",
+      anzahlNoch: "{n} public holidays in {jahr}, {m} still to come",
+      ohneDatum: "Check the date with the canton",
       andereJahre: "In other years {n}: in 2026 some fall away because of the weekdays.",
       uneinheitlich: "In {kanton} the public holidays are not the same everywhere; they differ by municipality or district. Please check with the municipality.",
       unsicher: "This list is not confirmed by a cantonal source. Please check with the canton.",
@@ -2943,6 +2945,13 @@ export default {
       ohneKanton: { sie: "Once your place of work or canton of residence is entered, your list of public holidays appears here.", du: "Once your place of work or canton of residence is entered, your list of public holidays appears here." },
       quelleSeco: "Source: [[SECO, annex on public holidays (as of 2024)|{url}]].",
       quelleKanton: "Source: [[Canton of {kanton}|{url}]].",
+    },
+    // Ausprobieren (Runde 6, 29.11.2026).
+    probe: {
+      titel: "Try it: another wage",
+      label: "Gross wage per month",
+      zurueck: { sie: "back to your wage", du: "back to your wage" },
+      hinweis: "Just to try — nothing is saved. The folding rule above follows.",
     },
   },
   behoerdenZuhause: {
