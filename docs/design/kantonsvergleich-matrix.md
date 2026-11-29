@@ -205,6 +205,8 @@ Der Bau folgt dort erst nach Sophies Ja, als **eigenes Bauteil (Liste)**, keine 
 Steuer bei Finanzen. Für Arbeit braucht es zwei andere Formen in Haselnuss.
 → Stebler Studios 29.11.2026 abends: **«Ja, neue Formen»**. Mindestlohn und Arbeitslosenquote bekommen andere
 Formen als Münzen und Häuser, in Haselnuss. Welche, skizziert die Sitzung «ausbildung-arbeit» (Auftrag weitergegeben).
+Skizze dort: Mindestlohn M1 Uhr (Empfehlung) oder M2 Meterstab-Glied; Arbeitslosenquote A1 Haselnuss (Empfehlung) oder
+A2 Helm (Artefakt https://claude.ai/artifact/246ehFF6z3UREJyqiS9WHA). Wahl und Bau-Ja holt jene Sitzung ein.
 
 ## 7 · Volle Kandidatenlisten (alle ⚪, nichts geprüft)
 
