@@ -14,6 +14,7 @@ import en from '../i18n/en.js';
 import fr from '../i18n/fr.js';
 import it_ from '../i18n/it.js';
 import rm from '../i18n/rm.js';
+import { bekommt } from './_ansichten.js';
 
 // F7-S10 (Stebler Studios 27.10.2026): Patientenverfügung, Bestattungswünsche und Organspende waren
 // Sackgassen — nach Vorschau/Druck bzw. Speichern kein Weg zurück. Jetzt: Brotkrume «Übersicht › Notfall › …»
@@ -75,8 +76,9 @@ describe('Rückweg am Schluss', () => {
 
   it('main.jsx gibt allen drei onNavigate mit (vorher Sackgassen)', () => {
     const main = quelle('main.jsx');
-    expect(main).toMatch(/view === 'patientenverfuegung' && React\.createElement\(Patientenverfuegung, \{[^\n]*onNavigate: handleNavigate/);
-    expect(main).toMatch(/view === 'bestattung' && React\.createElement\(Bestattung, \{[^\n]*onNavigate: handleNavigate/);
+    // Patientenverfügung und Bestattung stehen seit 29.11.2026 in ANSICHTEN (_ansichten.js).
+    expect(bekommt(main, 'patientenverfuegung', 'onNavigate')).toBe(true);
+    expect(bekommt(main, 'bestattung', 'onNavigate')).toBe(true);
     expect(main).toMatch(/view === 'organ' && React\.createElement\(OrganDonation, \{\s*palette, t, vorlaeufig, onNavigate: handleNavigate/);
   });
 

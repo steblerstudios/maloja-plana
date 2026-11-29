@@ -4,6 +4,7 @@ import path from 'node:path';
 import { ABLAEUFE, SEARCH_VIEWS, ansichtIkon } from '../config/ansichtenRegister.js';
 import { Icons } from '../IconKern.jsx';
 import '../IconSystem.jsx';
+import { ansichtInMain } from './_ansichten.js';
 
 // Seitenrundgang 27.09.2026: sechs Werkzeug-Köpfe zeigten ein anderes Zeichen als Menü und
 // Suche (IPV und Sozialhilfe «insurance», Kalender «cowbell» …), das Register selbst gab ALV
@@ -12,12 +13,13 @@ const SRC = path.join(__dirname, '..');
 const lies = (f) => fs.readFileSync(path.join(SRC, f), 'utf8');
 const main = lies('main.jsx');
 
-// view → Datei, aus main.jsx gelesen: «view === 'x' && React.createElement(Komp» + «const Komp = lazyMitTexten(() => import('./Datei.jsx'))».
+// view → Datei, aus main.jsx gelesen: Komponente aus Render-Kette oder ANSICHTEN (_ansichten.js)
+// + «const Komp = lazyMitTexten(() => import('./Datei.jsx'))».
 const dateiVon = (view) => {
-  const m = main.match(new RegExp("view === '" + view + "' && React\\.createElement\\((\\w+)"));
-  if (!m) return null;
-  const imp = main.match(new RegExp('const ' + m[1] + " = lazyMitTexten\\(\\(\\) => import\\('\\./([\\w/]+\\.jsx)'\\)"))
-    || main.match(new RegExp('import (?:\\{ )?' + m[1] + "(?: \\})? from '\\./([\\w/]+\\.jsx)'"));
+  const komp = ansichtInMain(main, view)?.komponente;
+  if (!komp) return null;
+  const imp = main.match(new RegExp('const ' + komp + " = lazyMitTexten\\(\\(\\) => import\\('\\./([\\w/]+\\.jsx)'\\)"))
+    || main.match(new RegExp('import (?:\\{ )?' + komp + "(?: \\})? from '\\./([\\w/]+\\.jsx)'"));
   return imp ? imp[1] : null;
 };
 
