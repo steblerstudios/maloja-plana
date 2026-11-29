@@ -277,6 +277,10 @@ export const AusbildungZuhause = ({ palette, t, ausbildung, allData, onNavigate,
     h(AusbildungTreppenhaus, { palette, t, lohn, treppe, ferien, pensum, isDarkMode, lang, unterLohn, unterTreppe, unterFerien, branche: s ? gewaehlt : null, leerWege }),
     // 3 · Quellen und der Weg zum Stundenlohn (dort der Mindestlohn je Stunde, mit Kantonskarte).
     h('div', { 'data-teil': 'treppenhaus-quellen', style: { marginTop: space.sm + 'px' } }, h(Belege, { palette, t, zeile: t('ausbildungZuhause.quellen') })),
+    // Feiertage gleich unter der Szene (Runde 6, Stebler Studios 29.11.2026: «Gleich unter die Szene»), nah bei der Sonne der
+    // Ferien; die Kantonskarten folgen danach.
+    h('div', { style: { marginTop: space.md + 'px', borderTop: '1px solid ' + palette.border + '88', paddingTop: space.sm + 'px' } },
+      h(AusbildungFeiertage, { palette, t, kanton: arbeitsKanton(allData).kanton || '', lang, heute })),
     // 4 · Kanton im Vergleich (C1, 29.11.2026): Kacheln mit kleiner Karte wie bei Behörden. Der Mindestlohn gilt am Arbeitsort.
     // Formen (29.11.2026): Häuschen nur bei Wohnen, Münzen nur bei der Steuer — hier die Waage (Zeichen des Mindestlohns)
     // und der Helm (Leitform des Kapitels), in Haselnuss.
@@ -290,8 +294,7 @@ export const AusbildungZuhause = ({ palette, t, ausbildung, allData, onNavigate,
         spanneText: (key, sp) => key === 'mindestlohn'
           ? t(sp.s === 1 ? 'ausbildungZuhause.vergleich.ohneMindestlohn' : 'ausbildungZuhause.vergleich.mitMindestlohn', { n: (String(sp.text).match(/\d+/) || [''])[0] })
           : String(sp.text).replace(' bis ', ' ' + t('ausbildungZuhause.vergleich.bis') + ' ') }),
-      h('div', { style: { marginTop: space.md + 'px', borderTop: '1px solid ' + palette.border + '88', paddingTop: space.sm + 'px' } },
-        h(AusbildungFeiertage, { palette, t, kanton: arbeitsKanton(allData).kanton || '', lang, heute }))),
+),
     // 5 · Ausprobieren (Runde 6, wie «andere Miete» bei Wohnen): der Meterstab oben folgt; nichts wird gespeichert.
     lohnEcht.vergleichbar && h('div', { 'data-teil': 'lohn-ausprobieren', style: { marginTop: space.md + 'px', borderTop: '1px solid ' + palette.border + '88', paddingTop: space.sm + 'px' } },
       h('div', { style: { fontSize: text.sm, fontWeight: weight.semi, color: palette.text } }, t('ausbildungZuhause.probe.titel')),

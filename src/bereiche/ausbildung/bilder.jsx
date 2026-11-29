@@ -127,21 +127,24 @@ export const Treppe = ({ palette, lage = null, groesse = 'gross', fillColor }) =
 };
 
 // ── Sonne ───────────────────────────────────────────────────────────────────────────────────────────────────────────
-// Die Sonne der Kachel «Ferien» gross (Runde 4: «die sonne darf so sein aber ohne das fenster ringsherum»): 12 Strahlen,
-// bezogene grau, von oben im Uhrzeigersinn. Ohne erfassten Bezug bleiben alle Strahlen hell; ohne Anspruch (`ferien` null)
-// ist sie grau und gestrichelt.
-const STRAHLEN = 12;
+// Die Sonne der Ferien gross (Runde 4: «die sonne darf so sein aber ohne das fenster ringsherum»; Runde 6, Stebler Studios
+// 29.11.2026: «25 striche oder?»): ein Strahl je Ferientag im Jahr (gerundet, höchstens 40), bezogene grau, von oben im
+// Uhrzeigersinn. Ohne erfassten Bezug bleiben alle Strahlen hell; ohne Anspruch (`ferien` null) zwölf graue, gestrichelt.
+// Die Kachel der Übersicht behält ihre 12 Strahlen (klein wären 25 nicht mehr lesbar).
+const STRAHLEN_HOECHSTENS = 40;
 export const Sonne = ({ palette, ferien = null, farbe }) => {
   const h = React.createElement;
   const gold = farbe || palette.gold || palette.sand;
-  const grau = ferien?.anteilBezogen == null ? 0 : Math.round(Math.max(0, Math.min(1, ferien.anteilBezogen)) * STRAHLEN);
+  const anzahl = ferien ? Math.max(1, Math.min(STRAHLEN_HOECHSTENS, Math.round(ferien.jahr))) : 12;
+  const grau = ferien?.bezogen == null ? 0 : Math.max(0, Math.min(anzahl, Math.round(ferien.bezogen)));
   const cx = 70, cy = 70, r = 24;
-  const strahlen = Array.from({ length: STRAHLEN }, (_, i) => {
-    const w = -Math.PI / 2 + i * 2 * Math.PI / STRAHLEN, c = Math.cos(w), s = Math.sin(w), bezogen = i < grau;
+  const breite = anzahl > 30 ? 3 : anzahl > 16 ? 4 : 6;
+  const strahlen = Array.from({ length: anzahl }, (_, i) => {
+    const w = -Math.PI / 2 + i * 2 * Math.PI / anzahl, c = Math.cos(w), s = Math.sin(w), bezogen = i < grau;
     return h('line', { key: 's' + i, 'data-strahl': i, 'data-bezogen': bezogen ? 'ja' : 'nein', x1: cx + (r + 8) * c, y1: cy + (r + 8) * s, x2: cx + (r + 34) * c, y2: cy + (r + 34) * s,
-      stroke: !ferien || bezogen ? palette.border : gold, strokeWidth: 6, strokeLinecap: 'round', strokeDasharray: ferien ? undefined : '3 4' });
+      stroke: !ferien || bezogen ? palette.border : gold, strokeWidth: breite, strokeLinecap: 'round', strokeDasharray: ferien ? undefined : '3 4' });
   });
-  return h('svg', { viewBox: '0 0 140 140', 'aria-hidden': 'true', 'data-teil': 'sonne', 'data-leer': ferien ? 'nein' : 'ja', style: svgStil('gross', 160) },
+  return h('svg', { viewBox: '0 0 140 140', 'aria-hidden': 'true', 'data-teil': 'sonne', 'data-leer': ferien ? 'nein' : 'ja', 'data-strahlen': anzahl, style: svgStil('gross', 160) },
     ...strahlen,
     h('circle', { cx, cy, r, fill: ferien ? gold : 'none', stroke: ferien ? gold : palette.border, strokeWidth: 2, strokeDasharray: ferien ? undefined : '3 3' }));
 };

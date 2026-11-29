@@ -61,6 +61,18 @@ describe('Bauplan Ausbildung & Arbeit · jedes Bild einmal, die Zahl darunter', 
     expect(html).toMatch(/data-stufe="8" data-erreicht="ja"/);
     expect(html).toMatch(/data-stufe="9" data-erreicht="nein" data-absatz="9"/);
   });
+  it('Sonne: ein Strahl je Ferientag (Maria 25), bezogene grau (13) — «25 striche oder?»', () => {
+    const html = kapitel(DEMO_DATA);
+    const sonne = html.slice(html.indexOf('data-teil="sonne"'), html.indexOf('</svg>', html.indexOf('data-teil="sonne"')));
+    expect(sonne).toContain('data-strahlen="25"');
+    expect((sonne.match(/data-strahl="/g) || []).length).toBe(25);
+    expect((sonne.match(/data-bezogen="ja"/g) || []).length).toBe(13);
+  });
+  it('Feiertage stehen gleich unter der Szene, vor dem Kantonsvergleich', () => {
+    const html = kapitel(DEMO_DATA);
+    expect(html.indexOf('data-teil="ausbildung-feiertage"')).toBeGreaterThan(html.indexOf('data-teil="treppenhaus-quellen"'));
+    expect(html.indexOf('data-teil="ausbildung-feiertage"')).toBeLessThan(html.indexOf('data-teil="ausbildung-vergleich"'));
+  });
   it('Pensum steht als Zeile unter dem Lohn, nicht als eigenes Bild (Entscheid 29.11.2026)', () => {
     const html = kapitel(DEMO_DATA);
     const lohn = html.slice(html.indexOf('data-teil="treppenhaus-lohn"'), html.indexOf('data-teil="treppenhaus-treppe"'));
@@ -148,10 +160,9 @@ describe('Bauplan Ausbildung & Arbeit · Vergleich ohne Rang', () => {
 
 describe('Bauplan Ausbildung & Arbeit · Feiertage am Arbeitsort (dritter Vergleich)', () => {
   const ft = (kanton) => renderToStaticMarkup(React.createElement(AusbildungFeiertage, { palette: LIGHT_PALETTE, t, kanton, heute: HEUTE }));
-  it('im Kapitel unter dem Kartenvergleich, für den Arbeitsort', () => {
+  it('im Kapitel vor dem Kartenvergleich, für den Arbeitsort', () => {
     const html = kapitel(DEMO_DATA);
-    expect(html.indexOf('data-teil="ausbildung-feiertage"')).toBeGreaterThan(html.indexOf('data-teil="ausbildung-vergleich"'));
-    expect(html.indexOf('data-teil="ausbildung-feiertage"')).toBeLessThan(html.indexOf('data-teil="ausbildung-rand"'));
+    expect(html.indexOf('data-teil="ausbildung-feiertage"')).toBeLessThan(html.indexOf('data-teil="ausbildung-vergleich"'));
   });
   it('Zürich: 9 Feiertage 2026 als Kalenderblätter (F1), vorbei blass, der nächste umrandet, mit Erklärung und Quelle', () => {
     const html = ft('ZH');

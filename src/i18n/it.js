@@ -2894,7 +2894,7 @@ export default {
     treppeMehr: "Perché questo termine?",
     ferienMehr: "Quante vacanze?",
     treppeBild: "Un gradino per anno di servizio. Il gradino del 1° e del 9° anno di servizio è più largo: dopo, il termine legale si allunga.",
-    ferienBild: { sie: "Il sole ha 12 raggi. I raggi grigi sono i giorni che ha già preso quest’anno.", du: "Il sole ha 12 raggi. I raggi grigi sono i giorni che hai già preso quest’anno." },
+    ferienBild: { sie: "Un raggio per ogni giorno di vacanza. In grigio i giorni che ha già preso quest’anno.", du: "Un raggio per ogni giorno di vacanza. In grigio i giorni che hai già preso quest’anno." },
     quellen: "Fonti: [[UST, rilevazione della struttura dei salari 2024 (rami 2022/2024)|www.bfs.admin.ch]], [[CO art. 335c|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/it#art_335_c]], [[CO art. 329a|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/it#art_329_a]] (testo di legge, stato novembre 2026).",
     zumStundenlohn: "Verificare il salario orario e il salario minimo",
     // Runde 4/5 (29.11.2026): Meterstab beschriftet, Kanton im Vergleich, Rand mit Zeichen.

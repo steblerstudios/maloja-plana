@@ -2893,7 +2893,7 @@ export default {
     treppeMehr: "Pourquoi ce délai ?",
     ferienMehr: "Combien de vacances ?",
     treppeBild: "Une marche par année de service. La marche de la 1re et de la 9e année de service est plus large : ensuite, le délai légal s’allonge.",
-    ferienBild: { sie: "Le soleil a 12 rayons. Les rayons gris correspondent aux jours que vous avez déjà pris cette année.", du: "Le soleil a 12 rayons. Les rayons gris correspondent aux jours que tu as déjà pris cette année." },
+    ferienBild: { sie: "Un rayon par jour de vacances. En gris, les jours que vous avez déjà pris cette année.", du: "Un rayon par jour de vacances. En gris, les jours que tu as déjà pris cette année." },
     quellen: "Sources : [[OFS, enquête sur la structure des salaires 2024 (branches 2022/2024)|www.bfs.admin.ch]], [[CO art. 335c|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/fr#art_335_c]], [[CO art. 329a|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/fr#art_329_a]] (texte légal, état novembre 2026).",
     zumStundenlohn: "Vérifier le salaire horaire et le salaire minimum",
     // Runde 4/5 (29.11.2026): Meterstab beschriftet, Kanton im Vergleich, Rand mit Zeichen.

@@ -2894,7 +2894,7 @@ export default {
     treppeMehr: "Why this notice period?",
     ferienMehr: "How much holiday?",
     treppeBild: "One step per year of service. The steps of the 1st and the 9th year of service are wider: after them, the legal notice period gets longer.",
-    ferienBild: { sie: "The sun has 12 rays. The grey rays stand for the days you have already taken this year.", du: "The sun has 12 rays. The grey rays stand for the days you have already taken this year." },
+    ferienBild: { sie: "One ray per day of holiday. Grey are the days you have already taken this year.", du: "One ray per day of holiday. Grey are the days you have already taken this year." },
     quellen: "Sources: [[FSO, Swiss Earnings Structure Survey 2024 (sectors 2022/2024)|www.bfs.admin.ch]], [[OR Art. 335c|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_335_c]], [[OR Art. 329a|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_329_a]] (German text where no English exists, law as of November 2026).",
     zumStundenlohn: "Check hourly wage and minimum wage",
     // Runde 4/5 (29.11.2026): Meterstab beschriftet, Kanton im Vergleich, Rand mit Zeichen.

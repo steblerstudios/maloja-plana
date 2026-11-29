@@ -5194,7 +5194,7 @@ export default {
     treppeMehr: "Pertge quest termin?",
     ferienMehr: "Quantas vacanzas?",
     treppeBild: "In stgalim per onn da servetsch. Il stgalim da l’emprim e dal 9. onn da servetsch è pli lartg: suenter vegn il termin legal pli lung.",
-    ferienBild: { sie: "Il sulegl ha 12 radis. Grischs èn ils radis per ils dis che Vus avais gia prendì quest onn.", du: "Il sulegl ha 12 radis. Grischs èn ils radis per ils dis che ti has gia prendì quest onn." },
+    ferienBild: { sie: "In radi per di da vacanzas. Grischs èn ils dis che Vus avais gia prendì quest onn.", du: "In radi per di da vacanzas. Grischs èn ils dis che ti has gia prendì quest onn." },
     // TODO(rm): provisorisch — Quellenangabe deutsch wie die übrigen OR-/SECO-Zeilen, Gegenlesung offen.
     quellen: "Quellen: [[BFS, Lohnstrukturerhebung 2024 (Branchen 2022/2024)|www.bfs.admin.ch]], [[OR Art. 335c|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_335_c]], [[OR Art. 329a|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_329_a]] (Gesetzestext Stand November 2026).",
     zumStundenlohn: "Examinar la paja per ura e la paja minimala",

@@ -2912,7 +2912,7 @@ export default {
     treppeMehr: "Warum diese Frist?",
     ferienMehr: "Wie viele Ferien?",
     treppeBild: "Eine Stufe je Dienstjahr. Die Stufe des 1. und des 9. Dienstjahrs ist breiter: Danach wird die gesetzliche Frist länger.",
-    ferienBild: { sie: "Die Sonne hat 12 Strahlen. Grau sind die Strahlen für die Tage, die Sie dieses Jahr schon bezogen haben.", du: "Die Sonne hat 12 Strahlen. Grau sind die Strahlen für die Tage, die du dieses Jahr schon bezogen hast." },
+    ferienBild: { sie: "Ein Strahl je Ferientag. Grau sind die Tage, die Sie dieses Jahr schon bezogen haben.", du: "Ein Strahl je Ferientag. Grau sind die Tage, die du dieses Jahr schon bezogen hast." },
     quellen: "Quellen: [[BFS, Lohnstrukturerhebung 2024 (Branchen 2022/2024)|www.bfs.admin.ch]], [[OR Art. 335c|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_335_c]], [[OR Art. 329a|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_329_a]] (Gesetzestext Stand November 2026).",
     zumStundenlohn: "Stundenlohn und Mindestlohn prüfen",
     // Runde 4/5 (29.11.2026): Meterstab beschriftet, Kanton im Vergleich, Rand mit Zeichen.
