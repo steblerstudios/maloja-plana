@@ -208,6 +208,17 @@ const kachelForm = (form, x, oben) => {
   if (form === 'muenze') return { d: 'M' + mx + ' ' + y0 + 'a12.5 12.5 0 1 0 0.01 0Z', textY: (y0 + y1) / 2, ring: { cx: mx, cy: (y0 + y1) / 2, r: 10 } };
   if (form === 'schirm') return { d: 'M' + x + ' ' + (y0 + 15) + 'Q' + x + ' ' + y0 + ' ' + mx + ' ' + y0 + 'Q' + (x + KACHEL.b) + ' ' + y0 + ' ' + (x + KACHEL.b) + ' ' + (y0 + 15) + 'Z',
     textY: y0 + 12, griff: 'M' + mx + ' ' + (y0 + 15) + 'V' + (y1 - 2) + 'Q' + mx + ' ' + y1 + ' ' + (mx - 3) + ' ' + y1 };
+  // 'koffer' (Stebler Studios 29.11.2026, Finanzen «Prämie Erwachsene … mit Koffern … und orange»): der Arztkoffer, Leitform
+  // der Gesundheit (IconMuenzen.jsx `notfall`). Griff oben, Kreuz ausgestanzt oben rechts, die Arme kürzer als
+  // breit (1,4 zu 1,6) — kein Schweizerkreuz, nie rot (Rechts-Prüfung 07.11.2026).
+  if (form === 'koffer') {
+    // Kreuz klein oben rechts, das Kürzel darunter in der Mitte (gesehen 29.11.2026: neben dem Kreuz überlappte es).
+    const top = y0 + 5, kx = x + KACHEL.b - 5, ky = top + 4;
+    return { d: 'M' + (x + 3) + ' ' + top + 'H' + (x + KACHEL.b - 3) + 'a3 3 0 0 1 3 3V' + (y1 - 3) + 'a3 3 0 0 1 -3 3H' + (x + 3) + 'a3 3 0 0 1 -3 -3V' + (top + 3) + 'a3 3 0 0 1 3 -3Z',
+      textY: top + 12.5,
+      griff: 'M' + (mx - 4.5) + ' ' + top + 'V' + (top - 2.5) + 'a1.5 1.5 0 0 1 1.5 -1.5H' + (mx + 3) + 'a1.5 1.5 0 0 1 1.5 1.5V' + top,
+      kreuz: 'M' + kx + ' ' + (ky - 2.2) + 'v4.4M' + (kx - 2.2) + ' ' + ky + 'h4.4' };
+  }
   if (form === 'puzzle') {
     const r = x + 21, oy = y0 + 5, my = (oy + y1) / 2;
     return { d: 'M' + x + ' ' + oy + 'H' + (x + 7) + 'a3.5 3.5 0 0 1 7 0H' + r + 'V' + (my - 3.5) + 'a3.5 3.5 0 0 1 0 7V' + y1 + 'H' + x + 'Z', textY: my, textX: x + 10.5 };
@@ -246,7 +257,10 @@ export const Kachelkarte = ({ palette, t, kanton, gefuellt = [], isDarkMode, far
         h('g', zoom,
           h('path', { 'data-form': form, d: g.d, fill: voll ? f.fill : 'none', fillOpacity: voll ? (f.deck ?? 1) : 0, ...rand, ...(mass < 1 ? { vectorEffect: 'non-scaling-stroke' } : {}) }),
           g.ring && h('circle', { ...g.ring, fill: 'none', stroke: randFarbe, strokeWidth: 0.75, opacity: 0.7 }),
-          g.griff && h('path', { d: g.griff, fill: 'none', stroke: voll ? (f.rand || palette.mid) : palette.border, strokeWidth: 1.5, strokeLinecap: 'round' })),
+          g.griff && h('path', { d: g.griff, fill: 'none', stroke: voll ? (f.rand || palette.mid) : palette.border, strokeWidth: 1.5, strokeLinecap: 'round' }),
+          // Kreuz des Arztkoffers in der Farbe, die auf der Stufe lesbar ist (wie das Kürzel); so bleibt es hell und dunkel
+          // sichtbar (gesehen 29.11.2026: in der Grundfarbe verschwand es im Dunkeln). Nie rot.
+          g.kreuz && voll && h('path', { 'data-teil': 'koffer-kreuz', d: g.kreuz, fill: 'none', stroke: f.hellSchrift ? palette.surface : palette.text, strokeWidth: 1.6, strokeLinecap: 'butt' })),
         !mini && h('text', { x: g.textX ?? x + KACHEL.b / 2, y: g.textY + schrift * 0.35, textAnchor: 'middle', fontSize: schrift,
           fill: voll && f.hellSchrift && !klein ? palette.surface : voll || ihr ? palette.text : palette.mid }, k));
     }));

@@ -8,12 +8,13 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import de from '../i18n/de.js';
 import { createT } from '../i18n/index.js';
-import { LIGHT_PALETTE } from '../config/constants.js';
+import { LIGHT_PALETTE, DARK_PALETTE } from '../config/constants.js';
 import { DEMO_DATA } from '../config/demoData.js';
 import { FinanzenSzene, lohnMuenzen, steuerFranken, notgroschen, vermoegenMuenzen, VermoegenStapel, SteuerMuenzen, Sparschwein, LOHN_GRENZEN, VERMOEGEN_HOECHST } from '../bereiche/finanzen/finanzen.js';
 import { ringDaten } from '../components/Monatsring.jsx';
 import { InstrumentePanel } from '../components/InstrumentePanel.jsx';
-import FinanzenVerstehen, { GOLD_STUFEN, FinanzenKarten } from '../bereiche/finanzen/verstehen.jsx';
+import FinanzenVerstehen, { FinanzenVergleich, ORANGE_STUFEN, rangLage } from '../bereiche/finanzen/verstehen.jsx';
+import { MuenzRang } from '../bereiche/finanzen/bilder.jsx';
 import { KARTEN } from '../data/kantonskarten.js';
 
 const t = createT({ de }, 'de', 'sie');
@@ -159,47 +160,99 @@ describe('Bauplan Finanzen · Kacheln wie das Kapitel', () => {
   });
 });
 
-// Stebler Studios 20.11.2026: «Zum Verstehen» und «Auf der Karte» abgebildet, im Münz-Design (Vorschau l2b, B1 «both gold»).
-describe('Bauplan Finanzen · Verstehen und Karte als Bild', () => {
-  // Seit 21.11.2026: unten nur die Kacheln, die Karten unter «Mehr dazu» der Szene (FinanzenKarten).
+// Stebler Studios 20.11.2026: «Zum Verstehen» abgebildet (Seitenzeichen-Kacheln). Die Münz-Kachelkarten sind seit 29.11.2026
+// durch «Kanton im Vergleich» ersetzt (unten).
+describe('Bauplan Finanzen · Verstehen als Bild', () => {
   const kacheln = renderToStaticMarkup(React.createElement(FinanzenVerstehen, { palette: LIGHT_PALETTE, t, isDarkMode: false }));
-  const html = kacheln + renderToStaticMarkup(React.createElement(FinanzenKarten, { palette: LIGHT_PALETTE, t, kanton: 'ZH', isDarkMode: false }));
   it('unten nur die zwei Seitenzeichen-Kacheln, keine Karte', () => {
     expect(kacheln).toContain('href="/sozialhilfe/"');
-    expect(kacheln).not.toContain('muenz-kachelkarte');
+    expect(kacheln).toContain('href="/steuern/"');
+    expect(kacheln).not.toContain('data-kanton=');
   });
-  it('zwei Seitenzeichen-Kacheln und zwei Münz-Kachelkarten mit allen 26 Kantonen', () => {
-    expect(zaehle(html, 'data-teil', 'muenz-kachelkarte')).toBe(2);
-    expect((html.match(/data-kanton="/g) || []).length).toBe(52);
-    expect(html).toContain('href="/sozialhilfe/"');
-    expect(html).toContain('href="/steuern/"');
-    expect(html).toContain('href="/kantonsatlas/#karte-steuer"');
-    expect(html).toContain('href="/kantonsatlas/#karte-sozialhilfe"');
+  it('nachgeladen: die Atlas-Daten stehen nicht in ErklaerseiteLink und nicht in der Szene', () => {
+    expect(lies('components/ErklaerseiteLink.jsx')).toContain("import('../bereiche/finanzen/verstehen.jsx')");
+    expect(lies('components/ErklaerseiteLink.jsx')).not.toMatch(/import [^;]*kantonskarten/);
+    expect(lies('bereiche/finanzen/zuhause.jsx')).toContain("import('./verstehen.jsx')");
+    expect(lies('bereiche/finanzen/zuhause.jsx')).not.toMatch(/import [^;]*kantonskarten/);
   });
-  it('Werte und Stufen aus dem Atlas, Zürich markiert, beide Karten in Finanzen-Gold', () => {
-    for (const k of ['steuer', 'sozialhilfe']) {
-      const teil = html.slice(html.indexOf('data-karte="' + k + '"'));
-      expect(teil).toContain('data-kanton="ZH" data-stufe="' + KARTEN[k].werte.ZH.s + '" data-ihr="ja"');
-      expect(teil).toContain(KARTEN[k].werte.ZH.text);
-      expect(teil).toContain('fill="' + GOLD_STUFEN.hell[KARTEN[k].werte.ZH.s] + '"');
+});
+
+// Stebler Studios 29.11.2026 (Skizzen finanzen-set-bildarten-2.html, finanzen-praemie-koffer.html; BAUPLAN-FINANZEN.md):
+// «Kanton im Vergleich» wie Wohnen und Behörden, je Kachel eine eigene Bildart.
+describe('Bauplan Finanzen · Kanton im Vergleich', () => {
+  const set = (props = {}) => renderToStaticMarkup(React.createElement(FinanzenVergleich, { palette: LIGHT_PALETTE, t, kanton: 'ZH', isDarkMode: false, onNavigate: () => {}, ...props }));
+  const html = set();
+  it('zwei Kacheln: Steuern als Rangfolge aus Münzstapeln, Prämie als Karte aus Arztkoffern', () => {
+    expect(html).toContain('data-kachel="steuer"');
+    expect(html).toContain('data-kachel="praemie"');
+    expect(html).toContain('data-bild="muenz-rang-mini"');
+    expect(html).toContain('data-form="koffer"');
+    expect(html).not.toContain('data-form="haus"');
+    expect(html).not.toContain('data-kachel="sozialhilfe"');
+  });
+  it('Steuern angetippt: 26 Stapel, Zürich markiert, Rang aus den Atlas-Werten, keine erfundene Linie «Schweiz»', () => {
+    const offen = html.slice(html.indexOf('data-teil="vergleich-offen"'));
+    expect((offen.match(/<g data-kanton="/g) || []).length).toBe(26);
+    expect(offen).toContain('data-kanton="ZH"');
+    expect(offen).toMatch(/data-kanton="ZH" data-muenzen="\d+" data-ihr="ja"/);
+    expect(KARTEN.steuer.ch).toBeNull();
+    expect(offen).not.toContain('rang-schweiz');
+    const zahlen = Object.fromEntries(Object.entries(KARTEN.steuer.werte).map(([k, v]) => [k, Number(v.text.replace(/[ %]/g, '').replace(',', '.'))]));
+    const r = rangLage(zahlen, 'ZH');
+    expect(r.hoeher + r.tiefer).toBeLessThanOrEqual(25);
+    expect(offen).toContain(r.hoeher + ' von 26 Kantonen liegen höher.');
+    expect(offen).toContain(KARTEN.steuer.werte.ZH.text);
+    expect(offen).toContain('nicht dieselbe Zahl wie Ihr Stapel');
+  });
+  it('höchster Stapel links, die Höhen folgen den Werten', () => {
+    const rang = renderToStaticMarkup(React.createElement(MuenzRang, { palette: LIGHT_PALETTE, werte: { A: 10, B: 5, C: 2.5 }, kanton: 'B' }));
+    expect(rang.indexOf('data-kanton="A"')).toBeLessThan(rang.indexOf('data-kanton="C"'));
+    expect(rang).toContain('data-kanton="A" data-muenzen="16"');
+    expect(rang).toContain('data-kanton="B" data-muenzen="8"');
+    expect(rang).toContain('data-kanton="C" data-muenzen="4"');
+  });
+  it('Prämie: Stufen aus dem Atlas in Gesundheit-Orange, Kreuz ausgestanzt, nie rot, Weg zur Gesundheit', () => {
+    const p = set({ offenAm: 'praemie' });
+    const gross = p.slice(p.indexOf('data-teil="vergleich-offen"'));
+    expect(gross).toContain('data-offen="praemie"');
+    expect(gross).toContain('data-kanton="ZH" data-ihr="ja" data-stufe="' + KARTEN.praemie.werte.ZH.s + '"');
+    expect(gross).toContain('fill="' + ORANGE_STUFEN.hell[KARTEN.praemie.werte.ZH.s] + '"');
+    expect((gross.match(/data-teil="koffer-kreuz"/g) || []).length).toBe(26);
+    expect(gross).toContain('Zürich: ' + KARTEN.praemie.werte.ZH.text + ' im Monat.');
+    expect(gross).toContain('Zur Gesundheit ›');
+    expect(p).not.toMatch(/#(E3000F|FF0000|D52B1E)/i);
+    expect(lies('bereiche/finanzen/verstehen.jsx')).toContain("'data-weg': 'zur-gesundheit'");
+  });
+  it('Stufenfarben halten 4,5:1 mit der gewählten Schrift, hell und dunkel', () => {
+    const lum = (hex) => { const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+    const kontrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+    for (const [modus, pal] of [['hell', LIGHT_PALETTE], ['dunkel', DARK_PALETTE]]) {
+      const o = ORANGE_STUFEN[modus];
+      for (const s of [1, 2, 3, 4]) {
+        const schrift = s >= o.hellAb ? pal.surface : pal.text;
+        expect(kontrast(o[s], schrift), modus + ' ' + s).toBeGreaterThanOrEqual(4.5);
+      }
     }
-    expect(html).toContain('nicht dieselbe Zahl wie Ihr Stapel');
   });
-  it('nachgeladen: die Atlas-Daten stehen nicht in ErklaerseiteLink (und damit nicht in der Startdatei)', () => {
-    const e = lies('components/ErklaerseiteLink.jsx');
-    expect(e).toContain("import('../bereiche/finanzen/verstehen.jsx')");
-    expect(e).not.toMatch(/import [^;]*kantonskarten/);
+  it('ohne Kanton: kein «Ihr Kanton», die Schweiz als Zahl der Prämie', () => {
+    const ohne = set({ kanton: '' });
+    expect(ohne).not.toContain('data-ihr="ja"');
+    expect(ohne).toContain('CH ' + KARTEN.praemie.ch);
   });
 });
 
 // Stebler Studios 21.11.2026: «schau mal, wie es Wohnen gemacht hat … verschiedene Varianten» → alle vier.
 describe('Bauplan Finanzen · Varianten wie Wohnen', () => {
-  it('«Mehr dazu» ist zugeklappt und trägt den Regler «anderer Lohn»; die Karten laden erst beim Aufklappen', () => {
+  // 29.11.2026 (1B): kein «Mehr dazu» mehr; der Regler steht offen wie bei Wohnen, der Vergleich lädt nach.
+  it('kein «Mehr dazu»: Vergleich, offener Regler «anderer Lohn», dann der Rand — Reihenfolge wie Wohnen', () => {
     const html = szene(DEMO_DATA);
-    expect(html).toMatch(/<details data-teil="finanzen-mehr"(?![^>]*open)/);
-    expect(html).toContain('id="finanzen-lohn-regler"');
-    expect(html).not.toContain('muenz-kachelkarte');
-    expect(lies('bereiche/finanzen/zuhause.jsx')).toMatch(/mehr && h\(Suspense/);
+    expect(html).not.toContain('finanzen-mehr');
+    expect(html).not.toContain('<details data-teil="finanzen');
+    const i = (teil) => html.indexOf(teil);
+    expect(i('data-teil="finanzen-vergleich"')).toBeGreaterThan(i('data-bild="sparschwein"'));
+    expect(i('id="finanzen-lohn-regler"')).toBeGreaterThan(i('data-teil="finanzen-vergleich"'));
+    expect(i('data-teil="szene-rand"')).toBeGreaterThan(i('id="finanzen-lohn-regler"'));
+    expect(lies('bereiche/finanzen/zuhause.jsx')).toMatch(/h\(Suspense, \{ fallback: null \}, h\(FinanzenVergleich/);
   });
   it('Ausprobieren: ein anderer Lohn bewegt Münzleiste, Steuerstapel und «bleiben»; nichts wird gespeichert', () => {
     const probe = (lohn) => renderToStaticMarkup(React.createElement(FinanzenSzene, {

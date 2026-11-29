@@ -5153,6 +5153,23 @@ export default {
   },
   // Chapitel Autoritads tenor plan (21.11.2026, scena «chasa communala»). rm ungeprüft.
   // TODO(rm): provisorisch — Gegenlese behoerdenZuhause.* (Kapitel Behörden nach Bauplan, Runden 1–3 und Vergleich, 21.–23.11.2026).
+  // Finanzen · «Kanton im Vergleich» (Stebler Studios 29.11.2026, BAUPLAN-FINANZEN.md) — rm: Gegenlese offen
+  finanzenVergleich: {
+    titel: "Taglias e premias en cumparegliaziun",
+    einstieg: "{kanton} en cumparegliaziun: quantas taglias che ina persuna betg maridada paja cun in salari brut da 80 000 francs, e la premia mensila media per creschids.",
+    einstiegOhne: "Ils chantuns en cumparegliaziun: taglias per in salari da 80 000 francs e premia per creschids.",
+    fehler: "La cumparegliaziun na po betg vegnir chargiada ussa.",
+    praemie: "Premia creschids",
+    praemieSatz: "Svizra {ch} al mais",
+    praemieWert: "{wert} al mais",
+    praemieLegende: "Premia mensila media per creschids 2027, cun tut las franchisas e tut ils models. Pli stgira e pli gronda la valischa, pli auta la premia.",
+    steuerAria: "Taglias per in salari da 80 000 francs, tut ils chantuns tenor l’autezza, {kanton}: {wert}",
+    steuerRangLegende: "Mintga stiva è in chantun, tenor l’autezza. Qua na datti nagina valur per l’entira Svizra.",
+    hoeher: "{n} da {von} chantuns èn pli auts.",
+    hoeherEins: "In chantun da {von} è pli aut.",
+    hoechster: "Nagin chantun n’è pli aut.",
+    zurGesundheit: "A la sanadad",
+  },
   behoerdenZuhause: {
     leistungen: "Prestaziuns",
     wegEins: { sie: "Ina via pussaivla tenor Vossas indicaziuns: {name}. Examinai per plaschair tar il post cumpetent.", du: "Ina via pussaivla tenor tias indicaziuns: {name}. Examinescha per plaschair tar il post cumpetent." },
@@ -5167,7 +5184,7 @@ export default {
     auszugBestellen: "Empustar l’extract",
     vergleich: {
       titel: "Taglias e sustegn en cumparegliaziun",
-      einstieg: "{kanton} en cumparegliaziun: las taglias d’ina persuna nubila sin ina paja bruta da 80’000 francs, quantas persunas retschaivan agid social e quantas persunas cun renta da vegliadetgna prestaziuns cumplementaras.",
+      einstieg: "{kanton} en cumparegliaziun: las taglias d’ina persuna betg maridada sin ina paja bruta da 80’000 francs, quantas persunas retschaivan agid social e quantas persunas cun renta da vegliadetgna prestaziuns cumplementaras.",
       einstiegOhne: "Ils chantuns en cumparegliaziun: taglias sin ina paja da 80’000 francs, agid social e prestaziuns supplementaras.",
       fehler: "La cumparegliaziun na po betg vegnir chargiada ussa.",
       aria: "{titel} tenor chantun, {kanton}: {wert}",

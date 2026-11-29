@@ -1,5 +1,5 @@
 import React, { useEffect, useState, Suspense, lazy } from 'react';
-import { text, weight, space, leading, duration, ease } from '../../config/tokens.js';
+import { text, weight, space, leading } from '../../config/tokens.js';
 import { knopfStil } from '../../components/PrimaryButton.jsx';
 import { betrag, zahl } from '../../utils/geld.js';
 import { CHAPTER_KEYS } from '../../config/constants.js';
@@ -29,18 +29,23 @@ import { ladeIPVModelle } from '../../config/cantonalData.js';
 //             (Franchise, Gesundheit)
 // Jedes Bild steht auf der Seite einmal. Offen (FINANZEN-BAUPLAN-2026-11-20.md): Lohn-Zuhause, Bild der KK-Last (erst nach
 // Gesundheit), IPV-Bild in der Krankenkassen-Logik, Ort des Tachos.
-// Die Münz-Kachelkarten (Atlas-Daten) laden erst, wenn «Mehr dazu» aufgeht — wie die Kantonskarte bei Wohnen.
-const FinanzenKarten = lazy(() => import('./verstehen.jsx').then((m) => ({ default: m.FinanzenKarten })));
+// «Kanton im Vergleich» (Stebler Studios 29.11.2026, wie Wohnen und Behörden): die Atlas-Daten kommen nachgeladen, nie in
+// die Startdatei. Beim Laden steht nichts (wie Wohnen), bei einem Ladefehler ein ruhiger Satz (wie Behörden).
+const FinanzenVergleich = lazy(() => import('./verstehen.jsx').then((m) => ({ default: m.FinanzenVergleich })));
+class VergleichRueckfall extends React.Component {
+  constructor(props) { super(props); this.state = { fehler: false }; }
+  static getDerivedStateFromError() { return { fehler: true }; }
+  render() { return this.state.fehler ? this.props.rueckfall : this.props.children; }
+}
 // Regler «Ausprobieren: anderer Lohn» (wie «andere Miete» bei Wohnen): Nettolohn im Monat, in Hundertern.
 export const LOHN_REGLER = { min: 1000, max: 15000, schritt: 100 };
 const zahlStil = { fontSize: text['2xl'], fontWeight: weight.semi, lineHeight: 1.1, fontVariantNumeric: 'tabular-nums' };
 
-export const FinanzenSzene = ({ palette, t, data: erfasst, isDarkMode, onNavigate, einkommen: einkommenErfasst, verplant, titel: titelErfasst, titelJahr: titelJahrErfasst, kopf: kopfErfasst, titelJe = null, kopfMit = null, offenAm = null, probeAm = null, mehrOffen = false }) => {
+export const FinanzenSzene = ({ palette, t, data: erfasst, isDarkMode, onNavigate, einkommen: einkommenErfasst, verplant, titel: titelErfasst, titelJahr: titelJahrErfasst, kopf: kopfErfasst, titelJe = null, kopfMit = null, offenAm = null, probeAm = null }) => {
   const h = React.createElement;
   // Ausprobieren (Stebler Studios 21.11.2026, «wie Wohnen»): ein anderer Nettolohn. Münzleiste, Ring, Steuerstapel und
-  // Vermögen folgen; nichts wird gespeichert. `probeAm`/`mehrOffen` nur für Tests ohne Klick.
+  // Vermögen folgen; nichts wird gespeichert. `probeAm` nur für Tests ohne Klick.
   const [probe, setProbe] = useState(probeAm);
-  const [mehr, setMehr] = useState(mehrOffen);
   const lohnHeute = Number(erfasst?.finanzen?.monthlyIncome) || 0;
   const data = probe != null && lohnHeute > 0 ? { ...erfasst, finanzen: { ...erfasst.finanzen, monthlyIncome: String(probe) } } : erfasst;
   const einkommen = probe != null && lohnHeute > 0 ? einkommenErfasst + (probe - lohnHeute) : einkommenErfasst;
@@ -67,6 +72,7 @@ export const FinanzenSzene = ({ palette, t, data: erfasst, isDarkMode, onNavigat
   const v = data?.versicherungen || {};
   const netzOpts = { ...schildOptionen(data), finanzen: data?.finanzen, kanton: data?.basis?.canton };
 
+  const trenner = { borderTop: '1px solid ' + palette.border + '88', paddingTop: space.sm + 'px', marginTop: space.md + 'px' };
   const weg = (label, ziel) => onNavigate && h('button', {
     type: 'button', className: 'mp-link', onClick: ziel,
     style: { ...linkStil(palette), minHeight: '44px', fontSize: text.sm, padding: 0, textAlign: 'left' },
@@ -126,8 +132,31 @@ export const FinanzenSzene = ({ palette, t, data: erfasst, isDarkMode, onNavigat
           satz(t('finanzUebersicht.assets') + ': ' + formatCHF(w.totalAssets)
             + (vm ? ' · ' + t('instrumente.vermoegenMuenzZeile', { pct: zahl(vm.anteil * 100, { hoechstens: 0 }) }) : '')),
           vm && h('div', { style: { fontSize: text.xs, color: palette.mid } }, t('instrumente.muenzRegel'))))),
+    // Kanton im Vergleich (wie Wohnen und Behörden): Steuern als Rangfolge, Prämie als Karte aus Arztkoffern.
+    h('div', { 'data-teil': 'finanzen-vergleich', style: { marginTop: space.md + 'px' } },
+      h('div', { 'data-teil': 'vergleich-titel', style: { margin: space.lg + 'px 0 ' + space.xs + 'px', fontSize: text.sm, fontWeight: weight.semi, color: palette.text } }, t('finanzenVergleich.titel')),
+      h(VergleichRueckfall, { rueckfall: h('p', { 'data-teil': 'vergleich-fehler', role: 'status', style: { fontSize: text.xs, color: palette.mid, margin: 0 } }, t('finanzenVergleich.fehler')) },
+        h(Suspense, { fallback: null }, h(FinanzenVergleich, { palette, t, kanton: erfasst?.basis?.canton, isDarkMode, onNavigate })))),
+    // Regler «anderer Lohn», offen wie «andere Miete» bei Wohnen (Stebler Studios 29.11.2026, 1B). Nichts wird gespeichert.
+    lohnHeute > 0 && h('div', { 'data-teil': 'lohn-ausprobieren', style: trenner },
+      h('div', { style: { fontSize: text.sm, fontWeight: weight.semi, color: palette.text } }, t('instrumente.lohnAusprobieren')),
+      h('label', { htmlFor: 'finanzen-lohn-regler', style: { display: 'flex', justifyContent: 'space-between', gap: space.sm + 'px', fontSize: text.sm, color: palette.mid, padding: space.xs + 'px 0 0' } },
+        h('span', null, t('instrumente.lohnReglerLabel')),
+        h('span', { style: { fontWeight: weight.semi, color: palette.text, whiteSpace: 'nowrap' } }, betrag(probe ?? lohnHeute))),
+      h('input', {
+        id: 'finanzen-lohn-regler', type: 'range', min: LOHN_REGLER.min, max: Math.max(LOHN_REGLER.max, Math.ceil(lohnHeute / LOHN_REGLER.schritt) * LOHN_REGLER.schritt), step: LOHN_REGLER.schritt,
+        value: Math.round((probe ?? lohnHeute) / LOHN_REGLER.schritt) * LOHN_REGLER.schritt,
+        onChange: (e) => setProbe(Number(e.target.value)),
+        'aria-valuetext': betrag(probe ?? lohnHeute),
+        style: { width: '100%', minHeight: '44px', accentColor: bereichFillColor('finanzen', isDarkMode) || palette.gold, margin: 0 },
+      }),
+      h('div', { role: 'status', 'data-teil': 'lohn-ausprobieren-bleibt', style: { display: 'flex', justifyContent: 'space-between', gap: space.sm + 'px', fontSize: text.sm, fontWeight: weight.semi, color: palette.text, padding: space.xs + 'px 0', borderTop: '1px solid ' + palette.border + '88' } },
+        h('span', null, t(bleibt < 0 ? 'wohnenInstrument.fehltDanach' : 'wohnenInstrument.freiDanach')),
+        h('span', { style: { whiteSpace: 'nowrap' } }, betrag(Math.abs(bleibt)))),
+      h('p', { style: { fontSize: text.xs, color: palette.mid, margin: space.xs + 'px 0 ' + space.sm + 'px', lineHeight: leading.normal } }, t('wohnenInstrument.durchspielen')),
+      probe != null && h('button', { type: 'button', onClick: () => setProbe(null), style: knopfStil(palette, 'neben') }, t('instrumente.lohnZurueck'))),
     // Am Rand: was kein Ring-Stück ist, mit eigenem Bild
-    (frist || fr) && h('div', { 'data-teil': 'szene-rand', style: { display: 'flex', flexWrap: 'wrap', gap: space.md + 'px ' + space.xl + 'px', paddingTop: space.md + 'px', borderTop: '1px solid ' + palette.border + '88' } },
+    (frist || fr) && h('div', { 'data-teil': 'szene-rand', style: { display: 'flex', flexWrap: 'wrap', gap: space.md + 'px ' + space.xl + 'px', ...trenner } },
       frist && h('div', { 'data-rand': 'steuerfrist', style: { display: 'flex', gap: space.sm + 'px', alignItems: 'center', flex: '1 1 220px', minWidth: 0 } },
         h(Kalenderblatt, { iso: frist.iso, palette, vorbei: frist.vorbei, klein: true }),
         h('div', null, satz(t('instrumente.steuerFrist', { datum: frist.iso.split('-').reverse().join('.') })),
@@ -142,30 +171,6 @@ export const FinanzenSzene = ({ palette, t, data: erfasst, isDarkMode, onNavigat
           w.hasGesundheitsausgaben && h('div', { style: { fontSize: text.xs, color: palette.mid } },
             t('finanzUebersicht.healthCosts') + ': ' + formatCHF(w.gesundheitsausgaben)
             + (w.gesundheitsausgabenOffen > 0 ? ' · ' + t('finanzUebersicht.healthCostsOpen', { amount: formatCHF(w.gesundheitsausgabenOffen) }) : '')),
-          weg(t('instrumente.franchise'), () => onNavigate('gesundheit')))),
-    // Mehr dazu (wie Wohnen, zugeklappt): «Ausprobieren: anderer Lohn» und die Münz-Kachelkarten. Nichts wird gespeichert.
-    h('details', { 'data-teil': 'finanzen-mehr', open: mehr || undefined, onToggle: (e) => setMehr(e.currentTarget.open), style: { marginTop: space.md + 'px', borderTop: '1px solid ' + palette.border + '88', paddingTop: space.sm + 'px' } },
-      h('summary', { style: { cursor: 'pointer', minHeight: '44px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: space.sm + 'px', fontSize: text.sm, fontWeight: weight.semi, color: palette.text, listStyle: 'none' } },
-        h('span', null, t('wohnenInstrument.mehrDazu')),
-        h('span', { 'aria-hidden': 'true', style: { fontSize: text.lg, lineHeight: 1, color: palette.mid, transform: mehr ? 'rotate(90deg)' : 'none', transition: 'transform ' + duration.fast + 'ms ' + ease } }, '›')),
-      lohnHeute > 0 && h('div', { 'data-teil': 'lohn-ausprobieren', style: { paddingTop: space.sm + 'px' } },
-        h('div', { style: { fontSize: text.sm, fontWeight: weight.semi, color: palette.text } }, t('instrumente.lohnAusprobieren')),
-        h('label', { htmlFor: 'finanzen-lohn-regler', style: { display: 'flex', justifyContent: 'space-between', gap: space.sm + 'px', fontSize: text.sm, color: palette.mid, padding: space.xs + 'px 0 0' } },
-          h('span', null, t('instrumente.lohnReglerLabel')),
-          h('span', { style: { fontWeight: weight.semi, color: palette.text, whiteSpace: 'nowrap' } }, betrag(probe ?? lohnHeute))),
-        h('input', {
-          id: 'finanzen-lohn-regler', type: 'range', min: LOHN_REGLER.min, max: Math.max(LOHN_REGLER.max, Math.ceil(lohnHeute / LOHN_REGLER.schritt) * LOHN_REGLER.schritt), step: LOHN_REGLER.schritt,
-          value: Math.round((probe ?? lohnHeute) / LOHN_REGLER.schritt) * LOHN_REGLER.schritt,
-          onChange: (e) => setProbe(Number(e.target.value)),
-          'aria-valuetext': betrag(probe ?? lohnHeute),
-          style: { width: '100%', minHeight: '44px', accentColor: bereichFillColor('finanzen', isDarkMode) || palette.gold, margin: 0 },
-        }),
-        h('div', { role: 'status', 'data-teil': 'lohn-ausprobieren-bleibt', style: { display: 'flex', justifyContent: 'space-between', gap: space.sm + 'px', fontSize: text.sm, fontWeight: weight.semi, color: palette.text, padding: space.xs + 'px 0', borderTop: '1px solid ' + palette.border + '88' } },
-          h('span', null, t(bleibt < 0 ? 'wohnenInstrument.fehltDanach' : 'wohnenInstrument.freiDanach')),
-          h('span', { style: { whiteSpace: 'nowrap' } }, betrag(Math.abs(bleibt)))),
-        h('p', { style: { fontSize: text.xs, color: palette.mid, margin: space.xs + 'px 0 ' + space.sm + 'px', lineHeight: leading.normal } }, t('wohnenInstrument.durchspielen')),
-        probe != null && h('button', { type: 'button', onClick: () => setProbe(null), style: knopfStil(palette, 'neben') }, t('instrumente.lohnZurueck'))),
-      mehr && h(Suspense, { fallback: h('p', { style: { fontSize: text.sm, color: palette.mid } }, t('erklaerseite.laedt')) },
-        h(FinanzenKarten, { palette, t, kanton: erfasst?.basis?.canton, isDarkMode }))))
+          weg(t('instrumente.franchise'), () => onNavigate('gesundheit')))))
   );
 };

@@ -2852,6 +2852,23 @@ export default {
     vorsorgeImNotfall: "Prévoyance dans le chapitre Urgence",
   },
   // Chapitre Autorités selon le plan (21.11.2026, scène « maison communale »).
+  // Finanzen · «Kanton im Vergleich» (Stebler Studios 29.11.2026, BAUPLAN-FINANZEN.md)
+  finanzenVergleich: {
+    titel: "Impôts et primes en comparaison",
+    einstieg: "{kanton} en comparaison : combien d’impôts paie une personne célibataire avec un salaire brut de 80 000 francs, et le montant de la prime mensuelle moyenne pour adultes.",
+    einstiegOhne: "Les cantons en comparaison : impôts pour un salaire de 80 000 francs et prime pour adultes.",
+    fehler: "La comparaison ne peut pas être chargée pour le moment.",
+    praemie: "Prime adultes",
+    praemieSatz: "Suisse {ch} par mois",
+    praemieWert: "{wert} par mois",
+    praemieLegende: "Prime mensuelle moyenne pour adultes en 2027, toutes franchises et tous modèles confondus. Plus la mallette est foncée et grande, plus la prime est élevée.",
+    steuerAria: "Impôts pour un salaire de 80 000 francs, tous les cantons classés par hauteur, {kanton} : {wert}",
+    steuerRangLegende: "Chaque pile est un canton, classé par hauteur. Il n’y a pas ici de valeur pour l’ensemble de la Suisse.",
+    hoeher: "{n} cantons sur {von} sont plus hauts.",
+    hoeherEins: "Un canton sur {von} est plus haut.",
+    hoechster: "Aucun canton n’est plus haut.",
+    zurGesundheit: "Vers la santé",
+  },
   behoerdenZuhause: {
     leistungen: "Prestations",
     wegEins: { sie: "Une piste possible d’après vos données : {name}. Veuillez vérifier auprès du service compétent.", du: "Une piste possible d’après tes données : {name}. Vérifie auprès du service compétent." },

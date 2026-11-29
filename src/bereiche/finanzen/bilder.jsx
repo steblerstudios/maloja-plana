@@ -84,6 +84,44 @@ const Stapel = ({ palette, isDarkMode, muenzen, px = 40, bild, extra = {}, fuell
 };
 const reihe = (n, art) => Array.from({ length: Math.max(0, n) }, () => art);
 
+// ── Rangfolge aus Münzstapeln ─────────────────────────────────────────────────────────────────────────────────────────
+// Stebler Studios 29.11.2026 («die Rangfolge als Münzstacks … bei den Steuern», Skizze docs/design/finanzen-set-bildarten-2.html):
+// jeder Kanton ein Stapel aus derselben Münze wie der Steuerstapel im Ring, der Höhe nach, höchster links. Ihr Kanton voll in
+// Finanzen-Gold mit Rand und Wert darüber, die anderen hell. Die Höhe ist auf ganze Münzen gerundet; die Zahl steht daneben.
+// Keine Linie «Schweiz», wenn es keinen Schweizer Wert gibt (`ch` null; nichts erfinden). `werte`: { KT: Zahl }.
+// `mini`: ohne Kürzel, für die Kachel. Rein Bild (aria-hidden), Werte und Rang stehen im Text.
+export const RANG_MUENZEN = 16;
+export const MuenzRang = ({ palette, werte, kanton, isDarkMode, mini = false, schreib = (n) => String(n), ch = null, chText = '' }) => {
+  const h = React.createElement;
+  const reiheK = Object.entries(werte || {}).filter(([, n]) => Number.isFinite(n)).sort((a, b) => b[1] - a[1]);
+  if (reiheK.length === 0) return null;
+  const max = Math.max(reiheK[0][1], ch || 0) || 1;
+  const g = gold(palette, isDarkMode);
+  const behoerden = bereichFillColor('behoerden', isDarkMode) || palette.mid;
+  const sp = 12, sx = 0.25, oben = mini ? 4 : 18, boden = oben + RANG_MUENZEN * MUENZ_H + 4, breite = reiheK.length * sp;
+  // 13 px (Regel H) bei der grössten Breite (512 px), wie die Häuserzeile von Wohnen.
+  const schrift = Math.ceil(13 * breite / 512 * 100) / 100;
+  const anzahl = (v) => Math.max(1, Math.round((v / max) * RANG_MUENZEN));
+  const y = (v) => boden - 10 - (anzahl(v) - 1) * MUENZ_H;
+  return h('svg', {
+    viewBox: '0 0 ' + breite + ' ' + (boden + (mini ? 0 : 12)), width: '100%', 'aria-hidden': 'true', focusable: 'false', 'data-bild': mini ? 'muenz-rang-mini' : 'muenz-rang',
+    style: { display: 'block', maxWidth: (mini ? 120 : 512) + 'px', height: 'auto', overflow: 'visible' },
+  },
+    reiheK.map(([k, v], i) => {
+      const ihr = k === kanton, n = anzahl(v), x = i * sp + 1;
+      return h('g', { key: k, 'data-kanton': k, 'data-muenzen': n, ...(ihr ? { 'data-ihr': 'ja' } : {}) },
+        h('g', { transform: 'translate(' + x + ' 0) scale(' + sx + ' 1)', opacity: ihr ? 1 : 0.45 },
+          ...reihe(n, 'gold').map((art, j) => muenzeSeitlich(h, j, art, boden - 10 - j * MUENZ_H, palette, g, behoerden))),
+        ihr && h('rect', { x: x - 0.5, y: y(v) + 1.5, width: 40 * sx + 1, height: boden - y(v) - 3, rx: 1.5, fill: 'none', stroke: palette.text, strokeWidth: 1, vectorEffect: 'non-scaling-stroke' }),
+        !mini && h('text', { x: x + 5, y: boden + 9, textAnchor: 'middle', fontSize: schrift * 0.78, fontWeight: ihr ? 700 : 400, fill: ihr ? palette.text : palette.mid }, k),
+        !mini && ihr && h('text', { 'data-teil': 'rang-ihr', x: Math.min(Math.max(x + 5, 22), breite - 22), y: y(v) - 2, textAnchor: 'middle', fontSize: schrift, fontWeight: 700, fill: palette.text,
+          stroke: palette.surface, strokeWidth: 2, paintOrder: 'stroke' }, k + ' ' + schreib(v)));
+    }),
+    !mini && ch != null && h('line', { 'data-teil': 'rang-schweiz', x1: 0, x2: breite, y1: y(ch) + 3, y2: y(ch) + 3, stroke: palette.mid, strokeWidth: 1.5, strokeDasharray: '4 3', vectorEffect: 'non-scaling-stroke' }),
+    !mini && ch != null && chText && h('text', { x: breite, y: y(ch), textAnchor: 'end', fontSize: schrift, fill: palette.mid, stroke: palette.surface, strokeWidth: 2, paintOrder: 'stroke' }, chText),
+    h('line', { x1: 0, x2: breite, y1: boden, y2: boden, stroke: palette.mid, strokeWidth: 1, vectorEffect: 'non-scaling-stroke' }));
+};
+
 // Steuer als Münzstapel (S-a). Eine Münze = 1 % des erfassten Einkommens im Jahr (dieselbe Regel wie die Skizze «zehn
 // Fünfliber»). Unten der Bund (Behörden-Grau), darüber Kanton und Gemeinde (gold), darüber leere Münzen bis zur nächsten
 // Zehnerstelle: so steht der Stapel in Relation zum Einkommen.

@@ -200,3 +200,12 @@ noch den Armuts-Befund (`LohnStandort nurArmutsbefund`), das Barometer steht nic
   Last vor der Verbilligung gefüllt, Entlastung hell, Strich danach). Eigene Arbeit im Kapitel Gesundheit, noch nicht skizziert.
 - **Dritte Kachel** im Finanzen-Set: offen (zwei Kacheln oder ein Spiegel des Thermometers).
 - Regler «anderer Lohn» offen (1B) bleibt entschieden.⟩
+
+⟨29.11.2026 abends, gebaut (Stebler Studios «Ja, bauen»): **«Mehr dazu» aufgelöst.** Reihenfolge wie Wohnen: Lohn · Ring ·
+Sparschwein · **Kanton im Vergleich** · **Regler «anderer Lohn» offen** · Rand. Set `FinanzenVergleich` (bereiche/finanzen/
+verstehen.jsx, nachgeladen) mit zwei Kacheln: Steuern = `MuenzRang` (bilder.jsx, dieselbe Münze wie der Ring-Stapel, keine
+Linie Schweiz), Prämie = Kachelkarte Form `koffer` (wohnen/bilder.jsx) in `ORANGE_STUFEN`, Weg «Zur Gesundheit ›». Die zwei
+Münz-Kachelkarten (Steuer, Sozialhilfe) sind weg; Sozialhilfe steht bei Behörden. Texte `finanzenVergleich.*` in 5 Sprachen
+(**rm: Gegenlese offen**). Kontrast aller Orange-Stufen ≥ 4,5:1 hell/dunkel (Wächter). Volltest 10'666 grün, Lint 0, Startdatei
+62,96 / 65 kB. Browser (Beispiel Maria, Zürich): hell, dunkel, 375 px ohne Querlauf. Nicht gepusht.
+**Offen:** dritte Kachel · Prämien-Thermometer bei Gesundheit · Kürzel unter den Stapeln auf 375 px klein (wie Wohnen).⟩
