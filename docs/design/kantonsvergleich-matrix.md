@@ -202,7 +202,9 @@ Der Bau folgt dort erst nach Sophies Ja, als **eigenes Bauteil (Liste)**, keine 
 `kantonsatlas/daten/feiertage.json`. Gebaut ist in #940: Mindestlohn als **Münzen**, Arbeitslosenquote als **Häuser**,
 über den geöffneten `KantonsVergleich` von Behörden.
 ⚠️ **Widerspruch zu den Entscheiden vom 29.11.:** Häuschen gehören nur zu Wohnen, und Münzen in Gold stehen für die
-Steuer bei Finanzen. Für Arbeit braucht es zwei andere Formen in Haselnuss. **Entscheid nötig.**
+Steuer bei Finanzen. Für Arbeit braucht es zwei andere Formen in Haselnuss.
+→ Stebler Studios 29.11.2026 abends: **«Ja, neue Formen»**. Mindestlohn und Arbeitslosenquote bekommen andere
+Formen als Münzen und Häuser, in Haselnuss. Welche, skizziert die Sitzung «ausbildung-arbeit» (Auftrag weitergegeben).
 
 ## 7 · Volle Kandidatenlisten (alle ⚪, nichts geprüft)
 
