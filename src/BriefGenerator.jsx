@@ -231,9 +231,12 @@ const BriefGenerator = ({ palette, t, data, onNavigate, initialTemplate, initial
   // sonst bleibt es bei der Hauptanstellung und die Auswahl erscheint gar nicht.
   const [jobKey, setJobKey] = useState('main');
 
+  // Eigene Wahl per Karte schlägt die Vorwahl (Browser-Prüfung 29.11.2026): wer aus dem Umzug kam und
+  // die Mietkündigung danach selbst anklickt, bekam sonst weiter die leeren Umzug-Angaben statt des Profils.
+  const eigeneWahlRef = useRef(false);
   // Kommt der Aufruf vom Befund („→ nächster Schritt"), ist eine Vorlage vorgewählt.
   useEffect(() => {
-    if (initialTemplate) { setSelected(initialTemplate); setPreview(false); setPrinted(false); setReminderAdded(false); }
+    if (initialTemplate) { eigeneWahlRef.current = false; setSelected(initialTemplate); setPreview(false); setPrinted(false); setReminderAdded(false); }
   }, [initialTemplate]);
 
   // Vorwahl aus einem Ablauf («→ Brief: Rechtsvorschlag erheben»): die Ansicht hat nur eine
@@ -277,7 +280,7 @@ const BriefGenerator = ({ palette, t, data, onNavigate, initialTemplate, initial
   // und Vermieterschaft der Mietkündigung). `data` bewusst NICHT in den Abhängigkeiten: eine
   // Profiländerung im Hintergrund soll Eingetipptes nicht überschreiben.
   useEffect(() => {
-    setAngaben(selected && selected === initialTemplate && initialAngaben ? { ...briefVorbelegung(selected, data), ...initialAngaben } : briefVorbelegung(selected, data));
+    setAngaben(selected && !eigeneWahlRef.current && selected === initialTemplate && initialAngaben ? { ...briefVorbelegung(selected, data), ...initialAngaben } : briefVorbelegung(selected, data));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selected, initialTemplate, initialAngaben]);
   // Für den Reklamationsbrief: vom Nutzer gewählte Belege (kein Auto-Raten).
@@ -345,7 +348,7 @@ const BriefGenerator = ({ palette, t, data, onNavigate, initialTemplate, initial
     },
       templates.map(tmpl => React.createElement('button', {
         key: tmpl.key,
-        onClick: () => { setSelected(tmpl.key); setPreview(false); setPrinted(false); setBelegIds([]); setReasons([]); setReminderAdded(false); setExportVorschau(false); setSprung((n) => n + 1); },
+        onClick: () => { eigeneWahlRef.current = true; setSelected(tmpl.key); setAngaben(briefVorbelegung(tmpl.key, data)); setPreview(false); setPrinted(false); setBelegIds([]); setReasons([]); setReminderAdded(false); setExportVorschau(false); setSprung((n) => n + 1); },
         'aria-pressed': selected === tmpl.key,
         style: {
           padding: '16px 16px', background: selected === tmpl.key ? palette.up : palette.surface,
