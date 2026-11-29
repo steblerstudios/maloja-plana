@@ -1,0 +1,146 @@
+# Kantonsvergleich je Kapitel · Matrix
+
+*Angelegt 29.11.2026, Branch `feat/finanzen-bauplan`. Entwurf zur Entscheidung durch Stebler Studios.*
+*In den Kapiteln wird hier nichts gebaut. Ziel: jedes Kapitel hat mindestens drei Kantonsvergleiche,
+jeder ist geprüft belegt, hat ein Zuhause, und kein Thema steht in zwei Kapiteln.*
+
+Leseregel: **✅ geprüft** = Ebene steht im Kantonsatlas (`src/data/kantonskarten.js`, erzeugt von
+`scripts/app-verstehen.mjs`) mit amtlicher Quelle und Wert für alle 26 Kantone.
+**🟡 Rohdaten da** = Werte liegen in `kantonsatlas/daten/*.json`, aber nicht als App-Ebene; vor dem Bau
+fachlich prüfen lassen. **⚪ Kandidat** = nur eine Quelle genannt, *nicht* geprüft, ob sie Werte je
+Kanton liefert. Keine Zahl in dieser Datei ist neu; alle stammen aus den genannten Dateien.
+
+---
+
+## 1 · Bestand: Ebenen im Kantonsatlas (App)
+
+Gemessen 29.11.2026 aus `KARTEN` (11 Ebenen). Alle 11 haben einen Text für alle 26 Kantone.
+
+| Schlüssel | Titel | Einheit | Quelle | CH-Wert | Lücken / Vorbehalt | Atlas-Frucht |
+|---|---|---|---|---|---|---|
+| `praemie` | Prämie Erwachsene | Fr. im Monat | BAG, Kantonale Prämien 2026/2027 (29.09.2026) | 487.60 | – | Heidelbeere |
+| `lastNachIpv` | Prämienlast nach Verbilligung | % Median-Reineinkommen, Rechenwert | ESTV Bundessteuerstatistik 2022 + BAG OKP-Statistik 2025 | 11,1 % (vor IPV: 13,5 %) | Rechenwert, keine Last einer Person | Heidelbeere |
+| `steuer` | Steuern bei 80'000 Fr. Lohn | % Bruttolohn | ESTV Steuerbelastung 2026 (Kantonshauptort) | **keiner** | nur Hauptort, ledig, ohne Kinder | Zwetschge (Ausnahme) |
+| `miete` | Miete 3 Zimmer | Fr. im Monat | BFS Strukturerhebung 2024, T 09.03.03.01 | 1'446 (Leerwohnungsziffer 0,93 %) | – | Birne |
+| `alq` | Arbeitslosenquote | % Erwerbspersonen | SECO, Lage auf dem Arbeitsmarkt Sept. 2026 | 3,0 % | Monatswert | Haselnuss |
+| `sozialhilfe` | Sozialhilfequote | % Bevölkerung | BFS Sozialhilfestatistik 2025 | 2,9 % | neue Methode ab 2025 | Zwetschge |
+| `el` | Ergänzungsleistungen zur AHV | % Menschen mit Altersrente | BSV EL-Statistik 2025 | 12,3 % | – | Traube |
+| `kinderzulage` | Kinderzulage | Fr./Monat je Kind | BSV Familienzulagen 2026 | keiner | nur erster Ansatz | Zwetschge (Ausnahme) |
+| `kita` | Abzug für Kinderbetreuung | Fr./Jahr je Kind | ESTV/SSK Kantonsblätter 2026 + Steuermäppchen 2025 | keiner | NE nur 2025, kein fester Höchstbetrag | Zwetschge (Ausnahme) |
+| `alimente` | Alimentenbevorschussung | Fr./Monat je Kind, höchstens | je Kanton das Gesetz (Quelle pro Wert) | keiner | **FR und VD nicht gesichert** (VD Stand 2024) | Zwetschge |
+| `mindestlohn` | Kantonaler Mindestlohn | Fr./Std., ja/nein-Karte | 5 Kantonsquellen (BS, GE, JU, NE, TI) | keiner | zwei Gruppen, 21 Kantone «kein» | Haselnuss |
+
+Zusätzlich im Atlas, aber an eine Ebene gehängt: **Leerwohnungsziffer** (`miete.vergleich`, BFS 2026) und
+**Prämienlast vor Verbilligung** (`lastNachIpv.vergleich`).
+
+**Rohdaten im Atlas, noch keine App-Ebene** (`maloja plana/kantonsatlas/daten/`):
+
+| Datei | Was drin ist | Stand |
+|---|---|---|
+| `steuern.json` | je Kanton Steuern bei **50'000 / 80'000 / 120'000** Fr. (`p50`, `p80`, `p120`), Franken nach Bund/Kanton/Gemeinde, **günstigste und teuerste Gemeinde** im Kanton | alle 26 vollständig; gleiche ESTV-Quelle wie `steuer` |
+| `feiertage.json` | Anzahl und Liste der Feiertage je Kanton, mit Rechtsgrundlage und Link | 26 Kantone; **AI unsicher**, FR/SO/AG/NE regional uneinheitlich |
+| `lohn_miete.json` | Medianlohn der **Grossregion** und Mietanteil | nicht je Kanton, nur je Grossregion |
+
+## 2 · Wer zeigt heute was
+
+| Kapitel | Komponente | Ebenen heute | Bildart heute |
+|---|---|---|---|
+| Wohnen (main) | `MarktSet`, `bereiche/wohnen/zuhause.jsx` | Mietbeiträge (aus dem Werkzeug, nicht Atlas) · `miete` · Leerwohnungsziffer | Kachelkarte · Karte in Stufen · Häuser-Rang |
+| Behörden (main) | `KantonsVergleich`, `bereiche/behoerden/zuhause.jsx` | `steuer` · `sozialhilfe` · `el` | dreimal Kachelkarte (Münze, Schirm, Puzzle) |
+| Finanzen (Branch) | `FinanzenVergleich`, `bereiche/finanzen/verstehen.jsx` | `steuer` | Rangfolge aus Münzstapeln, Gold |
+| Werkzeuge | `VerstehenImWerkzeug` | `alimente` (Trennung), `kinderzulage` + `kita` (Kind bekommen), Links aus Prämien, Steuern, Miete, ALV, Sozialhilfe, EL, Stundenlohn | kleine Karte |
+
+**Doppelt heute:** `steuer` bei Behörden *und* Finanzen.
+**Farbe heute im Widerspruch:** `el` hat im Atlas Traube (= Vorsorge), steht aber bei Behörden.
+
+## 3 · Bereichsfarben (aus `src/data/lebensbereiche.js`)
+
+| Kapitel | Schlüssel | Frucht | Ton hell |
+|---|---|---|---|
+| Wohnen | `wohnen` | Birne | #7E9A4E |
+| Finanzen | `finanzen` | Aprikose (≈ Gold) | #C4A870 |
+| Versicherungen | `versicherungen` | Heidelbeere | #6E90B0 |
+| Gesundheit | `notfall` (Bereich `gesundheit`) | Hagebutte (Orange) | #C67A4A |
+| Ausbildung & Arbeit | `ausbildung` (Bereiche `bildung` + `arbeit`) | Baumnuss / Haselnuss | #8A6D4B / #A8895E |
+| Behörden | `behoerden` | Zwetschge | #5A6472 |
+| Familie | `familie` — **kein eigenes Kapitel** (`chapterKey: null`) | Kirsche | #B96470 |
+| Vorsorge | `vorsorge` — **kein eigenes Kapitel** | Traube | #7E6E93 |
+| Basis | `basis` (Bereich `person`) | Apfel | #5A7868 |
+
+Hinweis: Familie und Vorsorge sind Lebensbereiche, aber keine Kapitel in `CHAPTER_KEYS`. Ihre Vergleiche
+brauchen ein Zuhause: entweder ein Werkzeug (wie heute Kind bekommen, Trennung) oder ein Kapitel, das sie
+aufnimmt. **Entscheid nötig.**
+
+## 4 · Matrix · Vorschlag
+
+Regeln aus den Entscheiden vom 29.11.: je Kachel eine eigene Bildart · Häuschen nur bei Wohnen · jede
+Ebene in der Farbe ihres Bereichs · kein Thema doppelt.
+
+Bildarten-Vorrat (gebaut oder skizziert): **Kachelkarte** mit Form (Münze, Schirm, Puzzle, Koffer) ·
+**Karte in Stufen** · **Rangfolge** (Münzstapel, Häuser) · **Thermometer** (Franchise-Bauart) ·
+**Zwei-Gruppen-Karte** (ja/nein, wie Mindestlohn) · neu denkbar: **Spanne von–bis** (Strich mit zwei Enden).
+
+| Kapitel | Vergleich | Status | Bildart (Vorschlag) | Farbe |
+|---|---|---|---|---|
+| **Wohnen** | Mietbeiträge | gebaut (Werkzeug) | Kachelkarte | Birne |
+| | Miete 3 Zimmer | ✅ | Karte in Stufen | Birne |
+| | Leerwohnungsziffer | ✅ | Häuser-Rang | Birne |
+| **Finanzen** | Steuern bei 80'000 | ✅ gebaut | Rangfolge Münzstapel | Aprikose/Gold |
+| | Steuern im eigenen Kanton: günstigste bis teuerste Gemeinde | 🟡 `steuern.json` | Spanne von–bis | Aprikose/Gold |
+| | Steuern bei anderem Lohn (50'000 / 120'000) | 🟡 `steuern.json` | Karte in Stufen (oder in den Regler «anderer Lohn» einbauen statt eigene Kachel) | Aprikose/Gold |
+| | *Reserve:* Vermögenssteuer · Erbschafts-/Schenkungssteuer · weitere Haushalte | ⚪ | – | – |
+| **Gesundheit** | Prämie Erwachsene | ✅ | Kachelkarte Koffer (Commit `47254e02`) | Hagebutte |
+| | Prämienlast vor/nach Verbilligung | ✅ | Prämien-Thermometer (geplant) | Hagebutte |
+| | Bezugsquote Prämienverbilligung | ⚪ Quelle schon im Atlas benutzt (BAG OKP T 4.02), Wert je Kanton nicht als Ebene | Rangfolge (nicht Häuser) | Hagebutte |
+| **Versicherungen** | *keine Ebene mehr* (Prämie und Last gehen zu Gesundheit) | – | – | Heidelbeere |
+| | Kantonale Gebäudeversicherung: Monopol ja/nein | ⚪ Quelle: Vereinigung Kantonaler Gebäudeversicherungen (VKG) | Zwei-Gruppen-Karte | Heidelbeere |
+| | Prämie Gebäudeversicherung je 1'000 Fr. Versicherungswert | ⚪ VKG-Statistik; nur für Monopol-Kantone denkbar | Rangfolge | Heidelbeere |
+| | Kinder- oder Junge-Erwachsene-Prämie | ✅ im Atlas als Altersklasse von `praemie` — aber Thema Prämie gehört zu Gesundheit → **nicht hier**, sonst doppelt | – | – |
+| **Ausbildung & Arbeit** | Arbeitslosenquote | ✅ | Karte in Stufen | Haselnuss |
+| | Kantonaler Mindestlohn | ✅ | Zwei-Gruppen-Karte | Haselnuss |
+| | Feiertage je Kanton | 🟡 `feiertage.json` (AI unsicher, 4 Kantone regional verschieden) | Rangfolge/Zählbild | Haselnuss |
+| | *Reserve Bildung:* Maturitätsquote (BFS) · Stipendien je Kanton (BFS Stipendienstatistik) | ⚪ | – | Baumnuss |
+| **Behörden** | Sozialhilfequote | ✅ | Kachelkarte Schirm | Zwetschge |
+| | Steuer — **wechselt nach Finanzen**, damit nichts doppelt ist | ✅ | – | – |
+| | EL zur AHV — Atlas-Farbe ist Vorsorge | ✅ | Kachelkarte Puzzle (heute) | Traube oder Zwetschge? |
+| | Einbürgerung: geforderte Wohnsitzdauer im Kanton | ⚪ kantonale Bürgerrechtsgesetze; Rahmen im BüG (SR 141.0) — Werte je Kanton nicht geprüft | Spanne/Rangfolge | Zwetschge |
+| **Familie** (Zuhause offen) | Kinderzulage | ✅ | Karte in Stufen | Kirsche (heute Zwetschge-Ausnahme) |
+| | Abzug für Kinderbetreuung | ✅ | Rangfolge | Kirsche (heute Zwetschge-Ausnahme) |
+| | Alimentenbevorschussung | ✅ mit Vorbehalt FR/VD | Zwei-Gruppen-artig (17 Kantone gleich hoch) | Kirsche |
+| **Vorsorge** (Zuhause offen) | EL zur AHV | ✅ | Kachelkarte Puzzle | Traube |
+| | Steuer auf Kapitalbezug aus Säule 2/3a | ⚪ ESTV, Steuerbelastung Kapitalleistungen — nicht geprüft | Rangfolge | Traube |
+| | (dritte fehlt) | – | – | – |
+| **Basis** | Vorschlag: **kein Kantonsvergleich** (Einstieg, Person) | – | – | Apfel |
+
+**Farbfrage:** Steuern, Kinderzulage und Kita-Abzug tragen im Atlas Zwetschge als *Ausnahme* (Aprikose ≈
+Gold als Warnfarbe, Kirsche ≈ Rosé nur für «!», siehe `farb-und-daten-system.md`). Die Regel «jede Ebene in
+der Farbe ihres Bereichs» widerspricht dieser Ausnahme. Finanzen hat sie mit der Goldskala (Münzen) schon
+aufgelöst; für Familie (Kirsche) ist sie offen.
+
+## 5 · Lücken
+
+| Kapitel | geprüft heute | fehlt bis drei | bester Weg |
+|---|---|---|---|
+| Wohnen | 3 | 0 | fertig |
+| Finanzen | 1 | 2 | zwei Ebenen aus `steuern.json` (gleiche ESTV-Quelle, Prüfung nötig) |
+| Gesundheit | 2 | 1 | IPV-Bezugsquote (BAG) prüfen |
+| Versicherungen | 0 | 3 | Gebäudeversicherung (VKG) prüfen; sonst **Versicherungen ohne Kantonsvergleich** und mit Gesundheit zusammen denken |
+| Ausbildung & Arbeit | 2 | 1 | Feiertage (Rohdaten da) — mit der Sitzung «ausbildung-arbeit» abstimmen |
+| Behörden | 1–2 | 1–2 | hängt an Steuer und EL; Einbürgerungsfrist prüfen |
+| Familie | 3 | 0 | Zuhause klären |
+| Vorsorge | 0–1 | 2–3 | Kapitalbezugssteuer (ESTV) prüfen; Zuhause klären |
+
+**Quellen-Kandidaten, Prüfauftrag** (je: liefert sie Werte für alle 26 Kantone, mit Stand, amtlich?):
+1. ESTV Steuerrechner, Steuerbelastung: weitere Haushalte (verheiratet, mit Kindern, Rentner/-in), Vermögenssteuer.
+2. ESTV, Steuerbelastung Kapitalleistungen aus Vorsorge.
+3. ESTV Steuermäppchen bzw. Kantonsblätter: Erbschafts- und Schenkungssteuer (Sätze je Verwandtschaftsgrad — eher Tabelle als Karte).
+4. BAG Statistik der OKP, T 4.02: Bezugsquote Prämienverbilligung je Kanton.
+5. VKG: Gebäudeversicherung Monopol und Prämiensatz je Kanton.
+6. BFS: Maturitätsquote je Kanton; BFS Stipendienstatistik je Kanton.
+7. Kantonale Bürgerrechtsgesetze: Wohnsitzdauer im Kanton.
+
+Fachaussagen dazu gehen vor dem Bau an den `swiss-precision-pruefer`.
+
+## 6 · Entscheide (Stebler Studios)
+
+*Noch offen. Wird hier nachgetragen, mit Datum und Wortlaut.*
