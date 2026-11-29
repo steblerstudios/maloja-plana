@@ -285,6 +285,21 @@ Werte gesichert in `docs/design/kantonsvergleich-daten/` (eine JSON je Kandidat,
 fertig belegten Kandidaten (P3), dazu zwei Erhebungsaufträge (P1, P2). Versicherungen hat ausser der Gebäudeversicherung
 **keinen** belegbaren zweiten oder dritten.
 
+### 10c · Entscheide zu den zweiten Reihen (29.11.2026 abends, Auswahl-Dialog nach `kantonsvergleich-zwei-reihen.html`)
+
+- **Notfall:** «Ja, alle drei» → Hausärzt:innen pro 1000 (N1) · Nutzung der Notfallstationen pro 1000 (N3, mit Satz
+  «mehr ist nicht besser») · Apotheken pro 100'000 (N5, mit Satz zur Medikamentenabgabe in Arztpraxen). Farbe Vogelbeere.
+  → Gesundheit hat **zwei volle Reihen**.
+- **Ausbildung:** «Matur, Stipendien, Berufsmatur» → Gymnasiale Maturitätsquote (A1) · Stipendien, Anteil Bezüger:innen
+  (A2) · Berufsmaturitätsquote (A5). A1 und A5 nur **zusammen** zeigen, sie laufen gegeneinander. Farbe Baumnuss.
+  → Ausbildung & Arbeit hat **zwei volle Reihen**.
+- **Person:** «Erheben lassen» → Lebenserwartung (P3) ist gesetzt. Amtssprache(n) (P1) und Anmeldefrist nach dem Umzug
+  (P2) werden aus den 26 Kantonsquellen erhoben. Läuft (swiss-precision-pruefer).
+- **Versicherungen:** «Hausrat erheben lassen» → prüfen, in welchen Kantonen Hausrat gegen Feuer Pflicht ist (S1). Läuft.
+  Vorsorge nimmt Pflegeheimplätze je 1000 ab 80 (V10) als dritten → Vorsorge-Reihe **voll**.
+
+**Noch offen:** Person (2 in Erhebung) · Versicherungen (S1 in Erhebung; danach fehlt immer noch einer).
+
 ## 9 · Vorarbeiten vor dem Bau (Stand 29.11.2026, abends)
 
 - ✅ **TI in `steuern.json` korrigiert.** Günstigste Gemeinde 9,9 %, teuerste 12,4 %, nach ESTV-Abruf vom 29.11.2026.
