@@ -179,6 +179,30 @@ export function ipvLuzern(data, hh, ipvData, youngAdultsCount, orientierung, loo
   const jahr = IPV_LU.jahr;
   // Die Faktoren 2027 legt der Regierungsrat laut WAS erst Mitte November 2026 fest. Ab dem
   // 01.01. des Folgejahres lieber keine Zahl als eine aus veralteten Sätzen.
+  // ⟨2027 geprüft am 29.11.2026 — NICHT eingetragen, zwei Stellen fehlen:⟩
+  //   Publiziert (WAS Ausgleichskasse Luzern, abgerufen 29.11.2026):
+  //   · «Richtprämien 2027 für die Berechnung der Prämienverbilligung im Kanton LU» (PDF,
+  //     «Luzern, November 2026», erstellt 04.11.2026),
+  //     https://www.was-luzern.ch/sites/default/files/documents/2027_Richtpr%C3%A4mien_Pr%C3%A4mienregion.pdf
+  //     — R1 5'868 / 4'224 / 1'368 · R2 5'532 / 3'960 / 1'272 · R3 5'352 / 3'828 / 1'236
+  //     (Erwachsene ab Jahrgang 2001 · junge Erwachsene 2002–2008 · Kinder 2009–2027);
+  //     Regionenliste wie 2026.
+  //   · «Berechnungsbeispiel Prämienverbilligung / Anspruch Prämienverbilligung 2027» (PDF,
+  //     erstellt 04.11.2026), https://www.was-luzern.ch/sites/default/files/documents/IPV_Merkblatt_Berechnungsbeispiel_2027.pdf
+  //     — Text: Kindergrenze «CHF 79‘093.00 bei einem Elternteil resp. CHF 98‘867.00 bei zwei
+  //     Elternteilen»; Seitenbild (kein Textlayer): «0,00007 Prozentpunkte pro Franken» (2026:
+  //     0,00006), Freibetrag «CHF 9’000.00 pro Kind», Beispiel 53'500 → 13.74 % → Jahresanspruch
+  //     7'121.10 (Ehepaar, 2 Kinder, Region 1).
+  //   · https://www.was-luzern.ch/berechnung-ipv, Abschnitt «Berechnung der Prämienverbilligung
+  //     2027»: Vermögensgrenze 200'000 / 100'000 + 50'000 je Kind; dieselben Faktoren im
+  //     Rechner-JSON (`eigener_praemienanteil: 7.0e-6`, `grenzwert_ehepaar: 98867`).
+  //   FEHLT: (1) § 7 Prämienverbilligungsverordnung (unter Fr. 100 keine Auszahlung) — die
+  //   Verordnungsänderung 2027 ist in der SRL nicht erfasst (SRL 866a: keine künftige Version,
+  //   letzte G-Lieferung 27.12.2025), keine Quelle nennt den Mindestbetrag 2027.
+  //   (2) RUNDUNG des Prozentsatzes: das Beispiel 2027 zeigt 53'500 × 0,00007 = 3.745 als
+  //   «3.74» (Eigenanteil 7'350.90 statt 7'353.58), der WAS-Rechner schneidet ab
+  //   (`parseInt(… * 1e3) / 100`). Das Modell rechnet ungerundet; ob abgeschnitten wird, steht
+  //   in keinem Erlass — vor dem Eintragen klären (WAS oder Verordnungstext 2027).
   if (jahrVorbei(jahr)) return orientierung('jahr');
   if (mehrereErwachsene(hh, b)) return orientierung('haushalt');
   // Alter nach Jahrgang: [3] führt 2026 «Erwachsene (ab Jahrgang 2000)», «junge Erwachsene

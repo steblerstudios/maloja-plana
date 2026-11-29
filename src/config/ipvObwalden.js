@@ -191,6 +191,15 @@ export function ipvObwalden(data, hh, ipvData, youngAdultsCount, orientierung) {
   const jahr = IPV_OW.jahr;
   // Werte 2027 legt nach EG KVG Art. 2 Abs. 2 [2] (seit 01.04.2026) der Regierungsrat im Vorjahr
   // fest; am 28.09.2026 nicht publiziert gefunden. Ab 01.01.2027 keine Zahl.
+  // ⟨2027 geprüft am 29.11.2026 — NICHT eingetragen: der Selbstbehalt 2027 fehlt.⟩ AK Obwalden,
+  // Merkblatt «Prämienverbilligung 2027» (PDF, erstellt 24.11.2026, abgerufen 29.11.2026),
+  // https://www.akow.ch/uploads/PDF-Formulare-Merkblaetter/IPV/IPV27_Merkblatt.pdf: Richtprämien
+  // 2027 «Erwachsene ab Jahrgang 2001 5’202.00 · Junge Erwachsene mit Jahrgang 2002 bis 2008
+  // 3'702.60 · Kinder und Jugendliche bis Jahrgang 2009 1'428.00», Grenzen 50'000 / 75'000,
+  // aber: «Der Selbstbehalt wurde auf 9.5% festgesetzt (Stand 2026, der Selbstbehalt 2027 wird
+  // vom Kanton Ende 2026 festgelegt).» GDB 851.12 gilt «für das Jahr 2026», keine künftige
+  // Version. Eintragen erst mit dem Beschluss über den Selbstbehalt 2027.
+  // (Nebenbefund: Einsendeschluss 2027 «neu bereits 30. April 2027».)
   if (jahrVorbei(jahr)) return orientierung('jahr');
   if (mehrereErwachsene(hh, b)) return orientierung('haushalt');
   // Erwachsen: [4] «Erwachsene ab Jahrgang 2000» — eine amtliche Jahrgangstabelle für genau
