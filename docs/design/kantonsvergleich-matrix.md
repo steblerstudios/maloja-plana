@@ -212,6 +212,29 @@ Waage** (bestehendes Zeichen aus `seitenZeichen.js`), **Arbeitslosenquote = Helm
 (`ce27d9a1`), die Kachelkarte kennt die Formen `waage` und `helm`. Das Bau-Ja für die Feiertage-Liste ist noch offen.
 Formen-Stand damit: Behörden Schirm, Puzzle · Gesundheit Koffer · Arbeit Waage, Helm · Finanzen Münzstapel · Wohnen Häuser.
 
+⟨29.11.2026 abends, Auswahl-Dialog, letzte Runde⟩
+- **Versicherungen, dritter:** «pflegeheim etc könnte doch zur vorsorge....» → **Pflegeheim: Vollkosten pro Tag** wird der
+  dritte Vergleich, als Teil der Vorsorge (Traube). Vorbehalt: selbst gerechnet aus BFS SOMED 2025, mit dem
+  Anteil der Krankenkasse, nicht der Betrag auf der Rechnung. Vor dem Bau rechnet der `swiss-precision-pruefer` nach.
+- **Kapitalbezug:** «Beide Beträge (Empfohlen)» → Umschalter **100'000 / 500'000 Fr.**, damit man sieht, dass die
+  Rangfolge kippt. Titel nennt den Fall (ledig, ohne Kinder, Auszahlung mit 65, Kantonshauptort, Steuerjahr 2026).
+
+## 8 · Ergebnis: drei Vergleiche je Kapitel
+
+| Kapitel | 1 | 2 | 3 | Farbe | Vor dem Bau zu tun |
+|---|---|---|---|---|---|
+| **Wohnen** | Mietbeiträge · Kachelkarte | Miete 3 Zimmer · Karte in Stufen | Leerwohnungsziffer · Häuser-Rang | Birne | – (gebaut) |
+| **Finanzen** | Steuern bei 80'000 · Münzstapel-Rang | Spanne günstigste–teuerste Gemeinde · Strich von–bis | Steuern bei 50'000 / 120'000 · Karte in Stufen | Aprikose/Gold | TI in `steuern.json` korrigieren; Gleichstände ohne Einzelnamen |
+| **Gesundheit** | Prämie Erwachsene · Kachelkarte Koffer | Prämienlast vor/nach Verbilligung · Prämien-Thermometer | Bezugsquote Prämienverbilligung · Rangfolge | Hagebutte | Satz zum Vorbehalt (Vorjahre, keine Wertung) |
+| **Ausbildung & Arbeit** | Arbeitslosenquote · Kachelkarte Helm | Mindestlohn · Kachelkarte Waage | Feiertage · Liste des eigenen Kantons | Haselnuss | Bau-Ja Feiertage (Sitzung «ausbildung-arbeit»); AI unsicher |
+| **Behörden** | Sozialhilfequote · Kachelkarte Schirm | EL zur AHV · Kachelkarte Puzzle | SKOS-Verankerung · Bildart offen | Zwetschge | Widerspruch bei der SKOS klären (6 Kantone), Anfrage durch Stebler Studios |
+| **Versicherungen** (mit Vorsorge) | Gebäudeversicherung ja/nein · Zwei-Gruppen-Karte (Heidelbeere) | Steuer auf Kapitalbezug 100'000 / 500'000 · Rangfolge mit Umschalter (Traube) | Pflegeheim Vollkosten pro Tag · Bildart offen (Traube) | Heidelbeere + Traube | V8 nur durch Ausschluss belegt; V2 nachrechnen lassen |
+| **Basis** (Familie) | Kinderzulage · Karte in Stufen | Abzug für Kinderbetreuung · Rangfolge | Alimentenbevorschussung · Bildart offen | Kirsche | Alimente FR/VD nicht gesichert; Farbe Kirsche statt Zwetschge-Ausnahme |
+
+**Doppelt:** keines. Die Steuer steht nur bei Finanzen, die EL nur bei Behörden, Prämie und Prämienlast nur bei Gesundheit.
+**Formen:** Wohnen Häuser · Finanzen Münzstapel · Gesundheit Koffer · Arbeit Helm, Waage · Behörden Schirm, Puzzle. Offen
+sind die Formen für SKOS, Pflegeheim, Alimente und die Gebäudeversicherung. Keine darf eine schon vergebene wiederholen.
+
 ## 7 · Volle Kandidatenlisten (alle ⚪, nichts geprüft)
 
 ⟨29.11.2026 abends, Stebler Studios auf den Vorschlag «B1, B3, V5 dazu»: «alle oder» → **alle Kandidaten B1–B7 und
