@@ -403,3 +403,18 @@ genannten Endpunkte.
 | V6 Lebenserwartung 65 | nein | je Kanton nur ab Geburt, oder in einer alten Tabelle von 2013–2016 | **nicht** |
 | V7 Anteil 65+ | ja | BFS STATPOP 2025 (px-x-0102010000_101) | mit Vorbehalt, Aussage schwach |
 | V8 Gebäudeversicherung | ja | VKG: «Die 19 Kantonalen Gebäudeversicherungen». Liste mit 18 Namen + GVB Bern. **Ohne kantonale Gebäudeversicherung: AI, GE, OW, SZ, TI, UR, VS**. Belegt nur durch Ausschluss, eine direkte Bestätigung je Kanton fehlt. Ob es dort eine Pflicht bei privaten Versicherern gibt, ist nicht belegt | **aufnehmen**, ja/nein, ohne Prämien |
+
+### 10d · Versicherungen, dritter Vergleich (29./30.11.2026)
+
+Prüfung I1–I7 (Daten in `kantonsvergleich-daten/i*.json`):
+- **I1 IV-Rentenquote:** belegt für alle 26 Kantone, BSV Dez. 2025, von 2,51 % (ZG) bis 5,75 % (BS), CH 4,17 %. Braucht einen Erklärsatz und keine Rangliste.
+- **I2 FAK-Beitragssatz:** belegt, aber für Privatpersonen wenig nützlich.
+- **I3 Unfälle mit Personenschaden pro 1000:** belegt, BFS/ASTRA 2025, von 1,31 (AI) bis 3,38 (UR), CH 1,98. Gezählt nach Unfallort.
+- **I4 Hundehaftpflicht:** 17 Kantone mit Pflicht belegt, 9 offen.
+- **I5, I6:** nur Titel gefunden, nicht belegt. **I7:** nicht erhoben.
+
+Stebler Studios auf die Wahl I1 / I3 / I4: «hmm und vielleicht was anderes wie viele menschen sind nicht versichert oder was
+auch immer oder wie viel sind doppelt versichert und zahlen zu viel usw» → neue Prüfung J1–J7: nicht versichert,
+Zahlungsausstände KVG Art. 64a, schwarze Liste, höchste Franchise, alternative Modelle, Doppelversicherung, Kassenwechsel.
+Läuft. Offene Frage dabei: Gehört das Versicherungsverhalten bei der Krankenkasse zu Versicherungen (Fach «Grundversicherung»)
+oder zu Gesundheit?
