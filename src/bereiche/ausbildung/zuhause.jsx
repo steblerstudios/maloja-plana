@@ -30,7 +30,7 @@ import { getCantonName } from '../../config/kantonPLZ.js';
 // Ersetzt im Kapitel das Lohn-Barometer (LohnImKapitel) und die drei kleinen Kacheln Dienstjahre · Ferien · Pensum.
 
 const SPRACHE = { de: 'de-CH', fr: 'fr-CH', it: 'it-CH', en: 'en-GB', rm: 'de-CH' };
-// Grösser als bei Wohnen und Behörden (Stebler Studios 29.11.2026: «die Zahlen grösser oder?»).
+// Grösser (Stebler Studios 29.11.2026: «die Zahlen grösser oder?»), Wohnen und Behörden gleich («Ja, angleichen»).
 const zahlStil = { fontSize: text['3xl'], fontWeight: weight.semi, lineHeight: 1.1, fontVariantNumeric: 'tabular-nums' };
 // Spaltenbreite wie Wohnen und Behörden (BILD 190), der Meterstab mit seinen Beschriftungen breiter. Alle drei Bilder stehen
 // auf demselben Boden (HOCH); auf dem Telefon rutschen sie untereinander.

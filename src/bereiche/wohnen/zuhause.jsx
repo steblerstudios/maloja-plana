@@ -30,7 +30,8 @@ export const REGLER_SCHRITT = 50;
 export const reglerMax = (heute) => Math.max(REGLER_MAX, Math.ceil(heute / REGLER_SCHRITT) * REGLER_SCHRITT);
 const aufRegler = (v, max) => Math.min(max, Math.max(REGLER_MIN, Math.round(v / REGLER_SCHRITT) * REGLER_SCHRITT));
 
-const zahlStil = { fontSize: text['2xl'], fontWeight: weight.semi, lineHeight: 1.1, fontVariantNumeric: 'tabular-nums' };
+// Grösser, wie bei Ausbildung & Arbeit (Stebler Studios 29.11.2026: «die Zahlen grösser» → «Ja, angleichen»).
+const zahlStil = { fontSize: text['3xl'], fontWeight: weight.semi, lineHeight: 1.1, fontVariantNumeric: 'tabular-nums' };
 const BILDHOEHE = { gross: 190, mittel: 128 };
 
 // Die Szene. `r` = wohnkostenRechnung, `ml` = mieteLage, `hilfe` = mietzinsHilfe. Der Wegweiser führt im Kapitel
@@ -184,7 +185,7 @@ const MarktSet = ({ palette, t, kanton, hilfe, hilfeText = null, isDarkMode }) =
       gross: h(React.Fragment, null,
         // Der Satz zu den Mietbeiträgen steht seit 21.11.2026 hier, in der aufgeklappten Kachel (Wortlaut unverändert).
         hilfeText && h('p', { 'data-teil': 'hilfe-satz', style: { margin: '0 0 ' + space.sm + 'px', fontSize: text.sm, color: palette.text, lineHeight: leading.normal } }, hilfeText),
-        h(Kachelkarte, { palette, t, kanton, gefuellt: PROGRAMM_KANTONE, isDarkMode }),
+        h(Kachelkarte, { palette, t, kanton, gefuellt: PROGRAMM_KANTONE, isDarkMode, kuerzelGross: true }),
         h('p', { style: { ...klein, margin: space.xs + 'px 0 0' } }, t('mietzinsSzene.karteLegende'))),
     },
     miete && {
@@ -193,7 +194,7 @@ const MarktSet = ({ palette, t, kanton, hilfe, hilfeText = null, isDarkMode }) =
       zahl: betrag(mieteIhr ?? atlasZahl(miete.ch)),
       satz: mieteIhr != null ? t('wohnenKarten.mieteSatz', { ch: schweizer(miete.ch) }) : t('wohnenKarten.schweiz'),
       gross: h(React.Fragment, null,
-        h(Kachelkarte, { palette, t, kanton, isDarkMode, farbe: mieteFarbe, teil: 'markt-miete', aria: t('wohnenKarten.mieteAria', { kanton: name || '–' }) }),
+        h(Kachelkarte, { palette, t, kanton, isDarkMode, kuerzelGross: true, farbe: mieteFarbe, teil: 'markt-miete', aria: t('wohnenKarten.mieteAria', { kanton: name || '–' }) }),
         legendeMiete),
     },
     w && {
@@ -226,7 +227,7 @@ const MarktSet = ({ palette, t, kanton, hilfe, hilfeText = null, isDarkMode }) =
         },
           h('span', { style: { fontSize: text.xs, fontWeight: weight.semi, color: palette.mid, lineHeight: leading.tight } }, x.titel),
           h('span', { 'aria-hidden': 'true', style: { display: 'flex', alignItems: 'flex-end', justifyContent: 'center', minHeight: 0 } }, x.mini),
-          h('span', { style: { fontSize: text.lg, fontWeight: weight.semi, color: palette.text, fontVariantNumeric: 'tabular-nums', lineHeight: leading.tight } }, x.zahl),
+          h('span', { style: { fontSize: text['2xl'], fontWeight: weight.semi, color: palette.text, fontVariantNumeric: 'tabular-nums', lineHeight: leading.tight } }, x.zahl),
           h('span', { style: { ...klein, lineHeight: leading.tight } }, x.satz || ''));
       })),
     h('div', { 'data-teil': 'markt-offen', 'data-offen': offen.key, style: { marginTop: space.sm + 'px', border: '1px solid ' + palette.border, borderRadius: radius.lg + 'px', padding: space.md + 'px' } }, offen.gross),

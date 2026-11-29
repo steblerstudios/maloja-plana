@@ -31,7 +31,8 @@ import { ExternerLink } from '../../components/ExternerLink.jsx';
 // Icon je Gang im Fenster des Gemeindehauses (Stebler Studios 23.11.2026, «vlt die icons in den fenstern»), aus dem Register.
 const GANG_IKON = { steuererklaerung: 'steuern', betreibungsauszug: 'quittung', ausweisRenewal: 'contacts', wohnsitzbestaetigung: 'home', strafregisterauszug: 'legal' };
 const SPRACHE = { de: 'de-CH', fr: 'fr-CH', it: 'it-CH', en: 'en-GB', rm: 'de-CH' };
-const zahlStil = { fontSize: text['2xl'], fontWeight: weight.semi, lineHeight: 1.1, fontVariantNumeric: 'tabular-nums' };
+// Grösser, wie bei Ausbildung & Arbeit (Stebler Studios 29.11.2026: «die Zahlen grösser» → «Ja, angleichen»).
+const zahlStil = { fontSize: text['3xl'], fontWeight: weight.semi, lineHeight: 1.1, fontVariantNumeric: 'tabular-nums' };
 // Bildhöhe und Spaltenbreite wie Wohnen gross (bereiche/wohnen/zuhause.jsx, BILDHOEHE.gross).
 const BILD = 190;
 
@@ -134,8 +135,8 @@ const GOLD = {
 // Karten, `texte` ist der Ort der eigenen Texte (Titel, Einstieg, Satz, Legende), `allgemein` der Ort der gemeinsamen
 // (Fehler, aria, Rang, Schweizer Wert). `ohneRang`: Ebenen ohne Zahl (Mindestlohn: gibt es / gibt es nicht) — kein Rang-Satz.
 // `wertText(key, wert)` und `spanneText(key, spanne)`: Atlastexte in Wörtern («kein kantonaler Mindestlohn», «bis») übersetzen.
-// `gross` (Ausbildung & Arbeit, 29.11.2026, «die Zahlen grösser»): Wert der Kachel und Kantonskürzel grösser.
-export const KantonsVergleich = ({ palette, t, kanton, isDarkMode, ebenen = VERGLEICH, formen = FORM, texte = 'behoerdenZuhause.vergleich', allgemein = 'behoerdenZuhause.vergleich', ohneRang = [], wertText = null, spanneText = null, gross = false }) => {
+// `gross` (29.11.2026, «die Zahlen grösser», «Ja, angleichen»): Wert der Kachel und Kantonskürzel grösser, in allen Kapiteln.
+export const KantonsVergleich = ({ palette, t, kanton, isDarkMode, ebenen = VERGLEICH, formen = FORM, texte = 'behoerdenZuhause.vergleich', allgemein = 'behoerdenZuhause.vergleich', ohneRang = [], wertText = null, spanneText = null, gross = true }) => {
   const h = React.createElement;
   const [aktiv, setAktiv] = useState(ebenen[0]);
   const [daten, setDaten] = useState(null);
