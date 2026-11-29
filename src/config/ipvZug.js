@@ -45,6 +45,17 @@
 //       S. 18 (Code 155): Kinder- und Familienzulagen, die nicht im Lohn stecken, sind Einkommen.
 //       Die Pauschalen legt die Steuerverwaltung fest (V StG BGS 632.11 § 10, Stand 01.01.2022).
 //
+// 2027 geprüft am 29.11.2026 (curl von diesem Rechner): die Werte 2027 sind NICHT publiziert — kein IPV_ZG_2027,
+// ab 01.01.2027 bleibt es beim Jahres-Riegel (`jahrVorbei` → keine Zahl). Geprüft:
+//   · https://zg.ch/de/gesundheit/krankenversicherung/praemienverbilligung — führt nur «Informationsbroschüre
+//     Prämienverbilligung 2026», «Online-Berechnung Prämienverbilligung 2026» und «Regierungsratsbeschluss vom
+//     20.11.2025 betreffend Prämienverbilligung 2026» (cdn.zg.ch …/gd-2025-083-rrb-praemienverbilligung-2026);
+//   · https://www.akzug.ch/dienstleistungen/praemienverbilligung und …/online-services/merkblaetter/praemienverbilligung-ipv
+//     — nur Broschüre 2026; https://www.akzug.ch/uploads/PDF-sonstige/Broschuere_IPV_2027.pdf → HTTP 404;
+//   · https://zg.ch/de/news/2026/November (u. a. «Infos des Regierungsrats» 18.11. und 25.11.2026) — kein
+//     Beschluss «Prämienverbilligung 2027». Fehlend also alle Jahreswerte des Regierungsrats (§ 5, § 6 Abs. 3 [1]):
+//     Richtprämien, Prozentsatz, Reduktionsgrenze/Obergrenze, Mindestbeträge. Nicht fortgeschrieben.
+//
 // DAS MODELL IN EINEM SATZ
 // Verbilligt wird die Summe der Richtprämien, soweit sie 8 % des massgebenden Einkommens
 // übersteigt; über 70'000 wird der Anspruch je angefangene 100 Franken um 0,5 % gekürzt, über 89'900
