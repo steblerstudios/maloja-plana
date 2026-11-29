@@ -6063,6 +6063,20 @@ export default {
     ohneDokumente: { sie: 'Ce fichier est un export pour d\'autres programmes. Seules vos données sont restaurées ; il ne contient ni documents, ni rappels, ni contacts.', du: 'Ce fichier est un export pour d\'autres programmes. Seules tes données sont restaurées ; il ne contient ni documents, ni rappels, ni contacts.' },
   },
 
+  // Retour aux sauvegardes automatiques (revue d'architecture 29.11.2026), components/AutoSicherungen.jsx.
+  autoSicherung: {
+    titel: 'Sauvegardes automatiques',
+    erklaerung: { sie: 'À l\'ouverture de Maloja, une copie de vos données, documents compris, est conservée sur cet appareil, au plus toutes les 12 heures. Les cinq plus récentes sont gardées. Si vous effacez les données du site dans votre navigateur, ces copies disparaissent aussi.', du: 'À l\'ouverture de Maloja, une copie de tes données, documents compris, est conservée sur cet appareil, au plus toutes les 12 heures. Les cinq plus récentes sont gardées. Si tu effaces les données du site dans ton navigateur, ces copies disparaissent aussi.' },
+    laedt: 'Lecture des sauvegardes …',
+    leer: 'Pas encore de sauvegarde automatique. La première est créée à la prochaine ouverture de Maloja, dès que des données sont saisies.',
+    fehlerLesen: { sie: 'Les sauvegardes automatiques n\'ont pas pu être lues sur cet appareil. Vos données actuelles ne sont pas touchées.', du: 'Les sauvegardes automatiques n\'ont pas pu être lues sur cet appareil. Tes données actuelles ne sont pas touchées.' },
+    zurueckholen: 'Restaurer',
+    rueckfrage: { sie: 'Cette sauvegarde remplacera vos données actuelles. La restaurer ?', du: 'Cette sauvegarde remplacera tes données actuelles. La restaurer ?' },
+    ja: 'Oui, restaurer',
+    erfolg: 'Sauvegarde restaurée. La page va se recharger.',
+    fehlerZurueck: { sie: 'La restauration n\'a pas abouti. Réessayez, ou importez un fichier de sauvegarde.', du: 'La restauration n\'a pas abouti. Réessaie, ou importe un fichier de sauvegarde.' },
+  },
+
   // E10 (16.09.2026) : sauvegarde chiffrée par défaut, mot de passe d'au moins 12 caractères.
   backupVoreinstellung: {
     titelVerschluesselt: 'Sauvegarder avec un mot de passe (par défaut)',
