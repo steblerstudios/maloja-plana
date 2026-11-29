@@ -149,7 +149,9 @@ describe('M7 · Passend wie im Entwurf', () => {
   });
   it('Ausbildung: Namen aus dem Entwurf', () => {
     const passend = nurText(render('ausbildung').split('data-teil="passend"')[1]);
-    for (const s of ['Lebenslauf erstellen Aus Ihren Angaben · als PDF', 'Neue Stelle Ablauf · 5 Schritte', 'Stundenlohn & Mindestlohn']) expect(passend, s).toContain(s);
+    // Lebenslauf und Stundenlohn stehen seit 29.11.2026 am Rand des Treppenhauses (bauplanAusbildung.test.js), hier nicht doppelt.
+    expect(passend).toContain('Neue Stelle Ablauf · 5 Schritte');
+    for (const s of ['Lebenslauf erstellen Aus Ihren Angaben · als PDF', 'Stundenlohn & Mindestlohn']) expect(passend, s).not.toContain(s);
   });
   // Seit der dritten Runde Behörden (23.11.2026 abends): Steuern hat seinen Weg in der Erklärung unter dem Kalenderblatt
   // («Alles zu Ihren Steuern»), darum nicht noch einmal unter «Passend». Briefvorlagen bleiben dort.

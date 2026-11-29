@@ -2197,11 +2197,10 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
         weg('premium', { sub: P('ipvSub') }), weg('kvgwechsel', { sub: P('kvgwechselSub') }), weg('vorsorge', { sub: P('vorsorgeSub') }),
         ablage('chapterView.passend.ablageVersicherungen'),
       ];
+      // Bauplan (29.11.2026, «D1»): Lebenslauf, Stundenlohn, Stelle verloren und Lehre stehen am Rand des Treppenhauses mit
+      // ihrem Zeichen; hier nicht noch einmal (wie Behörden). F7-A9: «Selbständig werden» aus dem Register.
       case 'ausbildung': return [
-        weg('cv', { titel: P('cv'), sub: P('cvSub') }), weg('neuerjob', { titel: P('neueStelle'), sub: schritte(5) }),
-        // F7-A9 (27.10.2026): «Lehre beginnen» und «Selbständig werden» — Name und Untertitel aus dem Register.
-        weg('lehre'), weg('selbstaendigkeit'),
-        weg('stelleverloren', { sub: P('stelleverlorenSub') }), weg('stundenlohn', { titel: P('stundenlohn'), sub: P('stundenlohnSub') }),
+        weg('neuerjob', { titel: P('neueStelle'), sub: schritte(5) }), weg('selbstaendigkeit'),
         ablage('chapterView.passend.ablageAusbildung'),
       ];
       case 'behoerden': {

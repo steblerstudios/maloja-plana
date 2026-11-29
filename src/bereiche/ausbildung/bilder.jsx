@@ -3,52 +3,95 @@ import { INSTRUMENT_GROESSE } from '../../config/tokens.js';
 import { TREPPE_STUFEN, FRISTWECHSEL_NACH } from './rechnung.js';
 
 // Lebensbereich Ausbildung & Arbeit · die Bilder (Bauplan Lebensbereich; Szene «Treppenhaus», Stebler Studios 29.11.2026:
-// «A Treppenhaus», Skizzen stebler-studios/analysen/2026-11-29-ausbildung-szenen-r3.html). Rein Bild: Zahlen und Sätze
-// stehen daneben (aria-hidden).
-//   Meterstab     Frage A Lohn — am Türrahmen, gefüllt bis zum Lohn; ● Median, ! Mindestlohn, | Branche
-//   Treppe        Frage B Anstellung — eine Stufe je Dienstjahr, Absätze nach dem 1. und 9. Jahr (Fristwechsel OR 335c)
-//   FensterSonne  Frage C Ferien — die Sonne im Fenster, bezogene Strahlen grau
+// «A Treppenhaus»; Runde 4/5: «a und b ist gut» — Meterstab mit allen Marken ohne Türrahmen, Sonne ohne Fenster).
+// Rein Bild: Zahlen und Sätze stehen daneben (aria-hidden).
+//   Meterstab  Frage A Lohn — vier Bereiche (BFS), Grenzen mit Betrag, Ihr Lohn als Füllung, Median, Branche, Mindestlohn
+//   Treppe     Frage B Anstellung — eine Stufe je Dienstjahr, Absätze nach dem 1. und 9. Jahr (Fristwechsel OR 335c)
+//   Sonne      Frage C Ferien — 12 Strahlen, bezogene grau
 // `groesse`: 'gross' im Kapitel (Zuhause), 'klein' auf der Kachel der Übersicht (60 × 40 wie die anderen Kacheln).
 // Jedes Bild steht auf einer Seite nur einmal (Wächter bauplanAusbildung.test.js).
 
-const svgStil = (groesse) => ({ width: '100%', maxWidth: (groesse === 'klein' ? INSTRUMENT_GROESSE.klein : INSTRUMENT_GROESSE.gross) + 'px', height: 'auto', display: 'block', overflow: 'visible' });
+const svgStil = (groesse, gross = INSTRUMENT_GROESSE.gross) => ({ width: '100%', maxWidth: (groesse === 'klein' ? INSTRUMENT_GROESSE.klein : gross) + 'px', height: 'auto', display: 'block', overflow: 'visible' });
+
+// Beschriftungen, die sich nicht überlappen sollen: je Seite der Reihe nach (Wichtigstes zuerst) setzen, was mindestens
+// `abstand` Einheiten von allem schon Gesetzten entfernt ist. Was nicht passt, fällt weg (der Strich bleibt).
+const ohneUeberlappung = (marken, abstand) => {
+  const gesetzt = [];
+  return marken.filter((m) => {
+    if (gesetzt.some((y) => Math.abs(y - m.y) < abstand)) return false;
+    gesetzt.push(m.y);
+    return true;
+  });
+};
 
 // ── Meterstab ───────────────────────────────────────────────────────────────────────────────────────────────────────
 // Senkrecht, zehn Glieder, lineare Skala in Franken von `scaleMin` (unten) bis `scaleMax` (oben), dieselbe feste Skala wie
-// der Lohnvergleich (data/lohnEinordnung.js). Gefüllt in der Farbe des Astes Arbeit bis zum Vergleichslohn (Vollzeit,
-// brutto, mit anteiligem 13.). Rechts der Punkt = Median, gefärbt nach der Lage (sage darüber, gold darunter, grau nahe).
-// Links «!» = kantonaler Mindestlohn, wo der Kanton einen hat (rose, wenn unterschritten). Quer ein Strich = Median der
-// gewählten Branche (neutral). Ohne vergleichbaren Lohn (`state` null): gestrichelt, nichts gefüllt.
-// `rahmen`: der Türrahmen links (nur im Kapitel, die Szene).
-export const Meterstab = ({ palette, state = null, groesse = 'gross', fillColor, brancheLohn = null, rahmen = false }) => {
+// der Lohnvergleich (data/lohnEinordnung.js). Gross (Runde 4, Stebler Studios 29.11.2026, «so viel mehr darstellen»):
+//   – vier Bereiche als Farbstufen am Stab: unteres Zehntel · unterer Bereich · oberer Bereich · oberes Zehntel (LSE, BFS)
+//   – rechts die Grenzen mit Betrag (P10, P90) und der Median als Punkt, gefärbt nach der Lage (sage darüber, gold darunter)
+//   – links Ihr Lohn als Füllung mit Betrag (auf 100 % gerechnet), die Namen der Bereiche, der Mindestlohn «!»
+//   – quer gestrichelt der Median der gewählten Branche
+// `beschriftung` (aus zuhause.jsx, übersetzt): { zonen: [4], sie, auf100, median, mindestlohn, branche }, Beträge in `betraege`.
+// Klein (Kachel): nur Stab, Füllung und Median-Punkt. Ohne vergleichbaren Lohn (`state` null): gestrichelt, nichts gefüllt.
+export const Meterstab = ({ palette, state = null, groesse = 'gross', fillColor, brancheLohn = null, referenz = null, beschriftung = null, betrag = (n) => String(n) }) => {
   const h = React.createElement;
   const klein = groesse === 'klein';
   const fill = fillColor || palette.sand;
-  const G = klein ? { w: 60, h: 40, x: 26, b: 8, y0: 38, y1: 2, punktX: 40, r: 5 } : { w: 92, h: 200, x: 40, b: 16, y0: 194, y1: 10, punktX: 66, r: 7 };
+  const G = klein ? { w: 60, h: 40, x: 26, b: 8, y0: 38, y1: 2, punktX: 40, r: 5 } : { w: 300, h: 300, x: 118, b: 28, y0: 290, y1: 12, punktX: 154, r: 7 };
   const min = state?.scaleMin ?? 0, max = state?.scaleMax ?? 1;
   const y = (v) => G.y0 - (Math.max(min, Math.min(max, v)) - min) / (max - min) * (G.y0 - G.y1);
   const glieder = 10, gh = (G.y0 - G.y1) / glieder;
   const kinder = [];
-  if (rahmen && !klein) {
-    kinder.push(h('path', { key: 'rahmen', 'data-teil': 'tuerrahmen', d: 'M4 198 L4 2 L32 2 L32 198', fill: 'none', stroke: palette.sand || palette.mid, strokeWidth: 5, strokeLinejoin: 'round' }));
-  }
-  for (let i = 0; i < glieder; i++) {
-    const gy = G.y0 - gh * (i + 1);
-    kinder.push(h('rect', { key: 'g' + i, x: G.x, y: gy, width: G.b, height: gh - (klein ? 0.4 : 1), fill: state ? palette.surface : 'none', stroke: state ? palette.mid : palette.border, strokeWidth: klein ? 0.5 : 1, strokeDasharray: state ? undefined : (klein ? '1.5 1.5' : '3 3') }));
-    if (!klein && state) for (let k = 1; k < 5; k++) kinder.push(h('line', { key: 'g' + i + 't' + k, x1: G.x, x2: G.x + (k === 2 ? 8 : 5), y1: gy + gh * k / 5, y2: gy + gh * k / 5, stroke: palette.mid, strokeWidth: 0.8 }));
+  // Bereiche (nur gross und mit Lohn): Tönung aus der Textfarbe, damit sie in hell und dunkel trägt.
+  const p10 = referenz?.p10, p90 = referenz?.p90;
+  if (!klein && state && p10 && p90) {
+    const grenzen = [min, p10, state.median, p90, max];
+    [0.16, 0.10, 0.055, 0.03].forEach((alpha, i) => kinder.push(h('rect', { key: 'z' + i, 'data-bereich': i, x: G.x, y: y(grenzen[i + 1]), width: G.b, height: y(grenzen[i]) - y(grenzen[i + 1]), fill: palette.text, opacity: alpha })));
   }
   if (state) {
     const yl = y(state.incomeVergleich);
     kinder.push(h('rect', { key: 'fuell', 'data-teil': 'meterstab-fuellung', x: G.x, y: yl, width: G.b, height: G.y0 - yl, fill, opacity: 0.9 }));
-    if (brancheLohn && brancheLohn < max) kinder.push(h('line', { key: 'branche', 'data-teil': 'meterstab-branche', x1: G.x - 6, x2: G.x + G.b + 6, y1: y(brancheLohn), y2: y(brancheLohn), stroke: palette.mid, strokeWidth: klein ? 1 : 2 }));
+  }
+  for (let i = 0; i < glieder; i++) {
+    const gy = G.y0 - gh * (i + 1);
+    kinder.push(h('rect', { key: 'g' + i, x: G.x, y: gy, width: G.b, height: gh, fill: 'none', stroke: state ? palette.mid : palette.border, strokeWidth: klein ? 0.5 : 1, strokeDasharray: state ? undefined : (klein ? '1.5 1.5' : '3 3') }));
+    if (!klein && state) for (let k = 1; k < 5; k++) kinder.push(h('line', { key: 'g' + i + 't' + k, x1: G.x, x2: G.x + (k === 2 ? 10 : 6), y1: gy + gh * k / 5, y2: gy + gh * k / 5, stroke: palette.mid, strokeWidth: 0.8 }));
+  }
+  if (state) {
+    if (brancheLohn && brancheLohn < max) kinder.push(h('line', { key: 'branche', 'data-teil': 'meterstab-branche', x1: G.x - 6, x2: G.x + G.b + 6, y1: y(brancheLohn), y2: y(brancheLohn), stroke: palette.text, strokeWidth: klein ? 1 : 2, strokeDasharray: klein ? undefined : '4 2' }));
     const punkt = state.rel === 'above' ? palette.sage : state.rel === 'below' ? palette.gold : palette.mid;
     kinder.push(h('circle', { key: 'median', 'data-teil': 'meterstab-median', cx: G.punktX, cy: y(state.median), r: G.r, fill: punkt, stroke: palette.surface, strokeWidth: 2 }));
-    if (state.mindestlohn && state.mindestlohn.monat < max && !klein) {
-      kinder.push(h('text', { key: 'ml', 'data-teil': 'meterstab-mindestlohn', x: G.x - 9, y: y(state.mindestlohn.monat) + 7, textAnchor: 'middle', fontSize: 20, fontWeight: 700,
+    if (!klein && state.mindestlohn && state.mindestlohn.monat < max) {
+      kinder.push(h('text', { key: 'ml', 'data-teil': 'meterstab-mindestlohn', x: G.x - 10, y: y(state.mindestlohn.monat) + 7, textAnchor: 'middle', fontSize: 20, fontWeight: 700,
         fill: state.mlBreached ? (palette.roseDeep || palette.rose) : palette.text, stroke: palette.surface, strokeWidth: 3, paintOrder: 'stroke fill' }, '!'));
     }
   }
-  return h('svg', { viewBox: '0 0 ' + G.w + ' ' + G.h, 'aria-hidden': 'true', 'data-teil': 'meterstab', 'data-groesse': groesse, 'data-leer': state ? 'nein' : 'ja', style: svgStil(groesse) }, ...kinder);
+  // Beschriftungen (gross, mit Lohn). Links: Ihr Lohn, Mindestlohn, Bereichsnamen. Rechts: Median, Branche, P90, P10.
+  if (!klein && state && beschriftung) {
+    const b = beschriftung;
+    const schrift = (teil, s, x, yy, anker, farbe, fett = false, gr = 11) => h('text', { key: 'b-' + teil, 'data-beschriftung': teil, x, y: yy, textAnchor: anker, fontSize: gr, fontWeight: fett ? 600 : 400, fill: farbe }, s);
+    const links = [{ teil: 'sie', y: y(state.incomeVergleich) }];
+    if (state.mindestlohn && state.mindestlohn.monat < max) links.push({ teil: 'mindestlohn', y: y(state.mindestlohn.monat) });
+    const grenzen = [min, p10, state.median, p90, max];
+    b.zonen.forEach((_, i) => links.push({ teil: 'zone' + i, y: y((grenzen[i] + grenzen[i + 1]) / 2), i }));
+    for (const m of ohneUeberlappung(links, 24)) {
+      if (m.teil === 'sie') {
+        kinder.push(schrift('sie', b.sie + ' ' + betrag(state.incomeVergleich), G.x - 10, m.y + 4, 'end', palette.text, true, 12));
+        kinder.push(schrift('sie-100', b.auf100, G.x - 10, m.y + 17, 'end', palette.mid, false, 10));
+      } else if (m.teil === 'mindestlohn') kinder.push(schrift('mindestlohn', b.mindestlohn, G.x - 24, m.y + 4, 'end', palette.mid, false, 10));
+      else kinder.push(schrift(m.teil, b.zonen[m.i], G.x - 10, m.y + 4, 'end', palette.mid, false, 10));
+    }
+    const rechts = [{ teil: 'median', y: y(state.median) - 8 }];
+    if (brancheLohn && brancheLohn < max) rechts.push({ teil: 'branche', y: y(brancheLohn) + 14 });
+    rechts.push({ teil: 'p90', y: y(p90) + 4 }, { teil: 'p10', y: y(p10) + 4 });
+    for (const m of ohneUeberlappung(rechts, 14)) {
+      if (m.teil === 'median') kinder.push(schrift('median', b.median + ' ' + betrag(state.median), G.punktX + 12, m.y, 'start', palette.text, true));
+      else if (m.teil === 'branche') kinder.push(schrift('branche', b.branche + ' ' + betrag(brancheLohn), G.punktX + 12, m.y, 'start', palette.mid));
+      else kinder.push(schrift(m.teil, betrag(m.teil === 'p90' ? p90 : p10), G.x + G.b + 8, m.y, 'start', palette.mid, false, 10));
+    }
+    for (const g of [p10, p90]) kinder.push(h('line', { key: 'grenze' + g, x1: G.x + G.b, x2: G.x + G.b + 5, y1: y(g), y2: y(g), stroke: palette.mid, strokeWidth: 1.5 }));
+  }
+  return h('svg', { viewBox: '0 0 ' + G.w + ' ' + G.h, 'aria-hidden': 'true', 'data-teil': 'meterstab', 'data-groesse': groesse, 'data-leer': state ? 'nein' : 'ja', style: svgStil(groesse, 300) }, ...kinder);
 };
 
 // ── Treppe ──────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -80,23 +123,22 @@ export const Treppe = ({ palette, lage = null, groesse = 'gross', fillColor }) =
   return h('svg', { viewBox: '0 0 ' + G.w + ' ' + G.h, 'aria-hidden': 'true', 'data-teil': 'treppe', 'data-groesse': groesse, 'data-leer': lage ? 'nein' : 'ja', style: svgStil(groesse) }, ...kinder);
 };
 
-// ── Fenster mit Sonne ───────────────────────────────────────────────────────────────────────────────────────────────
-// Die Sonne der Kachel «Ferien» (12 Strahlen, bezogene grau, von oben im Uhrzeigersinn) im Fenster des Treppenhauses.
-// Ohne erfassten Bezug bleiben alle Strahlen hell; ohne Anspruch (`ferien` null) ist die Sonne grau und gestrichelt.
+// ── Sonne ───────────────────────────────────────────────────────────────────────────────────────────────────────────
+// Die Sonne der Kachel «Ferien» gross (Runde 4: «die sonne darf so sein aber ohne das fenster ringsherum»): 12 Strahlen,
+// bezogene grau, von oben im Uhrzeigersinn. Ohne erfassten Bezug bleiben alle Strahlen hell; ohne Anspruch (`ferien` null)
+// ist sie grau und gestrichelt.
 const STRAHLEN = 12;
-export const FensterSonne = ({ palette, ferien = null, fillColor, sonne }) => {
+export const Sonne = ({ palette, ferien = null, farbe }) => {
   const h = React.createElement;
-  const gold = sonne || palette.gold || palette.sand;
+  const gold = farbe || palette.gold || palette.sand;
   const grau = ferien?.anteilBezogen == null ? 0 : Math.round(Math.max(0, Math.min(1, ferien.anteilBezogen)) * STRAHLEN);
-  const cx = 60, cy = 56, r = 15;
+  const cx = 70, cy = 70, r = 24;
   const strahlen = Array.from({ length: STRAHLEN }, (_, i) => {
     const w = -Math.PI / 2 + i * 2 * Math.PI / STRAHLEN, c = Math.cos(w), s = Math.sin(w), bezogen = i < grau;
-    return h('line', { key: 's' + i, 'data-strahl': i, 'data-bezogen': bezogen ? 'ja' : 'nein', x1: cx + (r + 5) * c, y1: cy + (r + 5) * s, x2: cx + (r + 16) * c, y2: cy + (r + 16) * s,
-      stroke: !ferien ? palette.border : bezogen ? palette.border : gold, strokeWidth: 4, strokeLinecap: 'round', strokeDasharray: ferien ? undefined : '2 3' });
+    return h('line', { key: 's' + i, 'data-strahl': i, 'data-bezogen': bezogen ? 'ja' : 'nein', x1: cx + (r + 8) * c, y1: cy + (r + 8) * s, x2: cx + (r + 34) * c, y2: cy + (r + 34) * s,
+      stroke: !ferien || bezogen ? palette.border : gold, strokeWidth: 6, strokeLinecap: 'round', strokeDasharray: ferien ? undefined : '3 4' });
   });
-  return h('svg', { viewBox: '0 0 120 120', 'aria-hidden': 'true', 'data-teil': 'fenster-sonne', 'data-leer': ferien ? 'nein' : 'ja', style: { ...svgStil('gross'), maxWidth: '150px' } },
-    h('rect', { x: 6, y: 6, width: 108, height: 100, rx: 4, fill: palette.up || palette.surface, stroke: fillColor || palette.sand || palette.mid, strokeWidth: 5 }),
+  return h('svg', { viewBox: '0 0 140 140', 'aria-hidden': 'true', 'data-teil': 'sonne', 'data-leer': ferien ? 'nein' : 'ja', style: svgStil('gross', 160) },
     ...strahlen,
-    h('circle', { cx, cy, r, fill: ferien ? gold : 'none', stroke: ferien ? gold : palette.border, strokeWidth: 2, strokeDasharray: ferien ? undefined : '3 3' }),
-    h('line', { x1: 0, y1: 112, x2: 120, y2: 112, stroke: fillColor || palette.sand || palette.mid, strokeWidth: 6, strokeLinecap: 'round' }));
+    h('circle', { cx, cy, r, fill: ferien ? gold : 'none', stroke: ferien ? gold : palette.border, strokeWidth: 2, strokeDasharray: ferien ? undefined : '3 3' }));
 };

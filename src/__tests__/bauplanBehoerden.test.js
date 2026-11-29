@@ -206,7 +206,9 @@ describe('Bauplan Behörden · Formen im Vergleich', () => {
   it('der Vergleich nennt je Ebene ihre Form', () => {
     const q = lies('bereiche/behoerden/zuhause.jsx');
     expect(q).toMatch(/FORM = \{ steuer: 'muenze', sozialhilfe: 'schirm', el: 'puzzle' \}/);
-    expect((q.match(/form: FORM\[key\]/g) || []).length).toBe(2);
+    // Seit 29.11.2026 wählt `formen` (Vorgabe FORM) die Form, damit Ausbildung & Arbeit denselben Vergleich nutzt.
+    expect(q).toMatch(/formen = FORM/);
+    expect((q.match(/form: formen\[key\]/g) || []).length).toBe(2);
   });
 });
 

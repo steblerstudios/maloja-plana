@@ -35,18 +35,18 @@ const zahlText = (html, key) => {
 const BS_TIEF = mit({ basis: { canton: 'BS' }, finanzen: { monthlyIncome: '3200', incomeType: 'brutto', workCanton: 'BS' }, ausbildung: { workHoursPerWeek: '42' } });
 
 describe('Bauplan Ausbildung & Arbeit · jedes Bild einmal, die Zahl darunter', () => {
-  it('ein Meterstab, eine Treppe, ein Fenster mit Sonne — kein Barometer, keine Jahresringe, keine Uhr', () => {
+  it('ein Meterstab, eine Treppe, eine Sonne — kein Barometer, keine Jahresringe, keine Uhr, kein Türrahmen, kein Fenster', () => {
     for (const d of [DEMO_DATA, BS_TIEF]) {
       const html = kapitel(d);
       expect(zaehle(html, /data-teil="meterstab"/g)).toBe(1);
       expect(zaehle(html, /data-teil="treppe"/g)).toBe(1);
-      expect(zaehle(html, /data-teil="fenster-sonne"/g)).toBe(1);
-      expect(html).not.toMatch(/data-ring=|data-pensum-anteil|data-teil="ausbildung-lohn"/);
+      expect(zaehle(html, /data-teil="sonne"/g)).toBe(1);
+      expect(html).not.toMatch(/data-ring=|data-pensum-anteil|data-teil="ausbildung-lohn"|data-teil="tuerrahmen"|fenster/);
     }
   });
   it('je eine Hauptzahl, jede unter ihrem Bild', () => {
     const html = kapitel(DEMO_DATA);
-    for (const [zahl, bild] of [['lohn', 'meterstab'], ['dienst', 'treppe'], ['ferien', 'fenster-sonne']]) {
+    for (const [zahl, bild] of [['lohn', 'meterstab'], ['dienst', 'treppe'], ['ferien', 'sonne']]) {
       expect(zaehle(html, new RegExp('data-instrument-zahl="' + zahl + '"', 'g')), zahl).toBe(1);
       expect(html.indexOf('data-instrument-zahl="' + zahl + '"'), zahl).toBeGreaterThan(html.indexOf('data-teil="' + bild + '"'));
     }
@@ -69,15 +69,26 @@ describe('Bauplan Ausbildung & Arbeit · jedes Bild einmal, die Zahl darunter', 
 });
 
 describe('Bauplan Ausbildung & Arbeit · Aufbau wie Wohnen und Behörden', () => {
-  it('Kopf mit Arbeitgeber gross, Funktion, seit, Pensum klein; dann Szene, Quellen, Weg zum Stundenlohn', () => {
+  it('Kopf mit Arbeitgeber gross, Funktion, seit, Pensum klein; dann Szene, Quellen, Kanton im Vergleich, Rand', () => {
     const html = kapitel(DEMO_DATA, { angaben });
-    const reihe = ['ausbildung-kopf', 'ausbildung-treppenhaus', 'treppenhaus-quellen', 'ausbildung-wege'].map((x) => html.indexOf('data-teil="' + x + '"'));
+    const reihe = ['ausbildung-kopf', 'ausbildung-treppenhaus', 'treppenhaus-quellen', 'ausbildung-vergleich', 'ausbildung-rand'].map((x) => html.indexOf('data-teil="' + x + '"'));
     expect(reihe.every((i) => i >= 0)).toBe(true);
     expect([...reihe].sort((a, b) => a - b)).toEqual(reihe);
     expect(html).toMatch(/data-teil="kopf-arbeitgeber"[^>]*>Kantonsspital Zürich</);
     for (const k of ['funktion', 'seit', 'pensum']) expect(html, k).toContain('data-kopf-teil="' + k + '"');
     expect(html).toContain('data-aendern="employer"');
     expect(html).toContain('data-weg="stundenlohn"');
+  });
+  it('Rand (D1, 29.11.2026): Lebenslauf, Stundenlohn, Stelle verloren, Lehre — je mit Zeichen und Weg', () => {
+    const rand = kapitel(DEMO_DATA).split('data-teil="ausbildung-rand"')[1];
+    for (const [teil, ziel] of [['lebenslauf', 'cv'], ['stundenlohn', 'stundenlohn'], ['stelleverloren', 'stelleverloren'], ['lehre', 'lehre']]) {
+      expect(rand, teil).toMatch(new RegExp('data-rand="' + teil + '"[\\s\\S]*?<svg[\\s\\S]*?data-weg="' + ziel + '"'));
+    }
+  });
+  it('Passend wiederholt den Rand nicht', () => {
+    const k = lies('ChapterView.jsx');
+    const passend = k.slice(k.indexOf("case 'ausbildung': return ["), k.indexOf("case 'behoerden':"));
+    for (const w of ["weg('cv'", "weg('stundenlohn'", "weg('stelleverloren'", "weg('lehre'"]) expect(passend, w).not.toContain(w);
   });
   it('Erklärungen unter ihrem Bild zum Aufklappen (zu, aber im Dokument)', () => {
     const html = kapitel(DEMO_DATA);
@@ -90,6 +101,28 @@ describe('Bauplan Ausbildung & Arbeit · Aufbau wie Wohnen und Behörden', () =>
   it('Quellen in einer Zeile im Hausstil: Lohnstrukturerhebung, OR 335c, OR 329a', () => {
     const q = kapitel(DEMO_DATA).split('data-teil="treppenhaus-quellen"')[1];
     expect(q).toContain('data-belege="liste"');
+  });
+});
+
+describe('Bauplan Ausbildung & Arbeit · Meterstab mit allen Marken (Runde 4)', () => {
+  it('Bereiche, Grenzen P10/P90 mit Betrag, Median, Ihr Lohn auf 100 %, die eigene Branche', () => {
+    const html = kapitel(DEMO_DATA);
+    const stab = html.slice(html.indexOf('data-teil="meterstab"'), html.indexOf('</svg>', html.indexOf('data-teil="meterstab"')));
+    expect((stab.match(/data-bereich="\d"/g) || []).length).toBe(4);
+    for (const b of ['sie', 'sie-100', 'median', 'branche', 'p90', 'p10']) expect(stab, b).toContain('data-beschriftung="' + b + '"');
+    expect(stab).toContain('7’024');
+    expect(stab).toContain('Gesundheit 6’732');
+  });
+});
+
+describe('Bauplan Ausbildung & Arbeit · Kanton im Vergleich (C1)', () => {
+  it('der Vergleich steht unter den Quellen, mit eigenem Titel, Mindestlohn als Münzen, Arbeitslosenquote als Häuser', () => {
+    const html = kapitel(DEMO_DATA);
+    expect(html).toContain('data-teil="ausbildung-vergleich"');
+    expect(html).toContain('Mindestlohn und Arbeitsmarkt im Vergleich');
+    const z = lies('bereiche/ausbildung/zuhause.jsx');
+    expect(z).toMatch(/ebenen: \['mindestlohn', 'alq'\], formen: \{ mindestlohn: 'muenze', alq: 'haus' \}/);
+    expect(z).toContain("ohneRang: ['mindestlohn']");
   });
 });
 
@@ -109,7 +142,7 @@ describe('Bauplan Ausbildung & Arbeit · ohne Angaben kein erfundener Stand', ()
     const d = mit({ ausbildung: { employmentStart: '', ferienTageJahr: '', ferienTageBezogen: '' } });
     const html = kapitel(d, { angaben });
     expect(html).toMatch(/data-teil="treppe"[^>]*data-leer="ja"/);
-    expect(html).toMatch(/data-teil="fenster-sonne"[^>]*data-leer="ja"/);
+    expect(html).toMatch(/data-teil="sonne"[^>]*data-leer="ja"/);
     expect(html).not.toContain('data-instrument-zahl="dienst"');
     expect(html).not.toContain('data-instrument-zahl="ferien"');
     expect(html).toContain('data-leer-weg="treppe"');

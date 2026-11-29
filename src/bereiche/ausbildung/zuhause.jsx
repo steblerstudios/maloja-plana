@@ -10,34 +10,43 @@ import { lohnLage, lohnLageWert, lohnBasisHinweis, LohnMindestlohnZeilen, LohnSo
 import { Belege } from '../../components/Belege.jsx';
 import { istLernend } from '../../utils/anstellung.js';
 import { treppeLage, ferienLage, pensumLage } from './rechnung.js';
-import { Meterstab, Treppe, FensterSonne } from './bilder.jsx';
+import { Meterstab, Treppe, Sonne } from './bilder.jsx';
+import { Icon } from '../../IconSystem.jsx';
+import { KantonsVergleich } from '../behoerden/behoerden.js';
+import { arbeitsKanton } from '../../data/lohnCheck.js';
 
 // Lebensbereich Ausbildung & Arbeit · der Ort (Bauplan Lebensbereich wie Wohnen und Behörden; Stebler Studios 29.11.2026).
 // Entscheide (stebler-studios/analysen/2026-11-29-ausbildung-arbeit-bauplan.md): Lohn aufgeteilt — Finanzen fragt «Wie
 // viel kommt herein?», hier «Ist mein Lohn fair?» mit Mindestlohn · drei Fragen, Pensum als Zeile unter dem Lohn ·
-// Szene «Treppenhaus»: Meterstab am Türrahmen (Lohn) · Treppe (Dienstjahre, Kündigungsfrist) · Fenster mit Sonne (Ferien).
+// Szene «Treppenhaus»: Meterstab (Lohn) · Treppe (Dienstjahre, Kündigungsfrist) · Sonne (Ferien). Runde 4/5 (29.11.2026,
+// «a und b ist gut», «C1 und D1»): Meterstab mit allen Marken ohne Türrahmen, Sonne ohne Fenster, Kanton im Vergleich als
+// Kacheln mit kleiner Karte wie bei Behörden, Rand mit den Zeichen der App.
 //   1 Kopf: wo man arbeitet, gross; Funktion, seit wann, Pensum klein; «ändern ›» öffnet die Angaben zur Arbeit am Bild.
 //   2 Szene: je Frage ein Bild, darunter die Zahl gross, was sie heisst, die Werte klein, die Erklärung zum Aufklappen.
-//   3 Quellen in einer Zeile im Hausstil, darunter der Weg zum Stundenlohn (Mindestlohn je Stunde).
+//   3 Quellen in einer Zeile im Hausstil · 4 Kanton im Vergleich (Mindestlohn, Arbeitslosenquote) · 5 Rand mit Zeichen.
 // Ersetzt im Kapitel das Lohn-Barometer (LohnImKapitel) und die drei kleinen Kacheln Dienstjahre · Ferien · Pensum.
 
 const SPRACHE = { de: 'de-CH', fr: 'fr-CH', it: 'it-CH', en: 'en-GB', rm: 'de-CH' };
 const zahlStil = { fontSize: text['2xl'], fontWeight: weight.semi, lineHeight: 1.1, fontVariantNumeric: 'tabular-nums' };
-// Spaltenbreite wie Wohnen und Behörden (BILD 190): auf dem Telefon rutschen die Bilder untereinander.
+// Spaltenbreite wie Wohnen und Behörden (BILD 190), der Meterstab mit seinen Beschriftungen breiter. Alle drei Bilder stehen
+// auf demselben Boden (HOCH); auf dem Telefon rutschen sie untereinander.
 const BILD = 190;
+const HOCH = 260;
 
 const feldName = (t, k) => { const v = t('chapters.ausbildung.fields.' + k); return v && typeof v === 'object' ? v.label : v; };
+// Gewählte Option eines Auswahlfelds im Klartext (z. B. «Bachelor»), oder leer.
+const auswahlText = (t, k, wert) => { const v = t('chapters.ausbildung.fields.' + k); return (v && typeof v === 'object' && v.options && v.options[wert]) || ''; };
 // Zahl gross, Einheit klein («2 Monate», «12 Tage»), wie unter den Bildern von Behörden.
 const mitEinheit = (wert, einheit) => [String(wert), React.createElement('span', { key: 'e', style: { fontSize: text.sm, fontWeight: weight.normal } }, ' ' + einheit)];
 
 // ── Szene · das Treppenhaus ─────────────────────────────────────────────────────────────────────────────────────────
-// Drei Spalten auf einem Boden: Türrahmen mit Meterstab · Treppe · Fenster. Unter jedem Bild genau eine Hauptzahl.
-export const AusbildungTreppenhaus = ({ palette, t, lohn, treppe, ferien, pensum, isDarkMode, lang = 'de', unterLohn = null, unterTreppe = null, unterFerien = null, brancheLohn = null, leerWege = {} }) => {
+// Drei Spalten auf einem Boden: Meterstab · Treppe · Sonne. Unter jedem Bild genau eine Hauptzahl.
+export const AusbildungTreppenhaus = ({ palette, t, lohn, treppe, ferien, pensum, isDarkMode, lang = 'de', unterLohn = null, unterTreppe = null, unterFerien = null, branche = null, leerWege = {} }) => {
   const h = React.createElement;
   const farbe = bereichFillColor('arbeit', isDarkMode) || palette.sand;
   const loc = SPRACHE[lang] || 'de-CH';
-  const boden = { height: BILD + 'px', display: 'flex', alignItems: 'flex-end', justifyContent: 'center', borderBottom: '1px solid ' + palette.mid };
-  const spalte = (teil) => ({ 'data-teil': teil, style: { flex: '0 1 ' + BILD + 'px', minWidth: 0, display: 'flex', flexDirection: 'column', marginBottom: space.md + 'px' } });
+  const boden = { height: HOCH + 'px', display: 'flex', alignItems: 'flex-end', justifyContent: 'center', borderBottom: '1px solid ' + palette.mid };
+  const spalte = (teil, breite = BILD) => ({ 'data-teil': teil, style: { flex: '0 1 ' + breite + 'px', minWidth: 0, display: 'flex', flexDirection: 'column', marginBottom: space.md + 'px' } });
   const zahlDiv = (key, wert) => h('div', { 'data-instrument-zahl': key, 'aria-live': 'polite', style: { ...zahlStil, color: palette.text, marginTop: space.xs + 'px', overflowWrap: 'anywhere' } }, wert);
   const bezug = (s, teil) => s && h('div', { 'data-teil': teil, style: { fontSize: text.sm, color: palette.text, marginTop: '2px', lineHeight: leading.tight } }, s);
   const detail = (s, teil) => s && h('div', { 'data-teil': teil, style: { fontSize: text.xs, color: palette.mid, marginTop: '2px', lineHeight: leading.normal } }, s);
@@ -62,9 +71,15 @@ export const AusbildungTreppenhaus = ({ palette, t, lohn, treppe, ferien, pensum
   ].filter(Boolean).join(' · ');
 
   return h('div', { 'data-teil': 'ausbildung-treppenhaus', style: { display: 'flex', alignItems: 'flex-start', gap: '0 ' + space.lg + 'px', flexWrap: 'wrap', margin: '0 0 ' + space.xs + 'px' } },
-    // Frage A · Meterstab am Türrahmen
-    h('div', spalte('treppenhaus-lohn'),
-      h('div', { style: boden }, h('div', { style: { width: '92px' } }, h(Meterstab, { palette, state: s, groesse: 'gross', fillColor: farbe, brancheLohn, rahmen: true }))),
+    // Frage A · Meterstab mit Bereichen, Grenzen, Median, Branche und Mindestlohn (Runde 4)
+    h('div', spalte('treppenhaus-lohn', HOCH),
+      h('div', { style: boden }, h('div', { style: { width: '100%', maxWidth: HOCH + 'px' } }, h(Meterstab, { palette, state: s, groesse: 'gross', fillColor: farbe,
+        brancheLohn: branche?.lohn || null, referenz: LOHN_REFERENZ, betrag: (n) => zahl(n),
+        beschriftung: {
+          zonen: ['zoneLow', 'zoneLowerMid', 'zoneUpperMid', 'zoneHigh'].map((z) => t('lohnEinordnung.' + z)),
+          sie: t('ausbildungZuhause.meterSie'), auf100: t('ausbildungZuhause.meterAuf100'), median: t('lohnEinordnung.median'),
+          mindestlohn: t('lohnEinordnung.mindestlohn'), branche: branche ? t('branche.' + branche.key) : '',
+        } }))),
       s && zahlDiv('lohn', lohnLageWert(s)),
       s && bezug(t('lohnEinordnung.readout' + s.rel.charAt(0).toUpperCase() + s.rel.slice(1)), 'lohn-unter'),
       !s && bezug(lohnHinweis, 'lohn-hinweis'),
@@ -82,9 +97,9 @@ export const AusbildungTreppenhaus = ({ palette, t, lohn, treppe, ferien, pensum
       !treppe && leerWege.treppe,
       detail(treppeDetail, 'treppe-detail'),
       unterTreppe),
-    // Frage C · Fenster mit Sonne
+    // Frage C · die Sonne allein (Runde 4: ohne Fenster)
     h('div', spalte('treppenhaus-ferien'),
-      h('div', { style: boden }, h('div', { style: { width: '150px' } }, h(FensterSonne, { palette, ferien, fillColor: farbe }))),
+      h('div', { style: boden }, h('div', { style: { width: '160px' } }, h(Sonne, { palette, ferien }))),
       ferien && zahlDiv('ferien', mitEinheit(zahl(ferien.offen != null ? ferien.offen : ferien.jahr, { hoechstens: 1 }),
         t((ferien.offen != null ? ferien.offen : ferien.jahr) === 1 ? 'instrumente.tageEins' : 'instrumente.tage'))),
       ferien ? bezug(t(ferien.offen != null ? 'instrumente.ferienOffenSatz' : 'instrumente.ferienJahrSatz'), 'ferien-unter')
@@ -205,9 +220,31 @@ export const AusbildungZuhause = ({ palette, t, ausbildung, allData, onNavigate,
 
   return h('div', { 'data-teil': 'ausbildung-zuhause', style: { marginBottom: space.lg + 'px' } },
     kopf,
-    h(AusbildungTreppenhaus, { palette, t, lohn, treppe, ferien, pensum, isDarkMode, lang, unterLohn, unterTreppe, unterFerien, brancheLohn: s ? gewaehlt?.lohn : null, leerWege }),
+    h(AusbildungTreppenhaus, { palette, t, lohn, treppe, ferien, pensum, isDarkMode, lang, unterLohn, unterTreppe, unterFerien, branche: s ? gewaehlt : null, leerWege }),
     // 3 · Quellen und der Weg zum Stundenlohn (dort der Mindestlohn je Stunde, mit Kantonskarte).
     h('div', { 'data-teil': 'treppenhaus-quellen', style: { marginTop: space.sm + 'px' } }, h(Belege, { palette, t, zeile: t('ausbildungZuhause.quellen') })),
-    h('div', { 'data-teil': 'ausbildung-wege', style: { display: 'flex', gap: space.md + 'px', flexWrap: 'wrap', marginTop: space.xs + 'px' } },
-      weg(t('ausbildungZuhause.zumStundenlohn'), () => onNavigate('stundenlohn'), 'stundenlohn')));
+    // 4 · Kanton im Vergleich (C1, 29.11.2026): Kacheln mit kleiner Karte wie bei Behörden. Der Mindestlohn gilt am Arbeitsort.
+    h('div', { 'data-teil': 'ausbildung-vergleich', style: { marginTop: space.md + 'px' } },
+      h('div', { 'data-teil': 'vergleich-titel', style: { margin: space.lg + 'px 0 ' + space.xs + 'px', fontSize: text.sm, fontWeight: weight.semi, color: palette.text } }, t('ausbildungZuhause.vergleich.titel')),
+      h(KantonsVergleich, { palette, t, kanton: arbeitsKanton(allData).kanton || '', isDarkMode, ebenen: ['mindestlohn', 'alq'], formen: { mindestlohn: 'muenze', alq: 'haus' },
+        texte: 'ausbildungZuhause.vergleich', ohneRang: ['mindestlohn'],
+        // Die Atlastexte sind deutsch: Wörter aus den Übersetzungen, Zahlen aus dem Atlas.
+        wertText: (key, v) => key !== 'mindestlohn' ? v.text : v.s === 1 ? t('ausbildungZuhause.vergleich.keinMindestlohn')
+          : t('ausbildungZuhause.vergleich.proStunde', { wert: (String(v.text).match(/\d+(?:\.\d+)?/) || [''])[0] }),
+        spanneText: (key, sp) => key === 'mindestlohn'
+          ? t(sp.s === 1 ? 'ausbildungZuhause.vergleich.ohneMindestlohn' : 'ausbildungZuhause.vergleich.mitMindestlohn', { n: (String(sp.text).match(/\d+/) || [''])[0] })
+          : String(sp.text).replace(' bis ', ' ' + t('ausbildungZuhause.vergleich.bis') + ' ') })),
+    // 5 · Rand (D1, 29.11.2026): je Weg das Zeichen, das die Seite in der App trägt, eine Zeile und der Weg.
+    h('div', { 'data-teil': 'ausbildung-rand', style: { display: 'flex', flexWrap: 'wrap', gap: space.md + 'px ' + space.xl + 'px', borderTop: '1px solid ' + palette.border + '88', paddingTop: space.sm + 'px', marginTop: space.md + 'px' } },
+      ...[
+        ['lebenslauf', 'lebenslauf', 'cv', [String(d.jobTitle || '').trim(), allData?.ausbildung?.educationLevel ? auswahlText(t, 'educationLevel', d.educationLevel) : ''].filter(Boolean).join(' · ') || t('ausbildungZuhause.rand.lebenslaufSatz')],
+        ['stundenlohn', 'money', 'stundenlohn', t('ausbildungZuhause.rand.stundenlohnSatz')],
+        ['stelleverloren', 'ereignisStelleweg', 'stelleverloren', t('ausbildungZuhause.rand.stelleSatz')],
+        ['lehre', 'ereignisLehre', 'lehre', t('ausbildungZuhause.rand.lehreSatz')],
+      ].map(([teil, icon, ziel, satzText]) => h('div', { key: teil, 'data-rand': teil, style: { display: 'flex', gap: space.sm + 'px', alignItems: 'center', flex: '1 1 220px', minWidth: 0 } },
+        h('div', { 'aria-hidden': 'true', style: { flex: '0 0 auto', display: 'flex', color: palette.text } }, h(Icon, { name: icon, size: 36 })),
+        h('div', { style: { minWidth: 0 } },
+          h('div', { style: { fontSize: text.body, fontWeight: weight.semi, color: palette.text } }, t('ausbildungZuhause.rand.' + teil)),
+          h('div', { style: { fontSize: text.sm, color: palette.mid, lineHeight: leading.normal } }, satzText),
+          weg(t('ausbildungZuhause.rand.' + teil + 'Weg'), () => onNavigate(ziel), ziel))))));
 };
