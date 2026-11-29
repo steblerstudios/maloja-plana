@@ -2914,6 +2914,8 @@ export default {
     naefelserFahrt: "Näfelser Fahrt",
   },
   ausbildungZuhause: {
+    // Faden F3 (29.11.2026).
+    fadenLohn: "Netto im Monat bei Finanzen",
     arbeitsortAnnahme: { sie: "Arbeitsort nicht erfasst: gezeigt für den Wohnkanton {kanton}. Den Arbeitsort tragen Sie hier ein:", du: "Arbeitsort nicht erfasst: gezeigt für den Wohnkanton {kanton}. Den Arbeitsort trägst du hier ein:" },
     arbeitgeberOffen: "Noch keine Stelle erfasst",
     fristSatz: "Gesetzliche Kündigungsfrist, wenn Vertrag oder GAV nichts anderes regeln",

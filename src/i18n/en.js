@@ -2896,6 +2896,8 @@ export default {
     naefelserFahrt: "Näfels Pilgrimage (Näfelser Fahrt)",
   },
   ausbildungZuhause: {
+    // Faden F3 (29.11.2026).
+    fadenLohn: "Net per month in Finances",
     arbeitsortAnnahme: { sie: "Place of work not entered: shown for the canton of residence ({kanton}). You can enter it here:", du: "Place of work not entered: shown for the canton of residence ({kanton}). You can enter it here:" },
     arbeitgeberOffen: "No job entered yet",
     fristSatz: "Notice period under the law, unless the contract or a collective agreement says otherwise",

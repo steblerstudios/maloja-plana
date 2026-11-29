@@ -8,6 +8,7 @@ import { zahl, betrag } from '../../utils/geld.js';
 import { linkStil, auswahlStil } from '../../components/PrimaryButton.jsx';
 import { lohnLage, lohnLageWert, lohnBasisHinweis, LohnMindestlohnZeilen, LohnSoGerechnet } from '../../components/LohnEinordnung.jsx';
 import { Belege } from '../../components/Belege.jsx';
+import { FadenWeg } from '../../components/Faden.jsx';
 import { istLernend } from '../../utils/anstellung.js';
 import { treppeLage, ferienLage, pensumLage, feiertagDatum, stundenlohnLage, ueberStelleVersichert } from './rechnung.js';
 import { Kalenderblatt } from '../../components/Kalenderblatt.jsx';
@@ -45,7 +46,7 @@ const mitEinheit = (wert, einheit) => [String(wert), React.createElement('span',
 
 // ── Szene · das Treppenhaus ─────────────────────────────────────────────────────────────────────────────────────────
 // Drei Spalten auf einem Boden: Meterstab · Treppe · Sonne. Unter jedem Bild genau eine Hauptzahl.
-export const AusbildungTreppenhaus = ({ palette, t, lohn, treppe, ferien, pensum, isDarkMode, lang = 'de', unterLohn = null, unterTreppe = null, unterFerien = null, branche = null, leerWege = {}, stunde = null }) => {
+export const AusbildungTreppenhaus = ({ palette, t, lohn, treppe, ferien, pensum, isDarkMode, lang = 'de', unterLohn = null, unterTreppe = null, unterFerien = null, branche = null, leerWege = {}, stunde = null, lohnFaden = null }) => {
   const h = React.createElement;
   const farbe = bereichFillColor('arbeit', isDarkMode) || palette.sand;
   const loc = SPRACHE[lang] || 'de-CH';
@@ -100,6 +101,8 @@ export const AusbildungTreppenhaus = ({ palette, t, lohn, treppe, ferien, pensum
         h('div', { style: { fontSize: text.xs, color: palette.mid, marginTop: '2px', lineHeight: leading.normal } },
           t(stunde.geschaetzt ? 'ausbildungZuhause.stundeGeschaetzt' : 'ausbildungZuhause.stundeBrutto'))),
       detail(pensumZeile, 'pensum-zeile'),
+      // F3 · der Lohn, wie er jeden Monat hereinkommt, steht bei Finanzen (Münzleiste).
+      s && lohnFaden,
       s && h(LohnMindestlohnZeilen, { palette, t, state: s }),
       unterLohn),
     // Frage B · Treppe
@@ -235,6 +238,9 @@ export const AusbildungZuhause = ({ palette, t, ausbildung, allData, onNavigate,
     type: 'button', className: 'mp-link', 'data-weg': key, onClick: ziel,
     style: { ...linkStil(palette), minHeight: '44px', fontSize: text.sm, padding: 0, textAlign: 'left' },
   }, label + ' ›');
+  // Fäden zu anderen Kapiteln (Stebler Studios 29.11.2026, «F1–F4», nach dem Muster von Wohnen ↔ Behörden #931): ein
+  // kleines Zeichen des anderen Kapitels in dessen Farbe vor dem Weg, nur wo eine Angabe dazu passt.
+  const faden = (teil, art, kapitel, label, ziel) => onNavigate && h(FadenWeg, { key: teil, palette, art, farbe: bereichFillColor(kapitel, isDarkMode) || palette.mid, label, onClick: ziel, teil });
   // `wofuer`: was geändert wird, für Screenreader (A11y-Prüfung 29.11.2026: fünfmal «ändern ›» war nicht unterscheidbar).
   const aendern = (wort = 'aendern', k = 'employer', wofuer = null) => angaben && !angaben.offen(k) && h('button', {
     type: 'button', className: 'mp-link', 'data-aendern': k, onClick: () => angaben.umschalten(k), ...(wofuer ? { 'aria-label': wofuer + ': ' + t('wohnenKopf.' + wort) } : {}),
@@ -296,6 +302,7 @@ export const AusbildungZuhause = ({ palette, t, ausbildung, allData, onNavigate,
   return h('div', { 'data-teil': 'ausbildung-zuhause', style: { marginBottom: space.lg + 'px' } },
     kopf,
     h(AusbildungTreppenhaus, { palette, t, lohn, treppe, ferien, pensum, isDarkMode, lang, unterLohn, unterTreppe, unterFerien, branche: s ? gewaehlt : null, leerWege,
+      lohnFaden: (Number(daten.finanzen?.monthlyIncome) || 0) > 0 ? faden('lohn-finanzen', 'muenze', 'finanzen', t('ausbildungZuhause.fadenLohn'), () => onNavigate('chapter', CHAPTER_KEYS.indexOf('finanzen'))) : null,
       stunde: lohn.vergleichbar ? stundenlohnLage(lohn.state, probe != null ? { ...daten.finanzen, monthlyIncome: String(probe), incomeType: 'brutto' } : daten.finanzen, arbeitsKanton(allData).kanton) : null }),
     // 3 · Quellen und der Weg zum Stundenlohn (dort der Mindestlohn je Stunde, mit Kantonskarte).
     h('div', { 'data-teil': 'treppenhaus-quellen', style: { marginTop: space.sm + 'px' } }, h(Belege, { palette, t, zeile: t('ausbildungZuhause.quellen') })),
@@ -358,13 +365,17 @@ export const AusbildungZuhause = ({ palette, t, ausbildung, allData, onNavigate,
           randStueck('ausbildung', 'ausbildung', abschluss || feldName(t, 'educationLevel'), schule || leer,
             weg(t('ausbildungZuhause.rand.lebenslaufWeg'), () => onNavigate('cv'), 'cv'), aendern(abschluss || schule ? 'aendern' : 'ergaenzen', 'schoolName', feldName(t, 'educationLevel'))),
           randStueck('sprachen', 'globe', feldName(t, 'languages'), sprachen || leer, aendern(sprachen ? 'aendern' : 'ergaenzen', 'languages', feldName(t, 'languages'))),
-          randStueck('bewilligung', 'ereignisBewilligung', feldName(t, 'workPermit'), bewilligung || leer, aendern(bewilligung ? 'aendern' : 'ergaenzen', 'employer', feldName(t, 'workPermit'))),
+          randStueck('bewilligung', 'ereignisBewilligung', feldName(t, 'workPermit'), bewilligung || leer, aendern(bewilligung ? 'aendern' : 'ergaenzen', 'employer', feldName(t, 'workPermit')),
+            // F1 · mit einer Bewilligung (nicht bei Schweizer Bürgerrecht) der Weg zu Behörden.
+            d.workPermit && d.workPermit !== 'swiss' && faden('bewilligung-behoerden', 'amt', 'behoerden', t('nav.bewilligung'), () => onNavigate('bewilligung')),
+            // F2 · ohne Niederlassungsbewilligung (C) wird in der Regel Quellensteuer abgezogen (DBG Art. 83, Seite Quellensteuer).
+            d.workPermit && !['swiss', 'c'].includes(d.workPermit) && faden('quellensteuer', 'muenze', 'finanzen', t('nav.quellensteuer'), () => onNavigate('quellensteuer'))),
           randStueck('arbeitgeber-adresse', 'helm', feldName(t, 'employerAddress'), adresse || leer, aendern(adresse ? 'aendern' : 'ergaenzen', 'employer', feldName(t, 'employerAddress'))),
           // Spiegel (29.11.2026, «1 und 2 bauen»), wie «Hausrat · Haftpflicht versichert» bei Wohnen: was die Stelle mitbringt,
           // nur Namen, der Weg führt zu Versicherungen & Vorsorge. Nur mit Angaben.
           versichert.length > 0 && randStueck('ueber-stelle-versichert', 'versicherungen', t('ausbildungZuhause.rand.versichertTitel'),
             versichert.map((k) => t('ausbildungZuhause.rand.versichert.' + k)).join(' · '),
-            weg(t('chapters.versicherungen.title'), () => onNavigate('chapter', CHAPTER_KEYS.indexOf('versicherungen')), 'zu-versicherungen'))),
+            faden('zu-versicherungen', 'schild', 'versicherungen', t('chapters.versicherungen.title'), () => onNavigate('chapter', CHAPTER_KEYS.indexOf('versicherungen'))))),
         formular('schoolName'), formular('languages'));
     })());
 };

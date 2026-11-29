@@ -2896,6 +2896,8 @@ export default {
     naefelserFahrt: "Näfelser Fahrt (pellegrinaggio di Näfels)",
   },
   ausbildungZuhause: {
+    // Faden F3 (29.11.2026).
+    fadenLohn: "Netto al mese in Finanze",
     arbeitsortAnnahme: { sie: "Luogo di lavoro non registrato: mostrato per il cantone di domicilio ({kanton}). Può registrarlo qui:", du: "Luogo di lavoro non registrato: mostrato per il cantone di domicilio ({kanton}). Puoi registrarlo qui:" },
     arbeitgeberOffen: "Nessun impiego registrato finora",
     fristSatz: "Termine di disdetta legale, salvo altra regola del contratto o del CCL",

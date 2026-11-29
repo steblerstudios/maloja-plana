@@ -214,7 +214,7 @@ describe('Bauplan Ausbildung & Arbeit · Ideen 1 und 2 (29.11.2026)', () => {
     const rand = kapitel(DEMO_DATA).split('data-teil="ausbildung-rand"')[1];
     expect(rand).toContain('data-rand="ueber-stelle-versichert"');
     expect(rand).toContain('Unfall (UVG) · Krankentaggeld · Pensionskasse');
-    expect(rand).toContain('data-weg="zu-versicherungen"');
+    expect(rand).toContain('data-faden="zu-versicherungen"');
     const ohne = kapitel(mit({ versicherungen: { uvg: 'private', ktg: 'none', bvgInsurer: '' } }));
     expect(ohne).not.toContain('data-rand="ueber-stelle-versichert"');
   });
@@ -226,6 +226,24 @@ describe('Bauplan Ausbildung & Arbeit · Fachprüfung 29.11.2026', () => {
     expect(html).toContain('data-teil="arbeitsort-annahme"');
     expect(html).toContain('gezeigt für den Wohnkanton Zürich');
     expect(kapitel(DEMO_DATA)).not.toContain('data-teil="arbeitsort-annahme"');
+  });
+});
+
+describe('Bauplan Ausbildung & Arbeit · Fäden F1–F4 (29.11.2026)', () => {
+  it('Maria (Schweizer Bürgerrecht): Lohn → Finanzen und Versichert → Versicherungen; keine Bewilligungs-Fäden', () => {
+    const html = kapitel(DEMO_DATA);
+    expect(html).toMatch(/data-faden="lohn-finanzen"[\s\S]*?data-faden-zeichen="muenze"[\s\S]*?Netto im Monat bei Finanzen ›/);
+    expect(html).toMatch(/data-faden="zu-versicherungen"[\s\S]*?data-faden-zeichen="schild"/);
+    expect(html).not.toContain('data-faden="bewilligung-behoerden"');
+    expect(html).not.toContain('data-faden="quellensteuer"');
+  });
+  it('mit Bewilligung B: Weg zu Behörden und zur Quellensteuer; mit C nur zu Behörden', () => {
+    const b = kapitel(mit({ ausbildung: { workPermit: 'b' } }));
+    expect(b).toMatch(/data-faden="bewilligung-behoerden"[\s\S]*?data-faden-zeichen="amt"/);
+    expect(b).toContain('data-faden="quellensteuer"');
+    const c = kapitel(mit({ ausbildung: { workPermit: 'c' } }));
+    expect(c).toContain('data-faden="bewilligung-behoerden"');
+    expect(c).not.toContain('data-faden="quellensteuer"');
   });
 });
 

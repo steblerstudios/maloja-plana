@@ -2895,6 +2895,8 @@ export default {
     naefelserFahrt: "Näfelser Fahrt (pèlerinage de Näfels)",
   },
   ausbildungZuhause: {
+    // Faden F3 (29.11.2026).
+    fadenLohn: "Net par mois dans Finances",
     arbeitsortAnnahme: { sie: "Lieu de travail non saisi : affiché pour le canton de domicile ({kanton}). Vous pouvez le saisir ici :", du: "Lieu de travail non saisi : affiché pour le canton de domicile ({kanton}). Tu peux le saisir ici :" },
     arbeitgeberOffen: "Aucun emploi saisi pour l’instant",
     fristSatz: "Délai de congé légal, sauf autre règle du contrat ou de la CCT",

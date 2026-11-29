@@ -5196,6 +5196,8 @@ export default {
     naefelserFahrt: "Näfelser Fahrt",
   },
   ausbildungZuhause: {
+    // Faden F3 (29.11.2026).
+    fadenLohn: "Net per mais en Finanzas",
     arbeitsortAnnahme: { sie: "Lieu da lavur betg registrà: mussà per il chantun da domicil ({kanton}). Il lieu da lavur pudais Vus registrar qua:", du: "Lieu da lavur betg registrà: mussà per il chantun da domicil ({kanton}). Il lieu da lavur pos ti registrar qua:" },
     arbeitgeberOffen: "Anc nagina plazza registrada",
     fristSatz: "Termin da disdetga legal, sche il contract u il CCL na reglan betg auter",
