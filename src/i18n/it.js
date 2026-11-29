@@ -4200,6 +4200,10 @@ export default {
       zustimmungTitel: 'Consenso alla disdetta dell’abitazione familiare (CO art. 266m)',
       zustimmungText: 'Acconsento espressamente a questa disdetta in qualità di coniuge o di partner registrata o registrato (CO art. 266m).',
       zustimmungUnterschrift: 'Nome, luogo, data e firma',
+      felder: {
+        mietobjekt: { label: 'Abitazione disdetta (via e numero)', hilfe: 'L’abitazione che viene disdetta. Se nel profilo c’è già il nuovo indirizzo, inserire qui quello vecchio.' },
+        vermieter: { label: 'Locatore o amministrazione', hilfe: 'Chi affitta l’abitazione disdetta, non il nuovo locatore.' },
+      },
       hinweis: {
         title: 'Prima dell’invio',
         zustimmung: { sie: 'Se è sposata o sposato o vive in unione domestica registrata e l’abitazione è quella della famiglia, la disdetta richiede il consenso espresso dell’altra persona; senza di esso è nulla (CO art. 266m, 266o). La lettera prevede una seconda firma. Se il consenso non può essere ottenuto o è rifiutato senza valido motivo, ci si può rivolgere al giudice (CO art. 266m cpv. 2 e 3, CC art. 169 cpv. 2, LUD art. 14 cpv. 2).', du: 'Se sei sposata o sposato o vivi in unione domestica registrata e l’abitazione è quella della famiglia, la disdetta richiede il consenso espresso dell’altra persona; senza di esso è nulla (CO art. 266m, 266o). La lettera prevede una seconda firma. Se il consenso non può essere ottenuto o è rifiutato senza valido motivo, ci si può rivolgere al giudice (CO art. 266m cpv. 2 e 3, CC art. 169 cpv. 2, LUD art. 14 cpv. 2).' },
@@ -4298,6 +4302,8 @@ export default {
       rmDeutsch: 'Questa lettera non è ancora stata rivista in romancio. La lettera stessa viene quindi redatta in tedesco.',
     },
     ablaufLink: {
+      unpaidWage: 'Lettera: sollecitare il salario non pagato',
+      kkReklamation: 'Lettera: contestare un conteggio delle prestazioni',
       workReference: 'Lettera: richiedere un certificato di lavoro',
       dismissalObjection: 'Lettera: opposizione alla disdetta',
       debtObjection: 'Lettera: fare opposizione',
@@ -4374,6 +4380,7 @@ export default {
       title: 'Fare opposizione',
       description: 'Contestare un precetto esecutivo — entro 10 giorni dalla notificazione, senza motivazione.',
       felder: {
+        betreibungsamt: { label: 'Ufficio d’esecuzione (figura sul precetto esecutivo)', hilfe: 'Precompilato dal capitolo Autorità. Fa stato l’ufficio indicato sul precetto esecutivo.' },
         betreibungsnummer: { label: 'Numero dell’esecuzione (figura sul precetto esecutivo)' },
         zustelldatum: { label: 'Giorno della notificazione del precetto esecutivo' },
         glaeubiger: { label: 'Parte procedente (figura sul precetto esecutivo)' },

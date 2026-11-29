@@ -4255,6 +4255,11 @@ export default {
       zustimmungTitel: 'Zustimmung zur Kündigung der Familienwohnung (OR Art. 266m)',
       zustimmungText: 'Ich stimme dieser Kündigung als Ehegattin, Ehegatte, eingetragene Partnerin oder eingetragener Partner ausdrücklich zu (OR Art. 266m).',
       zustimmungUnterschrift: 'Name, Ort, Datum und Unterschrift',
+      // Briefe-Prüfung 29.11.2026: Wohnung und Vermieterschaft prüfbar (Umzug: neue Adresse schon erfasst).
+      felder: {
+        mietobjekt: { label: 'Gekündigte Wohnung (Strasse und Nummer)', hilfe: 'Die Wohnung, die gekündigt wird. Steht im Profil schon die neue Adresse, hier die alte eintragen.' },
+        vermieter: { label: 'Vermieterschaft oder Verwaltung', hilfe: 'Wer die gekündigte Wohnung vermietet, nicht die neue Vermieterschaft.' },
+      },
       hinweis: {
         title: 'Vor dem Versand',
         zustimmung: { sie: 'Sind Sie verheiratet oder leben Sie in eingetragener Partnerschaft und dient die Wohnung der Familie, braucht die Kündigung die ausdrückliche Zustimmung der anderen Person; ohne sie ist sie nichtig (OR Art. 266m, 266o). Der Brief hat dafür eine zweite Unterschrift. Ist die Zustimmung nicht erhältlich oder wird sie ohne triftigen Grund verweigert, kann das Gericht angerufen werden (OR Art. 266m Abs. 2 und 3, ZGB Art. 169 Abs. 2, PartG Art. 14 Abs. 2).', du: 'Bist du verheiratet oder lebst du in eingetragener Partnerschaft und dient die Wohnung der Familie, braucht die Kündigung die ausdrückliche Zustimmung der anderen Person; ohne sie ist sie nichtig (OR Art. 266m, 266o). Der Brief hat dafür eine zweite Unterschrift. Ist die Zustimmung nicht erhältlich oder wird sie ohne triftigen Grund verweigert, kann das Gericht angerufen werden (OR Art. 266m Abs. 2 und 3, ZGB Art. 169 Abs. 2, PartG Art. 14 Abs. 2).' },
@@ -4360,6 +4365,8 @@ export default {
       rmDeutsch: 'Auf Rätoromanisch ist dieser Brief noch nicht gegengelesen. Der Brief selbst wird deshalb auf Deutsch erstellt.',
     },
     ablaufLink: {
+      unpaidWage: 'Brief: ausstehenden Lohn einfordern',
+      kkReklamation: 'Brief: Leistungsabrechnung beanstanden',
       workReference: 'Brief: Arbeitszeugnis anfordern',
       dismissalObjection: 'Brief: Einsprache gegen die Kündigung',
       debtObjection: 'Brief: Rechtsvorschlag erheben',
@@ -4436,6 +4443,7 @@ export default {
       title: 'Rechtsvorschlag erheben',
       description: 'Einen Zahlungsbefehl bestreiten — innert 10 Tagen nach der Zustellung, ohne Begründung.',
       felder: {
+        betreibungsamt: { label: 'Betreibungsamt (steht auf dem Zahlungsbefehl)', hilfe: 'Vorbelegt aus dem Kapitel Behörden. Massgebend ist das Amt, das auf dem Zahlungsbefehl steht.' },
         betreibungsnummer: { label: 'Betreibungsnummer (steht auf dem Zahlungsbefehl)' },
         zustelldatum: { label: 'Tag der Zustellung des Zahlungsbefehls' },
         glaeubiger: { label: 'Betreibende Partei (steht auf dem Zahlungsbefehl)' },
