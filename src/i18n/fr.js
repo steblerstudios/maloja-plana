@@ -2951,6 +2951,7 @@ export default {
       titelOhne: "Jours fériés au lieu de travail",
       anzahl: "{n} jours fériés en {jahr}",
       anzahlNoch: "{n} jours fériés en {jahr}, encore {m}",
+      listeAufklappen: "Tous les jours fériés avec la date",
       ohneDatum: "Date à vérifier auprès du canton",
       andereJahre: "La plupart des autres années, il y en a {n}. En 2026, certains sont supprimés parce qu’ils tombent certains jours de la semaine.",
       uneinheitlich: "{kanton} : les jours fériés ne sont pas les mêmes partout, ils varient selon la commune ou le district. Merci de vérifier auprès de la commune.",

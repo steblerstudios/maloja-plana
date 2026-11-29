@@ -2952,6 +2952,7 @@ export default {
       titelOhne: "Public holidays at your place of work",
       anzahl: "{n} public holidays in {jahr}",
       anzahlNoch: "{n} public holidays in {jahr}, {m} still to come",
+      listeAufklappen: "All public holidays with dates",
       ohneDatum: "Check the date with the canton",
       andereJahre: "In most other years there are {n}. In 2026 some do not apply because of the day of the week they fall on.",
       uneinheitlich: "In {kanton} the public holidays are not the same everywhere; they differ by municipality or district. Please check with the municipality.",

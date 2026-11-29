@@ -154,3 +154,46 @@ export const Sonne = ({ palette, ferien = null, farbe }) => {
     ...strahlen,
     h('circle', { cx, cy, r, fill: ferien ? gold : 'none', stroke: ferien ? gold : palette.border, strokeWidth: 2, strokeDasharray: ferien ? undefined : '3 3' }));
 };
+
+// ── Jahreskalender ──────────────────────────────────────────────────────────────────────────────────────────────────
+// Die Feiertage als Bild (Stebler Studios 30.11.2026, Skizze «Feiertage · Wandkalender» → «J1 Jahreskalender»): ein
+// Wandkalender mit Spirale, zwölf Monate in drei Spalten, jeder Feiertag ein Punkt an seinem Tag (links Monatsanfang, rechts
+// Monatsende). Vergangene Monate blass; vergangene Feiertage grau UND kleiner, kommende gefüllt, der nächste zusätzlich
+// umrandet (nicht nur über die Farbe). Bewusst kein blaues Kalenderblatt: das bleibt den Fristen vorbehalten.
+// `tage`: [{ k, iso }] (iso leer = Datum unbekannt, kein Punkt), `heuteIso`, `naechster` (Schlüssel), `locale` für die
+// Monatsnamen. Beschriftung 13 Einheiten bei höchstens 300 px Breite (Mindestschrift). Rein Bild (aria-hidden): Zahl, Liste und Daten stehen daneben.
+const MONATS_TAGE = (jahr, m) => new Date(Date.UTC(jahr, m, 0)).getUTCDate();
+export const Jahreskalender = ({ palette, tage = [], heuteIso = '', naechster = null, jahr, locale = 'de-CH', farbe }) => {
+  const h = React.createElement;
+  const gold = farbe || palette.gold || palette.sand;
+  const heuteMonat = heuteIso ? Number(heuteIso.slice(0, 4)) === jahr ? Number(heuteIso.slice(5, 7)) : (Number(heuteIso.slice(0, 4)) > jahr ? 13 : 0) : 0;
+  const kinder = [
+    h('rect', { key: 'blatt', x: 10, y: 18, width: 280, height: 226, rx: 6, fill: palette.surface || palette.bg, stroke: palette.border, strokeWidth: 1.5 }),
+    ...Array.from({ length: 14 }, (_, i) => h('circle', { key: 'r' + i, cx: 24 + i * 19.3, cy: 18, r: 4, fill: 'none', stroke: palette.mid, strokeWidth: 2 })),
+    h('text', { key: 'jahr', x: 150, y: 42, textAnchor: 'middle', fontSize: 13, fontWeight: 700, fill: palette.text }, String(jahr)),
+  ];
+  for (let m = 1; m <= 12; m++) {
+    const c = (m - 1) % 3, z = Math.floor((m - 1) / 3), x = 22 + c * 90, y = 52 + z * 47, w = 78;
+    const mVorbei = m < heuteMonat;
+    const name = new Date(Date.UTC(jahr, m - 1, 15)).toLocaleDateString(locale, { month: 'short', timeZone: 'UTC' }).replace('.', '').toUpperCase();
+    kinder.push(
+      h('rect', { key: 'm' + m, 'data-monat': m, 'data-vorbei': mVorbei ? 'ja' : 'nein', x, y, width: w, height: 40, rx: 4, fill: mVorbei ? palette.bg : gold, opacity: mVorbei ? 0.6 : 0.18 }),
+      h('text', { key: 'mt' + m, x: x + 6, y: y + 15, fontSize: 13, fontWeight: 700, fill: mVorbei ? palette.mid : palette.text }, name),
+      h('line', { key: 'ml' + m, x1: x + 6, x2: x + w - 6, y1: y + 30, y2: y + 30, stroke: palette.border, strokeWidth: 2 }));
+    // Feiertage an aufeinanderfolgenden Tagen (Weihnachten und Stephanstag, Karfreitag und Ostermontag) lägen übereinander:
+    // dann rückt der spätere Punkt so weit nach rechts, dass beide ganz zu sehen sind (Reihenfolge bleibt, Lage ungefähr).
+    let zuletzt = -Infinity;
+    tage.filter((d) => d.iso && Number(d.iso.slice(0, 4)) === jahr && Number(d.iso.slice(5, 7)) === m)
+      .sort((a, b) => (a.iso < b.iso ? -1 : 1)).forEach((d) => {
+        const tag = Number(d.iso.slice(8, 10));
+        const px = Math.max(x + 6 + (tag - 1) / (MONATS_TAGE(jahr, m) - 1) * (w - 12), zuletzt + 13);
+        zuletzt = px;
+        const vorbei = !!heuteIso && d.iso < heuteIso;
+        const ist = d.k === naechster;
+        // Vergangene grau (mid, damit sie auch dunkel sichtbar bleiben) und kleiner; der nächste mit Ring in der Textfarbe.
+        kinder.push(h('circle', { key: 'p' + d.k, 'data-punkt': d.k, 'data-vorbei': vorbei ? 'ja' : 'nein', ...(ist ? { 'data-naechster': 'ja' } : {}),
+          cx: px, cy: y + 30, r: vorbei ? 4 : 5.5, fill: vorbei ? palette.mid : gold, stroke: ist ? palette.text : 'none', strokeWidth: ist ? 2.5 : 0 }));
+      });
+  }
+  return h('svg', { viewBox: '0 0 300 250', 'aria-hidden': 'true', 'data-teil': 'jahreskalender', style: svgStil('gross', 300) }, ...kinder);
+};

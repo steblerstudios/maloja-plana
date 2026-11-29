@@ -2952,6 +2952,7 @@ export default {
       titelOhne: "Giorni festivi nel luogo di lavoro",
       anzahl: "{n} giorni festivi nel {jahr}",
       anzahlNoch: "{n} giorni festivi nel {jahr}, ancora {m}",
+      listeAufklappen: "Tutti i giorni festivi con la data",
       ohneDatum: "Data da verificare presso il cantone",
       andereJahre: "Nella maggior parte degli altri anni sono {n}. Nel 2026 alcuni vengono a mancare perché cadono in determinati giorni della settimana.",
       uneinheitlich: "{kanton}: i giorni festivi non sono gli stessi ovunque, variano secondo il comune o il distretto. Verificare presso il comune.",

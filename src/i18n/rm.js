@@ -5253,6 +5253,7 @@ export default {
       titelOhne: "Dis da festa al lieu da lavur",
       anzahl: "{n} dis da festa l’onn {jahr}",
       anzahlNoch: "{n} dis da festa {jahr}, anc {m}",
+      listeAufklappen: "Tut ils dis da festa cun data",
       ohneDatum: "Examinar la data tar il chantun",
       andereJahre: "En la gronda part dals auters onns èn quai {n}. Il 2026 crodan singuls davent, perquai ch’els crodan sin tschertins dis da l’emna.",
       uneinheitlich: "{kanton}: ils dis da festa n’èn betg dapertut ils medems, tenor la vischnanca u il district auters. Per plaschair examinar tar la vischnanca.",

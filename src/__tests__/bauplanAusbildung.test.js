@@ -167,15 +167,25 @@ describe('Bauplan Ausbildung & Arbeit · Feiertage am Arbeitsort (dritter Vergle
     const html = kapitel(DEMO_DATA);
     expect(html.indexOf('data-teil="ausbildung-feiertage"')).toBeLessThan(html.indexOf('data-teil="ausbildung-vergleich"'));
   });
-  it('Zürich: 9 Feiertage 2026 als Kalenderblätter (F1), vorbei blass, der nächste umrandet, mit Erklärung und Quelle', () => {
+  it('Zürich: 9 Feiertage 2026 im Jahreskalender (J1), vorbei grau, der nächste umrandet, Liste zum Aufklappen, mit Erklärung und Quelle', () => {
     const html = ft('ZH');
     expect(html).toContain('9 Feiertage 2026, noch 2');
-    expect((html.match(/data-teil="kalenderblatt"/g) || []).length).toBe(9);
-    expect((html.match(/data-vorbei="ja"/g) || []).length).toBe(7);
+    // J1 (30.11.2026): ein Wandkalender statt neun Kalenderblätter — das blaue Blatt bleibt den Fristen.
+    expect((html.match(/data-teil="jahreskalender"/g) || []).length).toBe(1);
+    expect(html).not.toContain('data-teil="kalenderblatt"');
+    expect((html.match(/data-punkt="/g) || []).length).toBe(9);
+    expect((html.match(/data-punkt="[^"]+" data-vorbei="ja"/g) || []).length).toBe(7);
+    expect(html).toMatch(/data-punkt="weihnacht" data-vorbei="nein" data-naechster="ja"/);
+    expect((html.match(/data-monat="\d+" data-vorbei="ja"/g) || []).length).toBe(10);
+    // Die Liste mit Datum zum Aufklappen
+    expect(html).toContain('data-teil="feiertage-aufklappen"');
+    expect(html).toContain('Alle Feiertage mit Datum');
+    expect((html.match(/data-feiertag="[^"]+" data-vorbei="ja"/g) || []).length).toBe(7);
     expect(html).toMatch(/data-feiertag="weihnacht" data-vorbei="nein" data-naechster="ja"/);
-    // A11y-Prüfung 29.11.2026: Datum und Zustand für Screenreader, der Name bleibt lesbar (nur das Blatt ist blass).
-    expect(html).toContain('Freitag, 25. Dezember, nächster Feiertag');
-    expect(html).toContain('Donnerstag, 1. Januar, vorbei');
+    // A11y-Prüfung 29.11.2026: Zustand für Screenreader als Text.
+    expect(html).toContain('Freitag, 25. Dezember');
+    expect(html).toContain('Donnerstag, 1. Januar');
+    expect(html).toContain('nächster Feiertag');
     expect(html).toContain('role="list"');
     expect((html.match(/data-feiertag="/g) || []).length).toBe(9);
     for (const n of ['Neujahrstag', 'Tag der Arbeit', 'Stephanstag']) expect(html).toContain(n);

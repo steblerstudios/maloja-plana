@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { text, weight, space, leading, radius, visuallyHiddenStyle } from '../../config/tokens.js';
+import { text, weight, space, leading, visuallyHiddenStyle } from '../../config/tokens.js';
 import { bereichFillColor } from '../../data/lebensbereiche.js';
 import { CHAPTER_KEYS } from '../../config/constants.js';
 import { BRANCHENLOHN } from '../../data/branchenLohn.js';
@@ -11,8 +11,7 @@ import { Belege } from '../../components/Belege.jsx';
 import { FadenWeg } from '../../components/Faden.jsx';
 import { istLernend } from '../../utils/anstellung.js';
 import { treppeLage, ferienLage, pensumLage, feiertagDatum, stundenlohnLage, ueberStelleVersichert } from './rechnung.js';
-import { Kalenderblatt } from '../../components/Kalenderblatt.jsx';
-import { Meterstab, Treppe, Sonne } from './bilder.jsx';
+import { Meterstab, Treppe, Sonne, Jahreskalender } from './bilder.jsx';
 import { Icon } from '../../IconSystem.jsx';
 import { KantonsVergleich } from '../behoerden/behoerden.js';
 import { arbeitsKanton } from '../../data/lohnCheck.js';
@@ -177,31 +176,38 @@ export const AusbildungFeiertage = ({ palette, t, kanton, lang = 'de', heute = n
     f.uneinheitlich
       ? h('p', { 'data-teil': 'feiertage-uneinheitlich', style: { ...klein, color: palette.text, fontSize: text.sm } }, t('ausbildungZuhause.feiertage.uneinheitlich', { kanton: name }))
       : h(React.Fragment, null,
-        // F1 (Stebler Studios 29.11.2026, Runde 6): je Feiertag ein Kalenderblatt mit Datum, vorbei blass, der nächste umrandet.
+        // J1 (Stebler Studios 30.11.2026, «J1 Jahreskalender»): das Jahr als Wandkalender, je Feiertag ein Punkt, vorbei grau,
+        // der nächste umrandet, die Zahl darunter wie bei der Sonne. Ersetzt die Kalenderblätter von F1 (Runde 6): das blaue
+        // Blatt bleibt den Fristen vorbehalten. Die Liste mit Datum steht darunter zum Aufklappen.
         (() => {
           const heuteIso = [heute.getFullYear(), String(heute.getMonth() + 1).padStart(2, '0'), String(heute.getDate()).padStart(2, '0')].join('-');
           const tage = f.liste.map((k) => ({ k, iso: feiertagDatum(k, FEIERTAGE_JAHR) }));
           const kommend = tage.filter((x) => x.iso && x.iso >= heuteIso);
           const naechster = kommend[0]?.k || null;
+          const loc = SPRACHE[lang] || 'de-CH';
           return h(React.Fragment, null,
+            h('div', { style: { maxWidth: '300px', marginTop: space.sm + 'px' } },
+              h(Jahreskalender, { palette, tage, heuteIso, naechster, jahr: Number(FEIERTAGE_JAHR), locale: loc })),
             h('div', { 'data-teil': 'feiertage-anzahl', style: { fontSize: text.lg, fontWeight: weight.semi, color: palette.text, marginTop: space.xs + 'px' } },
               t(String(heute.getFullYear()) === String(FEIERTAGE_JAHR) ? 'ausbildungZuhause.feiertage.anzahlNoch' : 'ausbildungZuhause.feiertage.anzahl', { n: f.n26, jahr: FEIERTAGE_JAHR, m: kommend.length })),
             f.n !== f.n26 && h('p', { 'data-teil': 'feiertage-andere-jahre', style: klein }, t('ausbildungZuhause.feiertage.andereJahre', { n: f.n })),
-            h('ul', { 'data-teil': 'feiertage-liste', role: 'list', style: { listStyle: 'none', padding: 0, margin: space.sm + 'px 0 0', display: 'flex', flexWrap: 'wrap', gap: space.sm + 'px' } },
-              tage.map(({ k, iso }) => {
-                const vorbei = !!iso && iso < heuteIso;
-                const datum = iso ? new Date(iso + 'T12:00:00').toLocaleDateString(SPRACHE[lang] || 'de-CH', { weekday: 'long', day: 'numeric', month: 'long' }) : '';
-                // A11y-Prüfung 29.11.2026: das Datum steht im Kalenderblatt (aria-hidden) — darum als versteckter Text dazu, ebenso
-                // «vorbei» und «nächster Feiertag». Blass wird nur das Blatt; der Name bleibt lesbar und ist bei «vorbei» durchgestrichen.
-                return h('li', { key: k, 'data-feiertag': k, 'data-vorbei': vorbei ? 'ja' : 'nein', ...(k === naechster ? { 'data-naechster': 'ja' } : {}),
-                  style: { width: '88px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px' } },
-                  h('div', { style: { padding: '3px', borderRadius: radius.md + 'px', border: '2px solid ' + (k === naechster ? palette.text : 'transparent'), opacity: vorbei ? 0.45 : 1 } },
-                    iso ? h(Kalenderblatt, { iso, palette, locale: SPRACHE[lang] || 'de-CH' })
-                      : h('div', { style: { width: '64px', height: '72px', border: '1px dashed ' + palette.border, borderRadius: radius.sm + 'px' } })),
-                  h('span', { lang, style: { fontSize: text.xs, color: vorbei ? palette.mid : palette.text, textDecoration: vorbei ? 'line-through' : 'none', textAlign: 'center', lineHeight: leading.tight, maxWidth: '100%', overflowWrap: 'anywhere', hyphens: 'auto' } }, t('feiertage.' + k)),
-                  h('span', { style: visuallyHiddenStyle }, [datum, vorbei && t('ausbildungZuhause.feiertage.vorbeiSr'), k === naechster && t('ausbildungZuhause.feiertage.naechsterSr')].filter(Boolean).join(', ')),
-                  !iso && h('span', { style: { fontSize: text.xs, color: palette.mid, textAlign: 'center', lineHeight: leading.tight } }, t('ausbildungZuhause.feiertage.ohneDatum')));
-              })));
+            h('details', { 'data-teil': 'feiertage-aufklappen', style: { marginTop: space.xs + 'px' } },
+              h('summary', { style: { cursor: 'pointer', minHeight: '44px', display: 'flex', alignItems: 'center', fontSize: text.sm, fontWeight: weight.semi, color: palette.goldDeep, listStyle: 'none' } },
+                t('ausbildungZuhause.feiertage.listeAufklappen') + ' ›'),
+              h('ul', { 'data-teil': 'feiertage-liste', role: 'list', style: { listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '2px' } },
+                tage.map(({ k, iso }) => {
+                  const vorbei = !!iso && iso < heuteIso;
+                  const ist = k === naechster;
+                  const datum = iso ? new Date(iso + 'T12:00:00').toLocaleDateString(loc, { weekday: 'long', day: 'numeric', month: 'long' }) : t('ausbildungZuhause.feiertage.ohneDatum');
+                  // A11y-Prüfung 29.11.2026: «vorbei» als Text für Screenreader, sichtbar durchgestrichen; «nächster Feiertag» steht
+                  // sichtbar dabei und fett. Nicht nur über die Farbe.
+                  return h('li', { key: k, 'data-feiertag': k, 'data-vorbei': vorbei ? 'ja' : 'nein', ...(ist ? { 'data-naechster': 'ja' } : {}),
+                    style: { display: 'flex', gap: space.sm + 'px', fontSize: text.sm, lineHeight: leading.normal, color: vorbei ? palette.mid : palette.text, fontWeight: ist ? weight.semi : weight.normal } },
+                    h('span', { style: { minWidth: '11em', textDecoration: vorbei ? 'line-through' : 'none', color: vorbei ? palette.mid : palette.text } }, datum),
+                    h('span', { lang, style: { color: vorbei ? palette.mid : palette.text, overflowWrap: 'anywhere' } }, t('feiertage.' + k),
+                      ist && h('span', { style: { fontWeight: weight.normal, color: palette.text } }, ' · ' + t('ausbildungZuhause.feiertage.naechsterSr'))),
+                    vorbei && h('span', { style: visuallyHiddenStyle }, t('ausbildungZuhause.feiertage.vorbeiSr')));
+                }))));
         })()),
     !f.sicher && h('p', { 'data-teil': 'feiertage-unsicher', role: 'note', style: { ...klein, color: palette.text } }, t('ausbildungZuhause.feiertage.unsicher')),
     h('p', { 'data-teil': 'feiertage-erklaerung', style: klein }, t('ausbildungZuhause.feiertage.erklaerung')),

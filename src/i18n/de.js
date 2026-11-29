@@ -2970,6 +2970,7 @@ export default {
       titelOhne: "Feiertage am Arbeitsort",
       anzahl: "{n} Feiertage im Jahr {jahr}",
       anzahlNoch: "{n} Feiertage {jahr}, noch {m}",
+      listeAufklappen: "Alle Feiertage mit Datum",
       ohneDatum: "Datum beim Kanton prüfen",
       andereJahre: "In den meisten anderen Jahren sind es {n}. 2026 fallen einzelne weg, weil sie auf bestimmte Wochentage fallen.",
       uneinheitlich: "In {kanton} gelten nicht überall dieselben Feiertage, je nach Gemeinde oder Bezirk andere. Bitte bei der Gemeinde prüfen.",
