@@ -22,6 +22,23 @@ export const MIETZINS_OVERVIEW_URL = 'https://www.bwo.admin.ch/de/kantonale-hilf
 
 // Datenstand der Programm-Parameter (für künftige Pflege sichtbar).
 // ⟨25.09.2026⟩ alle vier Programme gegen die Quellen 2026 geprüft (swiss-precision, Werte + Wortlaut im PR #388).
+// ⟨2027 geprüft am 29.11.2026: KEINE Jahrestabelle, Stempel bleibt '2026'.⟩ Die Erlasse sind unverändert, aber
+// kein Amt hat ein Dokument für 2027 publiziert. Ohne ein solches gilt «für 2027 belegt» nicht, darum ändert hier nichts.
+//   BS: MBG 890.500, MBVO 890.510 (§ 1 Abs. 3 «höchstens Fr. 12'720 pro Jahr», § 4 Höchstmietzinse 11'520–28'320),
+//       SoHaG 890.700 und SoHaV 890.710 haben laut API future_versions [] und abrogated_scheduled false.
+//       gesetzessammlung.bs.ch/api/de/texts_of_law/890.500 · /890.510 · /890.700 · /890.710
+//       Das Amt verlinkt weiter das Merkblatt «Ausgabe 01.2026» und die Beitragstabelle vom 04.07.2025
+//       (Seite «Inhalt aktualisiert 16.11.2026»): bs.ch/themen/finanzielle-hilfe/leistungen/mietbeitraege
+//   BL: MBG SGS 844 (§ 1 Kind im Haushalt, § 3 Abs. 3 «seit mindestens 2 Jahren») und Vo MBG 844.11:
+//       future_versions [], nicht befristet (bl.clex.ch/api/de/texts_of_law/844 · /844.11). Die Amtsseite
+//       (url unten) antwortet curl mit 403 (Cloudflare-Prüfung), ihr Inhalt ist nicht geprüft.
+//   GE: RGL I 4 05.01 (silgeneve.ch/legis/program/books/rsg/pdf/rsg_i4_05p01.pdf, «Dernières modifications au
+//       1er février 2025»): Art. 24 Abs. 2 weiter 1 000 francs par pièce, 2 Jahre in den letzten 5 unverändert.
+//       SILGENEVE führt keine künftigen Fassungen. ge.ch-Seite (url unten): «Dernière mise à jour: 20 janvier 2026».
+//   ZG: WFG BGS 851.211 und WFV 851.212 haben future_versions [] (bgs.zg.ch/api/de/texts_of_law/851.211 · /851.212).
+//       WFV § 2 knüpft an Bundesrecht an (SR 842.1/842.4). Fedlex führt dort keine Fassung nach dem
+//       01.10.2020 bzw. 01.02.2025. Das Amt verlinkt weiter das «Merkblatt Mietzinsbeiträge Sept 2025»
+//       (cdn.zg.ch/dam/jcr:09d64a15-577b-49aa-b24c-29b4776c9ad0/…). Seine Werte entsprechen den Werten unten.
 export const MIETZINS_DATA_VERSION = '2026';
 
 // Bestätigte einkommensabhängige Mietzinsbeitrags-Programme mit recherchierten Eckwerten.

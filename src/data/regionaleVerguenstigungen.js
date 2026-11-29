@@ -16,6 +16,9 @@
 // gegen die Quellen prüfen. KulturLegi ist national → aktuell kein ehrliches 'none'.
 
 export const KULTURLEGI_NATIONAL_URL = 'https://www.kulturlegi.ch/';
+// Links geprüft am 29.11.2026: 23 von 23 erreichbar (HTTP 200, Titel bzw. Inhalt passt). Gemessen wurde mit
+// den unterschiedlichen URLs. Die KulturLegi-Regionen leiten auf <region>/angebote/angebot-waehlen weiter,
+// derselbe Ort. caritas-markt.ch leitet von www. auf die Adresse ohne www. weiter. Keine Jahreswerte, darum bleibt der Stempel.
 export const REGIO_DATA_VERSION = '2026';
 
 // Kanton → eigene regionale KulturLegi-Seite (web-verifiziert 2026-07). Einzige Quelle
