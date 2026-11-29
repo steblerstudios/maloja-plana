@@ -137,6 +137,10 @@ function nichtBelegt(kanton, ml, heute) {
 //  · NE LEmpl (RSN 813.10, État au 1.1.2026): Art. 32cbis nimmt nur Kleinstlöhne ohne AHV-Pflicht aus; Art. 32c lässt
 //    den Staatsrat Ausnahmen «dans un contexte de formation ou d'intégration professionnelle» festlegen — dieser
 //    Erlass ist NICHT gelesen (in RSN 813.100–813.110 nicht gefunden).
+//    ⟨Nachtrag 29.11.2026⟩ Auch NE hat einen tieferen Satz: Landwirtschaft, Wein- und Gartenbau «conformément aux
+//    art. 4 et 5 du RSalMin» 18.30 Fr./Std. ab 1.1.2027 (ne.ch, Informations brèves du Conseil d'État du
+//    25.11.2026). Der Code kennt wie bei GE nur den allgemeinen Satz; `lohnCheck.ausnahmen` nennt «tiefere Sätze,
+//    etwa in der Landwirtschaft». Das RSalMin selbst ist nicht gelesen.
 // Darum sagt `lohnCheck.ausnahmen` seither nur noch: jeder Kanton legt die Ausnahmen selbst fest, mit Beispielen.
 //
 // Zum Wieder-Einschalten nötig: Sektor + Status erfassen (Lehre/Praktikum/unter 18/GAV/

@@ -22,8 +22,15 @@
 //   [4] Regierungsrat Zug, Beschluss vom 26. November 2024 «Prämienverbilligung 2025» (cdn.zg.ch und
 //       akzug.ch): Ziff. 1.1–1.6 — dieselbe Struktur, EINE Obergrenze für alle (Ziff. 1.5), der
 //       Mindestanspruch Kinder 80 % als Vergleich mit dem Gesamtanspruch (Ziff. 1.6). Der Beschluss
-//       für 2026 ist nicht auffindbar (akzug.ch führt ihn nicht; die Amtsblatt-API antwortet der
-//       Prüfung mit 401) — die Zahlen 2026 stammen darum aus [3], die Struktur aus [4].
+//       für 2026 war bis 28.09.2026 nicht auffindbar (akzug.ch führt ihn nicht; die Amtsblatt-API
+//       antwortet der Prüfung mit 401) — die Zahlen 2026 stammen darum aus [3], die Struktur aus [4].
+//       ⟨Nachtrag 29.11.2026⟩ Inzwischen verlinkt auf zg.ch/de/gesundheit/krankenversicherung/
+//       praemienverbilligung: Regierungsrat Zug, Sitzung vom 18. November 2025, versandt 20.11.2025,
+//       «Prämienverbilligung 2026 in der Krankenpflegeversicherung», https://cdn.zg.ch/dam/jcr:c37d4258-
+//       fd69-4e75-9ee4-69314bf79889/gd-2025-083-rrb-praemienverbilligung-2026%20(2).pdf (gelesen mit
+//       pdftotext). Ziff. 1.1 Richtprämien «Fr. 4984.80 … Fr. 3472.80 … Fr. 1224.00», 1.2 «8,0 Prozent»,
+//       1.3 «8500 Franken pro Kind», 1.4 «unter 50 Franken», 1.5 «70 000» / «89 900» und 0,5 Prozent je
+//       100 Franken, 1.6 Kinder 80 %, junge Erwachsene in Ausbildung 50 % — deckt sich mit IPV_ZG unten.
 //   [5] Ausgleichskasse Zug, Broschüre «Prämienverbilligung 2025» (PDF 07.01.2025, akzug.ch), S. 7/8:
 //       zwei amtliche Beispiele (Einzelperson; Familie mit Mindestgarantie) — mit den Werten 2025,
 //       als Prüfstein der Rechnung.
