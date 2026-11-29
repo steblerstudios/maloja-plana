@@ -2900,6 +2900,8 @@ export default {
     // Runde 4/5 (29.11.2026): Meterstab beschriftet, Kanton im Vergleich, Rand mit Zeichen.
     meterSie: { sie: "Lei", du: "Tu" },
     meterAuf100: "calcolato al 100 %",
+    stundeBrutto: "CHF {chf} all’ora (salario mensile ÷ ore)",
+    stundeGeschaetzt: "≈ CHF {chf} all’ora, dal salario lordo stimato",
     meterBis: "fino a {b}",
     meterAb: "da {b}",
     vergleich: {
@@ -2918,6 +2920,8 @@ export default {
       alqLegende: "Quota delle persone attive iscritte come disoccupate presso l’URC nel settembre 2026.",
     },
     rand: {
+      versichertTitel: "Assicurato tramite l’impiego",
+      versichert: { uvg: "Infortuni (LAINF)", ktg: "Indennità giornaliera di malattia", bvg: "Cassa pensione" },
       lebenslauf: "Curriculum vitae",
       lebenslaufWeg: "Creare il CV",
       lebenslaufSatz: { sie: "Dalle Sue indicazioni", du: "Dalle tue indicazioni" },

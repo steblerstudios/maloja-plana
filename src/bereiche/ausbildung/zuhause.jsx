@@ -9,7 +9,7 @@ import { linkStil, auswahlStil } from '../../components/PrimaryButton.jsx';
 import { lohnLage, lohnLageWert, lohnBasisHinweis, LohnMindestlohnZeilen, LohnSoGerechnet } from '../../components/LohnEinordnung.jsx';
 import { Belege } from '../../components/Belege.jsx';
 import { istLernend } from '../../utils/anstellung.js';
-import { treppeLage, ferienLage, pensumLage, feiertagDatum } from './rechnung.js';
+import { treppeLage, ferienLage, pensumLage, feiertagDatum, stundenlohnLage, ueberStelleVersichert } from './rechnung.js';
 import { Kalenderblatt } from '../../components/Kalenderblatt.jsx';
 import { Meterstab, Treppe, Sonne } from './bilder.jsx';
 import { Icon } from '../../IconSystem.jsx';
@@ -44,7 +44,7 @@ const mitEinheit = (wert, einheit) => [String(wert), React.createElement('span',
 
 // ── Szene · das Treppenhaus ─────────────────────────────────────────────────────────────────────────────────────────
 // Drei Spalten auf einem Boden: Meterstab · Treppe · Sonne. Unter jedem Bild genau eine Hauptzahl.
-export const AusbildungTreppenhaus = ({ palette, t, lohn, treppe, ferien, pensum, isDarkMode, lang = 'de', unterLohn = null, unterTreppe = null, unterFerien = null, branche = null, leerWege = {} }) => {
+export const AusbildungTreppenhaus = ({ palette, t, lohn, treppe, ferien, pensum, isDarkMode, lang = 'de', unterLohn = null, unterTreppe = null, unterFerien = null, branche = null, leerWege = {}, stunde = null }) => {
   const h = React.createElement;
   const farbe = bereichFillColor('arbeit', isDarkMode) || palette.sand;
   const loc = SPRACHE[lang] || 'de-CH';
@@ -90,6 +90,9 @@ export const AusbildungTreppenhaus = ({ palette, t, lohn, treppe, ferien, pensum
       !s && bezug(lohnHinweis, 'lohn-hinweis'),
       !s && leerWege.lohn,
       detail(lohnWerte, 'lohn-detail'),
+      // Stundenlohn (29.11.2026, «1 und 2 bauen»): der Mindestlohn gilt je Stunde. Bei Netto als Schätzung beschriftet.
+      s && stunde && h('div', { 'data-teil': 'lohn-stunde', 'data-geschaetzt': stunde.geschaetzt ? 'ja' : 'nein', style: { fontSize: text.sm, color: palette.text, marginTop: '2px', lineHeight: leading.normal } },
+        t(stunde.geschaetzt ? 'ausbildungZuhause.stundeGeschaetzt' : 'ausbildungZuhause.stundeBrutto', { chf: zahl(stunde.chf, { stellen: 2 }) })),
       detail(pensumZeile, 'pensum-zeile'),
       s && h(LohnMindestlohnZeilen, { palette, t, state: s }),
       unterLohn),
@@ -274,7 +277,8 @@ export const AusbildungZuhause = ({ palette, t, ausbildung, allData, onNavigate,
 
   return h('div', { 'data-teil': 'ausbildung-zuhause', style: { marginBottom: space.lg + 'px' } },
     kopf,
-    h(AusbildungTreppenhaus, { palette, t, lohn, treppe, ferien, pensum, isDarkMode, lang, unterLohn, unterTreppe, unterFerien, branche: s ? gewaehlt : null, leerWege }),
+    h(AusbildungTreppenhaus, { palette, t, lohn, treppe, ferien, pensum, isDarkMode, lang, unterLohn, unterTreppe, unterFerien, branche: s ? gewaehlt : null, leerWege,
+      stunde: lohn.vergleichbar ? stundenlohnLage(lohn.state, probe != null ? { ...daten.finanzen, monthlyIncome: String(probe), incomeType: 'brutto' } : daten.finanzen, arbeitsKanton(allData).kanton) : null }),
     // 3 · Quellen und der Weg zum Stundenlohn (dort der Mindestlohn je Stunde, mit Kantonskarte).
     h('div', { 'data-teil': 'treppenhaus-quellen', style: { marginTop: space.sm + 'px' } }, h(Belege, { palette, t, zeile: t('ausbildungZuhause.quellen') })),
     // Feiertage gleich unter der Szene (Runde 6, Stebler Studios 29.11.2026: «Gleich unter die Szene»), nah bei der Sonne der
@@ -311,7 +315,8 @@ export const AusbildungZuhause = ({ palette, t, ausbildung, allData, onNavigate,
     // Seiten stehen wie bei Wohnen unter «Passend».
     (() => {
       const randStueck = (teil, icon, titel, satzText, ...wege) => h('div', { key: teil, 'data-rand': teil, style: { display: 'flex', gap: space.sm + 'px', alignItems: 'center', flex: '1 1 220px', minWidth: 0 } },
-        h('div', { 'aria-hidden': 'true', style: { flex: '0 0 auto', display: 'flex', color: palette.text } }, h(Icon, { name: icon, size: 36 })),
+        // Der Spiegel trägt die Farbe seines Kapitels (wie bei Wohnen), die eigenen Angaben die Textfarbe.
+        h('div', { 'aria-hidden': 'true', style: { flex: '0 0 auto', display: 'flex', color: teil === 'ueber-stelle-versichert' ? (bereichFillColor('versicherungen', isDarkMode) || palette.text) : palette.text } }, h(Icon, { name: icon, size: 36 })),
         h('div', { style: { minWidth: 0 } },
           h('div', { style: { fontSize: text.body, fontWeight: weight.semi, color: palette.text, overflowWrap: 'anywhere' } }, titel),
           h('div', { style: { fontSize: text.sm, color: palette.mid, lineHeight: leading.normal, overflowWrap: 'anywhere' } }, satzText),
@@ -322,13 +327,19 @@ export const AusbildungZuhause = ({ palette, t, ausbildung, allData, onNavigate,
       const sprachen = String(d.languages || '').trim();
       const bewilligung = auswahlText(t, 'workPermit', d.workPermit);
       const adresse = String(d.employerAddress || '').trim();
+      const versichert = ueberStelleVersichert(allData?.versicherungen);
       return h(React.Fragment, null,
         h('div', { 'data-teil': 'ausbildung-rand', style: { display: 'flex', flexWrap: 'wrap', gap: space.md + 'px ' + space.xl + 'px', borderTop: '1px solid ' + palette.border + '88', paddingTop: space.sm + 'px', marginTop: space.md + 'px' } },
           randStueck('ausbildung', 'ausbildung', abschluss || feldName(t, 'educationLevel'), schule || leer,
             weg(t('ausbildungZuhause.rand.lebenslaufWeg'), () => onNavigate('cv'), 'cv'), aendern(abschluss || schule ? 'aendern' : 'ergaenzen', 'schoolName')),
           randStueck('sprachen', 'globe', feldName(t, 'languages'), sprachen || leer, aendern(sprachen ? 'aendern' : 'ergaenzen', 'languages')),
           randStueck('bewilligung', 'document', feldName(t, 'workPermit'), bewilligung || leer, aendern(bewilligung ? 'aendern' : 'ergaenzen')),
-          randStueck('arbeitgeber-adresse', 'home', feldName(t, 'employerAddress'), adresse || leer, aendern(adresse ? 'aendern' : 'ergaenzen'))),
+          randStueck('arbeitgeber-adresse', 'home', feldName(t, 'employerAddress'), adresse || leer, aendern(adresse ? 'aendern' : 'ergaenzen')),
+          // Spiegel (29.11.2026, «1 und 2 bauen»), wie «Hausrat · Haftpflicht versichert» bei Wohnen: was die Stelle mitbringt,
+          // nur Namen, der Weg führt zu Versicherungen & Vorsorge. Nur mit Angaben.
+          versichert.length > 0 && randStueck('ueber-stelle-versichert', 'versicherungen', t('ausbildungZuhause.rand.versichertTitel'),
+            versichert.map((k) => t('ausbildungZuhause.rand.versichert.' + k)).join(' · '),
+            weg(t('chapters.versicherungen.title'), () => onNavigate('chapter', CHAPTER_KEYS.indexOf('versicherungen')), 'zu-versicherungen'))),
         formular('schoolName'), formular('languages'));
     })());
 };

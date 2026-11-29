@@ -2900,6 +2900,8 @@ export default {
     // Runde 4/5 (29.11.2026): Meterstab beschriftet, Kanton im Vergleich, Rand mit Zeichen.
     meterSie: { sie: "You", du: "You" },
     meterAuf100: "based on 100 %",
+    stundeBrutto: "CHF {chf} per hour (monthly wage ÷ hours)",
+    stundeGeschaetzt: "≈ CHF {chf} per hour, from the estimated gross wage",
     meterBis: "up to {b}",
     meterAb: "from {b}",
     vergleich: {
@@ -2918,6 +2920,8 @@ export default {
       alqLegende: "Share of economically active people registered as unemployed with the RAV in September 2026.",
     },
     rand: {
+      versichertTitel: "Insured through the job",
+      versichert: { uvg: "Accident (UVG)", ktg: "Daily sickness allowance", bvg: "Pension fund" },
       lebenslauf: "CV",
       lebenslaufWeg: "Create CV",
       lebenslaufSatz: { sie: "From your details", du: "From your details" },

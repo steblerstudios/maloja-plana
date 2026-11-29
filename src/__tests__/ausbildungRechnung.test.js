@@ -2,7 +2,7 @@
 // Eine Stufe je Dienstjahr, höchstens 10; die Absätze nach dem 1. und 9. Dienstjahr sind die Wechsel der gesetzlichen
 // Kündigungsfrist (OR Art. 335c Abs. 1). Die Treppe rechnet nichts selbst: Jahre und Frist kommen aus dienstLage.
 import { describe, it, expect } from 'vitest';
-import { treppeLage, TREPPE_STUFEN, FRISTWECHSEL_NACH } from '../bereiche/ausbildung/rechnung.js';
+import { treppeLage, TREPPE_STUFEN, FRISTWECHSEL_NACH, stundenlohnLage, ueberStelleVersichert } from '../bereiche/ausbildung/rechnung.js';
 import { dienstLage } from '../utils/arbeitsverhaeltnis.js';
 
 const tag = (iso) => new Date(iso + 'T12:00:00');
@@ -44,5 +44,25 @@ describe('treppeLage', () => {
   it('Konstanten: 10 Stufen, Absätze nach dem 1. und 9. Dienstjahr', () => {
     expect(TREPPE_STUFEN).toBe(10);
     expect(FRISTWECHSEL_NACH).toEqual([1, 9]);
+  });
+});
+
+describe('stundenlohnLage', () => {
+  it('brutto: Monatslohn ÷ Stunden im Monat (42 Std. → 182 Std.), wie das Formular', () => {
+    expect(stundenlohnLage({ hoursPerWeek: 42, income: 7000 }, { incomeType: 'brutto', monthlyIncome: '7000' }, 'ZH')).toEqual({ chf: 38.46, geschaetzt: false });
+  });
+  it('netto: aus dem geschätzten Brutto, als Schätzung markiert', () => {
+    expect(stundenlohnLage({ hoursPerWeek: 42, income: 6796 }, { incomeType: 'netto', monthlyIncome: '6200' }, 'ZH')).toEqual({ chf: 37.34, geschaetzt: true });
+  });
+  it('ohne Stunden oder Lohn: nichts', () => {
+    expect(stundenlohnLage({ hoursPerWeek: 0, income: 7000 }, { incomeType: 'brutto', monthlyIncome: '7000' }, 'ZH')).toBeNull();
+    expect(stundenlohnLage(null, {}, 'ZH')).toBeNull();
+  });
+});
+describe('ueberStelleVersichert', () => {
+  it('nur was über die Anstellung läuft, dazu eine erfasste Pensionskasse', () => {
+    expect(ueberStelleVersichert({ uvg: 'employer', ktg: 'employer', bvgInsurer: 'BVK' })).toEqual(['uvg', 'ktg', 'bvg']);
+    expect(ueberStelleVersichert({ uvg: 'private', ktg: 'none', bvgInsurer: '' })).toEqual([]);
+    expect(ueberStelleVersichert()).toEqual([]);
   });
 });

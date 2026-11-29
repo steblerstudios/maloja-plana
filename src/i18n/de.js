@@ -2918,6 +2918,8 @@ export default {
     // Runde 4/5 (29.11.2026): Meterstab beschriftet, Kanton im Vergleich, Rand mit Zeichen.
     meterSie: { sie: "Sie", du: "Du" },
     meterAuf100: "auf 100 % gerechnet",
+    stundeBrutto: "CHF {chf} pro Stunde (Monatslohn ÷ Stunden)",
+    stundeGeschaetzt: "≈ CHF {chf} pro Stunde, aus dem geschätzten Bruttolohn",
     meterBis: "bis {b}",
     meterAb: "ab {b}",
     vergleich: {
@@ -2936,6 +2938,8 @@ export default {
       alqLegende: "Anteil der Erwerbspersonen, die im September 2026 beim RAV als arbeitslos gemeldet waren.",
     },
     rand: {
+      versichertTitel: "Über die Stelle versichert",
+      versichert: { uvg: "Unfall (UVG)", ktg: "Krankentaggeld", bvg: "Pensionskasse" },
       lebenslauf: "Lebenslauf",
       lebenslaufWeg: "Lebenslauf erstellen",
       lebenslaufSatz: { sie: "Aus Ihren Angaben", du: "Aus deinen Angaben" },

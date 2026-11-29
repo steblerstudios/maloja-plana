@@ -5201,6 +5201,8 @@ export default {
     // Runde 4/5 (29.11.2026): Meterstab beschriftet, Kanton im Vergleich, Rand mit Zeichen.
     meterSie: { sie: "Vus", du: "Ti" },
     meterAuf100: "quintà sin 100 %",
+    stundeBrutto: "CHF {chf} per ura (paja mensila ÷ uras)",
+    stundeGeschaetzt: "≈ CHF {chf} per ura, ord la paja bruttà stimada",
     meterBis: "fin {b}",
     meterAb: "a partir da {b}",
     vergleich: {
@@ -5219,6 +5221,8 @@ export default {
       alqLegende: "Part da las persunas activas ch’eran annunziadas sco dischoccupadas tar il URS il settember 2026.",
     },
     rand: {
+      versichertTitel: "Assicurà tras la plazza",
+      versichert: { uvg: "Accidents (LAA)", ktg: "Indemnisaziun per di en cas da malsogna", bvg: "Cassa da pensiun" },
       lebenslauf: "Curriculum vitae",
       lebenslaufWeg: "Crear il CV",
       lebenslaufSatz: { sie: "Ord Vossas indicaziuns", du: "Ord tias indicaziuns" },

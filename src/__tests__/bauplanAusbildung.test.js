@@ -196,6 +196,23 @@ describe('Bauplan Ausbildung & Arbeit · Feiertage am Arbeitsort (dritter Vergle
   });
 });
 
+describe('Bauplan Ausbildung & Arbeit · Ideen 1 und 2 (29.11.2026)', () => {
+  it('Stundenlohn unter dem Meterstab: bei Netto (Maria) als Schätzung, bei Brutto ohne', () => {
+    const netto = kapitel(DEMO_DATA);
+    expect(netto).toMatch(/data-teil="lohn-stunde" data-geschaetzt="ja"[^>]*>≈ CHF [\d.]+ pro Stunde, aus dem geschätzten Bruttolohn/);
+    const brutto = kapitel(mit({ finanzen: { monthlyIncome: '7000', incomeType: 'brutto' } }));
+    expect(brutto).toMatch(/data-teil="lohn-stunde" data-geschaetzt="nein"[^>]*>CHF 38\.46 pro Stunde/);
+  });
+  it('Spiegel am Rand: über die Stelle versichert, mit Weg zu Versicherungen; ohne Angaben kein Spiegel', () => {
+    const rand = kapitel(DEMO_DATA).split('data-teil="ausbildung-rand"')[1];
+    expect(rand).toContain('data-rand="ueber-stelle-versichert"');
+    expect(rand).toContain('Unfall (UVG) · Krankentaggeld · Pensionskasse');
+    expect(rand).toContain('data-weg="zu-versicherungen"');
+    const ohne = kapitel(mit({ versicherungen: { uvg: 'private', ktg: 'none', bvgInsurer: '' } }));
+    expect(ohne).not.toContain('data-rand="ueber-stelle-versichert"');
+  });
+});
+
 describe('Bauplan Ausbildung & Arbeit · Mindestlohn ist hier zu Hause', () => {
   it('Basel-Stadt unter dem Mindestlohn: «!» am Meterstab und die Mindestlohn-Zeile offen', () => {
     const html = kapitel(BS_TIEF);

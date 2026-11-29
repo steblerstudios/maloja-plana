@@ -4,6 +4,7 @@
 // B Wie fest bin ich angestellt? (treppeLage) · C Wie viel Ferien habe ich noch? (ferienLage). Das Pensum steht als Zeile
 // unter A (Entscheid 29.11.2026: «3, Pensum unter A»).
 import { dienstLage, ferienLage, pensumLage } from '../../utils/arbeitsverhaeltnis.js';
+import { pruefeStundenlohn, stundenAufMonat } from '../../data/lohnCheck.js';
 
 export { dienstLage, ferienLage, pensumLage };
 
@@ -63,4 +64,31 @@ export function feiertagDatum(key, y) {
   if (key === 'bettagsmontag') return septemberSonntag(y, 3, 1);
   if (key === 'jeuneGenevois') return septemberSonntag(y, 1, 4);
   return null;
+}
+
+// ── Stundenlohn unter dem Meterstab ──────────────────────────────────────────────────────────────────────────────────
+// (Stebler Studios 29.11.2026, «1 und 2 bauen»: der Mindestlohn gilt je Stunde, der Meterstab zeigt den Monat.)
+// Brutto erfasst: dieselbe Rechnung wie das Formular und der Mindestlohn-Befund (pruefeStundenlohn, Monatslohn ÷
+// Stunden im Monat). Netto erfasst: aus dem geschätzten Bruttolohn des Lohnvergleichs, ausdrücklich als Schätzung — ohne
+// Mindestlohn-Befund (der bleibt echtem Brutto vorbehalten, Predeploy-Runde 8). { chf, geschaetzt } oder null.
+export function stundenlohnLage(lohnState, finanzen, kanton) {
+  if (!lohnState || !(lohnState.hoursPerWeek > 0)) return null;
+  if (finanzen?.incomeType === 'brutto') {
+    const r = pruefeStundenlohn(finanzen.monthlyIncome, lohnState.hoursPerWeek, kanton, 'brutto', finanzen.dreizehnter);
+    return r && r.lohnStunde > 0 ? { chf: r.lohnStunde, geschaetzt: false } : null;
+  }
+  const stunden = stundenAufMonat(lohnState.hoursPerWeek);
+  if (!(lohnState.income > 0) || !(stunden > 0)) return null;
+  return { chf: Math.round((lohnState.income / stunden) * 100) / 100, geschaetzt: true };
+}
+
+// ── Über die Stelle versichert (Spiegel nach Versicherungen & Vorsorge) ──────────────────────────────────────────────
+// Was die Anstellung mitbringt, aus dem Kapitel Versicherungen: Unfall und Krankentaggeld «über die Anstellung», dazu eine
+// erfasste Pensionskasse. Nur Namen, keine Beträge (die bleiben bei Versicherungen). Liste der Schlüssel, leer = nichts.
+export function ueberStelleVersichert(v = {}) {
+  return [
+    v.uvg === 'employer' && 'uvg',
+    v.ktg === 'employer' && 'ktg',
+    String(v.bvgInsurer || '').trim() && 'bvg',
+  ].filter(Boolean);
 }

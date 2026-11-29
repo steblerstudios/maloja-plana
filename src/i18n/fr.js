@@ -2899,6 +2899,8 @@ export default {
     // Runde 4/5 (29.11.2026): Meterstab beschriftet, Kanton im Vergleich, Rand mit Zeichen.
     meterSie: { sie: "Vous", du: "Toi" },
     meterAuf100: "calculé à 100 %",
+    stundeBrutto: "CHF {chf} par heure (salaire mensuel ÷ heures)",
+    stundeGeschaetzt: "≈ CHF {chf} par heure, à partir du salaire brut estimé",
     meterBis: "jusqu’à {b}",
     meterAb: "dès {b}",
     vergleich: {
@@ -2917,6 +2919,8 @@ export default {
       alqLegende: "Part des personnes actives inscrites au chômage auprès de l’ORP en septembre 2026.",
     },
     rand: {
+      versichertTitel: "Assuré par l’emploi",
+      versichert: { uvg: "Accidents (LAA)", ktg: "Indemnités journalières maladie", bvg: "Caisse de pension" },
       lebenslauf: "CV",
       lebenslaufWeg: "Créer le CV",
       lebenslaufSatz: { sie: "À partir de vos indications", du: "À partir de tes indications" },
