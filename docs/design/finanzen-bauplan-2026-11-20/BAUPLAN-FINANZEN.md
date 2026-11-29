@@ -179,3 +179,10 @@ Die Lohn-Kachel (Ausbildung & Arbeit) bleibt Barometer, solange das Lohn-Zuhause
 Mindestlohn **nicht** bei Finanzen: er gehört zum Lohn-Zuhause, der Auftrag für Ausbildung & Arbeit läuft im Überblick.
 **Offen:** die Visualisierung des Sets ist «noch nicht ideal» — vor dem Bauen eine zweite Skizze. Vorher auf `main` nachgezogen
 (Merge `4e0bef38`, 4 Konflikte, Volltest grün).⟩
+
+⟨29.11.2026, aus der Sitzung «Ausbildung & Arbeit nach Bauplan» (Notiz stebler-studios/analysen/2026-11-29-ausbildung-arbeit-bauplan.md,
+Commit 26e7787f): **Lohn-Zuhause entschieden, aufgeteilt.** Finanzen = «Wie viel kommt herein?» mit der Münzleiste am Monatsring.
+Ausbildung & Arbeit = «Ist mein Lohn fair?» mit Barometer, Mindestlohn-Boden, Mindestlohn-Befund und Werkzeug Stundenlohn.
+Finanzen zeigt kein Barometer mehr, höchstens eine Spiegel-Kachel mit Weg zu Arbeit. Stand im Branch: das Kapitel zeigt schon nur
+noch den Armuts-Befund (`LohnStandort nurArmutsbefund`), das Barometer steht nicht mehr da. **Überschneidung:** dieser Branch ändert
+`FinanzAuswertung.jsx` und `InstrumentePanel.jsx`; Ausbildung fasst beide beim Bau minimal an. Wer zuerst auf main kommt, sagt es.⟩
