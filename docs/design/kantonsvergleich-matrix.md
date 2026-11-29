@@ -418,3 +418,40 @@ auch immer oder wie viel sind doppelt versichert und zahlen zu viel usw» → ne
 Zahlungsausstände KVG Art. 64a, schwarze Liste, höchste Franchise, alternative Modelle, Doppelversicherung, Kassenwechsel.
 Läuft. Offene Frage dabei: Gehört das Versicherungsverhalten bei der Krankenkasse zu Versicherungen (Fach «Grundversicherung»)
 oder zu Gesundheit?
+
+Prüfung J1–J7 (BAG, Statistik der OKP 2025, Stand 24.11.2026; Daten in `kantonsvergleich-daten/j*.json`):
+- Für alle 26 Kantone belegt sind nur **J2a** und **J5**:
+  - **J2a:** Zahlungen der Kantone für Prämienausstände nach KVG Art. 64a, in Fr. je versicherte Person. Von 3.16 (AI) bis 138.90 (NE), CH 40.80.
+  - **J5:** Anteil in alternativen Modellen, von 73,7 % (ZG) bis 89,5 % (JU), CH 81,6 %.
+- Nicht belegt bzw. nicht für alle Kantone:
+  - J1 «nicht versichert»
+  - J2b Personen mit Ausständen (nur 22/26)
+  - J3 schwarze Liste, J4 Franchise 2500 und J7 Kassenwechsel (alle drei nur für die ganze Schweiz)
+  - J6 «doppelt versichert, zahlt zu viel» (gar nicht belegt)
+
+⟨30.11.2026, Auswahl-Dialog⟩ **«A: unbezahlte Prämien»** → der dritte Vergleich bei Versicherungen ist **J2a**, was der Kanton
+je versicherte Person für unbezahlte Krankenkassenprämien zahlt. Er steht im Fach «Grundversicherung», in Heidelbeere.
+Ein Satz muss erklären, dass es um Verlustscheine geht, rund zwei Jahre nach der Betreibung, und dass rund zwei Drittel ihre
+Ausstände vorher bezahlen. Doppelt ist das nicht: Prämie, Prämienlast und Prämienverbilligung stehen bei Gesundheit.
+→ Die Reihe Versicherungen ist **voll**: Gebäudeversicherung · Hausrat-Pflicht · unbezahlte Prämien.
+
+## 11 · Ergebnis mit zwei Reihen (Stand 30.11.2026)
+
+| Kapitel | Reihe 1 (für alle) | Reihe 2 (offen, wenn passend, sonst zugeklappt) |
+|---|---|---|
+| Wohnen | Mietbeiträge · Miete 3 Zimmer · Leerwohnungsziffer | – |
+| Finanzen | Steuern 80'000 · Gemeinde-Spanne · Steuern 50'000/120'000 | – |
+| Behörden | Sozialhilfequote · EL · SKOS-Verankerung | – |
+| Basis | **Person:** Lebenserwartung · Anmeldefrist nach Umzug · Amtssprache(n) | **Familie:** Kinderzulage · Kita-Abzug · Alimente |
+| Versicherungen | **Versicherungen:** Gebäudeversicherung · Hausrat-Pflicht · unbezahlte Prämien | **Vorsorge:** Kapitalbezug 100'000/500'000 · Pflegeheim Gesamtkosten/Tag · Pflegeheimplätze je 1000 ab 80 |
+| Ausbildung & Arbeit | **Arbeit:** Arbeitslosenquote (Helm) · Mindestlohn (Waage) · Feiertage (Liste) | **Ausbildung:** Maturitätsquote · Stipendien · Berufsmaturitätsquote |
+| Gesundheit | **Gesundheit:** Prämie (Koffer) · Prämienlast (Thermometer) · IPV-Bezugsquote | **Notfall:** Hausärzt:innen · Nutzung Notfallstationen · Apotheken |
+
+**36 Vergleiche, keiner doppelt.**
+
+Vor dem Bau noch offen:
+- SKOS-Anfrage (Entwurf liegt bereit)
+- AI-Anmeldefrist klären
+- Hausrat: die 8 Kantone mit mittlerer Sicherheit bei der Stelle bestätigen
+- Feiertage: Bau-Ja
+- Formen für alle Karten ohne Bildart
