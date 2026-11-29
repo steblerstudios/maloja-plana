@@ -150,6 +150,23 @@
     footer .sprachen{ margin-top:16px }
     footer .sprachen a{ text-decoration:underline }
     footer .sprachen span[aria-current]{ color:var(--text); font-weight:600 }
+    /* Kopf und Fuss nach dem Studio-Standard (stebler-studios/marke/fuss-standard.md, 29.11.2026). */
+    /* Zum Inhalt springen (wie Vorstellungsseite und App, .mp-skip-link): erst beim Fokus sichtbar. */
+    .sprung{ position:absolute; z-index:20; left:16px; top:-80px; padding:10px 16px; border-radius:10px;
+      background:var(--flaeche); color:var(--text); font-weight:600; border:2px solid var(--sand-tief) }
+    .sprung:focus{ top:12px }
+    main:focus{ outline:none }
+    /* Sprache im Kopf: rechts neben der Marke, am Handy darunter. Leise, gleiche Tippfläche wie die Brotkrume. */
+    .kopfzeile{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0 16px }
+    nav.sprachwahl{ font-size:13px; color:var(--leise) }
+    nav.sprachwahl a{ color:var(--leise); padding:12px 2px }
+    nav.sprachwahl span[aria-current]{ color:var(--text); font-weight:600 }
+    /* Fuss: Hilfe am deutlichsten, Pflichtangaben als Liste, Absender zuletzt. */
+    footer .fuss-hilfe{ font-size:15px; color:var(--text) }
+    footer .fuss-hilfe a{ color:var(--text) }
+    footer ul.fuss-recht{ list-style:none; margin:8px 0 0; padding:0 }
+    footer ul.fuss-recht li{ margin-bottom:0 }
+    footer .absender{ margin-top:16px }
     /* Nur sichtbar, solange eine Sprache nicht gegengelesen ist. Ruhig, aber
        nicht übersehbar: wer hier liest, soll wissen, woran er ist. Hinweisstreifen: 6 px (kleinste Rolle). */
     .entwurf{ border:1px solid var(--sand); border-radius:6px; padding:12px 16px;
@@ -164,15 +181,19 @@
   </style>
 </head>
 <body>
+  <a class="sprung" href="#inhalt">Siglir al cuntegn</a>
   <div class="rahmen">
     <header>
-      <a class="marke" href="/"><svg viewBox="0 0 500 540" aria-hidden="true"><path d="M 0 190 C 0 169 7 152 22 138 L 89 78 C 102 66 119 65 131 78 C 177 122 206 136 270 153 C 299 163 321 172 302 193 C 284 208 228 224 182 242 C 128 264 92 294 92 330 L 92 467 C 92 529 0 529 0 468 Z" fill="currentColor"/><path d="M 176 92 L 265 7 C 278 -4 294 -3 307 10 L 392 110 C 405 101 421 96 434 110 L 479 154 C 493 168 500 186 500 205 L 500 280 C 455 234 433 196 379 175 C 335 157 282 143 240 127 C 216 118 194 105 176 92 Z" fill="currentColor"/><path d="M 200 331 C 200 286 269 248 322 242 C 410 230 500 278 500 349 C 500 414 431 467 328 467 L 328 375 C 328 345 275 312 275 351 L 275 529 C 275 562 200 563 200 517 Z" fill="currentColor"/></svg>Maloja&nbsp;Plana</a>
+      <div class="kopfzeile">
+        <a class="marke" href="/"><svg viewBox="0 0 500 540" aria-hidden="true"><path d="M 0 190 C 0 169 7 152 22 138 L 89 78 C 102 66 119 65 131 78 C 177 122 206 136 270 153 C 299 163 321 172 302 193 C 284 208 228 224 182 242 C 128 264 92 294 92 330 L 92 467 C 92 529 0 529 0 468 Z" fill="currentColor"/><path d="M 176 92 L 265 7 C 278 -4 294 -3 307 10 L 392 110 C 405 101 421 96 434 110 L 479 154 C 493 168 500 186 500 205 L 500 280 C 455 234 433 196 379 175 C 335 157 282 143 240 127 C 216 118 194 105 176 92 Z" fill="currentColor"/><path d="M 200 331 C 200 286 269 248 322 242 C 410 230 500 278 500 349 C 500 414 431 467 328 467 L 328 375 C 328 345 275 312 275 351 L 275 529 C 275 562 200 563 200 517 Z" fill="currentColor"/></svg>Maloja&nbsp;Plana</a>
+        <nav class="sprachwahl" aria-label="Lingua"><a href="/rechtliches/" hreflang="de" lang="de">Deutsch</a> · <a href="/fr/rechtliches/" hreflang="fr" lang="fr">Français</a> · <a href="/it/rechtliches/" hreflang="it" lang="it">Italiano</a> · <a href="/en/rechtliches/" hreflang="en" lang="en">English</a> · <span aria-current="true">Rumantsch</span></nav>
+      </div>
       <nav class="krume" aria-label="Vus essas qua">
         <a href="/">Entrada</a> › Chaussas giuridicas
       </nav>
     </header>
 
-    <main>
+    <main id="inhalt" tabindex="-1">
       <p class="entwurf" role="note">Questa translaziun n’è anc betg vegnida legida d’ina persuna. Decisiv è il text tudestg.</p>
       <h1>Impressum, protecziun da datas e exclusiun da responsabladad</h1>
       <p class="vorspann">Questa pagina vala per malojaplana.ch e per las paginas explicativas publicas. Per l’applicaziun sezza vala ultra da quai la decleraziun detagliada davart la protecziun da datas, che stat en l’applicaziun sut «Protecziun da datas e chaussas giuridicas» — era ella senza code d’access. Liantas èn las versiuns publitgadas: questa pagina per malojaplana.ch e las paginas explicativas, il text en l’applicaziun per l’applicaziun. Las versiuns da lavur en il code da funtauna public (docs/legal) èn sbozs e cumprova da l’origin, betg la versiun lianta.</p>
@@ -228,19 +249,19 @@
     </main>
 
     <footer>
-      <p>Maloja Plana è in project da Stebler Studios, Basilea ·
-      <a href="mailto:info@malojaplana.ch">info@malojaplana.ch</a></p>
-      <p>Da funtauna averta sut
-      <a href="https://www.gnu.org/licenses/agpl-3.0.html" rel="noopener">AGPL-3.0</a> ·
-      <a href="https://github.com/steblerstudios/maloja-plana" rel="noopener">Code da funtauna sin GitHub</a></p>
-      <p><a href="/rm/rechtliches/">Impressum, protecziun da datas e exclusiun da responsabladad</a> —
-      legibel senza code d’access.</p>
-      <!-- Melde-Weg VOR dem Beta-Gate. Die Adresse steht schon oben als Kontakt; hier
-           mit Betreff, damit eine Meldung im Postfach als solche erkennbar ist und nicht
-           zwischen allgemeinen Anfragen untergeht. Kein Formular: das waere ein
-           Datenabfluss und widerspricht local-first / CSP self-only. -->
-      <p><a href="mailto:info@malojaplana.ch?subject=Maloja%20Plana%3A%20Annunziar%20in%20problem">Annunziar in problem</a></p>
+      <!-- Melde-Weg VOR dem Beta-Gate: die Adresse sichtbar als Text, dazu der Link mit Betreff,
+           damit eine Meldung im Postfach als solche erkennbar ist und nicht zwischen allgemeinen
+           Anfragen untergeht. Kein Formular: das waere ein Datenabfluss und widerspricht
+           local-first / CSP self-only. -->
+      <p class="fuss-hilfe"><a href="mailto:info@malojaplana.ch">info@malojaplana.ch</a> ·
+      <a href="mailto:info@malojaplana.ch?subject=Maloja%20Plana%3A%20Annunziar%20in%20problem">Annunziar in problem</a></p>
+      <ul class="fuss-recht">
+        <li><a href="/rm/rechtliches/">Impressum, protecziun da datas e exclusiun da responsabladad</a> — legibel senza code d’access.</li>
+        <li>Da funtauna averta sut <a href="https://www.gnu.org/licenses/agpl-3.0.html" rel="noopener">AGPL-3.0</a></li>
+        <li><a href="https://github.com/steblerstudios/maloja-plana" rel="noopener">Code da funtauna sin GitHub</a></li>
+      </ul>
       <p class="sprachen">Lingua: <a href="/rechtliches/" hreflang="de" lang="de">Deutsch</a> · <a href="/fr/rechtliches/" hreflang="fr" lang="fr">Français</a> · <a href="/it/rechtliches/" hreflang="it" lang="it">Italiano</a> · <a href="/en/rechtliches/" hreflang="en" lang="en">English</a> · <span aria-current="true">Rumantsch</span></p>
+      <p class="absender">Ina purschida independenta da Stebler Studios</p>
     </footer>
   </div>
 </body>

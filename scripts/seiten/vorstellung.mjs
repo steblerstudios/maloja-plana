@@ -1324,7 +1324,7 @@ ${GERAETE.map((g, i) => `            <label for="g${i + 1}" style="--x:${g.x}; -
       <div class="fuss-spalten">
         <div class="fuss-marke">
           <a class="marke" href="#inhalt" aria-label="Maloja Plana, nach oben">${MARKE}Maloja&nbsp;Plana</a>
-          <p>Ein Schweizer Lebensordner. Ein Projekt von Stebler Studios, Basel.</p>
+          <p>Ein Schweizer Lebensordner.</p>
           <p><a href="mailto:info@malojaplana.ch">info@malojaplana.ch</a></p>
         </div>
         <nav aria-labelledby="f-entdecken">
@@ -1358,6 +1358,8 @@ ${GERAETE.map((g, i) => `            <label for="g${i + 1}" style="--x:${g.x}; -
         <p>Die Bilder der Reise sind KI-gemalt, eine freie Darstellung des Malojapasses.</p>
         <p>Diese Seite gibt es auf Deutsch. Die App lässt sich auch auf Englisch, Französisch, Italienisch und Rätoromanisch (noch provisorisch) einstellen.</p>
         <p>Orientierungshilfe auf Basis öffentlicher Informationen — keine Rechts- oder Finanzberatung. Massgebend ist die zuständige Stelle.</p>
+        <!-- Absender als letzte Zeile, gleich in allen Produkten (Studio-Standard, Entscheid 29.11.2026). -->
+        <p class="absender">Ein unabhängiges Angebot von Stebler Studios</p>
       </div>
     </div>
   </footer>
