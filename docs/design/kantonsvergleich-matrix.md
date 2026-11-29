@@ -199,6 +199,9 @@ Ort des Sets für Familie und Vorsorge.
 
 ## 7 · Volle Kandidatenlisten (alle ⚪, nichts geprüft)
 
+⟨29.11.2026 abends, Stebler Studios auf den Vorschlag «B1, B3, V5 dazu»: «alle oder» → **alle Kandidaten B1–B7 und
+V1–V7 prüfen lassen**, danach wählen.⟩
+
 ### 7a · Behörden (Zwetschge)
 
 | Nr | Kandidat | Mögliche Quelle | Bildart | Einschätzung |
