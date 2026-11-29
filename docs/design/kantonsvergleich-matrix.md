@@ -197,6 +197,13 @@ Ort des Sets für Familie und Vorsorge.
 - **Vorsorge:** «was sonst noch gibt, Steuer auf Kapitalbezug, Pflegeheim: Kosten pro Tag, Kantonale Zuschüsse
   zur EL» → alle drei erheben **und** weitere Kandidaten zeigen (7b).
 
+⟨29.11.2026 abends, Antwort der Sitzung «Ausbildung & Arbeit nach Bauplan»⟩ Feiertage passen als dritter Vergleich.
+Der Bau folgt dort erst nach Sophies Ja, als **eigenes Bauteil (Liste)**, keine Kachelkarte, denn die Daten liegen nur in
+`kantonsatlas/daten/feiertage.json`. Gebaut ist in #940: Mindestlohn als **Münzen**, Arbeitslosenquote als **Häuser**,
+über den geöffneten `KantonsVergleich` von Behörden.
+⚠️ **Widerspruch zu den Entscheiden vom 29.11.:** Häuschen gehören nur zu Wohnen, und Münzen in Gold stehen für die
+Steuer bei Finanzen. Für Arbeit braucht es zwei andere Formen in Haselnuss. **Entscheid nötig.**
+
 ## 7 · Volle Kandidatenlisten (alle ⚪, nichts geprüft)
 
 ⟨29.11.2026 abends, Stebler Studios auf den Vorschlag «B1, B3, V5 dazu»: «alle oder» → **alle Kandidaten B1–B7 und
