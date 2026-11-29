@@ -110,7 +110,7 @@ export const SEITEN_ZEICHEN = {
   betreibung: { zeichen: 'minus', mit: 'behoerden' },
   sozialhilfe: { zeichen: 'schirm', mit: 'behoerden' },
   selbstmahnen: { zeichen: 'pfeilHerein', mit: null },
-  mindestlohn: { zeichen: 'waage', mit: 'arbeit' }, // Abschnitt der Kapitelseite Finanzen (Schlüssel, nicht Ansicht)
+  mindestlohn: { zeichen: 'waage', mit: 'arbeit' }, // Schlüssel, nicht Ansicht. Seit 29.11.2026 im Kapitel Ausbildung & Arbeit zu Hause (Meterstab, Kantonskarte mit Waagen)
   // ── Versicherungen & Vorsorge · Ast Versicherungen ──
   kkerst: { zeichen: 'plus', mit: 'gesundheit' },
   kvgwechsel: { zeichen: 'wechselpfeile', mit: 'gesundheit' },

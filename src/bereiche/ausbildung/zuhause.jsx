@@ -224,9 +224,11 @@ export const AusbildungZuhause = ({ palette, t, ausbildung, allData, onNavigate,
     // 3 · Quellen und der Weg zum Stundenlohn (dort der Mindestlohn je Stunde, mit Kantonskarte).
     h('div', { 'data-teil': 'treppenhaus-quellen', style: { marginTop: space.sm + 'px' } }, h(Belege, { palette, t, zeile: t('ausbildungZuhause.quellen') })),
     // 4 · Kanton im Vergleich (C1, 29.11.2026): Kacheln mit kleiner Karte wie bei Behörden. Der Mindestlohn gilt am Arbeitsort.
+    // Formen (29.11.2026): Häuschen nur bei Wohnen, Münzen nur bei der Steuer — hier die Waage (Zeichen des Mindestlohns)
+    // und der Helm (Leitform des Kapitels), in Haselnuss.
     h('div', { 'data-teil': 'ausbildung-vergleich', style: { marginTop: space.md + 'px' } },
       h('div', { 'data-teil': 'vergleich-titel', style: { margin: space.lg + 'px 0 ' + space.xs + 'px', fontSize: text.sm, fontWeight: weight.semi, color: palette.text } }, t('ausbildungZuhause.vergleich.titel')),
-      h(KantonsVergleich, { palette, t, kanton: arbeitsKanton(allData).kanton || '', isDarkMode, ebenen: ['mindestlohn', 'alq'], formen: { mindestlohn: 'muenze', alq: 'haus' },
+      h(KantonsVergleich, { palette, t, kanton: arbeitsKanton(allData).kanton || '', isDarkMode, ebenen: ['mindestlohn', 'alq'], formen: { mindestlohn: 'waage', alq: 'helm' },
         texte: 'ausbildungZuhause.vergleich', ohneRang: ['mindestlohn'],
         // Die Atlastexte sind deutsch: Wörter aus den Übersetzungen, Zahlen aus dem Atlas.
         wertText: (key, v) => key !== 'mindestlohn' ? v.text : v.s === 1 ? t('ausbildungZuhause.vergleich.keinMindestlohn')

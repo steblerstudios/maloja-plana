@@ -173,7 +173,7 @@ export const KantonsVergleich = ({ palette, t, kanton, isDarkMode, ebenen = VERG
       satz: k.ch ? t(allgemein + '.schweizWert', { ch: k.ch }) : t(texte + '.' + key + 'Satz', { n: anzahlMit }),
       gross: h(React.Fragment, null,
         ihr && h('p', { 'data-teil': 'vergleich-ihr', style: { margin: '0 0 ' + space.sm + 'px', fontSize: text.sm, color: palette.text, lineHeight: leading.normal } },
-          h('span', { style: { fontWeight: weight.semi } }, name + ': ' + ihr + '.'), ' ' + rangSatz),
+          h('span', { style: { fontWeight: weight.semi } }, name + ': ' + ihr + '.'), rangSatz ? ' ' + rangSatz : ''),
         h(Kachelkarte, { palette, t, kanton, isDarkMode, farbe, form: formen[key], teil: 'vergleich-' + key, aria: t(allgemein + '.aria', { titel, kanton: name || '–', wert: ihr || '–' }) }),
         h('div', { style: { display: 'flex', flexWrap: 'wrap', gap: '2px ' + space.sm + 'px', marginTop: space.xs + 'px' } },
           (k.spannen || []).map((sp) => h('span', { key: sp.s, style: { ...klein, display: 'inline-flex', alignItems: 'center', gap: '4px' } },

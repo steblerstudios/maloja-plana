@@ -116,13 +116,33 @@ describe('Bauplan Ausbildung & Arbeit · Meterstab mit allen Marken (Runde 4)', 
 });
 
 describe('Bauplan Ausbildung & Arbeit · Kanton im Vergleich (C1)', () => {
-  it('der Vergleich steht unter den Quellen, mit eigenem Titel, Mindestlohn als Münzen, Arbeitslosenquote als Häuser', () => {
+  it('der Vergleich steht unter den Quellen, mit eigenem Titel, Mindestlohn als Waage, Arbeitslosenquote als Helm (keine Häuser, keine Münzen)', () => {
     const html = kapitel(DEMO_DATA);
     expect(html).toContain('data-teil="ausbildung-vergleich"');
     expect(html).toContain('Mindestlohn und Arbeitsmarkt im Vergleich');
     const z = lies('bereiche/ausbildung/zuhause.jsx');
-    expect(z).toMatch(/ebenen: \['mindestlohn', 'alq'\], formen: \{ mindestlohn: 'muenze', alq: 'haus' \}/);
+    expect(z).toMatch(/ebenen: \['mindestlohn', 'alq'\], formen: \{ mindestlohn: 'waage', alq: 'helm' \}/);
+    expect(z).not.toMatch(/mindestlohn: 'muenze'|alq: 'haus'/);
     expect(z).toContain("ohneRang: ['mindestlohn']");
+  });
+});
+
+describe('Bauplan Ausbildung & Arbeit · Formen der Kantonskarte (29.11.2026)', () => {
+  it('Waage und Helm zeichnen je Kanton eine eigene Gestalt; die Waage schreibt das Kürzel in Textfarbe', async () => {
+    const { Kachelkarte } = await import('../bereiche/wohnen/bilder.jsx');
+    const farbe = () => ({ fill: '#6D522D', s: 4, hellSchrift: true });
+    for (const form of ['waage', 'helm']) {
+      const svg = renderToStaticMarkup(React.createElement(Kachelkarte, { palette: LIGHT_PALETTE, t, kanton: 'ZH', isDarkMode: false, farbe, form }));
+      expect((svg.match(new RegExp('data-form="' + form + '"', 'g')) || []).length, form).toBe(26);
+    }
+    const waage = renderToStaticMarkup(React.createElement(Kachelkarte, { palette: LIGHT_PALETTE, t, kanton: 'ZH', isDarkMode: false, farbe, form: 'waage' }));
+    expect(waage).not.toContain('fill="' + LIGHT_PALETTE.surface + '">ZH');
+  });
+});
+
+describe('Bauplan Ausbildung & Arbeit · Vergleich ohne Rang', () => {
+  it('ohne Rang-Satz steht nichts nach dem Wert (gesehen 29.11.2026: «Zürich: keiner. null»)', () => {
+    expect(lies('bereiche/behoerden/zuhause.jsx')).toContain("rangSatz ? ' ' + rangSatz : ''");
   });
 });
 

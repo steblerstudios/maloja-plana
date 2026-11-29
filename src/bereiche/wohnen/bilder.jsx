@@ -175,6 +175,9 @@ const KACHEL = { b: 26, h: 18, dach: 7, abstand: 3 };
 const STUFEN_MASS = { 1: 0.7, 2: 0.8, 3: 0.9, 4: 1 };
 // `form` (Stebler Studios 23.11.2026, Behörden «Kanton im Vergleich»): jede Ebene ihre eigene Gestalt statt Häuser —
 // 'haus' (Standard, Wohnen) · 'muenze' (Steuern, Goldmünze) · 'schirm' (Sozialhilfe) · 'puzzle' (EL, «ergänzt, was fehlt»).
+// Ausbildung & Arbeit (Stebler Studios 29.11.2026, «hat mindest lohn nicht ein icon? und die arbeitslosen quote gerne der
+// helm»): 'waage' (Mindestlohn, das Zeichen aus seitenZeichen.js) · 'helm' (Arbeitslosenquote, Leitform des Kapitels).
+// `aussen`: das Kürzel steht neben der Füllung (Waage), darum immer in Textfarbe.
 // Alle stehen in derselben Zelle (26 × 25 Einheiten), damit Lage und Kürzel gleich bleiben. `f.rand`: eigene Randfarbe
 // (Goldrand der Münzen), sonst die Füllfarbe wie bisher.
 const kachelForm = (form, x, oben) => {
@@ -182,6 +185,24 @@ const kachelForm = (form, x, oben) => {
   if (form === 'muenze') return { d: 'M' + mx + ' ' + y0 + 'a12.5 12.5 0 1 0 0.01 0Z', textY: (y0 + y1) / 2, ring: { cx: mx, cy: (y0 + y1) / 2, r: 10 } };
   if (form === 'schirm') return { d: 'M' + x + ' ' + (y0 + 15) + 'Q' + x + ' ' + y0 + ' ' + mx + ' ' + y0 + 'Q' + (x + KACHEL.b) + ' ' + y0 + ' ' + (x + KACHEL.b) + ' ' + (y0 + 15) + 'Z',
     textY: y0 + 12, griff: 'M' + mx + ' ' + (y0 + 15) + 'V' + (y1 - 2) + 'Q' + mx + ' ' + y1 + ' ' + (mx - 3) + ' ' + y1 };
+  if (form === 'helm') {
+    // Kuppel mit Krempe, in der Zelle stehend; das Kürzel in der Kuppel.
+    return { d: 'M' + x + ' ' + y1 + 'H' + (x + KACHEL.b) + 'V' + (y1 - 4) + 'H' + (x + KACHEL.b - 3) + 'Q' + (x + KACHEL.b - 3) + ' ' + y0 + ' ' + mx + ' ' + y0
+      + 'Q' + (x + 3) + ' ' + y0 + ' ' + (x + 3) + ' ' + (y1 - 4) + 'H' + x + 'Z', textY: (y0 + y1) / 2 + 2 };
+  }
+  if (form === 'waage') {
+    // Zwei Schalen gefüllt, Balken, Säule und Schnüre als Linie (griff); das Kürzel unter den Schalen (ohne Fuss, sonst
+    // schnitte er ins Kürzel, gesehen 29.11.2026).
+    const s = y0 + 10;
+    return {
+      d: 'M' + (x + 1) + ' ' + s + 'H' + (x + 10) + 'Q' + (x + 5.5) + ' ' + (s + 6) + ' ' + (x + 1) + ' ' + s + 'Z'
+        + 'M' + (x + 16) + ' ' + s + 'H' + (x + 25) + 'Q' + (x + 20.5) + ' ' + (s + 6) + ' ' + (x + 16) + ' ' + s + 'Z',
+      griff: 'M' + (x + 3) + ' ' + (y0 + 4) + 'H' + (x + 23) + 'M' + mx + ' ' + (y0 + 2) + 'V' + (y0 + 12)
+        + 'M' + (x + 3) + ' ' + (y0 + 4) + 'L' + (x + 1.5) + ' ' + s + 'M' + (x + 3) + ' ' + (y0 + 4) + 'L' + (x + 9.5) + ' ' + s
+        + 'M' + (x + 23) + ' ' + (y0 + 4) + 'L' + (x + 16.5) + ' ' + s + 'M' + (x + 23) + ' ' + (y0 + 4) + 'L' + (x + 24.5) + ' ' + s,
+      textY: y0 + 20.5, aussen: true,
+    };
+  }
   if (form === 'puzzle') {
     const r = x + 21, oy = y0 + 5, my = (oy + y1) / 2;
     return { d: 'M' + x + ' ' + oy + 'H' + (x + 7) + 'a3.5 3.5 0 0 1 7 0H' + r + 'V' + (my - 3.5) + 'a3.5 3.5 0 0 1 0 7V' + y1 + 'H' + x + 'Z', textY: my, textX: x + 10.5 };
@@ -222,7 +243,7 @@ export const Kachelkarte = ({ palette, t, kanton, gefuellt = [], isDarkMode, far
           g.ring && h('circle', { ...g.ring, fill: 'none', stroke: randFarbe, strokeWidth: 0.75, opacity: 0.7 }),
           g.griff && h('path', { d: g.griff, fill: 'none', stroke: voll ? (f.rand || palette.mid) : palette.border, strokeWidth: 1.5, strokeLinecap: 'round' })),
         !mini && h('text', { x: g.textX ?? x + KACHEL.b / 2, y: g.textY + schrift * 0.35, textAnchor: 'middle', fontSize: schrift,
-          fill: voll && f.hellSchrift && !klein ? palette.surface : voll || ihr ? palette.text : palette.mid }, k));
+          fill: voll && f.hellSchrift && !klein && !g.aussen ? palette.surface : voll || ihr ? palette.text : palette.mid }, k));
     }));
 };
 
