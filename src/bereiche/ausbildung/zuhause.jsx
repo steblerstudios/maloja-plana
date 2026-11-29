@@ -30,7 +30,8 @@ import { getCantonName } from '../../config/kantonPLZ.js';
 // Ersetzt im Kapitel das Lohn-Barometer (LohnImKapitel) und die drei kleinen Kacheln Dienstjahre · Ferien · Pensum.
 
 const SPRACHE = { de: 'de-CH', fr: 'fr-CH', it: 'it-CH', en: 'en-GB', rm: 'de-CH' };
-const zahlStil = { fontSize: text['2xl'], fontWeight: weight.semi, lineHeight: 1.1, fontVariantNumeric: 'tabular-nums' };
+// Grösser als bei Wohnen und Behörden (Stebler Studios 29.11.2026: «die Zahlen grösser oder?»).
+const zahlStil = { fontSize: text['3xl'], fontWeight: weight.semi, lineHeight: 1.1, fontVariantNumeric: 'tabular-nums' };
 // Spaltenbreite wie Wohnen und Behörden (BILD 190), der Meterstab mit seinen Beschriftungen breiter. Alle drei Bilder stehen
 // auf demselben Boden (HOCH); auf dem Telefon rutschen sie untereinander.
 const BILD = 190;
@@ -91,9 +92,13 @@ export const AusbildungTreppenhaus = ({ palette, t, lohn, treppe, ferien, pensum
       !s && leerWege.lohn,
       detail(lohnWerte, 'lohn-detail'),
       // Stundenlohn (29.11.2026, «1 und 2 bauen»): der Mindestlohn gilt je Stunde. Bei Netto als Schätzung beschriftet.
-      s && stunde && h('div', { 'data-teil': 'lohn-stunde', 'data-geschaetzt': stunde.geschaetzt ? 'ja' : 'nein', style: { fontSize: text.sm, color: palette.text, marginTop: '2px', lineHeight: leading.normal } },
-        // Fachprüfung 29.11.2026: die Schätzung aus Netto ist nicht rappengenau — ganze Franken, mit dem Weg zum genauen Vergleich.
-        t(stunde.geschaetzt ? 'ausbildungZuhause.stundeGeschaetzt' : 'ausbildungZuhause.stundeBrutto', { chf: stunde.geschaetzt ? zahl(Math.round(stunde.chf)) : zahl(stunde.chf, { stellen: 2 }) })),
+      // Betrag gross (29.11.2026, «die Zahlen grösser»), die Erklärung klein darunter. Fachprüfung 29.11.2026: die Schätzung aus
+      // Netto ist nicht rappengenau — ganze Franken, mit dem Weg zum genauen Vergleich.
+      s && stunde && h('div', { 'data-teil': 'lohn-stunde', 'data-geschaetzt': stunde.geschaetzt ? 'ja' : 'nein', style: { marginTop: space.xs + 'px' } },
+        h('div', { style: { fontSize: text.lg, fontWeight: weight.semi, color: palette.text, fontVariantNumeric: 'tabular-nums', lineHeight: leading.tight } },
+          (stunde.geschaetzt ? '≈ ' : '') + t('ausbildungZuhause.vergleich.proStunde', { wert: stunde.geschaetzt ? zahl(Math.round(stunde.chf)) : zahl(stunde.chf, { stellen: 2 }) })),
+        h('div', { style: { fontSize: text.xs, color: palette.mid, marginTop: '2px', lineHeight: leading.normal } },
+          t(stunde.geschaetzt ? 'ausbildungZuhause.stundeGeschaetzt' : 'ausbildungZuhause.stundeBrutto'))),
       detail(pensumZeile, 'pensum-zeile'),
       s && h(LohnMindestlohnZeilen, { palette, t, state: s }),
       unterLohn),
@@ -188,8 +193,8 @@ export const AusbildungFeiertage = ({ palette, t, kanton, lang = 'de', heute = n
                 return h('li', { key: k, 'data-feiertag': k, 'data-vorbei': vorbei ? 'ja' : 'nein', ...(k === naechster ? { 'data-naechster': 'ja' } : {}),
                   style: { width: '88px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px' } },
                   h('div', { style: { padding: '3px', borderRadius: radius.md + 'px', border: '2px solid ' + (k === naechster ? palette.text : 'transparent'), opacity: vorbei ? 0.45 : 1 } },
-                    iso ? h(Kalenderblatt, { iso, palette, locale: SPRACHE[lang] || 'de-CH', klein: true })
-                      : h('div', { style: { width: '48px', height: '56px', border: '1px dashed ' + palette.border, borderRadius: radius.sm + 'px' } })),
+                    iso ? h(Kalenderblatt, { iso, palette, locale: SPRACHE[lang] || 'de-CH' })
+                      : h('div', { style: { width: '64px', height: '72px', border: '1px dashed ' + palette.border, borderRadius: radius.sm + 'px' } })),
                   h('span', { lang, style: { fontSize: text.xs, color: vorbei ? palette.mid : palette.text, textDecoration: vorbei ? 'line-through' : 'none', textAlign: 'center', lineHeight: leading.tight, maxWidth: '100%', overflowWrap: 'anywhere', hyphens: 'auto' } }, t('feiertage.' + k)),
                   h('span', { style: visuallyHiddenStyle }, [datum, vorbei && t('ausbildungZuhause.feiertage.vorbeiSr'), k === naechster && t('ausbildungZuhause.feiertage.naechsterSr')].filter(Boolean).join(', ')),
                   !iso && h('span', { style: { fontSize: text.xs, color: palette.mid, textAlign: 'center', lineHeight: leading.tight } }, t('ausbildungZuhause.feiertage.ohneDatum')));
@@ -304,7 +309,7 @@ export const AusbildungZuhause = ({ palette, t, ausbildung, allData, onNavigate,
     h('div', { 'data-teil': 'ausbildung-vergleich', style: { marginTop: space.md + 'px' } },
       h('h3', { 'data-teil': 'vergleich-titel', style: { margin: space.lg + 'px 0 ' + space.xs + 'px', fontSize: text.sm, fontWeight: weight.semi, color: palette.text } }, t('ausbildungZuhause.vergleich.titel')),
       ortAnnahme,
-      h(KantonsVergleich, { palette, t, kanton: ort.kanton || '', isDarkMode, ebenen: ['mindestlohn', 'alq'], formen: { mindestlohn: 'waage', alq: 'helm' },
+      h(KantonsVergleich, { palette, t, kanton: ort.kanton || '', isDarkMode, ebenen: ['mindestlohn', 'alq'], formen: { mindestlohn: 'waage', alq: 'helm' }, gross: true,
         texte: 'ausbildungZuhause.vergleich', ohneRang: ['mindestlohn'],
         // Die Atlastexte sind deutsch: Wörter aus den Übersetzungen, Zahlen aus dem Atlas.
         // Tessin (Fachprüfung 29.11.2026): der Satz hängt von der Branche ab (20.00–20.50, lohnCheck.js), 20.00 ist der untere Wert.

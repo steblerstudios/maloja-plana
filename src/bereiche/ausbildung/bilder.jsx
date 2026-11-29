@@ -71,26 +71,29 @@ export const Meterstab = ({ palette, state = null, groesse = 'gross', fillColor,
   // Beschriftungen (gross, mit Lohn). Links: Ihr Lohn, Mindestlohn, Bereichsnamen. Rechts: Median, Branche, P90, P10.
   if (!klein && state && beschriftung) {
     const b = beschriftung;
-    const schrift = (teil, s, x, yy, anker, farbe, fett = false, gr = 12) => h('text', { key: 'b-' + teil, 'data-beschriftung': teil, x, y: yy, textAnchor: anker, fontSize: gr, fontWeight: fett ? 600 : 400, fill: farbe }, s);
+    const schrift = (teil, s, x, yy, anker, farbe, fett = false, gr = 14) => h('text', { key: 'b-' + teil, 'data-beschriftung': teil, x, y: yy, textAnchor: anker, fontSize: gr, fontWeight: fett ? 600 : 400, fill: farbe }, s);
     const links = [{ teil: 'sie', y: y(state.incomeVergleich) }];
     if (state.mindestlohn && state.mindestlohn.monat < max) links.push({ teil: 'mindestlohn', y: y(state.mindestlohn.monat) });
     const grenzen = [min, p10, state.median, p90, max];
-    b.zonen.forEach((_, i) => links.push({ teil: 'zone' + i, y: y((grenzen[i] + grenzen[i + 1]) / 2), i }));
-    for (const m of ohneUeberlappung(links, 32)) {
+    // Der untere Bereich reicht bis zum Median, wo meist auch Ihr Lohn steht: seinen Namen weiter unten setzen (29.11.2026,
+    // grössere Schrift), damit beide Platz haben.
+    const lage = [0.5, 0.3, 0.5, 0.5];
+    b.zonen.forEach((_, i) => links.push({ teil: 'zone' + i, y: y(grenzen[i] + (grenzen[i + 1] - grenzen[i]) * lage[i]), i }));
+    for (const m of ohneUeberlappung(links, 36)) {
       if (m.teil === 'sie') {
-        kinder.push(schrift('sie', b.sie + ' ' + betrag(state.incomeVergleich), G.x - 10, m.y + 4, 'end', palette.text, true, 13));
-        kinder.push(schrift('sie-100', b.auf100, G.x - 10, m.y + 18, 'end', palette.mid, false, 11));
-      } else if (m.teil === 'mindestlohn') kinder.push(schrift('mindestlohn', b.mindestlohn, G.x - 24, m.y + 4, 'end', palette.mid, false, 12));
+        kinder.push(schrift('sie', b.sie + ' ' + betrag(state.incomeVergleich), G.x - 10, m.y + 5, 'end', palette.text, true, 16));
+        kinder.push(schrift('sie-100', b.auf100, G.x - 10, m.y + 21, 'end', palette.mid, false, 12));
+      } else if (m.teil === 'mindestlohn') kinder.push(schrift('mindestlohn', b.mindestlohn, G.x - 24, m.y + 5, 'end', palette.mid, false, 13));
       else {
         // Bereich mit seinen Beträgen darunter (Stebler Studios 29.11.2026: «bei den oberen Zehntel, unterer Bereich gerne noch Zahlen dazu»).
-        kinder.push(schrift(m.teil, b.zonen[m.i], G.x - 10, m.y, 'end', palette.mid, false, 12));
-        if (b.spannen) kinder.push(schrift(m.teil + '-betrag', b.spannen[m.i], G.x - 10, m.y + 14, 'end', palette.mid, false, 11));
+        kinder.push(schrift(m.teil, b.zonen[m.i], G.x - 10, m.y, 'end', palette.mid, false, 13));
+        if (b.spannen) kinder.push(schrift(m.teil + '-betrag', b.spannen[m.i], G.x - 10, m.y + 16, 'end', palette.text, false, 14));
       }
     }
     const rechts = [{ teil: 'median', y: y(state.median) - 8 }];
     if (brancheLohn && brancheLohn < max) rechts.push({ teil: 'branche', y: y(brancheLohn) + 14 });
-    for (const m of ohneUeberlappung(rechts, 16)) {
-      if (m.teil === 'median') kinder.push(schrift('median', b.median + ' ' + betrag(state.median), G.punktX + 12, m.y, 'start', palette.text, true));
+    for (const m of ohneUeberlappung(rechts, 20)) {
+      if (m.teil === 'median') kinder.push(schrift('median', b.median + ' ' + betrag(state.median), G.punktX + 12, m.y, 'start', palette.text, true, 15));
       else if (m.teil === 'branche') kinder.push(schrift('branche', b.branche + ' ' + betrag(brancheLohn), G.punktX + 12, m.y, 'start', palette.mid));
     }
     for (const g of [p10, p90]) kinder.push(h('line', { key: 'grenze' + g, x1: G.x + G.b, x2: G.x + G.b + 5, y1: y(g), y2: y(g), stroke: palette.mid, strokeWidth: 1.5 }));

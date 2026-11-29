@@ -203,9 +203,9 @@ describe('Bauplan Ausbildung & Arbeit · Feiertage am Arbeitsort (dritter Vergle
 describe('Bauplan Ausbildung & Arbeit · Ideen 1 und 2 (29.11.2026)', () => {
   it('Stundenlohn unter dem Meterstab: bei Netto (Maria) als Schätzung, bei Brutto ohne', () => {
     const netto = kapitel(DEMO_DATA);
-    expect(netto).toMatch(/data-teil="lohn-stunde" data-geschaetzt="ja"[^>]*>≈ CHF \d+ pro Stunde, aus dem geschätzten Bruttolohn\. Für einen Vergleich mit dem Mindestlohn den Bruttolohn erfassen\./);
+    expect(netto).toMatch(/data-teil="lohn-stunde" data-geschaetzt="ja"[\s\S]*?>≈ CHF \d+ pro Stunde<[\s\S]*?Aus dem geschätzten Bruttolohn\. Für einen Vergleich mit dem Mindestlohn den Bruttolohn erfassen\./);
     const brutto = kapitel(mit({ finanzen: { monthlyIncome: '7000', incomeType: 'brutto' } }));
-    expect(brutto).toMatch(/data-teil="lohn-stunde" data-geschaetzt="nein"[^>]*>CHF 38\.46 pro Stunde/);
+    expect(brutto).toMatch(/data-teil="lohn-stunde" data-geschaetzt="nein"[\s\S]*?>CHF 38\.46 pro Stunde</);
   });
   it('Spiegel am Rand: über die Stelle versichert, mit Weg zu Versicherungen; ohne Angaben kein Spiegel', () => {
     const rand = kapitel(DEMO_DATA).split('data-teil="ausbildung-rand"')[1];

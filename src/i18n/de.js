@@ -2919,8 +2919,8 @@ export default {
     // Runde 4/5 (29.11.2026): Meterstab beschriftet, Kanton im Vergleich, Rand mit Zeichen.
     meterSie: { sie: "Sie", du: "Du" },
     meterAuf100: "auf 100 % gerechnet",
-    stundeBrutto: "CHF {chf} pro Stunde (Monatslohn ÷ Stunden)",
-    stundeGeschaetzt: "≈ CHF {chf} pro Stunde, aus dem geschätzten Bruttolohn. Für einen Vergleich mit dem Mindestlohn den Bruttolohn erfassen.",
+    stundeBrutto: "Monatslohn ÷ Stunden",
+    stundeGeschaetzt: "Aus dem geschätzten Bruttolohn. Für einen Vergleich mit dem Mindestlohn den Bruttolohn erfassen.",
     meterBis: "bis {b}",
     meterAb: "ab {b}",
     vergleich: {

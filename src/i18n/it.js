@@ -2901,8 +2901,8 @@ export default {
     // Runde 4/5 (29.11.2026): Meterstab beschriftet, Kanton im Vergleich, Rand mit Zeichen.
     meterSie: { sie: "Lei", du: "Tu" },
     meterAuf100: "calcolato al 100 %",
-    stundeBrutto: "CHF {chf} all’ora (salario mensile ÷ ore)",
-    stundeGeschaetzt: "≈ CHF {chf} all’ora, dal salario lordo stimato. Per un confronto con il salario minimo, registrare il salario lordo.",
+    stundeBrutto: "Salario mensile ÷ ore",
+    stundeGeschaetzt: "Dal salario lordo stimato. Per un confronto con il salario minimo, registrare il salario lordo.",
     meterBis: "fino a {b}",
     meterAb: "da {b}",
     vergleich: {

@@ -2901,8 +2901,8 @@ export default {
     // Runde 4/5 (29.11.2026): Meterstab beschriftet, Kanton im Vergleich, Rand mit Zeichen.
     meterSie: { sie: "You", du: "You" },
     meterAuf100: "based on 100 %",
-    stundeBrutto: "CHF {chf} per hour (monthly wage ÷ hours)",
-    stundeGeschaetzt: "≈ CHF {chf} per hour, from the estimated gross wage. To compare with the minimum wage, enter the gross wage.",
+    stundeBrutto: "Monthly wage ÷ hours",
+    stundeGeschaetzt: "From the estimated gross wage. To compare with the minimum wage, enter the gross wage.",
     meterBis: "up to {b}",
     meterAb: "from {b}",
     vergleich: {

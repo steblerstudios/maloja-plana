@@ -134,7 +134,8 @@ const GOLD = {
 // Karten, `texte` ist der Ort der eigenen Texte (Titel, Einstieg, Satz, Legende), `allgemein` der Ort der gemeinsamen
 // (Fehler, aria, Rang, Schweizer Wert). `ohneRang`: Ebenen ohne Zahl (Mindestlohn: gibt es / gibt es nicht) — kein Rang-Satz.
 // `wertText(key, wert)` und `spanneText(key, spanne)`: Atlastexte in Wörtern («kein kantonaler Mindestlohn», «bis») übersetzen.
-export const KantonsVergleich = ({ palette, t, kanton, isDarkMode, ebenen = VERGLEICH, formen = FORM, texte = 'behoerdenZuhause.vergleich', allgemein = 'behoerdenZuhause.vergleich', ohneRang = [], wertText = null, spanneText = null }) => {
+// `gross` (Ausbildung & Arbeit, 29.11.2026, «die Zahlen grösser»): Wert der Kachel und Kantonskürzel grösser.
+export const KantonsVergleich = ({ palette, t, kanton, isDarkMode, ebenen = VERGLEICH, formen = FORM, texte = 'behoerdenZuhause.vergleich', allgemein = 'behoerdenZuhause.vergleich', ohneRang = [], wertText = null, spanneText = null, gross = false }) => {
   const h = React.createElement;
   const [aktiv, setAktiv] = useState(ebenen[0]);
   const [daten, setDaten] = useState(null);
@@ -174,7 +175,7 @@ export const KantonsVergleich = ({ palette, t, kanton, isDarkMode, ebenen = VERG
       gross: h(React.Fragment, null,
         ihr && h('p', { 'data-teil': 'vergleich-ihr', style: { margin: '0 0 ' + space.sm + 'px', fontSize: text.sm, color: palette.text, lineHeight: leading.normal } },
           h('span', { style: { fontWeight: weight.semi } }, name + ': ' + ihr + '.'), rangSatz ? ' ' + rangSatz : ''),
-        h(Kachelkarte, { palette, t, kanton, isDarkMode, farbe, form: formen[key], teil: 'vergleich-' + key, aria: t(allgemein + '.aria', { titel, kanton: name || '–', wert: ihr || '–' }) }),
+        h(Kachelkarte, { palette, t, kanton, isDarkMode, farbe, form: formen[key], teil: 'vergleich-' + key, kuerzelGross: gross, aria: t(allgemein + '.aria', { titel, kanton: name || '–', wert: ihr || '–' }) }),
         h('div', { style: { display: 'flex', flexWrap: 'wrap', gap: '2px ' + space.sm + 'px', marginTop: space.xs + 'px' } },
           (k.spannen || []).map((sp) => h('span', { key: sp.s, style: { ...klein, display: 'inline-flex', alignItems: 'center', gap: '4px' } },
             h('span', { 'aria-hidden': 'true', style: { width: '12px', height: '10px', borderRadius: radius.hair + 'px', background: stufen[sp.s], display: 'inline-block' } }), String(spanneText ? spanneText(key, sp) : sp.text).replace(/'/g, '’')))),
@@ -198,7 +199,7 @@ export const KantonsVergleich = ({ palette, t, kanton, isDarkMode, ebenen = VERG
         },
           h('span', { style: { fontSize: text.xs, fontWeight: weight.semi, color: palette.mid, lineHeight: leading.tight } }, x.titel),
           h('span', { 'aria-hidden': 'true', style: { display: 'flex', alignItems: 'flex-end', justifyContent: 'center', minHeight: 0 } }, x.mini),
-          h('span', { style: { fontSize: text.lg, fontWeight: weight.semi, color: palette.text, fontVariantNumeric: 'tabular-nums', lineHeight: leading.tight } }, x.zahl),
+          h('span', { style: { fontSize: gross ? text['2xl'] : text.lg, fontWeight: weight.semi, color: palette.text, fontVariantNumeric: 'tabular-nums', lineHeight: leading.tight } }, x.zahl),
           h('span', { style: { ...klein, lineHeight: leading.tight } }, x.satz || ''));
       })),
     // A11y-Prüfung 23.11.2026: die Kacheln steuern diesen Bereich (aria-controls), er trägt den Titel der gewählten.

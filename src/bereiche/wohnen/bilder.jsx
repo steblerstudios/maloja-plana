@@ -216,13 +216,14 @@ const kachelForm = (form, x, oben) => {
   }
   return { d: 'M' + x + ' ' + y1 + 'V' + oben + 'L' + mx + ' ' + y0 + 'L' + (x + KACHEL.b) + ' ' + oben + 'V' + y1 + 'Z', textY: oben + KACHEL.h / 2 };
 };
-export const Kachelkarte = ({ palette, t, kanton, gefuellt = [], isDarkMode, farbe = null, mini = false, teil = 'kachelkarte', aria = null, form = 'haus' }) => {
+// `kuerzelGross` (Ausbildung & Arbeit, 29.11.2026): Kantonskürzel ein Viertel grösser.
+export const Kachelkarte = ({ palette, t, kanton, gefuellt = [], isDarkMode, farbe = null, mini = false, teil = 'kachelkarte', aria = null, form = 'haus', kuerzelGross = false }) => {
   const h = React.createElement;
   const zelleB = KACHEL.b + KACHEL.abstand, zelleH = KACHEL.h + KACHEL.dach + KACHEL.abstand;
   const breite = 8 * zelleB;
   const hoehe = 6 * zelleH;
   const frucht = bereichFillColor('wohnen', isDarkMode) || palette.sage;
-  const schrift = Math.ceil(text.xs * breite / INSTRUMENT_GROESSE.gross * 100) / 100;
+  const schrift = Math.ceil(text.xs * breite / INSTRUMENT_GROESSE.gross * (kuerzelGross ? 1.25 : 1) * 100) / 100;
   const wert = farbe || ((k) => gefuellt.includes(k) ? { fill: frucht, deck: 0.45 } : null);
   return h('svg', {
     viewBox: '0 0 ' + breite + ' ' + hoehe, width: '100%', 'data-teil': teil,

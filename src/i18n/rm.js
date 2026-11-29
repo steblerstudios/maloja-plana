@@ -5202,8 +5202,8 @@ export default {
     // Runde 4/5 (29.11.2026): Meterstab beschriftet, Kanton im Vergleich, Rand mit Zeichen.
     meterSie: { sie: "Vus", du: "Ti" },
     meterAuf100: "quintà sin 100 %",
-    stundeBrutto: "CHF {chf} per ura (paja mensila ÷ uras)",
-    stundeGeschaetzt: "≈ CHF {chf} per ura, ord la paja bruttà stimada. Per cumparegliar cun la paja minimala, registrar la paja bruttà.",
+    stundeBrutto: "Paja mensila ÷ uras",
+    stundeGeschaetzt: "Ord la paja bruttà stimada. Per cumparegliar cun la paja minimala, registrar la paja bruttà.",
     meterBis: "fin {b}",
     meterAb: "a partir da {b}",
     vergleich: {
