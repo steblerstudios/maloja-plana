@@ -33,7 +33,7 @@
 </style>
 </head>
 <body>
-<h1>Zwei Reihen · was in die neuen Reihen kommt</h1>
+<h1>Kantonsvergleich · alle Kapitel</h1>
 <p class="unter">Stand 29.11.2026 abends. Die erste Reihe gilt für alle. Die zweite steht darunter, offen wenn sie passt,
 sonst zugeklappt. Neue Kandidaten sind geprüft: <span class="m neu">Vorschlag</span> = belegt, für alle 26 Kantone ·
 <span class="m erh">erheben</span> = gut, aber erst aus 26 Gesetzen zusammentragen · <span class="m nein">fällt weg</span>.
@@ -48,23 +48,23 @@ const F = { apfel:'#5A7868', kirsche:'#B96470', heidel:'#6E90B0', traube:'#7E6E9
 const K = [
   ['Basis', F.apfel, [
     ['Person · für alle', F.apfel, [
-      ['Lebenserwartung bei Geburt','80,5–83,7 Jahre (M 81,6 / F 85,5), BFS 2018/2023','neu'],
-      ['Amtssprache(n) des Kantons','aus 26 Verfassungen; Kanton ≠ Gemeinde','erh'],
-      ['Frist für die Anmeldung nach dem Umzug','aus 26 Gesetzen','erh'],
+      ['Lebenserwartung bei Geburt','80,5–83,7 Jahre (M 81,6 / F 85,5), BFS 2018/2023','fest'],
+      ['Anmeldefrist nach dem Umzug','23× 14 Tage, TI und VD 8, AI offen','fest'],
+      ['Amtssprache(n) laut Verfassung','15 nennen sie, 11 schweigen','fest'],
       ['Ausländeranteil','13,0–41,9 % (27,7 %), schwach und heikel','nein']]],
     ['Familie · offen mit Kindern', F.kirsche, [
       ['Kinderzulage','',"fest"],['Abzug für Kinderbetreuung','','fest'],['Alimentenbevorschussung','','fest']], true]]],
   ['Versicherungen', F.heidel, [
     ['Versicherungen · für alle', F.heidel, [
       ['Gebäudeversicherung ja/nein','7 Kantone ohne','fest'],
-      ['Hausrat gegen Feuer obligatorisch','nur VD und NW belegt; 24 Gesetze lesen','erh'],
+      ['Hausrat gegen Feuer Pflicht','VD, NW (Anstalt), FR, JU (frei); 22 keine gefunden','neu'],
+      ['dritter Vergleich','wird gesucht','erh'],
       ['Elementar- / Erdbebendeckung','überall gleich, würde doppeln','nein'],
       ['Motorfahrzeugsteuer','keine amtliche Übersicht','nein']]],
     ['Vorsorge · offen ab einem Alter', F.traube, [
       ["Steuer auf Kapitalbezug 100'000 / 500'000",'','fest'],
       ['Pflegeheim: Gesamtkosten pro Tag','','fest'],
-      ['Pflegeheimplätze je 1000 ab 80','139–290 (187), nach Kanton des Heims','neu'],
-      ['Anteil ab 65','16,7–24,3 % (19,8 %), sagt Einzelnen wenig','neu2']], true]]],
+      ['Pflegeheimplätze je 1000 ab 80','139–290 (187), nach Kanton des Heims','fest']], true]]],
   ['Ausbildung & Arbeit', F.baumnuss, [
     ['Arbeit · für alle', F.haselnuss, [
       ['Arbeitslosenquote','Helm','fest'],['Mindestlohn','Waage','fest'],['Feiertage','Liste','fest']]],
@@ -77,10 +77,19 @@ const K = [
     ['Gesundheit · für alle', F.hagebutte, [
       ['Prämie Erwachsene','Koffer','fest'],['Prämienlast','Thermometer','fest'],['Bezugsquote Prämienverbilligung','','fest']]],
     ['Notfall · zugeklappt, bis man ihn braucht', F.vogelbeere, [
-      ['Hausärzt:innen pro 1000','0,60–1,73 (1,08), BFS 2024','neu'],
-      ['Nutzung der Notfallstationen pro 1000','109–383 (237), Obsan 2025; mehr ist nicht besser','neu'],
-      ['Apotheken pro 100 000','2,6–58,1 (20,5), BFS 2023','neu'],
+      ['Hausärzt:innen pro 1000','0,60–1,73 (1,08), BFS 2024','fest'],
+      ['Nutzung der Notfallstationen pro 1000','109–383 (237), Obsan 2025; mehr ist nicht besser','fest'],
+      ['Apotheken pro 100 000','2,6–58,1 (20,5), BFS 2023','fest'],
       ['Spitalbetten','5 Kantone gesperrt','nein']], true]]],
+  ['Wohnen', '#7E9A4E', [
+    ['Wohnen · eine Reihe', '#7E9A4E', [
+      ['Mietbeiträge','Kachelkarte','fest'],['Miete 3 Zimmer','Karte in Stufen','fest'],['Leerwohnungsziffer','Häuser-Rang','fest']]]]],
+  ['Finanzen', '#C4A870', [
+    ['Finanzen · eine Reihe', '#C4A870', [
+      ["Steuern bei 80'000 Fr.",'Münzstapel-Rang','fest'],['Günstigste bis teuerste Gemeinde','Strich von–bis','fest'],["Steuern bei 50'000 / 120'000 Fr.",'Karte in Stufen','fest']]]]],
+  ['Behörden', '#5A6472', [
+    ['Behörden · eine Reihe', '#5A6472', [
+      ['Sozialhilfequote','Kachelkarte Schirm','fest'],['EL zur AHV','Kachelkarte Puzzle','fest'],['SKOS-Richtlinien: wie fest verankert','nach Klärung bei der SKOS','fest']]]]],
 ];
 const MK = { fest:['fest','gesetzt'], neu:['neu','Vorschlag'], neu2:['neu','Reserve'], erh:['erh','erheben'], nein:['nein','fällt weg'] };
 const reihe = ([titel, farbe, karten]) => `<div class="reihe"><p class="reihe-kopf"><b>${titel}</b></p><div class="karten">` +

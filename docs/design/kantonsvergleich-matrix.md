@@ -300,6 +300,17 @@ fertig belegten Kandidaten (P3), dazu zwei Erhebungsaufträge (P1, P2). Versiche
 
 **Noch offen:** Person (2 in Erhebung) · Versicherungen (S1 in Erhebung; danach fehlt immer noch einer).
 
+⟨29.11.2026 spätabends, nach den Erhebungen⟩ Daten gesichert in `kantonsvergleich-daten/` (`p1-amtssprache.json`,
+`p2-anmeldefrist.json`, `s1-hausrat.json`).
+- **Person:** «Beide nehmen» → Lebenserwartung (P3) · **Anmeldefrist nach dem Umzug** (P2: 25/26 belegt, 23× 14 Tage,
+  TI und VD 8 Tage, VD mit Bedingung; AI widersprüchlich 8/14 → offen bis zur Klärung; Karte mit markierten Ausnahmen,
+  keine Rangliste) · **Amtssprache(n)** (P1: nur 15 Verfassungen nennen sie; eigene Gruppe «Verfassung schweigt»,
+  nie mit Annahme füllen; Notiz Gemeindesprache BE, FR, VS, GR). → Person-Reihe **voll**.
+- **Hausrat-Pflicht (S1):** Pflicht in 4 Kantonen (VD, NW Monopol; FR, JU frei wählbar). In 22 Kantonen ist «keine Pflicht
+  gefunden», davon 8 nur mit mittlerer Sicherheit (UR, SZ, OW, AI, TI, VS, NE, GE). Legende darum «keine Pflicht gefunden».
+- **Versicherungen, dritter:** Stebler Studios: «was gäbe es da noch für gute zahlen oder themen oder statistiken die uns
+  helfen könnten… behörden müssen noch in die matrix» → weitere Kandidaten suchen; die Übersichtsseite um alle Kapitel ergänzen.
+
 ## 9 · Vorarbeiten vor dem Bau (Stand 29.11.2026, abends)
 
 - ✅ **TI in `steuern.json` korrigiert.** Günstigste Gemeinde 9,9 %, teuerste 12,4 %, nach ESTV-Abruf vom 29.11.2026.
