@@ -246,8 +246,19 @@ sind die Formen für SKOS, Pflegeheim, Alimente und die Gebäudeversicherung. Ke
   Die ESTV zählt für 2026 aber ZH 160 und AG 196, bei gleichem Total von 2110. Die Zuordnung je Kanton ist damit
   fraglich. B4 ist nicht gewählt. Die Skizze `behoerden-dritter-vergleich.html` zeigt diese Zahlen nur zur Wahl.
 - 📝 **SKOS-Anfrage als Entwurf:** `docs/design/skos-anfrage-entwurf.md`. Nicht gesendet, senden kann nur Stebler Studios.
-- ⏳ **Pflegeheim-Vollkosten:** Der `swiss-precision-pruefer` rechnet nach, nur für Alters- und Pflegeheime, und sucht
-  einen amtlich veröffentlichten Wert.
+- ✅ **Pflegeheim: amtlicher Wert gefunden, keine eigene Rechnung nötig.** BFS, Karte «Kosten der Pflegeheime», Indikator
+  **«Gesamtkosten pro Beherbergungstag»**, Jahr 2025, Datenstand 23.11.2026 (https://statistik.admin.ch/de/asset/37003567).
+  Werte für alle 26 Kantone und die Schweiz (360 Fr.), von UR 288 bis GE 449. Gesichert in
+  `docs/design/kantonsvergleich-daten/pflegeheim-2025.json`. Nachgerechnet aus px-x-1404010100_305 ÷ _301: Bei 22 Kantonen
+  stimmt es auf 5 Rappen, LU, SG, VD und GE weichen um höchstens 1.15 Fr. ab. Der erste Ansatz mit _303 war falsch und
+  lag 5 bis 18 Fr. zu hoch. **Beim Bau:**
+  - Wortlaut «Gesamtkosten pro Beherbergungstag».
+  - Ein Satz sagt, dass Krankenkasse, Kanton/Gemeinde und Bewohnende sich die Kosten teilen und die eigene Rechnung deutlich tiefer ist.
+  - Immer mit Stand-Jahr. Der Wert ist ein Durchschnitt über alle Pflegestufen und zählt nach dem Kanton des Heims.
+  - Den Eigenanteil je Kanton gibt das BFS nicht heraus: nicht belegt.
+
+  Pflegeheim ist damit nicht mehr «mit Vorbehalt», sondern **belegt**. Der Vorbehalt in der letzten Runde oben
+  («selbst gerechnet») ist damit überholt.
 
 ## 7 · Volle Kandidatenlisten (alle ⚪, nichts geprüft)
 
