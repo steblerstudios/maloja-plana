@@ -57,7 +57,7 @@ describe('Bauplan Ausbildung & Arbeit · jedes Bild einmal, die Zahl darunter', 
     expect(zahlText(html, 'dienst')).toBe('2 Monate');
     expect(zahlText(html, 'ferien')).toBe('12 Tage');
     expect(html).toContain('7 volle Dienstjahre, jetzt im 8.');
-    expect(html).toContain('ab 1. April 2028: 3 Monate');
+    expect(html).toContain('Kündigung ab 1. April 2028 erhalten: 3 Monate auf Monatsende');
     expect(html).toMatch(/data-stufe="8" data-erreicht="ja"/);
     expect(html).toMatch(/data-stufe="9" data-erreicht="nein" data-absatz="9"/);
   });
