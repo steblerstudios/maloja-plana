@@ -225,6 +225,18 @@ V1–V7 prüfen lassen**, danach wählen.⟩
 | B6 | Sozialhilfe: ob die SKOS-Richtlinien im Kanton verbindlich sind | SKOS, Übersicht der Kantone; kantonale Sozialhilfegesetze | Zwei-Gruppen-Karte | passt zur Sozialhilfequote |
 | B7 | Stimmrechtsalter | Kantonsverfassungen | Zwei-Gruppen-Karte | nur Glarus abweichend (zu prüfen) → sagt wenig |
 
+**Prüfung 7a** (swiss-precision-pruefer, 29.11.2026 abends):
+
+| Nr | Übersicht für alle 26 | Befund | Empfehlung |
+|---|---|---|---|
+| B1 | nein, 26 Bürgerrechtsgesetze | BüG Art. 18 Abs. 1: «Mindestaufenthaltsdauer von zwei bis fünf Jahren»; laut SEM in Gemeinde **und** Kanton, also zwei Fristen | mit Vorbehalt, viel Erhebung |
+| B2 | nein, amtlich verneint | SEM: «zu welchen das SEM keine Angaben machen kann»; BüG Art. 35 «höchstens kostendeckend» | **nicht** |
+| B3 | nein | belegt: Kanton NE; Gemeinde FR, VD, GE; Gemeinde auf Wunsch GR, BS, AR (KV 1995); JU offen (Gesetz); 17 Kantone nicht belegt; **AR neue Verfassung ab 01.01.2027** | mit Vorbehalt, Stichtag nötig |
+| B4 | **ja**, BFS-Gemeindeverzeichnis (API) | 2110 Gemeinden am 29.11.2026; Fusionen zum 1.1. → nur mit Stichtag | **aufnehmen** (Aussage schwach) |
+| B5 | nein | DBG Art. 124 nennt kein Datum; Frist und Verlängerung meist Verwaltungspraxis; Grenze zu Finanzen | **nicht** |
+| B6 | ja, SKOS-Monitoring 2024 (aktualisiert Jan. 2026) | Tabelle 1 und Anhang widersprechen sich (UR, TI, VS, NE, BS, BL); SKOS: «Grad der Übereinstimmung» zählt mehr als die Verankerung | mit Vorbehalt, erst nach Klärung bei der SKOS |
+| B7 | nein | nur GL 16 belegt (KV GL Art. 56); dass alle übrigen 18 haben, nicht belegt | **nicht** |
+
 ### 7b · Vorsorge (Traube, im Kapitel Versicherungen)
 
 | Nr | Kandidat | Mögliche Quelle | Bildart | Einschätzung |
