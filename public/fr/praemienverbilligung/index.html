@@ -191,6 +191,23 @@
     footer .sprachen{ margin-top:16px }
     footer .sprachen a{ text-decoration:underline }
     footer .sprachen span[aria-current]{ color:var(--text); font-weight:600 }
+    /* Kopf und Fuss nach dem Studio-Standard (stebler-studios/marke/fuss-standard.md, 29.11.2026). */
+    /* Zum Inhalt springen (wie Vorstellungsseite und App, .mp-skip-link): erst beim Fokus sichtbar. */
+    .sprung{ position:absolute; z-index:20; left:16px; top:-80px; padding:10px 16px; border-radius:10px;
+      background:var(--flaeche); color:var(--text); font-weight:600; border:2px solid var(--sand-tief) }
+    .sprung:focus{ top:12px }
+    main:focus{ outline:none }
+    /* Sprache im Kopf: rechts neben der Marke, am Handy darunter. Leise, gleiche Tippfläche wie die Brotkrume. */
+    .kopfzeile{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0 16px }
+    nav.sprachwahl{ font-size:13px; color:var(--leise) }
+    nav.sprachwahl a{ color:var(--leise); padding:12px 2px }
+    nav.sprachwahl span[aria-current]{ color:var(--text); font-weight:600 }
+    /* Fuss: Hilfe am deutlichsten, Pflichtangaben als Liste, Absender zuletzt. */
+    footer .fuss-hilfe{ font-size:15px; color:var(--text) }
+    footer .fuss-hilfe a{ color:var(--text) }
+    footer ul.fuss-recht{ list-style:none; margin:8px 0 0; padding:0 }
+    footer ul.fuss-recht li{ margin-bottom:0 }
+    footer .absender{ margin-top:16px }
     /* Nur sichtbar, solange eine Sprache nicht gegengelesen ist. Ruhig, aber
        nicht übersehbar: wer hier liest, soll wissen, woran er ist. Hinweisstreifen: 6 px (kleinste Rolle). */
     .entwurf{ border:1px solid var(--sand); border-radius:6px; padding:12px 16px;
@@ -205,15 +222,19 @@
   </style>
 </head>
 <body>
+  <a class="sprung" href="#inhalt">Aller au contenu</a>
   <div class="rahmen">
     <header>
-      <a class="marke" href="/"><svg viewBox="0 0 500 540" aria-hidden="true"><path d="M 0 190 C 0 169 7 152 22 138 L 89 78 C 102 66 119 65 131 78 C 177 122 206 136 270 153 C 299 163 321 172 302 193 C 284 208 228 224 182 242 C 128 264 92 294 92 330 L 92 467 C 92 529 0 529 0 468 Z" fill="currentColor"/><path d="M 176 92 L 265 7 C 278 -4 294 -3 307 10 L 392 110 C 405 101 421 96 434 110 L 479 154 C 493 168 500 186 500 205 L 500 280 C 455 234 433 196 379 175 C 335 157 282 143 240 127 C 216 118 194 105 176 92 Z" fill="currentColor"/><path d="M 200 331 C 200 286 269 248 322 242 C 410 230 500 278 500 349 C 500 414 431 467 328 467 L 328 375 C 328 345 275 312 275 351 L 275 529 C 275 562 200 563 200 517 Z" fill="currentColor"/></svg>Maloja&nbsp;Plana</a>
+      <div class="kopfzeile">
+        <a class="marke" href="/"><svg viewBox="0 0 500 540" aria-hidden="true"><path d="M 0 190 C 0 169 7 152 22 138 L 89 78 C 102 66 119 65 131 78 C 177 122 206 136 270 153 C 299 163 321 172 302 193 C 284 208 228 224 182 242 C 128 264 92 294 92 330 L 92 467 C 92 529 0 529 0 468 Z" fill="currentColor"/><path d="M 176 92 L 265 7 C 278 -4 294 -3 307 10 L 392 110 C 405 101 421 96 434 110 L 479 154 C 493 168 500 186 500 205 L 500 280 C 455 234 433 196 379 175 C 335 157 282 143 240 127 C 216 118 194 105 176 92 Z" fill="currentColor"/><path d="M 200 331 C 200 286 269 248 322 242 C 410 230 500 278 500 349 C 500 414 431 467 328 467 L 328 375 C 328 345 275 312 275 351 L 275 529 C 275 562 200 563 200 517 Z" fill="currentColor"/></svg>Maloja&nbsp;Plana</a>
+        <nav class="sprachwahl" aria-label="Langue"><a href="/praemienverbilligung/" hreflang="de" lang="de">Deutsch</a> · <span aria-current="true">Français</span> · <a href="/it/praemienverbilligung/" hreflang="it" lang="it">Italiano</a> · <a href="/en/praemienverbilligung/" hreflang="en" lang="en">English</a> · <a href="/rm/praemienverbilligung/" hreflang="rm" lang="rm">Rumantsch</a></nav>
+      </div>
       <nav class="krume" aria-label="Vous êtes ici">
         <a href="/">Accueil</a> › Réduction des primes
       </nav>
     </header>
 
-    <main>
+    <main id="inhalt" tabindex="-1">
       <p class="entwurf" role="note">Cette traduction n’a pas encore été relue par une personne. Le texte allemand fait foi.</p>
       <h1>Réduction des primes : qui y a droit</h1>
       <p class="vorspann">La réduction individuelle des primes — souvent abrégée RIP — est une contribution des pouvoirs publics à la prime d’assurance-maladie. Elle est prévue par la loi fédérale sur l’assurance-maladie (LAMal), mais la Confédération ne l’exécute pas : ce sont les cantons qui le font, chacun selon ses propres règles, dans le cadre du droit fédéral.</p>
@@ -277,19 +298,19 @@
     </main>
 
     <footer>
-      <p>Maloja Plana est un projet de Stebler Studios, Bâle ·
-      <a href="mailto:info@malojaplana.ch">info@malojaplana.ch</a></p>
-      <p>Code source ouvert sous
-      <a href="https://www.gnu.org/licenses/agpl-3.0.html" rel="noopener">AGPL-3.0</a> ·
-      <a href="https://github.com/steblerstudios/maloja-plana" rel="noopener">Code source sur GitHub</a></p>
-      <p><a href="/fr/rechtliches/">Mentions légales, protection des données et clause de non-responsabilité</a> —
-      consultable sans code d’accès.</p>
-      <!-- Melde-Weg VOR dem Beta-Gate. Die Adresse steht schon oben als Kontakt; hier
-           mit Betreff, damit eine Meldung im Postfach als solche erkennbar ist und nicht
-           zwischen allgemeinen Anfragen untergeht. Kein Formular: das waere ein
-           Datenabfluss und widerspricht local-first / CSP self-only. -->
-      <p><a href="mailto:info@malojaplana.ch?subject=Maloja%20Plana%3A%20Signaler%20un%20probl%C3%A8me">Signaler un problème</a></p>
+      <!-- Melde-Weg VOR dem Beta-Gate: die Adresse sichtbar als Text, dazu der Link mit Betreff,
+           damit eine Meldung im Postfach als solche erkennbar ist und nicht zwischen allgemeinen
+           Anfragen untergeht. Kein Formular: das waere ein Datenabfluss und widerspricht
+           local-first / CSP self-only. -->
+      <p class="fuss-hilfe"><a href="mailto:info@malojaplana.ch">info@malojaplana.ch</a> ·
+      <a href="mailto:info@malojaplana.ch?subject=Maloja%20Plana%3A%20Signaler%20un%20probl%C3%A8me">Signaler un problème</a></p>
+      <ul class="fuss-recht">
+        <li><a href="/fr/rechtliches/">Mentions légales, protection des données et clause de non-responsabilité</a> — consultable sans code d’accès.</li>
+        <li>Code source ouvert sous <a href="https://www.gnu.org/licenses/agpl-3.0.html" rel="noopener">AGPL-3.0</a></li>
+        <li><a href="https://github.com/steblerstudios/maloja-plana" rel="noopener">Code source sur GitHub</a></li>
+      </ul>
       <p class="sprachen">Langue: <a href="/praemienverbilligung/" hreflang="de" lang="de">Deutsch</a> · <span aria-current="true">Français</span> · <a href="/it/praemienverbilligung/" hreflang="it" lang="it">Italiano</a> · <a href="/en/praemienverbilligung/" hreflang="en" lang="en">English</a> · <a href="/rm/praemienverbilligung/" hreflang="rm" lang="rm">Rumantsch</a></p>
+      <p class="absender">Une offre indépendante de Stebler Studios</p>
     </footer>
   </div>
 </body>

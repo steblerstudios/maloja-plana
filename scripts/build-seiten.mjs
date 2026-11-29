@@ -189,6 +189,23 @@ const stil = `
     footer .sprachen{ margin-top:16px }
     footer .sprachen a{ text-decoration:underline }
     footer .sprachen span[aria-current]{ color:var(--text); font-weight:600 }
+    /* Kopf und Fuss nach dem Studio-Standard (stebler-studios/marke/fuss-standard.md, 29.11.2026). */
+    /* Zum Inhalt springen (wie Vorstellungsseite und App, .mp-skip-link): erst beim Fokus sichtbar. */
+    .sprung{ position:absolute; z-index:20; left:16px; top:-80px; padding:10px 16px; border-radius:10px;
+      background:var(--flaeche); color:var(--text); font-weight:600; border:2px solid var(--sand-tief) }
+    .sprung:focus{ top:12px }
+    main:focus{ outline:none }
+    /* Sprache im Kopf: rechts neben der Marke, am Handy darunter. Leise, gleiche Tippfläche wie die Brotkrume. */
+    .kopfzeile{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0 16px }
+    nav.sprachwahl{ font-size:13px; color:var(--leise) }
+    nav.sprachwahl a{ color:var(--leise); padding:12px 2px }
+    nav.sprachwahl span[aria-current]{ color:var(--text); font-weight:600 }
+    /* Fuss: Hilfe am deutlichsten, Pflichtangaben als Liste, Absender zuletzt. */
+    footer .fuss-hilfe{ font-size:15px; color:var(--text) }
+    footer .fuss-hilfe a{ color:var(--text) }
+    footer ul.fuss-recht{ list-style:none; margin:8px 0 0; padding:0 }
+    footer ul.fuss-recht li{ margin-bottom:0 }
+    footer .absender{ margin-top:16px }
     /* Nur sichtbar, solange eine Sprache nicht gegengelesen ist. Ruhig, aber
        nicht übersehbar: wer hier liest, soll wissen, woran er ist. Hinweisstreifen: 6 px (kleinste Rolle). */
     .entwurf{ border:1px solid var(--sand); border-radius:6px; padding:12px 16px;
@@ -352,7 +369,7 @@ function seiteBauen(seite, sprache) {
   };
 
   return `${kopf({
-    seite, sprache, seitenUrl, ld,
+    seite, sprache, seitenUrl, ld, sprachen: sprachWaehler(seite.pfad, sprache),
     quelle: sprache.code === 'de' ? 'scripts/seiten-inhalt.mjs' : `scripts/seiten/${sprache.code}.mjs`,
     hreflang: hreflangRing(seite.pfad),
     // Bereichsfarbe Versicherungen (Heidelbeere) wie auf den Hintergrundseiten.
@@ -362,7 +379,7 @@ function seiteBauen(seite, sprache) {
     .sr-only{ position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }` + STIL_SCHICHTEN } : {}),
   })}
 
-    <main>
+    <main id="inhalt" tabindex="-1">
 ${hinweisOben(sprache)}      <h1>${esc(seite.titel)}</h1>
       <p class="vorspann">${seite.vorspann}</p>
 ${istErklaerseite ? `      <p class="hinweis">${esc(kurzhinweis)}${sprache.geprueft
@@ -429,9 +446,9 @@ function sprachStartBauen(sprache) {
       isPartOf: { '@id': `${BASIS}/#website` }, publisher: { '@id': `${BASIS}/#org` }, about: { '@id': `${BASIS}/#app` },
     }],
   };
-  return `${kopf({ seite, sprache, seitenUrl, ld, quelle: `scripts/seiten/${sprache.code}.mjs (Rahmen + Seitenliste)`, hreflang: '' })}
+  return `${kopf({ seite, sprache, seitenUrl, ld, quelle: `scripts/seiten/${sprache.code}.mjs (Rahmen + Seitenliste)`, hreflang: '', sprachen: waehler })}
 
-    <main>
+    <main id="inhalt" tabindex="-1">
 ${hinweisOben(sprache)}      <h1>Maloja Plana</h1>
       <p class="vorspann">${esc(R.karteText)}</p>
 
@@ -455,7 +472,9 @@ ${fuss(sprache, `${esc(R.spracheLabel)}: ${waehler}`)}`;
 // ─── Kopf und Fuss — gemeinsam für Erklär- und Hintergrundseiten ─────────────
 const CSP = "default-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'none'";
 
-function kopf({ seite, sprache, seitenUrl, ld, quelle, hreflang, robots, robotsNotiz, extraStil = '', csp = CSP, krumeMitte = null }) {
+// `sprachen`: derselbe Umschalter wie im Fuss, auch im Kopf (Studio-Standard 29.11.2026: wer die Seite in der
+// falschen Sprache vor sich hat, scrollt nicht bis zum Fuss). Leer bei Seiten, die es nur auf Deutsch gibt.
+function kopf({ seite, sprache, seitenUrl, ld, quelle, hreflang, robots, robotsNotiz, extraStil = '', csp = CSP, krumeMitte = null, sprachen = '' }) {
   const R = RAHMEN[sprache.code];
   const index = robots ?? (sprache.freigegeben ? 'index, follow' : 'noindex, follow');
   const notiz = robotsNotiz ?? (sprache.freigegeben
@@ -507,9 +526,13 @@ ${JSON.stringify(ld, null, 2).split('\n').map((l) => '  ' + l).join('\n')}
   </style>
 </head>
 <body>
+  <a class="sprung" href="#inhalt">${esc(R.sprungLabel)}</a>
   <div class="rahmen">
     <header>
-      <a class="marke" href="/">${MARKE}Maloja&nbsp;Plana</a>
+      <div class="kopfzeile">
+        <a class="marke" href="/">${MARKE}Maloja&nbsp;Plana</a>${sprachen ? `
+        <nav class="sprachwahl" aria-label="${esc(R.spracheLabel)}">${sprachen}</nav>` : ''}
+      </div>
       <nav class="krume" aria-label="${esc(R.krumeLabel)}">
         <a href="/">${esc(R.start)}</a> › ${krumeMitte ? `<a href="${krumeMitte.href}">${esc(krumeMitte.text)}</a> › ` : ''}${esc(seite.brotkrume)}
       </nav>
@@ -518,20 +541,21 @@ ${JSON.stringify(ld, null, 2).split('\n').map((l) => '  ' + l).join('\n')}
 
 function fuss(sprache, sprachZeile) {
   const R = RAHMEN[sprache.code];
+  // Fuss nach dem Studio-Standard (stebler-studios/marke/fuss-standard.md, 29.11.2026):
+  // Hilfe zuerst · Pflicht als Liste · Absender zuletzt und am leisesten.
   return `    <footer>
-      <p>${esc(R.fussProjekt)} ·
-      <a href="mailto:info@malojaplana.ch">info@malojaplana.ch</a></p>
-      <p>${esc(R.fussQuelloffen)}
-      <a href="https://www.gnu.org/licenses/agpl-3.0.html" rel="noopener">AGPL-3.0</a> ·
-      <a href="https://github.com/steblerstudios/maloja-plana" rel="noopener">${esc(R.fussQuellcode)}</a></p>
-      <p><a href="${pfadIntern('rechtliches', sprache)}">${esc(R.rechtlichesLink)}</a> —
-      ${esc(R.fussOhneCode)}</p>
-      <!-- Melde-Weg VOR dem Beta-Gate. Die Adresse steht schon oben als Kontakt; hier
-           mit Betreff, damit eine Meldung im Postfach als solche erkennbar ist und nicht
-           zwischen allgemeinen Anfragen untergeht. Kein Formular: das waere ein
-           Datenabfluss und widerspricht local-first / CSP self-only. -->
-      <p><a href="mailto:info@malojaplana.ch?subject=${encodeURIComponent('Maloja Plana: ' + R.meldenLink)}">${esc(R.meldenLink)}</a></p>
-      <p class="sprachen">${sprachZeile}</p>
+      <!-- Melde-Weg VOR dem Beta-Gate: die Adresse sichtbar als Text, dazu der Link mit Betreff,
+           damit eine Meldung im Postfach als solche erkennbar ist und nicht zwischen allgemeinen
+           Anfragen untergeht. Kein Formular: das waere ein Datenabfluss und widerspricht
+           local-first / CSP self-only. -->
+      <p class="fuss-hilfe"><a href="mailto:info@malojaplana.ch">info@malojaplana.ch</a> ·
+      <a href="mailto:info@malojaplana.ch?subject=${encodeURIComponent('Maloja Plana: ' + R.meldenLink)}">${esc(R.meldenLink)}</a></p>
+      <ul class="fuss-recht">
+        <li><a href="${pfadIntern('rechtliches', sprache)}">${esc(R.rechtlichesLink)}</a> — ${esc(R.fussOhneCode)}</li>
+        <li>${esc(R.fussQuelloffen)} <a href="https://www.gnu.org/licenses/agpl-3.0.html" rel="noopener">AGPL-3.0</a></li>
+        <li><a href="https://github.com/steblerstudios/maloja-plana" rel="noopener">${esc(R.fussQuellcode)}</a></li>
+      </ul>
+${sprachZeile ? `      <p class="sprachen">${sprachZeile}</p>\n` : ''}      <p class="absender">${esc(R.fussProjekt)}</p>
     </footer>
   </div>
 </body>
@@ -884,7 +908,7 @@ ${seite.abschnitte.map((a) => `          <li><a href="#${a.id}">${esc(a.titel.re
     ...(seite.bewegtEinbetten ? { csp: CSP.replace("default-src 'none';", "default-src 'none'; frame-src 'self';") } : {}),
   })}
 
-    <main>
+    <main id="inhalt" tabindex="-1">
       <p class="kicker">${esc(seite.kicker || seite.brotkrume)}</p>
       <h1>${esc(titel)}</h1>
       <p class="vorspann">${z(seite.vorspann)}</p>
@@ -1001,7 +1025,7 @@ function kantonsseiteBauen(k) {
     krumeMitte: { href: `/${haupt.pfad}/`, text: haupt.brotkrume },
   })}
 
-    <main>
+    <main id="inhalt" tabindex="-1">
       <h1>${esc(k.titel)}</h1>
       <p class="vorspann">Die Prämienverbilligung ist ein Beitrag an die Krankenkassenprämie. Wie sie allgemein funktioniert, steht auf der Seite <a href="/${haupt.pfad}/">${esc(haupt.brotkrume)}</a>. Hier steht, was im Kanton ${esc(k.name)} gilt.</p>
       <p class="hinweis">${esc(KANTON_HINWEIS.kurz)}</p>
@@ -1091,7 +1115,7 @@ const stilBewegt = `
     .im-rahmen main{ padding:0 } .im-rahmen .nur-allein{ display:none }
     /* Gruppe D, Gestaltung B (11.11.2026): allein geöffnet im selben Rahmen wie die Hauptseite
        (Kopf, Brotkrume, Fusszeile mit Impressum); in der Hauptseite eingebettet ohne. */
-    .im-rahmen .rahmen{ max-width:none; padding:0 } .im-rahmen header, .im-rahmen footer{ display:none }
+    .im-rahmen .rahmen{ max-width:none; padding:0 } .im-rahmen header, .im-rahmen footer{ display:none } .im-rahmen .sprung{ display:none }
     .hinweis-b a{ display:inline-block; padding:12px 0; margin:-12px 0 }`;
 
 function bewegtSeiteBauen(name) {
@@ -1129,6 +1153,7 @@ function bewegtSeiteBauen(name) {
   </style>
 </head>
 <body>
+  <a class="sprung" href="#inhalt">${esc(RAHMEN.de.sprungLabel)}</a>
   <div class="rahmen">
     <header>
       <a class="marke" href="/">${MARKE}Maloja&nbsp;Plana</a>
@@ -1136,7 +1161,7 @@ function bewegtSeiteBauen(name) {
         <a href="/">${esc(RAHMEN.de.start)}</a> › <a href="/krankenkasse/">Krankenkasse erklärt</a> › ${esc(b.titel)}
       </nav>
     </header>
-  <main>
+  <main id="inhalt" tabindex="-1">
     <p class="zurueck-b nur-allein"><a href="/krankenkasse/#abb-${name}">Zurück zu «Warum die Krankenkasse so viel kostet»</a></p>
     <h1 class="titel-b nur-allein">${esc(b.titel)}</h1>${buehne}
     <p class="hinweis-b nur-allein">Teil der Seite ${zurueck} · Maloja Plana</p>
@@ -1336,11 +1361,12 @@ function rahmenSeiteBauen(name) {
   </style>
 </head>
 <body>
+  <a class="sprung" href="#inhalt">${esc(RAHMEN.de.sprungLabel)}</a>
   <div class="rahmen">
     <header>
       <a class="marke" href="/">${MARKE}Maloja&nbsp;Plana</a>
     </header>
-    <main>
+    <main id="inhalt" tabindex="-1">
       <h1>${esc(s.satz)}</h1>
       <p class="vorspann">${esc(s.vorspann)}</p>${s.notiz ? `
       <p>${esc(s.notiz)}</p>` : ''}
@@ -1349,13 +1375,7 @@ function rahmenSeiteBauen(name) {
 ${Object.entries(s.sprachen).map(([l, x]) => `        <span lang="${l}">${esc(x)}</span>`).join('\n')}
       </p>
     </main>
-    <footer>
-      <p><a href="/rechtliches/">${esc(RAHMEN.de.rechtlichesLink)}</a> · <a href="mailto:info@malojaplana.ch">info@malojaplana.ch</a></p>
-    </footer>
-  </div>
-</body>
-</html>
-`;
+${fuss(SPRACHEN.find((x) => x.code === 'de'), '')}`;
 }
 
 const ausgaben = [
