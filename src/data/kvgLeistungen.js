@@ -389,8 +389,12 @@ export const KVG_DETAILS = {
 // Stand 07.2026 nach Swiss Cancer Screening (nationale Dachorganisation): 18 Kantone MIT
 // Programm (inkl. LU), 8 OHNE (Liste unten). Ändert sich laufend → Live-Link im UI-Text.
 // Quelle: swisscancerscreening.ch (Angebote nach Kanton).
+// Nachgeprüft 29.11.2026 (curl, Seite «Letzte Änderung: 17.11.2026»): unter «Früherkennungsprogramme Brustkrebs»
+// stehen AG, AR, AI, Beider Basel, BEJUNE (Berner Jura, JU, NE), Bern ohne Berner Jura, FR, GE, GR, LU, SO, SG,
+// TG, TI, VD, VS — also weiterhin 18 Kantone mit Programm, dieselben 8 ohne. Ob 2027 ein Kanton startet, sagt
+// die Seite nicht; darum bleibt die Prüffrist am Jahr des Stands.
 export const MAMMO_KANTONE_OHNE_PROGRAMM = ['ZH', 'ZG', 'SZ', 'UR', 'OW', 'NW', 'GL', 'SH'];
-export const MAMMO_GEO_STAND = '07.2026';
+export const MAMMO_GEO_STAND = '11.2026';
 export const MAMMO_GEO_URL = 'https://www.swisscancerscreening.ch/de/angebote-in-ihrem-kanton';
 
 // Empfohlenes Intervall in Monaten für den opt-in persönlichen Abgleich (Faden 3-II/2).
