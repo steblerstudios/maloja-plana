@@ -2853,6 +2853,26 @@ export default {
     vorsorgeImNotfall: "Advance planning in the Emergency chapter",
   },
   // Authorities chapter by blueprint (21.11.2026, scene "town hall").
+  // Kapitel Ausbildung & Arbeit nach Bauplan (29.11.2026): Szene Treppenhaus — Meterstab, Treppe, Fenster mit Sonne.
+  ausbildungZuhause: {
+    arbeitgeberOffen: "No job entered yet",
+    fristSatz: "Notice period under the law",
+    fristProbezeit: "Notice period during probation",
+    treppeErstes: "In the 1st year of service",
+    treppeJahrEins: "1 full year of service, now in the 2nd",
+    treppeJahre: "{n} full years of service, now in year {dienstjahr}",
+    naechsterWechsel: "from {datum}: {n} months",
+    treppeLeer: { sie: "Once you enter your start date, the stairs show your years of service.", du: "Once you enter your start date, the stairs show your years of service." },
+    ferienLeer: { sie: "Once you enter your holiday days, the sun shows what is still open.", du: "Once you enter your holiday days, the sun shows what is still open." },
+    ferienDetail: "of {jahr} days · {bezogen} taken",
+    lohnMehr: "How compared?",
+    treppeMehr: "Why this notice period?",
+    ferienMehr: "How much holiday?",
+    treppeBild: "One step per year of service. After the 1st and after the 9th year of service the step is wider: that is where the legal notice period gets longer.",
+    ferienBild: { sie: "The sun has 12 rays. The grey rays stand for the days you have already taken this year.", du: "The sun has 12 rays. The grey rays stand for the days you have already taken this year." },
+    quellen: "Sources: [[FSO, Swiss Earnings Structure Survey|www.bfs.admin.ch]], [[OR Art. 335c|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_335_c]], [[OR Art. 329a|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_329_a]] (German text where no English exists, as of November 2026).",
+    zumStundenlohn: "Check hourly wage and minimum wage",
+  },
   behoerdenZuhause: {
     leistungen: "Benefits",
     wegEins: "One possible option based on your details: {name}. Please check with the responsible office.",

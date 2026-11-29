@@ -2853,6 +2853,26 @@ export default {
     vorsorgeImNotfall: "Previdenza nel capitolo Emergenza",
   },
   // Capitolo Autorità secondo il piano (21.11.2026, scena «casa comunale»).
+  // Kapitel Ausbildung & Arbeit nach Bauplan (29.11.2026): Szene Treppenhaus — Meterstab, Treppe, Fenster mit Sonne.
+  ausbildungZuhause: {
+    arbeitgeberOffen: "Nessun impiego registrato finora",
+    fristSatz: "Termine di disdetta secondo la legge",
+    fristProbezeit: "Termine di disdetta durante il periodo di prova",
+    treppeErstes: "Nel 1° anno di servizio",
+    treppeJahrEins: "1 anno di servizio completo, ora il 2°",
+    treppeJahre: "{n} anni di servizio completi, ora il {dienstjahr}°",
+    naechsterWechsel: "dal {datum}: {n} mesi",
+    treppeLeer: { sie: "Con la data d’inizio dell’impiego, la scala mostra i Suoi anni di servizio.", du: "Con la data d’inizio dell’impiego, la scala mostra i tuoi anni di servizio." },
+    ferienLeer: { sie: "Con i Suoi giorni di vacanza, il sole mostra quanti ne restano.", du: "Con i tuoi giorni di vacanza, il sole mostra quanti ne restano." },
+    ferienDetail: "su {jahr} giorni · {bezogen} presi",
+    lohnMehr: "Come confrontato?",
+    treppeMehr: "Perché questo termine?",
+    ferienMehr: "Quante vacanze?",
+    treppeBild: "Un gradino per anno di servizio. Dopo il 1° e dopo il 9° anno di servizio il gradino è più largo: lì il termine legale si allunga.",
+    ferienBild: { sie: "Il sole ha 12 raggi. I raggi grigi sono i giorni che ha già preso quest’anno.", du: "Il sole ha 12 raggi. I raggi grigi sono i giorni che hai già preso quest’anno." },
+    quellen: "Fonti: [[UST, rilevazione della struttura dei salari|www.bfs.admin.ch]], [[CO art. 335c|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/it#art_335_c]], [[CO art. 329a|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/it#art_329_a]] (stato novembre 2026).",
+    zumStundenlohn: "Verificare il salario orario e il salario minimo",
+  },
   behoerdenZuhause: {
     leistungen: "Prestazioni",
     wegEins: { sie: "Una via possibile in base ai Suoi dati: {name}. La preghiamo di verificare presso l’ufficio competente.", du: "Una via possibile in base ai tuoi dati: {name}. Verifica presso l’ufficio competente." },

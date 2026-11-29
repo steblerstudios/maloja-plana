@@ -2852,6 +2852,26 @@ export default {
     vorsorgeImNotfall: "Prévoyance dans le chapitre Urgence",
   },
   // Chapitre Autorités selon le plan (21.11.2026, scène « maison communale »).
+  // Kapitel Ausbildung & Arbeit nach Bauplan (29.11.2026): Szene Treppenhaus — Meterstab, Treppe, Fenster mit Sonne.
+  ausbildungZuhause: {
+    arbeitgeberOffen: "Aucun emploi saisi pour l’instant",
+    fristSatz: "Délai de congé selon la loi",
+    fristProbezeit: "Délai de congé pendant le temps d’essai",
+    treppeErstes: "Pendant la 1re année de service",
+    treppeJahrEins: "1 année de service complète, maintenant la 2e",
+    treppeJahre: "{n} années de service complètes, maintenant la {dienstjahr}e",
+    naechsterWechsel: "dès le {datum} : {n} mois",
+    treppeLeer: { sie: "Avec la date d’entrée en service, l’escalier montre vos années de service.", du: "Avec la date d’entrée en service, l’escalier montre tes années de service." },
+    ferienLeer: { sie: "Avec vos jours de vacances, le soleil montre ce qui reste.", du: "Avec tes jours de vacances, le soleil montre ce qui reste." },
+    ferienDetail: "sur {jahr} jours · {bezogen} pris",
+    lohnMehr: "Comment comparé ?",
+    treppeMehr: "Pourquoi ce délai ?",
+    ferienMehr: "Combien de vacances ?",
+    treppeBild: "Une marche par année de service. Après la 1re et après la 9e année de service, la marche est plus large : le délai légal s’allonge à ce moment-là.",
+    ferienBild: { sie: "Le soleil a 12 rayons. Les rayons gris correspondent aux jours que vous avez déjà pris cette année.", du: "Le soleil a 12 rayons. Les rayons gris correspondent aux jours que tu as déjà pris cette année." },
+    quellen: "Sources : [[OFS, enquête sur la structure des salaires|www.bfs.admin.ch]], [[CO art. 335c|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/fr#art_335_c]], [[CO art. 329a|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/fr#art_329_a]] (état novembre 2026).",
+    zumStundenlohn: "Vérifier le salaire horaire et le salaire minimum",
+  },
   behoerdenZuhause: {
     leistungen: "Prestations",
     wegEins: { sie: "Une piste possible d’après vos données : {name}. Veuillez vérifier auprès du service compétent.", du: "Une piste possible d’après tes données : {name}. Vérifie auprès du service compétent." },

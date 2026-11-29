@@ -5153,6 +5153,26 @@ export default {
   },
   // Chapitel Autoritads tenor plan (21.11.2026, scena «chasa communala»). rm ungeprüft.
   // TODO(rm): provisorisch — Gegenlese behoerdenZuhause.* (Kapitel Behörden nach Bauplan, Runden 1–3 und Vergleich, 21.–23.11.2026).
+  // Kapitel Ausbildung & Arbeit nach Bauplan (29.11.2026): Szene Treppenhaus — Meterstab, Treppe, Fenster mit Sonne. rm: Entwurf, Gegenlesung offen.
+  ausbildungZuhause: {
+    arbeitgeberOffen: "Anc nagina plazza registrada",
+    fristSatz: "Termin da disdetga tenor la lescha",
+    fristProbezeit: "Termin da disdetga durant il temp d’emprova",
+    treppeErstes: "En l’emprim onn da servetsch",
+    treppeJahrEins: "1 onn da servetsch cumplain, ussa en il 2.",
+    treppeJahre: "{n} onns da servetsch cumplains, ussa en il {dienstjahr}.",
+    naechsterWechsel: "a partir dals {datum}: {n} mais",
+    treppeLeer: { sie: "Cun l’entrada en servetsch mussa la stgala Voss onns da servetsch.", du: "Cun l’entrada en servetsch mussa la stgala tes onns da servetsch." },
+    ferienLeer: { sie: "Cun Voss dis da vacanzas mussa il sulegl, quants che restan.", du: "Cun tes dis da vacanzas mussa il sulegl, quants che restan." },
+    ferienDetail: "da {jahr} dis · {bezogen} prendids",
+    lohnMehr: "Co cumparegià?",
+    treppeMehr: "Pertge quest termin?",
+    ferienMehr: "Quantas vacanzas?",
+    treppeBild: "In stgalim per onn da servetsch. Suenter l’emprim e suenter il 9. onn da servetsch è il stgalim pli lartg: là vegn il termin legal pli lung.",
+    ferienBild: { sie: "Il sulegl ha 12 radis. Grischs èn ils radis per ils dis che Vus avais gia prendì quest onn.", du: "Il sulegl ha 12 radis. Grischs èn ils radis per ils dis che ti has gia prendì quest onn." },
+    quellen: "Quellen: [[BFS, Lohnstrukturerhebung|www.bfs.admin.ch]], [[OR Art. 335c|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_335_c]], [[OR Art. 329a|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_329_a]] (Stand November 2026).",
+    zumStundenlohn: "Examinar la paja per ura e la paja minimala",
+  },
   behoerdenZuhause: {
     leistungen: "Prestaziuns",
     wegEins: { sie: "Ina via pussaivla tenor Vossas indicaziuns: {name}. Examinai per plaschair tar il post cumpetent.", du: "Ina via pussaivla tenor tias indicaziuns: {name}. Examinescha per plaschair tar il post cumpetent." },

@@ -20,9 +20,10 @@ import { DEMO_DATA } from '../config/demoData.js';
 const t = createT({ de }, 'de', 'sie');
 const chapters = getChapters(t);
 const nurText = (html) => html.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
+// Seit dem Bauplan (29.11.2026) stehen die Angaben zur Arbeit am Bild; die Liste klappt unter «Alle Angaben» auf ('liste').
 const kapitel = (ausbildung = DEMO_DATA.ausbildung, allData = DEMO_DATA) => nurText(renderToStaticMarkup(React.createElement(ChapterViewComplete, {
   palette: LIGHT_PALETTE, t, chapter: chapters.find((c) => c.key === 'ausbildung'), data: ausbildung, allData: { ...allData, ausbildung },
-  onUpdate: () => {}, onUpdateIn: () => {}, onNavigate: () => {},
+  onUpdate: () => {}, onUpdateIn: () => {}, onNavigate: () => {}, anfangsOffen: 'liste',
 })));
 const QUELLE = fs.readFileSync(path.resolve(__dirname, '../ChapterView.jsx'), 'utf8');
 
@@ -37,9 +38,11 @@ describe('Zusammenfassung', () => {
 });
 
 describe('Oben im Kapitel', () => {
-  it('F7-K4-1: der Lohnvergleich steht hier, nachgeladen, fest auf «ausbildung»', () => {
-    expect(QUELLE).toContain("const LohnImKapitel = React.lazy(");
-    expect(fs.readFileSync(path.resolve(__dirname, '../components/FinanzAuswertung.jsx'), 'utf8')).toContain("aktuellesKapitel: 'ausbildung', ohneBefund: true");
+  // F7-K4-1 (01.11.2026) «Der Lohnvergleich gehört zur Arbeit», seit 29.11.2026 als Meterstab im Treppenhaus
+  // (bereiche/ausbildung, Wächter bauplanAusbildung.test.js) statt als Barometer aus FinanzAuswertung.
+  it('F7-K4-1: der Lohnvergleich steht hier, nachgeladen, im Treppenhaus', () => {
+    expect(QUELLE).toContain("import('./bereiche/ausbildung/ausbildung.js')");
+    expect(fs.readFileSync(path.resolve(__dirname, '../bereiche/ausbildung/zuhause.jsx'), 'utf8')).toContain('lohnLage(daten)');
   });
   it('Vorschau des Lebenslaufs nur aus erfassten Angaben', () => {
     const text = nurText(renderToStaticMarkup(React.createElement(LebenslaufVorschau, { palette: LIGHT_PALETTE, t, ausbildung: DEMO_DATA.ausbildung, allData: DEMO_DATA, onNavigate: () => {} })));

@@ -2871,6 +2871,26 @@ export default {
     vorsorgeImNotfall: "Vorsorge im Kapitel Notfall",
   },
   // Kapitel Behörden nach Bauplan (Stebler Studios 21.11.2026, Szene «Gemeindehaus»).
+  // Kapitel Ausbildung & Arbeit nach Bauplan (29.11.2026): Szene Treppenhaus — Meterstab, Treppe, Fenster mit Sonne.
+  ausbildungZuhause: {
+    arbeitgeberOffen: "Noch keine Stelle erfasst",
+    fristSatz: "Kündigungsfrist nach Gesetz",
+    fristProbezeit: "Kündigungsfrist in der Probezeit",
+    treppeErstes: "Im 1. Dienstjahr",
+    treppeJahrEins: "1 volles Dienstjahr, jetzt im 2.",
+    treppeJahre: "{n} volle Dienstjahre, jetzt im {dienstjahr}.",
+    naechsterWechsel: "ab {datum}: {n} Monate",
+    treppeLeer: { sie: "Mit dem Stellenantritt zeigt die Treppe Ihre Dienstjahre.", du: "Mit dem Stellenantritt zeigt die Treppe deine Dienstjahre." },
+    ferienLeer: { sie: "Mit Ihren Ferientagen zeigt die Sonne, was noch offen ist.", du: "Mit deinen Ferientagen zeigt die Sonne, was noch offen ist." },
+    ferienDetail: "von {jahr} Tagen · {bezogen} bezogen",
+    lohnMehr: "Wie verglichen?",
+    treppeMehr: "Warum diese Frist?",
+    ferienMehr: "Wie viele Ferien?",
+    treppeBild: "Eine Stufe je Dienstjahr. Nach dem 1. und nach dem 9. Dienstjahr ist die Stufe breiter: Dort wird die gesetzliche Frist länger.",
+    ferienBild: { sie: "Die Sonne hat 12 Strahlen. Grau sind die Strahlen für die Tage, die Sie dieses Jahr schon bezogen haben.", du: "Die Sonne hat 12 Strahlen. Grau sind die Strahlen für die Tage, die du dieses Jahr schon bezogen hast." },
+    quellen: "Quellen: [[BFS, Lohnstrukturerhebung|www.bfs.admin.ch]], [[OR Art. 335c|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_335_c]], [[OR Art. 329a|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_329_a]] (Stand November 2026).",
+    zumStundenlohn: "Stundenlohn und Mindestlohn prüfen",
+  },
   behoerdenZuhause: {
     leistungen: "Leistungen",
     wegEins: { sie: "Ein möglicher Weg aus Ihren Angaben: {name}. Bitte bei der zuständigen Stelle prüfen.", du: "Ein möglicher Weg aus deinen Angaben: {name}. Bitte bei der zuständigen Stelle prüfen." },

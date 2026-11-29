@@ -105,17 +105,8 @@ describe('Kachel-Regeln (Fachprüfung 10.11.2026)', () => {
   });
 });
 
-describe('Kapitel Arbeit: die Instrumente unter dem Lohn-Barometer («… wo wir sehen mit dem Lohn-Barometer»)', () => {
-  const kapitel = quelle('../../ChapterView.jsx');
-  it('Dienstjahre, Ferien und Pensum stehen direkt unter dem Barometer', () => {
-    expect(kapitel).toMatch(/data-teil': 'ausbildung-lohn'[\s\S]{0,400}data-teil': 'ausbildung-instrumente'/);
-    expect(kapitel).toMatch(/nur: \['dienst', 'ferien', 'pensum'\]/);
-  });
-  it('im eigenen Kapitel kein Klick ins Leere: Sprung zum Feld bzw. zur Angaben-Liste', () => {
-    expect(kapitel).toMatch(/getElementById\('ausbildung-employmentStart'\)/);
-    expect(kapitel).toMatch(/querySelector\('\[data-teil="angaben-liste"\]'\)/);
-  });
-});
+// Das Kapitel Arbeit zeigte bis 29.11.2026 die drei Kacheln unter dem Lohn-Barometer. Seit dem Bauplan steht dort das
+// Treppenhaus; Aufbau und «kein Klick ins Leere» (ändern/ergänzen am Bild) prüft src/__tests__/bauplanAusbildung.test.js.
 
 // Bilder Arbeit (Stebler Studios 11.11.2026, Skizzen A–C: «pensum und die uhr … ferien mit der sonne von b … mit den
 // dienstjahren … die ringe»). Alle drei sind Bilder aus dem Lebensbereich und müssen die Zahl tragen, nicht nur zeigen.
@@ -134,19 +125,20 @@ const svgVon = (html, key) => (html.match(new RegExp('<svg[^>]*data-' + key + '=
 const zaehle = (s, re) => (s.match(re) || []).length;
 const arbeit = { employmentStart: vorJahren(7), ferienTageJahr: '25', ferienTageBezogen: '13', workHoursPerWeek: '32' };
 
-describe('Dienstjahre: ein Ring je volles Dienstjahr, die Fristwechsel als dicke Ringe', () => {
-  it('7 Jahre → 7 Ringe; Ring 1 erreicht, Ring 9 nur als Hinweis, wo die Frist wechselt', () => {
-    const svg = svgVon(zeichne(arbeit), 'dienst');
-    expect(zaehle(svg, /data-ring="\d+"/g)).toBe(7);
-    expect(svg).toMatch(/data-fristwechsel="1" data-erreicht="ja"/);
-    expect(svg).toMatch(/data-fristwechsel="9" data-erreicht="nein"/);
+// Seit 29.11.2026 (Bauplan Ausbildung & Arbeit, «D1 bitte»): die Treppe statt der Jahresringe, auf der Kachel klein.
+const treppeVon = (html) => (html.match(/<svg[^>]*data-teil="treppe"[\s\S]*?<\/svg>/) || [''])[0];
+describe('Dienstjahre: eine Stufe je Dienstjahr, die Fristwechsel als Absätze', () => {
+  it('7 volle Jahre → im 8. Dienstjahr, 8 Stufen erreicht; Absatz 1 erreicht, Absatz 9 noch nicht', () => {
+    const svg = treppeVon(zeichne(arbeit));
+    expect(svg).toMatch(/data-groesse="klein"/);
+    expect(zaehle(svg, /data-stufe="\d+"/g)).toBe(10);
+    expect(zaehle(svg, /data-erreicht="ja"/g)).toBe(8);
+    expect(svg).toMatch(/data-stufe="1" data-erreicht="ja" data-absatz="1"/);
+    expect(svg).toMatch(/data-stufe="9" data-erreicht="nein" data-absatz="9"/);
   });
-  it('2 Jahre und 12 Jahre: verschieden viele Ringe (heute ab 5 Jahren alle gleich), höchstens 10', () => {
-    const zwei = zaehle(svgVon(zeichne({ ...arbeit, employmentStart: vorJahren(2) }), 'dienst'), /data-ring="\d+"/g);
-    const zwoelf = svgVon(zeichne({ ...arbeit, employmentStart: vorJahren(12) }), 'dienst');
-    expect(zwei).toBe(2);
-    expect(zaehle(zwoelf, /data-ring="\d+"/g)).toBe(10);
-    expect(zwoelf).toMatch(/data-fristwechsel="9" data-erreicht="ja"/);
+  it('2 Jahre und 12 Jahre: verschieden hoch, höchstens 10 Stufen', () => {
+    expect(zaehle(treppeVon(zeichne({ ...arbeit, employmentStart: vorJahren(2) })), /data-erreicht="ja"/g)).toBe(3);
+    expect(zaehle(treppeVon(zeichne({ ...arbeit, employmentStart: vorJahren(12) })), /data-erreicht="ja"/g)).toBe(10);
   });
 });
 
@@ -173,31 +165,27 @@ describe('Pensum: Uhr mit Zifferblatt, Füllung = Stunden ÷ 40', () => {
   });
 });
 
-describe('Zuhause Arbeit: dieselben Bilder gross (256), Kachel klein (64)', () => {
+describe('Kachel klein (64); das Kapitel hat das Treppenhaus', () => {
   const breite = (svg) => Number((svg.match(/max-width:(\d+)px/) || [])[1]);
-  it('ohne «zuhause» klein', () => {
+  it('Ferien und Pensum klein, die Treppe klein', () => {
     const html = zeichne(arbeit);
-    for (const k of ['dienst', 'ferien', 'pensum']) expect(breite(svgVon(html, k)), k).toBe(64);
+    for (const k of ['ferien', 'pensum']) expect(breite(svgVon(html, k)), k).toBe(64);
+    expect(breite(treppeVon(html))).toBe(64);
   });
-  it('mit «zuhause» gross, je eine ganze Zeile', () => {
-    const html = zeichne(arbeit, { zuhause: true });
-    for (const k of ['dienst', 'ferien', 'pensum']) {
-      expect(svgVon(html, k), k).toMatch(new RegExp('data-' + k + '="gross"'));
-      expect(breite(svgVon(html, k)), k).toBe(256);
-    }
-  });
-  it('das Kapitel Arbeit zeigt das Zuhause', () => {
-    expect(quelle('../../ChapterView.jsx')).toMatch(/nur: \['dienst', 'ferien', 'pensum'\], zuhause: true/);
+  it('das Kapitel Arbeit zeigt das Treppenhaus (bereiche/ausbildung), nicht mehr die Kacheln gross', () => {
+    const kapitel = quelle('../../ChapterView.jsx');
+    expect(kapitel).toMatch(/import\('\.\/bereiche\/ausbildung\/ausbildung\.js'\)/);
+    expect(kapitel).not.toMatch(/zuhause: true/);
   });
 });
 
-describe('Farbe: Ringe, Sonne und Uhr in der Farbe des Lebensbereichs Arbeit (Haselnuss), wie das Lohn-Barometer', () => {
+describe('Farbe: Treppe, Sonne und Uhr in der Farbe des Lebensbereichs Arbeit (Haselnuss)', () => {
   it('hell: Haselnuss, kein Sand', async () => {
     const { bereichFillColor } = await import('../../data/lebensbereiche.js');
     const haselnuss = bereichFillColor('arbeit', false);
     const html = zeichne(arbeit);
     for (const k of ['dienst', 'ferien', 'pensum']) {
-      const svg = svgVon(html, k);
+      const svg = k === 'dienst' ? treppeVon(html) : svgVon(html, k);
       expect(svg, k).toContain(haselnuss);
       expect(svg, k).not.toContain(LIGHT_PALETTE.sand);
     }

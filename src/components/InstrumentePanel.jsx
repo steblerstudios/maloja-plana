@@ -9,7 +9,8 @@ import { Gemeindehaus } from '../bereiche/behoerden/behoerden.js';
 import { Kalenderblatt } from './Kalenderblatt.jsx';
 import { GAENGE, gangErledigt, gespeicherteHaken } from '../utils/behoerdenGaenge.js';
 import { bereitschaft, lagenStand, franchiseStand, FranchiseThermometer, HerzPuls } from '../bereiche/notfall/notfall.js';
-import { lohnLage, LohnKlein, lohnLageWert } from './LohnEinordnung.jsx';
+import { lohnLage, lohnLageWert } from './LohnEinordnung.jsx';
+import { Meterstab, Treppe, treppeLage } from '../bereiche/ausbildung/ausbildung.js';
 import { LOHN_REFERENZ } from '../data/lohnEinordnung.js';
 import { dienstLage, ferienLage, pensumLage } from '../utils/arbeitsverhaeltnis.js';
 import { bisReferenzalter } from '../utils/referenzalterAbstand.js';
@@ -50,24 +51,7 @@ const arbeitSvg = (key, groesse, kinder, extra = {}) => React.createElement('svg
   style: { maxWidth: INSTRUMENT_GROESSE[groesse] + 'px', height: 'auto', display: 'block', overflow: 'visible' },
 }, ...kinder);
 
-// Dienstjahre: ein Ring je volles Dienstjahr um einen Kern, höchstens 10 (die Zahl daneben trägt mehr). Dick die zwei
-// Ringe, nach denen die gesetzliche Kündigungsfrist wechselt (OR 335c: nach dem 1. und dem 9. Dienstjahr). Noch nicht
-// erreicht: nur gestrichelt als Hinweis, wo der Wechsel kommt.
-const ARBEIT_GROSS = ['dienst', 'ferien', 'pensum'];
-const DIENST_RINGE_HOECHSTENS = 10;
-const DIENST_FRISTWECHSEL = [1, 9];
-const miniJahresringe = (palette, jahre, groesse = 'klein', fill = palette.sand) => {
-  const h = React.createElement;
-  const n = Math.max(0, Math.min(DIENST_RINGE_HOECHSTENS, jahre));
-  const r = (i) => 1.8 + i * 1.65;
-  const ringe = Array.from({ length: n }, (_, k) => {
-    const i = k + 1, wechsel = DIENST_FRISTWECHSEL.includes(i);
-    return h('circle', { key: 'r' + i, 'data-ring': i, ...(wechsel ? { 'data-fristwechsel': i, 'data-erreicht': 'ja' } : {}), cx: 30, cy: 20, r: r(i), fill: 'none', stroke: fill, strokeWidth: wechsel ? 2.2 : 0.9 });
-  });
-  const hinweise = DIENST_FRISTWECHSEL.filter((i) => i > n).map((i) =>
-    h('circle', { key: 'h' + i, 'data-fristwechsel': i, 'data-erreicht': 'nein', cx: 30, cy: 20, r: r(i), fill: 'none', stroke: palette.border, strokeWidth: 1.2, strokeDasharray: '1.6 1.6' }));
-  return arbeitSvg('dienst', groesse, [...hinweise, h('circle', { key: 'kern', cx: 30, cy: 20, r: 1.8, fill: fill }), ...ringe]);
-};
+// Dienstjahre: seit 29.11.2026 die Treppe (bereiche/ausbildung/bilder.jsx), dasselbe Bild wie im Kapitel.
 
 // Pensum: Uhr mit vier Stundenstrichen, gefüllt im Verhältnis zur Vollzeit-Basis des Lohnvergleichs (pensumLage).
 const miniPensum = (palette, anteil, groesse = 'klein', fill = palette.sand) => {
@@ -175,9 +159,9 @@ export const KreuzKlein = ({ palette, st }) => {
 // eingebettet: steht im Dashboard-Block «Was steht mir zu?» (seit 25.09.2026) —
 // Titel dann in der Grösse der übrigen Zwischentitel dort, kein eigener Abstand nach unten.
 // `jetzt`: nur für Tests (Wechselzeit); sonst heute.
-export const InstrumentePanel = ({ palette, t, data, onNavigate, eingebettet = false, nur = null, zuhause = false, dokumente = [], grundordnungStand = null, jetzt = null }) => {
-  // Zuhause (Kapitel Arbeit, 11.11.2026): die Arbeit-Bilder gross 256, je eine ganze Zeile. Nur diese drei kennen die Grösse.
-  const arbeitGroesse = zuhause ? 'gross' : 'klein';
+export const InstrumentePanel = ({ palette, t, data, onNavigate, eingebettet = false, nur = null, dokumente = [], grundordnungStand = null, jetzt = null }) => {
+  // Bis 29.11.2026 zeigte das Kapitel Arbeit diese Kacheln gross («zuhause»); jetzt hat es das Treppenhaus (bereiche/ausbildung).
+  const arbeitGroesse = 'klein';
   // Farbe = Lebensbereich Arbeit (Haselnuss), wie das Lohn-Barometer; vorher Sand (Stebler Studios 11.11.: «andere farb»).
   const arbeitFarbe = bereichFillColor('arbeit', palette.bg === DARK_PALETTE.bg) || palette.sand;
   const h = React.createElement;
@@ -376,7 +360,8 @@ export const InstrumentePanel = ({ palette, t, data, onNavigate, eingebettet = f
         mehr: lohnHinweise,
       } : {}),
       sub: lohn.sperre ? t('instrumente.lohnKeinVergleich') : setup,
-      glyph: lohn.vergleichbar ? h(LohnKlein, { palette, state: ls, fillColor: bereichFillColor('arbeit', palette.bg === DARK_PALETTE.bg) || palette.sand }) : null,
+      // Bauplan Ausbildung & Arbeit (29.11.2026): dasselbe Bild wie im Kapitel, der Meterstab klein.
+      glyph: lohn.vergleichbar ? h(Meterstab, { palette, state: ls, groesse: 'klein', fillColor: bereichFillColor('arbeit', palette.bg === DARK_PALETTE.bg) || palette.sand }) : null,
       onClick: () => onNavigate('chapter', CHAPTER_KEYS.indexOf('ausbildung')),
     },
     {
@@ -394,7 +379,8 @@ export const InstrumentePanel = ({ palette, t, data, onNavigate, eingebettet = f
             ...(dienst.monate < 3 ? [t('instrumente.dienstProbezeitLaenger')] : [])],
       } : {}),
       sub: setup,
-      glyph: dienst ? miniJahresringe(palette, dienst.jahre, arbeitGroesse, arbeitFarbe) : null,
+      // Bauplan Ausbildung & Arbeit (29.11.2026, «D1 bitte»): die Treppe wie im Kapitel, klein.
+      glyph: dienst ? h(Treppe, { palette, lage: treppeLage(arbeit.employmentStart), groesse: 'klein', fillColor: arbeitFarbe }) : null,
       onClick: () => onNavigate('chapter', CHAPTER_KEYS.indexOf('ausbildung')),
     },
     {
@@ -541,7 +527,7 @@ export const InstrumentePanel = ({ palette, t, data, onNavigate, eingebettet = f
         ...(tile.zahl ? { 'aria-label': tile.name + ': ' + tile.zahl.wert + (tile.zahl.einheit ? ' ' + tile.zahl.einheit : '') + '. ' + tile.satz + (tile.mehr && tile.mehr.length ? '. ' + tile.mehr.join(' ') : ''), title: tile.name } : {}),
         style: {
           // Die Säule trägt mehrere Sätze: In der Finanzen-Zeile hat jede Kachel die ganze Breite, sonst brechen sie auf dem Handy in viele kurze Zeilen.
-          ...(nur?.includes('steuer') || (zuhause && ARBEIT_GROSS.includes(tile.key)) ? { gridColumn: '1 / -1' } : {}),
+          ...(nur?.includes('steuer') ? { gridColumn: '1 / -1' } : {}),
           display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px',
           padding: space.md + 'px', background: 'transparent', color: palette.text,
           border: '1px solid ' + palette.border + '44', borderRadius: radius.md,
@@ -552,9 +538,7 @@ export const InstrumentePanel = ({ palette, t, data, onNavigate, eingebettet = f
         onMouseLeave: (e) => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.borderColor = palette.border + '44'; },
       },
         // Spiegel Startseite: ein Behälter, eine Breite für alle Instrumente (INSTRUMENT_GROESSE.klein, Brand Book «Instrumente»).
-        h('div', { 'data-instrument-glyph': tile.key, style: zuhause && ARBEIT_GROSS.includes(tile.key)
-          ? { width: '100%', maxWidth: INSTRUMENT_GROESSE.gross + 'px', display: 'flex', alignItems: 'center', justifyContent: 'center' }
-          : { width: INSTRUMENT_GROESSE.klein + 'px', minHeight: INSTRUMENT_GROESSE.klein + 'px', display: 'flex', alignItems: 'center', justifyContent: 'center' } }, tile.glyph),
+        h('div', { 'data-instrument-glyph': tile.key, style: { width: INSTRUMENT_GROESSE.klein + 'px', minHeight: INSTRUMENT_GROESSE.klein + 'px', display: 'flex', alignItems: 'center', justifyContent: 'center' } }, tile.glyph),
         // Grosse Zahl (10.11.2026, zuerst beim Tank): eine Stufe unter der Karte zuoberst (2xl statt 3xl),
         // damit dort die lauteste Stelle bleibt. Mit Zahl entfällt der kleine Satz — er sagte dasselbe.
         tile.zahl && h('div', { 'data-instrument-zahl': tile.key, style: { display: 'flex', alignItems: 'baseline', justifyContent: 'center', gap: space.xs + 'px', flexWrap: 'wrap' } },
