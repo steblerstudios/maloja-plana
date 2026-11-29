@@ -310,6 +310,10 @@ fertig belegten Kandidaten (P3), dazu zwei Erhebungsaufträge (P1, P2). Versiche
   gefunden», davon 8 nur mit mittlerer Sicherheit (UR, SZ, OW, AI, TI, VS, NE, GE). Legende darum «keine Pflicht gefunden».
 - **Versicherungen, dritter:** Stebler Studios: «was gäbe es da noch für gute zahlen oder themen oder statistiken die uns
   helfen könnten… behörden müssen noch in die matrix» → weitere Kandidaten suchen; die Übersichtsseite um alle Kapitel ergänzen.
+  Übersicht ergänzt (`kantonsvergleich-zwei-reihen.html`, jetzt alle sieben Kapitel). Für den dritten Vergleich gewählt zum Prüfen:
+  «was noch?, IV-Rentenquote, Beitrag Familienausgleichskasse, Verkehrsunfälle pro 1000, Hunde-Haftpflicht Pflicht» →
+  I1 IV-Rentenquote · I2 FAK-Beitragssatz · I3 Verkehrsunfälle · I4 Hundehaftpflicht, dazu als «was noch»:
+  I5 kantonale Mutterschaftsleistungen · I6 kantonale Arbeitslosenhilfe nach Aussteuerung · I7 Feuerwehr-Ersatzabgabe. Prüfung läuft.
 
 ## 9 · Vorarbeiten vor dem Bau (Stand 29.11.2026, abends)
 
