@@ -187,3 +187,39 @@ Stand Behörden damit: Sozialhilfe ✅ · EL ✅ · dritter offen.
 
 **Noch offen:** Behörden (dritter) · Versicherungen (zwei weitere) · Vorsorge (alle drei, EL zählt nicht) ·
 Ort des Sets für Familie und Vorsorge.
+
+⟨29.11.2026 abends, Auswahl-Dialog, dritte Runde⟩
+- **Ort:** «Familie→Basis, Vorsorge→Vers. (Empfohlen)» → Das Familien-Set (Kinderzulage, Kita-Abzug, Alimente)
+  wohnt im **Kapitel Basis** (Fach «Familie»), in Kirsche. Die Vorsorge-Vergleiche wohnen im **Kapitel
+  Versicherungen** (Fächer «Berufliche Vorsorge», «Sozialversicherung»), in Traube. Die Werkzeuge behalten ihre Karten.
+  → Basis hat damit **drei**. Versicherungen zählt Gebäudeversicherung + Vorsorge zusammen.
+- **Behörden, dritter:** «zeige alle optionen bitte» → volle Kandidatenliste unten (7a).
+- **Vorsorge:** «was sonst noch gibt, Steuer auf Kapitalbezug, Pflegeheim: Kosten pro Tag, Kantonale Zuschüsse
+  zur EL» → alle drei erheben **und** weitere Kandidaten zeigen (7b).
+
+## 7 · Volle Kandidatenlisten (alle ⚪, nichts geprüft)
+
+### 7a · Behörden (Zwetschge)
+
+| Nr | Kandidat | Mögliche Quelle | Bildart | Einschätzung |
+|---|---|---|---|---|
+| B1 | Einbürgerung: geforderte Wohnsitzdauer im Kanton | BüG Art. 18 (Rahmen 2–5 Jahre) + 26 kantonale Bürgerrechtsgesetze | Spanne / Rang | stark, viel Erhebung |
+| B2 | Einbürgerung: kantonale Gebühr | kantonale Gebührentarife | Rangfolge | oft Kanton + Gemeinde getrennt; schwer vergleichbar |
+| B3 | Stimm- und Wahlrecht für Ausländer:innen (Kanton / Gemeinde / keins) | Kantonsverfassungen | Karte in drei Gruppen | klar, gut belegbar |
+| B4 | Anzahl Gemeinden | BFS, Amtliches Gemeindeverzeichnis | Rangfolge / Zählbild | sicher, Aussage schwach |
+| B5 | Frist für die Steuererklärung (und ob Verlängerung kostet) | kantonale Steuerverwaltungen | Kalender / Rang | alltagsnah; Thema Steuer → Grenze zu Finanzen klären |
+| B6 | Sozialhilfe: ob die SKOS-Richtlinien im Kanton verbindlich sind | SKOS, Übersicht der Kantone; kantonale Sozialhilfegesetze | Zwei-Gruppen-Karte | passt zur Sozialhilfequote |
+| B7 | Stimmrechtsalter | Kantonsverfassungen | Zwei-Gruppen-Karte | nur Glarus abweichend (zu prüfen) → sagt wenig |
+
+### 7b · Vorsorge (Traube, im Kapitel Versicherungen)
+
+| Nr | Kandidat | Mögliche Quelle | Bildart | Einschätzung |
+|---|---|---|---|---|
+| V1 | Steuer auf Kapitalbezug (2. Säule / 3a) | ESTV, Steuerbelastung Kapitalleistungen | Rangfolge | **gewählt zum Erheben**; erster Abruf scheiterte |
+| V2 | Pflegeheim: Kosten pro Tag | BFS, Statistik der sozialmedizinischen Institutionen (SOMED) | Rangfolge | **gewählt zum Erheben** |
+| V3 | Kantonale Zuschüsse zur EL (Beihilfen, Zusatzleistungen) | kantonale Gesetze | Zwei-Gruppen-Karte | **gewählt zum Erheben**; viel Arbeit |
+| V4 | Anteil Heimbewohnende mit EL | BSV, EL-Statistik (Quelle schon im Atlas) | Rangfolge | Thema EL steht bei Behörden → Doppelung prüfen |
+| V5 | Höchster Eigenanteil an den Pflegekosten im Heim | KVG Art. 25a Abs. 5 (Rahmen) + kantonale Regeln | Rangfolge | alltagsnah für Angehörige |
+| V6 | Lebenserwartung mit 65 | BFS, Lebenserwartung nach Kanton | Karte in Stufen | ob BFS das je Kanton führt: prüfen |
+| V7 | Anteil Menschen über 65 | BFS STATPOP | Karte in Stufen | sicher, Aussage für Einzelne schwach |
+| V8 | Gebäudeversicherung ja/nein | VKG + kantonale Gesetze | Zwei-Gruppen-Karte | **schon entschieden** (Versicherungen) |
