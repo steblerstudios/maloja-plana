@@ -2900,6 +2900,8 @@ export default {
     // Runde 4/5 (29.11.2026): Meterstab beschriftet, Kanton im Vergleich, Rand mit Zeichen.
     meterSie: { sie: "Lei", du: "Tu" },
     meterAuf100: "calcolato al 100 %",
+    meterBis: "fino a {b}",
+    meterAb: "da {b}",
     vergleich: {
       titel: "Salario minimo e mercato del lavoro a confronto",
       einstieg: "{kanton} a confronto: se il cantone ha un salario minimo legale e quante persone attive sono iscritte come disoccupate presso l’URC.",

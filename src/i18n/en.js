@@ -2900,6 +2900,8 @@ export default {
     // Runde 4/5 (29.11.2026): Meterstab beschriftet, Kanton im Vergleich, Rand mit Zeichen.
     meterSie: { sie: "You", du: "You" },
     meterAuf100: "based on 100 %",
+    meterBis: "up to {b}",
+    meterAb: "from {b}",
     vergleich: {
       titel: "Minimum wage and labour market compared",
       einstieg: "{kanton} compared: whether the canton has a statutory minimum wage and how many economically active people are registered as unemployed with the RAV.",

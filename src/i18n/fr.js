@@ -2899,6 +2899,8 @@ export default {
     // Runde 4/5 (29.11.2026): Meterstab beschriftet, Kanton im Vergleich, Rand mit Zeichen.
     meterSie: { sie: "Vous", du: "Toi" },
     meterAuf100: "calculé à 100 %",
+    meterBis: "jusqu’à {b}",
+    meterAb: "dès {b}",
     vergleich: {
       titel: "Salaire minimum et marché du travail en comparaison",
       einstieg: "{kanton} en comparaison : le canton a-t-il un salaire minimum légal, et combien de personnes actives sont inscrites au chômage auprès de l’ORP ?",

@@ -28,7 +28,8 @@ const ohneUeberlappung = (marken, abstand) => {
 // Senkrecht, zehn Glieder, lineare Skala in Franken von `scaleMin` (unten) bis `scaleMax` (oben), dieselbe feste Skala wie
 // der Lohnvergleich (data/lohnEinordnung.js). Gross (Runde 4, Stebler Studios 29.11.2026, «so viel mehr darstellen»):
 //   – vier Bereiche als Farbstufen am Stab: unteres Zehntel · unterer Bereich · oberer Bereich · oberes Zehntel (LSE, BFS)
-//   – rechts die Grenzen mit Betrag (P10, P90) und der Median als Punkt, gefärbt nach der Lage (sage darüber, gold darunter)
+//   – links jeder Bereich mit seinen Beträgen («bis 4’635», «4’635–7’024» …), rechts die Grenzstriche und der Median als
+//     Punkt, gefärbt nach der Lage (sage darüber, gold darunter)
 //   – links Ihr Lohn als Füllung mit Betrag (auf 100 % gerechnet), die Namen der Bereiche, der Mindestlohn «!»
 //   – quer gestrichelt der Median der gewählten Branche
 // `beschriftung` (aus zuhause.jsx, übersetzt): { zonen: [4], sie, auf100, median, mindestlohn, branche }, Beträge in `betraege`.
@@ -74,20 +75,22 @@ export const Meterstab = ({ palette, state = null, groesse = 'gross', fillColor,
     if (state.mindestlohn && state.mindestlohn.monat < max) links.push({ teil: 'mindestlohn', y: y(state.mindestlohn.monat) });
     const grenzen = [min, p10, state.median, p90, max];
     b.zonen.forEach((_, i) => links.push({ teil: 'zone' + i, y: y((grenzen[i] + grenzen[i + 1]) / 2), i }));
-    for (const m of ohneUeberlappung(links, 24)) {
+    for (const m of ohneUeberlappung(links, 28)) {
       if (m.teil === 'sie') {
         kinder.push(schrift('sie', b.sie + ' ' + betrag(state.incomeVergleich), G.x - 10, m.y + 4, 'end', palette.text, true, 12));
         kinder.push(schrift('sie-100', b.auf100, G.x - 10, m.y + 17, 'end', palette.mid, false, 10));
       } else if (m.teil === 'mindestlohn') kinder.push(schrift('mindestlohn', b.mindestlohn, G.x - 24, m.y + 4, 'end', palette.mid, false, 10));
-      else kinder.push(schrift(m.teil, b.zonen[m.i], G.x - 10, m.y + 4, 'end', palette.mid, false, 10));
+      else {
+        // Bereich mit seinen Beträgen darunter (Stebler Studios 29.11.2026: «bei den oberen Zehntel, unterer Bereich gerne noch Zahlen dazu»).
+        kinder.push(schrift(m.teil, b.zonen[m.i], G.x - 10, m.y, 'end', palette.mid, false, 10));
+        if (b.spannen) kinder.push(schrift(m.teil + '-betrag', b.spannen[m.i], G.x - 10, m.y + 12, 'end', palette.mid, false, 9));
+      }
     }
     const rechts = [{ teil: 'median', y: y(state.median) - 8 }];
     if (brancheLohn && brancheLohn < max) rechts.push({ teil: 'branche', y: y(brancheLohn) + 14 });
-    rechts.push({ teil: 'p90', y: y(p90) + 4 }, { teil: 'p10', y: y(p10) + 4 });
     for (const m of ohneUeberlappung(rechts, 14)) {
       if (m.teil === 'median') kinder.push(schrift('median', b.median + ' ' + betrag(state.median), G.punktX + 12, m.y, 'start', palette.text, true));
       else if (m.teil === 'branche') kinder.push(schrift('branche', b.branche + ' ' + betrag(brancheLohn), G.punktX + 12, m.y, 'start', palette.mid));
-      else kinder.push(schrift(m.teil, betrag(m.teil === 'p90' ? p90 : p10), G.x + G.b + 8, m.y, 'start', palette.mid, false, 10));
     }
     for (const g of [p10, p90]) kinder.push(h('line', { key: 'grenze' + g, x1: G.x + G.b, x2: G.x + G.b + 5, y1: y(g), y2: y(g), stroke: palette.mid, strokeWidth: 1.5 }));
   }

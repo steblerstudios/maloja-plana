@@ -5201,6 +5201,8 @@ export default {
     // Runde 4/5 (29.11.2026): Meterstab beschriftet, Kanton im Vergleich, Rand mit Zeichen.
     meterSie: { sie: "Vus", du: "Ti" },
     meterAuf100: "quintà sin 100 %",
+    meterBis: "fin {b}",
+    meterAb: "a partir da {b}",
     vergleich: {
       titel: "Paja minimala e martgà da lavur en cumparegliaziun",
       einstieg: "{kanton} en cumparegliaziun: sch’il chantun ha ina paja minimala legala e quantas persunas activas èn annunziadas sco dischoccupadas tar il URS.",

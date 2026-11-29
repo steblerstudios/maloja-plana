@@ -79,6 +79,8 @@ export const AusbildungTreppenhaus = ({ palette, t, lohn, treppe, ferien, pensum
         brancheLohn: branche?.lohn || null, referenz: LOHN_REFERENZ, betrag: (n) => zahl(n),
         beschriftung: {
           zonen: ['zoneLow', 'zoneLowerMid', 'zoneUpperMid', 'zoneHigh'].map((z) => t('lohnEinordnung.' + z)),
+          spannen: [t('ausbildungZuhause.meterBis', { b: zahl(LOHN_REFERENZ.p10) }), zahl(LOHN_REFERENZ.p10) + '–' + zahl(s ? s.median : LOHN_REFERENZ.median),
+            zahl(s ? s.median : LOHN_REFERENZ.median) + '–' + zahl(LOHN_REFERENZ.p90), t('ausbildungZuhause.meterAb', { b: zahl(LOHN_REFERENZ.p90) })],
           sie: t('ausbildungZuhause.meterSie'), auf100: t('ausbildungZuhause.meterAuf100'), median: t('lohnEinordnung.median'),
           mindestlohn: t('lohnEinordnung.mindestlohn'), branche: branche ? t('branche.' + branche.key) : '',
         } }))),

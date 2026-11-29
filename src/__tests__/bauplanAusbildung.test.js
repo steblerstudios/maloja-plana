@@ -105,11 +105,13 @@ describe('Bauplan Ausbildung & Arbeit · Aufbau wie Wohnen und Behörden', () =>
 });
 
 describe('Bauplan Ausbildung & Arbeit · Meterstab mit allen Marken (Runde 4)', () => {
-  it('Bereiche, Grenzen P10/P90 mit Betrag, Median, Ihr Lohn auf 100 %, die eigene Branche', () => {
+  it('Bereiche mit ihren Beträgen, Median, Ihr Lohn auf 100 %, die eigene Branche', () => {
     const html = kapitel(DEMO_DATA);
     const stab = html.slice(html.indexOf('data-teil="meterstab"'), html.indexOf('</svg>', html.indexOf('data-teil="meterstab"')));
     expect((stab.match(/data-bereich="\d"/g) || []).length).toBe(4);
-    for (const b of ['sie', 'sie-100', 'median', 'branche', 'p90', 'p10']) expect(stab, b).toContain('data-beschriftung="' + b + '"');
+    for (const b of ['sie', 'sie-100', 'median', 'branche']) expect(stab, b).toContain('data-beschriftung="' + b + '"');
+    // Bereiche mit Beträgen (29.11.2026, «gerne noch Zahlen dazu»).
+    for (const b of ['bis 4’635', '4’635–7’024', '7’024–12’526', 'ab 12’526']) expect(stab, b).toContain(b);
     expect(stab).toContain('7’024');
     expect(stab).toContain('Gesundheit 6’732');
   });

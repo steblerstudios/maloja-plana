@@ -2918,6 +2918,8 @@ export default {
     // Runde 4/5 (29.11.2026): Meterstab beschriftet, Kanton im Vergleich, Rand mit Zeichen.
     meterSie: { sie: "Sie", du: "Du" },
     meterAuf100: "auf 100 % gerechnet",
+    meterBis: "bis {b}",
+    meterAb: "ab {b}",
     vergleich: {
       titel: "Mindestlohn und Arbeitsmarkt im Vergleich",
       einstieg: "{kanton} im Vergleich: ob der Kanton einen gesetzlichen Mindestlohn kennt und wie viele Erwerbspersonen beim RAV als arbeitslos gemeldet sind.",
