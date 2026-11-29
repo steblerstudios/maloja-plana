@@ -241,6 +241,14 @@ V1–V7 prüfen lassen**, danach wählen.⟩
 | B6 | ja, SKOS-Monitoring 2024 (aktualisiert Jan. 2026) | Tabelle 1 und Anhang widersprechen sich (UR, TI, VS, NE, BS, BL); SKOS: «Grad der Übereinstimmung» zählt mehr als die Verankerung | mit Vorbehalt, erst nach Klärung bei der SKOS |
 | B7 | nein | nur GL 16 belegt (KV GL Art. 56); dass alle übrigen 18 haben, nicht belegt | **nicht** |
 
+⟨29.11.2026 abends, Stebler Studios nach der Skizze `behoerden-dritter-vergleich.html`: **«B6 SKOS»**⟩ → Der dritte
+Behörden-Vergleich ist die **Verankerung der SKOS-Richtlinien** (Gesetz / Verordnung / nur Handbuch), in Zwetschge,
+neben der Sozialhilfequote. **Vorbedingung vor dem Bau:** den Widerspruch zwischen Tabelle 1 (Monitoring 2024) und
+dem Anhang vom Januar 2026 bei UR, TI, VS, NE, BS und BL klären, bei der SKOS. Nachfragen ist ein Schritt nach aussen,
+den nur Stebler Studios auslöst. Wortwahl: «wie fest verankert», nicht «verbindlich ja/nein» (SKOS: der «Grad der
+Übereinstimmung» zählt mehr). Bildart noch offen; Schirm (Sozialhilfe) und Puzzle (EL) sind vergeben.
+→ Behörden hat damit **drei**: Sozialhilfequote · EL · SKOS-Verankerung.
+
 ### 7b · Vorsorge (Traube, im Kapitel Versicherungen)
 
 | Nr | Kandidat | Mögliche Quelle | Bildart | Einschätzung |
