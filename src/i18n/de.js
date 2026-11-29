@@ -2872,6 +2872,31 @@ export default {
   },
   // Kapitel Behörden nach Bauplan (Stebler Studios 21.11.2026, Szene «Gemeindehaus»).
   // Kapitel Ausbildung & Arbeit nach Bauplan (29.11.2026): Szene Treppenhaus — Meterstab, Treppe, Fenster mit Sonne.
+  // Namen der Feiertage (Schlüssel aus src/data/feiertage.js, Kantonsatlas/SECO).
+  feiertage: {
+    neujahr: "Neujahrstag",
+    berchtold: "Berchtoldstag",
+    dreikoenig: "Dreikönigstag",
+    josef: "Josephstag",
+    karfreitag: "Karfreitag",
+    ostermontag: "Ostermontag",
+    tagDerArbeit: "Tag der Arbeit (1. Mai)",
+    tagDerArbeitNachmittag: "Tag der Arbeit (nachmittags)",
+    auffahrt: "Auffahrt",
+    pfingstmontag: "Pfingstmontag",
+    fronleichnam: "Fronleichnam",
+    bundesfeier: "Bundesfeiertag (1. August)",
+    mariaHimmelfahrt: "Mariä Himmelfahrt",
+    bettagsmontag: "Bettagsmontag",
+    jeuneGenevois: "Genfer Bettag (Jeûne genevois)",
+    allerheiligen: "Allerheiligen",
+    mariaEmpfaengnis: "Mariä Empfängnis",
+    weihnacht: "Weihnachtstag",
+    stephan: "Stephanstag",
+    restauration: "Restauration de la République (31. Dezember)",
+    instauration: "Instauration de la République (1. März)",
+    naefelserFahrt: "Näfelser Fahrt",
+  },
   ausbildungZuhause: {
     arbeitgeberOffen: "Noch keine Stelle erfasst",
     fristSatz: "Gesetzliche Kündigungsfrist, wenn Vertrag oder GAV nichts anderes regeln",
@@ -2921,6 +2946,19 @@ export default {
       lehre: "Lehre & Stipendien",
       lehreWeg: "Ansehen",
       lehreSatz: "Lehrvertrag, Stipendien je Kanton",
+    },
+    // Feiertage am Arbeitsort (29.11.2026, «Ja, Feiertage bauen»).
+    feiertage: {
+      titel: "Feiertage in {kanton}",
+      titelOhne: "Feiertage am Arbeitsort",
+      anzahl: "{n} Feiertage im Jahr {jahr}",
+      andereJahre: "In anderen Jahren {n}: 2026 entfallen einzelne wegen der Wochentage.",
+      uneinheitlich: "In {kanton} gelten nicht überall dieselben Feiertage, je nach Gemeinde oder Bezirk andere. Bitte bei der Gemeinde prüfen.",
+      unsicher: "Diese Liste ist nicht an einer Quelle des Kantons bestätigt. Bitte beim Kanton prüfen.",
+      erklaerung: "Gezählt sind die Feiertage, die dem Sonntag gleichgestellt sind, nicht alle freien Tage. Ob sie bezahlt sind, regeln Vertrag oder GAV; der 1. August ist bezahlt (BV Art. 110 Abs. 3).",
+      ohneKanton: { sie: "Mit Ihrem Arbeitsort oder Wohnkanton steht hier die Liste Ihrer Feiertage.", du: "Mit deinem Arbeitsort oder Wohnkanton steht hier die Liste deiner Feiertage." },
+      quelleSeco: "Quelle: [[SECO, Anhang Feiertage (Stand 2024)|{url}]].",
+      quelleKanton: "Quelle: [[Kanton {kanton}|{url}]].",
     },
   },
   behoerdenZuhause: {

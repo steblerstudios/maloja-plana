@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { text, weight, space, leading } from '../../config/tokens.js';
+import { text, weight, space, leading, radius } from '../../config/tokens.js';
 import { bereichFillColor } from '../../data/lebensbereiche.js';
 import { CHAPTER_KEYS } from '../../config/constants.js';
 import { BRANCHENLOHN } from '../../data/branchenLohn.js';
@@ -14,6 +14,8 @@ import { Meterstab, Treppe, Sonne } from './bilder.jsx';
 import { Icon } from '../../IconSystem.jsx';
 import { KantonsVergleich } from '../behoerden/behoerden.js';
 import { arbeitsKanton } from '../../data/lohnCheck.js';
+import { FEIERTAGE, FEIERTAGE_JAHR } from '../../data/feiertage.js';
+import { getCantonName } from '../../config/kantonPLZ.js';
 
 // Lebensbereich Ausbildung & Arbeit · der Ort (Bauplan Lebensbereich wie Wohnen und Behörden; Stebler Studios 29.11.2026).
 // Entscheide (stebler-studios/analysen/2026-11-29-ausbildung-arbeit-bauplan.md): Lohn aufgeteilt — Finanzen fragt «Wie
@@ -139,6 +141,35 @@ const BranchenWahl = ({ palette, t, eigene, gewaehlt, onWaehle, vergleichsLohn }
     h('div', { style: { ...klein, marginTop: space.xs + 'px' } }, t('finanzUebersicht.branchenQuelle')));
 };
 
+// ── Feiertage am Arbeitsort ─────────────────────────────────────────────────────────────────────────────────────────
+// Der dritte Vergleich (Stebler Studios 29.11.2026: Matrix «beides», hier «Ja, Feiertage bauen»): keine Karte und keine
+// Rangfolge, sondern die Liste des eigenen Kantons (Daten: data/feiertage.js = Kantonsatlas, SECO Stand 2024). Wo der Kanton
+// nicht einheitlich ist (FR, SO, AG, NE), steht keine Liste, nur der Hinweis; wo die Angabe nicht bestätigt ist (AI), ein
+// Vorbehalt. Gezählt sind die dem Sonntag gleichgestellten Feiertage, nicht alle freien Tage.
+export const AusbildungFeiertage = ({ palette, t, kanton }) => {
+  const h = React.createElement;
+  const f = kanton ? FEIERTAGE[kanton] : null;
+  const klein = { fontSize: text.xs, color: palette.mid, lineHeight: leading.normal, margin: space.xs + 'px 0 0' };
+  const name = kanton ? getCantonName(kanton, t) : '';
+  const titel = h('div', { 'data-teil': 'feiertage-titel', style: { fontSize: text.sm, fontWeight: weight.semi, color: palette.text } },
+    f ? t('ausbildungZuhause.feiertage.titel', { kanton: name }) : t('ausbildungZuhause.feiertage.titelOhne'));
+  if (!f) return h('div', { 'data-teil': 'ausbildung-feiertage', 'data-feiertage': 'ohne-kanton' }, titel, h('p', { style: klein }, t('ausbildungZuhause.feiertage.ohneKanton')));
+  const quelle = f.url.includes('seco.admin.ch') ? t('ausbildungZuhause.feiertage.quelleSeco', { url: f.url }) : t('ausbildungZuhause.feiertage.quelleKanton', { kanton: name, url: f.url });
+  return h('div', { 'data-teil': 'ausbildung-feiertage', 'data-feiertage': f.uneinheitlich ? 'uneinheitlich' : 'liste' },
+    titel,
+    f.uneinheitlich
+      ? h('p', { 'data-teil': 'feiertage-uneinheitlich', style: { ...klein, color: palette.text, fontSize: text.sm } }, t('ausbildungZuhause.feiertage.uneinheitlich', { kanton: name }))
+      : h(React.Fragment, null,
+        h('div', { 'data-teil': 'feiertage-anzahl', style: { fontSize: text.lg, fontWeight: weight.semi, color: palette.text, marginTop: space.xs + 'px' } },
+          t('ausbildungZuhause.feiertage.anzahl', { n: f.n26, jahr: FEIERTAGE_JAHR })),
+        f.n !== f.n26 && h('p', { 'data-teil': 'feiertage-andere-jahre', style: klein }, t('ausbildungZuhause.feiertage.andereJahre', { n: f.n })),
+        h('ul', { 'data-teil': 'feiertage-liste', style: { listStyle: 'none', padding: 0, margin: space.sm + 'px 0 0', display: 'flex', flexWrap: 'wrap', gap: space.xs + 'px' } },
+          f.liste.map((k) => h('li', { key: k, 'data-feiertag': k, style: { fontSize: text.xs, color: palette.text, border: '1px solid ' + palette.border, borderRadius: radius.full + 'px', padding: '4px 10px' } }, t('feiertage.' + k))))),
+    !f.sicher && h('p', { 'data-teil': 'feiertage-unsicher', role: 'note', style: { ...klein, color: palette.text } }, t('ausbildungZuhause.feiertage.unsicher')),
+    h('p', { 'data-teil': 'feiertage-erklaerung', style: klein }, t('ausbildungZuhause.feiertage.erklaerung')),
+    h(Belege, { palette, t, zeile: quelle, style: { marginTop: space.xs + 'px' } }));
+};
+
 // ── Kapitel Ausbildung & Arbeit (Zuhause, gross) ────────────────────────────────────────────────────────────────────
 // `angaben` (aus ChapterView, wie Wohnen und Behörden): { offen(k), umschalten(k), formular(k) }. Der Abschnitt Arbeit
 // (Schlüssel 'employer': Arbeitgeber, Funktion, Branche, Stellenantritt, Stunden, Ferien) öffnet sein Formular am Bild.
@@ -235,7 +266,9 @@ export const AusbildungZuhause = ({ palette, t, ausbildung, allData, onNavigate,
           : t('ausbildungZuhause.vergleich.proStunde', { wert: (String(v.text).match(/\d+(?:\.\d+)?/) || [''])[0] }),
         spanneText: (key, sp) => key === 'mindestlohn'
           ? t(sp.s === 1 ? 'ausbildungZuhause.vergleich.ohneMindestlohn' : 'ausbildungZuhause.vergleich.mitMindestlohn', { n: (String(sp.text).match(/\d+/) || [''])[0] })
-          : String(sp.text).replace(' bis ', ' ' + t('ausbildungZuhause.vergleich.bis') + ' ') })),
+          : String(sp.text).replace(' bis ', ' ' + t('ausbildungZuhause.vergleich.bis') + ' ') }),
+      h('div', { style: { marginTop: space.md + 'px', borderTop: '1px solid ' + palette.border + '88', paddingTop: space.sm + 'px' } },
+        h(AusbildungFeiertage, { palette, t, kanton: arbeitsKanton(allData).kanton || '' }))),
     // 5 · Rand (D1, 29.11.2026): je Weg das Zeichen, das die Seite in der App trägt, eine Zeile und der Weg.
     h('div', { 'data-teil': 'ausbildung-rand', style: { display: 'flex', flexWrap: 'wrap', gap: space.md + 'px ' + space.xl + 'px', borderTop: '1px solid ' + palette.border + '88', paddingTop: space.sm + 'px', marginTop: space.md + 'px' } },
       ...[

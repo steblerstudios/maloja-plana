@@ -2854,6 +2854,31 @@ export default {
   },
   // Authorities chapter by blueprint (21.11.2026, scene "town hall").
   // Kapitel Ausbildung & Arbeit nach Bauplan (29.11.2026): Szene Treppenhaus — Meterstab, Treppe, Fenster mit Sonne.
+  // Namen der Feiertage (Schlüssel aus src/data/feiertage.js, Kantonsatlas/SECO).
+  feiertage: {
+    neujahr: "New Year’s Day",
+    berchtold: "Berchtold’s Day (2 January)",
+    dreikoenig: "Epiphany",
+    josef: "St Joseph’s Day",
+    karfreitag: "Good Friday",
+    ostermontag: "Easter Monday",
+    tagDerArbeit: "Labour Day (1 May)",
+    tagDerArbeitNachmittag: "Labour Day (afternoon)",
+    auffahrt: "Ascension Day",
+    pfingstmontag: "Whit Monday",
+    fronleichnam: "Corpus Christi",
+    bundesfeier: "Swiss National Day (1 August)",
+    mariaHimmelfahrt: "Assumption Day",
+    bettagsmontag: "Monday after the Federal Day of Thanksgiving",
+    jeuneGenevois: "Geneva Fast (Jeûne genevois)",
+    allerheiligen: "All Saints’ Day",
+    mariaEmpfaengnis: "Immaculate Conception",
+    weihnacht: "Christmas Day",
+    stephan: "St Stephen’s Day",
+    restauration: "Restoration of the Republic (31 December)",
+    instauration: "Proclamation of the Republic (1 March)",
+    naefelserFahrt: "Näfels Pilgrimage (Näfelser Fahrt)",
+  },
   ausbildungZuhause: {
     arbeitgeberOffen: "No job entered yet",
     fristSatz: "Notice period under the law, unless the contract or a collective agreement says otherwise",
@@ -2903,6 +2928,19 @@ export default {
       lehre: "Apprenticeship & grants",
       lehreWeg: "View",
       lehreSatz: "Apprenticeship contract, grants by canton",
+    },
+    // Feiertage am Arbeitsort (29.11.2026, «Ja, Feiertage bauen»).
+    feiertage: {
+      titel: "Public holidays in {kanton}",
+      titelOhne: "Public holidays at your place of work",
+      anzahl: "{n} public holidays in {jahr}",
+      andereJahre: "In other years {n}: in 2026 some fall away because of the weekdays.",
+      uneinheitlich: "In {kanton} the public holidays are not the same everywhere; they differ by municipality or district. Please check with the municipality.",
+      unsicher: "This list is not confirmed by a cantonal source. Please check with the canton.",
+      erklaerung: "Counted are the public holidays treated like Sundays, not all days off. Whether they are paid depends on the contract or collective agreement; 1 August is paid (Federal Constitution Art. 110 para. 3).",
+      ohneKanton: { sie: "Once your place of work or canton of residence is entered, your list of public holidays appears here.", du: "Once your place of work or canton of residence is entered, your list of public holidays appears here." },
+      quelleSeco: "Source: [[SECO, annex on public holidays (as of 2024)|{url}]].",
+      quelleKanton: "Source: [[Canton of {kanton}|{url}]].",
     },
   },
   behoerdenZuhause: {

@@ -10,7 +10,7 @@ import de from '../i18n/de.js';
 import { createT } from '../i18n/index.js';
 import { LIGHT_PALETTE } from '../config/constants.js';
 import { DEMO_DATA } from '../config/demoData.js';
-import { AusbildungZuhause } from '../bereiche/ausbildung/ausbildung.js';
+import { AusbildungZuhause, AusbildungFeiertage } from '../bereiche/ausbildung/ausbildung.js';
 import { InstrumentePanel } from '../components/InstrumentePanel.jsx';
 
 const t = createT({ de }, 'de', 'sie');
@@ -143,6 +143,39 @@ describe('Bauplan Ausbildung & Arbeit · Formen der Kantonskarte (29.11.2026)', 
 describe('Bauplan Ausbildung & Arbeit · Vergleich ohne Rang', () => {
   it('ohne Rang-Satz steht nichts nach dem Wert (gesehen 29.11.2026: «Zürich: keiner. null»)', () => {
     expect(lies('bereiche/behoerden/zuhause.jsx')).toContain("rangSatz ? ' ' + rangSatz : ''");
+  });
+});
+
+describe('Bauplan Ausbildung & Arbeit · Feiertage am Arbeitsort (dritter Vergleich)', () => {
+  const ft = (kanton) => renderToStaticMarkup(React.createElement(AusbildungFeiertage, { palette: LIGHT_PALETTE, t, kanton }));
+  it('im Kapitel unter dem Kartenvergleich, für den Arbeitsort', () => {
+    const html = kapitel(DEMO_DATA);
+    expect(html.indexOf('data-teil="ausbildung-feiertage"')).toBeGreaterThan(html.indexOf('data-teil="ausbildung-vergleich"'));
+    expect(html.indexOf('data-teil="ausbildung-feiertage"')).toBeLessThan(html.indexOf('data-teil="ausbildung-rand"'));
+  });
+  it('Zürich: 9 Feiertage 2026 als Liste mit Namen, Erklärung und Quelle', () => {
+    const html = ft('ZH');
+    expect(html).toContain('9 Feiertage im Jahr 2026');
+    expect((html.match(/data-feiertag="/g) || []).length).toBe(9);
+    for (const n of ['Neujahrstag', 'Tag der Arbeit (1. Mai)', 'Stephanstag']) expect(html).toContain(n);
+    expect(html).toContain('dem Sonntag gleichgestellt');
+    expect(html).toContain('data-belege');
+  });
+  it('nicht einheitlich (FR, SO, AG, NE): keine Liste, nur der Hinweis', () => {
+    for (const k of ['FR', 'SO', 'AG', 'NE']) {
+      const html = ft(k);
+      expect(html, k).toContain('data-feiertage="uneinheitlich"');
+      expect(html, k).not.toContain('data-feiertag="');
+    }
+  });
+  it('AI: Vorbehalt «nicht bestätigt»; AR: 2026 nur 7, sonst 8', () => {
+    expect(ft('AI')).toContain('data-teil="feiertage-unsicher"');
+    expect(ft('AR')).toContain('7 Feiertage im Jahr 2026');
+    expect(ft('AR')).toContain('In anderen Jahren 8');
+    expect(ft('ZH')).not.toContain('feiertage-andere-jahre');
+  });
+  it('ohne Kanton: kein erfundener Stand', () => {
+    expect(ft('')).toContain('data-feiertage="ohne-kanton"');
   });
 });
 

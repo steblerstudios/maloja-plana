@@ -2854,6 +2854,31 @@ export default {
   },
   // Capitolo Autorità secondo il piano (21.11.2026, scena «casa comunale»).
   // Kapitel Ausbildung & Arbeit nach Bauplan (29.11.2026): Szene Treppenhaus — Meterstab, Treppe, Fenster mit Sonne.
+  // Namen der Feiertage (Schlüssel aus src/data/feiertage.js, Kantonsatlas/SECO).
+  feiertage: {
+    neujahr: "Capodanno",
+    berchtold: "San Bertoldo (2 gennaio)",
+    dreikoenig: "Epifania",
+    josef: "San Giuseppe",
+    karfreitag: "Venerdì santo",
+    ostermontag: "Lunedì di Pasqua",
+    tagDerArbeit: "Festa del lavoro (1° maggio)",
+    tagDerArbeitNachmittag: "Festa del lavoro (pomeriggio)",
+    auffahrt: "Ascensione",
+    pfingstmontag: "Lunedì di Pentecoste",
+    fronleichnam: "Corpus Domini",
+    bundesfeier: "Festa nazionale (1° agosto)",
+    mariaHimmelfahrt: "Assunzione",
+    bettagsmontag: "Lunedì del Digiuno federale",
+    jeuneGenevois: "Digiuno ginevrino",
+    allerheiligen: "Ognissanti",
+    mariaEmpfaengnis: "Immacolata Concezione",
+    weihnacht: "Natale",
+    stephan: "Santo Stefano",
+    restauration: "Restaurazione della Repubblica (31 dicembre)",
+    instauration: "Proclamazione della Repubblica (1° marzo)",
+    naefelserFahrt: "Näfelser Fahrt (pellegrinaggio di Näfels)",
+  },
   ausbildungZuhause: {
     arbeitgeberOffen: "Nessun impiego registrato finora",
     fristSatz: "Termine di disdetta legale, salvo altra regola del contratto o del CCL",
@@ -2903,6 +2928,19 @@ export default {
       lehre: "Tirocinio & borse di studio",
       lehreWeg: "Vedere",
       lehreSatz: "Contratto di tirocinio, borse di studio per cantone",
+    },
+    // Feiertage am Arbeitsort (29.11.2026, «Ja, Feiertage bauen»).
+    feiertage: {
+      titel: "Giorni festivi: {kanton}",
+      titelOhne: "Giorni festivi nel luogo di lavoro",
+      anzahl: "{n} giorni festivi nel {jahr}",
+      andereJahre: "Negli altri anni {n}: nel 2026 alcuni cadono a causa dei giorni della settimana.",
+      uneinheitlich: "{kanton}: i giorni festivi non sono gli stessi ovunque, variano secondo il comune o il distretto. Verificare presso il comune.",
+      unsicher: "Questa lista non è confermata da una fonte del cantone. Verificare presso il cantone.",
+      erklaerung: "Sono contati i giorni festivi parificati alla domenica, non tutti i giorni liberi. Se sono pagati lo regolano il contratto o il CCL; il 1° agosto è pagato (Cost. art. 110 cpv. 3).",
+      ohneKanton: { sie: "Con il Suo luogo di lavoro o cantone di domicilio, qui trova la lista dei Suoi giorni festivi.", du: "Con il tuo luogo di lavoro o cantone di domicilio, qui trovi la lista dei tuoi giorni festivi." },
+      quelleSeco: "Fonte: [[SECO, allegato giorni festivi (stato 2024)|{url}]].",
+      quelleKanton: "Fonte: [[Cantone {kanton}|{url}]].",
     },
   },
   behoerdenZuhause: {

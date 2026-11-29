@@ -2853,6 +2853,31 @@ export default {
   },
   // Chapitre Autorités selon le plan (21.11.2026, scène « maison communale »).
   // Kapitel Ausbildung & Arbeit nach Bauplan (29.11.2026): Szene Treppenhaus — Meterstab, Treppe, Fenster mit Sonne.
+  // Namen der Feiertage (Schlüssel aus src/data/feiertage.js, Kantonsatlas/SECO).
+  feiertage: {
+    neujahr: "Nouvel An",
+    berchtold: "Saint-Berthold (2 janvier)",
+    dreikoenig: "Épiphanie",
+    josef: "Saint-Joseph",
+    karfreitag: "Vendredi saint",
+    ostermontag: "Lundi de Pâques",
+    tagDerArbeit: "Fête du travail (1er mai)",
+    tagDerArbeitNachmittag: "Fête du travail (après-midi)",
+    auffahrt: "Ascension",
+    pfingstmontag: "Lundi de Pentecôte",
+    fronleichnam: "Fête-Dieu",
+    bundesfeier: "Fête nationale (1er août)",
+    mariaHimmelfahrt: "Assomption",
+    bettagsmontag: "Lundi du Jeûne fédéral",
+    jeuneGenevois: "Jeûne genevois",
+    allerheiligen: "Toussaint",
+    mariaEmpfaengnis: "Immaculée Conception",
+    weihnacht: "Noël",
+    stephan: "Saint-Étienne (26 décembre)",
+    restauration: "Restauration de la République (31 décembre)",
+    instauration: "Instauration de la République (1er mars)",
+    naefelserFahrt: "Näfelser Fahrt (pèlerinage de Näfels)",
+  },
   ausbildungZuhause: {
     arbeitgeberOffen: "Aucun emploi saisi pour l’instant",
     fristSatz: "Délai de congé légal, sauf autre règle du contrat ou de la CCT",
@@ -2902,6 +2927,19 @@ export default {
       lehre: "Apprentissage & bourses",
       lehreWeg: "Voir",
       lehreSatz: "Contrat d’apprentissage, bourses par canton",
+    },
+    // Feiertage am Arbeitsort (29.11.2026, «Ja, Feiertage bauen»).
+    feiertage: {
+      titel: "Jours fériés : {kanton}",
+      titelOhne: "Jours fériés au lieu de travail",
+      anzahl: "{n} jours fériés en {jahr}",
+      andereJahre: "Les autres années {n} : en 2026, certains tombent en raison des jours de la semaine.",
+      uneinheitlich: "{kanton} : les jours fériés ne sont pas les mêmes partout, ils varient selon la commune ou le district. Merci de vérifier auprès de la commune.",
+      unsicher: "Cette liste n’est pas confirmée par une source du canton. Merci de vérifier auprès du canton.",
+      erklaerung: "Sont comptés les jours fériés assimilés au dimanche, pas tous les jours de congé. Le contrat ou la CCT règle s’ils sont payés ; le 1er août est payé (Cst. art. 110, al. 3).",
+      ohneKanton: { sie: "Avec votre lieu de travail ou votre canton de domicile, la liste de vos jours fériés figure ici.", du: "Avec ton lieu de travail ou ton canton de domicile, la liste de tes jours fériés figure ici." },
+      quelleSeco: "Source : [[SECO, annexe jours fériés (état 2024)|{url}]].",
+      quelleKanton: "Source : [[Canton {kanton}|{url}]].",
     },
   },
   behoerdenZuhause: {

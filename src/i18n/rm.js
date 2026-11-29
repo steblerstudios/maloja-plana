@@ -5154,6 +5154,31 @@ export default {
   // Chapitel Autoritads tenor plan (21.11.2026, scena «chasa communala»). rm ungeprüft.
   // TODO(rm): provisorisch — Gegenlese behoerdenZuhause.* (Kapitel Behörden nach Bauplan, Runden 1–3 und Vergleich, 21.–23.11.2026).
   // Kapitel Ausbildung & Arbeit nach Bauplan (29.11.2026): Szene Treppenhaus — Meterstab, Treppe, Fenster mit Sonne. rm: Entwurf, Gegenlesung offen.
+  // Namen der Feiertage (Schlüssel aus src/data/feiertage.js, Kantonsatlas/SECO). rm: Entwurf, Gegenlesung offen.
+  feiertage: {
+    neujahr: "Di da bun onn",
+    berchtold: "Di da Sontg Berchtold",
+    dreikoenig: "Di dals Trais Retgs",
+    josef: "Di da Sontg Giusep",
+    karfreitag: "Venderdi sontg",
+    ostermontag: "Glindesdi da Pasca",
+    tagDerArbeit: "Di da la lavur (1. matg)",
+    tagDerArbeitNachmittag: "Di da la lavur (suentermezdi)",
+    auffahrt: "Ascensiun",
+    pfingstmontag: "Glindesdi da Tschuncaisma",
+    fronleichnam: "Sontgilcrest",
+    bundesfeier: "Festa naziunala (1. avust)",
+    mariaHimmelfahrt: "Assumziun da Maria",
+    bettagsmontag: "Glindesdi suenter il Di federal da ringraziament",
+    jeuneGenevois: "Di da pentenza da Genevra",
+    allerheiligen: "Numnasontga",
+    mariaEmpfaengnis: "Concepziun da Maria",
+    weihnacht: "Nadal",
+    stephan: "Di da Sontg Steffan",
+    restauration: "Restauraziun da la Republica (31. december)",
+    instauration: "Instauraziun da la Republica (1. mars)",
+    naefelserFahrt: "Näfelser Fahrt",
+  },
   ausbildungZuhause: {
     arbeitgeberOffen: "Anc nagina plazza registrada",
     fristSatz: "Termin da disdetga legal, sche il contract u il CCL na reglan betg auter",
@@ -5170,6 +5195,7 @@ export default {
     ferienMehr: "Quantas vacanzas?",
     treppeBild: "In stgalim per onn da servetsch. Il stgalim da l’emprim e dal 9. onn da servetsch è pli lartg: suenter vegn il termin legal pli lung.",
     ferienBild: { sie: "Il sulegl ha 12 radis. Grischs èn ils radis per ils dis che Vus avais gia prendì quest onn.", du: "Il sulegl ha 12 radis. Grischs èn ils radis per ils dis che ti has gia prendì quest onn." },
+    // TODO(rm): provisorisch — Quellenangabe deutsch wie die übrigen OR-/SECO-Zeilen, Gegenlesung offen.
     quellen: "Quellen: [[BFS, Lohnstrukturerhebung 2024 (Branchen 2022/2024)|www.bfs.admin.ch]], [[OR Art. 335c|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_335_c]], [[OR Art. 329a|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_329_a]] (Gesetzestext Stand November 2026).",
     zumStundenlohn: "Examinar la paja per ura e la paja minimala",
     // Runde 4/5 (29.11.2026): Meterstab beschriftet, Kanton im Vergleich, Rand mit Zeichen.
@@ -5203,6 +5229,21 @@ export default {
       lehre: "Emprendissadi & stipendis",
       lehreWeg: "Guardar",
       lehreSatz: "Contract d’emprendissadi, stipendis per chantun",
+    },
+    // Feiertage am Arbeitsort (29.11.2026, «Ja, Feiertage bauen»).
+    feiertage: {
+      titel: "Dis da festa: {kanton}",
+      titelOhne: "Dis da festa al lieu da lavur",
+      anzahl: "{n} dis da festa l’onn {jahr}",
+      andereJahre: "En auters onns {n}: il 2026 crodan singuls ora pervi dals dis da l’emna.",
+      uneinheitlich: "{kanton}: ils dis da festa n’èn betg dapertut ils medems, tenor la vischnanca u il district auters. Examinai per plaschair tar la vischnanca.",
+      unsicher: "Questa glista n’è betg confermada d’ina funtauna dal chantun. Examinai per plaschair tar il chantun.",
+      erklaerung: "Quintads èn ils dis da festa ch’èn equiparads a la dumengia, betg tut ils dis libers. Sch’els vegnan pajads, reglan il contract u il CCL; il 1. avust vegn pajà (Cst. art. 110 al. 3).",
+      ohneKanton: { sie: "Cun Voss lieu da lavur u Voss chantun da domicil stat qua la glista da Voss dis da festa.", du: "Cun tes lieu da lavur u tes chantun da domicil stat qua la glista da tes dis da festa." },
+      // TODO(rm): provisorisch — Quellenangabe deutsch wie die übrigen OR-/SECO-Zeilen, Gegenlesung offen.
+      quelleSeco: "Quellen: [[SECO, Anhang Feiertage (Stand 2024)|{url}]].",
+      // TODO(rm): provisorisch — Quellenangabe deutsch wie die übrigen OR-/SECO-Zeilen, Gegenlesung offen.
+      quelleKanton: "Quellen: [[Kanton {kanton}|{url}]].",
     },
   },
   behoerdenZuhause: {
