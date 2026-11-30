@@ -447,7 +447,7 @@ label:has(> input.mp-datei-eingang:focus-visible) {
   background: var(--mp-accent);
   color: #000;
   font-weight: 600;
-  font-size: 14px;
+  font-size: var(--mp-text-sm); /* vorher 14 px, ausserhalb der Skala (30.11.2026) */
   border-radius: 6px;
   text-decoration: none;
 }
