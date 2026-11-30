@@ -387,10 +387,73 @@ footer { border-top: 1px solid var(--linie); padding-top: 18px; display: grid; g
     </div>
   </section>
 
+  <section aria-labelledby="t-werkzeug">
+    <h2 id="t-werkzeug">3b · Werkzeuge, Instrumente, Beispiel und Probier-Modus</h2>
+    <p>Drei Wörter, die in Maloja oft nebeneinander stehen, aber Verschiedenes meinen:</p>
+    <div class="kacheln">
+      <div class="kachel"><div class="kachel-kopf"><h3>Werkzeug</h3><div class="unter">eine Seite, die etwas rechnet oder ordnet</div></div><p class="klein">Steuern, Monatsbudget, Prämienverbilligung, Dokumentenablage. Alle stehen in einem Register (<code>data/werkzeugRegister.js</code>), von dort lesen Menü, Rucksack und Suche. <b id="z-werkzeuge"></b></p></div>
+      <div class="kachel"><div class="kachel-kopf"><h3>Instrument</h3><div class="unter">ein kleines Bild mit einer Zahl zum eigenen Stand</div></div><p class="klein">Zum Beispiel das Fieberthermometer für die Franchise, die Reserve-Tankanzeige oder das Gemeindehaus mit den erledigten Gängen. Klein auf der Übersicht, gross im Kapitel. <b id="z-instrumente"></b></p></div>
+      <div class="kachel"><div class="kachel-kopf"><h3>Beispiel und Probier-Modus</h3><div class="unter">mit anderen Zahlen rechnen, ohne die eigenen zu ändern</div></div><p class="klein">Das <b>Beispiel</b> zeigt fremde Zahlen (Maria Muster, 34, Zürich). Im <b>Probier-Modus</b> arbeitet man mit einer Kopie der eigenen Zahlen oder einem leeren Blatt. Erst «In den Stand übernehmen» ändert die echten Angaben.</p></div>
+    </div>
+
+    <h3>Wo die Werkzeuge stehen</h3>
+    <p>Jedes Werkzeug liegt in einem Fach des Rucksacks. Fünf stehen zusätzlich im Menü. «Rechner-Rahmen» heisst: die Seite hat den einheitlichen Kopf mit Brotkrume ins Kapitel. «Probier-Knopf» heisst: oben steht ein Knopf in den Probier-Modus.</p>
+    <div class="tabelle-huelle">
+      <table>
+        <thead><tr><th>Werkzeug</th><th>Fach im Rucksack</th><th>Kapitel</th><th>Menü</th><th>Rechner-Rahmen</th><th>Probier-Knopf</th></tr></thead>
+        <tbody id="werkzeuge"></tbody>
+      </table>
+    </div>
+
+    <h3>Welche Instrumente in welchem Kapitel</h3>
+    <p>Die Instrumente stehen in einem gemeinsamen Baustein (<code>components/InstrumentePanel.jsx</code>, 577 Zeilen). Drei Kapitel rechnen schon nach dem «Bauplan Lebensbereich» in einer eigenen Datei, die anderen vier im Baustein selbst.</p>
+    <div class="kacheln" id="instrumente"></div>
+
+    <h3>Drei Datenstände</h3>
+    <div class="bild" role="img" aria-label="Drei Datenstände: Meine Angaben werden gespeichert. Beispiel und Probe liegen nur im Arbeitsspeicher. Aus der Probe führt Übernehmen in die eigenen Angaben.">
+      <svg viewBox="0 0 900 240" xmlns="http://www.w3.org/2000/svg">
+        <defs><marker id="sp8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="spitze-gold"/></marker><marker id="sp9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="spitze"/></marker></defs>
+        <rect x="330" y="20" width="240" height="72" rx="8" class="kasten-gold"/>
+        <text x="450" y="48" text-anchor="middle" font-weight="700">Meine Angaben</text>
+        <text x="450" y="70" text-anchor="middle" class="t-leise">gespeichert im Browser</text>
+        <rect x="30" y="140" width="250" height="78" rx="8" class="kasten"/>
+        <text x="155" y="166" text-anchor="middle" font-weight="700">Beispiel</text>
+        <text x="155" y="186" text-anchor="middle" class="t-leise">Maria Muster · nur im Arbeitsspeicher</text>
+        <text x="155" y="204" text-anchor="middle" class="t-leise">Fusszeile oder Knopf auf der Website</text>
+        <rect x="620" y="140" width="250" height="78" rx="8" class="kasten"/>
+        <text x="745" y="166" text-anchor="middle" font-weight="700">Probe</text>
+        <text x="745" y="186" text-anchor="middle" class="t-leise">Kopie der eigenen Zahlen oder leer</text>
+        <text x="745" y="204" text-anchor="middle" class="t-leise">Fusszeile · Knopf auf 10 Seiten · Finanzen</text>
+        <path d="M520 92 C 600 110, 690 115, 730 138" class="pfeil" marker-end="url(#sp9)"/>
+        <text x="660" y="104" class="t-leise">Kopie</text>
+        <path d="M760 138 C 760 100, 640 70, 572 60" class="pfeil-gold" marker-end="url(#sp8)"/>
+        <text x="700" y="64" class="t-leise">übernehmen</text>
+        <path d="M155 138 L 155 110" class="pfeil" stroke-dasharray="4 4"/>
+        <text x="168" y="118" class="t-leise">verlassen: nichts bleibt</text>
+      </svg>
+    </div>
+    <p class="klein leise">Das Beispiel kommt auf zwei Wegen in die App. Von der Website (<code>/app/?beispiel</code>) legt sich zusätzlich ein Speicher-Schirm über den ganzen Browser-Speicher (<code>demo/demoSpeicher.js</code>, nur von <code>BetaGate.jsx:144</code> eingeschaltet). Über die Fusszeile in der App gibt es diesen Schirm nicht. Dort schützt nur die Regel «vorläufig», die jede Stelle selbst beachten muss (30 Dateien tun es). Nach «Leer starten» fragt «Übernehmen» zuerst nach, weil es den ganzen Stand ersetzt (<code>utils/probeUebernehmen.js</code>).</p>
+  </section>
+
   <section aria-labelledby="t-vorschlag">
     <h2 id="t-vorschlag">4 · Vorschläge zum Aufräumen</h2>
     <p>Nur Vorschläge, nichts davon ist umgesetzt. Sortiert nach dem, was eine Person in der App spürt, zuerst.</p>
     <div class="vorschlaege">
+      <article class="vorschlag">
+        <div class="vorschlag-kopf"><h3>Zwei Stellen schreiben im Beispiel und im Probier-Modus in den echten Speicher</h3><span class="gewicht hoch">Fehler</span></div>
+        <p>Das Datum der letzten Vorsorge-Untersuchung (KVG-Leistungen) wird immer gespeichert, auch im Beispiel und in der Probe. Ebenso die Auswahl der Lebenslagen auf «Was steht mir zu?». Diese Seite liest im Beispiel ausserdem die eigene, echte Auswahl. Beim Beispiel von der Website fängt der Speicher-Schirm das Schreiben ab. Beim Beispiel aus der Fusszeile und im Probier-Modus landet beides im echten Speicher. Vorschlag: beide Stellen an die Regel «vorläufig» hängen und einen Wächter-Test dazu, der alle Stellen mit eigenem Speicher-Eintrag prüft.</p>
+        <p class="fund">Fundstellen: <code>KVGLeistungen.jsx:156</code> (ruft <code>saveVorsorgeDate</code> ohne Prüfung, obwohl Zeile 78 <code>vorlaeufig</code> kennt) · <code>utils/vorsorge.js:17</code> · <code>Lebenssituationen.jsx:34, 55, 76</code></p>
+      </article>
+      <article class="vorschlag">
+        <div class="vorschlag-kopf"><h3>Der Probier-Knopf hängt an einer eigenen Liste</h3><span class="gewicht">spürbar</span></div>
+        <p>Den Knopf in den Probier-Modus zeigen genau zehn Seiten, die von Hand in einer Liste stehen. Vier Rechner mit dem einheitlichen Rahmen haben ihn nicht: Stundenlohn, Mietbeiträge, Stipendien, KVG-Leistungen. Vorschlag: den Knopf in den Rechner-Rahmen selbst legen, dann haben ihn alle Rechner gleich. Wo er keinen Sinn hat, sagt der Rahmen es mit einem Schalter.</p>
+        <p class="fund">Fundstellen: <code>main.jsx:679</code> (<code>SANDBOX_VIEWS</code>) · <code>main.jsx:1583</code> · <code>config/brotkrumePfade.js:41–53</code> · <code>components/RechnerForm.jsx</code></p>
+      </article>
+      <article class="vorschlag">
+        <div class="vorschlag-kopf"><h3>Ein Ort, der sagt, mit welchen Zahlen man gerade rechnet</h3><span class="gewicht">Gestaltung, Entscheid</span></div>
+        <p>Beispiel und Probier-Modus haben je ein eigenes Band oben, einen eigenen Eintrag in der Fusszeile und eigene Wörter. Für eine Person, die nicht weiss, was der Unterschied ist, sind das zwei ähnliche Knöpfe. Vorschlag: ein Schalter mit drei Stellungen «Meine Angaben · Beispiel · Probe», immer am selben Ort. Der Code kennt die drei Stände schon so (<code>datenModus</code> = echt, beispiel, probe).</p>
+        <p class="fund">Fundstellen: <code>main.jsx:641</code> · <code>main.jsx:1280–1293</code> (Fusszeile) · <code>main.jsx:1474, 1494</code> (zwei Bänder)</p>
+      </article>
       <article class="vorschlag">
         <div class="vorschlag-kopf"><h3>Vier Gesundheits-Fächer zeigen «← Übersicht» statt zurück ins Kapitel</h3><span class="gewicht hoch">spürbar</span></div>
         <p>Impfausweis, Karteikarten, Wochenblister und Fiebertagebuch öffnet man im Kapitel Gesundheit. Ihr Zurück führt aber zur Übersicht, weil keine der fünf Regeln sie kennt. Vorschlag: sie wie die Rechner dem Kapitel Gesundheit zuordnen, dann stimmen Zurück und Brotkrume.</p>
@@ -581,11 +644,40 @@ function webTeil() {
   }
 }
 
+// ─── Teil 3b: Werkzeuge und Instrumente ───
+const FACH = { geld:'Portemonnaie (Geld)', gesundheit:'Arztkoffer', alter:'Feldflasche (Alter)', aussenfach:'Aussenfach', oben:'oben, über allen', einstellungen:'Einstellungen' };
+function werkzeugTeil() {
+  const W = DATEN.werkzeuge, tb = document.getElementById('werkzeuge');
+  const ja = (b) => b ? 'ja' : '–';
+  document.getElementById('z-werkzeuge').textContent = W.length + ' Einträge im Register, ' + W.filter((w) => w.umleitung).length + ' davon führen nur noch auf eine Stelle in einer anderen Seite.';
+  const n = DATEN.instrumente.reduce((s, k) => s + k.liste.length, 0);
+  document.getElementById('z-instrumente').textContent = n + ' Instrumente in ' + DATEN.instrumente.length + ' Kapiteln.';
+  for (const w of W) {
+    const tr = el('tr');
+    const name = el('td', null, w.name);
+    if (w.umleitung) name.append(' ', el('span', 'marke', 'nur Verweis'));
+    tr.append(name, el('td', null, FACH[w.fach] || w.fach), el('td', null, w.kapitel ? kapTitel(w.kapitel) : '–'),
+      el('td', null, w.imMenue ? 'Platz ' + w.imMenue : '–'), el('td', null, ja(w.formX)), el('td', null, ja(w.probe)));
+    tb.append(tr);
+  }
+  const box = document.getElementById('instrumente');
+  for (const c of DATEN.chapters) {
+    const k = DATEN.instrumente.find((x) => x.kapitel === c.key); if (!k) continue;
+    const haupt = DATEN.bereiche.find((x) => x.kapitel === c.key);
+    const kachelEl = el('div', 'kachel');
+    const kopf = el('div', 'kachel-kopf'); if (haupt) kopf.style.setProperty('--farbe', farbe(haupt.key));
+    kopf.append(el('h3', null, c.title), el('div', 'unter', k.bauplan ? 'rechnet in src/bereiche/' + c.key + '/rechnung.js' : 'rechnet im Baustein selbst'));
+    const ul = el('ul', 'seiten');
+    k.liste.forEach((i) => { const li = el('li', 'seite-zeile'); li.append(el('i', 'zeichen werkzeug'), el('span', null, i.name)); ul.append(li); });
+    kachelEl.append(kopf, ul); box.append(kachelEl);
+  }
+}
+
 let modus = 'kapitel';
 function zeichne() { modus === 'kapitel' ? nachKapitel() : nachBereich(); }
 document.getElementById('nach-kapitel').addEventListener('click', (e) => { modus = 'kapitel'; e.currentTarget.setAttribute('aria-pressed', 'true'); document.getElementById('nach-bereich').setAttribute('aria-pressed', 'false'); zeichne(); });
 document.getElementById('nach-bereich').addEventListener('click', (e) => { modus = 'bereich'; e.currentTarget.setAttribute('aria-pressed', 'true'); document.getElementById('nach-kapitel').setAttribute('aria-pressed', 'false'); zeichne(); });
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', zeichne);
 new MutationObserver(zeichne).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-zahlen(); zeichne(); umleitungen(); webTeil();
+zahlen(); zeichne(); umleitungen(); webTeil(); werkzeugTeil();
 </script>
