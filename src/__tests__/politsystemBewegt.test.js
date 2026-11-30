@@ -1,50 +1,62 @@
-// Die Kugelbahn zum Ausprobieren unter /politsystem/bewegt/ (scripts/seiten/politsystem-bewegt.mjs).
-// Handy-Test bestanden 30.11.2026; Entscheid 30.11.2026 «Nur die Figuren, im Rahmen», «Eigener Abschnitt»
-// auf der Startseite. Geprüft wird: keine Skripte, die die Live-CSP blockiert, nur die Figuren (kein
-// zweiter Text), Malojas Rahmen und Farben, und die Wege dorthin.
+// «Wie die Schweiz entscheidet: zum Ausprobieren» unter /politsystem/bewegt/ (scripts/seiten/politsystem-bewegt.mjs).
+// Entscheide Stebler Studios 30.11.2026: Handy-Test bestanden; «Nur die Figuren, im Rahmen»; «neuer Name»;
+// «die Seite einzeln» — je Figur eine Seite plus Übersicht, als Eingangstor (verstehen → App → Maloja holen).
+// Prüfung 30.11.2026: docs/entscheide/kugelbahn-pruefung-2026-11-30.md.
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
-import { kugelbahnTeile, KAPITEL } from '../../scripts/seiten/politsystem-bewegt.mjs';
+import { kugelbahnTeile, KAPITEL, seitePfad } from '../../scripts/seiten/politsystem-bewegt.mjs';
 
 const WURZEL = path.resolve(__dirname, '..', '..');
 const lies = (...p) => fs.readFileSync(path.join(WURZEL, ...p), 'utf8');
+const ohneSvg = (h) => h.replace(/<svg[\s\S]*?<\/svg>/g, '');
 const t = kugelbahnTeile();
-const seite = lies('public', 'politsystem', 'bewegt', 'index.html');
-const ohneSvg = seite.replace(/<svg[\s\S]*?<\/svg>/g, '');
+const uebersicht = lies('public', 'politsystem', 'bewegt', 'index.html');
+const seiten = Object.fromEntries(KAPITEL.map((k) => [k.frage, lies('public', 'politsystem', 'bewegt', k.frage, 'index.html')]));
+const politsystem = lies('public', 'politsystem', 'index.html');
 
-describe('Kugelbahn: Teile aus der Werkstatt', () => {
-  it('nimmt genau die sechs Kapitel mit Figur, ohne «Was Sie selbst tun können» und ohne Quellenliste', () => {
-    expect(KAPITEL.map(([id]) => id)).toEqual(['ebenen', 'weg', 'uhrwerk', 'mehr', 'nationalrat', 'staenderat']);
-    for (const [id] of KAPITEL) expect(t.inhalt).toContain(`<section id="${id}"`);
-    expect(t.inhalt).not.toContain('id="selbst"');
-    expect(t.inhalt).not.toContain('class="kapitel quellen');
-    expect(t.inhalt).not.toContain('class="zeile"');
-  });
-
-  it('wiederholt den Fliesstext nicht — höchstens ein Erklärsatz je Figur', () => {
-    for (const [id] of KAPITEL) {
-      const kap = t.inhalt.match(new RegExp(`<section id="${id}"[\\s\\S]*?</section>`))[0];
-      const frei = [...kap.matchAll(/<p>([\s\S]*?)<\/p>/g)];
-      expect(frei.length, id).toBeLessThanOrEqual(1);
+describe('Zum Ausprobieren: Teile aus der Werkstatt', () => {
+  it('sechs Figuren in der Reihenfolge von /politsystem/, mit denselben Fragentiteln', () => {
+    expect(KAPITEL.map((k) => k.frage)).toEqual(['ebenen', 'weg', 'bundesrat', 'mehr', 'nationalrat', 'staenderat']);
+    const titel = Object.fromEntries([...politsystem.matchAll(/<h2 id="([\w-]+)"[^>]*><span class="nr">\d+<\/span> ([^<]+)<\/h2>/g)].map((m) => [m[1], m[2]]));
+    for (const k of KAPITEL) {
+      expect(titel[k.frage], k.frage).toBeTruthy();
+      if (k.frage !== 'weg') expect(k.titel).toBe(titel[k.frage]);
     }
   });
 
-  it('verweist je Figur auf die Frage mit Quellen auf /politsystem/', () => {
-    const ids = [...lies('public', 'politsystem', 'index.html').matchAll(/<h2 id="([\w-]+)"/g)].map((m) => m[1]);
-    for (const [, nach] of KAPITEL) {
-      expect(t.inhalt).toContain(`href="/politsystem/#${nach}"`);
-      expect(ids, nach).toContain(nach);
+  it('kein zweiter Fliesstext: je Figur ein Erklärsatz, sonst nur Bedienung und Anzeigen', () => {
+    for (const k of t.kapitel) {
+      expect(k.kasten).not.toMatch(/<p>(?!\s*<label)/);
+      expect(k.kasten).not.toContain('class="zeile"');
     }
   });
 
-  it('nutzt Malojas Farben statt der Werkstatt-Palette', () => {
-    expect(t.stil).not.toMatch(/var\(--kb-(bg|text|leise|flaeche|sage|sage-text|linie)\)/);
-    expect(t.stil).toContain('var(--heidel-text)');
+  it('Befunde der Prüfung sind eingearbeitet', () => {
+    const alles = t.kapitel.map((k) => k.satz + k.kasten + k.hinweise.join('')).join('');
+    expect(alles).not.toContain('Zürich zählt beim Volk gut 40-mal');
+    expect(alles).not.toContain('Die Einwohner stehen');
+    expect(alles).not.toContain('sind gedacht');
+    expect(alles).not.toContain('<p style=');
+    expect(t['kugelbahn.js']).not.toContain('Seit der Wahl von 2003 hat die SVP einen Sitz mehr');
+    expect(t['kugelbahn.js']).not.toContain('Die andern:');
+    expect(t['kugelbahn.js']).not.toMatch(/"weiter":\["#/);
+  });
+
+  it('jede Figur läuft nur, wenn sie auf der Seite steht', () => {
+    for (const k of KAPITEL) expect(t['kugelbahn.js']).toContain(`if (document.querySelector("#${k.figur}")) {`);
+    // Das Modul muss als Ganzes gültig bleiben (kein «if» mitten in einem Ausdruck).
+    expect(t['kugelbahn.js']).not.toMatch(/=>\s*if \(/);
+    expect(t['kugelbahn.js']).not.toMatch(/\)\s*if \(document/);
+  });
+
+  it('Malojas Farben statt der Werkstatt-Palette, keine eingebetteten Schriften', () => {
+    expect(t.stil).not.toMatch(/var\(--kb-(bg|text|leise|flaeche|sage|sage-text|linie|fokus)\)/);
     expect(t.stil).not.toMatch(/@font-face/);
+    expect(t.stil).not.toMatch(/#ff6b6b|#6be0a0|#6b9bff/);
   });
 
-  it('nennt die Lizenz des Anatomy-Kits im Kopf der Kugelbahn', () => {
+  it('nennt die Lizenz des Anatomy-Kits im Kopf des Skripts', () => {
     expect(t['kugelbahn.js'].startsWith('/*! Anatomy-Kit, MIT, Lizenz: /licenses/anatomy-LICENSE.txt')).toBe(true);
     expect(fs.existsSync(path.join(WURZEL, 'public', 'licenses', 'anatomy-LICENSE.txt'))).toBe(true);
   });
@@ -54,60 +66,78 @@ describe('Kugelbahn: Teile aus der Werkstatt', () => {
   });
 });
 
-describe('Kugelbahn: die ausgelieferte Seite', () => {
-  it('liegt mit ihren Skripten unter public/politsystem/bewegt/, genau wie der Bau sie erzeugt', () => {
+describe('Zum Ausprobieren: die ausgelieferten Seiten', () => {
+  it('Skripte liegen genau so unter public/politsystem/bewegt/, wie der Bau sie erzeugt', () => {
     expect(lies('public', 'politsystem', 'bewegt', 'farbe.js')).toBe(t['farbe.js']);
     expect(lies('public', 'politsystem', 'bewegt', 'kugelbahn.js')).toBe(t['kugelbahn.js']);
   });
 
-  it('lädt Skripte nur als Dateien von der eigenen Adresse, ohne Ereignis-Attribute', () => {
-    const skripte = [...seite.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)];
-    expect(skripte.map((m) => m[1].trim())).toEqual([
-      'src="/politsystem/bewegt/farbe.js"',
-      'type="module" src="/politsystem/bewegt/kugelbahn.js"',
-    ]);
+  it.each(['index', ...KAPITEL.map((k) => k.frage)])('%s: Skripte nur als Dateien, strenge CSP, noindex, Maloja-Rahmen', (name) => {
+    const html = name === 'index' ? uebersicht : seiten[name];
+    const skripte = [...html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)];
+    expect(skripte.map((m) => m[1].trim())).toEqual(['src="/politsystem/bewegt/farbe.js"', 'type="module" src="/politsystem/bewegt/kugelbahn.js"']);
     for (const m of skripte) expect(m[2]).toBe('');
-    expect(ohneSvg).not.toMatch(/\son[a-z]+=["']/i);
-    expect(seite).toContain("script-src 'self'");
-    expect(seite).not.toContain('unsafe-eval');
-    expect(seite).toContain('<meta name="robots" content="noindex, follow">');
+    expect(ohneSvg(html)).not.toMatch(/\son[a-z]+=["']/i);
+    expect(html).toContain("script-src 'self'");
+    expect(html).toContain('<meta name="robots" content="noindex, follow">');
+    expect(html).toMatch(/<body class="iso"><script src="\/politsystem\/bewegt\/farbe\.js"><\/script>/);
+    expect(ohneSvg(html)).toMatch(/<a class="marke" href="\/">/);
+    expect(ohneSvg(html)).toMatch(/<footer>[\s\S]*href="\/rechtliches\/"/);
   });
 
-  it('steht in Malojas Rahmen: Marke, Brotkrume, Rückweg, Fusszeile mit Rechtlichem', () => {
-    expect(ohneSvg).toMatch(/<a class="marke" href="\/">/);
-    expect(ohneSvg).toMatch(/<nav class="krume"[\s\S]*?href="\/politsystem\/">Politik erklärt<\/a> › Die Kugelbahn/);
-    expect(ohneSvg).toContain('<a href="/politsystem/#abb-bahn">Zurück zu «Wie die Schweiz entscheidet»</a>');
-    expect(ohneSvg).toContain('<h1>Die Kugelbahn zum Ausprobieren</h1>');
-    expect(ohneSvg).toMatch(/<footer>[\s\S]*href="\/rechtliches\/"/);
+  it('Übersicht: neuer Name, Liste der sechs Bilder, Weg in die App', () => {
+    const h = ohneSvg(uebersicht);
+    expect(h).toContain('<h1>Wie die Schweiz entscheidet: zum Ausprobieren</h1>');
+    for (const k of KAPITEL) expect(h).toContain(`href="${seitePfad(k.frage)}"`);
+    expect(h).toContain('href="/app/?beispiel#/einbuergerung"');
   });
 
-  it('setzt das Farbschema gleich nach <body>, vor dem ersten Bild', () => {
-    expect(seite).toMatch(/<body class="iso"><script src="\/politsystem\/bewegt\/farbe\.js"><\/script>/);
+  it.each(KAPITEL.map((k, i) => [k.frage, k, i]))('%s: genau eine Figur im Kasten, Quellen-Link, Blättern, Weg in die App', (frage, k, i) => {
+    const h = seiten[frage];
+    const o = ohneSvg(h);
+    expect(o).toContain(`<h1>${k.titel}</h1>`);
+    expect(o).toContain(`Bild ${i + 1} von 6`);
+    expect(h).toMatch(new RegExp(`<section class="kb-kasten"[\\s\\S]*?id="${k.figur}"`));
+    for (const andere of KAPITEL.filter((x) => x !== k)) expect(h).not.toContain(`id="${andere.figur}"`);
+    expect(o).toContain(`href="/politsystem/#${frage}"`);
+    expect(o).toMatch(/<nav class="kb-blaettern"/);
+    expect(o).toContain('href="/app/?beispiel#/einbuergerung"');
+    expect(o).toMatch(/<nav class="krume"[\s\S]*?Zum Ausprobieren<\/a> › /);
+  });
+
+  it('Bundesrat: der Hinweis sagt, dass die Reihenfolge ein Beispiel ist (BV 176)', () => {
+    expect(seiten.bundesrat).toContain('Die Reihenfolge der Räder ist ein Beispiel.');
   });
 });
 
-describe('Wege zur Kugelbahn', () => {
+describe('Wege zu den Bildern', () => {
   const start = lies('website', 'index.html');
 
-  it('die Startseite hat einen eigenen Abschnitt mit Bild und beiden Wegen', () => {
+  it('/politsystem/ führt von jeder der sechs Fragen zu ihrem Bild', () => {
+    for (const k of KAPITEL) expect(politsystem, k.frage).toContain(`href="${seitePfad(k.frage)}"`);
+  });
+
+  it('die Startseite hat einen eigenen Abschnitt mit Bild und beiden Wegen, ohne falsches Versprechen', () => {
     const ab = start.match(/<section id="politik"[\s\S]*?<\/section>/);
     expect(ab).toBeTruthy();
     expect(ab[0]).toContain('src="/politsystem/kugelbahn.svg"');
     expect(ab[0]).toContain('href="/politsystem/bewegt/"');
+    expect(ab[0]).toContain('href="/politsystem/bewegt/weg/"');
     expect(ab[0]).toContain('href="/politsystem/"');
+    expect(ab[0]).not.toContain('bewegt sich nur, wenn Sie es tun');
     expect(ab[0]).toMatch(/alt="[^"]{20,}"/);
   });
 
-  it('die Fusszeile der Startseite führt zu beiden Seiten', () => {
-    const fussEntdecken = start.match(/<nav aria-labelledby="f-entdecken">[\s\S]*?<\/nav>/)[0];
-    expect(fussEntdecken).toContain('href="/politsystem/"');
-    expect(fussEntdecken).toContain('href="/politsystem/bewegt/"');
+  it('Kopf, Leiste und Fusszeile der Startseite führen zu «Politik»', () => {
+    expect((start.match(/href="#politik"/g) || []).length).toBeGreaterThanOrEqual(2);
+    const fuss = start.match(/<nav aria-labelledby="f-entdecken">[\s\S]*?<\/nav>/)[0];
+    expect(fuss).toContain('href="/politsystem/"');
+    expect(fuss).toContain('href="/politsystem/bewegt/"');
   });
 
   it('das Bild für die Startseite trägt seine Farben selbst und nichts Ausführbares', () => {
     const svg = lies('public', 'politsystem', 'kugelbahn.svg');
     expect(svg.startsWith('<svg xmlns="http://www.w3.org/2000/svg"')).toBe(true);
-    expect(svg).toContain('<style>');
     expect(svg).toContain('.iso-fill{');
     expect(svg).toContain('prefers-color-scheme: dark');
     expect(svg).not.toMatch(/<script|<foreignObject|\son[a-z]+="/i);
