@@ -77,3 +77,19 @@ Erzeugt werden die Seiten von `scripts/build-seiten.mjs` aus `scripts/seiten/`. 
    (`ErklaerseiteLink.jsx:55–56, 62–74`); eine Inhaltsfrage, kein Aufräumen.
 
 Nicht geprüft: Besuchszahlen (Maloja zählt bewusst nicht) und ob jede Seite im Browser fehlerfrei öffnet.
+
+## Vorschlag Stebler Studios 30.11.2026 · die Website mit zwei Türen (nicht gebaut)
+
+Wortlaut sinngemäss: Vorstellung oben, darunter «Die Schweiz verstehen» und die App auf einer Ebene; Erklärseiten,
+Atlas, Vergleich, Politik und die 26 Kantonsseiten gehören hinter «Die Schweiz verstehen», mit Spiegelung in die App.
+
+Ist (gemessen): alle 12 Seiten der ersten Ebene hängen direkt an der Vorstellung, Brotkrume «Start › Steuern»;
+Kantonsseiten «Start › Prämienverbilligung › Kanton Bern». «Die Schweiz verstehen» gibt es nur als Liste im Beta-Tor
+(`BetaGate.jsx:46`), nicht als Seite. Die Vorstellung verlinkt sechsmal auf `/app/?beispiel#/situationen`.
+
+Einschätzung Claude: geschickter, **wenn die Adressen bleiben**. Neu wären nur eine Seite `/schweiz-verstehen/`, die
+Brotkrume «Start › Die Schweiz verstehen › …» und «Weiterlesen» nach Fach. Der Server kann nicht weiterleiten
+(`scripts/build-seiten.mjs:12–13`), verschobene Adressen brächen Sitemap (39), App-Links und Lesezeichen.
+Spiegelung: die sieben Fächer = die sieben Kapitel, Zuordnung aus `ZUM_VERSTEHEN` (`ErklaerseiteLink.jsx:62–74`).
+«Politik erklärt» steht dort in keinem Kapitel; Vorschlag Behörden. Gesundheit bleibt leer (Vorschlag 8).
+Entscheid steht aus.
