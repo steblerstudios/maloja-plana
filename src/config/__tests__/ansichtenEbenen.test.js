@@ -42,8 +42,8 @@ describe('Richtung', () => {
 describe('Übergang', () => {
   const css = fs.readFileSync(new URL('../../tokens.css', import.meta.url), 'utf8');
   it('leise (12 px), mit Malojas Dauer und Kurve, ohne transform auf <main>', () => {
-    expect(css).toMatch(/\.mp-einblenden-tiefer \{ animation: mp-gleiten var\(--mp-duration-normal\) var\(--mp-ease-default\); --mp-gleiten-von: 12px; \}/);
-    expect(css).toMatch(/\.mp-einblenden-hinauf \{ animation: mp-gleiten var\(--mp-duration-normal\) var\(--mp-ease-default\); --mp-gleiten-von: -12px; \}/);
+    expect(css).toMatch(/\.mp-einblenden-tiefer \{ animation: mp-gleiten var\(--mp-duration-normal\) var\(--mp-ease-default\); --mp-gleiten-von: var\(--mp-space-ms\); \}/);
+    expect(css).toMatch(/\.mp-einblenden-hinauf \{ animation: mp-gleiten var\(--mp-duration-normal\) var\(--mp-ease-default\); --mp-gleiten-von: calc\(-1 \* var\(--mp-space-ms\)\); \}/);
     const gleiten = css.match(/@keyframes mp-gleiten \{[\s\S]*?\n\}/)[0];
     expect(gleiten).not.toMatch(/transform/);
   });

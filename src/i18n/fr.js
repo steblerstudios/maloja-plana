@@ -5133,7 +5133,7 @@ export default {
     report: 'Signaler un problème',
     privacy: { sie: 'Aucune donnée n\'a été envoyée. Tout reste sur votre appareil.', du: 'Aucune donnée n\'a été envoyée. Tout reste sur ton appareil.' },
     viewCrash: { sie: 'Cette section a rencontré une erreur. Vos données sont en sécurité.', du: 'Cette section a rencontré une erreur. Tes données sont en sécurité.' },
-    nachladen: { sie: 'Cette partie n’a pas pu être chargée pour l’instant. Vos données sont enregistrées en sécurité.', du: 'Cette partie n’a pas pu être chargée pour l’instant. Tes données sont enregistrées en sécurité.' },
+    nachladen: { sie: 'Cette partie n’a pas pu être chargée pour l’instant. Vos données sont enregistrées en toute sécurité.', du: 'Cette partie n’a pas pu être chargée pour l’instant. Tes données sont enregistrées en toute sécurité.' },
     nochEinmal: 'Essayer encore une fois',
     teil: { sie: 'Cette partie ne peut pas s’afficher pour l’instant. Le reste de la page fonctionne, vos données sont en sécurité.', du: 'Cette partie ne peut pas s’afficher pour l’instant. Le reste de la page fonctionne, tes données sont en sécurité.' },
   },

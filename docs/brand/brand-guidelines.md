@@ -624,7 +624,8 @@ werden. Stand 11.11.:
 - **Zurückhaltende Bewegung:** Vergrösserung max. ~1.04 — beim Darüberfahren **und** in
   Rückmelde-Animationen (Haken, Stempel, Aufspringen); kein `1.12`. Zeiten und Kurve nur aus
   `duration`/`ease`, keine festen `ms`/`s` (hartcodierte px/Farben ebenso vermeiden). Einzige
-  bewusste Ausnahme: das Atmen des Ladezeichens (`mp-breathe`, 2.6 s Schleife).
+  bewusste Ausnahme: das Atmen beim Laden, 2.6 s Schleife — der Berg (`mp-breathe`) und seit 30.11.2026 im
+  selben Takt das Ladegerüst (`mp-geruest-atmen`).
 - **Laden mit Gerüst, nie still** *(30.11.2026, Muster aus matura-lernapp und seelen-kompass)*. Seiten und
   Kapitel laden mit dem **Ladegerüst** (`components/Ladegeruest.jsx`): echter Titel, darunter Platzhalter aus
   Papier mit Haarlinie, kein Schatten, `role="status"`; sie atmen nur ohne «weniger Bewegung». Der kleine Berg

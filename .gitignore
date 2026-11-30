@@ -86,3 +86,4 @@ src/data/raw/
 
 # Generierte Werkstatt-Artefakte (z. B. /architecture-map) — lokal nützlich, nicht ins Repo
 architektur.html
+test-results/

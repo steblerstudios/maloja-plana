@@ -5,7 +5,8 @@
 // (`onMouseLeave`) bleibt ungeschützt: es stellt nur den Ruhezustand her.
 // Wächter: src/__tests__/hoverNurMitZeiger.test.js
 
-export const hatZeiger = (fenster = typeof window === 'undefined' ? undefined : window) =>
-  !!(fenster && typeof fenster.matchMedia === 'function' && fenster.matchMedia('(hover: hover)').matches);
+export const hatZeiger = (fenster = typeof window === 'undefined' ? undefined : window) => {
+  try { return !!(fenster && typeof fenster.matchMedia === 'function' && fenster.matchMedia('(hover: hover)').matches); } catch { return false; }
+};
 
 export const nurMitZeiger = (f) => (e) => { if (hatZeiger()) f(e); };

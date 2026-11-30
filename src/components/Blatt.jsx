@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { text, weight, space, radius, tippflaeche } from '../config/tokens.js';
+import { text, weight, space, radius, leading, tippflaeche } from '../config/tokens.js';
 import { blattGeoeffnet, blattGeschlossen, blattWeg } from '../utils/blattVerlauf.js';
 
 // Blatt von unten (30.11.2026, Muster tcm-kompass `Blatt.jsx`), für das Handy.
@@ -15,7 +15,7 @@ import { blattGeoeffnet, blattGeschlossen, blattWeg } from '../utils/blattVerlau
 export const SCHWELLE = 50; // so viele Pixel Wischen nach unten zählen als Absicht
 
 /** Schliesst ein Wischen das Blatt? `weg` in Pixeln, positiv nach unten. Rein. */
-export const wischSchliesst = (weg) => weg > SCHWELLE;
+export const blattWischSchliesst = (weg) => weg > SCHWELLE;
 
 // `ausloeser`: Ref auf den Knopf, der das Blatt geöffnet hat. Auf dem iPhone bekommt ein angetippter
 // Knopf keinen Fokus; ohne diesen Verweis fiele der Fokus beim Schliessen auf <body>.
@@ -54,7 +54,7 @@ export function Blatt({ palette, t, titel, onClose, ausloeser, children }) {
         if (start.current == null) return;
         const weg = ev.changedTouches[0].clientY - start.current;
         start.current = null;
-        if (wischSchliesst(weg)) schliessen();
+        if (blattWischSchliesst(weg)) schliessen();
       },
       style: {
         position: 'fixed', left: 0, right: 0, bottom: 0, zIndex: 61, maxHeight: '70vh', overflowY: 'auto',
@@ -69,10 +69,10 @@ export function Blatt({ palette, t, titel, onClose, ausloeser, children }) {
         React.createElement('div', { style: { fontSize: text.lg, fontWeight: weight.semi, color: palette.text } }, titel),
         React.createElement('button', {
           type: 'button', onClick: schliessen, 'aria-label': t('common.close'),
-          style: { minWidth: tippflaeche + 'px', minHeight: tippflaeche + 'px', background: 'none', border: 'none', cursor: 'pointer', color: palette.mid, fontSize: '22px', lineHeight: 1, fontFamily: 'inherit' },
+          style: { minWidth: tippflaeche + 'px', minHeight: tippflaeche + 'px', background: 'none', border: 'none', cursor: 'pointer', color: palette.mid, fontSize: text.xl, lineHeight: 1, fontFamily: 'inherit' },
         }, '×'),
       ),
-      React.createElement('div', { style: { fontSize: text.body, lineHeight: 1.6, color: palette.text } }, children),
+      React.createElement('div', { style: { fontSize: text.body, lineHeight: leading.normal, color: palette.text } }, children),
     ),
   );
   return typeof document === 'undefined' ? blatt : createPortal(blatt, document.body);
