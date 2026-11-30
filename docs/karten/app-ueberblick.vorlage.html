@@ -1,0 +1,390 @@
+<title>Maloja-Landkarte</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Hanken+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: ein ruhiges Blatt, oben die Zahlen, dann vier Teile untereinander; Kapitel als Kacheln, die auf dem Handy einspaltig werden. */
+:root {
+  --bg: #F3F2EE; --blatt: #FBFAF7; --fg: #23272B; --leise: #5E6469; --linie: #DAD7D0;
+  --gold: #8A6A1F; --gold-flaeche: #F1E7CF; --warn: #9A4A2C; --warn-flaeche: #F6E4DA;
+  --f-titel: 'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --f-text: 'Atkinson Hyperlegible', 'Helvetica Neue', Arial, sans-serif;
+  --f-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #16191C; --blatt: #1E2226; --fg: #E6E3DC; --leise: #A3A8AC; --linie: #343A40;
+  --gold: #D8B66A; --gold-flaeche: #2E2A1F; --warn: #E19A7C; --warn-flaeche: #34241D; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #16191C; --blatt: #1E2226; --fg: #E6E3DC; --leise: #A3A8AC; --linie: #343A40;
+  --gold: #D8B66A; --gold-flaeche: #2E2A1F; --warn: #E19A7C; --warn-flaeche: #34241D; color-scheme: dark; }
+
+body { background: var(--bg); color: var(--fg); font-family: var(--f-text); font-size: 16px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.huelle { max-width: 1080px; margin: 0 auto; padding-block: 40px 64px; display: grid; gap: 56px; }
+h1, h2, h3 { font-family: var(--f-titel); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: clamp(30px, 5vw, 44px); font-weight: 700; }
+h2 { font-size: 26px; font-weight: 700; }
+h3 { font-size: 18px; font-weight: 600; }
+p { margin: 0; max-width: 68ch; }
+.leise { color: var(--leise); }
+.klein { font-size: 14px; }
+code, .mono { font-family: var(--f-mono); font-size: 13px; }
+a { color: var(--gold); }
+section { display: grid; gap: 20px; }
+.kopf { display: grid; gap: 14px; }
+.augenbraue { font-family: var(--f-titel); font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); }
+
+.zahlen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--linie); border: 1px solid var(--linie); border-radius: 10px; overflow: hidden; }
+@media (max-width: 600px) { .zahlen { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.zahl { background: var(--blatt); padding: 16px 18px; display: grid; gap: 2px; }
+.zahl b { font-family: var(--f-titel); font-size: 32px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.zahl span { font-size: 14px; color: var(--leise); }
+
+.legende { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: var(--leise); align-items: center; }
+.art { display: inline-flex; align-items: center; gap: 7px; }
+.zeichen { width: 11px; height: 11px; flex: none; display: inline-block; background: var(--leise); }
+.zeichen.ablauf { border-radius: 50%; }
+.zeichen.werkzeug { transform: rotate(45deg) scale(0.85); }
+.zeichen.seite { border-radius: 2px; background: transparent; border: 2px solid var(--leise); }
+
+.wahl { display: inline-flex; border: 1px solid var(--linie); border-radius: 999px; padding: 3px; background: var(--blatt); }
+.wahl button { font: 600 14px var(--f-titel); color: var(--fg); background: transparent; border: 0; border-radius: 999px; padding: 7px 14px; cursor: pointer; }
+.wahl button[aria-pressed="true"] { background: var(--fg); color: var(--blatt); }
+.wahl button:focus-visible, .seite-zeile:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+.kacheln { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; align-items: start; }
+.kachel { background: var(--blatt); border: 1px solid var(--linie); border-radius: 10px; padding: 18px 18px 14px; display: grid; gap: 10px; min-width: 0; }
+.kachel-kopf { display: grid; gap: 4px; border-left: 4px solid var(--farbe, var(--linie)); padding-left: 10px; }
+.kachel-kopf .unter { font-size: 13px; color: var(--leise); }
+.gruppe { display: grid; gap: 2px; }
+.gruppe-titel { font: 600 12px var(--f-titel); letter-spacing: 0.06em; text-transform: uppercase; color: var(--leise); margin-top: 4px; }
+ul.seiten { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
+.seite-zeile { display: flex; align-items: baseline; gap: 9px; padding: 3px 0; font-size: 15px; }
+.seite-zeile .zeichen { background: var(--farbe, var(--leise)); position: relative; top: 1px; }
+.seite-zeile .zeichen.seite { background: transparent; border-color: var(--farbe, var(--leise)); }
+.seite-zeile .adr { margin-left: auto; color: var(--leise); font-family: var(--f-mono); font-size: 12px; white-space: nowrap; }
+.marke { font: 700 11px var(--f-titel); color: var(--warn); background: var(--warn-flaeche); border-radius: 4px; padding: 1px 6px; white-space: nowrap; }
+
+.zwei { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+@media (max-width: 820px) { .zwei { grid-template-columns: minmax(0, 1fr); } }
+.bild { background: var(--blatt); border: 1px solid var(--linie); border-radius: 10px; padding: 12px; overflow-x: auto; }
+.bild svg { display: block; width: 100%; min-width: 520px; height: auto; }
+.bild svg text { font-family: var(--f-text); fill: var(--fg); }
+.bild svg .t-leise { fill: var(--leise); font-size: 12px; }
+.bild svg .kasten { fill: var(--bg); stroke: var(--linie); stroke-width: 1.2; }
+.bild svg .kasten-gold { fill: var(--gold-flaeche); stroke: var(--gold); stroke-width: 1.2; }
+.bild svg .pfeil { stroke: var(--leise); stroke-width: 1.4; fill: none; }
+.bild svg .pfeil-gold { stroke: var(--gold); stroke-width: 1.6; fill: none; }
+.bild svg .spitze { fill: var(--leise); }
+.bild svg .spitze-gold { fill: var(--gold); }
+
+ol.regeln { margin: 0; padding-left: 22px; display: grid; gap: 8px; max-width: 68ch; }
+.tabelle-huelle { overflow-x: auto; background: var(--blatt); border: 1px solid var(--linie); border-radius: 10px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 9px 14px; border-bottom: 1px solid var(--linie); vertical-align: top; }
+th { font: 600 12px var(--f-titel); letter-spacing: 0.06em; text-transform: uppercase; color: var(--leise); }
+tr:last-child td { border-bottom: 0; }
+td.mono { white-space: nowrap; }
+
+.vorschlaege { display: grid; gap: 14px; counter-reset: v; }
+.vorschlag { background: var(--blatt); border: 1px solid var(--linie); border-radius: 10px; padding: 18px 20px; display: grid; gap: 8px; }
+.vorschlag-kopf { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+.vorschlag-kopf::before { counter-increment: v; content: counter(v); font: 700 15px var(--f-titel); color: var(--gold); min-width: 1.2em; }
+.gewicht { font: 600 12px var(--f-titel); color: var(--leise); border: 1px solid var(--linie); border-radius: 999px; padding: 1px 9px; }
+.gewicht.hoch { color: var(--warn); border-color: var(--warn); }
+.fund { font-size: 13px; color: var(--leise); }
+.fund code { color: var(--fg); }
+.hinweis { background: var(--gold-flaeche); border-radius: 10px; padding: 14px 18px; font-size: 15px; max-width: 80ch; }
+footer { border-top: 1px solid var(--linie); padding-top: 18px; display: grid; gap: 6px; }
+@media (prefers-reduced-motion: no-preference) { .wahl button { transition: background .15s, color .15s; } }
+</style>
+
+<div class="huelle">
+  <header class="kopf">
+    <div class="augenbraue">Maloja · Landkarte der App</div>
+    <h1>Alle Seiten, alle Wege, auf einem Blatt</h1>
+    <p class="leise">Stand 30.11.2026, Zweig <code>feature/muster-schwester-apps</code>, Commit <code>ba4dd4c8</code>. Jede Zahl unten ist aus dem Code gezählt, nicht geschätzt. Die Seite zeigt nur, sie ändert nichts an der App.</p>
+    <div class="zahlen" id="zahlen"></div>
+  </header>
+
+  <section aria-labelledby="t-seiten">
+    <h2 id="t-seiten">1 · Alle Seiten</h2>
+    <p>Maloja hat eine Startseite, die <b>Übersicht</b>. Darunter liegen sieben <b>Kapitel</b>. Jede Seite hängt entweder unter einem Kapitel oder direkt an der Übersicht. Die Farbe zeigt den Lebensbereich, das Zeichen die Art der Seite.</p>
+    <div class="legende">
+      <span class="art"><i class="zeichen ablauf"></i>Ablauf: Schritt für Schritt durch ein Ereignis</span>
+      <span class="art"><i class="zeichen werkzeug"></i>Werkzeug oder Rechner</span>
+      <span class="art"><i class="zeichen seite"></i>Weitere Seite</span>
+      <span class="art"><span class="marke">Vorschlag</span>steht in Teil 4</span>
+    </div>
+    <div class="wahl" role="group" aria-label="Seiten ordnen">
+      <button type="button" id="nach-kapitel" aria-pressed="true">Nach Kapitel</button>
+      <button type="button" id="nach-bereich" aria-pressed="false">Nach Lebensbereich</button>
+    </div>
+    <div class="kacheln" id="kacheln"></div>
+  </section>
+
+  <section aria-labelledby="t-wege">
+    <h2 id="t-wege">2 · Wie die Wege laufen</h2>
+    <div class="zwei">
+      <div class="bild" role="img" aria-label="Drei Ebenen: Übersicht, Kapitel, Seite. Tiefer geht nach unten, Zurück nach oben.">
+        <svg viewBox="0 0 560 330" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="sp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="spitze"/></marker>
+            <marker id="spg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="spitze-gold"/></marker>
+          </defs>
+          <rect x="190" y="14" width="180" height="46" rx="8" class="kasten-gold"/>
+          <text x="280" y="42" text-anchor="middle" font-weight="700">Übersicht</text>
+          <rect x="30" y="132" width="150" height="46" rx="8" class="kasten"/>
+          <text x="105" y="160" text-anchor="middle">Kapitel Wohnen</text>
+          <rect x="205" y="132" width="150" height="46" rx="8" class="kasten"/>
+          <text x="280" y="160" text-anchor="middle">Dokumentenablage</text>
+          <rect x="380" y="132" width="150" height="46" rx="8" class="kasten"/>
+          <text x="455" y="160" text-anchor="middle">Kapitel Gesundheit</text>
+          <rect x="30" y="250" width="150" height="46" rx="8" class="kasten"/>
+          <text x="105" y="278" text-anchor="middle">Umzug</text>
+          <rect x="205" y="250" width="150" height="46" rx="8" class="kasten"/>
+          <text x="280" y="278" text-anchor="middle">Briefe</text>
+          <rect x="380" y="250" width="150" height="46" rx="8" class="kasten"/>
+          <text x="455" y="278" text-anchor="middle">Notfallkarte</text>
+          <path d="M240 60 C 200 95, 130 100, 112 130" class="pfeil-gold" marker-end="url(#spg)"/>
+          <path d="M280 60 L 280 130" class="pfeil-gold" marker-end="url(#spg)"/>
+          <path d="M320 60 C 360 95, 430 100, 448 130" class="pfeil-gold" marker-end="url(#spg)"/>
+          <path d="M98 178 L 98 248" class="pfeil-gold" marker-end="url(#spg)"/>
+          <path d="M116 248 L 116 180" class="pfeil" marker-end="url(#sp)"/>
+          <path d="M273 178 L 273 248" class="pfeil-gold" marker-end="url(#spg)"/>
+          <path d="M291 248 L 291 180" class="pfeil" marker-end="url(#sp)"/>
+          <path d="M448 178 L 448 248" class="pfeil-gold" marker-end="url(#spg)"/>
+          <path d="M462 248 L 462 180" class="pfeil" marker-end="url(#sp)" stroke-dasharray="4 4"/>
+          <text x="12" y="104" class="t-leise">Ebene 1</text>
+          <text x="12" y="222" class="t-leise">Ebene 2</text>
+          <text x="128" y="218" class="t-leise">zurück</text>
+          <text x="474" y="218" class="t-leise">zurück, Lücke</text>
+          <text x="280" y="322" text-anchor="middle" class="t-leise">gold = tiefer hinein · grau = eine Ebene zurück</text>
+        </svg>
+      </div>
+      <div style="display:grid; gap:14px; min-width:0">
+        <h3>Wohin «Zurück» führt</h3>
+        <p>Seit heute steht die Regel an einem Ort, in <code>src/config/ansichtenEbenen.js</code>. Sie fragt der Reihe nach:</p>
+        <ol class="regeln">
+          <li>Ist es ein <b>Kapitel</b>? Dann zurück zur Übersicht.</li>
+          <li>Hat die Seite einen festen <b>Pfad</b> (Briefe, Unterlagen drucken, Notfallkarte, Vorsorge-Formulare, Versicherungs-Übersicht)? Dann zu dessen Eltern-Seite.</li>
+          <li>Ist es ein <b>Rechner</b>, der einem Kapitel gehört (zehn Stück)? Dann in dieses Kapitel.</li>
+          <li>Ist es ein <b>Ablauf</b>? Dann ins Kapitel seines Lebensbereichs.</li>
+          <li>Sonst: direkt zur Übersicht.</li>
+        </ol>
+        <p class="klein leise">Daneben gibt es eine zweite Zeile «Zurück zu …». Sie zeigt nicht die feste Ordnung, sondern den eigenen Weg: wer aus der Suche kam, kommt zur Suche zurück. Beim Wechsel merkt sich die App die Rollhöhe. Ein Wechsel nach unten gleitet leise von unten herein, einer nach oben von oben, alles andere ohne Richtung.</p>
+      </div>
+    </div>
+
+    <h3>Alte Adressen, die weiterleiten</h3>
+    <p>Wenn Seiten zusammengelegt wurden, blieb die alte Adresse bestehen, damit Lesezeichen und alte Links nicht ins Leere führen. Sie leiten an die Stelle weiter, wo der Inhalt heute steht.</p>
+    <div class="tabelle-huelle">
+      <table>
+        <thead><tr><th>Alte Adresse</th><th>Früher</th><th>Landet heute bei</th></tr></thead>
+        <tbody id="umleitungen"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-logik">
+    <h2 id="t-logik">3 · Was im Hintergrund passiert</h2>
+    <div class="bild" role="img" aria-label="Datenfluss: Eingabe, Speichern im Browser, Sicherung, Export. Kein Server.">
+      <svg viewBox="0 0 900 250" xmlns="http://www.w3.org/2000/svg">
+        <defs><marker id="sp2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="spitze-gold"/></marker></defs>
+        <rect x="10" y="40" width="160" height="70" rx="8" class="kasten-gold"/>
+        <text x="90" y="70" text-anchor="middle" font-weight="700">Ihre Eingaben</text>
+        <text x="90" y="92" text-anchor="middle" class="t-leise">in Kapiteln und Seiten</text>
+        <rect x="230" y="40" width="190" height="70" rx="8" class="kasten"/>
+        <text x="325" y="70" text-anchor="middle" font-weight="700">Rechnungen</text>
+        <text x="325" y="92" text-anchor="middle" class="t-leise">lesen dieselben Angaben</text>
+        <rect x="230" y="150" width="190" height="70" rx="8" class="kasten"/>
+        <text x="325" y="178" text-anchor="middle" font-weight="700">Auto-Speichern</text>
+        <text x="325" y="200" text-anchor="middle" class="t-leise">5 s Ruhe · spätestens 30 s</text>
+        <rect x="480" y="150" width="200" height="70" rx="8" class="kasten"/>
+        <text x="580" y="178" text-anchor="middle" font-weight="700">Speicher im Browser</text>
+        <text x="580" y="200" text-anchor="middle" class="t-leise">Angaben · Dokumente getrennt</text>
+        <rect x="730" y="150" width="160" height="70" rx="8" class="kasten"/>
+        <text x="810" y="178" text-anchor="middle" font-weight="700">Sicherung</text>
+        <text x="810" y="200" text-anchor="middle" class="t-leise">alle 12 h · ZIP-Export</text>
+        <rect x="480" y="40" width="200" height="70" rx="8" class="kasten"/>
+        <text x="580" y="70" text-anchor="middle" font-weight="700">Ergebnis auf der Seite</text>
+        <text x="580" y="92" text-anchor="middle" class="t-leise">mit Quelle und Frist</text>
+        <path d="M170 75 L 228 75" class="pfeil-gold" marker-end="url(#sp2)"/>
+        <path d="M420 75 L 478 75" class="pfeil-gold" marker-end="url(#sp2)"/>
+        <path d="M120 110 C 120 170, 170 185, 228 185" class="pfeil-gold" marker-end="url(#sp2)"/>
+        <path d="M420 185 L 478 185" class="pfeil-gold" marker-end="url(#sp2)"/>
+        <path d="M680 185 L 728 185" class="pfeil-gold" marker-end="url(#sp2)"/>
+        <text x="760" y="70" class="t-leise">Kein Server.</text>
+        <text x="760" y="88" class="t-leise">Nichts verlässt</text>
+        <text x="760" y="106" class="t-leise">das Gerät.</text>
+      </svg>
+    </div>
+    <div class="zwei">
+      <div style="display:grid; gap:12px; min-width:0">
+        <h3>Wo die Angaben liegen</h3>
+        <p>Alles bleibt im Browser des Geräts. Die Angaben stehen unter <code>or5_data</code> im lokalen Speicher, hochgeladene Dokumente in einer eigenen Ablage (IndexedDB). Gespeichert wird 5 Sekunden nach der letzten Eingabe, spätestens nach 30 Sekunden, und sofort, wenn man den Tab schliesst. Hat ein zweiter Tab gespeichert, schreibt dieser nicht mehr darüber.</p>
+        <p>Wird die App neuer, hebt sie alte Angaben Schritt für Schritt auf die heutige Form (Version 5) und legt vorher eine Kopie ab. Alle 12 Stunden entsteht eine Sicherung im Browser.</p>
+        <p class="hinweis">Die Verschlüsselung mit Passwort ist gebaut, aber noch <b>nicht eingeschaltet</b>. Den Sperrbildschirm gibt es nur in der Entwickler-Vorschau (<code>main.jsx:1717</code>). Die Angaben liegen heute also unverschlüsselt im Browser.</p>
+      </div>
+      <div style="display:grid; gap:12px; min-width:0">
+        <h3>Die wichtigsten Rechnungen</h3>
+        <div class="tabelle-huelle">
+          <table>
+            <thead><tr><th>Frage</th><th>Wo</th></tr></thead>
+            <tbody>
+              <tr><td>Wie viel direkte Bundessteuer, Tarif 2026?</td><td class="mono">data/steuerRechner.js</td></tr>
+              <tr><td>Reicht das Einkommen für den Bedarf (Sozialhilfe)? Eine Rechnung für Schnellcheck und ausführlichen Rechner.</td><td class="mono">data/sozialhilfeKern.js</td></tr>
+              <tr><td>Bekomme ich Prämienverbilligung, je Kanton?</td><td class="mono">config/cantonalData.js:501</td></tr>
+              <tr><td>Wie hoch ist das Taggeld bei Arbeitslosigkeit?</td><td class="mono">data/alvRechner.js:110</td></tr>
+              <tr><td>Was zahlt die EO bei Geburt, Adoption, Betreuung?</td><td class="mono">data/eoRechner.js</td></tr>
+              <tr><td>Wie hoch wird die AHV-Rente, früher oder später bezogen?</td><td class="mono">data/ahvRechner.js:260</td></tr>
+              <tr><td>Wohnen: Anteil am Einkommen, Lage der Miete, Hilfe an die Miete</td><td class="mono">bereiche/wohnen/rechnung.js</td></tr>
+              <tr><td>Gesundheit: Franchise, nächste Frist, Bereitschaft, Impfung</td><td class="mono">bereiche/notfall/rechnung.js</td></tr>
+              <tr><td>Behörden: Steuerfrist, erledigte Gänge, Leistungen</td><td class="mono">bereiche/behoerden/rechnung.js</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="klein leise">Die Rechnungen sind reine Zahlen ohne Bildschirm-Teil. Darum lassen sie sich einzeln prüfen. Die Quellen (Gesetzesartikel, Ämter) stehen in den Dateien selbst.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-vorschlag">
+    <h2 id="t-vorschlag">4 · Vorschläge zum Aufräumen</h2>
+    <p>Nur Vorschläge, nichts davon ist umgesetzt. Sortiert nach dem, was eine Person in der App spürt, zuerst.</p>
+    <div class="vorschlaege">
+      <article class="vorschlag">
+        <div class="vorschlag-kopf"><h3>Vier Gesundheits-Fächer zeigen «← Übersicht» statt zurück ins Kapitel</h3><span class="gewicht hoch">spürbar</span></div>
+        <p>Impfausweis, Karteikarten, Wochenblister und Fiebertagebuch öffnet man im Kapitel Gesundheit. Ihr Zurück führt aber zur Übersicht, weil keine der fünf Regeln sie kennt. Vorschlag: sie wie die Rechner dem Kapitel Gesundheit zuordnen, dann stimmen Zurück und Brotkrume.</p>
+        <p class="fund">Fundstellen: <code>bereiche/notfall/zuhause.jsx:137–144</code> · <code>main.jsx:1561</code> · <code>config/ansichtenEbenen.js:35</code></p>
+      </article>
+      <article class="vorschlag">
+        <div class="vorschlag-kopf"><h3>Fünf Werkzeuge mit Lebensbereich, aber ohne Kapitel</h3><span class="gewicht hoch">spürbar</span></div>
+        <p>Steuern, Monatsbudget, Prämienverbilligung, Krankenkassen-Scanner und Lebenslauf tragen schon eine Bereichsfarbe, hängen aber direkt an der Übersicht. Vorschlag: wie die zehn Rechner der «Form X» unter ihr Kapitel stellen (Finanzen, Versicherungen, Gesundheit, Arbeit). Dazu braucht es je einen Eintrag in einer Liste.</p>
+        <p class="fund">Fundstellen: <code>data/werkzeugRegister.js:36, 40, 58, 63, 87</code> · <code>config/brotkrumePfade.js:41–53</code></p>
+      </article>
+      <article class="vorschlag">
+        <div class="vorschlag-kopf"><h3>Notfallkarte und Notfallpass: Zurück gilt als Seitwärts-Schritt</h3><span class="gewicht">klein</span></div>
+        <p>Ihre Eltern-Seite ist der frühere Notfall-Einstieg, heute nur noch eine Weiterleitung ins Kapitel Gesundheit. Die neue Ebenen-Regel kennt diese Weiterleitung nicht. Darum gleitet der Schritt zurück ins Kapitel ohne Richtung (gemessen: <code>richtung('notfallkarte', 'chapter:notfall')</code> ergibt «quer»). Eine Zeile behebt das.</p>
+        <p class="fund">Fundstellen: <code>config/ansichtenEbenen.js:20</code> · <code>config/brotkrumePfade.js:13–14</code> · <code>utils/hashRouter.js:84</code></p>
+      </article>
+      <article class="vorschlag">
+        <div class="vorschlag-kopf"><h3>Die Ordnung steht in sechs Listen</h3><span class="gewicht">Bauweise</span></div>
+        <p>Welche Seiten es gibt, wo sie hängen und wie sie heissen, steht verteilt: Liste der Adressen, Weiterleitungen, Pfade, Rechner je Kapitel, Abläufe und Werkzeuge, dazu 74 Seitennamen, die der Verteiler einzeln abfragt. Die neue Datei <code>ansichtenEbenen.js</code> liest sie schon zusammen. Vorschlag: als nächsten Schritt ein Register mit einem Eintrag je Seite (Name, Kapitel, Art, Datei), aus dem die anderen Listen entstehen. Schrittweise, die Wächter-Tests gibt es schon.</p>
+        <p class="fund">Fundstellen: <code>utils/hashRouter.js:23, 72</code> · <code>config/brotkrumePfade.js:8, 41</code> · <code>config/ansichtenRegister.js:28</code> · <code>data/werkzeugRegister.js:34</code> · <code>main.jsx</code> (74 × <code>view === '…'</code>, dazu Zeile 1779)</p>
+      </article>
+      <article class="vorschlag">
+        <div class="vorschlag-kopf"><h3>Den «Bauplan Lebensbereich» für die übrigen vier Kapitel fertig machen</h3><span class="gewicht">Bauweise</span></div>
+        <p>Drei Kapitel haben seit 18.11. einen eigenen Ordner mit Rechnung, Bildern und Startseite: Wohnen, Gesundheit, Behörden. Basis, Finanzen, Versicherungen und Ausbildung stecken noch in einer grossen Datei mit 2 763 Zeilen. Daneben liegen 127 Seiten-Dateien flach in <code>src/</code>. Vorschlag: Kapitel für Kapitel in <code>src/bereiche/&lt;kapitel&gt;/</code> ziehen, mit den zugehörigen Abläufen.</p>
+        <p class="fund">Fundstellen: <code>src/bereiche/</code> (wohnen, notfall, behoerden) · <code>src/ChapterView.jsx</code> · <code>ls src/*.jsx</code> = 127</p>
+      </article>
+      <article class="vorschlag">
+        <div class="vorschlag-kopf"><h3>Namen im Code und auf dem Bildschirm</h3><span class="gewicht">Doku</span></div>
+        <p>Das Kapitel «Gesundheit» heisst im Code <code>notfall</code>, «Ausbildung &amp; Arbeit» heisst <code>ausbildung</code>, der Lebensbereich «Person» gehört zum Kapitel <code>basis</code>. Umbenennen ginge nicht ohne Eingriff in gespeicherte Daten. Vorschlag: nicht umbenennen, aber eine kleine Namenstabelle in die Doku setzen. Dazu einen veralteten Kommentar korrigieren: dort steht «18 Ansichten», es sind 97 Adressen.</p>
+        <p class="fund">Fundstellen: <code>config/constants.js:499</code> · <code>data/lebensbereiche.js:43–56</code> · <code>utils/hashRouter.js:17</code></p>
+      </article>
+    </div>
+    <p class="klein leise">Offen aus dem heutigen Musterübertrag, hier nicht wiederholt: blasse helle Kapitelfarben, doppelte goldene Hauptknöpfe, Dauer des Auftritts. Siehe <code>docs/entscheide/muster-schwester-apps-2026-11.md</code>.</p>
+  </section>
+
+  <footer class="klein leise">
+    <p><b>Wie gemessen.</b> Seiten: jede Zeile <code>view === '…'</code> in <code>src/main.jsx</code> plus die vier Fächer aus Zeile 1779, ohne Übersicht, Kapitel und die Entwickler-Vorschau. Eltern: die Funktion <code>elternVon</code> aus <code>ansichtenEbenen.js</code>, für jede Seite ausgeführt. Namen: aus der deutschen Sprachdatei. Weiterleitungen: <code>UMLEITUNGEN</code> in <code>utils/hashRouter.js</code>.</p>
+    <p>Nicht geprüft: wie oft eine Seite tatsächlich besucht wird (Maloja zählt das bewusst nicht) und ob jede Seite im Browser fehlerfrei öffnet.</p>
+  </footer>
+</div>
+
+<script>
+const DATEN = /*DATEN*/null;
+const BEREICH_NAME = { wohnen:'Wohnen', finanzen:'Finanzen', person:'Person', versicherungen:'Versicherungen', gesundheit:'Gesundheit', arbeit:'Arbeit', familie:'Familie', vorsorge:'Vorsorge', bildung:'Bildung', notfall:'Notfall', behoerden:'Behörden' };
+const ALT_NAME = { taxImport:'Steuer-Import', notfallvorsorge:'Notfallvorsorge', budget:'Budget-Import', charts:'Diagramme', unterlagen:'Meine Unterlagen', versicherungskapitel:'Versicherungs-Kapitel', zusatzwechsel:'Zusatzversicherung wechseln', testament:'Testament' };
+const VORSCHLAG = new Set(['impfausweis','karteikarten','blister','fieber','tax','sync','premium','kk','cv','notfallkarte','notfallpass']);
+const ART_TITEL = { ablauf:'Abläufe', werkzeug:'Werkzeuge und Rechner', seite:'Weitere Seiten' };
+
+const dunkel = () => document.documentElement.dataset.theme === 'dark' || (document.documentElement.dataset.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+const farbe = (b) => { const x = DATEN.bereiche.find((e) => e.key === b); return x ? (dunkel() ? x.dark : x.light) : null; };
+const kapTitel = (k) => (DATEN.chapters.find((c) => c.key === k) || {}).title || k;
+const seiteName = (v) => (DATEN.seiten.find((s) => s.v === v) || {}).name || v;
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+function zahlen() {
+  const s = DATEN.seiten, z = document.getElementById('zahlen');
+  const n = (t) => s.filter((x) => x.typ === t).length;
+  [[1, 'Übersicht als Start'], [DATEN.chapters.length, 'Kapitel'], [DATEN.bereiche.length, 'Lebensbereiche'], [s.length, 'Seiten darunter'],
+   [n('ablauf'), 'davon Abläufe'], [n('werkzeug'), 'Werkzeuge und Rechner'], [n('seite'), 'weitere Seiten'], [DATEN.umleitungen.length, 'alte Adressen leiten weiter']]
+    .forEach(([b, t]) => { const d = el('div', 'zahl'); d.append(el('b', null, String(b)), el('span', null, t)); z.append(d); });
+}
+
+function zeile(s) {
+  const li = el('li', 'seite-zeile');
+  const f = farbe(s.bereich); if (f) li.style.setProperty('--farbe', f);
+  li.append(el('i', 'zeichen ' + s.typ));
+  const name = el('span', null, s.name);
+  li.append(name);
+  if (s.bereich) li.title = 'Lebensbereich ' + BEREICH_NAME[s.bereich];
+  if (VORSCHLAG.has(s.v)) li.append(el('span', 'marke', 'Vorschlag'));
+  li.append(el('span', 'adr', '#/' + s.v));
+  return li;
+}
+
+function kachel(titel, unter, f, liste) {
+  const k = el('div', 'kachel');
+  const kopf = el('div', 'kachel-kopf'); if (f) kopf.style.setProperty('--farbe', f);
+  kopf.append(el('h3', null, titel)); if (unter) kopf.append(el('div', 'unter', unter));
+  k.append(kopf);
+  for (const art of ['ablauf', 'werkzeug', 'seite']) {
+    const teil = liste.filter((s) => s.typ === art).sort((a, b) => a.name.localeCompare(b.name, 'de'));
+    if (!teil.length) continue;
+    const g = el('div', 'gruppe'); g.append(el('div', 'gruppe-titel', ART_TITEL[art] + ' · ' + teil.length));
+    const ul = el('ul', 'seiten'); teil.forEach((s) => ul.append(zeile(s))); g.append(ul); k.append(g);
+  }
+  return k;
+}
+
+function nachKapitel() {
+  const box = document.getElementById('kacheln'); box.replaceChildren();
+  for (const c of DATEN.chapters) {
+    const ort = 'chapter:' + c.key;
+    const liste = DATEN.seiten.filter((s) => s.eltern === ort);
+    const b = DATEN.bereiche.filter((x) => x.kapitel === c.key).map((x) => BEREICH_NAME[x.key]).join(' · ');
+    const haupt = DATEN.bereiche.find((x) => x.kapitel === c.key);
+    box.append(kachel(c.title, 'Lebensbereiche: ' + b + ' · ' + liste.length + ' Seiten · #/chapter/' + DATEN.chapters.indexOf(c), haupt && farbe(haupt.key), liste));
+  }
+  const unter = (eltern) => DATEN.seiten.filter((s) => s.eltern === eltern);
+  box.append(kachel('Unter der Dokumentenablage', unter('tresor').length + ' Seiten · Eltern: Dokumentenablage', null, unter('tresor')));
+  box.append(kachel('Unter dem Notfall-Teil', unter('notfalleinstieg').length + ' Seiten · Eltern: früherer Notfall-Einstieg, heute im Kapitel Gesundheit', farbe('notfall'), unter('notfalleinstieg')));
+  box.append(kachel('Direkt an der Übersicht', unter('dashboard').length + ' Seiten · Ablage, Alltag, Einstellungen und einige Werkzeuge', null, unter('dashboard')));
+}
+
+function nachBereich() {
+  const box = document.getElementById('kacheln'); box.replaceChildren();
+  for (const b of DATEN.bereiche) {
+    const liste = DATEN.seiten.filter((s) => s.bereich === b.key);
+    box.append(kachel(BEREICH_NAME[b.key], 'im Kapitel ' + kapTitel(b.kapitel) + ' · ' + liste.length + ' Seiten', farbe(b.key), liste));
+  }
+  const ohne = DATEN.seiten.filter((s) => !s.bereich);
+  box.append(kachel('Ohne Lebensbereich', ohne.length + ' Seiten · gehören allen Bereichen', null, ohne));
+}
+
+function umleitungen() {
+  const tb = document.getElementById('umleitungen');
+  const ziel = (u) => {
+    let t = u.zielView === 'chapter' ? 'Kapitel ' + DATEN.chapters[u.kap].title : seiteName(u.zielView);
+    if (u.wahl) t += ', Auswahl «' + u.wahl + '»';
+    if (u.anker) t += ', Stelle ' + u.anker.replace(/^mp-/, '');
+    return t;
+  };
+  DATEN.umleitungen.forEach((u) => {
+    const tr = el('tr');
+    tr.append(el('td', 'mono', '#/' + u.alt), el('td', null, u.altName || ALT_NAME[u.alt] || u.alt), el('td', null, ziel(u)));
+    tb.append(tr);
+  });
+}
+
+let modus = 'kapitel';
+function zeichne() { modus === 'kapitel' ? nachKapitel() : nachBereich(); }
+document.getElementById('nach-kapitel').addEventListener('click', (e) => { modus = 'kapitel'; e.currentTarget.setAttribute('aria-pressed', 'true'); document.getElementById('nach-bereich').setAttribute('aria-pressed', 'false'); zeichne(); });
+document.getElementById('nach-bereich').addEventListener('click', (e) => { modus = 'bereich'; e.currentTarget.setAttribute('aria-pressed', 'true'); document.getElementById('nach-kapitel').setAttribute('aria-pressed', 'false'); zeichne(); });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', zeichne);
+new MutationObserver(zeichne).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+zahlen(); zeichne(); umleitungen();
+</script>
