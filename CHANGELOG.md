@@ -17,6 +17,9 @@ kommt der Changelog immer mit, nie doppelt.*
 - **Startfarben:** Browserleiste in der Farbe des gewählten Modus; iPhone-Startbildschirm mit Malojas Grund hell und dunkel statt des Capacitor-Zeichens auf Weiss.
 - **Fehler nur im betroffenen Teil:** Die Übersicht hat eine eigene Fehlergrenze, jedes Instrument und die Werkzeuge je eine kleine. Scheitert ein Teil, bleibt der Rest stehen, und der Teil sagt es ruhig mit «Erneut versuchen».
 - **Leer, aber mit Weg:** Die Suche ohne Treffer bietet den Weg in den Rucksack. Der leere Kalender sagt, wo man eine Frist einträgt, statt «um organisiert zu bleiben» (auf Französisch und Italienisch war der Satz zudem nicht geschlechtsneutral).
+- **Fokus auf den Titel:** Nach einem Wechsel nach vorn steht der Fokus auf dem Seitentitel, nicht auf dem ganzen Hauptbereich. Der Screenreader sagt so zuerst, wo man ist. Wartet auf nachgeladene Seiten.
+- **Hover nur mit Maus oder Trackpad:** Auf dem Handy bleibt nach einem Tipp keine Fläche mehr gefärbt hängen (CSS und die zwölf Stellen in JavaScript).
+- **Tippfläche als Token** (`tippflaeche`, 44 px) im zentralen Knopf-Stil. Die alten Notizen zur Barrierefreiheit sind nachgemessen: alle Namens-Lücken waren schon geschlossen.
 - **Ein Seitenkopf:** «Was steht mir zu?» trägt den gemeinsamen Seitentitel statt eigener 23 px. Neuer Wächter `seitenkopf.test.js` hält fest, dass jede Seite einen gemeinsamen Kopf nutzt.
 
 ---

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { nurMitZeiger } from './utils/zeiger.js';
 import { einnahmenErfasst } from './utils/unterstuetzungseinheit.js';
 import { Schnellcheck } from './Schnellcheck.jsx';
 import { LebenslagenAuswahl } from './Lebenssituationen.jsx';
@@ -87,7 +88,7 @@ export const AnspruchCheck = ({ palette, t, data, onNavigate }) => {
         cursor: 'pointer', fontFamily: 'inherit', fontSize: text.sm, fontWeight: weight.medium,
         transition: `border-color ${duration.normal}ms ${ease}`,
       },
-      onMouseEnter: (e) => { e.currentTarget.style.borderColor = palette.sage + '55'; },
+      onMouseEnter: nurMitZeiger((e) => { e.currentTarget.style.borderColor = palette.sage + '55'; }),
       onMouseLeave: (e) => { e.currentTarget.style.borderColor = palette.border + '44'; },
     }, label);
 

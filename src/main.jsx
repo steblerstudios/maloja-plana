@@ -29,6 +29,7 @@ import { saveDocBlob, getDocBlob, dokumentAktionen, needsMigration, splitDocsFor
 import { parseHash, setHash, replaceHash, onHashChange, leseHerkunft, merkeStelle, merkeWahl, leseWahl, SEITEN_MIT_WAHL, UMLEITUNGEN, springeZuAnker } from './utils/hashRouter.js';
 import { blendeEin } from './utils/einblenden.js';
 import { auftrittZeigen, wenigerBewegung, schonGesehenUndMerken, zugangBeimStart } from './utils/auftritt.js';
+import { fokusAufUeberschrift } from './utils/fokusUeberschrift.js';
 import ErrorBoundary from './ErrorBoundary.jsx';
 import ThemeToggle from './ThemeToggle.jsx';
 const SettingsView = lazyMitTexten(() => import('./SettingsView.jsx'));
@@ -706,6 +707,8 @@ const AppInner = ({ demo }) => {
   // Nicht beim ersten Bild, nicht nach «Zurück» (dort gilt die gemerkte Stelle).
   // Eine Markierung: true = erstes Bild oder nach «Zurück» → still; sonst einblenden.
   const stillBleiben = React.useRef(true);
+  // Abmeldung der Überschrift-Suche nach einem Wechsel (utils/fokusUeberschrift.js).
+  const fokusAbmelden = React.useRef(null);
   useEffect(() => {
     blendeEin(document.getElementById('mp-main'), { zurueck: stillBleiben.current });
     stillBleiben.current = false;
@@ -1067,8 +1070,9 @@ const AppInner = ({ demo }) => {
       // Das Dokument scrollt, nicht mehr <main> — der Sprung nach oben geht ans Fenster.
       // `preventScroll` bleibt: der Fokus soll die Seite nicht ein zweites Mal bewegen.
       window.scrollTo({ top: 0, behavior: 'instant' });
-      const main = document.getElementById('mp-main');
-      if (main) main.focus({ preventScroll: true });
+      // Fokus auf den Seitentitel (30.11.2026, utils/fokusUeberschrift.js), sonst wie bisher auf <main>.
+      if (fokusAbmelden.current) fokusAbmelden.current();
+      fokusAbmelden.current = fokusAufUeberschrift(document.getElementById('mp-main'));
     });
   };
 
