@@ -469,3 +469,25 @@ Skizze: `docs/design/kantonsvergleich-formen.html`.
   - Behörden hat heute zwei Kachelkarten (Schirm, Puzzle). Vorschlag: EL wird eine Rangfolge, SKOS eine Gruppen-Ansicht.
   - Arbeit hat zwei Kachelkarten (Helm, Münzen). So entschieden, Rückfrage offen.
 - **Entscheide:** offen.
+
+## 13 · Pause, Stand 30.11.2026, ~02:00 · hier morgen weitermachen
+
+Stebler Studios: «ich glaube wir müssen hier heute pause machen und morgen weiter, ich sehe vor lauter bäumen den wald nicht mehr».
+
+**Fertig:** Die Matrix steht, mit 33 Vergleichen, keiner doppelt. Überblick: Abschnitt 11, Seite `kantonsvergleich-zwei-reihen.html`.
+
+**Offen, in dieser Reihenfolge, je ein Schritt:**
+1. **Formen entscheiden.** Am besten nur mit `kantonsvergleich-formen-detail.html` (echte Kachelkarten, Kanton wählbar).
+   Drei Fragen, nicht mehr:
+   - (a) Gilt die Regel «höchstens eine Kachelkarte pro Reihe»? Dann bekommt Behörden für die EL eine Rangfolge und für SKOS Gruppen.
+   - (b) Bleiben bei Arbeit Helm und Münzen?
+   - (c) Passen die sechs neuen Formen: Sanduhr, Schild, Pflegebett, Schulhut, Herz mit Puls, Pfeil?
+2. **Nur Stebler Studios kann:**
+   - SKOS-Anfrage senden (`skos-anfrage-entwurf.md`)
+   - bei Appenzell Innerrhoden nach der Anmeldefrist fragen
+   - Bau-Ja für die Feiertage-Liste geben (Sitzung «ausbildung-arbeit», dort zuletzt mit Fehler stehen geblieben)
+3. **Push** des Branches `feat/finanzen-bauplan` zu PR 914: nur auf Zuruf.
+4. **Danach** Kapitel für Kapitel bauen, je eigene Sitzung.
+
+Die übrigen Seiten (`kantonsvergleich-matrix.html`, `kantonsvergleich-formen.html`, `behoerden-dritter-vergleich.html`) sind Zwischenstände.
+Für morgen nicht nötig.
