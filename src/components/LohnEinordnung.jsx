@@ -1,5 +1,5 @@
 import React from 'react';
-import { text, weight, radius, space, leading, INSTRUMENT_GROESSE } from '../config/tokens.js';
+import { text, weight, radius, space, leading } from '../config/tokens.js';
 import { bereichFillColor } from '../data/lebensbereiche.js';
 import { lohnBandState, lohnEinordnungErgebnis, lohnKette, lohnVergleichSperre, LOHN_REFERENZ } from '../data/lohnEinordnung.js';
 import { alterUndRentenalter } from '../utils/nettoAusProfil.js';
@@ -140,25 +140,85 @@ export const lohnLageWert = (state) => {
   return (state.rel === 'near' ? '≈ ' : '') + (state.pct === 0 ? '' : vorzeichen) + state.pct + ' %';
 };
 
-// Lohn-Barometer klein (64 px, Brand Book §7b «Spiegel Startseite», 10.11.2026): dieselben vier Zonen wie gross
-// (unter p10 · bis Median · bis p90 · darüber, gleich breit), Füllung bis zum Vergleichslohn, Punkt = Median
-// in der Farbe der Lage. Nur das Bild; die Zahl steht daneben.
-export const LohnKlein = ({ palette, state, fillColor }) => {
-  const h = React.createElement;
-  const { scaleMin, scaleMax, median, incomeVergleich, rel } = state;
-  const grenzen = [scaleMin, LOHN_REFERENZ.p10, median, LOHN_REFERENZ.p90, scaleMax];
-  const n = 4, seg = 56 / n, luecke = 1.5;
-  const fuell = (i) => { const a = grenzen[i], b = grenzen[i + 1]; return incomeVergleich >= b ? 1 : incomeVergleich <= a ? 0 : (incomeVergleich - a) / (b - a); };
-  const punkt = rel === 'above' ? palette.sage : rel === 'below' ? palette.gold : palette.mid;
-  return h('svg', { viewBox: '0 0 60 40', width: '100%', 'aria-hidden': true, 'data-lohn': 'klein', style: { maxWidth: INSTRUMENT_GROESSE.klein + 'px', height: 'auto', display: 'block', overflow: 'visible' } },
-    Array.from({ length: n }, (_, i) => {
-      const x = 2 + i * seg + (i ? luecke / 2 : 0), w = seg - (i ? luecke / 2 : 0) - (i < n - 1 ? luecke / 2 : 0);
-      return h('g', { key: i },
-        h('rect', { x, y: 11, width: w, height: 18, rx: 5, fill: palette.border }),
-        fuell(i) > 0 && h('rect', { x, y: 11, width: Math.max(3, w * fuell(i)), height: 18, rx: 5, fill: fillColor || palette.sand }));
-    }),
-    h('circle', { cx: 2 + 2 * seg, cy: 20, r: 7, fill: punkt, stroke: palette.surface, strokeWidth: 2 }));
+// Das kleine Lohn-Barometer der Kachel (LohnKlein) ist seit 29.11.2026 der Meterstab (bereiche/ausbildung/bilder.jsx).
+
+// Mindestlohn-Zeile und Jahres-Riegel, offen unter dem Bild (Kapitel Ausbildung & Arbeit am Meterstab, hier am Balken).
+// Herausgelöst 29.11.2026 (Bauplan Ausbildung & Arbeit), Texte und Regeln unverändert.
+export const LohnMindestlohnZeilen = ({ palette, t, state }) => {
+  const { mindestlohn, mindestlohnNichtBelegt, mlBreached, konformMit13, dreizehnterUnklar } = state;
+  return React.createElement(React.Fragment, null,
+    mindestlohn && React.createElement('div', {
+      'data-teil': 'lohn-mindestlohn',
+      style: { fontSize: text.xs, color: mlBreached ? palette.roseDeep : palette.mid, marginTop: space.xs + 'px', lineHeight: leading.normal },
+    },
+      t('lohnEinordnung.mindestlohnLine', { amount: zahl(mindestlohn.monatVollzeit), stunde: zahl(mindestlohn.chfStunde, { stellen: 2 }), jahr: mindestlohn.jahr }),
+      mlBreached ? ' ' + t('lohnEinordnung.mindestlohnBreachedLine') + ' ' + t('lohnCheck.ausnahmen') : '',
+      // Qualifiziert konform: Basislohn unter dem vollen, aber über dem reduzierten Boden —
+      // gesetzeskonform, SOFERN der 13. angerechnet wird (in BS nur anteilig-monatlich).
+      konformMit13 ? ' ' + t('lohnEinordnung.konformMit13Line') : '',
+      // 12/13-Spalt, 13.-Frage offen: kein Urteil, ruhige Einladung (reuse lohnCheck-String).
+      dreizehnterUnklar ? ' ' + t('lohnCheck.dreizehnterUnklar') : ''
+    ),
+    // Jahres-Riegel (data/lohnCheck.js): der Kanton kennt einen Mindestlohn, aber für das laufende
+    // Jahr ist kein Satz belegt — dann weder Marke noch Betrag, nur dieser Satz.
+    mindestlohnNichtBelegt && React.createElement('div', {
+      style: { fontSize: text.xs, color: palette.mid, marginTop: space.xs + 'px', lineHeight: leading.normal },
+    }, t('lohnEinordnung.mindestlohnJahrNichtBelegt', { jahr: mindestlohnNichtBelegt.jahr, laufend: mindestlohnNichtBelegt.laufendesJahr })));
 };
+
+// «So ist gerechnet» (Entscheid Stebler Studios 23.10.2026, «Barometer und Ruhe»; gebaut Abnahme F6, 25.10.2026) und die
+// Quelle darunter. Herausgelöst 29.11.2026 (Bauplan Ausbildung & Arbeit), Texte unverändert. `lage`: { bvgAlter,
+// rentenalter, beitragsfrei } aus lohnLage. `titel`: der Text der Zeile zum Aufklappen (Kapitel: «Wie verglichen? ›»).
+export const LohnSoGerechnet = ({ palette, t, state, data, lage, titel = null, kinder = null }) => {
+  const { incomeFTE, hat13, income, incomeRoh, geschaetzt, partTime, overFullTime, hoursPerWeek, median } = state;
+  const kette = lohnKette(state, data, { alter: lage.bvgAlter, rentenalter: lage.rentenalter, beitragsfrei: lage.beitragsfrei });
+  const fmt = (n) => zahl(n);
+  return React.createElement(React.Fragment, null,
+    React.createElement('details', { 'data-teil': 'lohn-so-gerechnet', style: { marginTop: space.sm + 'px' } },
+      React.createElement('summary', { style: titel
+        ? { cursor: 'pointer', minHeight: '44px', display: 'flex', alignItems: 'center', fontSize: text.sm, fontWeight: weight.semi, color: palette.goldDeep, listStyle: 'none' }
+        : { cursor: 'pointer', minHeight: '44px', display: 'flex', alignItems: 'center', fontSize: text.xs, color: palette.mid, fontWeight: weight.medium } },
+        titel || t('lohnEinordnung.soIstGerechnet')),
+      // Die Kette zeigt, wie die Beträge zusammenhängen. Wo sie nichts Haltbares sagen kann, bleiben die drei Hinweise.
+      kette && React.createElement('ul', { 'data-teil': 'lohn-kette', style: { listStyle: 'none', margin: 0, padding: 0, fontSize: text.xs, color: palette.mid, lineHeight: leading.normal } },
+        kette.zeilen.map((z) => React.createElement('li', { key: z.key, style: { marginTop: space.xs + 'px' } },
+          t('lohnEinordnung.' + z.key, { betrag: fmt(z.betrag), stunden: z.stunden, jahr: z.jahr })))
+      ),
+      kette?.hinweis13 && React.createElement('div', { style: { fontSize: text.xs, color: palette.mid, marginTop: space.xs + 'px', lineHeight: leading.normal } }, t('lohnEinordnung.ketteHinweis13')),
+      // BFS: Die Löhne von Lernenden und Praktikant:innen zählen im Median nicht mit.
+      kette && React.createElement('div', { 'data-teil': 'lohn-kette-lernende', style: { fontSize: text.xs, color: palette.mid, marginTop: space.xs + 'px', lineHeight: leading.normal } }, t('lohnEinordnung.ketteLernende')),
+      // Netto-Nutzerin: das Brutto ist geschätzt — ausdrücklich ausweisen (Wahrheits-Disziplin).
+      !kette && geschaetzt && React.createElement('div', {
+        style: { fontSize: text.xs, color: palette.mid, lineHeight: leading.normal },
+      }, t('lohnEinordnung.geschaetztAusNetto', { netto: fmt(incomeRoh) })),
+      !kette && React.createElement('div', {
+        style: { fontSize: text.xs, color: palette.mid, marginTop: space.xs + 'px', lineHeight: leading.normal },
+      }, partTime ? t('lohnEinordnung.fteNote', { hours: hoursPerWeek, fte: fmt(incomeFTE), actual: fmt(income) })
+        : overFullTime ? t('lohnEinordnung.overFteNote', { hours: hoursPerWeek, fte: fmt(incomeFTE), actual: fmt(income) })
+        : t('lohnEinordnung.fulltimeNote')),
+      // Die Basis des Vergleichs IMMER ausweisen (Stebler Studios): mit 13. enthält der
+      // Vergleichswert den anteiligen 13. (×13/12, standardisiert wie der BFS-Median); ohne 13.
+      // wird der Basislohn direkt verglichen — mit Hinweis, dass ein 13. den Wert hebt.
+      !kette && React.createElement('div', {
+        style: { fontSize: text.xs, color: palette.mid, marginTop: space.xs + 'px', lineHeight: leading.normal },
+      }, hat13
+        ? t('lohnEinordnung.dreizehnterNote', { fte: fmt(incomeFTE) })
+        : t('lohnEinordnung.ohneDreizehnterNote')),
+      kinder
+    ),
+    React.createElement('div', {
+      style: { fontSize: text.xs, color: palette.soft, marginTop: space.xs + 'px', fontStyle: 'italic' },
+    }, renderSource(t('lohnEinordnung.source', { median: fmt(median), jahr: LOHN_REFERENZ.jahr }), null, t)));
+};
+
+// Ohne vergleichbare Basis: welcher Hinweis und wohin er führt (Einkommensart → Finanzen, Wochenstunden → Ausbildung).
+// Herausgelöst 29.11.2026, Regel unverändert.
+export const lohnBasisHinweis = (state) => ({
+  key: !state.basisKnown
+    ? (state.einkommensart === 'netto' ? 'lohnCheck.basisNetto' : 'lohnCheck.basisMissing')
+    : state.stundenZuTief ? 'lohnEinordnung.hoursTooLowNote' : state.stundenUnplausibel ? 'lohnEinordnung.hoursImplausibleNote' : 'lohnEinordnung.hoursUnknownNote',
+  ziel: !state.basisKnown ? 'finanzen' : 'ausbildung',
+});
 
 export const LohnEinordnung = ({ palette, t, data, isDarkMode, embedded, branchMark, onNavigate, aktuellesKapitel }) => {
   const { state, sperre: lageSperre, bvgAlter, rentenalter, beitragsfrei } = lohnLage(data);
@@ -192,7 +252,7 @@ export const LohnEinordnung = ({ palette, t, data, isDarkMode, embedded, branchM
     );
   }
 
-  const { incomeFTE, incomeVergleich, hat13, income, incomeRoh, geschaetzt, partTime, overFullTime, hoursKnown, basisKnown, einkommensart, hoursPerWeek, rel, median, mindestlohn, mindestlohnNichtBelegt, mlBreached, konformMit13, dreizehnterUnklar, scaleMin, scaleMax } = state;
+  const { incomeVergleich, partTime, overFullTime, hoursKnown, basisKnown, hoursPerWeek, rel, median, mindestlohn, mlBreached, scaleMin, scaleMax } = state;
   // Füll-Ton, nicht Identitätston: die Füllung trägt die Aussage → WCAG 1.4.11 (3:1).
   const arbeitColor = bereichFillColor('arbeit', isDarkMode);
 
@@ -200,13 +260,7 @@ export const LohnEinordnung = ({ palette, t, data, isDarkMode, embedded, branchM
   // ODER die Einkommensart, deckt keine einzige Marke den gezeigten Wert — dann gar kein
   // Balken, sondern eine ruhige Einladung (Predeploy-Runde 8).
   if (!basisKnown || !hoursKnown) {
-    const hinweis = !basisKnown
-      ? (einkommensart === 'netto' ? 'lohnCheck.basisNetto' : 'lohnCheck.basisMissing')
-      : state.stundenZuTief ? 'lohnEinordnung.hoursTooLowNote' : state.stundenUnplausibel ? 'lohnEinordnung.hoursImplausibleNote' : 'lohnEinordnung.hoursUnknownNote';
-    // Fehlt die Einkommensart → Kapitel Finanzen; fehlen die Wochenstunden → Ausbildung & Arbeit.
-    // Index aus CHAPTER_KEYS statt hartcodiert: die Kapitel-Reihenfolge darf sich ändern, ohne dass
-    // dieser Hinweis still ins falsche Kapitel führt.
-    const zielKapitelKey = !basisKnown ? 'finanzen' : 'ausbildung';
+    const { key: hinweis, ziel: zielKapitelKey } = lohnBasisHinweis(state);
     // Sitzt das Barometer bereits IN seinem Zielkapitel (Einbettung im Finanzen-Kapitel, wo das Feld
     // `incomeType` selbst liegt), wäre der Klick ein No-op — `setActiveChapter` auf dasselbe Kapitel
     // scrollt nur nach oben. Dann lieber ruhiger Text: kein Versprechen, das ins Leere führt.
@@ -236,7 +290,6 @@ export const LohnEinordnung = ({ palette, t, data, isDarkMode, embedded, branchM
     );
   }
 
-  const kette = lohnKette(state, data, { alter: bvgAlter, rentenalter, beitragsfrei });
 
   // Valenz statt Richtung: gold ist die „engere Seite" — beim Lohn also darunter.
   const valenceColor = rel === 'above' ? palette.sage : rel === 'below' ? palette.gold : palette.mid;
@@ -344,59 +397,8 @@ export const LohnEinordnung = ({ palette, t, data, isDarkMode, embedded, branchM
       style: { fontSize: text.sm, color: readoutColor, fontWeight: weight.medium, marginTop: space.sm + 'px', lineHeight: leading.normal },
     }, t('lohnEinordnung.readout' + rel.charAt(0).toUpperCase() + rel.slice(1))),
 
-    mindestlohn && React.createElement('div', {
-      style: { fontSize: text.xs, color: mlBreached ? palette.roseDeep : palette.mid, marginTop: space.xs + 'px', lineHeight: leading.normal },
-    },
-      t('lohnEinordnung.mindestlohnLine', { amount: fmt(mindestlohn.monatVollzeit), stunde: zahl(mindestlohn.chfStunde, { stellen: 2 }), jahr: mindestlohn.jahr }),
-      mlBreached ? ' ' + t('lohnEinordnung.mindestlohnBreachedLine') + ' ' + t('lohnCheck.ausnahmen') : '',
-      // Qualifiziert konform: Basislohn unter dem vollen, aber über dem reduzierten Boden —
-      // gesetzeskonform, SOFERN der 13. angerechnet wird (in BS nur anteilig-monatlich).
-      konformMit13 ? ' ' + t('lohnEinordnung.konformMit13Line') : '',
-      // 12/13-Spalt, 13.-Frage offen: kein Urteil, ruhige Einladung (reuse lohnCheck-String).
-      dreizehnterUnklar ? ' ' + t('lohnCheck.dreizehnterUnklar') : ''
-    ),
-
-    // Jahres-Riegel (data/lohnCheck.js): der Kanton kennt einen Mindestlohn, aber für das laufende
-    // Jahr ist kein Satz belegt — dann weder Marke noch Betrag, nur dieser Satz.
-    mindestlohnNichtBelegt && React.createElement('div', {
-      style: { fontSize: text.xs, color: palette.mid, marginTop: space.xs + 'px', lineHeight: leading.normal },
-    }, t('lohnEinordnung.mindestlohnJahrNichtBelegt', { jahr: mindestlohnNichtBelegt.jahr, laufend: mindestlohnNichtBelegt.laufendesJahr })),
-
-    // «So ist gerechnet» (Entscheid Stebler Studios 23.10.2026, «Barometer und Ruhe»; gebaut Abnahme F6, 25.10.2026):
-    // die drei langen Hinweise zur Rechnung zugeklappt, Texte unverändert. Der Mindestlohn bleibt offen.
-    React.createElement('details', { 'data-teil': 'lohn-so-gerechnet', style: { marginTop: space.sm + 'px' } },
-      React.createElement('summary', { style: { cursor: 'pointer', minHeight: '44px', display: 'flex', alignItems: 'center', fontSize: text.xs, color: palette.mid, fontWeight: weight.medium } },
-        t('lohnEinordnung.soIstGerechnet')),
-      // Die Kette zeigt, wie die Beträge zusammenhängen. Wo sie nichts Haltbares sagen kann, bleiben die drei Hinweise.
-      kette && React.createElement('ul', { 'data-teil': 'lohn-kette', style: { listStyle: 'none', margin: 0, padding: 0, fontSize: text.xs, color: palette.mid, lineHeight: leading.normal } },
-        kette.zeilen.map((z) => React.createElement('li', { key: z.key, style: { marginTop: space.xs + 'px' } },
-          t('lohnEinordnung.' + z.key, { betrag: fmt(z.betrag), stunden: z.stunden, jahr: z.jahr })))
-      ),
-      kette?.hinweis13 && React.createElement('div', { style: { fontSize: text.xs, color: palette.mid, marginTop: space.xs + 'px', lineHeight: leading.normal } }, t('lohnEinordnung.ketteHinweis13')),
-      // BFS: Die Löhne von Lernenden und Praktikant:innen zählen im Median nicht mit.
-      kette && React.createElement('div', { 'data-teil': 'lohn-kette-lernende', style: { fontSize: text.xs, color: palette.mid, marginTop: space.xs + 'px', lineHeight: leading.normal } }, t('lohnEinordnung.ketteLernende')),
-      // Netto-Nutzerin: das Brutto ist geschätzt — ausdrücklich ausweisen (Wahrheits-Disziplin).
-      !kette && geschaetzt && React.createElement('div', {
-        style: { fontSize: text.xs, color: palette.mid, lineHeight: leading.normal },
-      }, t('lohnEinordnung.geschaetztAusNetto', { netto: fmt(incomeRoh) })),
-      !kette && React.createElement('div', {
-        style: { fontSize: text.xs, color: palette.mid, marginTop: space.xs + 'px', lineHeight: leading.normal },
-      }, partTime ? t('lohnEinordnung.fteNote', { hours: hoursPerWeek, fte: fmt(incomeFTE), actual: fmt(income) })
-        : overFullTime ? t('lohnEinordnung.overFteNote', { hours: hoursPerWeek, fte: fmt(incomeFTE), actual: fmt(income) })
-        : t('lohnEinordnung.fulltimeNote')),
-      // Die Basis des Vergleichs IMMER ausweisen (Stebler Studios): mit 13. enthält der
-      // Vergleichswert den anteiligen 13. (×13/12, standardisiert wie der BFS-Median); ohne 13.
-      // wird der Basislohn direkt verglichen — mit Hinweis, dass ein 13. den Wert hebt.
-      !kette && React.createElement('div', {
-        style: { fontSize: text.xs, color: palette.mid, marginTop: space.xs + 'px', lineHeight: leading.normal },
-      }, hat13
-        ? t('lohnEinordnung.dreizehnterNote', { fte: fmt(incomeFTE) })
-        : t('lohnEinordnung.ohneDreizehnterNote'))
-    ),
-
-    React.createElement('div', {
-      style: { fontSize: text.xs, color: palette.soft, marginTop: space.xs + 'px', fontStyle: 'italic' },
-    }, renderSource(t('lohnEinordnung.source', { median: fmt(median), jahr: LOHN_REFERENZ.jahr }), null, t)),
+    React.createElement(LohnMindestlohnZeilen, { palette, t, state }),
+    React.createElement(LohnSoGerechnet, { palette, t, state, data, lage: { bvgAlter, rentenalter, beitragsfrei } }),
     artZeile
   );
 };

@@ -149,6 +149,7 @@ describe('M7 · Passend wie im Entwurf', () => {
   });
   it('Ausbildung: Namen aus dem Entwurf', () => {
     const passend = nurText(render('ausbildung').split('data-teil="passend"')[1]);
+    // Runde 6 (29.11.2026, «Rand wie Wohnen»): die Wege stehen wieder unter «Passend».
     for (const s of ['Lebenslauf erstellen Aus Ihren Angaben · als PDF', 'Neue Stelle Ablauf · 5 Schritte', 'Stundenlohn & Mindestlohn']) expect(passend, s).toContain(s);
   });
   // Seit der dritten Runde Behörden (23.11.2026 abends): Steuern hat seinen Weg in der Erklärung unter dem Kalenderblatt
