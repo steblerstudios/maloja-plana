@@ -91,6 +91,13 @@ ul.liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
 .eintrag .ziel { font-size: 13px; color: var(--leise); }
 .leer { font-size: 14px; color: var(--leise); font-style: italic; }
 
+.tabelle-huelle { overflow-x: auto; background: var(--blatt); border: 1px solid var(--linie); border-radius: 10px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 9px 14px; border-bottom: 1px solid var(--linie); vertical-align: top; }
+th { font: 600 12px var(--f-titel); letter-spacing: 0.06em; text-transform: uppercase; color: var(--leise); }
+tr:last-child td { border-bottom: 0; }
+td:last-child { font-variant-numeric: tabular-nums; }
+.bild svg { color: var(--fg); }
 .wege { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
 .weg { background: var(--blatt); border: 1px solid var(--linie); border-radius: 10px; padding: 16px 18px; display: grid; gap: 6px; align-content: start; }
 .offen { margin: 0; padding-left: 22px; display: grid; gap: 8px; max-width: 80ch; }
@@ -132,6 +139,23 @@ footer { border-top: 1px solid var(--linie); padding-top: 18px; display: grid; g
     <h2 id="t-quer">Quer über alle Bereiche</h2>
     <p>Was zu keinem einzelnen Bereich gehört, steht auf beiden Seiten oben, vor den Bereichen.</p>
     <div class="bereich"><div class="haelften" id="quer"></div></div>
+  </section>
+
+  <section aria-labelledby="t-fehlt">
+    <h2 id="t-fehlt">Wo etwas fehlt</h2>
+    <p>Die Spiegelung zeigt die Lücken von selbst: Je Bereich steht hier, wie viel die App hat und wie viel die Website dazu erklärt. Die Balken sind gezählt, nicht geschätzt.</p>
+    <div class="bild" role="img" aria-label="Je Bereich zwei Balken: Seiten in der App und Erklärseiten auf der Website."><svg id="luecken" viewBox="0 0 960 330" xmlns="http://www.w3.org/2000/svg"></svg></div>
+
+    <h3>Kandidaten für neue Erklärseiten</h3>
+    <p>Wo die App viel hat und die Website nichts erklärt, wäre eine Erklärseite der Spiegel dazu. Die Reihenfolge folgt den <b>Verweisen im Code</b>: wie oft andere Seiten der App auf diese Seiten führen. Das zeigt, wie zentral ein Thema in der App ist. Wie oft es gelesen wird, weiss niemand, weil Maloja keine Besuche zählt. Welche zuerst kommt, entscheidest du.</p>
+    <div class="tabelle-huelle"><table>
+      <thead><tr><th>Bereich</th><th>Mögliche Erklärseite</th><th>Spiegelt in der App</th><th>Verweise</th></tr></thead>
+      <tbody id="kandidaten"></tbody>
+    </table></div>
+    <p class="klein leise">Jede neue Erklärseite braucht Quellen aufs Wort und den vollen Prüfdurchgang (Fachlogik, Recht, Sprache), wie die bisherigen. Die Titel oben sind nur Arbeitstitel.</p>
+
+    <h3>Kleinere Lücken</h3>
+    <ul class="offen" id="kleine-luecken"></ul>
   </section>
 
   <section aria-labelledby="t-wege">
@@ -324,7 +348,72 @@ function gesamtbild() {
   mk('text', { x: 480, y: 222, 'text-anchor': 'middle', class: 't-leise' }, 'gespiegelt');
 }
 
-function alles() { bereiche(); quer(); gesamtbild(); }
+// ─── Wo etwas fehlt ───
+// Arbeitstitel und Zuordnung: Vorschlag 30.11.2026. Die Zahlen rechnet die Seite aus den gemessenen Verweisen.
+const KANDIDATEN = [
+  ['notfall', 'Krank oder verunfallt: wer zahlt was', ['unfallkrankheit', 'iv', 'kvg'], 'Franchise und Selbstbehalt erklärt /krankenkasse/ schon (Teil 3). Sie könnte auch hier stehen.'],
+  ['notfall', 'Vorsorgeauftrag und Patientenverfügung', ['vorsorgeauftrag', 'patientenverfuegung', 'bestattung', 'organ'], ''],
+  ['wohnen', 'Mieten: Kündigung, Erhöhung, Mietbeiträge', ['mietzins', 'wohnunggekuendigt', 'mietesteigt'], ''],
+  ['wohnen', 'Umziehen', ['umzug', 'zusammenziehen'], ''],
+  ['finanzen', 'Schulden, Mahnung und Betreibung', ['schulden', 'mahnung', 'betreibung', 'selbstmahnen'], ''],
+  ['basis', 'Familie und Geld', ['eo', 'kind', 'heirat', 'trennung', 'adoption'], 'Karten Kinderzulage, Kinderbetreuung und Alimente gibt es schon.'],
+  ['basis', 'Todesfall', ['todesfall'], ''],
+  ['behoerden', 'Aufenthalt, Bewilligung, Einbürgerung', ['bewilligung', 'zuzug', 'einbuergerung', 'asyl', 'wegzug'], ''],
+  ['ausbildung', 'Stipendien', ['stipendien', 'lehre'], ''],
+  ['versicherungen', 'Vorsorge: die drei Säulen', ['vorsorge'], 'Prüfen, wie viel /ahv-pensionierung/ schon abdeckt.'],
+];
+function luecken() {
+  const platz = webPlaetze();
+  const svg = document.getElementById('luecken'); const NS = 'http://www.w3.org/2000/svg';
+  svg.replaceChildren();
+  const mk = (tag, attr, text) => { const e = document.createElementNS(NS, tag); for (const k in attr) e.setAttribute(k, attr[k]); if (text != null) e.textContent = text; svg.append(e); return e; };
+  const zeilen = BEREICHE.map((kap) => ({ kap,
+    app: DATEN.seiten.filter((s) => appPlatz(s) === kap).length,
+    web: DATEN.web.filter((w) => platz[w.pfad] === kap).length,
+    karten: ((DATEN.zumVerstehen[kap] || {}).karten || []).length + (KARTE_EXTRA[kap] || []).length }));
+  const max = Math.max(...zeilen.map((z) => z.app)), breite = 330, eins = breite / max;
+  mk('text', { x: 230, y: 18, class: 't-leise' }, 'Erklärseiten und Karten · Website');
+  mk('text', { x: 590, y: 18, class: 't-leise' }, 'Seiten in der App');
+  zeilen.forEach((z, i) => {
+    const y = 34 + i * 41, f = farbeVon(z.kap);
+    mk('text', { x: 10, y: y + 18, 'font-size': 13, 'font-weight': 700 }, titel(z.kap));
+    // Website nach links, App nach rechts, gleicher Massstab
+    const wW = z.web * eins, wK = z.karten * eins;
+    mk('rect', { x: 560 - wW, y, width: Math.max(wW, 0.01), height: 24, rx: 3, class: 'kasten-himmel' });
+    mk('rect', { x: 560 - wW - wK, y, width: Math.max(wK, 0.01), height: 24, rx: 3, class: 'kasten', 'stroke-dasharray': '3 3' });
+    mk('text', { x: 552 - wW - wK, y: y + 17, 'text-anchor': 'end', 'font-size': 12 }, z.web + z.karten === 0 ? 'nichts' : z.web + ' Seiten, ' + z.karten + ' Karten');
+    mk('rect', { x: 580, y, width: z.app * eins, height: 24, rx: 3, fill: f });
+    mk('text', { x: 588 + z.app * eins, y: y + 17, 'font-size': 12 }, String(z.app));
+  });
+  mk('line', { x1: 570, y1: 28, x2: 570, y2: 322, stroke: 'currentColor', 'stroke-opacity': 0.3 });
+
+  const tb = document.getElementById('kandidaten'); tb.replaceChildren();
+  KANDIDATEN.map(([kap, t, views, notiz]) => ({ kap, t, views, notiz, n: views.reduce((s, v) => s + (DATEN.verweise[v] || 0), 0) }))
+    .sort((a, b) => b.n - a.n)
+    .forEach((k) => {
+      const tr = el('tr');
+      const tdT = el('td', null, k.t); if (k.notiz) tdT.append(el('div', 'klein leise', k.notiz));
+      tr.append(el('td', null, titel(k.kap)), tdT, el('td', null, k.views.map(appName).join(', ')), el('td', null, String(k.n)));
+      tb.append(tr);
+    });
+
+  const ul = document.getElementById('kleine-luecken'); ul.replaceChildren();
+  const nurDeutsch = DATEN.web.filter((w) => !w.sprachen.length && !w.noindex && w.pfad !== '/404' && w.pfad !== '/wartung');
+  const kantone = nurDeutsch.filter((w) => /^\/praemienverbilligung\/[a-z-]+\/$/.test(w.pfad)).length;
+  const ohneApp = DATEN.web.filter((w) => !w.app.length && !w.noindex && !['/rechtliches/', '/404', '/wartung'].includes(w.pfad));
+  const genutzt = new Set([...Object.values(DATEN.appZuSeite.karte), ...Object.values(DATEN.zumVerstehen).flatMap((x) => x.karten || []).map(([p]) => p), ...Object.values(KARTE_EXTRA).flat().map(([p]) => p)]
+    .map((p) => p.split('#karte-')[1]).concat(['alimente', 'kinderzulage', 'kita']));
+  const ohneWeg = DATEN.atlasKarten.filter((k) => !genutzt.has(k.key));
+  const punkte = [
+    ['Nur deutsch: ' + nurDeutsch.filter((w) => !/^\/praemienverbilligung\/[a-z-]+\/$/.test(w.pfad)).map(kurzTitel).join(', ') + ' und die ' + kantone + ' Kantonsseiten.', 'Die übrigen Seiten gibt es in vier Sprachen, noch nicht gegengelesen.'],
+    ['Ohne Knopf in die App: ' + ohneApp.map(kurzTitel).join(', ') + '.', 'Für «Politik» gibt es noch keine passende Seite in der App.'],
+    ...ohneWeg.map((k) => ['Atlas-Karte ohne Link aus der App: ' + k.titel + '.', 'Die Zahl steht im Kapitel Wohnen als Bild, der Link auf die Karte fehlt (ErklaerseiteLink.jsx:63).']),
+    ['Gesundheit ist der einzige Bereich ganz ohne Erklärseite und ohne Karte.', 'Die App hat dort ' + zeilen.find((z) => z.kap === 'notfall').app + ' Seiten.'],
+  ];
+  punkte.forEach(([a, b]) => { const li = el('li', null, a); li.append(' ', el('span', null, b)); ul.append(li); });
+}
+
+function alles() { bereiche(); quer(); gesamtbild(); luecken(); }
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', alles);
 new MutationObserver(alles).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 zahlen(); alles();
