@@ -11,6 +11,11 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 die Versionsnummer + Datum, und `package.json` wird im selben PR angehoben — so
 kommt der Changelog immer mit, nie doppelt.*
 
+### Muster aus den Schwester-Apps (Zweig `feature/muster-schwester-apps`, Entscheid `docs/entscheide/muster-schwester-apps-2026-11.md`)
+- **Laden:** Seiten und Kapitel zeigen beim Laden ihren Titel und ruhige Platzhalter aus Papier (Ladegerüst) statt nur den kleinen Berg. Liess sich ein Teil nicht laden, steht «Noch einmal versuchen», und der Knopf lädt jetzt wirklich neu (vorher merkte sich die App den Fehler). Kapitel, Menü und Einstellungen fallen dabei nicht mehr in den Fehlerschirm der ganzen App.
+- **Erster Auftritt:** beim Start der App einmal je Sitzung das Licht der Tageszeit über den Bergen, dann das Logo (etwa 2,3 s). Antippen oder eine Taste überspringt; bei «weniger Bewegung» und nach der Vorstellungsseite gar nicht.
+- **Startfarben:** Browserleiste in der Farbe des gewählten Modus; iPhone-Startbildschirm mit Malojas Grund hell und dunkel statt des Capacitor-Zeichens auf Weiss.
+
 ---
 
 ## [0.1.49-beta] — 2026-11-02 (Deploy durch Stebler Studios)

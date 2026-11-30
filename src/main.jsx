@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useMemo, startTransition } from 'react';
 import { PFADE, RECHNER_KAPITEL } from './config/brotkrumePfade.js';
-import { herkunftName, ablaufBereich, SCHLUSS_ZIELE } from './config/ansichtenRegister.js';
+import { herkunftName, ablaufBereich, SCHLUSS_ZIELE, ansichtName } from './config/ansichtenRegister.js';
+// Titel im Ladegerüst: derselbe Name wie in Suche und Menü — oder keiner (dann nur Platzhalter).
+const ladeTitel = (view, t) => { const k = ansichtName(view); const s = k ? t(k) : null; return typeof s === 'string' && s !== k ? s : null; };
 import { LEBENSBEREICHE } from './data/lebensbereiche.js';
 import ReactDOM from 'react-dom/client';
 import './tokens.css';
@@ -11,7 +13,7 @@ import { DARK_PALETTE, LIGHT_PALETTE, applyColorBlind, getChapters } from './con
 // DEMO_DATA wird lazy geladen (nur im Beispiel-Modus gebraucht) — hält den ~3 KB
 // grossen Demo-Datensatz aus dem eager index-Chunk (Byte-Budget).
 import { cantonFromPLZ, gemeindeFromPLZ, preloadPLZ } from './config/kantonPLZ.js';
-import { I18nProvider, useT, lazyMitTexten } from './i18n/index.js';
+import { I18nProvider, useT, lazyMitTexten, nachladenNeuVersuchen } from './i18n/index.js';
 import { useVorlesen } from './hooks/useVorlesen.js';
 import { VorlesenContext } from './hooks/vorlesenContext.js';
 import { VorlaeufigContext } from './hooks/vorlaeufigContext.js';
@@ -26,6 +28,7 @@ import { saveDocBlob, getDocBlob, dokumentAktionen, needsMigration, splitDocsFor
 // Paint nötig) — hält autoBackup.js aus dem eager index-Chunk (Byte-Budget).
 import { parseHash, setHash, replaceHash, onHashChange, leseHerkunft, merkeStelle, merkeWahl, leseWahl, SEITEN_MIT_WAHL, UMLEITUNGEN, springeZuAnker } from './utils/hashRouter.js';
 import { blendeEin } from './utils/einblenden.js';
+import { auftrittZeigen, wenigerBewegung, schonGesehenUndMerken, zugangBeimStart } from './utils/auftritt.js';
 import ErrorBoundary from './ErrorBoundary.jsx';
 import ThemeToggle from './ThemeToggle.jsx';
 const SettingsView = lazyMitTexten(() => import('./SettingsView.jsx'));
@@ -51,6 +54,7 @@ const MobileNav = lazyMitTexten(() => import('./MobileNav.jsx'));
 import { Icon, Icons, zurueckZeichen, aufklappZeichen } from './IconKern.jsx';
 import { ExternerLink } from './components/ExternerLink.jsx';
 import CalmLoader from './components/CalmLoader.jsx';
+import Ladegeruest from './components/Ladegeruest.jsx';
 import AutoSaveStatus from './AutoSaveStatus.jsx';
 // Nachgeladen wie OverdueBanner (13.11.2026, Bundle-Budget): zeigt sich nur bei knappem Speicher.
 const StorageWarning = lazyMitTexten(() => import('./StorageWarning.jsx'));
@@ -161,24 +165,31 @@ installiereNeuLadenNachDeploy();
 
 // Per-view error boundary — catches crashes in individual tools
 // without taking down the entire app
+// Ladefehler (30.11.2026, Muster seelen-kompass): liess sich ein Teil nicht nachladen
+// (`fehler.nachladen`, gesetzt in lazyMitTexten), sagt die Grenze das so und gibt mit
+// «Noch einmal versuchen» einen echten neuen Ladeversuch (nachladenNeuVersuchen). Nie still:
+// auch ein kleiner Teil (Menü, Einstellungen) zeigt seine Zeile, der Rest der App bleibt stehen.
 class ViewErrorBoundary extends React.Component {
-  constructor(props) { super(props); this.state = { hasError: false }; }
-  static getDerivedStateFromError() { return { hasError: true }; }
+  constructor(props) { super(props); this.state = { hasError: false, nachladen: false }; }
+  static getDerivedStateFromError(err) { return { hasError: true, nachladen: !!(err && err.nachladen) }; }
   componentDidCatch(err, info) { console.error('[Maloja Plana] View error:', err, info?.componentStack); }
   render() {
     if (!this.state.hasError) return this.props.children;
     const { palette, t } = this.props;
+    const p = palette || LIGHT_PALETTE;
+    const { nachladen } = this.state;
     return React.createElement('div', {
       role: 'alert',
-      style: { padding: space.xl + 'px', textAlign: 'center', color: palette?.mid || '#888' }
+      style: { padding: space.xl + 'px', textAlign: 'center', color: p.text }
     },
-      React.createElement('p', { style: { fontSize: text.body, marginBottom: space.md + 'px' } },
-        t ? t('error.viewCrash') : 'This section encountered an error.'
+      React.createElement('p', { style: { fontSize: text.body, marginBottom: space.md + 'px', color: p.text } },
+        t ? t(nachladen ? 'error.nachladen' : 'error.viewCrash') : 'This section encountered an error.'
       ),
       React.createElement('button', {
-        onClick: () => this.setState({ hasError: false }),
-        style: knopfStil(palette || LIGHT_PALETTE)
-      }, t ? t('error.tryAgain') : 'Try again')
+        type: 'button',
+        onClick: () => { if (nachladen) nachladenNeuVersuchen(); this.setState({ hasError: false, nachladen: false }); },
+        style: knopfStil(p)
+      }, t ? t(nachladen ? 'error.nochEinmal' : 'error.tryAgain') : 'Try again')
     );
   }
 }
@@ -584,6 +595,22 @@ const AppInner = ({ demo }) => {
   const [isSaving, setIsSaving] = useState(false);
   const [saveError, setSaveError] = useState(false);
   const [onboardingDone, setOnboardingDone] = useState(demo ? true : isOnboardingDone);
+  // Erster Auftritt (30.11.2026): Regel in utils/auftritt.js, Bild nachgeladen. Solange das
+  // Bild lädt, deckt eine schlichte Fläche im Grund; kommt es nicht innert `duration.slow`,
+  // entfällt der Auftritt (reine Gestaltung, nichts geht verloren). `null` = kein Auftritt.
+  const [auftritt, setAuftritt] = useState(() => (auftrittZeigen({
+    view, onboardingDone: demo ? true : isOnboardingDone(), demo: !!demo, wenigerBewegung: wenigerBewegung(),
+    zugang: zugangBeimStart, schonGesehen: false,
+  }) && !schonGesehenUndMerken() ? 'laedt' : null));
+  const auftrittEnde = React.useCallback(() => setAuftritt(null), []);
+  useEffect(() => {
+    if (auftritt !== 'laedt') return undefined;
+    let weg = false;
+    const zuSpaet = setTimeout(() => { weg = true; setAuftritt(null); }, duration.slow);
+    import('./components/Auftritt.jsx').then((m) => { if (!weg) { clearTimeout(zuSpaet); setAuftritt(() => m.default); } }, () => setAuftritt(null));
+    return () => { weg = true; clearTimeout(zuSpaet); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- nur beim Start
+  }, []);
   // Kleine Tour nach dem Onboarding — zeigt sich, bis sie erledigt ODER übersprungen
   // ist; „später" (×) verschiebt sie auf den nächsten Start. Jederzeit übers Menü wieder.
   const [tourOpen, setTourOpen] = useState(false);
@@ -810,6 +837,8 @@ const AppInner = ({ demo }) => {
     // data-theme markiert den Modus für tokens.css (Fokusring braucht im Hellmodus
     // eine dunklere Farbe für WCAG 1.4.11; der Rest der Farben kommt aus den JS-Paletten).
     try { document.documentElement.setAttribute('data-theme', isDarkMode ? 'dark' : 'light'); } catch {}
+    // Browserleiste mitziehen (30.11.2026, siehe public/theme-init.js).
+    try { const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', (isDarkMode ? DARK_PALETTE : LIGHT_PALETTE).bg); } catch {}
     // Ast-Farben für die Seiten-Zeichen (Icon-Plan, Bauplan B4): eine Quelle, lebensbereiche.js.
     try { for (const b of LEBENSBEREICHE) document.documentElement.style.setProperty('--mp-ast-' + b.key, isDarkMode ? b.dark : b.light); } catch {}
   }, [isDarkMode]);
@@ -1289,12 +1318,18 @@ const AppInner = ({ demo }) => {
   // darin (siehe Kommentar am <main>). 100dvh statt 100vh, weil 100vh auf iOS die
   // eingeblendete Adressleiste nicht mitrechnet und unten abgeschnitten würde.
   React.createElement('div', { 'aria-label': t('common.appName'), style: { width: '100%', minHeight: '100dvh', background: seitenGrund, transition: 'background-color ' + duration.normal + 'ms ' + ease, color: palette.text, fontFamily: fontFamily, display: 'flex', flexDirection: 'column', boxSizing: 'border-box', ...(isMobile ? { paddingBottom: 'calc(58px + env(safe-area-inset-bottom))' } : {}) } },
+    // Erster Auftritt über allem (aria-hidden, Antippen/Taste überspringt).
+    auftritt && (auftritt === 'laedt'
+      ? React.createElement('div', { 'aria-hidden': 'true', onClick: auftrittEnde, style: { position: 'fixed', inset: 0, zIndex: 1000, background: palette.bg } })
+      : React.createElement(auftritt, { palette, onFertig: auftrittEnde })),
     // Skip-to-content link for keyboard users
     React.createElement('a', { href: '#mp-main', className: 'mp-skip-link' }, t('common.skipToContent')),
     // Nur einhängen, wenn offen — sonst lüde das nachgeladene Stück schon beim Start
     // und der Gewinn wäre keiner. `fallback: null` statt Ladeanzeige: die Schublade
     // soll auftauchen, wenn sie da ist, nicht erst ein Warte-Rechteck zeigen.
-    mobileNavOpen && React.createElement(React.Suspense, { fallback: null, key: 'nav' },
+    // Fehlergrenze je Schublade (30.11.2026): scheitert das Nachladen, steht oben die Zeile
+    // «Noch einmal versuchen» statt dass die ganze App in den Fehlerschirm fällt.
+    mobileNavOpen && React.createElement(ViewErrorBoundary, { palette, t, key: 'nav' }, React.createElement(React.Suspense, { fallback: null },
     React.createElement(MobileNav, {
       palette, t,
       isOpen: mobileNavOpen,
@@ -1316,9 +1351,9 @@ const AppInner = ({ demo }) => {
       // (Einstellungs-Schublade, am Handy und am Computer erreichbar).
       settingsControls: null,
       settingsLabel: t('nav.settings'),
-    })),
+    }))),
     // Einstellungen & Konto — eigene Schublade (oben-rechts-Eingang, entdoppelt das Menü).
-    settingsOpen && React.createElement(React.Suspense, { fallback: null, key: 'einstellungen' },
+    settingsOpen && React.createElement(ViewErrorBoundary, { palette, t, key: 'einstellungen' }, React.createElement(React.Suspense, { fallback: null },
     React.createElement(MobileNav, {
       palette, t,
       mode: 'settings',
@@ -1329,7 +1364,7 @@ const AppInner = ({ demo }) => {
       settingsControls,
       settingsLabel: t('nav.settings'),
       onStartTour: () => { setSettingsOpen(false); setView('dashboard'); setTourOpen(true); },
-    })),
+    }))),
     // Kleine Tour (Overlay) — nur auf dem Dashboard, wo ihre Ziele liegen.
     (tourOpen && view === 'dashboard') && React.createElement(React.Suspense, { fallback: null, key: 'tour' },
       React.createElement(Tour, {
@@ -1593,7 +1628,9 @@ const AppInner = ({ demo }) => {
           isDarkMode,
         })
       ),
-      view === 'chapter' && React.createElement(React.Suspense, { fallback: React.createElement(CalmLoader, { palette, t }) },
+      // Ladegerüst statt Berg (30.11.2026): der Titel des Kapitels steht schon, darunter Platzhalter.
+      // Eigene Fehlergrenze: scheitert das Nachladen, bleiben Kopf und Leiste stehen.
+      view === 'chapter' && React.createElement(ViewErrorBoundary, { palette, t, key: 'chapter' }, React.createElement(React.Suspense, { fallback: React.createElement(Ladegeruest, { palette, t, titel: chapters[activeChapter] && chapters[activeChapter].title }) },
         React.createElement(ChapterView, {
           palette, t,
           chapter: chapters[activeChapter],
@@ -1615,9 +1652,9 @@ const AppInner = ({ demo }) => {
           // 24.10.2026 bei der Auswertung im Kapitel Finanzen. Gleiche Bedingung wie der Knopf oben.
           onEnterSandbox: !demoMode && !sandboxActive ? enterSandbox : undefined,
         })
-      ),
+      )),
       React.createElement(ViewErrorBoundary, { palette, t, key: view },
-      React.createElement(React.Suspense, { fallback: React.createElement(CalmLoader, { palette, t }) },
+      React.createElement(React.Suspense, { fallback: React.createElement(Ladegeruest, { palette, t, titel: ladeTitel(view, t) }) },
         view === 'tresor' && React.createElement(DocumentTresor, {
           palette, t,
           documents: docs,
