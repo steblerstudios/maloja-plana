@@ -9,7 +9,7 @@ import './tokens.css';
 import { TrustLockIcon } from './components/TrustLockIcon.jsx';
 import './print.css';
 import { version as APP_VERSION } from '../package.json';
-import { DARK_PALETTE, LIGHT_PALETTE, applyColorBlind, getChapters } from './config/constants.js';
+import { DARK_PALETTE, LIGHT_PALETTE, applyColorBlind, applyMehrKontrast, getChapters } from './config/constants.js';
 // DEMO_DATA wird lazy geladen (nur im Beispiel-Modus gebraucht) — hält den ~3 KB
 // grossen Demo-Datensatz aus dem eager index-Chunk (Byte-Budget).
 import { cantonFromPLZ, gemeindeFromPLZ, preloadPLZ } from './config/kantonPLZ.js';
@@ -28,6 +28,7 @@ import { saveDocBlob, getDocBlob, dokumentAktionen, needsMigration, splitDocsFor
 // Paint nötig) — hält autoBackup.js aus dem eager index-Chunk (Byte-Budget).
 import { parseHash, setHash, replaceHash, onHashChange, leseHerkunft, merkeStelle, merkeWahl, leseWahl, SEITEN_MIT_WAHL, UMLEITUNGEN, springeZuAnker } from './utils/hashRouter.js';
 import { blendeEin } from './utils/einblenden.js';
+import { ortVon, richtung } from './config/ansichtenEbenen.js';
 import { auftrittZeigen, wenigerBewegung, schonGesehenUndMerken, zugangBeimStart } from './utils/auftritt.js';
 import { fokusAufUeberschrift } from './utils/fokusUeberschrift.js';
 import ErrorBoundary from './ErrorBoundary.jsx';
@@ -451,7 +452,15 @@ const AppInner = ({ demo }) => {
   const [leftHand, setLeftHand] = useState(() => { try { return localStorage.getItem('or5_lefthand') === '1'; } catch { return false; } });
   useEffect(() => { try { localStorage.setItem('or5_lefthand', leftHand ? '1' : '0'); } catch {} }, [leftHand]);
 
-  const palette = applyColorBlind(isDarkMode ? DARK_PALETTE : LIGHT_PALETTE, colorBlind);
+  // «Mehr Kontrast» des Geräts (prefers-contrast: more): Haarlinien werden 3:1-Ränder (applyMehrKontrast).
+  const [mehrKontrast, setMehrKontrast] = useState(() => { try { return window.matchMedia('(prefers-contrast: more)').matches; } catch { return false; } });
+  useEffect(() => {
+    let mq; try { mq = window.matchMedia('(prefers-contrast: more)'); } catch { return undefined; }
+    const neu = (e) => setMehrKontrast(e.matches);
+    mq.addEventListener?.('change', neu);
+    return () => mq.removeEventListener?.('change', neu);
+  }, []);
+  const palette = applyMehrKontrast(applyColorBlind(isDarkMode ? DARK_PALETTE : LIGHT_PALETTE, colorBlind), mehrKontrast);
   const vorlesen = useVorlesen(lang);
   const vw = useViewport();
   const isTablet = vw >= 768;
@@ -709,8 +718,12 @@ const AppInner = ({ demo }) => {
   const stillBleiben = React.useRef(true);
   // Abmeldung der Überschrift-Suche nach einem Wechsel (utils/fokusUeberschrift.js).
   const fokusAbmelden = React.useRef(null);
+  // Gerichtet (30.11.2026): tiefer von rechts, hinauf von links, quer nur Deckkraft (config/ansichtenEbenen.js).
+  const letzterOrt = React.useRef(null);
   useEffect(() => {
-    blendeEin(document.getElementById('mp-main'), { zurueck: stillBleiben.current });
+    const ort = ortVon(view, activeChapter);
+    blendeEin(document.getElementById('mp-main'), { zurueck: stillBleiben.current, richtung: richtung(letzterOrt.current, ort) });
+    letzterOrt.current = ort;
     stillBleiben.current = false;
   }, [view, activeChapter]);
 

@@ -11,10 +11,22 @@
 //
 // Nicht bei «Zurück»: dort springt die Seite an die alte Stelle (merkeStelle), und ein
 // Aufblenden darüber sähe aus wie ein Flackern.
-export function blendeEin(el, { zurueck = false } = {}) {
+//
+// Gerichtet seit 30.11.2026 (Muster tcm-kompass, config/ansichtenEbenen.js): eine Ebene tiefer
+// gleitet die neue Ansicht leise 12 px von rechts herein, eine Ebene hinauf von links, quer
+// bleibt es beim reinen Einblenden. Verschoben wird über `left` mit `position: relative` NUR
+// während der Animation — das macht <main> nicht zum Bezugsrahmen für position:fixed (anders
+// als transform). Nach dem Ende fällt die Klasse wieder weg.
+export const KLASSEN = { quer: 'mp-einblenden', tiefer: 'mp-einblenden-tiefer', hinauf: 'mp-einblenden-hinauf' };
+
+export function blendeEin(el, { zurueck = false, richtung = 'quer' } = {}) {
   if (!el || zurueck || !el.classList) return false;
-  el.classList.remove('mp-einblenden');
+  const klasse = KLASSEN[richtung] || KLASSEN.quer;
+  el.classList.remove(...Object.values(KLASSEN));
   void el.offsetWidth; // Animation neu starten, auch wenn die Klasse schon sass
-  el.classList.add('mp-einblenden');
+  el.classList.add(klasse);
+  if (klasse !== KLASSEN.quer && el.addEventListener) {
+    el.addEventListener('animationend', () => el.classList.remove(klasse), { once: true });
+  }
   return true;
 }

@@ -22,6 +22,8 @@ kommt der Changelog immer mit, nie doppelt.*
 - **Tippfläche als Token** (`tippflaeche`, 44 px) im zentralen Knopf-Stil. Die alten Notizen zur Barrierefreiheit sind nachgemessen: alle Namens-Lücken waren schon geschlossen.
 - **Glossar am Handy als Blatt von unten:** Die Erklärung zu «IPV ⓘ» und Co. öffnet sich am Handy als Blatt aus Papier statt als kleine Sprechblase, die am rechten Rand aus dem Bild rutschte. Schliessen mit ×, Wischen, Escape oder der Zurück-Taste (die dabei die Seite nicht wechselt); der Fokus kehrt zum Wort zurück. Am Computer bleibt die Sprechblase, neu mit Escape.
 - **«Weiss ich nicht» als eigene Antwort** bei Unfall-Zusatzversicherung und Krankentaggeld. Vorher hiess die Antwort «Nein / unbekannt»; wer es nicht wusste, sagte so «Nein». Beim Krankentaggeld steht dann «noch offen» statt «nichts eingetragen». Gespeichertes «Nein» bleibt «Nein».
+- **Leise Richtung beim Wechsel:** Eine Ebene tiefer (Übersicht → Kapitel → Ablauf) gleitet die neue Seite 12 px von rechts herein, eine Ebene hinauf von links, quer bleibt es beim Einblenden. Mit Malojas Zeiten, nie bei «weniger Bewegung», ohne fest stehende Teile zu verschieben. Grundlage ist eine Quelle für die Ebenen aller Ansichten (`config/ansichtenEbenen.js`).
+- **Mehr Kontrast:** Wünscht das Gerät mehr Kontrast, werden Haarlinien zu Rändern mit mindestens 3:1.
 - **Ein Seitenkopf:** «Was steht mir zu?» trägt den gemeinsamen Seitentitel statt eigener 23 px. Neuer Wächter `seitenkopf.test.js` hält fest, dass jede Seite einen gemeinsamen Kopf nutzt.
 
 ---
