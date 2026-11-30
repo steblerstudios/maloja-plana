@@ -4,7 +4,7 @@ import { describe, it, expect } from 'vitest';
 import React from 'react';
 import fs from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { Blatt, wischSchliesst, SCHWELLE } from '../Blatt.jsx';
+import { Blatt, blattWischSchliesst, SCHWELLE } from '../Blatt.jsx';
 import { alsBlatt } from '../../GlossarBegriff.jsx';
 import { DARK_PALETTE } from '../../config/constants.js';
 
@@ -28,9 +28,9 @@ describe('Blatt', () => {
   });
   it('Wischen nach unten ab der Schwelle schliesst', () => {
     expect(SCHWELLE).toBe(50);
-    expect(wischSchliesst(51)).toBe(true);
-    expect(wischSchliesst(50)).toBe(false);
-    expect(wischSchliesst(-80)).toBe(false);
+    expect(blattWischSchliesst(51)).toBe(true);
+    expect(blattWischSchliesst(50)).toBe(false);
+    expect(blattWischSchliesst(-80)).toBe(false);
   });
   it('gleitet nur über die Bewegungs-Tokens', () => {
     const css = fs.readFileSync(new URL('../../tokens.css', import.meta.url), 'utf8');

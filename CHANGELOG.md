@@ -18,12 +18,14 @@ kommt der Changelog immer mit, nie doppelt.*
 - **Fehler nur im betroffenen Teil:** Die Übersicht hat eine eigene Fehlergrenze, jedes Instrument und die Werkzeuge je eine kleine. Scheitert ein Teil, bleibt der Rest stehen, und der Teil sagt es ruhig mit «Erneut versuchen».
 - **Leer, aber mit Weg:** Die Suche ohne Treffer bietet den Weg in den Rucksack. Der leere Kalender sagt, wo man eine Frist einträgt, statt «um organisiert zu bleiben» (auf Französisch und Italienisch war der Satz zudem nicht geschlechtsneutral).
 - **Fokus auf den Titel:** Nach einem Wechsel nach vorn steht der Fokus auf dem Seitentitel, nicht auf dem ganzen Hauptbereich. Der Screenreader sagt so zuerst, wo man ist. Wartet auf nachgeladene Seiten.
-- **Hover nur mit Maus oder Trackpad:** Auf dem Handy bleibt nach einem Tipp keine Fläche mehr gefärbt hängen (CSS und die zwölf Stellen in JavaScript).
+- **Hover nur mit Maus oder Trackpad:** Auf dem Handy bleibt nach einem Tipp keine Fläche mehr gefärbt hängen (CSS und die elf Stellen in JavaScript).
 - **Tippfläche als Token** (`tippflaeche`, 44 px) im zentralen Knopf-Stil. Die alten Notizen zur Barrierefreiheit sind nachgemessen: alle Namens-Lücken waren schon geschlossen.
 - **Glossar am Handy als Blatt von unten:** Die Erklärung zu «IPV ⓘ» und Co. öffnet sich am Handy als Blatt aus Papier statt als kleine Sprechblase, die am rechten Rand aus dem Bild rutschte. Schliessen mit ×, Wischen, Escape oder der Zurück-Taste (die dabei die Seite nicht wechselt); der Fokus kehrt zum Wort zurück. Am Computer bleibt die Sprechblase, neu mit Escape.
 - **«Weiss ich nicht» als eigene Antwort** bei Unfall-Zusatzversicherung und Krankentaggeld. Vorher hiess die Antwort «Nein / unbekannt»; wer es nicht wusste, sagte so «Nein». Beim Krankentaggeld steht dann «noch offen» statt «nichts eingetragen». Gespeichertes «Nein» bleibt «Nein».
 - **Leise Richtung beim Wechsel:** Eine Ebene tiefer (Übersicht → Kapitel → Ablauf) gleitet die neue Seite 12 px von rechts herein, eine Ebene hinauf von links, quer bleibt es beim Einblenden. Mit Malojas Zeiten, nie bei «weniger Bewegung», ohne fest stehende Teile zu verschieben. Grundlage ist eine Quelle für die Ebenen aller Ansichten (`config/ansichtenEbenen.js`).
 - **Mehr Kontrast:** Wünscht das Gerät mehr Kontrast, werden Haarlinien zu Rändern mit mindestens 3:1.
+- **Neue Wächter:** `schriftStufen.test.js` (sieben Stufen, CSS gleich JS), `kapitelfarbenKontrast.test.js` (Bereichsfarben als Schrift ≥ 4,5:1, als Fläche ≥ 3:1 mit Befund für fünf helle Farben), `eineHauptaktion.test.js` (Sperrklinke), dazu `seitenkopf`, `fehlergrenze`, `blatt`, `blattVerlauf`, `fokusUeberschrift`, `hoverNurMitZeiger`, `tippflaecheToken`, `mehrKontrast`, `weissIchNicht`, `ansichtenEbenen`. Der Sprunglink «Zum Inhalt» hat 15 statt 14 px.
+- **Robuster Start:** Bei gesperrtem Speicher (Safari mit blockierten Cookies) bricht der Auftritt-Check die App nicht mehr ab.
 - **Ein Seitenkopf:** «Was steht mir zu?» trägt den gemeinsamen Seitentitel statt eigener 23 px. Neuer Wächter `seitenkopf.test.js` hält fest, dass jede Seite einen gemeinsamen Kopf nutzt.
 
 ---

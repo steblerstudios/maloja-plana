@@ -84,7 +84,9 @@ export function lazyMitTexten(lade) {
     }));
   };
   neu();
-  return function Nachgeladen(props) { return React.createElement(Innen, props); };
+  const Nachgeladen = (props) => React.createElement(Innen, props);
+  Nachgeladen.displayName = 'Nachgeladen';
+  return Nachgeladen;
 }
 
 // Reine, testbare Sprachauswahl: Vorrang URL → gespeichert → Browser → Default.

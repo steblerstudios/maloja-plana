@@ -26,7 +26,10 @@ export function blendeEin(el, { zurueck = false, richtung = 'quer' } = {}) {
   void el.offsetWidth; // Animation neu starten, auch wenn die Klasse schon sass
   el.classList.add(klasse);
   if (klasse !== KLASSEN.quer && el.addEventListener) {
-    el.addEventListener('animationend', () => el.classList.remove(klasse), { once: true });
+    // animationend steigt aus Kindern auf (Atmen des Ladegerüsts, fadeIn): nur das eigene zählt,
+    // sonst fiele die Klasse mitten im Gleiten weg (Polygrafin 30.11.2026).
+    const fertig = (ev) => { if (ev.target !== el) return; el.classList.remove(klasse); el.removeEventListener('animationend', fertig); };
+    el.addEventListener('animationend', fertig);
   }
   return true;
 }

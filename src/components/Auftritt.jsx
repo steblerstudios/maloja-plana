@@ -10,11 +10,12 @@ import { MarkenLogo } from './MarkenLogo.jsx';
 // kein Schatten. Zeiten nur aus `duration`, Kurve aus `--mp-ease-default` (tokens.css
 // `.mp-auftritt*`). Antippen oder eine Taste überspringt. Für Screenreader stumm
 // (`aria-hidden`): die Übersicht darunter ist schon da.
-// Wächter: src/components/__tests__/auftritt.test.js
+// Wächter: src/utils/__tests__/auftritt.test.js (Regel und Bild)
 
 // Ab hier geht der Grund (CSS `mp-auftritt-weg` beginnt zur selben Zeit), danach ist er weg.
 export const FREI = 3 * duration.cinematic + duration.slow + duration.fast; // 2350 ms
-export const ENDE = FREI + duration.cinematic;
+// Weg geht schneller als Kommen (Regel E, etwa ⅔): `slow` statt `cinematic`.
+export const ENDE = FREI + duration.slow;
 
 /** Licht der Stunde: Sonne oder Mond, Lage über dem Horizont (x, y im Bild 0–320 × 0–200). Rein. */
 export function lichtDerStunde(stunde) {

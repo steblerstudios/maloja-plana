@@ -43,10 +43,16 @@ describe('wenigerBewegung', () => {
 describe('schonGesehenUndMerken', () => {
   it('erst nein, dann ja; gesperrter Speicher gilt als gesehen', () => {
     const s = speicher();
-    expect(schonGesehenUndMerken(s)).toBe(false);
-    expect(schonGesehenUndMerken(s)).toBe(true);
+    expect(schonGesehenUndMerken(() => s)).toBe(false);
+    expect(schonGesehenUndMerken(() => s)).toBe(true);
     expect(s.getItem(AUFTRITT_SCHLUESSEL)).toBe('1');
-    expect(schonGesehenUndMerken({ getItem: () => null, setItem: () => { throw new Error('voll'); } })).toBe(true);
+    expect(schonGesehenUndMerken(() => ({ getItem: () => null, setItem: () => { throw new Error('voll'); } }))).toBe(true);
+  });
+  it('wirft schon das Lesen des Speichers (Safari, Cookies blockiert): kein Absturz, kein Auftritt', () => {
+    expect(schonGesehenUndMerken(() => { throw new Error('SecurityError'); })).toBe(true);
+    const gesperrt = { matchMedia: () => ({ matches: false }) };
+    Object.defineProperty(gesperrt, 'localStorage', { get() { throw new Error('SecurityError'); } });
+    expect(wenigerBewegung(gesperrt)).toBe(false);
   });
 });
 
@@ -61,7 +67,7 @@ describe('Auftritt-Bild', () => {
   it('etwa 2,3 s, aus den Zeit-Tokens', () => {
     expect(FREI).toBe(3 * duration.cinematic + duration.slow + duration.fast);
     expect(FREI).toBeGreaterThan(2000);
-    expect(ENDE - FREI).toBe(duration.cinematic);
+    expect(ENDE - FREI).toBe(duration.slow); // weg schneller als kommen
   });
   it('deckender Grund, stumm für Screenreader, kein Glas, kein Schatten', () => {
     const html = renderToStaticMarkup(React.createElement(Auftritt, { palette: DARK_PALETTE, jetzt: new Date(2026, 10, 30, 12), onFertig: () => {} }));
