@@ -440,8 +440,8 @@ footer { border-top: 1px solid var(--linie); padding-top: 18px; display: grid; g
     <p>Nur Vorschläge, nichts davon ist umgesetzt. Sortiert nach dem, was eine Person in der App spürt, zuerst.</p>
     <div class="vorschlaege">
       <article class="vorschlag">
-        <div class="vorschlag-kopf"><h3>Zwei Stellen schreiben im Beispiel und im Probier-Modus in den echten Speicher</h3><span class="gewicht hoch">Fehler</span></div>
-        <p>Das Datum der letzten Vorsorge-Untersuchung (KVG-Leistungen) wird immer gespeichert, auch im Beispiel und in der Probe. Ebenso die Auswahl der Lebenslagen auf «Was steht mir zu?». Diese Seite liest im Beispiel ausserdem die eigene, echte Auswahl. Beim Beispiel von der Website fängt der Speicher-Schirm das Schreiben ab. Beim Beispiel aus der Fusszeile und im Probier-Modus landet beides im echten Speicher. Vorschlag: beide Stellen an die Regel «vorläufig» hängen und einen Wächter-Test dazu, der alle Stellen mit eigenem Speicher-Eintrag prüft.</p>
+        <div class="vorschlag-kopf"><h3>Zwei Stellen schrieben im Beispiel und im Probier-Modus in den echten Speicher</h3><span class="gewicht">behoben 30.11.</span></div>
+        <p>Das Datum der letzten Vorsorge-Untersuchung (KVG-Leistungen) wird immer gespeichert, auch im Beispiel und in der Probe. Ebenso die Auswahl der Lebenslagen auf «Was steht mir zu?». Diese Seite liest im Beispiel ausserdem die eigene, echte Auswahl. Beim Beispiel von der Website fängt der Speicher-Schirm das Schreiben ab. Beim Beispiel aus der Fusszeile und im Probier-Modus landet beides im echten Speicher. <b>Behoben am 30.11.2026:</b> beide Stellen hängen jetzt an der Regel «vorläufig», dazu zwei Lesestellen im Kapitel Gesundheit und im Anspruch-Check. Wächter: <code>speicherImBeispiel.test.js</code>. Offen bleibt ein Wächter über alle Stellen mit eigenem Speicher-Eintrag.</p>
         <p class="fund">Fundstellen: <code>KVGLeistungen.jsx:156</code> (ruft <code>saveVorsorgeDate</code> ohne Prüfung, obwohl Zeile 78 <code>vorlaeufig</code> kennt) · <code>utils/vorsorge.js:17</code> · <code>Lebenssituationen.jsx:34, 55, 76</code></p>
       </article>
       <article class="vorschlag">

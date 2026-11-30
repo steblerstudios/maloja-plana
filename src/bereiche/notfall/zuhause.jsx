@@ -5,6 +5,7 @@ import { linkStil } from '../../components/PrimaryButton.jsx';
 import { Kalenderblatt } from '../../components/Kalenderblatt.jsx';
 import { Icon } from '../../IconSystem.jsx';
 import { loadVorsorgeDates } from '../../utils/vorsorge.js';
+import { useVorlaeufig } from '../../hooks/vorlaeufigContext.js';
 import { bereitschaft, lagenStand, franchiseStand, naechstesFaellig } from './rechnung.js';
 import { FranchiseAblesung, FranchiseThermometer, HerzPuls, gesundheitFarbe } from './bilder.jsx';
 
@@ -44,7 +45,9 @@ export const GesundheitZuhause = ({ palette, t, data, onNavigate, letzteBesuche,
   const h = React.createElement;
   const lokal = (() => { const l = t('calendar.locale'); return typeof l === 'string' ? l : 'de-CH'; })();
   const fr = franchiseStand(data, heute);
-  const faellig = naechstesFaellig(data, letzteBesuche || loadVorsorgeDates(), heute);
+  // Im Beispiel und beim Ausprobieren nicht die echten Untersuchungsdaten (speicherImBeispiel.test.js).
+  const vorlaeufig = useVorlaeufig();
+  const faellig = naechstesFaellig(data, letzteBesuche || loadVorsorgeDates(vorlaeufig), heute);
   const karte = { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: space.md + 'px', padding: space.md + 'px', background: palette.surface,
     border: '1px solid ' + palette.border, borderRadius: radius.lg, marginBottom: space.sm + 'px' };
   const frage = (key) => h('div', { style: { fontSize: text.xs, color: palette.mid, marginBottom: '2px' } }, t(key));

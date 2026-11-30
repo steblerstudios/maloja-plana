@@ -111,7 +111,13 @@ Gemessen mit `node scripts/app-ueberblick.mjs`, Teil 3b der Seite:
 9. **Fehler, belegt:** zwei Stellen schreiben im Beispiel (Fusszeile) und in der Probe in den echten Speicher:
    `KVGLeistungen.jsx:156` → `utils/vorsorge.js:17` (`or5_vorsorge_lastvisit`), obwohl Zeile 78 `vorlaeufig` kennt;
    `Lebenssituationen.jsx:76` (`or5_lebenszustaende`), liest dort auch die echte Auswahl (Zeile 55).
-   Vorschlag: an `vorlaeufig` hängen, Wächter-Test über alle eigenen Speicher-Einträge. **Nicht behoben.**
+   Vorschlag: an `vorlaeufig` hängen, Wächter-Test über alle eigenen Speicher-Einträge.
+   **Behoben 30.11.2026** (auf «Ja, beheben» von Stebler Studios): `utils/vorsorge.js` und neu
+   `utils/lebenszustaendeSpeicher.js` kennen `vorlaeufig` (echte Werte unsichtbar, nichts geschrieben; die Lebenslagen
+   tragen im Anspruch-Check nur im Arbeitsspeicher von Schritt 2 zu 3). Mitgenommen: zwei weitere Lesestellen, die im
+   Beispiel die echten Werte zeigten, `bereiche/notfall/zuhause.jsx:47` und `AnspruchCheck.jsx:78`.
+   Wächter: `src/__tests__/speicherImBeispiel.test.js` (9 Tests). Ein Wächter über *alle* Stellen mit eigenem
+   Speicher-Eintrag ist noch offen.
 10. **Probier-Knopf als Liste:** Stundenlohn, Mietbeiträge, Stipendien, KVG-Leistungen haben den Rahmen, aber keinen
     Knopf. Vorschlag: Knopf in `components/RechnerForm.jsx` statt `SANDBOX_VIEWS`.
 11. **Ein Schalter für den Datenstand** «Meine Angaben · Beispiel · Probe» statt zwei Bänder und zwei Fusszeilen-Einträge
