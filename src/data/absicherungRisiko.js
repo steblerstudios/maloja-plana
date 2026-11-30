@@ -62,7 +62,8 @@ export function absicherungJeRisiko(data = {}, heute = new Date()) {
   const krankheit = [
     kkErfasst ? zeile('kkErfasst', 'erfasst', { name: v.kkInsurer }) : zeile('kkOffen', 'offen'),
     v.ktg === 'employer' ? zeile('ktgArbeitgeber', 'zusatz') : v.ktg === 'yes' ? zeile('ktgErfasst', 'zusatz')
-      : rente ? null : zeile('ktgNicht', 'hinweis'),
+      // «Weiss ich nicht» (30.11.2026) ist ehrlich offen, nicht «nichts eingetragen».
+      : rente ? null : v.ktg === 'unknown' ? zeile('ktgUnklar', 'offen') : zeile('ktgNicht', 'hinweis'),
   ];
 
   const uvgDa = ['yes', 'employer', 'private'].includes(v.uvg);

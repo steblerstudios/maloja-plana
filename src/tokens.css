@@ -171,6 +171,14 @@
   :root:not([data-reduce-motion="1"]) .mp-geruest { animation: mp-geruest-atmen 2.6s var(--mp-ease-default) infinite; }
 }
 
+/* Blatt von unten (components/Blatt.jsx, 30.11.2026): gleitet leise herein. Bei «weniger
+   Bewegung» erscheint es ohne Gleiten (globale Blöcke unten setzen die Dauer auf null). */
+.mp-blatt { animation: mp-blatt-herein var(--mp-duration-normal) var(--mp-ease-default) both; }
+@keyframes mp-blatt-herein {
+  from { transform: translateY(24px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
 /* Erster Auftritt (components/Auftritt.jsx, 30.11.2026): deckender Grund, flache Formen.
    Licht → drei Ketten (Verzögerung im Stil) → Logo → der Grund geht ab --mp-auftritt-frei.
    Läuft nie bei «weniger Bewegung» (utils/auftritt.js); die Blöcke unten fangen es zusätzlich. */

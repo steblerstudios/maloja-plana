@@ -1,6 +1,8 @@
-import React, { useState, useContext } from 'react';
+import React, { useState, useContext, useEffect, useRef } from 'react';
 import { text, weight, radius, shadow } from './config/tokens.js';
 import { I18nContext } from './i18n/index.js';
+import { Blatt } from './components/Blatt.jsx';
+import { hatZeiger } from './utils/zeiger.js';
 
 // ─── Glossar-Begriff — antippbare Erklärung für Abkürzungen/Fachwörter ───────
 //
@@ -106,15 +108,30 @@ export function zerlege(satz, tt) {
   return teile;
 }
 
+// Am Handy (kein echter Zeiger oder schmal) öffnet die Erklärung als Blatt von unten
+// (components/Blatt.jsx, 30.11.2026): die kleine Sprechblase stand fest nach rechts und
+// rutschte bei Wörtern am rechten Rand aus dem Bild. Am Computer bleibt die Sprechblase.
+export const alsBlatt = (fenster = typeof window === 'undefined' ? undefined : window) =>
+  !!fenster && (!hatZeiger(fenster) || fenster.innerWidth < 600);
+
 export function GlossarBegriff({ term, defKey: vorgegeben, t, palette }) {
   const [open, setOpen] = useState(false);
+  const [blatt, setBlatt] = useState(false);
+  const knopf = useRef(null);
   const defKey = vorgegeben || GLOSSAR[term];
+  // Escape schliesst auch die Sprechblase (das Blatt kann es selbst).
+  useEffect(() => {
+    if (!open || blatt) return undefined;
+    const taste = (e) => { if (e.key === 'Escape') setOpen(false); };
+    window.addEventListener('keydown', taste);
+    return () => window.removeEventListener('keydown', taste);
+  }, [open, blatt]);
   if (!defKey) return term;
   return React.createElement('span', { style: { position: 'relative', display: 'inline-block' } },
     React.createElement('button', {
-      type: 'button',
+      type: 'button', ref: knopf,
       // stopPropagation: eine Erklärung soll nie eine umgebende Aktion auslösen.
-      onClick: (e) => { e.stopPropagation(); setOpen((o) => !o); },
+      onClick: (e) => { e.stopPropagation(); setBlatt(alsBlatt()); setOpen((o) => !o); },
       'aria-expanded': open,
       title: t(defKey),
       style: {
@@ -135,7 +152,8 @@ export function GlossarBegriff({ term, defKey: vorgegeben, t, palette }) {
         },
       }, 'ⓘ'),
     ),
-    open ? React.createElement(React.Fragment, null,
+    open && blatt ? React.createElement(Blatt, { palette, t, titel: term, ausloeser: knopf, onClose: () => setOpen(false) }, t(defKey))
+    : open ? React.createElement(React.Fragment, null,
       // Klick daneben schliesst.
       React.createElement('span', {
         'aria-hidden': 'true',
