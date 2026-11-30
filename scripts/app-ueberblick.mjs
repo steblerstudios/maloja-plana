@@ -94,6 +94,19 @@ daten.instrumente = Object.entries(instrumenteJeKapitel).map(([kapitel, keys]) =
 // «Zum Verstehen» je Kapitel (ErklaerseiteLink.jsx ZUM_VERSTEHEN): die Spiegelung Website ↔ App.
 const zv = link.match(/const ATLAS = '([^']+)';\s*export const ZUM_VERSTEHEN = (\{[\s\S]*?\n\});/);
 daten.zumVerstehen = zv ? Function('ATLAS', 'return ' + zv[2].replace(/\/\/[^\n]*/g, ''))(zv[1]) : {};
+// Verweise im Code auf jede Ansicht (wie oft andere Seiten dorthin führen) — ein Mass dafür, wie zentral eine Seite
+// in der App ist, NICHT wie oft sie besucht wird (Maloja zählt keine Besuche). Ohne Tests und Sprachdateien.
+const codeDateien = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+  const p = path.join(dir, e.name);
+  if (e.isDirectory()) return ['__tests__', 'i18n'].includes(e.name) ? [] : codeDateien(p);
+  return /\.(js|jsx)$/.test(e.name) ? [p] : [];
+});
+const code = codeDateien(path.join(ROOT, 'src')).map((f) => fs.readFileSync(f, 'utf8')).join('\n');
+daten.verweise = Object.fromEntries(seiten.map((s) => [s.v,
+  (code.match(new RegExp(`[Nn]avigate\\(\\s*'${s.v}'|view: '${s.v}'|ziel: '${s.v}'`, 'g')) || []).length]));
+// Karten im Kantonsatlas (Titel aus der Seite)
+const atlas = fs.readFileSync(path.join(pub, 'kantonsatlas/index.html'), 'utf8');
+daten.atlasKarten = [...atlas.matchAll(/id="karte-([a-z0-9]+)-t"[^>]*>([^<]*)</g)].map((m) => ({ key: m[1], titel: m[2].replace(/^Karte:\s*/, '').trim() }));
 daten.sandbox = { views: SANDBOX, formXOhne: Object.keys(RECHNER_KAPITEL).filter((v) => !SANDBOX.includes(v)) };
 
 const vorlage = fs.readFileSync(path.join(ROOT, 'docs/karten/app-ueberblick.vorlage.html'), 'utf8');
