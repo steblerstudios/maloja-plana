@@ -48,9 +48,37 @@ const daten = {
   bereiche: LEBENSBEREICHE.map((b) => ({ key: b.key, kapitel: astKapitel(b.key), light: b.light, dark: b.dark })),
 };
 
+// ─── Die Website um die App herum (Nachtrag 30.11.2026): Vorstellung, Erklärseiten, Kantonsseiten ───
+const SPRACHEN = ['en', 'fr', 'it', 'rm'];
+const alleHtml = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+  e.isDirectory() ? alleHtml(path.join(dir, e.name)) : e.name.endsWith('.html') ? [path.join(dir, e.name)] : []);
+const pub = path.join(ROOT, 'public');
+const pfadVon = (f) => '/' + path.relative(pub, f).replace(/index\.html$/, '').split(path.sep).join('/');
+const sitemap = fs.readFileSync(path.join(pub, 'sitemap.xml'), 'utf8');
+const lies = (f) => {
+  const h = fs.readFileSync(f, 'utf8');
+  const titel = (h.match(/<title>([^<]*)<\/title>/) || [, ''])[1].replace(/ — Maloja Plana$/, '');
+  const app = [...new Set([...h.matchAll(/href="\/app\/[^"#]*#\/([a-zA-Z]+(?:\/\d)?)"/g)].map((m) => m[1]))];
+  const robots = (h.match(/<meta name="robots" content="([^"]*)"/) || [, ''])[1];
+  return { titel, app, noindex: /noindex/.test(robots) };
+};
+const webDe = alleHtml(pub).filter((f) => !SPRACHEN.some((l) => f.startsWith(path.join(pub, l) + path.sep)));
+const web = [{ pfad: '/', datei: 'website/index.html', ...lies(path.join(ROOT, 'website/index.html')) },
+  ...webDe.map((f) => ({ pfad: pfadVon(f).replace(/\.html$/, ''), datei: path.relative(ROOT, f), ...lies(f) }))]
+  .map((s) => ({ ...s, sitemap: sitemap.includes('<loc>https://malojaplana.ch' + s.pfad + '</loc>'),
+    sprachen: SPRACHEN.filter((l) => fs.existsSync(path.join(pub, l, s.pfad === '/' ? '' : s.pfad, 'index.html'))) }))
+  .sort((a, b) => a.pfad.localeCompare(b.pfad));
+const link = fs.readFileSync(path.join(ROOT, 'src/components/ErklaerseiteLink.jsx'), 'utf8');
+const objekt = (name) => Object.fromEntries([...(link.match(new RegExp('export const ' + name + ' = \\{([\\s\\S]*?)\\n\\};')) || [, ''])[1]
+  .matchAll(/^\s*([a-zA-Z]+): '([^']+)'/gm)].map((m) => [m[1], m[2]]));
+daten.web = web;
+daten.webAnzahl = { de: web.length, je: Object.fromEntries(SPRACHEN.map((l) => [l, alleHtml(path.join(pub, l)).length])), sitemap: (sitemap.match(/<loc>/g) || []).length };
+daten.appZuSeite = { erklaer: objekt('ERKLAERSEITE'), karte: objekt('KANTONSKARTE') };
+
 const vorlage = fs.readFileSync(path.join(ROOT, 'docs/karten/app-ueberblick.vorlage.html'), 'utf8');
 fs.writeFileSync(path.join(ROOT, 'docs/karten/app-ueberblick.html'),
   '<!-- Erzeugt von scripts/app-ueberblick.mjs. Nicht von Hand bearbeiten: Vorlage ändern, Skript laufen lassen. -->\n'
   + vorlage.replace('/*DATEN*/null', JSON.stringify(daten)));
 const n = (t) => seiten.filter((s) => s.typ === t).length;
+console.log(`Website: ${web.length} deutsche Seiten (davon ${web.filter((s) => s.sitemap).length} in der Sitemap), je Sprache ${JSON.stringify(daten.webAnzahl.je)} · App→Erklärseite ${Object.keys(daten.appZuSeite.erklaer).length}, App→Atlas-Karte ${Object.keys(daten.appZuSeite.karte).length}`);
 console.log(`Seiten ${seiten.length} (Abläufe ${n('ablauf')}, Werkzeuge ${n('werkzeug')}, weitere ${n('seite')}) · Weiterleitungen ${daten.umleitungen.length}`);
