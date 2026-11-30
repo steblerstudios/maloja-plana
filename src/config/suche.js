@@ -22,10 +22,21 @@ export const SUCHLISTE = (() => {
   ].filter((v) => { const k = eintragKey(v); if (gesehen.has(k)) return false; gesehen.add(k); return true; });
 })();
 
+// Schreibweisen angleichen (Stebler Studios 30.11.2026, Such-Standard app-playbook §6b):
+// «Zürich», «Zuerich» und «zurich» sollen dasselbe finden, ebenso «Prévoyance» und «prevoyance».
+// Der Text wird in zwei Formen verglichen: Zeichen ohne Akzent (ä → a) und ä/ö/ü als ae/oe/ue.
+// Die Anfrage selbst verliert nur die Akzente, so trifft sie die eine oder die andere Form.
+const ohneAkzent = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ß/g, 'ss');
+const mitE = (s) => ohneAkzent(s.replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue'));
+const angleichen = (s) => ohneAkzent((s || '').trim().toLowerCase());
+
 // Die Trefferregel: Name, Untertitel, Schlüssel und Suchwörter. Leere Anfrage = alles.
 export const suchTreffer = (anfrage, t, chapters = []) => {
-  const q = (anfrage || '').trim().toLowerCase();
-  const passt = (teile) => !q || teile.some((p) => (p || '').toLowerCase().includes(q));
+  const q = angleichen(anfrage);
+  const passt = (teile) => !q || teile.some((p) => {
+    const text = (p || '').toLowerCase();
+    return ohneAkzent(text).includes(q) || mitE(text).includes(q);
+  });
   return {
     werkzeuge: SUCHLISTE.filter((v) => passt([t(v.nav), v.sub ? t(v.sub) : '', eintragKey(v), ...(v.aliases || [])])),
     kapitel: chapters.map((ch, idx) => ({ ch, idx })).filter(({ ch }) => passt([ch.title, ch.description, ch.key])),
