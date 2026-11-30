@@ -645,6 +645,14 @@ werden. Stand 11.11.:
 - **«Weiss ich nicht» ist eine eigene Antwort** *(30.11.2026, Muster seelen-kompass)*, gleichwertig neben Ja und
   Nein, nie zusammengeworfen («Nein / unbekannt»). Was danach angezeigt wird, sagt «noch offen», nicht «nichts
   eingetragen». Wächter: `weissIchNicht.test.js`.
+- **Leise Richtung** *(30.11.2026, Muster tcm-kompass)*. Tiefer 12 px von rechts, hinauf von links, quer nur Deckkraft;
+  `duration.normal`, `ease`. Verschoben über `left`, nie über `transform` auf `<main>` (sonst verrutscht alles Feste).
+  Ebenen aus einer Quelle: `config/ansichtenEbenen.js` (liest PFADE, RECHNER_KAPITEL, Abläufe). Beim Browser-«Zurück»
+  keine Bewegung, dort gilt die gemerkte Stelle. Wächter: `config/__tests__/ansichtenEbenen.test.js`.
+- **Mehr Kontrast** *(30.11.2026)*. Bei `prefers-contrast: more` wird `border` zu `feldrand` (≥ 3:1), auf deckendem
+  Papier, ohne Glas (`applyMehrKontrast`). Wächter: `mehrKontrast.test.js`.
+- **Eine Hauptaktion pro Ansicht** gilt seit Fassung 9 (§7 Knöpfe). Seit 30.11.2026 mit Sperrklinke
+  `eineHauptaktion.test.js`: keine Datei mehr Hauptknöpfe als heute, neue höchstens einen.
 - **Erster Auftritt** *(30.11.2026, Stebler Studios «Ja, mit Auftritt»; Vorbild tcm-kompass)*. Beim Start
   einmal je Sitzung: das Licht der Tageszeit (Sonne in `sand`, nachts Mond in `mid`), drei Bergketten in `mid`
   mit Luftperspektive, dann das Logo; deckender Grund, kein Glas. Zeiten aus `duration` (rund 2,3 s).

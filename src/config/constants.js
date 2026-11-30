@@ -80,6 +80,15 @@ const CB_DARK = {
   sageMist: '#1E2833', sageDew: '#223140',
   sageBtn: '#14568F', roseBtn: '#A84A12',
 };
+// Mehr Kontrast (30.11.2026, aus den Glas-Regeln der Schwester-Apps, auf deckendem Papier):
+// wünscht das Gerät `prefers-contrast: more`, werden die Haarlinien zu Rändern mit mindestens
+// 3:1 — dieselbe Farbe wie der Rand der Eingabefelder (`feldrand`, Regel I). Sonst nichts:
+// Text liegt ohnehin über 4,5:1. Wächter: src/__tests__/mehrKontrast.test.js
+export function applyMehrKontrast(palette, active) {
+  if (!active) return palette;
+  return { ...palette, border: palette.feldrand, mehrKontrast: true };
+}
+
 export function applyColorBlind(palette, active) {
   if (!active) return palette;
   const isDark = palette.bg === DARK_PALETTE.bg;

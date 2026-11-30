@@ -70,3 +70,13 @@ Ende November einen Glas-Look im Stil von Apples Liquid Glass bekommen. Maloja k
   wörtlicher Ausschnitt des geprüften `ktgNicht` (nur «nichts eingetragen» → «noch offen»), keine neue
   Fachaussage. Das Formularmuster aus matura-lernapp (Fehler am Feld, Pflicht erst beim Absenden) hat Maloja
   schon (Skill maloja-form-architecture, `LabeledField`); nichts doppelt gebaut.
+- **Etappe 4** — Commit `be78fa24`.
+- **Etappe 5 · Wege, Übergänge, Kontrast.** Liste der Ansichten: keine neue Liste, sondern `config/ansichtenEbenen.js`
+  liest die drei bestehenden Quellen (PFADE, RECHNER_KAPITEL, Abläufe über Lebensbereich) und gibt je Ansicht den
+  Zurück-Weg und die Richtung eines Wechsels. Die Rollhöhe beim Zurück hatte Maloja schon (`merkeStelle`); kein
+  Nachroll-Notbehelf. Übergang über `left` statt `transform` (die Begründung in `utils/einblenden.js` gilt weiter).
+  Im Browser geprüft: Übersicht → Wohnen `mp-einblenden-tiefer`, zurück über «Übersicht» `mp-einblenden-hinauf`.
+  **Befund für Stebler Studios (nicht umgebaut):** gleichzeitig sichtbare zwei Hauptknöpfe vermutlich im
+  Steuerrechner (Wohnkanton-«Ja» unter dem Kantonsfeld neben «Speichern»), im KK-Scanner (Konflikt-Wahl und
+  Speichern) und in der Sicherung (Erstellen und Einspielen nebeneinander; Zweig `feature/sicherung-rueckweg`).
+  Festgehalten als Sperrklinke, Entscheid offen.
