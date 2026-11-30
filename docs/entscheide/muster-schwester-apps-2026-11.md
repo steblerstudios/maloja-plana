@@ -51,3 +51,11 @@ Ende November einen Glas-Look im Stil von Apples Liquid Glass bekommen. Maloja k
   Verteilers: zwei ohne gemeinsamen Kopf. «Was steht mir zu?» (eigene 23 px) umgestellt; Sicherung bewusst
   nicht, weil `feature/sicherung-rueckweg` dort arbeitet. Neu: Fehlergrenze als Baustein, um Übersicht,
   Instrumente und Werkzeuge; Weg weiter bei leerer Suche; Kalender-Floskel ersetzt.
+- **Etappe 2** — Commit `ada2227d`.
+- **Etappe 3 · Fokus, aria, Tippflächen, Hover.** Fokus beim Wechsel nach vorn auf den Seitentitel
+  (`utils/fokusUeberschrift.js`), Zurück unverändert. aria-Liste in `ACCESSIBILITY_NOTES.md` vom a11y-pruefer
+  nachgemessen: nichts mehr offen am Code, nur Handprüfungen (VoiceOver, 375 px, Dunkelmodus am Gerät).
+  Token `tippflaeche` = 44 px; die 238 Stellen mit `'44px'` bleiben, neue Bauteile nehmen den Token.
+  Hover nur mit Zeiger (CSS-Block, `nurMitZeiger` an 12 Stellen, PLZ-Liste ausgenommen).
+  Im ausgeblendeten Browser-Fenster läuft `requestAnimationFrame` nicht; der Fokus wurde darum direkt am
+  echten DOM geprüft (Titel `H2` «Was steht mir zu?», `tabindex=-1`, kein Ring).

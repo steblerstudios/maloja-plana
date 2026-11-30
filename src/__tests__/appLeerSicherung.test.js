@@ -86,9 +86,10 @@ describe('main.jsx führt aus der Einführung direkt zur Sicherung', () => {
   it('onSicherungEinspielen setzt die Ansicht «export»', () => {
     expect(mainJsx).toMatch(/onSicherungEinspielen:\s*\(\)\s*=>\s*\{[^}]*setView\('export'\)/);
   });
-  it('… und legt den Fokus danach auf <main> (der Knopf verschwindet mit der Einführung)', () => {
+  // Seit 30.11.2026 auf den Seitentitel der Sicherung, mit <main> als Rückfall (utils/fokusUeberschrift.js).
+  it('… und legt den Fokus danach in den Hauptbereich (der Knopf verschwindet mit der Einführung)', () => {
     expect(mainJsx).toMatch(/onSicherungEinspielen:\s*\(\)\s*=>\s*\{[^}]*hauptteilFokussieren\(\)/);
-    expect(mainJsx).toMatch(/const hauptteilFokussieren = \(\) => \{[\s\S]{0,400}getElementById\('mp-main'\)[\s\S]{0,80}focus\(/);
+    expect(mainJsx).toMatch(/const hauptteilFokussieren = \(\) => \{[\s\S]{0,500}fokusAufUeberschrift\(document\.getElementById\('mp-main'\)\)/);
   });
 });
 

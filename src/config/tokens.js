@@ -83,6 +83,12 @@ export const duration = {
   cinematic: 600,
 };
 
+// ─── Tippfläche (30.11.2026) ────────────────────────────────
+// Mindestmass für alles, was man antippt: 44 px hoch und breit (Apple HIG, WCAG 2.5.5 AAA;
+// Maloja-Messlatte M7). Bisher stand die Zahl an über 200 Stellen von Hand; neue Bauteile
+// nehmen den Token. Spiegel in tokens.css: --mp-tippflaeche. Wächter: tippflaecheToken.test.js
+export const tippflaeche = 44;
+
 // ─── Font stack ─────────────────────────────────────────────
 export const fontFamily = "'Lexend', sans-serif";
 export const fontFamilyDisplay = "'Hanken Grotesk', sans-serif";

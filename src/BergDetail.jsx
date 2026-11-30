@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { nurMitZeiger } from './utils/zeiger.js';
 import Icons, { aufklappZeichen, hinweisZeichen } from './IconSystem.jsx';
 import { text, weight, leading, space, radius, shadow, ease, duration } from './config/tokens.js';
 import { linkStil } from './components/PrimaryButton.jsx';
@@ -27,7 +28,7 @@ export const GrundordnungFelder = ({ palette, fields, onSelectChapter }) =>
       cursor: 'pointer', fontFamily: 'inherit', fontSize: text.xs, color: palette.text,
       textAlign: 'left', transition: `background ${duration.fast}ms ${ease}`,
     },
-    onMouseEnter: (e) => { e.currentTarget.style.background = palette.up; },
+    onMouseEnter: nurMitZeiger((e) => { e.currentTarget.style.background = palette.up; }),
     onMouseLeave: (e) => { e.currentTarget.style.background = 'none'; },
   },
     React.createElement('span', {
@@ -59,7 +60,7 @@ export const KapitelZeile = ({ palette, t, ch, idx, pct, status, accent, statusL
         color: palette.text, textAlign: 'left',
         transition: `background ${duration.fast}ms ${ease}`,
       },
-      onMouseEnter: (e) => { e.currentTarget.style.background = palette.up; },
+      onMouseEnter: nurMitZeiger((e) => { e.currentTarget.style.background = palette.up; }),
       onMouseLeave: (e) => { e.currentTarget.style.background = istOffen ? palette.up : 'transparent'; },
     },
       // Icon (Chalet etc.) in der Ast-Farbe des Bereichs — Frucht nur am Baum.

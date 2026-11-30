@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { nurMitZeiger } from './utils/zeiger.js';
 import { PageTitle } from './components/Heading.jsx';
 import { text, weight, radius , leading , space, fontFamily, ease, duration } from './config/tokens.js';
 import { LEBENSZUSTAENDE } from './data/lebenszustaende.js';
@@ -188,7 +189,7 @@ export const Onboarding = ({ palette, t, setLanguage, supportedLanguages, onComp
                 display: 'flex', alignItems: 'center', justifyContent: 'center', gap: space.sm,
                 transition: `border-color ${duration.normal}ms ${ease}`,
               },
-              onMouseEnter: (e) => { e.currentTarget.style.borderColor = palette.sand; },
+              onMouseEnter: nurMitZeiger((e) => { e.currentTarget.style.borderColor = palette.sand; }),
               onMouseLeave: (e) => { e.currentTarget.style.borderColor = palette.border; },
             },
               langLabels[lang] || lang.toUpperCase()
