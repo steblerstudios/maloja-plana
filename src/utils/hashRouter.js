@@ -23,9 +23,10 @@ export const VALID_VIEWS = new Set([
   'dashboard', 'chapter', 'tresor', 'kk', 'budget', 'schulden',
   'tax', 'organ', 'sync', 'premium', 'praemien', 'mietzins', 'kreditkarte', 'stundenlohn', 'vorsorge', 'eo', 'cv', 'charts',
   'sozialhilfe', 'direktlinks', 'unterlagen', 'drucken', 'lebensmappe', 'notfalldossier', 'behoerdendossier', 'finanzuebersicht', 'export', 'calendar', 'notifications',
-  'digitaleordnung', 'notfalleinstieg', 'notfallkarte', 'notfallpass', 'gesundheit', 'briefe', 'stipendien', 'schnellcheck', 'situationen', 'alv', 'asyl', 'kvg', 'mahnung', 'selbstmahnen', 'kvgwechsel', 'zusatzwechsel', 'umzug', 'unfallkrankheit', 'neuerjob', 'stelleverloren', 'kkerst', 'pensionierung', 'betreibung', 'selbstaendigkeit', 'heirat', 'kind', 'trennung', 'bewilligung', 'todesfall', 'iv', 'pflege', 'flyer', 'merkliste', 'search', 'obstgarten', 'gepaeck', 'ansprueche', 'anspruchcheck', 'fuehrerausweis', 'dienst', 'volljaehrig', 'lehre', 'betreibungsauszug', 'ausweis', 'wegzug', 'adoption', 'zusammenziehen', 'ergaenzungsleistungen', 'vorsorgeauftrag', 'patientenverfuegung', 'bestattung', 'einbuergerung', 'zuzug', 'aussteuerung', 'quellensteuer', 'wohnunggekuendigt',
+  'digitaleordnung', 'notfalleinstieg', 'notfallkarte', 'notfallpass', 'gesundheit', 'briefe', 'stipendien', 'schnellcheck', 'situationen', 'alv', 'asyl', 'kvg', 'mahnung', 'selbstmahnen', 'kvgwechsel', 'zusatzwechsel', 'umzug', 'unfallkrankheit', 'neuerjob', 'stelleverloren', 'kkerst', 'pensionierung', 'betreibung', 'selbstaendigkeit', 'heirat', 'kind', 'trennung', 'bewilligung', 'todesfall', 'iv', 'pflege', 'flyer', 'merkliste', 'search', 'obstgarten', 'gepaeck', 'ansprueche', 'anspruchcheck', 'fuehrerausweis', 'dienst', 'volljaehrig', 'lehre', 'betreibungsauszug', 'ausweis', 'wegzug', 'adoption', 'zusammenziehen', 'ergaenzungsleistungen', 'vorsorgeauftrag', 'patientenverfuegung', 'bestattung', 'einbuergerung', 'zuzug', 'aussteuerung', 'quellensteuer', 'wohnunggekuendigt', 'mietesteigt',
   'settings', 'taxImport', 'legal', 'installApp',
   'versicherungskapitel', 'notfallvorsorge', 'testament',
+  'impfausweis', 'karteikarten', 'blister', 'fieber',
 ]);
 // Nur Design-Vorschau (Tresor 2b-UI): der Eintrag existiert ausschliesslich in DEV,
 // damit der Prod-Build byte-neutral bleibt (der Render-Branch in main.jsx ist ebenso DEV-gated).
@@ -63,6 +64,9 @@ if (import.meta.env.DEV) VALID_VIEWS.add('lockpreview');
 //                      «Notfall» der Brotkrume und der Rückweg nach Patientenverfügung, Bestattungswünschen und
 //                      Organspende. Kapitel-Index aus CHAPTER_KEYS, Sprungmarke = Titel des Blocks in
 //                      components/NotfallImKapitel.jsx (Wächter: vorsorgeRueckweg.test.js).
+//   kreditkarte      → Kapitel Finanzen, aufklappbarer Teil «Lohnt sich die Karte?» unter den Angaben (20.11.2026,
+//                      Seitenrunde Finanzen; Wächter: kreditkarteUmleitung.test.js). Der Werkzeug-Eintrag bleibt für
+//                      Suche und Menü und führt über diese Umleitung hin.
 // handleNavigate (main.jsx) liest dieselbe Tabelle — eine Quelle für Link und Knopf.
 export const UMLEITUNGEN = {
   // F7-L8 (31.10.2026): der Steuer-Import ist ein Teil des Steuer-Rechners (TaxCalculator.jsx, <details>).
@@ -77,7 +81,7 @@ export const UMLEITUNGEN = {
   charts: { view: 'chapter', chapterIndex: 2, anker: 'mp-finanz-auswertung' },
   aussteuerung: { view: 'stelleverloren', chapterIndex: null, anker: 'mp-aussteuerung' },
   notfalleinstieg: { view: 'chapter', chapterIndex: 6, anker: 'mp-notfall-ernstfall' },
-  // 18.11.2026: die Arztkoffer-Seite ist Teil des Kapitels Gesundheit (Sophie: «wollen wir die seiten vereinen?»).
+  // 18.11.2026: die Arztkoffer-Seite ist Teil des Kapitels Gesundheit (Stebler Studios: «wollen wir die seiten vereinen?»).
   // Suche, Werkzeug-Register und alte Links rufen weiter `gesundheit` auf und landen beim Koffer im Kapitel.
   gesundheit: { view: 'chapter', chapterIndex: CHAPTER_KEYS.indexOf('notfall'), anker: 'mp-gesundheit-koffer' },
   unterlagen: { view: 'tresor', chapterIndex: null, anker: 'mp-unterlagen' },
@@ -94,6 +98,9 @@ export const UMLEITUNGEN = {
   // Lebenslagen C3 (07.11.2026): das Testament ist Schritt 6 im Ablauf «Vorsorgeauftrag und Patientenverfügung»,
   // keine eigene Seite. Die Kachel «Testament» im Block Vorsorge springt dorthin (Sprungmarke in Vorsorgeauftrag.jsx).
   testament: { view: 'vorsorgeauftrag', chapterIndex: null, anker: 'mp-testament' },
+  // Seitenrunde Finanzen (20.11.2026): «Lohnt sich die Karte?» ist ein aufklappbarer Teil im Kapitel Finanzen
+  // (ChapterView.jsx, `mp-kreditkarte`); springeZuAnker öffnet das <details>.
+  kreditkarte: { view: 'chapter', chapterIndex: CHAPTER_KEYS.indexOf('finanzen'), anker: 'mp-kreditkarte' },
 };
 
 // Nach einem Wechsel zu einer Stelle in der Seite springen, die erst nachlädt (React.lazy):

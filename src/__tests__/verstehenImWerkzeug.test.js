@@ -256,7 +256,8 @@ describe('Erst beim Aufklappen geladen', () => {
   // Qualitätsprüfung: Der alte Wächter las nur einzeilige Importe in src/*.jsx.
   it('kein statischer Import der beiden Teile oder ihrer Daten, nirgends in src/', () => {
     const statisch = /(^|\n)\s*import[^(]*?from\s*['"][^'"]*(KantonsKarteKlein|ErklaerFigurKlein|data\/kantonskarten|data\/erklaerfiguren)(\.jsx?)?['"]/;
-    const erlaubt = new Set(['components/KantonsKarteKlein.jsx', 'components/ErklaerFigurKlein.jsx']);
+    // bereiche/finanzen/verstehen.jsx (Münz-Kachelkarte, 20.11.2026) wird selbst nur nachgeladen — Prüfung unten.
+    const erlaubt = new Set(['components/KantonsKarteKlein.jsx', 'components/ErklaerFigurKlein.jsx', 'bereiche/finanzen/verstehen.jsx']);
     const lauf = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
       const p = path.join(dir, e.name);
       if (e.isDirectory()) return e.name === '__tests__' ? [] : lauf(p);
@@ -269,6 +270,9 @@ describe('Erst beim Aufklappen geladen', () => {
       if (erlaubt.has(rel)) continue;
       expect(fs.readFileSync(d, 'utf8'), rel).not.toMatch(statisch);
     }
+    // Die erlaubte Finanzen-Datei darf ihrerseits nirgends statisch importiert werden.
+    const finanzenVerstehen = /(^|\n)\s*import[^(]*?from\s*['"][^'"]*finanzen\/verstehen(\.jsx)?['"]/;
+    for (const d of dateien) expect(fs.readFileSync(d, 'utf8'), path.relative(SRC, d)).not.toMatch(finanzenVerstehen);
     // die Probe: der Ausdruck erkennt auch mehrzeilige Importe
     expect("import {\n  KARTEN,\n} from '../data/kantonskarten.js';").toMatch(statisch);
   });

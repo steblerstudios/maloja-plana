@@ -80,7 +80,7 @@ const NotfallVorlesekarte = lazyMitTexten(() => import('./NotfallVorlesekarte.js
 const NotfallpassBlatt = lazyMitTexten(() => import('./NotfallpassBlatt.jsx'));
 const PraemienOrientierung = lazyMitTexten(() => import('./PraemienOrientierung.jsx'));
 const MietzinsOrientierung = lazyMitTexten(() => import('./MietzinsOrientierung.jsx'));
-const Kreditkarte = lazyMitTexten(() => import('./Kreditkarte.jsx'));
+// Kreditkarte: seit 20.11.2026 keine eigene Seite — Teil im Kapitel Finanzen (UMLEITUNGEN, ChapterView.jsx).
 const Stundenlohn = lazyMitTexten(() => import('./Stundenlohn.jsx'));
 const KVGWechsel = lazyMitTexten(() => import('./KVGWechsel.jsx'));
 // Nur Design-Vorschau (Phase 2b-UI, noch NICHT verdrahtet). Vollständig DEV-gated
@@ -115,6 +115,7 @@ const ZuzugAusland = lazyMitTexten(() => import('./ZuzugAusland.jsx'));
 // Aussteuerung: seit 24.10.2026 keine eigene Seite — letzter Teil von «Stelle verloren» (UMLEITUNGEN).
 const Quellensteuer = lazyMitTexten(() => import('./Quellensteuer.jsx'));
 const WohnungGekuendigt = lazyMitTexten(() => import('./WohnungGekuendigt.jsx'));
+const MieteSteigt = lazyMitTexten(() => import('./MieteSteigt.jsx'));
 const Selbstaendigkeit = lazyMitTexten(() => import('./Selbstaendigkeit.jsx'));
 const Heirat = lazyMitTexten(() => import('./Heirat.jsx'));
 const KindBekommen = lazyMitTexten(() => import('./KindBekommen.jsx'));
@@ -137,13 +138,18 @@ const EOrechner = lazyMitTexten(() => import('./EOrechner.jsx'));
 // FinanzUebersicht: seit 24.10.2026 keine eigene Seite — #/finanzuebersicht führt ins Kapitel Finanzen (UMLEITUNGEN).
 const DirektLinks = lazyMitTexten(() => import('./DirektLinks.jsx'));
 const KVGLeistungen = lazyMitTexten(() => import('./KVGLeistungen.jsx'));
+// Fach Impfausweis (19.11.2026): über den Eingang des Bereichs, eigener Baustein.
+// Die vier Fächer (Impfausweis, Karteikarten, Blister, Fiebertagebuch) als EIN nachgeladener Baustein (23.11.2026).
+const NotfallFach = lazyMitTexten(() => import('./bereiche/notfall/notfall.js').then((m) => ({ default: m.NotfallFach })));
 const FlyerView = lazyMitTexten(() => import('./FlyerView.jsx'));
 // MerklisteView: seit 27.10.2026 keine eigene Seite — Reiter in «Was ansteht» (UMLEITUNGEN, CalendarReminders.jsx).
 const SearchView = lazyMitTexten(() => import('./SearchView.jsx'));
 import { runtimeEventBus } from './runtime/singleton.ts';
 import { text, weight, leading, space, radius, shadow, fontFamily, duration, ease } from './config/tokens.js';
 import { knopfStil, linkStil, KNOPF_RADIUS } from './components/PrimaryButton.jsx';
-import { GlossarText } from './GlossarBegriff.jsx';
+// Glossar nachgeladen (23.11.2026, Startbündel-Deckel 65 kB): die Leistungs-Zeile unten ist sein
+// einziger Nutzer im Startbündel. Bis es da ist, steht derselbe Satz ohne Glossar-Unterstreichung.
+const GlossarText = lazyMitTexten(() => import('./GlossarBegriff.jsx').then((m) => ({ default: m.GlossarText })));
 import { inDays } from './utils/helpers.js';
 // heuteIso (utils/fristen.js) zog die ganze Fristen-Datei ins Startbündel; inDays(0) liefert dasselbe (lokal,
 // YYYY-MM-DD) und liegt ohnehin hier (Startbündel-Diät 26.10.2026).
@@ -595,7 +601,8 @@ const AppInner = ({ demo }) => {
   const [demoModeOn, setDemoMode] = useState(false);
   const [demoData, setDemoData] = useState(demo && demo.data);
   // K24: Dokumente im Beispiel — eigene Liste nur im Arbeitsspeicher.
-  const [demoDocs, setDemoDocs] = useState([]);
+  // Startet mit den Beispiel-Dokumenten (Kopie, damit Löschen im Beispiel die Vorlage nicht ändert).
+  const [demoDocs, setDemoDocs] = useState(() => (demo && Array.isArray(demo.docs) ? [...demo.docs] : []));
   // Demo von der Code-Wand bleibt Demo, bis onLeave zur Code-Wand zurückführt.
   const demoMode = !!demo || demoModeOn;
   const docs = demoMode ? demoDocs : documents;
@@ -628,7 +635,7 @@ const AppInner = ({ demo }) => {
   // Beispiel betreten (Fusszeile und Dashboard-Kachel): Demo-Datensatz erst beim Betreten laden;
   // demoMode wird erst gesetzt, wenn er da ist (kein Render-Fenster mit demoMode ohne demoData —
   // sonst zeigte das «Beispiel» die echten Daten). Das Beispiel beginnt ohne Dokumente (K24).
-  const beispielBetreten = () => import('./config/demoData.js').then((m) => { setDemoData(m.DEMO_DATA); setDemoDocs([]); setDemoMode(true); setSandboxMode(false); setSandboxData(null); setView('dashboard'); }).catch((e) => { console.warn('Beispiel konnte nicht geladen werden', e); });
+  const beispielBetreten = () => import('./config/demoData.js').then((m) => { setDemoData(m.DEMO_DATA); setDemoDocs([...(m.DEMO_DOCS || [])]); setDemoMode(true); setSandboxMode(false); setSandboxData(null); setView('dashboard'); }).catch((e) => { console.warn('Beispiel konnte nicht geladen werden', e); });
   const probeSchliessen = () => { setSandboxMode(false); setSandboxData(null); setSandboxLeer(false); setErsetzenFragen(false); };
   const enterSandbox = () => { setSandboxData(JSON.parse(JSON.stringify(data))); setSandboxMode(true); setSandboxLeer(false); setErsetzenFragen(false); beispielVerlassen(); };
   const discardSandbox = probeSchliessen;
@@ -1216,7 +1223,8 @@ const AppInner = ({ demo }) => {
       width: '100%', maxWidth: contentMax, margin: space.lg + 'px auto 0',
       boxSizing: 'border-box', color: palette.mid, fontSize: text.xs, lineHeight: leading.relaxed,
     },
-  }, React.createElement(GlossarText, { t, palette }, t('dashboard.tagline') + ' ' + t('dashboard.taglineBenefit')));
+  }, React.createElement(React.Suspense, { fallback: t('dashboard.tagline') + ' ' + t('dashboard.taglineBenefit') },
+    React.createElement(GlossarText, { t, palette }, t('dashboard.tagline') + ' ' + t('dashboard.taglineBenefit'))));
 
   // Fusszeile — im Web pinned unten; auf Handy/Tablet als ruhige letzte Zeile im
   // Scroll-Inhalt (kein fixer zweiter Balken über dem Boden-Anker).
@@ -1674,7 +1682,6 @@ const AppInner = ({ demo }) => {
         view === 'premium' && React.createElement(PremiumSubsidy, { key: datenModus, palette, t, data: activeData, onNavigate: handleNavigate, onUpdateData: updateData, schnellcheckZahlen: ipvUebergabe }),
         view === 'praemien' && React.createElement(PraemienOrientierung, { palette, t, data: activeData, onNavigate: handleNavigate, onUpdateData: updateData }),
         view === 'mietzins' && React.createElement(MietzinsOrientierung, { palette, t, data: activeData, onNavigate: handleNavigate, onUpdateData: updateData, isDarkMode }),
-        view === 'kreditkarte' && React.createElement(Kreditkarte, { palette, t, data: activeData, onUpdateData: updateData, onNavigate: handleNavigate }),
         view === 'stundenlohn' && React.createElement(Stundenlohn, { palette, t, data: activeData, onUpdateData: updateData, onNavigate: handleNavigate }),
         view === 'kvgwechsel' && React.createElement(KVGWechsel, { palette, t, data: activeData, onNavigate: handleNavigate }),
         // Design-Vorschau des Tresor-LockScreens (nur DEV; onUnlock ist ein Stub —
@@ -1709,6 +1716,7 @@ const AppInner = ({ demo }) => {
         view === 'zuzug' && React.createElement(ZuzugAusland, { palette, t, data: activeData, onNavigate: handleNavigate }),
         view === 'quellensteuer' && React.createElement(Quellensteuer, { palette, t, data: activeData, onNavigate: handleNavigate }),
         view === 'wohnunggekuendigt' && React.createElement(WohnungGekuendigt, { palette, t, data: activeData, onNavigate: handleNavigate }),
+        view === 'mietesteigt' && React.createElement(MieteSteigt, { palette, t, onNavigate: handleNavigate }),
         view === 'selbstaendigkeit' && React.createElement(Selbstaendigkeit, { palette, t, onNavigate: handleNavigate }),
         view === 'heirat' && React.createElement(Heirat, { palette, t, onNavigate: handleNavigate }),
         view === 'kind' && React.createElement(KindBekommen, { palette, t, onNavigate: handleNavigate, kanton: activeData?.basis?.canton }),
@@ -1738,6 +1746,7 @@ const AppInner = ({ demo }) => {
         view === 'sozialhilfe' && React.createElement(SozialhilfeView, { palette, t, data: activeData, onNavigate: handleNavigate }),
         view === 'direktlinks' && React.createElement(DirektLinks, { palette, t, data: activeData }),
         // ③ Übernehmen: im Beispiel schreibt nichts (wie updateData), in der Probe nur in den Probe-Stand.
+        ['impfausweis', 'karteikarten', 'blister', 'fieber'].includes(view) && React.createElement(NotfallFach, { fach: view, palette, t, lang, data: activeData, onUpdateData: updateData }),
         view === 'kvg' && React.createElement(KVGLeistungen, { palette, t, data: activeData, onUpdateData: updateData, initialTab: kvgInitialTab, onNavigate: handleNavigate, onUebernehmen: demoMode ? undefined : (id) => writeData(prev => uebernehmen(prev, id, inDays(0), Date.now())) }),
         view === 'drucken' && React.createElement(UnterlagenDrucken, { palette, t, data: activeData, chapters, documents: docs, onNavigate: handleNavigate, wahl, onWahl: waehle }),
         view === 'briefe' && React.createElement(BriefGenerator, { palette, t, data: activeData, onNavigate: handleNavigate, initialTemplate: briefInitialTemplate, initialAngaben: briefInitialAngaben }),

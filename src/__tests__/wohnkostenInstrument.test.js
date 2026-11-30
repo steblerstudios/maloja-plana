@@ -33,7 +33,9 @@ describe('Kapitel Wohnen · Ort im Kapitel', () => {
   it('erst bei Bedarf geladen und nur im Kapitel Wohnen, mit dem ganzen Profil', () => {
     expect(QUELLE).toMatch(/const WohnkostenInstrument = React\.lazy\(\(\) => import\('\.\/bereiche\/wohnen\/wohnen\.js'\)\.then\(\(m\) => \(\{ default: m\.WohnenZuhause \}\)\)\)/);
     expect(QUELLE).toMatch(/chapter\.key === 'wohnen' && allData && React\.createElement\(React\.Suspense, \{ key: 'wohnkosten'/);
-    expect(QUELLE).toMatch(/React\.createElement\(WohnkostenInstrument, \{ palette, t: tr, wohnen: data, allData, isDarkMode, onNavigate \}\)/);
+    expect(QUELLE).toMatch(/React\.createElement\(WohnkostenInstrument, \{ palette, t: tr, wohnen: data, allData, isDarkMode, onNavigate,\s*angaben: angabenAmBild \}\)/);
+    // Seit 23.11.2026 auch Behörden (zweite Runde): das Objekt steht einmal, beide Orte bekommen es nur mit Szene.
+    expect(QUELLE).toMatch(/const angabenAmBild = wohnSzene \? \{/);
   });
 
   it('oben, gleich nach der ruhigen Zusammenfassung', () => {
@@ -52,13 +54,13 @@ describe('Kapitel Wohnen · Ort im Kapitel', () => {
 });
 
 describe('Kapitel Wohnen · Rechnung aus der einen Monatsrechnung', () => {
-  it('Beispiel Maria: CHF 1’830, 29.5 % von 6’200, frei 2’235 wie im Kapitel Finanzen', () => {
+  it('Beispiel Maria: CHF 1’830, 29.5 % von 6’200, frei 2’006 wie im Kapitel Finanzen', () => {
     const r = wohnkostenRechnung(DEMO_DATA.wohnen, DEMO_DATA);
     expect(r.kosten).toBe(1830);
     expect(r.einkommen).toBe(6200);
     expect(r.anteil.toFixed(1)).toBe('29.5');
     expect(r.ueberDrittel).toBe(false);
-    expect(Math.round(r.frei)).toBe(2235);
+    expect(Math.round(r.frei)).toBe(2006);
   });
 
   it('Nebenerwerb zählt zum Einkommen (eigeneEinnahmen), nicht nur der Lohn', () => {
@@ -92,7 +94,8 @@ describe('Kapitel Wohnen · Rechnung aus der einen Monatsrechnung', () => {
     const html = render(p.wohnen, p);
     expect(html).toContain('budgetSync.availableNeedsNetto');
     expect(html).not.toContain('wohnenInstrument.freiDanach');
-    expect(html).toContain('instrumente.wohnkostenSatzBrutto');
+    // Seit 21.11.2026 kurz unter dem Haus: «vom Bruttoeinkommen» (dieselben Fälle wie wohnkostenSatzKey).
+    expect(html).toContain('wohnenKopf.bezug.brutto');
   });
 });
 
@@ -100,7 +103,8 @@ describe('Kapitel Wohnen · Anzeige', () => {
   it('unter einem Drittel: Faustregel-Satz, über einem Drittel: «Mehr als ein Drittel» in Sand', () => {
     const unten = render(profil().wohnen, profil());
     expect(unten).toContain('wohnenInstrument.faustregel');
-    expect(unten).toContain('wohnenInstrument.titel');
+    // Seit 20.11.2026 stehen die Wohnkosten gross im Kopf (wie Finanzen), nicht mehr unter dem Haus.
+    expect(unten).toMatch(/data-instrument-zahl="wohnkosten-kopf"[^>]*>CHF 1’830/);
     const p = profil({ monthlyIncome: '4000' });
     const oben = render(p.wohnen, p);
     expect(oben).toContain('wohnenInstrument.mehrAlsDrittel');
@@ -119,8 +123,9 @@ describe('Kapitel Wohnen · Anzeige', () => {
     expect(REGLER_MIN).toBe(800);
     expect(REGLER_MAX).toBe(3500);
     const html = render(profil().wohnen, profil());
-    // Seit 18.11.2026 (Bauplan Wohnen) unter «Mehr dazu», zusammen mit Ausland und Kantonskarte.
-    expect(html).toMatch(/<details[^>]*data-teil="wohnen-mehr"[\s\S]*data-teil="miete-ausprobieren"/);
+    // Seit 20.11.2026 offen; seit 21.11.2026 gibt es «Mehr dazu» nicht mehr (Erklärungen unter den Häusern).
+    expect(html.indexOf('data-teil="miete-ausprobieren"')).toBeGreaterThan(-1);
+    expect(html).not.toContain('data-teil="wohnen-mehr"');
     expect(html).not.toMatch(/<details[^>]*open/);
     expect(html).toMatch(/type="range"[^>]*min="800"[^>]*max="3500"/);
     expect(html).toContain('wohnenInstrument.durchspielen');
@@ -165,7 +170,7 @@ describe('Kapitel Wohnen · Randfälle der Fachprüfung', () => {
     expect(r.mitPartner).toBe(true);
     expect(r.einkommen).toBe(4000);
     const html = render(p.wohnen, p);
-    expect(html).toContain('instrumente.wohnkostenSatzEigen');
+    expect(html).toContain('wohnenKopf.bezug.eigen');
     expect(html).toContain('wohnenInstrument.mitPartner');
     expect(html).not.toContain('wohnenInstrument.mehrAlsDrittel');
   });
@@ -177,15 +182,15 @@ describe('Kapitel Wohnen · Randfälle der Fachprüfung', () => {
     expect(r.haushalt).toBe(true);
     expect(r.einkommen).toBe(8000);
     const html = render(p.wohnen, p);
-    expect(html).toContain('instrumente.wohnkostenSatzHaushalt');
+    expect(html).toContain('wohnenKopf.bezug.haushalt');
     expect(html).not.toContain('wohnenInstrument.mitPartner');
   });
 
   it('nur der Nebenerwerb brutto: «teils brutto», nicht «des Bruttoeinkommens»', () => {
     const p = profil({ monthlyIncome: '4000', sideIncome: '800', sideIncomeType: 'brutto' });
     const html = render(p.wohnen, p);
-    expect(html).toContain('instrumente.wohnkostenSatzTeilsBrutto');
-    expect(html).not.toContain('instrumente.wohnkostenSatzBrutto (');
+    expect(html).toContain('wohnenKopf.bezug.gemischt');
+    expect(html).not.toContain('wohnenKopf.bezug.brutto');
   });
 
   it('Eigentum mit Hypothek: Hypothek und Gebäudeversicherung zählen, kein Regler', () => {
@@ -194,7 +199,8 @@ describe('Kapitel Wohnen · Randfälle der Fachprüfung', () => {
     expect(r.eigentum).toBe(true);
     expect(r.kosten).toBe(1500);
     const html = render(p.wohnen, p);
-    expect(html).toContain('wohnenInstrument.titel');
+    // Seit 21.11.2026 als Bestandteil im Kopf: Name darüber, Betrag darunter.
+    expect(html).toMatch(/data-kopf-teil="hypothek"[\s\S]*?wohnenKopf\.teil\.hypothek[\s\S]*?CHF 1’200/);
     expect(html).not.toContain('miete-ausprobieren');
     // «Hypothek vorhanden? Nein»: ein stehengebliebener Betrag zählt nicht.
     const nein = profil({}, { mortgageStatus: 'no', mortgagePayment: '1200' });
@@ -239,7 +245,8 @@ describe('Kapitel Wohnen · Nachzug Fachprüfung', () => {
   // Seit 11.11.2026 (Matrix §10, Regel «Zahl»): unter dem Vergleichshaus die Lage gross, darunter Ihr Betrag in einer Zeile.
   it('Ihr Betrag unter dem Vergleichshaus bricht nicht in sich um', () => {
     const html = render(profil().wohnen, profil());
-    expect(html).toMatch(/data-teil="strasse-betrag"[^>]*white-space:nowrap/);
+    // Seit 21.11.2026 zwei Beträge in der Zeile: jeder bleibt in sich zusammen (geschütztes Leerzeichen).
+    expect(html).toMatch(/data-teil="strasse-betrag"[^>]*>wohnenKopf\.stattSchnitt\(CHF\u00a01’650\|CHF\u00a0\d’\d{3}\)</);
   });
 });
 
@@ -275,13 +282,15 @@ describe('Kapitel Wohnen · Abnahme F6', () => {
   });
   it('Werte am Vergleichshaus mit Tausender-Zeichen', () => {
     const html = render(profil().wohnen, profil());
-    expect(html).toMatch(/data-teil="strasse-betrag"[^>]*>strasse\.eigen: CHF 1’650</);
+    expect(html).toMatch(/data-teil="strasse-betrag"[^>]*>wohnenKopf\.stattSchnitt\(CHF\u00a01’650\|/);
     expect(html).toMatch(/data-teil="fahne-kanton"[^>]*>ZH \d’\d{3}</);
     expect(html).toMatch(/data-teil="fahne-schweiz"[^>]*>CH Ø \d’\d{3}</);
   });
-  // Seit 18.11.2026 trägt die Zeile «Mehr dazu» (mit dem Regler darin) das Zeichen.
-  it('die aufklappbare Zeile «Mehr dazu» zeigt ein «›»', () => {
-    expect(render(profil().wohnen, profil())).toMatch(/<summary[^>]*list-style:none[^>]*>[\s\S]*data-teil="ausprobieren-zeichen"[^>]*>›</);
+  // Seit 21.11.2026 statt «Mehr dazu» je Haus eine Erklärung zum Aufklappen, mit «›».
+  it('die Erklärungen unter den Häusern zeigen ein «›»', () => {
+    const html = render(profil().wohnen, profil());
+    expect(html).toMatch(/<details data-teil="warum-drittel"[^>]*><summary[^>]*list-style:none[^>]*>wohnenKopf\.warumDrittel ›</);
+    expect(html).toMatch(/<details data-teil="wie-verglichen"[^>]*><summary[^>]*list-style:none[^>]*>wohnenKopf\.wieVerglichen ›</);
   });
   it('der neue Hinweis steht in allen fünf Sprachen', () => {
     for (const s of [i18nDe, i18nEn, i18nFr, i18nIt, i18nRm]) {

@@ -60,7 +60,8 @@ export const ErklaerseiteLink = ({ palette, t, view }) => {
 const ATLAS = '/kantonsatlas/#karte-';
 export const ZUM_VERSTEHEN = {
   basis: { seiten: [], karten: [[ATLAS + 'kinderzulage', 'Kinderzulage'], [ATLAS + 'kita', 'Abzug für Kinderbetreuung']] },
-  wohnen: { seiten: [], karten: [[ATLAS + 'miete', 'Miete 3 Zimmer'], [ATLAS + 'leer', 'Leerwohnungsziffer']] },
+  // Wohnen: Miete und Leerwohnungen stehen seit 20.11.2026 als Bilder im Kapitel (Dreier-Set, bereiche/wohnen/zuhause.jsx).
+  wohnen: { seiten: [], karten: [] },
   finanzen: {
     seiten: [['/sozialhilfe/', 'Sozialhilfe'], ['/steuern/', 'Steuern']],
     karten: [[ATLAS + 'steuer', "Steuern bei 80'000 Fr. Lohn"], [ATLAS + 'sozialhilfe', 'Sozialhilfequote']],
@@ -77,9 +78,27 @@ const kleinerLink = (palette, t, href, name) => React.createElement(ExternerLink
   style: { ...linkStil(palette), display: 'inline-block', minHeight: '44px', lineHeight: '44px', marginRight: space.md + 'px' },
 }, name);
 
-export const ZumVerstehen = ({ palette, t, kapitel }) => {
+// Finanzen zeigt die Links als Bild (Stebler Studios 20.11.2026, B1): Seitenzeichen-Kacheln und Münz-Kachelkarten,
+// nachgeladen aus bereiche/finanzen/verstehen.jsx. Solange es lädt oder falls es scheitert, stehen die Textlinks da.
+const FinanzenVerstehen = React.lazy(() => import('../bereiche/finanzen/verstehen.jsx'));
+class TextRueckfall extends React.Component {
+  constructor(props) { super(props); this.state = { fehler: false }; }
+  static getDerivedStateFromError() { return { fehler: true }; }
+  render() { return this.state.fehler ? this.props.rueckfall : this.props.children; }
+}
+
+export const ZumVerstehen = ({ palette, t, kapitel, kanton, isDarkMode }) => {
   const z = ZUM_VERSTEHEN[kapitel];
-  if (!z) return null;
+  if (!z || z.seiten.length + z.karten.length === 0) return null;
+  if (kapitel === 'finanzen') {
+    const text = React.createElement(ZumVerstehenText, { palette, t, z });
+    return React.createElement(TextRueckfall, { rueckfall: text },
+      React.createElement(React.Suspense, { fallback: text }, React.createElement(FinanzenVerstehen, { palette, t, kanton, isDarkMode })));
+  }
+  return React.createElement(ZumVerstehenText, { palette, t, z });
+};
+
+const ZumVerstehenText = ({ palette, t, z }) => {
   const titel = (schluessel) => React.createElement('h4', { style: { margin: space.sm + 'px 0 0', fontSize: text.sm, fontWeight: weight.semi, color: palette.text } }, t(schluessel));
   const zeile = (liste) => React.createElement('p', { lang: 'de', style: { margin: 0, fontSize: text.sm } }, liste.map(([href, name]) => kleinerLink(palette, t, href, name)));
   return React.createElement('section', { 'data-teil': 'zum-verstehen', style: { marginTop: space.lg + 'px' } },

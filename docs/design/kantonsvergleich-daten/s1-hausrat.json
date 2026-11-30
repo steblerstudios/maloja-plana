@@ -1,0 +1,303 @@
+{
+ "thema": "Obligatorische Feuerversicherung des Hausrats (Fahrhabe, Mobiliar) je Kanton",
+ "erhoben": "2026-11-29",
+ "methode": "Gesetzestexte direkt aus den kantonalen Gesetzessammlungen (LexWork-/clex-API, RSJU-PDF, BLV-VD-API, RSN-HTML) und LexFind-Suche. Die Titelsuche über LexFind wurde gegen die bekannten Fälle FR, JU und VD geprüft und fand alle drei. NW steht im Gesetz über die Sachversicherung und wurde über den Volltext gefunden.",
+ "status_werte": [
+  "pflicht_monopol",
+  "pflicht_frei",
+  "keine_pflicht",
+  null
+ ],
+ "beleg_art": {
+  "positiv": "Pflicht steht wörtlich im Gesetz",
+  "negativ": "Keine Pflicht gefunden, also Beleg durch Abwesenheit. Keine ausdrückliche Gesetzesaussage «keine Pflicht»."
+ },
+ "kantone": [
+  {
+   "kanton": "ZH",
+   "status": "keine_pflicht",
+   "beleg_art": "negativ",
+   "sicherheit": "hoch",
+   "erlass": "Gesetz über die Gebäudeversicherung (GebVG), LS 862.1",
+   "artikel": "§ 2 (Anstalt versichert die Gebäude), § 3 Abs. 1 lit. c (nur Löschbeiträge der Mobiliarversicherungen)",
+   "stand": "laut LexFind geltende Fassung, abgerufen 29.11.2026",
+   "url": "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung/zhlex-ls/erlass-862_1-1975_03_02-1976_01_01-108.html",
+   "notiz": "Kein Obligatorium gefunden. Beleg ist ein Negativbefund: Gesetz über die Gebäudeversicherung gelesen (keine Pflicht für Fahrhabe/Mobiliar) und Volltext-/Titelsuche der Gesetzessammlung ohne Pflicht-Erlass. Suche über LexFind (Fahrhabe, Mobiliarversicherung, Hausratversicherung)."
+  },
+  {
+   "kanton": "BE",
+   "status": "keine_pflicht",
+   "beleg_art": "negativ",
+   "sicherheit": "hoch",
+   "erlass": "Gebäudeversicherungsgesetz (GVG), BSG 873.11",
+   "artikel": "Präventionsbeitrag-Artikel: private Gesellschaften, die Fahrhabe versichern, zahlen Beiträge (Artikelnummer nicht notiert)",
+   "stand": "in Kraft seit 01.04.2021",
+   "url": "https://www.belex.sites.be.ch/app/de/texts_of_law/873.11",
+   "notiz": "Kein Obligatorium gefunden. Beleg ist ein Negativbefund: Gesetz über die Gebäudeversicherung gelesen (keine Pflicht für Fahrhabe/Mobiliar) und Volltext-/Titelsuche der Gesetzessammlung ohne Pflicht-Erlass. Fahrhabe wird privat versichert. Der JU-Erlass von 1978 stammt aus der Berner Zeit; in BE heute keine geltende Mobiliar-Pflicht gefunden."
+  },
+  {
+   "kanton": "LU",
+   "status": "keine_pflicht",
+   "beleg_art": "negativ",
+   "sicherheit": "hoch",
+   "erlass": "Gebäudeversicherungsgesetz (GVG), SRL 750",
+   "artikel": "—",
+   "stand": "in Kraft seit 01.03.2017",
+   "url": "https://srl.lu.ch/app/de/texts_of_law/750",
+   "notiz": "Kein Obligatorium gefunden. Beleg ist ein Negativbefund: Gesetz über die Gebäudeversicherung gelesen (keine Pflicht für Fahrhabe/Mobiliar) und Volltext-/Titelsuche der Gesetzessammlung ohne Pflicht-Erlass."
+  },
+  {
+   "kanton": "UR",
+   "status": "keine_pflicht",
+   "beleg_art": "negativ",
+   "sicherheit": "mittel",
+   "erlass": "Gesetz über den Feuerschutz (FSG), RB 30.3111",
+   "artikel": "Art. zum Feuerlöschfonds (Beiträge der Feuerversicherungsgesellschaften)",
+   "stand": "in Kraft seit 01.01.1997",
+   "url": "https://rechtsbuch.ur.ch/app/de/texts_of_law/30.3111",
+   "notiz": "Keine kantonale Gebäudeversicherung. Volltextsuche rechtsbuch.ur.ch nach Fahrhabe, Mobiliarversicherung, Hausratversicherung: kein Pflicht-Erlass."
+  },
+  {
+   "kanton": "SZ",
+   "status": "keine_pflicht",
+   "beleg_art": "negativ",
+   "sicherheit": "mittel",
+   "erlass": "Gesetz über die obligatorische Versicherung der Gebäude gegen Feuer- und Elementarschäden, SRSZ 531.110",
+   "artikel": "— (regelt nur Gebäude)",
+   "stand": "laut LexFind geltende Fassung, abgerufen 29.11.2026",
+   "url": "https://www.lexfind.ch/tol/16786/de",
+   "notiz": "Keine kantonale Gebäudeversicherung. LexFind-Volltextsuche SZ nach Fahrhabe, Mobiliarversicherung, Hausratversicherung: 0 Treffer."
+  },
+  {
+   "kanton": "OW",
+   "status": "keine_pflicht",
+   "beleg_art": "negativ",
+   "sicherheit": "mittel",
+   "erlass": "Feuerwehrgesetz (FeWG), GDB 546.1",
+   "artikel": "Beitragsartikel: Versicherungssumme der Gebäude- und Fahrhabe-Versicherungen der Gesellschaften",
+   "stand": "in Kraft seit 01.01.2009",
+   "url": "http://gdb.ow.ch/app/de/texts_of_law/546.1",
+   "notiz": "Keine kantonale Gebäudeversicherung. Fahrhabe nur als Bemessungsgrundlage für Beiträge der Versicherer erwähnt. Volltextsuche ohne Pflicht-Erlass."
+  },
+  {
+   "kanton": "NW",
+   "status": "pflicht_monopol",
+   "beleg_art": "positiv",
+   "sicherheit": "hoch",
+   "erlass": "Gesetz über die Nidwaldner Sachversicherung (NSVG), NG 867.1",
+   "artikel": "Art. 27 «Versicherungspflicht und Monopol»: «Sämtliche im Kanton gelegenen beweglichen Sachen sind bei der NSV … zu versichern.»",
+   "stand": "in Kraft seit 01.10.2020",
+   "url": "https://gesetze.nw.ch/app/de/texts_of_law/867.1",
+   "notiz": "Feuer und Elementar. Ausnahmen in Art. 27 Abs. 2 (u. a. Bargeld, Wertschriften). Bestätigt durch https://www.sichere-sache.ch/de/home."
+  },
+  {
+   "kanton": "GL",
+   "status": "keine_pflicht",
+   "beleg_art": "negativ",
+   "sicherheit": "hoch",
+   "erlass": "Gesetz über die Kantonale Sachversicherung Glarus (SachVG), GS V D/1/1",
+   "artikel": "Art. 55: Glarnersach versichert Fahrhabe «im Wettbewerb mit den privaten Versicherungsgesellschaften»",
+   "stand": "in Kraft seit 01.03.2024",
+   "url": "https://gesetze.gl.ch/app/de/texts_of_law/V-D.1.1",
+   "notiz": "Kein Obligatorium gefunden. Beleg ist ein Negativbefund: Gesetz über die Gebäudeversicherung gelesen (keine Pflicht für Fahrhabe/Mobiliar) und Volltext-/Titelsuche der Gesetzessammlung ohne Pflicht-Erlass. Falle: Die kantonale Anstalt bietet Hausrat an, aber freiwillig und im Wettbewerb."
+  },
+  {
+   "kanton": "ZG",
+   "status": "keine_pflicht",
+   "beleg_art": "negativ",
+   "sicherheit": "hoch",
+   "erlass": "Gesetz über die Gebäudeversicherung (GebVG), BGS 722.11",
+   "artikel": "nur Abgrenzung Gebäude/Mobiliar",
+   "stand": "in Kraft seit 01.01.2024",
+   "url": "https://bgs.zg.ch/app/de/texts_of_law/722.11",
+   "notiz": "Kein Obligatorium gefunden. Beleg ist ein Negativbefund: Gesetz über die Gebäudeversicherung gelesen (keine Pflicht für Fahrhabe/Mobiliar) und Volltext-/Titelsuche der Gesetzessammlung ohne Pflicht-Erlass."
+  },
+  {
+   "kanton": "FR",
+   "status": "pflicht_frei",
+   "beleg_art": "positiv",
+   "sicherheit": "hoch",
+   "erlass": "Loi sur l'assurance obligatoire du mobilier contre l'incendie / Gesetz über die obligatorische Versicherung der Fahrhabe gegen Feuerschäden, SGF 732.2.1 (vom 03.02.1966)",
+   "artikel": "Art. 1 (Pflicht für Fahrhabe gegen Feuer und Elementar), Art. 3 (Pflicht beim Eigentümer bzw. Haushaltvorstand), Art. 4 Abs. 1 (nur bei privaten, vom Bundesrat konzessionierten Gesellschaften)",
+   "stand": "Fassung in Kraft seit 01.01.2011",
+   "url": "https://bdlf.fr.ch/app/fr/texts_of_law/732.2.1",
+   "notiz": "Pflicht, aber frei bei privaten Versicherern. Separater Erlass, nicht im ECAB-Gesetz (LECAB 732.1.1, Art. 81 verweist nur darauf). Ausnahmen in Art. 2."
+  },
+  {
+   "kanton": "SO",
+   "status": "keine_pflicht",
+   "beleg_art": "negativ",
+   "sicherheit": "hoch",
+   "erlass": "Gebäudeversicherungsgesetz (GVG), BGS 618.111",
+   "artikel": "—",
+   "stand": "in Kraft seit 01.01.2025",
+   "url": "https://bgs.so.ch/app/de/texts_of_law/618.111",
+   "notiz": "Kein Obligatorium gefunden. Beleg ist ein Negativbefund: Gesetz über die Gebäudeversicherung gelesen (keine Pflicht für Fahrhabe/Mobiliar) und Volltext-/Titelsuche der Gesetzessammlung ohne Pflicht-Erlass."
+  },
+  {
+   "kanton": "BS",
+   "status": "keine_pflicht",
+   "beleg_art": "negativ",
+   "sicherheit": "hoch",
+   "erlass": "Gebäudeversicherungsgesetz, SG 695.100",
+   "artikel": "—",
+   "stand": "in Kraft seit 01.01.2020",
+   "url": "https://www.gesetzessammlung.bs.ch/app/de/texts_of_law/695.100",
+   "notiz": "Kein Obligatorium gefunden. Beleg ist ein Negativbefund: Gesetz über die Gebäudeversicherung gelesen (keine Pflicht für Fahrhabe/Mobiliar) und Volltext-/Titelsuche der Gesetzessammlung ohne Pflicht-Erlass."
+  },
+  {
+   "kanton": "BL",
+   "status": "keine_pflicht",
+   "beleg_art": "negativ",
+   "sicherheit": "hoch",
+   "erlass": "Gebäudeversicherungsgesetz Basel-Landschaft (GVG BL), SGS 350",
+   "artikel": "—",
+   "stand": "in Kraft seit 01.01.2023",
+   "url": "https://bl.clex.ch/app/de/texts_of_law/350",
+   "notiz": "Kein Obligatorium gefunden. Beleg ist ein Negativbefund: Gesetz über die Gebäudeversicherung gelesen (keine Pflicht für Fahrhabe/Mobiliar) und Volltext-/Titelsuche der Gesetzessammlung ohne Pflicht-Erlass."
+  },
+  {
+   "kanton": "SH",
+   "status": "keine_pflicht",
+   "beleg_art": "negativ",
+   "sicherheit": "hoch",
+   "erlass": "Gesetz über die Gebäudeversicherung (GebVG), SHR 960.100",
+   "artikel": "—",
+   "stand": "in Kraft seit 01.01.2018",
+   "url": "https://rechtsbuch.sh.ch/app/de/texts_of_law/960.100",
+   "notiz": "Kein Obligatorium gefunden. Beleg ist ein Negativbefund: Gesetz über die Gebäudeversicherung gelesen (keine Pflicht für Fahrhabe/Mobiliar) und Volltext-/Titelsuche der Gesetzessammlung ohne Pflicht-Erlass."
+  },
+  {
+   "kanton": "AR",
+   "status": "keine_pflicht",
+   "beleg_art": "negativ",
+   "sicherheit": "hoch",
+   "erlass": "Gesetz über die Gebäude- und Grundstückversicherung (Assekuranzgesetz), bGS 862.1",
+   "artikel": "—",
+   "stand": "in Kraft seit 01.01.2020",
+   "url": "https://ar.clex.ch/app/de/texts_of_law/862.1",
+   "notiz": "Kein Obligatorium gefunden. Beleg ist ein Negativbefund: Gesetz über die Gebäudeversicherung gelesen (keine Pflicht für Fahrhabe/Mobiliar) und Volltext-/Titelsuche der Gesetzessammlung ohne Pflicht-Erlass."
+  },
+  {
+   "kanton": "AI",
+   "status": "keine_pflicht",
+   "beleg_art": "negativ",
+   "sicherheit": "mittel",
+   "erlass": "Feuerschutzgesetz (FSG), GS 963.100",
+   "artikel": "— (Fahrhabe nur im Brandschutz-Zusammenhang erwähnt)",
+   "stand": "in Kraft seit 01.01.2007",
+   "url": "https://ai.clex.ch/app/de/texts_of_law/963.100",
+   "notiz": "Keine kantonale Gebäudeversicherung. Volltextsuche ai.clex.ch nach Mobiliarversicherung, Hausratversicherung, Fahrhabeversicherung: 0 Treffer."
+  },
+  {
+   "kanton": "SG",
+   "status": "keine_pflicht",
+   "beleg_art": "negativ",
+   "sicherheit": "hoch",
+   "erlass": "Gesetz über die Gebäudeversicherung (GVG), sGS 873.1",
+   "artikel": "—",
+   "stand": "in Vollzug seit 01.01.2023",
+   "url": "https://www.gesetzessammlung.sg.ch/app/de/texts_of_law/873.1",
+   "notiz": "Kein Obligatorium gefunden. Beleg ist ein Negativbefund: Gesetz über die Gebäudeversicherung gelesen (keine Pflicht für Fahrhabe/Mobiliar) und Volltext-/Titelsuche der Gesetzessammlung ohne Pflicht-Erlass."
+  },
+  {
+   "kanton": "GR",
+   "status": "keine_pflicht",
+   "beleg_art": "negativ",
+   "sicherheit": "hoch",
+   "erlass": "Gesetz über die Gebäudeversicherung im Kanton Graubünden (GebVG), BR 830.100",
+   "artikel": "Art. 46 (nur Abgrenzung Gebäude/Fahrhabe)",
+   "stand": "in Kraft seit 01.10.2022",
+   "url": "https://www.gr-lex.gr.ch/app/de/texts_of_law/830.100",
+   "notiz": "Kein Obligatorium gefunden. Beleg ist ein Negativbefund: Gesetz über die Gebäudeversicherung gelesen (keine Pflicht für Fahrhabe/Mobiliar) und Volltext-/Titelsuche der Gesetzessammlung ohne Pflicht-Erlass."
+  },
+  {
+   "kanton": "AG",
+   "status": "keine_pflicht",
+   "beleg_art": "negativ",
+   "sicherheit": "hoch",
+   "erlass": "Gesetz über die Gebäudeversicherung (GebVG), SAR 673.100",
+   "artikel": "Beitragsartikel: Versicherer, die im Aargau Fahrhabe gegen Feuer versichern, zahlen 0.05 ‰ (Artikelnummer nicht notiert)",
+   "stand": "in Kraft seit 01.01.2022",
+   "url": "https://gesetzessammlungen.ag.ch/app/de/texts_of_law/673.100",
+   "notiz": "Kein Obligatorium gefunden. Beleg ist ein Negativbefund: Gesetz über die Gebäudeversicherung gelesen (keine Pflicht für Fahrhabe/Mobiliar) und Volltext-/Titelsuche der Gesetzessammlung ohne Pflicht-Erlass."
+  },
+  {
+   "kanton": "TG",
+   "status": "keine_pflicht",
+   "beleg_art": "negativ",
+   "sicherheit": "hoch",
+   "erlass": "Gesetz über die Gebäudeversicherung (GebG), RB 956.1",
+   "artikel": "—",
+   "stand": "in Kraft seit 01.01.2021",
+   "url": "https://www.rechtsbuch.tg.ch/app/de/texts_of_law/956.1",
+   "notiz": "Kein Obligatorium gefunden. Beleg ist ein Negativbefund: Gesetz über die Gebäudeversicherung gelesen (keine Pflicht für Fahrhabe/Mobiliar) und Volltext-/Titelsuche der Gesetzessammlung ohne Pflicht-Erlass."
+  },
+  {
+   "kanton": "TI",
+   "status": "keine_pflicht",
+   "beleg_art": "negativ",
+   "sicherheit": "mittel",
+   "erlass": null,
+   "artikel": null,
+   "stand": null,
+   "url": "https://www.lexfind.ch",
+   "notiz": "Keine kantonale Gebäudeversicherung. LexFind-Suche TI (mobilia, assicurazione mobiliare, Titel incendi/assicurazione): kein Erlass zur Hausrat-Versicherung. Status beruht nur auf dieser Suche."
+  },
+  {
+   "kanton": "VD",
+   "status": "pflicht_monopol",
+   "beleg_art": "positiv",
+   "sicherheit": "hoch",
+   "erlass": "Loi concernant l'assurance des bâtiments et du mobilier contre l'incendie et les éléments naturels (LAIEN), BLV 963.41 (vom 17.11.1952)",
+   "artikel": "Art. 6a Abs. 1: «Tous les biens mobiliers sont obligatoirement soumis à l'assurance.» Art. 15 Abs. 1: Versicherung bei einer anderen Gesellschaft verboten.",
+   "stand": "Fassung in Kraft seit 01.03.2026",
+   "url": "https://prestations.vd.ch/pub/blv-publication/actes/consolide/963.41?key=1622445836967&id=6752fd2c-215b-4dff-9bd6-e0e0587e2cd4",
+   "notiz": "Monopol der ECA. Gilt laut ECA auch für Mieter, Untermieter, WG usw. (https://www.eca-vaud.ch/assurances/assurance-mobilier-menage/). Freiwillig versichert sind nach Art. 6a Abs. 2 u. a. Bargeld, Sammlungen und Schmuck."
+  },
+  {
+   "kanton": "VS",
+   "status": "keine_pflicht",
+   "beleg_art": "negativ",
+   "sicherheit": "mittel",
+   "erlass": null,
+   "artikel": null,
+   "stand": null,
+   "url": "https://lex.vs.ch",
+   "notiz": "Keine kantonale Gebäudeversicherung. Volltextsuche lex.vs.ch (mobilier, assurance mobilière) und LexFind-Titelsuche: kein Erlass zur Hausrat-Versicherung."
+  },
+  {
+   "kanton": "NE",
+   "status": "keine_pflicht",
+   "beleg_art": "negativ",
+   "sicherheit": "mittel",
+   "erlass": "Loi sur la préservation et l'assurance des bâtiments (LAB), RSN 863.10",
+   "artikel": "Art. 1 und Art. 12: Pflicht nur für Gebäude",
+   "stand": "in Kraft seit 01.01.2017",
+   "url": "https://rsn.ne.ch/DATA/program/books/rsne/htm/863.10.htm",
+   "notiz": "LAB enthält keine Mobiliar-Pflicht. Kein separates Mobiliar-Gesetz in der LexFind-Titelsuche gefunden."
+  },
+  {
+   "kanton": "GE",
+   "status": "keine_pflicht",
+   "beleg_art": "negativ",
+   "sicherheit": "mittel",
+   "erlass": null,
+   "artikel": null,
+   "stand": null,
+   "url": "https://silgeneve.ch",
+   "notiz": "Keine kantonale Gebäudeversicherung. LexFind-Titel- und Volltextsuche GE: einzig B 4 25.04 (Brandversicherung der Staatsgüter), sonst kein Erlass zur Hausrat-Versicherung."
+  },
+  {
+   "kanton": "JU",
+   "status": "pflicht_frei",
+   "beleg_art": "positiv",
+   "sicherheit": "hoch",
+   "erlass": "Loi sur l'assurance mobilière contre l'incendie, RSJU 873.21 (vom 06.12.1978)",
+   "artikel": "Art. 1 (Pflicht), Art. 3 (Eigentümer, Haushaltvorstand, Arbeitgeber), Art. 4 (Nachweis bei der Gemeinde innert 2 Monaten), Art. 6 Abs. 1 (bei vom Bundesrat konzessionierten Gesellschaften)",
+   "stand": "Fassung in Kraft seit 01.01.2008 (laut PDF-Dateiname)",
+   "url": "https://rsju.jura.ch/fr/viewdocument.html?idn=20179&id=26507",
+   "notiz": "Pflicht, aber frei bei privaten Versicherern. Deckt nur Feuer (nicht Elementar wie FR). Dazu Vertrag RSJU 873.261 zwischen Kanton und Versicherern. Die Gemeinden kontrollieren."
+  }
+ ]
+}

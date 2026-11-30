@@ -6,7 +6,7 @@ import { Icon, hinweisZeichen, aufklappZeichen } from '../IconSystem.jsx';
 import { text, weight, leading, space, radius, visuallyHiddenStyle } from '../config/tokens.js';
 import { NA_FELD, naUmschalten, trifftNichtZu } from '../utils/vollstaendigkeit.js';
 import { CHAPTER_KEYS } from '../config/constants.js';
-import { SCENARIOS, bereitschaft, angabeBereit, VORSORGE, vorsorgeEintragGeregelt, BereitZuhause, GesundheitKoffer, GesundheitZuhause } from '../bereiche/notfall/notfall.js';
+import { SCENARIOS, bereitschaft, angabeBereit, VORSORGE, vorsorgeEintragGeregelt, GesundheitKoffer, GesundheitZuhause } from '../bereiche/notfall/notfall.js';
 
 // Kapitel Notfall · «ein Ort» (Fassung 6, Runde 9, Entwurf AE, Entscheid Stebler Studios 24.10.2026; gebaut Abnahme
 // 25.10.2026). Das Kapitel ist der eine Notfall-Ort; der frühere Einstieg (#/notfalleinstieg) leitet hierher.
@@ -94,6 +94,9 @@ export const NotfallErnstfallKnopf = ({ palette, t, onNavigate }) => {
         h('small', { style: { display: 'block', fontSize: text.xs, color: '#fff', lineHeight: leading.normal } }, t('notfallKapitel.ernstfallSub'))),
       h('span', { 'aria-hidden': 'true', style: { color: '#fff', fontSize: text.lg } }, '›')));
 };
+
+// Die Teile ① ② ③ (19.11.2026) sind seit 20.11.2026 weg (Stebler Studios, Probe «wie Wohnen» → «Ja, A fertig machen»): keine
+// Nummern mehr, der Koffer steht oben wie die Strasse bei Wohnen.
 
 export const NotfallImKapitel = ({ palette, t, data, chapters, onNavigate, onUpdate, demoMode, zumFeld, onKarteDrucken, karteMoeglich, karteVorschau }) => {
   const [eingaben, setEingaben] = useState({});
@@ -211,8 +214,7 @@ export const NotfallImKapitel = ({ palette, t, data, chapters, onNavigate, onUpd
   });
   const bereit = h('section', { 'data-teil': 'notfall-bereit', 'aria-labelledby': 'mp-notfall-bereit' },
     h('h3', { id: 'mp-notfall-bereit', style: kapH }, t('notfallKapitel.bereitTitel')),
-    // Bauplan (18.11.2026): Herz mit Puls gross, darunter die Zahl (Regel «Zahl») — dasselbe Bild wie die Kachel.
-    h(BereitZuhause, { palette, t, data: alle }),
+    // Probe «wie Wohnen» (20.11.2026): Herz und Zahl stehen im Koffer (Strasse); hier nur, was fehlt.
     stand.fehlend.length === 0
       ? h('p', { style: { fontSize: text.sm, color: palette.sageDeep || palette.text, margin: '0 0 ' + space.sm + 'px' } }, t('notfallEinstieg.allDone'))
       : stand.fehlend.map(fehlZeile),
@@ -258,8 +260,15 @@ export const NotfallImKapitel = ({ palette, t, data, chapters, onNavigate, onUpd
     if (!v) return t('notfallKapitel.nichtErfasst');
     return t('chapters.' + kapitel + '.fields.' + k + '.options.' + v) || v;
   };
+  // Gestalt wie TeilTitel (bereiche/notfall/zuhause.jsx); hier ausgeschrieben, weil der Wächter vorsorgeRueckweg die
+  // Überschrift als h('h3', { id: 'mp-notfall-vorsorge' … }) im Quelltext verlangt.
+  const teil3Stil = { display: 'flex', alignItems: 'center', gap: space.sm + 'px', margin: space.xl + 'px 0 ' + space.sm + 'px', paddingTop: space.lg + 'px',
+    borderTop: '1px solid ' + palette.border, fontSize: text.lg, fontWeight: weight.semi, color: palette.text, scrollMarginTop: 'var(--mp-sprungabstand)' };
   const vorsorge = h('section', { 'data-teil': 'notfall-vorsorge', 'aria-labelledby': 'mp-notfall-vorsorge' },
-    h('h3', { id: 'mp-notfall-vorsorge', tabIndex: -1, style: kapH }, t('notfallKapitel.vorsorgeTitel')),
+    // Teil ③ «Vorsorge und Angaben»: die Überschrift der Vorsorge ist der Titel des Teils; die Angaben (Formular des
+    // Kapitels) folgen gleich darunter. Gleiche Gestalt wie TeilTitel, als h3 mit dieser id (Sprungmarke).
+    h('h3', { id: 'mp-notfall-vorsorge', tabIndex: -1, style: teil3Stil },
+      h('span', { style: { color: palette.text } }, t('notfallKapitel.teilVorsorge'))),
     h('p', { style: { ...klein, margin: '0 0 ' + space.sm + 'px' } }, t('notfallKapitel.vorsorgeSatz'), ' ',
       h('span', { style: { color: palette.text } }, t('notfallKapitel.geregelt', { n: geregelt, total: VORSORGE.length }))),
     h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: space.sm + 'px' } },
@@ -304,11 +313,21 @@ export const NotfallImKapitel = ({ palette, t, data, chapters, onNavigate, onUpd
       nf.patientenverfuegung === 'yes' && h('button', { type: 'button', className: 'mp-link', onClick: () => onNavigate('patientenverfuegung'), style: { ...wegLink, marginTop: space.xs + 'px' } }, t('nav.crosslink.pvHint') + ' ›'))
   );
 
-  // Kapitel Gesundheit und Arztkoffer sind seit 18.11.2026 eine Seite (Sophie: «wollen wir die seiten vereinen?»):
-  // Ernstfall zuoberst, dann der offene Koffer, dann die drei Fragen (Franchise, Als Nächstes fällig, Bereit).
-  const koffer = h(GesundheitKoffer, { palette, t, onNavigate });
-  const gesundheit = h(GesundheitZuhause, { palette, t, data: alle, onNavigate });
-  return h('div', { 'data-teil': 'notfall-ort', style: { marginBottom: space.lg + 'px' } }, ernstfall, koffer, gesundheit, bereit, unterlagen, vorsorge);
+  // Kapitel Gesundheit und Arztkoffer sind seit 18.11.2026 eine Seite (Stebler Studios: «wollen wir die seiten vereinen?»).
+  // Seit 19.11.2026 in drei Teilen (Stebler Studios, «A · Drei Teile»): ① Im Notfall — Anrufen, Krise, Bereit, Unterlagen ·
+  // ② Arztkoffer — Fächer, Franchise, Als Nächstes fällig · ③ Vorsorge und Angaben — Vorsorge, darunter das Formular.
+  // Die Krise bleibt vor «Bereit» (Lebenslagen C1+C2): sie soll ohne Scrollen erreichbar sein.
+  // Stebler Studios 20.11.2026, «B · Zahlen oben, Fächer unten»: alles im Koffer — Franchise und Als Nächstes fällig im Deckel,
+  // die Fächer im Boden, darunter nichts mehr.
+  // Probe «wie Wohnen» (Stebler Studios 20.11.2026, «zeig mal A»): wie die Strasse bei Wohnen steht der Koffer ganz oben, mit allen
+  // drei Fragen im Deckel (Herz · Thermometer · Kalenderblatt), die Fächer im Boden. Danach Anrufen und Krise, was für
+  // «Bereit» fehlt, Unterlagen, Vorsorge. Keine Nummern. Der Ernstfall-Knopf bleibt oben angeheftet (ChapterView).
+  const koffer = h(GesundheitKoffer, { palette, t, onNavigate, nr: null,
+    stand: h(GesundheitZuhause, { palette, t, data: alle, onNavigate, imKoffer: true, mitBereit: true, zuBereit: () => springeZuAnker('mp-notfall-bereit') }) });
+  return h('div', { 'data-teil': 'notfall-ort', style: { marginBottom: space.lg + 'px' } },
+    h('section', { 'data-teil': 'teil-koffer', 'aria-labelledby': 'mp-gesundheit-koffer-titel' }, koffer),
+    h('section', { 'data-teil': 'teil-notfall', 'aria-labelledby': 'mp-notfall-bereit' }, ernstfall, bereit, unterlagen),
+    vorsorge);
 };
 
 export default NotfallImKapitel;
