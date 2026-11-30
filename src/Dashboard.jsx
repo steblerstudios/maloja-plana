@@ -3,6 +3,7 @@ import Icons from './IconKern.jsx';
 import { ansichtIkon } from './config/ansichtenRegister.js';
 import { text, weight, leading, space, radius, ease, duration } from './config/tokens.js';
 import { PanelTitle, Eyebrow } from './components/Heading.jsx';
+import Fehlergrenze from './components/Fehlergrenze.jsx';
 import { SecondaryButton, knopfStil, linkStil } from './components/PrimaryButton.jsx';
 import { getCantonName } from './config/kantonPLZ.js';
 import { loadReminders } from './utils/reminders.js';
@@ -422,8 +423,10 @@ export const DashboardComplete = ({ palette, t, chapters, data, onSelectChapter,
           { titel: t('dashboard.tierProtective'), kapitel: [5, 6] },
         ],
         zusammenfassung: (key) => buildSnippet(key, data[key] || {}, data, t, lang),
-        instrumentFuer: (key) => INSTRUMENTE_JE_KAPITEL[key] && React.createElement(React.Suspense, { fallback: null },
-          React.createElement(InstrumentePanel, { palette, t, data, onNavigate, nur: INSTRUMENTE_JE_KAPITEL[key], dokumente, grundordnungStand: mvo })),
+        // Fehler nur im betroffenen Teil (30.11.2026): ein Instrument, das an einer Angabe scheitert,
+        // nimmt die übrigen Kapitelzeilen nicht mit.
+        instrumentFuer: (key) => INSTRUMENTE_JE_KAPITEL[key] && React.createElement(Fehlergrenze, { palette, t, klein: true }, React.createElement(React.Suspense, { fallback: null },
+          React.createElement(InstrumentePanel, { palette, t, data, onNavigate, nur: INSTRUMENTE_JE_KAPITEL[key], dokumente, grundordnungStand: mvo }))),
       })
     ),
     // Zugang zum Lebens-Obstgarten — ruhige, sichtbare Einladung direkt unter dem
@@ -479,8 +482,8 @@ export const DashboardComplete = ({ palette, t, chapters, data, onSelectChapter,
         style: { ...linkStil(palette), display: 'inline-flex', alignItems: 'center', minHeight: '44px', margin: '0 0 ' + space.sm + 'px', fontSize: text.sm },
       }, t('gepaeck.menuAlle'), React.createElement('span', { 'aria-hidden': 'true' }, ' ›')),
       // Werkzeuggruppen laden nach (components/WerkzeugGruppen.jsx, 06.11.2026) — Startbündel.
-      React.createElement(React.Suspense, { fallback: null },
-        React.createElement(WerkzeugGruppen, { palette, t, simpleView, onNavigate, onSelectChapter, chapters }))
+      React.createElement(Fehlergrenze, { palette, t, klein: true }, React.createElement(React.Suspense, { fallback: null },
+        React.createElement(WerkzeugGruppen, { palette, t, simpleView, onNavigate, onSelectChapter, chapters })))
     ),
 
     // ─── Was steht mir zu? — ein Block (seit 25.09.2026) ──

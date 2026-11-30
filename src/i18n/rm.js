@@ -3400,6 +3400,8 @@ export default {
     nachladen: { sie: 'Questa part n’ha betg pudì vegnir chargiada per il mument. Vossas datas èn memorisadas a moda segira.', du: 'Questa part n’ha betg pudì vegnir chargiada per il mument. Tias datas èn memorisadas a moda segira.' },
     // TODO(rm): provisorisch — Gegenlese (Nachladen, 30.11.2026)
     nochEinmal: 'Empruvar anc ina giada',
+    // TODO(rm): provisorisch — Gegenlese (Fehler im Teil, 30.11.2026)
+    teil: { sie: 'Questa part na po betg vegnir mussada per il mument. Il rest da la pagina funcziuna, Vossas datas èn segiras.', du: 'Questa part na po betg vegnir mussada per il mument. Il rest da la pagina funcziuna, Tias datas èn segiras.' },
   },
 
   storage: {
@@ -7321,6 +7323,8 @@ export default {
     emptyTitle: 'Nagins resultats',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
     empty: { sie: 'Nagut chattà per «{query}». Empruvai in auter term.', du: 'Nagut chattà per «{query}». Emprova in auter term.' },
+    // TODO(rm): provisorisch — Gegenlese (Suche ohne Treffer, 30.11.2026)
+    zumRucksack: 'Tut ils eveniments da la vita en il sac à dos',
     toolsTitle: 'Utensils',
     chaptersTitle: 'Chapitels',
   },
@@ -8086,7 +8090,8 @@ export default {
     exportIcsHint: { sie: 'Surpigliai Vossas commemoraziuns en il chalender da Voss telefon u computer.', du: 'Surpiglia Tias commemoraziuns en il chalender da Tes telefon u computer.' },
     editReminder: 'Modifitgar la commemoraziun',
     noRemindersTitle: 'Anc nagut planisà',
-    noReminders: { sie: 'Anc naginas commemoraziuns. Agiuntai Vossa emprima commemoraziun per restar organisà.', du: 'Anc naginas commemoraziuns. Agiunta Tia emprima commemoraziun per restar organisà.' },
+    // TODO(rm): provisorisch — Gegenlese (Kalender leer, 30.11.2026)
+    noReminders: { sie: 'Anc naginas commemoraziuns. Agiuntai survart in emprim termin.', du: 'Anc naginas commemoraziuns. Agiunta survart in emprim termin.' },
     today: 'Oz',
     thisWeek: "Quest'emna",
     thisMonth: 'Quest mais',

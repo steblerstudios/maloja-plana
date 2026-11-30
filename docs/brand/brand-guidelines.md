@@ -631,6 +631,13 @@ werden. Stand 11.11.:
   (`CalmLoader`) bleibt für kleine nachgeladene Teile. Scheitert das Nachladen, sagt die Fehlergrenze genau das
   und bietet «Noch einmal versuchen» mit echtem neuem Versuch (`nachladenNeuVersuchen`, `i18n/index.js`).
   Wächter: `ladegeruest.test.js`, `nachladenNeuVersuchen.test.js`.
+- **Fehler nur im betroffenen Teil** *(30.11.2026, Muster matura-lernapp)*. Jede Ansicht, jedes Kapitel, jede
+  Schublade und die Übersicht stehen unter einer Fehlergrenze (`components/Fehlergrenze.jsx`), Instrumente und
+  Werkzeuge der Übersicht unter einer kleinen (`klein`: Karte aus Papier mit Haarlinie). Nie still: immer ein
+  Satz und ein Knopf. Wächter: `fehlergrenze.test.js`.
+- **Leer heisst: ehrlich und mit Weg** *(30.11.2026, Muster tcm-kompass «In Vorbereitung»)*. Ein Leerzustand sagt,
+  warum es leer ist, und zeigt einen Weg zu dem, was es schon gibt (Suche ohne Treffer → Rucksack). Keine
+  Software-Floskeln («um organisiert zu bleiben»).
 - **Erster Auftritt** *(30.11.2026, Stebler Studios «Ja, mit Auftritt»; Vorbild tcm-kompass)*. Beim Start
   einmal je Sitzung: das Licht der Tageszeit (Sonne in `sand`, nachts Mond in `mid`), drei Bergketten in `mid`
   mit Luftperspektive, dann das Logo; deckender Grund, kein Glas. Zeiten aus `duration` (rund 2,3 s).

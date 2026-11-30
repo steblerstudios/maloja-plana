@@ -15,6 +15,9 @@ kommt der Changelog immer mit, nie doppelt.*
 - **Laden:** Seiten und Kapitel zeigen beim Laden ihren Titel und ruhige Platzhalter aus Papier (Ladegerüst) statt nur den kleinen Berg. Liess sich ein Teil nicht laden, steht «Noch einmal versuchen», und der Knopf lädt jetzt wirklich neu (vorher merkte sich die App den Fehler). Kapitel, Menü und Einstellungen fallen dabei nicht mehr in den Fehlerschirm der ganzen App.
 - **Erster Auftritt:** beim Start der App einmal je Sitzung das Licht der Tageszeit über den Bergen, dann das Logo (etwa 2,3 s). Antippen oder eine Taste überspringt; bei «weniger Bewegung» und nach der Vorstellungsseite gar nicht.
 - **Startfarben:** Browserleiste in der Farbe des gewählten Modus; iPhone-Startbildschirm mit Malojas Grund hell und dunkel statt des Capacitor-Zeichens auf Weiss.
+- **Fehler nur im betroffenen Teil:** Die Übersicht hat eine eigene Fehlergrenze, jedes Instrument und die Werkzeuge je eine kleine. Scheitert ein Teil, bleibt der Rest stehen, und der Teil sagt es ruhig mit «Erneut versuchen».
+- **Leer, aber mit Weg:** Die Suche ohne Treffer bietet den Weg in den Rucksack. Der leere Kalender sagt, wo man eine Frist einträgt, statt «um organisiert zu bleiben» (auf Französisch und Italienisch war der Satz zudem nicht geschlechtsneutral).
+- **Ein Seitenkopf:** «Was steht mir zu?» trägt den gemeinsamen Seitentitel statt eigener 23 px. Neuer Wächter `seitenkopf.test.js` hält fest, dass jede Seite einen gemeinsamen Kopf nutzt.
 
 ---
 

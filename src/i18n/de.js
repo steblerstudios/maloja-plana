@@ -5232,6 +5232,7 @@ export default {
     viewCrash: { sie: 'Dieser Bereich hat einen Fehler. Ihre Daten sind sicher.', du: 'Dieser Bereich hat einen Fehler. Deine Daten sind sicher.' },
     nachladen: { sie: 'Dieser Teil liess sich gerade nicht laden. Ihre Angaben sind sicher gespeichert.', du: 'Dieser Teil liess sich gerade nicht laden. Deine Angaben sind sicher gespeichert.' },
     nochEinmal: 'Noch einmal versuchen',
+    teil: { sie: 'Dieser Teil liess sich gerade nicht anzeigen. Der Rest der Seite geht weiter, Ihre Angaben sind sicher.', du: 'Dieser Teil liess sich gerade nicht anzeigen. Der Rest der Seite geht weiter, deine Angaben sind sicher.' },
   },
 
   overdue: {
@@ -5922,7 +5923,7 @@ export default {
     noteLabel: 'Notiz',
     editReminder: 'Erinnerung bearbeiten',
     noRemindersTitle: 'Noch nichts geplant',
-    noReminders: { sie: 'Noch keine Erinnerungen. Fügen Sie Ihre erste Erinnerung hinzu, um organisiert zu bleiben.', du: 'Noch keine Erinnerungen. Füge deine erste Erinnerung hinzu, um organisiert zu bleiben.' },
+    noReminders: { sie: 'Noch keine Erinnerungen. Fügen Sie oben eine erste Frist oder einen Termin hinzu.', du: 'Noch keine Erinnerungen. Füge oben eine erste Frist oder einen Termin hinzu.' },
     today: 'Heute',
     thisWeek: 'Diese Woche',
     thisMonth: 'Diesen Monat',
@@ -8041,6 +8042,7 @@ export default {
     placeholder: 'Werkzeuge und Kapitel durchsuchen…',
     emptyTitle: 'Keine Treffer',
     empty: { sie: 'Nichts gefunden für «{query}». Versuchen Sie einen anderen Begriff.', du: 'Nichts gefunden für «{query}». Versuch einen anderen Begriff.' },
+    zumRucksack: 'Alle Lebensereignisse im Rucksack',
     toolsTitle: 'Werkzeuge',
     chaptersTitle: 'Kapitel',
   },

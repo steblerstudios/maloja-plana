@@ -39,3 +39,15 @@ Ende November einen Glas-Look im Stil von Apples Liquid Glass bekommen. Maloja k
 - Milchglas (`backdropFilter`) auf Kopf, Leiste, Pfad-Pille (Regel G).
 - Der Nachroll-Notbehelf aus `tcm-kompass/4-app/src/App.jsx`.
 - Zusätzliches `aria-live` beim Ortswechsel (der Fokus auf die Überschrift genügt).
+
+## Stand der Etappen
+
+- **Etappe 1 · Laden** — Commit `78b06d42`. Ladegerüst, Nachladen mit echtem neuem Versuch, Startfarben,
+  iOS-Startbildschirm, erster Auftritt. Auslegung «nur beim ersten Start»: einmal je App-Start (Sitzung),
+  wie im Vorbild tcm-kompass «nur beim Laden der App». Der iOS-Startbildschirm ist nur als XML geprüft:
+  auf dem Mac ist kein Xcode installiert (`xcode-select` zeigt auf die Command Line Tools).
+- **Etappe 2 · Kopf, Leerzustände, Fehler im Teil.** Befund: Maloja hat den einheitlichen Kopf schon
+  (PageTitle F9-A1, AblaufContainer, RechnerForm, FragenAblauf). Gemessen über alle 72 Seiten des
+  Verteilers: zwei ohne gemeinsamen Kopf. «Was steht mir zu?» (eigene 23 px) umgestellt; Sicherung bewusst
+  nicht, weil `feature/sicherung-rueckweg` dort arbeitet. Neu: Fehlergrenze als Baustein, um Übersicht,
+  Instrumente und Werkzeuge; Weg weiter bei leerer Suche; Kalender-Floskel ersetzt.
