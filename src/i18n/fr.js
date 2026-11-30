@@ -5135,6 +5135,7 @@ export default {
     viewCrash: { sie: 'Cette section a rencontré une erreur. Vos données sont en sécurité.', du: 'Cette section a rencontré une erreur. Tes données sont en sécurité.' },
     nachladen: { sie: 'Cette partie n’a pas pu être chargée pour l’instant. Vos données sont enregistrées en sécurité.', du: 'Cette partie n’a pas pu être chargée pour l’instant. Tes données sont enregistrées en sécurité.' },
     nochEinmal: 'Essayer encore une fois',
+    teil: { sie: 'Cette partie ne peut pas s’afficher pour l’instant. Le reste de la page fonctionne, vos données sont en sécurité.', du: 'Cette partie ne peut pas s’afficher pour l’instant. Le reste de la page fonctionne, tes données sont en sécurité.' },
   },
 
   overdue: {
@@ -5151,6 +5152,7 @@ export default {
     placeholder: 'Rechercher outils et chapitres…',
     emptyTitle: 'Aucun résultat',
     empty: { sie: 'Rien trouvé pour « {query} ». Essayez un autre terme.', du: 'Rien trouvé pour « {query} ». Essaie un autre terme.' },
+    zumRucksack: 'Tous les événements de vie dans le sac à dos',
     toolsTitle: 'Outils',
     chaptersTitle: 'Chapitres',
   },
@@ -5847,7 +5849,7 @@ export default {
     exportIcsHint: { sie: 'Ajoutez vos rappels au calendrier de votre téléphone ou ordinateur.', du: 'Ajoute tes rappels au calendrier de ton téléphone ou ordinateur.' },
     editReminder: 'Modifier un rappel',
     noRemindersTitle: 'Rien de prévu pour l’instant',
-    noReminders: { sie: 'Pas encore de rappels. Ajoutez votre premier rappel pour rester organisé.', du: 'Pas encore de rappels. Ajoute ton premier rappel pour rester organisé.' },
+    noReminders: { sie: 'Pas encore de rappels. Ajoutez ci-dessus un premier délai ou un rendez-vous.', du: 'Pas encore de rappels. Ajoute ci-dessus un premier délai ou un rendez-vous.' },
     today: 'Aujourd\'hui',
     thisWeek: 'Cette semaine',
     thisMonth: 'Ce mois',

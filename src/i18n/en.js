@@ -5201,6 +5201,7 @@ export default {
     viewCrash: 'This section encountered an error. Your data is safe.',
     nachladen: 'This part could not be loaded just now. Your entries are safely stored.',
     nochEinmal: 'Try once more',
+    teil: 'This part could not be shown just now. The rest of the page still works, and your entries are safe.',
   },
 
   overdue: {
@@ -5217,6 +5218,7 @@ export default {
     placeholder: 'Search tools and chapters…',
     emptyTitle: 'No matches',
     empty: 'Nothing found for “{query}”. Try a different term.',
+    zumRucksack: 'All life events in the backpack',
     toolsTitle: 'Tools',
     chaptersTitle: 'Chapters',
   },
@@ -5913,7 +5915,7 @@ export default {
     exportIcsHint: 'Add your reminders to your phone or computer calendar.',
     editReminder: 'Edit reminder',
     noRemindersTitle: 'Nothing planned yet',
-    noReminders: 'No reminders yet. Add your first reminder to stay organized.',
+    noReminders: 'No reminders yet. Add a first deadline or appointment above.',
     today: 'Today',
     thisWeek: 'This week',
     thisMonth: 'This month',

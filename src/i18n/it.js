@@ -5137,6 +5137,7 @@ export default {
     viewCrash: { sie: 'Questa sezione ha riscontrato un errore. I Suoi dati sono al sicuro.', du: 'Questa sezione ha riscontrato un errore. I tuoi dati sono al sicuro.' },
     nachladen: { sie: 'Questa parte non si è potuta caricare in questo momento. I Suoi dati sono salvati al sicuro.', du: 'Questa parte non si è potuta caricare in questo momento. I tuoi dati sono salvati al sicuro.' },
     nochEinmal: { sie: 'Riprovi ancora una volta', du: 'Riprova ancora una volta' },
+    teil: { sie: 'Questa parte non si può mostrare in questo momento. Il resto della pagina funziona, i Suoi dati sono al sicuro.', du: 'Questa parte non si può mostrare in questo momento. Il resto della pagina funziona, i tuoi dati sono al sicuro.' },
   },
 
   overdue: {
@@ -5820,7 +5821,7 @@ export default {
     noteLabel: 'Nota',
     editReminder: 'Modifica promemoria',
     noRemindersTitle: 'Ancora nulla in programma',
-    noReminders: { sie: 'Nessun promemoria. Aggiunga il Suo primo promemoria per restare organizzato.', du: 'Nessun promemoria. Aggiungi il tuo primo promemoria per restare organizzato.' },
+    noReminders: { sie: 'Ancora nessun promemoria. Aggiunga qui sopra una prima scadenza o un appuntamento.', du: 'Ancora nessun promemoria. Aggiungi qui sopra una prima scadenza o un appuntamento.' },
     today: 'Oggi',
     thisWeek: 'Questa settimana',
     thisMonth: 'Questo mese',
@@ -7890,6 +7891,7 @@ export default {
     placeholder: 'Cerca strumenti e capitoli…',
     emptyTitle: 'Nessun risultato',
     empty: { sie: 'Nessun risultato per «{query}». Provi un altro termine.', du: 'Nessun risultato per «{query}». Prova un altro termine.' },
+    zumRucksack: 'Tutti gli eventi della vita nello zaino',
     toolsTitle: 'Strumenti',
     chaptersTitle: 'Capitoli',
   },
