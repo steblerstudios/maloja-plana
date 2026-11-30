@@ -75,6 +75,24 @@ daten.web = web;
 daten.webAnzahl = { de: web.length, je: Object.fromEntries(SPRACHEN.map((l) => [l, alleHtml(path.join(pub, l)).length])), sitemap: (sitemap.match(/<loc>/g) || []).length };
 daten.appZuSeite = { erklaer: objekt('ERKLAERSEITE'), karte: objekt('KANTONSKARTE') };
 
+// ─── Werkzeuge, Instrumente, Probier-Modus (Nachtrag 30.11.2026) ───
+const { RECHNER_KAPITEL } = await import(src('config/brotkrumePfade.js'));
+const dash = fs.readFileSync(path.join(ROOT, 'src/Dashboard.jsx'), 'utf8');
+const ijk = dash.match(/const INSTRUMENTE_JE_KAPITEL = (\{[^\n]*\});/);
+const instrumenteJeKapitel = ijk ? Function('return ' + ijk[1])() : {};
+const sandboxListe = (main.match(/const SANDBOX_VIEWS = \[([^\]]*)\]/) || [, ''])[1];
+const SANDBOX = [...sandboxListe.matchAll(/'([a-zA-Z]+)'/g)].map((m) => m[1]);
+daten.werkzeuge = WERKZEUGE.map((w) => ({
+  key: w.key || w.view, view: w.view, name: text(w.nav) || w.view, fach: w.fach, imMenue: w.imMenue || null,
+  kapitel: w.kapitel || (w.bereich ? astKapitel(w.bereich) : null), bereich: w.bereich || null,
+  formX: !!RECHNER_KAPITEL[w.view], probe: SANDBOX.includes(w.view), umleitung: !!UMLEITUNGEN[w.view],
+}));
+daten.instrumente = Object.entries(instrumenteJeKapitel).map(([kapitel, keys]) => ({
+  kapitel, liste: keys.map((k) => ({ key: k, name: text('instrumente.' + k) || k })),
+  bauplan: fs.existsSync(path.join(ROOT, 'src/bereiche', kapitel, 'rechnung.js')),
+}));
+daten.sandbox = { views: SANDBOX, formXOhne: Object.keys(RECHNER_KAPITEL).filter((v) => !SANDBOX.includes(v)) };
+
 const vorlage = fs.readFileSync(path.join(ROOT, 'docs/karten/app-ueberblick.vorlage.html'), 'utf8');
 fs.writeFileSync(path.join(ROOT, 'docs/karten/app-ueberblick.html'),
   '<!-- Erzeugt von scripts/app-ueberblick.mjs. Nicht von Hand bearbeiten: Vorlage ändern, Skript laufen lassen. -->\n'
