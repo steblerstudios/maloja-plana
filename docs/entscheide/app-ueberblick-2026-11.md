@@ -93,3 +93,26 @@ Brotkrume «Start › Die Schweiz verstehen › …» und «Weiterlesen» nach F
 Spiegelung: die sieben Fächer = die sieben Kapitel, Zuordnung aus `ZUM_VERSTEHEN` (`ErklaerseiteLink.jsx:62–74`).
 «Politik erklärt» steht dort in keinem Kapitel; Vorschlag Behörden. Gesundheit bleibt leer (Vorschlag 8).
 Entscheid steht aus.
+
+## Nachtrag 30.11.2026 · Werkzeuge, Instrumente, Beispiel und Probier-Modus
+
+Gemessen mit `node scripts/app-ueberblick.mjs`, Teil 3b der Seite:
+
+- **Werkzeuge:** 27 Einträge in `data/werkzeugRegister.js:34`, davon 5 nur noch Verweise (Umleitungen).
+  Fächer: Geld 10 · Arztkoffer 6 · Alter 1 · Aussenfach 7 · oben 1 · Einstellungen 2. Im Menü 5.
+  Rechner-Rahmen («Form X», `RECHNER_KAPITEL`) 10.
+- **Instrumente:** 18 in 7 Kapiteln (`Dashboard.jsx:41` `INSTRUMENTE_JE_KAPITEL`), gezeichnet von
+  `components/InstrumentePanel.jsx` (577 Zeilen). Wohnen, Behörden, Gesundheit rechnen in `src/bereiche/<k>/rechnung.js`,
+  die übrigen vier im Baustein selbst.
+- **Datenstände:** `datenModus` echt · beispiel · probe (`main.jsx:641`). Beispiel von der Website mit Speicher-Schirm
+  (`demo/demoSpeicher.js`, eingeschaltet nur `BetaGate.jsx:144`), aus der Fusszeile ohne. Probe = Kopie oder leer,
+  Übernehmen nach Leer-Start mit Rückfrage (`utils/probeUebernehmen.js`). Probier-Knopf auf 10 Seiten (`main.jsx:679`).
+
+9. **Fehler, belegt:** zwei Stellen schreiben im Beispiel (Fusszeile) und in der Probe in den echten Speicher:
+   `KVGLeistungen.jsx:156` → `utils/vorsorge.js:17` (`or5_vorsorge_lastvisit`), obwohl Zeile 78 `vorlaeufig` kennt;
+   `Lebenssituationen.jsx:76` (`or5_lebenszustaende`), liest dort auch die echte Auswahl (Zeile 55).
+   Vorschlag: an `vorlaeufig` hängen, Wächter-Test über alle eigenen Speicher-Einträge. **Nicht behoben.**
+10. **Probier-Knopf als Liste:** Stundenlohn, Mietbeiträge, Stipendien, KVG-Leistungen haben den Rahmen, aber keinen
+    Knopf. Vorschlag: Knopf in `components/RechnerForm.jsx` statt `SANDBOX_VIEWS`.
+11. **Ein Schalter für den Datenstand** «Meine Angaben · Beispiel · Probe» statt zwei Bänder und zwei Fusszeilen-Einträge
+    (`main.jsx:1280–1293, 1474, 1494`). Gestaltungsentscheid.
