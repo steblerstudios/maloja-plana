@@ -316,7 +316,9 @@ Atlas-Karte darf darauf nicht aufbauen.
 
 ## g · Offene Fragen an Stebler Studios
 
-1. **Neue Seite oder Ergänzung?** Vorschlag: neue Seite nur für die zweite und dritte Säule (Gründe in 0).
+1. ~~**Neue Seite oder Ergänzung?** Vorschlag: neue Seite nur für die zweite und dritte Säule (Gründe in 0).~~
+   **Entschieden, Stebler Studios 30.11.2026** (Auswahl «Ja, neue Seite»): neue Seite für die zweite und
+   dritte Säule; die AHV-Seite bekommt nur die Querverweise aus f. Gebaut ist damit noch nichts.
 2. **Titel und Adresse:** «Pensionskasse und Säule 3a» unter `/pensionskasse-saeule-3a/`? Oder doch
    «Vorsorge: die drei Säulen»?
 3. **Sprachen:** gleich in fünf Sprachen wie die AHV-Seite, oder zuerst deutsch (wie Krankenkasse, Atlas)?
