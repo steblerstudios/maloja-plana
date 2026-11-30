@@ -51,4 +51,29 @@ nicht eingeschaltet**: der Sperrbildschirm ist nur DEV-Vorschau und «noch NICHT
    Bereich `person` → Kapitel `basis`): nicht umbenennen, Namenstabelle in die Doku. Dazu veralteter Kommentar
    «all 18 views» in `utils/hashRouter.js:17` (es sind 97).
 
+## Nachtrag 30.11.2026 · die Website um die App herum
+
+Auf Rückfrage von Stebler Studios («wo sind die Erklärseiten, die allgemeine Webseite, die Kantonsatlasse?»)
+ergänzt als Teil 0 der Seite. Gemessen mit demselben Skript:
+
+| | Anzahl | Woher |
+|---|---|---|
+| deutsche Seiten der Website | 46 | `website/index.html` (Vorstellung) + `public/**/*.html` ohne Sprachordner |
+| davon in der Sitemap | 39 | `public/sitemap.xml`; nicht drin: 5 bewegte Krankenkassen-Seiten, 404, Wartung (alle `noindex`) |
+| Erklärseiten zu einem Thema | 8 | `BetaGate.jsx:30` `ERKLAERSEITEN` |
+| «Die Schweiz verstehen» | 3 | `BetaGate.jsx:46` (Politsystem, Kantone im Vergleich, Kantonsatlas) |
+| Prämienverbilligung je Kanton | 26 | `public/praemienverbilligung/<kanton>/` |
+| Übersetzungen je Sprache (en, fr, it, rm) | 9 | `public/<sprache>/`, alle `noindex`, nicht gegengelesen (`ErklaerseiteLink.jsx:12–13`) |
+| App → Erklärseite / → Atlas-Karte | 7 / 8 | `ErklaerseiteLink.jsx:15, 29` |
+
+Erzeugt werden die Seiten von `scripts/build-seiten.mjs` aus `scripts/seiten/`. Werkstätten ausserhalb des Repos:
+`maloja plana/kantonsatlas` (Prototyp; live ist `scripts/seiten/kantonsatlas.mjs`, dessen Kopf das so festhält),
+`in Arbeit/schweizer-politsystem` (Quelle der Kugelbahn, `scripts/seiten/politsystem.mjs:29`),
+`in Arbeit/krankenkasse-erklaert` (privates Artefakt; Bezug zu `/krankenkasse/` nicht geprüft).
+
+7. **«Was steht mir zu?» nur in eine Richtung.** Erklärseite → App ja, App → Erklärseite nein
+   (`ErklaerseiteLink.jsx:15–23` ohne `situationen`; nur im Beta-Tor, `BetaGate.jsx:31`).
+8. **Behörden und Gesundheit ohne Erklärseite und Karte.** Bekannt und so im Code vermerkt
+   (`ErklaerseiteLink.jsx:55–56, 62–74`); eine Inhaltsfrage, kein Aufräumen.
+
 Nicht geprüft: Besuchszahlen (Maloja zählt bewusst nicht) und ob jede Seite im Browser fehlerfrei öffnet.
