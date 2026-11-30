@@ -32,6 +32,10 @@
 // echten Handy getestet. Entscheid Stebler Studios 05.11.2026: «Erst Handy-Test».
 // Bis dahin zeigt die Seite nur Standbilder, ohne Link und ohne Rahmen
 // (Schalter `bewegtVerlinken` unten). Danach: Kugelbahn in eigene Skripte zerlegen.
+// Nachtrag 30.11.2026: zerlegt ist sie jetzt (scripts/seiten/politsystem-bewegt.mjs,
+// Quelle figuren/bewegt/politsystem/). Für den Handy-Test: `npm run handytest:kugelbahn`,
+// liefert sie im WLAN mit dem Live-CSP-Kopf aus. Ausgeliefert und verlinkt wird erst
+// nach dem Test.
 // ─────────────────────────────────────────────────────────────────────────────
 
 import de from '../../src/i18n/de.js';
