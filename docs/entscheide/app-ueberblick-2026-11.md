@@ -132,3 +132,27 @@ tragen «neu hier» (App: 4 Gesundheits-Fächer, KK-Scanner, Notfallkarte, Notfa
 → Finanzen; Prämienverbilligung → Versicherungen; Lebenslauf → Arbeit. Website: Politik erklärt → Behörden).
 Beim Laden geprüft: 75 von 75 App-Seiten und 44 deutsche Website-Seiten je genau einmal (ohne 404 und Wartung).
 Die Befund-Fassung mit allen Tabellen ist in der Git-Geschichte (Commit e7f7050a) und hier oben beschrieben.
+
+## Wo etwas fehlt · 30.11.2026
+
+Teil «Wo etwas fehlt» der Landkarte. Gemessen je Bereich (App-Seiten · Erklärseiten · Atlas-Karten):
+Basis 8·0·2 · Wohnen 5·0·1 · Finanzen 8·2·2 · Versicherungen 7·4·3 · Arbeit 8·1·2 · Behörden 9·1·0 · Gesundheit 15·0·0.
+Reihenfolge der Kandidaten nach **Verweisen im Code** (`daten.verweise` in `scripts/app-ueberblick.mjs`: wie oft
+andere Seiten dorthin führen; kein Besuchsmass, Maloja zählt keine Besuche):
+
+| Verweise | Bereich | Arbeitstitel | spiegelt |
+|---|---|---|---|
+| 35 | Gesundheit | Krank oder verunfallt: wer zahlt was | Unfall/Krankheit, IV, KVG-Leistungen (Franchise steht schon in `/krankenkasse/` Teil 3) |
+| 26 | Versicherungen | Vorsorge: die drei Säulen | Vorsorge-Rechner (prüfen gegen `/ahv-pensionierung/`) |
+| 24 | Finanzen | Schulden, Mahnung und Betreibung | Schulden, Mahnung, Zahlungsbefehl, Selbst mahnen |
+| 24 | Basis | Familie und Geld | EO, Kind, Heirat, Trennung, Adoption |
+| 22 | Wohnen | Mieten: Kündigung, Erhöhung, Mietbeiträge | Mietbeiträge, Wohnung gekündigt, Miete steigt |
+| 21 | Behörden | Aufenthalt, Bewilligung, Einbürgerung | Bewilligung, Zuzug, Einbürgerung, Asyl, Wegzug |
+| 19 | Gesundheit | Vorsorgeauftrag und Patientenverfügung | Vorsorgeauftrag, Patientenverfügung, Bestattung, Organspende |
+| 15 | Wohnen | Umziehen | Umzug, Zusammenziehen |
+| 13 | Arbeit | Stipendien | Stipendien, Lehre |
+| 6 | Basis | Todesfall | Todesfall |
+
+Kleinere Lücken: nur deutsch (Vergleich, Atlas, Krankenkasse, Politik + 26 Kantonsseiten); «Politik erklärt» ohne
+Knopf in die App; Atlas-Karte «Leerwohnungsziffer» ohne Link aus der App (`ErklaerseiteLink.jsx:63`).
+Entscheid über Reihenfolge: Stebler Studios. Jede Seite braucht Quellen und den vollen Prüfdurchgang.
