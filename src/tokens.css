@@ -89,6 +89,8 @@
   --mp-duration-normal: 250ms;
   --mp-duration-slow: 400ms;
   --mp-duration-cinematic: 600ms;
+  /* Tippfläche: Mindestmass für alles, was man antippt (tokens.js `tippflaeche`, 30.11.2026). */
+  --mp-tippflaeche: 44px;
 
   /* ─── Shadows (subtle, premium) ───────────────────────── */
   --mp-shadow-sm:  0 1px 3px rgba(0,0,0,0.06);
@@ -214,7 +216,7 @@
 }
 .mp-sprachlage-karte p { margin: var(--mp-space-sm) var(--mp-space-xs) var(--mp-space-sm) 0; color: inherit; }
 .mp-sprachlage-knopf, .mp-sprachlage-zu {
-  min-height: 44px; min-width: 44px; padding: 0 var(--mp-space-md);
+  min-height: var(--mp-tippflaeche); min-width: var(--mp-tippflaeche); padding: 0 var(--mp-space-md);
   border: 1px solid #DCDAD6; border-radius: var(--mp-radius-sm);
   background: transparent; color: #24262A;
   font: inherit; font-weight: var(--mp-weight-medium); cursor: pointer;
@@ -378,10 +380,14 @@ html { overflow-x: clip; }
    Bis hier per onMouseEnter/onMouseLeave in Dashboard.jsx (3) und BergLandschaft.jsx (2).
    Gleiches Aussehen, aber die Bytes zählen nicht mehr ins Bundle-Budget (size-limit 65 kB),
    damit der Sichtschutz «Beträge verbergen» Platz hat. --mp-up setzt main.jsx aus der Palette.
-   !important nur bei der Fläche: dort steht background:transparent inline. */
-.mp-hover-flaeche:hover { background: var(--mp-up) !important; }
-.mp-hover-blass:hover { opacity: 0.7; }
-.mp-hover-hebt:hover { transform: scale(1.04); }
+   !important nur bei der Fläche: dort steht background:transparent inline.
+   Seit 30.11.2026 wie die Weg-Knöpfe nur mit echtem Zeiger: auf dem Handy blieb nach einem Tipp
+   die Fläche gefärbt oder der Knopf vergrössert. */
+@media (hover: hover) {
+  .mp-hover-flaeche:hover { background: var(--mp-up) !important; }
+  .mp-hover-blass:hover { opacity: 0.7; }
+  .mp-hover-hebt:hover { transform: scale(1.04); }
+}
 
 /* ─── Datei-Auswahl: das Feld ist unsichtbar, der Ring sitzt am Label ──
    Bis 24.09.2026 trugen alle fünf Datei-Felder `display:none`. Ein solches Feld
@@ -522,6 +528,9 @@ html.mp-readable body {
 
 /* Programmatischer Fokus (Sprach-Ladehinweis) ohne Rahmen um den ganzen Hauptbereich */
 main[tabindex="-1"]:focus { outline: none; }
+/* Seitentitel als Fokusziel nach einem Wechsel (utils/fokusUeberschrift.js, 30.11.2026): kein Ring,
+   er ist kein Bedienelement; der Screenreader liest ihn, sichtbar bleibt der Titel selbst. */
+[data-fokus-ziel]:focus { outline: none; }
 
 /* ─── Eingang als Ort (Code-Wand, BetaGate.jsx · Vorbild Stardust, 23.10.2026) ──
    Man betritt zuerst die Landschaft, dann das Formular. Immer hell wie bisher (die Wand

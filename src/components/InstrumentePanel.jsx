@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useContext } from 'react';
+import { nurMitZeiger } from '../utils/zeiger.js';
 import { I18nContext } from '../i18n/index.js';
 import { schildOptionen } from '../data/schutzschild.js';
 import { netzSchildTeile } from '../data/netzSchild.js';
@@ -548,7 +549,7 @@ export const InstrumentePanel = ({ palette, t, data, onNavigate, eingebettet = f
           cursor: 'pointer', fontFamily: 'inherit', textAlign: 'center',
           transition: 'background ' + duration.normal + 'ms ' + ease + ', border-color ' + duration.normal + 'ms ' + ease,
         },
-        onMouseEnter: (e) => { e.currentTarget.style.background = palette.up; e.currentTarget.style.borderColor = palette.sage + '55'; },
+        onMouseEnter: nurMitZeiger((e) => { e.currentTarget.style.background = palette.up; e.currentTarget.style.borderColor = palette.sage + '55'; }),
         onMouseLeave: (e) => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.borderColor = palette.border + '44'; },
       },
         // Spiegel Startseite: ein Behälter, eine Breite für alle Instrumente (INSTRUMENT_GROESSE.klein, Brand Book «Instrumente»).

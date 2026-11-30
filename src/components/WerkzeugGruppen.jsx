@@ -1,4 +1,5 @@
 import React from 'react';
+import { nurMitZeiger } from '../utils/zeiger.js';
 import Icons, { aufklappZeichen } from '../IconKern.jsx';
 import { text, weight, radius, space, ease, duration } from '../config/tokens.js';
 import { ABLAEUFE, ANKOMMEN, MIT18, SEARCH_VIEWS, ansichtIkon } from '../config/ansichtenRegister.js';
@@ -29,7 +30,7 @@ export const WerkzeugGruppen = ({ palette, t, simpleView, onNavigate, onSelectCh
         transition: `background ${duration.normal}ms ${ease}`,
         textAlign: simpleView ? 'center' : 'left',
       },
-      onMouseEnter: (e) => { e.currentTarget.style.background = palette.up; },
+      onMouseEnter: nurMitZeiger((e) => { e.currentTarget.style.background = palette.up; }),
       onMouseLeave: (e) => { e.currentTarget.style.background = 'transparent'; },
     },
       React.createElement('div', { style: { color: simpleView ? palette.sand : palette.mid, width: iconPx, height: iconPx, flexShrink: 0 } },

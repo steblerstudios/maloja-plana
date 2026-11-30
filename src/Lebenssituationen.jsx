@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { nurMitZeiger } from './utils/zeiger.js';
 import { einnahmenErfasst } from './utils/unterstuetzungseinheit.js';
 import { text, weight, leading, space, radius, ease, duration } from './config/tokens.js';
 import { getCantonName, getHouseholdInfo, calculateSozialhilfe, ladeIPVModelle } from './config/cantonalData.js';
@@ -90,7 +91,7 @@ export const LebenslagenAuswahl = ({ palette, t, data, onNavigate }) => {
         cursor: 'pointer', fontFamily: 'inherit',
         transition: `border-color ${duration.normal}ms ${ease}`,
       },
-      onMouseEnter: (e) => { e.currentTarget.style.borderColor = palette.sage + '55'; },
+      onMouseEnter: nurMitZeiger((e) => { e.currentTarget.style.borderColor = palette.sage + '55'; }),
       onMouseLeave: (e) => { e.currentTarget.style.borderColor = palette.border + '44'; },
     },
       React.createElement('div', { key: 't', style: { fontSize: text.sm, fontWeight: weight.medium, color: palette.text } }, titel),
@@ -193,7 +194,7 @@ export const LebenslagenAuswahl = ({ palette, t, data, onNavigate }) => {
             transition: `border-color ${duration.normal}ms ${ease}`,
           };
           const hover = {
-            onMouseEnter: (e) => { e.currentTarget.style.borderColor = palette.sage + '55'; },
+            onMouseEnter: nurMitZeiger((e) => { e.currentTarget.style.borderColor = palette.sage + '55'; }),
             onMouseLeave: (e) => { e.currentTarget.style.borderColor = palette.border + '44'; },
           };
           const inner = [

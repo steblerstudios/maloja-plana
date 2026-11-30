@@ -1,7 +1,6 @@
 // Fehler nur im betroffenen Teil (30.11.2026): die Grenze zeigt einen Satz und «Noch einmal
 // versuchen», unterscheidet Ladefehler und steht um Übersicht, Instrumente und Werkzeuge.
 import { describe, it, expect } from 'vitest';
-import React from 'react';
 import fs from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Fehlergrenze } from '../Fehlergrenze.jsx';
