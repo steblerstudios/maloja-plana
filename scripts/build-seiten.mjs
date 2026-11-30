@@ -27,6 +27,8 @@ import { fileURLToPath } from 'node:url';
 import { BASIS, SEITEN, SONDERSEITEN, GEPRUEFT, inhaltFuer, quelleFuer } from './seiten-inhalt.mjs';
 import { SPRACHEN, RAHMEN, SPRACHNAME } from './seiten-sprachen.mjs';
 import { HINTERGRUND } from './seiten/hintergrund.mjs';
+import { POLITSYSTEM } from './seiten/politsystem.mjs';
+import { kugelbahnTeile, KUGELBAHN_BASIS, seitePfad } from './seiten/politsystem-bewegt.mjs';
 import { zahlen, einsetzen, BLOECKE as BLOECKE_FIGUREN, BEWEGT, bewegtSkripte, bewegtGemeinsam, praemieBuehneSvg } from './seiten-figuren.mjs';
 import { vergleichZahlen, BLOECKE_VERGLEICH } from './seiten-vergleich.mjs';
 import { vorstellungBauen } from './seiten/vorstellung.mjs';
@@ -802,7 +804,8 @@ const STIL_SCHICHTEN = `
 function hintergrundBauen(seite) {
   // Schalter für eine bewegte Fassung ohne Dateien dahinter: lieber abbrechen
   // als einen toten Link ausliefern (scripts/seiten/politsystem.mjs).
-  if (seite.bewegtVerlinken) throw new Error(`${seite.pfad}: bewegtVerlinken ist gesetzt, aber es gibt keine bewegte Fassung im Repo`);
+  // Eine bewegte Fassung gibt es bisher nur fürs Politsystem (scripts/seiten/politsystem-bewegt.mjs).
+  if (seite.bewegtVerlinken && seite.pfad !== 'politsystem') throw new Error(`${seite.pfad}: bewegtVerlinken ist gesetzt, aber es gibt keine bewegte Fassung im Repo`);
   const sprache = SPRACHEN.find((s) => s.code === 'de');
   const R = RAHMEN.de;
   // Eigene Zahlen und Bilder je Seite (z. B. scripts/seiten/politsystem.mjs);
@@ -1146,6 +1149,167 @@ ${fuss(SPRACHEN.find((s) => s.code === 'de'), esc(RAHMEN.de.nurDeutsch))}
 `;
 }
 
+// ─── Wie die Schweiz entscheidet: zum Ausprobieren · /politsystem/bewegt/ ────
+// Entscheide Stebler Studios 30.11.2026: «Nur die Figuren, im Rahmen», «neuer Name»,
+// «die Seite einzeln». Je Figur eine Seite unter /politsystem/bewegt/<frage>/ im Rahmen
+// der Hintergrundseiten (Kopf, Brotkrume, Fusszeile, Malojas Farben), dazu eine Übersicht.
+// Gedacht als Eingangstor: verstehen (Bild) → mit Quellen lesen (/politsystem/) →
+// in der App ausprobieren (Einbürgerung, Neu in der Schweiz) → Maloja holen.
+// Inhalt aus scripts/seiten/politsystem-bewegt.mjs, Prüfung docs/entscheide/kugelbahn-pruefung-2026-11-30.md.
+const AUSPROBIEREN = 'Zum Ausprobieren';
+const AUSPROBIEREN_TITEL = `${POLITSYSTEM.titel}: zum Ausprobieren`;
+// Eigene Hinweise, wo die Werkstatt keinen hatte (Prüfung 30.11.2026).
+const KB_HINWEIS = {
+  bundesrat: 'Den Vorsitz wählt die Bundesversammlung jedes Jahr neu (Bundesverfassung Art. 176). Die Reihenfolge der Räder ist ein Beispiel.',
+  ebenen: 'Sieben Beispiele. Wer was übernimmt, regelt die Bundesverfassung; die Kantone verteilen weiter an die Gemeinden.',
+};
+const ABKUERZUNGEN = 'BV: Bundesverfassung · BPR: Bundesgesetz über die politischen Rechte · ParlG: Parlamentsgesetz · USG: Umweltschutzgesetz.';
+
+const stilKugelbahn = `
+    main.kb-teil{ padding:8px 0 16px }
+    .kb-teil h1{ margin:0 0 12px } .kb-teil .vorspann{ margin:0 0 20px }
+    .kb-teil .kicker{ margin:0 0 6px }
+    /* Der Kasten: dieselbe Karte wie die Abbildungen auf /politsystem/ (Fläche, Haarlinie, 16 px). */
+    .kb-kasten{ background:var(--flaeche); border:1px solid var(--rand); border-radius:16px; padding:14px 16px 10px; margin:0 0 16px }
+    .kb-kasten .figur.breit{ width:auto; margin:8px 0 4px }
+    .kb-kasten .figur svg{ display:block; width:100%; height:auto; max-height:520px }
+    .kb-kasten label{ display:inline-block; margin-top:8px; font-size:15px; color:var(--text) }
+    .kb-kasten p{ margin:0 0 10px }
+    .kb-kasten #aufgabe-text, .kb-kasten #fall-text, .kb-kasten #wahl-zahl{ color:var(--text) }
+    /* Auswahl-Chips wie im Brand Book: Haarlinie, gewählt Sand gefüllt (Form und Farbe). */
+    .kb-teil .faelle button{ border:1px solid var(--rand); border-radius:10px; color:var(--text) }
+    .kb-teil .faelle button[aria-pressed="true"]{ background:var(--sand); border-color:var(--sand); color:var(--auf-sand); font-weight:600 }
+    .kb-teil .faelle button[aria-pressed="true"]::before{ content:"✓ " }
+    .kb-teil .hinweis{ font-size:15px; color:var(--leise) }
+    .kb-teil button:focus-visible, .kb-teil a:focus-visible, .kb-teil input:focus-visible, .kb-teil select:focus-visible{ outline:2px solid var(--text); outline-offset:3px }
+    /* Begriffsfenster: Haarlinie statt Schatten, bleibt bei Zoom und Querformat ganz lesbar. */
+    .fenster{ border:1px solid var(--rand); box-shadow:none; max-height:calc(100vh - 32px); overflow-y:auto; overscroll-behavior:contain }
+    .mehr-lesen{ margin:8px 0 0; font-size:15px } .mehr-lesen a{ display:inline-flex; align-items:center; min-height:44px }
+    nav.kb-blaettern{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 16px; margin:24px 0 8px; padding-top:12px; border-top:1px solid var(--rand); font-size:15px }
+    nav.kb-blaettern a{ display:inline-flex; align-items:center; min-height:44px }
+    nav.inhalt.kb-liste ol{ columns:1 } nav.inhalt.kb-liste li{ align-items:flex-start; padding:6px 0 }
+    nav.inhalt.kb-liste li a{ font-weight:600 } nav.inhalt.kb-liste li span{ display:block; color:var(--leise); font-size:14px; font-weight:400 }
+    .kb-abk{ font-size:13px; color:var(--leise); margin:24px 0 0 }`;
+
+function kugelbahnKopf({ titel, beschreibung, krume, teile }) {
+  const csp = CSP.replace("default-src 'none';", "default-src 'none'; script-src 'self';");
+  const R = RAHMEN.de;
+  return `<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Skript nur hier, als Dateien von der eigenen Adresse (script-src 'self'). -->
+  <meta http-equiv="Content-Security-Policy" content="${csp}">
+  <!-- ERZEUGT — nicht von Hand bearbeiten. Quelle: scripts/seiten/figuren/bewegt/politsystem/kugelbahn-werkstatt.html
+       (zerlegt von scripts/seiten/politsystem-bewegt.mjs) · Generator: scripts/build-seiten.mjs
+       Engine: Anatomy-Kit, MIT, Text unter /licenses/. -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="noindex, follow">
+  <meta name="description" content="${esc(beschreibung)}">
+  <meta name="author" content="Stebler Studios">
+  <title>${esc(titel)} — Maloja Plana</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <style>${stil}${stilHintergrund}${stilBewegt}${POLITSYSTEM.stilZusatz || ''}
+${teile.stil}${stilKugelbahn}
+  </style>
+</head>
+<body class="iso"><script src="${KUGELBAHN_BASIS}farbe.js"></script>
+  <div class="rahmen">
+    <header>
+      <a class="marke" href="/">${MARKE}Maloja&nbsp;Plana</a>
+      <nav class="krume" aria-label="${esc(R.krumeLabel)}">
+        <a href="/">${esc(R.start)}</a> › <a href="/politsystem/">${esc(POLITSYSTEM.brotkrume)}</a> › ${krume}
+      </nav>
+    </header>`;
+}
+
+// Weiter: in die App (Einbürgerung, Neu in der Schweiz), dann Maloja holen.
+function kugelbahnWeiter() {
+  const R = RAHMEN.de;
+  return `
+    <div class="karte">
+      <p><strong>Wo Ihnen das im Leben begegnet</strong></p>
+      <p>Wer sich einbürgern lässt oder neu in die Schweiz zieht, braucht genau dieses Wissen. In Maloja Plana führen die Abläufe «Einbürgerung» und «Neu in der Schweiz» Schritt für Schritt durch, mit Ihren Angaben, auf Ihrem Gerät: kein Konto, keine Übermittlung an einen Server.</p>
+      <p>${R.karteBeta}</p>
+      <p><a class="knopf" href="${appBeispiel('einbuergerung')}">${esc(R.karteKnopf)}</a></p>
+      <p><a href="${appBeispiel('zuzug')}">Beispiel «Neu in der Schweiz» ansehen</a></p>
+    </div>`;
+}
+
+function kugelbahnEnde(teile) {
+  const R = RAHMEN.de;
+  return `
+  </main>
+${teile.fenster}
+  <script type="module" src="${KUGELBAHN_BASIS}kugelbahn.js"></script>
+${fuss(SPRACHEN.find((s) => s.code === 'de'), esc(R.nurDeutsch))}
+`;
+}
+
+function kugelbahnUebersichtBauen(teile) {
+  const liste = teile.kapitel.map((k) =>
+    `          <li><div><a href="${seitePfad(k.frage)}">${esc(k.titel)}</a><span>${esc(k.zeigt)}</span></div></li>`).join('\n');
+  return `${kugelbahnKopf({ titel: AUSPROBIEREN_TITEL, beschreibung: 'Sechs bewegte Bilder zum Schweizer Politsystem: Bund und Kantone, der Weg einer Vorlage, Bundesrat, doppeltes Mehr, Nationalrat und Ständerat.', krume: AUSPROBIEREN, teile })}
+  <main class="kb-teil">
+    <p class="kicker">${esc(POLITSYSTEM.kicker)}</p>
+    <h1>${esc(AUSPROBIEREN_TITEL)}</h1>
+    <p class="vorspann">Sechs bewegte Bilder zu den Fragen der Seite <a href="/politsystem/">«${esc(POLITSYSTEM.titel)}»</a>. Sie wählen einen Fall, öffnen einen Turm oder schieben einen Regler. Die Regeln mit Quellen stehen auf der Seite selbst.</p>
+      <nav class="inhalt kb-liste" aria-label="Sechs Bilder">
+        <p>Sechs Bilder</p>
+        <ol role="list">
+${liste}
+        </ol>
+      </nav>
+${kugelbahnWeiter()}
+    <p class="kb-abk">Orientierung, keine Rechtsberatung. Massgebend sind Bundesverfassung und Gesetze.</p>${kugelbahnEnde(teile)}`;
+}
+
+function kugelbahnSeiteBauen(teile, i) {
+  const k = teile.kapitel[i];
+  const n = teile.kapitel.length;
+  const zurueck = teile.kapitel[i - 1], vor = teile.kapitel[i + 1];
+  const hinweise = [...k.hinweise, ...(KB_HINWEIS[k.frage] ? [`<p class="hinweis">${esc(KB_HINWEIS[k.frage])}</p>`] : [])];
+  return `${kugelbahnKopf({ titel: `${k.titel} · ${AUSPROBIEREN}`, beschreibung: `${k.zeigt} Ein bewegtes Bild zur Seite «${POLITSYSTEM.titel}».`, krume: `<a href="${KUGELBAHN_BASIS}">${AUSPROBIEREN}</a> › ${esc(k.kurz)}`, teile })}
+  <main class="kb-teil">
+    <p class="kicker">${AUSPROBIEREN} · Bild ${i + 1} von ${n}</p>
+    <h1>${esc(k.titel)}</h1>
+    <p class="vorspann">${k.satz}</p>
+    <section class="kb-kasten" id="${k.werk}" aria-label="${esc(k.kurz)}, zum Ausprobieren">
+      ${k.kasten}
+    </section>
+    ${hinweise.join('\n    ')}
+    <p class="mehr-lesen"><a href="/politsystem/#${k.frage}">Ausführlich mit Quellen: ${esc(k.titel)}</a></p>
+    <nav class="kb-blaettern" aria-label="Weitere Bilder">
+      ${zurueck ? `<a href="${seitePfad(zurueck.frage)}">← ${esc(zurueck.kurz)}</a>` : `<a href="${KUGELBAHN_BASIS}">← Alle sechs Bilder</a>`}
+      ${vor ? `<a href="${seitePfad(vor.frage)}">${esc(vor.kurz)} →</a>` : `<a href="${KUGELBAHN_BASIS}">Alle sechs Bilder →</a>`}
+    </nav>
+${kugelbahnWeiter()}
+    <p class="kb-abk">${esc(ABKUERZUNGEN)} Orientierung, keine Rechtsberatung.</p>${kugelbahnEnde(teile)}`;
+}
+
+// Das Standbild der Kugelbahn als eigene SVG-Datei (Startseite, <img>): Die Farben
+// stehen im Bild selbst, weil ein <img> den Stil der Seite nicht sieht. Dieselben
+// Regeln und Töne wie auf /politsystem/ (stilHintergrund, Granit), hell und dunkel.
+function kugelbahnBildDatei() {
+  const roh = readFileSync(resolve(WURZEL, 'scripts', 'seiten', 'figuren', 'politsystem-bahn.svg'), 'utf8');
+  const a = stilHintergrund.indexOf('/* Isometrische Figur (Anatomy)');
+  const e = stilHintergrund.indexOf('.iso svg .iso-dots[data-tone="faint"] circle{ opacity:.12 }');
+  if (a < 0 || e < 0) throw new Error('kugelbahn.svg: Iso-Regeln in stilHintergrund nicht gefunden');
+  const zusatz = (POLITSYSTEM.stilZusatz || '').split('\n').filter((z) => /\.iso\{|\.iso svg circle/.test(z)).join('\n');
+  const regeln = (stilHintergrund.slice(a, e) + '.iso svg .iso-dots[data-tone="faint"] circle{ opacity:.12 }\n' + zusatz)
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/\.iso svg /g, '')
+    .replace(/\.iso\{/g, 'svg{');
+  const kopf = roh.match(/^<svg\b[^>]*>/)[0];
+  const innen = roh.slice(kopf.length, roh.lastIndexOf('</svg>'));
+  if (/<script|<foreignObject|<image|\bon[a-z]+\s*=\s*"|javascript:|https?:\/\/(?!www\.w3\.org)/i.test(innen)) throw new Error('kugelbahn.svg: Ausführbares oder Fremdverweis');
+  const vb = kopf.match(/viewBox="([^"]+)"/)[1];
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" role="img" aria-label="Eine Kugelbahn: der Weg einer Vorlage durch Bundesrat, Parlament und Volk">` +
+    `<!-- ERZEUGT — nicht von Hand bearbeiten. Quelle: scripts/seiten/figuren/politsystem-bahn.svg · Generator: scripts/build-seiten.mjs -->` +
+    `<style>${regeln.replace(/\s+/g, ' ')}</style>${innen}</svg>\n`;
+}
+
 // Die Sitemap kommt aus derselben Quelle wie die Seiten. Von Hand gepflegt ist
 // sie dreimal abgedriftet (Audit-Befund); so kann die Liste gar nicht mehr
 // auseinanderlaufen. Nur kanonische URLs — die ?lang=-Adressen liefern
@@ -1244,6 +1408,18 @@ for (const name of Object.keys(BEWEGT)) {
   const { figur } = bewegtSkripte(name);
   if (figur) seitenAusgaben.push(bewegtDatei(`${name}/figur.js`, figur));
 }
+
+// Die bewegte Kugelbahn (Handy-Test 30.11.2026), nur wenn /politsystem/ sie verlinkt.
+if (POLITSYSTEM.bewegtVerlinken) {
+  const teile = kugelbahnTeile();
+  const kb = (datei, inhalt) => seitenAusgaben.push({ ziel: resolve(WURZEL, 'public', 'politsystem', 'bewegt', ...datei.split('/')), inhalt, name: `politsystem/bewegt/${datei}` });
+  kb('index.html', kugelbahnUebersichtBauen(teile));
+  teile.kapitel.forEach((k, i) => kb(`${k.frage}/index.html`, kugelbahnSeiteBauen(teile, i)));
+  kb('farbe.js', teile['farbe.js']);
+  kb('kugelbahn.js', teile['kugelbahn.js']);
+}
+// Standbild der Kugelbahn als eigene Datei für die Startseite (Abschnitt «Politik erklärt»).
+seitenAusgaben.push({ ziel: resolve(WURZEL, 'public', 'politsystem', 'kugelbahn.svg'), inhalt: kugelbahnBildDatei(), name: 'politsystem/kugelbahn.svg' });
 
 for (const h of HINTERGRUND) {
   seitenAusgaben.push({

@@ -85,11 +85,19 @@ describe('/politsystem/', () => {
     expect(html).not.toContain('<iframe');
   });
 
-  it('zeigt die Kugelbahn nur als Standbild — keine bewegte Fassung, kein Link darauf', () => {
+  // Bis 30.11.2026 stand hier «nur als Standbild». Handy-Test bestanden (Stebler Studios,
+  // 30.11.2026): seither ein Link auf die bewegte Fassung — nie eingebettet, kein Rahmen.
+  // Seit «die Seite einzeln» (30.11.2026): je Figur eine eigene Seite unter /politsystem/bewegt/<frage>/.
+  it('verlinkt die bewegten Bilder als eigene Seiten, ohne sie einzubetten', () => {
     expect(seite.bewegtEinbetten).toBe(false);
-    expect(seite.bewegtVerlinken).toBe(false);
-    expect(html).not.toContain('/bewegt/');
-    expect(fs.existsSync(path.resolve(WURZEL, 'public', 'politsystem', 'bewegt'))).toBe(false);
+    expect(seite.bewegtVerlinken).toBe(true);
+    expect(html).toMatch(/<figure class="abb" id="abb-bahn">[\s\S]*?href="\/politsystem\/bewegt\/weg\/"[\s\S]*?<\/figure>/);
+    for (const frage of ['ebenen', 'bundesrat', 'mehr', 'nationalrat', 'staenderat']) {
+      expect(html).toContain(`href="/politsystem/bewegt/${frage}/"`);
+    }
+    for (const datei of ['index.html', 'farbe.js', 'kugelbahn.js', 'weg/index.html']) {
+      expect(fs.existsSync(path.resolve(WURZEL, 'public', 'politsystem', 'bewegt', datei))).toBe(true);
+    }
   });
 
   it('gibt es nur auf Deutsch — kein hreflang, keine Übersetzung', () => {

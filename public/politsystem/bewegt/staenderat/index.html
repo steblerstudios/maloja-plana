@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Skript nur hier, als Dateien von der eigenen Adresse (script-src 'self'). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <!-- ERZEUGT — nicht von Hand bearbeiten. Quelle: scripts/seiten/figuren/bewegt/politsystem/kugelbahn-werkstatt.html
+       (zerlegt von scripts/seiten/politsystem-bewegt.mjs) · Generator: scripts/build-seiten.mjs
+       Engine: Anatomy-Kit, MIT, Text unter /licenses/. -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="noindex, follow">
+  <meta name="description" content="Eine Waage: 200 Sitze auf der einen Seite, 46 auf der anderen. Ein bewegtes Bild zur Seite «Wie die Schweiz entscheidet».">
+  <meta name="author" content="Stebler Studios">
+  <title>Warum ist der Ständerat gleich wichtig? · Zum Ausprobieren — Maloja Plana</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <style>
+    *{ margin:0; padding:0; box-sizing:border-box }
+    @font-face{ font-family:'Lexend'; src:url('/fonts/lexend-latin-400-normal.woff2') format('woff2');
+      font-weight:400; font-display:swap }
+    @font-face{ font-family:'Lexend'; src:url('/fonts/lexend-latin-600-normal.woff2') format('woff2');
+      font-weight:600; font-display:swap }
+    /* Gruppe E, Gestaltung B (12.11.2026): Titel in Hanken Grotesk wie die Startseite (Brand Book §3),
+       die Datei liegt schon unter /fonts/. Alles andere bleibt Lexend. */
+    @font-face{ font-family:'Hanken Grotesk'; src:url('/fonts/hanken-grotesk-latin-600-normal.woff2') format('woff2');
+      font-weight:600; font-display:swap }
+    /* Gestaltung C: ein Gold, ein Leise-Ton — dieselben Werte wie website/index.html.
+       --sand ist die Fläche (Knopf), --sand-tief die Schrift (Links), hell 7A5F30, dunkel C4A06A. */
+    :root{ --bg:#F2F2F0; --flaeche:#FBFBFA; --text:#24262A; --leise:#575B61;
+           --rand:#E0DDD8; --sand:#C4A06A; --sand-tief:#7A5F30; --auf-sand:#2A2620 }
+    @media (prefers-color-scheme: dark){
+      :root{ --bg:#22211F; --flaeche:#2A2927; --text:#E8E6E1; --leise:#A8A5A0;
+             --rand:#3A3936; --sand:#C4A06A; --sand-tief:#C4A06A; --auf-sand:#2A2620 }
+      html{ color-scheme:dark }
+    }
+    body{ background:var(--bg); color:var(--text); line-height:1.65;
+      font-family:'Lexend',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+      -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; font-kerning:normal }
+    .rahmen{ max-width:680px; margin:0 auto; padding:0 24px }
+    a{ color:var(--sand-tief); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:2px }
+    /* Hover ohne Farbwechsel: Salbei #7E9F8C hatte auf #F2F2F0 nur 2.6:1 (WCAG 1.4.3 verlangt 4.5:1).
+       Die Rückmeldung kommt über die dickere Unterstreichung. */
+    a:hover{ text-decoration-thickness:2px }
+    header{ padding:24px 0 0 }
+    /* Gruppe D (11.11.2026): Trefferfläche ≥ 44 px. Gruppe E, C: Bildmarke 28 px wie auf der Startseite. */
+    .marke{ display:inline-flex; align-items:center; gap:10px; min-height:44px; font-weight:600; text-decoration:none;
+      font-size:16px; color:var(--text) }
+    .marke svg{ height:28px; width:auto; flex:none }
+    nav.krume{ font-size:13px; color:var(--leise); margin-top:16px }
+    main{ padding:8px 0 16px }
+    /* Gestaltung B: Grössen nur von der Skala 13 · 15 · 16 · 19 · 23 · 28 · 36 (Brand Book §7a). */
+    h1, h2, h3{ font-family:'Hanken Grotesk','Lexend',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-weight:600 }
+    h1{ font-size:36px; line-height:1.2; margin:16px 0 12px; letter-spacing:-0.015em }
+    .vorspann{ font-size:19px; color:var(--text); margin-bottom:8px }
+    h2{ font-size:23px; line-height:1.3; margin:48px 0 12px; letter-spacing:-0.005em }
+    h3{ font-size:19px; line-height:1.35; margin:24px 0 8px }
+    p{ margin-bottom:16px }
+    ul{ margin:0 0 16px 24px } li{ margin-bottom:8px }
+    /* Gestaltung D: Karte 12 px Ecke, innen 32 (am Handy 24), Abstand 32. */
+    .karte{ background:var(--flaeche); border:1px solid var(--rand); border-radius:12px;
+      padding:32px; margin:32px 0 }
+    .karte p:last-child{ margin-bottom:0 }
+    .weiter{ list-style:none; margin:16px 0 0; padding:0 }
+    .weiter li{ margin-bottom:12px }
+    .weiter a{ font-weight:600; text-decoration:none }
+    .weiter a:hover{ text-decoration:underline }
+    .weiter span{ display:block; font-size:15px; color:var(--leise); font-weight:400 }
+    /* Knopf 10 px Ecke, 44 px hoch (Brand Book §7a, «6 px» überholt am 06.11.). */
+    .knopf{ display:inline-flex; align-items:center; min-height:44px; background:var(--sand); color:var(--auf-sand);
+      text-decoration:none; padding:12px 24px; border-radius:10px; font-weight:600; font-size:15px; margin-top:4px }
+    .knopf:hover{ filter:brightness(1.05) }
+    .hinweis{ font-size:13px; color:var(--leise); margin:0 0 4px }
+    .leise{ font-size:13px; color:var(--leise) }
+    .vorbehalt{ font-size:15px; color:var(--leise); border-left:2px solid var(--rand);
+      padding-left:16px; margin:32px 0 }
+    footer{ border-top:1px solid var(--rand); margin-top:48px; padding:24px 0 64px;
+      font-size:13px; color:var(--leise) }
+    footer a{ color:var(--leise) }
+    /* Tippziele 44 px ohne neue Zeilenhöhe (Gruppe E, U8): Polster an Inline-Links verändert die Zeile nicht,
+       vergrössert aber die Fläche. 13 px Schrift × 1.65 ≈ 21 px + 2 × 12 px = 45 px. Wie footer a der Startseite. */
+    footer a, nav.krume a{ padding:12px 2px }
+    .marke{ padding:12px 0; margin:-12px 0 }
+    footer p{ margin-bottom:8px }
+    /* Sprachumschalter — leise, am Ende, nie als Hauptnavigation. */
+    footer .sprachen{ margin-top:16px }
+    footer .sprachen a{ text-decoration:underline }
+    footer .sprachen span[aria-current]{ color:var(--text); font-weight:600 }
+    /* Nur sichtbar, solange eine Sprache nicht gegengelesen ist. Ruhig, aber
+       nicht übersehbar: wer hier liest, soll wissen, woran er ist. Hinweisstreifen: 6 px (kleinste Rolle). */
+    .entwurf{ border:1px solid var(--sand); border-radius:6px; padding:12px 16px;
+      margin-bottom:24px; font-size:15px; color:var(--leise); background:var(--flaeche) }
+    /* Nach der Freigabe: nur noch die Angabe, welche Fassung gilt. Leise. */
+    .verbindlich{ margin-bottom:24px; font-size:13px; color:var(--leise) }
+    /* Kantonsliste auf der Hauptseite: zweispaltig, solange Platz ist (24 Einträge). */
+    ul.kantone{ columns:2; column-gap:32px }
+    ul.kantone li{ break-inside:avoid }
+    @media (max-width:600px){ h1{ font-size:28px } .vorspann{ font-size:16px } h2{ font-size:19px; margin-top:32px }
+      .karte{ padding:24px } ul.kantone{ columns:1 } }
+    /* ─── Hintergrundseite · Maloja-Stil ───────────────────────────────────
+       Überschriften in Hanken Grotesk (Markenhandbuch §3), Lesetext Lexend.
+       Bereichsfarbe Heidelbeere (Versicherungen, data/lebensbereiche.js):
+       --heidel für Grafik, --heidel-text (= skyDeep) für Text, beide AA. */
+    @font-face{ font-family:'Hanken Grotesk'; src:url('/fonts/hanken-grotesk-latin-600-normal.woff2') format('woff2');
+      font-weight:600; font-display:swap }
+    @font-face{ font-family:'Hanken Grotesk'; src:url('/fonts/hanken-grotesk-latin-700-normal.woff2') format('woff2');
+      font-weight:700; font-display:swap }
+    :root{ --heidel:#6787A5; --heidel-text:#4A6A88; --heidel-hauch:#E9EEF3;
+           --hl-plate:#FBFBFA; --hl-hi:#4A6A88; --hl-edge:#8A877F; --hl-mid:#C6C2BA; --hl-lo:#E2DFD9 }
+    @media (prefers-color-scheme: dark){
+      :root{ --heidel:#86A6C2; --heidel-text:#8CAAC6; --heidel-hauch:#2A3038;
+             --hl-plate:#2A2927; --hl-hi:#8CAAC6; --hl-edge:#7A766F; --hl-mid:#4D4A45; --hl-lo:#3A3936 }
+    }
+    h1,h2,h3{ font-family:'Hanken Grotesk','Lexend',-apple-system,sans-serif }
+    h1{ font-weight:700; font-size:36px; line-height:1.15; letter-spacing:-0.015em }
+    h2{ font-size:24px; font-weight:600; margin:56px 0 12px; line-height:1.25 }
+    h2 .nr{ display:inline-block; min-width:1.6em; color:var(--heidel-text) }
+    h3{ font-size:18px; font-weight:600; margin:28px 0 6px }
+    /* Kicker in Normalschrift wie in der App (Fassung 9, F9-A4, Stebler Studios 05.11.2026). */
+    .kicker{ font-size:13px; font-weight:600; color:var(--heidel-text); margin:18px 0 0 }
+    .stand{ font-size:14px; color:var(--leise); margin:0 0 4px }
+    h2[tabindex]:focus{ outline:none }
+    a:focus-visible, .knopf:focus-visible, summary:focus-visible{ outline:2px solid var(--text); outline-offset:2px }
+
+    /* Inhaltsverzeichnis: acht Fragen als ruhige, nummerierte Karte. */
+    nav.inhalt{ background:var(--flaeche); border:1px solid var(--rand); border-radius:16px; padding:18px 20px; margin:24px 0 8px }
+    nav.inhalt p{ margin:0 0 8px; font-size:13px; font-weight:600; color:var(--leise) }
+    nav.inhalt ol{ list-style:none; margin:0; padding:0; counter-reset:frage; columns:2 260px; column-gap:24px }
+    nav.inhalt li{ counter-increment:frage; margin:0; break-inside:avoid; display:flex; align-items:center; gap:10px; font-size:15px }
+    nav.inhalt li::before{ content:counter(frage); color:var(--heidel-text); font-weight:600; min-width:1em }
+    /* Gruppe D: Einträge ≥ 44 px Trefferfläche (vorher 25 px). */
+    nav.inhalt a{ text-decoration:none; display:inline-flex; align-items:center; min-height:44px } nav.inhalt a:hover{ text-decoration:underline }
+
+    .merke{ background:var(--heidel-hauch); border-radius:10px; padding:14px 18px; margin:22px 0 }
+
+    /* Tabellen */
+    /* position:relative hält auch absolut gesetzte Vorlese-Texte im Schiebebereich (sonst dehnen sie die Seite). */
+    .tabelle{ overflow-x:auto; margin:12px 0 18px; position:relative }
+    .tabelle[tabindex]:focus-visible{ outline:2px solid var(--text); outline-offset:2px }
+    table{ border-collapse:collapse; width:100%; font-size:15px; font-variant-numeric:tabular-nums }
+    caption{ text-align:left; font-size:14px; color:var(--leise); padding-bottom:6px }
+    th,td{ text-align:left; vertical-align:top; padding:8px 10px 8px 0; border-bottom:1px solid var(--rand) }
+    th{ font-weight:600 } th[scope="row"]{ font-weight:400 }
+    td.n,th.n{ text-align:right; white-space:nowrap }
+    .sr-only{ position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+    /* Zahlenansicht: Balken in der Tabelle, Fläche in Heidelbeere, ab null. */
+    .zahlen td.balken{ width:42%; padding-right:12px; vertical-align:middle }
+    .zahlen td.balken span{ display:block; height:10px; border-radius:3px; background:var(--heidel) }
+    /* Zweite Reihe (z. B. «nach Verbilligung»): gleiche Farbe, als Umriss — Form statt Farbe. */
+    .zahlen td.balken span.b1{ margin-top:3px; background:transparent; border:1.5px solid var(--heidel-text); height:8px }
+    .zahlen tr.ch th, .zahlen tr.ch td, .breit tr.ch th, .breit tr.ch td{ font-weight:600; border-top:1.5px solid var(--leise) }
+    .legende span{ display:inline-block; width:18px; height:9px; border-radius:2px; vertical-align:middle; margin-right:4px }
+    .legende span.b0{ background:var(--heidel) } .legende span.b1{ border:1.5px solid var(--heidel-text) }
+    .tabelle.breit table{ min-width:760px; font-size:14px } .tabelle.breit th[scope="col"]{ vertical-align:bottom }
+    .tabelle.zahlen:focus-visible, .tabelle.breit:focus-visible, .tabelle[role="region"]:focus-visible{ outline:2px solid var(--text); outline-offset:2px }
+    /* Breite Tabelle: die Kantonsspalte bleibt beim Verschieben stehen. */
+    .tabelle.breit th[scope="row"], .tabelle.breit tr > th:first-child{ position:sticky; left:0; background:var(--bg); z-index:1 }
+    @media (max-width:600px){ .zahlen th[scope="row"]{ white-space:normal } }
+    /* Kontrastmodus und Druck: Balken nicht nur als Hintergrund. */
+    @media (forced-colors:active){ .zahlen td.balken span.b0, .legende span.b0{ background:CanvasText; forced-color-adjust:none } }
+    .zahlen td.balken span, .legende span{ -webkit-print-color-adjust:exact; print-color-adjust:exact }
+    .zahlen th[scope="row"]{ white-space:nowrap }
+    @media (max-width:600px){ .zahlen td.balken{ width:30% } }
+
+    /* Abbildungen: Karte wie in der App — «Abb. n» oben links, Kurztitel oben
+       rechts, der Wert unten rechts; im Bild selbst steht kein Text. */
+    .abb{ margin:22px 0 26px }
+    .abb-karte{ background:var(--flaeche); border:1px solid var(--rand); border-radius:16px; padding:12px 16px 10px }
+    .abb-kopf,.abb-fuss{ display:flex; justify-content:space-between; gap:12px; margin:0; font-size:13px; color:var(--leise) }
+    .abb-fuss{ justify-content:flex-end }
+    .abb-wert{ color:var(--text); font-variant-numeric:tabular-nums }
+    .abb-bild svg{ display:block; width:100%; height:auto; max-height:460px; margin:4px auto }
+    .abb figcaption{ font-size:14px; color:var(--leise); margin-top:8px }
+    .abb figcaption strong{ color:var(--text); font-weight:600 }
+    .abb details{ margin-top:10px; font-size:15px } .abb summary{ cursor:pointer; color:var(--heidel-text) }
+    .abb{ container-type:inline-size }
+    details.bewegt{ margin-top:6px }
+    details.bewegt summary{ padding:12px 0; color:var(--heidel-text); font-weight:600; cursor:pointer }
+    details.bewegt iframe{ display:block; width:100%; border:0; border-radius:16px; height:calc(100cqi * 0.8 + 96px) }
+    details.bewegt.iso iframe{ height:calc(100cqi * 0.78 + 44px) }
+    p.bewegt{ margin:10px 0 0; font-size:15px }
+    p.bewegt a{ display:inline-block; padding:10px 0; color:var(--heidel-text); font-weight:600; text-underline-offset:3px }
+    p.bewegt .leise{ margin-left:8px; font-size:13px }
+
+    /* Strichfiguren (Hairline): eine Linie, Flächen in der Kartenfarbe, das
+       hervorgehobene Teil in Heidelbeere. Regeln nach dem Hairline-Kernel (MIT). */
+    .hl svg :where(path,polygon,ellipse,line){ fill:var(--hl-plate); stroke:var(--hl-mid); stroke-width:.9;
+      vector-effect:non-scaling-stroke; stroke-linejoin:round; stroke-linecap:round }
+    .hl svg .nf{ fill:none } .hl svg .fo{ stroke:none }
+    .hl svg .sil{ stroke:var(--hl-edge) } .hl svg .hi{ stroke:var(--hl-hi); stroke-width:1.3 } .hl svg .lo{ stroke:var(--hl-lo) }
+    .hl svg .dash{ stroke-dasharray:1 3 } .hl svg .dot{ stroke:none; fill:var(--hl-hi) }
+    .hl svg .dot.m{ fill:var(--hl-edge) } .hl svg .dot.off{ fill:var(--hl-lo) } .hl svg .ghost path{ fill:none; stroke:var(--hl-mid) }
+
+    /* Isometrische Figur (Anatomy): vier Töne, Granit statt Grau. Regeln nach iso.css (MIT). */
+    .iso{ --anatomy-paper:#FBFBFA; --anatomy-face:#FFFFFF; --anatomy-top:#FFFFFF;
+      --anatomy-shade-0:#DCD9D3; --anatomy-shade-1:#E5E2DC; --anatomy-shade-2:#EDEBE6; --anatomy-shade-3:#F4F3EF;
+      --anatomy-lit-top:#FFFFFF; --anatomy-lit-shade:#E9EEF3;
+      --anatomy-hi:#24262A; --anatomy-mid:#8A877F; --anatomy-lo:#B5B1A9; --anatomy-faint:#D6D3CC; --anatomy-lit:#4A6A88;
+      --anatomy-halo:#8A877F; --anatomy-halo-opacity:.28; --anatomy-dot:#3A3936; --anatomy-weight:.6px }
+    @media (prefers-color-scheme: dark){
+      .iso{ --anatomy-paper:#2A2927; --anatomy-face:#33322F; --anatomy-top:#34332F;
+        --anatomy-shade-0:#262523; --anatomy-shade-1:#292826; --anatomy-shade-2:#2D2C29; --anatomy-shade-3:#31302C;
+        --anatomy-lit-top:#3A4048; --anatomy-lit-shade:#323840;
+        --anatomy-hi:#E6E3DC; --anatomy-mid:#8E8A82; --anatomy-lo:#5E5B55; --anatomy-faint:#45433F; --anatomy-lit:#8CAAC6;
+        --anatomy-halo:#000000; --anatomy-halo-opacity:.5; --anatomy-dot:#E6E3DC }
+    }
+    .iso svg .iso-fill{ fill:var(--anatomy-paper); stroke:none }
+    .iso svg .iso-solid[data-lit]>.iso-fill{ fill:var(--anatomy-face) }
+    .iso svg .iso-shade,.iso svg .iso-top{ stroke:none }
+    .iso svg .iso-shade[data-shade="0"]{ fill:var(--anatomy-shade-0) } .iso svg .iso-shade[data-shade="1"]{ fill:var(--anatomy-shade-1) }
+    .iso svg .iso-shade[data-shade="2"]{ fill:var(--anatomy-shade-2) } .iso svg .iso-shade[data-shade="3"]{ fill:var(--anatomy-shade-3) }
+    .iso svg .iso-top{ fill:var(--anatomy-top) }
+    .iso svg .iso-solid[data-lit]>.iso-top{ fill:var(--anatomy-lit-top) } .iso svg .iso-solid[data-lit]>.iso-shade{ fill:var(--anatomy-lit-shade) }
+    .iso svg .iso-solid[data-lit]>.iso-edge{ stroke:var(--anatomy-lit) }
+    .iso svg .iso-halo{ fill:var(--anatomy-halo); stroke:none; filter:blur(9px); opacity:var(--anatomy-halo-opacity); transform:translateY(3px) }
+    .iso svg .iso-line{ fill:none; stroke:var(--anatomy-lo); stroke-width:var(--anatomy-weight); stroke-linecap:round; stroke-linejoin:round }
+    .iso svg .iso-line[data-tone="hi"]{ stroke:var(--anatomy-hi) } .iso svg .iso-line[data-tone="mid"]{ stroke:var(--anatomy-mid) }
+    .iso svg .iso-line[data-tone="lo"]{ stroke:var(--anatomy-lo) } .iso svg .iso-line[data-tone="faint"]{ stroke:var(--anatomy-faint) }
+    .iso svg .iso-line[data-tone="lit"]{ stroke:var(--anatomy-lit) }
+    .iso svg .iso-line[data-dotted]{ stroke-dasharray:.01 3.5; stroke-width:1 } .iso svg .iso-line[data-dashed]{ stroke-dasharray:3 3 }
+    .iso svg .iso-dots circle{ fill:var(--anatomy-dot); stroke:none; opacity:.32 }
+    .iso svg .iso-dots[data-tone="hi"] circle{ opacity:.85 } .iso svg .iso-dots[data-tone="mid"] circle{ opacity:.45 }
+    .iso svg .iso-dots[data-tone="lo"] circle{ opacity:.22 } .iso svg .iso-dots[data-tone="faint"] circle{ opacity:.12 }
+
+    /* Belege: hochgestellte Nummer, Sprung zur Quelle und zurück. */
+    /* Trefferfläche grösser als die Ziffer (a11y-Prüfung 04.11.2026), ohne die Zeile zu sprengen. */
+    sup.beleg{ font-size:.75em; line-height:0; vertical-align:super; margin-left:1px }
+    /* Unterstrichen schon im Ruhezustand (WCAG 1.4.1): --heidel-text hat gegen den
+       Fliesstext nur 2.68:1 (hell) bzw. 1.94:1 (dunkel), unter den 3:1, die eine reine
+       Farbunterscheidung bräuchte. Dünn und mit Abstand, damit die Ziffer ruhig bleibt;
+       beim Überfahren verdickt sie sich wie bei allen Links. */
+    sup.beleg a{ display:inline-block; min-width:24px; padding:10px 4px; margin:-10px -6px; text-align:center;
+      text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:2px;
+      color:var(--heidel-text); font-weight:600 }
+    sup.beleg a:hover{ text-decoration-thickness:2px }
+    /* Komma nur zwischen direkt aufeinanderfolgenden Belegen (Klasse «folge», gesetzt in
+       belegeSetzen). «sup + sup» griff auch über Text hinweg (Befund 05.11.2026). */
+    sup.beleg.folge::before{ content:","; color:var(--leise) }
+    :target{ scroll-margin-top:24px }
+    ol.quellen{ list-style:none; margin:8px 0 18px; padding:0 }
+    ol.quellen li{ display:grid; grid-template-columns:2.2em 1fr; gap:0 10px; padding:12px 0; border-bottom:1px solid var(--rand) }
+    ol.quellen li:target{ background:var(--heidel-hauch); border-radius:10px }
+    ol.quellen li:target .q-her, ol.quellen li:target .q-zurueck, ol.quellen li:target .q-art{ color:var(--text) }
+    .q-nr{ font-family:'Hanken Grotesk','Lexend',sans-serif; font-weight:600; color:var(--heidel-text); text-align:right; padding-top:1px }
+    .q-titel{ margin:0; font-weight:600 } .q-titel a{ text-underline-offset:3px }
+    .q-her{ margin:2px 0 0; font-size:14px; color:var(--leise) }
+    .q-belegt{ margin:4px 0 0; font-size:14px }
+    .q-zurueck{ margin:4px 0 0; font-size:13px; color:var(--leise) }
+    .q-zurueck a{ display:inline-block; min-width:24px; padding:8px 4px; margin:-8px 0; text-align:center;
+      color:var(--heidel-text); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:2px }
+    /* Gleicher Grund wie bei sup.beleg: gegen den leisen Text davor nur 1.10:1 / 1.01:1. */
+    .q-zurueck a:hover{ text-decoration-thickness:2px }
+    .q-art{ display:inline-block; font-size:12px; border:1px solid var(--rand); border-radius:6px; padding:0 6px; margin-left:6px; color:var(--leise) }
+    .anhang{ background:var(--flaeche); border:1px solid var(--rand); border-radius:16px; padding:16px 20px; margin:20px 0 }
+    .anhang h3{ margin-top:0 } .anhang p{ font-size:14px; color:var(--leise) }
+    @media (max-width:600px){ h1{ font-size:28px } h2{ font-size:21px } .abb-karte{ padding:10px 10px 8px } }
+    body{ background:var(--bg) } main{ padding:4px 2px 8px }
+    .karte-b{ position:relative; background:var(--flaeche); border:1px solid var(--rand); border-radius:16px; padding:10px 12px 8px }
+    .anzeige{ margin:0; min-height:1.6em; text-align:right; font-size:14px; color:var(--text); font-variant-numeric:tabular-nums }
+    .regler{ display:flex; align-items:center; gap:12px; margin:10px 2px 0; font-size:14px; color:var(--leise) }
+    .regler input{ flex:1; min-height:44px; accent-color:var(--heidel) }
+    .anzeige .ruhe{ color:var(--leise) } .anzeige #anzeige:not(:empty) + .ruhe{ display:none }
+    #stage:focus-visible{ outline:2px solid var(--text); outline-offset:4px; border-radius:10px }
+    .hinweis-b{ font-size:13px; color:var(--leise); margin:8px 2px 0 }
+    /* Orientierung für wer direkt hier landet (a11y-Prüfung Predeploy 05.11.2026): Rückweg oben, Titel als h1. */
+    .zurueck-b{ margin:0 0 4px; font-size:15px } .zurueck-b a{ display:inline-flex; align-items:center; min-height:44px; color:var(--text) }
+    .titel-b{ margin:0 0 12px; font-size:20px; line-height:1.3; color:var(--text) }
+    [data-hairline]{ --hairline-plate:#FBFBFA; --hairline-hi:#4A6A88; --hairline-edge:#8A877F; --hairline-mid:#C6C2BA; --hairline-lo:#E2DFD9; --hairline-stroke:0.9 }
+    @media (prefers-color-scheme: dark){
+      [data-hairline]{ --hairline-plate:#2A2927; --hairline-hi:#8CAAC6; --hairline-edge:#7A766F; --hairline-mid:#4D4A45; --hairline-lo:#3A3936 }
+    }
+    .iso-stage{ outline-offset:4px } .iso-stage:focus-visible{ outline:2px solid var(--text); border-radius:10px }
+    .iso-stage svg{ display:block; width:100%; height:auto }
+    /* Im Rahmen der Hauptseite (rahmen.js): Hinweise stehen dort, hier nur Bild und Regler. */
+    .im-rahmen main{ padding:0 } .im-rahmen .nur-allein{ display:none }
+    /* Gruppe D, Gestaltung B (11.11.2026): allein geöffnet im selben Rahmen wie die Hauptseite
+       (Kopf, Brotkrume, Fusszeile mit Impressum); in der Hauptseite eingebettet ohne. */
+    .im-rahmen .rahmen{ max-width:none; padding:0 } .im-rahmen header, .im-rahmen footer{ display:none }
+    .hinweis-b a{ display:inline-block; padding:12px 0; margin:-12px 0 }
+    :root{ --heidel:#5A6472; --heidel-text:#5A6472; --heidel-hauch:#E9EBEE; --hl-hi:#5A7868 }
+    @media (prefers-color-scheme: dark){ :root{ --heidel:#7C8798; --heidel-text:#9AA4B3; --heidel-hauch:#2C2E33; --hl-hi:#8FB0A0 } }
+    .iso{ --kb-gold:#C4A870; --anatomy-lit:#5A7868; --anatomy-lit-top:#FFFFFD; --anatomy-lit-shade:#ECEAE3 }
+    @media (prefers-color-scheme: dark){ .iso{ --anatomy-lit:#8FB0A0; --anatomy-lit-top:#3A3934; --anatomy-lit-shade:#2F2E2A } }
+    .iso svg circle[style*="--kb-gold"]{ stroke:var(--anatomy-hi); stroke-width:1.2 }
+    .tabelle[tabindex]:focus-visible{ outline:2px solid var(--text); outline-offset:2px }
+    .sitze table{ font-size:14px } .sitze th[scope="row"], .sitze th.n{ white-space:normal } .sitze td.n{ width:2.6em; padding-right:6px }
+    .sitze .aend{ display:block; font-size:13px; line-height:1.2 }
+    @media (max-width:600px){ .sitze td.balken{ width:22% } }
+    ol.schritte{ list-style:none; counter-reset:schritt; margin:14px 0 20px; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px }
+    ol.schritte li{ counter-increment:schritt; background:var(--flaeche); border:1px solid var(--rand); border-radius:12px; padding:10px 12px; font-size:14px; line-height:1.45 }
+    ol.schritte li strong{ display:block; font-family:'Hanken Grotesk','Lexend',sans-serif; font-weight:600 }
+    ol.schritte li strong::before{ content:counter(schritt) " "; color:var(--heidel-text) }
+    ol.schritte li span{ color:var(--leise) }
+    @media (max-width:600px){ ol.schritte{ grid-template-columns:1fr; gap:18px } ol.schritte li{ position:relative } ol.schritte li + li::before{ content:"↓"; position:absolute; top:-18px; left:14px; color:var(--leise); font-size:13px; line-height:18px } }
+    figure.sitzbild{ margin:18px 0 22px }
+    .bundesrat{ display:flex; flex-wrap:wrap; gap:14px 22px }
+    .bundesrat .gruppe{ display:flex; flex-direction:column; gap:6px }
+    .bundesrat .kaestchen{ display:flex; gap:6px } .bundesrat .kaestchen span{ width:30px; height:30px; border-radius:6px; border:1.5px solid var(--leise); background:var(--flaeche) }
+    .bundesrat .was{ font-size:14px; color:var(--leise) }
+    .staende{ position:relative; display:flex; gap:3px; height:34px }
+    .staende span.ganz{ flex:2; border-radius:4px; background:var(--heidel-hauch); border:1px solid var(--heidel) }
+    .staende span.halb{ flex:1; border-radius:4px; background:var(--flaeche); border:1px dashed var(--heidel) }
+    .staende .mitte{ position:absolute; left:50%; top:-6px; bottom:-6px; width:2px; margin-left:-1px; background:var(--text) }
+    @media (max-width:600px){ .staende{ height:44px; gap:2px } .staende span.halb{ border-width:2px } }
+    .staende-skala{ display:flex; justify-content:space-between; margin:6px 0 0; font-size:13px; color:var(--leise) }
+    figure.sitzbild figcaption{ font-size:14px; color:var(--leise); margin-top:10px }
+:where(.iso){
+  --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
+  --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
+  --anatomy-shade-0:#0f0f0f;--anatomy-shade-1:#121212;--anatomy-shade-2:#151515;--anatomy-shade-3:#181818;
+  --anatomy-lit-top:#262626;--anatomy-lit-shade:#1d1d1d;
+  --anatomy-hi:#d4d4d4;--anatomy-mid:#6a6a6a;--anatomy-lo:#3e3e3e;--anatomy-faint:#2a2a2a;--anatomy-lit:#ffffff;
+  --anatomy-halo:#050505;--anatomy-halo-opacity:.9;--anatomy-dot:#e6e6e6;
+  
+  --anatomy-weight:.6px;--anatomy-ease:cubic-bezier(.32,.72,0,1);
+  --anatomy-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --anatomy-lift:inset 0 1px 0 0 #ffffff0a,inset 0 0 0 1px #ffffff06,0 0 0 1px #00000026,0 1px 1px -.5px #00000014,0 3px 3px -1.5px #00000014,0 6px 6px -3px #00000014,0 12px 12px -6px #00000014;
+}
+:where(.iso[data-theme="light"]){
+  --anatomy-page:#f2f2ef;--anatomy-card:#fbfbfa;--anatomy-text:#57575a;--anatomy-strong:#18181a;--anatomy-muted:#8c8c90;
+  --anatomy-paper:#fbfbfa;--anatomy-face:#ffffff;--anatomy-top:#ffffff;
+  --anatomy-shade-0:#dcdcd9;--anatomy-shade-1:#e5e5e2;--anatomy-shade-2:#ededea;--anatomy-shade-3:#f4f4f1;
+  --anatomy-lit-top:#ffffff;--anatomy-lit-shade:#eeeeeb;
+  --anatomy-hi:#26262a;--anatomy-mid:#8a8a8f;--anatomy-lo:#b4b4b8;--anatomy-faint:#d4d4d6;--anatomy-lit:#000000;
+  --anatomy-halo:#8a8a80;--anatomy-halo-opacity:.32;--anatomy-dot:#3a3a3e;
+  
+  --anatomy-lift:inset 0 1px 0 0 #ffffff,0 0 0 1px #0000000f,0 1px 1px -.5px #0000000a,0 3px 3px -1.5px #0000000a,0 6px 6px -3px #0000000a,0 12px 12px -6px #0000000a;
+}
+.iso-svg{display:block;width:100%;height:auto;overflow:visible}
+.iso-svg path,.iso-svg circle{vector-effect:non-scaling-stroke}
+.iso-fill{fill:var(--anatomy-paper);stroke:none}
+.iso-solid[data-lit]>.iso-fill{fill:var(--anatomy-face)}
+.iso-shade,.iso-top{stroke:none}
+.iso-shade[data-shade="0"]{fill:var(--anatomy-shade-0)}
+.iso-shade[data-shade="1"]{fill:var(--anatomy-shade-1)}
+.iso-shade[data-shade="2"]{fill:var(--anatomy-shade-2)}
+.iso-shade[data-shade="3"]{fill:var(--anatomy-shade-3)}
+.iso-top{fill:var(--anatomy-top)}
+.iso-solid[data-lit]>.iso-top{fill:var(--anatomy-lit-top)}
+.iso-solid[data-lit]>.iso-shade{fill:var(--anatomy-lit-shade)}
+.iso-solid[data-seamless]>.iso-shade,.iso-solid[data-seamless]>.iso-top{stroke-width:.4;stroke-linejoin:round}
+.iso-solid[data-seamless]>.iso-shade[data-shade="0"]{stroke:var(--anatomy-shade-0)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="1"]{stroke:var(--anatomy-shade-1)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="2"]{stroke:var(--anatomy-shade-2)}
+.iso-solid[data-seamless]>.iso-shade[data-shade="3"]{stroke:var(--anatomy-shade-3)}
+.iso-solid[data-seamless]>.iso-top{stroke:var(--anatomy-top)}
+.iso-solid[data-seamless][data-lit]>.iso-top{stroke:var(--anatomy-lit-top)}
+.iso-solid[data-seamless][data-lit]>.iso-shade{stroke:var(--anatomy-lit-shade)}
+.iso-solid[data-lit]>.iso-edge{stroke:var(--anatomy-lit)}
+.iso-halo{fill:var(--anatomy-halo);stroke:none;filter:blur(9px);opacity:var(--anatomy-halo-opacity);transform:translateY(3px)}
+.iso-line{fill:none;stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight);stroke-linecap:round;stroke-linejoin:round}
+.iso-line[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.iso-line[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.iso-line[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.iso-line[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.iso-line[data-tone="lit"]{stroke:var(--anatomy-lit)}
+.iso-line[data-dotted]{stroke-dasharray:.01 3.5;stroke-width:1}
+.iso-line[data-dashed]{stroke-dasharray:3 3}
+.iso-line[data-flow]{stroke-dasharray:2 6}
+.iso-wire-end{fill:var(--anatomy-paper);stroke:var(--anatomy-lo);stroke-width:var(--anatomy-weight)}
+.iso-wire[data-tone="hi"] .iso-wire-end{stroke:var(--anatomy-hi)}
+.iso-wire[data-tone="mid"] .iso-wire-end{stroke:var(--anatomy-mid)}
+.iso-wire[data-tone="faint"] .iso-wire-end{stroke:var(--anatomy-faint)}
+.iso-wire[data-tone="lit"] .iso-wire-end{stroke:var(--anatomy-lit)}
+.iso-dots circle{fill:var(--anatomy-dot);stroke:none;opacity:.32}
+.iso-dots[data-tone="hi"] circle{opacity:.85}
+.iso-dots[data-tone="mid"] circle{opacity:.45}
+.iso-dots[data-tone="lo"] circle{opacity:.22}
+.iso-dots[data-tone="faint"] circle{opacity:.12}
+.iso-face-text{fill:var(--anatomy-mid);font-family:var(--anatomy-mono);letter-spacing:.04em}
+.iso-face-text[data-tone="hi"]{fill:var(--anatomy-hi)}
+.iso-face-text[data-tone="lo"]{fill:var(--anatomy-lo)}
+.iso-face-text[data-tone="faint"]{fill:var(--anatomy-faint)}
+.tb-body{fill:var(--anatomy-shade-2);stroke:none}
+.tb-shine{fill:var(--anatomy-top);stroke:none}
+.tb-shade{fill:var(--anatomy-shade-0);stroke:none}
+.tb-ring{fill:none;stroke:var(--anatomy-lo);stroke-width:.45;stroke-linecap:butt;stroke-linejoin:round}
+.tb-ring[data-tone="mid"]{stroke:var(--anatomy-mid)}
+.tb-ring[data-tone="faint"]{stroke:var(--anatomy-faint)}
+.tb-ring[data-tone="hi"]{stroke:var(--anatomy-hi)}
+@keyframes iso-flow{to{stroke-dashoffset:-32}}
+@keyframes iso-pulse{0%,100%{opacity:.18}12%{opacity:1}40%{opacity:.18}}
+.iso-line[data-flow]{animation:iso-flow 1600ms linear infinite}
+.iso-dots circle[data-pulse]{animation:iso-pulse 1600ms steps(1,end) infinite;animation-delay:var(--pulse-at,0ms)}
+.iso-keys{display:flex;flex-wrap:wrap;gap:6px 18px}
+.iso-key{display:inline-flex;align-items:center;gap:7px}
+@media (prefers-reduced-motion:reduce){.iso-line[data-flow],.iso-dots circle[data-pulse]{animation:none}}
+:where(.iso),:where(.iso[data-theme="light"]){
+  --kb-bg:#F2F2F0;--kb-flaeche:#FAFAF8;--kb-text:#24262A;--kb-leise:#5C5F5C;--kb-sage:#5A7868;--kb-gold:#C4A870;--kb-fokus:#7C6428;--kb-sage-text:#4E6A5A;--kb-linie:#D9D7D0;
+  --anatomy-page:#F2F2F0;--anatomy-card:#F2F2F0;--anatomy-text:#24262A;--anatomy-strong:#24262A;--anatomy-muted:#5C5F5C;
+  --anatomy-paper:#FAFAF8;--anatomy-face:#FFFFFD;--anatomy-top:#FAFAF8;
+  --anatomy-shade-0:#D9D6CE;--anatomy-shade-1:#E2DFD8;--anatomy-shade-2:#EAE8E1;--anatomy-shade-3:#F1EFE9;
+  --anatomy-lit-top:#FFFFFD;--anatomy-lit-shade:#ECEAE3;
+  --anatomy-hi:#2E3032;--anatomy-mid:#8C8A82;--anatomy-lo:#B5B2A9;--anatomy-faint:#D6D3CB;--anatomy-lit:#5A7868;
+  --anatomy-halo:#8A867A;--anatomy-halo-opacity:.26;--anatomy-dot:#4A4C4A;
+}
+:where(.iso[data-theme="dark"]){
+  --kb-bg:#22211F;--kb-flaeche:#2B2A26;--kb-text:#E6E3DC;--kb-leise:#B4B1A8;--kb-sage:#7E9F8C;--kb-gold:#C4A870;--kb-fokus:#C4A870;--kb-sage-text:#7E9F8C;--kb-linie:#45433E;
+  --anatomy-page:#22211F;--anatomy-card:#22211F;--anatomy-text:#E6E3DC;--anatomy-strong:#E6E3DC;--anatomy-muted:#B4B1A8;
+  --anatomy-paper:#2B2A26;--anatomy-face:#2F2E2A;--anatomy-top:#33322D;
+  --anatomy-shade-0:#1D1C1A;--anatomy-shade-1:#21201D;--anatomy-shade-2:#252421;--anatomy-shade-3:#2A2925;
+  --anatomy-lit-top:#3A3934;--anatomy-lit-shade:#2F2E2A;
+  --anatomy-hi:#E0DDD5;--anatomy-mid:#8B887F;--anatomy-lo:#5F5D56;--anatomy-faint:#47453F;--anatomy-lit:#8FB0A0;
+  --anatomy-halo:#141311;--anatomy-halo-opacity:.7;--anatomy-dot:#D8D5CC;
+}
+.begriff{cursor:pointer;text-decoration:underline dotted var(--heidel);text-underline-offset:4px;color:inherit}
+.begriff:hover{color:var(--heidel-text)}
+button:focus-visible,a:focus-visible,input:focus-visible,.kb-ziel:focus-visible,.begriff:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.figur{margin:32px 0 8px;position:relative;touch-action:pan-y}
+.figur.breit{width:min(860px,100vw - 32px);margin-left:calc(50% - min(430px,50vw - 16px));margin-right:0}
+.kb-ziel{fill:transparent;stroke:none;pointer-events:all;cursor:pointer;outline:none}
+.stand{font-size:15px;min-height:1.7em;margin:0 0 16px;color:var(--text)}
+.stand::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--kb-gold);margin-right:10px;vertical-align:2px}
+.faelle{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 12px}
+.leise,.faelle button{min-height:44px;font:inherit;font-size:15px;color:var(--text);background:transparent;border:0;border-radius:6px;padding:8px 12px;cursor:pointer;transition:background .25s}
+.faelle button:hover,.leise:hover{background:color-mix(in srgb,var(--heidel) 12%,transparent)}
+.faelle button[aria-pressed="true"]{background:color-mix(in srgb,var(--heidel) 20%,transparent);font-weight:500}
+.leise{color:var(--heidel-text);padding-left:0}
+.leise:hover{background:transparent;text-decoration:underline;text-underline-offset:3px}
+.hinweis{font-size:13px;color:var(--leise)}
+.wahl{min-height:44px;font:inherit;color:var(--text);background:var(--flaeche);border:1px solid var(--rand);border-radius:6px;padding:8px;max-width:100%;margin-top:4px}
+input[type=range]{width:100%;accent-color:var(--heidel);margin:4px 0 12px;height:44px}
+.skala{display:flex;justify-content:space-between;font-size:13px;color:var(--leise);margin-top:-8px}
+.fenster{position:fixed;z-index:10;width:min(360px,100vw - 32px);background:var(--flaeche);color:var(--text);border-radius:16px;padding:20px 24px;box-shadow:0 8px 32px rgba(0,0,0,.14);opacity:0;transform:translateY(6px);transition:opacity .25s cubic-bezier(.4,0,.2,1),transform .25s cubic-bezier(.4,0,.2,1);pointer-events:none;visibility:hidden}
+.fenster.auf{opacity:1;transform:none;pointer-events:auto;visibility:visible}
+.fenster h3{margin:0 32px 8px 0}
+.fenster p{font-size:15px;line-height:1.6;margin:0 0 8px}
+.fenster .beleg{font-size:13px;color:var(--leise);margin:8px 0 0}
+.fenster .zu{all:unset;position:absolute;top:6px;right:6px;width:44px;height:44px;line-height:42px;text-align:center;border-radius:6px;cursor:pointer;color:var(--leise);font-size:20px}
+.fenster .zu:focus-visible{outline:2px solid var(--text);outline-offset:-2px}
+.fenster .zu:hover{background:color-mix(in srgb,var(--heidel) 12%,transparent)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (max-width:600px){.fenster{left:16px!important;right:16px;bottom:16px;top:auto!important;width:auto}}
+    main.kb-teil{ padding:8px 0 16px }
+    .kb-teil h1{ margin:0 0 12px } .kb-teil .vorspann{ margin:0 0 20px }
+    .kb-teil .kicker{ margin:0 0 6px }
+    /* Der Kasten: dieselbe Karte wie die Abbildungen auf /politsystem/ (Fläche, Haarlinie, 16 px). */
+    .kb-kasten{ background:var(--flaeche); border:1px solid var(--rand); border-radius:16px; padding:14px 16px 10px; margin:0 0 16px }
+    .kb-kasten .figur.breit{ width:auto; margin:8px 0 4px }
+    .kb-kasten .figur svg{ display:block; width:100%; height:auto; max-height:520px }
+    .kb-kasten label{ display:inline-block; margin-top:8px; font-size:15px; color:var(--text) }
+    .kb-kasten p{ margin:0 0 10px }
+    .kb-kasten #aufgabe-text, .kb-kasten #fall-text, .kb-kasten #wahl-zahl{ color:var(--text) }
+    /* Auswahl-Chips wie im Brand Book: Haarlinie, gewählt Sand gefüllt (Form und Farbe). */
+    .kb-teil .faelle button{ border:1px solid var(--rand); border-radius:10px; color:var(--text) }
+    .kb-teil .faelle button[aria-pressed="true"]{ background:var(--sand); border-color:var(--sand); color:var(--auf-sand); font-weight:600 }
+    .kb-teil .faelle button[aria-pressed="true"]::before{ content:"✓ " }
+    .kb-teil .hinweis{ font-size:15px; color:var(--leise) }
+    .kb-teil button:focus-visible, .kb-teil a:focus-visible, .kb-teil input:focus-visible, .kb-teil select:focus-visible{ outline:2px solid var(--text); outline-offset:3px }
+    /* Begriffsfenster: Haarlinie statt Schatten, bleibt bei Zoom und Querformat ganz lesbar. */
+    .fenster{ border:1px solid var(--rand); box-shadow:none; max-height:calc(100vh - 32px); overflow-y:auto; overscroll-behavior:contain }
+    .mehr-lesen{ margin:8px 0 0; font-size:15px } .mehr-lesen a{ display:inline-flex; align-items:center; min-height:44px }
+    nav.kb-blaettern{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 16px; margin:24px 0 8px; padding-top:12px; border-top:1px solid var(--rand); font-size:15px }
+    nav.kb-blaettern a{ display:inline-flex; align-items:center; min-height:44px }
+    nav.inhalt.kb-liste ol{ columns:1 } nav.inhalt.kb-liste li{ align-items:flex-start; padding:6px 0 }
+    nav.inhalt.kb-liste li a{ font-weight:600 } nav.inhalt.kb-liste li span{ display:block; color:var(--leise); font-size:14px; font-weight:400 }
+    .kb-abk{ font-size:13px; color:var(--leise); margin:24px 0 0 }
+  </style>
+</head>
+<body class="iso"><script src="/politsystem/bewegt/farbe.js"></script>
+  <div class="rahmen">
+    <header>
+      <a class="marke" href="/"><svg viewBox="0 0 500 540" aria-hidden="true"><path d="M 0 190 C 0 169 7 152 22 138 L 89 78 C 102 66 119 65 131 78 C 177 122 206 136 270 153 C 299 163 321 172 302 193 C 284 208 228 224 182 242 C 128 264 92 294 92 330 L 92 467 C 92 529 0 529 0 468 Z" fill="currentColor"/><path d="M 176 92 L 265 7 C 278 -4 294 -3 307 10 L 392 110 C 405 101 421 96 434 110 L 479 154 C 493 168 500 186 500 205 L 500 280 C 455 234 433 196 379 175 C 335 157 282 143 240 127 C 216 118 194 105 176 92 Z" fill="currentColor"/><path d="M 200 331 C 200 286 269 248 322 242 C 410 230 500 278 500 349 C 500 414 431 467 328 467 L 328 375 C 328 345 275 312 275 351 L 275 529 C 275 562 200 563 200 517 Z" fill="currentColor"/></svg>Maloja&nbsp;Plana</a>
+      <nav class="krume" aria-label="Sie sind hier">
+        <a href="/">Start</a> › <a href="/politsystem/">Politik erklärt</a> › <a href="/politsystem/bewegt/">Zum Ausprobieren</a> › Der Ständerat
+      </nav>
+    </header>
+  <main class="kb-teil">
+    <p class="kicker">Zum Ausprobieren · Bild 6 von 6</p>
+    <h1>Warum ist der Ständerat gleich wichtig?</h1>
+    <p class="vorspann">Links stehen 200 Sitze, rechts 46, und trotzdem bleibt die Waage im Gleichgewicht: Bei Gesetzen haben beide Räte gleich viel zu sagen, und ein Gesetz gilt nur, wenn beide zustimmen. So zählen die Menschen und die Kantone zugleich. Wahlen wie die des Bundesrats entscheiden die Räte gemeinsam, dort zählt jede Stimme einzeln.</p>
+    <section class="kb-kasten" id="staenderat" aria-label="Der Ständerat, zum Ausprobieren">
+      <div class="figur breit" id="waage"><svg xmlns="http://www.w3.org/2000/svg" class="iso-svg" viewBox="0 0 760 500" role="img" aria-label="Eine Balkenwaage. Auf der linken Schale stehen 200 Stifte für den Nationalrat, auf der rechten 46 für den Ständerat. Der Balken steht waagrecht: Beide Räte zählen gleich viel."><path class="iso-halo" d="M80.6 280.2L81 278L82.3 275.9L84.3 274L87.1 272.3L364.3 133.7L367.7 132.3L371.5 131.3L375.7 130.7L380 130.4L384.3 130.7L388.5 131.3L392.3 132.3L395.7 133.7L672.9 272.3L675.7 274L677.7 275.9L679 278L679.4 280.2L679.4 296.2L679 298.3L677.7 300.4L675.7 302.3L672.9 304L395.7 442.6L392.3 444L388.5 445L384.3 445.7L380 445.9L375.7 445.7L371.5 445L367.7 444L364.3 442.6L87.1 304L84.3 302.3L82.3 300.4L81 298.3L80.6 296.2Z"/><g class="iso-solid"><path class="iso-fill" d="M80.6 273.7L81 271.6L82.3 269.5L84.3 267.6L87.1 265.9L364.3 127.3L367.7 125.9L371.5 124.9L375.7 124.2L380 124L384.3 124.2L388.5 124.9L392.3 125.9L395.7 127.3L672.9 265.9L675.7 267.6L677.7 269.5L679 271.6L679.4 273.7L679.4 289.8L679 291.9L677.7 294L675.7 295.9L672.9 297.6L395.7 436.2L392.3 437.6L388.5 438.6L384.3 439.3L380 439.5L375.7 439.3L371.5 438.6L367.7 437.6L364.3 436.2L87.1 297.6L84.3 295.9L82.3 294L81 291.9L80.6 289.8Z"/><path class="iso-shade" data-shade="0" d="M679.4 289.8L679 291.9L679 275.9L679.4 273.7ZM679 291.9L677.7 294L677.7 278L679 275.9ZM677.7 294L675.7 295.9L675.7 279.9L677.7 278ZM675.7 295.9L672.9 297.6L672.9 281.6L675.7 279.9ZM672.9 297.6L395.7 436.2L395.7 420.2L672.9 281.6ZM395.7 436.2L392.3 437.6L392.3 421.6L395.7 420.2Z"/><path class="iso-shade" data-shade="1" d="M392.3 437.6L388.5 438.6L388.5 422.6L392.3 421.6ZM388.5 438.6L384.3 439.3L384.3 423.2L388.5 422.6ZM384.3 439.3L380 439.5L380 423.5L384.3 423.2Z"/><path class="iso-shade" data-shade="2" d="M380 439.5L375.7 439.3L375.7 423.2L380 423.5ZM375.7 439.3L371.5 438.6L371.5 422.6L375.7 423.2ZM371.5 438.6L367.7 437.6L367.7 421.6L371.5 422.6Z"/><path class="iso-shade" data-shade="3" d="M367.7 437.6L364.3 436.2L364.3 420.2L367.7 421.6ZM364.3 436.2L87.1 297.6L87.1 281.6L364.3 420.2ZM87.1 297.6L84.3 295.9L84.3 279.9L87.1 281.6ZM84.3 295.9L82.3 294L82.3 278L84.3 279.9ZM82.3 294L81 291.9L81 275.9L82.3 278ZM81 291.9L80.6 289.8L80.6 273.7L81 275.9Z"/><path class="iso-top" d="M672.9 265.9L675.7 267.6L677.7 269.5L679 271.6L679.4 273.7L679 275.9L677.7 278L675.7 279.9L672.9 281.6L395.7 420.2L392.3 421.6L388.5 422.6L384.3 423.2L380 423.5L375.7 423.2L371.5 422.6L367.7 421.6L364.3 420.2L87.1 281.6L84.3 279.9L82.3 278L81 275.9L80.6 273.7L81 271.6L82.3 269.5L84.3 267.6L87.1 265.9L364.3 127.3L367.7 125.9L371.5 124.9L375.7 124.2L380 124L384.3 124.2L388.5 124.9L392.3 125.9L395.7 127.3Z"/><path class="iso-line iso-crease" data-tone="faint" d="M679.4 273.7L679 275.9L677.7 278L675.7 279.9L672.9 281.6L395.7 420.2L392.3 421.6L388.5 422.6L384.3 423.2L380 423.5L375.7 423.2L371.5 422.6L367.7 421.6L364.3 420.2L87.1 281.6L84.3 279.9L82.3 278L81 275.9L80.6 273.7"/><path class="iso-line iso-bevel" data-tone="faint" d="M679.4 273.7L676.8 275.7L675.7 277.6L673.8 279.3L671.3 280.8L394.2 419.4L391.1 420.7L387.6 421.6L383.9 422.2L380 422.3L376.1 422.2L372.4 421.6L368.9 420.7L365.8 419.4L88.7 280.8L86.2 279.3L84.3 277.6L83.2 275.7L80.6 273.7"/><path class="iso-line iso-edge" data-tone="mid" d="M80.6 273.7L81 271.6L82.3 269.5L84.3 267.6L87.1 265.9L364.3 127.3L367.7 125.9L371.5 124.9L375.7 124.2L380 124L384.3 124.2L388.5 124.9L392.3 125.9L395.7 127.3L672.9 265.9L675.7 267.6L677.7 269.5L679 271.6L679.4 273.7M679.4 289.8L679 291.9L677.7 294L675.7 295.9L672.9 297.6L395.7 436.2L392.3 437.6L388.5 438.6L384.3 439.3L380 439.5L375.7 439.3L371.5 438.6L367.7 437.6L364.3 436.2L87.1 297.6L84.3 295.9L82.3 294L81 291.9L80.6 289.8M679.4 273.7L679.4 289.8M80.6 273.7L80.6 289.8"/></g><path class="iso-line" data-tone="lo" d="M666.4 269.2L668.4 270.5L669.7 272.1L670.2 273.7L669.7 275.4L668.4 277L666.4 278.3L389.2 416.9L386.5 418L383.4 418.6L380 418.8L376.6 418.6L373.5 418L370.8 416.9L93.6 278.3L91.6 277L90.3 275.4L89.8 273.7L90.3 272.1L91.6 270.5L93.6 269.2L370.8 130.6L373.5 129.5L376.6 128.9L380 128.7L383.4 128.9L386.5 129.5L389.2 130.6Z"/><path class="iso-line" data-tone="lo" d="M383 135.3L381.6 135.8L380 135.9L378.4 135.8L377 135.3L376.1 134.6L375.7 133.8L376.1 133L377 132.3L378.4 131.9L380 131.7L381.6 131.9L383 132.3L383.9 133L384.3 133.8L383.9 134.6ZM662.9 275.3L661.5 275.7L659.8 275.9L658.2 275.7L656.8 275.3L655.9 274.6L655.6 273.7L655.9 272.9L656.8 272.2L658.2 271.8L659.8 271.6L661.5 271.8L662.9 272.2L663.8 272.9L664.1 273.7L663.8 274.6ZM103.2 275.3L101.8 275.7L100.2 275.9L98.5 275.7L97.1 275.3L96.2 274.6L95.9 273.7L96.2 272.9L97.1 272.2L98.5 271.8L100.2 271.6L101.8 271.8L103.2 272.2L104.1 272.9L104.4 273.7L104.1 274.6ZM383 415.2L381.6 415.6L380 415.8L378.4 415.6L377 415.2L376.1 414.5L375.7 413.7L376.1 412.9L377 412.2L378.4 411.7L380 411.5L381.6 411.7L383 412.2L383.9 412.9L384.3 413.7L383.9 414.5Z"/><g class="iso-dots" data-tone="mid"><circle cx="380" cy="133.8" r="0.55"/><circle cx="659.8" cy="273.7" r="0.55"/><circle cx="100.2" cy="273.7" r="0.55"/><circle cx="380" cy="413.7" r="0.55"/></g><path class="iso-line" data-tone="lo" d="M119.8 279.6L117.2 280.9M126.3 282.9L123.7 284.2M132.8 286.2L130.2 287.5M139.4 289.4L136.8 290.7M152.5 296L149.8 297.3M159 299.2L156.4 300.6M165.5 302.5L162.9 303.8M172.1 305.8L169.5 307.1M185.2 312.3L182.5 313.6M191.7 315.6L189.1 316.9M198.2 318.9L195.6 320.2M204.8 322.1L202.2 323.4M217.8 328.7L215.2 330M224.4 331.9L221.8 333.2M230.9 335.2L228.3 336.5M237.5 338.5L234.8 339.8M250.5 345L247.9 346.3M257.1 348.3L254.5 349.6M263.6 351.6L261 352.9M270.2 354.8L267.5 356.1M283.2 361.4L280.6 362.7M289.8 364.6L287.2 365.9M296.3 367.9L293.7 369.2M302.8 371.2L300.2 372.5M315.9 377.7L313.3 379M322.5 381L319.8 382.3M329 384.2L326.4 385.6M335.5 387.5L332.9 388.8M348.6 394.1L346 395.4M355.2 397.3L352.5 398.6M361.7 400.6L359.1 401.9M368.2 403.9L365.6 405.2"/><path class="iso-line" data-tone="mid" d="M113.2 276.4L108.5 278.7M145.9 292.7L141.2 295.1M178.6 309.1L173.9 311.4M211.3 325.4L206.6 327.8M244 341.7L239.3 344.1M276.7 358.1L272 360.4M309.4 374.4L304.7 376.8M342.1 390.8L337.4 393.1M374.8 407.1L370.1 409.5"/><path class="iso-halo" d="M55.7 265.7L123.7 231.7L223.1 281.4L223.1 281.6L155.1 315.6L55.7 265.9Z" style="filter:blur(5px)"/><g data-schale="-1"><path class="iso-line" data-tone="mid" d="M123.7 160.4L139.4 88M228.3 212.7L139.4 88"/><g class="iso-solid"><path class="iso-fill" d="M44.7 196.2L45.8 194.5L47.8 193.1L115.8 159.1L118.7 158.1L122 157.6L125.4 157.6L128.7 158.1L131.5 159.1L230.9 208.8L233 210.2L234 211.9L234 213.6L234 218.4L233 220L230.9 221.5L162.9 255.5L160.1 256.5L156.8 257L153.3 257L150 256.5L147.2 255.5L47.8 205.8L45.8 204.4L44.7 202.7Z"/><path class="iso-shade" data-shade="0" d="M234 218.4L233 220L233 215.2L234 213.6ZM233 220L230.9 221.5L230.9 216.6L233 215.2ZM230.9 221.5L162.9 255.5L162.9 250.6L230.9 216.6ZM162.9 255.5L160.1 256.5L160.1 251.7L162.9 250.6Z"/><path class="iso-shade" data-shade="1" d="M160.1 256.5L156.8 257L156.8 252.2L160.1 251.7ZM156.8 257L153.3 257L153.3 252.2L156.8 252.2Z"/><path class="iso-shade" data-shade="2" d="M153.3 257L150 256.5L150 251.7L153.3 252.2Z"/><path class="iso-shade" data-shade="3" d="M150 256.5L147.2 255.5L147.2 250.6L150 251.7ZM147.2 255.5L47.8 205.8L47.8 201L147.2 250.6ZM47.8 205.8L45.8 204.4L45.8 199.6L47.8 201ZM45.8 204.4L44.7 202.7L44.7 197.9L45.8 199.6Z"/><path class="iso-top" d="M230.9 208.8L233 210.2L234 211.9L234 213.6L233 215.2L230.9 216.6L162.9 250.6L160.1 251.7L156.8 252.2L153.3 252.2L150 251.7L147.2 250.6L47.8 201L45.8 199.6L44.7 197.9L44.7 196.2L45.8 194.5L47.8 193.1L115.8 159.1L118.7 158.1L122 157.6L125.4 157.6L128.7 158.1L131.5 159.1Z"/><path class="iso-line iso-crease" data-tone="faint" d="M234 213.6L233 215.2L230.9 216.6L162.9 250.6L160.1 251.7L156.8 252.2L153.3 252.2L150 251.7L147.2 250.6L47.8 201L45.8 199.6L44.7 197.9"/><path class="iso-line iso-bevel" data-tone="faint" d="M234 213.6L231.8 214.9L229.9 216.2L162.1 250.2L159.5 251.1L156.6 251.6L153.5 251.6L150.6 251.1L148.1 250.2L48.8 200.5L47 199.3L44.7 197.9"/><path class="iso-line iso-edge" data-tone="mid" d="M44.7 197.9L44.7 196.2L45.8 194.5L47.8 193.1L115.8 159.1L118.7 158.1L122 157.6L125.4 157.6L128.7 158.1L131.5 159.1L230.9 208.8L233 210.2L234 211.9L234 213.6M234 218.4L233 220L230.9 221.5L162.9 255.5L160.1 256.5L156.8 257L153.3 257L150 256.5L147.2 255.5L47.8 205.8L45.8 204.4L44.7 202.7M234 213.6L234 218.4M44.7 197.9L44.7 202.7"/></g><g class="iso-dots" data-tone="mid"><circle cx="123.7" cy="160.4" r="0.5"/><circle cx="228.3" cy="212.7" r="0.5"/><circle cx="50.5" cy="197" r="0.5"/><circle cx="155.1" cy="249.3" r="0.5"/></g><path data-stift="-1" style="fill:none;stroke:var(--anatomy-mid);stroke-width:1.5;stroke-linecap:round;vector-effect:non-scaling-stroke"/><path data-stifthell="-1" style="fill:none;stroke:var(--kb-gold);stroke-width:2.2;stroke-linecap:round;vector-effect:non-scaling-stroke"/><path class="iso-line" data-tone="mid" d="M50.5 197L139.4 88M155.1 249.3L139.4 88"/></g><g class="iso-solid"><path class="iso-fill" d="M354.1 268.9L354.6 266.4L356.1 264L358.5 261.7L361.7 259.8L365.6 258.2L370.1 257L374.9 256.2L380 256L385.1 256.2L389.9 257L394.4 258.2L398.3 259.8L401.5 261.7L403.9 264L405.4 266.4L405.9 268.9L405.9 273.7L405.4 276.3L403.9 278.7L401.5 280.9L398.3 282.9L394.4 284.5L389.9 285.7L385.1 286.4L380 286.7L374.9 286.4L370.1 285.7L365.6 284.5L361.7 282.9L358.5 280.9L356.1 278.7L354.6 276.3L354.1 273.7Z"/><path class="iso-shade" data-shade="0" d="M398.3 282.9L394.4 284.5L394.4 279.7L398.3 278.1ZM405.9 273.7L405.4 276.3L405.4 271.5L405.9 268.9ZM405.4 276.3L403.9 278.7L403.9 273.9L405.4 271.5ZM403.9 278.7L401.5 280.9L401.5 276.1L403.9 273.9ZM401.5 280.9L398.3 282.9L398.3 278.1L401.5 276.1Z"/><path class="iso-shade" data-shade="1" d="M394.4 284.5L389.9 285.7L389.9 280.9L394.4 279.7ZM389.9 285.7L385.1 286.4L385.1 281.6L389.9 280.9ZM385.1 286.4L380 286.7L380 281.9L385.1 281.6Z"/><path class="iso-shade" data-shade="2" d="M380 286.7L374.9 286.4L374.9 281.6L380 281.9ZM374.9 286.4L370.1 285.7L370.1 280.9L374.9 281.6ZM370.1 285.7L365.6 284.5L365.6 279.7L370.1 280.9Z"/><path class="iso-shade" data-shade="3" d="M365.6 284.5L361.7 282.9L361.7 278.1L365.6 279.7ZM361.7 282.9L358.5 280.9L358.5 276.1L361.7 278.1ZM358.5 280.9L356.1 278.7L356.1 273.9L358.5 276.1ZM356.1 278.7L354.6 276.3L354.6 271.5L356.1 273.9ZM354.6 276.3L354.1 273.7L354.1 268.9L354.6 271.5Z"/><path class="iso-top" d="M398.3 278.1L394.4 279.7L389.9 280.9L385.1 281.6L380 281.9L374.9 281.6L370.1 280.9L365.6 279.7L361.7 278.1L358.5 276.1L356.1 273.9L354.6 271.5L354.1 268.9L354.6 266.4L356.1 264L358.5 261.7L361.7 259.8L365.6 258.2L370.1 257L374.9 256.2L380 256L385.1 256.2L389.9 257L394.4 258.2L398.3 259.8L401.5 261.7L403.9 264L405.4 266.4L405.9 268.9L405.4 271.5L403.9 273.9L401.5 276.1Z"/><path class="iso-line iso-crease" data-tone="faint" d="M405.9 268.9L405.4 271.5L403.9 273.9L401.5 276.1L398.3 278.1L394.4 279.7L389.9 280.9L385.1 281.6L380 281.9L374.9 281.6L370.1 280.9L365.6 279.7L361.7 278.1L358.5 276.1L356.1 273.9L354.6 271.5L354.1 268.9"/><path class="iso-line iso-bevel" data-tone="faint" d="M405.9 268.9L404.5 271.4L403.1 273.7L400.8 275.9L397.7 277.8L393.9 279.3L389.6 280.5L384.9 281.2L380 281.4L375.1 281.2L370.4 280.5L366.1 279.3L362.3 277.8L359.2 275.9L356.9 273.7L355.5 271.4L354.1 268.9"/><path class="iso-line iso-edge" data-tone="mid" d="M354.1 268.9L354.6 266.4L356.1 264L358.5 261.7L361.7 259.8L365.6 258.2L370.1 257L374.9 256.2L380 256L385.1 256.2L389.9 257L394.4 258.2L398.3 259.8L401.5 261.7L403.9 264L405.4 266.4L405.9 268.9M405.9 273.7L405.4 276.3L403.9 278.7L401.5 280.9L398.3 282.9L394.4 284.5L389.9 285.7L385.1 286.4L380 286.7L374.9 286.4L370.1 285.7L365.6 284.5L361.7 282.9L358.5 280.9L356.1 278.7L354.6 276.3L354.1 273.7M354.1 268.9L354.1 273.7M405.9 268.9L405.9 273.7"/></g><g class="iso-solid"><path class="iso-fill" d="M365.3 261.7L366 260.1L367.5 258.6L369.5 257.3L372.1 256.3L375.1 255.6L378.3 255.2L381.7 255.2L384.9 255.6L387.9 256.3L390.5 257.3L392.5 258.6L394 260.1L394.7 261.7L394.7 269.8L394 271.4L392.5 272.9L390.5 274.2L387.9 275.2L384.9 275.9L381.7 276.3L378.3 276.3L375.1 275.9L372.1 275.2L369.5 274.2L367.5 272.9L366 271.4L365.3 269.8Z"/><path class="iso-shade" data-shade="0" d="M390.5 274.2L387.9 275.2L387.9 268.8L390.5 267.8ZM394.7 269.8L394 271.4L394 265L394.7 263.4ZM394 271.4L392.5 272.9L392.5 266.5L394 265ZM392.5 272.9L390.5 274.2L390.5 267.8L392.5 266.5Z"/><path class="iso-shade" data-shade="1" d="M387.9 275.2L384.9 275.9L384.9 269.5L387.9 268.8ZM384.9 275.9L381.7 276.3L381.7 269.9L384.9 269.5ZM381.7 276.3L378.3 276.3L378.3 269.9L381.7 269.9Z"/><path class="iso-shade" data-shade="2" d="M378.3 276.3L375.1 275.9L375.1 269.5L378.3 269.9ZM375.1 275.9L372.1 275.2L372.1 268.8L375.1 269.5Z"/><path class="iso-shade" data-shade="3" d="M372.1 275.2L369.5 274.2L369.5 267.8L372.1 268.8ZM369.5 274.2L367.5 272.9L367.5 266.5L369.5 267.8ZM367.5 272.9L366 271.4L366 265L367.5 266.5ZM366 271.4L365.3 269.8L365.3 263.4L366 265Z"/><path class="iso-top" d="M390.5 267.8L387.9 268.8L384.9 269.5L381.7 269.9L378.3 269.9L375.1 269.5L372.1 268.8L369.5 267.8L367.5 266.5L366 265L365.3 263.4L365.3 261.7L366 260.1L367.5 258.6L369.5 257.3L372.1 256.3L375.1 255.6L378.3 255.2L381.7 255.2L384.9 255.6L387.9 256.3L390.5 257.3L392.5 258.6L394 260.1L394.7 261.7L394.7 263.4L394 265L392.5 266.5Z"/><path class="iso-line iso-crease" data-tone="faint" d="M394.7 263.4L394 265L392.5 266.5L390.5 267.8L387.9 268.8L384.9 269.5L381.7 269.9L378.3 269.9L375.1 269.5L372.1 268.8L369.5 267.8L367.5 266.5L366 265L365.3 263.4"/><path class="iso-line iso-edge" data-tone="mid" d="M365.3 263.4L365.3 261.7L366 260.1L367.5 258.6L369.5 257.3L372.1 256.3L375.1 255.6L378.3 255.2L381.7 255.2L384.9 255.6L387.9 256.3L390.5 257.3L392.5 258.6L394 260.1L394.7 261.7L394.7 263.4M394.7 269.8L394 271.4L392.5 272.9L390.5 274.2L387.9 275.2L384.9 275.9L381.7 276.3L378.3 276.3L375.1 275.9L372.1 275.2L369.5 274.2L367.5 272.9L366 271.4L365.3 269.8M365.3 263.4L365.3 269.8M394.7 263.4L394.7 269.8"/></g><g class="iso-solid"><path class="iso-fill" d="M372.7 90.6L373.4 89.5L374.8 88.5L376.6 87.9L378.8 87.5L381.2 87.5L383.4 87.9L385.2 88.5L386.6 89.5L387.3 90.6L387.3 263.1L386.6 264.2L385.2 265.2L383.4 265.8L381.2 266.2L378.8 266.2L376.6 265.8L374.8 265.2L373.4 264.2L372.7 263.1Z"/><path class="iso-shade" data-shade="0" d="M385.2 265.2L383.4 265.8L383.4 94.5L385.2 93.8ZM387.3 263.1L386.6 264.2L386.6 92.8L387.3 91.7ZM386.6 264.2L385.2 265.2L385.2 93.8L386.6 92.8Z"/><path class="iso-shade" data-shade="1" d="M383.4 265.8L381.2 266.2L381.2 94.8L383.4 94.5Z"/><path class="iso-shade" data-shade="2" d="M381.2 266.2L378.8 266.2L378.8 94.8L381.2 94.8ZM378.8 266.2L376.6 265.8L376.6 94.5L378.8 94.8Z"/><path class="iso-shade" data-shade="3" d="M376.6 265.8L374.8 265.2L374.8 93.8L376.6 94.5ZM374.8 265.2L373.4 264.2L373.4 92.8L374.8 93.8ZM373.4 264.2L372.7 263.1L372.7 91.7L373.4 92.8Z"/><path class="iso-top" d="M385.2 93.8L383.4 94.5L381.2 94.8L378.8 94.8L376.6 94.5L374.8 93.8L373.4 92.8L372.7 91.7L372.7 90.6L373.4 89.5L374.8 88.5L376.6 87.9L378.8 87.5L381.2 87.5L383.4 87.9L385.2 88.5L386.6 89.5L387.3 90.6L387.3 91.7L386.6 92.8Z"/><path class="iso-line iso-edge" data-tone="mid" d="M372.7 91.7L372.7 90.6L373.4 89.5L374.8 88.5L376.6 87.9L378.8 87.5L381.2 87.5L383.4 87.9L385.2 88.5L386.6 89.5L387.3 90.6L387.3 91.7M387.3 263.1L386.6 264.2L385.2 265.2L383.4 265.8L381.2 266.2L378.8 266.2L376.6 265.8L374.8 265.2L373.4 264.2L372.7 263.1M372.7 91.7L372.7 263.1M387.3 91.7L387.3 263.1"/></g><path class="iso-line" data-tone="lo" d="M387.4 235.3L387.1 236.3L386.4 237.2L385.2 237.9L383.7 238.5L381.9 238.9L380 239L378.1 238.9L376.3 238.5L374.8 237.9L373.6 237.2L372.9 236.3L372.6 235.3M387.4 184.1L387.1 185L386.4 185.9L385.2 186.7L383.7 187.3L381.9 187.6L380 187.8L378.1 187.6L376.3 187.3L374.8 186.7L373.6 185.9L372.9 185L372.6 184.1M387.4 132.8L387.1 133.8L386.4 134.7L385.2 135.4L383.7 136L381.9 136.4L380 136.5L378.1 136.4L376.3 136L374.8 135.4L373.6 134.7L372.9 133.8L372.6 132.8"/><path data-balken style="fill:none;stroke:var(--anatomy-hi);stroke-width:3.4;stroke-linecap:round;vector-effect:non-scaling-stroke"/><g class="iso-solid"><path class="iso-fill" d="M366.9 77.3L367.6 76.7L376.7 72.1L378 71.8L379.4 71.8L380.7 72.1L392.4 78L393.1 78.6L393.1 92.2L392.4 92.8L383.3 97.4L382 97.7L380.6 97.7L379.3 97.4L367.6 91.5L366.9 90.9Z"/><path class="iso-shade" data-shade="0" d="M393.1 92.2L392.4 92.8L392.4 80L393.1 79.4ZM392.4 92.8L383.3 97.4L383.3 84.6L392.4 80ZM383.3 97.4L382 97.7L382 84.9L383.3 84.6Z"/><path class="iso-shade" data-shade="2" d="M382 97.7L380.6 97.7L380.6 84.9L382 84.9Z"/><path class="iso-shade" data-shade="3" d="M380.6 97.7L379.3 97.4L379.3 84.6L380.6 84.9ZM379.3 97.4L367.6 91.5L367.6 78.7L379.3 84.6ZM367.6 91.5L366.9 90.9L366.9 78.1L367.6 78.7Z"/><path class="iso-top" d="M392.4 78L393.1 78.6L393.1 79.4L392.4 80L383.3 84.6L382 84.9L380.6 84.9L379.3 84.6L367.6 78.7L366.9 78.1L366.9 77.3L367.6 76.7L376.7 72.1L378 71.8L379.4 71.8L380.7 72.1Z"/><path class="iso-line iso-crease" data-tone="lo" d="M393.1 79.4L392.4 80L383.3 84.6L382 84.9L380.6 84.9L379.3 84.6L367.6 78.7L366.9 78.1"/><path class="iso-line iso-bevel" data-tone="lo" d="M393.1 79.4L391.8 79.8L382.8 84.3L381.8 84.6L380.8 84.6L379.8 84.3L368.2 78.5L366.9 78.1"/><path class="iso-line iso-edge" data-tone="hi" d="M366.9 78.1L366.9 77.3L367.6 76.7L376.7 72.1L378 71.8L379.4 71.8L380.7 72.1L392.4 78L393.1 78.6L393.1 79.4M393.1 92.2L392.4 92.8L383.3 97.4L382 97.7L380.6 97.7L379.3 97.4L367.6 91.5L366.9 90.9M393.1 79.4L393.1 92.2M366.9 78.1L366.9 90.9"/></g><g class="iso-solid" data-lit=""><path class="iso-fill" d="M377.1 55.7L377.9 54.9L379.5 54.5L381.3 54.6L382.6 55.3L382.9 56.2L382.9 78.6L382.1 79.4L380.5 79.8L378.7 79.7L377.4 79L377.1 78.1Z"/><path class="iso-shade" data-shade="0" d="M382.9 78.6L382.1 79.4L382.1 57L382.9 56.2Z"/><path class="iso-shade" data-shade="1" d="M382.1 79.4L380.5 79.8L380.5 57.4L382.1 57Z"/><path class="iso-shade" data-shade="2" d="M380.5 79.8L378.7 79.7L378.7 57.2L380.5 57.4Z"/><path class="iso-shade" data-shade="3" d="M378.7 79.7L377.4 79L377.4 56.6L378.7 57.2ZM377.4 79L377.1 78.1L377.1 55.7L377.4 56.6Z"/><path class="iso-top" d="M382.1 57L380.5 57.4L378.7 57.2L377.4 56.6L377.1 55.7L377.9 54.9L379.5 54.5L381.3 54.6L382.6 55.3L382.9 56.2Z"/><path class="iso-line iso-edge" data-tone="hi" d="M377.1 55.7L377.9 54.9L379.5 54.5L381.3 54.6L382.6 55.3L382.9 56.2M382.9 78.6L382.1 79.4L380.5 79.8L378.7 79.7L377.4 79L377.1 78.1M377.1 55.7L377.1 78.1M382.9 56.2L382.9 78.6"/></g><path class="iso-halo" d="M536.9 265.7L604.9 231.7L704.3 281.4L704.3 281.6L636.3 315.6L536.9 265.9Z" style="filter:blur(5px)"/><g data-schale="1"><path class="iso-line" data-tone="mid" d="M604.9 160.4L620.6 88M709.5 212.7L620.6 88"/><g class="iso-solid"><path class="iso-fill" d="M526 196.2L527 194.5L529.1 193.1L597.1 159.1L599.9 158.1L603.2 157.6L606.7 157.6L610 158.1L612.8 159.1L712.2 208.8L714.2 210.2L715.3 211.9L715.3 218.4L714.2 220L712.2 221.5L644.2 255.5L641.3 256.5L638 257L634.6 257L631.3 256.5L628.5 255.5L529.1 205.8L527 204.4L526 202.7Z"/><path class="iso-shade" data-shade="0" d="M715.3 218.4L714.2 220L714.2 215.2L715.3 213.6ZM714.2 220L712.2 221.5L712.2 216.6L714.2 215.2ZM712.2 221.5L644.2 255.5L644.2 250.6L712.2 216.6ZM644.2 255.5L641.3 256.5L641.3 251.7L644.2 250.6Z"/><path class="iso-shade" data-shade="1" d="M641.3 256.5L638 257L638 252.2L641.3 251.7Z"/><path class="iso-shade" data-shade="2" d="M638 257L634.6 257L634.6 252.2L638 252.2ZM634.6 257L631.3 256.5L631.3 251.7L634.6 252.2Z"/><path class="iso-shade" data-shade="3" d="M631.3 256.5L628.5 255.5L628.5 250.6L631.3 251.7ZM628.5 255.5L529.1 205.8L529.1 201L628.5 250.6ZM529.1 205.8L527 204.4L527 199.6L529.1 201ZM527 204.4L526 202.7L526 197.9L527 199.6Z"/><path class="iso-top" d="M712.2 208.8L714.2 210.2L715.3 211.9L715.3 213.6L714.2 215.2L712.2 216.6L644.2 250.6L641.3 251.7L638 252.2L634.6 252.2L631.3 251.7L628.5 250.6L529.1 201L527 199.6L526 197.9L526 196.2L527 194.5L529.1 193.1L597.1 159.1L599.9 158.1L603.2 157.6L606.7 157.6L610 158.1L612.8 159.1Z"/><path class="iso-line iso-crease" data-tone="faint" d="M715.3 213.6L714.2 215.2L712.2 216.6L644.2 250.6L641.3 251.7L638 252.2L634.6 252.2L631.3 251.7L628.5 250.6L529.1 201L527 199.6L526 197.9"/><path class="iso-line iso-bevel" data-tone="faint" d="M715.3 213.6L713 214.9L711.2 216.2L643.3 250.2L640.8 251.1L637.8 251.6L634.8 251.6L631.9 251.1L629.3 250.2L530.1 200.5L528.2 199.3L526 197.9"/><path class="iso-line iso-edge" data-tone="mid" d="M526 197.9L526 196.2L527 194.5L529.1 193.1L597.1 159.1L599.9 158.1L603.2 157.6L606.7 157.6L610 158.1L612.8 159.1L712.2 208.8L714.2 210.2L715.3 211.9L715.3 213.6M715.3 218.4L714.2 220L712.2 221.5L644.2 255.5L641.3 256.5L638 257L634.6 257L631.3 256.5L628.5 255.5L529.1 205.8L527 204.4L526 202.7M715.3 213.6L715.3 218.4M526 197.9L526 202.7"/></g><g class="iso-dots" data-tone="mid"><circle cx="604.9" cy="160.4" r="0.5"/><circle cx="709.5" cy="212.7" r="0.5"/><circle cx="531.7" cy="197" r="0.5"/><circle cx="636.3" cy="249.3" r="0.5"/></g><path data-stift="1" style="fill:none;stroke:var(--anatomy-mid);stroke-width:1.5;stroke-linecap:round;vector-effect:non-scaling-stroke"/><path data-stifthell="1" style="fill:none;stroke:var(--kb-gold);stroke-width:2.2;stroke-linecap:round;vector-effect:non-scaling-stroke"/><path class="iso-line" data-tone="mid" d="M531.7 197L620.6 88M636.3 249.3L620.6 88"/></g></svg></div>
+  <p class="stand" id="waage-stand"></p>
+  <label for="gross">Wie viele der grössten Kantone?</label>
+  <input type="range" id="gross" min="1" max="26" step="1" value="6">
+  <div class="skala"><span>1</span><span>26</span></div>
+    </section>
+    
+    <p class="mehr-lesen"><a href="/politsystem/#staenderat">Ausführlich mit Quellen: Warum ist der Ständerat gleich wichtig?</a></p>
+    <nav class="kb-blaettern" aria-label="Weitere Bilder">
+      <a href="/politsystem/bewegt/nationalrat/">← Der Nationalrat</a>
+      <a href="/politsystem/bewegt/">Alle sechs Bilder →</a>
+    </nav>
+
+    <div class="karte">
+      <p><strong>Wo Ihnen das im Leben begegnet</strong></p>
+      <p>Wer sich einbürgern lässt oder neu in die Schweiz zieht, braucht genau dieses Wissen. In Maloja Plana führen die Abläufe «Einbürgerung» und «Neu in der Schweiz» Schritt für Schritt durch, mit Ihren Angaben, auf Ihrem Gerät: kein Konto, keine Übermittlung an einen Server.</p>
+      <p>Die App ist zurzeit in einer <strong>geschlossenen Beta</strong> und braucht einen Zugangscode. <strong>Ohne Code lässt sich ein Beispiel ansehen</strong> — mit erfundenen Daten, es wird nichts gespeichert.</p>
+      <p><a class="knopf" href="/app/?beispiel#/einbuergerung">Beispiel ansehen — ohne Zugangscode</a></p>
+      <p><a href="/app/?beispiel#/zuzug">Beispiel «Neu in der Schweiz» ansehen</a></p>
+    </div>
+    <p class="kb-abk">BV: Bundesverfassung · BPR: Bundesgesetz über die politischen Rechte · ParlG: Parlamentsgesetz · USG: Umweltschutzgesetz. Orientierung, keine Rechtsberatung.</p>
+  </main>
+<div class="fenster" id="fenster" role="dialog" aria-modal="true" aria-labelledby="fenster-t"><button class="zu" aria-label="Schliessen">×</button><h3 id="fenster-t"></h3><div id="fenster-p"></div><p class="beleg" id="fenster-b"></p></div>
+  <script type="module" src="/politsystem/bewegt/kugelbahn.js"></script>
+    <footer>
+      <p>Maloja Plana ist ein Projekt von Stebler Studios, Basel ·
+      <a href="mailto:info@malojaplana.ch">info@malojaplana.ch</a></p>
+      <p>Quelloffen unter
+      <a href="https://www.gnu.org/licenses/agpl-3.0.html" rel="noopener">AGPL-3.0</a> ·
+      <a href="https://github.com/steblerstudios/maloja-plana" rel="noopener">Quellcode auf GitHub</a></p>
+      <p><a href="/rechtliches/">Impressum, Datenschutz und Haftungsausschluss</a> —
+      ohne Zugangscode lesbar.</p>
+      <!-- Melde-Weg VOR dem Beta-Gate. Die Adresse steht schon oben als Kontakt; hier
+           mit Betreff, damit eine Meldung im Postfach als solche erkennbar ist und nicht
+           zwischen allgemeinen Anfragen untergeht. Kein Formular: das waere ein
+           Datenabfluss und widerspricht local-first / CSP self-only. -->
+      <p><a href="mailto:info@malojaplana.ch?subject=Maloja%20Plana%3A%20Problem%20melden">Problem melden</a></p>
+      <p class="sprachen">nur auf Deutsch verfügbar</p>
+    </footer>
+  </div>
+</body>
+</html>
+
