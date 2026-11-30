@@ -25,10 +25,17 @@ export function blattGeschlossen() {
   const h = verlauf();
   const warOffen = schliessen !== null;
   schliessen = null;
-  if (warOffen && h && h.state && h.state.blatt) { naechstenIgnorieren = true; h.back(); }
+  if (warOffen && h && h.state && h.state.blatt) {
+    naechstenIgnorieren = true;
+    // Kommt der eigene popstate nicht (back() scheitert), soll das Zeichen keinen echten
+    // Seitenwechsel später schlucken.
+    setTimeout(() => { naechstenIgnorieren = false; }, 500);
+    try { h.back(); } catch { naechstenIgnorieren = false; }
+  }
 }
 
-/** Das Blatt verschwindet mit seiner Seite: nichts zurückspulen, der Eintrag darf bleiben. */
+/** Das Blatt verschwindet mit seiner Seite: nichts zurückspulen. Den liegengebliebenen Eintrag
+ *  ersetzt der nächste Seitenwechsel (setHash in utils/hashRouter.js) statt ihn zu überholen. */
 export function blattWeg() { schliessen = null; }
 
 /** Für hashRouter: gehört dieser popstate dem Blatt? Dann schliesst es und meldet ja. */

@@ -153,8 +153,8 @@
    Animation positioniert. Verstummt mit den Blöcken für reduzierte Bewegung unten. */
 .mp-einblenden-tiefer,
 .mp-einblenden-hinauf { position: relative; }
-.mp-einblenden-tiefer { animation: mp-gleiten var(--mp-duration-normal) var(--mp-ease-default); --mp-gleiten-von: 12px; }
-.mp-einblenden-hinauf { animation: mp-gleiten var(--mp-duration-normal) var(--mp-ease-default); --mp-gleiten-von: -12px; }
+.mp-einblenden-tiefer { animation: mp-gleiten var(--mp-duration-normal) var(--mp-ease-default); --mp-gleiten-von: var(--mp-space-ms); }
+.mp-einblenden-hinauf { animation: mp-gleiten var(--mp-duration-normal) var(--mp-ease-default); --mp-gleiten-von: calc(-1 * var(--mp-space-ms)); }
 @keyframes mp-gleiten {
   from { opacity: 0; left: var(--mp-gleiten-von); }
   to   { opacity: 1; left: 0; }
@@ -195,7 +195,7 @@
 .mp-auftritt {
   position: fixed; inset: 0; z-index: 1000;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  animation: mp-auftritt-weg var(--mp-duration-cinematic) var(--mp-ease-default) var(--mp-auftritt-frei) forwards;
+  animation: mp-auftritt-weg var(--mp-duration-slow) var(--mp-ease-default) var(--mp-auftritt-frei) forwards;
   cursor: pointer;
 }
 .mp-auftritt-licht { animation: mp-auftritt-steigen var(--mp-duration-cinematic) var(--mp-ease-default) both; }

@@ -55,8 +55,8 @@ Ende November einen Glas-Look im Stil von Apples Liquid Glass bekommen. Maloja k
 - **Etappe 3 · Fokus, aria, Tippflächen, Hover.** Fokus beim Wechsel nach vorn auf den Seitentitel
   (`utils/fokusUeberschrift.js`), Zurück unverändert. aria-Liste in `ACCESSIBILITY_NOTES.md` vom a11y-pruefer
   nachgemessen: nichts mehr offen am Code, nur Handprüfungen (VoiceOver, 375 px, Dunkelmodus am Gerät).
-  Token `tippflaeche` = 44 px; die 238 Stellen mit `'44px'` bleiben, neue Bauteile nehmen den Token.
-  Hover nur mit Zeiger (CSS-Block, `nurMitZeiger` an 12 Stellen, PLZ-Liste ausgenommen).
+  Token `tippflaeche` = 44 px; die 237 Stellen mit `'44px'` bleiben, neue Bauteile nehmen den Token.
+  Hover nur mit Zeiger (CSS-Block, `nurMitZeiger` an 11 Stellen, PLZ-Liste ausgenommen).
   Im ausgeblendeten Browser-Fenster läuft `requestAnimationFrame` nicht; der Fokus wurde darum direkt am
   echten DOM geprüft (Titel `H2` «Was steht mir zu?», `tabindex=-1`, kein Ring).
 - **Etappe 3** — Commit `562cfa5d`.
@@ -80,3 +80,22 @@ Ende November einen Glas-Look im Stil von Apples Liquid Glass bekommen. Maloja k
   Steuerrechner (Wohnkanton-«Ja» unter dem Kantonsfeld neben «Speichern»), im KK-Scanner (Konflikt-Wahl und
   Speichern) und in der Sicherung (Erstellen und Einspielen nebeneinander; Zweig `feature/sicherung-rueckweg`).
   Festgehalten als Sperrklinke, Entscheid offen.
+- **Etappe 5** — Commit `8e85d128`.
+- **Etappe 6 · Wächter und Prüfer.** Commit `bad62c2a` (Wächter) und der Abschluss-Commit mit den Funden.
+  `schriftStufen.test.js` (Muster tcm): sieben Stufen, CSS = JS (bisher ungeprüft), Sprunglink 14 → 15 px.
+  `kapitelfarbenKontrast.test.js` (Muster feng-shui): als Schrift über `lesbareFarbe` immer ≥ 4,5:1; dunkel als
+  Fläche alle ≥ 3:1. **Befund für Stebler Studios:** hell liegen Wohnen (2,8), Finanzen (2,0), Versicherungen,
+  Gesundheit (je 3,0 knapp darunter) und Arbeit (2,9) auf dem Grund unter 3:1. Wo sie Flächen mit Aussage
+  tragen, gibt es teils `lightDeep`; Entscheid offen, Sperrklinke im Test.
+  **Prüfer (30.11.2026):** polygrafin, copy-pruefer, qualitaets-pruefer, ordnungshueter, dazu swiss-precision-pruefer
+  zu einer Frage. Keine Blocker. Umgesetzt: Gleiten brach bei Kind-Animationen ab (nur eigenes `animationend`);
+  Auftritt geht schneller weg als er kommt (400 statt 600 ms, jetzt ~2,75 s); × im Blatt auf `text.xl`,
+  Zeilenhöhe `leading.normal`; Ladegerüst-Karten `radius.lg`; Gleiten über `--mp-space-ms`; **Speicherzugriff im
+  Startbündel bei gesperrtem Speicher abgesichert** (vorher hätte Safari mit blockierten Cookies die App beim Laden
+  abbrechen können); liegengebliebener Blatt-Eintrag wird beim nächsten Seitenwechsel ersetzt (kein toter
+  Zurück-Schritt); FR-Satz geglättet; rm-Marke für den deutschen Rückfall; `test-results/` in `.gitignore`.
+  **Offen, bewusst nicht umgebaut:** Dauer des Auftritts (die Polygrafin findet ~3 s für ein Rechts-/Finanzwerkzeug
+  eher lang; Entscheid bei Stebler Studios). **KVG-Zitat:** «KVG Art. 1a Abs. 1: freiwillig» im bestehenden
+  `ktgNicht` und im neuen `ktgUnklar` laut swiss-precision-pruefer inhaltlich richtig (Abs. 1 nennt «eine
+  freiwillige Taggeldversicherung»; Art. 67 regelt die Einzelheiten); laut `src/data/absicherungRisiko.js` am
+  26.10.2026 auf fedlex gelesen, der Wortlaut liegt aber nicht in `docs/sources`. Vor einem Deploy einmal ablegen.

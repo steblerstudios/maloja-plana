@@ -43,6 +43,10 @@ describe('blattVerlauf', () => {
     expect(eintraege).toHaveLength(2);
     expect(popAbfangen()).toBe(false);
   });
+  it('Seitenwechsel bei offenem Blatt: der Blatt-Eintrag wird ersetzt, kein toter Zurück-Schritt', () => {
+    const router = fs.readFileSync(new URL('../hashRouter.js', import.meta.url), 'utf8');
+    expect(router).toMatch(/if \(st && st\.blatt\) window\.history\.replaceState\(/);
+  });
   it('der Router fragt zuerst das Blatt', () => {
     const router = fs.readFileSync(new URL('../hashRouter.js', import.meta.url), 'utf8');
     expect(router).toMatch(/const handler = \(\) => \{[\s\S]{0,200}if \(popAbfangen\(\)\) return;/);

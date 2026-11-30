@@ -179,7 +179,12 @@ export function setHash(view, chapterIndex) {
     // Der Eintrag merkt sich, woher man kam (die Adresse davor). So weiss die Ansicht,
     // wohin «Zurück zu …» führt — und weil es genau der vorige Verlaufs-Eintrag ist,
     // führt history.back() dorthin, im Gleichschritt mit der Zurück-Taste des Browsers.
-    window.history.pushState({ von: window.location.hash }, '', hash);
+    // Stand der aktuelle Eintrag für ein Blatt (utils/blattVerlauf.js), das mit seiner Seite
+    // verschwand, wird er ersetzt statt überholt: sonst bliebe ein Eintrag mit derselben Adresse
+    // liegen, und die Zurück-Taste wirkte einmal tot (Qualitäts-Prüfer 30.11.2026).
+    const st = window.history.state;
+    if (st && st.blatt) window.history.replaceState({ von: window.location.hash }, '', hash);
+    else window.history.pushState({ von: window.location.hash }, '', hash);
   }
 }
 
