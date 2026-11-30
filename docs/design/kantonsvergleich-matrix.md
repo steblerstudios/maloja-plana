@@ -447,7 +447,7 @@ Ausstände vorher bezahlen. Doppelt ist das nicht: Prämie, Prämienlast und Pr�
 | Ausbildung & Arbeit | **Arbeit:** Arbeitslosenquote (Helm) · Mindestlohn (Waage) · Feiertage (Liste) | **Ausbildung:** Maturitätsquote · Stipendien · Berufsmaturitätsquote |
 | Gesundheit | **Gesundheit:** Prämie (Koffer) · Prämienlast (Thermometer) · IPV-Bezugsquote | **Notfall:** Hausärzt:innen · Nutzung Notfallstationen · Apotheken |
 
-**36 Vergleiche, keiner doppelt.**
+**33 Vergleiche** (3 Kapitel × 3, 4 Kapitel × 6), **keiner doppelt.** ⟨korrigiert 30.11.2026: hier stand zuerst «36», verzählt⟩
 
 Vor dem Bau noch offen:
 - SKOS-Anfrage (Entwurf liegt bereit)
@@ -455,3 +455,17 @@ Vor dem Bau noch offen:
 - Hausrat: die 8 Kantone mit mittlerer Sicherheit bei der Stelle bestätigen
 - Feiertage: Bau-Ja
 - Formen für alle Karten ohne Bildart
+
+## 12 · Formen je Karte (Vorschlag 30.11.2026)
+
+Skizze: `docs/design/kantonsvergleich-formen.html`.
+- **Neu übernommen aus der Sitzung «ausbildung-arbeit»** (Commit `fe9322d0` in `feat/ausbildung-bauplan`, 30.11.2026, 01:21):
+  Der Mindestlohn ist jetzt eine **Münzen-Kachelkarte in Gelb**, nicht mehr die Waage. Stebler Studios: «nein wir nehmen die münzen
+  oder?», «sieht vorerst besser aus wie das jetzt», «ok aber in gelb ..». Münzen gibt es damit bei Finanzen (Stapel) und bei
+  Arbeit (Kachel). Die Waage ist wieder frei.
+- **Vorgeschlagene Regeln:** In einer Reihe drei verschiedene Bildarten, höchstens eine Kachelkarte. Eine Kachel-Form gehört nur
+  einem Kapitel.
+- **Konflikte mit Gebautem:**
+  - Behörden hat heute zwei Kachelkarten (Schirm, Puzzle). Vorschlag: EL wird eine Rangfolge, SKOS eine Gruppen-Ansicht.
+  - Arbeit hat zwei Kachelkarten (Helm, Münzen). So entschieden, Rückfrage offen.
+- **Entscheide:** offen.
