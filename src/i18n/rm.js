@@ -3396,6 +3396,10 @@ export default {
     report: 'Annunziar in problem',
     privacy: { sie: 'Naginas datas èn vegnidas tramessas. Tut resta sin Voss apparat.', du: 'Naginas datas èn vegnidas tramessas. Tut resta sin Tes apparat.' },
     viewCrash: { sie: 'Questa secziun ha gì in sbagl. Vossas datas èn segiras.', du: 'Questa secziun ha gì in sbagl. Tias datas èn segiras.' },
+    // TODO(rm): provisorisch — Gegenlese (Nachladen, 30.11.2026)
+    nachladen: { sie: 'Questa part n’ha betg pudì vegnir chargiada per il mument. Vossas datas èn memorisadas a moda segira.', du: 'Questa part n’ha betg pudì vegnir chargiada per il mument. Tias datas èn memorisadas a moda segira.' },
+    // TODO(rm): provisorisch — Gegenlese (Nachladen, 30.11.2026)
+    nochEinmal: 'Empruvar anc ina giada',
   },
 
   storage: {

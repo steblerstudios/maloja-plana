@@ -625,6 +625,17 @@ werden. Stand 11.11.:
   Rückmelde-Animationen (Haken, Stempel, Aufspringen); kein `1.12`. Zeiten und Kurve nur aus
   `duration`/`ease`, keine festen `ms`/`s` (hartcodierte px/Farben ebenso vermeiden). Einzige
   bewusste Ausnahme: das Atmen des Ladezeichens (`mp-breathe`, 2.6 s Schleife).
+- **Laden mit Gerüst, nie still** *(30.11.2026, Muster aus matura-lernapp und seelen-kompass)*. Seiten und
+  Kapitel laden mit dem **Ladegerüst** (`components/Ladegeruest.jsx`): echter Titel, darunter Platzhalter aus
+  Papier mit Haarlinie, kein Schatten, `role="status"`; sie atmen nur ohne «weniger Bewegung». Der kleine Berg
+  (`CalmLoader`) bleibt für kleine nachgeladene Teile. Scheitert das Nachladen, sagt die Fehlergrenze genau das
+  und bietet «Noch einmal versuchen» mit echtem neuem Versuch (`nachladenNeuVersuchen`, `i18n/index.js`).
+  Wächter: `ladegeruest.test.js`, `nachladenNeuVersuchen.test.js`.
+- **Erster Auftritt** *(30.11.2026, Stebler Studios «Ja, mit Auftritt»; Vorbild tcm-kompass)*. Beim Start
+  einmal je Sitzung: das Licht der Tageszeit (Sonne in `sand`, nachts Mond in `mid`), drei Bergketten in `mid`
+  mit Luftperspektive, dann das Logo; deckender Grund, kein Glas. Zeiten aus `duration` (rund 2,3 s).
+  Überspringen per Antippen oder Taste; nie bei «weniger Bewegung», nie nach der Vorstellungsseite, nie in der
+  Demo. Regel `utils/auftritt.js`, Bild `components/Auftritt.jsx`. Wächter: `utils/__tests__/auftritt.test.js`.
 - **Weniger Bewegung gilt für beide Schalter:** die Systemeinstellung *und* den App-Schalter
   (`data-reduce-motion`). Animationen aus JavaScript (`el.animate`) erreicht die CSS-Regel nicht —
   sie prüfen beides selbst. *(Nachgeführt 06.11.2026.)*

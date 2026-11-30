@@ -5207,6 +5207,8 @@ export default {
     report: 'Report a problem',
     privacy: 'No data was sent anywhere. Everything stays on your device.',
     viewCrash: 'This section encountered an error. Your data is safe.',
+    nachladen: 'This part could not be loaded just now. Your entries are safely stored.',
+    nochEinmal: 'Try once more',
   },
 
   overdue: {

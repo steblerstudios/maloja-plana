@@ -5230,6 +5230,8 @@ export default {
     report: 'Problem melden',
     privacy: { sie: 'Es wurden keine Daten gesendet. Alles bleibt auf Ihrem Gerät.', du: 'Es wurden keine Daten gesendet. Alles bleibt auf deinem Gerät.' },
     viewCrash: { sie: 'Dieser Bereich hat einen Fehler. Ihre Daten sind sicher.', du: 'Dieser Bereich hat einen Fehler. Deine Daten sind sicher.' },
+    nachladen: { sie: 'Dieser Teil liess sich gerade nicht laden. Ihre Angaben sind sicher gespeichert.', du: 'Dieser Teil liess sich gerade nicht laden. Deine Angaben sind sicher gespeichert.' },
+    nochEinmal: 'Noch einmal versuchen',
   },
 
   overdue: {

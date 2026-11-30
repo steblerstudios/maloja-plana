@@ -5143,6 +5143,8 @@ export default {
     report: { sie: 'Segnali un problema', du: 'Segnala un problema' },
     privacy: { sie: 'Nessun dato è stato inviato. Tutto rimane sul Suo dispositivo.', du: 'Nessun dato è stato inviato. Tutto rimane sul tuo dispositivo.' },
     viewCrash: { sie: 'Questa sezione ha riscontrato un errore. I Suoi dati sono al sicuro.', du: 'Questa sezione ha riscontrato un errore. I tuoi dati sono al sicuro.' },
+    nachladen: { sie: 'Questa parte non si è potuta caricare in questo momento. I Suoi dati sono salvati al sicuro.', du: 'Questa parte non si è potuta caricare in questo momento. I tuoi dati sono salvati al sicuro.' },
+    nochEinmal: { sie: 'Riprovi ancora una volta', du: 'Riprova ancora una volta' },
   },
 
   overdue: {
