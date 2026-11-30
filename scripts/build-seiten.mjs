@@ -28,7 +28,7 @@ import { BASIS, SEITEN, SONDERSEITEN, GEPRUEFT, inhaltFuer, quelleFuer } from '.
 import { SPRACHEN, RAHMEN, SPRACHNAME } from './seiten-sprachen.mjs';
 import { HINTERGRUND } from './seiten/hintergrund.mjs';
 import { POLITSYSTEM } from './seiten/politsystem.mjs';
-import { kugelbahnDateien } from './seiten/politsystem-bewegt.mjs';
+import { kugelbahnTeile, KUGELBAHN_BASIS } from './seiten/politsystem-bewegt.mjs';
 import { zahlen, einsetzen, BLOECKE as BLOECKE_FIGUREN, BEWEGT, bewegtSkripte, bewegtGemeinsam, praemieBuehneSvg } from './seiten-figuren.mjs';
 import { vergleichZahlen, BLOECKE_VERGLEICH } from './seiten-vergleich.mjs';
 import { vorstellungBauen } from './seiten/vorstellung.mjs';
@@ -1149,6 +1149,89 @@ ${fuss(SPRACHEN.find((s) => s.code === 'de'), esc(RAHMEN.de.nurDeutsch))}
 `;
 }
 
+// ─── Die Kugelbahn zum Ausprobieren: /politsystem/bewegt/ ────────────────────
+// Entscheid Stebler Studios 30.11.2026 («Nur die Figuren, im Rahmen»): derselbe Rahmen
+// wie die bewegten Krankenkassen-Figuren (Kopf, Brotkrume, Fusszeile, Malojas Farben),
+// darin nur die sechs Figuren aus der Werkstatt (scripts/seiten/politsystem-bewegt.mjs).
+// Der Text mit Quellen steht einmal, auf /politsystem/; jede Figur verweist dorthin.
+const stilKugelbahn = `
+    .kb-kopf{ margin:0 0 8px } .kb-kopf h1{ margin:0 0 8px } .kb-kopf .vorspann{ margin:0 }
+    .kb-teil .kapitel{ margin-top:56px; padding-top:24px; border-top:1px solid var(--rand) }
+    .kb-teil .kapitel h2{ margin:0 0 10px; color:var(--text) }
+    .kb-teil .kapitel > p:not([class]):not([id]){ color:var(--text) }
+    .kb-teil label{ display:inline-block; margin-top:8px; font-size:15px; color:var(--text) }
+    .kb-teil #aufgabe-text, .kb-teil #fall-text, .kb-teil #wahl-zahl{ color:var(--text) }
+    .mehr-lesen{ margin:12px 0 0; font-size:15px } .mehr-lesen a{ display:inline-flex; align-items:center; min-height:44px; color:var(--heidel-text); text-underline-offset:3px }
+    .kb-fuss{ margin:48px 0 0; font-size:15px; color:var(--leise) } .kb-fuss a{ color:var(--text) }`;
+
+function kugelbahnSeiteBauen(teile) {
+  const csp = CSP.replace("default-src 'none';", "default-src 'none'; script-src 'self';");
+  const R = RAHMEN.de;
+  return `<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Skript nur hier, als Dateien von der eigenen Adresse (script-src 'self'). -->
+  <meta http-equiv="Content-Security-Policy" content="${csp}">
+  <!-- ERZEUGT — nicht von Hand bearbeiten. Quelle: scripts/seiten/figuren/bewegt/politsystem/kugelbahn-werkstatt.html
+       (zerlegt von scripts/seiten/politsystem-bewegt.mjs) · Generator: scripts/build-seiten.mjs
+       Engine: Anatomy-Kit, MIT, Text unter /licenses/. -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="noindex, follow">
+  <meta name="author" content="Stebler Studios">
+  <title>Die Kugelbahn zum Ausprobieren: Wie die Schweiz entscheidet — Maloja Plana</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <style>${stil}${stilHintergrund}${stilBewegt}${POLITSYSTEM.stilZusatz || ''}${stilKugelbahn}
+${teile.stil}
+  </style>
+</head>
+<body class="iso"><script src="${KUGELBAHN_BASIS}farbe.js"></script>
+  <div class="rahmen">
+    <header>
+      <a class="marke" href="/">${MARKE}Maloja&nbsp;Plana</a>
+      <nav class="krume" aria-label="${esc(R.krumeLabel)}">
+        <a href="/">${esc(R.start)}</a> › <a href="/politsystem/">${esc(POLITSYSTEM.brotkrume)}</a> › Die Kugelbahn
+      </nav>
+    </header>
+  <main class="kb-teil">
+    <p class="zurueck-b"><a href="/politsystem/#abb-bahn">Zurück zu «${esc(POLITSYSTEM.titel)}»</a></p>
+    <div class="kb-kopf">
+      <p class="kicker">${esc(POLITSYSTEM.kicker)}</p>
+      <h1>Die Kugelbahn zum Ausprobieren</h1>
+      <p class="vorspann">Sechs bewegte Bilder zur Seite «${esc(POLITSYSTEM.titel)}». Wählen Sie einen Fall, tippen Sie auf einen Turm oder schieben Sie einen Regler: Das Bild bewegt sich nur, wenn Sie es tun. Was an den Bildern Beispiel ist, steht jeweils darunter; die Regeln mit Quellen stehen auf der Seite selbst.</p>
+    </div>
+${teile.inhalt}
+    <p class="kb-fuss">Teil der Seite <a href="/politsystem/">${esc(POLITSYSTEM.titel)}</a> · Maloja Plana. Orientierung, keine Rechtsberatung.</p>
+  </main>
+${teile.fenster}
+  <script type="module" src="${KUGELBAHN_BASIS}kugelbahn.js"></script>
+${fuss(SPRACHEN.find((s) => s.code === 'de'), esc(R.nurDeutsch))}
+`;
+}
+
+// Das Standbild der Kugelbahn als eigene SVG-Datei (Startseite, <img>): Die Farben
+// stehen im Bild selbst, weil ein <img> den Stil der Seite nicht sieht. Dieselben
+// Regeln und Töne wie auf /politsystem/ (stilHintergrund, Granit), hell und dunkel.
+function kugelbahnBildDatei() {
+  const roh = readFileSync(resolve(WURZEL, 'scripts', 'seiten', 'figuren', 'politsystem-bahn.svg'), 'utf8');
+  const a = stilHintergrund.indexOf('/* Isometrische Figur (Anatomy)');
+  const e = stilHintergrund.indexOf('.iso svg .iso-dots[data-tone="faint"] circle{ opacity:.12 }');
+  if (a < 0 || e < 0) throw new Error('kugelbahn.svg: Iso-Regeln in stilHintergrund nicht gefunden');
+  const zusatz = (POLITSYSTEM.stilZusatz || '').split('\n').filter((z) => /\.iso\{|\.iso svg circle/.test(z)).join('\n');
+  const regeln = (stilHintergrund.slice(a, e) + '.iso svg .iso-dots[data-tone="faint"] circle{ opacity:.12 }\n' + zusatz)
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/\.iso svg /g, '')
+    .replace(/\.iso\{/g, 'svg{');
+  const kopf = roh.match(/^<svg\b[^>]*>/)[0];
+  const innen = roh.slice(kopf.length, roh.lastIndexOf('</svg>'));
+  if (/<script|<foreignObject|<image|\bon[a-z]+\s*=\s*"|javascript:|https?:\/\/(?!www\.w3\.org)/i.test(innen)) throw new Error('kugelbahn.svg: Ausführbares oder Fremdverweis');
+  const vb = kopf.match(/viewBox="([^"]+)"/)[1];
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" role="img" aria-label="Eine Kugelbahn: der Weg einer Vorlage durch Bundesrat, Parlament und Volk">` +
+    `<!-- ERZEUGT — nicht von Hand bearbeiten. Quelle: scripts/seiten/figuren/politsystem-bahn.svg · Generator: scripts/build-seiten.mjs -->` +
+    `<style>${regeln.replace(/\s+/g, ' ')}</style>${innen}</svg>\n`;
+}
+
 // Die Sitemap kommt aus derselben Quelle wie die Seiten. Von Hand gepflegt ist
 // sie dreimal abgedriftet (Audit-Befund); so kann die Liste gar nicht mehr
 // auseinanderlaufen. Nur kanonische URLs — die ?lang=-Adressen liefern
@@ -1250,10 +1333,14 @@ for (const name of Object.keys(BEWEGT)) {
 
 // Die bewegte Kugelbahn (Handy-Test 30.11.2026), nur wenn /politsystem/ sie verlinkt.
 if (POLITSYSTEM.bewegtVerlinken) {
-  for (const [datei, inhalt] of Object.entries(kugelbahnDateien())) {
-    seitenAusgaben.push({ ziel: resolve(WURZEL, 'public', 'politsystem', 'bewegt', datei), inhalt, name: `politsystem/bewegt/${datei}` });
-  }
+  const teile = kugelbahnTeile();
+  const kb = (datei, inhalt) => seitenAusgaben.push({ ziel: resolve(WURZEL, 'public', 'politsystem', 'bewegt', datei), inhalt, name: `politsystem/bewegt/${datei}` });
+  kb('index.html', kugelbahnSeiteBauen(teile));
+  kb('farbe.js', teile['farbe.js']);
+  kb('kugelbahn.js', teile['kugelbahn.js']);
 }
+// Standbild der Kugelbahn als eigene Datei für die Startseite (Abschnitt «Politik erklärt»).
+seitenAusgaben.push({ ziel: resolve(WURZEL, 'public', 'politsystem', 'kugelbahn.svg'), inhalt: kugelbahnBildDatei(), name: 'politsystem/kugelbahn.svg' });
 
 for (const h of HINTERGRUND) {
   seitenAusgaben.push({

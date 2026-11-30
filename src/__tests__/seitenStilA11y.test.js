@@ -64,14 +64,6 @@ function variablen(stil) {
   for (const b of dunkelBloecke) ohneDunkel = ohneDunkel.replace(b[0], '');
   for (const m of ohneDunkel.matchAll(/:root\s*\{([^}]*)\}/g)) lesen(m[1], hell);
   for (const b of dunkelBloecke) for (const m of b[1].matchAll(/:root\s*\{([^}]*)\}/g)) lesen(m[1], dunkel);
-  // Die bewegte Kugelbahn (/politsystem/bewegt/, seit 30.11.2026) bringt ihre eigene Palette
-  // mit: Grund --kb-bg, hell/dunkel über .iso[data-theme] statt :root und @media. Hier
-  // gelesen statt ausgenommen, damit ihre Hover-Farben genauso geprüft werden.
-  if (!hell.bg) {
-    for (const m of stil.matchAll(/\.iso,\.iso\[data-theme="light"\]\s*\{([^}]*)\}/g)) lesen(m[1], hell);
-    for (const m of stil.matchAll(/\.iso\[data-theme="dark"\]\s*\{([^}]*)\}/g)) lesen(m[1], dunkel);
-    if (hell['kb-bg']) { hell.bg = hell['kb-bg']; dunkel.bg = dunkel['kb-bg'] || hell.bg; }
-  }
   return { hell, dunkel: { ...hell, ...dunkel } };
 }
 
