@@ -122,3 +122,13 @@ Gemessen mit `node scripts/app-ueberblick.mjs`, Teil 3b der Seite:
     Knopf. Vorschlag: Knopf in `components/RechnerForm.jsx` statt `SANDBOX_VIEWS`.
 11. **Ein Schalter für den Datenstand** «Meine Angaben · Beispiel · Probe» statt zwei Bänder und zwei Fusszeilen-Einträge
     (`main.jsx:1280–1293, 1474, 1494`). Gestaltungsentscheid.
+
+## Neufassung der Landkarte 30.11.2026 (auf Wunsch «sauber neu aufräumen»)
+
+Die Seite `docs/karten/app-ueberblick.html` zeigt jetzt nur noch die **Soll-Ordnung**: Vorstellung → zwei Türen
+(«Die Schweiz verstehen» · «Die App») → sieben gespiegelte Bereiche, je links Erklärseiten und Atlas-Karten, rechts
+Instrumente, Werkzeuge, Abläufe und weitere Seiten; darüber «Quer über alle Bereiche». Verschiebungen des Vorschlags
+tragen «neu hier» (App: 4 Gesundheits-Fächer, KK-Scanner, Notfallkarte, Notfallpass → Gesundheit; Steuern, Monatsbudget
+→ Finanzen; Prämienverbilligung → Versicherungen; Lebenslauf → Arbeit. Website: Politik erklärt → Behörden).
+Beim Laden geprüft: 75 von 75 App-Seiten und 44 deutsche Website-Seiten je genau einmal (ohne 404 und Wartung).
+Die Befund-Fassung mit allen Tabellen ist in der Git-Geschichte (Commit e7f7050a) und hier oben beschrieben.
