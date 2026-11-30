@@ -180,7 +180,7 @@ const STUFEN_MASS = { 1: 0.7, 2: 0.8, 3: 0.9, 4: 1 };
 // `aussen`: das Kürzel steht neben der Füllung (Waage), darum immer in Textfarbe.
 // Alle stehen in derselben Zelle (26 × 25 Einheiten), damit Lage und Kürzel gleich bleiben. `f.rand`: eigene Randfarbe
 // (Goldrand der Münzen), sonst die Füllfarbe wie bisher.
-const kachelForm = (form, x, oben) => {
+const kachelForm = (form, x, oben, mini = false) => {
   const y0 = oben - KACHEL.dach, y1 = oben + KACHEL.h, mx = x + KACHEL.b / 2;
   if (form === 'muenze') return { d: 'M' + mx + ' ' + y0 + 'a12.5 12.5 0 1 0 0.01 0Z', textY: (y0 + y1) / 2, ring: { cx: mx, cy: (y0 + y1) / 2, r: 10 } };
   if (form === 'schirm') return { d: 'M' + x + ' ' + (y0 + 15) + 'Q' + x + ' ' + y0 + ' ' + mx + ' ' + y0 + 'Q' + (x + KACHEL.b) + ' ' + y0 + ' ' + (x + KACHEL.b) + ' ' + (y0 + 15) + 'Z',
@@ -198,16 +198,17 @@ const kachelForm = (form, x, oben) => {
     };
   }
   if (form === 'waage') {
-    // Zwei Schalen gefüllt, Balken, Säule und Schnüre als Linie (griff); das Kürzel unter den Schalen (ohne Fuss, sonst
-    // schnitte er ins Kürzel, gesehen 29.11.2026).
-    const s = y0 + 10;
+    // Das Waage-Zeichen der App (IconAbzeichen.jsx `waage`) in die Zelle gesetzt (Stebler Studios 30.11.2026, «die karte
+    // beim mindestlohn sieht immer noch so aus», wie vorher die Helme): Säule mit Fuss und Balken als Linie (griff), zwei
+    // gefüllte Schalen als Dreiecke, die an den Balkenenden hängen. Die Waage nutzt die Zelle über dem Kürzel ganz aus;
+    // vorher waren die Schalen flache Bögen von 3 Einheiten Höhe, auf der Kachel nicht mehr als Waage lesbar.
+    // Auf der Kachel (`mini`, ohne Kürzel) füllt sie die ganze Zelle, sonst zerfiele die kleine Karte in Streifen.
+    const balken = y0 + (mini ? 2 : 1.5), schale = y0 + (mini ? 15 : 10.5), fuss = y0 + (mini ? 23 : 14.5);
     return {
-      d: 'M' + (x + 1) + ' ' + s + 'H' + (x + 10) + 'Q' + (x + 5.5) + ' ' + (s + 6) + ' ' + (x + 1) + ' ' + s + 'Z'
-        + 'M' + (x + 16) + ' ' + s + 'H' + (x + 25) + 'Q' + (x + 20.5) + ' ' + (s + 6) + ' ' + (x + 16) + ' ' + s + 'Z',
-      griff: 'M' + (x + 3) + ' ' + (y0 + 4) + 'H' + (x + 23) + 'M' + mx + ' ' + (y0 + 2) + 'V' + (y0 + 12)
-        + 'M' + (x + 3) + ' ' + (y0 + 4) + 'L' + (x + 1.5) + ' ' + s + 'M' + (x + 3) + ' ' + (y0 + 4) + 'L' + (x + 9.5) + ' ' + s
-        + 'M' + (x + 23) + ' ' + (y0 + 4) + 'L' + (x + 16.5) + ' ' + s + 'M' + (x + 23) + ' ' + (y0 + 4) + 'L' + (x + 24.5) + ' ' + s,
-      textY: y0 + 20.5, aussen: true,
+      d: 'M' + (x + 4.5) + ' ' + balken + 'L' + (x + 0.5) + ' ' + schale + 'H' + (x + 8.5) + 'Z'
+        + 'M' + (x + 21.5) + ' ' + balken + 'L' + (x + 17.5) + ' ' + schale + 'H' + (x + 25.5) + 'Z',
+      griff: 'M' + (x + 4.5) + ' ' + balken + 'H' + (x + 21.5) + 'M' + mx + ' ' + (y0 + 0.5) + 'V' + fuss + 'M' + (x + 9) + ' ' + fuss + 'H' + (x + 17),
+      textY: y0 + 21, aussen: true, umriss: true,
     };
   }
   if (form === 'puzzle') {
@@ -235,9 +236,11 @@ export const Kachelkarte = ({ palette, t, kanton, gefuellt = [], isDarkMode, far
       const voll = !!f;
       const ihr = k === kanton;
       const x = spalte * zelleB + 1, oben = zeile * zelleH + KACHEL.dach + 1;
-      const randFarbe = ihr ? palette.text : voll ? (f.rand || f.fill) : palette.border;
+      const g = kachelForm(form, x, oben, mini);
+      // `umriss` (Waage, 30.11.2026): die Schalen tragen den Umriss in der Farbe von Säule und Balken, sonst verschwänden
+      // die dunklen Stufen im dunklen Modus und es bliebe nur ein «T» stehen.
+      const randFarbe = ihr ? palette.text : voll ? (g.umriss ? (f.rand || palette.mid) : (f.rand || f.fill)) : palette.border;
       const rand = { stroke: randFarbe, strokeWidth: ihr ? 2.5 : 1, strokeLinejoin: 'round' };
-      const g = kachelForm(form, x, oben);
       // Wert auch in der Grösse (Stebler Studios 23.11.2026, «Wert in der Form zeigen»): bei den Formen ausser dem Haus
       // wächst die Gestalt mit der Stufe `f.s` (1–4), damit sie ohne Farbe und Legende lesbar ist (WCAG 1.4.1).
       // Das Kürzel bleibt gleich gross; ist die Gestalt kleiner, steht es in Textfarbe auf dem Grund.
