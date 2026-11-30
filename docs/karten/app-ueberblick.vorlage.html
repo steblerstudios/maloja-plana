@@ -101,14 +101,60 @@ footer { border-top: 1px solid var(--linie); padding-top: 18px; display: grid; g
 
 <div class="huelle">
   <header class="kopf">
-    <div class="augenbraue">Maloja · Landkarte der App</div>
+    <div class="augenbraue">Maloja · Landkarte von Website und App</div>
     <h1>Alle Seiten, alle Wege, auf einem Blatt</h1>
-    <p class="leise">Stand 30.11.2026, Zweig <code>feature/muster-schwester-apps</code>, Commit <code>ba4dd4c8</code>. Jede Zahl unten ist aus dem Code gezählt, nicht geschätzt. Die Seite zeigt nur, sie ändert nichts an der App.</p>
+    <p class="leise">Stand 30.11.2026, Zweig <code>feature/muster-schwester-apps</code>, Commit <code>ba4dd4c8</code>. Jede Zahl unten ist aus dem Code gezählt, nicht geschätzt. Die Seite zeigt nur, sie ändert nichts. Teil 0 zeigt die öffentliche Website (46 deutsche Seiten), Teile 1 bis 3 die App.</p>
     <div class="zahlen" id="zahlen"></div>
   </header>
 
+  <section aria-labelledby="t-web">
+    <h2 id="t-web">0 · Die ganze Website</h2>
+    <p>Unter <b>malojaplana.ch</b> liegen zwei Teile. Vorne die <b>öffentliche Website</b>: die Vorstellung, die Erklärseiten und der Kantonsatlas. Man liest sie ohne Anmeldung, und Suchmaschinen finden sie. Dahinter, unter <code>/app/</code>, die <b>App</b> mit dem Beta-Tor. Die Website ist fertiges HTML, ohne App-Programm dahinter (nur die Vorstellung lädt ein kleines Weiterleitungs-Skript). Ein Programm im Repo erzeugt sie (<code>scripts/build-seiten.mjs</code>, Inhalte in <code>scripts/seiten/</code>).</p>
+    <div class="bild" role="img" aria-label="Die Vorstellungsseite führt zu Erklärseiten, zu den Seiten über die Schweiz, zu den Kantonsseiten und in die App. Erklärseiten und App verweisen gegenseitig aufeinander.">
+      <svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="sp3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="spitze-gold"/></marker>
+          <marker id="sp4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="spitze"/></marker>
+        </defs>
+        <rect x="330" y="12" width="240" height="56" rx="8" class="kasten-gold"/>
+        <text x="450" y="38" text-anchor="middle" font-weight="700">Vorstellung</text>
+        <text x="450" y="57" text-anchor="middle" class="t-leise">malojaplana.ch/</text>
+        <rect x="10" y="130" width="200" height="66" rx="8" class="kasten"/>
+        <text x="110" y="157" text-anchor="middle" font-weight="700" id="w-themen">Erklärseiten</text>
+        <text x="110" y="178" text-anchor="middle" class="t-leise">zu einem Thema</text>
+        <rect x="235" y="130" width="200" height="66" rx="8" class="kasten"/>
+        <text x="335" y="157" text-anchor="middle" font-weight="700">Die Schweiz verstehen</text>
+        <text x="335" y="178" text-anchor="middle" class="t-leise">Atlas · Vergleich · Politik</text>
+        <rect x="460" y="130" width="200" height="66" rx="8" class="kasten"/>
+        <text x="560" y="157" text-anchor="middle" font-weight="700">26 Kantonsseiten</text>
+        <text x="560" y="178" text-anchor="middle" class="t-leise">Prämienverbilligung je Kanton</text>
+        <rect x="690" y="130" width="200" height="66" rx="8" class="kasten-gold"/>
+        <text x="790" y="157" text-anchor="middle" font-weight="700">Die App</text>
+        <text x="790" y="178" text-anchor="middle" class="t-leise">/app/ · 75 Seiten</text>
+        <path d="M360 68 C 260 90, 140 100, 112 128" class="pfeil-gold" marker-end="url(#sp3)"/>
+        <path d="M420 68 C 390 95, 350 105, 338 128" class="pfeil-gold" marker-end="url(#sp3)"/>
+        <path d="M480 68 C 510 95, 550 105, 560 128" class="pfeil-gold" marker-end="url(#sp3)"/>
+        <path d="M540 68 C 640 90, 760 100, 788 128" class="pfeil-gold" marker-end="url(#sp3)"/>
+        <path d="M110 196 C 110 270, 760 270, 780 198" class="pfeil" marker-end="url(#sp4)"/>
+        <path d="M800 198 C 820 285, 140 285, 120 198" class="pfeil" marker-end="url(#sp4)" stroke-dasharray="4 4"/>
+        <path d="M560 196 C 600 240, 740 240, 770 198" class="pfeil" marker-end="url(#sp4)"/>
+        <text x="450" y="262" text-anchor="middle" class="t-leise">durchgezogen: von der Website in den passenden Rechner · gestrichelt: aus der App zurück zur Erklärseite</text>
+      </svg>
+    </div>
+    <div class="kacheln" id="web-kacheln"></div>
+    <h3>Wege zwischen Website und App</h3>
+    <p>Jede Erklärseite hat einen Knopf in den passenden Rechner. Die App öffnet sich dabei im Beispiel, damit man sie ohne eigene Angaben ausprobieren kann. Umgekehrt zeigen die Rechner in der Tabelle unten einen Link «Zum Verstehen» oder «Auf der Karte». Er öffnet einen neuen Tab, damit die Eingaben stehen bleiben.</p>
+    <div class="tabelle-huelle">
+      <table>
+        <thead><tr><th>Seite in der App</th><th>Von der Website hierher</th><th>Aus der App zur Erklärseite</th><th>Aus der App zur Atlas-Karte</th></tr></thead>
+        <tbody id="web-wege"></tbody>
+      </table>
+    </div>
+    <p class="klein leise">Übersetzt sind die Vorstellung und acht Seiten (je 9 auf Französisch, Italienisch, Englisch, Rätoromanisch). Diese sind für Suchmaschinen gesperrt und noch nicht gegengelesen (<code>ErklaerseiteLink.jsx:12–13</code>). Daneben gibt es drei Werkstatt-Ordner ausserhalb dieses Repos. <code>maloja plana/kantonsatlas</code> ist der Prototyp des Atlas, live geht die Fassung aus <code>scripts/seiten/kantonsatlas.mjs</code>. <code>in Arbeit/schweizer-politsystem</code> ist die Quelle der Kugelbahn auf <code>/politsystem/</code> (<code>politsystem.mjs:29</code>). <code>in Arbeit/krankenkasse-erklaert</code> ist ein privates Artefakt; ob es zur Live-Seite <code>/krankenkasse/</code> gehört, habe ich nicht geprüft.</p>
+  </section>
+
   <section aria-labelledby="t-seiten">
-    <h2 id="t-seiten">1 · Alle Seiten</h2>
+    <h2 id="t-seiten">1 · Alle Seiten in der App</h2>
     <p>Maloja hat eine Startseite, die <b>Übersicht</b>. Darunter liegen sieben <b>Kapitel</b>. Jede Seite hängt entweder unter einem Kapitel oder direkt an der Übersicht. Die Farbe zeigt den Lebensbereich, das Zeichen die Art der Seite.</p>
     <div class="legende">
       <span class="art"><i class="zeichen ablauf"></i>Ablauf: Schritt für Schritt durch ein Ereignis</span>
@@ -283,6 +329,16 @@ footer { border-top: 1px solid var(--linie); padding-top: 18px; display: grid; g
         <p>Das Kapitel «Gesundheit» heisst im Code <code>notfall</code>, «Ausbildung &amp; Arbeit» heisst <code>ausbildung</code>, der Lebensbereich «Person» gehört zum Kapitel <code>basis</code>. Umbenennen ginge nicht ohne Eingriff in gespeicherte Daten. Vorschlag: nicht umbenennen, aber eine kleine Namenstabelle in die Doku setzen. Dazu einen veralteten Kommentar korrigieren: dort steht «18 Ansichten», es sind 97 Adressen.</p>
         <p class="fund">Fundstellen: <code>config/constants.js:499</code> · <code>data/lebensbereiche.js:43–56</code> · <code>utils/hashRouter.js:17</code></p>
       </article>
+      <article class="vorschlag">
+        <div class="vorschlag-kopf"><h3>«Was steht mir zu?» führt nur in eine Richtung</h3><span class="gewicht">klein</span></div>
+        <p>Die Erklärseite <code>/was-steht-mir-zu/</code> hat einen Knopf in die gleichnamige Seite der App. Von dort führt aber kein Link zurück, weil der Eintrag in der Liste der Erklärseiten fehlt. In der App steht die Seite nur im Beta-Tor, also vor dem Eintritt. Vorschlag: einen Eintrag ergänzen.</p>
+        <p class="fund">Fundstellen: <code>src/components/ErklaerseiteLink.jsx:15–23</code> · <code>src/BetaGate.jsx:31</code></p>
+      </article>
+      <article class="vorschlag">
+        <div class="vorschlag-kopf"><h3>Kapitel Behörden und Gesundheit ohne Erklärseite und ohne Karte</h3><span class="gewicht">Inhalt, Entscheid</span></div>
+        <p>Vier Kapitel zeigen am Ende «Zum Verstehen» oder «Auf der Karte»: Basis, Finanzen, Versicherungen, Ausbildung. Wohnen zeigt seine Karten als Bilder direkt im Kapitel. Behörden und Gesundheit haben beides nicht. Das steht so im Code, ist also bekannt. Ob es dort eine Erklärseite braucht, ist eine Entscheidung über Inhalt, nicht über Aufräumen.</p>
+        <p class="fund">Fundstelle: <code>src/components/ErklaerseiteLink.jsx:55–56, 62–74</code></p>
+      </article>
     </div>
     <p class="klein leise">Offen aus dem heutigen Musterübertrag, hier nicht wiederholt: blasse helle Kapitelfarben, doppelte goldene Hauptknöpfe, Dauer des Auftritts. Siehe <code>docs/entscheide/muster-schwester-apps-2026-11.md</code>.</p>
   </section>
@@ -380,11 +436,64 @@ function umleitungen() {
   });
 }
 
+// ─── Teil 0: die Website ───
+const THEMEN = ['/was-steht-mir-zu/', '/praemienverbilligung/', '/krankenkasse/', '/sozialhilfe/', '/steuern/', '/ergaenzungsleistungen/', '/arbeitslosigkeit/', '/ahv-pensionierung/'];
+const SCHWEIZ = ['/politsystem/', '/kantone-im-vergleich/', '/kantonsatlas/'];
+const appZiel = (z) => z.startsWith('chapter/') ? DATEN.chapters[+z.split('/')[1]].title : seiteName(z);
+function webZeile(w, kurz) {
+  const li = el('li', 'seite-zeile');
+  li.append(el('i', 'zeichen seite'));
+  const t = el('span', null, kurz ? w.titel.replace(/^Prämienverbilligung (im Kanton |in )/, '') : w.titel); li.append(t);
+  if (w.noindex) li.append(el('span', 'marke', 'nicht in Suchmaschinen'));
+  if (w.sprachen.length && !kurz) li.append(el('span', 'adr', '+ ' + w.sprachen.join(' ')));
+  li.append(el('span', 'adr', w.pfad));
+  return li;
+}
+function webKachel(titel, unter, liste, kurz) {
+  const k = el('div', 'kachel');
+  const kopf = el('div', 'kachel-kopf'); kopf.append(el('h3', null, titel)); if (unter) kopf.append(el('div', 'unter', unter)); k.append(kopf);
+  const ul = el('ul', 'seiten'); liste.forEach((w) => ul.append(webZeile(w, kurz))); k.append(ul);
+  return k;
+}
+function webTeil() {
+  const W = DATEN.web, nach = (p) => W.find((w) => w.pfad === p);
+  const box = document.getElementById('web-kacheln');
+  const kantone = W.filter((w) => /^\/praemienverbilligung\/[a-z-]+\/$/.test(w.pfad));
+  const bewegt = W.filter((w) => w.pfad.startsWith('/krankenkasse/bewegt/'));
+  const rest = W.filter((w) => w.pfad === '/rechtliches/' || w.pfad === '/404' || w.pfad === '/wartung');
+  box.append(
+    webKachel('Vorstellung', 'Die Startseite. Führt zu allen sieben Kapiteln der App und zu «Was steht mir zu?»', [nach('/')]),
+    webKachel('Erklärseiten zu einem Thema', THEMEN.length + ' Seiten · je mit Knopf in den passenden Rechner', THEMEN.map(nach)),
+    webKachel('Die Schweiz verstehen', SCHWEIZ.length + ' Seiten über alle Themen · nur deutsch', SCHWEIZ.map(nach)),
+    webKachel('Prämienverbilligung je Kanton', kantone.length + ' Seiten · alle mit Knopf in den Rechner Prämienverbilligung', kantone, true),
+    webKachel('Krankenkasse, bewegte Fassungen', bewegt.length + ' Seiten · Bilder zum Anschauen, gehören zu /krankenkasse/', bewegt),
+    webKachel('Rechtliches und Hilfsseiten', rest.length + ' Seiten', rest),
+  );
+  const tb = document.getElementById('web-wege');
+  const vonWeb = {};
+  for (const w of W) for (const z of w.app) (vonWeb[z] = vonWeb[z] || []).push(w);
+  const views = [...new Set([...Object.keys(vonWeb), ...Object.keys(DATEN.appZuSeite.erklaer), ...Object.keys(DATEN.appZuSeite.karte)])];
+  const kap = views.filter((v) => v.startsWith('chapter/'));
+  if (kap.length) {
+    const tr = el('tr');
+    tr.append(el('td', null, 'Alle ' + kap.length + ' Kapitel'), el('td', 'mono', [...new Set(kap.flatMap((v) => vonWeb[v].map((w) => w.pfad)))].join(' · ')), el('td', 'mono', '–'), el('td', 'mono', '–'));
+    tb.append(tr);
+  }
+  const einzeln = views.filter((v) => !v.startsWith('chapter/')).sort((a, b) => appZiel(a).localeCompare(appZiel(b), 'de'));
+  for (const v of einzeln) {
+    const tr = el('tr');
+    const von = vonWeb[v] || [];
+    const kurzListe = von.length > 3 ? von.filter((w) => !/^\/praemienverbilligung\/[a-z-]+\/$/.test(w.pfad)).map((w) => w.pfad).concat(['+ ' + von.filter((w) => /^\/praemienverbilligung\/[a-z-]+\/$/.test(w.pfad)).length + ' Kantonsseiten']) : von.map((w) => w.pfad);
+    tr.append(el('td', null, appZiel(v)), el('td', 'mono', kurzListe.join(' · ') || '–'), el('td', 'mono', DATEN.appZuSeite.erklaer[v] || '–'), el('td', 'mono', (DATEN.appZuSeite.karte[v] || '–').replace('/kantonsatlas/', 'Atlas ')));
+    tb.append(tr);
+  }
+}
+
 let modus = 'kapitel';
 function zeichne() { modus === 'kapitel' ? nachKapitel() : nachBereich(); }
 document.getElementById('nach-kapitel').addEventListener('click', (e) => { modus = 'kapitel'; e.currentTarget.setAttribute('aria-pressed', 'true'); document.getElementById('nach-bereich').setAttribute('aria-pressed', 'false'); zeichne(); });
 document.getElementById('nach-bereich').addEventListener('click', (e) => { modus = 'bereich'; e.currentTarget.setAttribute('aria-pressed', 'true'); document.getElementById('nach-kapitel').setAttribute('aria-pressed', 'false'); zeichne(); });
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', zeichne);
 new MutationObserver(zeichne).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-zahlen(); zeichne(); umleitungen();
+zahlen(); zeichne(); umleitungen(); webTeil();
 </script>
