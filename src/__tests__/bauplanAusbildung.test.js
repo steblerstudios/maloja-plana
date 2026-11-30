@@ -131,13 +131,17 @@ describe('Bauplan Ausbildung & Arbeit · Meterstab mit allen Marken (Runde 4)', 
 });
 
 describe('Bauplan Ausbildung & Arbeit · Kanton im Vergleich (C1)', () => {
-  it('der Vergleich steht unter den Quellen, mit eigenem Titel, Mindestlohn als Waage, Arbeitslosenquote als Helm (keine Häuser, keine Münzen)', () => {
+  // 30.11.2026 (Stebler Studios: «wir nehmen die münzen oder?» · «sieht vorerst besser aus» · «ok aber in gelb ..»):
+  // Mindestlohn als Goldmünzen wie die Steuern bei Behörden.
+  it('der Vergleich steht unter den Quellen, mit eigenem Titel, Mindestlohn als Goldmünzen, Arbeitslosenquote als Helm', () => {
     const html = kapitel(DEMO_DATA);
     expect(html).toContain('data-teil="ausbildung-vergleich"');
     expect(html).toContain('Mindestlohn und Arbeitsmarkt im Vergleich');
     const z = lies('bereiche/ausbildung/zuhause.jsx');
-    expect(z).toMatch(/ebenen: \['mindestlohn', 'alq'\], formen: \{ mindestlohn: 'waage', alq: 'helm' \}/);
-    expect(z).not.toMatch(/mindestlohn: 'muenze'|alq: 'haus'/);
+    expect(z).toMatch(/ebenen: \['mindestlohn', 'alq'\], formen: \{ mindestlohn: 'muenze', alq: 'helm' \}/);
+    expect(z).not.toMatch(/alq: 'haus'/);
+    // Gold, wo Münzen stehen
+    expect(lies('bereiche/behoerden/zuhause.jsx')).toContain("const gold = formen[key] === 'muenze' ?");
     expect(z).toContain("ohneRang: ['mindestlohn']");
   });
 });

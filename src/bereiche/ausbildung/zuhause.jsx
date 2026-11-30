@@ -322,7 +322,9 @@ export const AusbildungZuhause = ({ palette, t, ausbildung, allData, onNavigate,
     h('div', { 'data-teil': 'ausbildung-vergleich', style: { marginTop: space.md + 'px' } },
       h('h3', { 'data-teil': 'vergleich-titel', style: { margin: space.lg + 'px 0 ' + space.xs + 'px', fontSize: text.sm, fontWeight: weight.semi, color: palette.text } }, t('ausbildungZuhause.vergleich.titel')),
       ortAnnahme,
-      h(KantonsVergleich, { palette, t, kanton: ort.kanton || '', isDarkMode, ebenen: ['mindestlohn', 'alq'], formen: { mindestlohn: 'waage', alq: 'helm' }, gross: true,
+      // Mindestlohn als Münzen (Stebler Studios 30.11.2026, «wir nehmen die münzen oder?», «sieht vorerst besser aus»; vorher
+      // die Waage), in Gold wie die Steuern bei Behörden («ok aber in gelb ..»).
+      h(KantonsVergleich, { palette, t, kanton: ort.kanton || '', isDarkMode, ebenen: ['mindestlohn', 'alq'], formen: { mindestlohn: 'muenze', alq: 'helm' }, gross: true,
         texte: 'ausbildungZuhause.vergleich', ohneRang: ['mindestlohn'],
         // Die Atlastexte sind deutsch: Wörter aus den Übersetzungen, Zahlen aus dem Atlas.
         // Tessin (Fachprüfung 29.11.2026): der Satz hängt von der Branche ab (20.00–20.50, lohnCheck.js), 20.00 ist der untere Wert.
