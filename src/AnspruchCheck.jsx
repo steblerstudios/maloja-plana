@@ -11,6 +11,8 @@ import { text, weight, leading, space, radius, duration, ease } from './config/t
 import { zurueckZeichen } from './IconSystem.jsx';
 import { PanelTitle } from './components/Heading.jsx';
 import { hatAusweisFNS, sozHinweisSchluessel } from './data/ausweis.js';
+import { useVorlaeufig } from './hooks/vorlaeufigContext.js';
+import { ladeLebenszustaende } from './utils/lebenszustaendeSpeicher.js';
 
 // Anspruch-Check, geführt (#4.4.2 „Brücke"): webt die zwei bestehenden Checks zu
 // EINEM Fluss — Schritt 1 = Zahlen (Schnellcheck), Schritt 2 = Lebenslage
@@ -22,6 +24,8 @@ import { hatAusweisFNS, sozHinweisSchluessel } from './data/ausweis.js';
 // «Fertig» führt dorthin zurück.
 export const AnspruchCheck = ({ palette, t, data, onNavigate }) => {
   const [step, setStep] = useState(1);
+  // Beispiel/Ausprobieren: Schritt 3 liest die vorläufige Auswahl aus Schritt 2, nie die echte (speicherImBeispiel.test.js).
+  const vorlaeufig = useVorlaeufig();
   // Die in Schritt 1 (Schnellcheck) frei angepassten Zahlen — anfangs das Profil,
   // dann laufend von Schnellcheck gemeldet. Schritt 3 rechnet damit, nicht mit dem
   // rohen Profil, damit „in Schritt 1 eintragen → erscheint hier" auch hält.
@@ -74,8 +78,7 @@ export const AnspruchCheck = ({ palette, t, data, onNavigate }) => {
       }
     } catch { /* Orientierung, nie blockierend */ }
 
-    let selected = [];
-    try { selected = JSON.parse(localStorage.getItem('or5_lebenszustaende') || '[]'); } catch { selected = []; }
+    const selected = ladeLebenszustaende(vorlaeufig);
     const chosen = LEBENSZUSTAENDE.filter((z) => selected.includes(z.key));
 
     const row = (key, label, onClick) => React.createElement('button', {

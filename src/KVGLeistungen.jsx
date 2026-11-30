@@ -73,9 +73,10 @@ const KatalogRow = ({ palette, t, item, isLast, canton }) => {
   // Faden 3-II/2: opt-in persönlicher Intervall-Abgleich (nur für Screenings mit
   // belegbarem Monats-Intervall). Druckfrei, lokal, nie aggressiver als das Intervall.
   const recMonths = VORSORGE_INTERVAL_MONATE[item.key];
-  const [lastVisit, setLastVisit] = React.useState(() => recMonths ? (loadVorsorgeDates()[item.key] || '') : '');
-  // null | 'gespeichert' | 'vorlaeufig' (Beispiel/Ausprobieren: nichts im echten Kalender).
+  // Beispiel/Ausprobieren: weder das echte Datum zeigen noch es überschreiben (speicherImBeispiel.test.js).
   const vorlaeufig = useVorlaeufig();
+  const [lastVisit, setLastVisit] = React.useState(() => recMonths ? (loadVorsorgeDates(vorlaeufig)[item.key] || '') : '');
+  // null | 'gespeichert' | 'vorlaeufig' (Beispiel/Ausprobieren: nichts im echten Kalender).
   const [reminderSaved, setReminderSaved] = React.useState(null);
 
   return React.createElement('div', {
@@ -153,7 +154,7 @@ const KatalogRow = ({ palette, t, item, isLast, canton }) => {
                 type: 'date',
                 value: lastVisit || '',
                 max: inDays(0),
-                onChange: (e) => { const v = e.target.value; setLastVisit(v); saveVorsorgeDate(item.key, v); setReminderSaved(false); },
+                onChange: (e) => { const v = e.target.value; setLastVisit(v); saveVorsorgeDate(item.key, v, vorlaeufig);setReminderSaved(false); },
                 style: {
                   fontSize: text.xs, padding: '4px 8px', border: '1px solid ' + palette.feldrand,
                   borderRadius: radius.full, fontFamily: 'inherit', color: palette.text,
