@@ -154,6 +154,98 @@ footer { border-top: 1px solid var(--linie); padding-top: 18px; display: grid; g
     <p class="klein leise">Übersetzt sind die Vorstellung und acht Seiten (je 9 auf Französisch, Italienisch, Englisch, Rätoromanisch). Diese sind für Suchmaschinen gesperrt und noch nicht gegengelesen (<code>ErklaerseiteLink.jsx:12–13</code>). Daneben gibt es drei Werkstatt-Ordner ausserhalb dieses Repos. <code>maloja plana/kantonsatlas</code> ist der Prototyp des Atlas, live geht die Fassung aus <code>scripts/seiten/kantonsatlas.mjs</code>. <code>in Arbeit/schweizer-politsystem</code> ist die Quelle der Kugelbahn auf <code>/politsystem/</code> (<code>politsystem.mjs:29</code>). <code>in Arbeit/krankenkasse-erklaert</code> ist ein privates Artefakt; ob es zur Live-Seite <code>/krankenkasse/</code> gehört, habe ich nicht geprüft.</p>
   </section>
 
+  <section aria-labelledby="t-soll">
+    <div class="augenbraue">Vorschlag von Stebler Studios, 30.11.2026 · noch nicht gebaut</div>
+    <h2 id="t-soll">Die Website mit zwei Türen</h2>
+    <p>Heute hängt jede Seite direkt an der Vorstellung, gleich wie die App: Steuern, Kantonsatlas, Politik und die App stehen alle auf derselben Ebene (Brotkrume «Start › Steuern»). «Die Schweiz verstehen» gibt es nur als Liste im Beta-Tor, nicht als eigene Seite. Der Vorschlag: Hinter der Vorstellung stehen <b>zwei Türen auf gleicher Höhe</b>, «Die Schweiz verstehen» und «Die App». Alles zum Lesen kommt hinter die erste Tür.</p>
+    <div class="zwei">
+      <div class="bild" role="img" aria-label="Heute: Vorstellung, darunter zwölf Seiten und die App nebeneinander.">
+        <svg viewBox="0 0 520 250" xmlns="http://www.w3.org/2000/svg" style="min-width:420px">
+          <defs><marker id="sp5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="spitze"/></marker></defs>
+          <text x="10" y="20" class="t-leise">HEUTE</text>
+          <rect x="185" y="30" width="150" height="40" rx="8" class="kasten-gold"/><text x="260" y="55" text-anchor="middle" font-weight="700">Vorstellung</text>
+          <g font-size="12">
+            <rect x="10" y="120" width="72" height="34" rx="6" class="kasten"/><text x="46" y="141" text-anchor="middle">Steuern</text>
+            <rect x="88" y="120" width="72" height="34" rx="6" class="kasten"/><text x="124" y="141" text-anchor="middle">Sozialhilfe</text>
+            <rect x="166" y="120" width="72" height="34" rx="6" class="kasten"/><text x="202" y="141" text-anchor="middle">IPV</text>
+            <rect x="244" y="120" width="72" height="34" rx="6" class="kasten"/><text x="280" y="141" text-anchor="middle">Atlas</text>
+            <rect x="322" y="120" width="72" height="34" rx="6" class="kasten"/><text x="358" y="141" text-anchor="middle">Politik</text>
+            <rect x="400" y="120" width="40" height="34" rx="6" class="kasten"/><text x="420" y="141" text-anchor="middle">…</text>
+            <rect x="446" y="120" width="64" height="34" rx="6" class="kasten-gold"/><text x="478" y="141" text-anchor="middle" font-weight="700">App</text>
+            <rect x="166" y="200" width="72" height="34" rx="6" class="kasten"/><text x="202" y="221" text-anchor="middle">26 Kantone</text>
+          </g>
+          <path d="M215 70 L 50 118" class="pfeil" marker-end="url(#sp5)"/><path d="M235 70 L 126 118" class="pfeil" marker-end="url(#sp5)"/>
+          <path d="M255 70 L 205 118" class="pfeil" marker-end="url(#sp5)"/><path d="M265 70 L 280 118" class="pfeil" marker-end="url(#sp5)"/>
+          <path d="M285 70 L 356 118" class="pfeil" marker-end="url(#sp5)"/><path d="M300 70 L 418 118" class="pfeil" marker-end="url(#sp5)"/>
+          <path d="M315 70 L 474 118" class="pfeil" marker-end="url(#sp5)"/><path d="M202 154 L 202 198" class="pfeil" marker-end="url(#sp5)"/>
+          <text x="10" y="105" class="t-leise">12 Seiten und die App auf einer Ebene</text>
+        </svg>
+      </div>
+      <div class="bild" role="img" aria-label="Vorschlag: Vorstellung, darunter zwei Türen, Die Schweiz verstehen und die App. Unter der ersten Tür sieben Fächer wie die sieben Kapitel der App.">
+        <svg viewBox="0 0 520 250" xmlns="http://www.w3.org/2000/svg" style="min-width:420px">
+          <defs>
+            <marker id="sp6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="spitze-gold"/></marker>
+            <marker id="sp7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="spitze"/></marker>
+          </defs>
+          <text x="10" y="20" class="t-leise">VORSCHLAG</text>
+          <rect x="185" y="30" width="150" height="40" rx="8" class="kasten-gold"/><text x="260" y="55" text-anchor="middle" font-weight="700">Vorstellung</text>
+          <rect x="40" y="110" width="190" height="42" rx="8" class="kasten-gold"/><text x="135" y="136" text-anchor="middle" font-weight="700">Die Schweiz verstehen</text>
+          <rect x="300" y="110" width="190" height="42" rx="8" class="kasten-gold"/><text x="395" y="136" text-anchor="middle" font-weight="700">Die App</text>
+          <path d="M235 70 L 150 108" class="pfeil-gold" marker-end="url(#sp6)"/><path d="M285 70 L 380 108" class="pfeil-gold" marker-end="url(#sp6)"/>
+          <g font-size="11">
+            <rect x="10" y="190" width="62" height="40" rx="6" class="kasten"/><text x="41" y="214" text-anchor="middle">Basis</text>
+            <rect x="76" y="190" width="62" height="40" rx="6" class="kasten"/><text x="107" y="214" text-anchor="middle">Wohnen</text>
+            <rect x="142" y="190" width="62" height="40" rx="6" class="kasten"/><text x="173" y="214" text-anchor="middle">Finanzen</text>
+            <rect x="208" y="190" width="62" height="40" rx="6" class="kasten"/><text x="239" y="214" text-anchor="middle">Versich.</text>
+            <rect x="274" y="190" width="62" height="40" rx="6" class="kasten"/><text x="305" y="214" text-anchor="middle">Arbeit</text>
+            <rect x="340" y="190" width="62" height="40" rx="6" class="kasten"/><text x="371" y="214" text-anchor="middle">Behörden</text>
+            <rect x="406" y="190" width="62" height="40" rx="6" class="kasten"/><text x="437" y="214" text-anchor="middle">Gesundh.</text>
+          </g>
+          <path d="M135 152 L 135 170 L 41 170 L 41 188" class="pfeil" marker-end="url(#sp7)"/>
+          <path d="M135 170 L 437 170 L 437 188" class="pfeil"/>
+          <path d="M395 152 L 395 170" class="pfeil" stroke-dasharray="4 4"/>
+          <text x="260" y="246" text-anchor="middle" class="t-leise">dieselben sieben Fächer wie die Kapitel der App, gespiegelt</text>
+        </svg>
+      </div>
+    </div>
+
+    <h3>Was hinter «Die Schweiz verstehen» stünde</h3>
+    <p>Die Fächer heissen wie die sieben Kapitel der App und tragen dieselbe Farbe. In jedem Fach steht oben ein Knopf «In der App: Kapitel …». Umgekehrt zeigt jedes Kapitel der App «Zum Verstehen» auf sein Fach. Die Zuordnung gibt es im Code schon, für die Kapitelseiten der App (<code>ZUM_VERSTEHEN</code>, <code>ErklaerseiteLink.jsx:62–74</code>). Sie würde nur auch für die Website gelten.</p>
+    <div class="tabelle-huelle">
+      <table>
+        <thead><tr><th>Fach = Kapitel der App</th><th>Erklärseiten</th><th>Karten im Kantonsatlas</th></tr></thead>
+        <tbody>
+          <tr><td>Persönliche Basis</td><td>–</td><td>Kinderzulage · Abzug für Kinderbetreuung</td></tr>
+          <tr><td>Wohnen &amp; Leben</td><td>–</td><td>Miete</td></tr>
+          <tr><td>Finanzen &amp; Geld</td><td>Steuern · Sozialhilfe</td><td>Steuern bei 80'000 Fr. Lohn · Sozialhilfequote</td></tr>
+          <tr><td>Versicherungen &amp; Vorsorge</td><td>Krankenkasse (+ 5 bewegte Fassungen) · Prämienverbilligung (+ 26 Kantonsseiten) · Ergänzungsleistungen · AHV und Pensionierung</td><td>Prämie Erwachsene · Prämienlast nach Verbilligung · Ergänzungsleistungen</td></tr>
+          <tr><td>Ausbildung &amp; Arbeit</td><td>Arbeitslosigkeit</td><td>Arbeitslosenquote · Mindestlohn</td></tr>
+          <tr><td>Behörden &amp; Rechtliches</td><td>Politik erklärt <span class="marke">neu zugeordnet</span></td><td>–</td></tr>
+          <tr><td>Gesundheit</td><td colspan="2"><span class="marke">leer</span> Hier fehlt heute etwas, siehe Vorschlag 8</td></tr>
+          <tr><td><i>Quer durch alle Fächer</i></td><td>Was steht mir zu? · Kantone im Vergleich</td><td>der ganze Kantonsatlas</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="klein leise">Quelle der Zuordnung: <code>ZUM_VERSTEHEN</code> und <code>KANTONSKARTE</code> in <code>src/components/ErklaerseiteLink.jsx</code>. «Politik erklärt» steht dort in keinem Kapitel. Die Zuordnung zu Behörden ist ein Vorschlag.</p>
+
+    <h3>Meine Einschätzung: ja, geschickter, mit einer Bedingung</h3>
+    <div class="vorschlaege">
+      <article class="vorschlag">
+        <div class="vorschlag-kopf"><h3>Die Ordnung ändern, die Adressen nicht</h3><span class="gewicht hoch">wichtig</span></div>
+        <p><code>/steuern/</code> bleibt <code>/steuern/</code>. Neu ist nur, was man sieht: eine Seite <code>/schweiz-verstehen/</code> mit den sieben Fächern, die Brotkrume «Start › Die Schweiz verstehen › Steuern» und «Weiterlesen» nach Fach statt als lange Liste. Grund: Der Server kann keine alten Adressen weiterleiten, weil bewusst keine Server-Regel mitgeliefert wird (<code>scripts/build-seiten.mjs:12–13</code>). Wer Adressen verschiebt, bricht 39 Einträge in der Sitemap, die Links aus der App (<code>ErklaerseiteLink.jsx:15, 29</code>) und alle Lesezeichen.</p>
+      </article>
+      <article class="vorschlag">
+        <div class="vorschlag-kopf"><h3>Die Vorstellung bekommt zwei gleich grosse Türen</h3><span class="gewicht">Gestaltung</span></div>
+        <p>Heute zeigt die Vorstellung in mehreren Abschnitten einzeln auf Erklärseiten, auf den Atlas und in die App, allein sechsmal auf «Was steht mir zu?» in der App. Neu wären es zwei Wege nach vorne: «Die Schweiz verstehen» zum Lesen und «Die App» zum eigenen Ordnen. Die Abschnitte darunter können bleiben, sie zeigen dann in eines der Fächer.</p>
+      </article>
+      <article class="vorschlag">
+        <div class="vorschlag-kopf"><h3>Die Spiegelung ergibt sich von selbst</h3><span class="gewicht">Bauweise</span></div>
+        <p>Weil Fach und Kapitel denselben Namen und dieselbe Farbe tragen, gilt eine Zuordnung für beide Seiten. Wer im Kapitel Finanzen der App steht, kommt mit «Zum Verstehen» ins Fach Finanzen. Wer im Fach liest, kommt mit «In der App» ins Kapitel. Die leeren Fächer (Basis und Wohnen ohne Erklärseite, Gesundheit ganz leer) zeigen dann von selbst, wo Inhalte fehlen.</p>
+      </article>
+    </div>
+    <p class="klein leise">Für den Bau: eine neue Seite in <code>scripts/seiten/</code>, die Brotkrume und «Weiterlesen» in <code>scripts/build-seiten.mjs</code>, die Zuordnung aus <code>ZUM_VERSTEHEN</code> an einen Ort, den App und Website beide lesen. Gebaut ist davon nichts.</p>
+  </section>
+
   <section aria-labelledby="t-seiten">
     <h2 id="t-seiten">1 · Alle Seiten in der App</h2>
     <p>Maloja hat eine Startseite, die <b>Übersicht</b>. Darunter liegen sieben <b>Kapitel</b>. Jede Seite hängt entweder unter einem Kapitel oder direkt an der Übersicht. Die Farbe zeigt den Lebensbereich, das Zeichen die Art der Seite.</p>
