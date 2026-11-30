@@ -70,7 +70,13 @@ export function kugelbahnDateien(quelle = readFileSync(KUGELBAHN_QUELLE, 'utf8')
   html = html.replace(kopf, () => `${kopf}<meta http-equiv="Content-Security-Policy" content="${KUGELBAHN_CSP}"><meta name="robots" content="noindex, follow"><meta name="referrer" content="strict-origin-when-cross-origin">` +
     `<!-- ERZEUGT — nicht von Hand bearbeiten. Quelle: scripts/seiten/figuren/bewegt/politsystem/kugelbahn-werkstatt.html · Zerlegt von scripts/seiten/politsystem-bewegt.mjs -->`);
 
-  // 4 · Gegenprobe: nichts, was die CSP live blockieren würde
+  // 4 · Weg zurück zur Erklärseite, gleich am Anfang (Tippfläche ≥ 44 px, Farbe aus dem
+  //     Farbschema der Kugelbahn, damit sie hell und dunkel lesbar bleibt).
+  const koerper = `<body class="iso"><script src="${KUGELBAHN_BASIS}farbe.js"></script>`;
+  if (!html.includes(koerper)) throw new Error('Kugelbahn: <body class="iso"> mit Farbschema nicht gefunden');
+  html = html.replace(koerper, () => `${koerper}\n<p class="zurueck-maloja" style="margin:0;padding:8px 20px 0;font-family:Lexend,sans-serif;font-size:15px"><a href="/politsystem/#abb-bahn" style="display:inline-block;min-height:44px;line-height:44px;color:var(--anatomy-strong);text-underline-offset:3px">← Zurück zu «Wie die Schweiz entscheidet»</a></p>`);
+
+  // 5 · Gegenprobe: nichts, was die CSP live blockieren würde
   if (/<script(?![^>]*\ssrc=)[^>]*>/.test(html)) throw new Error('Kugelbahn: eingebettetes Skript übrig');
   if (/\son[a-z]+=["']/i.test(html)) throw new Error('Kugelbahn: Ereignis-Attribut (onclick o. Ä.) gefunden');
   if (/data:font|url\(data:/.test(html)) throw new Error('Kugelbahn: data:-Adresse übrig');

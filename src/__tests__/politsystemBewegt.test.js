@@ -1,5 +1,5 @@
 // Die bewegte Kugelbahn, zerlegt für die Live-CSP (scripts/seiten/politsystem-bewegt.mjs).
-// Noch nicht ausgeliefert (Entscheid 05.11.2026 «Erst Handy-Test»), aber jederzeit baubar:
+// Ausgeliefert seit dem Handy-Test vom 30.11.2026 (Entscheid 05.11.2026 «Erst Handy-Test»).
 // Diese Prüfung stellt sicher, dass die Zerlegung nichts übrig lässt, was `script-src 'self'`
 // oder `font-src 'self'` live blockieren würde.
 import { describe, it, expect } from 'vitest';
@@ -47,6 +47,17 @@ describe('Kugelbahn, zerlegt für die Live-CSP', () => {
   it('nennt die Lizenz des Anatomy-Kits im Kopf der Kugelbahn', () => {
     expect(d['kugelbahn.js'].startsWith('/*! Anatomy-Kit, MIT, Lizenz: /licenses/anatomy-LICENSE.txt')).toBe(true);
     expect(fs.existsSync(path.join(WURZEL, 'public', 'licenses', 'anatomy-LICENSE.txt'))).toBe(true);
+  });
+
+  it('führt gleich oben zurück zur Erklärseite', () => {
+    expect(html).toContain('<a href="/politsystem/#abb-bahn"');
+    expect(html).toContain('min-height:44px');
+  });
+
+  it('liegt ausgeliefert genau so unter public/politsystem/bewegt/, wie der Bau sie erzeugt', () => {
+    for (const [datei, inhalt] of Object.entries(d)) {
+      expect(fs.readFileSync(path.join(WURZEL, 'public', 'politsystem', 'bewegt', datei), 'utf8')).toBe(inhalt);
+    }
   });
 
   it('bricht ab, wenn die Quelle sich ändert, statt still etwas Halbes zu liefern', () => {

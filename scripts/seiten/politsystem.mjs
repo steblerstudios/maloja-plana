@@ -34,8 +34,9 @@
 // (Schalter `bewegtVerlinken` unten). Danach: Kugelbahn in eigene Skripte zerlegen.
 // Nachtrag 30.11.2026: zerlegt ist sie jetzt (scripts/seiten/politsystem-bewegt.mjs,
 // Quelle figuren/bewegt/politsystem/). Für den Handy-Test: `npm run handytest:kugelbahn`,
-// liefert sie im WLAN mit dem Live-CSP-Kopf aus. Ausgeliefert und verlinkt wird erst
-// nach dem Test.
+// liefert sie im WLAN mit dem Live-CSP-Kopf aus. Handy-Test bestanden 30.11.2026
+// (Stebler Studios: «Ja, lief gut») — seither ausgeliefert und unter Abb. «Der Weg
+// einer Vorlage» verlinkt (BEWEGT_VERLINKEN).
 // ─────────────────────────────────────────────────────────────────────────────
 
 import de from '../../src/i18n/de.js';
@@ -127,8 +128,17 @@ export function zahlenPolitsystem() {
 // ─── Bilder und Tabellen ─────────────────────────────────────────────────────
 // Standbilder der Kugelbahn (isometrisch, Anatomy). Im Bild steht kein Text,
 // die Zahlen stehen in Legende und Tabelle.
-const fig = (id, datei, kurz, titel, beschreibung, wert, legende, stil = 'iso') => (ctx) =>
-  abbildung(ctx, { id, datei, stil, kurz, titel, beschreibung, wert, legende });
+const fig = (id, datei, kurz, titel, beschreibung, wert, legende, stil = 'iso', nachher = '') => (ctx) =>
+  abbildung(ctx, { id, datei, stil, kurz, titel, beschreibung, wert, legende, nachher });
+
+// Die bewegte Kugelbahn verlinken? Entscheid Stebler Studios 05.11.2026: «Erst Handy-Test».
+// Handy-Test bestanden: Stebler Studios, 30.11.2026 («Ja, lief gut»). Seither true.
+// Ausgeliefert wird sie unter /politsystem/bewegt/ (scripts/seiten/politsystem-bewegt.mjs),
+// als eigene Seite mit eigener CSP; diese Seite selbst bleibt ohne Skript und ohne Rahmen.
+export const BEWEGT_VERLINKEN = true;
+const LINK_BAHN = BEWEGT_VERLINKEN ? `
+          <p class="bewegt"><a href="/politsystem/bewegt/">Bewegte Fassung zum Ausprobieren: Der Weg einer Vorlage</a>
+          <span class="leise">eigene Seite, mit Finger, Maus oder Tastatur</span></p>` : '';
 
 // Strichfigur (Hairline-Stil), erzeugt von scripts/seiten/figuren/politsystem-ebenen.mjs.
 const figEbenen = fig('abb-ebenen', 'politsystem-ebenen.svg', 'Drei Ebenen',
@@ -141,7 +151,7 @@ const figBahn = fig('abb-bahn', 'politsystem-bahn.svg', 'Der Weg einer Vorlage',
   'Eine Kugelbahn: der Weg einer Vorlage durch Bundesrat, Parlament und Volk',
   `Eine Kugelbahn auf einer Grundplatte. Eine goldene Kugel, die Vorlage, rollt über fünf Türme bergab: Bundesrat mit ${REGELN.bundesrat} Knöpfen, Nationalrat mit ${REGELN.nationalrat} Stiften, Ständerat mit ${REGELN.staenderat} Stiften, eine Weiche mit Unterschriften-Uhr und ${REGELN.referendumTage}-Tage-Lineal, und die Urne mit 26 Fähnchen für die Stände. Unten liegen drei Schalen für die möglichen Ausgänge.`,
   'Bundesrat · Nationalrat · Ständerat · Referendum · Urne',
-  'Von links oben nach rechts unten: Bundesrat, Nationalrat, Ständerat, die Weiche für das Referendum und die Urne. Die Kugel kann an jeder Station hängen bleiben. Die Türme stehen für die Stellen, nicht für ihre Grösse. [[q:bv]]');
+  'Von links oben nach rechts unten: Bundesrat, Nationalrat, Ständerat, die Weiche für das Referendum und die Urne. Die Kugel kann an jeder Station hängen bleiben. Die Türme stehen für die Stellen, nicht für ihre Grösse. [[q:bv]]', 'iso', LINK_BAHN);
 
 const figMehr = fig('abb-mehr', 'politsystem-mehr.svg', 'Das doppelte Mehr',
   'Ein Prüfstand für das doppelte Mehr: Volk und Stände',
@@ -239,12 +249,9 @@ export const POLITSYSTEM = {
   stand: 'Bundesverfassung, Gesetze und Verordnungen in der geltenden Fassung, geprüft im November 2026; Sitze im Nationalrat seit den Wahlen 2023 und ab den Wahlen 2027; Bundesrat und Gemeinden wie im Text vermerkt.',
   pruefenBis: '2027-12-20',
   bewegtEinbetten: false,
-  // Die bewegte Kugelbahn verlinken? Entscheid Stebler Studios 05.11.2026:
-  // «Erst Handy-Test» — erst nach einem Test auf einem echten Handy. Solange false: kein
-  // Link, keine Dateien unter /politsystem/bewegt/. Auf true setzen erst, wenn
-  // die Kugelbahn als Skriptdateien (script-src 'self') im Repo liegt — bis
-  // dahin bricht der Bau ab (build-seiten.mjs).
-  bewegtVerlinken: false,
+  // Die bewegte Kugelbahn verlinken? Siehe BEWEGT_VERLINKEN oben (Handy-Test 30.11.2026).
+  // Solange false: kein Link, keine Dateien unter /politsystem/bewegt/.
+  bewegtVerlinken: BEWEGT_VERLINKEN,
   // Drei Schichten je Frage (Brand Book §8, 09.11.2026): `bild` zuerst, `kurz`
   // aus dem gegengelesenen Text, `html` aufklappbar, `wege` zu verwandten Fragen.
   schichten: true,

@@ -27,6 +27,8 @@ import { fileURLToPath } from 'node:url';
 import { BASIS, SEITEN, SONDERSEITEN, GEPRUEFT, inhaltFuer, quelleFuer } from './seiten-inhalt.mjs';
 import { SPRACHEN, RAHMEN, SPRACHNAME } from './seiten-sprachen.mjs';
 import { HINTERGRUND } from './seiten/hintergrund.mjs';
+import { POLITSYSTEM } from './seiten/politsystem.mjs';
+import { kugelbahnDateien } from './seiten/politsystem-bewegt.mjs';
 import { zahlen, einsetzen, BLOECKE as BLOECKE_FIGUREN, BEWEGT, bewegtSkripte, bewegtGemeinsam, praemieBuehneSvg } from './seiten-figuren.mjs';
 import { vergleichZahlen, BLOECKE_VERGLEICH } from './seiten-vergleich.mjs';
 import { vorstellungBauen } from './seiten/vorstellung.mjs';
@@ -802,7 +804,8 @@ const STIL_SCHICHTEN = `
 function hintergrundBauen(seite) {
   // Schalter für eine bewegte Fassung ohne Dateien dahinter: lieber abbrechen
   // als einen toten Link ausliefern (scripts/seiten/politsystem.mjs).
-  if (seite.bewegtVerlinken) throw new Error(`${seite.pfad}: bewegtVerlinken ist gesetzt, aber es gibt keine bewegte Fassung im Repo`);
+  // Eine bewegte Fassung gibt es bisher nur fürs Politsystem (scripts/seiten/politsystem-bewegt.mjs).
+  if (seite.bewegtVerlinken && seite.pfad !== 'politsystem') throw new Error(`${seite.pfad}: bewegtVerlinken ist gesetzt, aber es gibt keine bewegte Fassung im Repo`);
   const sprache = SPRACHEN.find((s) => s.code === 'de');
   const R = RAHMEN.de;
   // Eigene Zahlen und Bilder je Seite (z. B. scripts/seiten/politsystem.mjs);
@@ -1243,6 +1246,13 @@ for (const name of Object.keys(BEWEGT)) {
   seitenAusgaben.push(bewegtDatei(`${name}/index.html`, bewegtSeiteBauen(name)));
   const { figur } = bewegtSkripte(name);
   if (figur) seitenAusgaben.push(bewegtDatei(`${name}/figur.js`, figur));
+}
+
+// Die bewegte Kugelbahn (Handy-Test 30.11.2026), nur wenn /politsystem/ sie verlinkt.
+if (POLITSYSTEM.bewegtVerlinken) {
+  for (const [datei, inhalt] of Object.entries(kugelbahnDateien())) {
+    seitenAusgaben.push({ ziel: resolve(WURZEL, 'public', 'politsystem', 'bewegt', datei), inhalt, name: `politsystem/bewegt/${datei}` });
+  }
 }
 
 for (const h of HINTERGRUND) {
