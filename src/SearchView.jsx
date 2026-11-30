@@ -3,6 +3,7 @@ import { PageTitle } from './components/Heading.jsx';
 import { Icon } from './IconSystem.jsx';
 import { text, weight, space, radius } from './config/tokens.js';
 import { EmptyState } from './components/EmptyState.jsx';
+import { knopfStil } from './components/PrimaryButton.jsx';
 import { suchTreffer, oeffneTreffer, eintragKey } from './config/suche.js';
 
 // In-App-Suche: findet Werkzeuge & Kapitel und springt direkt hin.
@@ -59,6 +60,9 @@ export const SearchView = ({ palette, t, chapters = [], onNavigate }) => {
       icon: React.createElement(Icon, { name: 'search', size: 26, color: palette.mid }),
       title: t('search.emptyTitle'),
       description: t('search.empty', { query }),
+      // Ein Weg weiter statt Sackgasse (30.11.2026, Muster tcm-kompass «In Vorbereitung»):
+      // der Rucksack ordnet alle Lebensereignisse und Werkzeuge.
+      action: onNavigate && React.createElement('button', { type: 'button', style: knopfStil(palette, 'neben'), onClick: () => onNavigate('gepaeck') }, t('search.zumRucksack')),
     }),
 
     toolResults.length > 0 && React.createElement('div', null,

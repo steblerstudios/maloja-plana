@@ -13,7 +13,7 @@ import { DARK_PALETTE, LIGHT_PALETTE, applyColorBlind, getChapters } from './con
 // DEMO_DATA wird lazy geladen (nur im Beispiel-Modus gebraucht) — hält den ~3 KB
 // grossen Demo-Datensatz aus dem eager index-Chunk (Byte-Budget).
 import { cantonFromPLZ, gemeindeFromPLZ, preloadPLZ } from './config/kantonPLZ.js';
-import { I18nProvider, useT, lazyMitTexten, nachladenNeuVersuchen } from './i18n/index.js';
+import { I18nProvider, useT, lazyMitTexten } from './i18n/index.js';
 import { useVorlesen } from './hooks/useVorlesen.js';
 import { VorlesenContext } from './hooks/vorlesenContext.js';
 import { VorlaeufigContext } from './hooks/vorlaeufigContext.js';
@@ -55,6 +55,7 @@ import { Icon, Icons, zurueckZeichen, aufklappZeichen } from './IconKern.jsx';
 import { ExternerLink } from './components/ExternerLink.jsx';
 import CalmLoader from './components/CalmLoader.jsx';
 import Ladegeruest from './components/Ladegeruest.jsx';
+import Fehlergrenze from './components/Fehlergrenze.jsx';
 import AutoSaveStatus from './AutoSaveStatus.jsx';
 // Nachgeladen wie OverdueBanner (13.11.2026, Bundle-Budget): zeigt sich nur bei knappem Speicher.
 const StorageWarning = lazyMitTexten(() => import('./StorageWarning.jsx'));
@@ -165,34 +166,8 @@ installiereNeuLadenNachDeploy();
 
 // Per-view error boundary — catches crashes in individual tools
 // without taking down the entire app
-// Ladefehler (30.11.2026, Muster seelen-kompass): liess sich ein Teil nicht nachladen
-// (`fehler.nachladen`, gesetzt in lazyMitTexten), sagt die Grenze das so und gibt mit
-// «Noch einmal versuchen» einen echten neuen Ladeversuch (nachladenNeuVersuchen). Nie still:
-// auch ein kleiner Teil (Menü, Einstellungen) zeigt seine Zeile, der Rest der App bleibt stehen.
-class ViewErrorBoundary extends React.Component {
-  constructor(props) { super(props); this.state = { hasError: false, nachladen: false }; }
-  static getDerivedStateFromError(err) { return { hasError: true, nachladen: !!(err && err.nachladen) }; }
-  componentDidCatch(err, info) { console.error('[Maloja Plana] View error:', err, info?.componentStack); }
-  render() {
-    if (!this.state.hasError) return this.props.children;
-    const { palette, t } = this.props;
-    const p = palette || LIGHT_PALETTE;
-    const { nachladen } = this.state;
-    return React.createElement('div', {
-      role: 'alert',
-      style: { padding: space.xl + 'px', textAlign: 'center', color: p.text }
-    },
-      React.createElement('p', { style: { fontSize: text.body, marginBottom: space.md + 'px', color: p.text } },
-        t ? t(nachladen ? 'error.nachladen' : 'error.viewCrash') : 'This section encountered an error.'
-      ),
-      React.createElement('button', {
-        type: 'button',
-        onClick: () => { if (nachladen) nachladenNeuVersuchen(); this.setState({ hasError: false, nachladen: false }); },
-        style: knopfStil(p)
-      }, t ? t(nachladen ? 'error.nochEinmal' : 'error.tryAgain') : 'Try again')
-    );
-  }
-}
+// Fehlergrenze je Ansicht, Kapitel und Schublade: components/Fehlergrenze.jsx (30.11.2026).
+const ViewErrorBoundary = Fehlergrenze;
 
 // Language switcher component
 // Native language names — ready to scale to many more languages (asylum focus).
@@ -1599,7 +1574,8 @@ const AppInner = ({ demo }) => {
         // auf <main> — seit das Dokument scrollt (#296), landete man sonst mitten im Kalender.
         React.createElement(React.Suspense, { fallback: null },
           React.createElement(OverdueBanner, { palette, t, onNavigate: handleNavigate })),
-        React.createElement(Dashboard, {
+        // Eigene Grenze (30.11.2026): ein Fehler auf der Übersicht lässt Kopf, Leiste und Menü stehen.
+        React.createElement(Fehlergrenze, { palette, t, key: 'dashboard' }, React.createElement(Dashboard, {
           // Der Weg auf den Startbildschirm: kleine Karte rechts oben im Bergpanorama (seit
           // 25.09.2026, vorher ein Kasten über den Bergen). Eigene, nachgeladene Datei — das
           // Hauptbundle hat kaum Luft. Begründung in InstallHinweis.jsx.
@@ -1626,7 +1602,7 @@ const AppInner = ({ demo }) => {
           isTablet,
           isMobile,
           isDarkMode,
-        })
+        }))
       ),
       // Ladegerüst statt Berg (30.11.2026): der Titel des Kapitels steht schon, darunter Platzhalter.
       // Eigene Fehlergrenze: scheitert das Nachladen, bleiben Kopf und Leiste stehen.

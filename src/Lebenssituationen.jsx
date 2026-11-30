@@ -18,6 +18,7 @@ import { lookupPLZ } from './data/plzGemeinde.js';
 import { GlossarText } from './GlossarBegriff.jsx';
 import { ExternerLink } from './components/ExternerLink.jsx';
 import { Belege } from './components/Belege.jsx';
+import { PageTitle } from './components/Heading.jsx';
 import { NichtbezugHuerden, ZhRestpraemie } from './components/Nichtbezug.jsx';
 import { linkStil, auswahlStil } from './components/PrimaryButton.jsx';
 import { hatAusweisFNS, sozHinweisSchluessel } from './data/ausweis.js';
@@ -343,8 +344,9 @@ const Lebenssituationen = ({ palette, t, data, onNavigate }) => {
   const zaehlbar = ANSPRUCH_GRUPPEN.flatMap((g) => g.items).filter((i) => i.key !== 'ipv' && i.key !== 'sozialhilfe').length;
 
   return h('div', { style: { maxWidth: '640px' } },
-    // Kopf links (Fassung 5): Titel und ein Satz für beides.
-    h('h2', { style: { fontSize: text.xl, fontWeight: weight.semi, color: palette.text, margin: '0 0 ' + space.xs + 'px 0', letterSpacing: '-0.3px' } }, t('dashboard.anspruchTitle')),
+    // Kopf links (Fassung 5): Titel und ein Satz für beides. Seit 30.11.2026 der gemeinsame
+    // Seitentitel (PageTitle, ein Rezept für alle Seiten, F9-A1) statt eigener 23 px.
+    h(PageTitle, { palette, style: { margin: '0 0 ' + space.xs + 'px 0' } }, t('dashboard.anspruchTitle')),
     h('p', { style: { fontSize: text.sm, color: palette.mid, margin: 0, lineHeight: leading.relaxed } }, t('wasStehtMirZu.intro')),
 
     // (1) Mit Ihren Angaben
