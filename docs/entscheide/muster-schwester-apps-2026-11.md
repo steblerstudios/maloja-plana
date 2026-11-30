@@ -59,3 +59,14 @@ Ende November einen Glas-Look im Stil von Apples Liquid Glass bekommen. Maloja k
   Hover nur mit Zeiger (CSS-Block, `nurMitZeiger` an 12 Stellen, PLZ-Liste ausgenommen).
   Im ausgeblendeten Browser-Fenster läuft `requestAnimationFrame` nicht; der Fokus wurde darum direkt am
   echten DOM geprüft (Titel `H2` «Was steht mir zu?», `tabindex=-1`, kein Ring).
+- **Etappe 3** — Commit `562cfa5d`.
+- **Etappe 4 · Formulare und Blatt.** Blatt von unten als Baustein, erster Einsatz: Glossar am Handy (die
+  Sprechblase stand fest nach rechts und lief am rechten Rand aus dem Bild; Befund 30.11.2026). Der «+»-Fächer
+  bleibt bewusst kein Blatt (Entscheid O17: Auswahl am Knopf, kein Dialog). Zurück-Taste über einen
+  Verlaufseintrag mit gleicher Adresse; der einzige popstate-Zuhörer (hashRouter) fragt zuerst das Blatt.
+  Bekannte Kante: verschwindet das Blatt mit seiner Seite oder lädt man neu, bleibt ein Eintrag mit gleicher
+  Adresse stehen; ein «Zurück» darauf zeigt dieselbe Seite. Bewusst so, sonst würde ein Seitenwechsel
+  zurückgespult. «Weiss ich nicht» bei Unfall-Zusatz und Krankentaggeld; der neue Hinweis `ktgUnklar` ist ein
+  wörtlicher Ausschnitt des geprüften `ktgNicht` (nur «nichts eingetragen» → «noch offen»), keine neue
+  Fachaussage. Das Formularmuster aus matura-lernapp (Fehler am Feld, Pflicht erst beim Absenden) hat Maloja
+  schon (Skill maloja-form-architecture, `LabeledField`); nichts doppelt gebaut.

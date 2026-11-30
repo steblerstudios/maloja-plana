@@ -144,7 +144,7 @@ export const VersicherungenInstrument = ({ palette, t, versicherungen, allData, 
   // Eingetragen, aber nicht in der Summe: über den Lohn, über den Arbeitgeber, anderswo im Budget oder ohne erfasste Prämie.
   // Nur aus erfassten Feldern, dieselben Beträge wie im Schild (betraegeFuer).
   const feld = (k) => t('chapters.versicherungen.fields.' + k + '.label');
-  const ja = (x) => has(x) && x !== 'no' && x !== 'none';
+  const ja = (x) => has(x) && x !== 'no' && x !== 'none' && x !== 'unknown';
   const ausserhalb = [
     // Ohne erfassten Beitrag folgt die AHV nur aus dem Erwerbsstatus: nicht «eingetragen», sondern «laut Angaben», wie im Schild (Fachprüfung 01.11.2026).
     (istAngestellt(f) || zahl2(v.ahvContribution) > 0) && { key: 'ahv', farbe: vorsorgeTon, name: t('netzSchild.vers.ahv'), b: betraegeFuer('ahv', v, f), abgeleitet: !(zahl2(v.ahvContribution) > 0) },

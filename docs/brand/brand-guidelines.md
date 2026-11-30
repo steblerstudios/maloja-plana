@@ -638,6 +638,13 @@ werden. Stand 11.11.:
 - **Leer heisst: ehrlich und mit Weg** *(30.11.2026, Muster tcm-kompass «In Vorbereitung»)*. Ein Leerzustand sagt,
   warum es leer ist, und zeigt einen Weg zu dem, was es schon gibt (Suche ohne Treffer → Rucksack). Keine
   Software-Floskeln («um organisiert zu bleiben»).
+- **Blatt von unten** *(30.11.2026, Muster tcm-kompass)*. Am Handy für kurze Erklärungen (zuerst das Glossar):
+  Papier mit Haarlinie oben, Griff, ×, kein Schatten, kein Glas; nicht modal (keine Fokus-Falle), Fokus hinein und
+  zurück zum Auslöser, Escape, Wischen, Zurück-Taste (`utils/blattVerlauf.js`, der Router fragt zuerst das Blatt).
+  Baustein `components/Blatt.jsx`. Wächter: `blatt.test.js`, `blattVerlauf.test.js`.
+- **«Weiss ich nicht» ist eine eigene Antwort** *(30.11.2026, Muster seelen-kompass)*, gleichwertig neben Ja und
+  Nein, nie zusammengeworfen («Nein / unbekannt»). Was danach angezeigt wird, sagt «noch offen», nicht «nichts
+  eingetragen». Wächter: `weissIchNicht.test.js`.
 - **Erster Auftritt** *(30.11.2026, Stebler Studios «Ja, mit Auftritt»; Vorbild tcm-kompass)*. Beim Start
   einmal je Sitzung: das Licht der Tageszeit (Sonne in `sand`, nachts Mond in `mid`), drei Bergketten in `mid`
   mit Luftperspektive, dann das Logo; deckender Grund, kein Glas. Zeiten aus `duration` (rund 2,3 s).
