@@ -59,8 +59,32 @@ export function texteBereit() {
   return mitRueckfall(detectLanguage());
 }
 
+// ─── Nachladen, das sich wiederholen lässt (30.11.2026, Muster aus seelen-kompass) ───
+// React.lazy merkt sich einen fehlgeschlagenen Ladeversuch für immer: «Noch einmal versuchen»
+// hätte denselben Fehler wieder geworfen. Darum hält jede Ansicht ihr React.lazy in einer
+// Hülle. Scheitert das Laden, wird der Fehler mit `nachladen` markiert (die Fehlergrenze zeigt
+// dann den Ladetext statt «hat einen Fehler») und die Hülle meldet sich hier an.
+// `nachladenNeuVersuchen()` gibt allen gescheiterten Ansichten einen frischen Versuch.
+// Wächter: src/i18n/__tests__/nachladenNeuVersuchen.test.js
+const gescheitert = new Set();
+
+export function nachladenNeuVersuchen() {
+  for (const neu of gescheitert) neu();
+  gescheitert.clear();
+}
+
 export function lazyMitTexten(lade) {
-  return React.lazy(() => Promise.all([lade(), texteBereit()]).then(([modul]) => modul));
+  let Innen;
+  const neu = () => {
+    Innen = React.lazy(() => Promise.all([lade(), texteBereit()]).then(([modul]) => modul, (fehler) => {
+      gescheitert.add(neu);
+      const f = fehler && typeof fehler === 'object' ? fehler : new Error(String(fehler));
+      f.nachladen = true;
+      throw f;
+    }));
+  };
+  neu();
+  return function Nachgeladen(props) { return React.createElement(Innen, props); };
 }
 
 // Reine, testbare Sprachauswahl: Vorrang URL → gespeichert → Browser → Default.
