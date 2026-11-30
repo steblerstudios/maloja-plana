@@ -58,7 +58,7 @@ export function monatsAusgaben(profilDaten) {
     // Feld; ein Abzug vom Lohn steckt schon im Nettolohn wie BVG und AHV.
     // Ohne Namen zählt ein stehengebliebener Betrag nicht (wie «Nein» bei Leben und Unfall-Zusatz).
     kkZusatz: data.versicherungen?.kkZusatz ? n(data.versicherungen?.kkZusatzPremium) : 0,
-    uvgZusatz: data.versicherungen?.uvgZusatz === 'no' ? 0 : n(data.versicherungen?.uvgZusatzPremium) / 12,
+    uvgZusatz: ['no', 'unknown'].includes(data.versicherungen?.uvgZusatz) ? 0 : n(data.versicherungen?.uvgZusatzPremium) / 12,
     lifeInsurance: data.versicherungen?.lifeInsurance === 'no' ? 0 : n(data.versicherungen?.lifeInsurancePremium) / 12,
     otherInsurance: n(data.finanzen?.otherInsurance),
     groceries: n(data.finanzen?.groceries),

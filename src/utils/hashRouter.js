@@ -1,3 +1,4 @@
+import { popAbfangen } from './blattVerlauf.js';
 // ─── Hash-Based Router ──────────────────────────────────────
 // Syncs app view state with URL hash for browser back/forward.
 // Format: #/view or #/chapter/0
@@ -244,6 +245,8 @@ export function replaceHash(view, chapterIndex) {
  */
 export function onHashChange(onNavigate) {
   const handler = () => {
+    // Zurück bei offenem Blatt schliesst nur das Blatt (utils/blattVerlauf.js, 30.11.2026).
+    if (popAbfangen()) return;
     const parsed = parseHash();
     if (parsed) {
       const y = window.history.state && window.history.state.y;

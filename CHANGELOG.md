@@ -20,6 +20,8 @@ kommt der Changelog immer mit, nie doppelt.*
 - **Fokus auf den Titel:** Nach einem Wechsel nach vorn steht der Fokus auf dem Seitentitel, nicht auf dem ganzen Hauptbereich. Der Screenreader sagt so zuerst, wo man ist. Wartet auf nachgeladene Seiten.
 - **Hover nur mit Maus oder Trackpad:** Auf dem Handy bleibt nach einem Tipp keine Fläche mehr gefärbt hängen (CSS und die zwölf Stellen in JavaScript).
 - **Tippfläche als Token** (`tippflaeche`, 44 px) im zentralen Knopf-Stil. Die alten Notizen zur Barrierefreiheit sind nachgemessen: alle Namens-Lücken waren schon geschlossen.
+- **Glossar am Handy als Blatt von unten:** Die Erklärung zu «IPV ⓘ» und Co. öffnet sich am Handy als Blatt aus Papier statt als kleine Sprechblase, die am rechten Rand aus dem Bild rutschte. Schliessen mit ×, Wischen, Escape oder der Zurück-Taste (die dabei die Seite nicht wechselt); der Fokus kehrt zum Wort zurück. Am Computer bleibt die Sprechblase, neu mit Escape.
+- **«Weiss ich nicht» als eigene Antwort** bei Unfall-Zusatzversicherung und Krankentaggeld. Vorher hiess die Antwort «Nein / unbekannt»; wer es nicht wusste, sagte so «Nein». Beim Krankentaggeld steht dann «noch offen» statt «nichts eingetragen». Gespeichertes «Nein» bleibt «Nein».
 - **Ein Seitenkopf:** «Was steht mir zu?» trägt den gemeinsamen Seitentitel statt eigener 23 px. Neuer Wächter `seitenkopf.test.js` hält fest, dass jede Seite einen gemeinsamen Kopf nutzt.
 
 ---
