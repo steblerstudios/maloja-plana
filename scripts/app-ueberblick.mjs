@@ -91,6 +91,9 @@ daten.instrumente = Object.entries(instrumenteJeKapitel).map(([kapitel, keys]) =
   kapitel, liste: keys.map((k) => ({ key: k, name: text('instrumente.' + k) || k })),
   bauplan: fs.existsSync(path.join(ROOT, 'src/bereiche', kapitel, 'rechnung.js')),
 }));
+// «Zum Verstehen» je Kapitel (ErklaerseiteLink.jsx ZUM_VERSTEHEN): die Spiegelung Website ↔ App.
+const zv = link.match(/const ATLAS = '([^']+)';\s*export const ZUM_VERSTEHEN = (\{[\s\S]*?\n\});/);
+daten.zumVerstehen = zv ? Function('ATLAS', 'return ' + zv[2].replace(/\/\/[^\n]*/g, ''))(zv[1]) : {};
 daten.sandbox = { views: SANDBOX, formXOhne: Object.keys(RECHNER_KAPITEL).filter((v) => !SANDBOX.includes(v)) };
 
 const vorlage = fs.readFileSync(path.join(ROOT, 'docs/karten/app-ueberblick.vorlage.html'), 'utf8');
