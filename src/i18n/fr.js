@@ -2852,6 +2852,17 @@ export default {
     vorsorgeImNotfall: "Prévoyance dans le chapitre Urgence",
   },
   // Chapitre Autorités selon le plan (21.11.2026, scène « maison communale »).
+  // Finanzen · «Kanton im Vergleich» (Stebler Studios 29.11.2026, BAUPLAN-FINANZEN.md)
+  finanzenVergleich: {
+    titel: "Impôts en comparaison",
+    einstieg: "{kanton} en comparaison : combien d’impôts paie une personne célibataire avec un salaire brut de 80 000 francs.",
+    einstiegOhne: "Les cantons en comparaison : impôts pour un salaire de 80 000 francs.",
+    steuerAria: "Impôts pour un salaire de 80 000 francs, tous les cantons classés par hauteur, {kanton} : {wert}",
+    steuerRangLegende: "Chaque pile est un canton, classé par hauteur. Il n’y a pas ici de valeur pour l’ensemble de la Suisse.",
+    hoeher: "{n} cantons sur {von} sont plus hauts.",
+    hoeherEins: "Un canton sur {von} est plus haut.",
+    hoechster: "Aucun canton n’est plus haut.",
+  },
   behoerdenZuhause: {
     leistungen: "Prestations",
     wegEins: { sie: "Une piste possible d’après vos données : {name}. Veuillez vérifier auprès du service compétent.", du: "Une piste possible d’après tes données : {name}. Vérifie auprès du service compétent." },
@@ -2997,7 +3008,7 @@ export default {
     fahneViertel: '¼ conseil budgétaire',
     titel: 'Frais de logement par mois',
     titelAusprobiert: 'Frais de logement par mois · à l\'essai',
-    anteil: '{pct} % du revenu net (CHF {einkommen})',
+    anteil: '{pct} % du revenu (CHF {einkommen})',
     anteilBrutto: '{pct} % du revenu brut (CHF {einkommen})',
     drittel: 'un tiers',
     faustregel: 'Repère approximatif souvent utilisé : des frais de logement jusqu\'à environ un tiers du revenu. Ce n\'est pas une limite fixe — avec un petit revenu, moins peut déjà être serré.',
@@ -6989,6 +7000,15 @@ export default {
     selbstbehalt: 'Quote-part',
   },
   instrumente: {
+    // Bauplan Finanzen (Entwurf 20.11.2026): Steuer als Münzbalken, gemessen am Nettoeinkommen.
+    steuerMuenzZeile: '≈ {betrag} par an · ≈ {pct} % du revenu net',
+    steuerMuenzLegende: 'Une pièce = 1 % · en gris : Confédération',
+    vermoegenMuenzZeile: '≈ {pct} % du revenu annuel',
+    muenzRegel: 'Une pièce = 1 % du revenu annuel',
+    lohnAusprobieren: 'Essayer : un autre salaire',
+    lohnReglerLabel: 'Salaire net par mois',
+    lohnZurueck: 'Revenir au salaire actuel',
+    steuerKarteSatz: { sie: 'Calculé pour 80\'000 francs bruts, célibataire, au chef-lieu — c\'est pourquoi ce n\'est pas le même chiffre que votre pile ci-dessus.', du: 'Calculé pour 80\'000 francs bruts, célibataire, au chef-lieu — c\'est pourquoi ce n\'est pas le même chiffre que ta pile ci-dessus.' },
     title: { sie: 'Vos instruments', du: 'Tes instruments' },
     intro: { sie: 'Quatre auto-vérifications en un coup d\'œil — touchez-en une.', du: 'Quatre auto-vérifications en un coup d\'œil — touches-en une.' },
     tacho: 'Croix de franchise',

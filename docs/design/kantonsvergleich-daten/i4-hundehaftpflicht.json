@@ -1,0 +1,172 @@
+{
+ "quelle": "Kantonale Erlasse, Volltextsuche über LexFind (lexfind.ch) und Erlasstext als PDF über LexFind abgerufen",
+ "url": "https://www.lexfind.ch",
+ "abgerufen": "2026-11-29",
+ "definition": "Allgemeine gesetzliche Pflicht der Hundehalter:innen, eine Haftpflichtversicherung abzuschliessen. null = nicht belegt (kein Nachweis einer Pflicht und kein Nachweis des Fehlens).",
+ "einheit": "Status",
+ "werte": {
+  "ZH": "Pflicht",
+  "BE": "Pflicht",
+  "LU": null,
+  "UR": null,
+  "SZ": "Pflicht",
+  "OW": null,
+  "NW": null,
+  "GL": "Pflicht",
+  "ZG": null,
+  "FR": "Pflicht",
+  "SO": "Pflicht",
+  "BS": "Pflicht",
+  "BL": "Pflicht",
+  "SH": "Pflicht",
+  "AR": "Pflicht",
+  "AI": "Pflicht",
+  "SG": "Pflicht",
+  "GR": null,
+  "AG": null,
+  "TG": "Pflicht",
+  "TI": "Pflicht",
+  "VD": "Pflicht",
+  "VS": "Pflicht",
+  "NE": null,
+  "GE": "Pflicht",
+  "JU": null
+ },
+ "erlass": {
+  "ZH": {
+   "erlass": "Hundegesetz (LS 554.5)",
+   "artikel": "§ 6 Abs. 1",
+   "stand": "01.06.2025"
+  },
+  "BE": {
+   "erlass": "Hundegesetz (BSG 916.31)",
+   "artikel": "Art. 11 Abs. 1",
+   "stand": "01.04.2021"
+  },
+  "LU": {
+   "erlass": "Verordnung über das Halten von Hunden (SRL 849)",
+   "artikel": "Versicherung nur als behördliche Massnahme genannt; allgemeine Pflicht nicht gefunden",
+   "stand": "01.01.2025"
+  },
+  "UR": {
+   "erlass": "–",
+   "artikel": "kein Treffer im Volltext (LexFind); nicht belegt",
+   "stand": null
+  },
+  "SZ": {
+   "erlass": "Gesetz über das Halten von Hunden (SRSZ 546.100)",
+   "artikel": "§ 1 Abs. 3",
+   "stand": "01.01.2024"
+  },
+  "OW": {
+   "erlass": "–",
+   "artikel": "kein Treffer im Volltext (LexFind); nicht belegt",
+   "stand": null
+  },
+  "NW": {
+   "erlass": "–",
+   "artikel": "kein Treffer im Volltext (LexFind); nicht belegt",
+   "stand": null
+  },
+  "GL": {
+   "erlass": "Einführungsgesetz zum Tierschutzgesetz und zum Tierseuchengesetz (GS IV G/3/2)",
+   "artikel": "Art. 29 Abs. 1",
+   "stand": "01.01.2026"
+  },
+  "ZG": {
+   "erlass": "–",
+   "artikel": "kein Treffer im Volltext (LexFind); nicht belegt",
+   "stand": null
+  },
+  "FR": {
+   "erlass": "Gesetz über die Hundehaltung (SGF 725.3)",
+   "artikel": "Art. 39 Abs. 1 (dazu Art. 40 obligatorische Kollektivversicherung möglich)",
+   "stand": "01.01.2024"
+  },
+  "SO": {
+   "erlass": "Gesetz über das Halten von Hunden (BGS 614.71)",
+   "artikel": "§ 10 Abs. 1",
+   "stand": "01.01.2026"
+  },
+  "BS": {
+   "erlass": "Gesetz betreffend das Halten von Hunden (SG 365.100)",
+   "artikel": "§ 2 Abs. 4",
+   "stand": "01.04.2025"
+  },
+  "BL": {
+   "erlass": "Gesetz über das Halten von Hunden (SGS 342)",
+   "artikel": "§ 2 Abs. 4",
+   "stand": "Fassung laut LexFind ab 01.01.2008 (Änderungen mit * markiert, Stand nicht weiter geprüft)"
+  },
+  "SH": {
+   "erlass": "Gesetz über das Halten von Hunden (SHR 455.200)",
+   "artikel": "Art. 7 Abs. 1",
+   "stand": "01.01.2010"
+  },
+  "AR": {
+   "erlass": "Hundegesetz (bGS 525.1)",
+   "artikel": "Art. 11 Abs. 1",
+   "stand": "01.01.2016"
+  },
+  "AI": {
+   "erlass": "Hundegesetz (GS 560.100)",
+   "artikel": "Art. 17 Abs. 2",
+   "stand": "01.01.2011"
+  },
+  "SG": {
+   "erlass": "Hundegesetz (sGS 456.1)",
+   "artikel": "Art. 7",
+   "stand": "01.01.2020"
+  },
+  "GR": {
+   "erlass": "Veterinärgesetz (BR 914.000)",
+   "artikel": "Versicherung nur als Massnahme im Einzelfall; allgemeine Pflicht nicht gefunden",
+   "stand": "01.01.2016"
+  },
+  "AG": {
+   "erlass": "Hundegesetz (SAR 393.400)",
+   "artikel": "nur für Hunde mit erhöhtem Gefährdungspotenzial (§ 11 Abs. 1 lit. c); allgemeine Pflicht nicht gefunden",
+   "stand": "01.07.2024"
+  },
+  "TG": {
+   "erlass": "Gesetz über das Halten von Hunden (RB 641.2)",
+   "artikel": "§ 1a Abs. 1",
+   "stand": "01.05.2025"
+  },
+  "TI": {
+   "erlass": "Legge sui cani (RL 482.300)",
+   "artikel": "Art. 5",
+   "stand": "15.05.2026"
+  },
+  "VD": {
+   "erlass": "Loi sur la police des chiens (BLV 133.75)",
+   "artikel": "Art. 15 Abs. 1",
+   "stand": "01.05.2014"
+  },
+  "VS": {
+   "erlass": "Ausführungsgesetz zum eidg. Tierschutzgesetz (SGS 455.1)",
+   "artikel": "Art. 31 Abs. 2",
+   "stand": "01.01.2020"
+  },
+  "NE": {
+   "erlass": "Loi sur les chiens (RSN 636.20)",
+   "artikel": "im Gesetz keine Versicherungspflicht gefunden; Ausführungsreglement nicht geprüft",
+   "stand": "01.01.2026"
+  },
+  "GE": {
+   "erlass": "Loi sur les chiens (rsGE M 3 45)",
+   "artikel": "Art. 16 Abs. 3",
+   "stand": "17.11.2026"
+  },
+  "JU": {
+   "erlass": "–",
+   "artikel": "kein Hundegesetz gefunden; Verordnung RSJU 455.1 ohne Treffer; nicht belegt",
+   "stand": null
+  }
+ },
+ "ch": null,
+ "zaehlung": {
+  "Pflicht": 17,
+  "null": 9
+ }
+}

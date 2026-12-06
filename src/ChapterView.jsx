@@ -73,7 +73,8 @@ const Saeule3aTracker = React.lazy(() => import('./Saeule3aTracker.jsx'));
 const LanguageManager = React.lazy(() => import('./LanguageManager.jsx'));
 const JobManager = React.lazy(() => import('./JobManager.jsx'));
 // Die Auswertung der Finanzen (früher die Finanz-Übersicht) — nur im Kapitel Finanzen gebraucht.
-const Monatsring = React.lazy(() => import('./components/Monatsring.jsx').then((m) => ({ default: m.Monatsring })));
+// Seit dem Bauplan Finanzen (Entwurf 20.11.2026) steht der Monatsring in der Finanzen-Szene (bereiche/finanzen/zuhause.jsx).
+const FinanzenSzene = React.lazy(() => import('./bereiche/finanzen/finanzen.js').then((m) => ({ default: m.FinanzenSzene })));
 const FinanzenImKapitel = React.lazy(() => import('./components/FinanzAuswertung.jsx').then((m) => ({ default: m.FinanzenImKapitel })));// Spinnennetz der Versicherungs-Abschnitte (24.10.2026) — nur im Kapitel Versicherungen gebraucht.
 // Der Mietvergleich (früher auf der Finanz-Übersicht unter dem Lohn) — nur im Kapitel Wohnen.
 const WohnkostenInstrument = React.lazy(() => import('./bereiche/wohnen/wohnen.js').then((m) => ({ default: m.WohnenZuhause })));
@@ -2113,9 +2114,13 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
         React.createElement('div', { style: label }, tr(titelKey)),
         React.createElement('div', { style: { fontSize: text['2xl'], fontWeight: weight.bold, color: palette.text, lineHeight: 1.2 } }, betrag(Math.abs(m.bleibt))),
         React.createElement('div', { style: { fontSize: text.sm, color: palette.mid } }, kopf(1))) },
-        React.createElement(Monatsring, {
+        React.createElement(FinanzenSzene, {
           palette, t: tr, data: { ...(allData || {}), finanzen: data }, einkommen: m.einkommen, verplant: m.verplant,
           titel: tr(titelKey), titelJahr: tr('chapters.finanzen.monat.' + (plus ? 'jahrBleiben' : 'jahrFehlen')), zahl: m.bleibt, kopf,
+          // «Ausprobieren: anderer Lohn» (21.11.2026): Titel und Kopf folgen dem probierten Einkommen.
+          titelJe: (p) => ({ titel: tr('chapters.finanzen.monat.' + (h ? (p ? 'eigenBleiben' : 'eigenFehlen') : (p ? 'bleiben' : 'fehlen'))), titelJahr: tr('chapters.finanzen.monat.' + (p ? 'jahrBleiben' : 'jahrFehlen')) }),
+          kopfMit: (eink) => (faktor) => eink > 0 ? React.createElement('span', null, ...mitBetrag(allesNetto ? 'chapters.finanzen.monat.einkommenNetto' : 'chapters.finanzen.monat.einkommen', eink * faktor, betrag)) : null,
+          isDarkMode, onNavigate: onNavigate || (() => {}),
         })
       ),
       renderDoppeltVersichert(),
@@ -2704,7 +2709,7 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
     // Kapitel durchgegangen».
     renderPassend(),
     // C-A (Wege durch Maloja, 07.11.2026): Erklärseiten und Karten des Kapitels, unter «Passend» (dort nur App-Ziele).
-    React.createElement(ZumVerstehen, { palette, t: tr, kapitel: chapter.key }),
+    React.createElement(ZumVerstehen, { palette, t: tr, kapitel: chapter.key, kanton: (allData || data)?.basis?.canton, isDarkMode }),
     istFinanzen && renderAuswertung('unten'),
     nextChapter && onNext ? renderAlsNaechstes() : (!nextChapter && onNavigate ? renderAlleDurch() : null),
 
