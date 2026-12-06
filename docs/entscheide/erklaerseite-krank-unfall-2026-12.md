@@ -242,7 +242,7 @@ SPARQL-Endpunkt gegen die SR-Nummer geprüft. Artikelanker im Muster der App (`�
 | OR | SR 220, Obligationenrecht | https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de | Art. 324a Abs. 1, 2, 4; 324b Abs. 1–3 |
 | BVG | SR 831.40, Berufliche Vorsorge | https://www.fedlex.admin.ch/eli/cc/1983/797_797_797/de | Art. 23 Bst. a |
 | MVG | SR 833.1, Militärversicherung | https://www.fedlex.admin.ch/eli/cc/1993/3043_3043_3043/de | Art. 1a Abs. 1 Bst. a und n (nur falls Satz bleibt) |
-| VVG | SR 221.229.1, Versicherungsvertragsgesetz | Link vor dem Bau ermitteln und per SPARQL prüfen | Art. 4 Abs. 1 und 2 (nur falls Satz zur Zusatzversicherung bleibt) |
+| VVG | SR 221.229.1, Versicherungsvertragsgesetz | https://www.fedlex.admin.ch/eli/cc/24/719_735_717/de (per SPARQL bestätigt 06.12.2026) | Art. 4 Abs. 1 und 2 (nur falls Satz zur Zusatzversicherung bleibt) |
 
 **Merkblätter und Behördenseiten**
 
@@ -462,3 +462,63 @@ nachlesen; zwei frühere «Wortlaut der App»-Vermerke waren ungenau und sind ko
 **Gesamturteil des Prüfers:** Fundstellen meist richtig und gut gewählt; nach den Korrekturen ohne
 bekannte Fehler. Der fertige Seitentext braucht trotzdem eine zweite Fachprüfung, weil er neu
 formuliert wird.
+
+### Zweite Fachprüfung: die Ergänzungen (`swiss-precision-pruefer`, 06.12.2026)
+Alle 14 neuen Stellen am Volltext gelesen (Fedlex-SPARQL und Dateispeicher, frisch geholt). Fassungen
+am 6.12.2026: UVG 1.1.2026, UVV 1.1.2026, KVG 1.7.2026, KVV 22.10.2026, ATSG 1.1.2024, OR 1.10.2026,
+MVG 1.1.2024, IVG 1.1.2026, VVG 1.1.2024. Spätere Fassungen verglichen für UVV und IVG (1.1.2027) und
+OR (1.7.2027): bei den zitierten Stellen gleich. Für UVG, KVG, KVV, ATSG, MVG, VVG führt Fedlex noch
+keine spätere Fassung (heisst: keine veröffentlicht, nicht: keine kommt).
+
+**Eingearbeitet in die gebaute Seite:**
+- Berufskrankheit (UVG Art. 9 Abs. 1–3): «oft», strenger Nachweis (vorwiegend / stark überwiegend).
+- Ohne Anstellung (KVG Art. 1a Abs. 2 Bst. b): das Gesetz nennt keine Schüler und Studierenden, die
+  Gruppe folgt aus UVG Art. 1a → als Beispiele formuliert. Kinder: Kostenanteil kleiner (KVG Art. 64
+  Abs. 4), **nicht** «keine Franchise» (Eltern können eine wählen, KVV Art. 93; ab 19 gilt Erwachsenenfranchise).
+- UVV Art. 11: «Unterlagen aufbewahren» als «Unser Rat» gekennzeichnet (steht nicht im Gesetz).
+- Grobfahrlässigkeit (UVG Art. 37 Abs. 2): nur Taggelder, nur erste zwei Jahre, nur Freizeit.
+  Wagnis (UVG Art. 39, UVV Art. 50): alle Geldleistungen halbiert, in schweren Fällen verweigert,
+  Rettungen ausgenommen. Behandlung nie gekürzt.
+- Ausland (KVV Art. 36 Abs. 2, 4, 5): Notfall nur bei vorübergehendem Aufenthalt; höchstens das
+  Doppelte; Europa mit Leistungsaushilfe; Reise zur Behandlung ist kein Notfall.
+- Rückgriff (ATSG Art. 72 Abs. 1): «zahlt trotzdem» statt «zahlt zuerst».
+- Kind krank: allein **OR Art. 329h**, bezahlter Urlaub bis drei Tage pro Fall, höchstens zehn im Jahr
+  (nicht OR 324a). Art. 329i (schwer krankes Kind) ändert sich ab 1.7.2027 (AS 2026 433) → hier nicht
+  erwähnt, gehört zur Seite `pflege`.
+- Rechnung (KVG Art. 42 Abs. 1–3): Tiers garant als Regel, Kopie unaufgefordert beim Tiers payant.
+  Neu seit 1.7.2026: elektronische Rechnung, auf Verlangen gratis auf Papier (Abs. 3ter), nicht erwähnt.
+- Kündigungsschutz (OR Art. 336c Abs. 1 Bst. b, 2): 30 / 90 / 180 Tage, nur ohne eigenes Verschulden,
+  Kündigung nichtig bzw. Frist steht still.
+- IV-Rente (IVG Art. 28 Abs. 1 Bst. c, 28b Abs. 2–4): Stufen vollständig genannt.
+- Unfall-Taggeld (UVG Art. 15 Abs. 2–3, 16 Abs. 2, 17 Abs. 1–2): «bei voller Arbeitsunfähigkeit», letzter
+  Lohn bis Obergrenze, Arbeitslose wie ALV.
+- Beschwerdeweg: bei der IV keine Einsprache (IVG Art. 69), darum ATSG Art. 60 Abs. 1 richtig. Bei
+  Unfall- und Krankenversicherung käme zuerst die Einsprache (ATSG Art. 52) — auf der Seite nicht
+  behandelt; Kandidat für eine spätere Ergänzung.
+
+**Übersetzungen** (fr/it/en/rm, Entwurf, noindex) ohne Prozentzahlen; Brüche und Vielfache («vier
+Fünftel», «das Doppelte») bleiben, wie auf der AHV-Seite schon üblich. Unsichere romanische Begriffe
+für die Gegenlesung: Verletzungsnamen in Teil 1, «preavis», «opposiziun», «satisfacziun»,
+«negligientscha greva».
+
+### Schlussprüfung des fertigen Texts (`swiss-precision-pruefer`, 06.12.2026)
+Ganzer deutscher Text Satz für Satz gegen die Volltexte. **Kein Blocker**, alle Prozentzahlen und
+Fristen stimmen (IVG Art. 28b Abs. 4 Zeile für Zeile verglichen). Zwölf Präzisierungen eingearbeitet,
+die wichtigsten:
+- **Meldung ist nicht Anmeldung** (IV): Die Meldung zur Früherfassung (IVG Art. 3abis, 3b) startet keine
+  Frist; die sechs Monate bis zur Rente laufen erst ab der Anmeldung (ATSG Art. 29 Abs. 1; IVG Art. 29
+  Abs. 1). Jetzt fett im Text, Bild «Früh anmelden». Kürzung bei später Anmeldung nur nach Aufforderung
+  (IVG Art. 3c Abs. 6, 7b Abs. 2 Bst. a).
+- Grobfahrlässigkeit: Kürzung ist **zwingend** («werden gekürzt»), bei Angehörigen höchstens die Hälfte.
+- Vorleistung der Kasse: Taggeld nur mit KVG-Taggeldversicherung.
+- OR Art. 324b richtig aufgeteilt (Wartezeit Abs. 3, Differenz Abs. 1 und 2).
+- Kündigungsschutz nur bei Arbeitsunfähigkeit, nicht bei Krankheit allein.
+- Vorspann: «Diese Bundesgesetze gelten …» statt «Alle diese Regeln …» (Lohnfortzahlungsdauer und
+  kantonale Hilfen sind nicht überall gleich).
+- Zähne mit vollem Tatbestand (KVG Art. 31), Gerichtsgebühr (IVG Art. 69 Abs. 1bis), Rückfälle mit
+  Einschränkung, Stand-Zeile um KVV, MVG, VVG ergänzt, Pro Infirmis vorsichtig formuliert.
+- Dazu die meisten «kann verbessert werden»: Unfalltag, Referenzalter, Liste des Bundesrats, allgemeine
+  Abteilung, Arbeitslose melden der ALV, EU/EFTA, Spital immer direkt.
+**Bewusst nicht eingearbeitet:** OR Art. 329i (schwer krankes Kind, ändert 1.7.2027) → Seite `pflege`;
+Einsprache bei Unfall- und Krankenversicherung (ATSG Art. 52) → spätere Ergänzung; ein Satz, dass die
+Gerichte die Lohnfortzahlung je nach Kanton verschieden rechnen → ohne geprüfte Quelle weggelassen.

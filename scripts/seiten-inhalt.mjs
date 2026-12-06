@@ -1167,7 +1167,7 @@ export const SEITEN = [
     pfad: 'krank-oder-verunfallt',
     bundesrecht: true,
     saetze: {
-      stand: 'ATSG, UVG, UVV, KVG, IVG, OR und BVG in den am 6. Dezember 2026 geltenden Fassungen, am Gesetzestext auf fedlex.admin.ch gelesen am 6. Dezember 2026',
+      stand: 'ATSG, UVG, UVV, KVG, KVV, IVG, OR, BVG, MVG und VVG in den am 6. Dezember 2026 geltenden Fassungen, am Gesetzestext auf fedlex.admin.ch gelesen am 6. Dezember 2026',
       pruefenBis: '2027-12-15',
     },
     titel: 'Krank oder verunfallt: wer zahlt was',
@@ -1175,21 +1175,21 @@ export const SEITEN = [
       'Wann die Unfallversicherung zahlt und wann die Krankenkasse, wie es mit dem Lohn weitergeht und was die IV tut, wenn es länger dauert.',
     brotkrume: 'Krank oder verunfallt',
     vorspann:
-      'Ob etwas ein Unfall oder eine Krankheit ist, klingt nach einer Formsache. In der Schweiz entscheidet es, welche Versicherung zahlt, ob Sie etwas selbst tragen und wie es mit dem Lohn weitergeht. Die Unfallversicherung ist im Unfallversicherungsgesetz (UVG) geregelt, die Krankenkasse im Krankenversicherungsgesetz (KVG), die Invalidenversicherung im IVG. Gemeinsame Begriffe stehen im Allgemeinen Teil des Sozialversicherungsrechts (ATSG). Alle diese Regeln gelten in der ganzen Schweiz gleich.',
+      'Ob etwas ein Unfall oder eine Krankheit ist, klingt nach einer Formsache. In der Schweiz entscheidet es, welche Versicherung zahlt, ob Sie etwas selbst tragen und wie es mit dem Lohn weitergeht. Die Unfallversicherung ist im Unfallversicherungsgesetz (UVG) geregelt, die Krankenkasse im Krankenversicherungsgesetz (KVG), die Invalidenversicherung im IVG. Gemeinsame Begriffe stehen im Allgemeinen Teil des Sozialversicherungsrechts (ATSG). Diese Bundesgesetze gelten in der ganzen Schweiz gleich.',
     schichten: true,
     abschnitte: [
       {
         id: 'unterschied',
         bild: `<ul class="irrtum" role="list">
           <li><span class="falsch"><span class="sr-only">Irrtum: </span>Ohne Sturz oder Schlag ist es nie ein Unfall.</span><span class="richtig"><span class="sr-only">Richtig: </span>Gewisse Verletzungen wie ein Meniskusriss zahlt die Unfallversicherung auch so, ausser sie kommen vorwiegend von Abnützung oder Krankheit.</span></li>
-          <li><span class="falsch"><span class="sr-only">Irrtum: </span>Krank durch die Arbeit ist Sache der Krankenkasse.</span><span class="richtig"><span class="sr-only">Richtig: </span>Eine Berufskrankheit zahlt die Unfallversicherung wie einen Unfall.</span></li>
+          <li><span class="falsch"><span class="sr-only">Irrtum: </span>Krank durch die Arbeit ist Sache der Krankenkasse.</span><span class="richtig"><span class="sr-only">Richtig: </span>Bei einer Berufskrankheit zahlt oft die Unfallversicherung, wie bei einem Unfall.</span></li>
         </ul>`,
         kurzAbsatz: 0,
         titel: 'Unfall oder Krankheit: der Unterschied zählt',
         absaetze: [
           'Bei einem Unfall zahlt in der Regel die Unfallversicherung, bei Krankheit die Krankenkasse. Darum lohnt es sich zu wissen, was als Unfall gilt.',
           'Ein <strong>Unfall</strong> ist eine plötzliche, nicht beabsichtigte schädigende Einwirkung eines ungewöhnlichen äusseren Faktors auf den Körper, die die Gesundheit beeinträchtigt oder zum Tod führt (ATSG Art. 4). Ob etwas «ungewöhnlich» war, ist oft genau die Frage, über die gestritten wird.',
-          'Eine <strong>Krankheit</strong> ist jede Beeinträchtigung der körperlichen, geistigen oder psychischen Gesundheit, die nicht Folge eines Unfalls ist und die eine Untersuchung oder Behandlung braucht oder arbeitsunfähig macht (ATSG Art. 3 Abs. 1). Eine Ausnahme ist die <strong>Berufskrankheit</strong>: Wer durch die Arbeit krank wird, etwa durch bestimmte Stoffe, ist über die Unfallversicherung geschützt wie bei einem Unfall (UVG Art. 9).',
+          'Eine <strong>Krankheit</strong> ist jede Beeinträchtigung der körperlichen, geistigen oder psychischen Gesundheit, die nicht Folge eines Unfalls ist und die eine Untersuchung oder Behandlung braucht oder arbeitsunfähig macht (ATSG Art. 3 Abs. 1). Eine Ausnahme ist die <strong>Berufskrankheit</strong>: Wer durch die Arbeit krank wird, etwa durch Stoffe, mit denen er oder sie arbeitet, ist oft über die Unfallversicherung geschützt wie bei einem Unfall. Der Nachweis ist streng: Stehen die Stoffe oder Arbeiten auf der Liste des Bundesrats, muss die Krankheit vorwiegend durch sie entstanden sein; bei anderen Krankheiten muss sie stark überwiegend durch die Arbeit entstanden sein (UVG Art. 9 Abs. 1 bis 3).',
           'Dazwischen gibt es eine Liste, die viele überrascht: Knochenbrüche, Verrenkungen von Gelenken, Meniskusrisse, Muskelrisse, Muskelzerrungen, Sehnenrisse, Bandverletzungen und Verletzungen des Trommelfells zahlt die Unfallversicherung auch ohne Unfall im engen Sinn, sofern sie nicht vorwiegend auf Abnützung oder Erkrankung zurückgehen (UVG Art. 6 Abs. 2).',
           'Die Krankenkasse zahlt bei Krankheit, bei Mutterschaft und bei einem Unfall, soweit dafür keine Unfallversicherung aufkommt (KVG Art. 1a Abs. 2).',
         ],
@@ -1200,7 +1200,7 @@ export const SEITEN = [
           <li><span class="jahr">Angestellt, ab 8 Stunden</span><span class="was">bei derselben Arbeitgeberin oder demselben Arbeitgeber: Beruf und Freizeit über die Stelle</span></li>
           <li><span class="jahr">Angestellt, weniger</span><span class="was">Beruf und Arbeitsweg über die Stelle, Freizeit über die Krankenkasse</span></li>
           <li><span class="jahr">Mit Arbeitslosengeld</span><span class="was">über die Suva</span></li>
-          <li><span class="jahr">Sonst</span><span class="was">Kinder, Schüler, Studierende, Selbständige, Pensionierte: über die Krankenkasse</span></li>
+          <li><span class="jahr">Ohne Anstellung</span><span class="was">zum Beispiel Kinder, in der Schule oder im Studium, selbständig, pensioniert: über die Krankenkasse</span></li>
         </ol>`,
         kurzAbsatz: 0,
         wege: ['krankenkasse', 'arbeitslosigkeit'],
@@ -1208,10 +1208,10 @@ export const SEITEN = [
         absaetze: [
           'Wer angestellt ist, ist über die Stelle gegen Unfall versichert. Wer nicht oder nur wenig angestellt ist, über die Krankenkasse.',
           'Angestellte sind obligatorisch gegen Unfall versichert (UVG Art. 1a Abs. 1 Bst. a). Arbeiten Sie bei derselben Arbeitgeberin oder demselben Arbeitgeber mindestens 8 Stunden pro Woche, gilt das auch in der Freizeit (UVV Art. 13 Abs. 1). Darunter sind Unfälle in der Freizeit nicht über die Stelle versichert, der Arbeitsweg zählt dann aber als Berufsunfall (UVG Art. 7 Abs. 2, 8 Abs. 2; UVV Art. 13 Abs. 2).',
-          'Wer Arbeitslosenentschädigung bezieht oder die Voraussetzungen dafür erfüllt, ist bei der Suva gegen Unfall versichert (UVG Art. 1a Abs. 1 Bst. b, 66 Abs. 3bis). Wer Militär-, Zivilschutz- oder Zivildienst leistet, ist über die Militärversicherung versichert, Krankheit und Unfall (MVG Art. 1a Abs. 1 Bst. a und n); die Unfallversicherung über die Stelle ruht in dieser Zeit (UVG Art. 3 Abs. 4).',
-          'Kinder, Schülerinnen und Schüler, Studierende ohne Stelle, Selbständige und Pensionierte sind über die Krankenkasse gegen Unfall versichert (KVG Art. 1a Abs. 2 Bst. b). Dann zahlen Sie wie bei Krankheit Franchise und Selbstbehalt mit (KVG Art. 64). Selbständige können sich freiwillig nach dem UVG versichern (UVG Art. 4 Abs. 1).',
-          'Muss ein Unfall ärztlich behandelt werden oder macht er arbeitsunfähig, melden Sie ihn sofort der Arbeitgeberin oder dem Arbeitgeber oder direkt dem Versicherer; die Arbeitgeberseite meldet ihn weiter (UVG Art. 45 Abs. 1 und 2). Bei einem anerkannten Unfall über das UVG gibt es keine Franchise und keinen Selbstbehalt: Sie haben Anspruch auf die zweckmässige Behandlung der Unfallfolgen (UVG Art. 10 Abs. 1).',
-          'Kommt eine Verletzung später zurück oder zeigt sie Spätfolgen, kann die Unfallversicherung wieder zahlen (UVV Art. 11). Bewahren Sie die Unfallmeldung und die Arztberichte darum auch nach der Heilung auf.',
+          'Wer Arbeitslosenentschädigung bezieht oder die Voraussetzungen dafür erfüllt, ist gegen Unfall versichert, in der Regel bei der Suva (UVG Art. 1a Abs. 1 Bst. b, 66 Abs. 3bis). Wer Militär-, Zivilschutz- oder Zivildienst leistet, ist über die Militärversicherung versichert, Krankheit und Unfall (MVG Art. 1a Abs. 1 Bst. a und n); die Unfallversicherung über die Stelle ruht in dieser Zeit (UVG Art. 3 Abs. 4).',
+          'Wer nicht angestellt ist, zum Beispiel als Kind, in der Schule, im Studium ohne Stelle, als Selbständige oder Selbständiger oder nach der Pensionierung, ist über die Krankenkasse gegen Unfall versichert (KVG Art. 1a Abs. 2 Bst. b). Dann tragen Sie wie bei Krankheit einen Teil der Kosten selbst (KVG Art. 64 Abs. 1 und 2); für Kinder ist dieser Anteil kleiner (KVG Art. 64 Abs. 4). Selbständige können sich freiwillig nach dem UVG versichern (UVG Art. 4 Abs. 1).',
+          'Muss ein Unfall ärztlich behandelt werden oder macht er arbeitsunfähig, melden Sie ihn sofort der Arbeitgeberin oder dem Arbeitgeber oder direkt dem Versicherer; die Arbeitgeberseite meldet ihn weiter (UVG Art. 45 Abs. 1 und 2). Wer arbeitslos ist, meldet ihn der Arbeitslosenkasse oder dem Versicherer (UVG Art. 45 Abs. 2bis). Bei einem anerkannten Unfall über das UVG gibt es keine Franchise und keinen Selbstbehalt wie bei der Krankenkasse: Sie haben Anspruch auf die zweckmässige Behandlung der Unfallfolgen, im Spital in der allgemeinen Abteilung (UVG Art. 10 Abs. 1). Ein Einzelzimmer ist also auch nach einem Unfall nicht gedeckt.',
+          'Meldet sich eine Unfallverletzung später wieder oder zeigt sie Spätfolgen, zahlt die Unfallversicherung auch dann, wenn es auf den Unfall zurückgeht; wer schon eine Invalidenrente bezieht, für den gelten engere Regeln (UVV Art. 11). Unser Rat: Bewahren Sie die Unfallmeldung und die Arztberichte auch nach der Heilung auf.',
         ],
       },
       {
@@ -1222,16 +1222,16 @@ export const SEITEN = [
         absaetze: [
           'Die Grundversicherung zahlt, was wirksam, zweckmässig und wirtschaftlich ist, und die Leistungen sind bei allen Kassen gleich. Einen Teil tragen Sie selbst; wie das mit Franchise und Selbstbehalt funktioniert, steht auf der Seite zur Krankenkasse.',
           'Die Grundversicherung übernimmt die Leistungen, die der Diagnose oder Behandlung einer Krankheit und ihrer Folgen dienen (KVG Art. 25 Abs. 1), wenn sie wirksam, zweckmässig und wirtschaftlich sind (KVG Art. 32 Abs. 1). Andere Leistungen darf sie nicht übernehmen (KVG Art. 34 Abs. 1). Welche es genau sind, steht in der Krankenpflege-Leistungsverordnung des Bundes.',
-          'Zahnbehandlungen zahlt die Grundversicherung nur in engen Fällen, etwa wenn sie durch eine schwere Erkrankung bedingt sind oder nach einem Unfall, für den keine Unfallversicherung zahlt (KVG Art. 31).',
-          'Was darüber hinausgeht, etwa ein Einzelzimmer im Spital, deckt höchstens eine freiwillige Zusatzversicherung. Dort darf die Versicherung vor dem Abschluss nach Ihrer Gesundheit fragen, und die Antworten können darüber entscheiden, ob und wie sie Sie aufnimmt (VVG Art. 4).',
-          'Manchmal zahlen Sie die Arztrechnung zuerst selbst und holen das Geld bei der Kasse zurück, manchmal zahlt die Kasse direkt; im zweiten Fall erhalten Sie eine Kopie der Rechnung (KVG Art. 42). Darum sehen Rechnungen verschieden aus.',
+          'Zahnbehandlungen zahlt die Grundversicherung nur in engen Fällen, etwa bei einer schweren, nicht vermeidbaren Erkrankung des Kausystems, wegen einer schweren Allgemeinerkrankung oder nach einem Unfall, für den keine Unfallversicherung zahlt (KVG Art. 31).',
+          'Was darüber hinausgeht, etwa ein Einzelzimmer im Spital, deckt höchstens eine freiwillige Zusatzversicherung. Dort müssen Sie die Gesundheitsfragen vor dem Abschluss ehrlich und vollständig beantworten, und die Versicherung entscheidet danach, ob und zu welchen Bedingungen sie Sie aufnimmt (VVG Art. 4 Abs. 1 und 2).',
+          'Ohne andere Abmachung schulden Sie die Arztrechnung selbst und holen das Geld bei der Kasse zurück. Haben Kasse und Praxis vereinbart, dass die Kasse direkt zahlt, erhalten Sie unaufgefordert eine Kopie der Rechnung, die Sie prüfen können (KVG Art. 42 Abs. 1 bis 3). Bei einem Spitalaufenthalt zahlt die Kasse ihren Anteil immer direkt (KVG Art. 42 Abs. 2). Darum sehen Rechnungen verschieden aus.',
         ],
       },
       {
         id: 'lohn',
         bild: `<ol class="zeit kern" role="list" aria-label="Wovon Sie leben, wenn Sie nicht arbeiten können">
           <li><span class="jahr">Zuerst</span><span class="was">Lohnfortzahlung durch die Arbeitgeberseite, eine beschränkte Zeit</span></li>
-          <li><span class="jahr">Bei Unfall</span><span class="was">Taggeld der Unfallversicherung ab dem dritten Tag nach dem Unfall, 80 Prozent des versicherten Verdienstes</span></li>
+          <li><span class="jahr">Bei Unfall</span><span class="was">Taggeld der Unfallversicherung ab dem dritten Tag nach dem Unfalltag, bei voller Arbeitsunfähigkeit 80 Prozent des letzten Lohns bis zu einer Obergrenze</span></li>
           <li><span class="jahr">Bei Krankheit</span><span class="was">Taggeld nur, wenn es eine Krankentaggeldversicherung gibt</span></li>
           <li><span class="jahr">Wenn es länger dauert</span><span class="was">die IV</span></li>
         </ol>`,
@@ -1240,17 +1240,17 @@ export const SEITEN = [
         titel: 'Wenn Sie nicht arbeiten können: der Lohn',
         absaetze: [
           'Eine Zeit lang zahlt die Arbeitgeberin oder der Arbeitgeber den Lohn weiter, danach ein Taggeld, wenn es eines gibt.',
-          '<strong>Bei Krankheit:</strong> Hat das Arbeitsverhältnis mehr als drei Monate gedauert oder ist es für mehr als drei Monate eingegangen, zahlt die Arbeitgeberseite den Lohn für eine beschränkte Zeit weiter: im ersten Dienstjahr drei Wochen, danach eine angemessen längere Zeit (OR Art. 324a Abs. 1 und 2). Wie lange das ist, sagt nicht das Gesetz, sondern die Gerichte, der Arbeitsvertrag oder ein Gesamtarbeitsvertrag. Durch schriftliche Abrede oder Gesamtarbeitsvertrag kann stattdessen eine Krankentaggeldversicherung gelten, wenn sie mindestens gleichwertig ist (OR Art. 324a Abs. 4). Vorgeschrieben ist eine solche Versicherung im Gesetz nicht (KVG Art. 1a Abs. 1, 67 Abs. 1). Ob Sie eine haben, steht im Arbeitsvertrag.',
-          '<strong>Bei einem Unfall:</strong> Die Unfallversicherung zahlt ein Taggeld ab dem dritten Tag nach dem Unfalltag (UVG Art. 16 Abs. 2), in der Regel 80 Prozent des versicherten Verdienstes (UVG Art. 17 Abs. 1; für Arbeitslose gilt Abs. 2). Für die Tage davor zahlt die Arbeitgeberseite mindestens vier Fünftel des Lohns, und zwar für die beschränkte Zeit wie bei Krankheit (OR Art. 324b).',
-          'Ist Ihr Kind krank, dürfen Sie für die nötige Betreuung der Arbeit fernbleiben, mit Lohn, für eine kurze Zeit je Fall (OR Art. 329h).',
-          'Während Sie krank oder verunfallt sind, darf die Arbeitgeberseite nach der Probezeit eine Zeit lang nicht kündigen; wie lange, hängt von den Dienstjahren ab (OR Art. 336c). Lassen Sie sich bei einer Kündigung in dieser Zeit beraten.',
+          '<strong>Bei Krankheit:</strong> Hat das Arbeitsverhältnis mehr als drei Monate gedauert oder ist es für mehr als drei Monate eingegangen, zahlt die Arbeitgeberseite den Lohn für eine beschränkte Zeit weiter: im ersten Dienstjahr drei Wochen, danach eine angemessen längere Zeit (OR Art. 324a Abs. 1 und 2). Wie lange das ist, sagt nicht das Gesetz; es kommt auf die Praxis der Gerichte, den Arbeitsvertrag oder einen Gesamtarbeitsvertrag an. Durch schriftliche Abrede oder Gesamtarbeitsvertrag kann stattdessen eine Krankentaggeldversicherung gelten, wenn sie mindestens gleichwertig ist (OR Art. 324a Abs. 4). Vorgeschrieben ist eine solche Versicherung im Gesetz nicht (KVG Art. 1a Abs. 1, 67 Abs. 1). Ob Sie eine haben, steht im Arbeitsvertrag oder im Gesamtarbeitsvertrag.',
+          '<strong>Bei einem Unfall:</strong> Die Unfallversicherung zahlt ein Taggeld ab dem dritten Tag nach dem Unfalltag (UVG Art. 16 Abs. 2), bei voller Arbeitsunfähigkeit 80 Prozent des versicherten Verdienstes, bei teilweiser entsprechend weniger (UVG Art. 17 Abs. 1). Massgebend ist der letzte Lohn vor dem Unfall, bis zu einer gesetzlichen Obergrenze (UVG Art. 15 Abs. 2 und 3). Wer arbeitslos ist, bekommt so viel wie von der Arbeitslosenkasse (UVG Art. 17 Abs. 2). Für die Wartezeit bis zum Taggeld zahlt die Arbeitgeberseite mindestens vier Fünftel des Lohns (OR Art. 324b Abs. 3). Liegt das Taggeld unter vier Fünfteln des Lohns, etwa wegen der Obergrenze, zahlt sie für die beschränkte Zeit wie bei Krankheit die Differenz (OR Art. 324b Abs. 1 und 2).',
+          'Ist Ihr Kind, Ihre Partnerin, Ihr Partner oder ein anderes Familienmitglied krank, dürfen Sie für die nötige Betreuung bei vollem Lohn fehlen: bis drei Tage pro Fall und höchstens zehn Tage im Jahr (OR Art. 329h).',
+          'Können Sie wegen Krankheit oder Unfall ohne eigenes Verschulden ganz oder teilweise nicht arbeiten, darf Ihnen die Arbeitgeberseite nach der Probezeit eine gewisse Zeit nicht kündigen: im ersten Dienstjahr 30 Tage, vom zweiten bis zum fünften 90 Tage, ab dem sechsten 180 Tage. Eine Kündigung in dieser Zeit gilt nicht; kam sie vorher, steht die Kündigungsfrist still und läuft danach weiter (OR Art. 336c Abs. 1 Bst. b und 2). Lassen Sie sich in diesem Fall beraten.',
           'Als arbeitsunfähig gilt, wer im bisherigen Beruf ganz oder teilweise keine zumutbare Arbeit mehr leisten kann. Dauert es lange, zählt auch, was in einem anderen Beruf zumutbar wäre (ATSG Art. 6). Ab wann Sie ein Arztzeugnis brauchen, regeln Arbeitsvertrag, Personalreglement oder Gesamtarbeitsvertrag.',
         ],
       },
       {
         id: 'iv',
         bild: `<ol class="zeit kern" role="list" aria-label="Eingliederung vor Rente">
-          <li><span class="jahr">Früh melden</span><span class="was">bei der IV-Stelle des Wohnkantons</span></li>
+          <li><span class="jahr">Früh anmelden</span><span class="was">mit dem Formular bei der IV-Stelle des Wohnkantons; erst ab dann läuft die Frist für eine Rente</span></li>
           <li><span class="jahr">Eingliederung</span><span class="was">Massnahmen, damit Sie im Arbeitsleben bleiben oder zurückkehren</span></li>
           <li><span class="jahr">Erst dann Rente</span><span class="was">wenn die Eingliederung nicht reicht</span></li>
         </ol>`,
@@ -1258,12 +1258,12 @@ export const SEITEN = [
         wege: ['ergaenzungsleistungen', 'sozialhilfe', 'was-steht-mir-zu'],
         titel: 'Wenn es länger dauert: die IV',
         absaetze: [
-          'Melden Sie sich früh bei der IV. Sie versucht zuerst, Sie im Arbeitsleben zu halten, und prüft eine Rente erst danach.',
-          'Wer arbeitsunfähig ist oder es länger zu werden droht, kann sich bei der IV melden oder gemeldet werden (IVG Art. 3abis Abs. 2), auch von Angehörigen im gleichen Haushalt, der Arbeitgeberseite, der Ärztin oder dem Arzt, der Krankentaggeld- oder Unfallversicherung (IVG Art. 3b Abs. 2). Wer Sie meldet, muss Sie vorher informieren (IVG Art. 3b Abs. 3). Kommt die Anmeldung zu spät, können Leistungen gekürzt oder verweigert werden (IVG Art. 3c Abs. 6).',
-          'Zuerst kommen Massnahmen, damit Sie Ihre Erwerbsfähigkeit wiederherstellen, erhalten oder verbessern können (IVG Art. 8 Abs. 1). Eine Rente gibt es erst, wenn das nicht reicht, wenn Sie ein Jahr lang ohne wesentlichen Unterbruch durchschnittlich zu mindestens 40 Prozent arbeitsunfähig waren und danach zu mindestens 40 Prozent invalid sind (IVG Art. 28 Abs. 1), und frühestens sechs Monate nach der Anmeldung (IVG Art. 29 Abs. 1).',
-          'Wie hoch die Rente ist, folgt dem Invaliditätsgrad: ab 70 Prozent gibt es eine ganze Rente, von 50 bis 69 Prozent einen Anteil in der Höhe des Invaliditätsgrads, darunter einen kleineren, gestuften Anteil (IVG Art. 28b).',
-          'Bevor die IV entscheidet, schickt sie einen Vorbescheid. Sind Sie nicht einverstanden, bringen Sie innert 30 Tagen Ihre Einwände vor (IVG Art. 57a Abs. 3). Gegen den Entscheid gibt es keine Einsprache: Sie erheben innert 30 Tagen direkt Beschwerde beim kantonalen Versicherungsgericht (IVG Art. 69 Abs. 1 Bst. a; ATSG Art. 60 Abs. 1).',
-          'Daneben kann einiges mitlaufen. Nach einem Unfall kann die Unfallversicherung eine eigene Invalidenrente zahlen, ab einer Invalidität von 10 Prozent (UVG Art. 18 Abs. 1). Die Pensionskasse zahlt Invalidenleistungen, wenn Sie im Sinn der IV zu mindestens 40 Prozent invalid sind und bei Beginn der Arbeitsunfähigkeit dort versichert waren (BVG Art. 23 Bst. a). Reicht das Einkommen nicht, kommen Ergänzungsleistungen zur IV, Prämienverbilligung und Sozialhilfe in Frage. Das sind Ansprüche, kein Entgegenkommen.',
+          'Melden Sie sich früh bei der IV an. Sie versucht zuerst, Sie im Arbeitsleben zu halten, und prüft eine Rente erst danach.',
+          'Wer arbeitsunfähig ist oder es länger zu werden droht, kann sich bei der IV melden oder gemeldet werden (IVG Art. 3abis Abs. 2), auch von Angehörigen im gleichen Haushalt, der Arbeitgeberseite, der Ärztin oder dem Arzt, der Krankentaggeld- oder Unfallversicherung (IVG Art. 3b Abs. 2). Wer Sie meldet, muss Sie vorher informieren (IVG Art. 3b Abs. 3). <strong>Diese Meldung ersetzt die Anmeldung nicht:</strong> Leistungen der IV, auch eine Rente, gibt es erst, wenn Sie sich mit dem Formular bei der IV-Stelle anmelden, und die Wartefrist für eine Rente läuft erst ab dieser Anmeldung (ATSG Art. 29 Abs. 1; IVG Art. 29 Abs. 1). Fordert die IV-Stelle Sie zur Anmeldung auf und melden Sie sich nicht sofort an, können Leistungen zudem gekürzt oder verweigert werden (IVG Art. 3c Abs. 6, 7b Abs. 2 Bst. a).',
+          'Zuerst kommen Massnahmen, damit Sie Ihre Erwerbsfähigkeit wiederherstellen, erhalten oder verbessern können (IVG Art. 8 Abs. 1). Eine Rente gibt es erst, wenn das nicht reicht, wenn Sie ein Jahr lang ohne wesentlichen Unterbruch durchschnittlich zu mindestens 40 Prozent arbeitsunfähig waren und danach zu mindestens 40 Prozent invalid sind (IVG Art. 28 Abs. 1), und frühestens sechs Monate nach der Anmeldung, nicht nach der Meldung (IVG Art. 29 Abs. 1).',
+          'Wie hoch die Rente ist, folgt dem Invaliditätsgrad: Unter 40 Prozent gibt es keine Rente, von 40 bis 49 Prozent eine Teilrente von 25 bis 47,5 Prozent einer ganzen Rente, von 50 bis 69 Prozent so viele Prozent einer ganzen Rente, wie der Invaliditätsgrad beträgt, und ab 70 Prozent eine ganze Rente (IVG Art. 28 Abs. 1 Bst. c, 28b Abs. 2 bis 4).',
+          'Bevor die IV entscheidet, schickt sie einen Vorbescheid. Sind Sie nicht einverstanden, bringen Sie innert 30 Tagen Ihre Einwände vor (IVG Art. 57a Abs. 3). Gegen den Entscheid gibt es keine Einsprache: Sie erheben innert 30 Tagen direkt Beschwerde beim kantonalen Versicherungsgericht (IVG Art. 69 Abs. 1 Bst. a; ATSG Art. 60 Abs. 1). Das Verfahren vor dem Gericht kostet eine Gebühr; wer wenig Geld hat, kann eine unentgeltliche Vertretung beantragen (IVG Art. 69 Abs. 1bis; ATSG Art. 61).',
+          'Daneben kann einiges mitlaufen. Nach einem Unfall kann die Unfallversicherung eine eigene Invalidenrente zahlen, ab einer Invalidität von 10 Prozent, wenn der Unfall vor dem Referenzalter geschah (UVG Art. 18 Abs. 1). Waren Sie in einer Pensionskasse versichert, zahlt diese Invalidenleistungen, wenn Sie im Sinn der IV zu mindestens 40 Prozent invalid sind und bei Beginn der Arbeitsunfähigkeit dort versichert waren (BVG Art. 23 Bst. a). Reicht das Einkommen nicht, kommen Ergänzungsleistungen zur IV, Prämienverbilligung und Sozialhilfe in Frage. Das sind Ansprüche, kein Entgegenkommen.',
         ],
       },
     ],
@@ -1276,37 +1276,37 @@ export const SEITEN = [
       {
         frage: 'Krankenkasse und Unfallversicherung schieben sich die Rechnung zu. Wer zahlt in der Zwischenzeit?',
         antwort:
-          'Ist umstritten, ob die Kranken-, Unfall-, Militär- oder Invalidenversicherung zahlt, können Sie verlangen, dass die Krankenkasse für Behandlungen und Taggelder vorläufig leistet (ATSG Art. 70 Abs. 1 und 2 Bst. a). Melden Sie sich dafür bei allen Versicherungen an, die in Frage kommen (ATSG Art. 70 Abs. 3).',
+          'Ist umstritten, ob die Kranken-, Unfall-, Militär- oder Invalidenversicherung zahlt, können Sie verlangen, dass die Krankenkasse die Behandlung vorläufig bezahlt, und ein Taggeld, falls Sie bei der Kasse eine Taggeldversicherung nach dem KVG haben (ATSG Art. 70 Abs. 1 und 2 Bst. a). Melden Sie sich dafür bei allen Versicherungen an, die in Frage kommen (ATSG Art. 70 Abs. 3).',
       },
       {
         frage: 'Ich arbeite weniger als 8 Stunden pro Woche. Bin ich in der Freizeit versichert?',
         antwort:
-          'Nicht über die Stelle, sondern über die Krankenkasse (UVV Art. 13). Die Unfalldeckung bei der Kasse ruhen lassen kann nur, wer nachweist, voll nach dem UVG versichert zu sein (KVG Art. 8 Abs. 1). Lassen Sie sie darum eingeschlossen.',
+          'Nicht über die Stelle (UVV Art. 13 Abs. 1), sondern über die Krankenkasse (KVG Art. 1a Abs. 2 Bst. b). Die Unfalldeckung bei der Kasse ruhen lassen kann nur, wer nachweist, voll nach dem UVG versichert zu sein (KVG Art. 8 Abs. 1). Lassen Sie sie darum eingeschlossen.',
       },
       {
         frage: 'Was passiert mit der Unfallversicherung, wenn ich meine Stelle verliere?',
         antwort:
-          'Sie endet nicht am letzten Arbeitstag, sondern mit dem 31. Tag nach dem Tag, an dem der Anspruch auf mindestens den halben Lohn aufhört (UVG Art. 3 Abs. 2). Mit einer besonderen Abrede lässt sie sich um bis zu sechs Monate verlängern (UVG Art. 3 Abs. 3). Beziehen Sie danach Arbeitslosenentschädigung, sind Sie bei der Suva versichert. Sonst melden Sie der Krankenkasse, dass sie Unfälle wieder decken muss; wer das nicht tut, zahlt den Prämienanteil samt Verzugszins nach (KVG Art. 10 Abs. 1 und 2).',
+          'Sie endet nicht am letzten Arbeitstag, sondern mit dem 31. Tag nach dem Tag, an dem der Anspruch auf mindestens den halben Lohn aufhört (UVG Art. 3 Abs. 2). Mit einer besonderen Abrede lässt sie sich um bis zu sechs Monate verlängern (UVG Art. 3 Abs. 3). Beziehen Sie danach Arbeitslosenentschädigung, sind Sie bei der Suva versichert. Sonst deckt die Krankenkasse Unfälle von selbst wieder (KVG Art. 8 Abs. 2). Melden müssen Sie es ihr trotzdem; wer das nicht tut, von dem kann sie den Prämienanteil samt Verzugszins nachfordern (KVG Art. 10 Abs. 1 und 2).',
       },
       {
         frage: 'Was zahlt die Grundversicherung, wenn ich im Ausland krank werde?',
         antwort:
-          'Bei einem Notfall im Ausland übernimmt die Grundversicherung die Behandlung, aber höchstens bis zum Doppelten dessen, was sie in der Schweiz bezahlen würde (KVG Art. 34 Abs. 2; KVV Art. 36). Gerade in Ländern mit hohen Arztpreisen kann das zu wenig sein; dafür gibt es Reiseversicherungen.',
+          'Wird bei einem vorübergehenden Aufenthalt im Ausland eine Behandlung nötig und ist die Rückreise nicht angemessen, übernimmt die Grundversicherung sie, aber höchstens bis zum Doppelten dessen, was sie in der Schweiz bezahlen würde (KVG Art. 34 Abs. 2; KVV Art. 36 Abs. 2 und 4). Für die EU- und EFTA-Staaten gelten zusätzlich besondere Regeln zwischen den Staaten (KVV Art. 36 Abs. 5). Franchise und Selbstbehalt gelten auch im Ausland. Gerade in Ländern mit hohen Arztpreisen kann das zu wenig sein; den Rest kann eine Reiseversicherung decken. Wer zur Behandlung ins Ausland reist, hat keinen Notfall.',
       },
       {
         frage: 'Jemand anderes hat den Unfall verursacht. Muss ich mich selbst mit der Gegenseite streiten?',
         antwort:
-          'Nein. Ihre eigene Versicherung zahlt zuerst und holt das Geld danach bei der verursachenden Person oder deren Versicherung zurück; sie tritt dafür in Ihre Ansprüche ein (ATSG Art. 72). Was über die Leistungen Ihrer Versicherung hinausgeht, etwa Genugtuung, müssen Sie selbst geltend machen; lassen Sie sich dazu beraten.',
+          'Nein. Ihre eigene Versicherung zahlt trotzdem und fordert das Geld danach selbst bei der verantwortlichen Person oder deren Versicherung zurück; bis zur Höhe ihrer Leistungen gehen Ihre Ansprüche auf sie über (ATSG Art. 72 Abs. 1). Was über die Leistungen Ihrer Versicherung hinausgeht, etwa Genugtuung, müssen Sie selbst geltend machen; lassen Sie sich dazu beraten.',
       },
       {
-        frage: 'Ich bin beim Klettern ohne Erfahrung verunfallt. Zahlt die Unfallversicherung trotzdem?',
+        frage: 'Ich habe mich in der Freizeit leichtsinnig verletzt. Zahlt die Unfallversicherung trotzdem?',
         antwort:
-          'Die Behandlung zahlt sie. Bei einem grobfahrlässig verursachten Unfall in der Freizeit oder bei einem aussergewöhnlichen Wagnis kann sie aber das Taggeld kürzen oder in schweren Fällen verweigern (UVG Art. 37 Abs. 2, 39). Was als Wagnis gilt, legt die Verordnung fest; im Zweifel fragen Sie die Versicherung.',
+          'Die Behandlung zahlt sie. Haben Sie einen Unfall in der Freizeit grobfahrlässig verursacht, kürzt sie die Taggelder der ersten zwei Jahre; wer für Angehörige sorgt, verliert höchstens die Hälfte (UVG Art. 37 Abs. 2). Bei einem Wagnis, also wenn Sie sich ohne vernünftige Vorkehren einer besonders grossen Gefahr aussetzen, kürzt sie die Geldleistungen wie Taggeld und Rente um die Hälfte und verweigert sie in besonders schweren Fällen (UVG Art. 39; UVV Art. 50). Rettungen von Menschen sind davon ausgenommen. Im Zweifel fragen Sie die Versicherung.',
       },
       {
         frage: 'Wer hilft mir beim IV-Verfahren?',
         antwort:
-          'Die IV-Stelle Ihres Wohnkantons gibt Auskunft. Beratungsstellen, etwa von Pro Infirmis, begleiten Sie kostenlos durch das Verfahren und helfen beim Schreiben von Einwänden.',
+          'Die IV-Stelle Ihres Wohnkantons gibt Auskunft. Beratungsstellen für Menschen mit Behinderung, etwa Pro Infirmis, beraten ebenfalls; fragen Sie dort nach den Kosten und ob sie beim Schreiben von Einwänden helfen.',
       },
     ],
     quellen: ['ahvMerkblattUvg', 'ahvMerkblattIvRente', 'bsvIV'],
