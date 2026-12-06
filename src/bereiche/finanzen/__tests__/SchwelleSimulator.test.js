@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeAll } from 'vitest';
+import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { SchwelleAnsicht, SchwelleSimulator } from '../SchwelleSimulator.jsx';
@@ -86,5 +86,59 @@ describe('SchwelleSimulator: Ansicht', () => {
   it('der Wrapper startet im Zustand laden', () => {
     const html = renderToStaticMarkup(React.createElement(SchwelleSimulator, { palette, t, data: HEUTE_PROFIL(), onNavigate: () => {} }));
     expect(html).toContain('aria-busy="true"');
+  });
+});
+
+// ── a11y- und Wording-Korrekturen (Prüfung 06.12.2026 abends) ─────────────────────────────────────────────────────
+import { satzMitBetrag, leseZusatz, ZUSATZ_MAX } from '../SchwelleSimulator.jsx';
+
+describe('SchwelleSimulator: Eingabe lesen', () => {
+  it.each([
+    ['', 0, false], ['500', 500, false], ['499.6', 500, false], ['-100', 0, true], ['abc', 0, true],
+    [String(ZUSATZ_MAX + 1), 0, true], [String(ZUSATZ_MAX), ZUSATZ_MAX, false],
+  ])('«%s» → %d, ungültig %s', (eingabe, zusatz, ungueltig) => {
+    expect(leseZusatz(eingabe)).toEqual({ zusatz, ungueltig });
+  });
+
+  it('ungültige Eingabe: aria-invalid und Hinweis am Feld verknüpft', () => {
+    const html = zeichne(HEUTE_PROFIL(), 'bereit', '-100');
+    expect(html).toContain('aria-invalid="true"');
+    expect(html).toMatch(/aria-describedby="schwelle-hinweis schwelle-fehler"/);
+    expect(html).toContain(t('chapters.finanzen.schwelle.eingabeUngueltig'));
+  });
+
+  it('Feldrand aus palette.feldrand (WCAG 1.4.11), nicht die Schmuck-Haarlinie', () => {
+    const html = renderToStaticMarkup(React.createElement(SchwelleAnsicht, {
+      palette: { ...palette, feldrand: '#80838a' }, t, data: HEUTE_PROFIL(), onNavigate: () => {}, eingabe: '500', setEingabe: () => {}, stand: 'bereit',
+    }));
+    expect(html).toMatch(/<input[^>]*border:1px solid #80838a/);
+  });
+
+  it('keine Live-Region um die Summen; Ansage-Region ist da und leer, bis das Feld verlassen wird', () => {
+    const html = zeichne(HEUTE_PROFIL());
+    expect(html.match(/aria-live="polite"/g)).toHaveLength(1);
+    expect(html).toMatch(/aria-live="polite" aria-atomic="true"[^>]*><\/div>/);
+  });
+
+  it('«Von 100 Franken» ist gestrichen', () => {
+    expect(zeichne(HEUTE_PROFIL())).not.toMatch(/100 Franken/);
+  });
+});
+
+describe('SchwelleSimulator: Beträge in Sätzen mit Sichtschutz', () => {
+  const vorher = globalThis.document;
+  afterAll(() => { globalThis.document = vorher; });
+
+  it('ohne Sichtschutz: der Satz mit formatiertem Betrag', () => {
+    const html = renderToStaticMarkup(React.createElement('p', null, satzMitBetrag(t, 'chapters.finanzen.schwelle.vonZusatz', 2000)));
+    expect(html).toContain('CHF 2’000');
+  });
+
+  it('mit Sichtschutz: «Betrag verborgen» für den Bildschirmleser statt Punkte als Text', () => {
+    globalThis.document = { documentElement: { dataset: { betraege: 'aus' } } };
+    const html = renderToStaticMarkup(React.createElement('p', null, satzMitBetrag(t, 'chapters.finanzen.schwelle.davonPk', 18)));
+    expect(html).toContain(t('common.betragVerborgen'));
+    expect(html).toMatch(/<span aria-hidden="true">CHF ···<\/span>/);
+    expect(html).not.toContain('18');
   });
 });
