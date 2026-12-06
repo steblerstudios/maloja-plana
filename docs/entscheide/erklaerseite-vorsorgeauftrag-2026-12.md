@@ -358,7 +358,14 @@ Einordnung missverständlich. Entscheid bei Stebler Studios, falls gewünscht.
   aber vlt ein system oder eine logik für sie aufbauen». Also kein Einzelentscheid für KOKES, sondern zuerst eine
   allgemeine Regel, welche Art Quelle (Bund, Kanton, interkantonale Konferenz, Fachverband, Stiftung, Studie) wofür
   taugt und wie sie gekennzeichnet wird. Bis diese Regel steht, wird die KESB-Karte nicht gebaut.
-- G4 bis G6: noch offen.
+- **G4 → ja, `pruefenBis: '2027-06-30'`** (Auswahl-Dialog 07.12.2026). Erste Erklärseite in `seiten-inhalt.mjs` mit
+  Ablaufdatum; beim Bau den Wächter wie in `src/__tests__/hintergrundSeiten.test.js` mitziehen.
+- **G5 → ja, Paare ohne Trauschein ausdrücklich ansprechen** (Teil 1 und Teil 5, in der geprüften Fassung).
+- **G6 → nach «Krank oder verunfallt» bauen.** Diese Seite wartet, bis jene Seite die gemeinsamen Dateien
+  (`build-seiten.mjs`, `sitemap.xml`, `BetaGate.jsx`, `ErklaerseiteLink.jsx`) geändert hat.
+
+**Damit sind alle Fragen beantwortet. Das Ja zum Bau steht noch aus.** Vor dem Bau zu klären: die offene Stelle aus der
+Fachprüfung (hindern auch andere Beistandschaften als die umfassende die Errichtung eines Vorsorgeauftrags?).
 - **G4 Zahlen- und Datumsriegel.** Die Seite hat keine Beträge, aber Teil 7 nennt Daten (2027/2028). Mit `pruefenBis`
   (Vorschlag 30.06.2027) wie bei `/krankenkasse/`? Das wäre die erste Erklärseite in `seiten-inhalt.mjs` mit Ablaufdatum.
 - **G5 Konkubinat.** Die Seite spricht das Konkubinat ausdrücklich an (Teil 1, Teil 5). Gewollt? Es ist der häufigste
