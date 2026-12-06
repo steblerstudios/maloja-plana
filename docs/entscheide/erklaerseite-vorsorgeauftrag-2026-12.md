@@ -1,6 +1,6 @@
 # Erklärseite «Vorsorgeauftrag und Patientenverfügung» · Konzept
 
-**Stand:** 06.12.2026 · **Status:** Vorschlag, nicht gebaut. Gebaut wird erst nach ausdrücklichem Ja von Stebler Studios.
+**Stand:** 06.12.2026 · **Status:** Vorschlag, nicht gebaut; Links, Recht und Fachlogik geprüft und eingearbeitet (Abschnitt «Prüfung»). Gebaut wird erst nach ausdrücklichem Ja von Stebler Studios.
 **Herkunft:** Kandidat 7 von 10 aus der Landkarte, Abschnitt «Wo etwas fehlt» in
 [`app-ueberblick-2026-11.md`](app-ueberblick-2026-11.md) (19 Verweise im Code, Bereich Gesundheit, Lebensbereich Notfall).
 **Spiegelt die App-Seiten:** `vorsorgeauftrag` (Ablauf in sechs Schritten, Schritt 6 = Testament, Anker `testament`),
@@ -71,7 +71,8 @@ Bundesrecht, also `bundesrecht: true`.
   - Reicht das nicht, ordnet die KESB wenn nötig eine Beistandschaft an, so wenig wie nötig (ZGB Art. 389, 390).
 - **Irrtum-Kasten (Form wie `ul.irrtum`):**
   - «Meine Kinder dürfen automatisch für mich handeln.» → Im Alltag und beim Geld nicht; bei medizinischen Fragen erst
-    nach den in Art. 378 vorher Genannten.
+    nach den in Art. 378 vorher Genannten, und nur, wenn sie regelmässig und persönlich Beistand leisten
+    (Art. 378 Abs. 1 Ziff. 5).
   - «Wir leben seit Jahren zusammen, also darf ich für meinen Partner handeln.» → Beim Geld nicht von Gesetzes wegen
     (Art. 374 gilt nur für Ehe und eingetragene Partnerschaft); mit einem Vorsorgeauftrag lässt sich das selbst regeln.
     Bei medizinischen Fragen ja, wenn Sie im gemeinsamen Haushalt leben und regelmässig persönlich beistehen, und erst
@@ -91,7 +92,8 @@ Bundesrecht, also `bundesrecht: true`.
   - Form: ganz von Hand geschrieben, datiert und unterzeichnet, oder öffentlich beurkundet (ZGB Art. 361 Abs. 1 und 2).
     Am Computer geschrieben und nur unterschrieben genügt nicht.
   - Widerruf jederzeit in einer dieser Formen oder durch Vernichten der Urkunde (ZGB Art. 362).
-  - **(neu)** Die beauftragte Person muss den Auftrag annehmen und kann ihn auch ablehnen (ZGB Art. 363 Abs. 3).
+  - **(neu)** Die beauftragte Person muss den Auftrag annehmen und kann ihn auch ablehnen (ZGB Art. 360 Abs. 3,
+    363 Abs. 3).
     Ist im Auftrag nichts zur Entschädigung gesagt, legt die KESB eine
     angemessene Entschädigung fest, wenn das mit Blick auf den Umfang gerechtfertigt ist oder die Leistung üblicherweise
     entgeltlich ist (ZGB Art. 366). Kündigen kann sie jederzeit mit zweimonatiger Frist durch schriftliche Mitteilung an
@@ -111,7 +113,8 @@ Bundesrecht, also `bundesrecht: true`.
     Gültigkeit, Eintritt der Urteilsunfähigkeit und Eignung der beauftragten Person und stellt nach Annahme eine
     Urkunde aus (ZGB Art. 363).
   - **(neu)** Sind die Interessen der Person gefährdet oder nicht mehr gewahrt, trifft die KESB von Amtes wegen oder
-    auf Antrag einer nahestehenden Person die nötigen Massnahmen (ZGB Art. 368 Abs. 1). Wird die Person wieder
+    auf Antrag einer nahestehenden Person die nötigen Massnahmen, etwa Weisungen, Rechnungsablage oder den Entzug von
+    Befugnissen (ZGB Art. 368 Abs. 1 und 2). Wird die Person wieder
     urteilsfähig, verliert der Auftrag von Gesetzes wegen seine Wirkung (ZGB Art. 369 Abs. 1).
   - Die Abläufe und Gebühren bei KESB und Zivilstandsamt unterscheiden sich je nach Kanton — keine Beträge auf der Seite.
 - **Wege:** App `vorsorgeauftrag` (Schritt 3), Notfall-Dossier.
@@ -131,9 +134,10 @@ Bundesrecht, also `bundesrecht: true`.
   - Auffinden: Hinweis auf der Versichertenkarte möglich (ZGB Art. 371 Abs. 2; VVK Art. 6 Abs. 1 Bst. i); wer solche
     Einträge vornehmen kann, ist dazu aber nicht verpflichtet (VVK Art. 6 Abs. 3, wie App-Text); die Ärztin oder der Arzt
     klärt anhand der Karte ab, ob eine Verfügung vorliegt (ZGB Art. 372 Abs. 1).
-  - Psychiatrie: Wird eine psychische Störung in einer psychiatrischen Klinik behandelt, gelten die Regeln der
-    fürsorgerischen Unterbringung; die Verfügung wird berücksichtigt, ist aber nicht in jedem Fall bindend
-    (ZGB Art. 380, 433 Abs. 3).
+  - Psychiatrie: Wird die psychische Störung einer urteilsunfähigen Person in einer psychiatrischen Klinik behandelt,
+    gelten die Regeln der fürsorgerischen Unterbringung (ZGB Art. 380); die Verfügung ist zu berücksichtigen
+    (Art. 433 Abs. 3), die Chefärztin oder der Chefarzt kann aber unter Voraussetzungen eine Behandlung ohne Zustimmung
+    anordnen (Art. 434).
   - **(neu)** Eine nahestehende Person kann sich schriftlich an die KESB wenden, wenn der Patientenverfügung nicht
     entsprochen wird, die Interessen der Person gefährdet sind oder die Verfügung nicht auf freiem Willen beruht
     (ZGB Art. 373 Abs. 1).
@@ -141,8 +145,9 @@ Bundesrecht, also `bundesrecht: true`.
 
 ### Teil 5 · Das Testament: was nach dem Tod gilt
 
-- **Bild:** `ul.irrtum`: «Ohne Testament erbt der Staat.» → «Ohne Testament gilt die gesetzliche Erbfolge; das
-  Gemeinwesen erbt nur, wenn es keine gesetzlichen Erben gibt (ZGB Art. 466).»
+- **Bild:** `ul.irrtum`: «Ohne Testament erbt der Staat.» → «Ohne Testament gilt die gesetzliche Erbfolge. Kanton
+  oder Gemeinde erben nur, wenn es weder Ehe- bzw. eingetragene Partner noch Verwandte bis zum Stamm der Grosseltern
+  noch eingesetzte Erben gibt (ZGB Art. 457–460, 462, 466).»
 - **Kurz:** Vorsorgeauftrag und Patientenverfügung gelten zu Lebzeiten; was nach dem Tod gilt, regelt das Testament.
 - **Inhalt:**
   - Ohne Testament gilt die gesetzliche Erbfolge (ZGB Art. 457 ff.).
@@ -154,8 +159,10 @@ Bundesrecht, also `bundesrecht: true`.
   - Pflichtteil: Nachkommen, Ehe- und eingetragene Partner haben einen Pflichtteil, die Hälfte ihres gesetzlichen
     Erbanspruchs (Art. 470 f.). Eltern haben seit 1.1.2023 keinen Pflichtteil mehr.
   - **(neu)** Gesetzliche Erben sind Nachkommen, der elterliche und der grosselterliche Stamm sowie Ehe- und
-    eingetragene Partner (ZGB Art. 457–462). Wer dem Partner ohne Trauschein etwas hinterlassen will, braucht ein
-    Testament oder einen Erbvertrag; Pflichtteile der Nachkommen gehen vor (Art. 470 f.). Ob Erbschaftssteuern
+    eingetragene Partner; die Aufzählung ist abschliessend (ZGB Art. 457–462, 466). Wer einer Partnerin oder einem
+    Partner, mit der oder dem man weder verheiratet noch eingetragen ist, etwas hinterlassen will, braucht ein
+    Testament oder einen Erbvertrag; gibt es Pflichtteilserben, geht nur der frei verfügbare Teil (Art. 470 Abs. 1,
+    471). Keine Formaussage zum Erbvertrag (nicht geprüft). Ob Erbschaftssteuern
     anfallen, regelt der Kanton (keine Beträge).
   - Hinweis: Maloja erstellt kein Testament; Beratung bei Notariaten und Anwaltschaft.
 - **Wege:** App `vorsorgeauftrag#testament` (Schritt 6), Erklärseite Todesfall (falls gebaut, Kandidat 10).
@@ -183,7 +190,8 @@ Bundesrecht, also `bundesrecht: true`.
   2028 ändern.
 - **Inhalt:**
   - Heute gilt die erweiterte Zustimmungsregelung: Entnahme nur mit Zustimmung; liegt keine Erklärung vor, werden die
-    nächsten Angehörigen gefragt (TxG Art. 8 Abs. 2); sind keine erreichbar, ist die Entnahme unzulässig (Art. 8 Abs. 4).
+    nächsten Angehörigen gefragt, ob sie eine kennen, sonst entscheiden sie nach dem mutmasslichen Willen
+    (TxG Art. 8 Abs. 2 und 3); sind keine erreichbar, ist die Entnahme unzulässig (Art. 8 Abs. 4).
     Einen Entscheid festhalten kann, wer 16 Jahre alt ist (TxG Art. 8 Abs. 7).
   - Am 15. Mai 2022 hat das Volk der erweiterten Widerspruchsregelung zugestimmt. Das Register steht laut BAG
     voraussichtlich im zweiten Halbjahr 2027 zur Verfügung, die Widerspruchsregelung gilt voraussichtlich ab dem ersten
@@ -339,7 +347,8 @@ Einordnung missverständlich. Entscheid bei Stebler Studios, falls gewünscht.
 - **G2 Umfang.** Alle sieben Teile auf einer Seite (Vorschlag), oder Testament, Bestattung, Organspende weglassen und
   später zur Seite «Todesfall» schlagen? Mit allen sieben spiegelt die Seite die vier App-Seiten vollständig.
 - **G3 Atlas-Karte KESB.** Soll die Karte «Erwachsene mit Schutzmassnahme» gebaut werden? Daten sind da (KOKES, nicht
-  Bund), Uri fehlt, Thema ist heikel. Und: nur unter «Auf der Karte» am Kapitelende, nicht am Werkzeug (Vorschlag).
+  Bund), Uri fehlt, Thema ist heikel. Bauen hiesse, die Regel «nur amtliche Datenquelle» für diese Karte ausdrücklich
+  aufzuheben; dann nur mit dem Pflicht-Vorbehalt aus (e). Und: nur unter «Auf der Karte» am Kapitelende, nicht am Werkzeug (Vorschlag).
 - **G4 Zahlen- und Datumsriegel.** Die Seite hat keine Beträge, aber Teil 7 nennt Daten (2027/2028). Mit `pruefenBis`
   (Vorschlag 30.06.2027) wie bei `/krankenkasse/`? Das wäre die erste Erklärseite in `seiten-inhalt.mjs` mit Ablaufdatum.
 - **G5 Konkubinat.** Die Seite spricht das Konkubinat ausdrücklich an (Teil 1, Teil 5). Gewollt? Es ist der häufigste
@@ -394,6 +403,35 @@ Korrigiert (Muss/Soll, Nummern wie im Prüfbericht):
 
 Nicht selbst geprüft vom Prüfer: Fedlex-Anker in der Browser-Darstellung; Angabe «App-Texte geprüft im September 2026».
 
-### swiss-precision-pruefer · 06.12.2026
+### swiss-precision-pruefer · 06.12.2026 · erledigt, eingearbeitet
 
-<!-- FACHPRUEFUNG -->
+Am Gesetzestext geprüft (ZGB Fedlex Stand 1.7.2026, ab 1.1.2027 an den geprüften Artikeln unverändert; TxG 1.2.2021;
+VVK 1.1.2023; KOKES-PDF 2025; BAG-Registerseite, je abgerufen 06.12.2026). **Kein Befund, der den Bau stoppt.**
+
+**Korrekt bestätigt:** Reihenfolge Art. 378 Abs. 1 Ziff. 1–7; Art. 13, 360, 361 Abs. 1–3, 362, 366 Abs. 1, 367,
+369 Abs. 1, 370–372, 374, 389, 390, 398 Abs. 3, 467, 470 Abs. 1 (Fassung seit 1.1.2023, Eltern ohne Pflichtteil),
+471, 499, 505, 506; Konkubinat ohne gesetzliches Erbrecht (Aufzählung abschliessend, Art. 460); Konkubinat bei
+medizinischen Massnahmen (Art. 378 Abs. 1 Ziff. 4, Haushalt **und** Beistand); FAQ 1–4; TxG Art. 8 Abs. 1–4, 7;
+VVK Art. 6 Abs. 1 Bst. i; BAG-Daten; Atlas-Zahlen (CH 15.13, ZG 7.44 tiefster, NE 27.21 höchster, UR fehlt).
+
+**Falsch oder verschoben, korrigiert** (deckungsgleich mit der Rechtsprüfung): «kann ablehnen» bei Art. 366 →
+Art. 360 Abs. 3, 363 Abs. 3; Art. 368 ist Pflicht der KESB und Antrag nur durch nahestehende Person; Art. 557 sagt
+nicht «Kanton bestimmt», sondern Monatsfrist nach Einlieferung (Art. 556 Abs. 1); «kein Bundesgesetz zur Bestattung»
+gestrichen.
+
+**Ungenau, ergänzt:** Art. 363 Abs. 1 «nötigenfalls»; Art. 373 Abs. 1 «nahestehende Person», Ziff. 1–3; Kinder nur
+mit regelmässigem Beistand (Art. 378 Abs. 1 Ziff. 5); Konkubinat medizinisch nur, wenn niemand aus Ziff. 1–3;
+Psychiatrie: «urteilsunfähig» (Art. 380), «zu berücksichtigen» (Art. 433 Abs. 3), Behandlung ohne Zustimmung
+(Art. 434); Irrtum «erbt der Staat» genauer (Art. 457–460, 462, 466); «ohne Trauschein» → «weder verheiratet noch
+eingetragen», nur frei verfügbarer Teil bei Pflichtteilserben; TxG Art. 8 Abs. 2 und 3 genauer; Art. 368 Abs. 2
+Beispiele.
+
+**Nicht geprüft vom Fachprüfer, darum offen markiert:**
+- Ob auch andere Beistandschaften als die umfassende die Errichtung eines Vorsorgeauftrags hindern. Die Rechtsprüfung
+  sagt ja (Art. 394 Abs. 2, 396); der Fachprüfer hat das nicht nachgelesen. Im Text steht darum «im Zweifel bei der
+  KESB nachfragen». **Vor dem Bau am Wortlaut klären.**
+- Form des Erbvertrags (keine Aussage auf der Seite).
+- Wo die Kantone die Eröffnungsbehörde bestimmen (Beleg weggelassen).
+
+**Wahlweise, nicht übernommen** (beim Bau entscheiden): Art. 362 Abs. 3 (neuer Auftrag ersetzt den alten), Art. 366
+Abs. 2, Art. 369 Abs. 2, Art. 370 verlangt keine Volljährigkeit (Unterschied zum Vorsorgeauftrag), Art. 472.
