@@ -666,9 +666,36 @@ export const FinanzenImKapitel = ({ teil, palette, t, data, onNavigate, isDarkMo
         React.createElement('span', { style: { fontSize: text.xs, fontWeight: weight.normal, color: palette.mid } }, t('chapters.finanzen.weitereAnsprueche.sub'))
       ),
       React.createElement('div', { style: { paddingTop: space.sm + 'px' } }, sozialhilfeKarte(p), elKarte(p))
-    )
+    ),
+    // «Mehr dazu» (Entscheid Stebler Studios 06.12.2026): der Schwelleneffekt-Simulator, eingeklappt, erst beim Öffnen
+    // geladen und gerechnet (bereiche/finanzen/SchwelleSimulator.jsx).
+    w.hasData && React.createElement(MehrDazu, { palette, t, data, onNavigate })
   );
 };
+
+const SchwelleSimulator = React.lazy(() => import('../bereiche/finanzen/SchwelleSimulator.jsx').then((m) => ({ default: m.SchwelleSimulator })));
+
+function MehrDazu({ palette, t, data, onNavigate }) {
+  const [offen, setOffen] = React.useState(false);
+  return React.createElement('details', {
+    'data-teil': 'mehr-dazu', onToggle: (e) => setOffen(e.currentTarget.open),
+    style: { borderBottom: '1px solid ' + palette.border + '88', marginBottom: space.md + 'px' },
+  },
+    React.createElement('summary', {
+      style: { cursor: 'pointer', minHeight: '44px', display: 'flex', alignItems: 'center', gap: space.sm + 'px', fontSize: text.sm, fontWeight: weight.semi, color: palette.text },
+    },
+      t('chapters.finanzen.mehrDazu.titel'),
+      React.createElement('span', { style: { fontSize: text.xs, fontWeight: weight.normal, color: palette.mid } }, t('chapters.finanzen.mehrDazu.sub'))
+    ),
+    offen && React.createElement('section', { 'aria-labelledby': 'mp-schwelle-titel', style: { paddingTop: space.sm + 'px', paddingBottom: space.md + 'px' } },
+      React.createElement('h3', { id: 'mp-schwelle-titel', style: { margin: '0 0 ' + space.sm + 'px', fontSize: text.sm, fontWeight: weight.semi, color: palette.text } },
+        t('chapters.finanzen.schwelle.titel')),
+      React.createElement(React.Suspense, {
+        fallback: React.createElement('p', { role: 'status', style: { fontSize: text.sm, color: palette.mid } }, t('chapters.finanzen.schwelle.laden')),
+      }, React.createElement(SchwelleSimulator, { palette, t, data, onNavigate }))
+    )
+  );
+}
 
 // Dokument verlässt die App: immer mit echten Beträgen (utils/geld.js, Sichtschutz).
 const generatePrintHTML = (...args) => mitEchtenBetraegen(() => generatePrintHTMLRoh(...args));
