@@ -13,6 +13,7 @@ import { STUFEN_FARBEN as ATLAS_FARBEN, LEGENDE, KARTEN_FRUCHT } from '../../scr
 import { createT } from '../i18n/index.js';
 import de from '../i18n/de.js';
 import { LIGHT_PALETTE, DARK_PALETTE } from '../config/constants.js';
+import { bekommt } from './_ansichten.js';
 
 // C + D, Entscheid Stebler Studios 09.11.2026 («Ja, C + D bauen»): Karte mit dem eigenen Kanton und
 // Erklärfigur direkt im Werkzeug, Pilot Kapitel Versicherungen. Die Daten erzeugt
@@ -309,8 +310,11 @@ describe('Atlas in den Kapiteln: Kind, Trennung, Mietbeiträge, Stundenlohn', ()
     expect(quelle('KindBekommen.jsx')).toContain("VerstehenImWerkzeug, { palette, t, karte: 'kinderzulage', kanton })");
     expect(quelle('KindBekommen.jsx')).toContain("VerstehenImWerkzeug, { palette, t, karte: 'kita', kanton })");
     expect(quelle('Trennung.jsx')).toContain("VerstehenImWerkzeug, { palette, t, karte: 'alimente', kanton })");
-    expect(quelle('main.jsx')).toContain("React.createElement(KindBekommen, { palette, t, onNavigate: handleNavigate, kanton: activeData?.basis?.canton })");
-    expect(quelle('main.jsx')).toContain("React.createElement(Trennung, { palette, t, onNavigate: handleNavigate, kanton: activeData?.basis?.canton })");
+    // Beide stehen seit 29.11.2026 in ANSICHTEN (Standard-Angabe «kanton» = Profilkanton).
+    const main = quelle('main.jsx');
+    expect(bekommt(main, 'kind', 'kanton')).toBe(true);
+    expect(bekommt(main, 'trennung', 'kanton')).toBe(true);
+    expect(main).toContain('kanton: activeData?.basis?.canton');
     const html = renderToStaticMarkup(React.createElement(VerstehenImWerkzeug, { palette: P, t, karte: 'alimente', kanton: 'VD' }));
     expect(html).toContain('data-teil="aufklapper-karte"');
   });

@@ -156,6 +156,70 @@ import { inDays } from './utils/helpers.js';
 import { uebernehmen, nachSchuldenSpeichern } from './utils/offenePosten.js';
 import { installiereNeuLadenNachDeploy } from './utils/neuLadenNachDeploy.js';
 
+// Ansichts-Register, Stufe 1 (Architektur-Durchsicht 29.11.2026): Ansichten, die nur Standard-Angaben
+// bekommen, stehen hier in EINER Tabelle statt je einer Zeile `view === '…' && React.createElement(…)`.
+// Je Eintrag: [Komponente, welche Standard-Angaben sie bekommt] — genau die, die sie vorher bekam, keine mehr
+// (eine Ansicht kann auf das blosse Vorhandensein eines Props reagieren, z. B. onUpdateData). `palette` und `t`
+// bekommt jede. Was eigene Angaben braucht (key, Rückrufe, Reiter, Dokumente), bleibt unten in der Render-Kette.
+// Neue Ansicht mit Standard-Angaben: eine Zeile hier + VALID_VIEWS (utils/hashRouter.js). Der Browser-Rundgang
+// (npm run e2e) geht jede Ansicht aus VALID_VIEWS durch; ansichtenTabelle.test.js prüft die Tabelle.
+const ANSICHTEN = {
+  praemien: [PraemienOrientierung, 'data onNavigate onUpdateData'],
+  mietzins: [MietzinsOrientierung, 'data onNavigate onUpdateData isDarkMode'],
+  stundenlohn: [Stundenlohn, 'data onUpdateData onNavigate'],
+  kvgwechsel: [KVGWechsel, 'data onNavigate'],
+  unfallkrankheit: [UnfallKrankheit, 'chapters onNavigate'],
+  neuerjob: [NeuerJob, 'chapters onNavigate'],
+  stelleverloren: [StelleVerloren, 'onNavigate'],
+  kkerst: [KKErstAnmeldung, 'data onNavigate'],
+  pensionierung: [Pensionierung, 'data onNavigate'],
+  selbstmahnen: [SelbstMahnen, 'onNavigate'],
+  dienst: [Dienst, 'data onNavigate'],
+  digitaleordnung: [DigitaleOrdnung, 'onNavigate'],
+  volljaehrig: [Volljaehrig, 'data onNavigate'],
+  lehre: [Lehre, 'data onNavigate'],
+  betreibungsauszug: [BetreibungsAuszug, 'data onNavigate'],
+  ausweis: [Ausweis, 'data onNavigate'],
+  wegzug: [Wegzug, 'data onNavigate'],
+  adoption: [Adoption, 'data onNavigate'],
+  zusammenziehen: [Zusammenziehen, 'data chapters onNavigate'],
+  ergaenzungsleistungen: [Ergaenzungsleistungen, 'data onNavigate'],
+  vorsorgeauftrag: [Vorsorgeauftrag, 'lang data chapters onNavigate onUpdateData'],
+  patientenverfuegung: [Patientenverfuegung, 'lang data onUpdateData onNavigate'],
+  bestattung: [Bestattung, 'lang data onUpdateData onNavigate'],
+  einbuergerung: [Einbuergerung, 'data onNavigate'],
+  zuzug: [ZuzugAusland, 'data onNavigate'],
+  quellensteuer: [Quellensteuer, 'data onNavigate'],
+  wohnunggekuendigt: [WohnungGekuendigt, 'data onNavigate'],
+  mietesteigt: [MieteSteigt, 'onNavigate'],
+  selbstaendigkeit: [Selbstaendigkeit, 'onNavigate'],
+  heirat: [Heirat, 'onNavigate'],
+  kind: [KindBekommen, 'onNavigate kanton'],
+  trennung: [Trennung, 'onNavigate kanton'],
+  bewilligung: [BewilligungFristen, 'onNavigate'],
+  fuehrerausweis: [Fuehrerausweis, 'onNavigate'],
+  todesfall: [Todesfall, 'onNavigate'],
+  iv: [IvVerfahren, 'onNavigate'],
+  pflege: [PflegeAblauf, 'onNavigate'],
+  vorsorge: [VorsorgeRechner, 'data onNavigate onUpdateData'],
+  alv: [AlvRechner, 'data onNavigate'],
+  asyl: [AsylView, 'data onNavigate'],
+  flyer: [FlyerView, 'lang'],
+  search: [SearchView, 'chapters onNavigate'],
+  eo: [EOrechner, 'data onNavigate'],
+  stipendien: [StipendienView, 'data onNavigate'],
+  // Seit 27.09.2026 eine Seite: Leistungs-Kompass und Anspruchs-Landkarte zusammen.
+  anspruchcheck: [AnspruchCheck, 'data onNavigate'],
+  obstgarten: [Obstgarten, 'data onNavigate isDarkMode'],
+  gepaeck: [Gepaeck, 'data onNavigate isDarkMode chapters'],
+  situationen: [Lebenssituationen, 'data onNavigate'],
+  cv: [CVGenerator, 'data onNavigate'],
+  sozialhilfe: [SozialhilfeView, 'data onNavigate'],
+  direktlinks: [DirektLinks, 'data'],
+  notfallkarte: [NotfallVorlesekarte, 'data chapters onNavigate'],
+  notfallpass: [NotfallpassBlatt, 'data chapters onNavigate'],
+};
+
 // Tab über einen Deploy offen gelassen → nachgeladene Ansicht fehlt → einmal neu laden.
 installiereNeuLadenNachDeploy();
 
@@ -1282,6 +1346,11 @@ const AppInner = ({ demo }) => {
     )
   );
 
+  // Ansichts-Register Stufe 1: die Ansicht aus ANSICHTEN mit genau den Standard-Angaben, die ihr Eintrag nennt.
+  const standardAnsicht = ANSICHTEN[view];
+  const standardAngaben = { data: activeData, chapters, onNavigate: handleNavigate, onUpdateData: updateData, lang, isDarkMode, kanton: activeData?.basis?.canton };
+  const standardProps = (namen) => namen.split(' ').reduce((p, n) => { p[n] = standardAngaben[n]; return p; }, { palette, t });
+
   return React.createElement(VorlesenContext.Provider, { value: vorlesen },
   // Abläufe bekommen keine Modus-Props; der Frist-Knopf liest `vorlaeufig` hier (AblaufSchale).
   React.createElement(VorlaeufigContext.Provider, { value: vorlaeufig },
@@ -1680,10 +1749,8 @@ const AppInner = ({ demo }) => {
         // Bereichsfarbe) — ohne den Prop läge `bereichFillColor` im Dunkelmodus stumm daneben.
         view === 'sync' && React.createElement(BudgetSync, { palette, t, data: activeData, isDarkMode, onImport: (updated) => writeData(prev => ({ ...prev, finanzen: { ...prev.finanzen, ...updated } })) }),
         view === 'premium' && React.createElement(PremiumSubsidy, { key: datenModus, palette, t, data: activeData, onNavigate: handleNavigate, onUpdateData: updateData, schnellcheckZahlen: ipvUebergabe }),
-        view === 'praemien' && React.createElement(PraemienOrientierung, { palette, t, data: activeData, onNavigate: handleNavigate, onUpdateData: updateData }),
-        view === 'mietzins' && React.createElement(MietzinsOrientierung, { palette, t, data: activeData, onNavigate: handleNavigate, onUpdateData: updateData, isDarkMode }),
-        view === 'stundenlohn' && React.createElement(Stundenlohn, { palette, t, data: activeData, onUpdateData: updateData, onNavigate: handleNavigate }),
-        view === 'kvgwechsel' && React.createElement(KVGWechsel, { palette, t, data: activeData, onNavigate: handleNavigate }),
+        // Ansichten mit Standard-Angaben: ein Nachschlag in ANSICHTEN (oben), statt je einer Zeile.
+        standardAnsicht && React.createElement(standardAnsicht[0], standardProps(standardAnsicht[1])),
         // Design-Vorschau des Tresor-LockScreens (nur DEV; onUnlock ist ein Stub —
         // Passphrase „test1234" = Erfolg, sonst Fehler). Noch NICHT an secureStore verdrahtet.
         import.meta.env.DEV && view === 'lockpreview' && React.createElement(LockScreen, {
@@ -1692,66 +1759,12 @@ const AppInner = ({ demo }) => {
           onLegal: () => handleNavigate('legal'),
         }),
         view === 'umzug' && React.createElement(UmzugAblauf, { key: datenModus, palette, t, data: activeData, chapters, onNavigate: handleNavigate, datenModus }),
-        view === 'unfallkrankheit' && React.createElement(UnfallKrankheit, { palette, t, chapters, onNavigate: handleNavigate }),
-        view === 'neuerjob' && React.createElement(NeuerJob, { palette, t, chapters, onNavigate: handleNavigate }),
-        view === 'stelleverloren' && React.createElement(StelleVerloren, { palette, t, onNavigate: handleNavigate }),
-        view === 'kkerst' && React.createElement(KKErstAnmeldung, { palette, t, data: activeData, onNavigate: handleNavigate }),
-        view === 'pensionierung' && React.createElement(Pensionierung, { palette, t, data: activeData, onNavigate: handleNavigate }),
         (view === 'mahnung' || view === 'betreibung') && React.createElement(RechnungOffen, { key: view, palette, t, onNavigate: handleNavigate, stufe: view }),
-        view === 'selbstmahnen' && React.createElement(SelbstMahnen, { palette, t, onNavigate: handleNavigate }),
-        view === 'dienst' && React.createElement(Dienst, { palette, t, data: activeData, onNavigate: handleNavigate }),
-        view === 'digitaleordnung' && React.createElement(DigitaleOrdnung, { palette, t, onNavigate: handleNavigate }),
-        view === 'volljaehrig' && React.createElement(Volljaehrig, { palette, t, data: activeData, onNavigate: handleNavigate }),
-        view === 'lehre' && React.createElement(Lehre, { palette, t, data: activeData, onNavigate: handleNavigate }),
-        view === 'betreibungsauszug' && React.createElement(BetreibungsAuszug, { palette, t, data: activeData, onNavigate: handleNavigate }),
-        view === 'ausweis' && React.createElement(Ausweis, { palette, t, data: activeData, onNavigate: handleNavigate }),
-        view === 'wegzug' && React.createElement(Wegzug, { palette, t, data: activeData, onNavigate: handleNavigate }),
-        view === 'adoption' && React.createElement(Adoption, { palette, t, data: activeData, onNavigate: handleNavigate }),
-        view === 'zusammenziehen' && React.createElement(Zusammenziehen, { palette, t, data: activeData, chapters, onNavigate: handleNavigate }),
-        view === 'ergaenzungsleistungen' && React.createElement(Ergaenzungsleistungen, { palette, t, data: activeData, onNavigate: handleNavigate }),
-        view === 'vorsorgeauftrag' && React.createElement(Vorsorgeauftrag, { palette, t, lang, data: activeData, chapters, onNavigate: handleNavigate, onUpdateData: updateData }),
-        view === 'patientenverfuegung' && React.createElement(Patientenverfuegung, { palette, t, lang, data: activeData, onUpdateData: updateData, onNavigate: handleNavigate }),
-        view === 'bestattung' && React.createElement(Bestattung, { palette, t, lang, data: activeData, onUpdateData: updateData, onNavigate: handleNavigate }),
-        view === 'einbuergerung' && React.createElement(Einbuergerung, { palette, t, data: activeData, onNavigate: handleNavigate }),
-        view === 'zuzug' && React.createElement(ZuzugAusland, { palette, t, data: activeData, onNavigate: handleNavigate }),
-        view === 'quellensteuer' && React.createElement(Quellensteuer, { palette, t, data: activeData, onNavigate: handleNavigate }),
-        view === 'wohnunggekuendigt' && React.createElement(WohnungGekuendigt, { palette, t, data: activeData, onNavigate: handleNavigate }),
-        view === 'mietesteigt' && React.createElement(MieteSteigt, { palette, t, onNavigate: handleNavigate }),
-        view === 'selbstaendigkeit' && React.createElement(Selbstaendigkeit, { palette, t, onNavigate: handleNavigate }),
-        view === 'heirat' && React.createElement(Heirat, { palette, t, onNavigate: handleNavigate }),
-        view === 'kind' && React.createElement(KindBekommen, { palette, t, onNavigate: handleNavigate, kanton: activeData?.basis?.canton }),
-        view === 'trennung' && React.createElement(Trennung, { palette, t, onNavigate: handleNavigate, kanton: activeData?.basis?.canton }),
-        view === 'bewilligung' && React.createElement(BewilligungFristen, { palette, t, onNavigate: handleNavigate }),
-        view === 'fuehrerausweis' && React.createElement(Fuehrerausweis, { palette, t, onNavigate: handleNavigate }),
-        view === 'todesfall' && React.createElement(Todesfall, { palette, t, onNavigate: handleNavigate }),
-        view === 'iv' && React.createElement(IvVerfahren, { palette, t, onNavigate: handleNavigate }),
-        view === 'pflege' && React.createElement(PflegeAblauf, { palette, t, onNavigate: handleNavigate }),
-        view === 'vorsorge' && React.createElement(VorsorgeRechner, { palette, t, data: activeData, onNavigate: handleNavigate, onUpdateData: updateData }),
-        view === 'alv' && React.createElement(AlvRechner, { palette, t, data: activeData, onNavigate: handleNavigate }),
-        view === 'asyl' && React.createElement(AsylView, { palette, t, data: activeData, onNavigate: handleNavigate }),
-        view === 'flyer' && React.createElement(FlyerView, { palette, t, lang }),
-        // key: datenModus — wie beim Kalender: nach «Beispiel verlassen» keine Beispiel-Liste über die echte.
-        view === 'search' && React.createElement(SearchView, { palette, t, chapters, onNavigate: handleNavigate }),
-        view === 'eo' && React.createElement(EOrechner, { palette, t, data: activeData, onNavigate: handleNavigate }),
-        view === 'stipendien' && React.createElement(StipendienView, { palette, t, data: activeData, onNavigate: handleNavigate }),
-        // Seit 27.09.2026 eine Seite: Leistungs-Kompass und Anspruchs-Landkarte zusammen.
-        // Beide alten Adressen bleiben gültig und zeigen dasselbe.
-        view === 'anspruchcheck' && React.createElement(AnspruchCheck, { palette, t, data: activeData, onNavigate: handleNavigate }),
-        view === 'obstgarten' && React.createElement(Obstgarten, { palette, t, data: activeData, onNavigate: handleNavigate, isDarkMode }),
-        view === 'gepaeck' && React.createElement(Gepaeck, { palette, t, data: activeData, onNavigate: handleNavigate, isDarkMode, chapters }),
-        view === 'situationen' && React.createElement(Lebenssituationen, { palette, t, data: activeData, onNavigate: handleNavigate }),
-        view === 'cv' && React.createElement(CVGenerator, { palette, t, data: activeData, onNavigate: handleNavigate }),
-        // chapters/onSelectChapter/isMobile seit 21.09.: der Lebensbaum steht jetzt
-        // hier statt auf dem Dashboard und braucht die Kapitel für seine Äste.
-        view === 'sozialhilfe' && React.createElement(SozialhilfeView, { palette, t, data: activeData, onNavigate: handleNavigate }),
-        view === 'direktlinks' && React.createElement(DirektLinks, { palette, t, data: activeData }),
         // ③ Übernehmen: im Beispiel schreibt nichts (wie updateData), in der Probe nur in den Probe-Stand.
         ['impfausweis', 'karteikarten', 'blister', 'fieber'].includes(view) && React.createElement(NotfallFach, { fach: view, palette, t, lang, data: activeData, onUpdateData: updateData }),
         view === 'kvg' && React.createElement(KVGLeistungen, { palette, t, data: activeData, onUpdateData: updateData, initialTab: kvgInitialTab, onNavigate: handleNavigate, onUebernehmen: demoMode ? undefined : (id) => writeData(prev => uebernehmen(prev, id, inDays(0), Date.now())) }),
         view === 'drucken' && React.createElement(UnterlagenDrucken, { palette, t, data: activeData, chapters, documents: docs, onNavigate: handleNavigate, wahl, onWahl: waehle }),
         view === 'briefe' && React.createElement(BriefGenerator, { palette, t, data: activeData, onNavigate: handleNavigate, initialTemplate: briefInitialTemplate, initialAngaben: briefInitialAngaben }),
-        view === 'notfallkarte' && React.createElement(NotfallVorlesekarte, { palette, t, data: activeData, chapters, onNavigate: handleNavigate }),
-        view === 'notfallpass' && React.createElement(NotfallpassBlatt, { palette, t, data: activeData, chapters, onNavigate: handleNavigate }),
         view === 'export' && React.createElement(ZipExport, { palette, t, lang, data: activeData, documents: docs, demoMode }),
         // key: datenModus — sonst hielte der Kalender nach «Beispiel verlassen» die Beispiel-Liste
         // und schriebe sie über die echten Erinnerungen (wie der Schuldenmanager, 27.09.2026).
