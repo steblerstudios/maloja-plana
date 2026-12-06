@@ -16,7 +16,11 @@ import { VALID_VIEWS, UMLEITUNGEN } from '../utils/hashRouter.js';
 
 // Seite → { Abschnitt-id: App-Ansicht }. Neue Einträge zuerst hier, dann am Abschnitt.
 // Geplant, sobald die Seite gebaut ist: 'krank-oder-verunfallt' → Teil 2 unfallkrankheit, Teil 3 kvg, Teil 5 iv.
-const ERWARTET = {};
+const ERWARTET = {
+  // Stebler Studios 06.12.2026, «Ja, die zwei klaren» (Vorschlagsliste docs/entscheide/erklaerseite-app-knoepfe-2026-12.md).
+  arbeitslosigkeit: { anmelden: 'stelleverloren' },
+  krankenkasse: { nachbar: 'kvgwechsel' },
+};
 
 const WURZEL = process.cwd();
 const lies = (pfad) => fs.readFileSync(path.resolve(WURZEL, 'public', pfad, 'index.html'), 'utf8');

@@ -49,7 +49,12 @@ Die Seite ist noch nicht gebaut. Beim Bau:
 und dieselben drei Einträge in `ERWARTET` des Wächters. Alle drei Ansichten stehen in `VALID_VIEWS` und sind
 keine Umleitung (geprüft 06.12.2026).
 
-## Vorschlag für bestehende Seiten — noch nicht eingebaut, wartet auf Ja
+## Eingebaut (06.12.2026, Stebler Studios «Ja, die zwei klaren»)
+
+- `/arbeitslosigkeit/` · 2 → `stelleverloren`, Text «Stelle verloren: RAV, Versicherungen, Vorsorge»
+- `/krankenkasse/` · 6 → `kvgwechsel`, Text «Krankenkasse vergleichen und wechseln»
+
+## Vorschlag für bestehende Seiten — die übrigen drei warten weiter auf Ja
 
 Nur Teile, deren Werkzeug **ein anderes** ist als das des Knopfs «Beispiel ansehen» der Seite. Wo es dasselbe wäre
 (z. B. `/steuern/` Teil 3 → `tax`, `/sozialhilfe/` Teil 3 → `sozialhilfe`), bringt ein zweiter Knopf nichts.

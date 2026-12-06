@@ -163,6 +163,8 @@ export const KRANKENKASSE = {
     },
     {
       id: 'nachbar',
+      // Knopf je Teil (06.12.2026, Stebler Studios «Ja, die zwei klaren»): vergleichen und wechseln.
+      app: { ansicht: 'kvgwechsel', text: 'Krankenkasse vergleichen und wechseln' },
       titel: '6. Warum zahlen andere weniger?',
       bild: '<!--FIG:kantone-->',
       kurz: 'Die Prämie hängt davon ab, wo Sie wohnen, wie alt Sie sind, bei welcher Kasse Sie sind und was Sie selbst an Risiko und Wahlfreiheit eintauschen. Der Gesundheitszustand zählt dabei nicht. [[q:kvg]]',
