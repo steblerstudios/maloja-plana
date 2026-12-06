@@ -6037,6 +6037,20 @@ export default {
     ohneDokumente: { sie: 'Questo file è un\'esportazione per altri programmi. Vengono ripristinati solo i Suoi dati; non contiene documenti, promemoria né contatti.', du: 'Questo file è un\'esportazione per altri programmi. Vengono ripristinati solo i tuoi dati; non contiene documenti, promemoria né contatti.' },
   },
 
+  // Ritorno ai backup automatici (revisione dell'architettura 29.11.2026), components/AutoSicherungen.jsx.
+  autoSicherung: {
+    titel: 'Backup automatici',
+    erklaerung: { sie: 'All\'apertura di Maloja viene conservata su questo dispositivo una copia dei Suoi dati, documenti compresi, al massimo ogni 12 ore. Restano le cinque più recenti. Se cancella i dati del sito nel browser, anche queste copie vengono eliminate.', du: 'All\'apertura di Maloja viene conservata su questo dispositivo una copia dei tuoi dati, documenti compresi, al massimo ogni 12 ore. Restano le cinque più recenti. Se cancelli i dati del sito nel browser, anche queste copie vengono eliminate.' },
+    laedt: 'Lettura dei backup …',
+    leer: 'Ancora nessun backup automatico. Il primo viene creato alla prossima apertura di Maloja, non appena sono stati inseriti dei dati.',
+    fehlerLesen: { sie: 'Non è stato possibile leggere i backup automatici su questo dispositivo. I Suoi dati attuali non ne sono toccati.', du: 'Non è stato possibile leggere i backup automatici su questo dispositivo. I tuoi dati attuali non ne sono toccati.' },
+    zurueckholen: 'Ripristina',
+    rueckfrage: { sie: 'Questo backup sostituirà i Suoi dati attuali. Ripristinarlo?', du: 'Questo backup sostituirà i tuoi dati attuali. Ripristinarlo?' },
+    ja: 'Sì, ripristina',
+    erfolg: 'Backup ripristinato. La pagina verrà ricaricata.',
+    fehlerZurueck: { sie: 'Il ripristino non è riuscito. Riprovi, oppure importi un file di backup.', du: 'Il ripristino non è riuscito. Riprova, oppure importa un file di backup.' },
+  },
+
   // E10 (16.09.2026): backup cifrato come impostazione predefinita, password di almeno 12 caratteri.
   backupVoreinstellung: {
     titelVerschluesselt: 'Salvare con password (predefinito)',

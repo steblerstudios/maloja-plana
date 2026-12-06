@@ -221,7 +221,9 @@ async function pruneOldBackups(db) {
 
 /**
  * List all available backups.
- * Returns array of { id, createdAt, sizeBytes } sorted newest first.
+ * Returns array of { id, createdAt, sizeKB } sorted newest first,
+ * or null if the backup database could not be read (so the UI can tell
+ * «no backups yet» apart from «could not read them»).
  */
 export async function listBackups() {
   try {
@@ -241,7 +243,7 @@ export async function listBackups() {
 
   } catch (e) {
     console.error('[backup] List failed:', e.message);
-    return [];
+    return null;
   }
 }
 

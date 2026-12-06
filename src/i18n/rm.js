@@ -4275,6 +4275,21 @@ export default {
     ohneDokumente: { sie: 'Diese Datei ist ein Export für andere Programme. Eingespielt werden nur Ihre Angaben; Dokumente, Erinnerungen und Kontakte enthält sie nicht.', du: 'Diese Datei ist ein Export für andere Programme. Eingespielt werden nur deine Angaben; Dokumente, Erinnerungen und Kontakte enthält sie nicht.' },
   },
 
+  // Return tar las segirezzas automaticas (Architektur-Durchsicht 29.11.2026), components/AutoSicherungen.jsx.
+  // TODO(rm): provisorisch, von Muttersprachler:in gegenlesen (29.11.2026).
+  autoSicherung: {
+    titel: 'Segirezzas automaticas',
+    erklaerung: { sie: 'Cura che Vus avris Maloja, vegn memorisada sin quest apparat ina copia da Vossas datas, inclus ils documents, maximalmain mintga 12 uras. Las tschintg las pli novas restan. Sche Vus stizzais las datas da la website en il navigatur, èn era questas copias davent.', du: 'Cura che ti avras Maloja, vegn memorisada sin quest apparat ina copia da Tes datas, inclus ils documents, maximalmain mintga 12 uras. Las tschintg las pli novas restan. Sche ti stizzas las datas da la website en il navigatur, èn era questas copias davent.' },
+    laedt: 'Las segirezzas vegnan legidas …',
+    leer: 'Anc nagina segirezza automatica. L\'emprima vegn creada la proxima giada che Maloja vegn avert, uschespert che datas èn registradas.',
+    fehlerLesen: { sie: 'Las segirezzas automaticas n\'han betg pudì vegnir legidas sin quest apparat. Vossas datas actualas na vegnan betg tangadas.', du: 'Las segirezzas automaticas n\'han betg pudì vegnir legidas sin quest apparat. Tes datas actualas na vegnan betg tangadas.' },
+    zurueckholen: 'Restituir',
+    rueckfrage: { sie: 'Questa segirezza remplazza Vossas datas actualas. Restituir?', du: 'Questa segirezza remplazza Tes datas actualas. Restituir?' },
+    ja: 'Gea, restituir',
+    erfolg: 'Segirezza restituida. La pagina vegn chargida da nov.',
+    fehlerZurueck: { sie: 'La restituziun n\'è betg reussida. Empruvai anc ina giada u importai ina datoteca da segirezza.', du: 'La restituziun n\'è betg reussida. Emprova anc ina giada u importa ina datoteca da segirezza.' },
+  },
+
   // E10 (16.09.2026): segirezza criptada sco predefiniziun, pled-clav almain 12 segns.
   // TODO(rm): provisorisch, von Muttersprachler:in gegenlesen.
   backupVoreinstellung: {

@@ -6130,6 +6130,20 @@ export default {
     ohneDokumente: { sie: 'Diese Datei ist ein Export für andere Programme. Eingespielt werden nur Ihre Angaben; Dokumente, Erinnerungen und Kontakte enthält sie nicht.', du: 'Diese Datei ist ein Export für andere Programme. Eingespielt werden nur deine Angaben; Dokumente, Erinnerungen und Kontakte enthält sie nicht.' },
   },
 
+  // Rückweg zur automatischen Sicherung (Architektur-Durchsicht 29.11.2026), components/AutoSicherungen.jsx.
+  autoSicherung: {
+    titel: 'Automatische Sicherungen',
+    erklaerung: { sie: 'Beim Öffnen von Maloja entsteht auf diesem Gerät eine Kopie Ihrer Daten, Dokumente eingeschlossen, höchstens alle 12 Stunden. Die fünf neuesten bleiben. Wenn Sie die Website-Daten im Browser löschen, sind auch diese Kopien weg.', du: 'Beim Öffnen von Maloja entsteht auf diesem Gerät eine Kopie deiner Daten, Dokumente eingeschlossen, höchstens alle 12 Stunden. Die fünf neuesten bleiben. Wenn du die Website-Daten im Browser löschst, sind auch diese Kopien weg.' },
+    laedt: 'Sicherungen werden gelesen …',
+    leer: 'Noch keine automatische Sicherung. Die erste entsteht beim nächsten Öffnen von Maloja, sobald Angaben erfasst sind.',
+    fehlerLesen: { sie: 'Die automatischen Sicherungen liessen sich auf diesem Gerät nicht lesen. Ihre aktuellen Daten sind davon nicht betroffen.', du: 'Die automatischen Sicherungen liessen sich auf diesem Gerät nicht lesen. Deine aktuellen Daten sind davon nicht betroffen.' },
+    zurueckholen: 'Zurückholen',
+    rueckfrage: { sie: 'Diese Sicherung ersetzt Ihre aktuellen Daten. Zurückholen?', du: 'Diese Sicherung ersetzt deine aktuellen Daten. Zurückholen?' },
+    ja: 'Ja, zurückholen',
+    erfolg: 'Sicherung zurückgeholt. Die Seite wird neu geladen.',
+    fehlerZurueck: { sie: 'Das Zurückholen hat nicht geklappt. Versuchen Sie es noch einmal, oder spielen Sie eine Sicherungsdatei ein.', du: 'Das Zurückholen hat nicht geklappt. Versuch es noch einmal, oder spiel eine Sicherungsdatei ein.' },
+  },
+
   // E10 (16.09.2026): verschlüsselte Sicherung als Voreinstellung, Passphrase mind. 12 Zeichen.
   backupVoreinstellung: {
     titelVerschluesselt: 'Mit Passwort sichern (Voreinstellung)',
