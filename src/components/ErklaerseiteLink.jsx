@@ -21,6 +21,10 @@ export const ERKLAERSEITE = {
   ergaenzungsleistungen: '/ergaenzungsleistungen/',
   alv: '/arbeitslosigkeit/',
   pensionierung: '/ahv-pensionierung/',
+  // Gesundheit (Entscheid Stebler Studios 06.12.2026): eine Seite für die drei App-Seiten, die sie spiegelt.
+  unfallkrankheit: '/krank-oder-verunfallt/',
+  iv: '/krank-oder-verunfallt/',
+  kvg: '/krank-oder-verunfallt/',
 };
 
 // Ergänzung A (Wege durch Maloja, Entscheid Stebler Studios 07.11.2026): aus dem Werkzeug zur passenden Karte
@@ -52,8 +56,9 @@ export const ErklaerseiteLink = ({ palette, t, view }) => {
 
 // ─── C-A · «Zum Verstehen» und «Auf der Karte» am Ende der Kapitelseite (Entscheid 07.11.2026) ───────────
 // Dieselbe Zuordnung wie im Organigramm (docs/design/seiten-architektur-organigramm.html): Erklärseiten zu
-// einem Thema an ihrem Kapitel, die Karten des Kantonsatlas nach Thema. Behörden und Gesundheit haben weder
-// Erklärseite noch Karte — dort steht keine Zeile. Namen deutsch wie im Beta-Tor; die Kartennamen sind die
+// einem Thema an ihrem Kapitel, die Karten des Kantonsatlas nach Thema. Behörden hat weder Erklärseite
+// noch Karte — dort steht keine Zeile. Gesundheit (Kapitelschlüssel `notfall`) hat seit 06.12.2026 die
+// Seite «Krank oder verunfallt»; die vier Atlas-Karten dazu sind entschieden, aber noch nicht gebaut. Namen deutsch wie im Beta-Tor; die Kartennamen sind die
 // Titel über den Karten (Wächter appZurErklaerseite.test.js vergleicht sie mit der Seite).
 // Steht UNTER «Passend zu diesem Bereich», weil dort laut Regel nur Ziele in der App stehen, und nicht oben,
 // weil der Vorspann vor dem Inhalt am 27.09.2026 bewusst entfiel.
@@ -71,6 +76,7 @@ export const ZUM_VERSTEHEN = {
     karten: [[ATLAS + 'praemie', 'Prämie Erwachsene'], [ATLAS + 'lastnachipv', 'Prämienlast nach Verbilligung'], [ATLAS + 'el', 'Ergänzungsleistungen zur AHV']],
   },
   ausbildung: { seiten: [['/arbeitslosigkeit/', 'Arbeitslosigkeit']], karten: [[ATLAS + 'alq', 'Arbeitslosenquote']] },
+  notfall: { seiten: [['/krank-oder-verunfallt/', 'Krank oder verunfallt']], karten: [] },
 };
 
 const kleinerLink = (palette, t, href, name) => React.createElement(ExternerLink, {

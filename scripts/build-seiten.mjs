@@ -64,6 +64,9 @@ const WERKZEUG_IN_DER_APP = {
   arbeitslosigkeit: 'alv',
   // E3 (16.11.2026): der Ablauf «Pensionierung».
   'ahv-pensionierung': 'pensionierung',
+  // Gesundheit (06.12.2026): der Ablauf «Unfall oder Krankheit». Knöpfe je Teil (kvg, iv) folgen mit
+  // der eigenen Aufgabe «Erklärseiten: Knöpfe je Teil in die App».
+  'krank-oder-verunfallt': 'unfallkrankheit',
   'kantone-im-vergleich': 'praemien',
   // E-A (Wege durch Maloja, 07.11.2026): dieselben Daten wie Kantone im Vergleich, erste Karte ist die Prämie.
   // Politsystem bleibt bei der Startseite: kein Werkzeug rechnet Politik.

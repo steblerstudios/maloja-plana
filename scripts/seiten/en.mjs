@@ -525,6 +525,116 @@ export const SEITEN = [
     ],
     quellen: ['ahvMerkblatt', 'ahvMerkblattFlex'],
   },
+
+  // ─── Ill or injured (06.12.2026) ──────────────────────────────────────────
+  // German abbreviations as on the other English pages; no rates or amounts, as for unemployment.
+  {
+    pfad: 'krank-oder-verunfallt',
+    titel: 'Ill or injured: who pays for what',
+    beschreibung:
+      'When accident insurance pays and when health insurance pays, what happens to your salary, and what disability insurance (IV) does if it takes longer.',
+    brotkrume: 'Ill or injured',
+    vorspann:
+      'Whether something is an accident or an illness sounds like a formality. In Switzerland it decides which insurance pays, whether you bear part of the costs yourself and what happens to your salary. Accident insurance is governed by the Accident Insurance Act (UVG), health insurance by the Health Insurance Act (KVG), and disability insurance (Invalidenversicherung, IV) by the IVG. Shared terms are defined in the General Part of Social Insurance Law (ATSG). All these rules apply in the same way throughout Switzerland.',
+    abschnitte: [
+      {
+        titel: 'Accident or illness: the difference matters',
+        absaetze: [
+          'For an accident, accident insurance usually pays; for an illness, your health insurer. That is why it helps to know what counts as an accident.',
+          'An <strong>accident</strong> is a sudden, unintended harmful effect of an unusual external factor on the body that impairs health or leads to death (Art. 4 ATSG). Whether something was “unusual” is often exactly the point that is disputed.',
+          'An <strong>illness</strong> is any impairment of physical, mental or psychological health that is not the result of an accident and that requires examination or treatment or makes you unable to work (Art. 3 para. 1 ATSG). One exception is an <strong>occupational disease</strong>: anyone who becomes ill through their work, for example through certain substances, is protected by accident insurance as for an accident (Art. 9 UVG).',
+          'In between there is a list that surprises many people: accident insurance pays for bone fractures, dislocated joints, meniscus tears, muscle tears, pulled muscles, tendon tears, ligament injuries and eardrum injuries even without an accident in the narrow sense, provided they are not mainly due to wear and tear or illness (Art. 6 para. 2 UVG).',
+          'Health insurance pays for illness, for maternity and for an accident if no accident insurance covers it (Art. 1a para. 2 KVG).',
+        ],
+      },
+      {
+        titel: 'After an accident: who is insured',
+        absaetze: [
+          'If you are employed, you are insured against accidents through your job. If you are not employed, or only for a few hours, you are insured through your health insurer.',
+          'Employees are compulsorily insured against accidents (Art. 1a para. 1 let. a UVG). If you work for the same employer for at least 8 hours a week, this also applies in your free time (Art. 13 para. 1 UVV). Below that, accidents in your free time are not insured through your job, but the commute to work then counts as an occupational accident (Art. 7 para. 2 and 8 para. 2 UVG; Art. 13 para. 2 UVV).',
+          'Anyone who receives unemployment benefits or meets the conditions for them is insured against accidents with Suva, the public accident insurer (Art. 1a para. 1 let. b and 66 para. 3bis UVG). Anyone doing military service, civil protection service or civilian service is insured through military insurance, for illness and accident (Art. 1a para. 1 let. a and n MVG); accident insurance through the job is suspended during this time (Art. 3 para. 4 UVG).',
+          'Children, school pupils, students without a job, self-employed people and retired people are insured against accidents through their health insurer (Art. 1a para. 2 let. b KVG). You then pay the deductible and co-payment as for illness (Art. 64 KVG). Self-employed people can take out voluntary insurance under the UVG (Art. 4 para. 1 UVG).',
+          'If an accident needs medical treatment or makes you unable to work, report it immediately to your employer or directly to the insurer; your employer passes the report on (Art. 45 para. 1 and 2 UVG). For an accident recognised under the UVG there is no deductible and no co-payment: you are entitled to appropriate treatment of the consequences of the accident (Art. 10 para. 1 UVG).',
+          'If an injury comes back or shows late effects, accident insurance can pay again (Art. 11 UVV). Keep the accident report and the medical reports even after you have recovered.',
+        ],
+      },
+      {
+        titel: 'For an illness: what health insurance pays',
+        absaetze: [
+          'Basic insurance pays for what is effective, appropriate and cost-effective, and the benefits are the same at every health insurer. You bear part of the costs yourself; how the deductible and co-payment work is explained on the page about health insurance.',
+          'Basic insurance covers the services used to diagnose or treat an illness and its consequences (Art. 25 para. 1 KVG), if they are effective, appropriate and cost-effective (Art. 32 para. 1 KVG). It may not cover other services (Art. 34 para. 1 KVG). Which services these are exactly is set out in the federal Health Care Benefits Ordinance (Krankenpflege-Leistungsverordnung).',
+          'Basic insurance pays for dental treatment only in narrow cases, for example if it is caused by a serious illness or follows an accident for which no accident insurance pays (Art. 31 KVG).',
+          'Anything beyond that, such as a single room in hospital, is covered at most by a voluntary supplementary insurance. There, the insurer may ask about your health before you sign up, and your answers can decide whether and on what terms it accepts you (Art. 4 VVG).',
+          'Sometimes you pay the doctor’s bill yourself first and claim the money back from your health insurer; sometimes the insurer pays directly, and in that case you receive a copy of the bill (Art. 42 KVG). That is why bills look different.',
+        ],
+      },
+      {
+        titel: 'If you cannot work: your salary',
+        absaetze: [
+          'For a while your employer keeps paying your salary, and after that a daily allowance, if there is one.',
+          '<strong>For an illness:</strong> If the employment has lasted more than three months or was entered into for more than three months, your employer keeps paying your salary for a limited time: three weeks in the first year of service, and an appropriately longer time after that (Art. 324a para. 1 and 2 OR). How long that is is not set by law, but by the courts, the employment contract or a collective labour agreement. By written agreement or collective labour agreement, a daily sickness allowance insurance can apply instead, if it is at least equivalent (Art. 324a para. 4 OR). The law does not require such insurance (Art. 1a para. 1 and 67 para. 1 KVG). Whether you have one is stated in your employment contract.',
+          '<strong>After an accident:</strong> Accident insurance pays a daily allowance from the third day after the day of the accident (Art. 16 para. 2 UVG), a percentage of your insured earnings set by law (Art. 17 para. 1 UVG; para. 2 applies to unemployed people). For the days before that, your employer pays at least four fifths of your salary, for the same limited time as for illness (Art. 324b OR).',
+          'If your child is ill, you may stay away from work to provide the necessary care, with pay, for a short time per case (Art. 329h OR).',
+          'While you are ill or injured, your employer may not give notice for a certain time after the probation period; how long depends on your years of service (Art. 336c OR). If you receive notice during this time, seek advice.',
+          'You count as unable to work if you can no longer, fully or partly, do work that can reasonably be expected of you in your previous occupation. If it lasts a long time, what could reasonably be expected in another occupation also counts (Art. 6 ATSG). When you need a medical certificate is set by your employment contract, staff regulations or collective labour agreement.',
+        ],
+      },
+      {
+        titel: 'If it takes longer: disability insurance (IV)',
+        absaetze: [
+          'Register with the IV early. It first tries to keep you in working life and only then examines a pension.',
+          'Anyone who is unable to work, or at risk of becoming so for a longer time, can register with the IV or be reported to it (Art. 3abis para. 2 IVG), including by relatives in the same household, the employer, the doctor, or the daily sickness allowance or accident insurer (Art. 3b para. 2 IVG). Whoever reports you must inform you beforehand (Art. 3b para. 3 IVG). If you register too late, benefits can be reduced or refused (Art. 3c para. 6 IVG).',
+          'First come measures to help you restore, maintain or improve your ability to earn a living (Art. 8 para. 1 IVG). There is a pension only if that is not enough, if you were unable to work for one year without significant interruption, on average to at least a minimum degree set by law, and are afterwards disabled to at least a minimum degree set by law (Art. 28 para. 1 IVG), and at the earliest six months after registering (Art. 29 para. 1 IVG).',
+          'The amount follows the degree of disability: above a certain degree the pension is full, below it a fraction is paid (Art. 28b IVG).',
+          'Before the IV decides, it sends you a preliminary decision. If you disagree, put forward your objections within 30 days (Art. 57a para. 3 IVG). There is no objection procedure against the ruling: you appeal directly to the cantonal insurance court within 30 days (Art. 69 para. 1 let. a IVG; Art. 60 para. 1 ATSG).',
+          'Other benefits can run alongside. After an accident, accident insurance can pay its own disability pension, from a certain degree of disability (Art. 18 para. 1 UVG). The pension fund pays disability benefits if you are disabled within the meaning of the IV to at least a minimum degree set by law and were insured with it when your inability to work began (Art. 23 let. a BVG). If your income is not enough, supplementary benefits to the IV, premium reduction and social assistance may come into question. These are entitlements, not favours.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        frage: 'I twisted my knee while jogging, without falling. Does accident insurance pay?',
+        antwort:
+          'Possibly, yes. Meniscus, ligament and tendon tears are on the list in Art. 6 para. 2 UVG that accident insurance covers even without a fall, provided the injury is not mainly due to wear and tear or illness. Report it as an accident; the insurer will decide.',
+      },
+      {
+        frage: 'My health insurer and the accident insurer are passing the bill back and forth. Who pays in the meantime?',
+        antwort:
+          'If it is disputed whether health, accident, military or disability insurance has to pay, you can ask your health insurer to pay provisionally for treatment and daily allowances (Art. 70 para. 1 and 2 let. a ATSG). To do so, register with all the insurers that may be responsible (Art. 70 para. 3 ATSG).',
+      },
+      {
+        frage: 'I work less than 8 hours a week. Am I insured in my free time?',
+        antwort:
+          'Not through your job, but through your health insurer (Art. 13 UVV). Only someone who can show they are fully insured under the UVG can suspend accident cover with the health insurer (Art. 8 para. 1 KVG). So keep it included.',
+      },
+      {
+        frage: 'What happens to my accident insurance if I lose my job?',
+        antwort:
+          'It does not end on your last working day, but at the end of the 31st day after the day on which your entitlement to at least half your salary ends (Art. 3 para. 2 UVG). With a special agreement it can be extended by up to six months (Art. 3 para. 3 UVG). If you then receive unemployment benefits, you are insured with Suva. Otherwise, tell your health insurer that it must cover accidents again; anyone who does not do so pays the premium share afterwards, plus default interest (Art. 10 para. 1 and 2 KVG).',
+      },
+      {
+        frage: 'What does basic insurance pay if I fall ill abroad?',
+        antwort:
+          'In an emergency abroad, basic insurance covers the treatment, but at most up to twice what it would pay in Switzerland (Art. 34 para. 2 KVG; Art. 36 KVV). In countries with high medical prices in particular, that may not be enough; travel insurance exists for this.',
+      },
+      {
+        frage: 'Someone else caused the accident. Do I have to deal with the other side myself?',
+        antwort:
+          'No. Your own insurance pays first and then claims the money back from the person who caused the accident or their insurer; to do so, it takes over your claims (Art. 72 ATSG). Anything beyond your insurance’s benefits, such as compensation for pain and suffering, you must claim yourself; seek advice on this.',
+      },
+      {
+        frage: 'I had an accident while climbing without experience. Does accident insurance still pay?',
+        antwort:
+          'It pays for the treatment. But for an accident in your free time caused by gross negligence, or for an exceptionally risky venture, it can reduce the daily allowance or, in serious cases, refuse it (Art. 37 para. 2 and 39 UVG). What counts as a risky venture is set out in the ordinance; if in doubt, ask your insurer.',
+      },
+      {
+        frage: 'Who can help me with the IV procedure?',
+        antwort:
+          'The IV office of your canton of residence can give you information. Advice centres, for example those of Pro Infirmis, accompany you through the procedure free of charge and help you write objections.',
+      },
+    ],
+    quellen: ['ahvMerkblattUvg', 'ahvMerkblattIvRente', 'bsvIV'],
+  },
 ];
 
 export const SONDERSEITEN = [
