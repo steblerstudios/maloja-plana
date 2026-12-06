@@ -348,7 +348,10 @@ const BriefGenerator = ({ palette, t, data, onNavigate, initialTemplate, initial
     },
       templates.map(tmpl => React.createElement('button', {
         key: tmpl.key,
-        onClick: () => { eigeneWahlRef.current = true; setSelected(tmpl.key); setAngaben(briefVorbelegung(tmpl.key, data)); setPreview(false); setPrinted(false); setBelegIds([]); setReasons([]); setReminderAdded(false); setExportVorschau(false); setSprung((n) => n + 1); },
+        // Klick auf die schon gewählte Vorlage: nur hinspringen, nichts zurücksetzen.
+        // Sonst überschreibt die Profil-Vorbelegung Eingetipptes (z. B. die alte
+        // Wohnung in der Mietkündigung) — Befund Vortor 06.12.2026.
+        onClick: () => { if (tmpl.key === selected) { setSprung((n) => n + 1); return; } eigeneWahlRef.current = true; setSelected(tmpl.key); setAngaben(briefVorbelegung(tmpl.key, data)); setPreview(false); setPrinted(false); setBelegIds([]); setReasons([]); setReminderAdded(false); setExportVorschau(false); setSprung((n) => n + 1); },
         'aria-pressed': selected === tmpl.key,
         style: {
           padding: '16px 16px', background: selected === tmpl.key ? palette.up : palette.surface,

@@ -248,7 +248,8 @@ function elterntarifGreift(verheiratet, kinder, elterntarif) {
  * @param {boolean} [params.elterntarif=false] - Nicht Verheiratete: Voraussetzungen von
  *   Art. 36 Abs. 2bis DBG bestätigt (gleicher Haushalt, Unterhalt zur Hauptsache)
  * @param {number} [params.abzuege=0] - Summe aller Abzüge vom Einkommen
- * @param {Date|string|number} [params.stichtag] - Steuerjahr bzw. Datum (Standard: heute)
+ * @param {Date|string|number} [params.stichtag] - Steuerjahr bzw. Datum (Standard: STEUERJAHR_RECHNER, nicht heute —
+ *   Bund, Kanton und Abzüge müssen im selben Steuerjahr rechnen)
  * @returns {Object} tarif: 'verheiratet' | 'eltern' | 'alleinstehend'
  */
 export function berechneBundessteuer({
