@@ -231,6 +231,8 @@ Datei im Repo mit `pruefenBis`, weil die SEM-Zahlen monatlich wechseln (Vorschla
   Der Titel bleibt Arbeitstitel bis zum Bau.
 - **G3 Wegzug:** gehört Teil 8 auf diese Seite, oder reicht der App-Ablauf? (Wegzug betrifft auch Schweizerinnen
   und Schweizer; der Teil hier spräche nur von der Bewilligung.)
+  **Entschieden 06.12.2026, Stebler Studios («Ja, behalten»):** Teil 8 bleibt auf der Seite, nur zur Bewilligung;
+  alles Übrige (Krankenkasse, AHV, Steuern) bleibt im App-Ablauf `wegzug`, mit Weg dorthin.
 - **G4 Atlas-Karten:** welche der vier bauen? Vorschlag: C, Einbürgerungen, Ausweis F und Arbeit (alle drei nur
   SEM-Daten). Die vierte erst, wenn die BFS-Datei feststeht.
 - **G5 Kantonale Wohndauer:** aus 26 kantonalen Gesetzen als Tabelle erheben (viel Arbeit, 26 Quellen) oder nur
