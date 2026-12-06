@@ -152,6 +152,19 @@ export function ipvTicino(data, hh, ipvData, youngAdultsCount, orientierung) {
   const jahr = IPV_TI.jahr;
   // [2] gilt «fino al 31 dicembre 2026»; den Beschluss 2027 fasst der Staatsrat jährlich
   // (Art. 40 [1]). Am 28.09.2026 lag er nicht vor.
+  // 2027 geprüft am 29.11.2026: TEILWEISE publiziert, darum NICHT eingetragen.
+  //   Belegt: IAS, «Istruzioni per la richiesta di riduzione di premio … (RIPAM) per l'anno 2027» (PDF,
+  //   «Novembre 2026», erstellt 09.11.2026, https://www4.ti.ch/fileadmin/DSS/IAS/pdf/approfondimenti/Istruzioni_per_la_richiesta_di_RIPAM_2027.pdf):
+  //   «Con Decreto esecutivo del 28.10.2026 il Consiglio di Stato ha stabilito i seguenti PMR per l'anno 2027:
+  //   a) adulti CHF 8'392; b) giovani adulti: CHF 6'160; c) minorenni: CHF 1'933», Grundlage «tassazione
+  //   fiscale 2024», 18'709 für die Abhängigkeit, 120 Fr. Mindestbetrag, Frist 31.12.2026. Der Decreto selbst
+  //   steht noch nicht in der Raccolta (RL 853.310 zeigt am 29.11.2026 den Erlass 2026).
+  //   🛑 Fehlt: die Konstante des RDM (Art. 32a Abs. 2 [1], heute 3.8). Messaggio 8673 vom 15.04.2026 schlägt
+  //   für die erste Etappe der Initiativen ab 01.01.2027 «Persona sola +1.5 punti a 5.3» vor (Präsentation
+  //   https://www3.ti.ch/COMUNICAZIONI/258982/…Presentazione….pdf); laut RSI vom 09.06.2026 hat der Grosse Rat
+  //   die erste Etappe genehmigt. Der verabschiedete Wortlaut ist nicht auffindbar (Raccolta: LCAMal «stato
+  //   1° gennaio 2026», 3.8), und die IAS-Anleitung nennt nur «costanti (parametro tecnico)». Mit 3.8 und den
+  //   PMR 2027 läge die Zahl für Alleinstehende ZU TIEF. Erst eintragen, wenn Art. 32a in der Fassung 2027 vorliegt.
   if (jahrVorbei(jahr)) return orientierung('jahr');
   if (mehrereErwachsene(hh, b)) return orientierung('haushalt');
   // [5] Ziff. 1.2: «adulto: dall'anno seguente al compimento dei 25 anni» — erwachsen ist, wer
