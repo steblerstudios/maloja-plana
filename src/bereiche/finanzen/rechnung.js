@@ -6,7 +6,7 @@
 //   steuerfrist    Spiegel Behörden (Kalenderblatt)  → behoerden.taxFilingDeadline, wie InstrumentePanel
 import { lohnSpiegel, LOHN_REFERENZ, SCALE_MIN, SCALE_MAX } from '../../data/lohnEinordnung.js';
 // Der Lohn hat sein Zuhause in Ausbildung & Arbeit. Finanzen spiegelt ihn aus DERSELBEN Rechnung (Regel 01.11.2026):
-// lohnLage nimmt den Arbeitskanton und sperrt bei Rente, Geschäftsgewinn, Lehre und möglicher Quellensteuer.
+// lohnLage nimmt den Arbeitskanton und sperrt bei Rente, Geschäftsgewinn, Lehre und (nur bei Netto) möglicher Quellensteuer.
 // Bis 06.12.2026 rief lohnMuenzen lohnBandState selbst auf, mit dem Wohnkanton und ohne Sperre (Kapitel-Matrix S7-PR).
 import { lohnLage } from '../../components/LohnEinordnung.jsx';
 import { steuernFuerProfil, steuerEingabenAusDaten } from '../../data/kantonaleSteuerdaten.js';

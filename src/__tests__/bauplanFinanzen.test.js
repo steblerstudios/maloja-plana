@@ -291,7 +291,12 @@ describe('Bauplan Finanzen · keine eigene Rechnung, nur die bestehenden', () =>
       const l = gleich(fall({ finanzen: { incomeType: 'netto' }, ausbildung: { workPermit: 'B' } }));
       expect(l.sperre).toBe('quellensteuer');
     });
-    it('Lehre: Sperre «lernend» (der Median zählt Lernende nicht), keine Münzen', () => {
+    it('Rentenalter ohne Anstellungsart: Sperre «keinLohn» (Zweig Rentenalter, nicht einkommenIstKeinLohn)', () => {
+      const l = gleich(fall({ finanzen: { employmentType: '' }, basis: { dateOfBirth: '1950-01-01' } }));
+      expect(l.sperre).toBe('keinLohn');
+    });
+    // Lernende: BFS LSE 2016, Kap. 11.2 wörtlich (branchenLohn.js:60). Für die LSE 2024 nicht eigens nachgelesen.
+    it('Lehre: Sperre «lernend», keine Münzen', () => {
       const l = gleich(fall({ finanzen: { employmentType: 'apprentice' } }));
       expect(l.sperre).toBe('lernend');
     });
