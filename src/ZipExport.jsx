@@ -11,12 +11,13 @@ import { runtimeEventBus } from './runtime/singleton.ts';
 import { GlossarText } from './GlossarBegriff.jsx';
 import { inDays } from './utils/helpers.js';
 import { knopfStil, linkStil } from './components/PrimaryButton.jsx';
+import { AutoSicherungen } from './components/AutoSicherungen.jsx';
 
 // Inline-Präfix-Icon vor Fliesstext (statt roher Glyphe, docs/TODO.md §G3 P1): sitzt in
 // der Textzeile, Farbe erbt vom Elternelement, `aria-hidden` über `Icon` (Muster PR #135).
 const praefix = (name, size) => React.createElement(Icon, { name, size, style: { verticalAlign: '-3px', marginRight: '8px' } });
 
-export const ZipExport = ({ palette, t, data, documents, demoMode }) => {
+export const ZipExport = ({ palette, t, lang, data, documents, demoMode }) => {
   const [exporting, setExporting] = useState(false);
 
   // Backup & Restore state
@@ -502,7 +503,11 @@ export const ZipExport = ({ palette, t, data, documents, demoMode }) => {
           React.createElement('strong', { style: { color: palette.roseDeep } }, praefix('lock', 14), t('zipExport.security') + ':'),
           React.createElement('div', { style: { marginTop: '8px' } }, t('zipExport.securityNote'))
         )
-      )
+      ),
+
+      // Rückweg zur automatischen Sicherung (29.11.2026): die Schnappschüsse alle 12 h
+      // lagen bisher unerreichbar in der Datenbank maloja-plana-backups.
+      React.createElement(AutoSicherungen, { palette, t, lang })
     )
   );
 };

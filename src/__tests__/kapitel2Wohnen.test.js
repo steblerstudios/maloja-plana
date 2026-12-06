@@ -25,7 +25,7 @@ describe('W2 · weitere Voraussetzungen beim Mietbeiträge-Ergebnis', () => {
     expect(html).toContain('mietzinsView.vorausTitel');
     expect(html).toContain('mietzinsView.vorausWohnsitzOderArbeit(3)');
     expect(html).not.toContain('mietzinsView.vorausWohnsitz(3)');
-    expect(html).toMatch(/mietzinsView\.vorausVermoegenJeKind\(144.000\|144.000\|16.900\)/);
+    expect(html).toMatch(/mietzinsView\.vorausVermoegenJeKind\(144.000\|144.000\|16.900\|40.000\)/);
     expect(html).toContain('mietzinsView.vorausZimmerZG');
     expect(html).not.toContain('vorausZimmerZGZuViel');
   });
@@ -40,7 +40,7 @@ describe('W2 · weitere Voraussetzungen beim Mietbeiträge-Ergebnis', () => {
       palette, t,
       data: { basis: { canton: 'ZG', maritalStatus: 'single', household: { adults: 1, children: [{ age: 4 }, { age: 7 }] } }, finanzen: { monthlyIncome: 2500, dreizehnter: 'no' }, wohnen: { rentAmount: 1200, wfgWohnung: 'ja' } },
     }));
-    expect(html).toMatch(/mietzinsView\.vorausVermoegenJeKind\(177.800\|144.000\|16.900\)/);
+    expect(html).toMatch(/mietzinsView\.vorausVermoegenJeKind\(177.800\|144.000\|16.900\|40.000\)/);
   });
 
   it('Basel-Stadt: Wohnsitz 2 Jahre und Mindestmiete', () => {

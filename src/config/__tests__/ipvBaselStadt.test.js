@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeAll, afterEach, vi } from 'vitest';
 import {
-  IPV_BS, BS_HYPOTHETISCH_SCHWELLE, bsGrenzen, bsGruppe, bsVermoegensanteil, ipvBaselStadtRechnen,
+  IPV_BS, IPV_BS_2027, IPV_BS_JAHRE, bsWerte, BS_HYPOTHETISCH_SCHWELLE, bsGrenzen, bsGruppe, bsVermoegensanteil, ipvBaselStadtRechnen,
   bsWochenstunden, bsHypothetischesEinkommen, bsModell, bsPensumStunden,
 } from '../ipvBaselStadt.js';
 import { SAEULE_3A } from '../kantonsModell.js';
@@ -460,14 +460,98 @@ describe('K31 calculateIPV für BS (App-Angaben → Modell)', () => {
     });
   });
 
-  describe('Jahres-Riegel', () => {
-    it('ab 2027 keine Zahl mehr, bis die Werte nachgeführt sind', () => {
+  describe('Jahres-Riegel und Umschaltung 2026 → 2027', () => {
+    it('am 31.12.2026 noch mit den Werten 2026 (Gruppe 12: 118, mit AVM 148)', () => {
+      vi.useFakeTimers(); vi.setSystemTime(new Date('2026-12-31T12:00:00'));
+      expect(calculateIPV(person())).toMatchObject({ belegt: true, jahr: 2026, amount: 118, maxAnnual: 444 * 12, noteParams: { monat: 118, monatAlternativ: 148 } });
+    });
+    it('am 01.01.2027 mit den Werten 2027 [6] (Gruppe 12: 123, mit AVM 153)', () => {
       vi.useFakeTimers(); vi.setSystemTime(new Date('2027-01-01T12:00:00'));
+      expect(calculateIPV(person())).toMatchObject({ belegt: true, jahr: 2027, amount: 123, maxAnnual: 464 * 12, noteParams: { monat: 123, monatAlternativ: 153 } });
+      expect(calculateIPV(person({ versicherungen: { kkModel: 'hausarzt' } }))).toMatchObject({ amount: 153, maxAnnual: 494 * 12 });
+    });
+    it('ab 2028 keine Zahl mehr, bis die Werte nachgeführt sind', () => {
+      vi.useFakeTimers(); vi.setSystemTime(new Date('2028-01-01T12:00:00'));
       expect(calculateIPV(person())).toMatchObject({ belegt: false, amount: null, offen: 'jahr' });
     });
-    it('am 31.12.2026 noch gerechnet', () => {
-      vi.useFakeTimers(); vi.setSystemTime(new Date('2026-12-31T12:00:00'));
-      expect(calculateIPV(person()).belegt).toBe(true);
-    });
+  });
+});
+
+// ── Werte 2027 ────────────────────────────────────────────────────────────────────────────
+// [6] KVO (SG 834.410), Version 7120, in Kraft ab 01.01.2027 (Beschluss 03.11.2026), Anhang 2
+//     «Fassung vom 3. November 2026 (KB 07.11.2026)», gelesen 29.11.2026.
+// [7] ASB, «Einkommensgruppen, -grenzen und IPV-Beiträge ab 1. Januar 2027 (Gemäss Beschluss des
+//     Regierungsrates vom 3. November 2026)» mit Berechnungsbeispiel, gelesen 29.11.2026.
+// Von Hand aus [6] abgeschrieben, nicht aus IPV_BS_2027 abgeleitet.
+const T3_ERW_2027 = [464, 433, 402, 367, 339, 309, 278, 247, 219, 187, 155, 123, 95, 64, 45, 39, 34, 31, 27, 24, 21, 18];
+const T3_JE_2027 = [341, 319, 299, 276, 256, 241, ...Array(16).fill(237)];
+const T3_KIND_2027 = [165, 153, 144, 135, ...Array(18).fill(130)];
+const T4_ERW_2027 = [494, 463, 432, 397, 369, 339, 308, 277, 249, 217, 185, 153, 125, 94, 75, 69, 64, 61, 57, 54, 51, 27];
+const T4_JE_2027 = [347, 325, 305, 282, 262, 247, ...Array(15).fill(243), 237];
+const T4_KIND_2027 = [171, 159, 150, 141, ...Array(17).fill(136), 130];
+
+describe('K31 BS 2027: Werte aus [6], gegen [7] geprüft', () => {
+  it('T 3 / T 4 2027 Zahl für Zahl', () => {
+    expect(IPV_BS_2027.jahr).toBe(2027);
+    expect(IPV_BS_2027.standard).toEqual({ erwachsene: T3_ERW_2027, jungeErwachsene: T3_JE_2027, kinder: T3_KIND_2027 });
+    expect(IPV_BS_2027.alternativ).toEqual({ erwachsene: T4_ERW_2027, jungeErwachsene: T4_JE_2027, kinder: T4_KIND_2027 });
+  });
+  it('T 3 und T 4: Zuschlag 30 (Erwachsene, Gruppen 01–21), 6 (junge Erwachsene und Kinder, 01–21), Gruppe 22: 9 / 0 / 0', () => {
+    for (let i = 0; i < 21; i++) {
+      expect(IPV_BS_2027.alternativ.erwachsene[i] - IPV_BS_2027.standard.erwachsene[i]).toBe(30);
+      expect(IPV_BS_2027.alternativ.jungeErwachsene[i] - IPV_BS_2027.standard.jungeErwachsene[i]).toBe(6);
+      expect(IPV_BS_2027.alternativ.kinder[i] - IPV_BS_2027.standard.kinder[i]).toBe(6);
+    }
+    expect(IPV_BS_2027.alternativ.erwachsene[21]).toBe(27);
+    expect(IPV_BS_2027.alternativ.jungeErwachsene[21]).toBe(237);
+    expect(IPV_BS_2027.alternativ.kinder[21]).toBe(130);
+  });
+  it('T 1, § 22 Abs. 1 und SoHaV-Werte unverändert (T 1 in [6] und [7] wie 2026)', () => {
+    expect(IPV_BS_2027.grenzen).toEqual(IPV_BS.grenzen);
+    expect(IPV_BS_2027.grenzen.map((z) => z[0])).toEqual(T1_1P);
+    expect(IPV_BS_2027.grenzen.map((z) => z[7])).toEqual(T1_8P);
+    expect(IPV_BS_2027.jeWeiterePerson).toBe(4000);
+    expect(IPV_BS_2027.vermoegen).toEqual(IPV_BS.vermoegen);
+    expect(IPV_BS_2027.hypothetisch).toEqual(IPV_BS.hypothetisch);
+  });
+  it('2026 bleibt unverändert', () => {
+    expect(IPV_BS.jahr).toBe(2026);
+    expect(IPV_BS.standard.erwachsene).toEqual(T3_ERW);
+    expect(IPV_BS.alternativ.erwachsene).toEqual(T4_ERW);
+  });
+  it('Auswahl nach Kalenderjahr: 2026 → IPV_BS, 2027 → IPV_BS_2027, sonst null', () => {
+    expect(IPV_BS_JAHRE).toEqual({ 2026: IPV_BS, 2027: IPV_BS_2027 });
+    expect(bsWerte(2026)).toBe(IPV_BS);
+    expect(bsWerte(2027)).toBe(IPV_BS_2027);
+    expect(bsWerte(2025)).toBe(null);
+    expect(bsWerte(2028)).toBe(null);
+    // Feste Testuhr (22.10.2026): ohne Argument 2026.
+    expect(bsWerte()).toBe(IPV_BS);
+  });
+});
+
+describe('K31 BS 2027: das amtliche Berechnungsbeispiel [7] — jede Zahl', () => {
+  // «Haushalt: 2 Erwachsene, 1 junge erwachsene Person* und 1 Kind … 4-Personenhaushalt ·
+  // Massgebliches Einkommen: 62'000.- · Einkommensgruppe: 5 · Monatlicher Beitrag ohne AVM:
+  // 2 erwachsene Personen: 2 x 339.-, junge erwachsene Person: 256.-, Kind: 130.- · Monatlicher
+  // Beitrag mit AVM: 2 erwachsene Personen: 2 x 369.-, junge erwachsene Person: 262.-, Kind: 136.-»
+  const r = ipvBaselStadtRechnen({ personen: ['e', 'e', 'j', 'k'], me: 62000, werte: IPV_BS_2027 });
+  it('4-Personenhaushalt, 62 000 → Einkommensgruppe 5', () => {
+    expect(bsGruppe(62000, 4, IPV_BS_2027) + 1).toBe(5);
+    expect(r.gruppe + 1).toBe(5);
+  });
+  it('ohne AVM: 2 × 339 + 256 + 130 = 1 064 im Monat', () => {
+    expect(r.monat).toBe(2 * 339 + 256 + 130);
+    expect(r.annual).toBe((2 * 339 + 256 + 130) * 12);
+    expect(r.erwachseneAnnual).toBe(2 * 339 * 12);
+  });
+  it('mit AVM: 2 × 369 + 262 + 136 = 1 167 im Monat', () => {
+    expect(r.monatAlternativ).toBe(2 * 369 + 262 + 136);
+    expect(r.erwachseneAnnualAlternativ).toBe(2 * 369 * 12);
+  });
+  it('dasselbe Beispiel mit den Werten 2026 gibt weiter die Zahlen von [4]', () => {
+    const r26 = ipvBaselStadtRechnen({ personen: ['e', 'e', 'j', 'k'], me: 62000 });
+    expect(r26.monat).toBe(2 * 325 + 247 + 124);
+    expect(r26.monatAlternativ).toBe(2 * 355 + 253 + 130);
   });
 });
