@@ -9,12 +9,17 @@ import { useEinkommen } from '../../components/EinkommenFeld.jsx';
 import { ladeIPVModelle } from '../../config/cantonalData.js';
 import { getCantonName } from '../../config/kantonPLZ.js';
 import { Icon } from '../../IconSystem.jsx';
-import { steuerfristLage, gaengeLage, leistungenLage, WEG_NAME, gemeindeLage, sichereWebsite } from './rechnung.js';
+import { steuerfristLage, gaengeLage, leistungenLage, WEG_NAME, sichereWebsite } from './rechnung.js';
 import { CHAPTER_KEYS } from '../../config/constants.js';
 import { Anschlagbrett, Gemeindehaus, Wegweiser } from './bilder.jsx';
 import { Kachelkarte } from '../wohnen/bilder.jsx';
 import { Belege } from '../../components/Belege.jsx';
 import { ExternerLink } from '../../components/ExternerLink.jsx';
+import { FadenWeg } from '../../components/Faden.jsx';
+import { useGemeinde } from '../../hooks/useGemeinde.js';
+import { wohnadresse } from '../../utils/gemeinde.js';
+import { wohntZurMiete } from '../wohnen/zurMiete.js';
+import { PROGRAMM_KANTONE } from '../../data/mietzinsbeitraege.js';
 
 // Lebensbereich Behörden · der Ort (Bauplan Lebensbereich, Stebler Studios 18.11.2026; Behörden 21.11.2026).
 // Erste Runde: Skizze _werkbank/entwuerfe/behoerden-kapitel.html, PR #916. Zweite Runde (23.11.2026, «hmm ja guter anfang»
@@ -223,15 +228,9 @@ const BehoerdenKapitel = ({ palette, t, behoerden, allData, onNavigate, checked 
   // Tür im Gemeindehaus (23.11.2026): angetippt zeigt die Karte darunter die Gemeinde statt eines Gangs. Das Verzeichnis
   // der Postleitzahlen (167 kB) kommt nachgeladen wie beim Umzug; bis es da ist und bei einem Ladefehler steht kein Name.
   const [tuerOffen, setTuerOffen] = useState(false);
-  const [plz, setPlz] = useState(null);
-  useEffect(() => {
-    let lebt = true;
-    import('../../data/plzGemeinde.js').then((m) => { if (lebt) setPlz(m); }).catch(() => {});
-    return () => { lebt = false; };
-  }, []);
   const wohnen = allData?.wohnen || {};
-  const plzWert = String(wohnen.postalCode || '').trim();
-  const gemeinde = !plzWert ? { state: 'keinePlz' } : plz ? gemeindeLage(plz.lookupPLZ(plzWert)) : { state: 'laden' };
+  // Seit den Behörden-Fäden (28.11.2026) über hooks/useGemeinde.js, denselben Weg wie die Gemeinde bei Wohnen.
+  const gemeinde = useGemeinde(wohnen.postalCode);
   const gemeindeName = gemeinde.state === 'eindeutig' ? gemeinde.gemeinde : null;
   const waehleGang = (i) => { setGangIndex(i); setTuerOffen(false); };
   const profil = { ...allData, finanzen: { ...allData?.finanzen, monthlyIncome: e.nettoMonat, incomeType: 'netto' } };
@@ -261,6 +260,17 @@ const BehoerdenKapitel = ({ palette, t, behoerden, allData, onNavigate, checked 
     style: { ...linkStil(palette), minHeight: '44px', fontSize: text.sm, padding: 0, fontWeight: weight.semi, color: palette.sandDeep || palette.goldDeep, textDecoration: 'none' },
   }, t('wohnenKopf.' + wort) + ' ›');
   const formular = (k) => angaben && angaben.offen(k) && h('div', { key: 'f-' + k, 'data-szene-formular': k, style: { margin: space.sm + 'px 0' } }, angaben.formular(k));
+
+  // Behörden-Fäden (Stebler Studios 28.11.2026, «Alle vier bauen»): was an der Wohnung hängt, trägt das kleine Haus in
+  // Wohnenfarbe vor dem Weg. Gegenstücke in bereiche/wohnen/zuhause.jsx (kleines Gemeindehaus in Behördenfarbe).
+  const wohnenFarbe = bereichFillColor('wohnen', isDarkMode) || palette.sage;
+  const zuWohnen = () => onNavigate('chapter', CHAPTER_KEYS.indexOf('wohnen'));
+  const faden = (teil, label, ziel) => onNavigate && h(FadenWeg, { key: teil, palette, art: 'haus', farbe: wohnenFarbe, label, onClick: ziel, teil });
+  const fadenZeile = (teil, ...kinder) => h('div', { 'data-teil': teil, style: { display: 'flex', gap: '0 ' + space.md + 'px', flexWrap: 'wrap' } }, ...kinder);
+  const adresse = wohnadresse(wohnen);
+  // Nur zur Miete (mit Beleg, wie bei Wohnen): sonst kein Faden zu Schlichtung und Mietbeiträgen.
+  const zurMiete = wohntZurMiete(wohnen);
+  const wohnkanton = allData?.basis?.canton || '';
 
   // 1 · Kopf: wo die Steuern laufen, gross.
   const kantonCode = d.cantoneOfTaxation || allData?.basis?.canton || '';
@@ -303,7 +313,10 @@ const BehoerdenKapitel = ({ palette, t, behoerden, allData, onNavigate, checked 
     h('p', { 'data-teil': 'leistungen-satz', style: satz }, leistungenSatz(t, leistungen)),
     onNavigate && h('div', { style: { marginTop: space.sm + 'px' } },
       zeilenKnopf('situationen', t('dashboard.anspruchTitle'), t('behoerdenZuhause.anspruchSub'), () => onNavigate('situationen')),
-      zeilenKnopf('sozialhilfe', t('nav.sozialhilfe'), t('behoerdenInstrument.zuFinanzenSub'), () => onNavigate('sozialhilfe'))));
+      zeilenKnopf('sozialhilfe', t('nav.sozialhilfe'), t('behoerdenInstrument.zuFinanzenSub'), () => onNavigate('sozialhilfe'))),
+    // Faden 2: Mietbeiträge, nur wo der Wohnkanton ein Programm hat (data/mietzinsbeitraege.js, wie die Tür bei Wohnen).
+    zurMiete && PROGRAMM_KANTONE.includes(wohnkanton) && fadenZeile('faeden-leistungen',
+      faden('mietbeitraege', t('faeden.mietbeitraegeWohnen'), () => onNavigate('mietzins'))));
 
   // 2 · Gang-Karte: der gewählte Gang mit Haken und Weg; die Leiste erreicht jeden Gang auch ohne Bild.
   const g = gaenge.liste[Math.min(gangIndex, gaenge.liste.length - 1)];
@@ -315,6 +328,10 @@ const BehoerdenKapitel = ({ palette, t, behoerden, allData, onNavigate, checked 
           gangName(t, g),
           g.vorschlag && h('small', { style: { display: 'block', fontSize: text.xs, color: palette.mid, fontWeight: weight.normal } }, t('behoerdenInstrument.vorschlag')))),
       g.weg && weg(t(g.wegKey), () => onNavigate(g.weg), 'gang-' + g.id)),
+    // Faden 4: die Wohnsitzbestätigung gilt für die Adresse bei Wohnen.
+    g.id === 'wohnsitzbestaetigung' && h('div', { 'data-teil': 'faden-wohnsitz' },
+      adresse && h('p', { style: { ...satz, margin: space.xs + 'px 0 0' } }, t('faeden.fuerAdresse', { adresse })),
+      fadenZeile('faeden-wohnsitz', faden('wohnsitz', t(adresse ? 'faeden.adresseBeiWohnen' : 'faeden.adresseErgaenzen'), zuWohnen))),
     h('p', { style: { ...klein, margin: space.xs + 'px 0 0' } }, t('behoerdenInstrument.vonErledigt', { n: gaenge.erledigt, total: gaenge.total }) + ' ' + t('behoerdenZuhause.fensterTipp')),
     // Dritte Runde geprüft: auf 375 px passen fünf Knöpfe nicht in eine Zeile; seitlich schieben versteckte zwei Gänge.
     // Darum bricht die Leiste um (alle fünf bleiben sichtbar), mit knapperem Innenabstand.
@@ -351,7 +368,13 @@ const BehoerdenKapitel = ({ palette, t, behoerden, allData, onNavigate, checked 
       randZahl(feldName(t, 'legalRepresentative') + (beistand ? ': ' + beistand : '')),
       randSatz(beistand ? telefon : t('wohnenKopf.nochLeer')),
       zeile(telefon && h('a', { href: 'tel:' + telefon.replace(/[^+\d]/g, ''), className: 'mp-link', style: { ...linkStil(palette), display: 'inline-flex', alignItems: 'center', minHeight: '44px', fontSize: text.sm } }, t('wohnenKopf.anrufen') + ' ›'),
-        aendern('legalRepresentative', beistand ? 'aendern' : 'ergaenzen'))),
+        aendern('legalRepresentative', beistand ? 'aendern' : 'ergaenzen')),
+      // Faden 3: Streit um die Miete geht zuerst an die Schlichtungsbehörde. Nur zur Miete.
+      zurMiete && onNavigate && h('div', { 'data-teil': 'faden-schlichtung' },
+        randSatz(t('faeden.schlichtung')),
+        fadenZeile('faeden-schlichtung',
+          faden('mietesteigt', t('nav.mietesteigt'), () => onNavigate('mietesteigt')),
+          faden('wohnunggekuendigt', t('nav.wohnunggekuendigt'), () => onNavigate('wohnunggekuendigt'))))),
     randStueck('fall-der-faelle', 'edit',
       randZahl(t('behördenStatus.will') + ': ' + (testament || t('behoerdenInstrument.nichtErfasst'))),
       randSatz(t('behoerdenInstrument.fallSatz')),
@@ -368,6 +391,11 @@ const BehoerdenKapitel = ({ palette, t, behoerden, allData, onNavigate, checked 
     gemeinde.state === 'keinePlz' && h('p', { style: { ...klein, margin: '2px 0 0' } }, t('behoerdenZuhause.gemeinde.plzFehlt', { wohnen: wohnenName })),
     gemeinde.state === 'mehrdeutig' && h('p', { style: { ...klein, margin: '2px 0 0' } }, t('behoerdenZuhause.gemeinde.mehrdeutig', { wohnen: wohnenName })),
     h('p', { 'data-teil': 'gemeinde-satz', style: { ...satz, margin: space.xs + 'px 0 0' } }, t('behoerdenZuhause.gemeinde.satz')),
+    // Faden 1: die Wohnadresse, von der die Gemeinde kommt, und die Wege zurück zu Wohnen und zum Umzug.
+    adresse && h('p', { 'data-teil': 'gemeinde-adresse', style: { ...satz, margin: space.xs + 'px 0 0' } }, t('faeden.wohnadresse', { adresse })),
+    adresse && fadenZeile('faeden-gemeinde',
+      faden('adresse', t('faeden.adresseBeiWohnen'), zuWohnen),
+      faden('umzug', t('faeden.umzugMelden'), () => onNavigate('umzug'))),
     h('div', { style: { display: 'flex', gap: space.md + 'px', flexWrap: 'wrap', alignItems: 'center' } },
       // Projektbauteil für externe Links (rel immer gesetzt, Zeichen und Ankündigung «neuer Tab»); der Hostname steht
       // dabei, damit sichtbar ist, wohin der Link führt (Sicherheitsprüfung 23.11.2026).
