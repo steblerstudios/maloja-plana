@@ -1,6 +1,7 @@
 # Erklärseite «Familie und Geld» · Konzept · 30.11.2026
 
 **Stand:** Konzept, nicht gebaut. Gebaut wird erst nach ausdrücklichem Ja von Stebler Studios.
+**Entscheide:** 06.12.2026 Zuschnitt eng, «Kinder und Geld» (offene Frage 1). Fragen 2–6 offen.
 **Herkunft:** Kandidat Nr. 4 aus «Wo etwas fehlt» (`docs/entscheide/app-ueberblick-2026-11.md`, Zeile 148):
 Bereich Basis, 24 Verweise im Code, spiegelt die App-Seiten `eo`, `kind`, `heirat`, `trennung`, `adoption`.
 **Gesetzesstand der Prüfung:** Fedlex-Fassungen, per SPARQL am 30.11.2026 als neueste geltende ermittelt und
@@ -299,9 +300,11 @@ aufgreifen; das bleibt hier draussen.
 
 ## (g) Offene Fragen an Stebler Studios
 
-1. **Zuschnitt:** eng «Kinder und Geld» (Vorschlag) oder breit «Familie und Geld» mit Heirat und Scheidung? Bei
-   eng: soll «Heiraten und Trennen» (Name, gemeinsame Steuer, Eheschutz, Splitting, Vorsorgeausgleich) als eigener
-   späterer Kandidat auf die Liste?
+1. ~~**Zuschnitt:** eng «Kinder und Geld» (Vorschlag) oder breit «Familie und Geld» mit Heirat und Scheidung?~~
+   **Entschieden 06.12.2026, Stebler Studios: eng** («ok ja dann eng»), also «Kinder und Geld» ohne Heirat; von
+   der Trennung nur der Teil Kinder und Unterhalt. «Heiraten und Trennen» (Name, gemeinsame Steuer, Eheschutz,
+   Splitting, Vorsorgeausgleich) ist ein möglicher späterer Kandidat; ob er auf die Liste kommt, ist nicht
+   entschieden.
 2. **Adresse:** `/familie/` oder `/kinder-und-geld/`? Einmal gesetzt, wird sie nie mehr verschoben.
 3. **Adoption:** eigener Teil 4 (Vorschlag) oder nur ein Satz in Teil 1, weil sie selten ist?
 4. **Vierte Karte** «Geburts- und Adoptionszulagen» im Atlas: wünschenswert oder nicht?
