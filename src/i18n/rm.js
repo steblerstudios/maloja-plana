@@ -3316,6 +3316,13 @@ export default {
     geraetUnbekannt: 'Quest apparat n\'ha betg pudì vegnir identifitgà cun segirezza. Perquai stattan qua tut ils camins — quel dretg è tranter els.',
     andereZeigen: 'Mussar ils camins per auters apparats',
     andereVerbergen: 'Zuppentar ils auters apparats',
+    // TODO(rm): provisorisch — Gegenlese (Install-Führung, 28.11.2026)
+    fuehrung: {
+      alsFuehrung: 'Pass per pass',
+      alsListe: 'Tut ils pass sco glista',
+      vonVorn: 'Da nov',
+      bildHinweis: 'Il maletg mussa mo nua tutgar. Tenor la versiun para il buttun auter — decisiv è il text.',
+    },
 
     geraet: {
       ios: 'iPhone ed iPad',
