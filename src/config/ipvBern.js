@@ -1,4 +1,4 @@
-// Prämienverbilligung (IPV) Kanton Bern — amtliche Stufentabelle, Jahr 2026 (K31).
+// Prämienverbilligung (IPV) Kanton Bern — amtliche Stufentabelle, Jahre 2026 und 2027 (K31).
 // Nur BE rechnet hiermit; alle anderen Kantone bleiben in calculateIPV unverändert.
 // Belege (abgerufen 20.09.2026), Wortlaute in docs/sources/ipv-kantone-2026.md, Abschnitt BE:
 //   KKVV (BSG 842.111.1, Stand 01.12.2025) Art. 9 Abs. 1: «Vom Reinvermögen sind für jedes
@@ -16,6 +16,29 @@
 //     die Anspruchsgrenzen 35'000 / 45'000 und die vollständigen Gemeindelisten R1/R2.
 //   ASV, «Informationen zur Prämienverbilligung 2026»: Bruttovermögen über 750'000 →
 //     keine automatische Prüfung; Konkubinat mit gemeinsamem Kind rechnet wie ein Ehepaar.
+// Belege 2027 (abgerufen 29.11.2026, gelesen mit pdftotext -layout bzw. als JSON):
+//   KKVV, BSG 842.111.1, «Zukünftige Version in Kraft ab: 01.01.2027 (Beschlussdatum:
+//     28.10.2026)», https://www.belex.sites.be.ch/app/de/texts_of_law/842.111.1 (Text über
+//     https://www.belex.sites.be.ch/api/de/texts_of_law/842.111.1/versions/3506/show_as_json).
+//     Gegenüber der Fassung 01.12.2025 geändert: Art. 10a Abs. 1 lit. d «zwischen 25'001 und
+//     36'000 Franken» (vorher 35'000), Art. 10a Abs. 3 «zwischen 36'001 und 50'000 Franken
+//     * 33.50 30 28» (vorher 35'001–45'000), Art. 10d Abs. 1 «Kinder erhalten 80 Prozent der
+//     Prämie verbilligt, wenn das massgebende jährliche Familieneinkommen 50'000 Franken nicht
+//     übersteigt» (vorher 45'000). UNVERÄNDERT (Textvergleich beider Fassungen): Art. 9 Abs. 1
+//     «17'000 Franken», Art. 9 Abs. 2 «fünf Prozent» und die Abzüge 13'000 / 9'750 / 2'200 /
+//     15'000 …, die Monatsbeträge 221/147/107/67 · 196/132/96/60 · 183/123/89/56, Art. 7,
+//     Art. 13 Abs. 2 lit. i (14'000) und lit. l (750'000).
+//   ASV, «Berechnungsschema — Gültig ab 1. Januar 2027» (PDF, geändert 25.11.2026),
+//     https://www.asv.dij.be.ch/content/dam/asv_dij/dokumente/de/pr%C3%A4mienverbilligung--informationen/Berechnungsschema%202027_de.pdf
+//     Stufen «bis 9'000 / bis 17'000 / bis 25'000 / bis 36'000 / bis 50'000 Franken»,
+//     Anspruchsgrenzen «nicht höher als Fr. 36'000» bzw. bei Familien «Fr. 50'000»,
+//     Kinder bis 18 «124.65» (R1) · «110.90» (R2) · «104.00» (R3) — der Betrag aus Art. 10d.
+//     Sozialabzüge und Vermögensfreibetrag wie 2026. Die R2-Liste führt neu «Clairval»;
+//     Reutigen fehlt weiter (REGION_STRITTIG bleibt).
+//   ASV, «Informationen zur Prämienverbilligung — Gültig ab 1. Januar 2027» (PDF, erstellt
+//     18.11.2026), https://www.asv.dij.be.ch/content/dam/asv_dij/dokumente/de/pr%C3%A4mienverbilligung--informationen/Informationsblatt%202027_de.pdf
+//     — «Bruttovermögen von mehr als Fr. 750'000» und «korrigiertes Reineinkommen … weniger als
+//     Fr. 14'000» weiterhin Antragsfälle; Konkubinat mit gemeinsamem Kind wie Ehepaar.
 import { getRegion } from '../data/praemienRegionen.js';
 import {
   vermoegenSumme, einkommenJahr, rohesEinkommenJahr, geburtsjahr, praemieJahr,
@@ -50,6 +73,28 @@ export const IPV_BE = {
   abzug: { ehepaar: 13000, alleinerziehend: 9750, alleinstehend: 2200, kind: [15000, 12500], kindWeitere: 10000 },
 };
 
+// Werte 2027 (Belege 2027 oben). Geändert haben nur die oberen Stufengrenzen, die
+// Anspruchsgrenzen und der Kinderbetrag; alles Übrige bestätigen KKVV 2027 und Schema 2027.
+export const IPV_BE_2027 = {
+  ...IPV_BE,
+  jahr: 2027,
+  // Schema 2027: «bis 9'000 / bis 17'000 / bis 25'000 / bis 36'000 / bis 50'000 Franken».
+  stufen: [9000, 17000, 25000, 36000, 50000],
+  // Schema 2027 «nicht höher als Fr. 36'000» / Familien «nicht höher als Fr. 50'000»;
+  // KKVV 2027 Art. 10a Abs. 1 lit. d und Abs. 3, Art. 10d Abs. 1.
+  grenze: { ohneKinder: 36000, mitKindern: 50000 },
+  // Schema 2027, «Kinder bis 18 Jahre»: 124.65 / 110.90 / 104.00.
+  kinder: { 1: 124.65, 2: 110.9, 3: 104 },
+};
+
+// Werte je Anspruchsjahr, gewählt nach dem Kalenderjahr (Muster wie IPV_SZ_JAHRE). Fehlt ein
+// Jahr, rechnet die App nicht — für 2028 erst eintragen, wenn KKVV und Schema publiziert sind.
+export const IPV_BE_JAHRE = { 2026: IPV_BE, 2027: IPV_BE_2027 };
+
+export function beWerte(jahr = new Date().getFullYear()) {
+  return IPV_BE_JAHRE[jahr] || null;
+}
+
 // Prämienregion einer Gemeinde. Rechtlich massgebend ist die BAG-Zuteilung (KKVV Art. 10
 // Abs. 5) — dieselbe Tabelle, die src/data/praemienRegionen.js trägt. Das Berechnungsschema
 // des ASV druckt die Listen zusätzlich ab; ein Test hält beide gegeneinander.
@@ -70,8 +115,9 @@ export function beRegion(bfsNr) {
 // Massgebendes Einkommen nach KKVV Art. 9 Abs. 2. `reineinkommen` ist das (genäherte)
 // korrigierte Reineinkommen im Jahr, `vermoegen` das Reinvermögen, `mitglieder` die Zahl
 // der Familienmitglieder, `kinderZahl` die der zur Familie zählenden Kinder.
-export function beMassgebendesEinkommen({ reineinkommen, vermoegen, mitglieder, kinderZahl, verheiratet = false }) {
-  const p = IPV_BE;
+// `werte`: Datensatz des Anspruchsjahres (Vorgabe 2026).
+export function beMassgebendesEinkommen({ reineinkommen, vermoegen, mitglieder, kinderZahl, verheiratet = false, werte = IPV_BE }) {
+  const p = werte;
   const korrVermoegen = Math.max(0, Math.max(0, vermoegen) - p.vermoegen.freibetragProKopf * mitglieder);
   let abzug = verheiratet ? p.abzug.ehepaar : kinderZahl > 0 ? p.abzug.alleinerziehend : p.abzug.alleinstehend;
   for (let i = 0; i < kinderZahl; i++) abzug += p.abzug.kind[i] ?? p.abzug.kindWeitere;
@@ -85,8 +131,8 @@ export function beMassgebendesEinkommen({ reineinkommen, vermoegen, mitglieder, 
 // genannten Zahl. Die KKVV schreibt «unter 9000» und dann «zwischen 9001 und 17'000» und
 // lässt damit genau den Wert 9'000 ungeregelt; die App folgt der Tabelle des Amts, das die
 // Verfügung erlässt. Betrifft nur diesen einen Punkt.
-export function ipvBernRechnen({ region, personen, me }) {
-  const p = IPV_BE;
+export function ipvBernRechnen({ region, personen, me, werte = IPV_BE }) {
+  const p = werte;
   const kinderZahl = personen.filter((c) => c === 'k').length;
   const grenze = kinderZahl > 0 ? p.grenze.mitKindern : p.grenze.ohneKinder;
   const me0 = Math.max(0, me);
@@ -139,10 +185,13 @@ export function ipvBernRechnen({ region, personen, me }) {
 export function ipvBern(data, hh, ipvData, youngAdultsCount, orientierung, lookupPLZ) {
   const b = data.basis || {};
   const f = data.finanzen || {};
-  const jahr = IPV_BE.jahr;
-  // Die App rechnet nur für das Jahr, dessen Werte belegt sind. Ab dem 01.01. des Folgejahres
-  // lieber keine Zahl als eine aus veralteten Stufen (die KKVV wird jährlich angepasst; das
-  // Berechnungsschema 2027 war am 20.09.2026 noch nicht publiziert).
+  // Anspruchsjahr = laufendes Kalenderjahr (beWerte). 2027 ist seit 29.11.2026 eingetragen
+  // (KKVV 2027, Schema 2027). Für ein Jahr ohne Eintrag lieber keine Zahl als eine aus
+  // veralteten Stufen — die KKVV wird jährlich angepasst.
+  const p = beWerte();
+  if (!p) return orientierung('jahr');
+  const jahr = p.jahr;
+  // Zweite Sicherung, falls je ein Datensatz eines vergangenen Jahres hereingereicht wird.
   if (jahrVorbei(jahr)) return orientierung('jahr');
   // Konkubinat: «Leben Sie unverheiratet mit Ihrem Partner/Ihrer Partnerin im gleichen Haushalt
   // und haben mindestens ein gemeinsames Kind, dann wird die Berechnung der Prämienverbilligung
@@ -190,7 +239,7 @@ export function ipvBern(data, hh, ipvData, youngAdultsCount, orientierung, looku
   // 750'000 ist in BE KEIN Ausschluss, sondern der Punkt, ab dem der Kanton nicht mehr
   // automatisch prüft (Informationsblatt 2026, S. 2 — dieselbe Liste wie beim kleinen
   // Einkommen). Darum ein eigener Grund statt «über der kantonalen Grenze».
-  if (vermoegen > IPV_BE.vermoegen.bruttoGrenze) return orientierung('vermoegenAntrag');
+  if (vermoegen > p.vermoegen.bruttoGrenze) return orientierung('vermoegenAntrag');
   // KKVV Art. 6 Abs. 4 lit. i rechnet die Säule 3a dem Reineinkommen zu — aber nur BIS ZUM
   // «nach Bundesrecht zulässigen Maximalbetrag für unselbständig Erwerbstätige» (Wortlaut an
   // der Quelle gelesen, 23.09.2026). Das Nettoeinkommen der App trägt sie bereits voll, die
@@ -231,9 +280,9 @@ export function ipvBern(data, hh, ipvData, youngAdultsCount, orientierung, looku
   // Deckel ging dabei ganz verloren. Zusätzlich wurde die 3a doppelt gezählt; in einer
   // Stufentabelle kostet ein Franken Differenz eine ganze Stufe, bis CHF 888 im Jahr.)
   const reineinkommen = einkommenJahr(f, SAEULE_3A.bisBundesMaximum, jahre);
-  const me = beMassgebendesEinkommen({ reineinkommen, vermoegen, mitglieder: 1 + kinderZahl, kinderZahl });
+  const me = beMassgebendesEinkommen({ reineinkommen, vermoegen, mitglieder: 1 + kinderZahl, kinderZahl, werte: p });
 
-  const r = ipvBernRechnen({ region, personen: ['e', ...kinderJahre.map(() => 'k')], me });
+  const r = ipvBernRechnen({ region, personen: ['e', ...kinderJahre.map(() => 'k')], me, werte: p });
   const cantonData = { ...ipvData, maxIncome: r.grenze };
   // KKVV Art. 10 Abs. 1: «Die Prämie wird höchstens bis zu ihrem effektiven Umfang verbilligt.»
   // Der Deckel gilt PRO PERSON. Die App kennt nur die Prämie der erwachsenen Person, also wird
@@ -258,7 +307,7 @@ export function ipvBern(data, hh, ipvData, youngAdultsCount, orientierung, looku
   // zählenden Kinder hat und ein korrigiertes Reineinkommen unter 14'000 ausweist, muss die
   // Überprüfung bis 31.12. selbst beantragen (Informationsblatt 2026, S. 2). Genau die ärmste
   // Gruppe — wer sich hier auf «automatisch» verlässt, verliert den ganzen Anspruch.
-  const antragNoetig = !kinderZahl && reineinkommen < IPV_BE.antragUnterEinkommen;
+  const antragNoetig = !kinderZahl && reineinkommen < p.antragUnterEinkommen;
   return ergebnisMitAnspruch({
     ...gemeinsam, annual, maxAnnual, youngAdultsCount,
     noteKey: antragNoetig ? 'ipv.beAntragNoetig' : ipvData.noteKey,
