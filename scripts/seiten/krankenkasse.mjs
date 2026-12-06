@@ -94,6 +94,8 @@ export const KRANKENKASSE = {
     },
     {
       id: 'franchise',
+      // Knopf je Teil (06.12.2026, Stebler Studios im Durchgang der Vorschlagsliste): was die Grundversicherung zahlt.
+      app: { ansicht: 'kvg', text: 'Leistungen und Franchise' },
       titel: '3. Warum gibt es Franchise und Selbstbehalt?',
       bild: '<!--FIG:kostenteil-->',
       kurz: 'Je höher die Franchise, desto tiefer die Prämie, denn Sie nehmen dem Topf etwas ab. Danach zahlen Sie {{selbstbehalt.satz}} % jeder Rechnung, bis höchstens {{selbstbehalt.max}} Franken im Jahr; der Spitalbeitrag und gewisse Medikamente liegen ausserhalb dieses Dachs. [[q:kvg]]',

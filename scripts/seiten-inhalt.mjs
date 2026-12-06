@@ -695,6 +695,8 @@ export const SEITEN = [
     abschnitte: [
       {
         id: 'voraussetzungen',
+        // Knopf je Teil (06.12.2026, Stebler Studios im Durchgang der Vorschlagsliste): der Weg zur IV.
+        app: { ansicht: 'iv', text: 'Krankheit und IV' },
         bild: `<ol class="zeit kern" role="list" aria-label="Was vorausgesetzt ist">
           <li><span class="jahr">AHV oder IV</span><span class="was">eine Rente, eine Hilflosenentschädigung oder ein länger laufendes Taggeld der IV</span></li>
           <li><span class="jahr">Schweiz</span><span class="was">Wohnsitz und gewöhnlicher Aufenthalt hier</span></li>
@@ -1037,6 +1039,8 @@ export const SEITEN = [
       },
       {
         id: 'mehr',
+        // Knopf je Teil (06.12.2026, Stebler Studios im Durchgang der Vorschlagsliste): Angehörige pflegen.
+        app: { ansicht: 'pflege', text: 'Angehörige pflegen' },
         bild: `<div class="kern">
           <p class="unter" id="zusatz">Was im Alter dazukommen kann:</p>
           <ul class="chips" role="list" aria-labelledby="zusatz">

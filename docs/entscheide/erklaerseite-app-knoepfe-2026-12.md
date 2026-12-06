@@ -54,7 +54,15 @@ keine Umleitung (geprüft 06.12.2026).
 - `/arbeitslosigkeit/` · 2 → `stelleverloren`, Text «Stelle verloren: RAV, Versicherungen, Vorsorge»
 - `/krankenkasse/` · 6 → `kvgwechsel`, Text «Krankenkasse vergleichen und wechseln»
 
-## Vorschlag für bestehende Seiten — die übrigen drei warten weiter auf Ja
+Im Durchgang der übrigen drei Vorschläge (06.12.2026) ebenfalls Ja, auch bei den beiden, die hier als «unsicher»
+standen und gegen die Claude abgeraten hatte (EL Teil 1 handelt von den nötigen Renten, nicht von der IV;
+AHV Teil 5 von EL, Hilflosenentschädigung und Pensionskasse, nicht von der Pflege durch Angehörige):
+
+- `/krankenkasse/` · 3 → `kvg`, Text «Leistungen und Franchise»
+- `/ergaenzungsleistungen/` · 1 → `iv`, Text «Krankheit und IV»
+- `/ahv-pensionierung/` · 5 → `pflege`, Text «Angehörige pflegen»
+
+## Die Vorschlagsliste, wie sie Stebler Studios vorlag (alle fünf eingebaut)
 
 Nur Teile, deren Werkzeug **ein anderes** ist als das des Knopfs «Beispiel ansehen» der Seite. Wo es dasselbe wäre
 (z. B. `/steuern/` Teil 3 → `tax`, `/sozialhilfe/` Teil 3 → `sozialhilfe`), bringt ein zweiter Knopf nichts.

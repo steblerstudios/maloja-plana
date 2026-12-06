@@ -19,7 +19,10 @@ import { VALID_VIEWS, UMLEITUNGEN } from '../utils/hashRouter.js';
 const ERWARTET = {
   // Stebler Studios 06.12.2026, «Ja, die zwei klaren» (Vorschlagsliste docs/entscheide/erklaerseite-app-knoepfe-2026-12.md).
   arbeitslosigkeit: { anmelden: 'stelleverloren' },
-  krankenkasse: { nachbar: 'kvgwechsel' },
+  krankenkasse: { nachbar: 'kvgwechsel', franchise: 'kvg' },
+  // Stebler Studios 06.12.2026, Durchgang der übrigen drei Vorschläge: alle Ja.
+  ergaenzungsleistungen: { voraussetzungen: 'iv' },
+  'ahv-pensionierung': { mehr: 'pflege' },
 };
 
 const WURZEL = process.cwd();
