@@ -197,6 +197,12 @@ export function ipvGraubuenden(data, hh, ipvData, youngAdultsCount, orientierung
   const jahr = IPV_GR.jahr;
   // Die Richtprämien setzt die Regierung jährlich fest (Art. 7 Abs. 1 [1]); die Wegleitung 2027
   // lag am 28.09.2026 nicht vor. Ab dem 01.01. des Folgejahres lieber keine Zahl.
+  // 2027 geprüft am 29.11.2026: Richtprämien 2027 NICHT publiziert. SVA GR
+  // (https://www.sva.gr.ch/praemienverbilligung.html): «ipv_wegleitung_d.pdf» ist weiterhin die Wegleitung
+  // 2026 (PDF vom 05.01.2026); neu ist nur die Gemeindeliste «Prämienregionen Jahr 2026 + 2027» (PDF vom
+  // 06.11.2026), ohne Beträge. VOzKPVG (gr-lex, BR 542.120): keine künftige Version. Die Richtprämien selbst aus
+  // BAG-Durchschnitt − 10 % (Art. 17 [2]) zu rechnen, wäre eine eigene Herleitung statt des Regierungsbeschlusses
+  // — darum nichts eingetragen.
   if (jahrVorbei(jahr)) return orientierung('jahr');
   if (mehrereErwachsene(hh, b)) return orientierung('haushalt');
   // Alter nach Jahrgang: der Online-Rechner der SVA [5] führt 2026 «junge Erwachsene (Jahrgang

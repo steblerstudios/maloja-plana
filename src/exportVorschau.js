@@ -120,9 +120,8 @@ function briefKategorien(q) {
   if (hatWert(b.firstName) || hatWert(b.middleName) || hatWert(b.lastName) || hatWert(b.fullName)) out.push({ id: 'name' });
   if (hatWert(w.address) || hatWert(w.postalCode) || hatWert(w.city)) out.push({ id: 'adresse' });
   switch (q.templateKey) {
-    case 'taxExtension':
-      if (hatWert(b.canton) || hatWert(w.canton)) out.push({ id: 'kanton' });
-      break;
+    // taxExtension: der Brief nennt nur Name, Adresse und Steuerjahr — keinen Kanton. Die Zeile
+    // «Kanton» stand hier bis 29.11.2026 und nannte etwas, das gar nicht im Brief steht (Briefe-Prüfung).
     case 'insuranceSwitch':
       if (hatWert(v.kkInsurer) || hatWert(v.policyNumber)) out.push({ id: 'versicherung' });
       break;
