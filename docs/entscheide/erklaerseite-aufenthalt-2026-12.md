@@ -227,6 +227,8 @@ Datei im Repo mit `pruefenBis`, weil die SEM-Zahlen monatlich wechseln (Vorschla
   Seite, sondern später auf `/asyl/`.
 - **G2 Adresse und Titel:** `/aufenthalt/` mit «Aufenthalt in der Schweiz: Bewilligung, Niederlassung, Einbürgerung»?
   (Eine Adresse bleibt für immer; der Server leitet nicht weiter.)
+  **Entschieden 06.12.2026, Stebler Studios («Ja, /aufenthalt/»):** Adresse `/aufenthalt/`, `pfad: 'aufenthalt'`.
+  Der Titel bleibt Arbeitstitel bis zum Bau.
 - **G3 Wegzug:** gehört Teil 8 auf diese Seite, oder reicht der App-Ablauf? (Wegzug betrifft auch Schweizerinnen
   und Schweizer; der Teil hier spräche nur von der Bewilligung.)
 - **G4 Atlas-Karten:** welche der vier bauen? Vorschlag: C, Einbürgerungen, Ausweis F und Arbeit (alle drei nur
