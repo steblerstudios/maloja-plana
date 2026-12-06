@@ -855,6 +855,8 @@ export const SEITEN = [
       },
       {
         id: 'anmelden',
+        // Knopf je Teil (06.12.2026, Stebler Studios «Ja, die zwei klaren»): der Ablauf «Stelle verloren».
+        app: { ansicht: 'stelleverloren', text: 'Stelle verloren: RAV, Versicherungen, Vorsorge' },
         bild: `<ol class="zeit kern" role="list" aria-label="Der Weg zum Taggeld">
           <li><span class="jahr">Kündigung</span><span class="was">schon jetzt Stellen suchen und die Bemühungen festhalten</span></li>
           <li><span class="jahr">Anmeldung</span><span class="was">beim RAV, spätestens am ersten Tag, für den Sie Taggeld wollen</span></li>
