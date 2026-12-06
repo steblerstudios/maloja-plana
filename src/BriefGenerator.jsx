@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useContext } from 'react';
 import { useIsMobile } from './hooks/useIsMobile.js';
 import { PageTitle } from './components/Heading.jsx';
-import { getLetterTemplates, generateLetter, getFristInfo, getJobOptions, briefCanRender, BRIEF_ANGABEN, leseAngaben, angabenEingetippt, feldSichtbar, rechtsvorschlagFrist, klageFrist336b, brauchtZustimmungFamilienwohnung } from './briefGenerator.js';
+import { getLetterTemplates, generateLetter, getFristInfo, getJobOptions, briefCanRender, BRIEF_ANGABEN, leseAngaben, angabenEingetippt, feldSichtbar, rechtsvorschlagFrist, klageFrist336b, brauchtZustimmungFamilienwohnung, briefVorbelegung } from './briefGenerator.js';
 import { istVorbei, heuteIso } from './utils/fristen.js';
 import { kvgKuendigungsTermin, zeigeSemesterHinweis } from './utils/festeFristen.js';
 import { formatDE } from './utils/helpers.js';
@@ -25,7 +25,8 @@ const FRIST_TEMPLATES = ['wageClaim', 'unpaidWage'];
 const JOB_TEMPLATES = ['wageClaim', 'unpaidWage', 'workReference', 'dismissalObjection'];
 // Deploy-Gate 27.09.2026 (Rechts-Prüfer): der rm-Brieftext dieser vier ist noch nicht
 // gegengelesen → der BRIEF kommt auf Deutsch, die Ansicht bleibt rätoromanisch.
-// Mahnung-Briefe (27.09.2026): rm-Fassung fehlt noch ganz → gleich behandelt.
+// Mahnung-Briefe (27.09.2026): gleich behandelt. Die rm-Texte liegen inzwischen vor (Prüfung
+// 29.11.2026), sind aber wie die vier oben noch nicht rechtlich gegengelesen.
 const BRIEF_DEUTSCH_BEI_RM = ['workReference', 'dismissalObjection', 'debtObjection', 'deathNotice', 'paymentReminder', 'claimDispute', 'installmentRequest'];
 // Übersetzer für den BRIEF (nicht die Ansicht). `geladen` nur für Unit-Tests.
 export function briefUebersetzer({ lang, anrede, selected, t, geladen }) {
@@ -230,9 +231,12 @@ const BriefGenerator = ({ palette, t, data, onNavigate, initialTemplate, initial
   // sonst bleibt es bei der Hauptanstellung und die Auswahl erscheint gar nicht.
   const [jobKey, setJobKey] = useState('main');
 
+  // Eigene Wahl per Karte schlägt die Vorwahl (Browser-Prüfung 29.11.2026): wer aus dem Umzug kam und
+  // die Mietkündigung danach selbst anklickt, bekam sonst weiter die leeren Umzug-Angaben statt des Profils.
+  const eigeneWahlRef = useRef(false);
   // Kommt der Aufruf vom Befund („→ nächster Schritt"), ist eine Vorlage vorgewählt.
   useEffect(() => {
-    if (initialTemplate) { setSelected(initialTemplate); setPreview(false); setPrinted(false); setReminderAdded(false); }
+    if (initialTemplate) { eigeneWahlRef.current = false; setSelected(initialTemplate); setPreview(false); setPrinted(false); setReminderAdded(false); }
   }, [initialTemplate]);
 
   // Vorwahl aus einem Ablauf («→ Brief: Rechtsvorschlag erheben»): die Ansicht hat nur eine
@@ -272,8 +276,12 @@ const BriefGenerator = ({ palette, t, data, onNavigate, initialTemplate, initial
   const [angaben, setAngaben] = useState(() => (initialTemplate && initialAngaben ? { ...initialAngaben } : {}));
   // Ausnahme: die vorgewählte Vorlage übernimmt, was der Ablauf mitgibt (Zustelldatum aus
   // «Betreibung erhalten», 27.09.2026) — eine Rechnung, ein Datum.
+  // Eigene Wahl: was das Profil schon weiss, steht prüfbar im Feld (briefVorbelegung, z. B. Wohnung
+  // und Vermieterschaft der Mietkündigung). `data` bewusst NICHT in den Abhängigkeiten: eine
+  // Profiländerung im Hintergrund soll Eingetipptes nicht überschreiben.
   useEffect(() => {
-    setAngaben(selected && selected === initialTemplate && initialAngaben ? { ...initialAngaben } : {});
+    setAngaben(selected && !eigeneWahlRef.current && selected === initialTemplate && initialAngaben ? { ...briefVorbelegung(selected, data), ...initialAngaben } : briefVorbelegung(selected, data));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selected, initialTemplate, initialAngaben]);
   // Für den Reklamationsbrief: vom Nutzer gewählte Belege (kein Auto-Raten).
   const [belegIds, setBelegIds] = useState([]);
@@ -340,7 +348,7 @@ const BriefGenerator = ({ palette, t, data, onNavigate, initialTemplate, initial
     },
       templates.map(tmpl => React.createElement('button', {
         key: tmpl.key,
-        onClick: () => { setSelected(tmpl.key); setPreview(false); setPrinted(false); setBelegIds([]); setReasons([]); setReminderAdded(false); setExportVorschau(false); setSprung((n) => n + 1); },
+        onClick: () => { eigeneWahlRef.current = true; setSelected(tmpl.key); setAngaben(briefVorbelegung(tmpl.key, data)); setPreview(false); setPrinted(false); setBelegIds([]); setReasons([]); setReminderAdded(false); setExportVorschau(false); setSprung((n) => n + 1); },
         'aria-pressed': selected === tmpl.key,
         style: {
           padding: '16px 16px', background: selected === tmpl.key ? palette.up : palette.surface,

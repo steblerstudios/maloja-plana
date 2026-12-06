@@ -5914,6 +5914,11 @@ export default {
       zustimmungText: 'Jau dun explicitamain mes consentiment a questa disditga sco conjugada, conjugà, partenaria registrada u partenari registrà (OR art. 266m).',
         // TODO(rm): provisorisch — Gegenlese (Übersetzung aus de, 16.11.2026)
       zustimmungUnterschrift: 'Num, lieu, data e suttascripziun',
+      // TODO(rm): provisorisch — Gegenlese (Briefe-Prüfung 29.11.2026)
+      felder: {
+        mietobjekt: { label: 'Abitaziun disditga (via e numer)', hilfe: 'L’abitaziun che vegn disditga. Sch’il profil cuntegna gia la nova adressa, inscriva qua la veglia.' },
+        vermieter: { label: 'Locatur u administraziun', hilfe: 'Tgi che dat a fit l’abitaziun disditga, betg il nov locatur.' },
+      },
         // TODO(rm): provisorisch — Gegenlese (Übersetzung aus de, 16.11.2026)
       hinweis: {
         title: 'Avant la spediziun',
@@ -6019,6 +6024,9 @@ export default {
       rmDeutsch: 'Quest brev n’è anc betg vegnì controllà per rumantsch. Il brev sez vegn perquai fatg per tudestg.',
     },
     ablaufLink: {
+      // TODO(rm): provisorisch — Gegenlese (Briefe-Prüfung 29.11.2026)
+      unpaidWage: 'Brev: pretender la paja nunpajada',
+      kkReklamation: 'Brev: contestar in quint da prestaziuns',
       workReference: 'Brev: dumandar in attestat da lavur', // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
       dismissalObjection: 'Brev: protesta cunter la disditga', // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
       debtObjection: 'Brev: far opposiziun cunter in cumond da pajament', // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
@@ -6098,6 +6106,7 @@ export default {
       title: 'Far opposiziun (Rechtsvorschlag)', // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
       description: 'Contestar in cumond da pajament — entaifer 10 dis suenter la consegna, senza motivaziun.', // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
       felder: {
+        betreibungsamt: { label: 'Uffizi da scussiun (stat sin il cumond da pajament)', hilfe: 'Preimplenì ord il chapitel Autoritads. Decisiv è l’uffizi che stat sin il cumond da pajament.' }, // TODO(rm): provisorisch — Gegenlese (Briefe-Prüfung 29.11.2026)
         betreibungsnummer: { label: 'Numer da la scussiun (stat sin il cumond da pajament)' }, // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
         zustelldatum: { label: 'Di da la consegna dal cumond da pajament' }, // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
         glaeubiger: { label: 'Partida che scuda (stat sin il cumond da pajament)' }, // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)

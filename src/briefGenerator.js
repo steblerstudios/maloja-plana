@@ -329,16 +329,28 @@ export function getLetterTemplates(t, data) {
 
 // ─── Field extraction helpers ─────────────────────────────
 
-function getLeaseTerminationFields(data, t) {
+// Briefe-Prüfung 29.11.2026: Wohnung und Vermieterschaft sind im Briefgenerator prüf- und
+// änderbar (BRIEF_ANGABEN.leaseTermination). Grund: die App kennt nur EINE Adresse — wer im
+// Umzug-Ablauf schon die neue erfasst hat, kündigte sonst die neue Wohnung. Steht der Schlüssel
+// in den Angaben, gilt er (leer → «[bitte ergänzen]»); fehlt er, gilt das Profil wie bisher.
+function angabeOderProfil(angaben, key, profil) {
+  if (angaben && typeof angaben === 'object' && Object.prototype.hasOwnProperty.call(angaben, key)) {
+    return String(angaben[key] == null ? '' : angaben[key]).trim();
+  }
+  return String(profil || '').trim();
+}
+
+function getLeaseTerminationFields(data, t, angaben) {
+  const mietobjekt = angabeOderProfil(angaben, 'mietobjekt', data.wohnen?.address);
   return {
     sender: senderBlock(data),
     recipient: recipientPlaceholder(t),
     // Vermieter/Verwaltung aus dem Kapitel «Wohnen» — nicht zweimal eingeben. Die Adresse der
     // Verwaltung ist dort nicht erfasst und bleibt als Lücke markiert, wie beim Versicherer.
-    landlord: String(data.wohnen?.landlord || '').trim(),
+    landlord: angabeOderProfil(angaben, 'vermieter', data.wohnen?.landlord),
     // Klartext, nicht esc(): der Wert wird in body2 über esc(t(…, { address })) genau einmal
     // escaped. Vorher doppelt → «Meier &amp; Co» stand als «&amp;amp;» im Brief (Voll-Review 15.09.2026).
-    objectAddress: data.wohnen?.address ? data.wohnen.address : t('briefe.fillIn'),
+    objectAddress: mietobjekt || t('briefe.fillIn'),
     city: data.wohnen?.city || '',
     filled: {
       name: !!getFullName(data.basis),
@@ -431,8 +443,8 @@ function fillHint(t) {
 const OHNE_EHE = ['single', 'cohabiting', 'divorced', 'widowed', 'dissolvedPartnership'];
 export const brauchtZustimmungFamilienwohnung = (data) => !OHNE_EHE.includes(data?.basis?.maritalStatus);
 
-function generateLeaseTermination(data, t) {
-  const f = getLeaseTerminationFields(data, t);
+function generateLeaseTermination(data, t, options = {}) {
+  const f = getLeaseTerminationFields(data, t, options.angaben);
   const dateStr = today();
   const cityDate = f.city ? `${esc(f.city)}, ${dateStr}` : dateStr;
 
@@ -721,6 +733,11 @@ function generateUnpaidWage(data, t, options = {}) {
 // Feldtypen: 'text' · 'date' (ISO aus <input type="date">) · 'betrag' · 'wahl' (optionen)
 // · 'ja' (Ankreuzfeld). `nurWenn` blendet ein Feld nur bei einer bestimmten Wahl ein.
 export const BRIEF_ANGABEN = {
+  // Briefe-Prüfung 29.11.2026: vorbelegt aus dem Profil (briefVorbelegung), aus dem Umzug leer.
+  leaseTermination: [
+    { key: 'mietobjekt', type: 'text' },
+    { key: 'vermieter', type: 'text' },
+  ],
   workReference: [
     { key: 'art', type: 'wahl', optionen: ['voll', 'bestaetigung'], vorgabe: 'voll' },
     { key: 'zeitpunkt', type: 'wahl', optionen: ['zwischen', 'schluss'], vorgabe: 'zwischen', nurWenn: { art: 'voll' } },
@@ -733,6 +750,8 @@ export const BRIEF_ANGABEN = {
     { key: 'einschaetzung', type: 'text' },
   ],
   debtObjection: [
+    // Briefe-Prüfung 29.11.2026: vorbelegt aus Behörden › Betreibungsamt (briefVorbelegung).
+    { key: 'betreibungsamt', type: 'text' },
     { key: 'betreibungsnummer', type: 'text' },
     { key: 'zustelldatum', type: 'date' },
     { key: 'glaeubiger', type: 'text' },
@@ -776,6 +795,22 @@ export const BRIEF_ANGABEN = {
     { key: 'ab', type: 'date' },
   ],
 };
+
+// Startwerte der Angaben, wenn die Person eine Vorlage selbst wählt: was das Profil schon weiss,
+// steht im Feld und lässt sich prüfen und ändern. Nur Vorlagen mit Profil-Bezug; sonst leer.
+export function briefVorbelegung(templateKey, data) {
+  if (templateKey === 'leaseTermination') {
+    return {
+      mietobjekt: String(data?.wohnen?.address || '').trim(),
+      vermieter: String(data?.wohnen?.landlord || '').trim(),
+    };
+  }
+  // Massgebend ist das Amt auf dem Zahlungsbefehl — das Profil ist nur der Vorschlag (Hilfetext).
+  if (templateKey === 'debtObjection') {
+    return { betreibungsamt: String(data?.behoerden?.registryOffice || '').trim() };
+  }
+  return {};
+}
 
 // Bestrittener Betrag aus einer Texteingabe — STRENG (Fach-Prüfer 26.09.2026, Blocker):
 // `parseFloat("1'234.50")` ergab 1, und «CHF 1» im Rechtsvorschlag hiesse «nur 1 Franken
@@ -926,8 +961,12 @@ function generateDebtObjection(data, t, options = {}) {
   const datum = formatDate(a.zustelldatum) || fill;
   const glaeubiger = a.glaeubiger || fill;
   const teil = a.umfang === 'teil';
+  // Amt bekannt → Name ins Sichtfenster, die Adresse bleibt Lücke (sie steht auf dem Zahlungsbefehl).
+  const recipientHtml = a.betreibungsamt
+    ? `${esc(a.betreibungsamt)}<div class="placeholder">${esc(fill)}</div>`
+    : `<div class="placeholder">${esc(t(k + 'recipient'))}</div>`;
   return briefGeruest(data, t, {
-    recipientHtml: `<div class="placeholder">${esc(t(k + 'recipient'))}</div>`,
+    recipientHtml,
     subject: t(k + 'subject', { number: nummer }),
     absaetze: [
       t(k + 'salutation'),
