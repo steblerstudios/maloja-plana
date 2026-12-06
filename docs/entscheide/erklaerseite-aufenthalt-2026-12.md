@@ -249,7 +249,10 @@ Datei im Repo mit `pruefenBis`, weil die SEM-Zahlen monatlich wechseln (Vorschla
   | Ausweis F und Arbeit | nein, nur Atlas | – | auf der Asyl-Seite, neben der eigenen Lage, kann eine tiefe Quote entmutigen; Ursache nicht ablesbar |
 
   Alle vier stehen ohnehin in `ZUM_VERSTEHEN.behoerden` unter «Auf der Karte» (Link in den Atlas, kein eigener Wert).
-  Entscheid steht aus.
+  **Entschieden 06.12.2026, Stebler Studios («Ja, diese zwei»):** in der App nur «Ausländische Wohnbevölkerung»
+  (`zuzug` Schritt 1) und «Einbürgerungen» (`einbuergerung` Schritt 3, mit dem Pflichtsatz darunter). C und
+  Ausweis F nur im Atlas. Beim Bau: zwei Einträge in `KARTEN_NAME` (`ErklaerseiteLink.jsx`), neuer Satz in alle
+  fünf Sprachen.
 - **G5 Kantonale Wohndauer:** aus 26 kantonalen Gesetzen als Tabelle erheben (viel Arbeit, 26 Quellen) oder nur
   «zwei bis fünf Jahre» stehen lassen?
 - **G6 Sprachen:** nur Deutsch wie die übrigen Erklärseiten, oder ist das hier die Seite, bei der eine gegengelesene
