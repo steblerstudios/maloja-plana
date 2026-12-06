@@ -222,6 +222,9 @@ Datei im Repo mit `pruefenBis`, weil die SEM-Zahlen monatlich wechseln (Vorschla
 
 - **G1 Asyl:** ein kurzer Teil hier und später eine eigene Seite `/asyl/` (Vorschlag) · oder alles auf einer Seite ·
   oder Asyl ganz weglassen?
+  **Entschieden 06.12.2026, Stebler Studios («Ja, so»):** kurzer Teil 7 auf dieser Seite, eine eigene Seite `/asyl/`
+  später als eigener Kandidat. Folge für (d): `AsylView.jsx` bekommt vorerst **keinen** «Mehr dazu»-Link auf diese
+  Seite, sondern später auf `/asyl/`.
 - **G2 Adresse und Titel:** `/aufenthalt/` mit «Aufenthalt in der Schweiz: Bewilligung, Niederlassung, Einbürgerung»?
   (Eine Adresse bleibt für immer; der Server leitet nicht weiter.)
 - **G3 Wegzug:** gehört Teil 8 auf diese Seite, oder reicht der App-Ablauf? (Wegzug betrifft auch Schweizerinnen
