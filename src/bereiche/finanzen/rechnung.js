@@ -1,14 +1,17 @@
 // Lebensbereich Finanzen · die Rechnungen (Bauplan Lebensbereich, Entwurf Stebler Studios 20.11.2026).
 // Nur Zahlen, keine Bilder. Jede Funktion ruft eine bestehende Rechnung auf — hier wird nichts neu gerechnet.
-//   lohnMuenzen    Frage «Wo steht mein Lohn?»       → lohnBandState (data/lohnEinordnung.js)
+//   lohnMuenzen    Frage «Wo steht mein Lohn?»       → lohnLage (components/LohnEinordnung.jsx), Spiegel von Ausbildung
 //   steuerFranken  Frage «Wie viel Steuer?»          → steuernFuerProfil (data/kantonaleSteuerdaten.js)
 //   notgroschen    Frage «Wie lange reicht er?»      → reserveTankState (data/reserveTank.js)
 //   steuerfrist    Spiegel Behörden (Kalenderblatt)  → behoerden.taxFilingDeadline, wie InstrumentePanel
-import { lohnBandState, lohnSpiegel, LOHN_REFERENZ, SCALE_MIN, SCALE_MAX } from '../../data/lohnEinordnung.js';
+import { lohnSpiegel, LOHN_REFERENZ, SCALE_MIN, SCALE_MAX } from '../../data/lohnEinordnung.js';
+// Der Lohn hat sein Zuhause in Ausbildung & Arbeit. Finanzen spiegelt ihn aus DERSELBEN Rechnung (Regel 01.11.2026):
+// lohnLage nimmt den Arbeitskanton und sperrt bei Rente, Geschäftsgewinn, Lehre und möglicher Quellensteuer.
+// Bis 06.12.2026 rief lohnMuenzen lohnBandState selbst auf, mit dem Wohnkanton und ohne Sperre (Kapitel-Matrix S7-PR).
+import { lohnLage } from '../../components/LohnEinordnung.jsx';
 import { steuernFuerProfil, steuerEingabenAusDaten } from '../../data/kantonaleSteuerdaten.js';
 import { reserveTankState } from '../../data/reserveTank.js';
 import { monthlyExpenses } from '../../data/haushaltskosten.js';
-import { alterUndRentenalter } from '../../utils/nettoAusProfil.js';
 import { steuerfristVorbei } from '../../utils/steuerfrist.js';
 import { heuteIso } from '../../utils/fristen.js';
 
@@ -19,16 +22,12 @@ export function lohnMuenzen(data) {
   const f = data?.finanzen || {};
   const netto = Number(f.monthlyIncome) || 0;
   if (!(netto > 0)) return { show: false };
-  const { bvgAlter, rentenalter, beitragsfrei } = alterUndRentenalter(data?.basis);
-  const st = lohnBandState({
-    income: f.monthlyIncome, canton: data?.basis?.canton, hoursPerWeek: data?.ausbildung?.workHoursPerWeek,
-    incomeType: f.incomeType, dreizehnter: f.dreizehnter, alter: bvgAlter, rentenalter, beitragsfrei,
-  });
+  const { state: st, vergleichbar, sperre, bvgAlter, rentenalter, beitragsfrei } = lohnLage(data);
   const spiegel = lohnSpiegel(st, data, { alter: bvgAlter, rentenalter, beitragsfrei });
-  const v = st.show && st.comparable ? st.incomeVergleich : 0;
-  // Je Zone, wie weit sie gefüllt ist (0–1). Ohne vergleichbaren Lohn bleibt alles leer: dann nur die Zahl.
+  const v = vergleichbar ? st.incomeVergleich : 0;
+  // Je Zone, wie weit sie gefüllt ist (0–1). Ohne vergleichbaren Lohn (oder mit Sperre) bleibt alles leer: dann nur die Zahl.
   const fuell = [0, 1, 2, 3].map((i) => (v > 0 ? Math.max(0, Math.min(1, (v - LOHN_GRENZEN[i]) / (LOHN_GRENZEN[i + 1] - LOHN_GRENZEN[i]))) : 0));
-  return { show: true, netto, brutto: spiegel ? spiegel.brutto : null, fuell, vergleichbar: v > 0, median: LOHN_REFERENZ.median };
+  return { show: true, netto, brutto: spiegel ? spiegel.brutto : null, fuell, vergleichbar: v > 0, sperre, median: LOHN_REFERENZ.median };
 }
 
 export function steuerFranken(data) {

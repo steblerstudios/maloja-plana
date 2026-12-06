@@ -12,6 +12,7 @@ import { LIGHT_PALETTE } from '../config/constants.js';
 import { DEMO_DATA } from '../config/demoData.js';
 import { FinanzenSzene, lohnMuenzen, steuerFranken, notgroschen, vermoegenMuenzen, VermoegenStapel, SteuerMuenzen, Sparschwein, LOHN_GRENZEN, VERMOEGEN_HOECHST } from '../bereiche/finanzen/finanzen.js';
 import { ringDaten } from '../components/Monatsring.jsx';
+import { lohnLage } from '../components/LohnEinordnung.jsx';
 import { InstrumentePanel } from '../components/InstrumentePanel.jsx';
 import FinanzenVerstehen, { FinanzenVergleich, rangLage } from '../bereiche/finanzen/verstehen.jsx';
 import { MuenzRang } from '../bereiche/finanzen/bilder.jsx';
@@ -255,9 +256,45 @@ describe('Bauplan Finanzen · Varianten wie Wohnen', () => {
 });
 
 describe('Bauplan Finanzen · keine eigene Rechnung, nur die bestehenden', () => {
-  it('rechnung.js ruft lohnBandState, steuernFuerProfil und reserveTankState', () => {
+  it('rechnung.js ruft lohnLage, steuernFuerProfil und reserveTankState', () => {
     const r = lies('bereiche/finanzen/rechnung.js');
-    for (const f of ['lohnBandState', 'steuernFuerProfil', 'reserveTankState']) expect(r).toContain(f);
+    for (const f of ['lohnLage(', 'steuernFuerProfil', 'reserveTankState']) expect(r).toContain(f);
+    // Der Lohn hat EINE Rechnung (Kapitel-Matrix S7-PR, 06.12.2026): kein eigener lohnBandState-Aufruf in Finanzen.
+    expect(r).not.toMatch(/lohnBandState\(/);
+  });
+  describe('Lohn: Finanzen und Ausbildung zeigen dieselbe Lage (eine Rechnung)', () => {
+    const fall = ({ finanzen = {}, basis = {}, ausbildung = {} }) => ({
+      ...DEMO_DATA,
+      basis: { ...DEMO_DATA.basis, ...basis },
+      finanzen: { ...DEMO_DATA.finanzen, ...finanzen },
+      ausbildung: { ...DEMO_DATA.ausbildung, ...ausbildung },
+    });
+    const gleich = (d) => {
+      const l = lohnMuenzen(d);
+      const lage = lohnLage(d);
+      expect(l.vergleichbar).toBe(lage.vergleichbar);
+      expect(l.sperre).toBe(lage.sperre);
+      // Gesperrt oder nicht vergleichbar → keine Münze gefüllt (nur die Zahl), wie das Barometer keinen Balken zeigt.
+      if (!lage.vergleichbar) expect(l.fuell.every((x) => x === 0)).toBe(true);
+      return l;
+    };
+    it('Demo-Profil: vergleichbar, Münzen gefüllt', () => {
+      const l = gleich(DEMO_DATA);
+      expect(l.vergleichbar).toBe(true);
+    });
+    it('Arbeitskanton ≠ Wohnkanton', () => gleich(fall({ finanzen: { workCanton: 'GE' }, basis: { canton: 'VD' } })));
+    it('Rentenalter, nicht angestellt: Sperre «keinLohn», keine Münzen', () => {
+      const l = gleich(fall({ finanzen: { employmentType: 'retired' }, basis: { dateOfBirth: '1950-01-01' } }));
+      expect(l.sperre).toBe('keinLohn');
+    });
+    it('Netto mit möglicher Quellensteuer (Bewilligung B): Sperre, keine Münzen', () => {
+      const l = gleich(fall({ finanzen: { incomeType: 'netto' }, ausbildung: { workPermit: 'B' } }));
+      expect(l.sperre).toBe('quellensteuer');
+    });
+    it('Lehre: Sperre «lernend» (der Median zählt Lernende nicht), keine Münzen', () => {
+      const l = gleich(fall({ finanzen: { employmentType: 'apprentice' } }));
+      expect(l.sperre).toBe('lernend');
+    });
   });
   it('Lohn-Münzen: dieselben vier Zonen wie das Lohn-Barometer', () => {
     expect(LOHN_GRENZEN).toHaveLength(5);
