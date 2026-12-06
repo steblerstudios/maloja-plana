@@ -705,7 +705,7 @@ export default {
     gemeinde: 'Municipality of {name}',
     wohnsitzOffen: 'Residence confirmation: open',
     wohnsitzGeholt: 'Residence confirmation: obtained',
-    schlichtung: 'Challenging a rent increase or a notice of termination goes first to the conciliation authority, within 30 days (OR Art. 270b para. 1, Art. 273 para. 1).',
+    schlichtung: 'Challenging a rent increase or a notice of termination goes first to the conciliation authority, within 30 days of receipt (OR Art. 270b para. 1, Art. 273 para. 1).',
     mietbeitraege: 'Rent subsidies',
     mietbeitraegeSatz: 'An application to an office, so it is also under Authorities.',
     mietbeitraegeWohnen: 'Rent subsidies under Housing',

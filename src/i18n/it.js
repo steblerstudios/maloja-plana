@@ -705,7 +705,7 @@ export default {
     gemeinde: 'Comune di {name}',
     wohnsitzOffen: 'Conferma di domicilio: da ottenere',
     wohnsitzGeholt: 'Conferma di domicilio: ottenuta',
-    schlichtung: 'Contestare un aumento della pigione o una disdetta: la richiesta va prima all’autorità di conciliazione, entro 30 giorni (CO art. 270b cpv. 1, art. 273 cpv. 1).',
+    schlichtung: 'Contestare un aumento della pigione o una disdetta: la richiesta va prima all’autorità di conciliazione, entro 30 giorni dalla ricezione (CO art. 270b cpv. 1, art. 273 cpv. 1).',
     mietbeitraege: 'Sussidi per l’affitto',
     mietbeitraegeSatz: 'Una domanda presso un ufficio, quindi anche sotto Autorità.',
     mietbeitraegeWohnen: 'Sussidi per l’affitto sotto Abitazione',
