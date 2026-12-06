@@ -40,6 +40,8 @@ const ERKLAERSEITEN = [
   ['/ergaenzungsleistungen/', 'Ergänzungs­leistungen', 'seite:ergaenzungsleistungen'],
   ['/arbeitslosigkeit/', 'Arbeitslosigkeit', 'seite:alv'],
   ['/ahv-pensionierung/', 'AHV und Pensionierung', 'seite:vorsorge'],
+  // 07.12.2026: Hintergrundseite, nur Deutsch (scripts/seiten/todesfall.mjs).
+  ['/todesfall/', 'Todesfall', 'seite:todesfall'],
 ];
 // Seiten über alle Themen, im Organigramm oben «Die Schweiz verstehen» (Entscheid 07.11.2026,
 // docs/design/seiten-architektur-2026-11.md). Kantonsatlas seit 07.11.2026 auf main (#741), Nachtrag zu #743.
