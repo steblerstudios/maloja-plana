@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeAll, afterEach, vi } from 'vitest';
-import { IPV_BE, ipvBernRechnen, beMassgebendesEinkommen, beRegion } from '../ipvBern.js';
+import { IPV_BE, IPV_BE_2027, IPV_BE_JAHRE, beWerte, ipvBernRechnen, beMassgebendesEinkommen, beRegion } from '../ipvBern.js';
 import { calculateIPV, preloadPLZ, CANTONAL_IPV } from '../cantonalData.js';
 import { getRegion } from '../../data/praemienRegionen.js';
 import { saeule3aMaximum } from '../../data/saeule3a.js';
@@ -54,6 +54,65 @@ describe('K31 BE-Modell gegen die amtliche Stufentabelle 2026 [A]/[B]', () => {
       }
     });
   }
+});
+
+// Werte 2027, wörtlich aus (abgerufen 29.11.2026):
+//  [A27] ASV, «Berechnungsschema — Gültig ab 1. Januar 2027»,
+//      https://www.asv.dij.be.ch/content/dam/asv_dij/dokumente/de/pr%C3%A4mienverbilligung--informationen/Berechnungsschema%202027_de.pdf
+//  [B27] KKVV, «Zukünftige Version in Kraft ab: 01.01.2027 (Beschlussdatum: 28.10.2026)»,
+//      https://www.belex.sites.be.ch/api/de/texts_of_law/842.111.1/versions/3506/show_as_json
+const TABELLE_KINDER_2027 = { 1: 124.65, 2: 110.9, 3: 104 };
+
+describe('K31 BE-Modell gegen die amtliche Stufentabelle 2027 [A27]/[B27]', () => {
+  it('Datensatz 2027: Stufen, Grenzen, Kinderbetrag — der Rest wie 2026', () => {
+    expect(IPV_BE_2027.jahr).toBe(2027);
+    expect(IPV_BE_2027.stufen).toEqual([9000, 17000, 25000, 36000, 50000]);
+    expect(IPV_BE_2027.grenze).toEqual({ ohneKinder: 36000, mitKindern: 50000 });
+    expect(IPV_BE_2027.kinder).toEqual(TABELLE_KINDER_2027);
+    expect(IPV_BE_2027.erwachsene).toEqual(TABELLE_ERWACHSENE);
+    expect(IPV_BE_2027.abzug).toEqual(IPV_BE.abzug);
+    expect(IPV_BE_2027.vermoegen).toEqual({ freibetragProKopf: 17000, anteil: 0.05, bruttoGrenze: 750000 });
+    expect(IPV_BE_2027.antragUnterEinkommen).toBe(14000);
+    // 2026 unverändert.
+    expect(IPV_BE.jahr).toBe(2026);
+    expect(IPV_BE.stufen).toEqual([9000, 17000, 25000, 35000, 45000]);
+    expect(IPV_BE.kinder).toEqual(TABELLE_KINDER);
+  });
+
+  it('beWerte wählt nach Kalenderjahr; ohne Eintrag null', () => {
+    expect(beWerte(2026)).toBe(IPV_BE);
+    expect(beWerte(2027)).toBe(IPV_BE_2027);
+    expect(beWerte(2028)).toBeNull();
+    expect(Object.keys(IPV_BE_JAHRE)).toEqual(['2026', '2027']);
+    // Feste Testuhr 22.10.2026 → 2026.
+    expect(beWerte()).toBe(IPV_BE);
+  });
+
+  for (const region of [1, 2, 3]) {
+    it(`Region ${region}: jede Zelle 2027, Kind ${TABELLE_KINDER_2027[region]} auf jeder Stufe`, () => {
+      const w = { werte: IPV_BE_2027 };
+      for (const [me, stufe] of [[4500, 0], [13000, 1], [21000, 2], [30500, 3], [43000, 4]]) {
+        const r = ipvBernRechnen({ region, personen: ['e', 'k'], me, ...w });
+        expect(r.monat).toBeCloseTo(TABELLE_ERWACHSENE[region][stufe] + TABELLE_KINDER_2027[region], 6);
+      }
+    });
+  }
+
+  it.each([
+    [36000, 67], [36001, 0],
+  ])('ohne Kinder 2027: massgebendes Einkommen %s → CHF %s/Monat (Grenze 36 000)', (me, betrag) => {
+    expect(ipvBernRechnen({ region: 1, personen: ['e'], me, werte: IPV_BE_2027 }).monat).toBe(betrag);
+    // 2026 lag die Grenze bei 35 000: dort ist 36 000 schon ohne Anspruch.
+    expect(ipvBernRechnen({ region: 1, personen: ['e'], me }).monat).toBe(0);
+  });
+
+  it.each([
+    [36000, 67], [36001, 33.5], [50000, 33.5], [50001, 0],
+  ])('mit Kind 2027: massgebendes Einkommen %s → Erwachsenenanteil CHF %s/Monat (Grenze 50 000)', (me, betrag) => {
+    const r = ipvBernRechnen({ region: 1, personen: ['e', 'k'], me, werte: IPV_BE_2027 });
+    expect(r.erwachseneAnnual / 12).toBeCloseTo(betrag, 6);
+    expect(r.grenze).toBe(50000);
+  });
 });
 
 describe('K31 BE: Stufengrenzen von beiden Seiten', () => {
@@ -556,19 +615,38 @@ describe('K31 calculateIPV für BE (App-Angaben → Modell)', () => {
     expect(calculateIPV(person({ children: [{ birthDate: '2008-12-01' }] })).annual).toBe(Math.round((221 + 119.3) * 12));
   });
 
-  // Die Stufenbeträge gelten je Anspruchsjahr (KKVV wird jährlich angepasst). Ab dem 01.01.
-  // des Folgejahres darf die App nicht still mit alten Stufen weiterrechnen — derselbe Riegel
-  // wie in ZH. Das Berechnungsschema 2027 war am 20.09.2026 noch nicht publiziert.
-  describe('Jahres-Riegel', () => {
+  // Die Stufenbeträge gelten je Anspruchsjahr (KKVV wird jährlich angepasst). Welches Jahr
+  // gilt, entscheidet beWerte() nach dem Kalenderjahr; für ein Jahr ohne Eintrag keine Zahl.
+  // ⟨29.11.2026: Werte 2027 eingetragen (KKVV-Fassung ab 01.01.2027, Schema 2027). Vorher
+  // prüfte der zweite Fall hier «ab 2027 keine Zahl mehr».⟩
+  describe('Jahres-Riegel und Umschaltung 2026 → 2027', () => {
     afterEach(() => { vi.useRealTimers(); });
+    // 1 Kind, 6 000/Monat: 72 000 − 9 750 − 15 000 = 47 250 — über der Grenze 2026 (45 000),
+    // unter der Grenze 2027 (50 000).
+    const familie = () => person({ monthlyIncome: 6000, children: [{ birthDate: '2015-01-01' }] });
 
-    it('im Anspruchsjahr 2026 rechnet sie', () => {
+    it('am 31.12.2026 gelten noch die Werte 2026', () => {
       vi.useFakeTimers(); vi.setSystemTime(new Date('2026-12-31T12:00:00'));
       expect(calculateIPV(person({})).annual).toBe(2652);
+      expect(calculateIPV(familie())).toMatchObject({ eligible: false, jahr: 2026, noteParams: { value: 45000 } });
+      expect(calculateIPV(person({ children: [{ age: 5 }] })).annual).toBe(Math.round((221 + 119.3) * 12));
     });
 
-    it('ab 2027 keine Zahl mehr, bis die Werte nachgeführt sind', () => {
+    it('am 01.01.2027 gelten die Werte 2027', () => {
       vi.useFakeTimers(); vi.setSystemTime(new Date('2027-01-01T12:00:00'));
+      // Erwachsenenbeträge unverändert (KKVV 2027 Art. 10a Abs. 1).
+      expect(calculateIPV(person({}))).toMatchObject({ jahr: 2027, annual: 2652 });
+      // Letzte Spalte 2027: 33.50 + Kind 124.65 = 158.15/Monat (Schema 2027, Region 1).
+      const r = calculateIPV(familie());
+      expect(r).toMatchObject({ eligible: true, jahr: 2027 });
+      expect(r.annual).toBe(Math.round((33.5 + 124.65) * 12));
+      expect(r.cantonData.maxIncome).toBe(50000);
+      // Kinderbetrag 2027 auf der obersten Stufe.
+      expect(calculateIPV(person({ children: [{ age: 5 }] })).annual).toBe(Math.round((221 + 124.65) * 12));
+    });
+
+    it('ab 2028 keine Zahl, bis die Werte nachgeführt sind', () => {
+      vi.useFakeTimers(); vi.setSystemTime(new Date('2028-01-01T12:00:00'));
       expect(calculateIPV(person({}))).toMatchObject({ belegt: false, amount: null, offen: 'jahr' });
     });
   });
