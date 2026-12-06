@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Strenger als die App-CSP: hier läuft gar kein Skript, und es gibt keine
+       Fremdressourcen. JSON-LD ist kein ausführbares Skript und braucht kein
+       script-src. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <!-- ERZEUGT — nicht von Hand bearbeiten.
+       Quelle: scripts/seiten/todesfall.mjs · Zahlen und Bilder: scripts/seiten/todesfall.mjs (keine Zahlen, keine Bilder)
+       Sprachen + Freigabe: scripts/seiten-sprachen.mjs
+       Generator: scripts/build-seiten.mjs
+       Neu bauen:  node scripts/build-seiten.mjs
+       Prüfen:     node scripts/build-seiten.mjs --pruefen -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <!-- Hintergrundseite, nur Deutsch. Gegengelesen und indexierbar; Übersetzungen gibt es noch keine. -->
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Stebler Studios">
+  <meta name="theme-color" content="#F2F2F0">
+  <title>Wenn jemand stirbt: was jetzt zu regeln ist — Maloja Plana</title>
+  <meta name="description" content="Was in den ersten Tagen nach einem Todesfall wirklich eilt, wer erbt, welche Fristen zählen und welche Renten Hinterbliebene erhalten können. Ruhig erklärt.">
+  <link rel="canonical" href="https://malojaplana.ch/todesfall/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Wenn jemand stirbt: was jetzt zu regeln ist">
+  <meta property="og:description" content="Was in den ersten Tagen nach einem Todesfall wirklich eilt, wer erbt, welche Fristen zählen und welche Renten Hinterbliebene erhalten können. Ruhig erklärt.">
+  <meta property="og:url" content="https://malojaplana.ch/todesfall/">
+  <meta property="og:image" content="https://malojaplana.ch/og-image.png">
+  <meta property="og:locale" content="de_CH">
+  <meta property="og:site_name" content="Maloja Plana">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Wenn jemand stirbt: was jetzt zu regeln ist">
+  <meta name="twitter:description" content="Was in den ersten Tagen nach einem Todesfall wirklich eilt, wer erbt, welche Fristen zählen und welche Renten Hinterbliebene erhalten können. Ruhig erklärt.">
+  <meta name="twitter:image" content="https://malojaplana.ch/og-image.png">
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/lexend-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://malojaplana.ch/todesfall/#webpage",
+        "url": "https://malojaplana.ch/todesfall/",
+        "name": "Wenn jemand stirbt: was jetzt zu regeln ist",
+        "description": "Was in den ersten Tagen nach einem Todesfall wirklich eilt, wer erbt, welche Fristen zählen und welche Renten Hinterbliebene erhalten können. Ruhig erklärt.",
+        "inLanguage": "de-CH",
+        "isPartOf": {
+          "@id": "https://malojaplana.ch/#website"
+        },
+        "publisher": {
+          "@id": "https://malojaplana.ch/#org"
+        },
+        "about": {
+          "@id": "https://malojaplana.ch/#app"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://malojaplana.ch/todesfall/#krume",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Maloja Plana",
+            "item": "https://malojaplana.ch/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Todesfall",
+            "item": "https://malojaplana.ch/todesfall/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    *{ margin:0; padding:0; box-sizing:border-box }
+    @font-face{ font-family:'Lexend'; src:url('/fonts/lexend-latin-400-normal.woff2') format('woff2');
+      font-weight:400; font-display:swap }
+    @font-face{ font-family:'Lexend'; src:url('/fonts/lexend-latin-600-normal.woff2') format('woff2');
+      font-weight:600; font-display:swap }
+    /* Gruppe E, Gestaltung B (12.11.2026): Titel in Hanken Grotesk wie die Startseite (Brand Book §3),
+       die Datei liegt schon unter /fonts/. Alles andere bleibt Lexend. */
+    @font-face{ font-family:'Hanken Grotesk'; src:url('/fonts/hanken-grotesk-latin-600-normal.woff2') format('woff2');
+      font-weight:600; font-display:swap }
+    /* Gestaltung C: ein Gold, ein Leise-Ton — dieselben Werte wie website/index.html.
+       --sand ist die Fläche (Knopf), --sand-tief die Schrift (Links), hell 7A5F30, dunkel C4A06A. */
+    :root{ --bg:#F2F2F0; --flaeche:#FBFBFA; --text:#24262A; --leise:#575B61;
+           --rand:#E0DDD8; --sand:#C4A06A; --sand-tief:#7A5F30; --auf-sand:#2A2620 }
+    @media (prefers-color-scheme: dark){
+      :root{ --bg:#22211F; --flaeche:#2A2927; --text:#E8E6E1; --leise:#A8A5A0;
+             --rand:#3A3936; --sand:#C4A06A; --sand-tief:#C4A06A; --auf-sand:#2A2620 }
+      html{ color-scheme:dark }
+    }
+    body{ background:var(--bg); color:var(--text); line-height:1.65;
+      font-family:'Lexend',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+      -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; font-kerning:normal }
+    .rahmen{ max-width:680px; margin:0 auto; padding:0 24px }
+    a{ color:var(--sand-tief); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:2px }
+    /* Hover ohne Farbwechsel: Salbei #7E9F8C hatte auf #F2F2F0 nur 2.6:1 (WCAG 1.4.3 verlangt 4.5:1).
+       Die Rückmeldung kommt über die dickere Unterstreichung. */
+    a:hover{ text-decoration-thickness:2px }
+    header{ padding:24px 0 0 }
+    /* Gruppe D (11.11.2026): Trefferfläche ≥ 44 px. Gruppe E, C: Bildmarke 28 px wie auf der Startseite. */
+    .marke{ display:inline-flex; align-items:center; gap:10px; min-height:44px; font-weight:600; text-decoration:none;
+      font-size:16px; color:var(--text) }
+    .marke svg{ height:28px; width:auto; flex:none }
+    nav.krume{ font-size:13px; color:var(--leise); margin-top:16px }
+    main{ padding:8px 0 16px }
+    /* Gestaltung B: Grössen nur von der Skala 13 · 15 · 16 · 19 · 23 · 28 · 36 (Brand Book §7a). */
+    h1, h2, h3{ font-family:'Hanken Grotesk','Lexend',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-weight:600 }
+    h1{ font-size:36px; line-height:1.2; margin:16px 0 12px; letter-spacing:-0.015em }
+    .vorspann{ font-size:19px; color:var(--text); margin-bottom:8px }
+    h2{ font-size:23px; line-height:1.3; margin:48px 0 12px; letter-spacing:-0.005em }
+    h3{ font-size:19px; line-height:1.35; margin:24px 0 8px }
+    p{ margin-bottom:16px }
+    ul{ margin:0 0 16px 24px } li{ margin-bottom:8px }
+    /* Gestaltung D: Karte 12 px Ecke, innen 32 (am Handy 24), Abstand 32. */
+    .karte{ background:var(--flaeche); border:1px solid var(--rand); border-radius:12px;
+      padding:32px; margin:32px 0 }
+    .karte p:last-child{ margin-bottom:0 }
+    .weiter{ list-style:none; margin:16px 0 0; padding:0 }
+    .weiter li{ margin-bottom:12px }
+    .weiter a{ font-weight:600; text-decoration:none }
+    .weiter a:hover{ text-decoration:underline }
+    .weiter span{ display:block; font-size:15px; color:var(--leise); font-weight:400 }
+    /* Knopf 10 px Ecke, 44 px hoch (Brand Book §7a, «6 px» überholt am 06.11.). */
+    .knopf{ display:inline-flex; align-items:center; min-height:44px; background:var(--sand); color:var(--auf-sand);
+      text-decoration:none; padding:12px 24px; border-radius:10px; font-weight:600; font-size:15px; margin-top:4px }
+    .knopf:hover{ filter:brightness(1.05) }
+    .hinweis{ font-size:13px; color:var(--leise); margin:0 0 4px }
+    .leise{ font-size:13px; color:var(--leise) }
+    .vorbehalt{ font-size:15px; color:var(--leise); border-left:2px solid var(--rand);
+      padding-left:16px; margin:32px 0 }
+    footer{ border-top:1px solid var(--rand); margin-top:48px; padding:24px 0 64px;
+      font-size:13px; color:var(--leise) }
+    footer a{ color:var(--leise) }
+    /* Tippziele 44 px ohne neue Zeilenhöhe (Gruppe E, U8): Polster an Inline-Links verändert die Zeile nicht,
+       vergrössert aber die Fläche. 13 px Schrift × 1.65 ≈ 21 px + 2 × 12 px = 45 px. Wie footer a der Startseite. */
+    footer a, nav.krume a{ padding:12px 2px }
+    .marke{ padding:12px 0; margin:-12px 0 }
+    footer p{ margin-bottom:8px }
+    /* Sprachumschalter — leise, am Ende, nie als Hauptnavigation. */
+    footer .sprachen{ margin-top:16px }
+    footer .sprachen a{ text-decoration:underline }
+    footer .sprachen span[aria-current]{ color:var(--text); font-weight:600 }
+    /* Nur sichtbar, solange eine Sprache nicht gegengelesen ist. Ruhig, aber
+       nicht übersehbar: wer hier liest, soll wissen, woran er ist. Hinweisstreifen: 6 px (kleinste Rolle). */
+    .entwurf{ border:1px solid var(--sand); border-radius:6px; padding:12px 16px;
+      margin-bottom:24px; font-size:15px; color:var(--leise); background:var(--flaeche) }
+    /* Nach der Freigabe: nur noch die Angabe, welche Fassung gilt. Leise. */
+    .verbindlich{ margin-bottom:24px; font-size:13px; color:var(--leise) }
+    /* Kantonsliste auf der Hauptseite: zweispaltig, solange Platz ist (24 Einträge). */
+    ul.kantone{ columns:2; column-gap:32px }
+    ul.kantone li{ break-inside:avoid }
+    @media (max-width:600px){ h1{ font-size:28px } .vorspann{ font-size:16px } h2{ font-size:19px; margin-top:32px }
+      .karte{ padding:24px } ul.kantone{ columns:1 } }
+    /* ─── Hintergrundseite · Maloja-Stil ───────────────────────────────────
+       Überschriften in Hanken Grotesk (Markenhandbuch §3), Lesetext Lexend.
+       Bereichsfarbe Heidelbeere (Versicherungen, data/lebensbereiche.js):
+       --heidel für Grafik, --heidel-text (= skyDeep) für Text, beide AA. */
+    @font-face{ font-family:'Hanken Grotesk'; src:url('/fonts/hanken-grotesk-latin-600-normal.woff2') format('woff2');
+      font-weight:600; font-display:swap }
+    @font-face{ font-family:'Hanken Grotesk'; src:url('/fonts/hanken-grotesk-latin-700-normal.woff2') format('woff2');
+      font-weight:700; font-display:swap }
+    :root{ --heidel:#6787A5; --heidel-text:#4A6A88; --heidel-hauch:#E9EEF3;
+           --hl-plate:#FBFBFA; --hl-hi:#4A6A88; --hl-edge:#8A877F; --hl-mid:#C6C2BA; --hl-lo:#E2DFD9 }
+    @media (prefers-color-scheme: dark){
+      :root{ --heidel:#86A6C2; --heidel-text:#8CAAC6; --heidel-hauch:#2A3038;
+             --hl-plate:#2A2927; --hl-hi:#8CAAC6; --hl-edge:#7A766F; --hl-mid:#4D4A45; --hl-lo:#3A3936 }
+    }
+    h1,h2,h3{ font-family:'Hanken Grotesk','Lexend',-apple-system,sans-serif }
+    h1{ font-weight:700; font-size:36px; line-height:1.15; letter-spacing:-0.015em }
+    h2{ font-size:24px; font-weight:600; margin:56px 0 12px; line-height:1.25 }
+    h2 .nr{ display:inline-block; min-width:1.6em; color:var(--heidel-text) }
+    h3{ font-size:18px; font-weight:600; margin:28px 0 6px }
+    /* Kicker in Normalschrift wie in der App (Fassung 9, F9-A4, Stebler Studios 05.11.2026). */
+    .kicker{ font-size:13px; font-weight:600; color:var(--heidel-text); margin:18px 0 0 }
+    .stand{ font-size:14px; color:var(--leise); margin:0 0 4px }
+    h2[tabindex]:focus{ outline:none }
+    a:focus-visible, .knopf:focus-visible, summary:focus-visible{ outline:2px solid var(--text); outline-offset:2px }
+
+    /* Inhaltsverzeichnis: acht Fragen als ruhige, nummerierte Karte. */
+    nav.inhalt{ background:var(--flaeche); border:1px solid var(--rand); border-radius:16px; padding:18px 20px; margin:24px 0 8px }
+    nav.inhalt p{ margin:0 0 8px; font-size:13px; font-weight:600; color:var(--leise) }
+    nav.inhalt ol{ list-style:none; margin:0; padding:0; counter-reset:frage; columns:2 260px; column-gap:24px }
+    nav.inhalt li{ counter-increment:frage; margin:0; break-inside:avoid; display:flex; align-items:center; gap:10px; font-size:15px }
+    nav.inhalt li::before{ content:counter(frage); color:var(--heidel-text); font-weight:600; min-width:1em }
+    /* Gruppe D: Einträge ≥ 44 px Trefferfläche (vorher 25 px). */
+    nav.inhalt a{ text-decoration:none; display:inline-flex; align-items:center; min-height:44px } nav.inhalt a:hover{ text-decoration:underline }
+
+    .merke{ background:var(--heidel-hauch); border-radius:10px; padding:14px 18px; margin:22px 0 }
+
+    /* Tabellen */
+    /* position:relative hält auch absolut gesetzte Vorlese-Texte im Schiebebereich (sonst dehnen sie die Seite). */
+    .tabelle{ overflow-x:auto; margin:12px 0 18px; position:relative }
+    .tabelle[tabindex]:focus-visible{ outline:2px solid var(--text); outline-offset:2px }
+    table{ border-collapse:collapse; width:100%; font-size:15px; font-variant-numeric:tabular-nums }
+    caption{ text-align:left; font-size:14px; color:var(--leise); padding-bottom:6px }
+    th,td{ text-align:left; vertical-align:top; padding:8px 10px 8px 0; border-bottom:1px solid var(--rand) }
+    th{ font-weight:600 } th[scope="row"]{ font-weight:400 }
+    td.n,th.n{ text-align:right; white-space:nowrap }
+    .sr-only{ position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+    /* Zahlenansicht: Balken in der Tabelle, Fläche in Heidelbeere, ab null. */
+    .zahlen td.balken{ width:42%; padding-right:12px; vertical-align:middle }
+    .zahlen td.balken span{ display:block; height:10px; border-radius:3px; background:var(--heidel) }
+    /* Zweite Reihe (z. B. «nach Verbilligung»): gleiche Farbe, als Umriss — Form statt Farbe. */
+    .zahlen td.balken span.b1{ margin-top:3px; background:transparent; border:1.5px solid var(--heidel-text); height:8px }
+    .zahlen tr.ch th, .zahlen tr.ch td, .breit tr.ch th, .breit tr.ch td{ font-weight:600; border-top:1.5px solid var(--leise) }
+    .legende span{ display:inline-block; width:18px; height:9px; border-radius:2px; vertical-align:middle; margin-right:4px }
+    .legende span.b0{ background:var(--heidel) } .legende span.b1{ border:1.5px solid var(--heidel-text) }
+    .tabelle.breit table{ min-width:760px; font-size:14px } .tabelle.breit th[scope="col"]{ vertical-align:bottom }
+    .tabelle.zahlen:focus-visible, .tabelle.breit:focus-visible, .tabelle[role="region"]:focus-visible{ outline:2px solid var(--text); outline-offset:2px }
+    /* Breite Tabelle: die Kantonsspalte bleibt beim Verschieben stehen. */
+    .tabelle.breit th[scope="row"], .tabelle.breit tr > th:first-child{ position:sticky; left:0; background:var(--bg); z-index:1 }
+    @media (max-width:600px){ .zahlen th[scope="row"]{ white-space:normal } }
+    /* Kontrastmodus und Druck: Balken nicht nur als Hintergrund. */
+    @media (forced-colors:active){ .zahlen td.balken span.b0, .legende span.b0{ background:CanvasText; forced-color-adjust:none } }
+    .zahlen td.balken span, .legende span{ -webkit-print-color-adjust:exact; print-color-adjust:exact }
+    .zahlen th[scope="row"]{ white-space:nowrap }
+    @media (max-width:600px){ .zahlen td.balken{ width:30% } }
+
+    /* Abbildungen: Karte wie in der App — «Abb. n» oben links, Kurztitel oben
+       rechts, der Wert unten rechts; im Bild selbst steht kein Text. */
+    .abb{ margin:22px 0 26px }
+    .abb-karte{ background:var(--flaeche); border:1px solid var(--rand); border-radius:16px; padding:12px 16px 10px }
+    .abb-kopf,.abb-fuss{ display:flex; justify-content:space-between; gap:12px; margin:0; font-size:13px; color:var(--leise) }
+    .abb-fuss{ justify-content:flex-end }
+    .abb-wert{ color:var(--text); font-variant-numeric:tabular-nums }
+    .abb-bild svg{ display:block; width:100%; height:auto; max-height:460px; margin:4px auto }
+    .abb figcaption{ font-size:14px; color:var(--leise); margin-top:8px }
+    .abb figcaption strong{ color:var(--text); font-weight:600 }
+    .abb details{ margin-top:10px; font-size:15px } .abb summary{ cursor:pointer; color:var(--heidel-text) }
+    .abb{ container-type:inline-size }
+    details.bewegt{ margin-top:6px }
+    details.bewegt summary{ padding:12px 0; color:var(--heidel-text); font-weight:600; cursor:pointer }
+    details.bewegt iframe{ display:block; width:100%; border:0; border-radius:16px; height:calc(100cqi * 0.8 + 96px) }
+    details.bewegt.iso iframe{ height:calc(100cqi * 0.78 + 44px) }
+    p.bewegt{ margin:10px 0 0; font-size:15px }
+    p.bewegt a{ display:inline-block; padding:10px 0; color:var(--heidel-text); font-weight:600; text-underline-offset:3px }
+    p.bewegt .leise{ margin-left:8px; font-size:13px }
+
+    /* Strichfiguren (Hairline): eine Linie, Flächen in der Kartenfarbe, das
+       hervorgehobene Teil in Heidelbeere. Regeln nach dem Hairline-Kernel (MIT). */
+    .hl svg :where(path,polygon,ellipse,line){ fill:var(--hl-plate); stroke:var(--hl-mid); stroke-width:.9;
+      vector-effect:non-scaling-stroke; stroke-linejoin:round; stroke-linecap:round }
+    .hl svg .nf{ fill:none } .hl svg .fo{ stroke:none }
+    .hl svg .sil{ stroke:var(--hl-edge) } .hl svg .hi{ stroke:var(--hl-hi); stroke-width:1.3 } .hl svg .lo{ stroke:var(--hl-lo) }
+    .hl svg .dash{ stroke-dasharray:1 3 } .hl svg .dot{ stroke:none; fill:var(--hl-hi) }
+    .hl svg .dot.m{ fill:var(--hl-edge) } .hl svg .dot.off{ fill:var(--hl-lo) } .hl svg .ghost path{ fill:none; stroke:var(--hl-mid) }
+
+    /* Isometrische Figur (Anatomy): vier Töne, Granit statt Grau. Regeln nach iso.css (MIT). */
+    .iso{ --anatomy-paper:#FBFBFA; --anatomy-face:#FFFFFF; --anatomy-top:#FFFFFF;
+      --anatomy-shade-0:#DCD9D3; --anatomy-shade-1:#E5E2DC; --anatomy-shade-2:#EDEBE6; --anatomy-shade-3:#F4F3EF;
+      --anatomy-lit-top:#FFFFFF; --anatomy-lit-shade:#E9EEF3;
+      --anatomy-hi:#24262A; --anatomy-mid:#8A877F; --anatomy-lo:#B5B1A9; --anatomy-faint:#D6D3CC; --anatomy-lit:#4A6A88;
+      --anatomy-halo:#8A877F; --anatomy-halo-opacity:.28; --anatomy-dot:#3A3936; --anatomy-weight:.6px }
+    @media (prefers-color-scheme: dark){
+      .iso{ --anatomy-paper:#2A2927; --anatomy-face:#33322F; --anatomy-top:#34332F;
+        --anatomy-shade-0:#262523; --anatomy-shade-1:#292826; --anatomy-shade-2:#2D2C29; --anatomy-shade-3:#31302C;
+        --anatomy-lit-top:#3A4048; --anatomy-lit-shade:#323840;
+        --anatomy-hi:#E6E3DC; --anatomy-mid:#8E8A82; --anatomy-lo:#5E5B55; --anatomy-faint:#45433F; --anatomy-lit:#8CAAC6;
+        --anatomy-halo:#000000; --anatomy-halo-opacity:.5; --anatomy-dot:#E6E3DC }
+    }
+    .iso svg .iso-fill{ fill:var(--anatomy-paper); stroke:none }
+    .iso svg .iso-solid[data-lit]>.iso-fill{ fill:var(--anatomy-face) }
+    .iso svg .iso-shade,.iso svg .iso-top{ stroke:none }
+    .iso svg .iso-shade[data-shade="0"]{ fill:var(--anatomy-shade-0) } .iso svg .iso-shade[data-shade="1"]{ fill:var(--anatomy-shade-1) }
+    .iso svg .iso-shade[data-shade="2"]{ fill:var(--anatomy-shade-2) } .iso svg .iso-shade[data-shade="3"]{ fill:var(--anatomy-shade-3) }
+    .iso svg .iso-top{ fill:var(--anatomy-top) }
+    .iso svg .iso-solid[data-lit]>.iso-top{ fill:var(--anatomy-lit-top) } .iso svg .iso-solid[data-lit]>.iso-shade{ fill:var(--anatomy-lit-shade) }
+    .iso svg .iso-solid[data-lit]>.iso-edge{ stroke:var(--anatomy-lit) }
+    .iso svg .iso-halo{ fill:var(--anatomy-halo); stroke:none; filter:blur(9px); opacity:var(--anatomy-halo-opacity); transform:translateY(3px) }
+    .iso svg .iso-line{ fill:none; stroke:var(--anatomy-lo); stroke-width:var(--anatomy-weight); stroke-linecap:round; stroke-linejoin:round }
+    .iso svg .iso-line[data-tone="hi"]{ stroke:var(--anatomy-hi) } .iso svg .iso-line[data-tone="mid"]{ stroke:var(--anatomy-mid) }
+    .iso svg .iso-line[data-tone="lo"]{ stroke:var(--anatomy-lo) } .iso svg .iso-line[data-tone="faint"]{ stroke:var(--anatomy-faint) }
+    .iso svg .iso-line[data-tone="lit"]{ stroke:var(--anatomy-lit) }
+    .iso svg .iso-line[data-dotted]{ stroke-dasharray:.01 3.5; stroke-width:1 } .iso svg .iso-line[data-dashed]{ stroke-dasharray:3 3 }
+    .iso svg .iso-dots circle{ fill:var(--anatomy-dot); stroke:none; opacity:.32 }
+    .iso svg .iso-dots[data-tone="hi"] circle{ opacity:.85 } .iso svg .iso-dots[data-tone="mid"] circle{ opacity:.45 }
+    .iso svg .iso-dots[data-tone="lo"] circle{ opacity:.22 } .iso svg .iso-dots[data-tone="faint"] circle{ opacity:.12 }
+
+    /* Belege: hochgestellte Nummer, Sprung zur Quelle und zurück. */
+    /* Trefferfläche grösser als die Ziffer (a11y-Prüfung 04.11.2026), ohne die Zeile zu sprengen. */
+    sup.beleg{ font-size:.75em; line-height:0; vertical-align:super; margin-left:1px }
+    /* Unterstrichen schon im Ruhezustand (WCAG 1.4.1): --heidel-text hat gegen den
+       Fliesstext nur 2.68:1 (hell) bzw. 1.94:1 (dunkel), unter den 3:1, die eine reine
+       Farbunterscheidung bräuchte. Dünn und mit Abstand, damit die Ziffer ruhig bleibt;
+       beim Überfahren verdickt sie sich wie bei allen Links. */
+    sup.beleg a{ display:inline-block; min-width:24px; padding:10px 4px; margin:-10px -6px; text-align:center;
+      text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:2px;
+      color:var(--heidel-text); font-weight:600 }
+    sup.beleg a:hover{ text-decoration-thickness:2px }
+    /* Komma nur zwischen direkt aufeinanderfolgenden Belegen (Klasse «folge», gesetzt in
+       belegeSetzen). «sup + sup» griff auch über Text hinweg (Befund 05.11.2026). */
+    sup.beleg.folge::before{ content:","; color:var(--leise) }
+    :target{ scroll-margin-top:24px }
+    ol.quellen{ list-style:none; margin:8px 0 18px; padding:0 }
+    ol.quellen li{ display:grid; grid-template-columns:2.2em 1fr; gap:0 10px; padding:12px 0; border-bottom:1px solid var(--rand) }
+    ol.quellen li:target{ background:var(--heidel-hauch); border-radius:10px }
+    ol.quellen li:target .q-her, ol.quellen li:target .q-zurueck, ol.quellen li:target .q-art{ color:var(--text) }
+    .q-nr{ font-family:'Hanken Grotesk','Lexend',sans-serif; font-weight:600; color:var(--heidel-text); text-align:right; padding-top:1px }
+    .q-titel{ margin:0; font-weight:600 } .q-titel a{ text-underline-offset:3px }
+    .q-her{ margin:2px 0 0; font-size:14px; color:var(--leise) }
+    .q-belegt{ margin:4px 0 0; font-size:14px }
+    .q-zurueck{ margin:4px 0 0; font-size:13px; color:var(--leise) }
+    .q-zurueck a{ display:inline-block; min-width:24px; padding:8px 4px; margin:-8px 0; text-align:center;
+      color:var(--heidel-text); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:2px }
+    /* Gleicher Grund wie bei sup.beleg: gegen den leisen Text davor nur 1.10:1 / 1.01:1. */
+    .q-zurueck a:hover{ text-decoration-thickness:2px }
+    .q-art{ display:inline-block; font-size:12px; border:1px solid var(--rand); border-radius:6px; padding:0 6px; margin-left:6px; color:var(--leise) }
+    .anhang{ background:var(--flaeche); border:1px solid var(--rand); border-radius:16px; padding:16px 20px; margin:20px 0 }
+    .anhang h3{ margin-top:0 } .anhang p{ font-size:14px; color:var(--leise) }
+    @media (max-width:600px){ h1{ font-size:28px } h2{ font-size:21px } .abb-karte{ padding:10px 10px 8px } }
+    .schicht-bild{ margin:14px 0 0 } .schicht-bild .abb{ margin:0 }
+    .schicht-kurz{ font-size:20px; line-height:1.45; margin:16px 0 10px; font-weight:500 }
+    details.schicht-mehr{ border-top:1px solid var(--rand); border-bottom:1px solid var(--rand); margin:14px 0 }
+    details.schicht-mehr > summary{ padding:12px 0; min-height:44px; box-sizing:border-box; color:var(--heidel-text); font-weight:600; cursor:pointer }
+    details.schicht-mehr[open] > summary{ border-bottom:1px solid var(--rand); margin-bottom:6px }
+    nav.wege{ display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 0 }
+    a.weg{ display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 16px; border:1px solid var(--rand);
+           border-radius:10px; background:var(--flaeche); text-decoration:none; font-size:15px; color:var(--text) }
+    a.weg:hover{ border-color:var(--heidel) } a.weg span{ color:var(--heidel-text) }
+    .kern{ background:var(--flaeche); border:1px solid var(--rand); border-radius:16px; padding:16px 18px }
+    .kern .paar{ display:flex; flex-wrap:wrap; gap:8px 40px } .kern .paar p{ margin:0; font-size:15px }
+    .kern .zahl{ display:block; font-family:'Hanken Grotesk','Lexend',sans-serif; font-size:44px; font-weight:700; line-height:1.1; color:var(--heidel-text); margin:0 }
+    .kern .unter{ font-size:14px; color:var(--leise); margin:6px 0 0 }
+    ul.stab{ list-style:none; margin:0; padding:0 }
+    ul.stab li{ display:grid; grid-template-columns:minmax(0,9em) minmax(0,1fr) 4.5em; gap:10px; align-items:center; padding:5px 0; font-size:15px }
+    ul.stab li i{ display:block; height:12px; border-radius:3px; background:var(--heidel); -webkit-print-color-adjust:exact; print-color-adjust:exact }
+    ul.stab li b{ font-weight:400; text-align:right; font-variant-numeric:tabular-nums }
+    .zeit{ list-style:none; margin:0; padding:16px 18px; display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px }
+    .kern .zeit{ padding:10px 0 0 }
+    ul.chips{ display:flex; flex-wrap:wrap; gap:8px; list-style:none; margin:0; padding:0 }
+    ul.chips li{ margin:0; border:1px solid var(--rand); background:var(--bg); border-radius:10px; padding:6px 12px; font-size:15px }
+    .kern .dann{ font-family:'Hanken Grotesk','Lexend',sans-serif; font-size:20px; font-weight:600; color:var(--heidel-text); margin:12px 0 0 }
+    .formel{ display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:8px 10px; margin:0 }
+    @media (max-width:600px){ .formel{ grid-template-columns:1fr } .formel .op{ text-align:center } }
+    .formel .glied{ border:1px solid var(--rand); background:var(--bg); border-radius:10px; padding:8px 12px; font-size:15px }
+    .formel .glied strong{ display:block; font-family:'Hanken Grotesk','Lexend',sans-serif; color:var(--heidel-text) }
+    .formel .op{ font-size:20px; color:var(--leise) }
+    .irrtum{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin:0; padding:0; list-style:none }
+    .irrtum li{ background:var(--flaeche); border:1px solid var(--rand); border-radius:16px; padding:14px 16px }
+    .irrtum .falsch{ display:block; color:var(--leise); text-decoration:line-through; text-decoration-thickness:1.5px }
+    .irrtum .richtig{ display:block; margin-top:6px; font-weight:600 }
+    .zeit li{ border-top:3px solid var(--heidel); padding:8px 0 0 }
+    .zeit .jahr{ display:block; hyphens:auto; overflow-wrap:break-word; font-family:'Hanken Grotesk','Lexend',sans-serif; font-size:24px; font-weight:700; color:var(--heidel-text) }
+    .zeit .was{ font-size:15px }
+    @media (forced-colors:active){ ul.stab li i{ background:CanvasText; forced-color-adjust:none } .zeit li{ border-top-color:CanvasText } }
+    :root{ --heidel:#5A7868; --heidel-text:#4E6A5B; --heidel-hauch:#E6EDE9 }
+    @media (prefers-color-scheme: dark){ :root{ --heidel:#7E9F8C; --heidel-text:#9DBBA9; --heidel-hauch:#2B302D } }
+  </style>
+</head>
+<body>
+  <div class="rahmen">
+    <header>
+      <a class="marke" href="/"><svg viewBox="0 0 500 540" aria-hidden="true"><path d="M 0 190 C 0 169 7 152 22 138 L 89 78 C 102 66 119 65 131 78 C 177 122 206 136 270 153 C 299 163 321 172 302 193 C 284 208 228 224 182 242 C 128 264 92 294 92 330 L 92 467 C 92 529 0 529 0 468 Z" fill="currentColor"/><path d="M 176 92 L 265 7 C 278 -4 294 -3 307 10 L 392 110 C 405 101 421 96 434 110 L 479 154 C 493 168 500 186 500 205 L 500 280 C 455 234 433 196 379 175 C 335 157 282 143 240 127 C 216 118 194 105 176 92 Z" fill="currentColor"/><path d="M 200 331 C 200 286 269 248 322 242 C 410 230 500 278 500 349 C 500 414 431 467 328 467 L 328 375 C 328 345 275 312 275 351 L 275 529 C 275 562 200 563 200 517 Z" fill="currentColor"/></svg>Maloja&nbsp;Plana</a>
+      <nav class="krume" aria-label="Sie sind hier">
+        <a href="/">Start</a> › Todesfall
+      </nav>
+    </header>
+
+    <main>
+      <p class="kicker">Todesfall</p>
+      <h1>Wenn jemand stirbt: was jetzt zu regeln ist</h1>
+      <p class="vorspann">Wenn ein nahestehender Mensch stirbt, scheint vieles auf einmal zu kommen. Das meiste hat Zeit. Diese Seite zeigt, was in den ersten Tagen geschehen muss, wer erbt, welche Fristen wichtig sind und welche Renten Hinterbliebene erhalten können.</p>
+      <p class="stand"><strong>Stand der Zahlen:</strong> keine Beträge auf dieser Seite. Gesetze in der Fassung vom 1. Januar 2027, gelesen im Dezember 2026. Die Reform der Witwen- und Witwerrenten ist im Parlament hängig (Stand Dezember 2026).</p>
+      <p class="hinweis">Orientierung, keine Rechtsberatung. Bei Schulden im Nachlass fragen Sie vor Ablauf der Fristen die zuständige Stelle.</p>
+      <nav class="inhalt" aria-label="Inhalt dieser Seite">
+        <p>Sieben Teile</p>
+        <ol role="list">
+          <li><a href="#erste-tage">Die ersten Tage: was wirklich eilt</a></li>
+          <li><a href="#wer-erbt">Wer erbt, wenn kein Testament da ist</a></li>
+          <li><a href="#fristen">Annehmen oder ausschlagen: die wichtigen Fristen</a></li>
+          <li><a href="#testament">Testament, Erbbescheinigung und Erbengemeinschaft</a></li>
+          <li><a href="#renten">Renten für Hinterbliebene</a></li>
+          <li><a href="#was-endet">Was endet, was weiterläuft</a></li>
+          <li><a href="#fragen">Häufige Fragen</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="erste-tage" tabindex="-1"><span class="nr">1</span> Die ersten Tage: was wirklich eilt</h2>
+      <div class="schicht-bild"><ol class="zeit kern" role="list" aria-label="Was wann ansteht">
+        <li><span class="jahr">Zwei Tage</span><span class="was">den Tod dem Zivilstandsamt melden; im Spital oder Heim macht das die Einrichtung</span></li>
+        <li><span class="jahr">Sofort</span><span class="was">ein gefundenes Testament der Behörde abgeben</span></li>
+        <li><span class="jahr">Ein Monat</span><span class="was">wenn nötig das öffentliche Inventar verlangen</span></li>
+        <li><span class="jahr">Drei Monate</span><span class="was">wenn nötig die Erbschaft ausschlagen</span></li>
+      </ol></div>
+      <p class="schicht-kurz">Eilig sind nur zwei Dinge: den Tod melden und ein gefundenes Testament abgeben. Alles andere hat Zeit.<sup class="beleg"><a href="#quelle-zstv" id="beleg-zstv-1" aria-label="Quelle 1">1</a></sup><sup class="beleg folge"><a href="#quelle-zgb" id="beleg-zgb-1" aria-label="Quelle 2">2</a></sup></p>
+      <details class="schicht-mehr">
+        <summary>Ausführlich lesen, mit Ausnahmen und Quellen</summary>
+        <p>Der Tod muss innert zwei Tagen dem Zivilstandsamt gemeldet werden. Im Spital oder Heim macht das die Einrichtung. Sonst sind die Angehörigen oder die Personen verpflichtet, die beim Tod dabei waren. Sie können jemanden schriftlich damit beauftragen, zum Beispiel das Bestattungsinstitut. Zuständig ist das Zivilstandsamt des Ortes, an dem der Tod eingetreten ist.<sup class="beleg"><a href="#quelle-zstv" id="beleg-zstv-2" aria-label="Quelle 1">1</a></sup></p>
+        <p>Wer ein Testament findet, muss es sofort der zuständigen Behörde abgeben, auch wenn es ungültig scheint.<sup class="beleg"><a href="#quelle-zgb" id="beleg-zgb-2" aria-label="Quelle 2">2</a></sup></p>
+        <p>Bei der Arbeit stehen Ihnen die «üblichen freien Stunden und Tage» zu. Wie viele das sind, steht oft im Arbeitsvertrag oder im Gesamtarbeitsvertrag; das Gesetz legt keine Zahl fest.<sup class="beleg"><a href="#quelle-or" id="beleg-or-1" aria-label="Quelle 3">3</a></sup></p>
+        <p>Renten, Versicherungen, Bank und Wohnung haben Zeit. Sie müssen in diesen Tagen nicht alles allein tragen.</p>
+      </details>
+      <nav class="wege" aria-label="Weiter von: Die ersten Tage: was wirklich eilt"><a class="weg" href="/app/?beispiel#/bestattung"><span aria-hidden="true">→</span> Bestattung organisieren (App)</a><a class="weg" href="/app/?beispiel#/briefe"><span aria-hidden="true">→</span> Brief: einen Todesfall mitteilen (App)</a></nav>
+
+      <h2 id="wer-erbt" tabindex="-1"><span class="nr">2</span> Wer erbt, wenn kein Testament da ist</h2>
+      <div class="schicht-bild"><div class="kern">
+        <p class="unter" id="staemme">Wer erbt, in dieser Reihenfolge:</p>
+        <ol class="zeit" role="list" aria-labelledby="staemme">
+          <li><span class="jahr">Zuerst</span><span class="was">die Kinder, Enkel und Urenkel</span></li>
+          <li><span class="jahr">Sonst</span><span class="was">die Eltern, Geschwister und deren Kinder</span></li>
+          <li><span class="jahr">Sonst</span><span class="was">die Grosseltern und ihre Nachkommen</span></li>
+        </ol>
+        <p class="unter">Daneben erbt, wenn es sie gibt, die Ehepartnerin, der Ehepartner oder die eingetragene Partnerin, der eingetragene Partner.</p>
+      </div></div>
+      <p class="schicht-kurz">Ohne Testament erben die Familie und die Ehepartnerin oder der Ehepartner. Wer ohne Trauschein zusammenlebt, erbt nichts.<sup class="beleg"><a href="#quelle-zgb" id="beleg-zgb-3" aria-label="Quelle 2">2</a></sup></p>
+      <details class="schicht-mehr">
+        <summary>Ausführlich lesen, mit Ausnahmen und Quellen</summary>
+        <p>Zuerst erben die Nachkommen. Gibt es keine, erben die Eltern und ihre Nachkommen, also auch Geschwister, Nichten und Neffen. Gibt es auch diese nicht, erben die Grosseltern und ihre Nachkommen. Weiter geht das Erbrecht der Verwandten nicht. Gibt es keine Erben, erbt der Kanton oder die Gemeinde.<sup class="beleg"><a href="#quelle-zgb" id="beleg-zgb-4" aria-label="Quelle 2">2</a></sup></p>
+        <p>Eine Ehefrau, ein Ehemann, eine eingetragene Partnerin oder ein eingetragener Partner erbt neben den Nachkommen die Hälfte, neben den Eltern und ihren Nachkommen drei Viertel, sonst alles.<sup class="beleg"><a href="#quelle-zgb" id="beleg-zgb-5" aria-label="Quelle 2">2</a></sup></p>
+        <p class="merke"><strong>Ohne Trauschein:</strong> Wer unverheiratet zusammenlebt, erbt von Gesetzes wegen nichts. Etwas erhalten kann die Partnerin oder der Partner nur mit einem Testament oder einem Erbvertrag.<sup class="beleg"><a href="#quelle-zgb" id="beleg-zgb-6" aria-label="Quelle 2">2</a></sup></p>
+        <p>Bei Ehepaaren wird zuerst das Vermögen aus der Ehe geteilt, erst danach wird geerbt. Ohne Ehevertrag steht jedem Ehegatten die Hälfte dessen zu, was der andere während der Ehe erspart hat. Das Gesetz nennt das den Vorschlag.<sup class="beleg"><a href="#quelle-zgb" id="beleg-zgb-7" aria-label="Quelle 2">2</a></sup></p>
+        <p>Ein Testament kann die Verteilung ändern, aber nicht unter die Pflichtteile. Pflichtteile haben nur die Nachkommen und die Ehepartnerin, der Ehepartner oder die eingetragene Partnerin, der eingetragene Partner. Ein Pflichtteil ist die Hälfte des gesetzlichen Erbteils. Die Eltern haben seit einer Änderung des Gesetzes keinen Pflichtteil mehr.<sup class="beleg"><a href="#quelle-zgb" id="beleg-zgb-8" aria-label="Quelle 2">2</a></sup></p>
+      </details>
+      <nav class="wege" aria-label="Weiter von: Wer erbt, wenn kein Testament da ist"><a class="weg" href="#fristen"><span aria-hidden="true">→</span> Annehmen oder ausschlagen</a></nav>
+
+      <h2 id="fristen" tabindex="-1"><span class="nr">3</span> Annehmen oder ausschlagen: die wichtigen Fristen</h2>
+      <div class="schicht-bild"><ul class="irrtum kern" role="list">
+        <li><span class="falsch"><span class="sr-only">Irrtum: </span>Wer erbt, muss nichts tun.</span><span class="richtig"><span class="sr-only">Richtig: </span>Stimmt. Dann erbt man aber auch die Schulden.</span></li>
+        <li><span class="falsch"><span class="sr-only">Irrtum: </span>Ein öffentliches Inventar schützt vor den Schulden.</span><span class="richtig"><span class="sr-only">Richtig: </span>Es schafft Übersicht. Wer danach annimmt, haftet für die aufgelisteten Schulden weiter.</span></li>
+      </ul></div>
+      <p class="schicht-kurz">Wer erbt, erbt auch die Schulden. Ausschlagen ist innert drei Monaten möglich; vorher nichts aus der Erbschaft für sich nehmen.<sup class="beleg"><a href="#quelle-zgb" id="beleg-zgb-9" aria-label="Quelle 2">2</a></sup></p>
+      <details class="schicht-mehr">
+        <summary>Ausführlich lesen, mit Ausnahmen und Quellen</summary>
+        <p>Mit dem Tod geht die Erbschaft von selbst auf die Erben über, mit dem Vermögen und mit den Schulden. Die Schulden werden zu Schulden der Erben. Jede Erbin und jeder Erbe haftet für den ganzen Betrag, auch mit dem eigenen Geld.<sup class="beleg"><a href="#quelle-zgb" id="beleg-zgb-10" aria-label="Quelle 2">2</a></sup></p>
+        <h3>Ausschlagen</h3>
+        <p>Wer die Erbschaft nicht will, kann sie innert drei Monaten ausschlagen. Für die gesetzlichen Erben beginnt die Frist, wenn sie vom Tod erfahren. Für Erben aus einem Testament beginnt sie mit der amtlichen Mitteilung. Wurde ein Sicherungsinventar aufgenommen, beginnt sie erst, wenn den Erben mitgeteilt wird, dass es abgeschlossen ist. Die Erklärung geht mündlich oder schriftlich an die zuständige Behörde, ohne Bedingung und ohne Vorbehalt.<sup class="beleg"><a href="#quelle-zgb" id="beleg-zgb-11" aria-label="Quelle 2">2</a></sup></p>
+        <p>War beim Tod amtlich festgestellt oder offensichtlich, dass die verstorbene Person ihre Schulden nicht zahlen konnte, wird vermutet, dass die Erben ausschlagen. Sicherer ist trotzdem eine ausdrückliche Erklärung.<sup class="beleg"><a href="#quelle-zgb" id="beleg-zgb-12" aria-label="Quelle 2">2</a></sup></p>
+        <p class="merke"><strong>Vorsicht vor Ablauf der Frist:</strong> Wer sich in die Erbschaft einmischt, mehr tut, als sie zu verwalten, oder Sachen daraus für sich nimmt oder versteckt, kann nicht mehr ausschlagen. Zum Beispiel: Geld vom Konto der verstorbenen Person für sich verwenden.<sup class="beleg"><a href="#quelle-zgb" id="beleg-zgb-13" aria-label="Quelle 2">2</a></sup></p>
+        <h3>Wenn unklar ist, ob Schulden da sind</h3>
+        <p>Innert eines Monats kann man das öffentliche Inventar verlangen, eine amtliche Liste von Vermögen und Schulden. Es gilt dann für alle Erben. Ist die Liste fertig, bleibt ein Monat, um zu entscheiden: ausschlagen, unter öffentlichem Inventar annehmen oder die amtliche Liquidation verlangen. Wer nichts erklärt, hat unter Inventar angenommen. Auch dann haftet man für die aufgelisteten Schulden mit dem eigenen Geld.<sup class="beleg"><a href="#quelle-zgb" id="beleg-zgb-14" aria-label="Quelle 2">2</a></sup></p>
+        <p>Aus wichtigen Gründen kann die Behörde die Fristen verlängern.<sup class="beleg"><a href="#quelle-zgb" id="beleg-zgb-15" aria-label="Quelle 2">2</a></sup> Welche Behörde zuständig ist, ist je nach Kanton verschieden: ein Erbschaftsamt, ein Gericht, ein Notariat oder die Gemeinde. Bei möglichen Schulden im Nachlass fragen Sie dort, bevor eine Frist abläuft.</p>
+      </details>
+      <nav class="wege" aria-label="Weiter von: Annehmen oder ausschlagen: die wichtigen Fristen"><a class="weg" href="/app/?beispiel#/todesfall"><span aria-hidden="true">→</span> Frist in den Kalender eintragen (App)</a><a class="weg" href="/app/?beispiel#/schulden"><span aria-hidden="true">→</span> Schulden ordnen (App)</a></nav>
+
+      <h2 id="testament" tabindex="-1"><span class="nr">4</span> Testament, Erbbescheinigung und Erbengemeinschaft</h2>
+      <div class="schicht-bild"><ol class="zeit kern" role="list" aria-label="Vom Testament zur Teilung">
+        <li><span class="jahr">Abgeben</span><span class="was">das Testament bei der Behörde</span></li>
+        <li><span class="jahr">Eröffnen</span><span class="was">die Behörde tut das innert eines Monats</span></li>
+        <li><span class="jahr">Ausweisen</span><span class="was">mit der Erbbescheinigung</span></li>
+        <li><span class="jahr">Teilen</span><span class="was">gemeinsam, oder auf Verlangen einer Erbin, eines Erben</span></li>
+      </ol></div>
+      <p class="schicht-kurz">Bis zur Teilung gehört der Nachlass allen Erben zusammen, und sie entscheiden gemeinsam.<sup class="beleg"><a href="#quelle-zgb" id="beleg-zgb-16" aria-label="Quelle 2">2</a></sup></p>
+      <details class="schicht-mehr">
+        <summary>Ausführlich lesen, mit Ausnahmen und Quellen</summary>
+        <p>Die Behörde eröffnet ein Testament innert eines Monats, nachdem es abgegeben wurde.<sup class="beleg"><a href="#quelle-zgb" id="beleg-zgb-17" aria-label="Quelle 2">2</a></sup></p>
+        <p>Mit der Erbbescheinigung weisen sich die Erben aus. Das Gesetz regelt sie für Erben aus einem Testament; wie gesetzliche Erben eine erhalten, regelt der Kanton. Fragen Sie bei der Gemeinde oder einem Notariat nach.<sup class="beleg"><a href="#quelle-zgb" id="beleg-zgb-18" aria-label="Quelle 2">2</a></sup></p>
+        <p>Bis zur Teilung gehört der Nachlass allen Erben zusammen. Sie entscheiden gemeinsam darüber. Jede Erbin und jeder Erbe kann jederzeit verlangen, dass geteilt wird, ausser ein Vertrag oder das Gesetz sieht etwas anderes vor.<sup class="beleg"><a href="#quelle-zgb" id="beleg-zgb-19" aria-label="Quelle 2">2</a></sup></p>
+        <p>Ein Testament für sich selbst schreiben ist ein anderes Thema. Es gehört zur eigenen Vorsorge, nicht zu dieser Seite.</p>
+      </details>
+      <nav class="wege" aria-label="Weiter von: Testament, Erbbescheinigung und Erbengemeinschaft"><a class="weg" href="#fragen"><span aria-hidden="true">→</span> Häufige Fragen</a></nav>
+
+      <h2 id="renten" tabindex="-1"><span class="nr">5</span> Renten für Hinterbliebene</h2>
+      <div class="schicht-bild"><div class="kern">
+        <p class="unter" id="saeulen">Wer etwas zahlen kann:</p>
+        <ul class="chips" role="list" aria-labelledby="saeulen">
+          <li>AHV</li><li>Pensionskasse</li><li>Säule 3a</li><li>Unfallversicherung, bei einem Unfall</li><li>Ergänzungsleistungen, wenn das Geld nicht reicht</li>
+        </ul>
+      </div></div>
+      <p class="schicht-kurz">Hinterbliebene können Renten der AHV und der Pensionskasse erhalten. Kinder erhalten eine Waisenrente. Anmelden müssen Sie sich selbst.<sup class="beleg"><a href="#quelle-ahvg" id="beleg-ahvg-1" aria-label="Quelle 4">4</a></sup><sup class="beleg folge"><a href="#quelle-bvg" id="beleg-bvg-1" aria-label="Quelle 5">5</a></sup></p>
+      <details class="schicht-mehr">
+        <summary>Ausführlich lesen, mit Ausnahmen und Quellen</summary>
+        <h3>AHV</h3>
+        <p>Eine Witwen- oder Witwerrente gibt es, wenn bei der Verwitwung Kinder da sind. Eine Witwe erhält sie auch ohne Kinder, wenn sie dann mindestens 45 Jahre alt und mindestens fünf Jahre verheiratet war.<sup class="beleg"><a href="#quelle-ahvg" id="beleg-ahvg-2" aria-label="Quelle 4">4</a></sup> Eine eingetragene Partnerin oder ein eingetragener Partner wird wie ein Witwer behandelt.<sup class="beleg"><a href="#quelle-atsg" id="beleg-atsg-1" aria-label="Quelle 6">6</a></sup> Kinder erhalten eine Waisenrente bis 18, in Ausbildung bis 25. Sind beide Eltern gestorben, gibt es zwei Waisenrenten. Jede ordentliche Rente setzt voraus, dass die verstorbene Person mindestens ein volles Jahr Beiträge hat.<sup class="beleg"><a href="#quelle-ahvg" id="beleg-ahvg-3" aria-label="Quelle 4">4</a></sup> Mit einer neuen Heirat endet die Witwen- oder Witwerrente; die Waisenrenten laufen weiter. Angemeldet wird bei der Ausgleichskasse, bei der die verstorbene Person zuletzt Beiträge bezahlt hat.<sup class="beleg"><a href="#quelle-merkblatt" id="beleg-merkblatt-1" aria-label="Quelle 7">7</a></sup></p>
+        <p class="merke"><strong>Eine Reform ist im Parlament hängig.</strong> Der Bundesrat will die Witwen- und Witwerrenten neu regeln. Bis dahin gilt für Witwer mit Kindern eine Übergangsregelung. Diese Seite nennt die heutige Regel; ob und wann sich etwas ändert, ist noch nicht entschieden.<sup class="beleg"><a href="#quelle-bsvReform" id="beleg-bsvReform-1" aria-label="Quelle 8">8</a></sup></p>
+        <h3>Pensionskasse</h3>
+        <p>Leistungen gibt es, wenn die verstorbene Person beim Tod in einer Pensionskasse versichert war oder von ihr eine Rente bezog. Der überlebende Ehegatte erhält eine Rente, wenn er für den Unterhalt mindestens eines Kindes aufkommen muss, oder wenn er älter als 45 Jahre ist und die Ehe mindestens fünf Jahre gedauert hat. Sonst erhält er einmal eine Abfindung in der Höhe von drei Jahresrenten. Für eingetragene Partnerschaften gilt das gleich. Kinder erhalten eine Waisenrente.<sup class="beleg"><a href="#quelle-bvg" id="beleg-bvg-2" aria-label="Quelle 5">5</a></sup></p>
+        <p>Lebenspartnerinnen und Lebenspartner ohne Trauschein erhalten nur etwas, wenn das Reglement der Pensionskasse es vorsieht. Auch dann nur, wenn das Paar in den letzten fünf Jahren ununterbrochen zusammengelebt hat oder die Person für gemeinsame Kinder aufkommen muss. Die Leistungen beginnen frühestens, wenn kein voller Lohn mehr weiterbezahlt wird.<sup class="beleg"><a href="#quelle-bvg" id="beleg-bvg-3" aria-label="Quelle 5">5</a></sup> Fragen Sie bei der Pensionskasse nach, was bei Ihnen gilt.</p>
+        <h3>Unfallversicherung</h3>
+        <p>War die verstorbene Person obligatorisch gegen Unfall versichert und starb sie an den Folgen eines Unfalls, haben Ehegatte und Kinder Anspruch auf Renten der Unfallversicherung. Diese werden mit den Renten der AHV und IV abgestimmt. Für Witwer gelten engere Voraussetzungen als für Witwen.<sup class="beleg"><a href="#quelle-uvg" id="beleg-uvg-1" aria-label="Quelle 9">9</a></sup></p>
+        <h3>Säule 3a</h3>
+        <p>Das Guthaben der Säule 3a geht in einer festen Reihenfolge an die Begünstigten. Unter den Bedingungen von oben können auch Lebenspartnerinnen und Lebenspartner dazugehören. Innerhalb dieser Reihenfolge kann die versicherte Person einiges selbst festlegen.<sup class="beleg"><a href="#quelle-bvv3" id="beleg-bvv3-1" aria-label="Quelle 10">10</a></sup></p>
+        <h3>Wenn das Geld nicht reicht</h3>
+        <p>Wer eine Witwen-, Witwer- oder Waisenrente bezieht, kann Ergänzungsleistungen erhalten.<sup class="beleg"><a href="#quelle-elg" id="beleg-elg-1" aria-label="Quelle 11">11</a></sup> Das ist ein gesetzlicher Anspruch, kein Entgegenkommen. Mehr dazu auf der Seite <a href="/ergaenzungsleistungen/">Ergänzungsleistungen</a>.</p>
+      </details>
+      <nav class="wege" aria-label="Weiter von: Renten für Hinterbliebene"><a class="weg" href="/app/?beispiel#/vorsorge"><span aria-hidden="true">→</span> Vorsorge ansehen (App)</a><a class="weg" href="/app/?beispiel#/situationen"><span aria-hidden="true">→</span> Situation Halbwaise (App)</a><a class="weg" href="/ergaenzungsleistungen/"><span aria-hidden="true">→</span> Ergänzungsleistungen</a></nav>
+
+      <h2 id="was-endet" tabindex="-1"><span class="nr">6</span> Was endet, was weiterläuft</h2>
+      <div class="schicht-bild"><div class="kern">
+        <p class="unter" id="endet">Daran denken, ohne Eile:</p>
+        <ul class="chips" role="list" aria-labelledby="endet">
+          <li>Lohn</li><li>Miete</li><li>Steuern</li><li>Krankenkasse</li>
+        </ul>
+      </div></div>
+      <p class="schicht-kurz">Der Lohn läuft noch ein bis zwei Monate weiter, wenn Ehegatte oder minderjährige Kinder da sind. Die Miete können die Erben vorzeitig kündigen.<sup class="beleg"><a href="#quelle-or" id="beleg-or-2" aria-label="Quelle 3">3</a></sup></p>
+      <details class="schicht-mehr">
+        <summary>Ausführlich lesen, mit Ausnahmen und Quellen</summary>
+        <h3>Lohn</h3>
+        <p>Das Arbeitsverhältnis endet mit dem Tod der angestellten Person. Die Arbeitgeberin zahlt den Lohn noch einen Monat weiter, nach fünf Dienstjahren zwei Monate, gerechnet ab dem Todestag. Voraussetzung ist, dass die verstorbene Person einen Ehegatten, eine eingetragene Partnerin, einen eingetragenen Partner oder minderjährige Kinder hinterlässt. Gibt es niemanden davon, gilt das für Personen, die sie unterstützen musste und unterstützt hat.<sup class="beleg"><a href="#quelle-or" id="beleg-or-3" aria-label="Quelle 3">3</a></sup></p>
+        <h3>Miete</h3>
+        <p>Die Erben können den Mietvertrag mit der gesetzlichen Frist auf den nächsten gesetzlichen Termin kündigen. Für Wohnungen sind das drei Monate.<sup class="beleg"><a href="#quelle-or" id="beleg-or-4" aria-label="Quelle 3">3</a></sup> Haben Ehegatten die Wohnung gemeinsam gemietet, kann anderes gelten; fragen Sie dann nach.</p>
+        <h3>Steuern</h3>
+        <p>Die Steuerpflicht endet mit dem Tod. Die Erben treten in die Rechte und Pflichten der verstorbenen Person ein. Für ihre noch offenen Steuern haftet jede Erbin und jeder Erbe für den ganzen Betrag, aber nur bis zur Höhe des eigenen Erbteils, einschliesslich dessen, was sie oder er schon zu Lebzeiten erhalten hat. So regelt es das Gesetz über die direkte Bundessteuer.<sup class="beleg"><a href="#quelle-dbg" id="beleg-dbg-1" aria-label="Quelle 12">12</a></sup> Ob zusätzlich eine Erbschaftssteuer anfällt, regelt jeder Kanton selbst. Fragen Sie beim kantonalen Steueramt nach.</p>
+        <h3>Krankenkasse</h3>
+        <p>Die obligatorische Krankenversicherung endet mit dem Tod, weil die Pflicht zur Versicherung endet.<sup class="beleg"><a href="#quelle-kvg" id="beleg-kvg-1" aria-label="Quelle 13">13</a></sup> Melden Sie den Todesfall der Krankenkasse.</p>
+      </details>
+      <nav class="wege" aria-label="Weiter von: Was endet, was weiterläuft"><a class="weg" href="/steuern/"><span aria-hidden="true">→</span> Steuern</a></nav>
+
+      <h2 id="fragen" tabindex="-1"><span class="nr">7</span> Häufige Fragen</h2>
+      <div class="schicht-bild"></div>
+      <p class="schicht-kurz">Sechs Fragen, die oft gestellt werden, mit kurzen Antworten.</p>
+      <details class="schicht-mehr">
+        <summary>Ausführlich lesen, mit Ausnahmen und Quellen</summary>
+        <h3>Muss ich die Schulden der verstorbenen Person bezahlen?</h3>
+        <p>Ja, wenn Sie die Erbschaft annehmen. Sie können sie ausschlagen, unter öffentlichem Inventar annehmen oder die amtliche Liquidation verlangen; die Liquidation geht nicht, solange eine Miterbin oder ein Miterbe annimmt. Wer ausschlägt, haftet nur in Ausnahmen, etwa für grössere Zuwendungen aus den letzten fünf Jahren vor dem Tod.<sup class="beleg"><a href="#quelle-zgb" id="beleg-zgb-20" aria-label="Quelle 2">2</a></sup></p>
+        <h3>Erbt meine Partnerin, mein Partner ohne Trauschein?</h3>
+        <p>Nein, nur mit einem Testament oder einem Erbvertrag.<sup class="beleg"><a href="#quelle-zgb" id="beleg-zgb-21" aria-label="Quelle 2">2</a></sup> Eine Witwen- oder Witwerrente der AHV gibt es ohne Ehe oder eingetragene Partnerschaft nicht.<sup class="beleg"><a href="#quelle-ahvg" id="beleg-ahvg-4" aria-label="Quelle 4">4</a></sup> Pensionskasse und Säule 3a können etwas vorsehen, nur unter den Bedingungen in Teil 5.<sup class="beleg"><a href="#quelle-bvg" id="beleg-bvg-4" aria-label="Quelle 5">5</a></sup><sup class="beleg folge"><a href="#quelle-bvv3" id="beleg-bvv3-2" aria-label="Quelle 10">10</a></sup></p>
+        <h3>Darf ich mit dem Geld der verstorbenen Person die Bestattung bezahlen?</h3>
+        <p>Das Gesetz sagt das nicht ausdrücklich. Es erlaubt, die Erbschaft zu verwalten, und es zählt die Kosten des Begräbnisses zu dem, was die Erbschaft belastet. Ob eine Zahlung im Einzelfall noch Verwaltung ist, kann von ihrer Höhe abhängen.<sup class="beleg"><a href="#quelle-zgb" id="beleg-zgb-22" aria-label="Quelle 2">2</a></sup> Könnte die Erbschaft überschuldet sein, fragen Sie vor dem Zahlen die zuständige Behörde.</p>
+        <h3>Wie viel Zeit habe ich?</h3>
+        <p>Ein öffentliches Inventar muss innert eines Monats verlangt werden, ausschlagen kann man innert drei Monaten.<sup class="beleg"><a href="#quelle-zgb" id="beleg-zgb-23" aria-label="Quelle 2">2</a></sup> Vieles andere hat Zeit. Fragen Sie im Zweifel bei der Stelle nach.</p>
+        <h3>Wer zahlt die Bestattung?</h3>
+        <p>Meist wird sie aus der Erbschaft bezahlt; das Gesetz rechnet die Kosten des Begräbnisses der Erbschaft zu.<sup class="beleg"><a href="#quelle-zgb" id="beleg-zgb-24" aria-label="Quelle 2">2</a></sup> Was die Gemeinde übernimmt, ist je nach Kanton und Gemeinde verschieden. Fragen Sie dort nach.</p>
+        <h3>Wo melde ich die Hinterlassenenrente an?</h3>
+        <p>Bei der Ausgleichskasse, bei der die verstorbene Person zuletzt AHV-Beiträge bezahlt hat. Hat sie keine bezahlt, bei der kantonalen Ausgleichskasse oder ihrer Zweigstelle. Dafür gibt es ein Anmeldeformular.<sup class="beleg"><a href="#quelle-merkblatt" id="beleg-merkblatt-2" aria-label="Quelle 7">7</a></sup></p>
+      </details>
+      <nav class="wege" aria-label="Weiter von: Häufige Fragen"><a class="weg" href="#erste-tage"><span aria-hidden="true">→</span> Zurück zu den ersten Tagen</a></nav>
+
+      <div class="karte">
+        <p><strong>Mit Ihren Angaben lässt sich das in der App durchrechnen.</strong></p>
+        <p>Ein Schweizer Lebensordner — Steuern, Prämienverbilligung, Sozialhilfe, Mindestlohn, Vorsorge und Notfallkarte an einem Ort. Alle Angaben bleiben auf Ihrem Gerät: kein Konto, keine Übermittlung an einen Server, kein Tracking. Kostenlos und quelloffen.</p>
+        <p>Die App ist zurzeit in einer <strong>geschlossenen Beta</strong> und braucht einen Zugangscode. <strong>Ohne Code lässt sich ein Beispiel ansehen</strong> — mit erfundenen Daten, es wird nichts gespeichert.</p>
+        <p><a class="knopf" href="/app/?beispiel#/todesfall">Beispiel ansehen — ohne Zugangscode</a></p>
+      </div>
+
+      <h2 id="quellen">Quellen</h2>
+      <p class="leise">Die hochgestellten Nummern im Text führen hierher, «Zurück zum Text» wieder an die Stelle.</p>
+      <ol class="quellen">
+        <li id="quelle-zstv">
+          <span class="q-nr">1</span>
+          <div>
+            <p class="q-titel"><a href="https://www.fedlex.admin.ch/eli/cc/2004/362/de" rel="noopener">Zivilstandsverordnung (ZStV)</a></p>
+            <p class="q-her">Systematische Sammlung des Bundesrechts, SR 211.112.2</p>
+            <p class="q-belegt">Belegt: Art. 20a Abs. 1 (Ort der Beurkundung), 34a (wer den Tod meldet, Vollmacht), 35 Abs. 1 (innert zwei Tagen)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#beleg-zstv-1" aria-label="Zurück zur Stelle 1 im Text">1</a> · <a href="#erste-tage" aria-label="Zurück zum Abschnitt mit Stelle 2; sie steht unter «Ausführlich lesen»">2</a></p>
+          </div>
+        </li>
+        <li id="quelle-zgb">
+          <span class="q-nr">2</span>
+          <div>
+            <p class="q-titel"><a href="https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de" rel="noopener">Schweizerisches Zivilgesetzbuch (ZGB)</a></p>
+            <p class="q-her">Systematische Sammlung des Bundesrechts, SR 210</p>
+            <p class="q-belegt">Belegt: Art. 215 (Vorschlag), 457 bis 460 und 466 (gesetzliche Erben), 462 (Ehegatte, eingetragene Partnerschaft), 470 und 471 (Pflichtteile), 474 Abs. 2 (Begräbniskosten), 556 Abs. 1 und 557 Abs. 1 (Testament abgeben, eröffnen), 559 (Erbbescheinigung), 560 und 603 Abs. 1 (Übergang, Haftung), 566 bis 568, 570, 571 Abs. 2, 576 (Ausschlagung, Fristen), 579 (Haftung trotz Ausschlagung), 580, 587 bis 589 (öffentliches Inventar), 593 (amtliche Liquidation), 602 und 604 Abs. 1 (Erbengemeinschaft, Teilung)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#beleg-zgb-1" aria-label="Zurück zur Stelle 1 im Text">1</a> · <a href="#erste-tage" aria-label="Zurück zum Abschnitt mit Stelle 2; sie steht unter «Ausführlich lesen»">2</a> · <a href="#beleg-zgb-3" aria-label="Zurück zur Stelle 3 im Text">3</a> · <a href="#wer-erbt" aria-label="Zurück zum Abschnitt mit Stelle 4; sie steht unter «Ausführlich lesen»">4</a> · <a href="#wer-erbt" aria-label="Zurück zum Abschnitt mit Stelle 5; sie steht unter «Ausführlich lesen»">5</a> · <a href="#wer-erbt" aria-label="Zurück zum Abschnitt mit Stelle 6; sie steht unter «Ausführlich lesen»">6</a> · <a href="#wer-erbt" aria-label="Zurück zum Abschnitt mit Stelle 7; sie steht unter «Ausführlich lesen»">7</a> · <a href="#wer-erbt" aria-label="Zurück zum Abschnitt mit Stelle 8; sie steht unter «Ausführlich lesen»">8</a> · <a href="#beleg-zgb-9" aria-label="Zurück zur Stelle 9 im Text">9</a> · <a href="#fristen" aria-label="Zurück zum Abschnitt mit Stelle 10; sie steht unter «Ausführlich lesen»">10</a> · <a href="#fristen" aria-label="Zurück zum Abschnitt mit Stelle 11; sie steht unter «Ausführlich lesen»">11</a> · <a href="#fristen" aria-label="Zurück zum Abschnitt mit Stelle 12; sie steht unter «Ausführlich lesen»">12</a> · <a href="#fristen" aria-label="Zurück zum Abschnitt mit Stelle 13; sie steht unter «Ausführlich lesen»">13</a> · <a href="#fristen" aria-label="Zurück zum Abschnitt mit Stelle 14; sie steht unter «Ausführlich lesen»">14</a> · <a href="#fristen" aria-label="Zurück zum Abschnitt mit Stelle 15; sie steht unter «Ausführlich lesen»">15</a> · <a href="#beleg-zgb-16" aria-label="Zurück zur Stelle 16 im Text">16</a> · <a href="#testament" aria-label="Zurück zum Abschnitt mit Stelle 17; sie steht unter «Ausführlich lesen»">17</a> · <a href="#testament" aria-label="Zurück zum Abschnitt mit Stelle 18; sie steht unter «Ausführlich lesen»">18</a> · <a href="#testament" aria-label="Zurück zum Abschnitt mit Stelle 19; sie steht unter «Ausführlich lesen»">19</a> · <a href="#fragen" aria-label="Zurück zum Abschnitt mit Stelle 20; sie steht unter «Ausführlich lesen»">20</a> · <a href="#fragen" aria-label="Zurück zum Abschnitt mit Stelle 21; sie steht unter «Ausführlich lesen»">21</a> · <a href="#fragen" aria-label="Zurück zum Abschnitt mit Stelle 22; sie steht unter «Ausführlich lesen»">22</a> · <a href="#fragen" aria-label="Zurück zum Abschnitt mit Stelle 23; sie steht unter «Ausführlich lesen»">23</a> · <a href="#fragen" aria-label="Zurück zum Abschnitt mit Stelle 24; sie steht unter «Ausführlich lesen»">24</a></p>
+          </div>
+        </li>
+        <li id="quelle-or">
+          <span class="q-nr">3</span>
+          <div>
+            <p class="q-titel"><a href="https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de" rel="noopener">Obligationenrecht (OR)</a></p>
+            <p class="q-her">Systematische Sammlung des Bundesrechts, SR 220</p>
+            <p class="q-belegt">Belegt: Art. 266c (Kündigungsfrist Wohnung), 266i (Tod der Mieterin, des Mieters), 329 Abs. 3 (freie Tage), 338 (Tod der Arbeitnehmerin, des Arbeitnehmers)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#erste-tage" aria-label="Zurück zum Abschnitt mit Stelle 1; sie steht unter «Ausführlich lesen»">1</a> · <a href="#beleg-or-2" aria-label="Zurück zur Stelle 2 im Text">2</a> · <a href="#was-endet" aria-label="Zurück zum Abschnitt mit Stelle 3; sie steht unter «Ausführlich lesen»">3</a> · <a href="#was-endet" aria-label="Zurück zum Abschnitt mit Stelle 4; sie steht unter «Ausführlich lesen»">4</a></p>
+          </div>
+        </li>
+        <li id="quelle-ahvg">
+          <span class="q-nr">4</span>
+          <div>
+            <p class="q-titel"><a href="https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de" rel="noopener">Bundesgesetz über die Alters- und Hinterlassenenversicherung (AHVG)</a></p>
+            <p class="q-her">Systematische Sammlung des Bundesrechts, SR 831.10</p>
+            <p class="q-belegt">Belegt: Art. 23 und 24 Abs. 1 (Witwen- und Witwerrente), 25 (Waisenrente), 29 Abs. 1 (ein volles Beitragsjahr)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#beleg-ahvg-1" aria-label="Zurück zur Stelle 1 im Text">1</a> · <a href="#renten" aria-label="Zurück zum Abschnitt mit Stelle 2; sie steht unter «Ausführlich lesen»">2</a> · <a href="#renten" aria-label="Zurück zum Abschnitt mit Stelle 3; sie steht unter «Ausführlich lesen»">3</a> · <a href="#fragen" aria-label="Zurück zum Abschnitt mit Stelle 4; sie steht unter «Ausführlich lesen»">4</a></p>
+          </div>
+        </li>
+        <li id="quelle-bvg">
+          <span class="q-nr">5</span>
+          <div>
+            <p class="q-titel"><a href="https://www.fedlex.admin.ch/eli/cc/1983/797_797_797/de" rel="noopener">Bundesgesetz über die berufliche Alters-, Hinterlassenen- und Invalidenvorsorge (BVG)</a></p>
+            <p class="q-her">Systematische Sammlung des Bundesrechts, SR 831.40</p>
+            <p class="q-belegt">Belegt: Art. 18 (Voraussetzung), 19 und 19a (Ehegatte, eingetragene Partnerschaft), 20 (Waisen), 20a (weitere Begünstigte), 22 Abs. 1 (Beginn)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#beleg-bvg-1" aria-label="Zurück zur Stelle 1 im Text">1</a> · <a href="#renten" aria-label="Zurück zum Abschnitt mit Stelle 2; sie steht unter «Ausführlich lesen»">2</a> · <a href="#renten" aria-label="Zurück zum Abschnitt mit Stelle 3; sie steht unter «Ausführlich lesen»">3</a> · <a href="#fragen" aria-label="Zurück zum Abschnitt mit Stelle 4; sie steht unter «Ausführlich lesen»">4</a></p>
+          </div>
+        </li>
+        <li id="quelle-atsg">
+          <span class="q-nr">6</span>
+          <div>
+            <p class="q-titel"><a href="https://www.fedlex.admin.ch/eli/cc/2002/510/de" rel="noopener">Bundesgesetz über den Allgemeinen Teil des Sozialversicherungsrechts (ATSG)</a></p>
+            <p class="q-her">Systematische Sammlung des Bundesrechts, SR 830.1</p>
+            <p class="q-belegt">Belegt: Art. 13a Abs. 2 (eingetragene Partnerschaft wie Witwer)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#renten" aria-label="Zurück zum Abschnitt mit Stelle 1; sie steht unter «Ausführlich lesen»">↩</a></p>
+          </div>
+        </li>
+        <li id="quelle-merkblatt">
+          <span class="q-nr">7</span>
+          <div>
+            <p class="q-titel"><a href="https://www.ahv-iv.ch/p/3.03.d" rel="noopener">Merkblatt 3.03 «Hinterlassenenrenten der AHV»</a></p>
+            <p class="q-her">Informationsstelle AHV/IV · Stand 1.1.2026</p>
+            <p class="q-belegt">Belegt: ein volles Beitragsjahr, Übergangsregelung für Witwer mit Kindern, Ende der Witwen- und Witwerrente bei neuer Heirat, Anmeldung bei der Ausgleichskasse der letzten Beiträge (Ziffern 3, 7, 9)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#renten" aria-label="Zurück zum Abschnitt mit Stelle 1; sie steht unter «Ausführlich lesen»">1</a> · <a href="#fragen" aria-label="Zurück zum Abschnitt mit Stelle 2; sie steht unter «Ausführlich lesen»">2</a></p>
+          </div>
+        </li>
+        <li id="quelle-bsvReform">
+          <span class="q-nr">8</span>
+          <div>
+            <p class="q-titel"><a href="https://www.bsv.admin.ch/de/anpassung-witwen-witwerrenten" rel="noopener">Anpassung der Witwen- und Witwerrenten</a></p>
+            <p class="q-her">Bundesamt für Sozialversicherungen · gelesen 07.12.2026</p>
+            <p class="q-belegt">Belegt: Übergangsregelung für Witwer mit Kindern seit dem Urteil des Europäischen Gerichtshofs für Menschenrechte, Botschaft vom Oktober 2024, Beratung im Parlament (Geschäft 24.078; Ende 2026 in der Kommission des Ständerats)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#renten" aria-label="Zurück zum Abschnitt mit Stelle 1; sie steht unter «Ausführlich lesen»">↩</a></p>
+          </div>
+        </li>
+        <li id="quelle-uvg">
+          <span class="q-nr">9</span>
+          <div>
+            <p class="q-titel"><a href="https://www.fedlex.admin.ch/eli/cc/1982/1676_1676_1676/de" rel="noopener">Bundesgesetz über die Unfallversicherung (UVG)</a></p>
+            <p class="q-her">Systematische Sammlung des Bundesrechts, SR 832.20</p>
+            <p class="q-belegt">Belegt: Art. 28 bis 31 (Hinterlassenenrenten, Witwer Art. 29 Abs. 3, Abstimmung mit AHV und IV Art. 31 Abs. 4)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#renten" aria-label="Zurück zum Abschnitt mit Stelle 1; sie steht unter «Ausführlich lesen»">↩</a></p>
+          </div>
+        </li>
+        <li id="quelle-bvv3">
+          <span class="q-nr">10</span>
+          <div>
+            <p class="q-titel"><a href="https://www.fedlex.admin.ch/eli/cc/1985/1778_1778_1778/de" rel="noopener">Verordnung über die steuerliche Abzugsberechtigung für Beiträge an anerkannte Vorsorgeformen (BVV 3)</a></p>
+            <p class="q-her">Systematische Sammlung des Bundesrechts, SR 831.461.3</p>
+            <p class="q-belegt">Belegt: Art. 2 (Begünstigte und ihre Reihenfolge)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#renten" aria-label="Zurück zum Abschnitt mit Stelle 1; sie steht unter «Ausführlich lesen»">1</a> · <a href="#fragen" aria-label="Zurück zum Abschnitt mit Stelle 2; sie steht unter «Ausführlich lesen»">2</a></p>
+          </div>
+        </li>
+        <li id="quelle-elg">
+          <span class="q-nr">11</span>
+          <div>
+            <p class="q-titel"><a href="https://www.fedlex.admin.ch/eli/cc/2007/804/de" rel="noopener">Bundesgesetz über Ergänzungsleistungen zur AHV und IV (ELG)</a></p>
+            <p class="q-her">Systematische Sammlung des Bundesrechts, SR 831.30</p>
+            <p class="q-belegt">Belegt: Art. 4 Abs. 1 (Ergänzungsleistungen zu Hinterlassenenrenten)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#renten" aria-label="Zurück zum Abschnitt mit Stelle 1; sie steht unter «Ausführlich lesen»">↩</a></p>
+          </div>
+        </li>
+        <li id="quelle-dbg">
+          <span class="q-nr">12</span>
+          <div>
+            <p class="q-titel"><a href="https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de" rel="noopener">Bundesgesetz über die direkte Bundessteuer (DBG)</a></p>
+            <p class="q-her">Systematische Sammlung des Bundesrechts, SR 642.11</p>
+            <p class="q-belegt">Belegt: Art. 8 Abs. 2 (Ende der Steuerpflicht), 12 Abs. 1 (Erben: solidarisch bis zur Höhe der Erbteile, mit Vorempfängen)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#was-endet" aria-label="Zurück zum Abschnitt mit Stelle 1; sie steht unter «Ausführlich lesen»">↩</a></p>
+          </div>
+        </li>
+        <li id="quelle-kvg">
+          <span class="q-nr">13</span>
+          <div>
+            <p class="q-titel"><a href="https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de" rel="noopener">Bundesgesetz über die Krankenversicherung (KVG)</a></p>
+            <p class="q-her">Systematische Sammlung des Bundesrechts, SR 832.10</p>
+            <p class="q-belegt">Belegt: Art. 5 Abs. 3 (Ende der Versicherung)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#was-endet" aria-label="Zurück zum Abschnitt mit Stelle 1; sie steht unter «Ausführlich lesen»">↩</a></p>
+          </div>
+        </li>
+      </ol>
+      <p class="leise">Maloja Plana steht mit diesen Stellen in keiner Verbindung; die Verlinkung bedeutet keine Zusammenarbeit und keine Billigung. Alle Quellen sind Gesetze des Bundes oder Seiten von Bundesstellen.</p>
+
+      <div class="anhang">
+        <h3>Gesetzesstellen</h3>
+        <p>ZGB Art. 215, 457 bis 460, 462, 466, 470, 471, 474, 556, 557, 559, 560, 566 bis 568, 570, 571, 576, 579, 580, 587 bis 589, 593, 602 bis 604; ZStV Art. 20a, 34a, 35; OR Art. 266c, 266i, 329, 338; AHVG Art. 23 bis 25, 29; ATSG Art. 13a; BVG Art. 18 bis 20a, 22; BVV 3 Art. 2; UVG Art. 28 bis 31; ELG Art. 4; DBG Art. 8, 12; KVG Art. 5.</p>
+        <h3>Eigene Rechnungen</h3>
+        <p>Keine. Diese Seite rechnet nichts und nennt keine Beträge. Wie hoch eine Rente ist, rechnet die Ausgleichskasse oder die Pensionskasse aus.</p>
+      </div>
+
+      <p class="vorbehalt">Diese Seite ist eine <strong>Orientierungshilfe auf Basis öffentlicher Informationen — keine Rechtsberatung</strong>. Sie vereinfacht und lässt Ausnahmen weg. Massgebend sind die Gesetze in ihrer geltenden Fassung, das Reglement der eigenen Pensionskasse und die Auskunft der zuständigen Stelle. Wer im Einzelfall unsicher ist, besonders bei Schulden, einem Testament oder Streit unter Erben, lässt sich beraten, etwa bei einem Notariat, einer Beratungsstelle oder der Behörde, die im Kanton für Erbschaften zuständig ist.</p>
+
+      <h2>Weiterlesen</h2>
+      <ul>
+          <li><a href="/was-steht-mir-zu/">Was steht mir zu?</a></li>
+          <li><a href="/praemienverbilligung/">Prämienverbilligung</a></li>
+          <li><a href="/sozialhilfe/">Sozialhilfe</a></li>
+          <li><a href="/steuern/">Steuern</a></li>
+          <li><a href="/ergaenzungsleistungen/">Ergänzungsleistungen</a></li>
+          <li><a href="/arbeitslosigkeit/">Arbeitslosigkeit</a></li>
+          <li><a href="/ahv-pensionierung/">AHV und Pensionierung</a></li>
+          <li><a href="/krankenkasse/">Krankenkasse erklärt</a></li>
+          <li><a href="/kantone-im-vergleich/">Kantone im Vergleich</a></li>
+          <li><a href="/politsystem/">Politik erklärt</a></li>
+          <li><a href="/kantonsatlas/">Kantonsatlas</a></li>
+          <li><a href="/rechtliches/">Impressum, Datenschutz und Haftungsausschluss</a></li>
+      </ul>
+    </main>
+
+    <footer>
+      <p>Maloja Plana ist ein Projekt von Stebler Studios, Basel ·
+      <a href="mailto:info@malojaplana.ch">info@malojaplana.ch</a></p>
+      <p>Quelloffen unter
+      <a href="https://www.gnu.org/licenses/agpl-3.0.html" rel="noopener">AGPL-3.0</a> ·
+      <a href="https://github.com/steblerstudios/maloja-plana" rel="noopener">Quellcode auf GitHub</a></p>
+      <p><a href="/rechtliches/">Impressum, Datenschutz und Haftungsausschluss</a> —
+      ohne Zugangscode lesbar.</p>
+      <!-- Melde-Weg VOR dem Beta-Gate. Die Adresse steht schon oben als Kontakt; hier
+           mit Betreff, damit eine Meldung im Postfach als solche erkennbar ist und nicht
+           zwischen allgemeinen Anfragen untergeht. Kein Formular: das waere ein
+           Datenabfluss und widerspricht local-first / CSP self-only. -->
+      <p><a href="mailto:info@malojaplana.ch?subject=Maloja%20Plana%3A%20Problem%20melden">Problem melden</a></p>
+      <p class="sprachen">Sprache: <span aria-current="true">Deutsch</span> <span class="leise">(diese Seite gibt es bisher nur auf Deutsch)</span></p>
+    </footer>
+  </div>
+</body>
+</html>
