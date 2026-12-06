@@ -278,6 +278,11 @@ export const impfcheck = (data, heute = new Date()) => {
 // unverändert.» Selbstbehalt 10 % (SELBSTBEHALT_RATE, KVG Art. 64 Abs. 2 Bst. b). «Bei beruflichen und
 // reisemedizinischen Indikationen erfolgt keine Kostenübernahme durch die OKP.» Was eine Zusatzversicherung zahlt,
 // steht in der Police: keine Zahl.
+// Apotheke und «empfohlen» (BAG, https://www.bag.admin.ch/de/prophylaktische-impfungen, gelesen 28.11.2026):
+// «Die OKP übernimmt die Kosten des Impfaktes nur dann, wenn er in Arztpraxen oder Spitälern erfolgt.» — «Bei einer
+// ärztlichen Verordnung wird lediglich der Impfstoff bei Impfung in der Apotheke von der Grundversicherung übernommen.»
+// (Das BAG nennt dazu unterschiedliche Rechtsauffassungen.) — «Eine im Schweizer Impfplan empfohlene Impfung wird nicht
+// automatisch von der OKP (Grundversicherung) bezahlt.» Darum im Text «Liste des BAG (KLV Art. 12a)», nicht «empfohlen».
 export const IMPF_ZAHLER = ['kasse', 'zusatz', 'selbst'];
 
 // Richtpreise Impfstoff je Dosis: Publikumspreis (Höchstpreis) der Spezialitätenliste des BAG, gelesen über die
