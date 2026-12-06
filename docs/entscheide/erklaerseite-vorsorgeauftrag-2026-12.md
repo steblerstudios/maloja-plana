@@ -349,6 +349,16 @@ Einordnung missverständlich. Entscheid bei Stebler Studios, falls gewünscht.
 - **G3 Atlas-Karte KESB.** Soll die Karte «Erwachsene mit Schutzmassnahme» gebaut werden? Daten sind da (KOKES, nicht
   Bund), Uri fehlt, Thema ist heikel. Bauen hiesse, die Regel «nur amtliche Datenquelle» für diese Karte ausdrücklich
   aufzuheben; dann nur mit dem Pflicht-Vorbehalt aus (e). Und: nur unter «Auf der Karte» am Kapitelende, nicht am Werkzeug (Vorschlag).
+
+### Entscheide Stebler Studios · 07.12.2026 (Auswahl-Dialog)
+
+- **G1 → `/vorsorgeauftrag/`.** Titel wie vorgeschlagen.
+- **G2 → alle sieben Teile auf einer Seite.**
+- **G3 → zurückgestellt.** Wörtlich: «ich denke das wir generell über solche quellen reden sollten und diese beachten
+  aber vlt ein system oder eine logik für sie aufbauen». Also kein Einzelentscheid für KOKES, sondern zuerst eine
+  allgemeine Regel, welche Art Quelle (Bund, Kanton, interkantonale Konferenz, Fachverband, Stiftung, Studie) wofür
+  taugt und wie sie gekennzeichnet wird. Bis diese Regel steht, wird die KESB-Karte nicht gebaut.
+- G4 bis G6: noch offen.
 - **G4 Zahlen- und Datumsriegel.** Die Seite hat keine Beträge, aber Teil 7 nennt Daten (2027/2028). Mit `pruefenBis`
   (Vorschlag 30.06.2027) wie bei `/krankenkasse/`? Das wäre die erste Erklärseite in `seiten-inhalt.mjs` mit Ablaufdatum.
 - **G5 Konkubinat.** Die Seite spricht das Konkubinat ausdrücklich an (Teil 1, Teil 5). Gewollt? Es ist der häufigste
