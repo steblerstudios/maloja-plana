@@ -806,6 +806,8 @@ const FranchiseTab = ({ palette, t, data, onUpdateData, onNavigate, onUebernehme
           ),
       // Ausserhalb der Liste: nach dem letzten Beleg steht dort «keine Belege», die Meldung bleibt.
       React.createElement(RueckgaengigMeldung, { palette, t, entfernt: nochEntfernt(entfernt, belege), onRueckgaengig: belegZurueck }),
+      // Briefe-Prüfung 29.11.2026: der Reklamationsbrief liest genau diese Belege — vorher führte kein Weg hin.
+      belege.length > 0 && onNavigate && React.createElement(AblaufLink, { palette, label: t('briefe.ablaufLink.kkReklamation'), onClick: () => onNavigate('briefe', undefined, 'kkReklamation') }),
       React.createElement('div', {
         style: { fontSize: text.xs, color: palette.soft, lineHeight: leading.normal, marginTop: '12px', paddingTop: '12px', borderTop: '1px solid ' + palette.border }
       }, hinweisZeichen(), React.createElement(GlossarText, { palette, t }, t('kvg.belegRueckwirkend')))

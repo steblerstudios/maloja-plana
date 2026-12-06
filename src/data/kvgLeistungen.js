@@ -46,6 +46,12 @@ export function berechneFranchise(franchise, kosten, selbstbehaltMax = SELBSTBEH
 //   ZH 0.91 — RRB ZH Nr. 1299/2025 vom 10.12.2025, Dispositiv I.1 (provisorisch ab 1.1.2026,
 //             freipraktizierende Ärzte ↔ HSK, tarifsuisse, CSS)
 //             https://www.zh.ch/bin/zhweb/publish/regierungsratsbeschluss-unterlagen./2025/1299/RRB-2025-1299.pdf
+//             ⟨Nachtrag 29.11.2026⟩ Inzwischen genehmigt: RRB ZH Nr. 1051/2026 vom 30.09.2026, Ziff. 7–9
+//             (AGZ ↔ CSS, HSK, santéservices, «Ambulante ärztliche Leistungen, Taxpunktwert TARDOC und
+//             Ambulante Pauschalen», bisher «*0.91» — der Stern heisst laut Legende «Verrechnung nach TARMED» —,
+//             neu «0.91», «ab 1. Januar 2026», ohne Enddatum),
+//             https://www.zh.ch/bin/zhweb/publish/regierungsratsbeschluss-unterlagen./2026/1051/RRB-2026-1051.pdf
+//             (pdftotext, abgerufen 29.11.2026). Wert unverändert; die verlinkte Quelle ist jetzt dieser RRB.
 //   BE 0.86 — GSI BE, Verfügung 2025.GSI.2252 vom 22.01.2026: für die BEKAG am 9.12.2025
 //             provisorisch 0.86 verfügt; Dispositiv 3.6 (übrige Leistungserbringer) 0.86
 //             https://www.gsi.be.ch/content/dam/gsi/dokumente-bilder/de/themen/gesundheit/gesundheitsversorger/verfuegung-prov-tpw-tardoc-2026-de.pdf
@@ -204,6 +210,48 @@ export function berechneFranchise(franchise, kosten, selbstbehaltMax = SELBSTBEH
 //                0.89 — drei verschiedene JU-Zahlen; gehört in die Anfrage an den Kanton (K30)
 // Ihre Werte stehen bewusst unverändert. Lieber ein alter, als Stand 2025 gekennzeichneter
 // Wert als eine plausible Zahl ohne Beleg.
+//
+// Prüfvermerk TPW 2027 (29.11.2026, Zweig feat/werte-2027) — KEINE Werte geändert, keine Jahrestabelle.
+// Frage: ist je Kanton ein TARDOC-TPW 2027 für die freie Praxis amtlich festgesetzt/genehmigt und publiziert?
+// Ausdrücklich für 2027 belegt ist nur EIN Kanton, deshalb (Vorgabe) nur dieser Vermerk:
+//   SG 0.86 — Gesundheitsdepartement SG, «OKP-Tarife Ambulant ärztliche Leistungen 2019-2028», Stand
+//             3. November 2026, S. 4, Zeile «Freipraktizierende Ärztinnen und Ärzte», Spalte 2027:
+//             CSS 0.86 · HSK 0.86 · santéservices 0.86, grün = «Vertrag genehmigt» (Spalte 2028 leer).
+//             Dieselbe URL wie in TAXPUNKTWERT_QUELLEN.SG (liefert heute den Stand 3.11.2026); die Seite
+//             verlinkt dieselbe Datei auch ohne «(1)» im Namen (byte-gleich, cmp)
+// Genehmigt, aber OHNE Enddatum («ab 1. Januar 2026») — gilt 2027 fort, solange nicht gekündigt; das
+// ist kein eigener Wert 2027 und wird hier nicht als solcher geführt:
+//   ZH 0.91 — RRB ZH Nr. 1051/2026 vom 30.09.2026 (Sammelbeschluss September 2026), Ziff. 7–9: AGZ mit CSS,
+//             HSK und santéservices, «Ambulante ärztliche Leistungen, Taxpunktwert TARDOC und Ambulante
+//             Pauschalen», bisher 0.91 nach TARMED verrechnet («*» laut Legende), vereinbart 0.91, «ab 1. Januar
+//             2026». Damit ist ZH 2026 nicht mehr nur provisorisch (Quelle oben und in TAXPUNKTWERT_QUELLEN nachgeführt)
+//             https://www.zh.ch/bin/zhweb/publish/regierungsratsbeschluss-unterlagen./2026/1051/RRB-2026-1051.pdf
+//   BE 0.86 — RRB BE Nr. 284/2026 vom 25.03.2026 (2026.GSI.66, Sammelbeschluss 1/2026), Ziff. 7 (Aerzte-
+//             gesellschaft BE ↔ santéservices) und Ziff. 8 (↔ HSK): «ab 1.1.2026 CHF 0.86». ⚠️ Die Zeile lautet
+//             dort «Taxpunktwert für spitalambulante ärztliche Leistungen» — Wortlaut für eine Ärztegesellschaft
+//             auffällig, nicht weiter geklärt
+//             https://www.rrgr-service.apps.be.ch/api/rr/documents/document/198db26401ce4fdea08620b609553596-332/21/2026.GSI.66-RRB-DF-317927.pdf
+//   SO 0.84 — die drei RRB oben: «gültig ab 1. Januar 2026», ohne Enddatum
+// Kein Wert 2027 gefunden (geprüfte Stellen, 29.11.2026):
+//   GR — Gesundheitsamt, «Übersicht Taxpunktwerte 2017-2026 (Stand 27.10.2026)»: nur Spalte 2026
+//        (Bündner Ärzteverein 0.86). Die verlinkte Fassung Stand 07.09.2026 liefert weiter 200
+//   TG — «Tarifübersicht Tarife ambulant Kanton Thurgau (Stand: 19. November 2026)», gleiche URL wie oben:
+//        letzte Spalte «Tarif 2026»
+//   ZG — zg.ch, Suche «Ambulante Tarife»: neuestes Dokument «Ambulante Tarife 2026 (Stand 13. Januar 2026)»
+//   TI — Raccolta delle leggi, Entrata in vigore 2026: nach dem Decreto vom 11.02.2026 kein weiterer Decreto
+//        zum valore del punto der medici liberi professionisti
+//   FR — bdlf.fr.ch/api/fr/texts_of_law/842.1.24: Fassung unverändert (Daten nur 13.01.2026/01.01.2026)
+//   BS — RRB vom 10.02.2026 (P260175, Arztpraxen): provisorisch «ab 1. Januar 2026», kein Wert 2027
+//   OW, NW, SZ, LU, UR — VZAG-Seite (Quelle oben): kein Eintrag 2027
+//   AG, BL, AI, GL, SH, JU, NE, VS, GE, VD, AR — Websuche (de/fr/it, «Taxpunktwert/valeur du point/valore del
+//        punto TARDOC 2027») ohne amtlichen Treffer; ag.ch-Tarifseite 404, sh.ch-Tarifseite 500
+// Bund: der Bundesrat genehmigte am 11.11.2026 die Tarifstruktur-Revision 2027 (TARDOC/Ambulante Pauschalen,
+// u. a. Höchstgrenze 1'577 TP pro Arbeitstag) — Struktur, kein kantonaler TPW. Nicht zu verwechseln.
+// Folge für 1.1.2027: ohne Jahrestabelle rechnet die App mit den Werten 2026 weiter, die Anzeige nennt den
+// Datenstand (TAXPUNKTWERT_DATA_VERSION). Vorschlag (nicht umgesetzt, offen für Entscheid): eine Tabelle
+// TAXPUNKTWERT_JAHRE = { 2026: TAXPUNKTWERT, 2027: { SG: 0.86 } } über werteFuerStichtag (jahrestabelle.js);
+// taxpunktwertFuer(canton, stichtag) nimmt ab 1.1.2027 den Wert 2027, sonst den Wert 2026 und meldet
+// «Stand 2026» (analog kvg.tpwStandUnbelegt — braucht einen neuen i18n-Satz in allen 5 Sprachen).
 export const TAXPUNKTWERT = {
   AG: 0.89, AI: 0.89, AR: 0.86, BE: 0.86, BL: 0.89, BS: 0.91,
   FR: 0.91, GE: 0.94, GL: 0.87, GR: 0.86, JU: 0.88, LU: 0.85,
@@ -274,7 +322,7 @@ export const TAXPUNKTWERT_QUELLEN = {
   UR: { art: 'behoerde', url: 'https://entscheidsuche.ch/docs/CH_BVGer/CH_BVGE_001_C-409-2026_2026-03-12.pdf', zusatz: 'UR', gruppe: 'HSK' },
   VD: { art: 'behoerde', url: 'https://www.vd.ch/actualites/decisions-du-conseil-detat/seance-du-conseil-detat/seance/1032981', zusatz: 'VD', gruppe: 'santéservices' },
   ZG: { art: 'behoerde', url: 'https://cdn.zg.ch/dam/jcr:faa702d4-e5ed-41ab-a2c2-343c249c3798/Ambulante%20Tarife%202026%20(Stand%2013.%20Januar%202026).pdf', stand: '13.01.2026' },
-  ZH: { art: 'behoerde', url: 'https://www.zh.ch/bin/zhweb/publish/regierungsratsbeschluss-unterlagen./2025/1299/RRB-2025-1299.pdf' },
+  ZH: { art: 'behoerde', url: 'https://www.zh.ch/bin/zhweb/publish/regierungsratsbeschluss-unterlagen./2026/1051/RRB-2026-1051.pdf' },
 };
 
 // K103: kein stiller Rückfall mehr (bis 19.09.2026 rechnete die App ohne oder mit unbekanntem
@@ -389,8 +437,12 @@ export const KVG_DETAILS = {
 // Stand 07.2026 nach Swiss Cancer Screening (nationale Dachorganisation): 18 Kantone MIT
 // Programm (inkl. LU), 8 OHNE (Liste unten). Ändert sich laufend → Live-Link im UI-Text.
 // Quelle: swisscancerscreening.ch (Angebote nach Kanton).
+// Nachgeprüft 29.11.2026 (curl, Seite «Letzte Änderung: 17.11.2026»): unter «Früherkennungsprogramme Brustkrebs»
+// stehen AG, AR, AI, Beider Basel, BEJUNE (Berner Jura, JU, NE), Bern ohne Berner Jura, FR, GE, GR, LU, SO, SG,
+// TG, TI, VD, VS — also weiterhin 18 Kantone mit Programm, dieselben 8 ohne. Ob 2027 ein Kanton startet, sagt
+// die Seite nicht; darum bleibt die Prüffrist am Jahr des Stands.
 export const MAMMO_KANTONE_OHNE_PROGRAMM = ['ZH', 'ZG', 'SZ', 'UR', 'OW', 'NW', 'GL', 'SH'];
-export const MAMMO_GEO_STAND = '07.2026';
+export const MAMMO_GEO_STAND = '11.2026';
 export const MAMMO_GEO_URL = 'https://www.swisscancerscreening.ch/de/angebote-in-ihrem-kanton';
 
 // Empfohlenes Intervall in Monaten für den opt-in persönlichen Abgleich (Faden 3-II/2).

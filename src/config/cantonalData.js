@@ -145,7 +145,7 @@ export const CANTONAL_IPV = {
   // BE (K31): eigenes Modell in config/ipvBern.js (Stufentabelle); Grenze und Höchstbetrag
   // hängen von Prämienregion und Haushalt ab, darum hier keine Einzelwerte.
   BE: { maxIncome: null, subsidySingle: null, subsidyFamily: null, subsidyChild: null, modelKey: 'ipv.modelIncomeBased', noteKey: 'ipv.noteAutoTaxData',
-    beleg: { quelle: 'KKVV BE (BSG 842.111.1) · Amt für Sozialversicherungen BE — Wortlaut: docs/sources/ipv-kantone-2026.md', stand: 'Jahr 2026, geprüft 2026-09-20' } },
+    beleg: { quelle: 'KKVV BE (BSG 842.111.1) · Amt für Sozialversicherungen BE — Wortlaut: docs/sources/ipv-kantone-2026.md', stand: 'Jahre 2026 und 2027, geprüft 2026-09-20 und 2026-11-29' } },
   // LU (K31): eigenes Modell in config/ipvLuzern.js (Richtprämie minus Prozentsatz, der MIT dem
   // Einkommen steigt; Kinder 80 % fest bis zur Einkommensgrenze). Keine publizierte Grenze für
   // Erwachsene, darum maxIncome null wie in SG und AG.
@@ -177,7 +177,7 @@ export const CANTONAL_IPV = {
   // Stufen). Keine publizierte Einkommensgrenze. Weg: Antrag bis 31. Januar (VV PV Art. 6), nicht
   // automatisch — der Musterwert sagte bis 28.09.2026 «automatisch via Steuerdaten».
   GL: { maxIncome: null, subsidySingle: null, subsidyFamily: null, subsidyChild: null, modelKey: 'ipv.modelIncomeBased', noteKey: 'ipv.noteApplyGl',
-    beleg: { quelle: 'EG KVG GL (GS VIII D/21/1) · PVV (VIII D/21/3) · VV PV (VIII D/21/2) · Kantonale Steuerverwaltung GL, Fachstelle IPV — Wortlaut: docs/sources/ipv-kantone-2026.md', stand: 'Jahr 2026, geprüft 2026-09-28' } },
+    beleg: { quelle: 'EG KVG GL (GS VIII D/21/1) · PVV (VIII D/21/3) · VV PV (VIII D/21/2) · Kantonale Steuerverwaltung GL, Fachstelle IPV — Wortlaut: docs/sources/ipv-kantone-2026.md', stand: 'Jahre 2026 und 2027, geprüft 2026-09-28 und 2026-11-29' } },
   // ZG (K31): eigenes Modell in config/ipvZug.js (Richtprämien minus 8 % Selbstbehalt, Kürzung ab
   // 70'000, kein Anspruch über 89'900 — eine Grenze für alle, RRB 2025 Ziff. 1.5). ZG rechnet einen
   // Betrag; «kein Anspruch» nur auf einer Untergrenze des Reineinkommens. maxIncome null: die 89'900
@@ -188,7 +188,7 @@ export const CANTONAL_IPV = {
   // nach dem Abstand zur Einkommensgrenze, 60 Stufen). Die Grenze hängt am Haushalt und wird im
   // Modul gesetzt (sie ist amtlich als Zahl publiziert); hier darum keine Einzelwerte.
   FR: { maxIncome: null, subsidySingle: null, subsidyFamily: null, subsidyChild: null, modelKey: 'ipv.modelIncomeBased', noteKey: 'ipv.noteApplyCantonalCompensation',
-    beleg: { quelle: 'ORP FR (RSF 842.1.13) · LALAMal (RSF 842.1.1) · Caisse de compensation FR (ECAS) — Wortlaut: docs/sources/ipv-kantone-2026.md', stand: 'Jahr 2026, geprüft 2026-09-28' } },
+    beleg: { quelle: 'ORP FR (RSF 842.1.13) · LALAMal (RSF 842.1.1) · Caisse de compensation FR (ECAS) — Wortlaut: docs/sources/ipv-kantone-2026.md', stand: 'Jahre 2026 und 2027, geprüft 2026-09-28 und 2026-11-29' } },
   // SO (K31): eigenes Modell in config/ipvSolothurn.js (Richtprämie minus Eigenanteil 10–16 %, linear).
   // Die Eckpunkte der linearen Skala sind nicht veröffentlicht — darum zeigt SO heute keinen Betrag,
   // nur «kein Anspruch», wo er sicher ist. Der Grenzwert 74'000 ist amtlich, aber keine Grenze, bis
@@ -199,7 +199,7 @@ export const CANTONAL_IPV = {
   // Leistungsgrenze ist publiziert, hängt aber an der Haushaltsgrösse — sie steht im Ergebnis.
   // Weg: Antrag beim Amt für Sozialbeiträge (KVO § 15), nicht automatisch.
   BS: { maxIncome: null, subsidySingle: null, subsidyFamily: null, subsidyChild: null, modelKey: 'ipv.modelIncomeBased', noteKey: 'ipv.noteApplyAsb',
-    beleg: { quelle: 'KVO BS (SG 834.410) · SoHaG (SG 890.700) · SoHaV (SG 890.710) · Amt für Sozialbeiträge BS — Wortlaut: docs/sources/ipv-kantone-2026.md', stand: 'Jahr 2026, geprüft 2026-09-28' } },
+    beleg: { quelle: 'KVO BS (SG 834.410) · SoHaG (SG 890.700) · SoHaV (SG 890.710) · Amt für Sozialbeiträge BS — Wortlaut: docs/sources/ipv-kantone-2026.md', stand: 'Jahre 2026 und 2027, geprüft 2026-09-28 und 2026-11-29' } },
   // BL (K31): eigenes Modell in config/ipvBaselLandschaft.js (Richtprämie minus 7,75 %, harte
   // Obergrenze nach Dekret SGS 362.1). Die Obergrenze hängt an der Kinderzahl — sie steht im Ergebnis.
   BL: { maxIncome: null, subsidySingle: null, subsidyFamily: null, subsidyChild: null, modelKey: 'ipv.modelIncomeBased', noteKey: 'ipv.noteApplySva', noteParams: { canton: 'BL' },
@@ -208,7 +208,7 @@ export const CANTONAL_IPV = {
   // Einkommens, höchstens 65 %). Die Versand-Grenzwerte der Verordnung sind keine Anspruchsgrenze,
   // darum maxIncome null. Antrag bei der SVA Schaffhausen (Dekret § 15), nicht bei der Gemeinde.
   SH: { maxIncome: null, subsidySingle: null, subsidyFamily: null, subsidyChild: null, modelKey: 'ipv.modelIncomeBased', noteKey: 'ipv.noteApplySva', noteParams: { canton: 'SH' },
-    beleg: { quelle: 'SHR 832.110 · SHR 832.111 Anhang 1 · SHR 641.100 · SVA Schaffhausen — Wortlaut: docs/sources/ipv-kantone-2026.md', stand: 'Jahr 2026, geprüft 2026-09-28' } },
+    beleg: { quelle: 'SHR 832.110 · SHR 832.111 Anhang 1 · SHR 641.100 · SVA Schaffhausen — Wortlaut: docs/sources/ipv-kantone-2026.md', stand: 'Jahre 2026 und 2027, geprüft 2026-09-28 und 2026-11-29' } },
   // AR (K31): eigenes Modell in config/ipvAppenzellAusserrhoden.js (Richtprämie minus 46 % über dem
   // allgemeinen Lebensbedarf, harte Obergrenzen). Eine Prämienregion. Die Obergrenze des massgebenden
   // Einkommens ist als Zahl publiziert (Alleinstehende 35'000, Merkblatt SOVAR 2026); je Haushalt
@@ -257,7 +257,7 @@ export const CANTONAL_IPV = {
   // NE (K31): Klassen S1–S15, Grenzen je Kinderzahl (Annexe RSN 821.102) — keine Einzelwerte.
   // Weg: automatisch nach der Veranlagung, neu Berechtigte mit Antwortschein innert 30 Tagen (RALILAMal Art. 31).
   NE: { maxIncome: null, subsidySingle: null, subsidyFamily: null, subsidyChild: null, modelKey: 'ipv.modelIncomeBased', noteKey: 'ipv.noteAutoOcab',
-    beleg: { quelle: 'RSN 821.102 · Décret RSN 821.104 · LILAMal (RSN 821.10) · RALILAMal (RSN 821.101) · OCAB — Wortlaut: docs/sources/ipv-kantone-2026.md', stand: 'Jahr 2026, geprüft 2026-09-28' } },
+    beleg: { quelle: 'RSN 821.102 · Décret RSN 821.104 (Zuschlag 2026) · Arrêté vom 11.11.2026 (Beträge 2027) · LILAMal (RSN 821.10) · RALILAMal (RSN 821.101) · OCAB — Wortlaut: docs/sources/ipv-kantone-2026.md', stand: 'Jahre 2026 und 2027, geprüft 2026-09-28 und 2026-11-29' } },
   // GE (K31): eigenes Modell in config/ipvGenf.js (acht Gruppen nach RDU mit festen Monatsbeträgen,
   // Gruppe 9 nur für Kinder). Die Grenze ist amtlich publiziert (LaLAMal Art. 21) und hängt an der
   // Haushaltsform — das Modul setzt sie je Fall; hier darum null wie in BE.
@@ -265,12 +265,12 @@ export const CANTONAL_IPV = {
   // (Zuzug, Quellensteuer, fehlende Veranlagung, veränderte Lage); das Modul überschreibt ihn im
   // Antragsfall (Rechtsprüfung 28.09.2026: vorher stand hier `ipv.noteAutoSam` ohne Einschränkung).
   GE: { maxIncome: null, subsidySingle: null, subsidyFamily: null, subsidyChild: null, modelKey: 'ipv.modelIncomeBased', noteKey: 'ipv.geWegAutomatisch',
-    beleg: { quelle: 'LaLAMal (rsGE J 3 05) Art. 21/22 · RaLAMal (rsGE J 3 05.01) Art. 9–10A · LRDU (rsGE J 4 06) Art. 8 · Barème subsides 2026, Service de l\'assurance-maladie (SAM) — Wortlaut: docs/sources/ipv-kantone-2026.md', stand: 'Jahr 2026, geprüft 2026-09-28' } },
+    beleg: { quelle: 'LaLAMal (rsGE J 3 05) Art. 21/22 · RaLAMal (rsGE J 3 05.01) Art. 9–10A · LRDU (rsGE J 4 06) Art. 8 · Barèmes subsides 2026 et 2027, Service de l\'assurance-maladie (SAM) — Wortlaut: docs/sources/ipv-kantone-2026.md', stand: 'Jahre 2026 und 2027, geprüft 2026-09-28 und 2026-11-29' } },
   // JU (K31): Modell in config/ipvJura.js (Stufentabelle in 1'000er-Schritten). Massgebend ist das
   // steuerbare Einkommen der Veranlagung 2024, das die App nicht kennt — darum zeigt JU bewusst
   // KEINE Zahl, sondern die Orientierung mit Grund. Weg: Prüfung von Amtes wegen durch die ECAS.
   JU: { maxIncome: null, subsidySingle: null, subsidyFamily: null, subsidyChild: null, modelKey: 'ipv.modelIncomeBased', noteKey: 'ipv.noteAutoTaxData',
-    beleg: { quelle: 'Arrêté RPI 2026 (RSJU 832.115.1) · Ordonnance RSJU 832.115 · Caisse de compensation JU (ECAS) — Wortlaut: docs/sources/ipv-kantone-2026.md', stand: 'Jahr 2026, geprüft 2026-09-28' } },
+    beleg: { quelle: 'Arrêtés RPI 2026 et 2027 (RSJU 832.115.1) · Ordonnance RSJU 832.115 · Caisse de compensation JU (ECAS) — Wortlaut: docs/sources/ipv-kantone-2026.md', stand: 'Jahre 2026 und 2027, geprüft 2026-09-28 und 2026-11-29' } },
 };
 
 // Mietzins-Limite (bis zu welcher Miete die Sozialhilfe die Wohnkosten anrechnet): die App kennt
