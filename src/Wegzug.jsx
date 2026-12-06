@@ -71,7 +71,7 @@ export const Wegzug = ({ palette, t, onNavigate }) => {
       onNavigate && React.createElement(AblaufLink, { palette, label: t('wegzug.step5LinkTax'), onClick: () => onNavigate('tax') }),
       onNavigate && React.createElement(AblaufLink, { palette, label: t('wegzug.step5LinkFuehrerausweis'), onClick: () => onNavigate('fuehrerausweis') }),
       onNavigate && React.createElement(AblaufLink, { palette, label: t('wegzug.step5LinkUmzug'), onClick: () => onNavigate('umzug') }),
-      onNavigate && React.createElement(AblaufLink, { palette, label: t('wegzug.step5LinkBriefe'), onClick: () => onNavigate('briefe') })
+      onNavigate && React.createElement(AblaufLink, { palette, label: t('wegzug.step5LinkBriefe'), onClick: () => onNavigate('briefe', undefined, 'addressChange') })
     ),
     React.createElement(AblaufFooter, { palette, t, quelle: t('wegzug.quelle'), notes: [t('wegzug.footerNote'), t('trust.localOnly')] })
   );

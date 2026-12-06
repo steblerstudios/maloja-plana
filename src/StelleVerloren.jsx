@@ -91,6 +91,8 @@ export const StelleVerloren = ({ palette, t, onNavigate }) => {
       // Briefe aus dem Briefgenerator, vorgewählt (26.09.2026): Zeugnis und Einsprache.
       onNavigate && React.createElement(AblaufLink, { palette, label: t('briefe.ablaufLink.workReference'), onClick: () => onNavigate('briefe', undefined, 'workReference') }),
       onNavigate && React.createElement(AblaufLink, { palette, label: t('briefe.ablaufLink.dismissalObjection'), onClick: () => onNavigate('briefe', undefined, 'dismissalObjection') }),
+      // Briefe-Prüfung 29.11.2026: der Lohn bis zum Ende ist geschuldet (OR Art. 323) — der Brief hatte keinen Ablauf.
+      onNavigate && React.createElement(AblaufLink, { palette, label: t('briefe.ablaufLink.unpaidWage'), onClick: () => onNavigate('briefe', undefined, 'unpaidWage') }),
       onNavigate && React.createElement(AblaufLink, { palette, label: t('stelleVerloren.step4Link'), onClick: () => onNavigate('tresor', undefined, 'finanzen') })
     ),
 
