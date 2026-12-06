@@ -25,6 +25,13 @@
 //     Texte ipv.vorbehalt* in i18n). Die Zeile reicht diesen Schlüssel weiter; eine eigene Kantonstabelle gibt es
 //     hier bewusst nicht (eine Quelle je Regel). Die Zeile steht unter «später».
 //
+//   - Mietzinsbeiträge (Abschnitt 3): Die App rechnet hier KEINEN Betrag, nur eine Vorprüfung gegen die kantonale
+//     Richtgrenze (mietzinsEinschaetzung, data/mietzinsbeitraege.js; massgebend ist beim Kanton ein eigenes
+//     Einkommen, nicht der Lohn). Darum hat die Zeile nie eine Zahl: Kann der Mehrlohn den Beitrag betreffen
+//     (Grenze überschritten, Beitrag kann sinken, Grenze je Gemeinde/Mietbelastung), steht sie als «keine Zahl» mit
+//     Grund da und es gibt keinen Gesamtbetrag «später». Betrifft er ihn sicher nicht (kein Programm, nur Familien
+//     ohne Kind, keine WFG-Wohnung, heute schon über der Grenze), entfällt sie.
+//
 // 13. Monatslohn: Steuer und IPV rechnen den Hauptlohn × 13, wenn es einen 13. gibt. Damit der Mehrlohn trotzdem
 // 12-mal zählt, wird er beim Hauptlohn mit 12/13 eingesetzt (profilMitMehrlohn).
 //
@@ -38,6 +45,7 @@ import { bruttoZuNettoRichtwert, nettoZuBruttoRichtwert, pkAnteilRichtwertMonat 
 import { alterUndRentenalter } from '../../utils/nettoAusProfil.js';
 import { hauptlohnMonate } from '../../utils/dreizehnter.js';
 import { calculateIPV, calculateSozialhilfe } from '../../config/cantonalData.js';
+import { mietzinsEinschaetzung } from '../../data/mietzinsbeitraege.js';
 
 export const ZEITPUNKT = Object.freeze({ SOFORT: 'sofort', SPAETER: 'spaeter' });
 export const ZEILEN_ART = Object.freeze({ BETRAG: 'betrag', KEINE_ZAHL: 'keineZahl' });
@@ -170,6 +178,33 @@ function ipvZeile(data, neu) {
   };
 }
 
+// Einschätzungen, bei denen der Beitrag den Haushalt sicher nicht betrifft — dann keine Zeile.
+const MIETZINS_NICHT_BETROFFEN = ['familiesOnly', 'wfgNein'];
+
+// Mietzinsbeitrag vorher/nachher. null = keine Zeile (kein Programm im Kanton, oder sicher nicht betroffen).
+function mietzinsZeile(data, neu) {
+  const kanton = data?.basis?.canton;
+  const vorher = mietzinsEinschaetzung(data, kanton);
+  if (!vorher.hasProgram) return null;
+  const nachher = mietzinsEinschaetzung(neu, kanton);
+  const kv = vorher.assessment?.key;
+  const kn = nachher.assessment?.key;
+  if (MIETZINS_NICHT_BETROFFEN.includes(kv)) return null;
+  // Heute schon über der Grenze: der Mehrlohn ändert daran nichts.
+  if (kv === 'incomeHigh') return null;
+  // likely → incomeHigh: der Mehrlohn überschreitet die Richtgrenze — eine Schwelle, deren Betrag die App nicht kennt.
+  // likely → likely: unter der Grenze kann der Beitrag sinken (z. B. BS: Faktor mit dem Einkommen), Betrag unbekannt.
+  // Alle übrigen (Gemeinde-Grenze, Mietbelastung GE, Tabelle offen, Einkommen fehlt): nicht vorprüfbar.
+  const grund = kv === 'likely' ? (kn === 'incomeHigh' ? 'mietzinsGrenze' : 'mietzinsKannSinken') : (kv || 'mietzinsOffen');
+  return {
+    ...keineZahl('mietzins', ZEITPUNKT.SPAETER, grund),
+    kanton,
+    grenzeJahr: vorher.incomeLimit ?? null,
+    einkommenVorherJahr: vorher.annualIncome,
+    einkommenNachherJahr: nachher.annualIncome,
+  };
+}
+
 /**
  * Was bleibt von «+ zusatzBruttoMonat» brutto pro Monat?
  * @param {object} data Profil, wie die App es speichert
@@ -209,7 +244,12 @@ export function schwelleneffekt(data = {}, { zusatzBruttoMonat = 0, heute = new 
   }
 
   const ipv = sozialhilfe ? keineZahl('ipv', ZEITPUNKT.SPAETER, 'sozialhilfe') : ipvZeile(data, neu);
-  const zeilen = [abzuege, steuern, ...(ipv ? [ipv] : [])];
+  const mietzins = mietzinsZeile(data, neu);
+  const zeilen = [abzuege, steuern, ...(ipv ? [ipv] : []), ...(mietzins ? [mietzins] : [])];
+  // Hat der Kanton ein erfasstes Programm, deckt die Vorprüfung es ab; sonst bleiben Gemeinde-Programme «nicht gerechnet».
+  const nichtGerechnet = mietzinsEinschaetzung(data, data?.basis?.canton).hasProgram
+    ? NICHT_GERECHNET.filter((k) => k !== 'mietzinsbeitraege')
+    : NICHT_GERECHNET;
 
   const summe = (zp) => {
     const teil = zeilen.filter((z) => zp.includes(z.zeitpunkt));
@@ -221,6 +261,7 @@ export function schwelleneffekt(data = {}, { zusatzBruttoMonat = 0, heute = new 
     ...basis,
     angeboten: true,
     grund: null,
+    nichtGerechnet,
     zeilen,
     bleibtSofort: summe([ZEITPUNKT.SOFORT]),
     bleibtSpaeter: summe([ZEITPUNKT.SOFORT, ZEITPUNKT.SPAETER]),

@@ -179,9 +179,9 @@ describe('Schwelleneffekt: Kita sperrt den Gesamtbetrag', () => {
 });
 
 // Abschnitt 2: Prämienverbilligung und Sozialhilfe-Sperre.
-const ort = { ZH: '8001', BE: '3011', AG: '5000', GR: '7000' };
-const imKanton = (kt, lohn, finanzen = {}) => profil({ monthlyIncome: lohn, ...finanzen }, { canton: kt }, {
-  wohnen: { postalCode: ort[kt], rentAmount: 1200 },
+const ort = { ZH: '8001', BE: '3011', AG: '5000', GR: '7000', ZG: '6300', GE: '1204', BL: '4410' };
+const imKanton = (kt, lohn, finanzen = {}, wohnen = {}) => profil({ monthlyIncome: lohn, ...finanzen }, { canton: kt }, {
+  wohnen: { postalCode: ort[kt], rentAmount: 1200, ...wohnen },
 });
 
 describe('Schwelleneffekt: Prämienverbilligung', () => {
@@ -243,6 +243,52 @@ describe('Schwelleneffekt: Sozialhilfe ist nicht in Version 1', () => {
     data.wohnen = { postalCode: '8001' };
     expect(schwelleneffekt(data, { zusatzBruttoMonat: 500, heute: HEUTE }).hinweise).toContain('sozialhilfeUngeprueft');
     expect(schwelleneffekt(profil(), { zusatzBruttoMonat: 500, heute: HEUTE }).hinweise).not.toContain('sozialhilfeUngeprueft');
+  });
+});
+
+// Abschnitt 3: Die App rechnet keinen Mietzinsbeitrag in Franken, nur eine Vorprüfung gegen die Richtgrenze.
+// Die Zeile hat darum NIE eine Zahl; sie steht da, wenn der Mehrlohn den Beitrag betreffen kann, und sperrt dann
+// den Gesamtbetrag «später».
+describe('Schwelleneffekt: Mietzinsbeiträge', () => {
+  const lauf = (...a) => schwelleneffekt(imKanton(...a), { zusatzBruttoMonat: 500, heute: HEUTE });
+
+  it('ZG, knapp unter der Grenze (4900 netto ≈ 58 800/Jahr, Grenze 60 000): Mehrlohn überschreitet sie', () => {
+    const r = lauf('ZG', 4900);
+    const m = zeile(r, 'mietzins');
+    expect(m).toMatchObject({ art: ZEILEN_ART.KEINE_ZAHL, delta: null, grund: 'mietzinsGrenze', zeitpunkt: ZEITPUNKT.SPAETER, grenzeJahr: 60000 });
+    expect(m.einkommenVorherJahr).toBeLessThanOrEqual(60000);
+    expect(m.einkommenNachherJahr).toBeGreaterThan(60000);
+    expect(r.bleibtSpaeter).toBeNull();
+    expect(r.bleibtSofort).toBeGreaterThan(0);
+  });
+
+  it('ZG, deutlich unter der Grenze: Beitrag kann sinken, Betrag unbekannt → keine Zahl', () => {
+    const r = lauf('ZG', 3500);
+    expect(zeile(r, 'mietzins')).toMatchObject({ art: ZEILEN_ART.KEINE_ZAHL, grund: 'mietzinsKannSinken' });
+    expect(r.bleibtSpaeter).toBeNull();
+  });
+
+  it('ZG, heute schon über der Grenze → keine Zeile', () => {
+    expect(zeile(lauf('ZG', 6000), 'mietzins')).toBeUndefined();
+  });
+
+  it('ZG, keine WFG-Wohnung → keine Zeile', () => {
+    expect(zeile(lauf('ZG', 4900, {}, { wfgWohnung: 'nein' }), 'mietzins')).toBeUndefined();
+  });
+
+  it('BL, nur für Familien, ohne Kind → keine Zeile', () => {
+    expect(zeile(lauf('BL', 4000), 'mietzins')).toBeUndefined();
+  });
+
+  it('GE, Anspruch nach Mietbelastung: nicht vorprüfbar → keine Zahl mit Grund', () => {
+    expect(zeile(lauf('GE', 4000), 'mietzins')).toMatchObject({ art: ZEILEN_ART.KEINE_ZAHL, grund: 'effortBased' });
+  });
+
+  it('Kanton ohne erfasstes Programm: keine Zeile, Gemeinde-Programme bleiben «nicht gerechnet»', () => {
+    const zh = lauf('ZH', 4000);
+    expect(zeile(zh, 'mietzins')).toBeUndefined();
+    expect(zh.nichtGerechnet).toContain('mietzinsbeitraege');
+    expect(lauf('ZG', 4900).nichtGerechnet).not.toContain('mietzinsbeitraege');
   });
 });
 
