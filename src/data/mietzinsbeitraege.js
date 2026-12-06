@@ -22,6 +22,23 @@ export const MIETZINS_OVERVIEW_URL = 'https://www.bwo.admin.ch/de/kantonale-hilf
 
 // Datenstand der Programm-Parameter (für künftige Pflege sichtbar).
 // ⟨25.09.2026⟩ alle vier Programme gegen die Quellen 2026 geprüft (swiss-precision, Werte + Wortlaut im PR #388).
+// ⟨2027 geprüft am 29.11.2026: KEINE Jahrestabelle, Stempel bleibt '2026'.⟩ Die Erlasse sind unverändert, aber
+// kein Amt hat ein Dokument für 2027 publiziert. Ohne ein solches gilt «für 2027 belegt» nicht, darum ändert hier nichts.
+//   BS: MBG 890.500, MBVO 890.510 (§ 1 Abs. 3 «höchstens Fr. 12'720 pro Jahr», § 4 Höchstmietzinse 11'520–28'320),
+//       SoHaG 890.700 und SoHaV 890.710 haben laut API future_versions [] und abrogated_scheduled false.
+//       gesetzessammlung.bs.ch/api/de/texts_of_law/890.500 · /890.510 · /890.700 · /890.710
+//       Das Amt verlinkt weiter das Merkblatt «Ausgabe 01.2026» und die Beitragstabelle vom 04.07.2025
+//       (Seite «Inhalt aktualisiert 16.11.2026»): bs.ch/themen/finanzielle-hilfe/leistungen/mietbeitraege
+//   BL: MBG SGS 844 (§ 1 Kind im Haushalt, § 3 Abs. 3 «seit mindestens 2 Jahren») und Vo MBG 844.11:
+//       future_versions [], nicht befristet (bl.clex.ch/api/de/texts_of_law/844 · /844.11). Die Amtsseite
+//       (url unten) antwortet curl mit 403 (Cloudflare-Prüfung), ihr Inhalt ist nicht geprüft.
+//   GE: RGL I 4 05.01 (silgeneve.ch/legis/program/books/rsg/pdf/rsg_i4_05p01.pdf, «Dernières modifications au
+//       1er février 2025»): Art. 24 Abs. 2 weiter 1 000 francs par pièce, 2 Jahre in den letzten 5 unverändert.
+//       SILGENEVE führt keine künftigen Fassungen. ge.ch-Seite (url unten): «Dernière mise à jour: 20 janvier 2026».
+//   ZG: WFG BGS 851.211 und WFV 851.212 haben future_versions [] (bgs.zg.ch/api/de/texts_of_law/851.211 · /851.212).
+//       WFV § 2 knüpft an Bundesrecht an (SR 842.1/842.4). Fedlex führt dort keine Fassung nach dem
+//       01.10.2020 bzw. 01.02.2025. Das Amt verlinkt weiter das «Merkblatt Mietzinsbeiträge Sept 2025»
+//       (cdn.zg.ch/dam/jcr:09d64a15-577b-49aa-b24c-29b4776c9ad0/…). Seine Werte entsprechen den Werten unten.
 export const MIETZINS_DATA_VERSION = '2026';
 
 // Bestätigte einkommensabhängige Mietzinsbeitrags-Programme mit recherchierten Eckwerten.
@@ -88,6 +105,10 @@ const PROGRAMS = {
         // +16'900 je Kind: wie cantonNote_ZG (Merkblatt Sept. 2025); die Liste W2 nannte nur 144'000 und
         // stufte Familien zu streng ein. Betrag hier nicht neu am Merkblatt nachgelesen.
         assetPerChild: 16900,
+        // +40'000 je volljährige Person ab der dritten — Merkblatt Mietzinsbeiträge Sept. 2025: «Bei Haushalten mit
+        // mehr als zwei volljährigen Personen erhöht sich die Vermögensgrenze um Fr. 40'000.– pro zusätzliche Person.»
+        // (gelesen 29.11.2026, pdftotext). Fehlte bis dahin; dieselbe Zählung wie beim Einkommen (incomePerAdult).
+        assetPerAdult: 40000,
         // Nur für Wohnungen, die dem WFG unterstellt sind (Merkblatt Sept. 2025; zg.ch: «rund 1900
         // Wohnungen»). Entscheid Stebler Studios 25.09.2026: der Rechner FRAGT danach (wohnen.wfgWohnung,
         // 'ja' | 'nein' | 'weissNicht'). «nein» → kein Anspruch; offen/«weiss nicht» → Hinweis beim Ergebnis.
@@ -99,6 +120,19 @@ const PROGRAMS = {
         noteKey: 'mietzinsView.cantonNote_ZG', stand: '2026',
         url: 'https://zg.ch/de/soziales/wohnungswesen/foerderinstrumente/fuer-privatpersonen' },
 };
+
+// Alter eines Kindes für die ZG-Zählung (minderjährig / volljährig): aus `birthDate`, sonst aus `age`.
+// Mit Geburtsdatum bleibt `age` gesperrt auf 0 (ChapterView) — nur `age` zu lesen, zählte ein 20-jähriges
+// Kind als minderjährig und machte die Grenzen zu hoch (Befund swiss-precision-pruefer 29.11.2026).
+// Stichtag heute; ohne Angabe gilt das Kind als minderjährig (wie bisher).
+function kindVolljaehrig(c, heute = new Date()) {
+  if (/^\d{4}-\d{2}-\d{2}/.test(c?.birthDate || '')) {
+    const g = new Date(c.birthDate.slice(0, 10) + 'T00:00:00');
+    const achtzehn = new Date(g.getFullYear() + 18, g.getMonth(), g.getDate());
+    return heute >= achtzehn;
+  }
+  return Number(c?.age) >= 18;
+}
 
 // Liefert Verfügbarkeit + Eckwerte für einen Kanton (Fallback: 'check' ohne Programm-Daten).
 export function getMietzinsbeitraege(canton) {
@@ -120,7 +154,7 @@ export function mietzinsIncomeLimit(program, householdSize = 1, childrenCount = 
   // ZG: +2'500 je MINDERJÄHRIGES Kind; volljährige «Kinder» zählen als erwachsene Personen
   // (Merkblatt Sept. 2025; Abschluss-Prüfung 25.09.2026 — vorher bekam jedes Kind +2'500 und
   // nie +20'000, bis 17'500 zu streng). Ohne Altersangabe: minderjährig.
-  const volljaehrig = children ? children.filter((c) => Number(c?.age) >= 18).length : 0;
+  const volljaehrig = children ? children.filter((c) => kindVolljaehrig(c)).length : 0;
   const minderjaehrig = childrenCount - volljaehrig;
   if (program.incomePerChild) limit += program.incomePerChild * minderjaehrig;
   if (program.incomePerAdult) {
@@ -130,6 +164,21 @@ export function mietzinsIncomeLimit(program, householdSize = 1, childrenCount = 
     limit += program.incomePerAdult * Math.max(0, adults - 2);
   }
   return limit;
+}
+
+// ZG: Reinvermögens-Grenze für den Haushalt — Grundbetrag, +assetPerChild je MINDERJÄHRIGES Kind, +assetPerAdult je
+// volljährige Person ab der dritten (Merkblatt Sept. 2025). Dieselbe Zählung wie mietzinsIncomeLimit; ohne
+// Altersangabe gilt ein Kind als minderjährig. Die Zuschläge für Betagte/IV (+25 %) und bestehende Mietverhältnisse
+// (+10 %) rechnet die App nicht ein — die Anzeige nennt sie (vorausVermoegenJeKind). Rechtsgrundlage: WFV ZG § 2 Abs. 1
+// verweist auf das Bundesrecht, Bundes-WFV SR 842.1 Art. 18 (wortgleich mit dem Merkblatt).
+export function mietzinsVermoegensgrenze(program, householdSize, childrenCount, children) {
+  if (!program || !program.assetLimit) return null;
+  const volljaehrig = children ? children.filter((c) => kindVolljaehrig(c)).length : 0;
+  const minderjaehrig = Math.max(0, childrenCount - volljaehrig);
+  const adults = Math.max(1, householdSize - childrenCount) + volljaehrig;
+  return program.assetLimit
+    + (program.assetPerChild || 0) * minderjaehrig
+    + (program.assetPerAdult || 0) * Math.max(0, adults - 2);
 }
 
 // BS: Grundeinkommen + 36'000 (Merkblatt 01.2026 Ziff. 13, Werte oben beim Programm).

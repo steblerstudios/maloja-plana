@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeAll, afterEach, vi } from 'vitest';
 import {
-  IPV_SH, ipvSchaffhausenRechnen, shRegion, shEntlastungsabzug, shAnrechenbaresEinkommen,
+  IPV_SH, IPV_SH_2027, IPV_SH_JAHRE, shWerte, ipvSchaffhausenRechnen, shRegion, shEntlastungsabzug, shAnrechenbaresEinkommen,
 } from '../ipvSchaffhausen.js';
 import { calculateIPV, preloadPLZ, CANTONAL_IPV } from '../cantonalData.js';
 import { ipvAbzug, IPV_ABZUG_GRUND } from '../../data/ipvAbzug.js';
@@ -343,10 +343,84 @@ describe('K31 calculateIPV für SH (App-Angaben → Modell)', () => {
       expect(texte).toContain('ipv.shFristNichtAbgezogen');
       expect(texte).not.toContain('budget.ipvHintLuFristVorbei');
     });
-    it('ab 2027 keine Zahl mehr, bis die Werte nachgeführt sind', () => {
+    it('am 31.12.2026 noch mit den Werten 2026 (6 304 statt 5 947 erst ab 2027)', () => {
+      vi.useFakeTimers(); vi.setSystemTime(new Date('2026-12-31T12:00:00'));
+      // 36 000 − 4 500 − 0 = 31 500; 5 947 − 15 % × 31 500 = 1 222; Deckel 65 % × 5 947 = 3 865.55
+      expect(calculateIPV(person({ monthlyIncome: 3000 }))).toMatchObject({ belegt: true, jahr: 2026, annual: 1222, maxAnnual: 3866 });
+    });
+    it('am 01.01.2027 mit den Werten 2027 [6]: 6 304 − 4 725 = 1 579, Frist 30.04.2027 läuft', () => {
       vi.useFakeTimers(); vi.setSystemTime(new Date('2027-01-01T12:00:00'));
+      const r = calculateIPV(person({ monthlyIncome: 3000 }));
+      expect(r).toMatchObject({ belegt: true, jahr: 2027, annual: 1579, maxAnnual: 4098, noteKey: 'ipv.shFristLaeuft', noteParams: { jahr: 2027, folgejahr: 2028 } });
+      expect(r.anmeldefristVorbei).toBe(false);
+      // Region 2 (übrige Gemeinden): 5 885 − 4 725 = 1 160.
+      expect(calculateIPV(person({ monthlyIncome: 3000, plz: '8240', city: 'Thayngen' }))).toMatchObject({ jahr: 2027, annual: 1160 });
+    });
+    it('ab 01.05.2027: Frist 2027 vorbei', () => {
+      vi.useFakeTimers(); vi.setSystemTime(new Date('2027-05-01T12:00:00'));
+      expect(calculateIPV(person({ monthlyIncome: 3000 }))).toMatchObject({ jahr: 2027, noteKey: 'ipv.shFristVorbei', anmeldefristVorbei: true });
+    });
+    it('2027: Jahrgang 2001 ist erwachsen, 2002 nicht; Kinder «Jahrgänge 2009 und jünger» [6]', () => {
+      vi.useFakeTimers(); vi.setSystemTime(new Date('2027-01-01T12:00:00'));
+      expect(calculateIPV(person({ dob: '2001-12-31' })).belegt).toBe(true);
+      expect(calculateIPV(person({ dob: '2002-01-01' }))).toMatchObject({ belegt: false, offen: 'ausbildung' });
+      expect(calculateIPV(person({ children: [{ birthDate: '2009-01-01' }] })).belegt).toBe(true);
+      expect(calculateIPV(person({ children: [{ birthDate: '2008-12-31' }] }))).toMatchObject({ offen: 'ausbildung' });
+    });
+    it('ab 2028 keine Zahl mehr, bis die Werte nachgeführt sind', () => {
+      vi.useFakeTimers(); vi.setSystemTime(new Date('2028-01-01T12:00:00'));
       expect(calculateIPV(person({ monthlyIncome: 3000 }))).toMatchObject({ belegt: false, amount: null, offen: 'jahr' });
     });
+  });
+});
+
+// ── Werte 2027 ────────────────────────────────────────────────────────────────────────────
+// [6] Verordnung SHR 832.111, Version 2153 (in Kraft ab 01.01.2027, Beschluss 24.11.2026),
+//     Anhang 1 «Durchführung der Prämienverbilligung im Jahre 2027», gelesen 29.11.2026.
+describe('K31 SH 2027: Werte aus [6]', () => {
+  it('Richtprämien § A1-1 Abs. 1/2 [6] und Fristen § A1-3 [6]', () => {
+    expect(IPV_SH_2027.jahr).toBe(2027);
+    expect(IPV_SH_2027.richtpraemie).toEqual({
+      1: { e: 6304, j: 4104, k: 1469 },
+      2: { e: 5885, j: 3789, k: 1357 },
+    });
+    expect(IPV_SH_2027.frist).toEqual({ ordentlich: '2027-04-30', nachfrist: '2027-06-15' });
+  });
+  it('Dekret- und Steuerwerte unverändert (Dekret ohne neue Version; StG Art. 37/48 wortgleich)', () => {
+    for (const k of ['selbstbehalt', 'hoechstanteil', 'mindestbetrag', 'grundabzug', 'vermoegenAnteil',
+      'vermoegenFreibetrag', 'entlastung', 'basisjahrAbstand', 'kinderMindestanteil']) {
+      expect(IPV_SH_2027[k]).toEqual(IPV_SH[k]);
+    }
+  });
+  it('2026 bleibt unverändert', () => {
+    expect(IPV_SH.jahr).toBe(2026);
+    expect(IPV_SH.richtpraemie[1]).toEqual({ e: 5947, j: 3879, k: 1387 });
+    expect(IPV_SH.frist.ordentlich).toBe('2026-04-30');
+  });
+  it('Auswahl nach Kalenderjahr: 2026 → IPV_SH, 2027 → IPV_SH_2027, sonst null', () => {
+    expect(IPV_SH_JAHRE).toEqual({ 2026: IPV_SH, 2027: IPV_SH_2027 });
+    expect(shWerte(2026)).toBe(IPV_SH);
+    expect(shWerte(2027)).toBe(IPV_SH_2027);
+    expect(shWerte(2028)).toBe(null);
+    expect(shWerte()).toBe(IPV_SH); // feste Testuhr 22.10.2026
+  });
+  // Prüfstein wie 2026: die Versand-Grenzwerte § A1-2 [6] sind der Nullpunkt Richtprämie ÷ 15 %.
+  // 2027 rundet die Verordnung nicht einheitlich: 84 053.33 → 84 054 (aufgerundet), aber
+  // 39 233.33 → 39 233 (Region 2, Erwachsene; abgerundet). Darum hier «auf einen Franken genau».
+  it('Versand-Grenzwerte § A1-2 [6] liegen je weniger als 1 Franken neben Richtprämie ÷ 15 %', () => {
+    const nah = (grenzwert, praemie) => expect(Math.abs(grenzwert - praemie / IPV_SH_2027.selbstbehalt)).toBeLessThan(1);
+    const r1 = IPV_SH_2027.richtpraemie[1];
+    const r2 = IPV_SH_2027.richtpraemie[2];
+    nah(42027, r1.e); nah(27360, r1.j); nah(84054, 2 * r1.e); nah(9794, r1.k);
+    nah(39233, r2.e); nah(25260, r2.j); nah(78467, 2 * r2.e); nah(9047, r2.k);
+  });
+  it('Rechnung 2027 mit Kind: Mindestanspruch 80 % der Kinder-Richtprämie 1 469', () => {
+    const r = ipvSchaffhausenRechnen({ region: 1, kinderZahl: 1, einkommen: 0, werte: IPV_SH_2027 });
+    expect(r.summe).toBe(6304 + 1469);
+    expect(r.deckel).toBeCloseTo(0.65 * (6304 + 1469), 6);
+    expect(r.kinderMindest).toBeCloseTo(0.8 * 1469, 6);
+    expect(ipvSchaffhausenRechnen({ region: 1, einkommen: 42027, werte: IPV_SH_2027 }).grund).toBe('ueberGrenze');
+    expect(ipvSchaffhausenRechnen({ region: 1, einkommen: 42026, werte: IPV_SH_2027 }).differenz).toBeGreaterThan(0);
   });
 });
 
