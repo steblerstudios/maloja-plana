@@ -2283,6 +2283,7 @@ export default {
   erklaerseite: {
     link: 'Come funziona, spiegato nel dettaglio (in tedesco)',
     karte: 'E negli altri cantoni? Vedi la cartina (in tedesco)',
+    kantonsseite: 'Riduzione dei premi in questo cantone: {kanton}. Serve una domanda? (in tedesco)',
     zumVerstehen: 'Per capire (pagine in tedesco)',
     aufDerKarte: 'Sulla cartina (in tedesco)',
     mehrDazu: 'Per saperne di più (in tedesco):',

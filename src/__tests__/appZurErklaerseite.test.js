@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { ErklaerseiteLink, ERKLAERSEITE, KANTONSKARTE, ZUM_VERSTEHEN, ZumVerstehen, MEHR_DAZU, MehrDazu } from '../components/ErklaerseiteLink.jsx';
+import { ErklaerseiteLink, ERKLAERSEITE, KANTONSKARTE, KANTONSSEITE_IPV, ZUM_VERSTEHEN, ZumVerstehen, MEHR_DAZU, MehrDazu } from '../components/ErklaerseiteLink.jsx';
 import { createT } from '../i18n/index.js';
 import de from '../i18n/de.js';
 import fr from '../i18n/fr.js';
@@ -29,8 +29,53 @@ describe('Werkzeuge verlinken ihre Erklärseite', () => {
 
   it.each([['SozialhilfeView.jsx', 'sozialhilfe'], ['TaxCalculator.jsx', 'tax'], ['PremiumSubsidy.jsx', 'premium'], ['PraemienOrientierung.jsx', 'praemien'], ['Ergaenzungsleistungen.jsx', 'ergaenzungsleistungen'], ['AlvRechner.jsx', 'alv'], ['Pensionierung.jsx', 'pensionierung']])(
     '%s zeigt den Link', (datei, view) => {
-      expect(quelle(datei)).toContain(`ErklaerseiteLink, { palette, t, view: '${view}' }`);
+      // Prämienverbilligung gibt seit 29.11.2026 zusätzlich den Kanton mit (Kantonswege), darum ohne schliessende Klammer.
+      expect(quelle(datei)).toContain(`ErklaerseiteLink, { palette, t, view: '${view}'`);
     });
+
+  // Kantonswege (29.11.2026): Die App kennt den Kanton und führt im Werkzeug Prämienverbilligung direkt zur Kantonsseite.
+  describe('Prämienverbilligung: Link zur eigenen Kantonsseite', () => {
+    const ordner = path.resolve(process.cwd(), 'scripts', 'seiten', 'ipv-kantone');
+    const slugAusTexten = (k) => (fs.readFileSync(path.join(ordner, `${k}.mjs`), 'utf8').match(/slug: '([a-z-]+)'/) || [])[1];
+
+    it('jedes Kürzel hat dieselbe Adresse wie der Generator, und die Seite ist gebaut', () => {
+      const kantone = fs.readdirSync(ordner).filter((f) => /^[A-Z]{2}\.mjs$/.test(f)).map((f) => f.slice(0, 2)).sort();
+      expect(Object.keys(KANTONSSEITE_IPV).sort()).toEqual(kantone);
+      for (const [k, slug] of Object.entries(KANTONSSEITE_IPV)) {
+        expect(slug, k).toBe(slugAusTexten(k));
+        expect(fs.existsSync(path.resolve(process.cwd(), 'public', 'praemienverbilligung', slug, 'index.html')), slug).toBe(true);
+      }
+    });
+
+    it('mit Kanton: zuerst die Kantonsseite, dann die Hauptseite und die Karte', () => {
+      const html = renderToStaticMarkup(React.createElement(ErklaerseiteLink, { palette: LIGHT_PALETTE, t, view: 'premium', kanton: 'TG', kantonName: 'Thurgau' }));
+      expect(html).toContain('href="/praemienverbilligung/thurgau/"');
+      expect(html).toContain(t('erklaerseite.kantonsseite', { kanton: 'Thurgau' }));
+      expect(html.indexOf('/praemienverbilligung/thurgau/')).toBeLessThan(html.indexOf('href="/praemienverbilligung/"'));
+      expect(html).toContain('href="/kantonsatlas/#karte-lastnachipv"');
+    });
+
+    it('ohne Kanton, mit unbekanntem Kanton oder in einem anderen Werkzeug: keine Kantonszeile', () => {
+      const ohne = renderToStaticMarkup(React.createElement(ErklaerseiteLink, { palette: LIGHT_PALETTE, t, view: 'premium', kanton: '', kantonName: '' }));
+      const fremd = renderToStaticMarkup(React.createElement(ErklaerseiteLink, { palette: LIGHT_PALETTE, t, view: 'premium', kanton: 'XX', kantonName: 'Atlantis' }));
+      const steuer = renderToStaticMarkup(React.createElement(ErklaerseiteLink, { palette: LIGHT_PALETTE, t, view: 'tax', kanton: 'TG', kantonName: 'Thurgau' }));
+      for (const html of [ohne, fremd, steuer]) expect(html).not.toMatch(/\/praemienverbilligung\/[a-z-]+\//);
+      expect(ohne).toContain('href="/praemienverbilligung/"');
+    });
+
+    it('das Werkzeug gibt Kanton und Namen mit', () => {
+      expect(quelle('PremiumSubsidy.jsx')).toContain("view: 'premium', kanton: canton, kantonName: kantonName(canton) }");
+    });
+
+    it('der Text steht in allen fünf Sprachen, mit Platzhalter; ausser Deutsch sagt er, dass die Seite deutsch ist', () => {
+      const texte = [de, fr, it_, en, rm].map((l) => l.erklaerseite.kantonsseite);
+      for (const x of texte) expect(x).toContain('{kanton}');
+      expect(texte[1]).toMatch(/allemand/);
+      expect(texte[2]).toMatch(/tedesco/);
+      expect(texte[3]).toMatch(/German/);
+      expect(texte[4]).toMatch(/tudestg/);
+    });
+  });
 
   it('öffnet in einem neuen Tab und kündigt das an, auf die deutsche Seite', () => {
     const html = renderToStaticMarkup(React.createElement(ErklaerseiteLink, { palette: LIGHT_PALETTE, t, view: 'tax' }));
@@ -61,7 +106,7 @@ describe('Werkzeuge verlinken ihre Erklärseite', () => {
     });
 
     it.each(WERKZEUGE)('%s zeigt den Link zur Karte', (datei, view) => {
-      expect(quelle(datei)).toContain(`ErklaerseiteLink, { palette, t, view: '${view}' }`);
+      expect(quelle(datei)).toContain(`ErklaerseiteLink, { palette, t, view: '${view}'`);
       const html = renderToStaticMarkup(React.createElement(ErklaerseiteLink, { palette: LIGHT_PALETTE, t, view }));
       expect(html).toContain(`href="${KANTONSKARTE[view]}"`);
       expect(html).toContain(t('erklaerseite.karte'));
@@ -82,6 +127,31 @@ describe('Werkzeuge verlinken ihre Erklärseite', () => {
     const html = fs.readFileSync(path.resolve(process.cwd(), 'public', pfad, 'index.html'), 'utf8');
     expect(html).toContain('href="/kantone-im-vergleich/"');
     expect(html).toContain('href="/kantonsatlas/"');
+  });
+
+  // Kantonswege (29.11.2026): Kantonsatlas und die 26 Kantonsseiten Prämienverbilligung führen zueinander.
+  describe('Kantonsatlas und Kantonsseiten verlinken sich gegenseitig', () => {
+    const lies = (...teile) => fs.readFileSync(path.resolve(process.cwd(), 'public', ...teile, 'index.html'), 'utf8');
+    const atlas = lies('kantonsatlas');
+    const slugs = Object.values(KANTONSSEITE_IPV);
+
+    it('der Atlas führt zu jeder Kantonsseite, unter der Karte zur Prämienlast', () => {
+      for (const slug of slugs) expect(atlas, slug).toContain(`href="/praemienverbilligung/${slug}/"`);
+      expect(atlas.indexOf('id="kantonsseiten"')).toBeGreaterThan(atlas.indexOf('id="karte-lastnachipv"'));
+    });
+
+    it('die Liste trägt dieselben Brillen wie die Karte und klappt bei den anderen weg', () => {
+      const karte = (atlas.match(/<figure class="abb atlas" id="karte-lastnachipv" data-brillen="([^"]+)"/) || [])[1];
+      const block = (atlas.match(/<div class="kantonsseiten" data-brillen="([^"]+)"/) || [])[1];
+      expect(karte).toBeTruthy();
+      expect(block).toBe(karte);
+      for (const id of ['person', 'firma', 'kanton', 'stiftung']) expect(atlas).toContain(`body:has(#fuer-${id}:target) .kantonsseiten:not([data-brillen~="${id}"]){ display:none }`);
+    });
+
+    it('jede Kantonsseite führt zur Karte im Atlas, und die Karte steht dort', () => {
+      expect(atlas).toMatch(/<figure class="abb atlas" id="karte-lastnachipv"/);
+      for (const slug of slugs) expect(lies('praemienverbilligung', slug), slug).toContain('href="/kantonsatlas/#karte-lastnachipv"');
+    });
   });
 
   // C-A (07.11.2026): «Zum Verstehen» und «Auf der Karte» am Ende der Kapitelseiten, nach dem Organigramm.

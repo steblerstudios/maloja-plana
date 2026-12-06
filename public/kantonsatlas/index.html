@@ -159,6 +159,8 @@
     /* Kantonsliste auf der Hauptseite: zweispaltig, solange Platz ist (24 Einträge). */
     ul.kantone{ columns:2; column-gap:32px }
     ul.kantone li{ break-inside:avoid }
+    /* Eigenständige Linkliste: 44 px Zielhöhe (a11y-Prüfung 29.11.2026, Hauptseite und Kantonsatlas). */
+    ul.kantone a{ display:inline-flex; align-items:center; min-height:44px }
     @media (max-width:600px){ h1{ font-size:28px } .vorspann{ font-size:16px } h2{ font-size:19px; margin-top:32px }
       .karte{ padding:24px } ul.kantone{ columns:1 } }
     /* ─── Hintergrundseite · Maloja-Stil ───────────────────────────────────
@@ -395,15 +397,19 @@
     body:has(#fuer-person:target) .brille:not([data-brille="person"]){ display:none }
     body:has(#fuer-person:target) .atlas:not([data-brillen~="person"]) > :not(.atlas-zu){ display:none }
     body:has(#fuer-person:target) .atlas:not([data-brillen~="person"]) > .atlas-zu{ display:block }
+    body:has(#fuer-person:target) .kantonsseiten:not([data-brillen~="person"]){ display:none }
     body:has(#fuer-firma:target) .brille:not([data-brille="firma"]){ display:none }
     body:has(#fuer-firma:target) .atlas:not([data-brillen~="firma"]) > :not(.atlas-zu){ display:none }
     body:has(#fuer-firma:target) .atlas:not([data-brillen~="firma"]) > .atlas-zu{ display:block }
+    body:has(#fuer-firma:target) .kantonsseiten:not([data-brillen~="firma"]){ display:none }
     body:has(#fuer-kanton:target) .brille:not([data-brille="kanton"]){ display:none }
     body:has(#fuer-kanton:target) .atlas:not([data-brillen~="kanton"]) > :not(.atlas-zu){ display:none }
     body:has(#fuer-kanton:target) .atlas:not([data-brillen~="kanton"]) > .atlas-zu{ display:block }
+    body:has(#fuer-kanton:target) .kantonsseiten:not([data-brillen~="kanton"]){ display:none }
     body:has(#fuer-stiftung:target) .brille:not([data-brille="stiftung"]){ display:none }
     body:has(#fuer-stiftung:target) .atlas:not([data-brillen~="stiftung"]) > :not(.atlas-zu){ display:none }
     body:has(#fuer-stiftung:target) .atlas:not([data-brillen~="stiftung"]) > .atlas-zu{ display:block }
+    body:has(#fuer-stiftung:target) .kantonsseiten:not([data-brillen~="stiftung"]){ display:none }
     }
     .atlas-weiter{ margin:10px 0 0; font-size:15px }
     .atlas-weiter a{ display:inline-block; padding:11px 0; color:var(--heidel-text); font-weight:600; text-underline-offset:3px }
@@ -582,6 +588,38 @@
         </table></div>
         </details>
         </figure>
+        <div class="kantonsseiten" data-brillen="person kanton stiftung">
+        <h3 id="kantonsseiten">Prämienverbilligung je Kanton</h3>
+        <p>Ob Sie einen Antrag stellen müssen und welche Stelle zuständig ist, steht für jeden Kanton auf einer eigenen Seite.</p>
+        <ul class="weiter kantone">
+          <li><a href="/praemienverbilligung/zuerich/">Zürich</a></li>
+          <li><a href="/praemienverbilligung/bern/">Bern</a></li>
+          <li><a href="/praemienverbilligung/luzern/">Luzern</a></li>
+          <li><a href="/praemienverbilligung/uri/">Uri</a></li>
+          <li><a href="/praemienverbilligung/schwyz/">Schwyz</a></li>
+          <li><a href="/praemienverbilligung/obwalden/">Obwalden</a></li>
+          <li><a href="/praemienverbilligung/nidwalden/">Nidwalden</a></li>
+          <li><a href="/praemienverbilligung/glarus/">Glarus</a></li>
+          <li><a href="/praemienverbilligung/zug/">Zug</a></li>
+          <li><a href="/praemienverbilligung/freiburg/">Freiburg</a></li>
+          <li><a href="/praemienverbilligung/solothurn/">Solothurn</a></li>
+          <li><a href="/praemienverbilligung/basel-stadt/">Basel-Stadt</a></li>
+          <li><a href="/praemienverbilligung/basel-landschaft/">Basel-Landschaft</a></li>
+          <li><a href="/praemienverbilligung/schaffhausen/">Schaffhausen</a></li>
+          <li><a href="/praemienverbilligung/appenzell-ausserrhoden/">Appenzell Ausserrhoden</a></li>
+          <li><a href="/praemienverbilligung/appenzell-innerrhoden/">Appenzell Innerrhoden</a></li>
+          <li><a href="/praemienverbilligung/st-gallen/">St. Gallen</a></li>
+          <li><a href="/praemienverbilligung/graubuenden/">Graubünden</a></li>
+          <li><a href="/praemienverbilligung/aargau/">Aargau</a></li>
+          <li><a href="/praemienverbilligung/thurgau/">Thurgau</a></li>
+          <li><a href="/praemienverbilligung/tessin/">Tessin</a></li>
+          <li><a href="/praemienverbilligung/waadt/">Waadt</a></li>
+          <li><a href="/praemienverbilligung/wallis/">Wallis</a></li>
+          <li><a href="/praemienverbilligung/neuenburg/">Neuenburg</a></li>
+          <li><a href="/praemienverbilligung/genf/">Genf</a></li>
+          <li><a href="/praemienverbilligung/jura/">Jura</a></li>
+        </ul>
+        </div>
 
       <h2 id="steuern" tabindex="-1"><span class="nr">4</span> Steuern</h2>
         <p>Bei 80'000 Franken Bruttolohn zahlt eine ledige Person ohne Kinder im Kantonshauptort an Bund, Kanton und Gemeinde zwischen 4,2 % des Lohns im Kanton Zug und 16,1 % im Kanton Neuenburg. Auch innerhalb eines Kantons zählt die Gemeinde; die Tabelle unter der Karte zeigt die Spanne innerhalb jedes Kantons.</p>

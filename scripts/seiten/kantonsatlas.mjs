@@ -39,6 +39,7 @@ import { KANTONE_IM_VERGLEICH } from './kantone-im-vergleich.mjs';
 import { zahlen as zahlenKrankenkasse } from '../seiten-figuren.mjs';
 import { vergleichZahlen } from '../seiten-vergleich.mjs';
 import { appBeispiel } from '../seiten-ziele.mjs';
+import { KANTONSSEITEN } from './praemienverbilligung-kantone.mjs';
 
 const GEO = JSON.parse(readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), '..', 'daten', 'kantonsatlas', 'paths.json'), 'utf8'));
 for (const k of KANTONE) if (!GEO.cantons[k]) throw new Error(`Kantonsatlas-Karte: ${k} fehlt in paths.json`);
@@ -431,6 +432,7 @@ const BRILLEN_CSS = [
     `    body:has(#fuer-${b.id}:target) .brille:not([data-brille="${b.id}"]){ display:none }`,
     `    body:has(#fuer-${b.id}:target) .atlas:not([data-brillen~="${b.id}"]) > :not(.atlas-zu){ display:none }`,
     `    body:has(#fuer-${b.id}:target) .atlas:not([data-brillen~="${b.id}"]) > .atlas-zu{ display:block }`,
+    `    body:has(#fuer-${b.id}:target) .kantonsseiten:not([data-brillen~="${b.id}"]){ display:none }`,
   ]),
   '    }',
   // Weg in die App unter der Karte (C).
@@ -460,6 +462,22 @@ ${BRILLEN.map((b) => `          <section class="brille" data-brille="${b.id}" ar
           </section>`).join('\n')}
         </div>`,
 };
+
+// ─── Kantonsseiten (Kantonswege, 29.11.2026) ─────────────────────────────────
+// Die Karte zeigt die Prämienlast je Kanton, aber bis jetzt führte vom Atlas kein Weg zu den 26 Seiten
+// /praemienverbilligung/<kanton>/, die sagen, ob man selbst einen Antrag stellen muss. Dieselbe Liste und
+// Reihenfolge wie auf der Hauptseite (KANTONSSEITEN, Bundesverfassung Art. 1), ohne Weg-Gruppen: Hier ist
+// nur der Wegweiser, die Auskunft steht auf der Kantonsseite.
+// Gehört zur Karte darüber: dieselben Brillen, und bei einer anderen Brille klappt der Block mit der Karte weg
+// (a11y-Prüfung 29.11.2026: sonst stand er bei «Firma» als fremder Block zwischen zugeklappten Karten).
+const KANTONSSEITEN_BRILLEN = BRILLEN.filter((b) => b.karten.includes('lastNachIpv')).map((b) => b.id);
+const KANTONSSEITEN_BLOCK = `        <div class="kantonsseiten" data-brillen="${KANTONSSEITEN_BRILLEN.join(' ')}">
+        <h3 id="kantonsseiten">Prämienverbilligung je Kanton</h3>
+        <p>Ob Sie einen Antrag stellen müssen und welche Stelle zuständig ist, steht für jeden Kanton auf einer eigenen Seite.</p>
+        <ul class="weiter kantone">
+${KANTONSSEITEN.map((k) => `          <li><a href="/${k.pfad}/">${k.name}</a></li>`).join('\n')}
+        </ul>
+        </div>`;
 
 export const KANTONSATLAS = {
   pfad: 'kantonsatlas',
@@ -496,7 +514,8 @@ export const KANTONSATLAS = {
         <p>Die mittlere Prämie für Erwachsene liegt {{jahr}} zwischen {{v.praemie.tief}} Franken {{v.praemie.tiefName}} und {{v.praemie.hoch}} Franken {{v.praemie.hochName}}. Wie die Prämie zustande kommt, erklärt die Seite <a href="/krankenkasse/">Krankenkasse erklärt</a>.</p>
 <!--FIG:praemie-->
         <p>Wie schwer die Prämie wiegt, hängt auch vom Einkommen und von der Prämienverbilligung ab. Ob Sie Anspruch auf Verbilligung haben, steht auf der Seite <a href="/praemienverbilligung/">Prämienverbilligung</a>.</p>
-<!--FIG:lastnachipv-->`,
+<!--FIG:lastnachipv-->
+${KANTONSSEITEN_BLOCK}`,
     },
     {
       id: 'steuern',

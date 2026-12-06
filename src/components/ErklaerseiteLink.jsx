@@ -37,15 +37,34 @@ export const KANTONSKARTE = {
   stundenlohn: '/kantonsatlas/#karte-mindestlohn', // 14.11.2026
 };
 
+// Kantonswege (29.11.2026): Die App kennt den Kanton (basis.canton). Im Werkzeug Prämienverbilligung führt
+// darum eine Zeile direkt auf die Kantonsseite /praemienverbilligung/<slug>/ statt nur auf die Hauptseite.
+// Die Adressteile sind dieselben wie `slug` in scripts/seiten/ipv-kantone/<KT>.mjs; der Wächter
+// appZurErklaerseite.test.js vergleicht beide und prüft, dass jede Seite gebaut ist. Fehlt ein Kanton hier
+// (Riegel 1 des Bauplans: keine Seite ohne Beleg), bleibt nur der allgemeine Link.
+export const KANTONSSEITE_IPV = {
+  ZH: 'zuerich', BE: 'bern', LU: 'luzern', UR: 'uri', SZ: 'schwyz', OW: 'obwalden', NW: 'nidwalden',
+  GL: 'glarus', ZG: 'zug', FR: 'freiburg', SO: 'solothurn', BS: 'basel-stadt', BL: 'basel-landschaft',
+  SH: 'schaffhausen', AR: 'appenzell-ausserrhoden', AI: 'appenzell-innerrhoden', SG: 'st-gallen',
+  GR: 'graubuenden', AG: 'aargau', TG: 'thurgau', TI: 'tessin', VD: 'waadt', VS: 'wallis', NE: 'neuenburg',
+  GE: 'genf', JU: 'jura',
+};
+
 const linkStil = (palette) => ({ color: palette.skyDeep || palette.text, fontWeight: weight.medium, textDecoration: 'underline', textUnderlineOffset: '2px' });
 
-export const ErklaerseiteLink = ({ palette, t, view }) => {
+// `kanton` (Kürzel) und `kantonName` (übersetzt, vom Werkzeug geliefert) nur im Werkzeug Prämienverbilligung.
+// Der Name kommt von aussen, damit diese Datei die Kantonsdaten nicht ins Startbündel zieht.
+export const ErklaerseiteLink = ({ palette, t, view, kanton, kantonName }) => {
   const href = ERKLAERSEITE[view];
   const karte = KANTONSKARTE[view];
+  const slug = view === 'premium' && kanton && kantonName ? KANTONSSEITE_IPV[kanton] : null;
   if (!href && !karte) return null;
-  const zeile = (ziel, schluessel) => React.createElement('p', { key: schluessel, style: { margin: space.sm + 'px 0 0', fontSize: text.sm } },
-    React.createElement(ExternerLink, { t, href: ziel, hrefLang: 'de', style: linkStil(palette) }, t(schluessel)));
+  // 44 px Zielhöhe je Zeile (a11y-Prüfung 29.11.2026): mit der Kantonszeile stehen bis zu drei Links übereinander.
+  // inline-flex statt lineHeight 44 px wie kleinerLink, weil diese Texte auf schmalen Schirmen umbrechen.
+  const zeile = (ziel, schluessel, werte) => React.createElement('p', { key: schluessel, style: { margin: space.xs + 'px 0 0', fontSize: text.sm } },
+    React.createElement(ExternerLink, { t, href: ziel, hrefLang: 'de', style: { ...linkStil(palette), display: 'inline-flex', alignItems: 'center', minHeight: '44px' } }, t(schluessel, werte)));
   return React.createElement(React.Fragment, null,
+    slug && zeile(`/praemienverbilligung/${slug}/`, 'erklaerseite.kantonsseite', { kanton: kantonName }),
     href && zeile(href, 'erklaerseite.link'),
     karte && zeile(karte, 'erklaerseite.karte'));
 };
