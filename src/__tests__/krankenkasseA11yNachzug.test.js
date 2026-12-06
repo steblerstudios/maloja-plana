@@ -19,7 +19,10 @@ describe('/krankenkasse/: Orientierung und Bedienung', () => {
   it('jede bewegte Seite hat ein h1 und oben einen Rückweg zur Hauptseite', () => {
     for (const n of NAMEN) {
       const html = lies(`public/krankenkasse/bewegt/${n}/index.html`);
-      const main = html.slice(html.indexOf('<main>'));
+      // '<main' statt '<main>': seit dem Sprungziel «Zum Inhalt» trägt main Attribute (29.11.2026).
+      const start = html.indexOf('<main');
+      expect(start, n).toBeGreaterThan(-1);
+      const main = html.slice(start);
       expect(main, n).toMatch(/<h1[^>]*>[^<]+<\/h1>/);
       const rueck = main.indexOf(`href="/krankenkasse/#abb-${n}"`);
       expect(rueck, n).toBeGreaterThan(-1);
