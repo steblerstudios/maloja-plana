@@ -81,11 +81,10 @@ const WohnkostenInstrument = React.lazy(() => import('./bereiche/wohnen/wohnen.j
 const BehoerdenInstrument = React.lazy(() => import('./bereiche/behoerden/behoerden.js').then((m) => ({ default: m.BehoerdenZuhause })));
 // «Lohnt sich die Karte?» — seit 20.11.2026 ein aufklappbarer Teil im Kapitel Finanzen statt eigener Seite.
 const KreditkarteRechner = React.lazy(() => import('./Kreditkarte.jsx'));
-const LohnImKapitel = React.lazy(() => import('./components/FinanzAuswertung.jsx').then((m) => ({ default: m.LohnImKapitel })));
+// Kapitel Ausbildung & Arbeit nach Bauplan (29.11.2026): das Treppenhaus ersetzt Lohn-Barometer und die drei kleinen Kacheln.
+const AusbildungInstrument = React.lazy(() => import('./bereiche/ausbildung/ausbildung.js').then((m) => ({ default: m.AusbildungZuhause })));
 // Arbeit im Kapitel (10.11.2026, Stebler Studios «… und auch wo wir sehen mit dem Lohn-Barometer»): Dienstjahre,
 // Ferien und Pensum direkt unter dem Barometer — dieselben Kacheln wie in der Übersicht.
-const ArbeitInstrumente = React.lazy(() => import('./components/InstrumentePanel.jsx').then((m) => ({ default: m.InstrumentePanel })));
-const LebenslaufVorschau = React.lazy(() => import('./components/LebenslaufVorschau.jsx').then((m) => ({ default: m.LebenslaufVorschau })));
 const VersicherungenInstrument = React.lazy(() => import('./components/VersicherungenInstrument.jsx').then((m) => ({ default: m.VersicherungenInstrument })));
 
 // K62.3: Wann das Feld «Nettolohn Partner/in» erscheint. Die Steuerschätzung braucht die Angabe bei
@@ -193,8 +192,10 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
   // ebenso am Bild (Kopf und Rand im Gemeindehaus-Kapitel), immer — das Kapitel hat keine Bedingung wie die Wohnkosten.
   const wohnSzeneJetzt = (chapter.key === 'wohnen' && !!allData
     && nWohn(data.rentAmount) + nWohn(data.utilities) + nWohn(data.buildingsInsurance) + (data.mortgageStatus === 'no' ? 0 : nWohn(data.mortgagePayment)) > 0)
-    || (chapter.key === 'behoerden' && !!allData);
-  const WOHN_SZENE_ABSCHNITTE = { wohnen: ['address', 'rentAmount', 'landlord', 'mortgageStatus'], behoerden: ['cantoneOfTaxation', 'registryOffice', 'legalRepresentative', 'gemeindeWebsite'] }[chapter.key] || [];
+    || (chapter.key === 'behoerden' && !!allData)
+    // Ausbildung & Arbeit (29.11.2026): die Angaben zur Arbeit öffnen ihr Formular am Kopf und unter den Bildern, immer.
+    || (chapter.key === 'ausbildung' && !!allData);
+  const WOHN_SZENE_ABSCHNITTE = { wohnen: ['address', 'rentAmount', 'landlord', 'mortgageStatus'], behoerden: ['cantoneOfTaxation', 'registryOffice', 'legalRepresentative', 'gemeindeWebsite'], ausbildung: ['employer', 'schoolName', 'languages'] }[chapter.key] || [];
   // Umschalten zwischen Liste und Szene erst, wenn keiner der vier Abschnitte offen ist: sonst spränge das Formular
   // mitten im Tippen (erste Miete eingetragen → Szene) nach oben und der Cursor ginge verloren.
   const wohnSzeneStand = useRef({ kapitel: null, wert: false });
@@ -2195,9 +2196,10 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
         weg('premium', { sub: P('ipvSub') }), weg('kvgwechsel', { sub: P('kvgwechselSub') }), weg('vorsorge', { sub: P('vorsorgeSub') }),
         ablage('chapterView.passend.ablageVersicherungen'),
       ];
+      // Runde 6 (29.11.2026, «Rand wie Wohnen»): die Wege stehen wieder hier, der Rand zeigt die eigenen Angaben.
+      // F7-A9 (27.10.2026): «Lehre beginnen» und «Selbständig werden» — Name und Untertitel aus dem Register.
       case 'ausbildung': return [
         weg('cv', { titel: P('cv'), sub: P('cvSub') }), weg('neuerjob', { titel: P('neueStelle'), sub: schritte(5) }),
-        // F7-A9 (27.10.2026): «Lehre beginnen» und «Selbständig werden» — Name und Untertitel aus dem Register.
         weg('lehre'), weg('selbstaendigkeit'),
         weg('stelleverloren', { sub: P('stelleverlorenSub') }), weg('stundenlohn', { titel: P('stundenlohn'), sub: P('stundenlohnSub') }),
         ablage('chapterView.passend.ablageAusbildung'),
@@ -2376,7 +2378,8 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
 
     // Living mirror layer — life sentence + mirror cards
     // Nur der Satz — die Tabellen wiederholten, was die Abschnittsliste zeigt (27.09.2026).
-    React.createElement(MirrorCards, { chapterKey: chapter.key, data: data, allData: allData, palette: palette, t: tr }),
+    // Ausbildung & Arbeit (Runde 6, 29.11.2026, «Satz über dem Kopf weg»): wie bei Wohnen beginnt die Seite mit dem Kopf.
+    chapter.key !== 'ausbildung' && React.createElement(MirrorCards, { chapterKey: chapter.key, data: data, allData: allData, palette: palette, t: tr }),
 
     // Fassung 6 · Kapitel Wohnen (Runde 9, Entwurf Z): Wohnkosten pro Monat mit Drittel-Marke,
     // Regional-Barometer und «Ausprobieren: andere Miete». Einkommen und «Frei verfügbar» aus der
@@ -2400,28 +2403,13 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
       })
     ),
 
-    // Fassung 6 · Kapitel Ausbildung (Runde 9, Entwurf AC): oben «Wo steht Ihr Lohn?» — dasselbe Barometer wie in
-    // der Finanz-Auswertung (mit «So ist gerechnet») — und die Vorschau des Lebenslaufs aus den Angaben.
-    // `aktuellesKapitel` fest 'ausbildung': ein «fehlt noch …»-Hinweis springt nicht ins eigene Kapitel.
+    // Kapitel Ausbildung & Arbeit nach Bauplan (Stebler Studios 29.11.2026, «A Treppenhaus»): Kopf, Treppenhaus mit Meterstab
+    // (Lohn), Treppe (Dienstjahre) und Fenster mit Sonne (Ferien), darunter Quellen und der Weg zum Stundenlohn. Die Vorschau
+    // des Lebenslaufs bleibt darunter.
     chapter.key === 'ausbildung' && allData && React.createElement(React.Suspense, { key: 'ausbildung-oben', fallback: null },
-      React.createElement('div', { 'data-teil': 'ausbildung-lohn', style: { marginBottom: space.lg + 'px' } },
-        React.createElement(LohnImKapitel, { palette, t: tr, data: { ...allData, ausbildung: data }, isDarkMode, onNavigate })
-      ),
-      React.createElement('div', { 'data-teil': 'ausbildung-instrumente', style: { marginBottom: space.lg + 'px' } },
-        React.createElement(ArbeitInstrumente, { palette, t: tr, data: { ...allData, ausbildung: data }, onNavigate: (ziel, idx) => {
-          // Im eigenen Kapitel führt die Kachel zum Bereich Arbeit im Formular (Stellenantritt, darunter Wochenstunden
-          // und Ferien) — kein Klick ins Leere. Alle drei Kacheln zeigen dorthin.
-          if (ziel === 'chapter') {
-            // Formular: das Eingabefeld; im schreibgeschützten Beispiel stehen die Angaben als Liste (angaben-liste).
-            const feld = document.getElementById('ausbildung-employmentStart');
-            if (feld) { feld.scrollIntoView({ block: 'center' }); feld.focus({ preventScroll: true }); return; }
-            document.querySelector('[data-teil="angaben-liste"]')?.scrollIntoView({ block: 'start' });
-            return;
-          }
-          onNavigate && onNavigate(ziel, idx);
-        }, nur: ['dienst', 'ferien', 'pensum'], zuhause: true })
-      ),
-      React.createElement(LebenslaufVorschau, { palette, t: tr, ausbildung: data, allData, onNavigate })
+      // Runde 6 (29.11.2026, «Rand wie Wohnen»): die Vorschau des Lebenslaufs fällt weg; die Ausbildung steht am Rand mit
+      // «Lebenslauf erstellen ›».
+      React.createElement(AusbildungInstrument, { palette, t: tr, ausbildung: data, allData, isDarkMode, onNavigate, lang, angaben: angabenAmBild })
     ),
 
     // Fassung 6 · Kapitel Versicherungen (Runde 9, Entwurf AA, nachgebessert): Versicherungen pro Monat,
