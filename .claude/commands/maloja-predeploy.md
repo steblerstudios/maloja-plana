@@ -31,6 +31,11 @@ Führe das **Maloja-Deploy-Gate** aus. Wichtig: Dieser Loop **deployt nie**. Dep
      im Dezember): `node scripts/build-sl-preise.mjs --pruefen`. **Exit 0** = ✅ Stand jünger als 4 Monate.
      **Exit 1** = ⚠️ sollte — Stand nennen und neu holen empfehlen (Anleitung im Kopf des Skripts); kein Blocker,
      weil der Stand in der App sichtbar ist — aber vor dem Deploy entscheiden lassen.
+   - **Datenstand** (Architektur-Durchsicht 29.11.2026): `npm run datenstand` — alle Datensätze mit Jahresbezug
+     aus `src/data/datenstand.js`, mit **echter** Uhr. **Exit 0** = ✅ alles aktuell. **Exit 1** = ⚠️ abgelaufen
+     (🔴) oder läuft in ≤ 45 Tagen ab (⚠️) → Liste nennen; «abgelaufen» heisst «nachsehen, ob es neue Werte gibt»,
+     nicht «falsch». Neue Werte nur mit Quelle (`maloja-swiss-facts`). Kein Blocker — aber vor dem Deploy
+     entscheiden lassen. **Exit 2** = ⚠️ ein Datensatz nicht lesbar → «keine Aussage», nie als «aktuell» melden.
    - CSP self-only — keine externen Referenzen dazugekommen.
    - `git status` sauber / keine ungewollten Dateien; `git diff package.json` → keine neuen Dependencies ohne Freigabe.
 3. **de-Chunk-Verifikation:** Nach `npm run build` die gebauten Sprach-Chunks (`dist/assets/de-*.js` usw.) auf die zuletzt geänderten Strings greppen — bestätigen, dass neue Texte wirklich im Bundle sind (bekannter Verifikations-Schritt).
