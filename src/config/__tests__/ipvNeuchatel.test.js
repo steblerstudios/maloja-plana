@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeAll, afterEach, vi } from 'vitest';
-import { IPV_NE, ipvNeuchatelRechnen, neKlasse, neRevenuDeterminant } from '../ipvNeuchatel.js';
+import { IPV_NE, IPV_NE_2027, IPV_NE_JAHRE, neWerte, ipvNeuchatelRechnen, neKlasse, neRevenuDeterminant } from '../ipvNeuchatel.js';
 import { calculateIPV, preloadPLZ, CANTONAL_IPV, IPV_MODULE } from '../cantonalData.js';
 import { SAEULE_3A } from '../kantonsModell.js';
 
@@ -250,9 +250,83 @@ describe('K31 calculateIPV für NE (App-Angaben → Modell)', () => {
       vi.useFakeTimers(); vi.setSystemTime(new Date('2026-12-31T12:00:00'));
       expect(calculateIPV(person()).annual).toBe(6180);
     });
-    it('ab 2027 keine Zahl mehr (der Décret gilt nur für 2026)', () => {
+    // ⟨29.11.2026: hier stand «ab 2027 keine Zahl mehr (der Décret gilt nur für 2026)» — Arrêté 2027 [8] eingebaut.⟩
+    it('am 1.1.2027 schaltet sie auf das Arrêté 2027 um: 24 000 → S3 → 542 (ohne Zuschlag), Basisjahr 2026', () => {
       vi.useFakeTimers(); vi.setSystemTime(new Date('2027-01-01T12:00:00'));
+      expect(calculateIPV(person())).toMatchObject({
+        belegt: true, eligible: true, jahr: 2027, basisjahr: 2026, klasse: 3, amount: 542, annual: 6504, maxAnnual: 7668,
+      });
+    });
+    it('2027 mit einem Kind: 36 000 → S4 → 478 + 166 = 644 (478 = Rechenbeispiel OCAB [9] Ziff. 2.1)', () => {
+      vi.useFakeTimers(); vi.setSystemTime(new Date('2027-05-01T12:00:00'));
+      expect(calculateIPV(person({ monthlyIncome: 3000, children: [{ birthDate: '2020-04-01' }] }))).toMatchObject({
+        jahr: 2027, klasse: 4, amount: 644, annual: 7728,
+      });
+    });
+    it('2027: über der obersten Grenze 50 600 kein Anspruch, dieselbe Grenze wie 2026', () => {
+      vi.useFakeTimers(); vi.setSystemTime(new Date('2027-05-01T12:00:00'));
+      expect(calculateIPV(person({ monthlyIncome: 50601 / 12 }))).toMatchObject({ belegt: true, eligible: false, jahr: 2027, noteKey: 'ipv.neKeinAnspruch' });
+      expect(calculateIPV(person({ monthlyIncome: 50600 / 12 }))).toMatchObject({ jahr: 2027, klasse: 10, amount: 125 });
+    });
+    it('ab 2028 keine Zahl mehr, bis das Arrêté 2028 eingebaut ist', () => {
+      vi.useFakeTimers(); vi.setSystemTime(new Date('2028-01-01T12:00:00'));
       expect(calculateIPV(person())).toMatchObject({ belegt: false, amount: null, offen: 'jahr' });
     });
+  });
+});
+
+// Anspruchsjahr 2027 — Quellen (gelesen 29.11.2026, Wortlaute im Kopf von ipvNeuchatel.js):
+//  [8] Arrêté … pour l'année 2027, Conseil d'État, 11.11.2026 (ne.ch, ACE_Subsides_2027.pdf) — Art. 1, 11, 12, 16, Annexe
+//  [9] OCAB, «Règles et normes pour la fixation des subsides d'assurance-maladie 2027», 12.11.2026, Version 02
+//  [11] Rapport CE 26.016 (6.7.2026), Projet de décret 2027, Art. 2 — kein eigener Zuschlag 2027
+describe('K31 NE Werte 2027 [8]/[9]', () => {
+  // Absichtlich nicht aus IPV_NE_2027 abgeleitet, damit ein Zahlendreher auffällt.
+  it('[8] Art. 11 al. 1: Erwachsene S1–S15 639 … 54, Kinder 166, kein Zuschlag', () => {
+    expect(IPV_NE_2027.erwachsene).toEqual([639, 607, 542, 478, 413, 349, 291, 233, 182, 125, 105, 92, 79, 67, 54]);
+    expect(IPV_NE_2027.erwachseneZuschlag.every((z) => z === 0)).toBe(true);
+    expect(IPV_NE_2027.erwachseneZuschlag).toHaveLength(15);
+    expect(IPV_NE_2027.kind).toBe(166);
+    expect(IPV_NE_2027).toMatchObject({ jahr: 2027, basisjahr: 2026 });
+  });
+
+  it('[8] Annexe «Pour un adulte seul avec et sans enfants», 0–10 Kinder, wörtlich', () => {
+    expect(IPV_NE_2027.grenzen).toEqual([
+      [22800, 23940, 25080, 26220, 27360, 28500, 29640, 30780, 31920, 50600],
+      [33000, 34140, 35280, 36420, 37560, 38700, 39840, 40980, 42120, 44400, 45540, 56148, 57156, 58164, 65089],
+      [40800, 41940, 43080, 44220, 45360, 46500, 47640, 48780, 49920, 52200, 53340, 60156, 62172, 64188, 72824],
+      [46800, 47940, 49080, 50220, 51360, 52500, 53640, 54780, 55920, 58200, 59340, 64164, 67188, 70212, 80560],
+      [51600, 52740, 53880, 55020, 56160, 57300, 58440, 59580, 60720, 63000, 64140, 68172, 72204, 76236, 88295],
+      [54600, 55740, 56880, 58020, 59160, 60300, 61440, 62580, 63720, 66000, 67140, 72180, 77220, 82260, 96030],
+      [57600, 58740, 59880, 61020, 62160, 63300, 64440, 65580, 66720, 69000, 70140, 76188, 82236, 88284, 103765],
+      [60600, 61740, 62880, 64020, 65160, 66300, 67440, 68580, 69720, 72000, 73140, 80196, 87252, 94308, 111500],
+      [63600, 64740, 65880, 67020, 68160, 69300, 70440, 71580, 72720, 75000, 76140, 84204, 92268, 100332, 119236],
+      [66600, 67740, 68880, 70020, 71160, 72300, 73440, 74580, 75720, 78000, 79140, 88212, 97284, 106356, 126971],
+      [69600, 70740, 71880, 73020, 74160, 75300, 76440, 77580, 78720, 81000, 82140, 92220, 102300, 112380, 134706],
+    ]);
+  });
+
+  it('[8] Art. 12 al. 1 lit. b, Art. 16, Art. 11 al. 1: Vermögen, Mindesteinkommen, ordentliche Franchise', () => {
+    expect(IPV_NE_2027).toMatchObject({
+      vermoegen: { anteil: 0.3, abzugAllein: 4000, abzugKind: 2000, abzugHoechstens: 10000 },
+      revenuMinimum: { allein: 15000, jeKind: 3000 }, franchiseOrdentlich: 300,
+    });
+  });
+
+  it('Rechnung 2027: S4 ohne Kind = 478 (Rechenbeispiel [9] Ziff. 2.1), S15 mit einem Kind = 54 + 166', () => {
+    expect(ipvNeuchatelRechnen({ kinderZahl: 0, rd: 26220, werte: IPV_NE_2027 })).toMatchObject({ klasse: 4, monat: 478 });
+    expect(ipvNeuchatelRechnen({ kinderZahl: 0, rd: 26221, werte: IPV_NE_2027 }).klasse).toBe(5);
+    expect(ipvNeuchatelRechnen({ kinderZahl: 1, rd: 65089, werte: IPV_NE_2027 })).toMatchObject({ klasse: 15, monat: 220, grenze: 65089 });
+    expect(ipvNeuchatelRechnen({ kinderZahl: 1, rd: 65090, werte: IPV_NE_2027 })).toMatchObject({ klasse: null, monat: 0 });
+    expect(neKlasse(31921, 0, IPV_NE_2027)).toBe(10);
+  });
+
+  it('Auswahl nach Jahr: 2026 und 2027 belegt, 2028 nicht; 2026 unverändert', () => {
+    expect(neWerte(2026)).toBe(IPV_NE);
+    expect(neWerte(2027)).toBe(IPV_NE_2027);
+    expect(neWerte(2028)).toBe(null);
+    expect(Object.keys(IPV_NE_JAHRE)).toEqual(['2026', '2027']);
+    expect(IPV_NE.erwachsene[0]).toBe(611);
+    expect(IPV_NE.kind).toBe(160);
+    expect(ipvNeuchatelRechnen({ kinderZahl: 0, rd: 24000 }).monat).toBe(515); // Vorgabe bleibt 2026
   });
 });

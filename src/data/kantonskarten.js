@@ -387,7 +387,7 @@ export const KARTEN = {
   "legende": "Steuern an Bund, Kanton und Gemeinde im Kantonshauptort bei 80'000 Franken Bruttolohn, ledig, ohne Kinder und ohne Konfession, Steuerjahr 2026.",
   "quellen": [
    {
-    "text": "Eidgenössische Steuerverwaltung, Steuerbelastung in den Kantonen und Gemeinden, Steuerjahr 2026, abgerufen 24.10.2026",
+    "text": "Eidgenössische Steuerverwaltung, Steuerbelastung in den Kantonen und Gemeinden, Steuerjahr 2026, abgerufen 24.10.2026, Tessin nachgemessen 28.11.2026",
     "url": "https://swisstaxcalculator.estv.admin.ch/#/taxburden/income-wealth-tax"
    }
   ],
@@ -403,7 +403,7 @@ export const KARTEN = {
    },
    {
     "s": 3,
-    "text": "11,8 % bis 13,2 %"
+    "text": "11,9 % bis 13,2 %"
    },
    {
     "s": 4,
@@ -489,7 +489,7 @@ export const KARTEN = {
    },
    "TI": {
     "s": 3,
-    "text": "11,8 %"
+    "text": "12,0 %"
    },
    "TG": {
     "s": 2,
