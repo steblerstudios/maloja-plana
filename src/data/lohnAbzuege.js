@@ -158,13 +158,22 @@ export const AHV_FREIBETRAG_RENTNER_MONAT = LOHN_HEUTE.ahvFreibetragRentnerMonat
 // Jahres, in welchem sie das 17. Altersjahr zurückgelegt haben» (AHVG Art. 3 Abs. 2 lit. a); die ALV folgt der AHV-
 // Beitragspflicht (AVIG Art. 2 Abs. 1 lit. a); die BVG-Pflicht beginnt erst am 1. Januar danach (BVG Art. 7 Abs. 1).
 // Dann zieht der Richtwert nichts ab. Bestimmt in alterUndRentenalter (utils/nettoAusProfil.js), nach Jahrgang.
+// PK-Anteil der Arbeitnehmerin oder des Arbeitnehmers im Richtwert: die Hälfte der Altersgutschrift auf dem
+// koordinierten Lohn, 0 unter der Eintrittsschwelle, im Rentenalter und vor der Beitragspflicht. Eigene Funktion,
+// damit der Schwelleneffekt-Simulator (bereiche/finanzen/schwelle.js) den PK-Teil des Abzugs zeigen kann, ohne die
+// Formel zu kopieren.
+export function pkAnteilRichtwertMonat(bruttoMonat, alter, rentenalter = false, stichtag, beitragsfrei = false) {
+  if (beitragsfrei || rentenalter) return 0;
+  const gutschrift = bvgAltersgutschriftSatz(alter);
+  const koord = bvgKoordinationsabzug(bruttoMonat * 12, stichtag);
+  return koord.versichert ? (koord.koordinierterLohn / 12) * (gutschrift / 100) / 2 : 0;
+}
+
 function abzuegeRichtwertMonat(bruttoMonat, alter, rentenalter = false, stichtag, beitragsfrei = false) {
   const w = lohnWerte(stichtag);
   if (beitragsfrei) return 0;
   if (rentenalter) return Math.max(0, bruttoMonat - w.ahvFreibetragRentnerMonat) * w.ahvIvEoSatzAn;
-  const gutschrift = bvgAltersgutschriftSatz(alter);
-  const koord = bvgKoordinationsabzug(bruttoMonat * 12, stichtag);
-  const pkMonat = koord.versichert ? (koord.koordinierterLohn / 12) * (gutschrift / 100) / 2 : 0;
+  const pkMonat = pkAnteilRichtwertMonat(bruttoMonat, alter, rentenalter, stichtag, beitragsfrei);
   return bruttoMonat * w.ahvIvEoSatzAn + Math.min(bruttoMonat, w.alvHoechstbetragJahr / 12) * w.alvSatzAn + pkMonat;
 }
 
