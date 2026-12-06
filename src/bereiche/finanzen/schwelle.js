@@ -40,10 +40,12 @@
 // Kirchensteuer). Alle Beträge pro Monat, gerundet je Zeile; Summen aus den gerundeten Zeilen.
 
 import { ERGEBNIS_ART } from '../../data/ergebnisArt.js';
-import { steuerEingabenAusDaten, steuernFuerProfil, ERWERBSART_OHNE_SCHAETZUNG } from '../../data/kantonaleSteuerdaten.js';
+import { steuerEingabenAusDaten, steuernFuerProfil, ERWERBSART_OHNE_SCHAETZUNG, quellensteuerMoeglich, KANTONAL_DATA_VERSION } from '../../data/kantonaleSteuerdaten.js';
 import { bruttoZuNettoRichtwert, nettoZuBruttoRichtwert, pkAnteilRichtwertMonat } from '../../data/lohnAbzuege.js';
 import { alterUndRentenalter } from '../../utils/nettoAusProfil.js';
-import { hauptlohnMonate } from '../../utils/dreizehnter.js';
+import { hauptlohnMonate, dreizehnterStatus } from '../../utils/dreizehnter.js';
+import { istAngestellt, istLernend } from '../../utils/anstellung.js';
+import { rentenMonat } from '../../utils/unterstuetzungseinheit.js';
 import { calculateIPV, calculateSozialhilfe } from '../../config/cantonalData.js';
 import { mietzinsEinschaetzung } from '../../data/mietzinsbeitraege.js';
 
@@ -63,11 +65,22 @@ const zahl = (v) => {
 
 // Wird der Simulator angeboten? Nur für angestellte Erwerbstätige mit eingetragenem Lohn und bekannter Lohnart.
 // Rente und Selbständigkeit: andere Rechnung (Bauplan, Testfälle), Grund wird genannt.
-export function schwelleAngebot(data = {}, zusatzBruttoMonat = 0) {
+// Fachprüfung 06.12.2026 abends (swiss-precision, Blocker 3 und sollte 2/3):
+//   - IV-Bezug, Renten > 0 oder Referenzalter erreicht → nicht anbieten. Die Steuer rechnet nur den Lohn, IPV und
+//     Sozialhilfe rechnen die Rente ein (Steuer zu tief, «später» zu hoch); mehr Lohn kann die IV-Rente kürzen.
+//   - Nur angestellt (istAngestellt): eine leere Erwerbsart wäre sonst wie angestellt gerechnet.
+//   - Ohne Geburtsdatum kein PK-Anteil im Richtwert → «sofort» bis 9 % zu hoch. Nicht anbieten, Grund nennen.
+export function schwelleAngebot(data = {}, zusatzBruttoMonat = 0, heute = new Date()) {
   const f = data?.finanzen || {};
   if (data?.basis?.household?.isRetired) return { angeboten: false, grund: 'rente' };
   const ohne = ERWERBSART_OHNE_SCHAETZUNG[f.employmentType];
   if (ohne) return { angeboten: false, grund: ohne };
+  if (f.ivBezug === 'ganz' || f.ivBezug === 'teil' || zahl(f.ivRente) > 0) return { angeboten: false, grund: 'iv' };
+  if (rentenMonat(f) > 0) return { angeboten: false, grund: 'rente' };
+  if (!istAngestellt(f)) return { angeboten: false, grund: 'erwerbsartOffen' };
+  const alter = alterUndRentenalter(data?.basis, heute);
+  if (alter.alter == null) return { angeboten: false, grund: 'geburtsdatumFehlt' };
+  if (alter.rentenalter) return { angeboten: false, grund: 'rente' };
   if (!(zahl(f.monthlyIncome) > 0)) return { angeboten: false, grund: 'keinLohn' };
   // Leer ist nicht «netto»: ohne Lohnart wüsste die Rechnung nicht, von welchem Brutto sie ausgeht.
   if (f.incomeType !== 'netto' && f.incomeType !== 'brutto') return { angeboten: false, grund: 'lohnartOffen' };
@@ -90,24 +103,34 @@ function abzuegeZeile(data, zusatz, heute) {
     pkAnteilRichtwertMonat(bruttoNeu, bvgAlter, rentenalter, undefined, beitragsfrei)
     - pkAnteilRichtwertMonat(bruttoHeute, bvgAlter, rentenalter, undefined, beitragsfrei),
   );
+  // Mit 13. Monatslohn rechnet der Richtwert Eintrittsschwelle und Obergrenze der Pensionskasse auf 12 Löhnen
+  // (lohnAbzuege.js, Fachprüfung 06.12.2026 sollte 1): die PK-Teilzeile und «kommen in die Pensionskasse» wären
+  // dann womöglich falsch. Darum ohne Teilzeile, mit Hinweis.
+  const mitDreizehntem = dreizehnterStatus(f.dreizehnter) === 'ja';
   return {
     zeile: {
       key: 'abzuege', zeitpunkt: ZEITPUNKT.SOFORT, art: ZEILEN_ART.BETRAG,
       delta: -(zusatz - nettoDelta),
-      // Teil der Abzüge, der als Guthaben in die Pensionskasse geht (positiv = mehr Guthaben).
-      davonPensionskasse: pkDelta,
+      // Teil der Abzüge, der als Guthaben in die Pensionskasse geht (positiv = mehr Guthaben). null = nicht ausgewiesen.
+      davonPensionskasse: mitDreizehntem ? null : pkDelta,
       // An der BVG-Eintrittsschwelle springt der Abzug; die Ansicht sagt dann, dass es Guthaben ist.
-      pkEintritt: pkAnteilRichtwertMonat(bruttoHeute, bvgAlter, rentenalter, undefined, beitragsfrei) === 0 && pkDelta > 0,
+      pkEintritt: !mitDreizehntem && pkAnteilRichtwertMonat(bruttoHeute, bvgAlter, rentenalter, undefined, beitragsfrei) === 0 && pkDelta > 0,
     },
     nettoDelta,
+    mitDreizehntem,
   };
 }
 
 const keineZahl = (key, zeitpunkt, grund) => ({ key, zeitpunkt, art: ZEILEN_ART.KEINE_ZAHL, delta: null, grund });
 
 // Kantons-, Gemeinde- und Bundessteuer vorher/nachher, als Monatsbetrag (Jahressteuer ÷ 12).
-function steuernZeile(data, nettoDelta) {
+function steuernZeile(data, nettoDelta, heute) {
   const p = steuerEingabenAusDaten(data);
+  // Quellensteuer geht SOFORT vom Lohn ab (DBG Art. 88 Abs. 1 Bst. a): die Zeile steht unter «sofort», damit auch
+  // «Bleibt sofort» keinen Betrag zeigt (Fachprüfung 06.12.2026 abends, Blocker 1 von sozio und swiss-precision).
+  if (p.quellensteuer) return keineZahl('steuern', ZEITPUNKT.SOFORT, p.quellensteuer === 'g' ? 'quellensteuerG' : 'quellensteuer');
+  // Die Messreihe gilt für ein Steuerjahr (KANTONSSTEUER_STEUERJAHR). Danach keine Zahl, bis sie nachgeführt ist.
+  if (heute.getFullYear() > Number(KANTONAL_DATA_VERSION)) return keineZahl('steuern', ZEITPUNKT.SPAETER, 'steuerjahr');
   if (zahl(p.direktSteuerbar) > 0) return keineZahl('steuern', ZEITPUNKT.SPAETER, 'steuerbarDirekt');
   if (p.einkommensart === 'brutto') return keineZahl('steuern', ZEITPUNKT.SPAETER, 'brutto');
   const vorher = steuernFuerProfil(p);
@@ -127,6 +150,8 @@ function steuernZeile(data, nettoDelta) {
     vorherJahr: totalVorher,
     nachherJahr: totalNachher,
     annahmen: vorher.annahmen,
+    // Für den Satz unter der Zeile: Kantonshauptort, ohne Kirchensteuer, Steuerjahr der Messreihe.
+    steuerjahr: Number(KANTONAL_DATA_VERSION),
   };
 }
 
@@ -190,8 +215,14 @@ function mietzinsZeile(data, neu) {
   const kv = vorher.assessment?.key;
   const kn = nachher.assessment?.key;
   if (MIETZINS_NICHT_BETROFFEN.includes(kv)) return null;
-  // Heute schon über der Grenze: der Mehrlohn ändert daran nichts.
-  if (kv === 'incomeHigh') return null;
+  // Heute schon über der Grenze: der Mehrlohn ändert daran nichts — aber nur, wo der Kanton ein Einkommen misst, das
+  // dem der App entspricht. BS (massgebend) und ZG (steuerbar) messen tiefer als der Nettolohn: dort ist «über der
+  // Grenze» kein sicherer Ausschluss (Fachprüfung 06.12.2026 abends, sollte 9) → nicht vorprüfbar.
+  if (kv === 'incomeHigh' && !vorher.info?.einkommensBasis) return null;
+  if (kv === 'incomeHigh') {
+    return { ...keineZahl('mietzins', ZEITPUNKT.SPAETER, 'mietzinsNichtPruefbar'), kanton, grenzeJahr: vorher.incomeLimit ?? null,
+      einkommenVorherJahr: vorher.annualIncome, einkommenNachherJahr: nachher.annualIncome };
+  }
   // likely → incomeHigh: der Mehrlohn überschreitet die Richtgrenze — eine Schwelle, deren Betrag die App nicht kennt.
   // likely → likely: unter der Grenze kann der Beitrag sinken (z. B. BS: Faktor mit dem Einkommen), Betrag unbekannt.
   // Alle übrigen (Gemeinde-Grenze, Mietbelastung GE, Tabelle offen, Einkommen fehlt): nicht vorprüfbar.
@@ -221,35 +252,50 @@ function mietzinsZeile(data, neu) {
  */
 export function schwelleneffekt(data = {}, { zusatzBruttoMonat = 0, heute = new Date() } = {}) {
   const zusatz = Math.round(zahl(zusatzBruttoMonat));
-  const angebot = schwelleAngebot(data, zusatz);
+  const angebot = schwelleAngebot(data, zusatz, heute);
   const basis = { zusatzBruttoMonat: zusatz, nichtGerechnet: NICHT_GERECHNET, ergebnisArt: ERGEBNIS_ART.SCHAETZUNG };
   if (!angebot.angeboten) {
     return { ...basis, angeboten: false, grund: angebot.grund, zeilen: [], bleibtSofort: null, bleibtSpaeter: null, gesperrt: [], hinweise: [] };
   }
 
-  const { zeile: abzuege, nettoDelta } = abzuegeZeile(data, zusatz, heute);
-  const steuern = steuernZeile(data, nettoDelta);
+  const { zeile: abzuege, nettoDelta, mitDreizehntem } = abzuegeZeile(data, zusatz, heute);
+  const steuern = steuernZeile(data, nettoDelta, heute);
   const neu = profilMitMehrlohn(data, zusatz, nettoDelta);
 
   const gesperrt = [];
   const hinweise = [];
   if (zahl(data?.finanzen?.childcare) > 0) gesperrt.push('kita');
+  if (mitDreizehntem) hinweise.push('dreizehnterPk');
 
   // Sozialhilfe: heute oder mit dem Mehrlohn möglich → keine IPV-Zeile (doppelt gezählt) und kein Gesamtbetrag.
   const sozialhilfe = sozialhilfeMoeglich(calculateSozialhilfe(data)) || sozialhilfeMoeglich(calculateSozialhilfe(neu));
   if (sozialhilfe) gesperrt.push('sozialhilfe');
-  // Ohne Miete und Prämie kann die Rechnung Sozialhilfe nicht ausschliessen: die Ansicht sagt das.
-  if (!sozialhilfe && !(zahl(data?.wohnen?.rentAmount) > 0) && !(zahl(data?.versicherungen?.kkPremium) > 0)) {
-    hinweise.push('sozialhilfeUngeprueft');
-  }
+  // Fehlt Miete ODER Prämie, ist der Sozialhilfe-Bedarf zu tief und Sozialhilfe nicht sicher ausgeschlossen
+  // (Fachprüfung 06.12.2026 abends, sozio 8 / swiss-precision 5). Dann Hinweis und keine IPV-Zahl: sie könnte doppelt
+  // zählen, falls doch Sozialhilfe in Frage kommt.
+  const grundlageFehlt = !(zahl(data?.wohnen?.rentAmount) > 0) || !(zahl(data?.versicherungen?.kkPremium) > 0);
+  if (!sozialhilfe && grundlageFehlt) hinweise.push('sozialhilfeUngeprueft');
 
-  const ipv = sozialhilfe ? keineZahl('ipv', ZEITPUNKT.SPAETER, 'sozialhilfe') : ipvZeile(data, neu);
+  // IPV ohne Zahl, wo das Modell die Lage nicht abbildet (Fachprüfung 06.12.2026 abends, sollte 6 und 10):
+  //   Lernende — die IPV kann vom Einkommen der Eltern abhängen; Ausweis G — Wohnsitz im Ausland, das Modell rechnet
+  //   mit dem Arbeitskanton.
+  const ipvSperre = sozialhilfe ? 'sozialhilfe'
+    : grundlageFehlt ? 'sozialhilfeUngeprueft'
+      : istLernend(data?.finanzen) ? 'lernend'
+        : quellensteuerMoeglich(data) === 'g' ? 'grenzgaenger' : null;
+  const ipv = ipvSperre ? keineZahl('ipv', ZEITPUNKT.SPAETER, ipvSperre) : ipvZeile(data, neu);
   const mietzins = mietzinsZeile(data, neu);
   const zeilen = [abzuege, steuern, ...(ipv ? [ipv] : []), ...(mietzins ? [mietzins] : [])];
-  // Hat der Kanton ein erfasstes Programm, deckt die Vorprüfung es ab; sonst bleiben Gemeinde-Programme «nicht gerechnet».
-  const nichtGerechnet = mietzinsEinschaetzung(data, data?.basis?.canton).hasProgram
-    ? NICHT_GERECHNET.filter((k) => k !== 'mietzinsbeitraege')
-    : NICHT_GERECHNET;
+  // «Nicht eingerechnet» nach Profil (sozio 7): Mietbeiträge nur ohne erfasstes Programm, Alimentenbevorschussung nur
+  // mit Kind, Stipendien nur in Ausbildung oder mit Kind. Sozialhilfe und Gemeinde immer.
+  const kinder = (data?.basis?.household?.children || []).length;
+  const programm = mietzinsEinschaetzung(data, data?.basis?.canton).hasProgram;
+  const nichtGerechnet = NICHT_GERECHNET.filter((k) => {
+    if (k === 'mietzinsbeitraege') return !programm;
+    if (k === 'alimentenbevorschussung') return kinder > 0;
+    if (k === 'stipendien') return kinder > 0 || istLernend(data?.finanzen);
+    return true;
+  });
 
   const summe = (zp) => {
     const teil = zeilen.filter((z) => zp.includes(z.zeitpunkt));

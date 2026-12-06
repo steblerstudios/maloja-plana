@@ -99,7 +99,8 @@ describe('Schwelleneffekt: ledig, ZH, 4000 netto, + 500 brutto', () => {
 
   it('ist als Schätzung gekennzeichnet und nennt, was nicht gerechnet ist', () => {
     expect(r.ergebnisArt).toBe('schaetzung');
-    expect(r.nichtGerechnet).toEqual(NICHT_GERECHNET);
+    // Nach Profil (allein, ohne Kind, nicht in Ausbildung): ohne Alimentenbevorschussung und Stipendien.
+    expect(r.nichtGerechnet).toEqual(NICHT_GERECHNET.filter((k) => !['alimentenbevorschussung', 'stipendien'].includes(k)));
     expect(r.nichtGerechnet).not.toContain('ipv');
     expect(r.nichtGerechnet).toContain('sozialhilfe');
     expect(r.nichtGerechnet).toContain('mietzinsbeitraege');
@@ -268,8 +269,12 @@ describe('Schwelleneffekt: Mietzinsbeiträge', () => {
     expect(r.bleibtSpaeter).toBeNull();
   });
 
-  it('ZG, heute schon über der Grenze → keine Zeile', () => {
-    expect(zeile(lauf('ZG', 6000), 'mietzins')).toBeUndefined();
+  // Fachprüfung 06.12.2026 abends (sollte 9): ZG misst das steuerbare Einkommen, tiefer als der Nettolohn der App —
+  // «über der Grenze» ist dort kein sicherer Ausschluss.
+  it('ZG, heute über der Grenze nach App-Einkommen → nicht vorprüfbar, keine Zahl', () => {
+    const r = lauf('ZG', 6000);
+    expect(zeile(r, 'mietzins')).toMatchObject({ art: ZEILEN_ART.KEINE_ZAHL, grund: 'mietzinsNichtPruefbar' });
+    expect(r.bleibtSpaeter).toBeNull();
   });
 
   it('ZG, keine WFG-Wohnung → keine Zeile', () => {
@@ -306,5 +311,82 @@ describe('Schwelleneffekt: Pensionskasse ist Guthaben, kein Verlust', () => {
     const a = zeile(r, 'abzuege');
     expect(a.pkEintritt).toBe(true);
     expect(a.davonPensionskasse).toBeGreaterThan(0);
+  });
+});
+
+// ── Wächter aus der Fachprüfung der fertigen Ansicht (06.12.2026 abends, swiss-precision + sozio) ──────────────
+describe('Fachprüfung: Quellensteuer geht sofort vom Lohn ab (Blocker)', () => {
+  it('mögliche Quellensteuer → Steuerzeile «sofort», auch «Bleibt sofort» ohne Betrag', () => {
+    const r = schwelleneffekt(profil({}, { nationality: 'german' }), { zusatzBruttoMonat: 500, heute: HEUTE });
+    expect(zeile(r, 'steuern')).toMatchObject({ zeitpunkt: ZEITPUNKT.SOFORT, art: ZEILEN_ART.KEINE_ZAHL, grund: 'quellensteuer' });
+    expect(r.bleibtSofort).toBeNull();
+    expect(r.bleibtSpaeter).toBeNull();
+  });
+
+  it('Ausweis G → quellensteuerG «sofort», IPV ohne Zahl (Wohnsitz im Ausland)', () => {
+    const r = schwelleneffekt(profil({}, {}, { ausbildung: { workPermit: 'G' } }), { zusatzBruttoMonat: 500, heute: HEUTE });
+    expect(zeile(r, 'steuern')).toMatchObject({ zeitpunkt: ZEITPUNKT.SOFORT, grund: 'quellensteuerG' });
+    expect(zeile(r, 'ipv')).toMatchObject({ art: ZEILEN_ART.KEINE_ZAHL, grund: 'grenzgaenger' });
+    expect(r.bleibtSofort).toBeNull();
+  });
+});
+
+describe('Fachprüfung: IV, Renten, Rentenalter, Erwerbsart, Geburtsdatum (Blocker)', () => {
+  it.each([
+    ['IV ganz', profil({ ivBezug: 'ganz' }), 'iv'],
+    ['IV teil', profil({ ivBezug: 'teil' }), 'iv'],
+    ['IV-Rente erfasst', profil({ ivRente: 800 }), 'iv'],
+    ['AHV-Rente erfasst', profil({ ahvRente: 1200 }), 'rente'],
+    ['BVG-Rente erfasst', profil({ bvgRente: 600 }), 'rente'],
+    ['Referenzalter erreicht, noch angestellt', profil({}, { dateOfBirth: '1955-05-01' }), 'rente'],
+    ['Erwerbsart leer', profil({ employmentType: undefined }), 'erwerbsartOffen'],
+    ['ohne Geburtsdatum', profil({}, { dateOfBirth: undefined }), 'geburtsdatumFehlt'],
+  ])('%s → nicht angeboten', (_n, data, grund) => {
+    const r = schwelleneffekt(data, { zusatzBruttoMonat: 500, heute: HEUTE });
+    expect(r.angeboten).toBe(false);
+    expect(r.grund).toBe(grund);
+  });
+
+  it('Rente 0 eingetragen (z. B. Aufschub) sperrt nicht', () => {
+    expect(schwelleneffekt(profil({ ahvRente: 0 }), { zusatzBruttoMonat: 500, heute: HEUTE }).angeboten).toBe(true);
+  });
+
+  it('Lernende: angeboten, IPV ohne Zahl (kann vom Einkommen der Eltern abhängen), Stipendien «nicht eingerechnet»', () => {
+    const r = schwelleneffekt(profil({ employmentType: 'apprentice', monthlyIncome: 1200 }, { dateOfBirth: '2008-05-01' }), { zusatzBruttoMonat: 200, heute: HEUTE });
+    expect(r.angeboten).toBe(true);
+    if (!r.gesperrt.includes('sozialhilfe')) expect(zeile(r, 'ipv')).toMatchObject({ art: ZEILEN_ART.KEINE_ZAHL, grund: 'lernend' });
+    expect(r.nichtGerechnet).toContain('stipendien');
+  });
+});
+
+describe('Fachprüfung: 13. Monatslohn, Steuerjahr, Sozialhilfe-Grundlage', () => {
+  it('mit 13. Monatslohn keine PK-Teilzeile und kein «kommen in die Pensionskasse», mit Hinweis', () => {
+    const r = schwelleneffekt(profil({ dreizehnter: 'yes' }), { zusatzBruttoMonat: 500, heute: HEUTE });
+    expect(zeile(r, 'abzuege')).toMatchObject({ davonPensionskasse: null, pkEintritt: false });
+    expect(r.hinweise).toContain('dreizehnterPk');
+  });
+
+  it('Steuerzeile nennt das Steuerjahr der Messreihe', () => {
+    expect(zeile(schwelleneffekt(profil(), { zusatzBruttoMonat: 500, heute: HEUTE }), 'steuern').steuerjahr).toBe(2026);
+  });
+
+  it('nach dem Steuerjahr der Messreihe → Steuer «keine Zahl» (nicht still mit alten Werten)', () => {
+    const r = schwelleneffekt(profil(), { zusatzBruttoMonat: 500, heute: new Date(2027, 0, 15) });
+    expect(zeile(r, 'steuern')).toMatchObject({ art: ZEILEN_ART.KEINE_ZAHL, grund: 'steuerjahr' });
+    expect(r.bleibtSpaeter).toBeNull();
+  });
+
+  it('nur die Miete fehlt → Hinweis und IPV ohne Zahl (könnte doppelt zählen)', () => {
+    const data = profil();
+    data.wohnen = { postalCode: '8001' };
+    const r = schwelleneffekt(data, { zusatzBruttoMonat: 500, heute: HEUTE });
+    expect(r.hinweise).toContain('sozialhilfeUngeprueft');
+    expect(zeile(r, 'ipv')).toMatchObject({ art: ZEILEN_ART.KEINE_ZAHL, grund: 'sozialhilfeUngeprueft' });
+  });
+
+  it('«nicht eingerechnet» nach Profil: mit Kind auch Alimentenbevorschussung und Stipendien', () => {
+    const mitKind = profil({}, { household: { adults: 1, children: [{ age: 6 }] } });
+    const r = schwelleneffekt(mitKind, { zusatzBruttoMonat: 500, heute: HEUTE });
+    expect(r.nichtGerechnet).toEqual(expect.arrayContaining(['alimentenbevorschussung', 'stipendien']));
   });
 });

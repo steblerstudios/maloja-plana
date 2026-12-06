@@ -20,7 +20,7 @@ const K = 'chapters.finanzen.schwelle.';
 // Gründe mit eigenem Text; alle übrigen bekommen den allgemeinen Satz (grund.sonst).
 const GRUENDE_MIT_TEXT = [
   'steuerbarDirekt', 'brutto', 'quellensteuer', 'quellensteuerG', 'partner', 'partnerOffen', 'ausserhalb', 'laden',
-  'sozialhilfe', 'mietzinsGrenze', 'mietzinsKannSinken',
+  'sozialhilfe', 'mietzinsGrenze', 'mietzinsKannSinken', 'steuerjahr', 'lernend', 'grenzgaenger', 'sozialhilfeUngeprueft',
 ];
 const grundText = (t, z) => {
   if (z.key === 'mietzins' && !GRUENDE_MIT_TEXT.includes(z.grund)) return t(K + 'grund.mietzinsNichtPruefbar');
@@ -84,6 +84,7 @@ export function SchwelleAnsicht({ palette, t, data, onNavigate, eingabe, setEing
       !mitZahl && h('p', { style: klein }, grundText(t, z)),
       z.key === 'abzuege' && z.davonPensionskasse > 0 && h('p', { style: klein },
         t(K + (z.pkEintritt ? 'pkEintritt' : 'davonPk'), { betrag: betragsZahl(z.davonPensionskasse) })),
+      z.key === 'steuern' && mitZahl && h('p', { style: klein }, t(K + 'steuerStand', { jahr: String(z.steuerjahr) })),
       z.key === 'ipv' && mitZahl && z.vorbehaltKey && h('p', { style: klein }, t(z.vorbehaltKey, z.noteParams || {}))
     );
   };
