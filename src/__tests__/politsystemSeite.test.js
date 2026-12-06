@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import { zugeklappteIds } from './_schichten.js';
@@ -44,6 +44,7 @@ describe('/politsystem/', () => {
     // Wird das rot: Wahlen 2027 und Bundesratswahl gegen den Text lesen, dann
     // Sitze, Parteien, `stand` und `pruefenBis` in politsystem.mjs nachführen.
     expect(seite.pruefenBis).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    vi.useRealTimers(); // echte Uhr, nicht die feste Test-Uhr (festeUhr.setup.js)
     const heute = new Date().toISOString().slice(0, 10);
     expect(heute <= seite.pruefenBis, `Prüfdatum ${seite.pruefenBis} überschritten`).toBe(true);
   });
@@ -51,6 +52,7 @@ describe('/politsystem/', () => {
   it('die Gemeindezahl ist noch nicht über ihr eigenes Prüfdatum hinaus', () => {
     // Fusionen gelten zum Jahreswechsel: Zahl im BFS-Verzeichnis neu zählen,
     // dann GEMEINDEN in politsystem.mjs nachführen.
+    vi.useRealTimers(); // echte Uhr, nicht die feste Test-Uhr (festeUhr.setup.js)
     const heute = new Date().toISOString().slice(0, 10);
     expect(heute <= GEMEINDEN.pruefenBis, `Gemeindezahl: Prüfdatum ${GEMEINDEN.pruefenBis} überschritten`).toBe(true);
     expect(text).toContain(`Stand ${GEMEINDEN.stand}`);
