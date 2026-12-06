@@ -133,6 +133,14 @@ export const RAHMEN = {
       'Orientierung, keine Rechts- oder Finanzberatung — massgebend ist die zuständige Stelle. Diese Seite nennt bewusst keine Beträge; Fristen nur, wo das Bundesrecht sie für alle gleich festlegt.',
     vorbehaltBund:
       'Diese Seite ist eine <strong>Orientierungshilfe auf Basis öffentlicher Informationen — keine Rechts- oder Finanzberatung</strong>. Sie nennt bewusst keine Beträge, Sätze oder Einkommensgrenzen: die ändern regelmässig. Fristen und Altersgrenzen nennt sie nur, wo das Bundesrecht sie für die ganze Schweiz gleich festlegt. Massgebend ist immer die Auskunft beziehungsweise die Verfügung der zuständigen Stelle.',
+    // Bundesrecht-Seiten, die feste Sätze aus dem Gesetz nennen (`saetze` im deutschen Original,
+    // Entscheid Stebler Studios 06.12.2026 «Prozente, auch bei Arbeitslosigkeit»). Nur Deutsch: die
+    // Übersetzungen nennen die Sätze nicht und tragen weiter kurzhinweisBund / vorbehaltBund.
+    kurzhinweisSaetze:
+      'Orientierung, keine Rechts- oder Finanzberatung — massgebend ist die zuständige Stelle. Diese Seite nennt bewusst keine Frankenbeträge; feste Sätze, Anzahlen und Fristen nur, wo das Bundesrecht sie für alle gleich festlegt.',
+    vorbehaltSaetze:
+      'Diese Seite ist eine <strong>Orientierungshilfe auf Basis öffentlicher Informationen — keine Rechts- oder Finanzberatung</strong>. Sie nennt bewusst keine Frankenbeträge oder Einkommensgrenzen: die ändern regelmässig. Feste Sätze, Anzahlen, Fristen und Altersgrenzen nennt sie nur, wo das Bundesrecht sie für die ganze Schweiz gleich festlegt; welchen Stand sie haben, steht oben. Massgebend ist immer die Auskunft beziehungsweise die Verfügung der zuständigen Stelle.',
+    saetzeStandLabel: 'Stand der Sätze',
     karteTitel: 'Mit Ihren Angaben lässt sich das in der App durchrechnen.',
     karteText:
       'Ein Schweizer Lebensordner — Steuern, Prämienverbilligung, Sozialhilfe, Mindestlohn, ' +
