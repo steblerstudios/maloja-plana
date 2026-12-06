@@ -540,6 +540,119 @@ export const SEITEN = [
     ],
     quellen: ['ahvMerkblatt', 'ahvMerkblattFlex'],
   },
+
+  // ─── Malsaun u accidentà (06.12.2026) ─────────────────────────────────────
+  // 🛑 Mit Sorgfalt gebaut, nicht geprüft. Abkürzungen nach dem Französischen: LAA = UVG ·
+  // OLAA = UVV · LAMal = KVG · OAMal = KVV · LAI = IVG · LPGA = ATSG · LAM = MVG · LCA = VVG ·
+  // CO = OR · LPP = BVG. Suva bleibt stehen. Wie bei der Dischoccupaziun ohne die festen Sätze
+  // (keine Prozentzahlen, keine Frankenbeträge) — das deutsche Original nennt sie.
+  {
+    pfad: 'krank-oder-verunfallt',
+    titel: 'Malsaun u accidentà: tgi che paja tge',
+    beschreibung:
+      'Cura che l’assicuranza cunter accidents paja e cura la cassa da malsauns, co ch’i va vinavant cun la paja e tge che l’AI fa, sch’i dura pli ditg.',
+    brotkrume: 'Malsaun u accidentà',
+    vorspann:
+      'Sch’insatge è in accident u ina malsogna, para d’esser ina formalitad. En Svizra decida quai tge assicuranza che paja, sche Vus stuais purtar sez ina part e co ch’i va vinavant cun la paja. L’assicuranza cunter accidents è reglada en la lescha davart l’assicuranza cunter accidents (LAA), la cassa da malsauns en la lescha davart l’assicuranza da malsauns (LAMal), l’assicuranza d’invaliditad (AI) en la lescha davart l’assicuranza d’invaliditad (LAI). Noziuns cuminaivlas stattan en la part generala dal dretg da las assicuranzas socialas (LPGA). Tut questas reglas valan en tut la Svizra en il medem moda.',
+    abschnitte: [
+      {
+        titel: 'Accident u malsogna: la differenza quinta',
+        absaetze: [
+          'En cas d’accident paja per regla l’assicuranza cunter accidents, en cas da malsogna la cassa da malsauns. Perquai vala la paina da savair tge che vala sco accident.',
+          'In <strong>accident</strong> è l’effect nuschaivel, subit e betg intenziunà d’in factur extern nunusità sin il corp, che donnegia la sanadad u maina a la mort (art. 4 LPGA). Sch’insatge era «nunusità», è savens precis la dumonda davart la quala ins disputa.',
+          'Ina <strong>malsogna</strong> è mintga donn a la sanadad corporala, mentala u psichica che n’è betg la consequenza d’in accident e che pretenda ina examinaziun u in tractament u chaschuna ina inabilitad da lavurar (art. 3 al. 1 LPGA). Ina excepziun è la <strong>malsogna professiunala</strong>: tgi che vegn malsaun pervia da la lavur, per exempel pervia da tschertas substanzas, è protegì tras l’assicuranza cunter accidents sco en cas d’accident (art. 9 LAA).',
+          'Tranteren datti ina glista che surprenda blers: rumpaduras d’ossa, dislocaziuns da giugadiras, sfendaduras dal menisc, sfendaduras da musculs, stiraduras da musculs, sfendaduras da tendinas, blessuras da ligaments e blessuras dal timpan paja l’assicuranza cunter accidents era senza accident en il senn stretg, uschenavant ch’ellas na derivan betg principalmain d’usira u d’ina malsogna (art. 6 al. 2 LAA).',
+          'La cassa da malsauns paja en cas da malsogna, da maternitad e d’accident, uschenavant che nagina assicuranza cunter accidents na surpiglia ils custs (art. 1a al. 2 LAMal).',
+        ],
+      },
+      {
+        titel: 'En cas d’accident: tgi ch’è assicurà',
+        absaetze: [
+          'Tgi ch’è emploià, è assicurà cunter accidents tras la plazza. Tgi che n’è betg u mo pauc emploià, tras la cassa da malsauns.',
+          'Emploiadas ed emploiads èn assicurads obligatoricamain cunter accidents (art. 1a al. 1 lit. a LAA). Sche Vus lavurais tar la medema patruna u il medem patrun almain 8 uras per emna, vala quai era en il temp liber (art. 13 al. 1 OLAA). Sutvart n’èn accidents en il temp liber betg assicurads tras la plazza, il viadi a la lavur quinta lura dentant sco accident professiunal (art. 7 al. 2 ed art. 8 al. 2 LAA, art. 13 al. 2 OLAA).',
+          'Tgi che retschaiva indemnisaziun da dischoccupaziun u ademplescha las premissas per quai, è assicurà cunter accidents tar la Suva (art. 1a al. 1 lit. b ed art. 66 al. 3bis LAA). Tgi che presta servetsch militar, servetsch da protecziun civila u servetsch civil, è assicurà tras l’assicuranza militara, cunter malsogna ed accident (art. 1a al. 1 lit. a ed n LAM); l’assicuranza cunter accidents tras la plazza è suspendida durant quest temp (art. 3 al. 4 LAA).',
+          'Uffants, scolaras e scolars, studentas e students senza plazza, persunas independentas e pensiunadas èn assicuradas cunter accidents tras la cassa da malsauns (art. 1a al. 2 lit. b LAMal). Lura pajais Vus sco en cas da malsogna franchisa e part da custs (art. 64 LAMal). Persunas independentas pon s’assicurar voluntarmain tenor la LAA (art. 4 al. 1 LAA).',
+          'Sch’in accident sto vegnir tractà medicinalmain u chaschuna ina inabilitad da lavurar, annunziai el immediatamain a la patruna u al patrun u directamain a l’assicuranza; la patruna u il patrun annunzia l’accident vinavant (art. 45 al. 1 e 2 LAA). Tar in accident renconuschì tenor la LAA na datti nagina franchisa e nagina part da custs: Vus avais dretg sin il tractament adequat da las consequenzas da l’accident (art. 10 al. 1 LAA).',
+          'Sch’ina blessura returna u mussa consequenzas tardivas, po l’assicuranza cunter accidents pajar puspè (art. 11 OLAA). Conservai perquai l’annunzia d’accident ed ils rapports medicinals era suenter la guariziun.',
+        ],
+      },
+      {
+        titel: 'En cas da malsogna: tge che la cassa da malsauns paja',
+        absaetze: [
+          'L’assicuranza da basa paja quai ch’è efficazi, adequat ed economic, e las prestaziuns èn las medemas tar tut las cassas. Ina part purtais Vus sez; co che quai funcziuna cun franchisa e part da custs, stat sin la pagina davart la cassa da malsauns.',
+          'L’assicuranza da basa surpiglia las prestaziuns che servan a la diagnosa u al tractament d’ina malsogna e da sias consequenzas (art. 25 al. 1 LAMal), sch’ellas èn efficazias, adequatas ed economicas (art. 32 al. 1 LAMal). Autras prestaziuns na dastga ella betg surpigliar (art. 34 al. 1 LAMal). Tge prestaziuns ch’i èn precisamain, stat en l’ordinaziun da la Confederaziun davart las prestaziuns da l’assicuranza da malsauns.',
+          'Tractaments dentals paja l’assicuranza da basa mo en cas stretgs, per exempel sch’els èn chaschunads d’ina malsogna greva u suenter in accident, per il qual nagina assicuranza cunter accidents na paja (art. 31 LAMal).',
+          'Tge che va sur quai ora, per exempel ina stanza singula en l’ospital, cuvra il pli ina assicuranza supplementara facultativa. Là dastga l’assicuranza dumandar avant la conclusiun davart Vossa sanadad, e las respostas pon decider, sch’e co ch’ella Vus accepta (art. 4 LCA).',
+          'Mintgatant pajais Vus emprim sez il quint dal medi e retschavais ils daners enavos da la cassa, mintgatant paja la cassa directamain; en il segund cas survegnis Vus ina copia dal quint (art. 42 LAMal). Perquai paran ils quints differents.',
+        ],
+      },
+      {
+        titel: 'Sche Vus na pudais betg lavurar: la paja',
+        absaetze: [
+          'Durant in tschert temp paja la patruna u il patrun la paja vinavant, suenter in pajament per di, sch’i dat in.',
+          '<strong>En cas da malsogna:</strong> Sche la relaziun da lavur ha durà dapli che trais mais u è vegnida fatga per dapli che trais mais, paja la patruna u il patrun la paja vinavant per in temp limità: l’emprim onn da servetsch trais emnas, suenter in temp adequatamain pli lung (art. 324a al. 1 e 2 CO). Quant ditg che quai è, na di betg la lescha, mabain las dretgiras, il contract da lavur u in contract collectiv da lavur. Tras ina cunvegna en scrit u in contract collectiv da lavur po valair empè ina assicuranza da pajaments per di en cas da malsogna, sch’ella è almain equivalenta (art. 324a al. 4 CO). La lescha na prescriva betg ina tala assicuranza (art. 1a al. 1 ed art. 67 al. 1 LAMal). Sche Vus avais ina, stat en il contract da lavur.',
+          '<strong>En cas d’accident:</strong> L’assicuranza cunter accidents paja in pajament per di a partir dal terz di suenter il di da l’accident (art. 16 al. 2 LAA), en l’autezza d’ina quota dal gudogn assicurà fixada en la lescha (art. 17 al. 1 LAA; per persunas dischoccupadas vala l’al. 2). Per ils dis avant paja la patruna u il patrun almain quatter tschintgavels da la paja, e quai per il temp limità sco en cas da malsogna (art. 324b CO).',
+          'Sche Voss uffant è malsaun, dastgais Vus restar davent da la lavur per la tgira necessaria, cun paja, per in curt temp per cas (art. 329h CO).',
+          'Durant che Vus essas malsaun u accidentà, na dastga la patruna u il patrun betg disdir durant in tschert temp suenter il temp d’emprova; quant ditg, dependa dals onns da servetsch (art. 336c CO). Laschai Vus cussegliar, sche Vus survegnis ina disdetga en quest temp.',
+          'Sco inabel da lavurar vala tgi che na po betg pli prestar dal tut u per part lavur supportabla en la professiun da fin qua. Sch’i dura ditg, quinta era quai che fiss supportabel en in’autra professiun (art. 6 LPGA). A partir da cura che Vus duvrais in attest medicinal, reglan il contract da lavur, il reglament dal persunal u il contract collectiv da lavur.',
+        ],
+      },
+      {
+        titel: 'Sch’i dura pli ditg: l’AI',
+        absaetze: [
+          'S’annunziai baud tar l’AI. Ella emprova emprim da Vus tegnair en la vita da lavur ed examinescha pir suenter ina renta.',
+          'Tgi ch’è inabel da lavurar u ristga da daventar quai per pli ditg, po s’annunziar tar l’AI u vegnir annunzià (art. 3abis al. 2 LAI), era da confamigliars en la medema chasada, da la patruna u dal patrun, da la medica u dal medi, da l’assicuranza da pajaments per di en cas da malsogna u da l’assicuranza cunter accidents (art. 3b al. 2 LAI). Tgi che Vus annunzia, sto Vus infurmar ordavant (art. 3b al. 3 LAI). Sche l’annunzia vegn memia tard, pon prestaziuns vegnir reducidas u refusadas (art. 3c al. 6 LAI).',
+          'Emprim vegnan mesiras, per che Vus pudais restabilir, mantegnair u meglierar Vossa capacitad da gudogn (art. 8 al. 1 LAI). Ina renta datti pir, sche quai na tanscha betg, sche Vus essas stà durant in onn senza interrupziun essenziala en media inabel da lavurar en ina mesira minimala fixada en la lescha e suenter essas invalid en ina mesira minimala fixada en la lescha (art. 28 al. 1 LAI), ed il pli baud sis mais suenter l’annunzia (art. 29 al. 1 LAI).',
+          'L’autezza da la renta suonda il grad d’invaliditad: a partir d’in tschert grad datti ina renta entira, sutvart ina part (art. 28b LAI).',
+          'Avant che l’AI decida, trametta ella in preavis. Sche Vus n’essas betg d’accord, preschentai Voss obiecziuns entaifer 30 dis (art. 57a al. 3 LAI). Cunter la decisiun na datti nagina opposiziun: Vus faschais entaifer 30 dis directamain recurs tar la dretgira chantunala d’assicuranzas (art. 69 al. 1 lit. a LAI; art. 60 al. 1 LPGA).',
+          'Dasperas pon ulteriuras prestaziuns currer parallel. Suenter in accident po l’assicuranza cunter accidents pajar ina agna renta d’invaliditad, a partir d’in tschert grad d’invaliditad (art. 18 al. 1 LAA). La cassa da pensiun paja prestaziuns d’invaliditad, sche Vus essas invalid en il senn da l’AI en ina mesira minimala fixada en la lescha e sche Vus eras assicurà là al cumenzament da l’inabilitad da lavurar (art. 23 lit. a LPP). Sche l’entrada na tanscha betg, entran en dumonda prestaziuns cumplementaras a l’AI, reducziun da premi ed agid social. Quai èn dretgs, betg ina favur.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        frage: 'Jau hai stortà il schanugl cun far jogging, senza dar giu. Paja l’assicuranza cunter accidents?',
+        antwort:
+          'Forsa gea. Sfendaduras dal menisc, da ligaments e da tendinas stattan sin la glista da l’art. 6 al. 2 LAA, che l’assicuranza cunter accidents surpiglia era senza dar giu, uschenavant che la blessura na deriva betg principalmain d’usira u d’ina malsogna. Annunziai quai sco in accident; decider vegn l’assicuranza.',
+      },
+      {
+        frage: 'La cassa da malsauns e l’assicuranza cunter accidents sa stumplan il quint. Tgi che paja en il fratemp?',
+        antwort:
+          'Sch’igl è dispità, sche l’assicuranza da malsauns, cunter accidents, militara u d’invaliditad paja, pudais Vus pretender che la cassa da malsauns fetschia prestaziuns provisoricas per tractaments e pajaments per di (art. 70 al. 1 ed al. 2 lit. a LPGA). S’annunziai per quai tar tut las assicuranzas che vegnan en dumonda (art. 70 al. 3 LPGA).',
+      },
+      {
+        frage: 'Jau lavur main che 8 uras per emna. Sun jau assicurà en il temp liber?',
+        antwort:
+          'Betg tras la plazza, mabain tras la cassa da malsauns (art. 13 OLAA). La cuvrida d’accidents tar la cassa po suspender mo tgi che cumprova d’esser assicurà cumplainamain tenor la LAA (art. 8 al. 1 LAMal). Laschai ella perquai inclusa.',
+      },
+      {
+        frage: 'Tge capita cun l’assicuranza cunter accidents, sche jau perd mia plazza?',
+        antwort:
+          'Ella na finescha betg l’ultim di da lavur, mabain cun il trentaunavel di suenter il di, al qual il dretg sin almain la mesadad da la paja finescha (art. 3 al. 2 LAA). Cun ina cunvegna speziala sa lascha ella prolungar per fin a sis mais (art. 3 al. 3 LAA). Sche Vus retschavais suenter indemnisaziun da dischoccupaziun, essas Vus assicurà tar la Suva. Uschiglio communitgai a la cassa da malsauns ch’ella stoppia puspè cuvrir accidents; tgi che na fa betg quai, paja suenter la part da la premia inclusiv tschains da retard (art. 10 al. 1 e 2 LAMal).',
+      },
+      {
+        frage: 'Tge paja l’assicuranza da basa, sche jau vegn malsaun a l’exteriur?',
+        antwort:
+          'En in cas d’urgenza a l’exteriur surpiglia l’assicuranza da basa il tractament, ma il pli fin al dubel da quai ch’ella pajass en Svizra (art. 34 al. 2 LAMal; art. 36 OAMal). Precis en pajais cun pretschs medicinals auts po quai esser memia pauc; per quai datti assicuranzas da viadi.',
+      },
+      {
+        frage: 'Insatgi auter ha chaschunà l’accident. Stoss jau disputar sez cun la cuntrapart?',
+        antwort:
+          'Na. Vossa agna assicuranza paja emprim e pretenda suenter ils daners enavos da la persuna che ha chaschunà l’accident u da sia assicuranza; per quai entra ella en Voss dretgs (art. 72 LPGA). Quai che va sur las prestaziuns da Vossa assicuranza ora, per exempel ina satisfacziun, stuais Vus far valair sez; laschai Vus cussegliar per quai.',
+      },
+      {
+        frage: 'Jau hai gì in accident cun rampignar senza experientscha. Paja l’assicuranza cunter accidents tuttina?',
+        antwort:
+          'Il tractament paja ella. En cas d’in accident chaschunà cun negligientscha greva en il temp liber u en cas d’in ristg extraordinari po ella dentant reducir il pajament per di u al refusar en cas gravs (art. 37 al. 2 ed art. 39 LAA). Tge che vala sco ristg, fixescha l’ordinaziun; en cas da dubi dumandai l’assicuranza.',
+      },
+      {
+        frage: 'Tgi ma gida tar la procedura da l’AI?',
+        antwort:
+          'Il post da l’AI da Voss chantun da domicil dat infurmaziuns. Posts da cussegliaziun, per exempel da Pro Infirmis, Vus accumpognan gratuitamain tras la procedura e gidan a scriver obiecziuns.',
+      },
+    ],
+    quellen: ['ahvMerkblattUvg', 'ahvMerkblattIvRente', 'bsvIV'],
+  },
 ];
 
 export const SONDERSEITEN = [

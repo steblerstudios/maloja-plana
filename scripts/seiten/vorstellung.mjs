@@ -1341,6 +1341,7 @@ ${GERAETE.map((g, i) => `            <label for="g${i + 1}" style="--x:${g.x}; -
             <li><a href="/ergaenzungsleistungen/">Ergänzungsleistungen</a></li>
             <li><a href="/arbeitslosigkeit/">Arbeitslosigkeit</a></li>
             <li><a href="/ahv-pensionierung/">AHV und Pensionierung</a></li>
+            <li><a href="/krank-oder-verunfallt/">Krank oder verunfallt</a></li>
           </ul>
         </nav>
         <nav aria-labelledby="f-recht">

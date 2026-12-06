@@ -523,6 +523,117 @@ export const SEITEN = [
     ],
     quellen: ['ahvMerkblatt', 'ahvMerkblattFlex'],
   },
+
+  // ─── Malattia o infortunio (06.12.2026) ───────────────────────────────────
+  // LAINF = UVG · OAINF = UVV · LAMal = KVG · OAMal = KVV · LAI = IVG · LPGA = ATSG ·
+  // CO = OR · LPP = BVG · LAM = MVG · LCA = VVG.
+  {
+    pfad: 'krank-oder-verunfallt',
+    titel: 'Malattia o infortunio: chi paga che cosa',
+    beschreibung:
+      'Quando paga l’assicurazione contro gli infortuni e quando la cassa malati, che cosa succede con il salario e che cosa fa l’AI quando la situazione si prolunga.',
+    brotkrume: 'Malattia o infortunio',
+    vorspann:
+      'Che qualcosa sia un infortunio o una malattia sembra una questione formale. In Svizzera decide quale assicurazione paga, se una parte resta a suo carico e che cosa succede con il salario. L’assicurazione contro gli infortuni è disciplinata nella legge sull’assicurazione contro gli infortuni (LAINF), la cassa malati nella legge sull’assicurazione malattie (LAMal), l’assicurazione per l’invalidità nella LAI. I concetti comuni si trovano nella parte generale del diritto delle assicurazioni sociali (LPGA). Tutte queste regole valgono allo stesso modo in tutta la Svizzera.',
+    abschnitte: [
+      {
+        titel: 'Infortunio o malattia: la differenza conta',
+        absaetze: [
+          'In caso di infortunio paga di regola l’assicurazione contro gli infortuni, in caso di malattia la cassa malati. Per questo vale la pena sapere che cosa conta come infortunio.',
+          'Un <strong>infortunio</strong> è un influsso dannoso, improvviso e involontario, apportato al corpo da un fattore esterno straordinario, che compromette la salute o provoca la morte (art. 4 LPGA). Se qualcosa fosse «straordinario» è spesso proprio la questione su cui si discute.',
+          'Una <strong>malattia</strong> è ogni danno alla salute fisica, mentale o psichica che non è la conseguenza di un infortunio e che richiede un esame o una cura medica oppure provoca un’incapacità al lavoro (art. 3 cpv. 1 LPGA). Un’eccezione è la <strong>malattia professionale</strong>: chi si ammala a causa del lavoro, ad esempio per determinate sostanze, è protetto dall’assicurazione contro gli infortuni come in caso di infortunio (art. 9 LAINF).',
+          'In mezzo c’è un elenco che sorprende molti: fratture, lussazioni di articolazioni, lacerazioni del menisco, lacerazioni muscolari, stiramenti muscolari, lacerazioni dei tendini, lesioni dei legamenti e lesioni del timpano sono pagate dall’assicurazione contro gli infortuni anche senza un infortunio in senso stretto, purché non siano dovute prevalentemente all’usura o a una malattia (art. 6 cpv. 2 LAINF).',
+          'La cassa malati paga in caso di malattia, di maternità e di infortunio, nella misura in cui non se ne fa carico nessuna assicurazione contro gli infortuni (art. 1a cpv. 2 LAMal).',
+        ],
+      },
+      {
+        titel: 'In caso di infortunio: chi è assicurato',
+        absaetze: [
+          'Chi è impiegato è assicurato contro gli infortuni tramite il posto di lavoro. Chi non è impiegato o lo è solo per poche ore, tramite la cassa malati.',
+          'Le persone impiegate sono assicurate obbligatoriamente contro gli infortuni (art. 1a cpv. 1 lett. a LAINF). Se lavora presso lo stesso datore o la stessa datrice di lavoro almeno 8 ore alla settimana, questo vale anche nel tempo libero (art. 13 cpv. 1 OAINF). Al di sotto, gli infortuni nel tempo libero non sono assicurati tramite il posto di lavoro, ma il tragitto per recarsi al lavoro conta allora come infortunio professionale (art. 7 cpv. 2 e 8 cpv. 2 LAINF; art. 13 cpv. 2 OAINF).',
+          'Chi riceve l’indennità di disoccupazione o ne adempie le condizioni è assicurato contro gli infortuni presso la Suva (art. 1a cpv. 1 lett. b e 66 cpv. 3bis LAINF). Chi presta servizio militare, di protezione civile o civile è assicurato tramite l’assicurazione militare, per malattia e infortunio (art. 1a cpv. 1 lett. a e n LAM); l’assicurazione contro gli infortuni tramite il posto di lavoro è sospesa in questo periodo (art. 3 cpv. 4 LAINF).',
+          'Bambini, allieve e allievi, persone che studiano senza impiego, persone che lavorano in proprio e persone pensionate sono assicurate contro gli infortuni tramite la cassa malati (art. 1a cpv. 2 lett. b LAMal). In tal caso paga, come in caso di malattia, franchigia e aliquota percentuale (art. 64 LAMal). Chi lavora in proprio può assicurarsi facoltativamente secondo la LAINF (art. 4 cpv. 1 LAINF).',
+          'Se un infortunio richiede una cura medica o provoca un’incapacità al lavoro, lo annunci subito al datore o alla datrice di lavoro oppure direttamente all’assicuratore; la parte datoriale lo trasmette (art. 45 cpv. 1 e 2 LAINF). Per un infortunio riconosciuto secondo la LAINF non ci sono franchigia né aliquota percentuale: ha diritto alla cura appropriata delle conseguenze dell’infortunio (art. 10 cpv. 1 LAINF).',
+          'Se una lesione si ripresenta più tardi o mostra conseguenze tardive, l’assicurazione contro gli infortuni può pagare di nuovo (art. 11 OAINF). Conservi quindi la notifica d’infortunio e i rapporti medici anche dopo la guarigione.',
+        ],
+      },
+      {
+        titel: 'In caso di malattia: che cosa paga la cassa malati',
+        absaetze: [
+          'L’assicurazione di base paga ciò che è efficace, appropriato ed economico, e le prestazioni sono le stesse presso tutte le casse. Una parte la paga lei; come funzionano franchigia e aliquota percentuale è spiegato nella pagina sulla cassa malati.',
+          'L’assicurazione di base assume le prestazioni che servono a diagnosticare o a curare una malattia e i suoi postumi (art. 25 cpv. 1 LAMal), se sono efficaci, appropriate ed economiche (art. 32 cpv. 1 LAMal). Altre prestazioni non può assumerle (art. 34 cpv. 1 LAMal). Quali siano esattamente è stabilito in un’ordinanza federale sulle prestazioni.',
+          'Le cure dentarie sono pagate dall’assicurazione di base solo in casi limitati, ad esempio se sono causate da una malattia grave o dopo un infortunio per cui non paga nessuna assicurazione contro gli infortuni (art. 31 LAMal).',
+          'Ciò che va oltre, ad esempio una camera singola in ospedale, è coperto al massimo da un’assicurazione complementare facoltativa. Lì l’assicurazione può chiederle informazioni sulla sua salute prima della conclusione del contratto, e le risposte possono decidere se e a quali condizioni la accetta (art. 4 LCA).',
+          'A volte paga prima lei la fattura del medico e si fa rimborsare dalla cassa, a volte paga direttamente la cassa; nel secondo caso riceve una copia della fattura (art. 42 LAMal). Per questo le fatture hanno un aspetto diverso.',
+        ],
+      },
+      {
+        titel: 'Se non può lavorare: il salario',
+        absaetze: [
+          'Per un certo periodo il datore o la datrice di lavoro continua a pagare il salario, in seguito un’indennità giornaliera, se ce n’è una.',
+          '<strong>In caso di malattia:</strong> se il rapporto di lavoro è durato più di tre mesi o è stato concluso per più di tre mesi, la parte datoriale continua a pagare il salario per un tempo limitato: nel primo anno di servizio tre settimane, in seguito per un periodo adeguatamente più lungo (art. 324a cpv. 1 e 2 CO). Quanto sia lungo non lo dice la legge, ma i tribunali, il contratto di lavoro o un contratto collettivo di lavoro. Mediante accordo scritto o contratto collettivo di lavoro può valere al suo posto un’assicurazione d’indennità giornaliera per malattia, se è almeno equivalente (art. 324a cpv. 4 CO). La legge non prescrive un’assicurazione di questo tipo (art. 1a cpv. 1 e 67 cpv. 1 LAMal). Se ne ha una lo trova nel contratto di lavoro.',
+          '<strong>In caso di infortunio:</strong> l’assicurazione contro gli infortuni paga un’indennità giornaliera dal terzo giorno successivo a quello dell’infortunio (art. 16 cpv. 2 LAINF), pari a una percentuale del guadagno assicurato fissata dalla legge (art. 17 cpv. 1 LAINF; per le persone disoccupate vale il cpv. 2). Per i giorni precedenti la parte datoriale paga almeno quattro quinti del salario, e per lo stesso tempo limitato che in caso di malattia (art. 324b CO).',
+          'Se un figlio o una figlia si ammala, può assentarsi dal lavoro per l’assistenza necessaria, con salario, per un breve periodo per ogni caso (art. 329h CO).',
+          'Durante una malattia o dopo un infortunio, terminato il periodo di prova la parte datoriale non può disdire il rapporto di lavoro per un certo tempo; per quanto, dipende dagli anni di servizio (art. 336c CO). Se riceve una disdetta in questo periodo, si faccia consigliare.',
+          'È considerato incapace al lavoro chi nella professione svolta finora non può più fornire, in tutto o in parte, un lavoro ragionevolmente esigibile. Se l’incapacità dura a lungo, conta anche ciò che sarebbe esigibile in un’altra professione (art. 6 LPGA). Da quando le serve un certificato medico lo stabiliscono il contratto di lavoro, il regolamento del personale o il contratto collettivo di lavoro.',
+        ],
+      },
+      {
+        titel: 'Se la situazione si prolunga: l’AI',
+        absaetze: [
+          'Si annunci presto all’AI. Cerca prima di mantenerla nella vita lavorativa ed esamina una rendita solo in seguito.',
+          'Chi è incapace al lavoro o rischia di esserlo a lungo può annunciarsi all’AI o esservi segnalato (art. 3abis cpv. 2 LAI), anche da familiari che vivono nella stessa economia domestica, dalla parte datoriale, dal medico o dalla medica, dall’assicurazione d’indennità giornaliera per malattia o dall’assicurazione contro gli infortuni (art. 3b cpv. 2 LAI). Chi la segnala deve informarla prima (art. 3b cpv. 3 LAI). Se la richiesta arriva troppo tardi, le prestazioni possono essere ridotte o rifiutate (art. 3c cpv. 6 LAI).',
+          'Prima vengono i provvedimenti che le permettono di ripristinare, mantenere o migliorare la sua capacità al guadagno (art. 8 cpv. 1 LAI). Una rendita c’è solo se questo non basta, se per un anno, senza interruzioni notevoli, c’è stata in media un’incapacità al lavoro in una misura minima fissata dalla legge e in seguito sussiste un’invalidità in una misura minima fissata dalla legge (art. 28 cpv. 1 LAI), e al più presto sei mesi dopo la richiesta (art. 29 cpv. 1 LAI).',
+          'L’importo segue il grado d’invalidità: da un certo grado la rendita è intera, al di sotto è versata in frazione (art. 28b LAI).',
+          'Prima di decidere, l’AI invia un preavviso. Se non è d’accordo, presenti le sue obiezioni entro 30 giorni (art. 57a cpv. 3 LAI). Contro la decisione non c’è opposizione: entro 30 giorni presenti direttamente ricorso al tribunale cantonale delle assicurazioni (art. 69 cpv. 1 lett. a LAI; art. 60 cpv. 1 LPGA).',
+          'Accanto a questo possono entrare in gioco altre prestazioni. Dopo un infortunio l’assicurazione contro gli infortuni può versare una propria rendita d’invalidità, a partire da un grado d’invalidità fissato dalla legge (art. 18 cpv. 1 LAINF). La cassa pensioni versa prestazioni d’invalidità se ai sensi dell’AI sussiste un’invalidità in una misura minima fissata dalla legge e se all’inizio dell’incapacità al lavoro aveva già la copertura di quella cassa (art. 23 lett. a LPP). Se il reddito non basta, entrano in considerazione le prestazioni complementari all’AI, la riduzione dei premi e l’aiuto sociale. Sono diritti, non favori.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        frage: 'Facendo jogging ho preso una storta al ginocchio, senza cadere. Paga l’assicurazione contro gli infortuni?',
+        antwort:
+          'Forse sì. Le lacerazioni del menisco, dei legamenti e dei tendini figurano nell’elenco dell’art. 6 cpv. 2 LAINF, che l’assicurazione contro gli infortuni assume anche senza caduta, purché la lesione non sia dovuta prevalentemente all’usura o a una malattia. La annunci come un infortunio; deciderà l’assicurazione.',
+      },
+      {
+        frage: 'La cassa malati e l’assicurazione contro gli infortuni si rimpallano la fattura. Chi paga nel frattempo?',
+        antwort:
+          'Se è controverso se debba pagare l’assicurazione malattie, contro gli infortuni, militare o per l’invalidità, può chiedere che la cassa malati anticipi provvisoriamente le prestazioni per le cure e le indennità giornaliere (art. 70 cpv. 1 e 2 lett. a LPGA). Per questo si annunci a tutte le assicurazioni che entrano in considerazione (art. 70 cpv. 3 LPGA).',
+      },
+      {
+        frage: 'Lavoro meno di 8 ore alla settimana. Il tempo libero è coperto?',
+        antwort:
+          'Non tramite il posto di lavoro, ma tramite la cassa malati (art. 13 OAINF). Può sospendere la copertura infortuni presso la cassa solo chi dimostra di essere interamente assicurato secondo la LAINF (art. 8 cpv. 1 LAMal). La lasci quindi inclusa.',
+      },
+      {
+        frage: 'Che cosa succede con l’assicurazione contro gli infortuni se perdo il posto di lavoro?',
+        antwort:
+          'Non termina l’ultimo giorno di lavoro, ma con il 31° giorno dopo quello in cui cessa il diritto ad almeno metà del salario (art. 3 cpv. 2 LAINF). Con un accordo particolare può essere prolungata fino a sei mesi (art. 3 cpv. 3 LAINF). Se in seguito riceve l’indennità di disoccupazione, la assicura la Suva. Altrimenti comunichi alla cassa malati che deve di nuovo coprire gli infortuni; chi non lo fa paga a posteriori la parte di premio con gli interessi di mora (art. 10 cpv. 1 e 2 LAMal).',
+      },
+      {
+        frage: 'Che cosa paga l’assicurazione di base se mi ammalo all’estero?',
+        antwort:
+          'In caso di urgenza all’estero l’assicurazione di base assume la cura, ma al massimo fino al doppio di ciò che pagherebbe in Svizzera (art. 34 cpv. 2 LAMal; art. 36 OAMal). Proprio nei Paesi con tariffe mediche elevate può non bastare; per questo esistono le assicurazioni di viaggio.',
+      },
+      {
+        frage: 'L’infortunio l’ha causato un’altra persona. Devo vedermela io con la controparte?',
+        antwort:
+          'No. La sua assicurazione paga per prima e poi si fa rimborsare dalla persona che ha causato l’infortunio o dalla sua assicurazione; a tal fine subentra nei suoi diritti (art. 72 LPGA). Ciò che va oltre le prestazioni della sua assicurazione, ad esempio una riparazione morale, deve farlo valere lei; si faccia consigliare.',
+      },
+      {
+        frage: 'Ho avuto un infortunio arrampicando senza esperienza. L’assicurazione contro gli infortuni paga comunque?',
+        antwort:
+          'La cura la paga. In caso di infortunio nel tempo libero causato per negligenza grave o di un atto temerario, può però ridurre l’indennità giornaliera o, nei casi gravi, rifiutarla (art. 37 cpv. 2 e 39 LAINF). Che cosa conta come atto temerario lo stabilisce l’ordinanza; in caso di dubbio chieda all’assicurazione.',
+      },
+      {
+        frage: 'Chi mi aiuta nella procedura AI?',
+        antwort:
+          'L’ufficio AI del suo Cantone di domicilio fornisce informazioni. I servizi di consulenza, ad esempio di Pro Infirmis, la accompagnano gratuitamente nella procedura e la aiutano a scrivere le obiezioni.',
+      },
+    ],
+    quellen: ['ahvMerkblattUvg', 'ahvMerkblattIvRente', 'bsvIV'],
+  },
 ];
 
 export const SONDERSEITEN = [

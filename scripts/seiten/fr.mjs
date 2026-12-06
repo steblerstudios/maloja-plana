@@ -531,6 +531,117 @@ export const SEITEN = [
     ],
     quellen: ['ahvMerkblatt', 'ahvMerkblattFlex'],
   },
+
+  // ─── Malade ou accidenté (06.12.2026) ─────────────────────────────────────
+  // LAA = UVG · OLAA = UVV · LAMal = KVG · OAMal = KVV · LAI = IVG · LPGA = ATSG ·
+  // CO = OR · LPP = BVG · LAM = MVG · LCA = VVG · indemnité journalière = Taggeld.
+  {
+    pfad: 'krank-oder-verunfallt',
+    titel: 'Malade ou accidenté : qui paie quoi',
+    beschreibung:
+      'Quand l’assurance-accidents paie et quand c’est la caisse-maladie, ce qu’il advient du salaire et ce que fait l’AI quand cela dure plus longtemps.',
+    brotkrume: 'Malade ou accidenté',
+    vorspann:
+      'Savoir si quelque chose est un accident ou une maladie ressemble à une simple formalité. En Suisse, cela décide quelle assurance paie, si vous prenez une part des frais à votre charge et ce qu’il advient de votre salaire. L’assurance-accidents est réglée dans la loi sur l’assurance-accidents (LAA), la caisse-maladie dans la loi sur l’assurance-maladie (LAMal), l’assurance-invalidité dans la LAI. Les notions communes figurent dans la loi sur la partie générale du droit des assurances sociales (LPGA). Toutes ces règles s’appliquent de la même manière dans toute la Suisse.',
+    abschnitte: [
+      {
+        titel: 'Accident ou maladie : la différence compte',
+        absaetze: [
+          'En cas d’accident, c’est en règle générale l’assurance-accidents qui paie, en cas de maladie la caisse-maladie. Il vaut donc la peine de savoir ce qui compte comme accident.',
+          'Est réputée <strong>accident</strong> toute atteinte dommageable, soudaine et involontaire, portée au corps humain par une cause extérieure extraordinaire, qui compromet la santé ou entraîne la mort (art. 4 LPGA). Savoir si quelque chose était « extraordinaire » est souvent justement la question disputée.',
+          'Est réputée <strong>maladie</strong> toute atteinte à la santé physique, mentale ou psychique qui n’est pas due à un accident et qui exige un examen ou un traitement médical ou provoque une incapacité de travail (art. 3, al. 1, LPGA). Une exception est la <strong>maladie professionnelle</strong> : qui tombe malade à cause de son travail, par exemple à cause de certaines substances, est protégé par l’assurance-accidents comme en cas d’accident (art. 9 LAA).',
+          'Entre les deux, il existe une liste qui en surprend beaucoup : les fractures, les déboîtements d’articulations, les déchirures du ménisque, les déchirures musculaires, les élongations musculaires, les déchirures de tendons, les lésions de ligaments et les lésions du tympan sont prises en charge par l’assurance-accidents même sans accident au sens strict, pour autant qu’elles ne soient pas dues de manière prépondérante à l’usure ou à une maladie (art. 6, al. 2, LAA).',
+          'La caisse-maladie paie en cas de maladie, de maternité et d’accident, dans la mesure où aucune assurance-accidents ne le prend en charge (art. 1a, al. 2, LAMal).',
+        ],
+      },
+      {
+        titel: 'En cas d’accident : qui est assuré',
+        absaetze: [
+          'Qui est salarié est assuré contre les accidents par son emploi. Qui ne l’est pas, ou seulement peu, l’est par la caisse-maladie.',
+          'Les salariés sont obligatoirement assurés contre les accidents (art. 1a, al. 1, let. a, LAA). Si vous travaillez au moins 8 heures par semaine chez la même employeuse ou le même employeur, cela vaut aussi pendant les loisirs (art. 13, al. 1, OLAA). En dessous, les accidents pendant les loisirs ne sont pas assurés par l’emploi, mais le trajet pour vous rendre au travail compte alors comme accident professionnel (art. 7, al. 2, et 8, al. 2, LAA ; art. 13, al. 2, OLAA).',
+          'Qui touche l’indemnité de chômage ou en remplit les conditions est assuré contre les accidents auprès de la Suva (art. 1a, al. 1, let. b, et 66, al. 3bis, LAA). Qui accomplit un service militaire, de protection civile ou civil est assuré par l’assurance militaire, en cas de maladie et d’accident (art. 1a, al. 1, let. a et n, LAM) ; l’assurance-accidents par l’emploi est suspendue pendant ce temps (art. 3, al. 4, LAA).',
+          'Les enfants, les élèves, les étudiantes et étudiants sans emploi, les indépendants et les retraités sont assurés contre les accidents par la caisse-maladie (art. 1a, al. 2, let. b, LAMal). Vous payez alors, comme en cas de maladie, la franchise et la quote-part (art. 64 LAMal). Les indépendants peuvent s’assurer à titre facultatif selon la LAA (art. 4, al. 1, LAA).',
+          'Si un accident doit être traité par un médecin ou entraîne une incapacité de travail, annoncez-le immédiatement à votre employeuse ou employeur ou directement à l’assureur ; l’employeur le transmet (art. 45, al. 1 et 2, LAA). Pour un accident reconnu selon la LAA, il n’y a ni franchise ni quote-part : vous avez droit au traitement approprié des suites de l’accident (art. 10, al. 1, LAA).',
+          'Si une blessure revient plus tard ou laisse des séquelles tardives, l’assurance-accidents peut de nouveau payer (art. 11 OLAA). Conservez donc la déclaration d’accident et les rapports médicaux même après la guérison.',
+        ],
+      },
+      {
+        titel: 'En cas de maladie : ce que paie la caisse-maladie',
+        absaetze: [
+          'L’assurance de base paie ce qui est efficace, approprié et économique, et les prestations sont les mêmes dans toutes les caisses. Vous en prenez une partie à votre charge ; le fonctionnement de la franchise et de la quote-part est expliqué sur la page consacrée à la caisse-maladie.',
+          'L’assurance de base prend en charge les prestations qui servent à diagnostiquer ou à traiter une maladie et ses suites (art. 25, al. 1, LAMal), si elles sont efficaces, appropriées et économiques (art. 32, al. 1, LAMal). Elle ne peut pas prendre en charge d’autres prestations (art. 34, al. 1, LAMal). Lesquelles exactement, l’ordonnance fédérale sur les prestations de l’assurance des soins le précise.',
+          'L’assurance de base ne paie les soins dentaires que dans des cas restreints, par exemple s’ils sont causés par une maladie grave ou après un accident pour lequel aucune assurance-accidents ne paie (art. 31 LAMal).',
+          'Ce qui va au-delà, par exemple une chambre individuelle à l’hôpital, n’est couvert tout au plus que par une assurance complémentaire facultative. Là, l’assurance peut vous poser des questions sur votre santé avant la conclusion du contrat, et les réponses peuvent décider si et comment elle vous accepte (art. 4 LCA).',
+          'Parfois, vous payez d’abord vous-même la facture du médecin et vous vous faites rembourser par la caisse, parfois la caisse paie directement ; dans ce second cas, vous recevez une copie de la facture (art. 42 LAMal). C’est pourquoi les factures se présentent différemment.',
+        ],
+      },
+      {
+        titel: 'Quand vous ne pouvez pas travailler : le salaire',
+        absaetze: [
+          'Pendant un certain temps, l’employeuse ou l’employeur continue de verser le salaire, ensuite une indemnité journalière, s’il y en a une.',
+          '<strong>En cas de maladie :</strong> si les rapports de travail ont duré plus de trois mois ou ont été conclus pour plus de trois mois, l’employeur continue de verser le salaire pour un temps limité : trois semaines pendant la première année de service, ensuite pour une période plus longue fixée équitablement (art. 324a, al. 1 et 2, CO). Combien de temps, ce n’est pas la loi qui le dit, mais les tribunaux, le contrat de travail ou une convention collective de travail. Par accord écrit ou par convention collective de travail, une assurance d’indemnités journalières en cas de maladie peut s’appliquer à la place, si elle est au moins équivalente (art. 324a, al. 4, CO). La loi ne prescrit pas une telle assurance (art. 1a, al. 1, et 67, al. 1, LAMal). Votre contrat de travail indique si vous en avez une.',
+          '<strong>En cas d’accident :</strong> l’assurance-accidents verse une indemnité journalière à partir du troisième jour qui suit celui de l’accident (art. 16, al. 2, LAA), égale à un pourcentage fixé par la loi du gain assuré (art. 17, al. 1, LAA ; pour les personnes au chômage, l’al. 2 s’applique). Pour les jours précédents, l’employeur verse au moins quatre cinquièmes du salaire, pour le même temps limité qu’en cas de maladie (art. 324b CO).',
+          'Si votre enfant est malade, vous pouvez vous absenter du travail pour la prise en charge nécessaire, avec salaire, pendant une courte durée par cas (art. 329h CO).',
+          'Pendant que vous êtes malade ou accidenté, l’employeur ne peut pas résilier le contrat pendant un certain temps après la période d’essai ; la durée dépend des années de service (art. 336c CO). En cas de résiliation pendant cette période, faites-vous conseiller.',
+          'Est en incapacité de travail qui ne peut plus accomplir, totalement ou partiellement, un travail raisonnablement exigible dans sa profession actuelle. Si cela dure longtemps, ce qui serait exigible dans une autre profession compte aussi (art. 6 LPGA). Le contrat de travail, le règlement du personnel ou la convention collective de travail règlent à partir de quand vous avez besoin d’un certificat médical.',
+        ],
+      },
+      {
+        titel: 'Quand cela dure plus longtemps : l’AI',
+        absaetze: [
+          'Annoncez-vous tôt à l’AI. Elle essaie d’abord de vous maintenir dans la vie active et n’examine une rente qu’ensuite.',
+          'Qui est en incapacité de travail ou risque de l’être durablement peut s’annoncer à l’AI ou y être annoncé (art. 3abis, al. 2, LAI), aussi par des proches faisant ménage commun, l’employeur, votre médecin, l’assurance d’indemnités journalières en cas de maladie ou l’assurance-accidents (art. 3b, al. 2, LAI). Qui vous annonce doit vous en informer au préalable (art. 3b, al. 3, LAI). Si la demande est déposée trop tard, les prestations peuvent être réduites ou refusées (art. 3c, al. 6, LAI).',
+          'Viennent d’abord des mesures destinées à rétablir, maintenir ou améliorer votre capacité de gain (art. 8, al. 1, LAI). Une rente n’est versée que si cela ne suffit pas, si vous avez présenté pendant une année, sans interruption notable, une incapacité de travail moyenne dans une mesure minimale fixée par la loi et si, au terme de cette année, vous êtes invalide dans une mesure minimale fixée par la loi (art. 28, al. 1, LAI), et au plus tôt six mois après le dépôt de la demande (art. 29, al. 1, LAI).',
+          'Le montant suit le taux d’invalidité : à partir d’un certain taux, la rente est entière ; en dessous, elle est versée en fraction (art. 28b LAI).',
+          'Avant de décider, l’AI envoie un préavis. Si vous n’êtes pas d’accord, faites valoir vos objections dans les 30 jours (art. 57a, al. 3, LAI). Il n’y a pas d’opposition contre la décision : vous déposez directement un recours dans les 30 jours auprès du tribunal cantonal des assurances (art. 69, al. 1, let. a, LAI ; art. 60, al. 1, LPGA).',
+          'D’autres prestations peuvent s’y ajouter. Après un accident, l’assurance-accidents peut verser sa propre rente d’invalidité, à partir d’un certain taux d’invalidité (art. 18, al. 1, LAA). La caisse de pension verse des prestations d’invalidité si vous êtes invalide au sens de l’AI dans une mesure minimale fixée par la loi et que vous y étiez assuré lors de la survenance de l’incapacité de travail (art. 23, let. a, LPP). Si le revenu ne suffit pas, les prestations complémentaires à l’AI, la réduction des primes et l’aide sociale entrent en ligne de compte. Ce sont des droits, pas des faveurs.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        frage: 'Je me suis tordu le genou en faisant du jogging, sans tomber. L’assurance-accidents paie-t-elle ?',
+        antwort:
+          'Peut-être que oui. Les déchirures du ménisque, de ligaments et de tendons figurent sur la liste de l’art. 6, al. 2, LAA, que l’assurance-accidents prend en charge même sans chute, pour autant que la lésion ne soit pas due de manière prépondérante à l’usure ou à une maladie. Annoncez-la comme un accident ; c’est l’assurance qui décidera.',
+      },
+      {
+        frage: 'La caisse-maladie et l’assurance-accidents se renvoient la facture. Qui paie en attendant ?',
+        antwort:
+          'S’il est contesté que ce soit l’assurance-maladie, l’assurance-accidents, l’assurance militaire ou l’assurance-invalidité qui doive payer, vous pouvez demander que la caisse-maladie prenne provisoirement en charge les traitements et les indemnités journalières (art. 70, al. 1 et 2, let. a, LPGA). Pour cela, annoncez-vous auprès de toutes les assurances qui entrent en ligne de compte (art. 70, al. 3, LPGA).',
+      },
+      {
+        frage: 'Je travaille moins de 8 heures par semaine. Suis-je assuré pendant mes loisirs ?',
+        antwort:
+          'Pas par votre emploi, mais par la caisse-maladie (art. 13 OLAA). Seule une personne qui prouve être entièrement assurée selon la LAA peut faire suspendre la couverture accidents auprès de la caisse (art. 8, al. 1, LAMal). Laissez-la donc incluse.',
+      },
+      {
+        frage: 'Qu’advient-il de l’assurance-accidents si je perds mon emploi ?',
+        antwort:
+          'Elle ne prend pas fin le dernier jour de travail, mais à la fin du 31e jour qui suit celui où cesse le droit à au moins la moitié du salaire (art. 3, al. 2, LAA). Par une convention particulière, elle peut être prolongée de six mois au plus (art. 3, al. 3, LAA). Si vous touchez ensuite l’indemnité de chômage, vous êtes assuré auprès de la Suva. Sinon, annoncez à la caisse-maladie qu’elle doit de nouveau couvrir les accidents ; qui ne le fait pas paie après coup la part de prime avec des intérêts moratoires (art. 10, al. 1 et 2, LAMal).',
+      },
+      {
+        frage: 'Que paie l’assurance de base si je tombe malade à l’étranger ?',
+        antwort:
+          'En cas d’urgence à l’étranger, l’assurance de base prend en charge le traitement, mais au plus jusqu’au double de ce qu’elle paierait en Suisse (art. 34, al. 2, LAMal ; art. 36 OAMal). Dans les pays où les frais médicaux sont élevés, cela peut ne pas suffire ; il existe pour cela des assurances voyage.',
+      },
+      {
+        frage: 'Quelqu’un d’autre a causé l’accident. Dois-je me disputer moi-même avec la partie adverse ?',
+        antwort:
+          'Non. Votre propre assurance paie d’abord et récupère ensuite l’argent auprès de la personne responsable ou de son assurance ; elle est pour cela subrogée dans vos droits (art. 72 LPGA). Ce qui dépasse les prestations de votre assurance, par exemple une indemnité pour tort moral, vous devez le faire valoir vous-même ; faites-vous conseiller.',
+      },
+      {
+        frage: 'J’ai eu un accident en faisant de l’escalade sans expérience. L’assurance-accidents paie-t-elle quand même ?',
+        antwort:
+          'Elle paie le traitement. Mais en cas d’accident non professionnel causé par une négligence grave ou lors d’une entreprise téméraire, elle peut réduire l’indemnité journalière ou, dans les cas graves, la refuser (art. 37, al. 2, et 39 LAA). C’est l’ordonnance qui définit ce qui compte comme entreprise téméraire ; en cas de doute, demandez à l’assurance.',
+      },
+      {
+        frage: 'Qui m’aide dans la procédure AI ?',
+        antwort:
+          'L’office AI de votre canton de domicile vous renseigne. Des services de conseil, par exemple ceux de Pro Infirmis, vous accompagnent gratuitement tout au long de la procédure et vous aident à rédiger vos objections.',
+      },
+    ],
+    quellen: ['ahvMerkblattUvg', 'ahvMerkblattIvRente', 'bsvIV'],
+  },
 ];
 
 export const SONDERSEITEN = [

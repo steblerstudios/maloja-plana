@@ -3,6 +3,7 @@ import { AblaufContainer, AblaufStep, AblaufLink, FristButton, EreignisFrist, Ab
 import { plusTage } from './utils/fristen.js';
 import { inDays, formatDE } from './utils/helpers.js';
 import { HilflosenRechner } from './HilflosenRechner.jsx';
+import { ErklaerseiteLink } from './components/ErklaerseiteLink.jsx';
 
 // Krankheit & IV — geführter Ablauf bei längerer Arbeitsunfähigkeit/Einschränkung.
 // Mit reduzierter Energie lesbar: Lohn & Taggeld, IV früh anmelden (Eingliederung vor
@@ -31,7 +32,9 @@ export const IvVerfahren = ({ palette, t, onNavigate }) => {
         calendarLabel: t('iv.step2CalendarLink'),
         onNavigate,
         reminder: { title: t('iv.reminderTitle'), dueDate: deadline, category: 'admin', recurrence: 'once' },
-      })
+      }),
+      // Gesundheit (06.12.2026): die Erklärseite, Teil «Wenn es länger dauert».
+      React.createElement(ErklaerseiteLink, { palette, t, view: 'iv' })
     ),
     React.createElement(AblaufStep, { palette, title: t('iv.step3Title'), icon: 'ergaenzungsleistungen' },
       React.createElement('p', { style: s.stepText }, t('iv.step3Text')),
