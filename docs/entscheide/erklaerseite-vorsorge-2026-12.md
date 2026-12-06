@@ -319,15 +319,21 @@ Atlas-Karte darf darauf nicht aufbauen.
 1. ~~**Neue Seite oder Ergänzung?** Vorschlag: neue Seite nur für die zweite und dritte Säule (Gründe in 0).~~
    **Entschieden, Stebler Studios 30.11.2026** (Auswahl «Ja, neue Seite»): neue Seite für die zweite und
    dritte Säule; die AHV-Seite bekommt nur die Querverweise aus f. Gebaut ist damit noch nichts.
-2. **Titel und Adresse:** «Pensionskasse und Säule 3a» unter `/pensionskasse-saeule-3a/`? Oder doch
-   «Vorsorge: die drei Säulen»?
-3. **Sprachen:** gleich in fünf Sprachen wie die AHV-Seite, oder zuerst deutsch (wie Krankenkasse, Atlas)?
+2. ~~**Titel und Adresse:** «Pensionskasse und Säule 3a» unter `/pensionskasse-saeule-3a/`? Oder doch
+   «Vorsorge: die drei Säulen»?~~ **Entschieden 30.11.2026** (Rückfrage «alle drei Säulen zusammen
+   oder?», dann Auswahl «Die drei Säulen»): Titel **«Vorsorge: die drei Säulen»**, Adresse
+   **`/drei-saeulen/`**. Die Seite zeigt alle drei Säulen; die AHV kurz mit Verweis auf
+   `/ahv-pensionierung/`, Pensionskasse und 3a ausführlich. Alle Nennungen von `/pensionskasse-saeule-3a/`
+   oben gelten damit als `/drei-saeulen/`.
+3. ~~**Sprachen:**~~ **Entschieden 30.11.2026:** zuerst nur Deutsch.
 4. **Karten:** Heute gibt es keine amtliche, nach Kanton aufgeteilte Quelle für eine Vorsorge-Karte.
    Sollen die ESTV-, BSV- und BFS-Unterlagen noch genauer gesucht oder die Stellen angefragt werden?
    Oder bleibt Vorsorge vorerst ohne Karte?
 5. **Kapitalsteuer im Rechner:** Soll die finpension-Quelle ersetzt werden, sobald es eine amtliche gibt?
    Das wäre eine eigene Aufgabe, nicht Teil dieser Seite.
-6. **Reihenfolge beim Bau:** Die Seite teilt Dateien mit den anderen neun Kandidaten. Wann ist sie dran?
+6. ~~**Reihenfolge beim Bau:**~~ **Entschieden 30.11.2026:** jetzt bauen, in dieser Sitzung, auf dem
+   Zweig `claude/erklaer-vorsorge-c94e62`. Die anderen Sitzungen ändern dieselben gemeinsamen Dateien
+   danach; beim Zusammenführen auf Konflikte achten.
 
 ---
 
