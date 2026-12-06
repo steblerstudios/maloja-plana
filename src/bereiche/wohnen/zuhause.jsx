@@ -391,7 +391,7 @@ export const WohnenZuhause = ({ palette, t, wohnen, allData, isDarkMode, onNavig
           style: { ...linkStil(palette), display: 'inline-flex', alignItems: 'center', minHeight: '44px', fontSize: text.sm } }, t('wohnenKopf.anrufen') + ' ›'),
         aendern('landlord', w.landlord ? 'aendern' : 'ergaenzen')),
       // Faden 3: Mietzinserhöhung und Kündigung anfechten geht zuerst an die Schlichtungsbehörde. Nur zur Miete.
-      !r.eigentum && onNavigate && h('div', { 'data-teil': 'faden-schlichtung' },
+      r.zurMiete && onNavigate && h('div', { 'data-teil': 'faden-schlichtung' },
         h('div', { style: { ...satz, marginTop: space.xs + 'px' } }, t('faeden.schlichtung')),
         fadenZeile('faeden-schlichtung',
           faden('mietesteigt', t('nav.mietesteigt'), () => onNavigate('mietesteigt')),
@@ -412,7 +412,7 @@ export const WohnenZuhause = ({ palette, t, wohnen, allData, isDarkMode, onNavig
     ml.ausland && h(InternationalHinweis, { palette, t, ohneQuelle: true }));
   // Faden 2: die Tür im Vergleichshaus ist das Fass der Mietbeiträge und steht schon in Behördenfarbe; jetzt sagt sie
   // auch, dass es ein Gesuch bei einer Stelle ist. Nur wo der Kanton ein Programm hat (wie die Tür).
-  const fadenMiete = hilfe && hilfe.programm && onNavigate && h('div', { 'data-teil': 'faden-mietbeitraege' },
+  const fadenMiete = r.zurMiete && hilfe && hilfe.programm && onNavigate && h('div', { 'data-teil': 'faden-mietbeitraege' },
     faden('mietbeitraege', t('faeden.mietbeitraege'), () => onNavigate('mietzins')),
     h('div', { style: { ...klein, marginTop: '-6px' } }, t('faeden.mietbeitraegeSatz')));
   const unterVergleich = (fadenMiete || erklLage) ? h(React.Fragment, null, fadenMiete, erklLage) : null;

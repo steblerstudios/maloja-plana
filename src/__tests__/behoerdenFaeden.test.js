@@ -42,7 +42,7 @@ describe('Behörden-Fäden · Wohnen trägt das Gemeindehaus', () => {
     expect(html).toContain('Wohnsitzbestätigung: offen ›');
     expect(html).toContain('data-faden="mietesteigt"');
     expect(html).toContain('data-faden="wohnunggekuendigt"');
-    expect(html).toContain('Schlichtungsbehörde, innert 30 Tagen (OR Art. 270b Abs. 1, Art. 273 Abs. 1)');
+    expect(html).toContain('Schlichtungsbehörde, innert 30 Tagen nach Empfang (OR Art. 270b Abs. 1, Art. 273 Abs. 1)');
     // Bei Wohnen nur das Gemeindehaus, nie das Haus.
     expect(faeden(html, 'haus')).toBe(0);
     expect(faeden(html, 'amt')).toBeGreaterThanOrEqual(4);
@@ -91,5 +91,28 @@ describe('Behörden-Fäden · eine Gemeinde-Rechnung für beide', () => {
     expect(wohnadresse({ address: ' Langstrasse 42 ', postalCode: '8004', city: 'Zürich' })).toBe('Langstrasse 42, 8004 Zürich');
     expect(wohnadresse({ city: 'Zürich' })).toBe('Zürich');
     expect(wohnadresse(null)).toBe('');
+  });
+});
+
+// Fachprüfung #931 (06.12.2026): Schlichtung und Mietbeiträge nur mit Beleg für Miete (OR Art. 253).
+// Vorher galt nur «Hypothek > 0» als Eigentum: Eigentum ohne Hypothek oder gar keine Wohndaten zeigten Mietrecht.
+describe('Behörden-Fäden · nur zur Miete, mit Beleg', () => {
+  const ohneHypothek = { ...DEMO_DATA, wohnen: { ...DEMO_DATA.wohnen, rentAmount: '', mortgageStatus: 'no', mortgagePayment: '', propertyValue: '800000', utilities: '300' } };
+  const ohneMiete = { ...DEMO_DATA, wohnen: { ...DEMO_DATA.wohnen, rentAmount: '' } };
+  const baselEigentum = { ...basel, wohnen: { ...basel.wohnen, rentAmount: '', mortgageStatus: 'no', propertyValue: '900000' } };
+  it('Eigentum ohne Hypothek: keine Schlichtung, weder bei Wohnen noch bei Behörden', () => {
+    expect(wohnen(ohneHypothek)).not.toContain('data-faden="mietesteigt"');
+    expect(behoerden(ohneHypothek)).not.toContain('data-faden="mietesteigt"');
+  });
+  it('ohne erfasste Miete wird nicht «Miete» angenommen', () => {
+    expect(wohnen(ohneMiete)).not.toContain('data-faden="mietesteigt"');
+    expect(behoerden(ohneMiete)).not.toContain('data-faden="mietesteigt"');
+  });
+  it('Mietbeiträge auch bei Wohnen nur zur Miete (Basel-Stadt mit Eigentum: keiner)', () => {
+    expect(wohnen(baselEigentum)).not.toContain('data-faden="mietbeitraege"');
+    expect(behoerden(baselEigentum)).not.toContain('Mietbeiträge bei Wohnen ›');
+  });
+  it('der Fristsatz sagt, ab wann die 30 Tage laufen', () => {
+    expect(de.faeden.schlichtung).toContain('innert 30 Tagen nach Empfang');
   });
 });

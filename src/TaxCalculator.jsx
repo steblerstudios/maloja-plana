@@ -543,7 +543,7 @@ export const TaxCalculator = ({ palette, t, data, onSave, onImport, onNavigate, 
 
     // Crosslink: Frist nicht zu schaffen? → Fristverlängerungs-Brief (Vorlage existiert)
     onNavigate && React.createElement('button', {
-      onClick: () => onNavigate('briefe'),
+      onClick: () => onNavigate('briefe', undefined, 'taxExtension'),
       style: { ...linkStil(palette), display: 'block', fontSize: text.sm, fontWeight: weight.medium, marginTop: space.sm }
     }, t('briefe.taxExtension.title'))
   );

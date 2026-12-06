@@ -20,6 +20,7 @@ import { ExternerLink } from '../../components/ExternerLink.jsx';
 import { FadenWeg } from '../../components/Faden.jsx';
 import { useGemeinde } from '../../hooks/useGemeinde.js';
 import { wohnadresse } from '../../utils/gemeinde.js';
+import { wohntZurMiete } from '../wohnen/zurMiete.js';
 import { PROGRAMM_KANTONE } from '../../data/mietzinsbeitraege.js';
 
 // Lebensbereich Behörden · der Ort (Bauplan Lebensbereich, Stebler Studios 18.11.2026; Behörden 21.11.2026).
@@ -288,8 +289,8 @@ const BehoerdenKapitel = ({ palette, t, behoerden, allData, onNavigate, checked 
   const faden = (teil, label, ziel) => onNavigate && h(FadenWeg, { key: teil, palette, art: 'haus', farbe: wohnenFarbe, label, onClick: ziel, teil });
   const fadenZeile = (teil, ...kinder) => h('div', { 'data-teil': teil, style: { display: 'flex', gap: '0 ' + space.md + 'px', flexWrap: 'wrap' } }, ...kinder);
   const adresse = wohnadresse(wohnen);
-  // Eigentum wie bei Wohnen (wohnkostenRechnung: mit Hypothek): dann kein Faden zur Schlichtung im Mietrecht.
-  const eigentum = wohnen.mortgageStatus !== 'no' && (Number(wohnen.mortgagePayment) || 0) > 0;
+  // Nur zur Miete (mit Beleg, wie bei Wohnen): sonst kein Faden zu Schlichtung und Mietbeiträgen.
+  const zurMiete = wohntZurMiete(wohnen);
   const wohnkanton = allData?.basis?.canton || '';
 
   // 1 · Kopf: wo die Steuern laufen, gross.
@@ -336,7 +337,7 @@ const BehoerdenKapitel = ({ palette, t, behoerden, allData, onNavigate, checked 
       zeilenKnopf('situationen', t('dashboard.anspruchTitle'), t('behoerdenZuhause.anspruchSub'), () => onNavigate('situationen')),
       zeilenKnopf('sozialhilfe', t('nav.sozialhilfe'), t('behoerdenInstrument.zuFinanzenSub'), () => onNavigate('sozialhilfe'))),
     // Faden 2: Mietbeiträge, nur wo der Wohnkanton ein Programm hat (data/mietzinsbeitraege.js, wie die Tür bei Wohnen).
-    !eigentum && PROGRAMM_KANTONE.includes(wohnkanton) && fadenZeile('faeden-leistungen',
+    zurMiete && PROGRAMM_KANTONE.includes(wohnkanton) && fadenZeile('faeden-leistungen',
       faden('mietbeitraege', t('faeden.mietbeitraegeWohnen'), () => onNavigate('mietzins'))));
 
   // 2 · Die Karte unter dem Haus: die Frist, der gewählte Gang mit Haken und Weg, oder die Gemeinde (Tür). Die Leiste darunter
@@ -399,7 +400,7 @@ const BehoerdenKapitel = ({ palette, t, behoerden, allData, onNavigate, checked 
       zeile(telefon && h('a', { href: 'tel:' + telefon.replace(/[^+\d]/g, ''), className: 'mp-link', style: { ...linkStil(palette), display: 'inline-flex', alignItems: 'center', minHeight: '44px', fontSize: text.sm } }, t('wohnenKopf.anrufen') + ' ›'),
         aendern('legalRepresentative', beistand ? 'aendern' : 'ergaenzen')),
       // Faden 3: Streit um die Miete geht zuerst an die Schlichtungsbehörde. Nur zur Miete.
-      !eigentum && onNavigate && h('div', { 'data-teil': 'faden-schlichtung' },
+      zurMiete && onNavigate && h('div', { 'data-teil': 'faden-schlichtung' },
         randSatz(t('faeden.schlichtung')),
         fadenZeile('faeden-schlichtung',
           faden('mietesteigt', t('nav.mietesteigt'), () => onNavigate('mietesteigt')),
