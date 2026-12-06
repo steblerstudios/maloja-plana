@@ -5,9 +5,10 @@
 //
 // Storage: IndexedDB 'maloja-plana-backups' store.
 // No network. No cloud. Fully local.
-import { hydrateDocs, saveDocBlob, splitDocsForMigration } from './docBlobs.js';
+import { hydrateDocs } from './docBlobs.js';
 import { openIDB, openIDBWithStore } from './idbUtils.js';
-import { createPreRestoreSnapshot } from './prerestore.js';
+// Wiederherstellen läuft über backupCrypto.restoreBackup (nachgeladen in restoreBackup unten):
+// dort Prüfung, Schnappschuss vor dem Wiederherstellen (prerestore.js) und Schreibsperre.
 
 const BACKUP_DB_NAME = 'maloja-plana-backups';
 const OLD_BACKUP_DB_NAME = 'ordnung-ruhe-backups';
@@ -94,6 +95,23 @@ async function hydratedDocsString() {
 }
 
 /**
+ * Einen Schnappschuss schreiben — Erfolg erst bei `tx.oncomplete`.
+ * `put()` merkt nur vor; `req.onsuccess` kommt vor dem Festschreiben. Bei vollem
+ * Speicher bricht die Transaktion oft erst danach ab (QuotaExceededError) — dann
+ * war die Sicherung gemeldet und der Zeitstempel gesetzt (12 h keine neue), aber
+ * nicht da. Gleicher Fix wie utils/storage.js für die Dokumente (Bugsuche 09.11.2026).
+ */
+function schreibeSnapshot(db, snapshot, fehlertext) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(BACKUP_STORE, 'readwrite');
+    tx.oncomplete = () => resolve();
+    tx.onabort = () => reject(tx.error || new Error(fehlertext));
+    tx.onerror = () => reject(tx.error || new Error(fehlertext));
+    const req = tx.objectStore(BACKUP_STORE).put(snapshot);
+    req.onerror = () => reject(req.error || new Error(fehlertext));  });
+}
+
+/**
  * Check if enough time has passed since the last backup.
  */
 function shouldBackup() {
@@ -142,14 +160,7 @@ export async function createBackup() {
     };
 
     const db = await openBackupDB();
-    const tx = db.transaction(BACKUP_STORE, 'readwrite');
-    const store = tx.objectStore(BACKUP_STORE);
-
-    await new Promise((resolve, reject) => {
-      const req = store.put(snapshot);
-      req.onsuccess = () => resolve();
-      req.onerror = () => reject(new Error('Backup write failed'));
-    });
+    await schreibeSnapshot(db, snapshot, 'Backup write failed');
 
     // Record timestamp
     localStorage.setItem(BACKUP_TIMESTAMP_KEY, snapshot.createdAt);
@@ -317,14 +328,7 @@ export async function createManualBackup() {
     };
 
     const db = await openBackupDB();
-    const tx = db.transaction(BACKUP_STORE, 'readwrite');
-    const store = tx.objectStore(BACKUP_STORE);
-
-    await new Promise((resolve, reject) => {
-      const req = store.put(snapshot);
-      req.onsuccess = () => resolve();
-      req.onerror = () => reject(new Error('Manual backup write failed'));
-    });
+    await schreibeSnapshot(db, snapshot, 'Manual backup write failed');
 
     localStorage.setItem(BACKUP_TIMESTAMP_KEY, snapshot.createdAt);
     await pruneOldBackups(db);
@@ -338,12 +342,38 @@ export async function createManualBackup() {
 }
 
 /**
+ * Schnappschuss (rohe JSON-Strings) in die Form einer Sicherungsdatei bringen,
+ * damit er durch denselben geprüften Weg geht wie ein Datei-Import.
+ * Fehlende Felder (ältere Schnappschüsse ohne contacts/merkliste) bleiben
+ * `undefined` — applyBackup lässt die aktuellen Werte dann unangetastet.
+ * Wirft, wenn ein Feld kein gültiges JSON ist.
+ */
+export function snapshotAlsSicherung(snapshot) {
+  const lies = (roh) => (roh == null ? undefined : JSON.parse(roh));
+  return {
+    created: snapshot.createdAt,
+    version: 'auto-snapshot',
+    data: lies(snapshot.data),
+    docs: lies(snapshot.docs),
+    reminders: lies(snapshot.reminders),
+    contacts: lies(snapshot.contacts),
+    merkliste: lies(snapshot.merkliste),
+  };
+}
+
+/**
  * Restore a backup by ID.
- * Writes snapshot data back to localStorage keys.
- * Returns { success, error }
+ * Returns { success, blocked, errors, error }
+ *
+ * Ein Weg für alle Wiederherstellungen (Architektur-Durchsicht 29.11.2026): bis dahin
+ * schrieb diese Funktion die Schlüssel einzeln, ohne validateBackupPayload, ohne
+ * Rückrollen, und legte bei einem Fehler die Dokumente samt Inhalt in localStorage.
+ * Jetzt: Schnappschuss lesen → in die Sicherungsform bringen → backupCrypto.restoreBackup
+ * (Prüfung, Schnappschuss vor dem Wiederherstellen, ganz oder gar nicht, Schreibsperre).
+ * Nachgeladen, damit der Krypto-Code nicht mit der Auto-Sicherung startet.
  *
  * IMPORTANT: This overwrites current or5_data and or5_docs.
- * Caller should confirm with user before calling.
+ * Caller should confirm with user before calling, and reload afterwards.
  */
 export async function restoreBackup(backupId) {
   try {
@@ -358,42 +388,24 @@ export async function restoreBackup(backupId) {
     });
 
     if (!snapshot) {
-      return { success: false, error: 'not_found' };
+      return { success: false, blocked: false, errors: [], error: 'not_found' };
     }
 
-    // Safety: vollständiger Schnappschuss vor dem Wiederherstellen (K61). Scheitert
-    // er (z. B. Speicher voll), wird nichts überschrieben.
+    let sicherung;
     try {
-      createPreRestoreSnapshot();
-    } catch (e) {
-      return { success: false, error: (e && e.message) || String(e) };
+      sicherung = snapshotAlsSicherung(snapshot);
+    } catch {
+      // Unlesbarer Schnappschuss: nichts anfassen.
+      return { success: false, blocked: true, errors: ['Snapshot is not valid JSON'], error: null };
     }
 
-    // Restore
-    if (snapshot.data) localStorage.setItem('or5_data', snapshot.data);
-    if (snapshot.docs) {
-      // Snapshot-Blobs zurück nach IndexedDB, or5_docs nur Metadaten.
-      try {
-        const { metaDocs, blobs } = splitDocsForMigration(JSON.parse(snapshot.docs));
-        for (const [id, dataUrl] of Object.entries(blobs)) {
-          await saveDocBlob(id, dataUrl);
-        }
-        localStorage.setItem('or5_docs', JSON.stringify(metaDocs));
-      } catch {
-        localStorage.setItem('or5_docs', snapshot.docs);
-      }
-    }
-    if (snapshot.reminders) localStorage.setItem('or5_reminders', snapshot.reminders);
-    // Rückwärtskompatibel: ältere Snapshots ohne diese Felder lassen die
-    // aktuellen Werte unangetastet (kein Überschreiben mit leer).
-    if (snapshot.contacts) localStorage.setItem('or5_contacts', snapshot.contacts);
-    if (snapshot.merkliste) localStorage.setItem('or5_merkliste', snapshot.merkliste);
-
-    console.info('[backup] Restored:', backupId);
-    return { success: true, error: null };
+    const { restoreBackup: geprueftWiederherstellen } = await import('./backupCrypto.js');
+    const result = await geprueftWiederherstellen(sicherung);
+    if (result.success) console.info('[backup] Restored:', backupId);
+    return { success: result.success, blocked: result.blocked, errors: result.errors, error: result.error };
 
   } catch (e) {
     console.error('[backup] Restore failed:', e.message);
-    return { success: false, error: e.message };
+    return { success: false, blocked: false, errors: [], error: e.message };
   }
 }
