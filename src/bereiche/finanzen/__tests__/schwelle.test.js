@@ -1,7 +1,11 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, beforeAll } from 'vitest';
 import { schwelleneffekt, schwelleAngebot, ZEILEN_ART, ZEITPUNKT, NICHT_GERECHNET } from '../schwelle.js';
 import { bruttoZuNettoRichtwert, nettoZuBruttoRichtwert } from '../../../data/lohnAbzuege.js';
 import { steuerEingabenAusDaten, steuernFuerProfil } from '../../../data/kantonaleSteuerdaten.js';
+import { ladeIPVModelle } from '../../../config/cantonalData.js';
+
+// Die Kantonsmodule der IPV laden nach; ohne sie stünde jede IPV-Zeile auf «keine Zahl» (Grund 'laden').
+beforeAll(async () => { await ladeIPVModelle(); });
 
 // Schwelleneffekt-Simulator, Abschnitt 1 (Netto + Steuern). Geprüft wird, dass die Rechnung aus den bestehenden
 // Rechnern aufgeht und EHRLICH bleibt: «keine Zahl» wird nie 0, und ein Gesamtbetrag erscheint nur, wenn jede
@@ -17,9 +21,13 @@ const profil = (finanzen = {}, basis = {}, rest = {}) => ({
     ...basis,
   },
   finanzen: { employmentType: 'employed', incomeType: 'netto', monthlyIncome: 4000, dreizehnter: 'nein', ...finanzen },
-  wohnen: { postalCode: '8001', city: 'Zürich' },
+  // Miete und Prämie erfasst: sonst kann die Rechnung Sozialhilfe nicht ausschliessen und die IPV keine Zahl geben.
+  wohnen: { postalCode: '8001', city: 'Zürich', rentAmount: 1200 },
+  versicherungen: { kkPremium: 450, franchise: '300' },
   ...rest,
 });
+
+const summeZeilen = (r) => r.zeilen.reduce((s, z) => s + z.delta, 0);
 
 const zeile = (r, key) => r.zeilen.find((z) => z.key === key);
 
@@ -49,7 +57,9 @@ describe('Schwelleneffekt: Angebot', () => {
 });
 
 describe('Schwelleneffekt: ledig, ZH, 4000 netto, + 500 brutto', () => {
-  const r = schwelleneffekt(profil(), { zusatzBruttoMonat: 500, heute: HEUTE });
+  // In beforeAll, nicht beim Einsammeln: vorher sind die IPV-Module nicht geladen (Zeile wäre «keine Zahl»).
+  let r;
+  beforeAll(() => { r = schwelleneffekt(profil(), { zusatzBruttoMonat: 500, heute: HEUTE }); });
 
   it('zwei Zeilen mit Zahl: Abzüge sofort, Steuern später', () => {
     expect(r.angeboten).toBe(true);
@@ -74,7 +84,7 @@ describe('Schwelleneffekt: ledig, ZH, 4000 netto, + 500 brutto', () => {
 
   it('die Rechnung geht auf: Gesamtbeträge = Mehrlohn + gerundete Zeilen', () => {
     expect(r.bleibtSofort).toBe(500 + zeile(r, 'abzuege').delta);
-    expect(r.bleibtSpaeter).toBe(500 + zeile(r, 'abzuege').delta + zeile(r, 'steuern').delta);
+    expect(r.bleibtSpaeter).toBe(500 + summeZeilen(r));
     for (const z of r.zeilen) expect(Number.isInteger(z.delta)).toBe(true);
   });
 
@@ -90,8 +100,9 @@ describe('Schwelleneffekt: ledig, ZH, 4000 netto, + 500 brutto', () => {
   it('ist als Schätzung gekennzeichnet und nennt, was nicht gerechnet ist', () => {
     expect(r.ergebnisArt).toBe('schaetzung');
     expect(r.nichtGerechnet).toEqual(NICHT_GERECHNET);
-    expect(r.nichtGerechnet).toContain('ipv');
+    expect(r.nichtGerechnet).not.toContain('ipv');
     expect(r.nichtGerechnet).toContain('sozialhilfe');
+    expect(r.nichtGerechnet).toContain('mietzinsbeitraege');
   });
 
   it('kein 13. auf den Mehrlohn: mit 13. Monatslohn gleiches Netto-Delta', () => {
@@ -152,7 +163,8 @@ describe('Schwelleneffekt: keine Zahl ist nie 0', () => {
 });
 
 describe('Schwelleneffekt: Kita sperrt den Gesamtbetrag', () => {
-  const r = schwelleneffekt(profil({ childcare: 800 }), { zusatzBruttoMonat: 500, heute: HEUTE });
+  let r;
+  beforeAll(() => { r = schwelleneffekt(profil({ childcare: 800 }), { zusatzBruttoMonat: 500, heute: HEUTE }); });
 
   it('mit Kita-Kosten im Profil kein Gesamtbetrag, weder sofort noch später', () => {
     expect(r.gesperrt).toEqual(['kita']);
@@ -163,6 +175,74 @@ describe('Schwelleneffekt: Kita sperrt den Gesamtbetrag', () => {
   it('die einzelnen Zeilen bleiben sichtbar', () => {
     expect(zeile(r, 'abzuege').art).toBe(ZEILEN_ART.BETRAG);
     expect(zeile(r, 'steuern').art).toBe(ZEILEN_ART.BETRAG);
+  });
+});
+
+// Abschnitt 2: Prämienverbilligung und Sozialhilfe-Sperre.
+const ort = { ZH: '8001', BE: '3011', AG: '5000', GR: '7000' };
+const imKanton = (kt, lohn, finanzen = {}) => profil({ monthlyIncome: lohn, ...finanzen }, { canton: kt }, {
+  wohnen: { postalCode: ort[kt], rentAmount: 1200 },
+});
+
+describe('Schwelleneffekt: Prämienverbilligung', () => {
+  it('ZH 3300 netto: IPV-Zeile «später», sinkt, mit dem Vorbehalt des Kantons', () => {
+    const r = schwelleneffekt(imKanton('ZH', 3300), { zusatzBruttoMonat: 500, heute: HEUTE });
+    const ipv = zeile(r, 'ipv');
+    expect(ipv).toMatchObject({ zeitpunkt: ZEITPUNKT.SPAETER, art: ZEILEN_ART.BETRAG, kanton: 'ZH', vorbehaltKey: 'ipv.vorbehalt' });
+    expect(ipv.vorherJahr).toBeGreaterThan(ipv.nachherJahr);
+    expect(ipv.delta).toBeLessThan(0);
+    expect(ipv.delta).toBe(Math.round((ipv.nachherJahr - ipv.vorherJahr) / 12));
+    expect(r.bleibtSpaeter).toBe(500 + summeZeilen(r));
+  });
+
+  it('der Vorbehalt kommt aus dem Kantonsmodul (AG: drei Jahre, GR: Vorjahr)', () => {
+    expect(zeile(schwelleneffekt(imKanton('AG', 3300), { zusatzBruttoMonat: 500, heute: HEUTE }), 'ipv').vorbehaltKey).toBe('ipv.vorbehaltAG');
+    expect(zeile(schwelleneffekt(imKanton('GR', 3300), { zusatzBruttoMonat: 500, heute: HEUTE }), 'ipv').vorbehaltKey).toBe('ipv.vorbehaltGR');
+  });
+
+  it('weder heute noch nachher Anspruch → keine IPV-Zeile (nur was die Person betrifft)', () => {
+    const r = schwelleneffekt(imKanton('BE', 3300), { zusatzBruttoMonat: 500, heute: HEUTE });
+    expect(zeile(r, 'ipv')).toBeUndefined();
+    expect(r.bleibtSpaeter).toBe(500 + summeZeilen(r));
+  });
+
+  it('IPV ohne Zahl (Prämie fehlt) → keine Zahl, kein Gesamtbetrag später; sofort bleibt', () => {
+    const data = imKanton('ZH', 3300);
+    delete data.versicherungen;
+    const r = schwelleneffekt(data, { zusatzBruttoMonat: 500, heute: HEUTE });
+    const ipv = zeile(r, 'ipv');
+    expect(ipv.art).toBe(ZEILEN_ART.KEINE_ZAHL);
+    expect(ipv.delta).toBeNull();
+    expect(r.bleibtSpaeter).toBeNull();
+    expect(r.bleibtSofort).toBeGreaterThan(0);
+  });
+});
+
+describe('Schwelleneffekt: Sozialhilfe ist nicht in Version 1', () => {
+  // ZH, allein, Miete 1200, Prämie 450: Bedarf rund 2700; mit 2900 netto knapp darüber → Sozialhilfe möglich.
+  let r;
+  beforeAll(() => { r = schwelleneffekt(imKanton('ZH', 2900), { zusatzBruttoMonat: 500, heute: HEUTE }); });
+
+  it('Sozialhilfe möglich → gesperrt, kein Gesamtbetrag', () => {
+    expect(r.gesperrt).toContain('sozialhilfe');
+    expect(r.bleibtSofort).toBeNull();
+    expect(r.bleibtSpaeter).toBeNull();
+  });
+
+  it('keine IPV-Zeile mit Zahl (die Prämie steckt schon im Sozialhilfe-Bedarf)', () => {
+    expect(zeile(r, 'ipv')).toMatchObject({ art: ZEILEN_ART.KEINE_ZAHL, delta: null, grund: 'sozialhilfe' });
+  });
+
+  it('weit über dem Bedarf → nicht gesperrt', () => {
+    expect(schwelleneffekt(imKanton('ZH', 4500), { zusatzBruttoMonat: 500, heute: HEUTE }).gesperrt).not.toContain('sozialhilfe');
+  });
+
+  it('ohne Miete und Prämie: Hinweis, dass Sozialhilfe nicht geprüft werden konnte', () => {
+    const data = profil();
+    delete data.versicherungen;
+    data.wohnen = { postalCode: '8001' };
+    expect(schwelleneffekt(data, { zusatzBruttoMonat: 500, heute: HEUTE }).hinweise).toContain('sozialhilfeUngeprueft');
+    expect(schwelleneffekt(profil(), { zusatzBruttoMonat: 500, heute: HEUTE }).hinweise).not.toContain('sozialhilfeUngeprueft');
   });
 });
 

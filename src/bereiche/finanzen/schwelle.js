@@ -17,8 +17,16 @@
 //   - Lohn als Brutto erfasst → Steuer «keine Zahl», wie im Steuerrechner (grund 'brutto').
 //   - Kita-Kosten im Profil → kein Gesamtbetrag: Kita-Tarife hängen in vielen Gemeinden vom Einkommen ab und
 //     sind hier nicht gerechnet. Ohne diese Sperre läge die Zahl genau bei Familien zu hoch.
-//   - Sozialhilfe ist nicht in Version 1 (Austritt im Code nicht modelliert, IPV würde doppelt zählen).
-//     Diese Sperre kommt mit Abschnitt 2, zusammen mit der IPV-Zeile.
+//   - Sozialhilfe ist nicht in Version 1 (Austritt im Code nicht modelliert, IPV würde doppelt zählen, weil der
+//     Sozialhilfe-Bedarf die volle Prämie enthält, sozialhilfeKern.js). Kommt Sozialhilfe heute oder mit dem
+//     Mehrlohn in Frage, gibt es keinen Gesamtbetrag und keine IPV-Zeile (Abschnitt 2, 06.12.2026).
+//   - IPV (Abschnitt 2): calculateIPV vorher/nachher. Die meisten Kantone rechnen mit einer früheren Veranlagung,
+//     nicht mit dem heutigen Lohn. Welche, sagt das Kantonsmodul selbst (`vorbehaltKey` + `noteParams.basisjahr`,
+//     Texte ipv.vorbehalt* in i18n). Die Zeile reicht diesen Schlüssel weiter; eine eigene Kantonstabelle gibt es
+//     hier bewusst nicht (eine Quelle je Regel). Die Zeile steht unter «später».
+//
+// 13. Monatslohn: Steuer und IPV rechnen den Hauptlohn × 13, wenn es einen 13. gibt. Damit der Mehrlohn trotzdem
+// 12-mal zählt, wird er beim Hauptlohn mit 12/13 eingesetzt (profilMitMehrlohn).
 //
 // Richtwert, keine Lohnabrechnung: Brutto↔Netto über bruttoZuNettoRichtwert / nettoZuBruttoRichtwert (AHV/IV/EO,
 // ALV, PK-Anteil nach Alter). Die Steuern über steuernFuerProfil (ESTV-Messreihen, Kantonshauptort, ohne
@@ -28,6 +36,8 @@ import { ERGEBNIS_ART } from '../../data/ergebnisArt.js';
 import { steuerEingabenAusDaten, steuernFuerProfil, ERWERBSART_OHNE_SCHAETZUNG } from '../../data/kantonaleSteuerdaten.js';
 import { bruttoZuNettoRichtwert, nettoZuBruttoRichtwert, pkAnteilRichtwertMonat } from '../../data/lohnAbzuege.js';
 import { alterUndRentenalter } from '../../utils/nettoAusProfil.js';
+import { hauptlohnMonate } from '../../utils/dreizehnter.js';
+import { calculateIPV, calculateSozialhilfe } from '../../config/cantonalData.js';
 
 export const ZEITPUNKT = Object.freeze({ SOFORT: 'sofort', SPAETER: 'spaeter' });
 export const ZEILEN_ART = Object.freeze({ BETRAG: 'betrag', KEINE_ZAHL: 'keineZahl' });
@@ -35,7 +45,7 @@ export const ZEILEN_ART = Object.freeze({ BETRAG: 'betrag', KEINE_ZAHL: 'keineZa
 // Leistungen, die mit dem Einkommen sinken können, aber in dieser Fassung nicht gerechnet sind. Die Ansicht nennt
 // sie unter jeder Zahl («Nicht eingerechnet: …»). Kita steht nicht hier: sie sperrt den Gesamtbetrag (siehe oben).
 export const NICHT_GERECHNET = Object.freeze([
-  'ipv', 'mietzinsbeitraege', 'sozialhilfe', 'alimentenbevorschussung', 'stipendien', 'gemeinde',
+  'mietzinsbeitraege', 'sozialhilfe', 'alimentenbevorschussung', 'stipendien', 'gemeinde',
 ]);
 
 const zahl = (v) => {
@@ -112,6 +122,54 @@ function steuernZeile(data, nettoDelta) {
   };
 }
 
+// Das Profil mit dem Mehrlohn: Netto-Lohn + Netto-Delta, Brutto-Lohn + Brutto-Zusatz (IPV und Sozialhilfe rechnen
+// brutto selbst über nettoMonatAusProfil in netto um, mit demselben Richtwert). Mit 13. Monatslohn × 12/13, damit der
+// Mehrlohn im Jahr 12-mal zählt (siehe oben).
+function profilMitMehrlohn(data, zusatz, nettoDelta) {
+  const f = data.finanzen;
+  const proMonat = f.incomeType === 'brutto' ? zusatz : nettoDelta;
+  const faktor = 12 / hauptlohnMonate(f.dreizehnter);
+  return { ...data, finanzen: { ...f, monthlyIncome: zahl(f.monthlyIncome) + proMonat * faktor } };
+}
+
+// Kommt Sozialhilfe in Frage? Bedarf nicht gedeckt, oder Betrag offen (Freibetrag entscheidet, Vermögen, Konkubinat,
+// knapp über dem Bedarf). Dieselben Felder, mit denen die Sozialhilfe-Anzeigen einen Weg zeigen.
+const sozialhilfeMoeglich = (s) => Boolean(s?.bedarfUngedeckt || s?.betragOffen);
+
+// IPV-Ergebnis in drei Arten, wie einordnen() in data/systemblick.js: «keine Zahl» nie wie 0.
+function ipvArt(r) {
+  if (r?.belegt && r.eligible && Number.isFinite(r.annual)) return 'betrag';
+  if (r?.belegt && r.amount === 0) return 'keinAnspruch';
+  return 'keineZahl';
+}
+
+// Prämienverbilligung vorher/nachher (Jahr ÷ 12). null = Zeile entfällt (weder heute noch nachher Anspruch).
+function ipvZeile(data, neu) {
+  const vorher = calculateIPV(data);
+  const nachher = calculateIPV(neu);
+  const av = ipvArt(vorher);
+  const an = ipvArt(nachher);
+  if (av === 'keineZahl' || an === 'keineZahl') {
+    const r = av === 'keineZahl' ? vorher : nachher;
+    return keineZahl('ipv', ZEITPUNKT.SPAETER, r?.offen || r?.noteKey || 'ipvOffen');
+  }
+  if (av === 'keinAnspruch' && an === 'keinAnspruch') return null;
+  const jahr = (r, art) => (art === 'betrag' ? r.annual : 0);
+  const vorherJahr = jahr(vorher, av);
+  const nachherJahr = jahr(nachher, an);
+  const quelle = av === 'betrag' ? vorher : nachher;
+  return {
+    key: 'ipv', zeitpunkt: ZEITPUNKT.SPAETER, art: ZEILEN_ART.BETRAG,
+    delta: Math.round((nachherJahr - vorherJahr) / 12),
+    vorherJahr,
+    nachherJahr,
+    // Auf welcher Veranlagung der Kanton rechnet (Text ipv.<vorbehaltKey> mit {basisjahr}).
+    vorbehaltKey: quelle.vorbehaltKey || null,
+    noteParams: quelle.noteParams || {},
+    kanton: quelle.canton || null,
+  };
+}
+
 /**
  * Was bleibt von «+ zusatzBruttoMonat» brutto pro Monat?
  * @param {object} data Profil, wie die App es speichert
@@ -131,15 +189,27 @@ export function schwelleneffekt(data = {}, { zusatzBruttoMonat = 0, heute = new 
   const angebot = schwelleAngebot(data, zusatz);
   const basis = { zusatzBruttoMonat: zusatz, nichtGerechnet: NICHT_GERECHNET, ergebnisArt: ERGEBNIS_ART.SCHAETZUNG };
   if (!angebot.angeboten) {
-    return { ...basis, angeboten: false, grund: angebot.grund, zeilen: [], bleibtSofort: null, bleibtSpaeter: null, gesperrt: [] };
+    return { ...basis, angeboten: false, grund: angebot.grund, zeilen: [], bleibtSofort: null, bleibtSpaeter: null, gesperrt: [], hinweise: [] };
   }
 
   const { zeile: abzuege, nettoDelta } = abzuegeZeile(data, zusatz, heute);
   const steuern = steuernZeile(data, nettoDelta);
-  const zeilen = [abzuege, steuern];
+  const neu = profilMitMehrlohn(data, zusatz, nettoDelta);
 
   const gesperrt = [];
+  const hinweise = [];
   if (zahl(data?.finanzen?.childcare) > 0) gesperrt.push('kita');
+
+  // Sozialhilfe: heute oder mit dem Mehrlohn möglich → keine IPV-Zeile (doppelt gezählt) und kein Gesamtbetrag.
+  const sozialhilfe = sozialhilfeMoeglich(calculateSozialhilfe(data)) || sozialhilfeMoeglich(calculateSozialhilfe(neu));
+  if (sozialhilfe) gesperrt.push('sozialhilfe');
+  // Ohne Miete und Prämie kann die Rechnung Sozialhilfe nicht ausschliessen: die Ansicht sagt das.
+  if (!sozialhilfe && !(zahl(data?.wohnen?.rentAmount) > 0) && !(zahl(data?.versicherungen?.kkPremium) > 0)) {
+    hinweise.push('sozialhilfeUngeprueft');
+  }
+
+  const ipv = sozialhilfe ? keineZahl('ipv', ZEITPUNKT.SPAETER, 'sozialhilfe') : ipvZeile(data, neu);
+  const zeilen = [abzuege, steuern, ...(ipv ? [ipv] : [])];
 
   const summe = (zp) => {
     const teil = zeilen.filter((z) => zp.includes(z.zeitpunkt));
@@ -155,5 +225,6 @@ export function schwelleneffekt(data = {}, { zusatzBruttoMonat = 0, heute = new 
     bleibtSofort: summe([ZEITPUNKT.SOFORT]),
     bleibtSpaeter: summe([ZEITPUNKT.SOFORT, ZEITPUNKT.SPAETER]),
     gesperrt,
+    hinweise,
   };
 }
