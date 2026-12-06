@@ -329,6 +329,65 @@ Empfehlung: 1, 2, 3 bauen (dann hat Gesundheit drei Karten), 4 nur als Liste, 5 
 
 ---
 
+## Entscheide Stebler Studios (06.12.2026, Auswahl-Dialog)
+
+- **Adresse und Titel:** `/krank-oder-verunfallt/`, «Krank oder verunfallt: wer zahlt was». ✅
+- **IV:** als Teil 5 dieser Seite. ✅
+- **Atlas-Karten:** alle vier — IV-Rentenquote, Kosten je versicherte Person, Taxpunktwert beim Arzt,
+  Mammografie-Programm (letzteres mit Kennzeichnung «keine Behörde»). ✅
+- **Zahlen:** zuerst «mit Prozenten»; auf Rückfrage (weil `/arbeitslosigkeit/` am 16.11.2026 bewusst
+  ohne Sätze gebaut wurde, Commit f93a1a64f) entschieden: **«Prozente, auch bei Arbeitslosigkeit».** ✅
+  Umsetzung hier: feste Sätze aus dem Gesetz nennen (z. B. Unfall-Taggeld 80 % des versicherten
+  Verdienstes, UVG Art. 17 Abs. 1, für Arbeitslose Abs. 2), keine Frankenbeträge wie den
+  Höchstverdienst; mit `pruefenBis` wie bei `/krankenkasse/`, damit der Test rot wird, wenn niemand
+  nachliest. Der Untertitel darf dann nicht «ohne Zahlen» sagen. **Die Arbeitslosigkeits-Seite
+  bekommt ihre Sätze als eigene Aufgabe** mit eigener Fachprüfung (nicht in dieser Sitzung).
+- **App-Knöpfe:** drei Knöpfe (Teil 2 → `unfallkrankheit`, Teil 3 → `kvg`, Teil 5 → `iv`), **als eigene
+  Aufgabe für alle Erklärseiten** (`build-seiten.mjs`). Bis dahin ein Knopf «Beispiel ansehen» →
+  `unfallkrankheit`. ✅
+- **Zusatzsätze:** alle drei aufnehmen — Zusatzversicherung (VVG Art. 4), Militärversicherung
+  (MVG Art. 1a Abs. 1 Bst. a und n; UVG Art. 3 Abs. 4), Kündigung während Krankheit (OR Art. 336c,
+  **vor dem Bau am Volltext prüfen**, nicht Teil der Fachprüfung vom 30.11.). ✅ Kündigung kommt in
+  Teil 4 «Der Lohn» als kurzer Absatz mit Verweis.
+- **«Was sonst noch dabei sein sollte»:** aufnehmen ✅ — alle **vor dem Bau am Volltext prüfen**,
+  sie waren nicht Teil der Fachprüfung vom 30.11.:
+  - **Berufskrankheit** (UVG Art. 9): krank durch die Arbeit → Unfallversicherung. Teil 1 oder 2.
+  - **Kinder, Schüler, Studierende:** Unfall über die Krankenkasse mit Kostenbeteiligung
+    (KVG Art. 1a Abs. 2 Bst. b). Teil 2.
+  - **Rückfall und Spätfolgen** (UVV Art. 11): Unterlagen aufbewahren. Teil 2 oder FAQ.
+  - **Wagnis und Grobfahrlässigkeit** (UVG Art. 37, 39): Kürzung des Taggelds, ruhig formuliert. Teil 4
+    oder FAQ.
+  - **Krank oder verunfallt im Ausland** (KVG Art. 34 Abs. 2, KVV Art. 36): was die Grundversicherung
+    im Notfall zahlt, wann eine Reiseversicherung hilft. FAQ.
+  - **Jemand anderes ist schuld** (ATSG Art. 72, Rückgriff): die eigene Versicherung zahlt zuerst und
+    holt das Geld bei der verursachenden Seite. FAQ.
+  - **Das eigene Kind ist krank** (OR Art. 329h): Abwesenheit mit Lohn für kurze Zeit je Fall. Teil 4.
+  - **Wer die Rechnung zuerst zahlt** (KVG Art. 42, Tiers garant / Tiers payant): Teil 3.
+
+### Umfang: hier ist Schluss (Empfehlung Claude, 06.12.2026)
+Mit den zwölf Ergänzungen hat die Seite fünf Teile und rund zwölf Fragen. Mehr macht sie für jemanden
+mit Schmerzen oder wenig Energie zu lang. Darum keine weiteren Themen hier; was noch fehlt, gehört auf
+andere Seiten:
+- **Angehörige pflegen** (Betreuungsurlaub, Betreuungsgutschriften) → App-Seite `pflege`, eigene
+  Erklärseite später.
+- **Schwangerschaft und Mutterschaft** → Kandidat «Familie» (eigene Sitzung).
+- **Vorsorgeauftrag, Patientenverfügung** → Kandidat «Vorsorgeauftrag» (eigene Sitzung).
+- **Kündigung während Krankheit ausführlich** → hier nur ein Absatz, ausführlich auf einer Arbeits-Seite.
+
+**Aufteilung beim Bau:** Kern in den fünf Teilen; die Ergänzungen, die nur manche betreffen (Ausland,
+Dritte schuld, Wagnis, Rückfall, Militär), in die Häufigen Fragen, damit der Kern kurz bleibt.
+
+### Wo die vier Karten sonst noch passen (Antwort auf «was würde wo noch Sinn machen?»)
+
+| Karte | auf der Erklärseite | in der App (`VERSTEHEN` / `KANTONSKARTE`) | andere Erklärseiten |
+|---|---|---|---|
+| IV-Rentenquote | Teil 5 | Ablauf `iv` | `/ergaenzungsleistungen/` (neben der EL-Karte) |
+| Kosten je versicherte Person | Teil 3 | `kvg`, Tab Leistungskatalog | `/krankenkasse/` Teil 6 verweist heute auf die Prämienkarte; diese Karte zeigt die Kosten dahinter |
+| Taxpunktwert beim Arzt | Teil 3 | `kvg`, Tab Arztrechnung (dort rechnet die App schon mit dem Wert) | `/krankenkasse/` Teil 4 «Woher kommen die Preise?» |
+| Mammografie-Programm | — (zu speziell für die Leitfrage) | `kvg`, Katalogeintrag Mammografie (zeigt heute schon «je nach Kanton») | keine |
+
+Im Atlas selbst ein neuer Teil «Gesundheit» neben «3. Krankenkasse».
+
 ## (g) Offene Fragen an Stebler Studios
 
 1. **Adresse und Titel:** `/krank-oder-verunfallt/` und «Krank oder verunfallt: wer zahlt was» —
