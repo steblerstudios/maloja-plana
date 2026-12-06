@@ -307,6 +307,27 @@ BFS-Haushaltsbudgeterhebung das nur nach Grossregion — **nicht geprüft**, dar
 7. **Mängel an der Wohnung** (Reparatur verlangen, Mietzins hinterlegen, OR Art. 259a ff.) kommen in der App nicht
    vor. Weglassen (Seite spiegelt nur die App) oder als eigenes späteres Thema vormerken?
 
+### Entscheide Stebler Studios, 06.12.2026 (Auswahl-Dialoge in dieser Sitzung)
+
+**Das ist kein Bau-Ja.** Entschieden sind nur die Fragen; gebaut wird erst auf ein ausdrückliches «bauen».
+
+| # | Frage | Entscheid |
+|---|---|---|
+| 1 | Adresse und Titel | **Ja:** `/mieten/`, «Mieten: Kündigung, Mieterhöhung und Mietbeiträge» |
+| 2 | Leerwohnungsziffer aus der App | **Ja:** aufklappbar im Ablauf «Wohnung gekündigt», Schritt «Nächste Wohnung» (`VerstehenImWerkzeug` mit `karte: 'leer'`) |
+| 3 | Knöpfe in die App mitten in der Seite | **Ja, auch im Text:** Frist ausrechnen → `wohnunggekuendigt` / `mietesteigt`, Mietbeiträge → `mietzins` (dazu der Kopfknopf). Falls `seiten-inhalt.mjs` das heute nicht kann, beim Bau ergänzen — Bauweise dann vorher vorlegen |
+| 4 | Nebenkosten | **Ja, kurz:** zwei Sätze in Teil 4 aus `mieteSteigt.step6Text` / `step6Zahlen` (OR Art. 257a, 257b; VMWG Art. 4) |
+| 5 | Mieterverband | **Ja, mit Einordnung:** «Interessenverband der Mieterinnen und Mieter, Beratung teils nur für Mitglieder», wie die App. Mit oder ohne Link wie die App (`DirektLinks.jsx`) |
+| 6 | Atlas-Karten | **Beide:** Wohneigentumsquote (A) **und** Mietbeiträge-Kachelkarte (B) in den Kantonsatlas. Für B ein eigener Vorbehalt statt des Atlas-Satzes «dunkel heisst höhere Zahl»: zeigt, was Maloja erfasst hat; Gemeinden können zusätzliche Programme haben; «nachfragen» heisst nicht «gibt es nicht» (Rechtsprüfung, Befund 15). Damit hat Wohnen **vier** Karten: Miete, Leerwohnungen, Wohneigentum, Mietbeiträge |
+| 6b | Welche Karte in die App | **Mietbeiträge-Karte** im Mietbeiträge-Rechner zum Aufklappen (`VERSTEHEN.mietzins` bekommt eine zweite Karte neben `miete`); **Wohneigentum nur auf der Website** (Atlas und Mieten-Seite), weil kein Werkzeug dazu passt |
+| 7 | Mängel an der Wohnung | **Späteres Thema vormerken**, nicht auf diese Seite. Neuer Kandidat für die Landkarte «Wo etwas fehlt» (App hat dazu nichts) |
+
+Folgen für den Bau, zusätzlich zu Abschnitt d: `KARTEN_NAME` bekommt `leer: 'Leerwohnungsziffer'` und einen Namen
+für die Mietbeiträge-Karte (zwei Karten an einem Ort brauchen unterscheidbare Titel, a11y-Prüfung 16.11.2026);
+`scripts/seiten/kantonsatlas.mjs` zwei neue Karten mit Legende und Quelle; Mietbeiträge-Karte zieht ihren Stand aus
+`MIETZINS_DATA_VERSION`. Die Abschnitte b bis e oben bleiben als Herleitung stehen; wo sie von dieser Tabelle
+abweichen (e: «B lieber nicht im Atlas»), gilt die Tabelle.
+
 ---
 
 ## Prüfung
