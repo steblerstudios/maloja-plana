@@ -14,7 +14,8 @@
     "lint": "eslint src",
     "test": "vitest",
     "size": "size-limit",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "datenstand": "node scripts/datenstand-pruefen.mjs"
   },
   "size-limit": [
     {

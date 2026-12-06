@@ -33,6 +33,18 @@
 //       Damit sind Familienzulagen und erhaltene Alimente am Gesetz belegt, auch ohne [4].
 //   [5] SVA BL, Seiten «Ordentlicher Anspruch» und «IPV Online-Rechner» (2026): Formular von
 //       Amtes wegen, Frist 1 Jahr; Rechner: «Zwischentotal der steuerbaren Einkünfte 399».
+// ⏳ 2027 geprüft am 29.11.2026: NICHT eingetragen, die Richtprämien 2027 sind nicht publiziert.
+//    · bl.clex.ch/api/de/texts_of_law/362.12 (PVV): aktuelle Version 4361 «in Kraft seit: 01.01.2026
+//      (Beschlussdatum: 18.11.2025)», keine künftige Version — § 5 (Richtprämien) also noch 2026.
+//    · texts_of_law/362.1 (Dekret, 7,75 % und Obergrenzen) und texts_of_law/362 (EG KVG): keine
+//      künftige Version.
+//    · SVA BL, Seiten «Individuelle Prämienverbilligung», «Ordentlicher Anspruch», «Häufige Fragen IPV»
+//      (sva-bl.ch/de/ausgleichskasse/individuelle-praemienverbilligung-ipv…): zu 2027 nur der Satz
+//      zu den Policen 2027, keine Zahlen.
+//    · Medienmitteilungen des Regierungsrats (baselland.ch, über Websuche; die Seite selbst antwortet
+//      curl mit 403): letzte Richtprämien-Mitteilung «Richtprämienerhöhung in der Prämienverbilligung»
+//      vom 12.12.2025 (für 2026). Für 2027 nichts gefunden.
+//    Wiedervorlage: Mitte Dezember 2026 (Vorjahr: Beschluss 18.11.2025, publiziert 12.12.2025).
 // 🛑 KEIN AMTLICHES BERECHNUNGSBEISPIEL GEFUNDEN. Die SVA publiziert nur den Online-Rechner,
 // und der prüft Obergrenze und Anspruch, nicht den Betrag (nicht mit Daten gefüttert). Die
 // Tests rechnen darum gegen den Wortlaut von [1]–[3], nicht gegen ein Beispiel.
