@@ -235,6 +235,21 @@ Datei im Repo mit `pruefenBis`, weil die SEM-Zahlen monatlich wechseln (Vorschla
   alles Übrige (Krankenkasse, AHV, Steuern) bleibt im App-Ablauf `wegzug`, mit Weg dorthin.
 - **G4 Atlas-Karten:** welche der vier bauen? Vorschlag: C, Einbürgerungen, Ausweis F und Arbeit (alle drei nur
   SEM-Daten). Die vierte erst, wenn die BFS-Datei feststeht.
+  **Entschieden 06.12.2026, Stebler Studios («alle vier und dann schauen welche davon in die App»):** alle vier
+  Karten in den Atlas. Für die vierte wird beim Bau die BFS-Datei (ständige Wohnbevölkerung je Kanton) festgelegt
+  und geprüft. Welche Karten zusätzlich in der App erscheinen: Frage G4b.
+- **G4b Karten in der App** (Muster: `VerstehenImWerkzeug` mit `karte` an einem Ablaufschritt, wie bei «Kind» und
+  «Trennung»; dazu die Zeile «Auf der Karte» in `ZUM_VERSTEHEN.behoerden`). Vorschlag Claude:
+
+  | Karte | in der App? | wo | warum |
+  |---|---|---|---|
+  | Ausländische Wohnbevölkerung | ja | `zuzug` Schritt 1 | neutral, hilft beim Ankommen, keine Aussage über die eigene Lage |
+  | Einbürgerungen | ja, mit Satz darunter | `einbuergerung` Schritt 3 (Gesuch bei Gemeinde und Kanton) | zeigt, dass die Kantone verschieden sind; der Satz «Die Karte zeigt nicht, wie leicht oder schwer es in Ihrem Kanton ist» ist Pflicht, sonst liest sie sich als Rangliste |
+  | Niederlassung C | nein, nur Atlas | – | neben «Weg zur C» liest sich der eigene Kantonswert wie eine Prognose |
+  | Ausweis F und Arbeit | nein, nur Atlas | – | auf der Asyl-Seite, neben der eigenen Lage, kann eine tiefe Quote entmutigen; Ursache nicht ablesbar |
+
+  Alle vier stehen ohnehin in `ZUM_VERSTEHEN.behoerden` unter «Auf der Karte» (Link in den Atlas, kein eigener Wert).
+  Entscheid steht aus.
 - **G5 Kantonale Wohndauer:** aus 26 kantonalen Gesetzen als Tabelle erheben (viel Arbeit, 26 Quellen) oder nur
   «zwei bis fünf Jahre» stehen lassen?
 - **G6 Sprachen:** nur Deutsch wie die übrigen Erklärseiten, oder ist das hier die Seite, bei der eine gegengelesene
