@@ -531,6 +531,122 @@ export const SEITEN = [
     ],
     quellen: ['ahvMerkblatt', 'ahvMerkblattFlex'],
   },
+
+  // ─── Dettes, rappel et poursuite (06.12.2026) ─────────────────────────────
+  // SchKG = LP · OR = CO · KVG = LAMal · DBG = LIFD · StGB = CP · ZPO = CPC ·
+  // Zahlungsbefehl = commandement de payer · Rechtsvorschlag = opposition ·
+  // Verlustschein = acte de défaut de biens · Rechtsöffnung = mainlevée ·
+  // Betreibungsferien = féries · Mahngebühr = frais de rappel (wie src/i18n/fr.js).
+  {
+    pfad: 'schulden',
+    titel: 'Dettes, rappel, poursuite : ce que signifient les étapes',
+    beschreibung:
+      'Ce que signifie un rappel, ce qu’est un commandement de payer, quel délai compte, ce qui vous reste en cas de saisie et où trouver de l’aide. Un cadrage calme, sans montants.',
+    brotkrume: 'Dettes et poursuite',
+    vorspann:
+      'En Suisse, une facture impayée ne se retrouve pas du jour au lendemain devant un tribunal. Il y a des étapes : le plus souvent d’abord la facture et un rappel, et seulement ensuite, peut-être, une poursuite auprès de l’office des poursuites. À chaque étape, il existe des voies, et la plupart restent ouvertes si l’on réagit. Cela est réglé dans le code des obligations (CO) et dans la loi fédérale sur la poursuite pour dettes et la faillite (LP) ; tous deux s’appliquent dans toute la Suisse.',
+    quellenHinweis:
+      'Maloja Plana n’a aucun lien avec ces organismes. Le lien ne signifie ni collaboration ni approbation. Tous ne sont pas des autorités : K-Tipp et SRF sont des médias, Dettes Conseils Suisse est une association de services spécialisés. Leurs appréciations ne sont pas des renseignements officiels.',
+    abschnitte: [
+      {
+        titel: 'Le rappel : une relance, pas encore une poursuite',
+        absaetze: [
+          'Un rappel est une relance et met en demeure, mais ce n’est pas encore une poursuite. Une poursuite ne commence qu’avec le commandement de payer de l’office des poursuites (art. 38, al. 2, LP).',
+          'Si une facture est exigible, le rappel vous met en demeure ; si un jour de paiement précis avait été convenu, vous êtes en demeure dès l’expiration de ce jour (art. 102 CO). Dès ce moment, la partie créancière peut exiger un intérêt moratoire (art. 104 CO). Le délai de paiement figurant sur le rappel est fixé par la partie créancière, non par la loi. Qui se manifeste dans ce délai garde ouvertes la plupart des voies.',
+          'Vérifiez le montant, le numéro de facture et la prestation. Si vous avez déjà payé, envoyez le justificatif ; si quelque chose est faux, contestez la créance par écrit. Un rappel n’est d’ailleurs pas obligatoire avant une poursuite : la réquisition de poursuite ne requiert que les indications prévues par la loi (art. 67 LP). La caisse-maladie doit toutefois d’abord envoyer un rappel (art. 64a, al. 1 et 2, LAMal).',
+        ],
+      },
+      {
+        titel: 'Ce qui peut s’ajouter, et ce qui ne le peut pas',
+        absaetze: [
+          'L’intérêt moratoire est autorisé, mais pas d’intérêts moratoires sur les intérêts moratoires (art. 104 et 105, al. 3, CO). Le code des obligations ne prévoit pas de frais de rappel ; ils ne sont en règle générale dus que s’ils ont été convenus au préalable.',
+          'Selon K-Tipp et SRF Kassensturz, les frais de rappel et d’encaissement ne sont en règle générale dus que s’ils ont été convenus au préalable. Un dommage supplémentaire devrait être prouvé par la partie créancière (art. 106 CO) ; en cas de litige, un tribunal tranche. Si une société de recouvrement se manifeste, il vaut la peine de demander la procuration ou la cession. Les frais de sa représentation devant l’office des poursuites ne peuvent pas être mis à votre charge (art. 27, al. 2, LP).',
+          'Les créances privées se prescrivent le plus souvent par dix ans, les loyers ainsi que les factures d’artisans et de médecins par cinq ans (art. 127 et 128 CO). Vous devez invoquer vous-même la prescription (art. 142 CO). Un acompte, une reconnaissance ou une poursuite la fait recommencer à courir (art. 135 CO) ; après une reconnaissance de dette écrite, le nouveau délai est toujours de dix ans (art. 137, al. 2, CO). Les impôts et les arriérés envers la caisse-maladie suivent leurs propres règles.',
+        ],
+      },
+      {
+        titel: 'Loyer, caisse-maladie, impôts, amendes : ici, des règles fixes s’appliquent',
+        absaetze: [
+          'Pour le loyer, la caisse-maladie, les impôts et les amendes, la loi fixe ses propres délais et conséquences. Il vaut donc la peine d’examiner ces factures en premier.',
+          'Loyer : si le loyer est en retard, la partie bailleresse peut fixer par écrit un délai de paiement et menacer de résilier le bail ; pour les habitations et les locaux commerciaux, ce délai est d’au moins trente jours (art. 257d CO). Caisse-maladie : après un rappel et une sommation avec délai supplémentaire, la caisse doit engager une poursuite. Tant que des arriérés sont ouverts, vous ne pouvez en règle générale pas changer de caisse (art. 64a LAMal).',
+          'Impôts : pour l’impôt fédéral direct, l’autorité de perception peut, en cas de rigueur considérable, accorder un délai supplémentaire ou des paiements échelonnés. Une demande de remise n’est examinée que si elle est déposée avant la notification d’un commandement de payer (art. 166 et 167 LIFD). Pour les impôts cantonaux et communaux, le droit cantonal s’applique. Amendes : l’autorité peut ordonner des paiements échelonnés et, sur demande, accorder un délai supplémentaire ; sur demande, un travail d’intérêt général est aussi possible. Si une amende n’est pas payée par la faute de la personne condamnée, une peine privative de liberté de substitution la remplace (art. 35, 79a et 106 CP). Les amendes d’ordre suivent leurs propres règles.',
+        ],
+      },
+      {
+        titel: 'Le commandement de payer : dix jours pour faire opposition',
+        absaetze: [
+          'Un commandement de payer n’est encore ni un jugement ni une inscription au casier judiciaire. Sans opposition dans les dix jours, la partie créancière peut toutefois, au plus tôt vingt jours après la notification, requérir la continuation de la poursuite, le plus souvent la saisie (art. 74 et 88 LP). En cas de doute, adressez-vous dans les dix jours à un service de conseil en matière de dettes.',
+          'Vous formez opposition auprès de l’office des poursuites, oralement ou par écrit, dans les dix jours à compter de la notification (art. 74, al. 1, LP). Elle n’a pas besoin d’être motivée (art. 75, al. 1). Elle peut aussi être formée immédiatement auprès de la personne qui remet le commandement de payer. Si vous ne contestez qu’une partie, indiquez le montant contesté (art. 74, al. 2). Les féries ne suspendent pas le délai ; si son échéance tombe pendant les féries, il est prolongé jusqu’au troisième jour qui suit leur fin, les samedis, dimanches et jours fériés n’étant pas comptés (art. 56 et 63). Pour les dettes de change, des règles propres et plus courtes s’appliquent. Agir plus tôt n’est jamais une erreur.',
+          'Après une opposition, la partie créancière doit, pour continuer, s’adresser à un tribunal ou, s’il s’agit d’autorités ou de la caisse-maladie, passer par une décision (art. 79 à 82). Si la créance s’avère finalement fondée, vous supportez les frais de poursuite et, en plus, le cas échéant, les frais de procès (art. 68, art. 106 CPC).',
+        ],
+      },
+      {
+        titel: 'Au registre : qui voit la poursuite, et pendant combien de temps',
+        absaetze: [
+          'Une poursuite figure au registre des poursuites, pas au casier judiciaire. Seule peut le consulter une personne qui rend vraisemblable un intérêt, par exemple avant la conclusion d’un bail (art. 8a, al. 1 et 2, LP).',
+          'Les tiers voient une poursuite jusqu’à cinq ans après la clôture de la procédure (art. 8a, al. 4). Elle ne leur est pas communiquée si elle est nulle ou a été annulée, si vous avez obtenu gain de cause dans une action en restitution ou si la partie créancière l’a retirée (art. 8a, al. 3, let. a à c). Qui paie peut demander le retrait ; c’est la partie créancière qui décide si elle retire la poursuite.',
+          'Si vous avez formé opposition, vous pouvez demander au plus tôt trois mois après la notification que les tiers ne voient plus la poursuite. L’office impartit alors à la partie créancière un délai de vingt jours pour prouver qu’elle a engagé une procédure d’annulation de l’opposition ; si elle apporte cette preuve, la poursuite reste visible, et elle redevient visible si la preuve est apportée plus tard ou si la poursuite continue (art. 8a, al. 3, let. d). Le Parlement a adopté un renseignement sur les poursuites à l’échelle de la Suisse ; il n’est pas encore en vigueur.',
+        ],
+      },
+      {
+        titel: 'Saisie et minimum vital : ce qui vous reste',
+        absaetze: [
+          'En cas de saisie de salaire, il vous reste ce dont vous et votre famille avez absolument besoin : le minimum vital au sens du droit des poursuites (art. 93, al. 1, LP). L’épargne peut en revanche être saisie.',
+          'Sont notamment insaisissables les objets d’usage personnel indispensables, les prestations d’assistance de l’aide sociale, les rentes de l’AVS et de l’AI ainsi que les prestations complémentaires (art. 92 LP). Le minimum vital est fixé par l’office des poursuites ; ce n’est pas le même chiffre que le forfait pour l’entretien de l’aide sociale.',
+          'Le salaire est saisi pendant un an au plus (art. 93, al. 2). Sur votre demande, l’office fait en outre verser, pendant la saisie, le montant des primes courantes et des participations aux coûts de l’assurance de base prélevé sur le salaire et paie directement la caisse-maladie, dans la mesure où ces montants font partie du minimum vital (art. 93, al. 4).',
+        ],
+      },
+      {
+        titel: 'L’acte de défaut de biens, et la suite',
+        absaetze: [
+          'Si les biens saisis ne suffisent pas, la partie créancière reçoit un acte de défaut de biens. La créance qui en découle se prescrit par vingt ans à compter de sa délivrance, et elle ne porte pas intérêt (art. 149, al. 4, et 149a, al. 1, LP). Une faillite personnelle n’efface pas non plus les dettes (art. 265, al. 2). Avant toute étape, faites-vous conseiller par un service de conseil en matière de dettes.',
+          'Si rien n’était saisissable, le procès-verbal de saisie vaut lui-même acte de défaut de biens ; si les biens ne suffisaient simplement pas, il vaut acte de défaut de biens provisoire (art. 115). Si la créance est payée à l’office des poursuites qui a délivré l’acte de défaut de biens, l’inscription est radiée (art. 149a, al. 2 et 3).',
+          'Outre le conseil, il existe deux voies passant par le tribunal : le règlement amiable des dettes devant le juge du concordat (art. 333) et la déclaration d’insolvabilité, la faillite personnelle. Le tribunal ne la prononce que s’il n’existe aucune perspective de règlement amiable des dettes, et il peut exiger une avance de frais (art. 191, 194, al. 1, et 169). Une faillite personnelle n’efface pas les dettes : sur la base des actes de défaut de biens, une nouvelle poursuite est possible dès qu’il y a de nouveaux biens (art. 265, al. 2). Le Parlement a adopté une procédure d’assainissement pour les particuliers ; elle n’est pas encore en vigueur. Avant chacune de ces étapes, faites-vous conseiller par un service de conseil en matière de dettes.',
+        ],
+      },
+      {
+        titel: 'Quand quelqu’un vous doit de l’argent',
+        absaetze: [
+          'Si quelqu’un vous doit de l’argent, un rappel met cette personne en demeure, pour autant que la créance soit exigible (art. 102, al. 1, CO). Commencez aimablement, fixez un délai clair et envoyez le rappel de manière à pouvoir prouver l’envoi.',
+          'Vous requérez une poursuite par une réquisition de poursuite auprès de l’office des poursuites du domicile de la personne débitrice, par écrit ou oralement (art. 46, al. 1, et 67 LP). Vous avancez les frais ; si la créance est fondée, ils sont finalement à la charge de la personne débitrice (art. 68, al. 1). Vous trouvez l’office compétent par le guichet des poursuites de l’Office fédéral de la justice.',
+          'Si l’autre partie fait opposition, la continuation de la poursuite nécessite une mainlevée devant le tribunal ou une action en justice (art. 79 à 82). Une poursuite pèse aussi sur l’autre personne ; un entretien préalable vaut souvent la peine.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        frage: 'Une poursuite figure-t-elle au casier judiciaire ?',
+        antwort:
+          'Non. Elle figure au registre des poursuites. Les tiers ne la voient que s’ils rendent vraisemblable un intérêt, et au plus jusqu’à cinq ans après la clôture de la procédure ; les tribunaux et les autorités administratives peuvent encore demander des extraits par la suite (art. 8a LP).',
+      },
+      {
+        frage: 'Dois-je payer des frais de rappel ?',
+        antwort:
+          'Le code des obligations ne prévoit pas de frais de rappel. Selon K-Tipp et SRF Kassensturz, les frais ne sont en règle générale dus que s’ils ont été convenus au préalable. Un dommage supplémentaire devrait être prouvé par la partie créancière (art. 106 CO). En cas de litige, un tribunal tranche.',
+      },
+      {
+        frage: 'J’ai manqué les dix jours. Tout est-il perdu ?',
+        antwort:
+          'Pas forcément, mais le temps compte désormais : la partie créancière peut requérir la continuation de la poursuite. Une restitution du délai n’est possible qu’en cas d’empêchement non fautif, sur requête motivée adressée à l’autorité de surveillance ou au tribunal, dans un délai égal au délai échu à compter de la fin de l’empêchement (art. 33, al. 4, LP). D’autres voies restent ouvertes : l’annulation ou la suspension par le tribunal, si vous prouvez par titre que la dette, intérêts et frais compris, a été payée ou qu’un sursis a été accordé (art. 85), l’action en constatation (art. 85a) et la répétition de l’indu dans un délai d’un an (art. 86). Adressez-vous rapidement à un service de conseil en matière de dettes.',
+      },
+      {
+        frage: 'Mon salaire peut-il être saisi en entier ?',
+        antwort:
+          'Non. Seul ce qui dépasse le minimum vital fixé par l’office des poursuites est saisi, et chaque saisie de salaire dure un an au plus (art. 93, al. 1 et 2, LP). Une nouvelle poursuite peut entraîner une nouvelle saisie.',
+      },
+      {
+        frage: 'Quelqu’un peut-il me poursuivre alors que je ne dois rien ?',
+        antwort:
+          'Toute personne peut requérir une poursuite. Elle doit indiquer à l’office des poursuites le titre de la créance ou la cause de l’obligation (art. 67, al. 1, ch. 4, LP). Ce n’est que si vous formez opposition qu’un tribunal ou, s’il s’agit d’autorités ou de la caisse-maladie, une décision tranche si la créance existe (art. 79 à 84). C’est pourquoi l’opposition dans les dix jours est importante. Ensuite, vous pouvez, selon les circonstances, demander que les tiers ne voient plus la poursuite (art. 8a, al. 3, let. d). Contre les mesures de l’office des poursuites, une plainte à l’autorité de surveillance est possible dans les dix jours (art. 17, al. 2). L’autorité de surveillance constate la nullité d’une poursuite même sans plainte (art. 22, al. 1).',
+      },
+      {
+        frage: 'Où trouver un service de conseil en matière de dettes, et combien cela coûte-t-il ?',
+        antwort:
+          'Dettes Conseils Suisse, l’association des services spécialisés, indique les services de votre région. Le coût d’un conseil vous est indiqué par le service lui-même. Le Parlement a décidé qu’à l’avenir, les cantons veilleront à ce que les personnes insolvables puissent se faire conseiller gratuitement lorsqu’il s’agit d’une procédure d’assainissement ou de règlement des dettes ; cette règle du nouvel art. 25 LP n’est pas encore en vigueur.',
+      },
+    ],
+    quellen: ['fedlexSchkg', 'fedlexOr', 'betreibungsschalter', 'schuldenFachstellen', 'ktippMahngebuehren', 'srfInkasso'],
+  },
 ];
 
 export const SONDERSEITEN = [

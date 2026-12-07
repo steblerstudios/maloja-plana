@@ -20,14 +20,20 @@ const quelle = (datei) => fs.readFileSync(path.resolve(__dirname, '..', datei), 
 const t = createT({ de }, 'de', 'sie');
 
 describe('Werkzeuge verlinken ihre Erklärseite', () => {
-  it('sieben Werkzeuge, je eine Erklärseite, die es gibt', () => {
-    expect(ERKLAERSEITE).toEqual({ sozialhilfe: '/sozialhilfe/', tax: '/steuern/', premium: '/praemienverbilligung/', praemien: '/krankenkasse/', ergaenzungsleistungen: '/ergaenzungsleistungen/', alv: '/arbeitslosigkeit/', pensionierung: '/ahv-pensionierung/' });
-    for (const pfad of Object.values(ERKLAERSEITE)) {
-      expect(fs.existsSync(path.resolve(process.cwd(), 'public', pfad.slice(1), 'index.html')), pfad).toBe(true);
+  // Seit 06.12.2026 elf Einträge: vier App-Seiten (Schulden, Mahnung, Zahlungsbefehl, Selbst mahnen) teilen /schulden/.
+  it('elf Werkzeuge und Abläufe, je eine Erklärseite, die es gibt', () => {
+    expect(ERKLAERSEITE).toEqual({ sozialhilfe: '/sozialhilfe/', tax: '/steuern/', premium: '/praemienverbilligung/', praemien: '/krankenkasse/', ergaenzungsleistungen: '/ergaenzungsleistungen/', alv: '/arbeitslosigkeit/', pensionierung: '/ahv-pensionierung/',
+      schulden: '/schulden/', mahnung: '/schulden/', betreibung: '/schulden/', selbstmahnen: '/schulden/#selbst-mahnen' });
+    for (const ziel of Object.values(ERKLAERSEITE)) {
+      const [pfad, anker] = ziel.split('#');
+      const datei = path.resolve(process.cwd(), 'public', pfad.slice(1), 'index.html');
+      expect(fs.existsSync(datei), pfad).toBe(true);
+      if (anker) expect(fs.readFileSync(datei, 'utf8'), ziel).toContain(`id="${anker}"`);
     }
   });
 
-  it.each([['SozialhilfeView.jsx', 'sozialhilfe'], ['TaxCalculator.jsx', 'tax'], ['PremiumSubsidy.jsx', 'premium'], ['PraemienOrientierung.jsx', 'praemien'], ['Ergaenzungsleistungen.jsx', 'ergaenzungsleistungen'], ['AlvRechner.jsx', 'alv'], ['Pensionierung.jsx', 'pensionierung']])(
+  it.each([['SozialhilfeView.jsx', 'sozialhilfe'], ['TaxCalculator.jsx', 'tax'], ['PremiumSubsidy.jsx', 'premium'], ['PraemienOrientierung.jsx', 'praemien'], ['Ergaenzungsleistungen.jsx', 'ergaenzungsleistungen'], ['AlvRechner.jsx', 'alv'], ['Pensionierung.jsx', 'pensionierung'],
+    ['SchuldenManager.jsx', 'schulden'], ['MahnungErhalten.jsx', 'mahnung'], ['BetreibungErhalten.jsx', 'betreibung'], ['SelbstMahnen.jsx', 'selbstmahnen']])(
     '%s zeigt den Link', (datei, view) => {
       expect(quelle(datei)).toContain(`ErklaerseiteLink, { palette, t, view: '${view}' }`);
     });

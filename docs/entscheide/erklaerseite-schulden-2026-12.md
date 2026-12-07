@@ -396,3 +396,67 @@ Noch offen: Beleg «kostenlos» und Warnung vor gewerblichen Schuldensanierern (
 **Beifang für die App** (nicht in dieser Sitzung geändert, nur notiert): `mahnung.step2Verjaehrung` «Anzahlung» →
 «Abschlagszahlung»; `betreibung.step3Text` «nach kantonalen Richtlinien» und «kostenlos und vertraulich» ohne
 Beleg im Gesetz bzw. ohne Quelle.
+
+---
+
+## Gebaut am 06./07.12.2026 — Entscheid und Abweichungen vom Konzept
+
+**Entscheid Stebler Studios, 06.12.2026:** «Ja, mit Vorschlägen». Damit gelten die Vorschläge aus (g):
+Adresse `/schulden/`; Teil «Wenn Ihnen jemand Geld schuldet» drin; Privatkonkurs genannt, ohne Empfehlung,
+mit Beratungshinweis; nur Deutsch freigegeben; **kein Prozentsatz** auf der Seite (Variante A, der Verzugszins
+steht in der App). Frage 4 (Atlas-Karte «Zahlungsbefehle je Kanton») und Frage 5 (Link aus `betreibungsauszug`)
+hatten keinen eindeutigen Vorschlag und sind **nicht** gebaut.
+
+**Was gebaut ist:**
+- `scripts/seiten-inhalt.mjs`: Seite `schulden` (`bundesrecht: true`, `schichten: true`, 8 Teile, 6 Fragen) und
+  vier Quellen (`betreibungsschalter`, `schuldenFachstellen`, `ktippMahngebuehren`, `srfInkasso`).
+- `scripts/seiten/{fr,it,en,rm}.mjs`: Übersetzungen. Sie sind Pflicht, weil der Sprachwächter dieselben Seiten
+  in allen fünf Sprachen verlangt, bleiben aber `noindex` und ausserhalb der Sitemap, bis jemand sie gegenliest.
+  Öffentlich ist nur Deutsch, wie entschieden.
+- `scripts/build-seiten.mjs`: Knopf «Beispiel ansehen» führt nach `#/mahnung`; Erklärseiten dürfen einen eigenen
+  `quellenHinweis` tragen (hier: Medien und Fachverband gekennzeichnet).
+- App: `ErklaerseiteLink` in Mahnung (Schritt 1), Zahlungsbefehl (Schritt 2, bewusst nicht neben der Frist),
+  Selbst mahnen und Schulden-Werkzeug; `ERKLAERSEITE` und `ZUM_VERSTEHEN.finanzen` ergänzt; Beta-Tor-Liste,
+  Vorstellungsseite, Sitemap (erzeugt), Wächtertests.
+
+**Abweichungen vom Konzept:**
+- **Ein Knopf statt Knöpfe je Teil.** Das Bauskript kennt pro Erklärseite nur einen Knopf in die App.
+- **Teile ohne Nummern**, wie auf den übrigen Erklärseiten.
+- **Kein Datum im Seitentext** zu den SchKG-Revisionen vom 19.06.2026: der Wächter «keine Beträge» schlägt bei
+  vierstelligen Zahlen an. Die Seite sagt «beschlossen, noch nicht in Kraft»; das Datum steht im Kommentar.
+- **«Kostenlos» nicht behauptet.** Auf schulden.ch (Startseite, /fachstellen/, /ueber-uns/) fand sich am 06.12.2026
+  kein Beleg. FAQ 6 sagt darum «was eine Beratung kostet, sagt die Stelle» und nennt den neuen SchKG Art. 25
+  (Kantone sorgen künftig für kostenlose Beratung, BBl eli/fga/2026/1768, Referendumsfrist 8.10.2026, noch nicht
+  in Kraft). Die Warnung vor gewerblichen Schuldensanierern fehlt weiter, weil kein Beleg gefunden ist.
+- **Titel** «Schulden und Betreibung: was die Stufen bedeuten» (der längere sprengte die Titelgrenze).
+
+**Rückfrage aus der Übersetzung, geklärt:** Der französische Agent vermutete SchKG Art. 27 *Abs. 3*. Wortlaut
+Fassung 1.1.2026: Art. 27 hat seit 2018 nur zwei Absätze; die Regel steht in Abs. 2. Original richtig.
+
+**Offene Begriffsfragen der Übersetzungen** (für eine spätere Gegenlesung, nicht freigegeben): it «sollecito»
+(App) gegenüber «diffida»/«interpellazione» (CO 102); it «minimo esistenziale» gegenüber App «minimo d’esistenza»;
+rm nutzt LP/CO statt der deutschen Kürzel in `rm.js`; rm hat viele Fachbegriffe mit deutschem Begriff in Klammern.
+
+## Zweite Prüfrunde an der gebauten Seite (07.12.2026)
+
+**rechts-pruefer:** *kein Blocker.* Blocker vom 30.11. umgesetzt, zwei nur teilweise — jetzt nachgezogen:
+Privatkonkurs-Falle (Art. 265 Abs. 2) steht im sichtbaren Kurzsatz und im Bild; «nur wenn vereinbart» bei der
+Mahngebühr steht im sichtbaren Kurzsatz und im Bild. Weiter umgesetzt: Beratungssatz im sichtbaren Kurzsatz des
+Zahlungsbefehls; «Betreibungskosten und zusätzlich allenfalls Prozesskosten»; Art. 8a Abs. 3 Bst. d mit dem
+Wieder-sichtbar-Fall; FAQ 5 mit Art. 22; FAQ 6 eingegrenzt; «setzt in Verzug» in Teil 1; Gesetzestexte SchKG und
+OR als Quellen (`fedlexSchkg`, `fedlexOr`); App-Link aus «Selbst mahnen» springt zum Teil `#selbst-mahnen`.
+Beifang für die App (nicht geändert): `betreibung.step2Text` hat noch die Ratform «… erheben Sie Rechtsvorschlag».
+
+**swiss-precision-pruefer:** *kein Blocker, keine erfundene Zahl, Frist oder Stelle.* Umgesetzt: «kein Verzugszins
+auf Verzugszinsen» (OR 105 Abs. 3 statt allgemeinem Zinseszins-Verbot); FAQ 3 Art. 85 (Aufhebung oder Einstellung
+beim Gericht, Schuld samt Zinsen und Kosten); FAQ 5 Art. 17 Abs. 2 und Art. 22 Abs. 1; FAQ 6 eingegrenzt auf
+Sanierungs- und Schuldenbereinigungsverfahren (Wortlaut BBl 2026/1768 Art. 25); Ablauf-Kommentar ergänzt um
+«zahlungsbefehl» und FAQ 5 (1767 ändert Art. 72, 74; 1768 ändert Art. 81, 191). Kann-Punkte ebenfalls umgesetzt:
+Art. 191 Abs. 2 und Kostenvorschuss, Wechselschulden, Rechtsvorschlag beim Überbringer, «Nach zwanzig Tagen»,
+Art. 149a Abs. 3 (Löschung von selbst), FAQ 1 (Behörden nach fünf Jahren), FAQ 4 (je Pfändung ein Jahr).
+**Nicht umgesetzt:** das sichtbare Prüfdatum «November 2026» ist eine Konstante für alle Erklärseiten (`GEPRUEFT`);
+sie nur wegen dieser Seite auf Dezember zu setzen, würde für die übrigen Seiten eine Prüfung behaupten.
+
+**Erklärseiten haben kein `pruefenBis`.** Der Merker für die SchKG-Revisionen steht als Kommentar über dem Eintrag
+in `seiten-inhalt.mjs` und hier. Sobald der Bundesrat das Inkrafttreten bestimmt: Teile «zahlungsbefehl»,
+«register», «verlustschein» und FAQ 5 und 6 neu lesen.
