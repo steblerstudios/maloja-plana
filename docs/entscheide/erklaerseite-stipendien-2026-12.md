@@ -1,6 +1,7 @@
 # Erklärseite «Stipendien» · Konzept · 06.12.2026
 
-**Stand:** Konzept, nicht gebaut. Gebaut wird erst nach ausdrücklichem Ja von Stebler Studios.
+**Stand:** Konzept, nicht gebaut. Offene Fragen am 07.12.2026 entschieden (Abschnitt «Entscheide» unten).
+Gebaut wird erst, wenn Stebler Studios ausdrücklich «bauen» sagt.
 **Herkunft:** Kandidat 9 von 10 aus der Landkarte, Teil «Wo etwas fehlt»
 ([`app-ueberblick-2026-11.md`](app-ueberblick-2026-11.md), 30.11.2026): Bereich Arbeit, 13 Verweise im Code,
 spiegelt die App-Seiten `stipendien` (Werkzeug, `src/StipendienView.jsx`) und `lehre` (Ablauf, `src/Lehre.jsx`).
@@ -279,6 +280,23 @@ Daten für Karte 1 würden als `scripts/daten/kantonsatlas/stipendien.json` abge
 6. **Kleine Korrektur in der App** (`stip.who.foreigner5y`, `stip.resultEligible`, Artikel in `stip.source`):
    mitnehmen, wenn die Seite gebaut wird, oder getrennt?
 7. **Sprachen:** wie die anderen Erklärseiten zuerst nur deutsch?
+
+## Entscheide Stebler Studios · 07.12.2026
+
+Vorgelegt im Auswahl-Dialog (zwei Dialoge, je mit Empfehlung), auf Bitte der Sitzung «Erklärseiten-Matrix».
+Antworten wörtlich wie ausgewählt:
+
+| # | Frage | Entscheid | Folge fürs Bauen |
+|---|---|---|---|
+| 1 | Adresse | **`/stipendien/`** (Empfehlung) | Pfad `stipendien`; Titel «Stipendien: Geld für die Ausbildung» bleibt Arbeitstitel |
+| 2 | Zahlen | **«Regeln und Franken»** (nicht die Empfehlung) | Feste Regeln (Alterslimite mind. 35, Stipendium mind. zwei Drittel, zwei Semester) **und** die Konkordatsbeträge 12 000 / 16 000 Fr. sowie 4 000 Fr. pro Kind, jeweils ausdrücklich als *tiefster erlaubter Höchstbetrag fürs Kantonsrecht* beschriftet, mit BFS-Durchschnitt/Median daneben. Bewusst anders als «Krank oder verunfallt» (06.12.: Prozente ja, Franken nein). Vor dem Bau klären, ob die Konferenz der Vereinbarungskantone die Beträge an die Teuerung angepasst hat (Art. 15 Abs. 3) |
+| 3 | Lehre auf der Seite | **Ja, als Teil 5** (Empfehlung) | Teil 5 wie oben, mit Wegfall-Bedingung der Ausbildungszulage |
+| 4 | Atlas-Karten | **Beide** (Empfehlung) | Karte «Stipendienquote» (BFS T2, 2025) mit Lesehilfe und Median; Karte «Ausbildungszulage» (BSV 2026, `familienzulagen.json` Feld `ausb`). Bereich Ausbildung & Arbeit dann mit vier Karten |
+| 5 | Kantone ohne Konkordat (AI, NW, SO, SZ) | **Vorspann + wo es zählt** (Empfehlung) | Ein Satz im Vorspann (laut Fachprüfer zwingend), sonst nur bei Unterschieden, etwa Alterslimite |
+| 6 | App-Ungenauigkeiten (`de.js:44`, `stip.who.foreigner5y`, `stip.resultEligible`, Artikel in `stip.source`) | **Mit dem Bau der Seite** (Empfehlung) | Teil des Bau-Auftrags, in allen fünf Sprachen |
+| 7 | Sprachen | **Gleich alle fünf** (nicht die Empfehlung) | de, fr, it, en, rm beim Erscheinen. Anders als die übrigen Erklärseiten (bisher nur deutsch, `ErklaerseiteLink.jsx` Kopfkommentar). Braucht Übersetzung und Gegenlesen je Sprache (`copy-pruefer`, Ton-Parität), Quellen-Einträge mit `sprachen`/`texte` wie `arbeitSwiss`, und klären, wie die App-Links auf die Sprachfassung zeigen (heute immer deutsch) |
+
+**Gebaut wird erst, wenn Stebler Studios ausdrücklich «bauen» sagt.** Nichts gepusht.
 
 ## Prüfungen
 
