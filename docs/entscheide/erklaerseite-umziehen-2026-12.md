@@ -371,7 +371,12 @@ die Landkarte es dem Bereich Wohnen zuordnet und die App es in Wohnen führt. Fr
 
 ## (g) Offene Fragen an Stebler Studios
 
-1. **Eine Seite oder zwei?** «Umziehen» und «Mieten» getrennt (Empfehlung) oder eine gemeinsame Seite «Wohnen»?
+1. ~~**Eine Seite oder zwei?**~~ **Entschieden 07.12.2026: zwei Seiten.** Stebler Studios im Auswahl-Dialog der
+   Sitzung «Mieten», Antwort «Zwei Seiten» (gemeldet von jener Sitzung; Konzept dort:
+   `docs/entscheide/erklaerseite-mieten-2026-12.md` auf Zweig `claude/erklaer-mieten-3deaf9`). Die Abgrenzung aus
+   (f) übernimmt «Mieten» unverändert; dort bleibt zu Selbst-Kündigen, Ersatzmieter, Abgabe und Kaution ein Satz
+   mit Link auf `/umziehen/`. `/mieten/` wird gebaut und trägt `['/mieten/', 'Mieten']` in
+   `ZUM_VERSTEHEN.wohnen.seiten` ein; der Eintrag für `/umziehen/` kommt dort dazu, nichts wird überschrieben.
 2. **Wohin gehört «Zusammenziehen ohne Trauschein»?** Als Teil 8 hier (Empfehlung, weil die App es unter
    Wohnen führt) oder auf die Seite «Familie und Geld»?
 3. **Adresse:** `/umziehen/` oder `/umzug/`?
@@ -420,6 +425,10 @@ OR 257e/266c/266l/266m/266o/267/270/544, ZGB 378; kein Widerspruch zu den App-Te
 der fertigen Seite. Die Amtsseiten (ch.ch, Post) hat der Fachprüfer nicht selbst gelesen, nur die Recherche.
 
 **Nicht gelesen:** die Notizen der anderen Sitzungen im gemeinsamen Notizordner (liegt ausserhalb der erlaubten
-Ordner, Zugriff gesperrt). Die Sitzung «Mieten» ist am 06.12.2026 als abgebrochen gelistet, ein Konzept von ihr
-liegt auf keinem Zweig. Die Abgrenzung in (f) ist darum aus der Landkarte abgeleitet und muss abgeglichen werden,
-sobald es das Mieten-Konzept gibt.
+Ordner, Zugriff gesperrt).
+
+⟨korrigiert 07.12.2026, der alte Satz bleibt als Beleg⟩ Hier stand: «Die Sitzung ‹Mieten› ist am 06.12.2026 als
+abgebrochen gelistet, ein Konzept von ihr liegt auf keinem Zweig.» **Das stimmte nicht:** das Mieten-Konzept liegt
+auf `claude/erklaer-mieten-3deaf9` (ich hatte nur die Zweige mit `erklaer-` gezählt, die beim Messen schon da
+waren). Abgeglichen 07.12.2026: Mieten verweist bei Selbst-Kündigen (dort Teil 6/FAQ 5) und bei «später Umziehen»
+auf diese Seite; Anfangsmietzins (OR Art. 270) liegt dort. Keine Widersprüche zu (f).
