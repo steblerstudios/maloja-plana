@@ -39,6 +39,8 @@ export const KANTONSKARTE = {
   sozialhilfe: '/kantonsatlas/#karte-sozialhilfe',
   ergaenzungsleistungen: '/kantonsatlas/#karte-el',
   stundenlohn: '/kantonsatlas/#karte-mindestlohn', // 14.11.2026
+  // Gesundheit (07.12.2026): nur die Karte, mit der das Werkzeug selbst rechnet (Arztrechnung).
+  kvg: '/kantonsatlas/#karte-taxpunkt',
 };
 
 const linkStil = (palette) => ({ color: palette.skyDeep || palette.text, fontWeight: weight.medium, textDecoration: 'underline', textUnderlineOffset: '2px' });
@@ -58,7 +60,7 @@ export const ErklaerseiteLink = ({ palette, t, view }) => {
 // Dieselbe Zuordnung wie im Organigramm (docs/design/seiten-architektur-organigramm.html): Erklärseiten zu
 // einem Thema an ihrem Kapitel, die Karten des Kantonsatlas nach Thema. Behörden hat weder Erklärseite
 // noch Karte — dort steht keine Zeile. Gesundheit (Kapitelschlüssel `notfall`) hat seit 06.12.2026 die
-// Seite «Krank oder verunfallt»; die vier Atlas-Karten dazu sind entschieden, aber noch nicht gebaut. Namen deutsch wie im Beta-Tor; die Kartennamen sind die
+// Seite «Krank oder verunfallt» und seit 07.12.2026 vier Atlas-Karten im Teil «Gesundheit». Namen deutsch wie im Beta-Tor; die Kartennamen sind die
 // Titel über den Karten (Wächter appZurErklaerseite.test.js vergleicht sie mit der Seite).
 // Steht UNTER «Passend zu diesem Bereich», weil dort laut Regel nur Ziele in der App stehen, und nicht oben,
 // weil der Vorspann vor dem Inhalt am 27.09.2026 bewusst entfiel.
@@ -76,7 +78,10 @@ export const ZUM_VERSTEHEN = {
     karten: [[ATLAS + 'praemie', 'Prämie Erwachsene'], [ATLAS + 'lastnachipv', 'Prämienlast nach Verbilligung'], [ATLAS + 'el', 'Ergänzungsleistungen zur AHV']],
   },
   ausbildung: { seiten: [['/arbeitslosigkeit/', 'Arbeitslosigkeit']], karten: [[ATLAS + 'alq', 'Arbeitslosenquote']] },
-  notfall: { seiten: [['/krank-oder-verunfallt/', 'Krank oder verunfallt']], karten: [] },
+  notfall: {
+    seiten: [['/krank-oder-verunfallt/', 'Krank oder verunfallt']],
+    karten: [[ATLAS + 'ivquote', 'IV-Rentenquote'], [ATLAS + 'okpkosten', 'Kosten der Grundversicherung je Person'], [ATLAS + 'taxpunkt', 'Taxpunktwert beim Arzt'], [ATLAS + 'mammografie', 'Mammografie-Programm']],
+  },
 };
 
 const kleinerLink = (palette, t, href, name) => React.createElement(ExternerLink, {

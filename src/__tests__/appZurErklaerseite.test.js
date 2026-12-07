@@ -52,9 +52,9 @@ describe('Werkzeuge verlinken ihre Erklärseite', () => {
     const atlas = fs.readFileSync(path.resolve(process.cwd(), 'public', 'kantonsatlas', 'index.html'), 'utf8');
     const WERKZEUGE = [['PraemienOrientierung.jsx', 'praemien'], ['PremiumSubsidy.jsx', 'premium'], ['TaxCalculator.jsx', 'tax'],
       ['MietzinsOrientierung.jsx', 'mietzins'], ['AlvRechner.jsx', 'alv'], ['SozialhilfeView.jsx', 'sozialhilfe'], ['Ergaenzungsleistungen.jsx', 'ergaenzungsleistungen'],
-      ['Stundenlohn.jsx', 'stundenlohn']]; // Stundenlohn seit 14.11.2026
+      ['Stundenlohn.jsx', 'stundenlohn'], ['KVGLeistungen.jsx', 'kvg']]; // Stundenlohn seit 14.11.2026, KVG (Taxpunktwert) seit 07.12.2026
 
-    it('acht Werkzeuge, jedes Ziel ist eine Karte, die auf der Seite steht', () => {
+    it('neun Werkzeuge, jedes Ziel ist eine Karte, die auf der Seite steht', () => {
       expect(Object.keys(KANTONSKARTE).sort()).toEqual(WERKZEUGE.map(([, v]) => v).sort());
       for (const ziel of Object.values(KANTONSKARTE)) {
         expect(ziel, ziel).toMatch(/^\/kantonsatlas\/#karte-[a-z]+$/);
@@ -101,7 +101,8 @@ describe('Werkzeuge verlinken ihre Erklärseite', () => {
       for (const [href] of alle.flatMap((z) => z.seiten)) expect(fs.existsSync(path.resolve(process.cwd(), 'public', href.slice(1), 'index.html')), href).toBe(true);
       const karten = alle.flatMap((z) => z.karten);
       // Wohnen seit 20.11.2026 ohne Atlas-Links: Miete und Leerwohnungen stehen als Bilder im Kapitel (Dreier-Set).
-      expect(karten.length).toBe(8);
+      // Gesundheit seit 07.12.2026 mit vier Karten.
+      expect(karten.length).toBe(12);
       for (const [href, name] of karten) expect(kopf(href.split('#')[1]), href).toBe(name);
     });
 

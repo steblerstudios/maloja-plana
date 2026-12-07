@@ -522,3 +522,33 @@ die wichtigsten:
 **Bewusst nicht eingearbeitet:** OR Art. 329i (schwer krankes Kind, ändert 1.7.2027) → Seite `pflege`;
 Einsprache bei Unfall- und Krankenversicherung (ATSG Art. 52) → spätere Ergänzung; ein Satz, dass die
 Gerichte die Lohnfortzahlung je nach Kanton verschieden rechnen → ohne geprüfte Quelle weggelassen.
+
+## Atlas-Teil «Gesundheit» gebaut (07.12.2026)
+
+Vier Karten in `/kantonsatlas/`, Teil «9. Gesundheit» (Befunde neu Teil 10), Farbe Hagebutte (Farbe des
+Lebensbereichs Gesundheit, `src/data/lebensbereiche.js`; vier Stufen mit derselben Leuchtdichte wie die
+Heidelbeere, Wächter `atlasStufenAbstand.test.js`).
+
+| Karte | Daten | Herkunft |
+|---|---|---|
+| IV-Rentenquote | `iv_quote.json` (neu im Kantonsatlas-Repo, Commit `4ac51e9`, per `kantonsatlas-abgleich.mjs` übernommen) | BSV, Kantonsgrafik Dez. 2025 (Datawrapper-Datensatz), IV-Statistik 2025 (Schweiz 4,17 %, Definition) |
+| Kosten der Grundversicherung je Person | `okp_kosten.json` (ebenso) | BAG EFIND 2024, Tabelle 1.1 (brutto; netto liegt daneben) |
+| Taxpunktwert beim Arzt | App-Daten `TAXPUNKTWERT` (`src/data/kvgLeistungen.js`) | je Kanton die Belege aus `TAXPUNKTWERT_QUELLEN`; die 8 Kantone ohne Beleg 2026 schraffiert, ohne Stufe, in der Tabelle getrennt unten |
+| Mammografie-Programm | App-Daten `MAMMO_KANTONE_OHNE_PROGRAMM` | Swiss Cancer Screening (Dachverband, keine Behörde), nachgeprüft 29.11.2026 |
+
+Verdrahtet: Brillen (Person: Mammografie; Kanton: IV, Kosten, Taxpunkt; Stiftung: IV), Werkzeug-Link
+Taxpunkt → `kvg`, App `KANTONSKARTE.kvg` → Taxpunkt-Karte, `ZUM_VERSTEHEN.notfall` mit allen vier Karten.
+**Nicht gebaut:** die aufklappbare Karte direkt im Werkzeug (`VERSTEHEN`, `src/data/kantonskarten.js` über
+`scripts/app-verstehen.mjs`).
+
+**Geprüft:** Fachprüfung (`swiss-precision-pruefer`): alle Werte 1:1 mit den Rohquellen (26 Kantone + CH),
+KVG-Satz am Volltext richtig; eingearbeitet: Definition «ständige Wohnbevölkerung bis zum AHV-Alter» ohne
+«alle», Kostenlegende mit Spitalbeitrag und KVG Art. 49a, Arztrechnung nur für ärztliche Leistungen,
+Hinweis «meist vorläufig festgesetzt», BL und JU «nicht gesichert», richtige Herausgeber LU, UR, OW, NW, SZ,
+SO-Gruppe, Vorbehalt ohne Gegenbehauptung, erster Satz nicht mehr «überall dieselben Ansprüche», KVG als
+Quelle. Sozio-Prüfung (`sozio-pruefer`): kein Blocker; eingearbeitet: Kostenkarte zeigt Kosten, nicht
+«was die Kasse bezahlte»; Altersvorbehalt auch bei den Kosten; Renten ins Ausland und Versicherte im
+Ausland fehlen (genannt); IV-Rente als Versicherungsleistung, Brillen-Fragen «Sozialleistungen und Renten»;
+Taxpunkt-Tabelle ohne stille Rangliste. **Offen:** untere Altersgrenze der «versicherten Bevölkerung» beim
+BSV klären; Altersgruppe der Mammografie-Programme und Einladung per Brief an der Quelle belegen; prüfen,
+ob EFIND 2025 erschienen ist.
