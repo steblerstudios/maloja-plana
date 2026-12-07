@@ -67,15 +67,15 @@ export const TODESFALL = {
       id: 'erste-tage',
       titel: '1. Die ersten Tage: was wirklich eilt',
       bild: `<ol class="zeit kern" role="list" aria-label="Was wann ansteht">
-        <li><span class="jahr">Zwei Tage</span><span class="was">den Tod dem Zivilstandsamt melden; im Spital oder Heim macht das die Einrichtung</span></li>
-        <li><span class="jahr">Sofort</span><span class="was">ein gefundenes Testament der Behörde abgeben</span></li>
-        <li><span class="jahr">Ein Monat</span><span class="was">wenn nötig eine amtliche Liste der Schulden verlangen (öffentliches Inventar)</span></li>
-        <li><span class="jahr">Drei Monate</span><span class="was">wenn nötig die Erbschaft ausschlagen, also nicht annehmen</span></li>
+        <li><span class="jahr">Zwei Tage</span> <span class="was">den Tod dem Zivilstandsamt melden; im Spital oder Heim macht das die Einrichtung</span></li>
+        <li><span class="jahr">Sofort</span> <span class="was">ein gefundenes Testament der Behörde abgeben</span></li>
+        <li><span class="jahr">Ein Monat</span> <span class="was">wenn nötig eine amtliche Liste der Schulden verlangen (öffentliches Inventar)</span></li>
+        <li><span class="jahr">Drei Monate</span> <span class="was">wenn nötig die Erbschaft ausschlagen, also nicht annehmen</span></li>
       </ol>`,
       kurz: 'Eilig sind nur zwei Dinge: den Tod melden und ein gefundenes Testament abgeben. Alles andere hat mehr Zeit; zwei Fristen stehen in Teil 3. [[q:zstv]] [[q:zgb]]',
       wege: [
-        { href: appBeispiel('bestattung'), text: 'Bestattung organisieren (App)' },
-        { href: appBeispiel('briefe'), text: 'Brief: einen Todesfall mitteilen (App)' },
+        { href: appBeispiel('bestattung'), text: 'Bestattung organisieren (in der App, Beispiel)' },
+        { href: appBeispiel('briefe'), text: 'Brief: einen Todesfall mitteilen (in der App, Beispiel)' },
         { href: '#fristen', text: 'Die zwei Fristen' },
       ],
       html: `
@@ -90,9 +90,9 @@ export const TODESFALL = {
       bild: `<div class="kern">
         <p class="unter" id="staemme">Wer erbt, in dieser Reihenfolge:</p>
         <ol class="zeit" role="list" aria-labelledby="staemme">
-          <li><span class="jahr">Zuerst</span><span class="was">die Kinder, an ihrer Stelle Enkel und Urenkel</span></li>
-          <li><span class="jahr">Sonst</span><span class="was">die Eltern, an ihrer Stelle Geschwister und deren Kinder</span></li>
-          <li><span class="jahr">Sonst</span><span class="was">die Grosseltern, an ihrer Stelle deren Nachkommen</span></li>
+          <li><span class="jahr">Zuerst</span> <span class="was">die Kinder, an ihrer Stelle Enkel und Urenkel</span></li>
+          <li><span class="jahr">Sonst</span> <span class="was">die Eltern, an ihrer Stelle Geschwister und deren Kinder</span></li>
+          <li><span class="jahr">Sonst</span> <span class="was">die Grosseltern, an ihrer Stelle deren Nachkommen</span></li>
         </ol>
         <p class="unter">Daneben erbt die Ehepartnerin oder der Ehepartner, wenn es sie oder ihn gibt.</p>
       </div>`,
@@ -108,14 +108,14 @@ export const TODESFALL = {
     {
       id: 'fristen',
       titel: '3. Annehmen oder ausschlagen: die wichtigen Fristen',
-      bild: `<ul class="irrtum kern" role="list">
+      bild: `<ul class="irrtum kern" role="list" aria-label="Häufige Irrtümer">
         <li><span class="falsch"><span class="sr-only">Irrtum: </span>Wer nichts unternimmt, hat mit der Erbschaft nichts zu tun.</span><span class="richtig"><span class="sr-only">Richtig: </span>Wer nichts erklärt, nimmt die Erbschaft an, auch mit den Schulden.</span></li>
         <li><span class="falsch"><span class="sr-only">Irrtum: </span>Die amtliche Liste der Schulden schützt vor allen Schulden.</span><span class="richtig"><span class="sr-only">Richtig: </span>Für die aufgelisteten Schulden haftet man nach der Annahme weiter, für nicht angemeldete in der Regel nicht.</span></li>
       </ul>`,
       kurz: 'Sie haben Zeit zu entscheiden, ob Sie die Erbschaft annehmen. Wer annimmt, übernimmt auch die Schulden. Ausschlagen ist innert drei Monaten möglich. [[q:zgb]]',
       wege: [
-        { href: appBeispiel('todesfall'), text: 'Frist in den Kalender eintragen (App)' },
-        { href: appBeispiel('schulden'), text: 'Schulden ordnen (App)' },
+        { href: appBeispiel('todesfall'), text: 'Frist in den Kalender eintragen (in der App, Beispiel)' },
+        { href: appBeispiel('schulden'), text: 'Schulden ordnen (in der App, Beispiel)' },
       ],
       html: `
         <p>Mit dem Tod geht die Erbschaft von selbst auf die Erbinnen und Erben über, mit dem Vermögen und mit den Schulden. Die Schulden werden zu ihren eigenen Schulden. Jede Erbin und jeder Erbe haftet für den ganzen Betrag, auch mit dem eigenen Geld. [[q:zgb]]</p>
@@ -144,10 +144,10 @@ export const TODESFALL = {
       id: 'testament',
       titel: '4. Testament, Erbbescheinigung und Erbengemeinschaft',
       bild: `<ol class="zeit kern" role="list" aria-label="Vom Testament zur Teilung">
-        <li><span class="jahr">Abgeben</span><span class="was">das Testament bei der Behörde</span></li>
-        <li><span class="jahr">Eröffnen</span><span class="was">die Behörde tut das innert eines Monats</span></li>
-        <li><span class="jahr">Ausweisen</span><span class="was">mit der Erbbescheinigung</span></li>
-        <li><span class="jahr">Teilen</span><span class="was">gemeinsam, oder auf Verlangen einer Erbin, eines Erben</span></li>
+        <li><span class="jahr">Abgeben</span> <span class="was">das Testament bei der Behörde</span></li>
+        <li><span class="jahr">Eröffnen</span> <span class="was">die Behörde tut das innert eines Monats</span></li>
+        <li><span class="jahr">Ausweisen</span> <span class="was">mit der Erbbescheinigung</span></li>
+        <li><span class="jahr">Teilen</span> <span class="was">gemeinsam, oder auf Verlangen einer Erbin, eines Erben</span></li>
       </ol>`,
       kurz: 'Bis zur Teilung gehört die Erbschaft allen Erbinnen und Erben zusammen, und sie entscheiden gemeinsam. [[q:zgb]]',
       wege: [{ href: '#fragen', text: 'Häufige Fragen' }],
@@ -168,8 +168,8 @@ export const TODESFALL = {
       </div>`,
       kurz: 'Hinterbliebene können Renten der AHV und der Pensionskasse erhalten. Kinder erhalten eine Waisenrente. Anmelden müssen Sie sich selbst. [[q:ahvg]] [[q:bvg]]',
       wege: [
-        { href: appBeispiel('vorsorge'), text: 'Vorsorge ansehen (App)' },
-        { href: appBeispiel('situationen'), text: 'Situation Halbwaise (App)' },
+        { href: appBeispiel('vorsorge'), text: 'Vorsorge ansehen (in der App, Beispiel)' },
+        { href: appBeispiel('situationen'), text: 'Situation Halbwaise (in der App, Beispiel)' },
         { href: '/ergaenzungsleistungen/', text: 'Ergänzungsleistungen' },
       ],
       html: `
@@ -200,7 +200,7 @@ export const TODESFALL = {
         </ul>
       </div>`,
       kurz: 'Der Lohn läuft noch ein bis zwei Monate weiter, wenn eine Ehepartnerin, ein Ehepartner oder minderjährige Kinder da sind. Die Miete können die Erbinnen und Erben vorzeitig kündigen. [[q:or]]',
-      wege: [{ href: '/steuern/', text: 'Steuern' }],
+      wege: [{ href: '/steuern/', text: 'Steuern erklärt' }],
       html: `
         <h3>Lohn</h3>
         <p>Das Arbeitsverhältnis endet mit dem Tod der angestellten Person. Der Betrieb zahlt den Lohn noch einen Monat weiter, nach fünf Dienstjahren zwei Monate, gerechnet ab dem Todestag. Voraussetzung ist, dass die verstorbene Person eine Ehepartnerin, einen Ehepartner oder minderjährige Kinder hinterlässt. Gibt es niemanden davon, gilt das für Personen, gegenüber denen die verstorbene Person eine Unterstützungspflicht erfüllt hat. [[q:or]]</p>
@@ -214,10 +214,10 @@ export const TODESFALL = {
     {
       id: 'fragen',
       titel: '7. Häufige Fragen',
-      bild: '',
-      kurz: 'Fünf Fragen, die oft gestellt werden, mit kurzen Antworten.',
-      wege: [{ href: '#erste-tage', text: 'Zurück zu den ersten Tagen' }],
-      html: `
+      // a11y-Prüfung 07.12.2026: Die Fragen stehen sichtbar im Bild-Teil, nicht im zugeklappten «Ausführlich
+      // lesen» — sonst findet sie niemand über die Überschriften oder die Suche im Browser.
+      bild: `<div class="fragen">
+        <p>Fünf Fragen, die oft gestellt werden, mit kurzen Antworten.</p>
         <h3>Muss ich die Schulden der verstorbenen Person bezahlen?</h3>
         <p>Ja, wenn Sie die Erbschaft vorbehaltlos annehmen. Sie können sie auch ausschlagen, unter öffentlichem Inventar annehmen (dann haften Sie für die aufgelisteten Schulden weiter, auch mit eigenem Geld) oder die amtliche Liquidation verlangen (das geht nicht, solange eine Miterbin oder ein Miterbe annimmt). [[q:zgb]]</p>
         <p>Wer ausschlägt, haftet in der Regel nicht. Eine Ausnahme: War die verstorbene Person zahlungsunfähig, haftet man ihren Gläubigern für das, was man in den letzten fünf Jahren vor dem Tod von ihr erhalten hat und bei einer Teilung ausgleichen müsste, zum Beispiel eine Abtretung von Vermögen oder einen Erlass von Schulden. Wer dabei gutgläubig war, haftet nur, soweit er oder sie noch bereichert ist. [[q:zgb]]</p>
@@ -228,7 +228,12 @@ export const TODESFALL = {
         <h3>Wie viel Zeit habe ich?</h3>
         <p>Die amtliche Liste der Schulden (öffentliches Inventar) muss innert eines Monats verlangt werden, ausschlagen kann man innert drei Monaten. [[q:zgb]] Vieles andere hat Zeit.</p>
         <h3>Wo melde ich die Hinterlassenenrente an?</h3>
-        <p>Bei der Ausgleichskasse, bei der die verstorbene Person zuletzt AHV-Beiträge bezahlt hat. Hat sie keine bezahlt, bei der kantonalen Ausgleichskasse oder ihrer Zweigstelle. Dafür gibt es ein Anmeldeformular. [[q:merkblatt]]</p>`,
+        <p>Bei der Ausgleichskasse, bei der die verstorbene Person zuletzt AHV-Beiträge bezahlt hat. Hat sie keine bezahlt, bei der kantonalen Ausgleichskasse oder ihrer Zweigstelle. Dafür gibt es ein Anmeldeformular. [[q:merkblatt]]</p>
+      </div>`,
+      kurz: 'Ausführlicher, mit allen Ausnahmen, stehen die Antworten in den Teilen 2 bis 5.',
+      wege: [{ href: '#erste-tage', text: 'Zurück zu den ersten Tagen' }],
+      html: `
+        <p>Die Quellen zu jeder Antwort stehen unten unter «Quellen»; die hochgestellten Nummern führen dorthin.</p>`,
     },
   ],
   // Externe Quellen als nummerierte Belege ([[q:schluessel]] im Text). Fedlex rendert

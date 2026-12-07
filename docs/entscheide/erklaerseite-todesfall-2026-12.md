@@ -430,3 +430,17 @@ Ablauf Todesfall in der App erscheint in Schritt 1 (dunkel geprüft).
   Partnerschaft ebenfalls wie ein Witwer (ATSG Art. 13a Abs. 2); die allgemeine Regel im Vorspann hätte hier
   falsch gelesen werden können. Eingefügt.
 - Nach dem letzten Bau: Seiten-Tests 555 von 555 grün.
+
+**Barrierefreiheit, 07.12.2026** (a11y-pruefer gegen WCAG 2.1 AA, nachgeholt auf Bitte der Sitzung «Erklärseiten-Matrix»):
+**freigegeben, keine Blocker.** Kontraste der Bereichsfarbe Basis gerechnet: alle Textpaare über 4.5:1 (knappstes
+4.99:1, Belegziffern auf der `.merke`-Fläche, hell), alle Nicht-Text-Paare über 3:1. Umgesetzt auf dieser Seite:
+- Häufige Fragen sichtbar statt im zugeklappten «Ausführlich lesen» (sonst nicht über Überschriften und Suche
+  auffindbar, WCAG 2.4.6).
+- Wege in die App angekündigt: «(in der App, Beispiel)» statt «(App)».
+- `ul.irrtum` mit `aria-label="Häufige Irrtümer"`; Leerzeichen zwischen `.jahr` und `.was` (Lesemodus ohne CSS);
+  Weg «Steuern» → «Steuern erklärt».
+Nicht auf dieser Seite, weil es den gemeinsamen Rahmen aller Hintergrundseiten betrifft (`scripts/build-seiten.mjs`,
+`hintergrundBauen`), als Folgearbeit vermerkt: die sieben Aufklapper heissen alle gleich «Ausführlich lesen, mit
+Ausnahmen und Quellen» (in der Liste der Bedienelemente nicht unterscheidbar; Vorschlag: Teiltitel als sr-only-Zusatz);
+leeres `div.schicht-bild` bei fehlendem Bild weglassen (wie in `schichtAbschnitt`); ein echtes Trennzeichen zwischen
+aufeinanderfolgenden Belegziffern im HTML.
