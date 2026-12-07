@@ -31,7 +31,7 @@ kommt. Damit muss nicht jede neue Quelle einzeln entschieden werden.
 
 Gezählt mit einem Skript, das die vier Seiten-Dateien und `seiten-inhalt.mjs` lädt und jeden Eintrag in `quellen`
 bzw. `QUELLEN` ausgibt. Einträge, die auf mehreren Seiten stehen (z. B. `praemienKantone`), zählen je Seite.
-Die 25 kantonalen Alimente-Quellen im Atlas sind einzeln mitgezählt.
+Die Alimente-Quellen im Atlas sind einzeln mitgezählt: 26 erzeugte Einträge (25 Kantone, dazu LexFind für die Waadt).
 
 | Datei | Einträge | heute `amtlich: true` | heute `false` | ohne Feld |
 |---|---:|---:|---:|---:|
@@ -58,6 +58,11 @@ Die 25 kantonalen Alimente-Quellen im Atlas sind einzeln mitgezählt.
 | **zusammen** | **116** | |
 
 → **106 von 116** gehören zur obersten Stufe, **6** zur dritten, **4** zur vierten, **0** zur zweiten.
+
+**Grenzfälle in der Zeile «Bund»** (Fachprüfung 07.12.2026): Das Obsan wird von Bund und Kantonen gemeinsam getragen,
+die Informationsstelle AHV/IV gehört zu den Durchführungsstellen (Ausgleichskassen), die Schweizerische Steuerkonferenz
+vereinigt Steuerbehörden von Bund und Kantonen. Alle drei nicht an einer Quelle geprüft. Sauberer wäre `auftrag`
+(Abschnitt 2); an der Stufe 1 ändert das nichts, darum ist die Zählung oben so belassen.
 
 ### Wo heute schon nicht-amtliche Quellen tragen
 
@@ -91,7 +96,7 @@ Die 25 kantonalen Alimente-Quellen im Atlas sind einzeln mitgezählt.
 
 ## 2 · Der Vorschlag: vier Stufen, sechs Grundsätze
 
-### Sechs Grundsätze (in einfachen Worten)
+### Sieben Grundsätze (in einfachen Worten)
 
 1. **Was Gesetz ist, belegt nur das Gesetz.** Eine Rechtsaussage («das gilt», «das müssen Sie») braucht einen Erlass
    oder die Stelle, die ihn anwendet. Eine Empfehlung ist kein Gesetz, egal wie bekannt sie ist.
@@ -99,42 +104,50 @@ Die 25 kantonalen Alimente-Quellen im Atlas sind einzeln mitgezählt.
    ihre Spendekarte bestellt. Interpharma belegt, was Interpharma gerechnet hat. Über die Welt ausserhalb belegen
    sie nur so viel, wie ihre Stufe erlaubt.
 3. **Der Auftrag zählt, nicht die Rechtsform.** Wer etwas im gesetzlichen Auftrag tut, gehört für genau diese Aufgabe
-   zur obersten Stufe, auch als Stiftung oder Verein (Beispiel: Gemeinsame Einrichtung KVG).
+   zur obersten Stufe, auch als Stiftung oder Verein (Beispiel: Gemeinsame Einrichtung KVG, Art. 18 KVG). Ein
+   Auftrag für eine Studie («im Auftrag des BAG») ist **kein** gesetzlicher Auftrag: die Studie bleibt eine Studie.
 4. **Amtlich geht vor.** Gibt es für dieselbe Aussage eine amtliche Quelle, wird sie genommen. Eine andere Quelle
    kommt höchstens daneben, als zweite Sicht.
 5. **Je weiter weg vom Amt, desto deutlicher steht es auf der Seite** — im Satz selbst, nicht nur unten in der Liste.
 6. **Die Karte ist am strengsten.** Eine Kantonskarte sieht amtlich aus und lädt zum Vergleichen ein. Darum darf
    nicht jede Quelle eine Karte tragen, auch wenn sie Zahlen je Kanton hat.
+7. **Jede Zahl trägt ihren Stand**, egal von welcher Stufe: Jahr oder Stichtag, im Satz oder direkt daneben.
 
 ### Die vier Stufen
 
 | Stufe | Name | Wer dazugehört |
 |---|---|---|
 | **1** | **Amtlich** | Bund, Kanton, Gemeinde; Bundesrecht, kantonales Recht; Verträge zwischen Kantonen (Konkordate) für die Kantone, die beigetreten sind; Stellen mit gesetzlichem Auftrag, für diesen Auftrag |
-| **2** | **Von den Kantonen gemeinsam** | Interkantonale Konferenzen (KOKES, SODK, EDK, Steuerkonferenz …), wenn sie **empfehlen oder zählen**, nicht wenn sie einen Vertrag verwalten |
-| **3** | **Fachlich, aber nicht amtlich** | Fachverbände (SKOS, FMH), Stiftungen (Swisstransplant, Pro Senectute), Hochschulen und Studien (ZHAW, BFH, INFRAS), Nachschlagewerke (Historisches Lexikon) |
+| **2** | **Von den Kantonen gemeinsam** | Interkantonale Konferenzen (KOKES, SODK, EDK …), wenn sie **empfehlen oder zählen**, nicht wenn sie einen Vertrag verwalten. Ebenso eine Fachverbands-Empfehlung, die eine solche Konferenz verabschiedet hat (SKOS-Richtlinien, von der SODK genehmigt) |
+| **3** | **Fachlich, aber nicht amtlich** | Fachverbände (SKOS, FMH), Stiftungen (Swisstransplant, Pro Senectute — ausser für einen belegten gesetzlichen Auftrag), Hochschulen und Studien (ZHAW, BFH, INFRAS), Nachschlagewerke (Historisches Lexikon) |
 | **4** | **Mit eigenem Interesse oder nur Fundstelle** | Branchenverbände und Interessenvertretungen (Interpharma, santésuisse, Gewerkschaften, Arbeitgeber); Medien; Sammlungen und Werkzeuge (LexFind, swiss-maps) |
 
 ### Was jede Art darf
 
 ✅ ja · ⚠️ ja, aber nur mit Bedingung · ❌ nein
 
-| Art | Stufe | Rechtsaussage | Zahl | Kantonskarte | Weiterlesen, Anlaufstelle |
-|---|:-:|:-:|:-:|:-:|:-:|
-| Bund, Bundesamt, Bundesrecht | 1 | ✅ | ✅ | ✅ | ✅ |
-| Kanton, Gemeinde | 1 | ✅ für den eigenen Kanton | ✅ | ✅ (Karte aus 26 kantonalen Quellen: jede einzeln belegt) | ✅ |
-| Interkantonaler Vertrag (Konkordat) | 1 | ✅ für die beigetretenen Kantone | ✅ | ✅ | ✅ |
-| Stelle mit gesetzlichem Auftrag | 1 | ✅ nur zum Auftrag | ✅ nur zum Auftrag | ✅ nur zum Auftrag | ✅ |
-| Interkantonale Konferenz (Empfehlung, Statistik) | 2 | ❌ nur «die Konferenz empfiehlt» | ⚠️ «laut …», mit Stand | ⚠️ nur mit allen Kartenbedingungen (unten) | ✅ |
-| Fachverband | 3 | ❌ nur «der Verband empfiehlt» | ⚠️ nur über die eigene Empfehlung | ❌ | ✅ |
-| Stiftung | 3 | ❌ | ⚠️ nur über die eigene Tätigkeit | ❌ | ✅ |
-| Studie, Hochschule, Nachschlagewerk | 3 | ❌ | ⚠️ «eine Studie von … schätzt», mit Jahr und Auftraggeber | ❌ | ✅ |
-| Branchenverband, Interessenvertretung | 4 | ❌ | ⚠️ nur als zweite Sicht neben einer Zahl der Stufe 1 | ❌ | ✅ |
-| Medien | 4 | ❌ | ❌ (Ausnahme: ein Ereignis, für das es noch keine amtliche Mitteilung gibt — befristet, bis sie da ist) | ❌ | ✅ |
-| Sammlung, Werkzeug | 4 | ❌ (der Erlass belegt, nicht die Sammlung) | ❌ | ❌ (als Kartengrundlage aus amtlichen Daten erlaubt, mit Nennung) | ✅ |
+| Art | Stufe | Rechtsaussage | Zahl | Rechnen (App) | Kantonskarte | Weiterlesen, Anlaufstelle |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|
+| Bund, Bundesamt, Bundesrecht | 1 | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Kanton, Gemeinde | 1 | ✅ für den eigenen Kanton | ✅ | ✅ | ✅ (Karte aus 26 kantonalen Quellen: jede einzeln amtlich belegt) | ✅ |
+| Interkantonaler Vertrag (Konkordat) | 1 | ✅ für die beigetretenen Kantone; ein persönlicher Anspruch wird über das kantonale Recht belegt | ✅ | ✅ | ✅ | ✅ |
+| Stelle mit gesetzlichem Auftrag | 1 | ✅ nur zum Auftrag | ✅ nur zum Auftrag | ✅ nur zum Auftrag | ✅ nur zum Auftrag | ✅ |
+| Interkantonale Konferenz (Empfehlung, Statistik) | 2 | ❌ nur «die Konferenz empfiehlt» | ⚠️ «laut …», mit Stand | ⚠️ nur als Schätzung, mit Satz «nach Empfehlung von …, Ihr Kanton kann abweichen» | ⚠️ nur mit allen Kartenbedingungen (unten) | ✅ |
+| Fachverband | 3 | ❌ nur «der Verband empfiehlt» | ⚠️ nur über die eigene Empfehlung | ⚠️ wie Stufe 2 | ❌ | ✅ |
+| Stiftung | 3 | ❌ | ⚠️ nur über die eigene Tätigkeit | ❌ | ❌ | ✅ |
+| Studie, Hochschule, Nachschlagewerk | 3 | ❌ | ⚠️ «eine Studie von … schätzt», mit Jahr und Auftraggeber | ❌ | ❌ | ✅ |
+| Branchenverband, Interessenvertretung | 4 | ❌ | ⚠️ nur als zweite Sicht neben einer Zahl der Stufe 1 | ❌ | ❌ | ✅ |
+| Medien | 4 | ❌ | ❌ (Ausnahme: ein Ereignis, für das es noch keine amtliche Mitteilung gibt — befristet, bis sie da ist) | ❌ | ❌ | ✅ |
+| Sammlung, Werkzeug | 4 | ❌ (der Erlass belegt, nicht die Sammlung) | ❌ | ❌ | ❌ (als Kartengrundlage aus amtlichen Daten erlaubt, mit Nennung) | ✅ |
 
 **Rechtsaussage** heisst: «das gilt», «Sie haben Anspruch», «die Frist ist …». **Zahl** heisst: jeder Betrag,
-Anteil, jede Anzahl. **Weiterlesen** heisst: Link ohne eigene Aussage auf der Seite.
+Anteil, jede Anzahl. **Rechnen** heisst: eine Zahl der Quelle wird in der App auf den eigenen Fall angewendet.
+**Weiterlesen** heisst: Link ohne eigene Aussage auf der Seite.
+
+**SKOS genau eingeordnet:** Die SKOS selbst ist ein Fachverband (Stufe 3). Ihre Richtlinien werden von der SODK
+genehmigt (`src/data/sozialhilfeRechner.js:2`) und sind damit Stufe 2. Verbindlich werden sie erst, soweit ein Kanton
+sie in sein Recht oder seine Praxis übernimmt — eine Rechtsaussage bleibt darum auch auf Stufe 2 ausgeschlossen. Der
+App-Rechner ist gedeckt, weil sein Ergebnis als Schätzung gekennzeichnet ist (`sozialhilfeRechner.js:222–228`).
 
 ### Je ein Beispiel aus Maloja
 
@@ -148,9 +161,23 @@ Anteil, jede Anzahl. **Weiterlesen** heisst: Link ohne eigene Aussage auf der Se
 | 3 | `/krankenkasse/`: «Eine Studie im Auftrag des BAG schätzte, dass 16 bis 19 % der Kosten vermeidbar wären» | Studienzahl, im Satz als Studie benannt, mit Jahr und Auftraggeber |
 | 4 | `/krankenkasse/`: «Ein Vergleich von santésuisse und Interpharma … kommt mit anderer Methode auf knapp das Doppelte» | Branchenzahl, nur neben der Zahl des Preisüberwachers |
 
-### Kartenbedingungen für Stufe 2
+### Kartenbedingungen für jede Karte (auch Stufe 1)
 
-Eine Kantonskarte aus einer Quelle der Stufe 2 ist erlaubt, **wenn alle sechs Punkte zutreffen:**
+Auch eine BFS-Karte kann in die Irre führen. Darum gilt für **jede** Kantonskarte:
+
+- **Zähler und Nenner passen zusammen:** Der Nenner ist amtlich (z. B. BFS, ständige Wohnbevölkerung), mit gleichem
+  Stichtag und gleicher Abgrenzung wie der Zähler («Erwachsene» = ab 18).
+- **Wer die Quote rechnet, liegt offen.** Rechnet Maloja selbst, steht die Rechnung in `eigeneRechnungen`.
+- **Ein Stichtag für alle Kantone**; Bestand (an einem Tag) und Zugang (übers Jahr) werden nicht vermischt.
+- **Vergleiche über Jahre nur bei gleicher Zählweise.**
+- **Kleine Kantone, kleine Zahlen:** Zufallsschwankungen bedenken; wo nötig im Hinweis sagen.
+- **Zählt ein Kanton wesentlich anders**, wird er gekennzeichnet (schraffiert) oder ausgenommen — eine Fussnote allein reicht nicht.
+- **Prüfdatum** (`pruefenBis`) je Karte.
+- **Weiterverwendung der Daten erlaubt** (Rechtsprüfung).
+
+### Zusätzliche Kartenbedingungen für Stufe 2
+
+Eine Kantonskarte aus einer Quelle der Stufe 2 ist erlaubt, **wenn zusätzlich alle sechs Punkte zutreffen:**
 
 1. **Es gibt keine amtliche Quelle** (Stufe 1) für dieselbe Zahl.
 2. **Die Zahlen stammen von kantonalen Behörden** und die Konferenz trägt sie nur zusammen (keine eigene Schätzung).
@@ -179,14 +206,15 @@ Kurz und gleich gebaut, damit sie wiedererkennbar sind. Der Name der Quelle wird
 | Interkantonale Konferenz | «gemeinsame Stelle der Kantone» | «{Name} ist eine gemeinsame Stelle der Kantone, keine Behörde des Bundes. Ihre Zahlen sind keine Bundesstatistik.» | «laut {Name}» |
 | Fachverband | «Fachverband» | «{Name} ist ein Fachverband. Seine Empfehlungen gelten erst, wenn ein Kanton sie übernimmt.» | «{Name} empfiehlt» |
 | Stiftung | «Stiftung» | «{Name} ist eine Stiftung, keine Behörde.» | – |
-| Studie, Hochschule | «Studie» bzw. «Hochschule» | «Die Studie von {Name} ({Jahr}) ist eine Schätzung, keine amtliche Zahl.» + Auftraggeber, wenn es einen gibt | «eine Studie von … schätzt» |
+| Studie, Hochschule | «Studie» | «Die Studie von {Name} ({Jahr}) ist eine Schätzung, keine amtliche Zahl.» + Auftraggeber, wenn es einen gibt | «eine Studie von … schätzt» |
 | Nachschlagewerk | «Nachschlagewerk» | – | – |
-| Branchenverband | «Branchenverband» bzw. «Interessenvertretung» | «{Name} vertritt die Interessen von {wem}.» | «laut {Name}» und daneben die amtliche Zahl |
+| Branchenverband | «Branchenverband» | «{Name} vertritt die Interessen von {wem}.» (alle Mitherausgeber nennen, z. B. Interpharma *und* santésuisse) | «laut {Name}» und daneben die amtliche Zahl |
 | Medien | «Medienbericht» | – | «gemäss Bericht von …», mit Datum |
 | Sammlung, Werkzeug | «Sammlung» bzw. «Werkzeug» | «{Name} ist eine Sammlung, nicht die amtliche Veröffentlichung.» | – |
 
 **Ältere Quelle:** Ist eine Zahl der Stufe 3 oder 4 älter als fünf Jahre (Stand, nicht Erscheinen), steht «ältere
-Quelle» dabei. So macht es `/krankenkasse/` heute schon (ZHAW 2007).
+Quelle» dabei. So macht es `/krankenkasse/` heute schon (ZHAW 2007). Folge: auch INFRAS (Daten 2016) bekäme den
+Hinweis. Ausnahme: historische Tatsachen (Historisches Lexikon, «Zauberformel 1959») werden durch Alter nicht falsch.
 
 ### Wie es im Code markiert würde (nur beschrieben, nicht gebaut)
 
@@ -211,7 +239,8 @@ Prüfungen, die der Bau übernehmen könnte (heute macht das nur das Auge):
 
 - Ein Eintrag ohne gültige `art` bricht den Bau ab.
 - Eine Atlas-Karte mit einer Quelle der Stufe 3 oder 4 bricht ab; Stufe 2 nur mit Feld `kartenHinweis` (wörtlicher
-  Pflicht-Hinweis).
+  Pflicht-Hinweis). Ausdrücklich ausgenommen: die Kartengrundlage (`swissmaps`, Aufbereitung der BFS-Grenzen), die
+  bei jeder Karte steht.
 - `studie` ohne `jahr` bricht ab. `branche` ohne `neben` (Schlüssel der amtlichen Zahl daneben) bricht ab.
 - Etikett und Pflicht-Satz werden aus `art` erzeugt. Der handgeschriebene Teil von `quellenHinweis` bleibt für das,
   was nur diese Seite betrifft.
@@ -220,9 +249,18 @@ Prüfungen, die der Bau übernehmen könnte (heute macht das nur das Auge):
 - `QUELLEN` in `seiten-inhalt.mjs` bekommt ebenfalls `art` (heute ohne Feld). Kopfkommentar Zeile 51 anpassen.
 - Die App (`src/`) hat kein Quellen-Feld; dort gilt die Logik als Regel für Texte und Kommentare, ohne Bau-Prüfung.
 
-**Umstellung des Bestands** wäre klein: 116 Einträge, davon ändern sich nur Etiketten bei 10 (die 9 heutigen
-`false` plus der SKOS-Rechner). Kein Eintrag würde nach heutigem Stand gesperrt; einer braucht einen Satz mehr (BFH,
-Abschnitt 5).
+**Umstellung des Bestands** wäre klein: 116 Einträge, davon ändern sich Etiketten bei 10 (die 9 heutigen `false`
+plus der SKOS-Rechner). **Drei Einträge müssten nachgebessert werden**, sonst bricht der Bau ab
+(Fachprüfung 07.12.2026, korrigiert gegenüber dem ersten Stand «kein Eintrag gesperrt»):
+
+1. **Alimente Waadt** (`kantonsatlas.mjs:580`): die Alimente-Karte nimmt den Waadter Wert aus LexFind (Stufe 4).
+   → Erlass aus der amtlichen Gesetzessammlung des Kantons verlinken.
+2. **BFH** (`krankenkasse.mjs:271`): kein `datum`, also kein Jahr → Jahr ergänzen und im Satz nennen (Abschnitt 5).
+3. **Keystone-ATS** (`kantonsatlas.mjs:557`): trägt auf `kantonsatlas.mjs:372` eine Rechtsaussage (Gewährleistung der
+   Genfer Verfassungsänderung durch das Bundesparlament) und die Zahl «8 Wochen». Ein Medienbericht darf beides nicht
+   → amtliche Fundstelle (Bundesblatt bzw. Curia Vista) suchen; ob sie schon erschienen ist, nicht geprüft.
+
+Dazu bekäme INFRAS den Hinweis «ältere Quelle» (Daten 2016).
 
 ---
 
@@ -255,7 +293,13 @@ Bundesstelle und kein Vertrag zwischen Kantonen → **Stufe 2, Art `konferenz`**
 | 5 | Pflicht-Hinweis wörtlich | im Konzept schon ausformuliert (s. unten) | ✅ |
 | 6 | neutraler Titel, keine Wertung | Konzept: «Unterschiede sagen nichts über die Arbeit der KESB oder über die Bevölkerung aus»; nur unter «Auf der Karte» am Kapitelende, nicht am Werkzeug | ✅ |
 
-**Was die Logik sagt:** Die KESB-Karte ist **grundsätzlich erlaubt**, sobald die Punkte 1 und 2 belegt sind. Eine
+**Dazu die allgemeinen Kartenbedingungen:** Nenner BFS «Erwachsene» mit gleichem Stichtag wie KOKES (31.12.2025)
+belegen; die Quote in `eigeneRechnungen`, falls Maloja sie selbst rechnet; **Genf** (Verfahrensvertretungen blähen
+das Total auf) und je nach Ausmass **AG/TI** kennzeichnen oder ausnehmen, nicht nur in der Fussnote nennen; `pruefenBis`
+setzen; Weiterverwendung der KOKES-Zahlen klären.
+
+**Was die Logik sagt:** Die KESB-Karte ist **grundsätzlich erlaubt**, sobald die Punkte 1 und 2 und die allgemeinen
+Bedingungen belegt sind. Eine
 Ausnahme von einer Regel braucht es dann nicht mehr — die Karte folgt der Regel.
 
 **Pflicht-Hinweis**, wie im Konzept, mit dem Satz der Stufe 2 schon drin:
@@ -273,8 +317,9 @@ Werkzeug» bleibt ein Ton-Entscheid.
 
 **Gegenprobe mit den anderen Kartenkandidaten aus (e):**
 - Karte 2 (Heimbewohner, BFS SOMED): Stufe 1 → erlaubt, sobald die Tabelle gefunden ist. Logik ändert nichts.
-- Karte 3 (Organspende je Kanton): Swisstransplant ist Stufe 3 → **keine Karte**, auch wenn es Zahlen gäbe. Deckt sich
-  mit dem Konzept («nicht bauen»).
+- Karte 3 (Organspende je Kanton): Swisstransplant ist als Stiftung Stufe 3. Falls sie die nationale Zuteilungsstelle
+  im Auftrag des Bundes führt (Transplantationsgesetz, SR 810.21; Artikel **nicht** am Volltext geprüft), wäre sie
+  für diese Aufgabe Stufe 1. Am Ergebnis ändert das nichts: Zahlen je Wohnkanton gibt es laut Konzept ohnehin nicht.
 - Karte 4 und 5: keine Quelle → nichts zu entscheiden.
 
 ---
@@ -290,6 +335,11 @@ Werkzeug» bleibt ein Ton-Entscheid.
 - **Konkordate fehlen bisher ganz in der Sprache des Projekts.** Die App nennt die EDK beim Stipendien-Konkordat. Ein
   Konkordat ist verbindliches Recht für die beigetretenen Kantone (Stufe 1); dieselbe EDK mit einer Empfehlung wäre
   Stufe 2. Die Unterscheidung «Vertrag oder Empfehlung» ist neu und sollte beim Einordnen jedes Mal gemacht werden.
+- **App-Titel «Was steht Ihnen gemäss SKOS zu?»** (`src/i18n/de.js:1734`) klingt nach einem Anspruch, gestützt auf
+  einen Verband — widerspricht Grundsatz 1. Der Rechtsprüfung vorlegen. Nicht geändert.
+- **SKOS-Grundbedarf 2027** (`src/data/skosGrundbedarf.js`): nur das Jahr 2026 eingetragen; ab 01.01.2027 zeigt die
+  App bewusst «nicht belegt». Nachtrag 2027 prüfen (nicht Teil dieses Auftrags).
+- **INFRAS** (Daten 2016) hat heute keinen Hinweis «ältere Quelle».
 
 ---
 
@@ -309,4 +359,26 @@ Werkzeug» bleibt ein Ton-Entscheid.
 
 ## Prüfung
 
-*(wird nach dem Gegenlesen durch `rechts-pruefer` und `swiss-precision-pruefer` ergänzt)*
+### swiss-precision-pruefer · 07.12.2026 · erledigt, eingearbeitet
+
+**Gesamturteil (sinngemäss):** Stufen-Logik fachlich tragfähig, Zählung stimmt; der Satz «kein Eintrag gesperrt» war
+falsch, SKOS/SODK, Swisstransplant, Rechner und Kartenbedingungen mussten nachgeschärft werden. **Kein Blocker.**
+
+- **Nachgezählt** (Module per `node` geladen): 116 / 96 / 9 / 11, nach Art 73/32/1/1/1/5/3, nach Stufe 106/0/6/4 —
+  alles bestätigt. Zitate aus `/krankenkasse/` (INFRAS, Interpharma, BFH, Risikoausgleich) wörtlich bestätigt.
+  Zeilenverweise bestätigt. Gemeinsame Einrichtung KVG: Stiftung nach Art. 18 KVG, richtig eingeordnet.
+- **Eingearbeitet:** drei Einträge, die die Regeln heute verletzen (Alimente Waadt/LexFind, BFH ohne Jahr,
+  Keystone-ATS mit Rechtsaussage) statt «kein Eintrag gesperrt»; Ausnahme Kartengrundlage im Bau-Check;
+  «ältere Quelle» trifft auch INFRAS, Ausnahme für Geschichte; SKOS-Richtlinien durch SODK genehmigt → Stufe 2,
+  Rechtsaussage weiter ausgeschlossen; neue Spalte «Rechnen»; Swisstransplant «ausser belegtem gesetzlichem
+  Auftrag»; allgemeine Kartenbedingungen für jede Stufe; Grundsatz 7 «jede Zahl trägt ihren Stand»; Konkordat:
+  persönlicher Anspruch über kantonales Recht; Auftragsstudie ≠ gesetzlicher Auftrag; Grenzfälle Obsan,
+  Informationsstelle AHV/IV, Steuerkonferenz benannt; Etiketten vereinheitlicht; 26 statt 25 Alimente-Einträge;
+  Nebenbefunde App-Titel SKOS und SKOS-Grundbedarf 2027.
+- **Nicht geprüft (kein Netz):** ob das BFS eine Statistik zum Erwachsenenschutz je Kanton führt (KOKES-Bedingung 1
+  bleibt «vor dem Bau belegen»); Swisstransplant-Artikel im Transplantationsgesetz; Pro-Senectute-Leistungsvertrag;
+  Einordnung Obsan, Informationsstelle AHV/IV, Steuerkonferenz an einer Quelle.
+
+### rechts-pruefer · 07.12.2026
+
+*(läuft noch, wird ergänzt)*
