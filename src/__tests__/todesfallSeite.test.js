@@ -41,6 +41,13 @@ describe('/todesfall/', () => {
     expect(heute <= TODESFALL.pruefenBis, `Prüfdatum ${TODESFALL.pruefenBis} überschritten: Stand der Reform der Hinterlassenenrenten prüfen`).toBe(true);
   });
 
+  it('das Merkblatt 3.03 ist noch nicht über sein Prüfdatum hinaus', () => {
+    // Um den 1.1.2027 erscheint meist ein neues Merkblatt. «Auf einen Blick» und
+    // Ziffern 1, 3, 7, 9 nachlesen, `datum` der Quelle und `merkblattPruefenBis` nachführen.
+    const heute = new Date().toISOString().slice(0, 10);
+    expect(heute <= TODESFALL.merkblattPruefenBis, `Merkblatt 3.03: Prüfdatum ${TODESFALL.merkblattPruefenBis} überschritten`).toBe(true);
+  });
+
   it('nennt keine Beträge in Franken', () => {
     for (const muster of [/\bCHF\b/i, /\bFr\.\s*\d/, /\d[\d'’.]*\s*Franken/i, /\d+\s*%/]) {
       expect(text, `Muster ${muster}`).not.toMatch(muster);
@@ -71,8 +78,21 @@ describe('/todesfall/', () => {
     expect(zstv.belegt).toContain('34a');
     // Merkblatt 3.03 (Hinterlassene), nicht 3.01 (Altersrenten).
     expect(TODESFALL.quellen.find((q) => q.key === 'merkblatt').url).toBe('https://www.ahv-iv.ch/p/3.03.d');
-    // Keine Bankpraxis als Regel, keine Kantone bei der Erbschaftssteuer.
+    // Keine Bankpraxis als Regel; keine Praxisaussage «meist» zur Bestattung.
     expect(text).not.toMatch(/Banken? geben/);
+    expect(text).not.toMatch(/Meist wird sie aus der Erbschaft bezahlt/);
+    // Prüfung am fertigen Text, 07.12.2026:
+    // ZGB 579: Haftung trotz Ausschlagung nur bei Zahlungsunfähigkeit, gegenüber den Gläubigern.
+    expect(text).toContain('War die verstorbene Person zahlungsunfähig, haftet man ihren Gläubigern');
+    expect(text).not.toContain('grössere Zuwendungen');
+    // ZGB 589: Annahme unter Inventar heisst weiter haften für die aufgelisteten Schulden.
+    expect(text).toContain('dann haften Sie für die aufgelisteten Schulden weiter');
+    // AHVG 29: auch Erziehungs- oder Betreuungsgutschriften zählen.
+    expect(text).toContain('Gutschriften für Erziehung oder Betreuung');
+    // BVG 20a: drei Wege, auch erhebliche Unterstützung.
+    expect(text).toContain('in erheblichem Mass unterstützt');
+    // UVG 29: nicht jeder Ehegatte erhält eine Rente.
+    expect(text).toContain('eine Rente, nur eine einmalige Abfindung oder nichts');
   });
 
   it('alle Wege in die App führen auf Ansichten, die es gibt', () => {
