@@ -237,6 +237,94 @@ export const QUELLEN = {
       rm: 'arbeit.swiss, assicuranza cunter la dischoccupaziun e intermediaziun publica da lavur',
     },
   },
+  // Gesetzestexte (Rechtsprüfung 07.12.2026: die Seite nennt rund vierzig Artikel). Muster wie fedlexKvgArt65;
+  // Fedlex rendert im Browser, darum am Fedlex-Filestore geprüft (SchKG Fassung 1.1.2026, OR 1.10.2026).
+  fedlexSchkg: {
+    url: 'https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de',
+    text: 'Bundesgesetz über Schuldbetreibung und Konkurs, SchKG (SR 281.1, Systematische Sammlung)',
+    sprachen: {
+      fr: 'https://www.fedlex.admin.ch/eli/cc/11/529_488_529/fr',
+      it: 'https://www.fedlex.admin.ch/eli/cc/11/529_488_529/it',
+    },
+    texte: {
+      fr: 'Loi fédérale sur la poursuite pour dettes et la faillite, LP (RS 281.1, recueil systématique)',
+      it: 'Legge federale sulla esecuzione e sul fallimento, LEF (RS 281.1, raccolta sistematica)',
+      en: 'Debt Enforcement and Bankruptcy Act, SchKG (SR 281.1)',
+      rm: 'Lescha federala davart la scussiun e la concurrenza, LP (CS 281.1)',
+    },
+  },
+  fedlexOr: {
+    url: 'https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de',
+    text: 'Obligationenrecht, OR (SR 220, Systematische Sammlung)',
+    sprachen: {
+      fr: 'https://www.fedlex.admin.ch/eli/cc/27/317_321_377/fr',
+      it: 'https://www.fedlex.admin.ch/eli/cc/27/317_321_377/it',
+    },
+    texte: {
+      fr: 'Code des obligations, CO (RS 220, recueil systématique)',
+      it: 'Codice delle obbligazioni, CO (RS 220, raccolta sistematica)',
+      en: 'Code of Obligations, OR (SR 220)',
+      rm: 'Dretg d’obligaziuns, CO (CS 220)',
+    },
+  },
+  // ─── Quellen der Seite /schulden/ (Konzept docs/entscheide/erklaerseite-schulden-2026-12.md) ───
+  // Betreibungsschalter des Bundesamts für Justiz (Logo und Links auf bj.admin.ch), mit «Zuständiges Amt
+  // finden». Am 30.11. und 06.12.2026 per curl gemessen: /de/startseite/ 200, /fr/ 200 lang="fr-FR",
+  // /it/ 200 lang="it-IT", /en/ 404, Gegenprobe /xxyyzz-erfunden/ 404. Die alte BJ-Seite
+  // bj.admin.ch/bj/de/home/wirtschaft/schkg.html liefert 404 — nicht verwenden.
+  betreibungsschalter: {
+    url: 'https://www.betreibungsschalter.ch/de/startseite/',
+    text: 'Betreibungsschalter des Bundesamts für Justiz: zuständiges Betreibungsamt finden',
+    sprachen: {
+      fr: 'https://www.betreibungsschalter.ch/fr/',
+      it: 'https://www.betreibungsschalter.ch/it/',
+    },
+    texte: {
+      fr: 'Guichet des poursuites de l’Office fédéral de la justice : trouver l’office des poursuites compétent',
+      it: 'Sportello esecuzioni dell’Ufficio federale di giustizia: trovare l’ufficio d’esecuzione competente',
+      en: 'Debt collection desk of the Federal Office of Justice: find the competent debt collection office',
+      rm: 'Fanestrigl da scussiun da l’Uffizi federal da giustia: chattar l’uffizi da scussiun cumpetent',
+    },
+  },
+  // Schuldenberatung Schweiz, Dachverband der Fachstellen (kein Amt). /fachstellen/ am 06.12.2026: 200,
+  // Titel «Schuldenberatung Schweiz | Hilfe in Ihrer Region». Achtung: falsche Unterseiten leiten still auf
+  // die Startseite um, eine Gegenprobe mit 404 gibt es hier nicht. Die französische Schwester dettes.ch ist
+  // eine eigene Website; eine passende Unterseite ist nicht gemessen, darum keine Sprachfassung.
+  schuldenFachstellen: {
+    url: 'https://schulden.ch/fachstellen/',
+    text: 'Schuldenberatung Schweiz: Fachstellen in Ihrer Region',
+    sprachen: {},
+    texte: {
+      fr: 'Dettes Conseils Suisse : services spécialisés dans votre région',
+      it: 'Consulenza debiti Svizzera: servizi specializzati nella sua regione',
+      en: 'Debt Counselling Switzerland: specialist services in your region',
+      rm: 'Cussegliaziun da debits Svizra: posts spezialisads en Vossa regiun',
+    },
+  },
+  // Medien, als Beleg für die Gebühren-Frage (wie in der App, mahnung.step3Text). Am 30.11.2026: je 200
+  // mit passendem Titel.
+  ktippMahngebuehren: {
+    url: 'https://www.ktipprechtsschutz.ch/service/ihre-rechte/muss-ich-die-mahngebuehren/',
+    text: 'K-Tipp Rechtsschutz: Muss ich die Mahngebühren zahlen? (Medium)',
+    sprachen: {},
+    texte: {
+      fr: 'K-Tipp Rechtsschutz : dois-je payer les frais de rappel ? (média)',
+      it: 'K-Tipp Rechtsschutz: devo pagare le spese di sollecito? (media)',
+      en: 'K-Tipp Rechtsschutz: Do I have to pay reminder fees? (media)',
+      rm: 'K-Tipp Rechtsschutz: Stoss jau pajar las taxas da monituri? (medium)',
+    },
+  },
+  srfInkasso: {
+    url: 'https://www.srf.ch/sendungen/kassensturz-espresso/rechtsfragen/kaufrecht/inkassogebuehren-keine-rechnung-bekommen-muss-ich-inkassogebuehren-bezahlen',
+    text: 'SRF Kassensturz: So handeln Sie bei Inkasso-Forderungen (Medium)',
+    sprachen: {},
+    texte: {
+      fr: 'SRF Kassensturz : que faire face à une demande d’encaissement (média)',
+      it: 'SRF Kassensturz: come comportarsi con le richieste d’incasso (media)',
+      en: 'SRF Kassensturz: how to deal with debt collection agency claims (media)',
+      rm: 'SRF Kassensturz: co agir tar pretensiuns d’incasso (medium)',
+    },
+  },
   // Merkblatt 3.04 «Flexibler Rentenbezug», Stand 1. Januar 2026. Am 14.11.2026 per curl gemessen:
   // .d/.f/.i/.e je ein PDF (200) mit dem passenden Titel in der Sprache; Gegenprobe /p/99.99.d 404.
   // Die Seite /ahv-pensionierung/ ist an diesem Merkblatt und an 3.01 (Stand 1.1.2026) gegengelesen.
@@ -1079,6 +1167,194 @@ export const SEITEN = [
       },
     ],
     quellen: ['ahvMerkblatt', 'ahvMerkblattFlex'],
+    hintergrund: ['kantonsatlas'],
+  },
+
+  // ─── Schulden, Mahnung und Betreibung ─────────────────────────────────────
+  // Konzept, Quellen und Prüfvermerke: docs/entscheide/erklaerseite-schulden-2026-12.md. Gebaut auf das Ja von
+  // Stebler Studios vom 06.12.2026 («Ja, mit Vorschlägen»): Adresse /schulden/, Teil «Wenn Ihnen jemand Geld
+  // schuldet» drin, Privatkonkurs genannt ohne Empfehlung, nur Deutsch freigegeben, KEIN Prozentsatz (der
+  // Verzugszins steht in der App, Rahmen «keine Sätze»).
+  //
+  // Belegt an den fachgeprüften App-Texten `mahnung`, `betreibung`, `betreibungsAuszug`, `selbstMahnen`
+  // (de.js, geprüft September 2026) und am Wortlaut auf Fedlex: SchKG Fassung 1.1.2026, OR 1.10.2026,
+  // KVG 1.7.2026, DBG 2.9.2026, StGB 1.11.2026 (Fach- und Rechtsprüfung 30.11.2026). Neu gegenüber der App,
+  // darum besonders zu prüfen: SchKG Art. 8a Abs. 3 Bst. d (Wortlaut), 17, 33 Abs. 4, 56, 63, 67, 75, 85,
+  // 85a, 86, 93 Abs. 2 und 4, 115, 149a Abs. 2–3, 191, 265 Abs. 2, 333; OR Art. 135 Ziff. 2.
+  //
+  // 🛑 Ablaufdatum: Das Parlament hat am 19.06.2026 zwei SchKG-Änderungen beschlossen (BBl, eli/fga/2026/1767
+  // «Schweizweite Betreibungsauskunft …» und 1768 «Sanierungsverfahren für natürliche Personen»,
+  // Referendumsfrist bis 8.10.2026). Ein Inkrafttreten war am 06.12.2026 auf Fedlex nicht eingetragen («Der Bundesrat bestimmt das
+  // Inkrafttreten»); Fedlex führt aber schon eine SchKG-Fassung ab 1.1.2029. Sobald das Datum feststeht, neu lesen:
+  // «zahlungsbefehl» (1767 ändert Art. 72 und 74 Abs. 1, Rechtsvorschlag auch elektronisch), «register» (1767),
+  // «verlustschein», FAQ 5 und FAQ 6 (1768 ändert u. a. Art. 25, 81 Abs. 1, 191 Abs. 2). Erklärseiten kennen kein
+  // `pruefenBis` wie die Hintergrundseiten; der Merker steht darum hier und im Konzept.
+  {
+    pfad: 'schulden',
+    bundesrecht: true,
+    titel: 'Schulden und Betreibung: was die Stufen bedeuten',
+    beschreibung:
+      'Was eine Mahnung bedeutet, was ein Zahlungsbefehl ist, welche Frist zählt, was bei einer Pfändung bleibt und wo es Hilfe gibt. Ruhig erklärt, ohne Beträge.',
+    brotkrume: 'Schulden und Betreibung',
+    vorspann:
+      'In der Schweiz kommt eine offene Rechnung nicht von heute auf morgen vor Gericht. Es gibt Stufen: meist zuerst die Rechnung und eine Mahnung, erst danach vielleicht eine Betreibung beim Betreibungsamt. Auf jeder Stufe gibt es Wege, und die meisten bleiben offen, wenn man reagiert. Geregelt ist das im Obligationenrecht (OR) und im Bundesgesetz über Schuldbetreibung und Konkurs (SchKG); beide gelten in der ganzen Schweiz.',
+    schichten: true,
+    // Eigener Satz unter den Quellen statt quellenLeiseOhneSkos (Rechtsprüfung 30.11.2026): hier stehen Medien
+    // und ein Fachverband neben einer Behörde.
+    quellenHinweis:
+      'Maloja Plana steht mit diesen Stellen in keiner Verbindung. Die Verlinkung bedeutet keine Zusammenarbeit und keine Billigung. Nicht alle davon sind Behörden: K-Tipp und SRF sind Medien, Schuldenberatung Schweiz ist ein Verband von Fachstellen. Ihre Einschätzungen sind keine amtliche Auskunft.',
+    abschnitte: [
+      {
+        id: 'mahnung',
+        bild: `<ul class="irrtum" role="list">
+          <li><span class="falsch"><span class="sr-only">Irrtum: </span>Nach der Mahnung kommt von selbst das Betreibungsamt.</span><span class="richtig"><span class="sr-only">Richtig: </span>Das Betreibungsamt wird nur tätig, wenn die Gläubigerseite eine Betreibung verlangt.</span></li>
+        </ul>`,
+        kurzAbsatz: 0,
+        titel: 'Die Mahnung: eine Erinnerung, noch keine Betreibung',
+        absaetze: [
+          'Eine Mahnung ist eine Erinnerung und setzt in Verzug, ist aber noch keine Betreibung. Eine Betreibung beginnt erst mit dem Zahlungsbefehl des Betreibungsamts (SchKG Art. 38 Abs. 2).',
+          'Ist eine Rechnung fällig, setzt die Mahnung Sie in Verzug; war ein fester Zahltag vereinbart, sind Sie schon nach Ablauf dieses Tages in Verzug (OR Art. 102). Ab dann darf die Gläubigerseite Verzugszins verlangen (OR Art. 104). Die Zahlungsfrist auf der Mahnung setzt die Gläubigerseite, nicht das Gesetz. Wer sich innerhalb dieser Frist meldet, hält die meisten Wege offen.',
+          'Prüfen Sie Betrag, Rechnungsnummer und Leistung. Haben Sie schon bezahlt, schicken Sie den Beleg; ist etwas falsch, bestreiten Sie die Forderung schriftlich. Eine Mahnung ist vor einer Betreibung übrigens nicht vorgeschrieben: Das Betreibungsbegehren braucht nur die gesetzlichen Angaben (SchKG Art. 67). Die Krankenkasse muss aber zuerst mahnen (KVG Art. 64a Abs. 1 und 2).',
+        ],
+      },
+      {
+        id: 'kosten',
+        bild: `<ul class="irrtum" role="list">
+          <li><span class="falsch"><span class="sr-only">Irrtum: </span>Mahngebühren muss man immer bezahlen.</span><span class="richtig"><span class="sr-only">Richtig: </span>Das Obligationenrecht sieht keine Mahngebühr vor; geschuldet ist sie in der Regel nur, wenn sie vorher vereinbart wurde.</span></li>
+          <li><span class="falsch"><span class="sr-only">Irrtum: </span>Eine alte Rechnung verfällt von selbst.</span><span class="richtig"><span class="sr-only">Richtig: </span>Die Verjährung muss man selbst geltend machen.</span></li>
+        </ul>`,
+        kurzAbsatz: 0,
+        titel: 'Was dazukommen darf und was nicht',
+        absaetze: [
+          'Erlaubt ist der Verzugszins, aber kein Verzugszins auf Verzugszinsen (OR Art. 104, 105 Abs. 3). Eine Mahngebühr sieht das Obligationenrecht nicht vor; geschuldet ist sie in der Regel nur, wenn sie vorher vereinbart wurde.',
+          'Nach K-Tipp und SRF Kassensturz sind Mahn- und Inkassogebühren in der Regel nur geschuldet, wenn sie vorher vereinbart wurden. Einen weiteren Schaden müsste die Gläubigerseite belegen (OR Art. 106); im Streitfall entscheidet ein Gericht. Meldet sich ein Inkassobüro, lohnt es sich, nach der Vollmacht oder der Abtretung zu fragen. Die Kosten seiner Vertretung vor dem Betreibungsamt dürfen Ihnen nicht überbunden werden (SchKG Art. 27 Abs. 2).',
+          'Private Forderungen verjähren meist nach zehn Jahren, Mietzinse sowie Handwerker- und Arztrechnungen nach fünf (OR Art. 127, 128). Die Verjährung müssen Sie selbst geltend machen (OR Art. 142). Eine Abschlagszahlung, eine Anerkennung oder eine Betreibung lässt sie neu beginnen (OR Art. 135); nach einer schriftlichen Schuldanerkennung beträgt die neue Frist immer zehn Jahre (OR Art. 137 Abs. 2). Steuern und Ausstände bei der Krankenkasse folgen eigenen Regeln.',
+        ],
+      },
+      {
+        id: 'feste-regeln',
+        bild: `<div class="kern">
+          <p class="unter" id="zuerst">Hier gelten Fristen und Folgen, die das Gesetz festlegt:</p>
+          <ul class="chips" role="list" aria-labelledby="zuerst">
+            <li>Miete</li><li>Krankenkasse</li><li>Steuern</li><li>Bussen</li>
+          </ul>
+        </div>`,
+        kurzAbsatz: 0,
+        wege: ['krankenkasse', 'steuern'],
+        titel: 'Miete, Krankenkasse, Steuern, Bussen: hier gelten feste Regeln',
+        absaetze: [
+          'Bei Miete, Krankenkasse, Steuern und Bussen legt das Gesetz eigene Fristen und Folgen fest. Diese Rechnungen lohnt es sich darum zuerst anzuschauen.',
+          'Miete: Ist der Mietzins im Rückstand, kann die Vermieterschaft schriftlich eine Zahlungsfrist setzen und die Kündigung androhen; bei Wohn- und Geschäftsräumen beträgt die Frist mindestens dreissig Tage (OR Art. 257d). Krankenkasse: Nach Mahnung und Zahlungsaufforderung mit Nachfrist muss die Kasse betreiben. Solange Ausstände offen sind, können Sie die Kasse in der Regel nicht wechseln (KVG Art. 64a).',
+          'Steuern: Bei der direkten Bundessteuer kann die Bezugsbehörde bei erheblicher Härte mehr Zeit oder Raten bewilligen. Ein Erlassgesuch wird nur behandelt, wenn es vor der Zustellung eines Zahlungsbefehls eingereicht wird (DBG Art. 166, 167). Für Kantons- und Gemeindesteuern gilt kantonales Recht. Bussen: Die Behörde kann Raten anordnen und auf Gesuch mehr Zeit geben; auf Gesuch ist auch gemeinnützige Arbeit möglich. Wird eine Busse schuldhaft nicht bezahlt, tritt eine Ersatzfreiheitsstrafe an ihre Stelle (StGB Art. 35, 79a, 106). Für Ordnungsbussen gelten eigene Regeln.',
+        ],
+      },
+      {
+        id: 'zahlungsbefehl',
+        bild: `<ol class="zeit kern" role="list" aria-label="Die Fristen nach dem Zahlungsbefehl">
+          <li><span class="jahr">Zustellung</span><span class="was">das Datum steht auf dem Zahlungsbefehl</span></li>
+          <li><span class="jahr">Innert zehn Tagen</span><span class="was">Rechtsvorschlag möglich, mündlich oder schriftlich, ohne Begründung</span></li>
+          <li><span class="jahr">Nach zwanzig Tagen</span><span class="was">ohne Rechtsvorschlag kann die Gläubigerseite die Fortsetzung verlangen</span></li>
+        </ol>`,
+        kurzAbsatz: 0,
+        titel: 'Der Zahlungsbefehl: zehn Tage für den Rechtsvorschlag',
+        absaetze: [
+          'Ein Zahlungsbefehl ist noch kein Urteil und kein Eintrag ins Strafregister. Ohne Rechtsvorschlag innert zehn Tagen kann die Gläubigerseite aber frühestens zwanzig Tage nach der Zustellung die Fortsetzung verlangen, meist die Pfändung (SchKG Art. 74, 88). Sind Sie unsicher, fragen Sie innert der zehn Tage eine Schuldenberatung.',
+          'Den Rechtsvorschlag erheben Sie beim Betreibungsamt, mündlich oder schriftlich, innert zehn Tagen ab Zustellung (SchKG Art. 74 Abs. 1). Er braucht keine Begründung (Art. 75 Abs. 1). Er geht auch sofort bei der Person, die den Zahlungsbefehl überbringt. Bestreiten Sie nur einen Teil, nennen Sie den bestrittenen Betrag (Art. 74 Abs. 2). Die Betreibungsferien halten die Frist nicht an; fällt ihr Ende hinein, verlängert sie sich bis zum dritten Tag danach, Samstage, Sonntage und Feiertage nicht mitgezählt (Art. 56, 63). Für Wechselschulden gelten eigene, kürzere Regeln. Früher ist nie falsch.',
+          'Nach einem Rechtsvorschlag muss die Gläubigerseite ein Gericht bemühen oder, bei Behörden und der Krankenkasse, eine Verfügung, um weiterzufahren (Art. 79 bis 82). Stimmt die Forderung am Ende, tragen Sie die Betreibungskosten und zusätzlich allenfalls Prozesskosten (Art. 68, ZPO Art. 106).',
+        ],
+      },
+      {
+        id: 'register',
+        bild: `<ul class="irrtum" role="list">
+          <li><span class="falsch"><span class="sr-only">Irrtum: </span>Eine Betreibung steht im Strafregister.</span><span class="richtig"><span class="sr-only">Richtig: </span>Sie steht im Betreibungsregister; einsehen kann es nur, wer ein Interesse glaubhaft macht.</span></li>
+        </ul>`,
+        kurzAbsatz: 0,
+        titel: 'Im Register: wer die Betreibung sieht und wie lange',
+        absaetze: [
+          'Eine Betreibung steht im Betreibungsregister, nicht im Strafregister. Einsehen kann es nur, wer ein Interesse glaubhaft macht, etwa vor dem Abschluss eines Mietvertrags (SchKG Art. 8a Abs. 1 und 2).',
+          'Dritte sehen eine Betreibung bis fünf Jahre nach Abschluss des Verfahrens (Art. 8a Abs. 4). Nicht gezeigt wird sie, wenn sie nichtig ist oder aufgehoben wurde, wenn Sie eine Rückforderungsklage gewonnen haben oder wenn die Gläubigerseite sie zurückgezogen hat (Art. 8a Abs. 3 Bst. a bis c). Wer bezahlt, kann um den Rückzug bitten; ob sie zurückzieht, entscheidet die Gläubigerseite.',
+          'Haben Sie Rechtsvorschlag erhoben, können Sie frühestens drei Monate nach der Zustellung verlangen, dass Dritte die Betreibung nicht mehr sehen. Das Amt setzt der Gläubigerseite dann zwanzig Tage für den Nachweis, dass sie ein Verfahren zur Beseitigung des Rechtsvorschlags eingeleitet hat; bringt sie ihn, bleibt die Betreibung sichtbar, und sie wird wieder sichtbar, wenn der Nachweis später kommt oder die Betreibung weitergeht (Art. 8a Abs. 3 Bst. d). Das Parlament hat eine schweizweite Betreibungsauskunft beschlossen; sie ist noch nicht in Kraft.',
+        ],
+      },
+      {
+        id: 'pfaendung',
+        bild: `<ul class="irrtum" role="list">
+          <li><span class="falsch"><span class="sr-only">Irrtum: </span>Bei einer Pfändung kann alles genommen werden.</span><span class="richtig"><span class="sr-only">Richtig: </span>Was zum Leben unbedingt nötig ist, bleibt; Sozialhilfe, AHV- und IV-Renten und Ergänzungsleistungen sind unpfändbar.</span></li>
+        </ul>`,
+        kurzAbsatz: 0,
+        wege: ['sozialhilfe', 'ergaenzungsleistungen'],
+        titel: 'Pfändung und Existenzminimum: was Ihnen bleibt',
+        absaetze: [
+          'Bei einer Lohnpfändung bleibt, was Sie und Ihre Familie unbedingt brauchen: das betreibungsrechtliche Existenzminimum (SchKG Art. 93 Abs. 1). Erspartes kann aber gepfändet werden.',
+          'Unpfändbar sind unter anderem unentbehrliche Gegenstände des persönlichen Gebrauchs, Unterstützungen der Sozialhilfe, Renten der AHV und IV sowie Ergänzungsleistungen (SchKG Art. 92). Das Existenzminimum legt das Betreibungsamt fest; es ist nicht dieselbe Zahl wie der Grundbedarf der Sozialhilfe.',
+          'Lohn wird höchstens ein Jahr lang gepfändet (Art. 93 Abs. 2). Auf Ihren Antrag lässt das Amt während der Pfändung zusätzlich den Betrag für die laufenden Prämien und Kostenbeteiligungen der Grundversicherung vom Lohn überweisen und zahlt die Krankenkasse direkt, soweit sie zum Existenzminimum gehören (Art. 93 Abs. 4).',
+        ],
+      },
+      {
+        id: 'verlustschein',
+        bild: `<ol class="zeit kern" role="list" aria-label="Nach der Pfändung">
+          <li><span class="jahr">Pfändung</span><span class="was">reicht das Gepfändete nicht, bleibt ein Rest offen</span></li>
+          <li><span class="jahr">Verlustschein</span><span class="was">die Forderung bleibt, ohne Zins</span></li>
+          <li><span class="jahr">Wege hinaus</span><span class="was">Beratung, Schuldenbereinigung, Privatkonkurs; ein Privatkonkurs löscht die Schulden nicht</span></li>
+        </ol>`,
+        kurzAbsatz: 0,
+        wege: ['sozialhilfe'],
+        titel: 'Der Verlustschein, und wie es weitergeht',
+        absaetze: [
+          'Reicht das Gepfändete nicht, erhält die Gläubigerseite einen Verlustschein. Die Forderung daraus verjährt zwanzig Jahre nach der Ausstellung, Zinsen sind darauf keine geschuldet (SchKG Art. 149 Abs. 4, 149a Abs. 1). Auch ein Privatkonkurs löscht die Schulden nicht (Art. 265 Abs. 2). Lassen Sie sich vor jedem Schritt von einer Schuldenberatung beraten.',
+          'War gar nichts pfändbar, gilt die Pfändungsurkunde selbst als Verlustschein; reichte es nur nicht, gilt sie als provisorischer (Art. 115). Wird die Forderung beim Betreibungsamt bezahlt, das den Verlustschein ausgestellt hat, wird der Eintrag gelöscht (Art. 149a Abs. 2 und 3).',
+          'Neben der Beratung gibt es zwei Wege mit dem Gericht: die einvernehmliche private Schuldenbereinigung beim Nachlassgericht (Art. 333) und die Insolvenzerklärung, den Privatkonkurs. Das Gericht eröffnet ihn nur, wenn keine Aussicht auf eine Schuldenbereinigung besteht, und es kann einen Kostenvorschuss verlangen (Art. 191, 194 Abs. 1, 169). Ein Privatkonkurs löscht die Schulden nicht: Aus den Verlustscheinen kann wieder betrieben werden, sobald neues Vermögen da ist (Art. 265 Abs. 2). Das Parlament hat ein Sanierungsverfahren für Privatpersonen beschlossen; es ist noch nicht in Kraft. Lassen Sie sich vor jedem dieser Schritte von einer Schuldenberatung beraten.',
+        ],
+      },
+      {
+        id: 'selbst-mahnen',
+        bild: `<ol class="zeit kern" role="list" aria-label="Wenn Ihnen jemand Geld schuldet">
+          <li><span class="jahr">Erinnern</span><span class="was">freundlich, mit einer klaren Frist</span></li>
+          <li><span class="jahr">Mahnen</span><span class="was">so, dass Sie den Versand belegen können</span></li>
+          <li><span class="jahr">Betreiben</span><span class="was">beim Betreibungsamt am Wohnsitz der anderen Person</span></li>
+        </ol>`,
+        kurzAbsatz: 0,
+        titel: 'Wenn Ihnen jemand Geld schuldet',
+        absaetze: [
+          'Schuldet Ihnen jemand Geld, setzt eine Mahnung die Person in Verzug, sofern die Forderung fällig ist (OR Art. 102 Abs. 1). Beginnen Sie freundlich, setzen Sie eine klare Frist und schicken Sie die Mahnung so, dass Sie den Versand belegen können.',
+          'Eine Betreibung verlangen Sie mit dem Betreibungsbegehren beim Betreibungsamt am Wohnsitz der schuldenden Person, schriftlich oder mündlich (SchKG Art. 46 Abs. 1, 67). Die Kosten schiessen Sie vor; stimmt die Forderung, trägt sie am Ende die schuldende Person (Art. 68 Abs. 1). Das zuständige Amt finden Sie über den Betreibungsschalter des Bundesamts für Justiz.',
+          'Erhebt die andere Seite Rechtsvorschlag, braucht es für die Fortsetzung eine Rechtsöffnung beim Gericht oder eine Klage (Art. 79 bis 82). Eine Betreibung belastet auch die andere Person; oft lohnt sich vorher ein Gespräch.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        frage: 'Steht eine Betreibung im Strafregister?',
+        antwort:
+          'Nein. Sie steht im Betreibungsregister. Dritte sehen sie nur, wenn sie ein Interesse glaubhaft machen, und höchstens bis fünf Jahre nach Abschluss des Verfahrens; Gerichte und Verwaltungsbehörden können auch danach noch Auszüge verlangen (SchKG Art. 8a).',
+      },
+      {
+        frage: 'Muss ich Mahngebühren bezahlen?',
+        antwort:
+          'Das Obligationenrecht sieht keine Mahngebühr vor. Nach K-Tipp und SRF Kassensturz sind Gebühren in der Regel nur geschuldet, wenn sie vorher vereinbart wurden. Einen weiteren Schaden müsste die Gläubigerseite belegen (OR Art. 106). Im Streitfall entscheidet ein Gericht.',
+      },
+      {
+        frage: 'Ich habe die zehn Tage verpasst. Ist alles verloren?',
+        antwort:
+          'Nicht unbedingt, aber jetzt zählt Zeit: Die Gläubigerseite kann die Fortsetzung verlangen. Eine Wiederherstellung der Frist gibt es nur bei einem unverschuldeten Hindernis, mit begründetem Gesuch an die Aufsichtsbehörde oder das Gericht, innert derselben Frist ab Wegfall des Hindernisses (SchKG Art. 33 Abs. 4). Es bleiben andere Wege: die Aufhebung oder Einstellung beim Gericht, wenn Sie mit Urkunden belegen, dass die Schuld samt Zinsen und Kosten bezahlt oder gestundet ist (Art. 85), die Feststellungsklage (Art. 85a) und die Rückforderung einer bezahlten Nichtschuld innert eines Jahres (Art. 86). Fragen Sie rasch bei einer Schuldenberatung nach.',
+      },
+      {
+        frage: 'Kann mir der ganze Lohn gepfändet werden?',
+        antwort:
+          'Nein. Gepfändet wird nur, was über dem Existenzminimum liegt, das das Betreibungsamt festlegt, und jede Lohnpfändung dauert höchstens ein Jahr (SchKG Art. 93 Abs. 1 und 2). Eine neue Betreibung kann eine neue Pfändung bringen.',
+      },
+      {
+        frage: 'Kann mich jemand betreiben, obwohl ich nichts schulde?',
+        antwort:
+          'Eine Betreibung verlangen kann jede Person. Sie muss dem Betreibungsamt die Forderungsurkunde oder den Grund der Forderung angeben (SchKG Art. 67 Abs. 1 Ziff. 4). Ob die Forderung besteht, entscheidet erst ein Gericht oder, bei Behörden und der Krankenkasse, eine Verfügung, wenn Sie Rechtsvorschlag erheben (Art. 79 bis 84). Darum ist der Rechtsvorschlag innert zehn Tagen wichtig. Danach können Sie unter Umständen verlangen, dass Dritte die Betreibung nicht mehr sehen (Art. 8a Abs. 3 Bst. d). Gegen Verfügungen des Betreibungsamts gibt es die Beschwerde an die Aufsichtsbehörde innert zehn Tagen (Art. 17 Abs. 2). Eine nichtige Betreibung stellt die Aufsichtsbehörde auch ohne Beschwerde fest (Art. 22 Abs. 1).',
+      },
+      {
+        frage: 'Wo finde ich eine Schuldenberatung, und was kostet sie?',
+        antwort:
+          'Fachstellen in Ihrer Region nennt Schuldenberatung Schweiz, der Verband der Fachstellen. Was eine Beratung kostet, sagt die Stelle. Das Parlament hat beschlossen, dass die Kantone künftig dafür sorgen, dass sich zahlungsunfähige Personen kostenlos beraten lassen können, wenn es um ein Sanierungs- oder Schuldenbereinigungsverfahren geht; diese Regel im neuen SchKG Art. 25 ist noch nicht in Kraft.',
+      },
+    ],
+    quellen: ['fedlexSchkg', 'fedlexOr', 'betreibungsschalter', 'schuldenFachstellen', 'ktippMahngebuehren', 'srfInkasso'],
     hintergrund: ['kantonsatlas'],
   },
 ];

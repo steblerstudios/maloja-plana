@@ -523,6 +523,121 @@ export const SEITEN = [
     ],
     quellen: ['ahvMerkblatt', 'ahvMerkblattFlex'],
   },
+
+  // ─── Debiti, diffida ed esecuzione (06.12.2026) ───────────────────────────
+  // LEF = SchKG · CO = OR · LAMal = KVG · LIFD = DBG · CP = StGB · CPC = ZPO ·
+  // precetto esecutivo = Zahlungsbefehl · opposizione = Rechtsvorschlag ·
+  // attestato di carenza di beni = Verlustschein · sollecito = Mahnung (come in src/i18n/it.js).
+  {
+    pfad: 'schulden',
+    titel: 'Debiti, sollecito, esecuzione: che cosa significano le tappe',
+    beschreibung:
+      'Che cosa significa un sollecito, che cos’è un precetto esecutivo, quale termine conta, che cosa resta in caso di pignoramento e dove trovare aiuto. Un inquadramento pacato senza importi.',
+    brotkrume: 'Debiti ed esecuzione',
+    vorspann:
+      'In Svizzera una fattura scoperta non finisce in tribunale da un giorno all’altro. Ci sono delle tappe: di solito prima la fattura e un sollecito, solo dopo forse un’esecuzione presso l’ufficio d’esecuzione. A ogni tappa ci sono delle vie, e la maggior parte resta aperta se si reagisce. La materia è disciplinata dal Codice delle obbligazioni (CO) e dalla legge federale sulla esecuzione e sul fallimento (LEF); entrambi valgono in tutta la Svizzera.',
+    quellenHinweis:
+      'Maloja Plana non ha alcun legame con questi enti. Il collegamento non significa né collaborazione né approvazione. Non tutti sono autorità: K-Tipp e SRF sono media, Consulenza debiti Svizzera è un’associazione di servizi specializzati. Le loro valutazioni non sono informazioni ufficiali.',
+    abschnitte: [
+      {
+        titel: 'Il sollecito: un promemoria, non ancora un’esecuzione',
+        absaetze: [
+          'Un sollecito è un promemoria e costituisce in mora, ma non è ancora un’esecuzione. Un’esecuzione inizia solo con il precetto esecutivo dell’ufficio d’esecuzione (art. 38 cpv. 2 LEF).',
+          'Se una fattura è scaduta, il sollecito la costituisce in mora; se era stato convenuto un giorno di pagamento preciso, è in mora già allo scadere di quel giorno (art. 102 CO). Da quel momento la parte creditrice può chiedere l’interesse di mora (art. 104 CO). Il termine di pagamento indicato nel sollecito lo fissa la parte creditrice, non la legge. Chi si fa vivo entro questo termine mantiene aperte la maggior parte delle vie.',
+          'Verifichi importo, numero della fattura e prestazione. Se ha già pagato, invii la ricevuta; se qualcosa non è corretto, contesti il credito per scritto. Del resto, prima di un’esecuzione un sollecito non è prescritto: la domanda d’esecuzione richiede solo le indicazioni previste dalla legge (art. 67 LEF). La cassa malati deve però prima inviare un sollecito (art. 64a cpv. 1 e 2 LAMal).',
+        ],
+      },
+      {
+        titel: 'Che cosa può aggiungersi e che cosa no',
+        absaetze: [
+          'È ammesso l’interesse di mora, ma non l’interesse di mora sugli interessi di mora (art. 104, 105 cpv. 3 CO). Il Codice delle obbligazioni non prevede spese di sollecito; di regola sono dovute solo se sono state convenute in precedenza.',
+          'Secondo K-Tipp e SRF Kassensturz, le spese di sollecito e d’incasso sono di regola dovute solo se sono state convenute in precedenza. Un ulteriore danno dovrebbe essere provato dalla parte creditrice (art. 106 CO); in caso di controversia decide un tribunale. Se si fa vivo un’agenzia d’incasso, conviene chiedere la procura o la cessione. Le spese della sua rappresentanza davanti all’ufficio d’esecuzione non possono esserle addossate (art. 27 cpv. 2 LEF).',
+          'I crediti privati si prescrivono per lo più in dieci anni, le pigioni come pure le fatture di artigiani e di medici in cinque (art. 127, 128 CO). La prescrizione deve eccepirla lei stessa o lui stesso (art. 142 CO). Un pagamento d’acconto, un riconoscimento o un’esecuzione la fanno ricominciare (art. 135 CO); dopo un riconoscimento di debito scritto il nuovo termine è sempre di dieci anni (art. 137 cpv. 2 CO). Le imposte e gli arretrati presso la cassa malati seguono regole proprie.',
+        ],
+      },
+      {
+        titel: 'Pigione, cassa malati, imposte, multe: qui valgono regole fisse',
+        absaetze: [
+          'Per pigione, cassa malati, imposte e multe la legge stabilisce termini e conseguenze propri. Conviene quindi guardare prima queste fatture.',
+          'Pigione: se la pigione è in arretrato, il locatore può fissare per scritto un termine di pagamento e minacciare la disdetta; per locali d’abitazione e commerciali il termine è di almeno trenta giorni (art. 257d CO). Cassa malati: dopo il sollecito e la diffida di pagamento con termine supplementare, la cassa deve avviare l’esecuzione. Finché vi sono arretrati non saldati, di regola non può cambiare cassa (art. 64a LAMal).',
+          'Imposte: per l’imposta federale diretta, in caso di rigore considerevole l’autorità di riscossione può concedere più tempo o pagamenti rateali. Una domanda di condono è trattata solo se è presentata prima della notificazione di un precetto esecutivo (art. 166, 167 LIFD). Per le imposte cantonali e comunali vale il diritto cantonale. Multe: l’autorità può disporre pagamenti rateali e, su richiesta, concedere più tempo; su richiesta è possibile anche il lavoro di pubblica utilità. Se una multa non è pagata per colpa, al suo posto subentra una pena detentiva sostitutiva (art. 35, 79a, 106 CP). Per le multe disciplinari valgono regole proprie.',
+        ],
+      },
+      {
+        titel: 'Il precetto esecutivo: dieci giorni per l’opposizione',
+        absaetze: [
+          'Un precetto esecutivo non è ancora una sentenza né un’iscrizione nel casellario giudiziale. Senza opposizione entro dieci giorni, però, la parte creditrice può chiedere la continuazione dell’esecuzione, al più presto venti giorni dopo la notificazione, di solito il pignoramento (art. 74, 88 LEF). Se è incerta o incerto, si rivolga entro i dieci giorni a una consulenza in materia di debiti.',
+          'L’opposizione si fa all’ufficio d’esecuzione, oralmente o per scritto, entro dieci giorni dalla notificazione (art. 74 cpv. 1 LEF). Non deve essere motivata (art. 75 cpv. 1). Si può fare anche subito presso la persona che consegna il precetto esecutivo. Se contesta solo una parte, indichi l’importo contestato (art. 74 cpv. 2). Le ferie esecutive non sospendono il termine; se la sua scadenza cade durante le ferie, è prorogato fino al terzo giorno successivo, senza contare sabati, domeniche e giorni festivi (art. 56, 63). Per i debiti cambiari valgono regole proprie, più brevi. Muoversi prima non è mai sbagliato.',
+          'Dopo un’opposizione, per proseguire la parte creditrice deve rivolgersi a un tribunale oppure, nel caso di autorità e della cassa malati, emanare una decisione (art. 79–82). Se alla fine il credito è fondato, lei sopporta le spese d’esecuzione e in più eventualmente le spese processuali (art. 68, art. 106 CPC).',
+        ],
+      },
+      {
+        titel: 'Nel registro: chi vede l’esecuzione e per quanto tempo',
+        absaetze: [
+          'Un’esecuzione figura nel registro delle esecuzioni, non nel casellario giudiziale. Può consultarlo solo chi rende verosimile un interesse, ad esempio prima della conclusione di un contratto di locazione (art. 8a cpv. 1 e 2 LEF).',
+          'I terzi vedono un’esecuzione fino a cinque anni dopo la chiusura della procedura (art. 8a cpv. 4). Non viene resa nota se è nulla o è stata annullata, se lei ha vinto un’azione di ripetizione dell’indebito o se la parte creditrice l’ha ritirata (art. 8a cpv. 3 lett. a–c). Chi paga può chiedere il ritiro; se ritirarla lo decide la parte creditrice.',
+          'Se ha fatto opposizione, può chiedere al più presto tre mesi dopo la notificazione che i terzi non vedano più l’esecuzione. L’ufficio assegna allora alla parte creditrice venti giorni per provare di aver avviato una procedura di rigetto dell’opposizione; se fornisce la prova, l’esecuzione resta visibile, e torna visibile se la prova arriva più tardi o se l’esecuzione prosegue (art. 8a cpv. 3 lett. d). Il Parlamento ha approvato un’informazione sulle esecuzioni a livello svizzero; non è ancora in vigore.',
+        ],
+      },
+      {
+        titel: 'Pignoramento e minimo esistenziale: che cosa le resta',
+        absaetze: [
+          'In caso di pignoramento del salario resta ciò di cui lei e la sua famiglia avete assolutamente bisogno: il minimo esistenziale secondo il diritto esecutivo (art. 93 cpv. 1 LEF). I risparmi possono però essere pignorati.',
+          'Sono impignorabili tra l’altro gli oggetti d’uso personale indispensabili, le prestazioni dell’aiuto sociale, le rendite dell’AVS e dell’AI e le prestazioni complementari (art. 92 LEF). Il minimo esistenziale lo stabilisce l’ufficio d’esecuzione; non è la stessa cifra del fabbisogno di base dell’aiuto sociale.',
+          'Il salario è pignorato al massimo per un anno (art. 93 cpv. 2). Su sua richiesta, durante il pignoramento l’ufficio fa inoltre versare dal salario l’importo per i premi correnti e le partecipazioni ai costi dell’assicurazione obbligatoria delle cure medico-sanitarie e paga direttamente la cassa malati, nella misura in cui fanno parte del minimo esistenziale (art. 93 cpv. 4).',
+        ],
+      },
+      {
+        titel: 'L’attestato di carenza di beni, e come si prosegue',
+        absaetze: [
+          'Se i beni pignorati non bastano, la parte creditrice riceve un attestato di carenza di beni. Il credito che ne risulta si prescrive in vent’anni dal rilascio, e su di esso non sono dovuti interessi (art. 149 cpv. 4, 149a cpv. 1 LEF). Anche un fallimento personale non cancella i debiti (art. 265 cpv. 2). Prima di ogni passo si faccia consigliare da una consulenza in materia di debiti.',
+          'Se non c’era nulla di pignorabile, il verbale di pignoramento stesso vale come attestato di carenza di beni; se semplicemente non bastava, vale come attestato provvisorio (art. 115). Se il credito è pagato all’ufficio d’esecuzione che ha rilasciato l’attestato di carenza di beni, l’iscrizione viene cancellata (art. 149a cpv. 2 e 3).',
+          'Oltre alla consulenza ci sono due vie con il tribunale: la composizione bonale dei debiti presso il giudice del concordato (art. 333) e la dichiarazione d’insolvenza, il fallimento personale. Il tribunale lo dichiara solo se non vi è alcuna prospettiva di una composizione dei debiti, e può esigere un anticipo delle spese (art. 191, 194 cpv. 1, 169). Un fallimento personale non cancella i debiti: in base agli attestati di carenza di beni si può di nuovo procedere in via esecutiva non appena vi sono nuovi beni (art. 265 cpv. 2). Il Parlamento ha approvato una procedura di risanamento per le persone private; non è ancora in vigore. Prima di ognuno di questi passi si faccia consigliare da una consulenza in materia di debiti.',
+        ],
+      },
+      {
+        titel: 'Se qualcuno le deve dei soldi',
+        absaetze: [
+          'Se qualcuno le deve dei soldi, un sollecito costituisce in mora la persona, purché il credito sia scaduto (art. 102 cpv. 1 CO). Cominci in modo cortese, fissi un termine chiaro e invii il sollecito in modo da poterne provare l’invio.',
+          'Un’esecuzione la chiede con la domanda d’esecuzione all’ufficio d’esecuzione del domicilio della persona debitrice, per scritto o oralmente (art. 46 cpv. 1, 67 LEF). Le spese le anticipa lei; se il credito è fondato, alla fine le sopporta la persona debitrice (art. 68 cpv. 1). L’ufficio competente lo trova tramite lo sportello esecuzioni dell’Ufficio federale di giustizia.',
+          'Se l’altra parte fa opposizione, per proseguire occorre un rigetto dell’opposizione da parte del tribunale o un’azione (art. 79–82). Un’esecuzione pesa anche sull’altra persona; spesso conviene prima un colloquio.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        frage: 'Un’esecuzione figura nel casellario giudiziale?',
+        antwort:
+          'No. Figura nel registro delle esecuzioni. I terzi la vedono solo se rendono verosimile un interesse, e al massimo fino a cinque anni dopo la chiusura della procedura; i tribunali e le autorità amministrative possono chiedere estratti anche dopo (art. 8a LEF).',
+      },
+      {
+        frage: 'Devo pagare spese di sollecito?',
+        antwort:
+          'Il Codice delle obbligazioni non prevede spese di sollecito. Secondo K-Tipp e SRF Kassensturz, le spese sono di regola dovute solo se sono state convenute in precedenza. Un ulteriore danno dovrebbe essere provato dalla parte creditrice (art. 106 CO). In caso di controversia decide un tribunale.',
+      },
+      {
+        frage: 'Ho lasciato scadere i dieci giorni. È tutto perduto?',
+        antwort:
+          'Non necessariamente, ma ora il tempo conta: la parte creditrice può chiedere la continuazione dell’esecuzione. Una restituzione del termine è possibile solo in caso di impedimento non colpevole, con domanda motivata all’autorità di vigilanza o al tribunale, entro un termine uguale a quello scaduto dalla cessazione dell’impedimento (art. 33 cpv. 4 LEF). Restano altre vie: l’annullamento o la sospensione da parte del tribunale, se prova con documenti che il debito, compresi interessi e spese, è stato pagato o dilazionato (art. 85), l’azione di accertamento (art. 85a) e la ripetizione di un indebito pagato entro un anno (art. 86). Si informi rapidamente presso una consulenza in materia di debiti.',
+      },
+      {
+        frage: 'Mi può essere pignorato l’intero salario?',
+        antwort:
+          'No. Viene pignorato solo ciò che supera il minimo esistenziale stabilito dall’ufficio d’esecuzione, e ogni pignoramento del salario dura al massimo un anno (art. 93 cpv. 1 e 2 LEF). Una nuova esecuzione può portare a un nuovo pignoramento.',
+      },
+      {
+        frage: 'Qualcuno può avviare un’esecuzione contro di me anche se non devo nulla?',
+        antwort:
+          'Chiunque può chiedere un’esecuzione. Deve indicare all’ufficio d’esecuzione il titolo del credito o la causa del credito (art. 67 cpv. 1 n. 4 LEF). Se il credito esiste lo decide solo un tribunale oppure, nel caso di autorità e della cassa malati, una decisione, se lei fa opposizione (art. 79–84). Per questo l’opposizione entro dieci giorni è importante. In seguito può, a determinate condizioni, chiedere che i terzi non vedano più l’esecuzione (art. 8a cpv. 3 lett. d). Contro i provvedimenti dell’ufficio d’esecuzione è dato ricorso all’autorità di vigilanza entro dieci giorni (art. 17 cpv. 2). Un’esecuzione nulla è accertata dall’autorità di vigilanza anche senza ricorso (art. 22 cpv. 1).',
+      },
+      {
+        frage: 'Dove trovo una consulenza in materia di debiti, e quanto costa?',
+        antwort:
+          'I servizi specializzati della sua regione li indica Consulenza debiti Svizzera, l’associazione dei servizi specializzati. Quanto costa una consulenza lo dice il servizio stesso. Il Parlamento ha deciso che in futuro i Cantoni provvederanno affinché le persone insolventi possano farsi consigliare gratuitamente quando si tratta di una procedura di risanamento o di composizione dei debiti; questa regola del nuovo art. 25 LEF non è ancora in vigore.',
+      },
+    ],
+    quellen: ['fedlexSchkg', 'fedlexOr', 'betreibungsschalter', 'schuldenFachstellen', 'ktippMahngebuehren', 'srfInkasso'],
+  },
 ];
 
 export const SONDERSEITEN = [

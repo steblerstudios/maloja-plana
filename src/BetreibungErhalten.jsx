@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { AblaufStep, AblaufLink, EreignisFrist, AblaufFooter, ablaufStyles } from './AblaufSchale.jsx';
 import { plusTage } from './utils/fristen.js';
+import { ErklaerseiteLink } from './components/ErklaerseiteLink.jsx';
 
 // Betreibung erhalten — geführter Ablauf als ruhige Anti-Panik-Orientierung. Die
 // kritischste Frist zuerst: 10 Tage Rechtsvorschlag (stoppt die Betreibung vorerst,
@@ -36,7 +37,9 @@ export const BetreibungTeil = ({ palette, t, onNavigate }) => {
       React.createElement('p', { style: s.stepText }, t('betreibung.step2Text')),
       onNavigate && React.createElement(AblaufLink, { palette, label: t('betreibung.step2Link'), onClick: () => onNavigate('schulden') }),
       // Rückweg zur Stufe davor (27.09.2026): wer erst eine Mahnung hat, ist hier zu früh.
-      onNavigate && React.createElement(AblaufLink, { palette, label: t('betreibung.step2LinkMahnung'), onClick: () => onNavigate('mahnung') })
+      onNavigate && React.createElement(AblaufLink, { palette, label: t('betreibung.step2LinkMahnung'), onClick: () => onNavigate('mahnung') }),
+      // Erklärseite /schulden/ (06.12.2026). Bewusst in Schritt 2, nicht neben der 10-Tage-Frist in Schritt 1.
+      React.createElement(ErklaerseiteLink, { palette, t, view: 'betreibung' })
     ),
 
     // Schritt 3 — Budget/Existenzminimum schützen + kostenlose Beratung + Brücke zum

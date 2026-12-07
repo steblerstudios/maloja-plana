@@ -525,6 +525,120 @@ export const SEITEN = [
     ],
     quellen: ['ahvMerkblatt', 'ahvMerkblattFlex'],
   },
+
+  // ─── Debt, reminders and debt collection (06.12.2026) ─────────────────────
+  // German abbreviations as on the other English pages (SchKG, OR, KVG, DBG, StGB, ZPO); the German
+  // term stands in brackets where someone will meet it at the debt collection office.
+  {
+    pfad: 'schulden',
+    titel: 'Debt, reminders, debt collection: what the stages mean',
+    beschreibung:
+      'What a reminder means, what a payment order is, which deadline counts, what remains after a seizure and where to find help. A calm orientation without amounts.',
+    brotkrume: 'Debt and debt collection',
+    vorspann:
+      'In Switzerland, an unpaid bill does not end up in court overnight. There are stages: usually the bill and a reminder first, and only after that, perhaps, debt collection proceedings (Betreibung) at the debt collection office (Betreibungsamt). At every stage there are ways forward, and most of them stay open if you respond. This is governed by the Code of Obligations (OR) and the Federal Act on Debt Enforcement and Bankruptcy (SchKG); both apply throughout Switzerland.',
+    quellenHinweis:
+      'Maloja Plana has no connection with these bodies. The links do not imply any cooperation or endorsement. Not all of them are authorities: K-Tipp and SRF are media, Schuldenberatung Schweiz is an association of specialist counselling services. Their assessments are not official information.',
+    abschnitte: [
+      {
+        titel: 'The reminder: a prompt, not yet debt collection',
+        absaetze: [
+          'A reminder is a prompt and puts you in default, but it is not yet debt collection proceedings. Debt collection proceedings only begin with the payment order (Zahlungsbefehl) from the debt collection office (Art. 38 para. 2 SchKG).',
+          'If a bill is due, the reminder puts you in default (Verzug); if a fixed payment date was agreed, you are in default as soon as that day has passed (Art. 102 OR). From then on, the creditor may charge default interest (Art. 104 OR). The payment deadline on the reminder is set by the creditor, not by the law. If you get in touch within that deadline, you keep most options open.',
+          'Check the amount, the invoice number and the service. If you have already paid, send the receipt; if something is wrong, dispute the claim in writing. Incidentally, a reminder is not required before debt collection proceedings: the request for debt collection only needs the information set out in the law (Art. 67 SchKG). The health insurer, however, must send a reminder first (Art. 64a para. 1 and 2 KVG).',
+        ],
+      },
+      {
+        titel: 'What may be added and what may not',
+        absaetze: [
+          'Default interest is allowed, but no default interest on default interest (Art. 104, 105 para. 3 OR). The Code of Obligations does not provide for a reminder fee; as a rule it is only owed if it was agreed in advance.',
+          'According to K-Tipp and SRF Kassensturz, reminder and collection fees are as a rule only owed if they were agreed in advance. The creditor would have to prove any further damage (Art. 106 OR); in a dispute, a court decides. If a collection agency contacts you, it is worth asking for its power of attorney or the assignment of the claim. The costs of its representation before the debt collection office may not be passed on to you (Art. 27 para. 2 SchKG).',
+          'Private claims usually become time-barred after ten years, rent as well as tradespeople’s and doctors’ bills after five (Art. 127, 128 OR). You must invoke the limitation period yourself (Art. 142 OR). A part payment, an acknowledgement or debt collection proceedings make it start again (Art. 135 OR); after a written acknowledgement of debt, the new period is always ten years (Art. 137 para. 2 OR). Taxes and arrears with the health insurer follow their own rules.',
+        ],
+      },
+      {
+        titel: 'Rent, health insurance, taxes, fines: fixed rules apply here',
+        absaetze: [
+          'For rent, health insurance, taxes and fines, the law sets its own deadlines and consequences. It is therefore worth looking at these bills first.',
+          'Rent: if rent is in arrears, the landlord can set a payment deadline in writing and threaten termination; for residential and business premises, the deadline is at least thirty days (Art. 257d OR). Health insurance: after a reminder and a demand for payment with a grace period, the insurer must initiate debt collection proceedings. As long as arrears are outstanding, you can as a rule not change insurer (Art. 64a KVG).',
+          'Taxes: for the direct federal tax, the collection authority can grant more time or instalments in cases of considerable hardship. A request for remission is only considered if it is submitted before a payment order is served (Art. 166, 167 DBG). Cantonal law applies to cantonal and municipal taxes. Fines: the authority can order instalments and grant more time on request; community service is also possible on request. If a fine is culpably not paid, a custodial sentence in lieu of payment takes its place (Art. 35, 79a, 106 StGB). Separate rules apply to fixed penalty fines (Ordnungsbussen).',
+        ],
+      },
+      {
+        titel: 'The payment order: ten days for the objection',
+        absaetze: [
+          'A payment order is not yet a judgment and not an entry in the criminal record. But without an objection (Rechtsvorschlag) within ten days, the creditor can request continuation of the proceedings at the earliest twenty days after service, usually seizure (Pfändung) (Art. 74, 88 SchKG). If you are unsure, ask a debt counselling service (Schuldenberatung) within the ten days.',
+          'You lodge the objection with the debt collection office, orally or in writing, within ten days of service (Art. 74 para. 1 SchKG). It needs no grounds (Art. 75 para. 1). You can also lodge it immediately with the person who delivers the payment order. If you dispute only part, state the disputed amount (Art. 74 para. 2). The debt collection holidays (Betreibungsferien) do not stop the deadline; if it ends during them, it is extended to the third day afterwards, not counting Saturdays, Sundays and public holidays (Art. 56, 63). Separate, shorter rules apply to bill of exchange debts. Earlier is never wrong.',
+          'After an objection, the creditor must go to court or, in the case of authorities and the health insurer, issue a ruling in order to continue (Art. 79 to 82). If the claim turns out to be valid, you bear the debt collection costs and possibly court costs in addition (Art. 68, Art. 106 ZPO).',
+        ],
+      },
+      {
+        titel: 'In the register: who sees the debt collection and for how long',
+        absaetze: [
+          'Debt collection proceedings are recorded in the debt collection register (Betreibungsregister), not in the criminal record. Only someone who credibly shows an interest can inspect it, for example before concluding a tenancy agreement (Art. 8a para. 1 and 2 SchKG).',
+          'Third parties can see debt collection proceedings until five years after the proceedings have ended (Art. 8a para. 4). They are not shown if they are null and void or have been set aside, if you have won an action for recovery, or if the creditor has withdrawn them (Art. 8a para. 3 let. a to c). Anyone who pays can ask for a withdrawal; whether to withdraw is up to the creditor.',
+          'If you have lodged an objection, you can request at the earliest three months after service that third parties no longer see the debt collection proceedings. The office then gives the creditor twenty days to prove that it has initiated proceedings to set aside the objection; if it does, the debt collection proceedings remain visible, and they become visible again if the proof comes later or the debt collection continues (Art. 8a para. 3 let. d). Parliament has adopted a Switzerland-wide debt collection information service; it is not yet in force.',
+        ],
+      },
+      {
+        titel: 'Seizure and the subsistence minimum: what you keep',
+        absaetze: [
+          'In a garnishment of wages, you keep what you and your family absolutely need: the subsistence minimum under debt enforcement law (betreibungsrechtliches Existenzminimum) (Art. 93 para. 1 SchKG). Savings, however, can be seized.',
+          'Exempt from seizure are, among other things, indispensable items for personal use, social assistance benefits, AHV and IV pensions and supplementary benefits (Art. 92 SchKG). The subsistence minimum is set by the debt collection office; it is not the same figure as the basic needs allowance of social assistance.',
+          'Wages are garnished for one year at most (Art. 93 para. 2). At your request, during the seizure the office additionally has the amount for the current premiums and cost-sharing of basic health insurance transferred from your wages and pays the health insurer directly, insofar as they form part of the subsistence minimum (Art. 93 para. 4).',
+        ],
+      },
+      {
+        titel: 'The certificate of loss, and what happens next',
+        absaetze: [
+          'If what was seized is not enough, the creditor receives a certificate of loss (Verlustschein). The claim based on it becomes time-barred twenty years after it is issued, and no interest is owed on it (Art. 149 para. 4, 149a para. 1 SchKG). Personal bankruptcy does not erase the debts either (Art. 265 para. 2). Seek advice from a debt counselling service before any step.',
+          'If nothing at all could be seized, the record of seizure itself counts as a certificate of loss; if it was merely not enough, it counts as a provisional one (Art. 115). If the claim is paid at the debt collection office that issued the certificate of loss, the entry is deleted (Art. 149a para. 2 and 3).',
+          'Besides counselling, there are two routes through the court: the amicable private debt settlement at the composition court (Nachlassgericht) (Art. 333) and the declaration of insolvency (Insolvenzerklärung), personal bankruptcy. The court only opens it if there is no prospect of a debt settlement, and it can require an advance on costs (Art. 191, 194 para. 1, 169). Personal bankruptcy does not erase the debts: debt collection can be started again on the certificates of loss as soon as new assets are available (Art. 265 para. 2). Parliament has adopted a debt restructuring procedure for private individuals; it is not yet in force. Seek advice from a debt counselling service before any of these steps.',
+        ],
+      },
+      {
+        titel: 'If someone owes you money',
+        absaetze: [
+          'If someone owes you money, a reminder puts that person in default, provided the claim is due (Art. 102 para. 1 OR). Start in a friendly way, set a clear deadline and send the reminder in a way that lets you prove it was sent.',
+          'You request debt collection proceedings with a request for debt collection at the debt collection office at the debtor’s place of residence, in writing or orally (Art. 46 para. 1, 67 SchKG). You pay the costs in advance; if the claim is valid, the debtor bears them in the end (Art. 68 para. 1). You can find the responsible office via the debt collection portal (Betreibungsschalter) of the Federal Office of Justice.',
+          'If the other side lodges an objection, continuing requires the setting aside of the objection (Rechtsöffnung) by the court or a lawsuit (Art. 79 to 82). Debt collection proceedings are also a burden for the other person; a conversation beforehand is often worthwhile.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        frage: 'Does debt collection appear in the criminal record?',
+        antwort:
+          'No. It is recorded in the debt collection register. Third parties only see it if they credibly show an interest, and at most until five years after the proceedings have ended; courts and administrative authorities can still request extracts after that (Art. 8a SchKG).',
+      },
+      {
+        frage: 'Do I have to pay reminder fees?',
+        antwort:
+          'The Code of Obligations does not provide for a reminder fee. According to K-Tipp and SRF Kassensturz, fees are as a rule only owed if they were agreed in advance. The creditor would have to prove any further damage (Art. 106 OR). In a dispute, a court decides.',
+      },
+      {
+        frage: 'I missed the ten days. Is everything lost?',
+        antwort:
+          'Not necessarily, but now time counts: the creditor can request continuation. The deadline can only be restored if you were prevented through no fault of your own, with a reasoned request to the supervisory authority (Aufsichtsbehörde) or the court, within the same period after the obstacle has ceased (Art. 33 para. 4 SchKG). Other routes remain: cancellation or suspension by the court if you prove with documents that the debt, including interest and costs, has been paid or deferred (Art. 85), an action for a declaratory judgment (Art. 85a) and recovery of a payment that was not owed within one year (Art. 86). Contact a debt counselling service quickly.',
+      },
+      {
+        frage: 'Can my entire wages be garnished?',
+        antwort:
+          'No. Only what exceeds the subsistence minimum set by the debt collection office is garnished, and each garnishment of wages lasts one year at most (Art. 93 para. 1 and 2 SchKG). New debt collection proceedings can lead to a new seizure.',
+      },
+      {
+        frage: 'Can someone start debt collection proceedings against me even though I owe nothing?',
+        antwort:
+          'Anyone can request debt collection proceedings. They must state the document of claim or the basis of the claim to the debt collection office (Art. 67 para. 1 no. 4 SchKG). Whether the claim exists is only decided by a court or, in the case of authorities and the health insurer, by a ruling, if you lodge an objection (Art. 79 to 84). That is why the objection within ten days is important. Afterwards, you may under certain circumstances request that third parties no longer see the debt collection proceedings (Art. 8a para. 3 let. d). Against rulings of the debt collection office, you can lodge a complaint with the supervisory authority within ten days (Art. 17 para. 2). The supervisory authority determines that debt collection proceedings are null and void even without a complaint (Art. 22 para. 1).',
+      },
+      {
+        frage: 'Where can I find debt counselling, and what does it cost?',
+        antwort:
+          'Schuldenberatung Schweiz, the association of specialist services, lists the services in your region. The service itself will tell you what counselling costs. Parliament has decided that in future the cantons will ensure that insolvent persons can obtain counselling free of charge when it concerns a debt restructuring or debt settlement procedure; this rule in the new Art. 25 SchKG is not yet in force.',
+      },
+    ],
+    quellen: ['fedlexSchkg', 'fedlexOr', 'betreibungsschalter', 'schuldenFachstellen', 'ktippMahngebuehren', 'srfInkasso'],
+  },
 ];
 
 export const SONDERSEITEN = [
