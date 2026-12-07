@@ -50,7 +50,8 @@ export const ErklaerseiteLink = ({ palette, t, view }) => {
   const karte = KANTONSKARTE[view];
   if (!href && !karte) return null;
   const zeile = (ziel, schluessel) => React.createElement('p', { key: schluessel, style: { margin: space.sm + 'px 0 0', fontSize: text.sm } },
-    React.createElement(ExternerLink, { t, href: ziel, hrefLang: 'de', style: linkStil(palette) }, t(schluessel)));
+    // Tippziel 44 px wie kleinerLink (a11y-Prüfung 07.12.2026: vorher rund 20 px).
+    React.createElement(ExternerLink, { t, href: ziel, hrefLang: 'de', style: { ...linkStil(palette), display: 'inline-block', minHeight: '44px', padding: '12px 0', boxSizing: 'border-box' } }, t(schluessel)));
   return React.createElement(React.Fragment, null,
     href && zeile(href, 'erklaerseite.link'),
     karte && zeile(karte, 'erklaerseite.karte'));
@@ -80,7 +81,7 @@ export const ZUM_VERSTEHEN = {
   ausbildung: { seiten: [['/arbeitslosigkeit/', 'Arbeitslosigkeit']], karten: [[ATLAS + 'alq', 'Arbeitslosenquote']] },
   notfall: {
     seiten: [['/krank-oder-verunfallt/', 'Krank oder verunfallt']],
-    karten: [[ATLAS + 'ivquote', 'IV-Rentenquote'], [ATLAS + 'okpkosten', 'Kosten der Grundversicherung je Person'], [ATLAS + 'taxpunkt', 'Taxpunktwert beim Arzt'], [ATLAS + 'mammografie', 'Mammografie-Programm']],
+    karten: [[ATLAS + 'ivquote', 'IV-Rentenquote'], [ATLAS + 'okpkosten', 'Kosten der Grundversicherung je Person'], [ATLAS + 'taxpunkt', 'Taxpunktwert in der Arztpraxis'], [ATLAS + 'mammografie', 'Mammografie-Programm']],
   },
 };
 

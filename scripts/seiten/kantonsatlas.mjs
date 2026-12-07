@@ -107,7 +107,7 @@ function karte(ctx, key, { legende, nachher = '' }) {
   const erste = !ctx.kartenDefs;
   ctx.kartenDefs = true;
   const defs = erste
-    ? `<defs>${KANTONE.map((k) => `<path id="ka-${k}" d="${GEO.cantons[k].d}"/>`).join('')}${GEO.lakes.map((d, i) => `<path id="ka-see-${i}" d="${d}"/>`).join('')}${SCHRAFFUR}</defs>`
+    ? `<defs>${KANTONE.map((k) => `<path id="ka-${k}" d="${GEO.cantons[k].d}"/>`).join('')}${GEO.lakes.map((d, i) => `<path id="ka-see-${i}" d="${d}"/>`).join('')}</defs>`
     : '';
   // Je Kanton Name und Wert als <title>: erscheint beim Darüberfahren mit der Maus, ohne Skript
   // (Durchgang 07.11.2026: auf den Karten stand kein Kantonsname). Vorlesen bleibt bei der Tabelle,
@@ -241,8 +241,9 @@ const TPW_HERAUSGEBER = {
 const TPW_GRUPPE = { SO: 'santéservices und CSS, für HSK 0.85' };
 const tpwText = (k) => (TAXPUNKTWERT_UNBELEGT_2026.includes(k) ? `${tpw(TAXPUNKTWERT[k])} Fr., Stand 2025, für 2026 nicht belegt` : `${tpw(TAXPUNKTWERT[k])} Fr.`);
 const tpwGruppe = (k) => { const g = TPW_GRUPPE[k] || (TAXPUNKTWERT_QUELLEN[k] && TAXPUNKTWERT_QUELLEN[k].gruppe); return g ? `gilt für ${g}` : ''; };
-// Schraffur für «kein Beleg», damit die Form nicht nur über die Farbe spricht (1.4.1). Steht mit den Kantonsformen
-// einmal in den <defs> der ersten Karte; die Taxpunkt-Karte verweist darauf.
+// Schraffur für «kein Beleg», damit die Form nicht nur über die Farbe spricht (1.4.1). Steht im SVG der Taxpunkt-Karte
+// selbst, nicht in den gemeinsamen <defs>: Die erste Karte ist bei gewählter Brille ausgeblendet, und ein Muster in
+// einem ausgeblendeten SVG wird nicht aufgelöst (a11y-Prüfung 07.12.2026).
 const SCHRAFFUR = '<pattern id="ka-schraffur" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)"><rect width="7" height="7" class="k0-grund"/><line x1="0" y1="0" x2="0" y2="7" class="k0-linie"/></pattern>';
 
 function karteTaxpunkt(ctx) {
@@ -259,16 +260,19 @@ function karteTaxpunkt(ctx) {
   const hochK = TPW_BELEGT.find((k) => TAXPUNKTWERT[k] === spannen[spannen.length - 1].max);
   const beschreibung = `${TPW_BELEGT.length} Kantone mit belegtem Wert 2026, eingefärbt in ${spannen.length} Stufen nach dem Taxpunktwert, von den tieferen zu den höheren Zahlen; am tiefsten im Kanton ${de.cantons[tiefK]} mit ${tpw(spannen[0].min)} Franken, am höchsten im Kanton ${de.cantons[hochK]} mit ${tpw(spannen[spannen.length - 1].max)} Franken. Schraffiert und ohne Stufe: ${ohne.length} Kantone ohne amtlichen Beleg für 2026 (${ohne.map((k) => de.cantons[k]).join(', ')}). Die Werte jedes Kantons stehen in der Tabelle bei der Karte.`;
   const svg = `<svg viewBox="0 0 ${GEO.w} ${GEO.h}" role="img" aria-labelledby="${id}-t ${id}-d" focusable="false">` +
-    `<title id="${id}-t">Karte: ${esc(titel)}</title><desc id="${id}-d">${esc(beschreibung)}</desc>${flaechen}${seen}</svg>`;
+    `<title id="${id}-t">Karte: ${esc(titel)}</title><desc id="${id}-d">${esc(beschreibung)}</desc>${SCHRAFFUR}${flaechen}${seen}</svg>`;
   const brillen = BRILLEN.filter((b) => b.karten.includes(key));
   // Sozio-Prüfung 07.12.2026: Werte 2025 (alter Tarif TARMED) nicht in dieselbe Reihe wie die Werte 2026 sortieren,
   // sonst entstünde eine stille Rangliste aus nicht vergleichbaren Zahlen. Die Kantone ohne Beleg stehen darum unten.
   const nachWert = (ks) => [...ks].sort((a, b) => TAXPUNKTWERT[a] - TAXPUNKTWERT[b] || de.cantons[a].localeCompare(de.cantons[b], 'de'));
   const zeile = (k, hinweis) => `              <tr><th scope="row">${de.cantons[k]}</th><td class="n">${tpw(TAXPUNKTWERT[k])}</td><td>${hinweis}</td></tr>`;
   const zeilen = [
+    '              <tbody>',
     ...nachWert(TPW_BELEGT).map((k) => zeile(k, [tpwGruppe(k), `[[q:tpw${k}]]`].filter(Boolean).join(' '))),
+    '              </tbody><tbody>',
     `              <tr><th scope="rowgroup" colspan="3">Ohne amtlichen Beleg für 2026: Wert 2025, noch nach dem alten Tarif TARMED, mit den übrigen nicht vergleichbar</th></tr>`,
     ...[...ohne].sort((a, b) => de.cantons[a].localeCompare(de.cantons[b], 'de')).map((k) => zeile(k, TPW_UNSICHER.includes(k) ? 'letzter bekannter Wert, nicht gesichert: andere Quellen nennen andere Zahlen' : 'Stand 2025')),
+    '              </tbody>',
   ].join('\n');
   const W = KARTE_WERKZEUG[key];
   return `
@@ -277,7 +281,7 @@ function karteTaxpunkt(ctx) {
           <div class="abb-karte f-${KARTEN_FRUCHT[key]}">
             <p class="abb-kopf" aria-hidden="true"><span>Abb. ${ctx.abb}</span><span>${esc(titel)}</span></p>
             <div class="abb-bild">${svg}</div>
-            <p class="atlas-einheit">Fr. je Taxpunkt, freie Arztpraxis, 2026</p>
+            <p class="atlas-einheit">Fr. je Taxpunkt, Arztpraxis, 2026</p>
             <ul class="atlas-legende" role="list">${spannen.map((x, i) => `<li><i class="k${x.s}" aria-hidden="true"></i><span class="sr-only">Stufe ${i + 1} von ${spannen.length}${i === 0 ? ', tiefste Zahlen' : i === spannen.length - 1 ? ', höchste Zahlen' : ''}: </span>${spanne(x)}</li>`).join('')}<li><i class="k0" aria-hidden="true"></i>kein Beleg für 2026 (${ohne.length})</li></ul>
           </div>
           <figcaption><strong>Abb. ${ctx.abb}.</strong> ${LEGENDE.taxpunkt}</figcaption>${W ? `
@@ -285,8 +289,8 @@ function karteTaxpunkt(ctx) {
           <details class="atlas-werte">
             <summary>Taxpunktwert je Kanton als Tabelle</summary>
             <div class="tabelle zahlen" tabindex="0" role="region" aria-label="Taxpunktwert je Kanton"><table>
-              <caption>Taxpunktwert für ärztliche Leistungen in der freien Praxis, in Franken; belegte Kantone nach Wert sortiert, die übrigen darunter; Datenstand ${TAXPUNKTWERT_DATA_VERSION.split('-').reverse().join('.')}</caption>
-              <tr><th scope="col">Kanton</th><th scope="col" class="n">Fr. je Taxpunkt</th><th scope="col">Beleg</th></tr>
+              <caption>Taxpunktwert für ärztliche Leistungen in der Arztpraxis, in Franken; belegte Kantone nach Wert sortiert, die übrigen darunter; Datenstand ${TAXPUNKTWERT_DATA_VERSION.split('-').reverse().join('.')}</caption>
+              <thead><tr><th scope="col">Kanton</th><th scope="col" class="n">Fr. je Taxpunkt</th><th scope="col">Beleg</th></tr></thead>
 ${zeilen}
             </table></div>
           </details>
@@ -405,7 +409,7 @@ export const KARTE_WERKZEUG = {
   taxpunkt: { view: 'kvg', name: 'KVG-Leistungen, Arztrechnung' },
 };
 // Namen der Karten ohne eigene Ebene in EBENEN (Sonderformen), für Brillen, Titel und App.
-export const KARTEN_NAME_ATLAS = { mindestlohn: 'Kantonaler Mindestlohn', taxpunkt: 'Taxpunktwert beim Arzt', mammografie: 'Mammografie-Programm' };
+export const KARTEN_NAME_ATLAS = { mindestlohn: 'Kantonaler Mindestlohn', taxpunkt: 'Taxpunktwert in der Arztpraxis', mammografie: 'Mammografie-Programm' };
 
 // Die Werte zu einer Karte: dieselbe Tabelle wie auf /kantone-im-vergleich/,
 // zugeklappt, damit die Karten auf dem Handy nahe beieinander stehen.
@@ -430,9 +434,9 @@ export const LEGENDE = {
   alimente: `Höchster Betrag, den der Kanton je Kind und Monat vorschiesst, wenn Kinderalimente nicht bezahlt werden. ${ALIMENTE_GEKOPPELT.length} Kantone koppeln den Betrag an die höchste AHV-Waisenrente und stehen darum gleich hoch (${EBENEN.alimente.fmt(1008)} Franken, Stand 2026); bei mehreren steht der Betrag nicht im Gesetz, sondern folgt aus dieser Kopplung. Ob und wie viel jemand erhält, hängt in den meisten Kantonen von Einkommen und Vermögen ab; die Regeln sind je Kanton verschieden. ${KANTONE.filter((x) => ATLAS_DATEN.alimente[x].einheit).map((x) => `${de.cantons[x]} rechnet ${ATLAS_DATEN.alimente[x].einheit.replace(/^pro /, 'je ').replace(/ und Monat$/, '')}, nicht je Kind. `).join('')}${KANTONE.filter((x) => ATLAS_DATEN.alimente[x].sicher === false).length ? `Nicht gesichert ist der Betrag für ${und(KANTONE.filter((x) => ATLAS_DATEN.alimente[x].sicher === false).map((x) => `den Kanton ${de.cantons[x]}`))}.` : ''}`.trim(),
   mindestlohn: 'Kantone mit einem gesetzlichen Mindestlohn, Stand 2026. Die Farbe zeigt nur, ob es einen gibt, nicht, wie hoch er ist. Ausnahmen, etwa für Lernende, regelt jeder Kanton selbst.',
   // Gesundheit (07.12.2026).
-  ivQuote: 'Anteil der Menschen, die im Dezember 2025 eine Rente der Invalidenversicherung bezogen, an der versicherten Bevölkerung: der ständigen Wohnbevölkerung bis zum AHV-Alter, gerechnet mit der Bevölkerungszahl des Vorjahres. Gezählt sind Renten an Menschen, die in der Schweiz wohnen; Renten ins Ausland fehlen. Die Quote steigt stark mit dem Alter, und die Bevölkerung ist nicht in jedem Kanton gleich alt; die Karte rechnet das und anderes nicht heraus. [[q:bsvIvStat]]',
-  okpKosten: 'Was die Leistungen der Grundversicherung 2024 im Durchschnitt je versicherte Person im Kanton kosteten, einschliesslich des Teils, den die Versicherten selbst tragen (Franchise, Selbstbehalt, Spitalbeitrag), aber ohne den Anteil, den der Kanton direkt dem Spital zahlt. [[q:kvg]] Gezählt nach Wohnkanton, ohne Versicherte mit Wohnsitz im Ausland. Die Kosten steigen stark mit dem Alter, und die Bevölkerung ist nicht in jedem Kanton gleich alt; die Karte rechnet das und anderes nicht heraus. [[q:efind]]',
-  taxpunkt: 'Taxpunktwert für ärztliche Leistungen in der freien Praxis, 2026: Für die ärztlichen Leistungen auf der Rechnung gilt Zahl der Taxpunkte mal dieser Wert; Medikamente, Labor und Material werden anders abgerechnet. Die meisten Werte 2026 hat die Kantonsregierung vorläufig festgesetzt, sie können sich rückwirkend ändern. Mehrere Werte gelten nur für eine Versicherergruppe. Für die schraffierten Kantone hat Maloja für 2026 keinen amtlichen Beleg gefunden; die Tabelle nennt dort den Wert 2025. Die Stufen sind nur aus den belegten Kantonen gerechnet.',
+  ivQuote: 'Anteil der Menschen, die im Dezember 2025 eine Rente der Invalidenversicherung bezogen, an der versicherten Bevölkerung. Gezählt sind Menschen, die in der Schweiz wohnen und das AHV-Alter noch nicht erreicht haben, mit der Bevölkerungszahl des Vorjahres; Renten ins Ausland fehlen. Die Quote steigt stark mit dem Alter. Die Kantone sind nicht gleich alt; das und anderes ist in der Karte nicht herausgerechnet. [[q:bsvIvStat]]',
+  okpKosten: 'Was die Leistungen der Grundversicherung 2024 im Durchschnitt je versicherte Person im Kanton kosteten, einschliesslich des Teils, den die Versicherten selbst tragen (Franchise, Selbstbehalt, Spitalbeitrag), aber ohne den Anteil, den der Kanton direkt dem Spital zahlt. [[q:kvg]] Gezählt nach Wohnkanton, ohne Versicherte mit Wohnsitz im Ausland. Die Kosten steigen stark mit dem Alter. Die Kantone sind nicht gleich alt; das und anderes ist in der Karte nicht herausgerechnet. [[q:efind]]',
+  taxpunkt: 'Taxpunktwert für ärztliche Leistungen in der Arztpraxis, 2026: Für die ärztlichen Leistungen auf der Rechnung gilt Zahl der Taxpunkte mal dieser Wert; Medikamente, Labor und Material werden anders abgerechnet. Die meisten Werte 2026 hat die Kantonsregierung vorläufig festgesetzt, sie können sich rückwirkend ändern. Mehrere Werte gelten nur für eine Versicherergruppe. Für die schraffierten Kantone hat Maloja für 2026 keinen amtlichen Beleg gefunden; die Tabelle nennt dort den Wert 2025. Die Stufen sind nur aus den belegten Kantonen gerechnet.',
   mammografie: 'Kantone, die Frauen per Brief zur Mammografie einladen (organisiertes Programm zur Früherkennung von Brustkrebs). Die Liste stammt vom Dachverband der kantonalen Programme, keiner Behörde, und ändert sich, wenn ein Kanton ein Programm einführt. [[q:swissCancerScreening]]',
 };
 
@@ -706,11 +710,11 @@ export const KANTONSATLAS = {
 <!--FIG:ivquote-->
         <p>Was die Leistungen der Grundversicherung je versicherte Person kosten, reichte 2024 von {{v.okpKosten.tief}} Franken {{v.okpKosten.tiefName}} bis {{v.okpKosten.hoch}} Franken {{v.okpKosten.hochName}}. Warum die Kosten verschieden sind, ist nicht abschliessend geklärt; was man dazu weiss, steht auf der Seite <a href="/krankenkasse/">Krankenkasse erklärt</a>.</p>
 <!--FIG:okpkosten-->
-        <p>Der Preis einer ärztlichen Leistung entsteht aus Taxpunkten und dem Taxpunktwert. Die Tarifstruktur mit den Taxpunkten gilt in der ganzen Schweiz; den Taxpunktwert vereinbaren Ärztegesellschaften und Versicherer in der Regel je Kanton, die Kantonsregierung genehmigt ihn oder setzt ihn fest, wenn sie sich nicht einigen (KVG Art. 43 Abs. 4 und 5, 46 Abs. 1 und 4, 47 Abs. 1 und 3). [[q:kvg]]</p>
+        <p>Der Preis einer ärztlichen Leistung entsteht aus Taxpunkten und dem Taxpunktwert. Die Tarifstruktur mit den Taxpunkten gilt in der ganzen Schweiz; den Taxpunktwert vereinbaren Ärztegesellschaften und Versicherer in der Regel je Kanton. Die Kantonsregierung genehmigt diese Vereinbarung; einigen sich die beiden nicht, setzt sie den Wert selbst fest (KVG Art. 43 Abs. 4 und 5, 46 Abs. 1 und 4, 47 Abs. 1 und 3). [[q:kvg]]</p>
 <!--FIG:taxpunkt-->
-        <p>Ob der Kanton zur Mammografie einlädt, hängt vom Wohnkanton ab.</p>
+        <p>Ob Sie zur Mammografie eingeladen werden, hängt davon ab, in welchem Kanton Sie wohnen.</p>
 <!--FIG:mammografie-->
-        <p class="leise"><strong>Vorbehalt:</strong> Die Karten zeigen nicht, ob die Menschen in einem Kanton kränker sind, ob Renten anders zugesprochen werden oder ob mehr behandelt wird. Die IV-Rente ist eine Versicherungsleistung, keine Fürsorge. Die Quote zeigt, wer eine Rente bezieht, nicht, wer Anspruch hätte. Was hinter den Unterschieden steckt, zeigen die Karten nicht.</p>`,
+        <p class="leise"><strong>Vorbehalt:</strong> Die Karten zeigen nicht, ob die Menschen in einem Kanton kränker sind, ob Renten anders zugesprochen werden oder ob mehr behandelt wird. Die IV-Rente ist eine Versicherungsleistung, keine Sozialhilfe. Die Quote zeigt, wer eine Rente bezieht, nicht, wer Anspruch hätte.</p>`,
     },
     BEFUNDE_ABSCHNITT,
   ],

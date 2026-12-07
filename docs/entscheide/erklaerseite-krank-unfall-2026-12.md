@@ -552,3 +552,21 @@ Ausland fehlen (genannt); IV-Rente als Versicherungsleistung, Brillen-Fragen «S
 Taxpunkt-Tabelle ohne stille Rangliste. **Offen:** untere Altersgrenze der «versicherten Bevölkerung» beim
 BSV klären; Altersgruppe der Mammografie-Programme und Einladung per Brief an der Quelle belegen; prüfen,
 ob EFIND 2025 erschienen ist.
+
+## Copy- und Barrierefreiheitsprüfung (07.12.2026)
+
+**Copy (`copy-pruefer`), kein Blocker, eingearbeitet:** «Arbeitslosenentschädigung» statt «Arbeitslosengeld»;
+«8 Stunden pro Woche» ausgeschrieben, Unfallversicherung der Arbeitgeberseite statt «über die Stelle»; kein
+generisches «für den»; lange Sätze geteilt (Berufskrankheit, Unfallmeldung, Lohnfortzahlung, IV-Rente);
+Rentenstufen als Zeilen; «Eine Meldung ersetzt Ihre eigene Anmeldung nicht» vorangestellt, Kürzung ohne
+Drohton; Ausland-Satz freundlicher; Vorspann mit leichterem Gesetzesteil; Atlas: «Taxpunktwert in der
+Arztpraxis» statt «beim Arzt», klarer Satz zu Genehmigung und Festsetzung, Mammografie-Satz nicht mehr
+zirkulär, Legenden kürzer, «Sozialhilfe» statt «Fürsorge». **Bewusst nicht:** Prozent-Stufen in den
+Übersetzungen (Entscheid: Übersetzungen ohne Sätze); «vier Fünftel» bleibt Wortlaut von OR Art. 324b.
+
+**Barrierefreiheit (`a11y-pruefer`), ein Blocker, behoben:** Das Schraffur-Muster lag in der ersten Karte
+und fiel bei gewählter Brille weg; jetzt im SVG der Taxpunkt-Karte (im Browser mit `#fuer-kanton`
+geprüft). Dazu: Taxpunkt-Tabelle mit `thead`/zwei `tbody`; Listen ohne Reihenfolge als `ul`; der App-Link
+«So funktioniert das, ausführlich erklärt» mit 44 px Tippziel (gilt für alle Werkzeuge mit diesem Link).
+
+**Rechtsprüfung (`rechts-pruefer`):** am 07.12.2026 von Stebler Studios angehalten, nicht durchgeführt.
