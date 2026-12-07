@@ -40,6 +40,8 @@ const ERKLAERSEITEN = [
   ['/ergaenzungsleistungen/', 'Ergänzungs­leistungen', 'seite:ergaenzungsleistungen'],
   ['/arbeitslosigkeit/', 'Arbeitslosigkeit', 'seite:alv'],
   ['/ahv-pensionierung/', 'AHV und Pensionierung', 'seite:vorsorge'],
+  // Vorsorge (07.12.2026). Zeichen des Ablaufs Pensionierung: das Vorsorge-Zeichen trägt schon die AHV-Seite.
+  ['/drei-saeulen/', 'Die drei Säulen', 'seite:pensionierung'],
 ];
 // Seiten über alle Themen, im Organigramm oben «Die Schweiz verstehen» (Entscheid 07.11.2026,
 // docs/design/seiten-architektur-2026-11.md). Kantonsatlas seit 07.11.2026 auf main (#741), Nachtrag zu #743.
