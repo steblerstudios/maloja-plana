@@ -570,3 +570,17 @@ geprüft). Dazu: Taxpunkt-Tabelle mit `thead`/zwei `tbody`; Listen ohne Reihenfo
 «So funktioniert das, ausführlich erklärt» mit 44 px Tippziel (gilt für alle Werkzeuge mit diesem Link).
 
 **Rechtsprüfung (`rechts-pruefer`):** am 07.12.2026 von Stebler Studios angehalten, nicht durchgeführt.
+
+## Rechtsprüfung (`rechts-pruefer`, 07.12.2026, nach Zuruf Stebler Studios «Erst Rechtsprüfung, dann pushen»)
+Kein Blocker. Disclaimer, Stand-Zeile, Quellen-Einordnung (amtlich/nicht amtlich, Herausgeber,
+Drittorganisationen neutral) und noindex der Übersetzungen in Ordnung. **Eingearbeitet (alle Sprachen):**
+- IV: nicht «die Frist läuft erst ab der Anmeldung» — das Wartejahr läuft ab Beginn der Arbeitsunfähigkeit
+  (IVG Art. 28 Abs. 1 Bst. b), ab der Anmeldung nur die sechs Monate (IVG Art. 29 Abs. 1). Text und Bild korrigiert.
+- Einzelzimmer: «über die obligatorische Unfallversicherung nicht gedeckt; eine Zusatzversicherung kann es decken».
+- Rückfälle: «sofern der Zusammenhang mit dem Unfall feststeht» statt Zusage.
+- FAQ Dritte: kein absolutes «Nein», Kostenbeteiligung und Sachschaden ergänzt.
+**Geprüft und belassen:** OR Art. 329h nennt «höchstens zehn Tage pro Jahr» für alle Familienmitglieder, auch
+Kinder (Fedlex, OR Fassung 1.10.2026, Volltext gelesen) — der Text gibt den Wortlaut richtig wieder.
+**Offen, nicht auf diesem Zweig:** «Inhaltlich geprüft: November 2026» ist das sprachweite Datum (`GEPRUEFT`)
+und passt für diese Seite nicht (Bau-Änderung für alle Seiten nötig); «Verfügung der zuständigen Stelle» in
+`vorbehaltSaetze` gehört zu PR #950.
