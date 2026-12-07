@@ -113,6 +113,8 @@ const THEMEN = [
   { k: 2, x: '75.9%', y: '84.9%', berichte: [   // Finanzen · (1215 | 609)
     ['/steuern/', 'Steuern', 'Warum derselbe Lohn je nach Wohnort anders besteuert wird.'],
     ['/sozialhilfe/', 'Sozialhilfe', 'Wer entscheidet und woraus sie sich zusammensetzt.'],
+    // 06.12.2026; der Satz steht so in der Beschreibung der Seite (seiten-inhalt.mjs), gekürzt.
+    ['/schulden/', 'Schulden und Betreibung', 'Was eine Mahnung bedeutet, was ein Zahlungsbefehl ist und welche Frist zählt.'],
   ] },
 ];
 
@@ -1341,6 +1343,7 @@ ${GERAETE.map((g, i) => `            <label for="g${i + 1}" style="--x:${g.x}; -
             <li><a href="/ergaenzungsleistungen/">Ergänzungsleistungen</a></li>
             <li><a href="/arbeitslosigkeit/">Arbeitslosigkeit</a></li>
             <li><a href="/ahv-pensionierung/">AHV und Pensionierung</a></li>
+            <li><a href="/schulden/">Schulden und Betreibung</a></li>
           </ul>
         </nav>
         <nav aria-labelledby="f-recht">
