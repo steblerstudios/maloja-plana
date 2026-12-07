@@ -370,3 +370,63 @@ nachgemessen. ch.ch und ESTV antworten mit 200, ohne Soft-404.
 - Inhalt und Stichtag der Übergangsregelung für Witwer (AHV-Mitteilungen des BSV).
 - Prämienabrechnung der Krankenkasse beim Tod.
 - Vor dem Deploy der volle Prüfdurchgang am fertigen Seitentext (swiss-precision, rechts, copy, a11y).
+
+---
+
+## Bau · 07.12.2026
+
+**Entscheid Stebler Studios, 06.12.2026:** «ja bitte» auf alle sechs Empfehlungen in (g): eigene Seite, Adresse
+`/todesfall/`, Titel wie vorgeschlagen, jetzt bauen mit der heutigen Regel und Prüffrist, keine Kantonskarte,
+Teil 6 bleibt.
+
+**Abweichung vom Konzept, mit Grund:** Gebaut als **Hintergrundseite** (`scripts/seiten/todesfall.mjs`, wie
+`/krankenkasse/` und `/politsystem/`), nicht als Erklärseite in `scripts/seiten-inhalt.mjs`. Erklärseiten müssen in
+allen fünf Sprachen gleich gebaut sein (`erklaerseitenSprachen.test.js`); das hätte vier ungelesene Übersetzungen
+eines Erbrechtstextes verlangt. Hintergrundseiten sind nur Deutsch (wie im Konzept (a) vorgesehen), belegen jede
+Aussage mit einer nummerierten Quelle und haben `pruefenBis`. Die Häufigen Fragen stehen darum als Teil 7.
+Knöpfe in die App stehen als `wege` je Teil (Bestattung, Briefe, Todesfall, Schulden, Vorsorge, Situationen) und im
+Kopf-Knopf «Beispiel ansehen» (`WERKZEUG_IN_DER_APP.todesfall`).
+
+**Geänderte Dateien:** `scripts/seiten/todesfall.mjs` (neu), `scripts/seiten/hintergrund.mjs`,
+`scripts/build-seiten.mjs` (`WERKZEUG_IN_DER_APP`), `src/components/ErklaerseiteLink.jsx` (`ERKLAERSEITE.todesfall`,
+`ZUM_VERSTEHEN.basis.seiten`), `src/Todesfall.jsx` (Link zur Seite in Schritt 1), `src/BetaGate.jsx`
+(`ERKLAERSEITEN`), `public/` (neu gebaut, inkl. `sitemap.xml`), Tests `todesfallSeite.test.js` (neu),
+`politsystemSeite.test.js`, `appZurErklaerseite.test.js`. **Achtung beim Zusammenführen** mit den anderen
+Erklärseiten-Sitzungen: `hintergrund.mjs`, `build-seiten.mjs`, `BetaGate.jsx`, `ErklaerseiteLink.jsx`
+(`basis.seiten`!), `sitemap.xml` und die Listen in den Tests werden dort vermutlich auch ergänzt; Einträge
+zusammenführen, nicht überschreiben, danach `node scripts/build-seiten.mjs` neu laufen lassen.
+
+**Prüfung am fertigen Text, 07.12.2026:**
+- **rechts-pruefer:** Blocker ZGB 579 (Haftung trotz Ausschlagung beim Bau verrutscht: «grössere Zuwendungen»
+  falsch; richtig nur bei Zahlungsunfähigkeit, gegenüber Gläubigern, ausgleichungspflichtig, Gutgläubige nur
+  soweit bereichert). Dazu: Eintrittsrecht der Geschwister (458/459), Klammer zu 589 in der FAQ, Bestattungs-FAQ
+  ohne «Meist» und ohne «erlaubt» (474 Abs. 2 regelt nur die Berechnung), `stand` genauer, 588 vollständig, 590,
+  576 Einzahl, 567 Abs. 2 Ausnahme, 559, 181, «Pflichtteile bleiben geschützt». Alles umgesetzt.
+- **swiss-precision-pruefer:** Blocker AHVG 29 (auch Erziehungs- und Betreuungsgutschriften), BVG 20a (dritter Weg:
+  erhebliche Unterstützung; wirkt auch bei Säule 3a), UVG 29 (Rente, Abfindung oder nichts). Dazu: BVG 18 (Beginn
+  der Arbeitsunfähigkeit), BVG 22 allgemein, Reform-Satz (Nationalrat 24.09.2025 zugestimmt, auch laufende Renten
+  betroffen), eigene Quelle Parlament 24.078, `stand`, Prüfdatum fürs Merkblatt, «Kinder gleich welchen Alters»,
+  Waisen «bis zum Abschluss, längstens 25», ELG Wohnsitz, `pruefenBis` 2027-03-31. Alles umgesetzt.
+- **copy-pruefer:** keine Blocker. Umgesetzt: Irrtum-Kasten ohne Widerspruch, «Alles andere hat mehr Zeit; zwei
+  Fristen in Teil 3», «Erbschaft» statt «Nachlass», «Erbinnen und Erben», «Ehepartnerin oder Ehepartner» mit
+  einem Satz im Vorspann zur eingetragenen Partnerschaft, Fachwörter früh erklärt (öffentliches Inventar,
+  ausschlagen, amtliche Liquidation, Ausgleichskasse, Vorschlag), dichte Absätze gegliedert, «Ruhig erklärt»
+  gestrichen, die zwei Bestattungsfragen zusammengelegt. Den Titel hat Stebler Studios entschieden; er bleibt.
+- **Merkblatt 3.03 selbst gelesen** (pdftotext, Stand 1.1.2026): Anmeldung bei der Ausgleichskasse der letzten
+  Beiträge (Ziffer 9), nicht wie zuerst geschrieben «die zuletzt zuständige oder rentenzahlende Kasse»; korrigiert.
+
+**Nachweis:** `node scripts/build-seiten.mjs` ohne Fehler; ganze Testsammlung (651 Dateien): 2 Zeitüberschreitungen
+unter Last in nicht berührten Dateien (`erinnerungImBeispiel`, `verstehenAnsichten`), einzeln wiederholt grün;
+Seiten-Tests nach den Korrekturen 551 von 551 grün. Seite im Browser (Dev-Server) angesehen, hell; der Link aus dem
+Ablauf Todesfall in der App erscheint in Schritt 1 (dunkel geprüft).
+
+**Offen, nicht in dieser Sitzung:** Deploy (nur auf Zuruf); Merkblatt 3.03 im Januar 2027 nachlesen (Test wird am
+1.2.2027 rot); Stand der Reform nach der Frühjahrssession 2027 (Test wird am 1.4.2027 rot).
+
+**Nachprüfung der korrigierten Stellen, 07.12.2026:**
+- **rechts-pruefer: freigegeben** (Erbrecht und OR). Kleinigkeit übernommen: amtliche Liquidation «soweit das Geld
+  reicht», ZGB Art. 595 Abs. 1 in `belegt`.
+- **swiss-precision-pruefer: freigegeben** nach einem letzten Satz: In der Unfallversicherung gilt die eingetragene
+  Partnerschaft ebenfalls wie ein Witwer (ATSG Art. 13a Abs. 2); die allgemeine Regel im Vorspann hätte hier
+  falsch gelesen werden können. Eingefügt.
+- Nach dem letzten Bau: Seiten-Tests 555 von 555 grün.

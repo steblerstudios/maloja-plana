@@ -15,13 +15,19 @@
 // Diese Seite nennt KEINE Beträge in Franken. Fristen und Altersgrenzen stehen im
 // Bundesrecht und gelten überall gleich; sie stehen hier mit Artikel.
 //
-// `pruefenBis`: Die Reform der Hinterlassenenrenten (Geschäft 24.078) liegt Ende
-// 2026 in der Kommission des Ständerats. Nach jeder Session gegen den Stand lesen;
-// wird src/__tests__/todesfallSeite.test.js rot, Teil 5 und `stand` nachführen.
+// Zwei Prüfdaten, beide in src/__tests__/todesfallSeite.test.js:
+//   `pruefenBis`: Die Reform der Hinterlassenenrenten (Geschäft 24.078) liegt Ende
+//     2026 in der Kommission des Ständerats; die Debatte im Rat kann in der
+//     Frühjahrssession 2027 kommen. Danach Teil 5 (AHV und Unfallversicherung) und
+//     `stand` gegen den neuen Stand lesen, dann das Datum verlängern.
+//   `merkblattPruefenBis`: Um den 1.1.2027 erscheint meist ein neues Merkblatt 3.03,
+//     und der Link zeigt dann still darauf. Ziffern 3, 7, 9 und «Auf einen Blick»
+//     nachlesen, `datum` der Quelle nachführen.
 //
-// Geprüft vor dem Bau (06.12.2026, alle gegen den Fedlex-Volltext, Fassungen im
-// Konzept): rechts-pruefer (ZGB), swiss-precision-pruefer (AHVG, ATSG, BVG, BVV 3,
-// UVG, ELG, OR, DBG, KVG, ZStV), link-checker (alle Links, Fedlex per SPARQL).
+// Geprüft (alle gegen den Fedlex-Volltext, Fassungen unten bei `gesetze`):
+//   06.12.2026 am Konzept, 07.12.2026 am fertigen Text: rechts-pruefer (ZGB, OR),
+//   swiss-precision-pruefer (AHVG, ATSG, BVG, BVV 3, UVG, ELG, OR, DBG, KVG, ZStV,
+//   Merkblatt 3.03, Parlament 24.078), copy-pruefer (Ton), link-checker (Links).
 // Weggelassen, weil nicht belegt: Bankpraxis, wer die Bestattung zahlen muss,
 // Prämienabrechnung der Krankenkasse, Erbschaftssteuer je Kanton, PartG.
 // ─────────────────────────────────────────────────────────────────────────────
@@ -34,9 +40,10 @@ export const TODESFALL = {
   kicker: 'Todesfall',
   brotkrume: 'Todesfall',
   beschreibung:
-    'Was in den ersten Tagen nach einem Todesfall wirklich eilt, wer erbt, welche Fristen zählen und welche Renten Hinterbliebene erhalten können. Ruhig erklärt.',
-  stand: 'keine Beträge auf dieser Seite. Gesetze in der Fassung vom 1. Januar 2027, gelesen im Dezember 2026. Die Reform der Witwen- und Witwerrenten ist im Parlament hängig (Stand Dezember 2026).',
-  pruefenBis: '2027-06-30',
+    'Was nach einem Todesfall wirklich eilt, wer erbt, welche zwei Fristen zählen und welche Renten Hinterbliebene erhalten können. In sieben Teilen.',
+  stand: 'keine Beträge auf dieser Seite. Gesetze in der im Dezember 2026 geltenden Fassung, ZGB, AHVG, BVG, DBG und ELG auch in der Fassung vom 1. Januar 2027. Die Reform der Witwen- und Witwerrenten ist im Parlament hängig (Stand Dezember 2026).',
+  pruefenBis: '2027-03-31',
+  merkblattPruefenBis: '2027-01-31',
   schichten: true,
   zahlen: () => ({}),
   bloecke: {},
@@ -50,11 +57,11 @@ export const TODESFALL = {
     :root{ --heidel:#5A7868; --heidel-text:#4E6A5B; --heidel-hauch:#E6EDE9 }
     @media (prefers-color-scheme: dark){ :root{ --heidel:#7E9F8C; --heidel-text:#9DBBA9; --heidel-hauch:#2B302D } }`,
   hinweis:
-    'Orientierung, keine Rechtsberatung. Bei Schulden im Nachlass fragen Sie vor Ablauf der Fristen die zuständige Stelle.',
+    'Orientierung, keine Rechtsberatung. Bei möglichen Schulden in der Erbschaft fragen Sie vor Ablauf der Fristen die zuständige Stelle.',
   vorbehalt:
-    'Diese Seite ist eine <strong>Orientierungshilfe auf Basis öffentlicher Informationen — keine Rechtsberatung</strong>. Sie vereinfacht und lässt Ausnahmen weg. Massgebend sind die Gesetze in ihrer geltenden Fassung, das Reglement der eigenen Pensionskasse und die Auskunft der zuständigen Stelle. Wer im Einzelfall unsicher ist, besonders bei Schulden, einem Testament oder Streit unter Erben, lässt sich beraten, etwa bei einem Notariat, einer Beratungsstelle oder der Behörde, die im Kanton für Erbschaften zuständig ist.',
+    'Diese Seite ist eine <strong>Orientierungshilfe auf Basis öffentlicher Informationen — keine Rechtsberatung</strong>. Sie vereinfacht und lässt Ausnahmen weg. Massgebend sind die Gesetze in ihrer geltenden Fassung, das Reglement der eigenen Pensionskasse und die Auskunft der zuständigen Stelle. Wer im Einzelfall unsicher ist, besonders bei Schulden, einem Testament oder Streit in der Familie, lässt sich beraten, etwa bei einem Notariat, einer Beratungsstelle oder der Behörde, die im Kanton für Erbschaften zuständig ist.',
   vorspann:
-    'Wenn ein nahestehender Mensch stirbt, scheint vieles auf einmal zu kommen. Das meiste hat Zeit. Diese Seite zeigt, was in den ersten Tagen geschehen muss, wer erbt, welche Fristen wichtig sind und welche Renten Hinterbliebene erhalten können.',
+    'Wenn ein nahestehender Mensch stirbt, scheint vieles auf einmal zu kommen. Das meiste hat Zeit. Diese Seite zeigt, was in den ersten Tagen geschehen muss, wer erbt, welche zwei Fristen wichtig sind und welche Renten Hinterbliebene erhalten können. Wo «Ehepartnerin oder Ehepartner» steht, gilt dasselbe für eingetragene Partnerschaften, ausser es steht etwas anderes da.',
   abschnitte: [
     {
       id: 'erste-tage',
@@ -62,17 +69,18 @@ export const TODESFALL = {
       bild: `<ol class="zeit kern" role="list" aria-label="Was wann ansteht">
         <li><span class="jahr">Zwei Tage</span><span class="was">den Tod dem Zivilstandsamt melden; im Spital oder Heim macht das die Einrichtung</span></li>
         <li><span class="jahr">Sofort</span><span class="was">ein gefundenes Testament der Behörde abgeben</span></li>
-        <li><span class="jahr">Ein Monat</span><span class="was">wenn nötig das öffentliche Inventar verlangen</span></li>
-        <li><span class="jahr">Drei Monate</span><span class="was">wenn nötig die Erbschaft ausschlagen</span></li>
+        <li><span class="jahr">Ein Monat</span><span class="was">wenn nötig eine amtliche Liste der Schulden verlangen (öffentliches Inventar)</span></li>
+        <li><span class="jahr">Drei Monate</span><span class="was">wenn nötig die Erbschaft ausschlagen, also nicht annehmen</span></li>
       </ol>`,
-      kurz: 'Eilig sind nur zwei Dinge: den Tod melden und ein gefundenes Testament abgeben. Alles andere hat Zeit. [[q:zstv]] [[q:zgb]]',
+      kurz: 'Eilig sind nur zwei Dinge: den Tod melden und ein gefundenes Testament abgeben. Alles andere hat mehr Zeit; zwei Fristen stehen in Teil 3. [[q:zstv]] [[q:zgb]]',
       wege: [
         { href: appBeispiel('bestattung'), text: 'Bestattung organisieren (App)' },
         { href: appBeispiel('briefe'), text: 'Brief: einen Todesfall mitteilen (App)' },
+        { href: '#fristen', text: 'Die zwei Fristen' },
       ],
       html: `
         <p>Der Tod muss innert zwei Tagen dem Zivilstandsamt gemeldet werden. Im Spital oder Heim macht das die Einrichtung. Sonst sind die Angehörigen oder die Personen verpflichtet, die beim Tod dabei waren. Sie können jemanden schriftlich damit beauftragen, zum Beispiel das Bestattungsinstitut. Zuständig ist das Zivilstandsamt des Ortes, an dem der Tod eingetreten ist. [[q:zstv]]</p>
-        <p>Wer ein Testament findet, muss es sofort der zuständigen Behörde abgeben, auch wenn es ungültig scheint. [[q:zgb]]</p>
+        <p>Wer ein Testament findet, muss es sofort der zuständigen Behörde abgeben, auch wenn es ungültig scheint. [[q:zgb]] Welche Behörde das ist, steht in Teil 3.</p>
         <p>Bei der Arbeit stehen Ihnen die «üblichen freien Stunden und Tage» zu. Wie viele das sind, steht oft im Arbeitsvertrag oder im Gesamtarbeitsvertrag; das Gesetz legt keine Zahl fest. [[q:or]]</p>
         <p>Renten, Versicherungen, Bank und Wohnung haben Zeit. Sie müssen in diesen Tagen nicht alles allein tragen.</p>`,
     },
@@ -82,42 +90,55 @@ export const TODESFALL = {
       bild: `<div class="kern">
         <p class="unter" id="staemme">Wer erbt, in dieser Reihenfolge:</p>
         <ol class="zeit" role="list" aria-labelledby="staemme">
-          <li><span class="jahr">Zuerst</span><span class="was">die Kinder, Enkel und Urenkel</span></li>
-          <li><span class="jahr">Sonst</span><span class="was">die Eltern, Geschwister und deren Kinder</span></li>
-          <li><span class="jahr">Sonst</span><span class="was">die Grosseltern und ihre Nachkommen</span></li>
+          <li><span class="jahr">Zuerst</span><span class="was">die Kinder, an ihrer Stelle Enkel und Urenkel</span></li>
+          <li><span class="jahr">Sonst</span><span class="was">die Eltern, an ihrer Stelle Geschwister und deren Kinder</span></li>
+          <li><span class="jahr">Sonst</span><span class="was">die Grosseltern, an ihrer Stelle deren Nachkommen</span></li>
         </ol>
-        <p class="unter">Daneben erbt, wenn es sie gibt, die Ehepartnerin, der Ehepartner oder die eingetragene Partnerin, der eingetragene Partner.</p>
+        <p class="unter">Daneben erbt die Ehepartnerin oder der Ehepartner, wenn es sie oder ihn gibt.</p>
       </div>`,
       kurz: 'Ohne Testament erben die Familie und die Ehepartnerin oder der Ehepartner. Wer ohne Trauschein zusammenlebt, erbt nichts. [[q:zgb]]',
       wege: [{ href: '#fristen', text: 'Annehmen oder ausschlagen' }],
       html: `
-        <p>Zuerst erben die Nachkommen. Gibt es keine, erben die Eltern und ihre Nachkommen, also auch Geschwister, Nichten und Neffen. Gibt es auch diese nicht, erben die Grosseltern und ihre Nachkommen. Weiter geht das Erbrecht der Verwandten nicht. Gibt es keine Erben, erbt der Kanton oder die Gemeinde. [[q:zgb]]</p>
-        <p>Eine Ehefrau, ein Ehemann, eine eingetragene Partnerin oder ein eingetragener Partner erbt neben den Nachkommen die Hälfte, neben den Eltern und ihren Nachkommen drei Viertel, sonst alles. [[q:zgb]]</p>
+        <p>Zuerst erben die Nachkommen. Gibt es keine, erben die Eltern. Ist ein Elternteil schon gestorben, treten seine Nachkommen an seine Stelle, also Geschwister, Nichten und Neffen. Gibt es auch diese nicht, erben die Grosseltern; an die Stelle einer verstorbenen Grossmutter oder eines verstorbenen Grossvaters treten deren Nachkommen. Weiter geht das Erbrecht der Verwandten nicht. Gibt es keine Erbinnen und Erben, erbt der Kanton oder die Gemeinde. [[q:zgb]]</p>
+        <p>Die Ehepartnerin oder der Ehepartner erbt neben den Nachkommen die Hälfte, neben den Eltern und ihren Nachkommen drei Viertel, sonst alles. [[q:zgb]]</p>
         <p class="merke"><strong>Ohne Trauschein:</strong> Wer unverheiratet zusammenlebt, erbt von Gesetzes wegen nichts. Etwas erhalten kann die Partnerin oder der Partner nur mit einem Testament oder einem Erbvertrag. [[q:zgb]]</p>
-        <p>Bei Ehepaaren wird zuerst das Vermögen aus der Ehe geteilt, erst danach wird geerbt. Ohne Ehevertrag steht jedem Ehegatten die Hälfte dessen zu, was der andere während der Ehe erspart hat. Das Gesetz nennt das den Vorschlag. [[q:zgb]]</p>
-        <p>Ein Testament kann die Verteilung ändern, aber nicht unter die Pflichtteile. Pflichtteile haben nur die Nachkommen und die Ehepartnerin, der Ehepartner oder die eingetragene Partnerin, der eingetragene Partner. Ein Pflichtteil ist die Hälfte des gesetzlichen Erbteils. Die Eltern haben seit einer Änderung des Gesetzes keinen Pflichtteil mehr. [[q:zgb]]</p>`,
+        <p>Bei Ehepaaren wird zuerst das Vermögen aus der Ehe geteilt, erst danach wird geerbt. Ohne Ehevertrag steht jeder Seite die Hälfte dessen zu, was die andere während der Ehe erspart hat. Diesen Anteil nennt das Gesetz «Vorschlag»; das Wort kommt in Unterlagen vor. Das gilt nur für Ehepaare. [[q:zgb]]</p>
+        <p>Ein Testament kann die Verteilung ändern, aber die Pflichtteile bleiben geschützt. Pflichtteile haben nur die Nachkommen und die Ehepartnerin oder der Ehepartner. Ein Pflichtteil ist die Hälfte dessen, was die Person ohne Testament erben würde. Die Eltern haben seit 2023 keinen Pflichtteil mehr. [[q:zgb]]</p>`,
     },
     {
       id: 'fristen',
       titel: '3. Annehmen oder ausschlagen: die wichtigen Fristen',
       bild: `<ul class="irrtum kern" role="list">
-        <li><span class="falsch"><span class="sr-only">Irrtum: </span>Wer erbt, muss nichts tun.</span><span class="richtig"><span class="sr-only">Richtig: </span>Stimmt. Dann erbt man aber auch die Schulden.</span></li>
-        <li><span class="falsch"><span class="sr-only">Irrtum: </span>Ein öffentliches Inventar schützt vor den Schulden.</span><span class="richtig"><span class="sr-only">Richtig: </span>Es schafft Übersicht. Wer danach annimmt, haftet für die aufgelisteten Schulden weiter.</span></li>
+        <li><span class="falsch"><span class="sr-only">Irrtum: </span>Wer nichts unternimmt, hat mit der Erbschaft nichts zu tun.</span><span class="richtig"><span class="sr-only">Richtig: </span>Wer nichts erklärt, nimmt die Erbschaft an, auch mit den Schulden.</span></li>
+        <li><span class="falsch"><span class="sr-only">Irrtum: </span>Die amtliche Liste der Schulden schützt vor allen Schulden.</span><span class="richtig"><span class="sr-only">Richtig: </span>Für die aufgelisteten Schulden haftet man nach der Annahme weiter, für nicht angemeldete in der Regel nicht.</span></li>
       </ul>`,
-      kurz: 'Wer erbt, erbt auch die Schulden. Ausschlagen ist innert drei Monaten möglich; vorher nichts aus der Erbschaft für sich nehmen. [[q:zgb]]',
+      kurz: 'Sie haben Zeit zu entscheiden, ob Sie die Erbschaft annehmen. Wer annimmt, übernimmt auch die Schulden. Ausschlagen ist innert drei Monaten möglich. [[q:zgb]]',
       wege: [
         { href: appBeispiel('todesfall'), text: 'Frist in den Kalender eintragen (App)' },
         { href: appBeispiel('schulden'), text: 'Schulden ordnen (App)' },
       ],
       html: `
-        <p>Mit dem Tod geht die Erbschaft von selbst auf die Erben über, mit dem Vermögen und mit den Schulden. Die Schulden werden zu Schulden der Erben. Jede Erbin und jeder Erbe haftet für den ganzen Betrag, auch mit dem eigenen Geld. [[q:zgb]]</p>
+        <p>Mit dem Tod geht die Erbschaft von selbst auf die Erbinnen und Erben über, mit dem Vermögen und mit den Schulden. Die Schulden werden zu ihren eigenen Schulden. Jede Erbin und jeder Erbe haftet für den ganzen Betrag, auch mit dem eigenen Geld. [[q:zgb]]</p>
         <h3>Ausschlagen</h3>
-        <p>Wer die Erbschaft nicht will, kann sie innert drei Monaten ausschlagen. Für die gesetzlichen Erben beginnt die Frist, wenn sie vom Tod erfahren. Für Erben aus einem Testament beginnt sie mit der amtlichen Mitteilung. Wurde ein Sicherungsinventar aufgenommen, beginnt sie erst, wenn den Erben mitgeteilt wird, dass es abgeschlossen ist. Die Erklärung geht mündlich oder schriftlich an die zuständige Behörde, ohne Bedingung und ohne Vorbehalt. [[q:zgb]]</p>
+        <p>Wer die Erbschaft nicht will, kann sie innert drei Monaten ausschlagen. Die Frist beginnt so:</p>
+        <ul>
+          <li>Wer ohne Testament erbt: wenn sie oder er vom Tod erfährt, ausser sie oder er erfährt nachweisbar erst später, selbst zu erben.</li>
+          <li>Wer durch ein Testament erbt: mit der amtlichen Mitteilung.</li>
+          <li>Hat die Behörde zur Sicherung ein Verzeichnis der Erbschaft aufgenommen: erst wenn sie mitteilt, dass es fertig ist.</li>
+        </ul>
+        <p>Die Erklärung geht mündlich oder schriftlich an die zuständige Behörde, ohne Bedingung und ohne Vorbehalt. [[q:zgb]]</p>
         <p>War beim Tod amtlich festgestellt oder offensichtlich, dass die verstorbene Person ihre Schulden nicht zahlen konnte, wird vermutet, dass die Erben ausschlagen. Sicherer ist trotzdem eine ausdrückliche Erklärung. [[q:zgb]]</p>
-        <p class="merke"><strong>Vorsicht vor Ablauf der Frist:</strong> Wer sich in die Erbschaft einmischt, mehr tut, als sie zu verwalten, oder Sachen daraus für sich nimmt oder versteckt, kann nicht mehr ausschlagen. Zum Beispiel: Geld vom Konto der verstorbenen Person für sich verwenden. [[q:zgb]]</p>
+        <p class="merke"><strong>Bevor die Frist abläuft:</strong> Nehmen Sie nichts aus der Erbschaft für sich. Wer mehr tut, als die Erbschaft zu verwalten, sich in sie einmischt, Sachen daraus für sich nimmt oder verheimlicht, kann nicht mehr ausschlagen. Zum Beispiel: Geld vom Konto der verstorbenen Person für sich verwenden. [[q:zgb]]</p>
         <h3>Wenn unklar ist, ob Schulden da sind</h3>
-        <p>Innert eines Monats kann man das öffentliche Inventar verlangen, eine amtliche Liste von Vermögen und Schulden. Es gilt dann für alle Erben. Ist die Liste fertig, bleibt ein Monat, um zu entscheiden: ausschlagen, unter öffentlichem Inventar annehmen oder die amtliche Liquidation verlangen. Wer nichts erklärt, hat unter Inventar angenommen. Auch dann haftet man für die aufgelisteten Schulden mit dem eigenen Geld. [[q:zgb]]</p>
-        <p>Aus wichtigen Gründen kann die Behörde die Fristen verlängern. [[q:zgb]] Welche Behörde zuständig ist, ist je nach Kanton verschieden: ein Erbschaftsamt, ein Gericht, ein Notariat oder die Gemeinde. Bei möglichen Schulden im Nachlass fragen Sie dort, bevor eine Frist abläuft.</p>`,
+        <p>Innert eines Monats kann man das öffentliche Inventar verlangen, eine amtliche Liste von Vermögen und Schulden. Es gilt dann für alle Erbinnen und Erben. Ist die Liste fertig, bleibt ein Monat, um zu entscheiden:</p>
+        <ul>
+          <li>ausschlagen,</li>
+          <li>vorbehaltlos annehmen,</li>
+          <li>unter öffentlichem Inventar annehmen: Dann haften Sie für die aufgelisteten Schulden, auch mit eigenem Geld, für nicht angemeldete in der Regel nicht,</li>
+          <li>oder die amtliche Liquidation verlangen: Dann regelt die Behörde die Erbschaft und zahlt die Schulden daraus, soweit das Geld reicht; die Erbinnen und Erben haften nicht. Das geht nicht, solange jemand von ihnen annimmt.</li>
+        </ul>
+        <p>Wer nichts erklärt, hat unter öffentlichem Inventar angenommen. [[q:zgb]]</p>
+        <p>Aus wichtigen Gründen kann die Behörde die Frist zum Ausschlagen verlängern oder eine neue ansetzen. [[q:zgb]] Welche Behörde zuständig ist, ist je nach Kanton verschieden: ein Erbschaftsamt, ein Gericht, ein Notariat oder die Gemeinde. Bei möglichen Schulden in der Erbschaft fragen Sie dort, bevor eine Frist abläuft.</p>`,
     },
     {
       id: 'testament',
@@ -128,12 +149,12 @@ export const TODESFALL = {
         <li><span class="jahr">Ausweisen</span><span class="was">mit der Erbbescheinigung</span></li>
         <li><span class="jahr">Teilen</span><span class="was">gemeinsam, oder auf Verlangen einer Erbin, eines Erben</span></li>
       </ol>`,
-      kurz: 'Bis zur Teilung gehört der Nachlass allen Erben zusammen, und sie entscheiden gemeinsam. [[q:zgb]]',
+      kurz: 'Bis zur Teilung gehört die Erbschaft allen Erbinnen und Erben zusammen, und sie entscheiden gemeinsam. [[q:zgb]]',
       wege: [{ href: '#fragen', text: 'Häufige Fragen' }],
       html: `
         <p>Die Behörde eröffnet ein Testament innert eines Monats, nachdem es abgegeben wurde. [[q:zgb]]</p>
-        <p>Mit der Erbbescheinigung weisen sich die Erben aus. Das Gesetz regelt sie für Erben aus einem Testament; wie gesetzliche Erben eine erhalten, regelt der Kanton. Fragen Sie bei der Gemeinde oder einem Notariat nach. [[q:zgb]]</p>
-        <p>Bis zur Teilung gehört der Nachlass allen Erben zusammen. Sie entscheiden gemeinsam darüber. Jede Erbin und jeder Erbe kann jederzeit verlangen, dass geteilt wird, ausser ein Vertrag oder das Gesetz sieht etwas anderes vor. [[q:zgb]]</p>
+        <p>Mit der Erbbescheinigung weisen sich Erbinnen und Erben aus. Das Gesetz regelt sie für alle, die durch ein Testament erben. Für alle anderen sagt dieser Artikel nichts; fragen Sie bei der Gemeinde oder einem Notariat nach. [[q:zgb]]</p>
+        <p>Bis zur Teilung gehört die Erbschaft allen Erbinnen und Erben zusammen. Sie entscheiden gemeinsam darüber. Jede Erbin und jeder Erbe kann jederzeit verlangen, dass geteilt wird, ausser ein Vertrag oder das Gesetz sieht etwas anderes vor. [[q:zgb]]</p>
         <p>Ein Testament für sich selbst schreiben ist ein anderes Thema. Es gehört zur eigenen Vorsorge, nicht zu dieser Seite.</p>`,
     },
     {
@@ -153,17 +174,21 @@ export const TODESFALL = {
       ],
       html: `
         <h3>AHV</h3>
-        <p>Eine Witwen- oder Witwerrente gibt es, wenn bei der Verwitwung Kinder da sind. Eine Witwe erhält sie auch ohne Kinder, wenn sie dann mindestens 45 Jahre alt und mindestens fünf Jahre verheiratet war. [[q:ahvg]] Eine eingetragene Partnerin oder ein eingetragener Partner wird wie ein Witwer behandelt. [[q:atsg]] Kinder erhalten eine Waisenrente bis 18, in Ausbildung bis 25. Sind beide Eltern gestorben, gibt es zwei Waisenrenten. Jede ordentliche Rente setzt voraus, dass die verstorbene Person mindestens ein volles Jahr Beiträge hat. [[q:ahvg]] Mit einer neuen Heirat endet die Witwen- oder Witwerrente; die Waisenrenten laufen weiter. Angemeldet wird bei der Ausgleichskasse, bei der die verstorbene Person zuletzt Beiträge bezahlt hat. [[q:merkblatt]]</p>
-        <p class="merke"><strong>Eine Reform ist im Parlament hängig.</strong> Der Bundesrat will die Witwen- und Witwerrenten neu regeln. Bis dahin gilt für Witwer mit Kindern eine Übergangsregelung. Diese Seite nennt die heutige Regel; ob und wann sich etwas ändert, ist noch nicht entschieden. [[q:bsvReform]]</p>
+        <p><strong>Witwen und Witwer:</strong> Eine Rente gibt es, wenn bei der Verwitwung Kinder da sind, gleich welchen Alters. Eine Witwe erhält sie auch ohne Kinder, wenn sie dann mindestens 45 Jahre alt und mindestens fünf Jahre verheiratet war. [[q:ahvg]] [[q:merkblatt]] Eine eingetragene Partnerin oder ein eingetragener Partner wird wie ein Witwer behandelt. [[q:atsg]]</p>
+        <p><strong>Waisen:</strong> Kinder erhalten eine Waisenrente bis 18, in Ausbildung bis zu deren Abschluss, längstens bis 25. Sind beide Eltern gestorben, gibt es zwei Waisenrenten. [[q:ahvg]]</p>
+        <p><strong>Voraussetzung:</strong> Der verstorbenen Person muss mindestens ein volles Jahr angerechnet werden können, mit Beiträgen aus Einkommen oder mit Gutschriften für Erziehung oder Betreuung. [[q:ahvg]] [[q:merkblatt]]</p>
+        <p><strong>Ende und Anmeldung:</strong> Mit einer neuen Heirat endet die Witwen- oder Witwerrente; die Waisenrenten laufen weiter. Angemeldet wird bei der Ausgleichskasse, also der Stelle für die AHV, bei der die verstorbene Person zuletzt Beiträge bezahlt hat. [[q:merkblatt]]</p>
+        <p class="merke"><strong>Eine Reform ist im Parlament hängig.</strong> Bundesrat und Nationalrat wollen die Witwen- und Witwerrenten neu regeln, der Ständerat hat noch nicht entschieden. Die Vorschläge können auch Renten betreffen, die schon laufen. Bis dahin endet die Rente eines Witwers mit Kindern nicht mehr, wenn das jüngste Kind 18 wird. Das ist eine Übergangsregelung seit einem Urteil des Europäischen Gerichtshofs für Menschenrechte. Diese Seite nennt die heutige Regel. [[q:bsvReform]] [[q:merkblatt]] [[q:parlament]]</p>
         <h3>Pensionskasse</h3>
-        <p>Leistungen gibt es, wenn die verstorbene Person beim Tod in einer Pensionskasse versichert war oder von ihr eine Rente bezog. Der überlebende Ehegatte erhält eine Rente, wenn er für den Unterhalt mindestens eines Kindes aufkommen muss, oder wenn er älter als 45 Jahre ist und die Ehe mindestens fünf Jahre gedauert hat. Sonst erhält er einmal eine Abfindung in der Höhe von drei Jahresrenten. Für eingetragene Partnerschaften gilt das gleich. Kinder erhalten eine Waisenrente. [[q:bvg]]</p>
-        <p>Lebenspartnerinnen und Lebenspartner ohne Trauschein erhalten nur etwas, wenn das Reglement der Pensionskasse es vorsieht. Auch dann nur, wenn das Paar in den letzten fünf Jahren ununterbrochen zusammengelebt hat oder die Person für gemeinsame Kinder aufkommen muss. Die Leistungen beginnen frühestens, wenn kein voller Lohn mehr weiterbezahlt wird. [[q:bvg]] Fragen Sie bei der Pensionskasse nach, was bei Ihnen gilt.</p>
+        <p>Leistungen gibt es, wenn die verstorbene Person beim Tod in einer Pensionskasse versichert war, oder schon versichert war, als die Arbeitsunfähigkeit begann, die zum Tod geführt hat, oder wenn sie von der Pensionskasse eine Alters- oder Invalidenrente bezog. Die Leistungen beginnen frühestens, wenn kein voller Lohn mehr weiterbezahlt wird (siehe Teil 6). [[q:bvg]]</p>
+        <p>Die Ehepartnerin oder der Ehepartner erhält eine Rente, wenn sie oder er für den Unterhalt mindestens eines Kindes aufkommen muss, oder älter als 45 Jahre ist und die Ehe mindestens fünf Jahre gedauert hat. Sonst gibt es einmal eine Abfindung in Höhe von drei Jahresrenten. Kinder erhalten eine Waisenrente. [[q:bvg]]</p>
+        <p>Lebenspartnerinnen und Lebenspartner ohne Trauschein erhalten nur etwas, wenn das Reglement der Pensionskasse es vorsieht. Auch dann nur, wenn das Paar in den letzten fünf Jahren ununterbrochen zusammengelebt hat, die Person für gemeinsame Kinder aufkommen muss oder von der verstorbenen Person in erheblichem Mass unterstützt wurde. [[q:bvg]] Fragen Sie bei der Pensionskasse nach, was bei Ihnen gilt.</p>
         <h3>Unfallversicherung</h3>
-        <p>War die verstorbene Person obligatorisch gegen Unfall versichert und starb sie an den Folgen eines Unfalls, haben Ehegatte und Kinder Anspruch auf Renten der Unfallversicherung. Diese werden mit den Renten der AHV und IV abgestimmt. Für Witwer gelten engere Voraussetzungen als für Witwen. [[q:uvg]]</p>
+        <p>War die verstorbene Person obligatorisch gegen Unfall versichert und starb sie an den Folgen eines Unfalls, können die Ehepartnerin oder der Ehepartner und die Kinder Renten der Unfallversicherung erhalten. Ob es für die Ehepartnerin oder den Ehepartner eine Rente, nur eine einmalige Abfindung oder nichts gibt, hängt von den Kindern, dem Alter und einer Invalidität ab; für Witwer gelten engere Voraussetzungen als für Witwen. Eine eingetragene Partnerin oder ein eingetragener Partner wird auch hier wie ein Witwer behandelt. [[q:atsg]] Die Renten werden mit denen der AHV und IV abgestimmt. [[q:uvg]] Auch diese Regel ist Teil der hängigen Reform. [[q:bsvReform]]</p>
         <h3>Säule 3a</h3>
-        <p>Das Guthaben der Säule 3a geht in einer festen Reihenfolge an die Begünstigten. Unter den Bedingungen von oben können auch Lebenspartnerinnen und Lebenspartner dazugehören. Innerhalb dieser Reihenfolge kann die versicherte Person einiges selbst festlegen. [[q:bvv3]]</p>
+        <p>Das Guthaben der Säule 3a geht in einer festen Reihenfolge an die Begünstigten. Unter denselben drei Bedingungen wie bei der Pensionskasse können auch Lebenspartnerinnen und Lebenspartner dazugehören. Innerhalb dieser Reihenfolge kann die versicherte Person einiges selbst festlegen. [[q:bvv3]]</p>
         <h3>Wenn das Geld nicht reicht</h3>
-        <p>Wer eine Witwen-, Witwer- oder Waisenrente bezieht, kann Ergänzungsleistungen erhalten. [[q:elg]] Das ist ein gesetzlicher Anspruch, kein Entgegenkommen. Mehr dazu auf der Seite <a href="/ergaenzungsleistungen/">Ergänzungsleistungen</a>.</p>`,
+        <p>Wer in der Schweiz wohnt und eine Witwen-, Witwer- oder Waisenrente bezieht, kann Ergänzungsleistungen erhalten. [[q:elg]] Das ist ein gesetzlicher Anspruch, kein Entgegenkommen. Mehr dazu auf der Seite <a href="/ergaenzungsleistungen/">Ergänzungsleistungen</a>.</p>`,
     },
     {
       id: 'was-endet',
@@ -174,15 +199,15 @@ export const TODESFALL = {
           <li>Lohn</li><li>Miete</li><li>Steuern</li><li>Krankenkasse</li>
         </ul>
       </div>`,
-      kurz: 'Der Lohn läuft noch ein bis zwei Monate weiter, wenn Ehegatte oder minderjährige Kinder da sind. Die Miete können die Erben vorzeitig kündigen. [[q:or]]',
+      kurz: 'Der Lohn läuft noch ein bis zwei Monate weiter, wenn eine Ehepartnerin, ein Ehepartner oder minderjährige Kinder da sind. Die Miete können die Erbinnen und Erben vorzeitig kündigen. [[q:or]]',
       wege: [{ href: '/steuern/', text: 'Steuern' }],
       html: `
         <h3>Lohn</h3>
-        <p>Das Arbeitsverhältnis endet mit dem Tod der angestellten Person. Die Arbeitgeberin zahlt den Lohn noch einen Monat weiter, nach fünf Dienstjahren zwei Monate, gerechnet ab dem Todestag. Voraussetzung ist, dass die verstorbene Person einen Ehegatten, eine eingetragene Partnerin, einen eingetragenen Partner oder minderjährige Kinder hinterlässt. Gibt es niemanden davon, gilt das für Personen, die sie unterstützen musste und unterstützt hat. [[q:or]]</p>
+        <p>Das Arbeitsverhältnis endet mit dem Tod der angestellten Person. Der Betrieb zahlt den Lohn noch einen Monat weiter, nach fünf Dienstjahren zwei Monate, gerechnet ab dem Todestag. Voraussetzung ist, dass die verstorbene Person eine Ehepartnerin, einen Ehepartner oder minderjährige Kinder hinterlässt. Gibt es niemanden davon, gilt das für Personen, gegenüber denen die verstorbene Person eine Unterstützungspflicht erfüllt hat. [[q:or]]</p>
         <h3>Miete</h3>
-        <p>Die Erben können den Mietvertrag mit der gesetzlichen Frist auf den nächsten gesetzlichen Termin kündigen. Für Wohnungen sind das drei Monate. [[q:or]] Haben Ehegatten die Wohnung gemeinsam gemietet, kann anderes gelten; fragen Sie dann nach.</p>
+        <p>Die Erbinnen und Erben können den Mietvertrag vorzeitig kündigen, mit der Frist, die das Gesetz vorsieht. Für Wohnungen sind das drei Monate auf einen am Ort üblichen Termin. [[q:or]] Haben Ehepaare die Wohnung gemeinsam gemietet, kann anderes gelten; fragen Sie dann nach.</p>
         <h3>Steuern</h3>
-        <p>Die Steuerpflicht endet mit dem Tod. Die Erben treten in die Rechte und Pflichten der verstorbenen Person ein. Für ihre noch offenen Steuern haftet jede Erbin und jeder Erbe für den ganzen Betrag, aber nur bis zur Höhe des eigenen Erbteils, einschliesslich dessen, was sie oder er schon zu Lebzeiten erhalten hat. So regelt es das Gesetz über die direkte Bundessteuer. [[q:dbg]] Ob zusätzlich eine Erbschaftssteuer anfällt, regelt jeder Kanton selbst. Fragen Sie beim kantonalen Steueramt nach.</p>
+        <p>Die Steuerpflicht endet mit dem Tod. Die Erbinnen und Erben treten in die Rechte und Pflichten der verstorbenen Person ein. Für ihre noch offenen Steuern haftet jede Erbin und jeder Erbe für den ganzen Betrag, aber nur bis zur Höhe des eigenen Erbteils, einschliesslich dessen, was sie oder er schon zu Lebzeiten erhalten hat. So regelt es das Gesetz über die direkte Bundessteuer. [[q:dbg]] Ob zusätzlich eine Erbschaftssteuer anfällt, regelt jeder Kanton selbst. Fragen Sie beim kantonalen Steueramt nach.</p>
         <h3>Krankenkasse</h3>
         <p>Die obligatorische Krankenversicherung endet mit dem Tod, weil die Pflicht zur Versicherung endet. [[q:kvg]] Melden Sie den Todesfall der Krankenkasse.</p>`,
     },
@@ -190,19 +215,18 @@ export const TODESFALL = {
       id: 'fragen',
       titel: '7. Häufige Fragen',
       bild: '',
-      kurz: 'Sechs Fragen, die oft gestellt werden, mit kurzen Antworten.',
+      kurz: 'Fünf Fragen, die oft gestellt werden, mit kurzen Antworten.',
       wege: [{ href: '#erste-tage', text: 'Zurück zu den ersten Tagen' }],
       html: `
         <h3>Muss ich die Schulden der verstorbenen Person bezahlen?</h3>
-        <p>Ja, wenn Sie die Erbschaft annehmen. Sie können sie ausschlagen, unter öffentlichem Inventar annehmen oder die amtliche Liquidation verlangen; die Liquidation geht nicht, solange eine Miterbin oder ein Miterbe annimmt. Wer ausschlägt, haftet nur in Ausnahmen, etwa für grössere Zuwendungen aus den letzten fünf Jahren vor dem Tod. [[q:zgb]]</p>
+        <p>Ja, wenn Sie die Erbschaft vorbehaltlos annehmen. Sie können sie auch ausschlagen, unter öffentlichem Inventar annehmen (dann haften Sie für die aufgelisteten Schulden weiter, auch mit eigenem Geld) oder die amtliche Liquidation verlangen (das geht nicht, solange eine Miterbin oder ein Miterbe annimmt). [[q:zgb]]</p>
+        <p>Wer ausschlägt, haftet in der Regel nicht. Eine Ausnahme: War die verstorbene Person zahlungsunfähig, haftet man ihren Gläubigern für das, was man in den letzten fünf Jahren vor dem Tod von ihr erhalten hat und bei einer Teilung ausgleichen müsste, zum Beispiel eine Abtretung von Vermögen oder einen Erlass von Schulden. Wer dabei gutgläubig war, haftet nur, soweit er oder sie noch bereichert ist. [[q:zgb]]</p>
         <h3>Erbt meine Partnerin, mein Partner ohne Trauschein?</h3>
         <p>Nein, nur mit einem Testament oder einem Erbvertrag. [[q:zgb]] Eine Witwen- oder Witwerrente der AHV gibt es ohne Ehe oder eingetragene Partnerschaft nicht. [[q:ahvg]] Pensionskasse und Säule 3a können etwas vorsehen, nur unter den Bedingungen in Teil 5. [[q:bvg]] [[q:bvv3]]</p>
-        <h3>Darf ich mit dem Geld der verstorbenen Person die Bestattung bezahlen?</h3>
-        <p>Das Gesetz sagt das nicht ausdrücklich. Es erlaubt, die Erbschaft zu verwalten, und es zählt die Kosten des Begräbnisses zu dem, was die Erbschaft belastet. Ob eine Zahlung im Einzelfall noch Verwaltung ist, kann von ihrer Höhe abhängen. [[q:zgb]] Könnte die Erbschaft überschuldet sein, fragen Sie vor dem Zahlen die zuständige Behörde.</p>
+        <h3>Wer zahlt die Bestattung, und darf ich dafür Geld der verstorbenen Person nehmen?</h3>
+        <p>Wer zahlen muss, regelt das Gesetz nicht ausdrücklich. Wer die Erbschaft nur verwaltet, verliert das Recht zum Ausschlagen nicht, und bei der Berechnung der Pflichtteile zieht das Gesetz die Kosten des Begräbnisses von der Erbschaft ab. Ob eine Zahlung im Einzelfall noch Verwaltung ist, kann von ihrer Höhe abhängen. [[q:zgb]] Könnte die Erbschaft überschuldet sein, fragen Sie vor dem Zahlen die zuständige Behörde. Was die Gemeinde übernimmt, ist je nach Kanton und Gemeinde verschieden; fragen Sie dort nach.</p>
         <h3>Wie viel Zeit habe ich?</h3>
-        <p>Ein öffentliches Inventar muss innert eines Monats verlangt werden, ausschlagen kann man innert drei Monaten. [[q:zgb]] Vieles andere hat Zeit. Fragen Sie im Zweifel bei der Stelle nach.</p>
-        <h3>Wer zahlt die Bestattung?</h3>
-        <p>Meist wird sie aus der Erbschaft bezahlt; das Gesetz rechnet die Kosten des Begräbnisses der Erbschaft zu. [[q:zgb]] Was die Gemeinde übernimmt, ist je nach Kanton und Gemeinde verschieden. Fragen Sie dort nach.</p>
+        <p>Die amtliche Liste der Schulden (öffentliches Inventar) muss innert eines Monats verlangt werden, ausschlagen kann man innert drei Monaten. [[q:zgb]] Vieles andere hat Zeit.</p>
         <h3>Wo melde ich die Hinterlassenenrente an?</h3>
         <p>Bei der Ausgleichskasse, bei der die verstorbene Person zuletzt AHV-Beiträge bezahlt hat. Hat sie keine bezahlt, bei der kantonalen Ausgleichskasse oder ihrer Zweigstelle. Dafür gibt es ein Anmeldeformular. [[q:merkblatt]]</p>`,
     },
@@ -211,28 +235,31 @@ export const TODESFALL = {
   // im Browser: Der Link zeigt auf den Erlass, die Artikel stehen in `belegt`.
   // Links am 06.12.2026 geprüft (link-checker: Fedlex-ELI per SPARQL zur SR-Nummer
   // aufgelöst; Merkblatt 3.03 .d/.f/.i/.e je 200 PDF, Gegenprobe /p/99.99.d 404; BSV
-  // 200). ATSG-Link wie in der App (de.js, [[ATSG Art. 13a|…]]).
+  // 200). ATSG-Link wie in der App (de.js, [[ATSG Art. 13a|…]]). Die Parlamentsseite
+  // baut sich im Browser auf (200 auch für Unsinn); belegt ist der Stand über die
+  // Parlaments-Schnittstelle ws.parlament.ch, gelesen am 07.12.2026.
   quellen: [
     { key: 'zstv', herausgeber: 'Systematische Sammlung des Bundesrechts, SR 211.112.2', titel: 'Zivilstandsverordnung (ZStV)', url: 'https://www.fedlex.admin.ch/eli/cc/2004/362/de', belegt: 'Art. 20a Abs. 1 (Ort der Beurkundung), 34a (wer den Tod meldet, Vollmacht), 35 Abs. 1 (innert zwei Tagen)', amtlich: true },
-    { key: 'zgb', herausgeber: 'Systematische Sammlung des Bundesrechts, SR 210', titel: 'Schweizerisches Zivilgesetzbuch (ZGB)', url: 'https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de', belegt: 'Art. 215 (Vorschlag), 457 bis 460 und 466 (gesetzliche Erben), 462 (Ehegatte, eingetragene Partnerschaft), 470 und 471 (Pflichtteile), 474 Abs. 2 (Begräbniskosten), 556 Abs. 1 und 557 Abs. 1 (Testament abgeben, eröffnen), 559 (Erbbescheinigung), 560 und 603 Abs. 1 (Übergang, Haftung), 566 bis 568, 570, 571 Abs. 2, 576 (Ausschlagung, Fristen), 579 (Haftung trotz Ausschlagung), 580, 587 bis 589 (öffentliches Inventar), 593 (amtliche Liquidation), 602 und 604 Abs. 1 (Erbengemeinschaft, Teilung)', amtlich: true },
+    { key: 'zgb', herausgeber: 'Systematische Sammlung des Bundesrechts, SR 210', titel: 'Schweizerisches Zivilgesetzbuch (ZGB)', url: 'https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de', belegt: 'Art. 181 und 215 (Güterstand ohne Ehevertrag, Vorschlag), 457 bis 460 und 466 (gesetzliche Erben), 462 (Ehegatte, eingetragene Partnerschaft), 470, 471 und 522 (Pflichtteile, Herabsetzung), 474 Abs. 2 (Begräbniskosten bei der Berechnung), 556 Abs. 1 und 557 Abs. 1 (Testament abgeben, eröffnen), 559 (Erbbescheinigung für eingesetzte Erben), 560 und 603 Abs. 1 (Übergang, Haftung), 566 bis 568, 570, 571 Abs. 2, 576 (Ausschlagung, Fristen), 579 und 626 Abs. 2 (Haftung trotz Ausschlagung), 580, 587 bis 590 (öffentliches Inventar), 593 und 595 Abs. 1 (amtliche Liquidation), 602 und 604 Abs. 1 (Erbengemeinschaft, Teilung)', amtlich: true },
     { key: 'or', herausgeber: 'Systematische Sammlung des Bundesrechts, SR 220', titel: 'Obligationenrecht (OR)', url: 'https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de', belegt: 'Art. 266c (Kündigungsfrist Wohnung), 266i (Tod der Mieterin, des Mieters), 329 Abs. 3 (freie Tage), 338 (Tod der Arbeitnehmerin, des Arbeitnehmers)', amtlich: true },
-    { key: 'ahvg', herausgeber: 'Systematische Sammlung des Bundesrechts, SR 831.10', titel: 'Bundesgesetz über die Alters- und Hinterlassenenversicherung (AHVG)', url: 'https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de', belegt: 'Art. 23 und 24 Abs. 1 (Witwen- und Witwerrente), 25 (Waisenrente), 29 Abs. 1 (ein volles Beitragsjahr)', amtlich: true },
-    { key: 'atsg', herausgeber: 'Systematische Sammlung des Bundesrechts, SR 830.1', titel: 'Bundesgesetz über den Allgemeinen Teil des Sozialversicherungsrechts (ATSG)', url: 'https://www.fedlex.admin.ch/eli/cc/2002/510/de', belegt: 'Art. 13a Abs. 2 (eingetragene Partnerschaft wie Witwer)', amtlich: true },
-    { key: 'merkblatt', herausgeber: 'Informationsstelle AHV/IV', titel: 'Merkblatt 3.03 «Hinterlassenenrenten der AHV»', datum: 'Stand 1.1.2026', url: 'https://www.ahv-iv.ch/p/3.03.d', belegt: 'ein volles Beitragsjahr, Übergangsregelung für Witwer mit Kindern, Ende der Witwen- und Witwerrente bei neuer Heirat, Anmeldung bei der Ausgleichskasse der letzten Beiträge (Ziffern 3, 7, 9)', amtlich: true },
-    { key: 'bsvReform', herausgeber: 'Bundesamt für Sozialversicherungen', titel: 'Anpassung der Witwen- und Witwerrenten', datum: 'gelesen 07.12.2026', url: 'https://www.bsv.admin.ch/de/anpassung-witwen-witwerrenten', belegt: 'Übergangsregelung für Witwer mit Kindern seit dem Urteil des Europäischen Gerichtshofs für Menschenrechte, Botschaft vom Oktober 2024, Beratung im Parlament (Geschäft 24.078; Ende 2026 in der Kommission des Ständerats)', amtlich: true },
+    { key: 'ahvg', herausgeber: 'Systematische Sammlung des Bundesrechts, SR 831.10', titel: 'Bundesgesetz über die Alters- und Hinterlassenenversicherung (AHVG)', url: 'https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de', belegt: 'Art. 23 und 24 Abs. 1 (Witwen- und Witwerrente), 25 Abs. 1, 4 und 5 (Waisenrente), 29 Abs. 1 (ein volles Beitragsjahr, auch mit Erziehungs- oder Betreuungsgutschriften)', amtlich: true },
+    { key: 'merkblatt', herausgeber: 'Informationsstelle AHV/IV', titel: 'Merkblatt 3.03 «Hinterlassenenrenten der AHV»', datum: 'Stand 1.1.2026', url: 'https://www.ahv-iv.ch/p/3.03.d', belegt: '«Auf einen Blick» (ein volles Beitragsjahr), Ziffern 1 und 3 (Kinder gleich welchen Alters, Übergangsregelung für Witwer mit Kindern), 7 (Ende bei neuer Heirat), 9 (Anmeldung bei der Ausgleichskasse der letzten Beiträge)', amtlich: true },
+    { key: 'atsg', herausgeber: 'Systematische Sammlung des Bundesrechts, SR 830.1', titel: 'Bundesgesetz über den Allgemeinen Teil des Sozialversicherungsrechts (ATSG)', url: 'https://www.fedlex.admin.ch/eli/cc/2002/510/de', belegt: 'Art. 13a Abs. 2 (eingetragene Partnerschaft wie Witwer, in AHV und Unfallversicherung)', amtlich: true },
+    { key: 'bsvReform', herausgeber: 'Bundesamt für Sozialversicherungen', titel: 'Anpassung der Witwen- und Witwerrenten', datum: 'gelesen 07.12.2026', url: 'https://www.bsv.admin.ch/de/anpassung-witwen-witwerrenten', belegt: 'Übergangsregelung für Witwer mit Kindern seit dem Urteil des Europäischen Gerichtshofs für Menschenrechte vom 11.10.2022, Botschaft vom 23.10.2024, Inhalt der Vorschläge (auch laufende Renten und Unfallversicherung)', amtlich: true },
+    { key: 'parlament', herausgeber: 'Schweizer Parlament', titel: 'Geschäft 24.078 «Anpassung der Hinterlassenenrenten»', datum: 'gelesen 07.12.2026', url: 'https://www.parlament.ch/de/ratsbetrieb/suche-curia-vista/geschaeft?AffairId=20240078', belegt: 'Zustimmung des Nationalrats am 24.09.2025; Ende 2026 in der Kommission des Ständerats, noch kein Entscheid des Ständerats', amtlich: true },
     { key: 'bvg', herausgeber: 'Systematische Sammlung des Bundesrechts, SR 831.40', titel: 'Bundesgesetz über die berufliche Alters-, Hinterlassenen- und Invalidenvorsorge (BVG)', url: 'https://www.fedlex.admin.ch/eli/cc/1983/797_797_797/de', belegt: 'Art. 18 (Voraussetzung), 19 und 19a (Ehegatte, eingetragene Partnerschaft), 20 (Waisen), 20a (weitere Begünstigte), 22 Abs. 1 (Beginn)', amtlich: true },
-    { key: 'uvg', herausgeber: 'Systematische Sammlung des Bundesrechts, SR 832.20', titel: 'Bundesgesetz über die Unfallversicherung (UVG)', url: 'https://www.fedlex.admin.ch/eli/cc/1982/1676_1676_1676/de', belegt: 'Art. 28 bis 31 (Hinterlassenenrenten, Witwer Art. 29 Abs. 3, Abstimmung mit AHV und IV Art. 31 Abs. 4)', amtlich: true },
-    { key: 'bvv3', herausgeber: 'Systematische Sammlung des Bundesrechts, SR 831.461.3', titel: 'Verordnung über die steuerliche Abzugsberechtigung für Beiträge an anerkannte Vorsorgeformen (BVV 3)', url: 'https://www.fedlex.admin.ch/eli/cc/1985/1778_1778_1778/de', belegt: 'Art. 2 (Begünstigte und ihre Reihenfolge)', amtlich: true },
-    { key: 'elg', herausgeber: 'Systematische Sammlung des Bundesrechts, SR 831.30', titel: 'Bundesgesetz über Ergänzungsleistungen zur AHV und IV (ELG)', url: 'https://www.fedlex.admin.ch/eli/cc/2007/804/de', belegt: 'Art. 4 Abs. 1 (Ergänzungsleistungen zu Hinterlassenenrenten)', amtlich: true },
+    { key: 'uvg', herausgeber: 'Systematische Sammlung des Bundesrechts, SR 832.20', titel: 'Bundesgesetz über die Unfallversicherung (UVG)', url: 'https://www.fedlex.admin.ch/eli/cc/1982/1676_1676_1676/de', belegt: 'Art. 28 bis 31 (Hinterlassenenrenten, Abfindung und Witwer Art. 29, Abstimmung mit AHV und IV Art. 31 Abs. 4)', amtlich: true },
+    { key: 'bvv3', herausgeber: 'Systematische Sammlung des Bundesrechts, SR 831.461.3', titel: 'Verordnung über die steuerliche Abzugsberechtigung für Beiträge an anerkannte Vorsorgeformen (BVV 3)', url: 'https://www.fedlex.admin.ch/eli/cc/1985/1778_1778_1778/de', belegt: 'Art. 2 (Begünstigte und ihre Reihenfolge, Lebenspartner Abs. 1 Bst. b Ziff. 2)', amtlich: true },
+    { key: 'elg', herausgeber: 'Systematische Sammlung des Bundesrechts, SR 831.30', titel: 'Bundesgesetz über Ergänzungsleistungen zur AHV und IV (ELG)', url: 'https://www.fedlex.admin.ch/eli/cc/2007/804/de', belegt: 'Art. 4 Abs. 1 (Wohnsitz in der Schweiz, Ergänzungsleistungen zu Hinterlassenenrenten)', amtlich: true },
     { key: 'dbg', herausgeber: 'Systematische Sammlung des Bundesrechts, SR 642.11', titel: 'Bundesgesetz über die direkte Bundessteuer (DBG)', url: 'https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de', belegt: 'Art. 8 Abs. 2 (Ende der Steuerpflicht), 12 Abs. 1 (Erben: solidarisch bis zur Höhe der Erbteile, mit Vorempfängen)', amtlich: true },
     { key: 'kvg', herausgeber: 'Systematische Sammlung des Bundesrechts, SR 832.10', titel: 'Bundesgesetz über die Krankenversicherung (KVG)', url: 'https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de', belegt: 'Art. 5 Abs. 3 (Ende der Versicherung)', amtlich: true },
   ],
   quellenHinweis:
-    'Maloja Plana steht mit diesen Stellen in keiner Verbindung; die Verlinkung bedeutet keine Zusammenarbeit und keine Billigung. Alle Quellen sind Gesetze des Bundes oder Seiten von Bundesstellen.',
-  // Am Volltext geprüft am 06.12.2026 (Fedlex-Filestore und SPARQL): ZGB 1.7.2026 und 1.1.2027,
+    'Maloja Plana steht mit diesen Stellen in keiner Verbindung; die Verlinkung bedeutet keine Zusammenarbeit und keine Billigung. Alle Quellen sind Gesetze des Bundes oder Seiten von Bundesstellen und des Parlaments.',
+  // Am Volltext geprüft am 06. und 07.12.2026 (Fedlex-Filestore und SPARQL): ZGB 1.7.2026 und 1.1.2027,
   // AHVG und DBG und ELG 1.1.2026 und 1.1.2027, BVG 1.1.2025 und 1.1.2027, OR 1.10.2026,
-  // UVG 1.1.2026, KVG 1.7.2026, ZStV und BVV 3 1.1.2025, ATSG 1.1.2024.
-  gesetze: 'ZGB Art. 215, 457 bis 460, 462, 466, 470, 471, 474, 556, 557, 559, 560, 566 bis 568, 570, 571, 576, 579, 580, 587 bis 589, 593, 602 bis 604; ZStV Art. 20a, 34a, 35; OR Art. 266c, 266i, 329, 338; AHVG Art. 23 bis 25, 29; ATSG Art. 13a; BVG Art. 18 bis 20a, 22; BVV 3 Art. 2; UVG Art. 28 bis 31; ELG Art. 4; DBG Art. 8, 12; KVG Art. 5.',
+  // UVG 1.1.2026, KVG 1.7.2026, ZStV und BVV 3 1.1.2025, ATSG 1.1.2024 (neuere Fassungen nicht gefunden).
+  gesetze: 'ZGB Art. 181, 215, 457 bis 460, 462, 466, 470, 471, 474, 522, 556, 557, 559, 560, 566 bis 568, 570, 571, 576, 579, 580, 587 bis 590, 593, 595, 602 bis 604, 626; ZStV Art. 20a, 34a, 35; OR Art. 266c, 266i, 329, 338; AHVG Art. 23 bis 25, 29; ATSG Art. 13a; BVG Art. 18 bis 20a, 22; BVV 3 Art. 2; UVG Art. 28 bis 31; ELG Art. 4; DBG Art. 8, 12; KVG Art. 5.',
   eigeneRechnungen: [
     'Keine. Diese Seite rechnet nichts und nennt keine Beträge. Wie hoch eine Rente ist, rechnet die Ausgleichskasse oder die Pensionskasse aus.',
   ],
