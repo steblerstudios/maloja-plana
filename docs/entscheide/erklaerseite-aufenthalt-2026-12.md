@@ -255,6 +255,8 @@ Datei im Repo mit `pruefenBis`, weil die SEM-Zahlen monatlich wechseln (Vorschla
   fünf Sprachen.
 - **G5 Kantonale Wohndauer:** aus 26 kantonalen Gesetzen als Tabelle erheben (viel Arbeit, 26 Quellen) oder nur
   «zwei bis fünf Jahre» stehen lassen?
+  **Entschieden 06.12.2026, Stebler Studios («Ja, erheben»):** die 26 Werte werden aus den kantonalen Gesetzen
+  erhoben, je mit Erlass, Artikel und amtlichem Link. Ergebnis: Anhang «Kantonale Wohnsitzfristen» unten.
 - **G6 Sprachen:** nur Deutsch wie die übrigen Erklärseiten, oder ist das hier die Seite, bei der eine gegengelesene
   Übersetzung (fr/it/en) zuerst kommen sollte?
 - **G7 Status S und Einbürgerung:** Nach fünf Jahren mit S gibt es eine Aufenthaltsbewilligung (AsylG Art. 74 Abs. 2);
@@ -288,3 +290,91 @@ Nicht geprüft: RHG Art. 11 und VFP Art. 9 im Volltext nur vom swiss-precision-p
 Zitat des SEM verwendet); die SEM-Webseiten ausser Weisungen und Einbürgerungsseite inhaltlich. Hinweis rechts-pruefer:
 AsylG Art. 102h wurde am 12.06.2026 geändert (AS 2026 230); die App-Texte zu Asyl (geprüft bis November) beim Bau
 darauf abgleichen. Vor dem Bau läuft der volle Prüfdurchgang erneut über den fertigen Seitentext.
+
+---
+
+## Anhang · Kantonale Wohnsitzfristen für die ordentliche Einbürgerung (G5)
+
+Erhoben 06.12.2026 aus den amtlichen kantonalen Gesetzessammlungen (Volltext selbst gelesen, meist über die
+Schnittstelle `/api/de/texts_of_law/<Nr>` der Sammlung; ZH und SZ aus dem amtlichen PDF). Bundesrahmen: BüG Art. 18
+Abs. 1, «zwei bis fünf Jahre». Nur ordentliche Einbürgerung von Ausländerinnen und Ausländern; Sonderregeln
+(Jugendliche, zweite Generation, Partnerschaft) stehen in den Bemerkungen.
+**Status: erhoben und gegengeprüft** (swiss-precision-pruefer, 07.12.2026; siehe Prüfung am Schluss des Anhangs).
+
+**Lesehilfe:** Wo das Gesetz nur eine Gemeindefrist nennt, steht in der Spalte Kanton «–». Das heisst **nicht**
+«0 Jahre»: die Zeit in der Gemeinde ist zugleich Zeit im Kanton. Auf der Seite deshalb eine Spalte «mindestens»
+(die längere der beiden) und den Wortlaut des Gesetzes («Aufenthalt», «Wohnsitz», «gewohnt») übernehmen.
+
+| Kanton | Kanton (J.) | Gemeinde (J.) | Bedingung | Erlass, Nr., Artikel | Link | Fassung |
+|---|---|---|---|---|---|---|
+| ZH | – | 2 | seit zwei Jahren bei Gesuchstellung; unter 25: 2 J. im Kanton genügen | KBüG, LS 141.1, § 5 Abs. 1 und 2 | https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung/zhlex-ls/erlass-141_1-2021_11_15-2023_07_01-121.html | 01.07.2023 |
+| BE | – | 2 | ununterbrochen, Aufenthalt nach BüG Art. 33 Abs. 1; dazu C (Abs. 2); Gemeinden können weitergehende Voraussetzungen festlegen (Art. 10 Abs. 2; ob auch eine längere Frist: nicht belegt) | KBüG, BSG 121.1, Art. 11 Abs. 1, 2 | https://www.belex.sites.be.ch/app/de/texts_of_law/121.1 | 01.09.2026 |
+| LU | – | 3 in den letzten 5 J. | und mindestens 1 J. ununterbrochen unmittelbar vor der Einbürgerung (nicht vor dem Gesuch) | KBüG, SRL Nr. 2, § 18 Abs. 1 i. V. m. § 17 Abs. 1 Bst. a, b | https://srl.lu.ch/app/de/texts_of_law/2 | 01.01.2018 |
+| UR | – | 5 | die letzten 5 J. ununterbrochen | KBüG, RB 1.4121, Art. 4 Abs. 1 | https://rechtsbuch.ur.ch/app/de/texts_of_law/1.4121 | 01.01.2018 |
+| SZ | – | 5 | ununterbrochen bei Einreichung; dazu C | KBüG, SRSZ 110.100, § 3 Abs. 1 | https://www.sz.ch/public/upload/assets/3640/110_100.pdf | 01.01.2014 (LexFind: aktuell; PDF-Stempel 1.1.2015) ⚠ |
+| OW | 5 | 5 | unmittelbar vor Gesuch, ununterbrochen, Kanton und dieselbe Gemeinde | BRG, GDB 111.2, Art. 5 Abs. 1 | https://gdb.ow.ch/app/de/texts_of_law/111.2 | 01.09.2023 |
+| NW | 5 | 5 | unmittelbar vor Gesuch, ununterbrochen; Doppelzählung 8–18 gilt für die Gemeinde nicht | kBüG, NG 121.1, Art. 6 Abs. 1 Ziff. 2, Abs. 2 | https://gesetze.nw.ch/app/de/texts_of_law/121.1 | 01.01.2026 |
+| GL | 5 insgesamt | 3 | Gemeinde: die letzten 3 J. ohne Unterbruch | KBüG, GS I C/12/2, Art. 8 Abs. 2 Bst. g | https://gesetze.gl.ch/app/de/texts_of_law/I-C.12.2 | 01.01.2023 |
+| ZG | 5 (ohne «ununterbrochen») | 3 | Gemeinde: die letzten 3 J. ununterbrochen; Ausbildung unterbricht nicht | BüG ZG, BGS 121.3, § 10 Abs. 1, 2 | https://bgs.zg.ch/app/de/texts_of_law/121.3 | 01.01.2025 |
+| FR | 3 | Gemeinde legt fest, höchstens 3 | Kanton: 2 der 3 J. in den letzten 5 J.; während des Verfahrens im Kanton wohnen | BRG, SGF 114.1.1, Art. 9 Abs. 1, 3, 4 | https://bdlf.fr.ch/app/de/texts_of_law/114.1.1 | 01.01.2024 |
+| SO | 4 | 2 | Kanton: 2 der 4 J. unmittelbar vor Gesuch; «Niederlassung» heisst hier Hauptwohnsitz, nicht C | Bürgerrechtsgesetz, BGS 112.11, § 14 Abs. 1, § 18 Abs. 1 | https://bgs.so.ch/app/de/texts_of_law/112.11 | 01.01.2024 |
+| BS | – | 2 | ununterbrochen | BüRG, SG 121.100, § 3 Abs. 1 | https://www.gesetzessammlung.bs.ch/app/de/texts_of_law/121.100 | 01.07.2026 |
+| BL | 5 | Gemeinde legt fest, 2 bis 5 | vor Einreichung des Gesuchs; «Niederlassung» heisst hier Wohnsitz (§ 7), nicht C | BüG BL, SGS 110, § 8 Abs. 1, 4 | https://bl.clex.ch/app/de/texts_of_law/110 | 01.01.2018 |
+| SH | – | 2 | ohne Unterbruch | Bürgerrechtsgesetz, SHR 141.100, Art. 7 Abs. 1 | https://rechtsbuch.sh.ch/app/de/texts_of_law/141.100 | 01.01.2023 |
+| AR | – | 3 | seit 3 J. in derselben Gemeinde | Gesetz über Landrecht und Gemeindebürgerrecht, bGS 121.1, Art. 4 Abs. 1 | https://ar.clex.ch/app/de/texts_of_law/121.1 | 01.01.2013 |
+| AI | 5 | – | davon 2 J. unmittelbar und ununterbrochen vor der Einbürgerung | Landsgemeindebeschluss über die Erteilung des Bürgerrechtes, GS 141.000, Art. 1 Abs. 1 | https://ai.clex.ch/app/de/texts_of_law/141.000 | Art. 1 in Kraft seit 01.01.1997 |
+| SG | 5 | 5 | die letzten 5 J. ununterbrochen im Kanton und in der politischen Gemeinde; dazu C | BRG, sGS 121.1, Art. 9 Abs. 1 | https://www.gesetzessammlung.sg.ch/app/de/texts_of_law/121.1 | 01.01.2018 |
+| GR | – | 5 | davon 2 J. unmittelbar vor Gesuch; Bürgergemeinden können bis 5 J. ununterbrochen verlangen, sofern die gesamte Wohnsitzdauer in der Gemeinde 12 J. nicht überschreitet; dazu C | KBüG, BR 130.100, Art. 4 Abs. 1, 2 | https://www.gr-lex.gr.ch/app/de/texts_of_law/130.100 | 01.01.2026 |
+| AG | 5 | 3 | Gemeinde: 3 J. ununterbrochen vor Einreichung; wer den Aufenthaltsort verlegt, bevor die zuständige Stelle rechtskräftig entschieden hat, dessen Verfahren wird gegenstandslos (§ 15 Abs. 1) | KBüG, SAR 121.200, § 4 Abs. 1 Bst. a | https://gesetzessammlungen.ag.ch/app/de/texts_of_law/121.200 | 01.07.2024 |
+| TG | 5 insgesamt | 3 | Gemeinde: 3 J. ohne Unterbruch; dazu C | KBüG, RB 141.1, § 4 Abs. 1 | https://www.rechtsbuch.tg.ch/app/de/texts_of_law/141.1 | 01.01.2018 |
+| TI | 5 | 3 | Gemeinde: davon die letzten 2 J. ununterbrochen vor dem Gesuch | LCCit, RL 141.100, art. 12 cpv. 1 lett. a, art. 13 | https://m3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/legge/num/4 | letzte Änderung 01.09.2021 |
+| VD | 2 | Gemeinde kann 1 J. verlangen | Kanton: 2 volle J., davon das Jahr vor dem Gesuch; Gemeinde: das Jahr muss nicht vor dem Gesuch liegen (art. 13 al. 1); bei Einreichung Wohnsitz in der Gemeinde | LDCV, BLV 141.11, art. 12 al. 1 ch. 3, art. 13 al. 1 | https://prestations.vd.ch/pub/blv-publication/actes/consolide/141.11 | 01.01.2018 ⚠ |
+| VS | 5 | 3 | Gemeinde: gilt auch bei insgesamt drei Jahren in zwei verschiedenen Gemeinden (die zweite holt bei der ersten eine Vormeinung ein); Wohnsitz grundsätzlich auch während des Verfahrens | Gesetz über das Walliser Bürgerrecht, SGS 141.1, Art. 3 Abs. 1 Bst. a, Abs. 2 Bst. a | https://lex.vs.ch/app/de/texts_of_law/141.1 | 01.01.2013 |
+| NE | 2 | – | seit zwei Jahren bei Einreichung; keine Gemeindefrist im Gesetz | LDCN, RSN 131.0, art. 14 let. b | https://rsn.ne.ch/DATA/program/books/rsne/htm/131.0.htm | État au 1.1.2026 |
+| GE | 2 | – | im Kanton tatsächlich gewohnt («résidé d'une manière effective»), davon die 12 Monate vor dem Gesuch; Gesuch in der jetzigen oder einer früheren Wohngemeinde (art. 27 al. 3); während des Verfahrens tatsächlich in der Schweiz und gültige C (art. 17 al. 4) | LDCG, rsGE A 4 05, art. 17 al. 1 let. b | https://silgeneve.ch/legis/data/rsg/rsg_a4_05.htm | in Kraft 01.09.2024, Änderungen bis 01.06.2025 |
+| JU | – | 2 | in der Regel, unmittelbar vor dem Gesuch; Ausnahmen aus wichtigen Gründen (art. 3 al. 2) | LDC, RSJU 141.1, art. 3 al. 1; Décret RSJU 141.11, art. 4 | https://rsju.jura.ch/fr/viewdocument.html?idn=20008&id=34142 | 01.01.2013 |
+
+**Bemerkungen**
+- ⚠ **VD:** Die Sammlung BLV verweigerte jeden automatischen Abruf (HTTP 403). Der Wortlaut ist aus der Kopie des
+  kantonalen PDF auf LexFind gelesen (Fassung vom 11.11.2021, laut LexFind geltend). Vor der Veröffentlichung
+  art. 12 und 13 im Browser auf der BLV-Seite gegenlesen. Eingetragene Partnerschaft mit einer Schweizer Person:
+  keine Fristen (art. 14).
+- **JU:** keine eigene Kantonsfrist im Gesetz; «2 Jahre im Kanton» wäre eine Folgerung, kein Gesetzestext. Das Gesetz
+  stammt von 1978 und nimmt das neue BüG nicht ausdrücklich auf. **VS** verweist ebenfalls noch auf das BüG von 1952;
+  beide sind laut Sammlung geltend.
+- **Weitere Sonderregeln, gelesen:** TI eingetragene Partnerschaft 3 J. Kanton (art. 12 cpv. 2), Jugendliche mit
+  10 J. im Tessin seit Geburt (art. 24); NE zweite Generation und Partnerschaft 2 J., davon das Jahr vor dem Gesuch
+  (art. 15, 16); TG prüft die Fristen beim Kanton, bevor das Gesuch an die Gemeinde geht (§ 8 Abs. 2).
+- ⚠ **SZ:** Die Sammlung bietet nur ein PDF mit Stand 1.1.2015. Spätere Änderungen sind dort nicht sichtbar. Vor
+  der Veröffentlichung bei der Fachstelle Bürgerrecht des Kantons Schwyz nachfragen.
+- **Ältere Fassungen** (LU, UR 2018; BL, SG 2018; AR 2013; AI 1996): laut Sammlung geltend, ohne angekündigte
+  Änderung. Ob politisch eine Revision läuft, ist nicht geprüft.
+- **Sonderregeln, gelesen:** ZH unter 25 (§ 5 Abs. 2); FR zweite Generation 2 J. (Art. 9 Abs. 2) und Milderung aus
+  wichtigen Gründen (Abs. 5); SO Doppelzählung 8–18 (§ 14 Abs. 2) und eingetragene Partnerschaft (Abs. 3); BL
+  Ehegatten und Partnerschaft 3 J. (§ 8 Abs. 2, 3, 5); SG Partner einer Bürgerin oder eines Bürgers 3 J. Kanton,
+  2 J. Gemeinde (Art. 10); GR Partnerschaft 2 J. (Art. 4 Abs. 3); ZG zweite Generation vor 22 nur 5 J. Kanton (§ 11)
+  und Absehen von Fristen (§ 12); BS und SO: bis ein Jahr auswärts für Arbeit oder Ausbildung unterbricht nicht
+  (BS BüRV § 6, SO § 14 Abs. 4).
+- **Nicht gelesen:** die kantonalen Verordnungen ausser BS (BüRV) und AI (VLG); Gemeindereglemente (BE Art. 10
+  Abs. 2, GL Art. 8 Abs. 3 erlauben weitere Kriterien).
+- **Systematik-Kürzel** (LS, BSG, SRL …) sind die üblichen Bezeichnungen der Sammlungen; die Schnittstellen liefern
+  nur die Nummer. Beim Bau gegenlesen.
+- Die `/app/…`-Seiten sind amtlich, bauen sich aber erst im Browser auf.
+
+**Auf der Seite** (Vorschlag): Teil 6 nennt weiter «zwei bis fünf Jahre» und verlinkt eine aufklappbare Tabelle
+«Wie lange in Ihrem Kanton?». Mögliche Atlas-Karte «Wohnsitzfrist Einbürgerung» (Kennzahl: die längere der beiden
+Fristen), Quelle die 26 Erlasse oben. Das wäre die fünfte Behörden-Karte; Entscheid offen.
+
+**Prüfung des Anhangs · 07.12.2026**
+- `curl` auf alle 26 Links: HTTP 200 (VD: Seite erreichbar, Text für Abrufe gesperrt).
+- `swiss-precision-pruefer`, unabhängig, am Wortlaut (19 Kantone über die Schnittstelle neu abgefragt, GE als PDF
+  neu geladen, SZ/VD/TI/JU/NE über LexFind abgeglichen): **alle 26 Zahlenpaare stimmen**, auch die «–»-Fälle;
+  alle Fassungen gelten, keine künftige Fassung angekündigt. Eingearbeitet: VS zwei Gemeinden, GE Wortlaut und
+  Gemeindewahl, VD «1 Jahr, nicht zwingend vor dem Gesuch», GR 12-Jahre-Grenze, SO/BL «Niederlassung = Wohnsitz»,
+  BE Art. 10 Abs. 2 und C, AG «rechtskräftig», LU Wortlaut, ZG ohne «ununterbrochen», SZ und AI Fassung.
+- Weitere Hinweise des Prüfers für den Bau: SG Art. 10 gilt für Ehe und eingetragene Partnerschaft; TI art. 24
+  Gesuch bis zum 22. Geburtstag; JU Wohnsitz nach ZGB Art. 23 (Décret art. 4 al. 2), Gemeinden dürfen weitere
+  Bedingungen festlegen, aber nicht an art. 3 vorbei; GL Art. 8 Abs. 2 Bst. a verlangt ebenfalls C («dazu C» beim
+  Bau einheitlich setzen oder weglassen, BüG Art. 9 verlangt es ohnehin).
+- **Nicht belegt:** ob Berner Gemeinden eine längere Frist als 2 Jahre verlangen dürfen; VD direkt auf der
+  BLV-Seite (nur über LexFind); die Verordnungen von VD, NE, GE, TI auf zusätzliche Fristen.
