@@ -2,6 +2,7 @@ import React from 'react';
 import { AblaufContainer, AblaufStep, AblaufLink, EreignisFrist, AblaufFooter, ablaufStyles } from './AblaufSchale.jsx';
 import { plusMonate } from './utils/fristen.js';
 import { ansichtName } from './config/ansichtenRegister.js';
+import { ErklaerseiteLink } from './components/ErklaerseiteLink.jsx';
 
 // Todesfall im Umfeld — geführter Ablauf, würdevoll und ohne Druck. Die ersten Tage,
 // Bestattung, Renten & Versicherungen melden, eigener Aufstockung-Schritt
@@ -19,7 +20,9 @@ export const Todesfall = ({ palette, t, onNavigate }) => {
     intro: t('todesfall.intro'),
   },
     React.createElement(AblaufStep, { palette, title: t('todesfall.step1Title') },
-      React.createElement('p', { style: s.stepText }, t('todesfall.step1Text'))
+      React.createElement('p', { style: s.stepText }, t('todesfall.step1Text')),
+      // 07.12.2026: Rückweg zur Hintergrundseite «Wenn jemand stirbt», wie bei den Abläufen EL und Pensionierung.
+      React.createElement(ErklaerseiteLink, { palette, t, view: 'todesfall' })
     ),
     React.createElement(AblaufStep, { palette, title: t('todesfall.step2Title') },
       React.createElement('p', { style: s.stepText }, t('todesfall.step2Text'))
