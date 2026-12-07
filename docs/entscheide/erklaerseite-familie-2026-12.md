@@ -369,3 +369,43 @@ ohne Absatz; genau wäre Abs. 5.
 
 Vor dem Bau nötig: voller Prüfdurchgang am fertigen Text (swiss-precision, rechts-, copy-, a11y-Prüfer), InkHV
 lesen, Merkblätter auf neuere Fassung prüfen.
+
+---
+
+## Gebaut · 07.12.2026
+
+Auf Stebler Studios' «Ja, bauen» (07.12.2026). Zwei weitere Entscheide aus dem Bau (Auswahl-Dialog 07.12.2026):
+**«Mit Betrag und Prüftermin»** für die Mindestzulagen (eng begrenzte Ausnahme von der Zahlen-Regel) und
+**«Ja, wie bisher»** für die Sprachen (Deutsch öffentlich, fr/it/en/rm gesperrt bis zur Gegenlesung; die Technik
+verlangt jede Seite in allen fünf Sprachen).
+
+- **Seite** `/familie/`, Eintrag am Ende von `SEITEN` in `scripts/seiten-inhalt.mjs`, fünf Teile, fünf Fragen,
+  vier Merkblätter als Quellen (6.02, 6.04, 6.11, 6.08; per curl 07.12.2026). Übersetzungen in
+  `scripts/seiten/{fr,it,en,rm}.mjs`, ohne Beträge, noindex.
+- **Beträge:** neues Feld `betraege { stand, pruefenBis, texte }`. Nur die zwei Textstellen «mindestens 215 Franken»
+  und «mindestens 268 Franken» und die Zeile «Stand der Beträge: …» sind von der Zahlen-Regel ausgenommen.
+  **Prüftermin 15.12.2027**: danach wird `oeffentlicheSeiten.test.js` rot (echte Uhr). Die Frage, ob der Bund
+  die Ansätze auf 1.1.2027 anpasst, ist am 07.12.2026 schon geprüft: Fedlex führt keine FamZG-Fassung nach dem
+  1.1.2026, die Beträge gelten weiter. Darum ein Jahr statt 15.12.2026.
+- **Hinweis oben/unten:** Deutsch mit eigenem Text («Beträge nur, wo das Bundesrecht einen Mindestbetrag
+  festlegt, mit Stand»), Übersetzungen mit dem Bundesrechts-Hinweis (sie nennen Bundesfristen, keine Beträge).
+- **Atlas-Karte** «Geburts- und Adoptionszulage» (`#karte-geburt`, `scripts/seiten/kantonsatlas.mjs`), Form wie
+  der Mindestlohn: mit/ohne, Beträge in der Tabelle. Daten: BSV «Arten und Ansätze der Familienzulagen 2026»,
+  Tabelle 1 und Fussnoten. Brille «Person». Der Atlas zählt jetzt dreizehn Karten.
+- **App:** Rückweg zur Seite im EO-Rechner und in den Abläufen Kind, Adoption, Trennung (`ERKLAERSEITE`,
+  Trennung mit `#unterhalt`); Kapitel Persönliche Basis zeigt unter «Zum Verstehen» die Seite und neu die Karten
+  Geburts-/Adoptionszulage und Alimente. Beta-Tor-Liste und Fussliste der Vorstellungsseite ergänzt.
+- **Nicht gebaut:** die neue Karte klappt nicht direkt in der App auf (`VerstehenImWerkzeug`/`KARTEN_NAME`):
+  dafür bräuchte `src/data/kantonskarten.js` die Daten; im Kapitel steht nur der Link.
+
+**Fachprüfung am fertigen Text (swiss-precision-pruefer, 07.12.2026):** kein Blocker. Eingearbeitet: Genf zahlt
+den zweiten Ansatz ab dem dritten Kind, nicht bei Mehrlingen (war falsch auf der Karte); Legende ohne «für
+Arbeitnehmende», dafür FamZG Art. 3 Abs. 3 (keine Adoptionszulage beim Stiefkind); Drittbetreuungsabzug nur für
+Kinder unter 14, bei Erwerb/Ausbildung, gleicher Haushalt; Alimente-Steuer nach elterlicher Sorge statt Wohnort;
+«meist abhängig von Einkommen und Vermögen» gestrichen (nicht belegt), Verweis auf den Atlas; Vater «innert sechs
+Monaten»; gemeinsame Adoption nur ein Anspruch. EOV Art. 29, ATSG Art. 24 und AdoV Art. 4 jetzt am Wortlaut
+bestätigt. Vereinfacht gelassen: Ausbildungszulage kann schon ab 15 beginnen.
+
+**Offen für die Gegenlesung der Übersetzungen (rm):** eigene Prägungen ohne Vorbild in `src/i18n/rm.js`
+(congedi da maternitad/d’adopziun, donaziun da sperma, lescha davart la medischina da reproducziun, autoritad
+centrala per l’adopziun, canorta, famiglia da di, supplement da premia).

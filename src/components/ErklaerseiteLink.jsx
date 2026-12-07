@@ -21,6 +21,12 @@ export const ERKLAERSEITE = {
   ergaenzungsleistungen: '/ergaenzungsleistungen/',
   alv: '/arbeitslosigkeit/',
   pensionierung: '/ahv-pensionierung/',
+  // 07.12.2026: «Kinder und Geld» spiegelt den EO-Rechner und drei Abläufe; die Trennung springt zum Teil Unterhalt.
+  // Die Heirat nicht: sie gehört nicht zum Zuschnitt (Entscheid Stebler Studios 06.12.2026).
+  eo: '/familie/',
+  kind: '/familie/',
+  adoption: '/familie/',
+  trennung: '/familie/#unterhalt',
 };
 
 // Ergänzung A (Wege durch Maloja, Entscheid Stebler Studios 07.11.2026): aus dem Werkzeug zur passenden Karte
@@ -59,7 +65,11 @@ export const ErklaerseiteLink = ({ palette, t, view }) => {
 // weil der Vorspann vor dem Inhalt am 27.09.2026 bewusst entfiel.
 const ATLAS = '/kantonsatlas/#karte-';
 export const ZUM_VERSTEHEN = {
-  basis: { seiten: [], karten: [[ATLAS + 'kinderzulage', 'Kinderzulage'], [ATLAS + 'kita', 'Abzug für Kinderbetreuung']] },
+  // 07.12.2026: die Seite «Kinder und Geld», dazu die Karten Geburts- und Adoptionszulage (neu) und Alimente (fehlte).
+  basis: {
+    seiten: [['/familie/', 'Kinder und Geld']],
+    karten: [[ATLAS + 'kinderzulage', 'Kinderzulage'], [ATLAS + 'geburt', 'Geburts- und Adoptionszulage'], [ATLAS + 'kita', 'Abzug für Kinderbetreuung'], [ATLAS + 'alimente', 'Alimentenbevorschussung']],
+  },
   // Wohnen: Miete und Leerwohnungen stehen seit 20.11.2026 als Bilder im Kapitel (Dreier-Set, bereiche/wohnen/zuhause.jsx).
   wohnen: { seiten: [], karten: [] },
   finanzen: {

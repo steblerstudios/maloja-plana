@@ -55,6 +55,7 @@ export const KARTEN_FRUCHT = {
   miete: 'birne', leer: 'birne',                      // Wohnen
   alq: 'haselnuss', mindestlohn: 'haselnuss',         // Arbeit
   alimente: 'zwetschge',                              // Familie, Ausnahme wie Kinderzulage
+  geburt: 'zwetschge',                                // Familie (07.12.2026), wie Kinderzulage
   el: 'traube',                                       // Vorsorge
   sozialhilfe: 'zwetschge',                           // Behörden
   steuer: 'zwetschge', kinderzulage: 'zwetschge', kita: 'zwetschge', // Ausnahme, siehe Kopf
@@ -197,6 +198,73 @@ ${zeilen}
         </figure>`;
 }
 
+// ─── Geburts- und Adoptionszulage: zwei Arten statt vier Stufen ─────────────
+// Entscheid Stebler Studios 07.12.2026 («Ja, mit bauen», Konzept docs/entscheide/erklaerseite-familie-2026-12.md).
+// Nur neun Kantone zahlen eine Geburtszulage (FamZG Art. 3 Abs. 2 erlaubt sie), darum dieselbe Form wie der
+// Mindestlohn: Die Karte zeigt «mit» oder «ohne», die Beträge stehen in der Tabelle.
+// Quelle: BSV, «Arten und Ansätze der Familienzulagen 2026», Tabelle 1, Stand 12.12.2025, gelesen 07.12.2026.
+// Die Geburtszulage steht schon in familienzulagen.json (`geburt`); hier nur, was dort fehlt: die
+// Adoptionszulage (null: der Kanton zahlt keine, SZ) und der zweite Ansatz: VD und VS je Kind bei Mehrlingen
+// (Fussnoten 10, 11), GE ab dem dritten Kind (Fussnote 13, allgemein für alle Ansätze). Fachprüfung 07.12.2026:
+// GE stand zuerst als «Mehrlinge», das sagt die Fussnote nicht.
+export const GEBURT_ADOPTION = {
+  LU: { adoption: 1075 }, UR: { adoption: 1200 }, SZ: { adoption: null }, FR: { adoption: 1500 },
+  VD: { adoption: 1617, mehrlinge: 3234 }, VS: { adoption: 2142, mehrlinge: 3213 }, NE: { adoption: 1200 },
+  GE: { adoption: 2073, abDrittemKind: 3073 }, JU: { adoption: 1500 },
+};
+const geburtszulage = (k) => ATLAS_DATEN.famz[k].geburt || 0;
+for (const k of KANTONE) if (!!geburtszulage(k) !== !!GEBURT_ADOPTION[k]) throw new Error(`Kantonsatlas: Geburtszulage ${k} passt nicht zu familienzulagen.json`);
+// Der Satz im Abschnitt Familie nennt «Neun Kantone» ausgeschrieben; ändert sich die Zahl, hier anhalten.
+if (KANTONE.filter((k) => geburtszulage(k)).length !== 9) throw new Error('Kantonsatlas: Satz «Neun Kantone zahlen … Geburt» nachführen');
+export const GEBURT_STUFE = (k) => (geburtszulage(k) ? 4 : 1);
+const tausender = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "'");
+const geburtText = (k) => (geburtszulage(k)
+  ? `Geburtszulage ${tausender(geburtszulage(k))} Fr.${GEBURT_ADOPTION[k].adoption ? `, Adoptionszulage ${tausender(GEBURT_ADOPTION[k].adoption)} Fr.` : ', keine Adoptionszulage'}`
+  : 'keine Geburts- und keine Adoptionszulage');
+
+function karteGeburt(ctx) {
+  ctx.abb += 1;
+  const key = 'geburt';
+  const id = 'karte-geburt';
+  const titel = 'Geburts- und Adoptionszulage';
+  const mit = KANTONE.filter((k) => geburtszulage(k));
+  const flaechen = KANTONE.map((k) => `<g><title>${esc(`${de.cantons[k]}: ${geburtText(k)}`)}</title><use href="#ka-${k}" class="k${GEBURT_STUFE(k)}"/></g>`).join('');
+  const seen = GEO.lakes.map((_, i) => `<use href="#ka-see-${i}" class="see"/>`).join('');
+  const beschreibung = `Die 26 Kantone in zwei Gruppen: ${mit.length} Kantone zahlen eine Geburtszulage (${mit.map((k) => de.cantons[k]).join(', ')}), die übrigen nicht. Die Beträge stehen in der Tabelle bei der Karte.`;
+  const svg = `<svg viewBox="0 0 ${GEO.w} ${GEO.h}" role="img" aria-labelledby="${id}-t ${id}-d" focusable="false">` +
+    `<title id="${id}-t">Karte: ${titel}</title><desc id="${id}-d">${esc(beschreibung)}</desc>${flaechen}${seen}</svg>`;
+  const brillen = BRILLEN.filter((b) => b.karten.includes(key));
+  const zeilen = mit.map((k) => {
+    const g = GEBURT_ADOPTION[k];
+    const hinweis = [
+      g.mehrlinge ? `bei Mehrlingen ${tausender(g.mehrlinge)} Fr. je Kind` : '',
+      g.abDrittemKind ? `ab dem dritten Kind ${tausender(g.abDrittemKind)} Fr.` : '',
+      g.adoption === null ? 'keine Adoptionszulage' : '',
+    ].filter(Boolean).join(' · ');
+    return `              <tr><th scope="row">${de.cantons[k]}</th><td class="n">${tausender(geburtszulage(k))}</td><td class="n">${g.adoption ? tausender(g.adoption) : KEIN_WERT}</td><td>${hinweis}</td></tr>`;
+  }).join('\n');
+  return `
+        <figure class="abb atlas" id="${id}" data-brillen="${brillen.map((b) => b.id).join(' ')}">
+          <p class="atlas-zu">${titel}: zugeklappt, gehört nicht zur gewählten Brille. <a href="#${id}">Karte zeigen<span class="sr-only">: ${titel}</span></a></p>
+          <div class="abb-karte f-${KARTEN_FRUCHT[key]}">
+            <p class="abb-kopf" aria-hidden="true"><span>Abb. ${ctx.abb}</span><span>${titel}</span></p>
+            <div class="abb-bild">${svg}</div>
+            <p class="atlas-einheit">Kanton mit oder ohne Geburtszulage</p>
+            <ul class="atlas-legende" role="list"><li><i class="k4" aria-hidden="true"></i>mit Geburtszulage (${mit.length})</li><li><i class="k1" aria-hidden="true"></i>ohne (${KANTONE.length - mit.length})</li></ul>
+          </div>
+          <figcaption><strong>Abb. ${ctx.abb}.</strong> ${LEGENDE.geburt}</figcaption>
+          <details class="atlas-werte">
+            <summary>Geburts- und Adoptionszulage je Kanton als Tabelle</summary>
+            <div class="tabelle zahlen" tabindex="0" role="region" aria-label="${titel} 2026"><table>
+              <caption>${titel} 2026, einmalig je Kind, in Franken, Kantone mit Geburtszulage, alphabetisch</caption>
+              <tr><th scope="col">Kanton</th><th scope="col" class="n">Geburt</th><th scope="col" class="n">Adoption</th><th scope="col">Hinweis</th></tr>
+${zeilen}
+            </table></div>
+          </details>
+        </figure>`;
+}
+const KEIN_WERT = '<span aria-hidden="true">–</span><span class="sr-only">keine</span>';
+
 // Alimente: Kantone, deren Höchstbetrag laut Daten an die höchste AHV-Waisenrente gekoppelt ist (Feld `bezug`),
 // nicht bloss gleich hoch (Fachprüfung 16.11.2026: vorher über chf === 1008 gezählt).
 export const ALIMENTE_GEKOPPELT = KANTONE.filter((k) => /waise|orphelin/i.test(ATLAS_DATEN.alimente[k].bezug) && ATLAS_DATEN.alimente[k].chf === 1008);
@@ -290,6 +358,7 @@ export const LEGENDE = {
   kinderzulage: 'Kinderzulage 2026 je Kind und Monat, erster Ansatz für Arbeitnehmende. Viele Kantone zahlen ab einem bestimmten Alter oder ab dem dritten Kind mehr; das zeigt die Karte nicht. Kantone mit gleichem Betrag stehen in derselben Stufe, darum sind die Stufen nicht gleich gross. [[q:bsvFamz]]',
   kita: `Höchster Steuerabzug für die Betreuung von Kindern durch Dritte, Steuerjahr 2026, je Kind. Für ${KITA_NICHT_VERGLICHEN.map((k) => de.cantons[k]).join(' und ')} ist nur der Wert 2025 ausgewiesen; dort ist der Abzug auf die Elternbeiträge an die Betreuung begrenzt, die Zahl ist also kein fester Höchstbetrag. [[q:estvKantonsblaetter]] [[q:estvDrittbetreuung]]`,
   alimente: `Höchster Betrag, den der Kanton je Kind und Monat vorschiesst, wenn Kinderalimente nicht bezahlt werden. ${ALIMENTE_GEKOPPELT.length} Kantone koppeln den Betrag an die höchste AHV-Waisenrente und stehen darum gleich hoch (${EBENEN.alimente.fmt(1008)} Franken, Stand 2026); bei mehreren steht der Betrag nicht im Gesetz, sondern folgt aus dieser Kopplung. Ob und wie viel jemand erhält, hängt in den meisten Kantonen von Einkommen und Vermögen ab; die Regeln sind je Kanton verschieden. ${KANTONE.filter((x) => ATLAS_DATEN.alimente[x].einheit).map((x) => `${de.cantons[x]} rechnet ${ATLAS_DATEN.alimente[x].einheit.replace(/^pro /, 'je ').replace(/ und Monat$/, '')}, nicht je Kind. `).join('')}${KANTONE.filter((x) => ATLAS_DATEN.alimente[x].sicher === false).length ? `Nicht gesichert ist der Betrag für ${und(KANTONE.filter((x) => ATLAS_DATEN.alimente[x].sicher === false).map((x) => `den Kanton ${de.cantons[x]}`))}.` : ''}`.trim(),
+  geburt: 'Einmalige Zulage bei der Geburt oder Adoption eines Kindes, 2026. Der Bund schreibt sie nicht vor; die Kantone dürfen sie vorsehen. Für die Adoption des Kindes der Partnerin oder des Partners gibt es keine Adoptionszulage (FamZG Art. 3 Abs. 3). Die Farbe zeigt nur, ob der Kanton eine Geburtszulage zahlt, nicht, wie hoch sie ist. [[q:bsvFamz]]',
   mindestlohn: 'Kantone mit einem gesetzlichen Mindestlohn, Stand 2026. Die Farbe zeigt nur, ob es einen gibt, nicht, wie hoch er ist. Ausnahmen, etwa für Lernende, regelt jeder Kanton selbst.',
 };
 
@@ -328,6 +397,7 @@ const BLOECKE_ATLAS = {
     legende: LEGENDE.alimente,
     nachher: werteTabelle('valimente', 'Vorschuss je Kanton als Tabelle, mit Stand und Quelle') }),
   'FIG:mindestlohn': (ctx) => karteMindestlohn(ctx),
+  'FIG:geburt': (ctx) => karteGeburt(ctx),
   'FIG:feiertage': () => feiertageBlock(),
   'FIG:alq': (ctx) => karte(ctx, 'alq', {
     legende: LEGENDE.alq,
@@ -385,7 +455,7 @@ const BEFUNDE_ABSCHNITT = {
 export const BRILLEN = [
   { id: 'person', name: 'Person', frage: 'Was bedeutet der Wohnkanton für mich?',
     text: 'Prämie, Steuern und was Familien erhalten oder abziehen können. Die Karten zeigen Durchschnitte je Kanton, nicht Ihre eigene Lage; die rechnet Maloja mit Ihren Angaben.',
-    karten: ['praemie', 'lastNachIpv', 'steuer', 'kinderzulage', 'kita', 'alimente'] },
+    karten: ['praemie', 'lastNachIpv', 'steuer', 'kinderzulage', 'geburt', 'kita', 'alimente'] },
   { id: 'firma', name: 'Firma', frage: 'Wie sieht es für die Mitarbeitenden am Standort aus?',
     text: 'Miete, Wohnungsmarkt, Arbeitslosenquote, Mindestlohn sowie Kinderzulage und Kita-Abzug. Es sind Werte je Kanton; einen Standortentscheid ersetzen sie nicht.',
     karten: ['miete', 'leer', 'alq', 'mindestlohn', 'kinderzulage', 'kita'] },
@@ -456,7 +526,7 @@ ${BRILLEN.map((b) => `            <li><a href="#fuer-${b.id}">${b.name}<span cla
 ${BRILLEN.map((b) => `          <section class="brille" data-brille="${b.id}" aria-labelledby="brille-${b.id}">
             <h3 id="brille-${b.id}">${b.name}: ${b.frage}</h3>
             <p>${b.text}</p>
-            <ul role="list">${b.karten.map((k) => `<li><a href="#karte-${k.toLowerCase()}">${k === 'mindestlohn' ? 'Kantonaler Mindestlohn' : EBENEN[k].titel}</a></li>`).join('')}</ul>
+            <ul role="list">${b.karten.map((k) => `<li><a href="#karte-${k.toLowerCase()}">${k === 'mindestlohn' ? 'Kantonaler Mindestlohn' : k === 'geburt' ? 'Geburts- und Adoptionszulage' : EBENEN[k].titel}</a></li>`).join('')}</ul>
           </section>`).join('\n')}
         </div>`,
 };
@@ -465,7 +535,7 @@ export const KANTONSATLAS = {
   pfad: 'kantonsatlas',
   titel: 'Kantonsatlas: die 26 Kantone auf der Karte',
   beschreibung:
-    'Prämie, Steuern, Miete, Familie, Arbeit und Unterstützung: zwölf Karten der Schweizer Kantone, mit Quelle und Stand, ohne Rangliste.',
+    'Prämie, Steuern, Miete, Familie, Arbeit und Unterstützung: dreizehn Karten der Schweizer Kantone, mit Quelle und Stand, ohne Rangliste.',
   brotkrume: 'Kantonsatlas',
   kicker: 'Kantonsatlas',
   inhaltTitel: 'Inhalt',
@@ -519,6 +589,8 @@ export const KANTONSATLAS = {
       html: `
         <p>Die Kinderzulage beträgt 2026 in allen Kantonen mindestens {{v.kinderzulage.tief}} Franken im Monat. Bei den Steuern lassen sich die Kosten für Kita, Tagesfamilie oder Hort bis zu einer Grenze abziehen, die fast jeder Kanton selbst festlegt.</p>
 <!--FIG:kinderzulage-->
+        <p>Neun Kantone zahlen bei der Geburt eines Kindes zusätzlich eine einmalige Zulage, die meisten davon auch bei einer Adoption.</p>
+<!--FIG:geburt-->
 <!--FIG:kita-->
         <p class="leise">Ein tiefer Abzug sagt noch nicht, was Betreuung kostet: Das hängt auch davon ab, wie stark Kanton und Gemeinde die Plätze verbilligen.</p>
         <p>Werden Kinderalimente nicht bezahlt, kann der Kanton sie vorschiessen und das Geld danach beim Elternteil einfordern, der sie schuldet. Wie viel er höchstens vorschiesst, legt jeder Kanton selbst fest.</p>

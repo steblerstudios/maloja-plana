@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -96,7 +96,14 @@ describe('Öffentliche Erklärseiten', () => {
       const ausnahme = `Inhaltlich geprüft: ${GEPRUEFT}.`;
       expect(text, 'Prüfdatum fehlt — dann darf auch die Ausnahme nicht gelten')
         .toContain(ausnahme);
-      const zuPruefen = text.split(ausnahme).join(' ');
+      let zuPruefen = text.split(ausnahme).join(' ');
+      // Zweite benannte Ausnahme (Entscheid Stebler Studios 07.12.2026, /familie/): Mindestbeträge, die das
+      // Bundesrecht für alle festlegt, mit sichtbarem Stand. Auch hier exakte Strings aus `betraege`, kein
+      // aufgeweichtes Muster: jede andere Zahl auf der Seite bleibt verboten.
+      if (seite.betraege) {
+        zuPruefen = zuPruefen.split(`Stand der Beträge: ${seite.betraege.stand}.`).join(' ');
+        for (const t of seite.betraege.texte) zuPruefen = zuPruefen.split(t).join(' ');
+      }
       const verboten = [
         /\bCHF\b/i,
         /\bFr\.\s*\d/,
@@ -109,6 +116,22 @@ describe('Öffentliche Erklärseiten', () => {
       for (const muster of verboten) {
         expect(zuPruefen, `Muster ${muster} im sichtbaren Text von /${pfad}/`).not.toMatch(muster);
       }
+    });
+
+    it('nennt Beträge nur mit sichtbarem Stand und vor dem Prüfdatum (Entscheid 07.12.2026)', () => {
+      // «Mit Betrag und Prüftermin»: Wird dieser Test rot, ist das Prüfdatum vorbei. Dann den Erlass auf
+      // Fedlex lesen (Liste im Kommentar über der Seite in seiten-inhalt.mjs), Text und `betraege.stand`
+      // nachführen, `betraege.pruefenBis` neu setzen.
+      if (!seite.betraege) return;
+      expect(seite.betraege.pruefenBis).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(seite.betraege.texte.length).toBeGreaterThan(0);
+      // Die echte Uhr, nicht die feste Test-Uhr (festeUhr.setup.js): mit ihr schlüge der Riegel nie an.
+      vi.useRealTimers();
+      const heute = new Date().toISOString().slice(0, 10);
+      expect(heute <= seite.betraege.pruefenBis,
+        `${pfad}: Prüfdatum ${seite.betraege.pruefenBis} überschritten — Beträge auf Fedlex neu lesen`).toBe(true);
+      expect(text).toContain(`Stand der Beträge: ${seite.betraege.stand}.`);
+      for (const t of seite.betraege.texte) expect(text, `${t} fehlt auf der Seite`).toContain(t);
     });
 
     it('verlinkt Impressum und Datenschutz — echter Link, nicht nur ein Satz', () => {

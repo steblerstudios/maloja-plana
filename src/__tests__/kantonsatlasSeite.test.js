@@ -28,8 +28,8 @@ describe('/kantonsatlas/', () => {
     expect(HINTERGRUND).toContain(KANTONSATLAS);
   });
 
-  it('zeigt zwölf Karten, jede mit allen 26 Kantonen', () => {
-    expect((html.match(/<figure class="abb atlas"/g) || []).length).toBe(KARTEN.length + 1);
+  it('zeigt dreizehn Karten, jede mit allen 26 Kantonen', () => {
+    expect((html.match(/<figure class="abb atlas"/g) || []).length).toBe(KARTEN.length + 2); // + Mindestlohn und Geburts-/Adoptionszulage (eigene Form, zwei Gruppen)
     for (const key of KARTEN) {
       const uses = [...karte(key).matchAll(/<use href="#ka-([A-Z]{2})" class="k(\d)"\/>/g)];
       expect(uses.map((u) => u[1]).sort(), key).toEqual([...KANTONE].sort());

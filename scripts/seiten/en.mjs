@@ -525,6 +525,89 @@ export const SEITEN = [
     ],
     quellen: ['ahvMerkblatt', 'ahvMerkblattFlex'],
   },
+
+  // ─── Children and money (07.12.2026) ──────────────────────────────────────
+  // German abbreviations as on the other English pages. The minimum amounts of the family allowances
+  // (German `betraege`) are deliberately left out here: only the German original carries them.
+  {
+    pfad: 'familie',
+    titel: 'Children and money: what families are entitled to',
+    beschreibung:
+      'Which allowances and compensation exist around a child, who applies for them, and what applies if maintenance is not paid.',
+    brotkrume: 'Children and money',
+    vorspann:
+      'A child brings entitlements with it that do not come by themselves. Some are regulated by the Confederation in the same way for everyone, such as income compensation after the birth. Others are set by the cantons, such as how high family allowances are and whether they advance child maintenance. This page sets out what exists and who has to set it in motion.',
+    abschnitte: [
+      {
+        titel: 'After the birth: leave and income compensation',
+        absaetze: [
+          'After the birth, mothers are entitled to 14 weeks of maternity leave (Art. 329f OR) and receive a daily allowance from the income compensation scheme (EO) for 98 days. It amounts to 80 percent of the average income before the birth, up to a maximum amount (Art. 16c, 16e and 16f EOG). The condition is that the mother was compulsorily insured under the AHV in the nine months before the birth, worked for at least five of those months, and at the birth is employed or self-employed or works for a cash wage in her spouse’s business (Art. 16b EOG). A mother who is unemployed at the birth may also be entitled (Art. 29 EOV).',
+          'The other parent is entitled to two weeks of leave and at most 14 daily allowances, to be taken within six months of the birth (Art. 329g OR; Art. 16i, 16j and 16k EOG). This applies to the father, even if he acknowledges the child only within six months after the birth, and to the mother’s wife if she is the legal parent at the birth; she is if the child was conceived through a sperm donation under the Reproductive Medicine Act (Art. 255a ZGB).',
+          'During pregnancy and in the 16 weeks after the birth, the employer may not give notice, but only once the probation period is over (Art. 336c OR). You apply for income compensation at the compensation office, usually through your employer.',
+        ],
+      },
+      {
+        titel: 'Family allowances: per child, through the employer',
+        absaetze: [
+          'For each child there is a child allowance, from the month of birth until the end of the month in which the child turns 16. After that comes the education allowance, as long as the child is in education, at the latest until the end of the month in which they turn 25 (Art. 3 FamZG). The Confederation sets a minimum monthly amount for the child allowance and for the education allowance; the cantons may pay more and also provide birth and adoption allowances (Art. 3 and 5 FamZG). The canton atlas shows what your canton pays.',
+          'Employees and self-employed people are entitled; for employees, the employer usually pays the allowance with the salary (Art. 13 and 15 FamZG). Anyone who earns only a little, for example with a small part-time job, counts as non-employed for this purpose (Art. 13 para. 3 and Art. 19 FamZG). Non-employed people are also entitled if their taxable income does not exceed a limit and they do not receive supplementary benefits (Art. 19 FamZG).',
+          'For the same child there is only one allowance of the same kind. If both parents are entitled, the law determines who receives it, the person in work first (Art. 6 and 7 FamZG). Missed allowances can be claimed back for up to five years (Art. 24 ATSG).',
+        ],
+      },
+      {
+        titel: 'Insuring the child, deducting childcare',
+        absaetze: [
+          'Register the child with a health insurer within three months of the birth; cover then applies from the birth. Anyone who registers later is insured only from registration, and if the delay has no excusable reason, the parents owe a premium surcharge (Art. 3 and 5 KVG).',
+          'For children, the cantons reduce premiums particularly strongly for lower and middle incomes; more on this on the page about premium reduction.',
+          'For taxes there is a deduction for each child (Art. 35 DBG). In addition, costs can be deducted when third parties look after a child under 14, such as a daycare centre or a day family, and the care is needed because of work, training or inability to work; the child must live in the same household (Art. 33 para. 3 DBG). The cantons have their own deductions; the canton atlas shows how high the childcare deduction is.',
+        ],
+      },
+      {
+        titel: 'Adopting a child',
+        absaetze: [
+          'If you take in a child under four for adoption and are in paid work, you are entitled to two weeks of adoption leave and at most 14 daily allowances from the EO, at 80 percent of income as after a birth. The conditions on insurance and work are the same; the leave is taken within one year of taking in the child. If a couple adopts jointly, there is only one entitlement; they can split it but not draw it at the same time (Art. 329j OR; Art. 16t, 16u, 16v and 16w EOG). There is no compensation for adopting the child of your partner (Art. 16t para. 5 EOG).',
+          'Married couples who have lived in a joint household for at least three years and are both at least 28 years old can adopt jointly; anyone who is at least 28 can adopt alone (Art. 264a and 264b ZGB). Couples who are not married can only adopt the child of their partner (Art. 264c ZGB).',
+          'Before a child is taken in for adoption, an authorisation from the cantonal authority is needed, and before the adoption you must have cared for the child for at least one year (Art. 4 AdoV; Art. 264 ZGB). The first point of contact is the central adoption authority of your canton.',
+        ],
+      },
+      {
+        titel: 'Maintenance when the parents live apart',
+        absaetze: [
+          'Both parents provide for the child’s maintenance according to their means, with money but also with care and upbringing (Art. 276 ZGB). How much a parent pays depends on the child’s needs and on what the parents are able to provide (Art. 285 ZGB). The maintenance belongs to the child (Art. 289 ZGB).',
+          'It becomes binding through a maintenance agreement approved by the child protection authority, or through the court, for example in marriage protection proceedings (Art. 176 and 287 ZGB).',
+          'If maintenance is not paid, a specialist office of the canton helps with collecting it, on request and free of charge (Art. 290 ZGB). Whether and how much the canton advances is regulated by each canton itself (Art. 293 ZGB); the canton atlas shows the maximum advance. For taxes, the parent who receives maintenance for a minor child under their parental authority pays tax on it, and the paying parent deducts it (Art. 23 let. f and Art. 33 para. 1 let. c DBG).',
+        ],
+      },
+    ],
+    faq: [
+      {
+        frage: 'We are not married. Does the father still get the two weeks?',
+        antwort:
+          'Yes, if he acknowledges the child at the birth or within six months after it and meets the other conditions (Art. 16i EOG; Art. 260 ZGB). But the six months for taking the leave run from the birth, not from the acknowledgement: anyone who acknowledges late has less time (Art. 16j EOG).',
+      },
+      {
+        frage: 'Who gets the child allowance if both parents work?',
+        antwort:
+          'Only one person; the order is set out in the law (Art. 6 and 7 FamZG). If the parents work in different cantons and the canton of the second person prescribes a higher minimum amount, that person receives the difference (Art. 7 para. 2 FamZG).',
+      },
+      {
+        frage: 'Does maternity compensation end if I go back to work earlier?',
+        antwort:
+          'Yes. If the mother resumes work before the end of the 98 days, the entitlement ends (Art. 16d EOG).',
+      },
+      {
+        frage: 'What applies if the newborn stays in hospital for a long time?',
+        antwort:
+          'If the child stays in hospital without interruption for at least two weeks immediately after the birth, the compensation is extended by the length of the hospital stay, by at most 56 days. The mother must show that she had already decided at the birth to return to work afterwards (Art. 16c para. 3 EOG).',
+      },
+      {
+        frage: 'Do we get family allowances if neither of us works?',
+        antwort:
+          'Possibly yes: if your taxable income does not exceed a limit and you do not receive supplementary benefits. The compensation office of your canton of residence is responsible (Art. 19 FamZG).',
+      },
+    ],
+    quellen: ['merkblattMutterschaft', 'merkblattAndererElternteil', 'merkblattAdoption', 'merkblattFamilienzulagen'],
+  },
 ];
 
 export const SONDERSEITEN = [

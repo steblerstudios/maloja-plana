@@ -540,6 +540,91 @@ export const SEITEN = [
     ],
     quellen: ['ahvMerkblatt', 'ahvMerkblattFlex'],
   },
+
+  // ─── Uffants e daners (07.12.2026) ────────────────────────────────────────
+  // 🛑 Mit Sorgfalt gebaut, nicht geprüft. Abkürzungen nach dem Französischen: CO = OR · CCS = ZGB ·
+  // LAPG = EOG · OAPG = EOV · LAFam = FamZG · LPGA = ATSG · LAMal = KVG · LIFD = DBG · OAdo = AdoV.
+  // Die Mindestbeträge FamZG Art. 5 stehen nur im deutschen Original (benannte Ausnahme dort);
+  // hier sinngemäss ohne Beträge. Kantonsatlas bleibt als Eigenname (Seite nur auf Deutsch).
+  {
+    pfad: 'familie',
+    titel: 'Uffants e daners: tge che famiglias tutga',
+    beschreibung:
+      'Tge allocaziuns ed indemnisaziuns ch’i dat per in uffant, tgi che las dumonda e tge che vala, sch’il mantegniment na vegn betg pajà.',
+    brotkrume: 'Uffants e daners',
+    vorspann:
+      'In uffant porta cun sai dretgs che na vegnan betg da sasezza. Tschertas chaussas regla la Confederaziun per tuts medem, per exempel la cumpensaziun da gudogn suenter la naschientscha. Autras fixeschan ils chantuns, per exempel quant autas che las allocaziuns per famiglia èn e sch’els anticipeschan las contribuziuns da mantegniment. Questa pagina ordinescha tge ch’i dat e tgi che sto l’iniziar.',
+    abschnitte: [
+      {
+        titel: 'Suenter la naschientscha: congedi e cumpensaziun da gudogn',
+        absaetze: [
+          'Suenter la naschientscha han mammas dretg sin 14 emnas congedi da maternitad (art. 329f CO) e retschaivan durant 98 dis in pajament per di da la cumpensaziun da gudogn (EO). El munta 80 pertschient da l’entrada media avant la naschientscha, fin ad in import maximal (art. 16c, 16e e 16f LAPG). Premissa è che la mamma era assicurada obligatoricamain en l’AVS durant ils nov mais avant la naschientscha, da quels almain tschintg mais cun activitad da gudogn, e ch’ella è a la naschientscha emploiada u independenta u lavura cunter paja en daners bluts en l’interpresa da la consorta u dal consort (art. 16b LAPG). Era ina mamma ch’è dischoccupada a la naschientscha po avair dretg (art. 29 OAPG).',
+          'L’auter genitur ha dretg sin duas emnas congedi ed il pli 14 pajaments per di, da retrair entaifer sis mais suenter la naschientscha (art. 329g CO; art. 16i, 16j e 16k LAPG). Quai vala per il bab, era sch’el renconuscha l’uffant pir entaifer sis mais suenter la naschientscha, e per la consorta da la mamma, sch’ella è a la naschientscha genitur tenor la lescha; quai è ella, sche l’uffant è vegnì concepì cun ina donaziun da sperma tenor la lescha davart la medischina da reproducziun (art. 255a CCS).',
+          'Durant la gravidanza e durant las 16 emnas suenter la naschientscha na dastga il patrun betg disdir, ma pir suenter la fin dal temp d’emprova (art. 336c CO). La dumonda per la cumpensaziun da gudogn faschais Vus tar la cassa da cumpensaziun, per regla sur il patrun.',
+        ],
+      },
+      {
+        titel: 'Allocaziuns per famiglia: per uffant, sur il patrun',
+        absaetze: [
+          'Per mintga uffant datti in’allocaziun per uffants, dal mais da la naschientscha fin a la fin dal mais, en il qual l’uffant cumplenescha 16 onns. Suenter suonda l’allocaziun da furmaziun, uschè ditg che l’uffant è en furmaziun, il pli ditg fin a la fin dal mais, en il qual el cumplenescha 25 onns (art. 3 LAFam). La Confederaziun prescriva in import minimal per l’allocaziun per uffants e per l’allocaziun da furmaziun; ils chantuns dastgan pajar dapli e prevair ultra da quai allocaziuns da naschientscha e d’adopziun (art. 3 e 5 LAFam). Tge che Voss chantun paja, mussa il Kantonsatlas.',
+          'Dretg han emploiadas ed emploiads sco er persunas independentas; tar emploiadas ed emploiads paja per regla il patrun l’allocaziun cun la paja (art. 13 e 15 LAFam). Tgi che gudogna mo pauc, per exempel cun in pitschen pensum parzial, vala qua sco persuna senza activitad da gudogn (art. 13 al. 3 e art. 19 LAFam). Era persunas senza activitad da gudogn han dretg, sche lur entrada taxabla na surpassa betg ina limita e sch’ellas na retschaivan naginas prestaziuns cumplementaras (art. 19 LAFam).',
+          'Per il medem uffant datti mo in’allocaziun da la medema sort. Sch’omadus geniturs han dretg, fixescha la lescha tgi che la survegn, l’emprim la persuna cun activitad da gudogn (art. 6 e 7 LAFam). Allocaziuns tralaschadas sa laschan pretender suenter fin tschintg onns enavos (art. 24 LPGA).',
+        ],
+      },
+      {
+        titel: 'Assicurar l’uffant, deducir la tgira',
+        absaetze: [
+          'Annunziai l’uffant entaifer trais mais suenter la naschientscha tar ina cassa da malsauns; lura vala la cuvrida a partir da la naschientscha. Tgi che annunzia pli tard, è assicurà pir a partir da l’annunzia, e tar in retard senza motiv perstgisabel debiteschan ils geniturs in supplement da premia (art. 3 e 5 LAMal).',
+          'Per uffants reduceschan ils chantuns las premias tar entradas bassas e mesaunas en moda spezialmain ferma; dapli sin la pagina Reducziun individuala da premi.',
+          'Tar las taglias datti ina deducziun per mintga uffant (art. 35 LIFD). Ultra da quai sa laschan deducir ils custs, sche terzas persunas tgiran in uffant sut 14 onns, per exempel ina canorta u ina famiglia da di, e sche la tgira è necessaria pervia da lavur, furmaziun u incapacitad da gudogn; l’uffant sto viver en la medema chasada (art. 33 al. 3 LIFD). Ils chantuns han atgnas deducziuns; quant auta che la deducziun per la tgira è, mussa il Kantonsatlas.',
+        ],
+      },
+      {
+        titel: 'Adoptar in uffant',
+        absaetze: [
+          'Tgi che prenda si in uffant sut quatter onns per l’adopziun ed ha in’activitad da gudogn, ha dretg sin duas emnas congedi d’adopziun ed il pli 14 pajaments per di da la EO, a 80 pertschient da l’entrada sco suenter ina naschientscha. Las cundiziuns davart l’assicuranza e l’activitad da gudogn èn las medemas; retratg vegn entaifer in onn a partir da la recepziun. Sch’in pèr adoptescha communablamain, datti il dretg mo ina giada; omadus al pon divider, ma betg retrair al medem temp (art. 329j CO; art. 16t, 16u, 16v e 16w LAPG). Per l’adopziun da l’uffant da la partenaria u dal partenari na datti nagina indemnisaziun (art. 16t al. 5 LAPG).',
+          'Adoptar communablamain pon pèrs maridads che mainan dapi almain trais onns ina chasada cuminaivla e che han omadus almain 28 onns; adoptar sulet po tgi ch’ha almain 28 onns (art. 264a e 264b CCS). Pèrs betg maridads pon adoptar mo l’uffant da la partenaria u dal partenari (art. 264c CCS).',
+          'Avant ch’in uffant vegn prendì si per l’adopziun, dovri ina permissiun da l’autoritad chantunala, ed avant l’adopziun stuais Vus avair procurà almain in onn per l’uffant (art. 4 OAdo; art. 264 CCS). Emprim post da contact è l’autoritad centrala per l’adopziun da Voss chantun.',
+        ],
+      },
+      {
+        titel: 'Mantegniment, sch’ils geniturs vivan separads',
+        absaetze: [
+          'Omadus geniturs procuran tenor lur forzas per il mantegniment da l’uffant, cun daners, ma era cun tgira ed assistenza (art. 276 CCS). Quant ch’in genitur paja, sa drizza tenor ils basegns da l’uffant e tenor quai ch’ils geniturs pon prestar (art. 285 CCS). Il mantegniment tutga a l’uffant (art. 289 CCS).',
+          'Liant daventa el cun in contract da mantegniment che l’autoritad per la protecziun d’uffants approvescha, u tras la dretgira, per exempel en la protecziun da la lètg (art. 176 e 287 CCS).',
+          'Sch’il mantegniment na vegn betg pajà, gida in post spezialisà dal chantun sin dumonda e gratuitamain d’al incassar (art. 290 CCS). Sch’e quant ch’il chantun anticipescha, regla mintga chantun sez (art. 293 CCS); quant aut che l’anticipaziun è il pli, mussa il Kantonsatlas. Tar las taglias taglia il genitur las contribuziuns da mantegniment, ch’el retschaiva per in uffant minorenn sut sia autoritad parentala, e tgi che las paja, las deducescha (art. 23 lit. f e art. 33 al. 1 lit. c LIFD).',
+        ],
+      },
+    ],
+    faq: [
+      {
+        frage: 'Nus n’essan betg maridads. Survegn il bab tuttina las duas emnas?',
+        antwort:
+          'Gea, sch’el renconuscha l’uffant a la naschientscha u entaifer sis mais suenter ed ademplescha las ulteriuras cundiziuns (art. 16i LAPG; art. 260 CCS). Ils sis mais per retrair curran dentant a partir da la naschientscha, betg a partir da la renconuschientscha: tgi che renconuscha tard, ha main temp (art. 16j LAPG).',
+      },
+      {
+        frage: 'Tgi survegn l’allocaziun per uffants, sch’omadus geniturs lavuran?',
+        antwort:
+          'Mo ina persuna; la successiun stat en la lescha (art. 6 e 7 LAFam). Sch’ils geniturs lavuran en differents chantuns e sch’il chantun da la segunda persuna prescriva in import minimal pli aut, survegn ella la differenza (art. 7 al. 2 LAFam).',
+      },
+      {
+        frage: 'Finescha l’indemnisaziun da maternitad, sche jau cumenz pli baud puspè a lavurar?',
+        antwort:
+          'Gea. Sche la mamma reprenda l’activitad da gudogn avant la fin dals 98 dis, finescha il dretg (art. 16d LAPG).',
+      },
+      {
+        frage: 'Tge vala, sch’il nov naschì resta ditg en l’ospital?',
+        antwort:
+          'Sche l’uffant resta directamain suenter la naschientscha almain duas emnas senza interrupziun en l’ospital, sa prolunghescha l’indemnisaziun per la durada da la dimora en l’ospital, il pli per 56 dis. La mamma sto cumprovar ch’ella aveva gia decidì a la naschientscha da puspè lavurar suenter (art. 16c al. 3 LAPG).',
+      },
+      {
+        frage: 'Survegnin nus allocaziuns per famiglia, sche nagin da nus lavura?',
+        antwort:
+          'Sut tschertas circumstanzas gea: sche l’entrada taxabla na surpassa betg ina limita e sche Vus na retschavais naginas prestaziuns cumplementaras. Cumpetenta è la cassa da cumpensaziun dal chantun da domicil (art. 19 LAFam).',
+      },
+    ],
+    quellen: ['merkblattMutterschaft', 'merkblattAndererElternteil', 'merkblattAdoption', 'merkblattFamilienzulagen'],
+  },
 ];
 
 export const SONDERSEITEN = [
