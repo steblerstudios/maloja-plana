@@ -423,3 +423,22 @@ Auffangeinrichtung, Referenzalter), Titel Teil 3, 4 und 6 klarer, Bandwurmsätze
 - **Offen:** Auf der AHV-Seite steht derselbe Satz «Lassen Sie sich früh beraten» (Teil 5); sinnvoll,
   ihn dort gleich zu ändern (eigene kleine Aufgabe).
 - Fedlex-Links in der Quellenliste: wie bei der AHV-Seite keine; später möglich.
+
+## Nachtrag · 07.12.2026 (auf Bitte der Sitzung «Erklärseiten-Matrix»)
+
+**Barrierefreiheit (a11y-pruefer, am fertigen HTML):** keine Blocker. IDs eindeutig, Überschriften ohne
+Sprung, Wege-Links und Landmarks unterscheidbar, Tippflächen und `lang` wie auf der AHV-Seite.
+- Eingearbeitet: die Gründe für einen frühen 3a-Bezug stehen jetzt als «Erstens … Sechstens», damit
+  «Schweiz verlassen» und «selbständig werden» nicht als eine Bedingung gelesen werden. (Eine echte
+  Liste geht nicht: Absätze werden als `<p>` ausgegeben, und die Zahl der Absätze muss in allen Sprachen
+  gleich bleiben.)
+- Nicht geändert, als Hinweis für die gemeinsame Seitenhülle (`build-seiten.mjs`, alle Seiten):
+  `overflow-wrap:break-word; hyphens:auto` für Absätze (lange Wörter wie «Freizügigkeitseinrichtungen» bei
+  320 px knapp); unterscheidbare Beschriftung der Aufklapper «Ausführlich lesen»; Kürzel wie BVG/FZG
+  ohne Erklärung (auf allen Bundesrecht-Seiten gleich).
+- Absätze mit 85 bis 90 Wörtern bleiben vorerst; Teilen ginge nur mit gleicher Absatzzahl in allen Sprachen.
+
+**AHV-Seite angeglichen (Befund Rechtsprüfung):** Teil 5 sagt statt «Lassen Sie sich früh beraten» jetzt
+«Fragen Sie früh bei Ihrer Pensionskasse nach; zur Steuer gibt die Steuerverwaltung Ihres Kantons
+Auskunft.» Die fr/it/en/rm-Entwürfe der AHV-Seite und der neuen Seite tragen diese und die anderen
+späten Änderungen noch nicht (Entwürfe, ungeprüft).
