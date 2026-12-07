@@ -86,7 +86,8 @@ gilt, entscheidet das Migrationsamt im Einzelfall.» Jede Antwort mit einer Folg
 4. Was zählt für die zehn Jahre der Einbürgerung? → Zehn Jahre, davon drei in den letzten fünf vor dem Gesuch; Jahre
    zwischen 8 und 18 doppelt, mindestens sechs Jahre tatsächlich hier (BüG Art. 9 Abs. 1 Bst. b und Abs. 2).
    Angerechnet werden B, C und die Legitimationskarte des EDA, F zur Hälfte; N, L und S stehen nicht in der Aufzählung
-   (BüG Art. 33 Abs. 1). Zu S siehe Frage G7, bevor die Seite etwas dazu sagt. Dazu kantonal zwei bis fünf Jahre
+   (BüG Art. 33 Abs. 1); für S ausdrücklich so im SEM-Handbuch Bürgerrecht, Kap. 3, S. 10. Wie die spätere B nach
+   AsylG Art. 74 Abs. 2 zählt: offen, Anfrage ans SEM (G7). Dazu kantonal zwei bis fünf Jahre
    (BüG Art. 18).
 5. Was kostet die Einbürgerung und wie lange dauert sie? → Höchstens kostendeckende Gebühren von Bund, Kanton und
    Gemeinde (BüG Art. 35), Beträge je Kanton verschieden. Wie lange Gemeinde und Kanton vorher prüfen, regelt das
@@ -259,10 +260,21 @@ Datei im Repo mit `pruefenBis`, weil die SEM-Zahlen monatlich wechseln (Vorschla
   erhoben, je mit Erlass, Artikel und amtlichem Link. Ergebnis: Anhang «Kantonale Wohnsitzfristen» unten.
 - **G6 Sprachen:** nur Deutsch wie die übrigen Erklärseiten, oder ist das hier die Seite, bei der eine gegengelesene
   Übersetzung (fr/it/en) zuerst kommen sollte?
+  **Entschieden 07.12.2026, Stebler Studios (Auswahl-Dialog «Deutsch, Übersetzung vormerken»):** gebaut wird auf
+  Deutsch. Die Seite ist die **erste Kandidatin für eine gegengelesene Übersetzung** (fr, it, en), sobald jemand sie
+  fachlich gegenlesen kann. Keine maschinelle Fassung, bis dahin kein Sprachumschalter.
 - **G7 Status S und Einbürgerung:** Nach fünf Jahren mit S gibt es eine Aufenthaltsbewilligung (AsylG Art. 74 Abs. 2);
   für die im März 2022 Geschützten also ab März 2027. Ob das SEM diese B für die zehn Jahre anrechnet, ist **nicht
   belegt**. Vorschlag: beim SEM schriftlich nachfragen und bis dahin auf der Seite nichts dazu sagen. Soll Claude die
   Anfrage vorbereiten (senden nur durch Stebler Studios)?
+  **Entschieden 07.12.2026, Stebler Studios (Auswahl-Dialog «Entwurf ans SEM»):** Claude bereitet einen Entwurf vor,
+  senden tut nur Stebler Studios. **Neu belegt beim Vorbereiten:** Jahre mit Ausweis S zählen nicht. SEM, Handbuch
+  Bürgerrecht, Kapitel 3 «Formelle Einbürgerungsvoraussetzungen», S. 10/77, Abschnitt «Aufenthaltsstati, die nicht
+  an die Aufenthaltsdauer in der Schweiz angerechnet werden»: «Ein Aufenthalt in der Schweiz mit einem Ausweis S …
+  kann nicht an die Aufenthaltsdauer … angerechnet werden» (PDF erstellt 21.02.2024,
+  https://www.sem.admin.ch/dam/de/sd-web/SnQ10LzoHfe8/hb-bueg20-kap3.pdf). Offen bleibt nur, ab wann und wie die B
+  nach AsylG Art. 74 Abs. 2 zählt. Entwurf: `docs/entscheide/anfrage-sem-status-s-2026-12.md`. Bis zur Antwort sagt
+  die Seite nur, was belegt ist: «Jahre mit Ausweis S zählen nicht.»
 
 ---
 
