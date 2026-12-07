@@ -460,3 +460,34 @@ sie nur wegen dieser Seite auf Dezember zu setzen, würde für die übrigen Seit
 **Erklärseiten haben kein `pruefenBis`.** Der Merker für die SchKG-Revisionen steht als Kommentar über dem Eintrag
 in `seiten-inhalt.mjs` und hier. Sobald der Bundesrat das Inkrafttreten bestimmt: Teile «zahlungsbefehl»,
 «register», «verlustschein» und FAQ 5 und 6 neu lesen.
+
+## Abschluss am 07.12.2026: Fragen 4 und 5, copy- und a11y-Prüfung
+
+**Entscheide Stebler Studios, 07.12.2026 (Auswahl-Dialog):**
+- Frage 4, Atlas-Karte «Zahlungsbefehle je Kanton»: «mach eine sitzung auf bitte». Eigene Sitzung
+  `atlas-betreibungen` gestartet; sie sucht zuerst die amtliche BFS-Quelle und baut nur mit Quelle und Ja.
+- Frage 5, Link aus «Betreibungsauszug bestellen»: «Ja, verlinken». Gebaut: `ERKLAERSEITE.betreibungsauszug =
+  '/schulden/#register'`, Link in `src/BetreibungsAuszug.jsx` Schritt 4, Wächter ergänzt.
+
+**copy-pruefer:** *kein Blocker.* Umgesetzt: Anrede-Mehrdeutigkeiten («Deren Einschätzungen», «Die Betreibung
+steht …», «Die betreibende Person muss …»), Vorspann in Sie-Form und «zur Betreibung» statt «vor Gericht»,
+«übrigens» gestrichen, Inkasso-Satz wie in der App, Dopplung «nur wenn vereinbart» gekürzt, «Gesuch um Erlass»,
+Kurzsatz zum Zahlungsbefehl entwirrt, Betreibungsferien in zwei Sätzen, Rechtsvorschlag beim Überbringer und
+«gleich zu Beginn der Frist» statt «Früher ist nie falsch», «Gericht anrufen … Verfügung erlassen», Register-Satz
+geteilt, Art. 93 Abs. 4 eindeutig, Verlustschein-Dopplung beim Beratungssatz entfernt (der Satz zu Art. 265 bleibt
+im sichtbaren Kurzsatz, wie die Rechtsprüfung verlangt), FAQ 3 neu gefragt («Was ist noch möglich?») ohne
+Dringlichkeitston, FAQ 5 beginnt mit «Ja», Beschreibung «Eine Einordnung ohne Beträge», Quellen «(Medienbeitrag)»,
+SRF-Linktext am Seitentitel. **Nicht übernommen:** «Teilzahlung» statt «Abschlagszahlung» (OR 135 sagt
+«Abschlagszahlungen», Fachprüfung); «Personen, für die Sie sorgen» statt «Familie» (SchKG 93 sagt «Familie»).
+Die BJ-Zuschreibung des Betreibungsschalters ist belegt (Kopfzeile «Bundesverwaltung · EJPD · Bundesamt für
+Justiz», Rechtsprüfung 07.12.2026).
+
+**a11y-pruefer:** *kein Blocker.* IDs eindeutig, Kontraste hell 6,7:1 und dunkel 6,4:1, Überschriften ohne Sprung,
+App-Links kündigen den neuen Tab an. Umgesetzt: sr-only «: » zwischen Stichwort und Erklärung in den drei
+Zeitleisten dieser Seite; `aria-label` der letzten Zeitleiste nicht mehr wortgleich mit der Überschrift.
+**Offen für alle Erklärseiten** (nicht hier gelöst, weil das Muster in `build-seiten.mjs` sitzt und alle Seiten
+trifft): acht gleichlautende Aufklapper «Ausführlich lesen» (WCAG 2.4.6, Vorschlag sr-only Abschnittstitel in der
+`summary`); Fokusring der `summary` im dunklen Modus nicht gemessen.
+
+**Übersetzungen:** Die Wording-Änderungen dieser Runde sind in fr/it/en/rm nicht nachgezogen; die Aussagen sind
+gleich geblieben. Sie werden bei der Gegenlesung angeglichen (noindex, nicht freigegeben).

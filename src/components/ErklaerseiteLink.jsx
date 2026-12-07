@@ -26,6 +26,7 @@ export const ERKLAERSEITE = {
   mahnung: '/schulden/',
   betreibung: '/schulden/',
   selbstmahnen: '/schulden/#selbst-mahnen', // direkt zum Teil «Wenn Ihnen jemand Geld schuldet»
+  betreibungsauszug: '/schulden/#register', // 07.12.2026: Teil «Im Register»
 };
 
 // Ergänzung A (Wege durch Maloja, Entscheid Stebler Studios 07.11.2026): aus dem Werkzeug zur passenden Karte
