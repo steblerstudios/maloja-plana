@@ -531,6 +531,90 @@ export const SEITEN = [
     ],
     quellen: ['ahvMerkblatt', 'ahvMerkblattFlex'],
   },
+
+  // ─── Enfants et argent (07.12.2026) ───────────────────────────────────────
+  // APG = EO · LAPG = EOG · RAPG = EOV · LAFam = FamZG · CC = ZGB · CO = OR ·
+  // LAMal = KVG · LIFD = DBG · LPGA = ATSG · OAdo = AdoV · LPMA = FMedG.
+  // Ohne die Frankenbeträge des deutschen Originals (Ausnahme gilt nur für Deutsch).
+  {
+    pfad: 'familie',
+    titel: 'Enfants et argent : ce qui revient aux familles',
+    beschreibung:
+      'Quelles allocations et indemnités existent autour d’un enfant, qui les demande et ce qui s’applique si l’entretien n’est pas versé.',
+    brotkrume: 'Enfants et argent',
+    vorspann:
+      'Un enfant ouvre des droits qui ne viennent pas d’eux-mêmes. Certaines choses sont réglées par la Confédération de la même manière pour tous, par exemple l’allocation pour perte de gain après la naissance. D’autres sont fixées par les cantons, par exemple le montant des allocations familiales et la question de savoir s’ils avancent les contributions d’entretien. Cette page met en ordre ce qui existe et qui doit faire la démarche.',
+    abschnitte: [
+      {
+        titel: 'Après la naissance : congé et allocation pour perte de gain',
+        absaetze: [
+          'Après la naissance, les mères ont droit à 14 semaines de congé de maternité (art. 329f CO) et reçoivent pendant 98 jours une indemnité journalière des allocations pour perte de gain (APG). Elle s’élève à 80 pour cent du revenu moyen avant la naissance, jusqu’à un montant maximal (art. 16c, 16e et 16f LAPG). Il faut que la mère ait été obligatoirement assurée à l’AVS durant les neuf mois précédant la naissance, qu’elle ait exercé une activité lucrative pendant au moins cinq mois de cette période et qu’elle soit, à la naissance, salariée ou indépendante ou travaille contre salaire en espèces dans l’entreprise de son conjoint (art. 16b LAPG). Une mère qui est au chômage à la naissance peut aussi y avoir droit (art. 29 RAPG).',
+          'L’autre parent a droit à deux semaines de congé et à 14 indemnités journalières au plus, à prendre dans les six mois qui suivent la naissance (art. 329g CO, art. 16i, 16j et 16k LAPG). Cela vaut pour le père, même s’il ne reconnaît l’enfant que dans les six mois qui suivent la naissance, et pour l’épouse de la mère si elle est parent légal à la naissance ; elle l’est si l’enfant a été conçu par un don de sperme selon la loi sur la procréation médicalement assistée (LPMA ; art. 255a CC).',
+          'Pendant la grossesse et durant les 16 semaines qui suivent la naissance, l’employeur ne peut pas résilier le contrat, mais seulement après la fin du temps d’essai (art. 336c CO). Vous déposez la demande d’allocation pour perte de gain auprès de la caisse de compensation, en règle générale par l’intermédiaire de l’employeur.',
+        ],
+      },
+      {
+        titel: 'Allocations familiales : par enfant, via l’employeur',
+        absaetze: [
+          'Pour chaque enfant, il existe une allocation pour enfant, du mois de la naissance jusqu’à la fin du mois au cours duquel l’enfant atteint 16 ans. Ensuite vient l’allocation de formation, tant qu’il est en formation, mais au plus tard jusqu’à la fin du mois au cours duquel il atteint 25 ans (art. 3 LAFam). La Confédération fixe un montant minimal pour l’allocation pour enfant et pour l’allocation de formation ; les cantons peuvent verser davantage et prévoir en plus des allocations de naissance et d’adoption (art. 3 et 5 LAFam). L’atlas des cantons montre ce que verse votre canton.',
+          'Ont droit les personnes salariées et indépendantes ; pour les personnes salariées, c’est en règle générale l’employeur qui verse l’allocation avec le salaire (art. 13 et 15 LAFam). Qui gagne peu, par exemple avec un petit temps partiel, est alors considéré comme sans activité lucrative (art. 13, al. 3, et art. 19 LAFam). Les personnes sans activité lucrative ont aussi droit aux allocations si leur revenu imposable ne dépasse pas une limite et qu’elles ne touchent pas de prestations complémentaires (art. 19 LAFam).',
+          'Pour un même enfant, il n’existe qu’une seule allocation du même genre. Si les deux parents y ont droit, la loi fixe qui la reçoit, en premier lieu la personne qui exerce une activité lucrative (art. 6 et 7 LAFam). Les allocations non perçues peuvent être réclamées jusqu’à cinq ans en arrière (art. 24 LPGA).',
+        ],
+      },
+      {
+        titel: 'Assurer l’enfant, déduire les frais de garde',
+        absaetze: [
+          'Affiliez l’enfant à une caisse-maladie dans les trois mois qui suivent la naissance ; la couverture vaut alors dès la naissance. En cas d’affiliation plus tardive, l’enfant n’est assuré qu’à partir de l’affiliation, et si le retard n’a pas de motif excusable, les parents doivent un supplément de prime (art. 3 et 5 LAMal).',
+          'Pour les enfants, les cantons réduisent les primes de manière particulièrement forte lorsque les revenus sont bas ou moyens ; vous trouverez davantage d’informations sur la page consacrée à la réduction individuelle des primes.',
+          'Pour les impôts, il existe une déduction pour chaque enfant (art. 35 LIFD). En outre, les frais peuvent être déduits lorsque des tiers gardent un enfant de moins de 14 ans, par exemple une crèche ou une famille de jour, et que cette garde est nécessaire en raison du travail, de la formation ou d’une incapacité de gain ; l’enfant doit vivre dans le même ménage (art. 33, al. 3, LIFD). Les cantons ont leurs propres déductions ; l’atlas des cantons montre le montant de la déduction pour frais de garde.',
+        ],
+      },
+      {
+        titel: 'Adopter un enfant',
+        absaetze: [
+          'Qui accueille en vue d’adoption un enfant de moins de quatre ans et exerce une activité lucrative a droit à deux semaines de congé d’adoption et à 14 indemnités journalières des APG au plus, à 80 pour cent du revenu, comme après une naissance. Les conditions d’assurance et d’activité lucrative sont les mêmes ; le congé se prend dans l’année qui suit l’accueil. Si un couple adopte conjointement, il n’existe qu’un seul droit ; les deux peuvent se le partager, mais pas le prendre en même temps (art. 329j CO, art. 16t, 16u, 16v et 16w LAPG). L’adoption de l’enfant de sa ou son partenaire ne donne droit à aucune allocation (art. 16t, al. 5, LAPG).',
+          'Peuvent adopter conjointement les couples mariés qui font ménage commun depuis au moins trois ans et dont les deux membres ont au moins 28 ans ; peut adopter seule une personne âgée d’au moins 28 ans (art. 264a et 264b CC). Les couples non mariés ne peuvent adopter que l’enfant de leur partenaire (art. 264c CC).',
+          'Avant d’accueillir un enfant en vue d’adoption, il faut une autorisation de l’autorité cantonale, et avant l’adoption, vous devez avoir pris soin de l’enfant pendant au moins un an (art. 4 OAdo, art. 264 CC). Le premier point de contact est l’autorité centrale en matière d’adoption de votre canton.',
+        ],
+      },
+      {
+        titel: 'L’entretien lorsque les parents vivent séparés',
+        absaetze: [
+          'Les deux parents contribuent selon leurs facultés à l’entretien de l’enfant, avec de l’argent, mais aussi par les soins et la prise en charge (art. 276 CC). Le montant que paie un parent dépend des besoins de l’enfant et de ce que les parents peuvent fournir (art. 285 CC). La contribution d’entretien appartient à l’enfant (art. 289 CC).',
+          'Elle devient contraignante par une convention d’entretien approuvée par l’autorité de protection de l’enfant, ou par le tribunal, par exemple dans le cadre des mesures protectrices de l’union conjugale (art. 176 et 287 CC).',
+          'Si la contribution d’entretien n’est pas versée, un service spécialisé du canton aide gratuitement, sur demande, à la recouvrer (art. 290 CC). Chaque canton règle lui-même s’il verse des avances et à quelle hauteur (art. 293 CC) ; l’atlas des cantons montre le montant maximal de l’avance. Pour les impôts, le parent qui reçoit les contributions d’entretien pour un enfant mineur placé sous son autorité parentale les déclare comme revenu, et celui qui les verse les déduit (art. 23, let. f, et art. 33, al. 1, let. c, LIFD).',
+        ],
+      },
+    ],
+    faq: [
+      {
+        frage: 'Nous ne sommes pas mariés. Le père a-t-il quand même droit aux deux semaines ?',
+        antwort:
+          'Oui, s’il reconnaît l’enfant à la naissance ou dans les six mois qui suivent et remplit les autres conditions (art. 16i LAPG, art. 260 CC). Les six mois pour prendre le congé courent toutefois dès la naissance, et non dès la reconnaissance : qui reconnaît l’enfant tard a moins de temps (art. 16j LAPG).',
+      },
+      {
+        frage: 'Qui reçoit l’allocation pour enfant lorsque les deux parents travaillent ?',
+        antwort:
+          'Une seule personne ; l’ordre est fixé dans la loi (art. 6 et 7 LAFam). Si les parents travaillent dans des cantons différents et que le canton de la deuxième personne prescrit un montant minimal plus élevé, celle-ci reçoit la différence (art. 7, al. 2, LAFam).',
+      },
+      {
+        frage: 'L’allocation de maternité prend-elle fin si je reprends le travail plus tôt ?',
+        antwort:
+          'Oui. Si la mère reprend une activité lucrative avant la fin des 98 jours, le droit prend fin (art. 16d LAPG).',
+      },
+      {
+        frage: 'Qu’en est-il si le nouveau-né doit rester longtemps à l’hôpital ?',
+        antwort:
+          'Si l’enfant reste à l’hôpital sans interruption pendant au moins deux semaines immédiatement après la naissance, l’allocation est prolongée de la durée du séjour hospitalier, de 56 jours au plus. La mère doit prouver qu’au moment de la naissance déjà, elle avait décidé de reprendre ensuite une activité lucrative (art. 16c, al. 3, LAPG).',
+      },
+      {
+        frage: 'Recevons-nous des allocations familiales si aucun de nous ne travaille ?',
+        antwort:
+          'Dans certains cas, oui : si le revenu imposable ne dépasse pas une limite et que vous ne touchez pas de prestations complémentaires. La caisse de compensation compétente est celle du canton de domicile (art. 19 LAFam).',
+      },
+    ],
+    quellen: ['merkblattMutterschaft', 'merkblattAndererElternteil', 'merkblattAdoption', 'merkblattFamilienzulagen'],
+  },
 ];
 
 export const SONDERSEITEN = [

@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { vergleicheEOLeistungen, eoErgebnis, eoErsatzAnteil, EO_PARAMS, eoWerte } from './data/eoRechner.js';
 import { RechnerForm, ErgebnisZahl, ErsatzBalken } from './components/RechnerForm.jsx';
 import { OfficialLinkBox } from './OfficialLinkBox.jsx';
+import { ErklaerseiteLink } from './components/ErklaerseiteLink.jsx';
 import { text, weight, space, radius, leading } from './config/tokens.js';
 import { renderSource } from './utils/renderSource.js';
 import { betrag } from './utils/geld.js';
@@ -103,7 +104,9 @@ export const EOrechner = ({ palette, t, data, onNavigate }) => {
     // Die Merkblätter der Ausgleichskassen, die das Register schon führt (data/direktLinks.js).
     stelle: React.createElement(OfficialLinkBox, { palette, t, data, ids: ['mutterschaft', 'vaterschaft'], alsZeilen: true }),
     quelle: renderSource(t('eo.source', { jahr: eoWerte().jahr }), null, t),
-  });
+  },
+    // 07.12.2026: Rückweg zur Erklärseite «Kinder und Geld» (/familie/).
+    React.createElement(ErklaerseiteLink, { palette, t, view: 'eo' }));
 };
 
 export default EOrechner;

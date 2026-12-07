@@ -523,6 +523,90 @@ export const SEITEN = [
     ],
     quellen: ['ahvMerkblatt', 'ahvMerkblattFlex'],
   },
+
+  // ─── Figli e denaro (07.12.2026) ──────────────────────────────────────────
+  // LIPG = EOG · OIPG = EOV · LAFam = FamZG · CC = ZGB · CO = OR · LAMal = KVG · LIFD = DBG ·
+  // LPGA = ATSG · OAdoz = AdoV · LPAM = Fortpflanzungsmedizingesetz · IPG = Erwerbsersatz.
+  // Senza importi: il tedesco cita i minimi della LAFam (campo `betraege`), qui solo «un importo minimo».
+  {
+    pfad: 'familie',
+    titel: 'Figli e denaro: che cosa spetta alle famiglie',
+    beschreibung:
+      'Quali assegni e indennità esistono intorno a un figlio, chi li richiede e che cosa vale se il mantenimento non viene pagato.',
+    brotkrume: 'Figli e denaro',
+    vorspann:
+      'Un figlio porta con sé diritti che non arrivano da soli. Alcune cose la Confederazione le disciplina allo stesso modo per tutti, ad esempio l’indennità di perdita di guadagno dopo la nascita. Altre le stabiliscono i Cantoni, ad esempio l’importo degli assegni familiari e se anticipano gli alimenti. Questa pagina mette in ordine che cosa esiste e chi deve avviarlo.',
+    abschnitte: [
+      {
+        titel: 'Dopo la nascita: congedo e indennità di perdita di guadagno',
+        absaetze: [
+          'Dopo la nascita le madri hanno diritto a 14 settimane di congedo di maternità (art. 329f CO) e ricevono per 98 giorni un’indennità giornaliera dell’indennità di perdita di guadagno (IPG). Ammonta all’80 per cento del reddito medio prima della nascita, fino a un importo massimo (art. 16c, 16e e 16f LIPG). Presupposto è che nei nove mesi prima della nascita la madre sia stata assicurata obbligatoriamente all’AVS, di cui almeno cinque mesi con un’attività lucrativa, e che alla nascita sia salariata o indipendente o collabori nell’azienda del coniuge ricevendo un salario in contanti (art. 16b LIPG). Anche una madre disoccupata alla nascita può avere diritto (art. 29 OIPG).',
+          'L’altro genitore ha diritto a due settimane di congedo e al massimo a 14 indennità giornaliere, da riscuotere entro sei mesi dalla nascita (art. 329g CO; art. 16i, 16j e 16k LIPG). Questo vale per il padre, anche se riconosce il figlio solo entro sei mesi dalla nascita, e per la moglie della madre se alla nascita è giuridicamente genitore; lo è se il figlio è stato concepito mediante una donazione di sperma secondo la legge sulla medicina della procreazione (LPAM) (art. 255a CC).',
+          'Durante la gravidanza e nelle 16 settimane dopo la nascita il datore di lavoro non può disdire il rapporto di lavoro, ma solo dopo la fine del periodo di prova (art. 336c CO). La domanda di indennità di perdita di guadagno la presenta alla cassa di compensazione, di regola tramite il datore di lavoro.',
+        ],
+      },
+      {
+        titel: 'Assegni familiari: per ogni figlio, tramite il datore di lavoro',
+        absaetze: [
+          'Per ogni figlio c’è un assegno per i figli, dal mese di nascita fino alla fine del mese in cui il figlio compie 16 anni. Segue l’assegno di formazione, finché è in formazione, al più tardi fino alla fine del mese in cui compie 25 anni (art. 3 LAFam). La Confederazione fissa un importo minimo mensile per l’assegno per i figli e per l’assegno di formazione; i Cantoni possono versare di più e prevedere in aggiunta assegni di nascita e di adozione (art. 3 e 5 LAFam). Quanto versa il suo Cantone lo mostra l’atlante dei Cantoni.',
+          'Hanno diritto i salariati e gli indipendenti; per i salariati di regola è il datore di lavoro a versare l’assegno insieme al salario (art. 13 e 15 LAFam). Chi guadagna poco, ad esempio con un piccolo grado d’occupazione a tempo parziale, è considerato senza attività lucrativa (art. 13 cpv. 3 e art. 19 LAFam). Anche le persone senza attività lucrativa hanno diritto se il loro reddito imponibile non supera un limite e non ricevono prestazioni complementari (art. 19 LAFam).',
+          'Per lo stesso figlio c’è un solo assegno dello stesso genere. Se entrambi i genitori hanno diritto, la legge stabilisce chi lo riceve, in primo luogo la persona che esercita un’attività lucrativa (art. 6 e 7 LAFam). Gli assegni non riscossi possono essere richiesti retroattivamente fino a cinque anni (art. 24 LPGA).',
+        ],
+      },
+      {
+        titel: 'Assicurare il figlio, dedurre la custodia',
+        absaetze: [
+          'Annunci il figlio a una cassa malati entro tre mesi dalla nascita; la copertura vale allora dalla nascita. Chi lo annuncia più tardi è assicurato solo dal momento dell’annuncio, e in caso di ritardo senza motivo scusabile i genitori devono un supplemento di premio (art. 3 e 5 LAMal).',
+          'Per i figli i Cantoni riducono i premi in modo particolarmente marcato per i redditi bassi e medi; maggiori informazioni nella pagina sulla riduzione dei premi.',
+          'Nelle imposte c’è una deduzione per ogni figlio (art. 35 LIFD). Si possono inoltre dedurre le spese quando un figlio di età inferiore a 14 anni è custodito da terzi, ad esempio in un asilo nido o in una famiglia diurna, e la custodia è necessaria per lavoro, formazione o incapacità al guadagno; il figlio deve vivere nella stessa economia domestica (art. 33 cpv. 3 LIFD). I Cantoni hanno deduzioni proprie; l’importo della deduzione per la custodia lo mostra l’atlante dei Cantoni.',
+        ],
+      },
+      {
+        titel: 'Adottare un figlio',
+        absaetze: [
+          'Chi accoglie in vista d’adozione un bambino di età inferiore a quattro anni ed esercita un’attività lucrativa ha diritto a due settimane di congedo di adozione e al massimo a 14 indennità giornaliere dell’IPG, all’80 per cento del reddito come dopo una nascita. Le condizioni relative all’assicurazione e all’attività lucrativa sono le stesse; il congedo si riscuote entro un anno dall’accoglienza. Se una coppia adotta congiuntamente, il diritto esiste una sola volta; i due possono ripartirlo, ma non riscuoterlo contemporaneamente (art. 329j CO; art. 16t, 16u, 16v e 16w LIPG). Per l’adozione del figlio della o del partner non c’è alcuna indennità (art. 16t cpv. 5 LIPG).',
+          'Possono adottare congiuntamente i coniugi che vivono in comunione domestica da almeno tre anni e hanno entrambi almeno 28 anni; può adottare da solo chi ha almeno 28 anni (art. 264a e 264b CC). Le coppie non sposate possono adottare solo il figlio della o del partner (art. 264c CC).',
+          'Prima di accogliere un bambino in vista d’adozione serve un’autorizzazione dell’autorità cantonale, e prima dell’adozione deve aver provveduto al bambino per almeno un anno (art. 4 OAdoz; art. 264 CC). Il primo punto di contatto è l’autorità centrale in materia di adozione del suo Cantone.',
+        ],
+      },
+      {
+        titel: 'Mantenimento, quando i genitori vivono separati',
+        absaetze: [
+          'Entrambi i genitori provvedono secondo le proprie forze al mantenimento del figlio, con denaro ma anche con cura ed educazione (art. 276 CC). Quanto paga un genitore dipende dai bisogni del figlio e da ciò che i genitori possono dare (art. 285 CC). Il mantenimento spetta al figlio (art. 289 CC).',
+          'Diventa vincolante con un contratto di mantenimento approvato dall’autorità di protezione dei minori, o tramite il tribunale, ad esempio nelle misure a tutela dell’unione coniugale (art. 176 e 287 CC).',
+          'Se il mantenimento non viene pagato, un servizio specializzato del Cantone aiuta gratuitamente, su richiesta, a incassarlo (art. 290 CC). Se e quanto il Cantone anticipa lo disciplina ogni Cantone per conto proprio (art. 293 CC); l’importo massimo dell’anticipo lo mostra l’atlante dei Cantoni. Nelle imposte il genitore che riceve gli alimenti per un figlio minorenne sotto la sua autorità parentale li dichiara come reddito, e chi li paga li deduce (art. 23 lett. f e art. 33 cpv. 1 lett. c LIFD).',
+        ],
+      },
+    ],
+    faq: [
+      {
+        frage: 'Non siamo sposati. Il padre riceve comunque le due settimane?',
+        antwort:
+          'Sì, se riconosce il figlio alla nascita o entro sei mesi dopo e soddisfa le altre condizioni (art. 16i LIPG; art. 260 CC). I sei mesi per la riscossione decorrono però dalla nascita, non dal riconoscimento: chi riconosce tardi ha meno tempo (art. 16j LIPG).',
+      },
+      {
+        frage: 'Chi riceve l’assegno per i figli se entrambi i genitori lavorano?',
+        antwort:
+          'Una sola persona; l’ordine è stabilito dalla legge (art. 6 e 7 LAFam). Se i genitori lavorano in Cantoni diversi e il Cantone della seconda persona prescrive un importo minimo più alto, questa riceve la differenza (art. 7 cpv. 2 LAFam).',
+      },
+      {
+        frage: 'L’indennità di maternità termina se riprendo a lavorare prima?',
+        antwort:
+          'Sì. Se la madre riprende l’attività lucrativa prima della fine dei 98 giorni, il diritto si estingue (art. 16d LIPG).',
+      },
+      {
+        frage: 'Che cosa vale se il neonato resta a lungo in ospedale?',
+        antwort:
+          'Se il bambino resta in ospedale ininterrottamente per almeno due settimane subito dopo la nascita, l’indennità è prolungata della durata della degenza, al massimo di 56 giorni. La madre deve dimostrare che al momento della nascita aveva già deciso di riprendere in seguito a lavorare (art. 16c cpv. 3 LIPG).',
+      },
+      {
+        frage: 'Riceviamo assegni familiari se nessuno di noi lavora?',
+        antwort:
+          'A determinate condizioni sì: se il reddito imponibile non supera un limite e non vengono riscosse prestazioni complementari. È competente la cassa di compensazione del Cantone di domicilio (art. 19 LAFam).',
+      },
+    ],
+    quellen: ['merkblattMutterschaft', 'merkblattAndererElternteil', 'merkblattAdoption', 'merkblattFamilienzulagen'],
+  },
 ];
 
 export const SONDERSEITEN = [

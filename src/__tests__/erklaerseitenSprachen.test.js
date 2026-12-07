@@ -195,6 +195,12 @@ describe('Erklärseiten in fünf Sprachen', () => {
           // «3.01» ist die amtliche Nummer eines AHV-Merkblatts, keine Zahl im
           // Sinn der Regel — und sie steht in der Quellenliste, nicht im Text.
           text = text.split('3.01').join(' ');
+          // Benannte Beträge mit Stand (/familie/, 07.12.2026) stehen nur im deutschen Original;
+          // die Übersetzungen müssen ohne sie auskommen.
+          if (sprache.code === 'de' && seite.betraege) {
+            text = text.split(`${RAHMEN.de.betraegeStandLabel}: ${seite.betraege.stand}.`).join(' ');
+            for (const t of seite.betraege.texte) text = text.split(t).join(' ');
+          }
           for (const muster of verboten) {
             expect(text, `${muster} auf /${sprache.praefix}${seite.pfad}/`).not.toMatch(muster);
           }
