@@ -540,6 +540,104 @@ export const SEITEN = [
     ],
     quellen: ['ahvMerkblatt', 'ahvMerkblattFlex'],
   },
+
+  // ─── Prevenziun: las trais pitgas (07.12.2026) ────────────────────────────
+  // 🛑 Mit Sorgfalt gebaut, nicht geprüft. Abkürzungen nach dem Französischen: Cst. = BV ·
+  // LPP = BVG · LFLP = FZG · OLP = FZV · OPP 2 = BVV 2 · OPP 3 = BVV 3 · OEPL = WEFV ·
+  // LIFD = DBG · LHID = StHG · CCS = ZGB (wie oben in dieser Datei).
+  {
+    pfad: 'drei-saeulen',
+    titel: 'Prevenziun: las trais pitgas',
+    beschreibung:
+      'Co che l’AVS, la cassa da pensiun e la pitga 3a funcziunan ensemen, tge che capita cun il daner tar ina midada da plazza, cura che Vus pudais retrair il daner e tge che Vus stuais far sez. Senza imports.',
+    brotkrume: 'Las trais pitgas',
+    vorspann:
+      'Ultra da l’AVS, l’emprima pitga, datti duas ulteriuras: la cassa da pensiun sco segunda pitga e la pitga 3a facultativa sco terza. En omaduas s’accumulescha durant ils onns daner che appartegna a Vus. El na va betg simplamain a perder, ma el po restar giu u vegnir emblidà, per exempel suenter ina midada da plazza. Questa pagina mussa co che las trais pitgas funcziunan ensemen e nua che Vus stuais agir sez.',
+    abschnitte: [
+      {
+        titel: 'Trais pitgas, trais incumbensas',
+        absaetze: [
+          'La prevenziun per la vegliadetgna, per survivents e per invaliditad sa basa sin trais pitgas (art. 111 al. 1 Cst.). L’<strong>AVS</strong> duai cuvrir adequatamain il basegn per viver, pia il pli necessari (art. 112 al. 2 lit. b Cst.). La <strong>cassa da pensiun</strong> duai pussibilitar ensemen cun l’AVS da mantegnair en moda adequata il standard da viver usità (art. 113 al. 2 lit. a Cst.). La <strong>terza pitga</strong> è facultativa; la Confederaziun ed ils chantuns promovan quest agen spargnar tras las taglias (art. 111 al. 4 Cst.). Favurisada fiscalmain è la pitga 3a.',
+          'Co che la renta da l’AVS resulta, pertge che largias da contribuziun quintan e co che Vus annunziais la renta, stat sin la pagina AVS e pensiun. Là stat era tge che la <strong>vegliadetgna da referenza</strong> è: la vegliadetgna a partir da la quala la renta da l’AVS cumenza senza reducziun. Questa pagina va vinavant a la cassa da pensiun ed a la pitga 3a.',
+        ],
+      },
+      {
+        titel: 'Tgi ch’è en la cassa da pensiun, e tge ch’il certificat da prevenziun di',
+        absaetze: [
+          'En la cassa da pensiun èn emploiadas ed emploiads assicurads obligatoricamain, sche lur paja tar ina patruna u in patrun è sur la <strong>limita d’entrada</strong> (art. 2 al. 1 LPP). Assicurads èn mort ed invaliditad a partir dal 1. da schaner suenter il deschsettavel anniversari, la vegliadetgna a partir dal 1. da schaner suenter il ventgaquatteravel anniversari (art. 7 al. 1 LPP). Exceptadas èn tranter auter plazzas curtas e limitadas ed ina activitad accessorica sper ina activitad principala assicurada (art. 1j OPP 2).',
+          'Assicurada n’è betg l’entira paja, mabain la <strong>paja coordinada</strong>: la part da la paja che la lescha pretenda d’assicurar almain (art. 8 LPP). Bleras cassas da pensiun assicureschan dapli; tge che vala per Vus, stat en il reglament da Vossa cassa.',
+          'Tgi che gudogna en pliras plazzas mintgamai sut la limita, po sa laschar assicurar sut tschertas circumstanzas facultativamain (art. 46 LPP). Persunas independentas n’èn betg assicuradas obligatoricamain, pon dentant sa laschar assicurar facultativamain (art. 4 e 44 LPP).',
+          'La cassa sto infurmar Vus mintga onn, tranter auter davart Voss dretgs sin prestaziuns, la paja coordinada, la quota da contribuziun e l’avair da vegliadetgna (art. 86b al. 1 lit. a LPP). Quest fegl sa numna per il solit <strong>certificat da prevenziun</strong>. I vala la paina da dar mintga onn ina curta egliada.',
+        ],
+      },
+      {
+        titel: 'Midada u perdita da la plazza: tge che capita cun il daner',
+        absaetze: [
+          'Sche Vus bandunais ina cassa da pensiun, survegnis Vus ina <strong>prestaziun da sortida</strong>, pia Voss avair spargnà (art. 2 al. 1 LFLP). Sche Vus entrais en ina nova cassa da pensiun, vegn ella transferida là (art. 3 al. 1 LFLP).',
+          'Sch’i na dat nagina nova cassa, stuais Vus communitgar a la veglia, nua ch’il daner duai ir (art. 4 al. 1 LFLP): sin in <strong>conto da libra circulaziun</strong>, in conto da spargn mo per quest daner, u en ina polissa da libra circulaziun (art. 10 al. 1 OLP). Senza Vossa communicaziun transferescha la cassa il daner il pli baud sis mais ed il pli tard dus onns suenter la sortida a l’<strong>instituziun da substituziun</strong>, ina fundaziun prevesida da la lescha (art. 4 al. 2 LFLP). Sche Vus entrais pli tard puspè en ina cassa da pensiun, stuais Vus annunziar quai, per che Voss daners da libra circulaziun vegnian transferids là (art. 4 al. 2bis LFLP).',
+          'Tgi ch’è dischoccupà e retschaiva pajaments per di, è assicurà tras l’instituziun da substituziun cunter mort ed invaliditad, sche la paja per di assicurada è sur ina limita legala (art. 2 al. 3 ed art. 60 al. 2 lit. e LPP; ordinaziun davart la prevenziun professiunala obligatorica da persunas dischoccupadas, art. 1 al. 1). Per la vegliadetgna na vegn nagut accredità durant quest temp; l’avair existent resta cun tschains sin il conto da libra circulaziun. La prevenziun per la vegliadetgna sa lascha cuntinuar facultativamain (art. 47 al. 1 LPP).',
+          'Tgi che banduna la cassa da pensiun suenter il tschuncantottavel anniversari, perquai che la patruna u il patrun ha disdì, po pretender da restar assicurà tar la cassa da fin uss. Il reglament po permetter quai gia a partir dal tschuncantatschintgavel anniversari (art. 47a al. 1 e 7 LPP).',
+          'Sche Vus avais pers la survista sur vegls contos, gida il <strong>Post central 2. pitga</strong>. El rimna las annunzias da las cassas da pensiun e da las instituziuns da libra circulaziun e dat a Vus infurmaziuns sin dumonda (art. 24a e 24d al. 4 LFLP).',
+        ],
+      },
+      {
+        titel: 'Cumpra en la cassa da pensiun e proprietad d’abitar',
+        absaetze: [
+          'Sch’i As manca insatge per las prestaziuns cumplettas tenor reglament, pudais Vus far ina <strong>cumpra</strong> en la cassa da pensiun (art. 9 al. 2 LFLP, art. 79b al. 1 LPP). Cumpras pudais Vus deducir da l’entrada taxabla (art. 33 al. 1 lit. d LIFD, art. 9 al. 2 lit. d LHID). Tge che Vus avais cumprà, na dastgais Vus betg retrair sco chapital durant ils trais onns suandants (art. 79b al. 3 LPP).',
+          'Per <strong>proprietad d’abitar per l’agen diever</strong> pudais Vus retrair ordavant u impegnar daner da la cassa da pensiun (art. 30b e 30c LPP). Retrair ordavant va fin trais onns avant il dretg sin prestaziuns da vegliadetgna (art. 30c al. 1 LPP) e maximalmain mintga tschintg onns (art. 5 al. 3 OEPL). Per persunas maridadas u en partenadi registrà dovri il consentiment en scrit da l’autra persuna (art. 30c al. 5 LPP).',
+          'Ina retratga ordavant fa pli pitschnas las prestaziuns futuras e vegn taxada; la cassa sto far attent Vus a quai (art. 11 OEPL). Ella porscha u intermediescha in’assicuranza supplementara per invaliditad e mort (art. 30c al. 4 LPP); ils custs pajais Vus (art. 17 OEPL).',
+          'Sche Vus avais retratg ordavant daner per proprietad d’abitar, pudais Vus far danovamain cumpras facultativas pir, cur che Vus avais restituì la retratga (art. 79b al. 3 LPP). Excepziuns: sch’ina restituziun n’è betg pli admessa ed il reglament permetta la cumpra (art. 60d OPP 2), e sche Vus cumprais puspè quai ch’è vegnì transferì tar in divorzi (art. 79b al. 4 LPP).',
+        ],
+      },
+      {
+        titel: 'La pitga 3a: tgi che dastga pajar en, e cura che Vus pudais retrair il daner',
+        absaetze: [
+          'En la pitga 3a pon pajar en emploiadas ed emploiads sco era persunas independentas cun entrada da gudogn (art. 7 al. 1 OPP 3). Tgi che ha ina cassa da pensiun, dastga pajar en mintga onn fin ad in import maximal fix. Tgi che n’ha nagina, dastga per regla pajar en dapli, maximalmain dentant ina part da l’entrada da gudogn; tar ina pitschna entrada po quai esser damain (art. 7 al. 1 lit. a e b OPP 3). Ils imports maximals vegnan adattads da temp en temp; ils actuals indetga l’Uffizi federal per las assicuranzas socialas. Pajaments pudais Vus deducir da l’entrada taxabla (art. 33 al. 1 lit. e LIFD, art. 9 al. 2 lit. e LHID).',
+          'Tgi che lavura vinavant suenter la vegliadetgna da referenza, po anc pajar en maximalmain tschintg onns (art. 7 al. 3 OPP 3).',
+          'Sche Vus n’avais betg pajà en l’entir import en in onn, pudais Vus recuperar quai sut tschertas cundiziuns. I va enavos fin diesch onns, ma mo per onns, en ils quals Vus avevas entradas da gudogn e avessas dastgà pajar en. Vus stuais pajar en l’onn current l’entir import e far ina dumonda en scrit. Sche Vus avais gia retratg la prestaziun da vegliadetgna da la pitga 3a, na va quai betg pli (art. 7a e 7b OPP 3). Recuperar sa laschan mo largias a partir da l’onn duamillaventgatschintg (disposiziun transitorica da l’OPP 3 tar questa midada).',
+          'Pajà ora vegn il daner il pli baud tschintg onns avant la vegliadetgna da referenza. El scada cun la vegliadetgna da referenza, u fin tschintg onns pli tard, sche Vus exercitais vinavant in’activitad da gudogn (art. 3 al. 1 OPP 3).',
+          'Pli baud va quai mo per tscherts motivs. Vus retschavais ina renta d’invaliditad entira da l’AI e n’avais betg assicurà il ristg d’invaliditad. Vus bandunais la Svizra definitivamain, cumenzais in’activitad independenta e l’assicuranza obligatorica na vala betg pli per Vus, u Voss avair è fitg pitschen. Vus midais ad in’autra activitad independenta. Vus duvrais il daner per proprietad d’abitar per l’agen diever, era per restituir ina ipoteca; quai va maximalmain mintga tschintg onns (art. 3 al. 2 fin 4 OPP 3). Per persunas maridadas dovri per ina retratga anticipada il consentiment en scrit (art. 3 al. 6 OPP 3). Per ina cumpra en la cassa da pensiun pudais Vus transferir il daner là (art. 3a al. 1 lit. a OPP 3).',
+        ],
+      },
+      {
+        titel: 'Renta u chapital, pli baud u pli tard, e tge che la taglia fa da quai',
+        absaetze: [
+          'Rentas da la cassa da pensiun e da la pitga 3a èn entradas. Ellas vegnan taxadas ensemen cun las ulteriuras entradas (art. 22 al. 1 LIFD, art. 7 al. 1 LHID).',
+          'Chapital vegn taxà separadamain da las ulteriuras entradas, per l’onn dal pajament; tar la Confederaziun tar in tschintgavel da la tariffa ordinaria (art. 38 LIFD). Era ils chantuns taxeschan el separadamain (art. 11 al. 3 LHID); quant aut, fixescha mintga chantun sez (art. 1 al. 3 LHID).',
+          'Tar la cassa da pensiun pudais Vus pretender in quart da l’avair da vegliadetgna sco chapital; dapli mo sch’il reglament prevesa quai (art. 37 al. 2 ed al. 4 lit. a LPP). Il reglament po fixar in termin, fin cura che Vus stuais annunziar la retratga da chapital (art. 37 al. 4 lit. b LPP). Per persunas maridadas u en partenadi registrà dovri il consentiment en scrit da l’autra persuna (art. 37a al. 1 LPP). Chapital sa lascha retrair en maximalmain trais pass (art. 13a al. 2 LPP).',
+          'La prestaziun da vegliadetgna da la cassa da pensiun pudais Vus tenor lescha retrair ordavant a partir dal sessantatravel anniversari e spustar fin al settantavel (art. 13 al. 2 LPP); il reglament po prevair ina retratga per regla a partir dal tschuncantottavel anniversari (art. 1i OPP 2). Daner sin in conto da libra circulaziun vegn pajà ora il pli baud tschintg onns avant la vegliadetgna da referenza (art. 16 al. 1 OLP). Sch’il chapital è pajà ora, na sa lascha quai betg pli far nunfatg. Laschai Vus cussegliar baud.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        frage: 'Co chat jau daner emblidà d’ina pli veglia cassa da pensiun?',
+        antwort:
+          'Dumandai tar il Post central 2. pitga. El fa part dal Fond da garanzia LPP e As di, tar tge cassas da pensiun u instituziuns da libra circulaziun ch’èn annunziads avairs sin Voss num (art. 24d al. 4 LFLP). La colliaziun stat sutvart tar las funtaunas.',
+      },
+      {
+        frage: 'Jau exercitesch in’activitad independenta. Hai jau ina cassa da pensiun?',
+        antwort:
+          'Na, betg obligatoricamain. Vus pudais dentant As laschar assicurar facultativamain: tar l’instituziun da prevenziun da Voss mastergn u da Voss persunal, e sche quai na va betg, tar l’instituziun da substituziun (art. 4 al. 1 e 44 LPP). Sche Vus n’avais nagina cassa da pensiun, vala per la pitga 3a ina atgna limita: ina part da Vossa entrada da gudogn, fin ad in import maximal pli aut. Tar ina pitschna entrada po quai esser damain che per emploiadas ed emploiads cun cassa da pensiun (art. 7 al. 1 lit. b OPP 3).',
+      },
+      {
+        frage: 'Tge capita tar in divorzi cun la cassa da pensiun?',
+        antwort:
+          'Quai che omadus han spargnà en la prevenziun professiunala durant il lètg fin a l’introducziun da la procedura da divorzi, vegn per princip partì a mesas, era avairs sin contos da libra circulaziun e retratgas anticipadas per proprietad d’abitar (art. 122 e 123 al. 1 CCS). I dat excepziuns, e sut tschertas cundiziuns dastgan ils conjugals u la dretgira divergiar da quai (art. 123 al. 2 e 124b CCS). Sche insatgi retschaiva gia ina renta da vegliadetgna u d’invaliditad, valan autras reglas (art. 124 e 124a CCS). La pitga 3a na vegn betg partida uschia; ella vegn resguardada tenor il regim dals bains tar la partiziun da la facultad, e la dretgira po transferir avairs (art. 4 al. 3 OPP 3).',
+      },
+      {
+        frage: 'Jau ma transfer a l’exteriur. Poss jau prender cun mai il daner?',
+        antwort:
+          'Tgi che banduna la Svizra definitivamain, po sa laschar pajar ora la prestaziun da sortida en daner bar; per persunas maridadas dovri il consentiment en scrit (art. 5 al. 1 lit. a ed al. 2 LFLP). Sche Vus As transferis en in stadi da l’UE u da l’AECL e l’assicuranza obligatorica vala là vinavant per Vus, na pudais Vus betg retrair en daner bar la part minimala legala da Voss avair da vegliadetgna; ella resta sin in conto da libra circulaziun en Svizra. Per il Liechtenstein basta gia il domicil là (art. 25f LFLP). La pitga 3a pudais Vus retrair tar ina partenza definitiva, per persunas maridadas cun consentiment en scrit (art. 3 al. 2 lit. d ed al. 6 OPP 3).',
+      },
+      {
+        frage: 'Tge capita cun il daner, sche jau mor?',
+        antwort:
+          'La cassa da pensiun paja prestaziuns a survivents, per exempel a la consorta u al consort ed ad uffants (art. 18 fin 22 LPP). Partenarias e partenaris da vita survegnan mo insatge, sch’il reglament prevesa quai (art. 20a LPP). Per la pitga 3a fixescha la lescha, tgi che survegn il daner en tge urden. Vus pudais adattar quai entaifer tschertas limitas (art. 2 OPP 3).',
+      },
+    ],
+    quellen: ['bsvBvg', 'bsvSaeule3a', 'zentralstelle2Saeule', 'auffangeinrichtung'],
+  },
 ];
 
 export const SONDERSEITEN = [

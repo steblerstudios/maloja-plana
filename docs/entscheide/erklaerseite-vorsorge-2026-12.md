@@ -367,3 +367,59 @@ kommen mit dem Bau.
 
 *Hinweis: Den gemeinsamen Notizordner der zehn Sitzungen (`~/Library/Application Support/…`) konnte
 diese Sitzung nicht lesen; ein Hook sperrt `~/Library`.*
+
+---
+
+## Bau · 07.12.2026
+
+Gebaut als Erklärseite im `SEITEN`-Format: `scripts/seiten-inhalt.mjs`, `pfad: 'drei-saeulen'`, Ausgabe
+`public/drei-saeulen/index.html`. Sechs Teile, fünf Fragen, vier Quellen (`bsvBvg`, `bsvSaeule3a`,
+`zentralstelle2Saeule`, `auffangeinrichtung`).
+
+**«Zuerst nur Deutsch» praktisch:** Erklärseiten müssen in allen fünf Sprachen dieselben Seiten haben
+(`erklaerseitenSprachen.test.js`). Wie die Seite «Krank oder verunfallt» (Zweig
+`claude/erklaer-krank-unfall-743847`) gibt es darum fr/it/en/rm als **Entwürfe**: sichtbar markiert,
+`noindex`, nicht in der Sitemap, Deutsch gilt. Gegengelesen und indexiert ist nur Deutsch.
+
+**Verknüpfungen:** `WERKZEUG_IN_DER_APP['drei-saeulen'] = 'vorsorge'` (build-seiten.mjs);
+`ERKLAERSEITE.vorsorge`, `ZUM_VERSTEHEN.versicherungen` (fünfte Seite), `MEHR_DAZU.vorsorge`
+(ErklaerseiteLink.jsx); `MehrDazu` am Schritt 2 des Ablaufs Pensionierung; Beta-Tor (`ERKLAERSEITEN`);
+Startseite (Zum Nachlesen, Fussliste); AHV-Seite Teil 1 und Teil 5 mit Weg «→ Die drei Säulen».
+Keine Atlas-Karte (keine amtliche Quelle je Kanton, siehe e).
+
+**Fachprüfung der fertigen Seite (swiss-precision-pruefer, 07.12.2026, am Fedlex-Wortlaut):**
+2 Blocker, 11 «sollte», 11 «kann». Eingearbeitet:
+- B1: «ohne Pensionskasse mehr in die 3a» gilt nicht immer (Grenze ist ein Teil des Erwerbseinkommens,
+  BVV 3 Art. 7 Abs. 1 Bst. b); Teil 5 und FAQ Selbständige korrigiert.
+- B2: Nachholen ist nur nach Bezug der **Altersleistung** ausgeschlossen, nicht nach jedem Bezug
+  (BVV 3 Art. 7a Abs. 4); Bedingung «Jahre mit Erwerbseinkommen» ergänzt.
+- S1–S11: Merklisten präzisiert (Anspruch auf Altersleistungen, neue Pensionskasse statt neue Stelle,
+  Freizügigkeitspolice, frühestens/spätestens), Schwelle bei Arbeitslosen, BVG Art. 44 wörtlich,
+  Scheidung (Freizügigkeit, ZGB Art. 124/124a), Wegzug (Liechtenstein, Mindestteil, Zustimmung 3a),
+  FZG Art. 9 Abs. 2 als Grundlage des Einkaufs, Rückzahlung WEF als Voraussetzung, Übergangsbestimmung
+  genannt, eingetragene Partnerschaft bei BVG Art. 37a.
+- Kann: K1–K8, K10, K11 eingearbeitet. **K9 offen** für Stebler Studios: Sind Brüche wie «ein Viertel»
+  (BVG Art. 37) und «ein Fünftel des Tarifs» (DBG Art. 38) mit der Zahlen-Regel vereinbar? Die AHV-Seite
+  nennt «einen Viertel» schon. Dazu: Der Kopf von `seiten-inhalt.mjs` sagt «KEINE FRISTEN», die
+  Bundesrecht-Seiten nennen aber Fristen; der Kopf sollte nachgeführt werden (nicht in dieser Sitzung).
+- Offen, nicht am Wortlaut geklärt: ob FZG Art. 25f auch die 3a erfasst. Die Seite behauptet es nicht.
+
+**Sprachprüfung (copy-pruefer, 07.12.2026):** keine Blocker; Altersangaben ausgeschrieben, Fachwörter mit
+Halbsatz erklärt (Existenzbedarf, koordinierter Lohn, Austrittsleistung, Freizügigkeitskonto,
+Auffangeinrichtung, Referenzalter), Titel Teil 3, 4 und 6 klarer, Bandwurmsätze geteilt.
+
+**Nicht gelaufen:** Rechtsprüfung (`rechts-pruefer`) und Barrierefreiheit (`a11y-pruefer`). Die
+Übersetzungsentwürfe sind nicht fachlich geprüft.
+
+**Rechtsprüfung (rechts-pruefer, 07.12.2026):** 1 Blocker, 4 «sollte», 4 «kann».
+- Blocker: erzeugtes HTML war älter als die Quelle; neu gebaut.
+- Sprachumschalter zeigte auf fehlende fr/it/en/rm-Seiten: mit den Übersetzungsentwürfen behoben.
+- Eingearbeitet: «Geld, das Ihnen gehört / geht nicht verloren» ersetzt durch «Anspruch, kann liegen
+  bleiben»; «Lassen Sie sich früh beraten» ersetzt durch Pensionskasse und kantonale Steuerverwaltung;
+  «Es lohnt sich …» neutral; Zentralstelle verwaltet selbst kein Geld; Auffangeinrichtung mit Namen
+  statt unbelegtem «vom Gesetz vorgesehene Stiftung».
+- **Offen:** Das Prüfdatum «November 2026» gilt global für alle deutschen Seiten (`seiten-sprachen.mjs`);
+  diese Seite wurde im Dezember geprüft. Ein Prüfdatum je Seite gibt es nicht. Entscheid Stebler Studios.
+- **Offen:** Auf der AHV-Seite steht derselbe Satz «Lassen Sie sich früh beraten» (Teil 5); sinnvoll,
+  ihn dort gleich zu ändern (eigene kleine Aufgabe).
+- Fedlex-Links in der Quellenliste: wie bei der AHV-Seite keine; später möglich.

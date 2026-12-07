@@ -531,6 +531,104 @@ export const SEITEN = [
     ],
     quellen: ['ahvMerkblatt', 'ahvMerkblattFlex'],
   },
+
+  // ─── Prévoyance : les trois piliers (07.12.2026) ──────────────────────────
+  // 🛑 Mit Sorgfalt gebaut, nicht geprüft. Cst. = BV · LPP = BVG · LFLP = FZG · OLP = FZV ·
+  // OPP 2 = BVV 2 · OPP 3 = BVV 3 · OEPL = WEFV · LIFD = DBG · LHID = StHG · CC = ZGB ·
+  // Centrale du 2e pilier = Zentralstelle 2. Säule · institution supplétive = Auffangeinrichtung.
+  {
+    pfad: 'drei-saeulen',
+    titel: 'Prévoyance : les trois piliers',
+    beschreibung:
+      'Comment l’AVS, la caisse de pension et le pilier 3a s’articulent, ce qu’il advient de l’argent lors d’un changement d’emploi, quand vous pouvez en disposer et ce que vous devez faire vous-même. Sans montants.',
+    brotkrume: 'Les trois piliers',
+    vorspann:
+      'À côté de l’AVS, le premier pilier, il en existe deux autres : la caisse de pension comme deuxième pilier et le pilier 3a facultatif comme troisième. Dans les deux, de l’argent qui vous appartient s’accumule au fil des années. Il ne se perd pas simplement, mais il peut rester en suspens ou être oublié, par exemple après un changement d’emploi. Cette page montre comment les trois piliers s’articulent et à quels moments vous devez agir vous-même.',
+    abschnitte: [
+      {
+        titel: 'Trois piliers, trois tâches',
+        absaetze: [
+          'La prévoyance vieillesse, survivants et invalidité repose sur trois piliers (art. 111, al. 1, Cst.). L’<strong>AVS</strong> doit couvrir les besoins vitaux de manière appropriée, c’est-à-dire le strict nécessaire pour vivre (art. 112, al. 2, let. b, Cst.). La <strong>caisse de pension</strong> doit permettre, avec l’AVS, de maintenir de manière appropriée le niveau de vie antérieur (art. 113, al. 2, let. a, Cst.). Le <strong>troisième pilier</strong> est facultatif ; la Confédération et les cantons encouragent cette épargne personnelle par la fiscalité (art. 111, al. 4, Cst.). C’est le pilier 3a qui bénéficie d’avantages fiscaux.',
+          'Comment naît la rente AVS, pourquoi les lacunes de cotisation comptent et comment demander la rente : tout cela figure sur la page AVS et retraite. Vous y trouverez aussi ce qu’est l’<strong>âge de référence</strong> : l’âge à partir duquel la rente AVS commence sans réduction. Cette page va plus loin, vers la caisse de pension et le pilier 3a.',
+        ],
+      },
+      {
+        titel: 'Qui est assuré à la caisse de pension, et ce que dit le certificat de prévoyance',
+        absaetze: [
+          'Sont obligatoirement assurées à la caisse de pension les personnes salariées dont le salaire auprès d’un même employeur dépasse le <strong>seuil d’entrée</strong> (art. 2, al. 1, LPP). Les risques de décès et d’invalidité sont assurés dès le 1er janvier qui suit le dix-septième anniversaire, la vieillesse dès le 1er janvier qui suit le vingt-quatrième anniversaire (art. 7, al. 1, LPP). Sont notamment exclus les emplois de courte durée et une activité accessoire exercée à côté d’une activité principale assurée (art. 1j OPP 2).',
+          'Ce n’est pas tout le salaire qui est assuré, mais le <strong>salaire coordonné</strong> : la part du salaire que la loi exige au minimum d’assurer (art. 8 LPP). Beaucoup de caisses de pension assurent davantage ; ce qui s’applique à vous figure dans le règlement de votre caisse.',
+          'Qui gagne moins que le seuil dans chacun de plusieurs emplois peut, selon les cas, s’assurer à titre facultatif (art. 46 LPP). Les personnes indépendantes ne sont pas assurées obligatoirement, mais peuvent s’assurer à titre facultatif (art. 4 et 44 LPP).',
+          'La caisse doit vous informer chaque année, entre autres sur vos droits aux prestations, le salaire coordonné, le taux de cotisation et l’avoir de vieillesse (art. 86b, al. 1, let. a, LPP). Ce document s’appelle le plus souvent <strong>certificat de prévoyance</strong>. Cela vaut la peine d’y jeter un coup d’œil chaque année.',
+        ],
+      },
+      {
+        titel: 'Changement ou perte d’emploi : ce qu’il advient de l’argent',
+        absaetze: [
+          'Si vous quittez une caisse de pension, vous recevez une <strong>prestation de sortie</strong>, c’est-à-dire l’avoir que vous avez épargné (art. 2, al. 1, LFLP). Si vous entrez dans une nouvelle caisse de pension, elle y est transférée (art. 3, al. 1, LFLP).',
+          'S’il n’y a pas de nouvelle caisse, vous devez indiquer à l’ancienne où l’argent doit aller (art. 4, al. 1, LFLP) : sur un <strong>compte de libre passage</strong>, un compte d’épargne réservé à cet argent, ou dans une police de libre passage (art. 10, al. 1, OLP). Sans communication de votre part, la caisse verse l’argent au plus tôt six mois et au plus tard deux ans après la sortie à l’<strong>institution supplétive</strong>, une fondation prévue par la loi (art. 4, al. 2, LFLP). Si vous entrez plus tard à nouveau dans une caisse de pension, vous devez le signaler afin que vos avoirs de libre passage y soient transférés (art. 4, al. 2bis, LFLP).',
+          'Qui est au chômage et touche des indemnités journalières est assuré contre les risques de décès et d’invalidité auprès de l’institution supplétive, pour autant que le salaire journalier assuré dépasse un seuil légal (art. 2, al. 3, et 60, al. 2, let. e, LPP ; ordonnance sur la prévoyance professionnelle obligatoire des chômeurs, art. 1, al. 1). Pour la vieillesse, rien n’est crédité pendant cette période ; l’avoir accumulé jusque-là reste sur le compte de libre passage et porte intérêt. La prévoyance vieillesse peut être maintenue à titre facultatif (art. 47, al. 1, LPP).',
+          'Qui quitte la caisse de pension après son cinquante-huitième anniversaire parce que l’employeur a résilié les rapports de travail peut demander à rester assuré auprès de la caisse actuelle. Le règlement peut le permettre dès le cinquante-cinquième anniversaire (art. 47a, al. 1 et 7, LPP).',
+          'Si vous avez perdu la vue d’ensemble de vos anciens comptes, la <strong>Centrale du 2e pilier</strong> vous aide. Elle rassemble les annonces des caisses de pension et des institutions de libre passage et vous renseigne sur demande (art. 24a et 24d, al. 4, LFLP).',
+        ],
+      },
+      {
+        titel: 'Rachat dans la caisse de pension et propriété du logement',
+        absaetze: [
+          'S’il vous manque quelque chose pour atteindre les prestations complètes selon le règlement, vous pouvez effectuer un <strong>rachat</strong> dans la caisse de pension (art. 9, al. 2, LFLP, art. 79b, al. 1, LPP). Les rachats peuvent être déduits du revenu imposable (art. 33, al. 1, let. d, LIFD, art. 9, al. 2, let. d, LHID). Ce que vous avez racheté ne peut pas être retiré sous forme de capital pendant les trois années suivantes (art. 79b, al. 3, LPP).',
+          'Pour un <strong>logement à usage propre</strong>, vous pouvez retirer de manière anticipée ou mettre en gage de l’argent de la caisse de pension (art. 30b et 30c LPP). Le versement anticipé est possible jusqu’à trois ans avant le droit aux prestations de vieillesse (art. 30c, al. 1, LPP) et au plus tous les cinq ans (art. 5, al. 3, OEPL). Pour les personnes mariées ou liées par un partenariat enregistré, le consentement écrit de l’autre personne est nécessaire (art. 30c, al. 5, LPP).',
+          'Un versement anticipé réduit les prestations futures et est imposé ; la caisse doit vous en informer (art. 11 OEPL). Elle propose ou procure une assurance complémentaire pour l’invalidité et le décès (art. 30c, al. 4, LPP) ; les coûts sont à votre charge (art. 17 OEPL).',
+          'Si vous avez retiré de l’argent pour la propriété du logement, vous ne pouvez à nouveau effectuer des rachats facultatifs qu’après avoir remboursé ce versement anticipé (art. 79b, al. 3, LPP). Exceptions : lorsqu’un remboursement n’est plus admis et que le règlement autorise le rachat (art. 60d OPP 2), et lorsque vous rachetez ce qui a été transféré lors d’un divorce (art. 79b, al. 4, LPP).',
+        ],
+      },
+      {
+        titel: 'Le pilier 3a : qui peut y verser, et quand vous pouvez disposer de l’argent',
+        absaetze: [
+          'Peuvent verser au pilier 3a les personnes salariées et indépendantes ayant un revenu d’activité lucrative (art. 7, al. 1, OPP 3). Qui a une caisse de pension peut verser chaque année jusqu’à un montant maximal fixe. Qui n’en a pas peut en règle générale verser davantage, mais au plus une part du revenu d’activité lucrative ; avec un petit revenu, cela peut être moins (art. 7, al. 1, let. a et b, OPP 3). Les montants maximaux sont adaptés de temps à autre ; l’Office fédéral des assurances sociales indique les montants actuels. Les versements peuvent être déduits du revenu imposable (art. 33, al. 1, let. e, LIFD, art. 9, al. 2, let. e, LHID).',
+          'Qui continue de travailler après l’âge de référence peut encore verser pendant cinq ans au plus (art. 7, al. 3, OPP 3).',
+          'Si vous n’avez pas versé le montant complet une année, vous pouvez le rattraper à certaines conditions. Le rattrapage remonte jusqu’à dix ans, mais seulement pour des années où vous aviez un revenu d’activité lucrative et auriez pu verser. Vous devez verser le montant complet l’année en cours et présenter une demande écrite. Si vous avez déjà perçu la prestation de vieillesse du pilier 3a, ce n’est plus possible (art. 7a et 7b OPP 3). Seules les lacunes à partir de l’année deux mille vingt-cinq peuvent être rattrapées (disposition transitoire de l’OPP 3 relative à cette modification).',
+          'L’argent est versé au plus tôt cinq ans avant l’âge de référence. Il devient exigible à l’âge de référence, ou jusqu’à cinq ans plus tard si vous continuez d’exercer une activité lucrative (art. 3, al. 1, OPP 3).',
+          'Plus tôt, ce n’est possible que pour certains motifs. Vous touchez une rente entière d’invalidité de l’AI et n’avez pas assuré le risque d’invalidité. Vous quittez définitivement la Suisse, vous vous établissez à votre compte et n’êtes plus soumis à l’assurance obligatoire, ou votre avoir est très petit. Vous passez à une autre activité indépendante. Vous avez besoin de l’argent pour un logement à usage propre, aussi pour rembourser une hypothèque ; c’est possible au plus tous les cinq ans (art. 3, al. 2 à 4, OPP 3). Pour les personnes mariées, un retrait anticipé nécessite le consentement écrit (art. 3, al. 6, OPP 3). Pour un rachat dans la caisse de pension, vous pouvez y transférer l’argent (art. 3a, al. 1, let. a, OPP 3).',
+        ],
+      },
+      {
+        titel: 'Rente ou capital, plus tôt ou plus tard, et ce que l’impôt en fait',
+        absaetze: [
+          'Les rentes de la caisse de pension et du pilier 3a sont un revenu. Elles sont imposées avec le reste du revenu (art. 22, al. 1, LIFD, art. 7, al. 1, LHID).',
+          'Le capital est imposé séparément du reste du revenu, pour l’année du versement ; pour la Confédération, au cinquième du barème ordinaire (art. 38 LIFD). Les cantons l’imposent aussi séparément (art. 11, al. 3, LHID) ; chaque canton fixe lui-même à quel niveau (art. 1, al. 3, LHID).',
+          'Auprès de la caisse de pension, vous pouvez demander un quart de l’avoir de vieillesse sous forme de capital ; davantage seulement si le règlement le prévoit (art. 37, al. 2 et 4, let. a, LPP). Le règlement peut fixer un délai pour annoncer le retrait en capital (art. 37, al. 4, let. b, LPP). Pour les personnes mariées ou liées par un partenariat enregistré, le consentement écrit de l’autre personne est nécessaire (art. 37a, al. 1, LPP). Le capital peut être retiré en trois étapes au plus (art. 13a, al. 2, LPP).',
+          'Selon la loi, vous pouvez anticiper la prestation de vieillesse de la caisse de pension dès le soixante-troisième anniversaire et l’ajourner jusqu’au soixante-dixième (art. 13, al. 2, LPP) ; le règlement peut prévoir une perception en règle générale dès le cinquante-huitième anniversaire (art. 1i OPP 2). L’argent d’un compte de libre passage est versé au plus tôt cinq ans avant l’âge de référence (art. 16, al. 1, OLP). Une fois le capital versé, on ne peut plus revenir en arrière. Faites-vous conseiller tôt.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        frage: 'Comment retrouver de l’argent oublié d’une ancienne caisse de pension ?',
+        antwort:
+          'Renseignez-vous auprès de la Centrale du 2e pilier. Elle fait partie du Fonds de garantie LPP et vous indique auprès de quelles caisses de pension ou institutions de libre passage des avoirs sont annoncés à votre nom (art. 24d, al. 4, LFLP). Le lien figure plus bas, dans les sources.',
+      },
+      {
+        frage: 'J’exerce une activité indépendante. Ai-je une caisse de pension ?',
+        antwort:
+          'Non, pas obligatoirement. Vous pouvez toutefois vous assurer à titre facultatif : auprès de l’institution de prévoyance de votre profession ou de celle de votre personnel, et si ce n’est pas possible, auprès de l’institution supplétive (art. 4, al. 1, et 44 LPP). Si vous n’avez pas de caisse de pension, une limite propre s’applique au pilier 3a : une part de votre revenu d’activité lucrative, jusqu’à un montant maximal plus élevé. Avec un petit revenu, cela peut être moins que pour les personnes salariées ayant une caisse de pension (art. 7, al. 1, let. b, OPP 3).',
+      },
+      {
+        frage: 'Qu’advient-il de la caisse de pension en cas de divorce ?',
+        antwort:
+          'Ce que les deux ont épargné dans la prévoyance professionnelle pendant le mariage jusqu’à l’introduction de la procédure de divorce est en principe partagé par moitié, y compris les avoirs sur des comptes de libre passage et les versements anticipés pour la propriété du logement (art. 122 et 123, al. 1, CC). Il existe des exceptions, et à certaines conditions les époux ou le tribunal peuvent s’en écarter (art. 123, al. 2, et 124b CC). Si une personne touche déjà une rente de vieillesse ou d’invalidité, d’autres règles s’appliquent (art. 124 et 124a CC). Le pilier 3a n’est pas partagé de cette manière ; il est pris en compte selon le régime matrimonial lors du partage des biens, et le tribunal peut transférer des avoirs (art. 4, al. 3, OPP 3).',
+      },
+      {
+        frage: 'Je pars à l’étranger. Puis-je emporter l’argent ?',
+        antwort:
+          'Qui quitte définitivement la Suisse peut se faire verser la prestation de sortie en espèces ; pour les personnes mariées, le consentement écrit est nécessaire (art. 5, al. 1, let. a, et al. 2, LFLP). Si vous partez dans un État de l’UE ou de l’AELE et y restez soumis à l’assurance obligatoire, vous ne pouvez pas retirer en espèces la part minimale légale de votre avoir de vieillesse ; elle reste sur un compte de libre passage en Suisse. Pour le Liechtenstein, le domicile là-bas suffit déjà (art. 25f LFLP). Vous pouvez retirer le pilier 3a en cas de départ définitif, pour les personnes mariées avec consentement écrit (art. 3, al. 2, let. d, et al. 6, OPP 3).',
+      },
+      {
+        frage: 'Qu’advient-il de l’argent à mon décès ?',
+        antwort:
+          'La caisse de pension verse des prestations aux survivants, par exemple à l’épouse ou l’époux et aux enfants (art. 18 à 22 LPP). Les partenaires non mariés ne reçoivent quelque chose que si le règlement le prévoit (art. 20a LPP). Pour le pilier 3a, la loi fixe qui reçoit l’argent et dans quel ordre. Vous pouvez l’adapter dans certaines limites (art. 2 OPP 3).',
+      },
+    ],
+    quellen: ['bsvBvg', 'bsvSaeule3a', 'zentralstelle2Saeule', 'auffangeinrichtung'],
+  },
 ];
 
 export const SONDERSEITEN = [

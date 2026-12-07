@@ -523,6 +523,104 @@ export const SEITEN = [
     ],
     quellen: ['ahvMerkblatt', 'ahvMerkblattFlex'],
   },
+
+  // ─── Previdenza: i tre pilastri (07.12.2026) ──────────────────────────────
+  // 🛑 Mit Sorgfalt gebaut, nicht geprüft. Cost. = BV · LPP = BVG · LFLP = FZG · OLP = FZV ·
+  // OPP 2 = BVV 2 · OPP 3 = BVV 3 · OPPA = WEFV · LIFD = DBG · LAID = StHG · CC = ZGB ·
+  // Ufficio centrale del 2° pilastro = Zentralstelle 2. Säule · istituto collettore = Auffangeinrichtung.
+  {
+    pfad: 'drei-saeulen',
+    titel: 'Previdenza: i tre pilastri',
+    beschreibung:
+      'Come interagiscono AVS, cassa pensioni e pilastro 3a, che cosa succede al denaro quando si cambia lavoro, quando può disporne e che cosa deve fare personalmente. Senza importi.',
+    brotkrume: 'I tre pilastri',
+    vorspann:
+      'Accanto all’AVS, il primo pilastro, ve ne sono altri due: la cassa pensioni come secondo pilastro e il pilastro 3a facoltativo come terzo. In entrambi si accumula nel corso degli anni denaro che Le appartiene. Non va semplicemente perso, ma può rimanere fermo o essere dimenticato, per esempio dopo un cambiamento di lavoro. Questa pagina mostra come interagiscono i tre pilastri e in quali momenti deve agire personalmente.',
+    abschnitte: [
+      {
+        titel: 'Tre pilastri, tre compiti',
+        absaetze: [
+          'La previdenza per la vecchiaia, i superstiti e l’invalidità si fonda su tre pilastri (art. 111 cpv. 1 Cost.). L’<strong>AVS</strong> deve coprire adeguatamente il fabbisogno vitale, cioè lo stretto necessario per vivere (art. 112 cpv. 2 lett. b Cost.). La <strong>cassa pensioni</strong> deve consentire, insieme all’AVS, di mantenere in modo adeguato il tenore di vita abituale (art. 113 cpv. 2 lett. a Cost.). Il <strong>terzo pilastro</strong> è facoltativo; la Confederazione e i Cantoni promuovono questo risparmio personale tramite le imposte (art. 111 cpv. 4 Cost.). A beneficiare di agevolazioni fiscali è il pilastro 3a.',
+          'Come nasce la rendita AVS, perché le lacune contributive contano e come si richiede la rendita, lo trova nella pagina AVS e pensionamento. Lì è spiegato anche che cos’è l’<strong>età di riferimento</strong>: l’età a partire dalla quale la rendita AVS inizia senza riduzione. Questa pagina prosegue con la cassa pensioni e il pilastro 3a.',
+        ],
+      },
+      {
+        titel: 'Chi è nella cassa pensioni, e che cosa dice il certificato di previdenza',
+        absaetze: [
+          'Nella cassa pensioni sono assicurate obbligatoriamente le persone salariate il cui salario presso uno stesso datore di lavoro supera la <strong>soglia d’entrata</strong> (art. 2 cpv. 1 LPP). I rischi di decesso e invalidità sono assicurati dal 1° gennaio successivo al diciassettesimo compleanno, la vecchiaia dal 1° gennaio successivo al ventiquattresimo compleanno (art. 7 cpv. 1 LPP). Sono esclusi tra l’altro gli impieghi di breve durata e un’attività accessoria accanto a un’attività principale assicurata (art. 1j OPP 2).',
+          'Non è assicurato l’intero salario, ma il <strong>salario coordinato</strong>: la parte del salario che la legge chiede di assicurare come minimo (art. 8 LPP). Molte casse pensioni assicurano di più; che cosa vale per Lei lo trova nel regolamento della Sua cassa.',
+          'Chi in più impieghi guadagna in ciascuno meno della soglia può, a determinate condizioni, assicurarsi facoltativamente (art. 46 LPP). Chi esercita un’attività indipendente non è assicurato obbligatoriamente, ma può assicurarsi facoltativamente (art. 4 e 44 LPP).',
+          'La cassa deve informarLa ogni anno, tra l’altro sulle Sue prestazioni, sul salario coordinato, sull’aliquota di contribuzione e sull’avere di vecchiaia (art. 86b cpv. 1 lett. a LPP). Questo documento si chiama di solito <strong>certificato di previdenza</strong>. Vale la pena di darci un’occhiata ogni anno.',
+        ],
+      },
+      {
+        titel: 'Cambiamento o perdita del lavoro: che cosa succede al denaro',
+        absaetze: [
+          'Se lascia una cassa pensioni, riceve una <strong>prestazione d’uscita</strong>, cioè l’avere che ha risparmiato (art. 2 cpv. 1 LFLP). Se entra in una nuova cassa pensioni, viene trasferita lì (art. 3 cpv. 1 LFLP).',
+          'Se non c’è una nuova cassa, deve comunicare alla vecchia dove deve andare il denaro (art. 4 cpv. 1 LFLP): su un <strong>conto di libero passaggio</strong>, un conto di risparmio solo per questo denaro, o in una polizza di libero passaggio (art. 10 cpv. 1 OLP). Senza una Sua comunicazione, la cassa versa il denaro al più presto sei mesi e al più tardi due anni dopo l’uscita all’<strong>istituto collettore</strong>, una fondazione prevista dalla legge (art. 4 cpv. 2 LFLP). Se più tardi entra di nuovo in una cassa pensioni, deve comunicarlo, affinché i Suoi averi di libero passaggio vi siano trasferiti (art. 4 cpv. 2bis LFLP).',
+          'Chi è disoccupato e riceve indennità giornaliere è assicurato tramite l’istituto collettore contro i rischi di decesso e invalidità, purché il salario giornaliero assicurato superi una soglia legale (art. 2 cpv. 3 e art. 60 cpv. 2 lett. e LPP; ordinanza sulla previdenza professionale obbligatoria dei disoccupati, art. 1 cpv. 1). Per la vecchiaia in questo periodo non viene accreditato nulla; l’avere accumulato finora resta sul conto di libero passaggio e frutta interessi. La previdenza per la vecchiaia può essere proseguita facoltativamente (art. 47 cpv. 1 LPP).',
+          'Chi esce dalla cassa pensioni dopo il cinquantottesimo compleanno perché il datore di lavoro ha disdetto il rapporto di lavoro può chiedere di restare assicurato presso la cassa attuale. Il regolamento può consentirlo già dal cinquantacinquesimo compleanno (art. 47a cpv. 1 e 7 LPP).',
+          'Se ha perso la visione d’insieme dei vecchi conti, La aiuta l’<strong>Ufficio centrale del 2° pilastro</strong>. Raccoglie le notifiche delle casse pensioni e degli istituti di libero passaggio e Le fornisce informazioni su richiesta (art. 24a e 24d cpv. 4 LFLP).',
+        ],
+      },
+      {
+        titel: 'Riscatto nella cassa pensioni e proprietà d’abitazioni',
+        absaetze: [
+          'Se Le manca qualcosa per le prestazioni complete secondo il regolamento, può effettuare un <strong>riscatto</strong> nella cassa pensioni (art. 9 cpv. 2 LFLP, art. 79b cpv. 1 LPP). I riscatti possono essere dedotti dal reddito imponibile (art. 33 cpv. 1 lett. d LIFD, art. 9 cpv. 2 lett. d LAID). Ciò che ha riscattato non può essere prelevato sotto forma di capitale nei tre anni successivi (art. 79b cpv. 3 LPP).',
+          'Per un’<strong>abitazione ad uso proprio</strong> può prelevare anticipatamente o costituire in pegno denaro della cassa pensioni (art. 30b e 30c LPP). Il prelievo anticipato è possibile fino a tre anni prima del diritto alle prestazioni di vecchiaia (art. 30c cpv. 1 LPP) e al massimo ogni cinque anni (art. 5 cpv. 3 OPPA). Per le persone coniugate o in unione domestica registrata occorre il consenso scritto dell’altra persona (art. 30c cpv. 5 LPP).',
+          'Un prelievo anticipato riduce le prestazioni future e viene tassato; la cassa deve informarLa al riguardo (art. 11 OPPA). Offre o procura un’assicurazione complementare per invalidità e decesso (art. 30c cpv. 4 LPP); i costi sono a Suo carico (art. 17 OPPA).',
+          'Se ha prelevato denaro per la proprietà d’abitazioni, può effettuare di nuovo riscatti facoltativi solo dopo aver rimborsato il prelievo anticipato (art. 79b cpv. 3 LPP). Eccezioni: se un rimborso non è più ammesso e il regolamento consente il riscatto (art. 60d OPP 2), e se riscatta ciò che è stato trasferito in caso di divorzio (art. 79b cpv. 4 LPP).',
+        ],
+      },
+      {
+        titel: 'Il pilastro 3a: chi può versare, e quando può disporre del denaro',
+        absaetze: [
+          'Nel pilastro 3a possono versare le persone salariate e indipendenti con un reddito da attività lucrativa (art. 7 cpv. 1 OPP 3). Chi ha una cassa pensioni può versare ogni anno fino a un importo massimo fisso. Chi non ce l’ha può di regola versare di più, ma al massimo una parte del reddito da attività lucrativa; con un reddito basso può essere meno (art. 7 cpv. 1 lett. a e b OPP 3). Gli importi massimi vengono adeguati di tanto in tanto; quelli attuali li indica l’Ufficio federale delle assicurazioni sociali. I versamenti possono essere dedotti dal reddito imponibile (art. 33 cpv. 1 lett. e LIFD, art. 9 cpv. 2 lett. e LAID).',
+          'Chi continua a lavorare dopo l’età di riferimento può versare ancora per al massimo cinque anni (art. 7 cpv. 3 OPP 3).',
+          'Se in un anno non ha versato l’intero importo, può recuperarlo a determinate condizioni. Si può risalire fino a dieci anni, ma solo per anni in cui aveva un reddito da attività lucrativa e avrebbe potuto versare. Deve versare l’intero importo nell’anno in corso e presentare una domanda scritta. Se ha già riscosso la prestazione di vecchiaia del pilastro 3a, non è più possibile (art. 7a e 7b OPP 3). Si possono recuperare solo le lacune a partire dall’anno duemilaventicinque (disposizione transitoria dell’OPP 3 relativa a questa modifica).',
+          'Il denaro viene versato al più presto cinque anni prima dell’età di riferimento. Diventa esigibile all’età di riferimento, oppure fino a cinque anni dopo se continua a esercitare un’attività lucrativa (art. 3 cpv. 1 OPP 3).',
+          'Prima è possibile solo per determinati motivi. Riceve una rendita intera d’invalidità dell’AI e non ha assicurato il rischio d’invalidità. Lascia definitivamente la Svizzera, avvia un’attività indipendente e l’assicurazione obbligatoria non si applica più, oppure il Suo avere è molto esiguo. Passa a un’altra attività indipendente. Ha bisogno del denaro per un’abitazione ad uso proprio, anche per rimborsare un’ipoteca; ciò è possibile al massimo ogni cinque anni (art. 3 cpv. 2–4 OPP 3). Per le persone coniugate un prelievo anticipato richiede il consenso scritto (art. 3 cpv. 6 OPP 3). Per un riscatto nella cassa pensioni può trasferirvi il denaro (art. 3a cpv. 1 lett. a OPP 3).',
+        ],
+      },
+      {
+        titel: 'Rendita o capitale, prima o dopo, e che cosa ne fa l’imposta',
+        absaetze: [
+          'Le rendite della cassa pensioni e del pilastro 3a sono reddito. Vengono tassate insieme al resto del reddito (art. 22 cpv. 1 LIFD, art. 7 cpv. 1 LAID).',
+          'Il capitale viene tassato separatamente dal resto del reddito, per l’anno del versamento; a livello federale a un quinto della tariffa ordinaria (art. 38 LIFD). Anche i Cantoni lo tassano separatamente (art. 11 cpv. 3 LAID); in quale misura lo stabilisce ogni Cantone (art. 1 cpv. 3 LAID).',
+          'Presso la cassa pensioni può chiedere un quarto dell’avere di vecchiaia sotto forma di capitale; di più solo se il regolamento lo prevede (art. 37 cpv. 2 e 4 lett. a LPP). Il regolamento può fissare un termine entro il quale deve annunciare il prelievo del capitale (art. 37 cpv. 4 lett. b LPP). Per le persone coniugate o in unione domestica registrata occorre il consenso scritto dell’altra persona (art. 37a cpv. 1 LPP). Il capitale può essere prelevato in tre fasi al massimo (art. 13a cpv. 2 LPP).',
+          'Secondo la legge può anticipare la prestazione di vecchiaia della cassa pensioni dal sessantatreesimo compleanno e rinviarla fino al settantesimo (art. 13 cpv. 2 LPP); il regolamento può prevedere una riscossione di regola dal cinquantottesimo compleanno (art. 1i OPP 2). Il denaro su un conto di libero passaggio viene versato al più presto cinque anni prima dell’età di riferimento (art. 16 cpv. 1 OLP). Una volta versato il capitale, non si può più tornare indietro. Si faccia consigliare per tempo.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        frage: 'Come trovo denaro dimenticato di una cassa pensioni precedente?',
+        antwort:
+          'Si informi presso l’Ufficio centrale del 2° pilastro. Fa parte del Fondo di garanzia LPP e Le dice presso quali casse pensioni o istituti di libero passaggio sono notificati averi a Suo nome (art. 24d cpv. 4 LFLP). Il link si trova più in basso, tra le fonti.',
+      },
+      {
+        frage: 'Esercito un’attività indipendente. Ho una cassa pensioni?',
+        antwort:
+          'No, non obbligatoriamente. Può però assicurarsi facoltativamente: presso l’istituto di previdenza della Sua professione o del Suo personale, e se non è possibile, presso l’istituto collettore (art. 4 cpv. 1 e 44 LPP). Se non ha una cassa pensioni, per il pilastro 3a vale un limite proprio: una parte del Suo reddito da attività lucrativa, fino a un importo massimo più elevato. Con un reddito basso può essere meno che per le persone salariate con cassa pensioni (art. 7 cpv. 1 lett. b OPP 3).',
+      },
+      {
+        frage: 'Che cosa succede alla cassa pensioni in caso di divorzio?',
+        antwort:
+          'Ciò che entrambi hanno risparmiato nella previdenza professionale durante il matrimonio fino all’avvio della procedura di divorzio viene di principio diviso a metà, compresi gli averi su conti di libero passaggio e i prelievi anticipati per la proprietà d’abitazioni (art. 122 e 123 cpv. 1 CC). Vi sono eccezioni, e a determinate condizioni i coniugi o il tribunale possono derogarvi (art. 123 cpv. 2 e 124b CC). Se qualcuno riceve già una rendita di vecchiaia o d’invalidità, valgono altre regole (art. 124 e 124a CC). Il pilastro 3a non viene diviso in questo modo; viene considerato nella divisione dei beni secondo il regime dei beni, e il tribunale può trasferire averi (art. 4 cpv. 3 OPP 3).',
+      },
+      {
+        frage: 'Mi trasferisco all’estero. Posso portare con me il denaro?',
+        antwort:
+          'Chi lascia definitivamente la Svizzera può farsi versare la prestazione d’uscita in contanti; per le persone coniugate occorre il consenso scritto (art. 5 cpv. 1 lett. a e cpv. 2 LFLP). Se si trasferisce in uno Stato dell’UE o dell’AELS e lì l’assicurazione obbligatoria continua ad applicarsi a Lei, non può prelevare in contanti la parte minima legale del Suo avere di vecchiaia; resta su un conto di libero passaggio in Svizzera. Per il Liechtenstein basta già il domicilio lì (art. 25f LFLP). Il pilastro 3a può prelevarlo in caso di partenza definitiva, per le persone coniugate con il consenso scritto (art. 3 cpv. 2 lett. d e cpv. 6 OPP 3).',
+      },
+      {
+        frage: 'Che cosa succede al denaro se muoio?',
+        antwort:
+          'La cassa pensioni versa prestazioni ai superstiti, per esempio al coniuge e ai figli (art. 18–22 LPP). Le conviventi e i conviventi ricevono qualcosa solo se il regolamento lo prevede (art. 20a LPP). Per il pilastro 3a la legge stabilisce chi riceve il denaro e in quale ordine. Può modificarlo entro certi limiti (art. 2 OPP 3).',
+      },
+    ],
+    quellen: ['bsvBvg', 'bsvSaeule3a', 'zentralstelle2Saeule', 'auffangeinrichtung'],
+  },
 ];
 
 export const SONDERSEITEN = [
