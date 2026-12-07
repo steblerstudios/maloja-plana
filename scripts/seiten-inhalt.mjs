@@ -222,6 +222,37 @@ export const QUELLEN = {
   // Titel («Arbeitslosenversicherung und öffentliche Arbeitsvermittlung in der Schweiz» usw.);
   // Gegenprobe /de/xxyyzz-erfunden 404, /rm 404. Die alten Adressen /secoalv/<sprache>/home.html
   // leiten um oder laufen ins Leere — nicht mehr verwenden.
+  // AVIG und AVIV als Fedlex-Quelle der Sätze auf /arbeitslosigkeit/ (Rechtsprüfung 07.12.2026: die Stand-Zeile
+  // beruft sich auf Fedlex, also gehört Fedlex in die Quellenliste). ELI-Pfade wie im Filestore, aus dem der
+  // Volltext am 06./07.12.2026 gelesen wurde (src/data/alvRechner.js, Kopf).
+  fedlexAvig: {
+    url: 'https://www.fedlex.admin.ch/eli/cc/1982/2184_2184_2184/de',
+    text: 'Arbeitslosenversicherungsgesetz, AVIG (SR 837.0, Systematische Sammlung)',
+    sprachen: {
+      fr: 'https://www.fedlex.admin.ch/eli/cc/1982/2184_2184_2184/fr',
+      it: 'https://www.fedlex.admin.ch/eli/cc/1982/2184_2184_2184/it',
+    },
+    texte: {
+      fr: 'Loi sur l’assurance-chômage, LACI (RS 837.0, recueil systématique)',
+      it: 'Legge sull’assicurazione contro la disoccupazione, LADI (RS 837.0, raccolta sistematica)',
+      en: 'Swiss Unemployment Insurance Act (AVIG), SR 837.0',
+      rm: 'AVIG, Arbeitslosenversicherungsgesetz (CS 837.0)',
+    },
+  },
+  fedlexAviv: {
+    url: 'https://www.fedlex.admin.ch/eli/cc/1983/1205_1205_1205/de',
+    text: 'Arbeitslosenversicherungsverordnung, AVIV (SR 837.02, Systematische Sammlung)',
+    sprachen: {
+      fr: 'https://www.fedlex.admin.ch/eli/cc/1983/1205_1205_1205/fr',
+      it: 'https://www.fedlex.admin.ch/eli/cc/1983/1205_1205_1205/it',
+    },
+    texte: {
+      fr: 'Ordonnance sur l’assurance-chômage, OACI (RS 837.02, recueil systématique)',
+      it: 'Ordinanza sull’assicurazione contro la disoccupazione, OADI (RS 837.02, raccolta sistematica)',
+      en: 'Swiss Unemployment Insurance Ordinance (AVIV), SR 837.02',
+      rm: 'AVIV, Arbeitslosenversicherungsverordnung (CS 837.02)',
+    },
+  },
   arbeitSwiss: {
     url: 'https://www.arbeit.swiss/de',
     text: 'arbeit.swiss, Arbeitslosenversicherung und öffentliche Arbeitsvermittlung',
@@ -825,12 +856,41 @@ export const SEITEN = [
   // darum besonders zu prüfen: AVIG Art. 8 (Anspruchsvoraussetzungen), Art. 16 (Zumutbarkeit),
   // Art. 18 (Wartetage), Art. 22 (Satz höher mit Kindern, tiefem Lohn, IV-Rente), AVIV Art. 27
   // (kontrollfreie Tage), BVG Art. 2 Abs. 3 (Risikoversicherung Arbeitsloser), DBG Art. 23 Bst. a.
+  //
+  // Sätze seit 06.12.2026 (Entscheid Stebler Studios 06.12.2026 «Prozente, auch bei Arbeitslosigkeit»,
+  // docs/entscheide/arbeitslosigkeit-saetze-2026-12.md, Hergang in erklaerseite-krank-unfall-2026-12.md):
+  // feste Sätze und Anzahlen aus dem Gesetz ja, Frankenbeträge nein. Am Fedlex-Volltext gelesen am
+  // 06.12.2026, AVIG Fassung 1.1.2026 (eine Fassung 1.1.2027 führt Fedlex nicht), AVIV Fassung 1.8.2026;
+  // am 07.12.2026 die AVIV Fassung 1.1.2027 gegengelesen: Art. 6, 6a, 27a, 41b wortgleich (geändert nur Art. 46 Abs. 2):
+  //   AVIG Art. 9 Abs. 1     «zweijährige Rahmenfristen»
+  //   AVIG Art. 18 Abs. 1    Wartezeit «fünf Tagen»; ohne Kinder unter 25: 10 / 15 / 20 Tage (Grenzen in Franken → nicht genannt)
+  //   AVIG Art. 18 Abs. 2    besondere Wartezeit für Befreite, «zusätzlich zur allgemeinen»
+  //   AVIV Art. 6 Abs. 1, 2  besondere Wartezeit 120 Tage (Befreiung wegen Ausbildung, AVIG Art. 14 Abs. 1 Bst. a), übrige Befreite 5 Tage
+  //   AVIV Art. 6a Abs. 1–3  allgemeine Wartezeit nur einmal je Rahmenfrist; keine bei tiefem Verdienst, mit Kindern auch bei mittlerem
+  //   AVIG Art. 22 Abs. 1    «80 Prozent des versicherten Verdienstes» + Zuschlag in der Höhe der Familienzulagen
+  //   AVIG Art. 22 Abs. 2    70 Prozent, wenn alle drei: keine Kinder unter 25, volles Taggeld über dem Mindestansatz, keine IV-Rente ab 40 Prozent
+  //   AVIG Art. 27 Abs. 2    260 (12 Monate) / 400 (18 Monate) / 520 (22 Monate und ab 55 oder IV-Rente ab 40 Prozent)
+  //   AVIG Art. 27 Abs. 3, AVIV Art. 41b  120 zusätzliche Taggelder in den letzten vier Jahren vor dem Referenzalter
+  //   AVIG Art. 27 Abs. 4, 5, 5bis  90 für Befreite, 180 nach Wegfall einer IV-Rente; 200 bis 25 ohne Unterhaltspflicht gegenüber Kindern
+//   AVIV Art. 6 Abs. 4, 27a  Saison-Wartezeit ein Tag je Kontrollperiode («jeder Kalendermonat»)
+// Nachprüfung swiss-precision-pruefer und Rechtsprüfung rechts-pruefer 07.12.2026: keine Blocker; 180 als
+// Untergruppe der Befreiten, Bild-Kurzformen, «mindestens 55», Quelle Art. 27 Abs. 2, Vorbehalt «auch Sätze
+// ändern», Fedlex als Quelle, AVIV-Fassung 1.1.2027 eingearbeitet.
+// Fachprüfung swiss-precision-pruefer 06.12.2026: vier Korrekturen (180 Taggelder, Wartetage im Bild,
+// 520-Satz, 120 Taggelder als Anspruch ab Eröffnung der Rahmenfrist) und fünf Verbesserungen eingearbeitet.
+  // Nicht genannt (Frankenbeträge): Höchstbetrag des versicherten Verdienstes (UVV Art. 22), Mindestansatz
+  // nach AVIG Art. 22 Abs. 2 Bst. b, Einkommensgrenzen der Wartetage. `saetze.pruefenBis`: danach wird
+  // src/__tests__/oeffentlicheSeiten.test.js rot, bis jemand die Fassungen auf Fedlex wieder gelesen hat.
   {
     pfad: 'arbeitslosigkeit',
     bundesrecht: true,
+    saetze: {
+      stand: 'AVIG in der Fassung vom 1. Januar 2026, AVIV in der Fassung vom 1. Januar 2027, am Gesetzestext auf fedlex.admin.ch gelesen am 6. und 7. Dezember 2026',
+      pruefenBis: '2027-12-15',
+    },
     titel: 'Arbeitslosigkeit: was die Versicherung leistet',
     beschreibung:
-      'Wer Anspruch auf Arbeitslosenentschädigung hat, warum die Anmeldung beim RAV früh zählt und was nach der Aussteuerung kommt. Eine Einordnung ohne Zahlen.',
+      'Wer Anspruch auf Arbeitslosenentschädigung hat, warum die Anmeldung beim RAV früh zählt, welche Sätze das Gesetz nennt und was nach der Aussteuerung kommt.',
     brotkrume: 'Arbeitslosigkeit',
     vorspann:
       'Die Arbeitslosenversicherung (ALV) ist für Angestellte obligatorisch: Wer arbeitet, zahlt mit dem Lohn Beiträge, und wer die Stelle verliert, erhält unter bestimmten Voraussetzungen ein Taggeld, das einen Teil des Lohns ersetzt. Sie ist im Arbeitslosenversicherungsgesetz (AVIG) geregelt und gilt in der ganzen Schweiz gleich. Die Kantone führen die Regionalen Arbeitsvermittlungszentren (RAV).',
@@ -858,29 +918,29 @@ export const SEITEN = [
         bild: `<ol class="zeit kern" role="list" aria-label="Der Weg zum Taggeld">
           <li><span class="jahr">Kündigung</span><span class="was">schon jetzt Stellen suchen und die Bemühungen festhalten</span></li>
           <li><span class="jahr">Anmeldung</span><span class="was">beim RAV, spätestens am ersten Tag, für den Sie Taggeld wollen</span></li>
-          <li><span class="jahr">Taggeld</span><span class="was">ab der Anmeldung, nicht rückwirkend, nach einigen Wartetagen</span></li>
+          <li><span class="jahr">Taggeld</span><span class="was">ab der Anmeldung, nicht rückwirkend, meist nach 0 bis 20 Wartetagen, länger ohne Beitragszeit nach einer Ausbildung</span></li>
         </ol>`,
         kurzAbsatz: 0,
         titel: 'Beim RAV anmelden, und zwar früh',
         absaetze: [
           'Taggeld gibt es frühestens ab dem Tag der Anmeldung, nicht rückwirkend. Melden Sie sich darum spätestens am ersten Tag, für den Sie Taggeld beanspruchen, beim zuständigen Regionalen Arbeitsvermittlungszentrum (RAV) an, online über arbeit.swiss oder persönlich (AVIG Art. 10, 17).',
           'Schon während der Kündigungsfrist müssen Sie sich um eine neue Stelle bemühen und die Bemühungen festhalten. Fehlen sie oder reichen sie nicht, gibt es Einstelltage, also Tage ohne Taggeld (AVIG Art. 17, 30).',
-          'Nach der Anmeldung beginnt das Taggeld in der Regel erst nach einigen Wartetagen; wie viele, hängt vom bisherigen Einkommen und von Unterhaltspflichten gegenüber Kindern ab. Für Personen, die von der Beitragszeit befreit sind, kann eine besondere Wartezeit gelten (AVIG Art. 18).',
+          'Nach der Anmeldung beginnt das Taggeld in der Regel erst nach einer Wartezeit von 5 Tagen, an denen Sie arbeitslos gemeldet sind und die Voraussetzungen erfüllen. Wer gegenüber keinem Kind unter 25 Jahren unterhaltspflichtig ist, wartet bei einem höheren versicherten Verdienst länger: 10, 15 oder 20 Tage (AVIG Art. 18 Abs. 1). Bei einem tiefen versicherten Verdienst entfällt diese allgemeine Wartezeit, mit Unterhaltspflicht gegenüber Kindern unter 25 Jahren auch bei einem mittleren (AVIV Art. 6a Abs. 2, 3). Sie fällt in der Rahmenfrist nur einmal an (AVIV Art. 6a Abs. 1). Wer von der Beitragszeit befreit ist, hat vor dem ersten Taggeld zusätzlich eine besondere Wartezeit: 120 Tage, wenn die Befreiung auch auf einer Ausbildung beruht, sonst 5 Tage (AVIG Art. 18 Abs. 2, AVIV Art. 6 Abs. 1, 2). Nach Saisonarbeit und in Berufen mit häufig befristeten Stellen kann ein Wartetag je Kontrollperiode, also je Kalendermonat, dazukommen (AVIV Art. 6 Abs. 4, Art. 27a).',
         ],
       },
       {
         id: 'taggeld',
         bild: `<ol class="zeit kern" role="list" aria-label="Wovon das Taggeld abhängt">
           <li><span class="jahr">Versicherter Verdienst</span><span class="was">der bisherige Lohn, bis zu einer Höchstgrenze</span></li>
-          <li><span class="jahr">Taggeldsatz</span><span class="was">ein Teil davon, höher mit Unterhaltspflichten für Kinder, tiefem Lohn oder einer IV-Rente</span></li>
-          <li><span class="jahr">Höchstzahl</span><span class="was">der Taggelder, je nach Beitragszeit und Alter</span></li>
+          <li><span class="jahr">Taggeldsatz</span><span class="was">80 Prozent davon; 70 Prozent ohne Unterhaltspflicht für Kinder unter 25, ohne tiefen Verdienst und ohne IV-Rente ab 40 Prozent</span></li>
+          <li><span class="jahr">Höchstzahl</span><span class="was">in der Regel 200 bis 520 Taggelder, je nach Beitragszeit und Alter</span></li>
         </ol>`,
         kurzAbsatz: 0,
         wege: ['steuern', 'kantonsatlas'],
         titel: 'Das Taggeld ersetzt einen Teil des Lohns',
         absaetze: [
-          'Das Taggeld richtet sich nach dem <strong>versicherten Verdienst</strong>, also dem bisherigen Lohn bis zu einer gesetzlichen Höchstgrenze (AVIG Art. 23). Ausbezahlt wird ein Teil davon; der Anteil ist höher, wenn Sie gegenüber Kindern unterhaltspflichtig sind, einen tiefen Lohn hatten oder eine Rente der IV ab einem bestimmten Invaliditätsgrad beziehen (AVIG Art. 22).',
-          'Wie viele Taggelder es höchstens gibt, hängt von der Beitragszeit und vom Alter ab; sie werden innerhalb einer Rahmenfrist ausgerichtet (AVIG Art. 9, 27). Sätze und Höchstzahlen nennen wir hier bewusst nicht. Ihre Arbeitslosenkasse rechnet sie verbindlich aus.',
+          'Das Taggeld richtet sich nach dem <strong>versicherten Verdienst</strong>, also dem bisherigen Lohn bis zu einer gesetzlichen Höchstgrenze (AVIG Art. 23). Ein volles Taggeld beträgt <strong>80 Prozent</strong> davon. Nur <strong>70 Prozent</strong> erhalten Sie, wenn alle drei Bedingungen zusammen erfüllt sind: Sie sind gegenüber keinem Kind unter 25 Jahren unterhaltspflichtig, Ihr volles Taggeld liegt über einem gesetzlichen Mindestbetrag (Sie hatten also keinen tiefen versicherten Verdienst), und Sie beziehen keine Rente der IV ab einem Invaliditätsgrad von 40 Prozent. Wer im Arbeitsverhältnis Familienzulagen bekäme, erhält dazu einen Zuschlag in gleicher Höhe, ausser die Zulagen werden weiter ausbezahlt oder eine erwerbstätige Person hat für dasselbe Kind Anspruch darauf (AVIG Art. 22).',
+          'Wie viele Taggelder es höchstens gibt, hängt von der Beitragszeit und vom Alter ab; sie werden innerhalb einer Rahmenfrist von in der Regel zwei Jahren ausgerichtet (AVIG Art. 9). Mit 12 Monaten Beitragszeit sind es höchstens 260 Taggelder, mit 18 Monaten höchstens 400. Höchstens 520 sind es mit mindestens 22 Monaten Beitragszeit, wenn Sie zudem mindestens 55 Jahre alt sind oder eine Rente der IV ab einem Invaliditätsgrad von 40 Prozent beziehen (AVIG Art. 27 Abs. 2). Unter 25 Jahren ohne Unterhaltspflicht gegenüber Kindern sind es höchstens 200 (AVIG Art. 27 Abs. 5bis). Wer von der Beitragszeit befreit ist, erhält höchstens 90; beruht die Befreiung darauf, dass eine IV-Rente weggefallen ist, höchstens 180 (AVIG Art. 27 Abs. 4, 5). Wird Ihre Rahmenfrist in den letzten vier Jahren vor dem Referenzalter der AHV eröffnet und haben Sie die Beitragszeit erfüllt, haben Sie nach der Verordnung Anspruch auf 120 zusätzliche Taggelder; die Rahmenfrist verlängert sich dann bis Ende des Monats vor Beginn der AHV-Rente (AVIG Art. 27 Abs. 3, AVIV Art. 41b). Wie viele es in Ihrem Fall sind, rechnet Ihre Arbeitslosenkasse verbindlich aus.',
           'Vom Taggeld werden wie vom Lohn Beiträge abgezogen, etwa für die AHV (AVIG Art. 22a). Es ist Ersatzeinkommen und wird wie Lohn versteuert (DBG Art. 23 Bst. a).',
         ],
       },
@@ -942,7 +1002,7 @@ export const SEITEN = [
           'Ja, in beschränktem Umfang: Sie haben Anspruch auf kontrollfreie Tage, die Sie vorher beim RAV melden müssen (AVIV Art. 27). Wie viele Ihnen zustehen, sagt Ihr RAV.',
       },
     ],
-    quellen: ['arbeitSwiss'],
+    quellen: ['arbeitSwiss', 'fedlexAvig', 'fedlexAviv'],
     hintergrund: ['kantonsatlas', 'kantone-im-vergleich'],
   },
 
