@@ -1,7 +1,9 @@
 # Erklärseite «Familie und Geld» · Konzept · 30.11.2026
 
 **Stand:** Konzept, nicht gebaut. Gebaut wird erst nach ausdrücklichem Ja von Stebler Studios.
-**Entscheide:** 06.12.2026 Zuschnitt eng, «Kinder und Geld» (offene Frage 1). Fragen 2–6 offen.
+**Entscheide:** 06.12.2026 Zuschnitt eng, «Kinder und Geld» (Frage 1). 07.12.2026 Fragen 2–6 im Auswahl-Dialog
+entschieden, siehe (g). Alle Fragen sind entschieden. **Gebaut wird erst, wenn Stebler Studios ausdrücklich
+«bauen» sagt.**
 **Herkunft:** Kandidat Nr. 4 aus «Wo etwas fehlt» (`docs/entscheide/app-ueberblick-2026-11.md`, Zeile 148):
 Bereich Basis, 24 Verweise im Code, spiegelt die App-Seiten `eo`, `kind`, `heirat`, `trennung`, `adoption`.
 **Gesetzesstand der Prüfung:** Fedlex-Fassungen, per SPARQL am 30.11.2026 als neueste geltende ermittelt und
@@ -305,12 +307,32 @@ aufgreifen; das bleibt hier draussen.
    der Trennung nur der Teil Kinder und Unterhalt. «Heiraten und Trennen» (Name, gemeinsame Steuer, Eheschutz,
    Splitting, Vorsorgeausgleich) ist ein möglicher späterer Kandidat; ob er auf die Liste kommt, ist nicht
    entschieden.
-2. **Adresse:** `/familie/` oder `/kinder-und-geld/`? Einmal gesetzt, wird sie nie mehr verschoben.
-3. **Adoption:** eigener Teil 4 (Vorschlag) oder nur ein Satz in Teil 1, weil sie selten ist?
-4. **Vierte Karte** «Geburts- und Adoptionszulagen» im Atlas: wünschenswert oder nicht?
-5. **Beträge:** wie bei den Vorbildern keine Frankenbeträge im Text (Vorschlag), oder die Bundes-Mindestansätze
-   der Familienzulagen nennen, mit Jahr?
-6. **Sprachen:** wie die Vorbilder zuerst nur deutsch?
+Entschieden am 07.12.2026 von Stebler Studios im Auswahl-Dialog (ihre Antworten in Anführungszeichen):
+
+2. **Adresse: `/familie/`** («/familie/ (Empfohlen)»). Wird nie mehr verschoben.
+3. **Adoption: eigener Teil 4** («Eigener Teil (Empfohlen)»), wie in (b) beschrieben.
+4. **Vierte Karte «Geburts- und Adoptionszulagen je Kanton»: ja, mit bauen** («Ja, mit bauen»). Folgen für den
+   Bau: neue Karte in `scripts/seiten/kantonsatlas.mjs` (Datei des Atlas, nicht der übrigen Erklärseiten), Daten aus
+   der BSV-Tabelle «Arten und Ansätze der Familienzulagen 2026», die der Atlas für die Kinderzulage schon nutzt;
+   Kantone ohne solche Zulage als «keine» zeigen, nicht als Lücke. Eigene Fach- und Datenprüfung. Danach
+   `KARTEN_NAME` und `ZUM_VERSTEHEN.basis` um die Karte ergänzen (nur beschreiben, siehe (d)); in Teil 2 der Seite
+   als Weg. Die Seite wird dadurch später fertig.
+5. **Zahlen: auch die Mindestzulagen, mit Termin** (eigene Antwort: «auch mindestzulagen und termin mit
+   eintragen»). Umsetzung:
+   - Feste Werte aus dem Gesetz stehen im Text: 14 Wochen, 2 Wochen, 98 Tage, 80 Prozent, 3 Monate, 6 Monate
+     (gleiche Linie wie bei «Krank oder verunfallt», Entscheid 06.12.2026).
+   - Dazu in Teil 2 die Bundes-Mindestansätze mit Datum: **Kinderzulage mindestens 215 Franken, Ausbildungszulage
+     mindestens 268 Franken im Monat, gültig seit 1. Januar 2025** (FamZG Art. 5 Abs. 1 und 2; Verordnung vom
+     28. August 2024, AS 2024 493). Mit dem Satz, dass die Kantone mehr zahlen dürfen und die Karte die
+     Kantonswerte zeigt.
+   - **Termin zum Nachführen:** Der Bundesrat passt die Ansätze zusammen mit den AHV-Renten an, wenn die Teuerung
+     seit der letzten Festsetzung mindestens 5 Punkte beträgt (FamZG Art. 5 Abs. 3). Prüfen bei jeder
+     AHV-Rentenanpassung, nächste auf den 1. Januar 2027: vor dem Jahreswechsel in Fedlex nachsehen, ob Art. 5 neue
+     Beträge hat. Die Werte sollen beim Bau aus einer Stelle kommen (wie `MAX_TAGGELD` in `src/data/eoRechner.js`),
+     nicht doppelt im Text stehen.
+   - Den Höchstbetrag des EO-Taggelds (220 Franken, EOG Art. 16f) nennen wir trotzdem nicht im Text; ihn zeigt der
+     Rechner. *Offen, beim Bau kurz nachfragen:* falls «termin mit eintragen» auch diesen Betrag meinte.
+6. **Sprachen: zuerst nur Deutsch** («Zuerst nur Deutsch (Empfohlen)»), wie die übrigen Erklärseiten.
 
 ---
 
