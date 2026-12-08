@@ -3,7 +3,7 @@ import { text, weight, space } from './config/tokens.js';
 import { AblaufContainer, AblaufStep, AblaufLink, EreignisFrist, AblaufFooter, ablaufStyles, ablaufTextFarbe, ohneNummer } from './AblaufSchale.jsx';
 import { plusTage, heuteIso, istVorbei } from './utils/fristen.js';
 import { MietzinsHinweis } from './components/MietzinsHinweis.jsx';
-import { MehrDazu } from './components/ErklaerseiteLink.jsx';
+import { MehrDazu, ErklaerseiteLink } from './components/ErklaerseiteLink.jsx';
 import { lookupPLZ } from './data/plzGemeinde.js';
 import { merkpunktSichern } from './utils/merkliste.js';
 import { useVorlaeufig } from './hooks/vorlaeufigContext.js';
@@ -104,6 +104,8 @@ export const UmzugAblauf = ({ palette, t, data, chapters, onNavigate, datenModus
           ? t('umzug.step1Known', { address: currentAddress })
           : t('umzug.step1Note')),
       onNavigate && React.createElement(AblaufLink, { key: 'b', palette, label: t('umzug.step1Link'), onClick: () => onNavigate('chapter', chapterIdx('wohnen')) }),
+      // 08.12.2026: Rückweg zur Hintergrundseite «Umziehen», wie bei den Abläufen EL, Pensionierung und Todesfall.
+      React.createElement(React.Fragment, { key: 'erklaer' }, React.createElement(ErklaerseiteLink, { palette, t, view: 'umzug' })),
     ] },
 
     // Schritt 2 — An-/Abmelden bei der Gemeinde (14-Tage-Frist), je nach Umzugs-Typ

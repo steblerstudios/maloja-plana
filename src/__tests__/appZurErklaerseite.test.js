@@ -20,14 +20,18 @@ const quelle = (datei) => fs.readFileSync(path.resolve(__dirname, '..', datei), 
 const t = createT({ de }, 'de', 'sie');
 
 describe('Werkzeuge verlinken ihre Erklärseite', () => {
-  it('sieben Werkzeuge, je eine Erklärseite, die es gibt', () => {
-    expect(ERKLAERSEITE).toEqual({ sozialhilfe: '/sozialhilfe/', tax: '/steuern/', premium: '/praemienverbilligung/', praemien: '/krankenkasse/', ergaenzungsleistungen: '/ergaenzungsleistungen/', alv: '/arbeitslosigkeit/', pensionierung: '/ahv-pensionierung/' });
-    for (const pfad of Object.values(ERKLAERSEITE)) {
-      expect(fs.existsSync(path.resolve(process.cwd(), 'public', pfad.slice(1), 'index.html')), pfad).toBe(true);
+  it('neun Werkzeuge und Abläufe, je eine Erklärseite, die es gibt', () => {
+    expect(ERKLAERSEITE).toEqual({ sozialhilfe: '/sozialhilfe/', tax: '/steuern/', premium: '/praemienverbilligung/', praemien: '/krankenkasse/', ergaenzungsleistungen: '/ergaenzungsleistungen/', alv: '/arbeitslosigkeit/', pensionierung: '/ahv-pensionierung/', umzug: '/umziehen/', zusammenziehen: '/umziehen/#zusammenziehen' });
+    for (const ziel of Object.values(ERKLAERSEITE)) {
+      // 08.12.2026: ein Ziel darf auf einen Teil der Seite springen (#anker); der Anker muss dort stehen.
+      const [pfad, anker] = ziel.split('#');
+      const datei = path.resolve(process.cwd(), 'public', pfad.slice(1), 'index.html');
+      expect(fs.existsSync(datei), ziel).toBe(true);
+      if (anker) expect(fs.readFileSync(datei, 'utf8'), ziel).toContain(`id="${anker}"`);
     }
   });
 
-  it.each([['SozialhilfeView.jsx', 'sozialhilfe'], ['TaxCalculator.jsx', 'tax'], ['PremiumSubsidy.jsx', 'premium'], ['PraemienOrientierung.jsx', 'praemien'], ['Ergaenzungsleistungen.jsx', 'ergaenzungsleistungen'], ['AlvRechner.jsx', 'alv'], ['Pensionierung.jsx', 'pensionierung']])(
+  it.each([['SozialhilfeView.jsx', 'sozialhilfe'], ['TaxCalculator.jsx', 'tax'], ['PremiumSubsidy.jsx', 'premium'], ['PraemienOrientierung.jsx', 'praemien'], ['Ergaenzungsleistungen.jsx', 'ergaenzungsleistungen'], ['AlvRechner.jsx', 'alv'], ['Pensionierung.jsx', 'pensionierung'], ['UmzugAblauf.jsx', 'umzug'], ['Zusammenziehen.jsx', 'zusammenziehen']])(
     '%s zeigt den Link', (datei, view) => {
       expect(quelle(datei)).toContain(`ErklaerseiteLink, { palette, t, view: '${view}' }`);
     });
@@ -98,8 +102,8 @@ describe('Werkzeuge verlinken ihre Erklärseite', () => {
       const alle = Object.values(ZUM_VERSTEHEN);
       for (const [href] of alle.flatMap((z) => z.seiten)) expect(fs.existsSync(path.resolve(process.cwd(), 'public', href.slice(1), 'index.html')), href).toBe(true);
       const karten = alle.flatMap((z) => z.karten);
-      // Wohnen seit 20.11.2026 ohne Atlas-Links: Miete und Leerwohnungen stehen als Bilder im Kapitel (Dreier-Set).
-      expect(karten.length).toBe(8);
+      // Wohnen: Miete und Leerwohnungen seit 08.12.2026 zusätzlich als Link (Entscheid Konzept Umziehen, Frage 4).
+      expect(karten.length).toBe(10);
       for (const [href, name] of karten) expect(kopf(href.split('#')[1]), href).toBe(name);
     });
 
@@ -120,10 +124,13 @@ describe('Werkzeuge verlinken ihre Erklärseite', () => {
       expect(html).toContain('href="/kantonsatlas/#karte-el"');
     });
 
-    // Seit 20.11.2026 zeigt das Kapitel Wohnen Miete und Leerwohnungen selbst (Dreier-Set): keine Zeile, keine leere Sektion.
-    it('Wohnen: keine Links mehr, und keine leere Sektion', () => {
+    // Seit 20.11.2026 zeigt das Kapitel Wohnen Miete und Leerwohnungen selbst (Dreier-Set). Seit 08.12.2026 stehen
+    // sie unten trotzdem als Link (Entscheid Stebler Studios), dazu die Erklärseite «Umziehen».
+    it('Wohnen: Umziehen und zwei Karten, auch die Leerwohnungsziffer', () => {
       const html = renderToStaticMarkup(React.createElement(ZumVerstehen, { palette: LIGHT_PALETTE, t, kapitel: 'wohnen' }));
-      expect(html).toBe('');
+      expect(html).toContain('href="/umziehen/"');
+      expect(html).toContain('href="/kantonsatlas/#karte-miete"');
+      expect(html).toContain('href="/kantonsatlas/#karte-leer"');
     });
   });
 

@@ -454,3 +454,36 @@ abgebrochen gelistet, ein Konzept von ihr liegt auf keinem Zweig.» **Das stimmt
 auf `claude/erklaer-mieten-3deaf9` (ich hatte nur die Zweige mit `erklaer-` gezählt, die beim Messen schon da
 waren). Abgeglichen 07.12.2026: Mieten verweist bei Selbst-Kündigen (dort Teil 6/FAQ 5) und bei «später Umziehen»
 auf diese Seite; Anfangsmietzins (OR Art. 270) liegt dort. Keine Widersprüche zu (f).
+
+---
+
+## Gebaut · 08.12.2026
+
+Auf «Bauen» von Stebler Studios (08.12.2026). Hintergrundseite `/umziehen/`, nur Deutsch, wie `/todesfall/`.
+
+- `scripts/seiten/umziehen.mjs` (neun Teile, 20 Quellen, keine Beträge), eingehängt in `scripts/seiten/hintergrund.mjs`;
+  Knopf ins Werkzeug `umziehen: 'umzug'` in `scripts/build-seiten.mjs`; Beta-Tor `src/BetaGate.jsx`; Sitemap gebaut.
+- App: `ERKLAERSEITE.umzug` und `.zusammenziehen` (`/umziehen/#zusammenziehen`), Link im Ablauf Umzug (Schritt 1) und
+  in Zusammenziehen (Schritt 1); `ZUM_VERSTEHEN.wohnen` mit der Seite und den Karten Miete und Leerwohnungsziffer.
+  Die Sitzung «Mieten» hat dieselben zwei Karten-Einträge auf ihrem Zweig; beim Zusammenführen gleicher Inhalt.
+- Ein Satz mit Link am Ende des Vorspanns von `/kantone-im-vergleich/`.
+- App-Texte `umzug.fristHinweis`, `footerFrist`, `step2Text_extra` in fünf Sprachen nachgebessert (Frage 8).
+- Wächter: neu `umziehenSeite.test.js`; angepasst `appZurErklaerseite`, `politsystemSeite`, `wohnenMarktSet`
+  (früher «keine Atlas-Links für Wohnen»), `umzugSchritte`.
+
+**Prüfung am fertigen Text, 08.12.2026** — nichts blockierend, alle Befunde eingearbeitet:
+- `swiss-precision-pruefer`: Fristen und Paragraphen stimmen. Präzisiert: OR 264 («nur dann», Abs. 2), 257e
+  (Bedingung Geld; Herausgabe nach Abs. 3 im Wortlaut), StHG 4b Abs. 2 (Person, nicht Haus; nur Grundstück),
+  Fälligkeit statt Auszahlung, ATSG als Quelle, 267a Abs. 3, KVG 7 Termine genannt, «in der Regel» beim Steuerkanton.
+- `rechts-pruefer`: OR 143 (Solidarität nur durch Erklärung → «oft steht im Vertrag»), Widerspruch Steueramt
+  aufgelöst, AIG Art. 2 (EU/EFTA), «entscheidet das Migrationsamt», KVG 7 Abs. 5 (alte Kasse endet erst mit
+  Bestätigung der neuen), ZGB 378 (Urteilsunfähigkeit) und 360/374 (Vorsorgeauftrag, kein Vertretungsrecht ohne Ehe),
+  Pflichtteile, Kinder «Anerkennung oder Urteil». Wortlaut von KVG 7, OR 143, 257e, 267, AIG 2 und 37, ZGB 261, 360,
+  374, 378 selbst im Fedlex-Volltext nachgelesen.
+- `copy-pruefer`: Fachwörter erklärt (Wochenaufenthalt, Quellensteuer, nichtig), «so bald wie möglich» statt
+  «sofort», eigene Überschrift «Die neue Wohnung», «Witwen- oder Witwerrente», App-Texte kürzer; fr «toute personne»
+  statt «chacun», «exige»/«esige» statt «demande»/«chiede».
+
+Offen für später: rm-Fassung der App-Texte von einer Person mit Romanisch gegenlesen lassen; Zivildienst nicht
+belegt (weggelassen); Revision der Hinterlassenenrenten (Teil 8, AHV) beim nächsten Prüfdatum ansehen.
+Nicht gepusht, nicht deployt.
