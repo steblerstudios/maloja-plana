@@ -186,7 +186,7 @@ describe('EreignisFrist ohne eigene Karten-Texte (alle anderen Abläufe): Satz +
       buttonKey: 'umzug.step2Button', doneKey: 'umzug.step2Done', calendarKey: 'umzug.step2CalendarLink',
       reminderTitle: 'X',
     }));
-    expect(html).toContain('Anmelden bis spätestens ' + formatDE('2099-01-24'));
+    expect(html).toContain('Anmelden in der Regel bis ' + formatDE('2099-01-24'));
     expect(html).toContain('data-frist-karte="offen"');
     expect(html).toContain('>X<');
     expect(html).toContain('bis ' + formatDE('2099-01-24'));

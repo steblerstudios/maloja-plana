@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Strenger als die App-CSP: hier läuft gar kein Skript, und es gibt keine
+       Fremdressourcen. JSON-LD ist kein ausführbares Skript und braucht kein
+       script-src. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <!-- ERZEUGT — nicht von Hand bearbeiten.
+       Quelle: scripts/seiten/umziehen.mjs · Zahlen und Bilder: scripts/seiten/umziehen.mjs (keine Zahlen, keine Bilder)
+       Sprachen + Freigabe: scripts/seiten-sprachen.mjs
+       Generator: scripts/build-seiten.mjs
+       Neu bauen:  node scripts/build-seiten.mjs
+       Prüfen:     node scripts/build-seiten.mjs --pruefen -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <!-- Hintergrundseite, nur Deutsch. Gegengelesen und indexierbar; Übersetzungen gibt es noch keine. -->
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Stebler Studios">
+  <meta name="theme-color" content="#F2F2F0">
+  <title>Umziehen in der Schweiz: was dazugehört — Maloja Plana</title>
+  <meta name="description" content="Wann Sie sich bei der Gemeinde melden, wer die neue Adresse sonst noch braucht, wie Sie aus der alten Wohnung kommen und was sich im neuen Kanton ändert. Mit Bewilligung und ohne Trauschein. In neun Teilen.">
+  <link rel="canonical" href="https://malojaplana.ch/umziehen/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Umziehen in der Schweiz: was dazugehört">
+  <meta property="og:description" content="Wann Sie sich bei der Gemeinde melden, wer die neue Adresse sonst noch braucht, wie Sie aus der alten Wohnung kommen und was sich im neuen Kanton ändert. Mit Bewilligung und ohne Trauschein. In neun Teilen.">
+  <meta property="og:url" content="https://malojaplana.ch/umziehen/">
+  <meta property="og:image" content="https://malojaplana.ch/og-image.png">
+  <meta property="og:locale" content="de_CH">
+  <meta property="og:site_name" content="Maloja Plana">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Umziehen in der Schweiz: was dazugehört">
+  <meta name="twitter:description" content="Wann Sie sich bei der Gemeinde melden, wer die neue Adresse sonst noch braucht, wie Sie aus der alten Wohnung kommen und was sich im neuen Kanton ändert. Mit Bewilligung und ohne Trauschein. In neun Teilen.">
+  <meta name="twitter:image" content="https://malojaplana.ch/og-image.png">
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/lexend-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://malojaplana.ch/umziehen/#webpage",
+        "url": "https://malojaplana.ch/umziehen/",
+        "name": "Umziehen in der Schweiz: was dazugehört",
+        "description": "Wann Sie sich bei der Gemeinde melden, wer die neue Adresse sonst noch braucht, wie Sie aus der alten Wohnung kommen und was sich im neuen Kanton ändert. Mit Bewilligung und ohne Trauschein. In neun Teilen.",
+        "inLanguage": "de-CH",
+        "isPartOf": {
+          "@id": "https://malojaplana.ch/#website"
+        },
+        "publisher": {
+          "@id": "https://malojaplana.ch/#org"
+        },
+        "about": {
+          "@id": "https://malojaplana.ch/#app"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://malojaplana.ch/umziehen/#krume",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Maloja Plana",
+            "item": "https://malojaplana.ch/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Umziehen",
+            "item": "https://malojaplana.ch/umziehen/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    *{ margin:0; padding:0; box-sizing:border-box }
+    @font-face{ font-family:'Lexend'; src:url('/fonts/lexend-latin-400-normal.woff2') format('woff2');
+      font-weight:400; font-display:swap }
+    @font-face{ font-family:'Lexend'; src:url('/fonts/lexend-latin-600-normal.woff2') format('woff2');
+      font-weight:600; font-display:swap }
+    /* Gruppe E, Gestaltung B (12.11.2026): Titel in Hanken Grotesk wie die Startseite (Brand Book §3),
+       die Datei liegt schon unter /fonts/. Alles andere bleibt Lexend. */
+    @font-face{ font-family:'Hanken Grotesk'; src:url('/fonts/hanken-grotesk-latin-600-normal.woff2') format('woff2');
+      font-weight:600; font-display:swap }
+    /* Gestaltung C: ein Gold, ein Leise-Ton — dieselben Werte wie website/index.html.
+       --sand ist die Fläche (Knopf), --sand-tief die Schrift (Links), hell 7A5F30, dunkel C4A06A. */
+    :root{ --bg:#F2F2F0; --flaeche:#FBFBFA; --text:#24262A; --leise:#575B61;
+           --rand:#E0DDD8; --sand:#C4A06A; --sand-tief:#7A5F30; --auf-sand:#2A2620 }
+    @media (prefers-color-scheme: dark){
+      :root{ --bg:#22211F; --flaeche:#2A2927; --text:#E8E6E1; --leise:#A8A5A0;
+             --rand:#3A3936; --sand:#C4A06A; --sand-tief:#C4A06A; --auf-sand:#2A2620 }
+      html{ color-scheme:dark }
+    }
+    body{ background:var(--bg); color:var(--text); line-height:1.65;
+      font-family:'Lexend',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+      -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; font-kerning:normal }
+    .rahmen{ max-width:680px; margin:0 auto; padding:0 24px }
+    a{ color:var(--sand-tief); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:2px }
+    /* Hover ohne Farbwechsel: Salbei #7E9F8C hatte auf #F2F2F0 nur 2.6:1 (WCAG 1.4.3 verlangt 4.5:1).
+       Die Rückmeldung kommt über die dickere Unterstreichung. */
+    a:hover{ text-decoration-thickness:2px }
+    header{ padding:24px 0 0 }
+    /* Gruppe D (11.11.2026): Trefferfläche ≥ 44 px. Gruppe E, C: Bildmarke 28 px wie auf der Startseite. */
+    .marke{ display:inline-flex; align-items:center; gap:10px; min-height:44px; font-weight:600; text-decoration:none;
+      font-size:16px; color:var(--text) }
+    .marke svg{ height:28px; width:auto; flex:none }
+    nav.krume{ font-size:13px; color:var(--leise); margin-top:16px }
+    main{ padding:8px 0 16px }
+    /* Gestaltung B: Grössen nur von der Skala 13 · 15 · 16 · 19 · 23 · 28 · 36 (Brand Book §7a). */
+    h1, h2, h3{ font-family:'Hanken Grotesk','Lexend',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-weight:600 }
+    h1{ font-size:36px; line-height:1.2; margin:16px 0 12px; letter-spacing:-0.015em }
+    .vorspann{ font-size:19px; color:var(--text); margin-bottom:8px }
+    h2{ font-size:23px; line-height:1.3; margin:48px 0 12px; letter-spacing:-0.005em }
+    h3{ font-size:19px; line-height:1.35; margin:24px 0 8px }
+    p{ margin-bottom:16px }
+    ul{ margin:0 0 16px 24px } li{ margin-bottom:8px }
+    /* Gestaltung D: Karte 12 px Ecke, innen 32 (am Handy 24), Abstand 32. */
+    .karte{ background:var(--flaeche); border:1px solid var(--rand); border-radius:12px;
+      padding:32px; margin:32px 0 }
+    .karte p:last-child{ margin-bottom:0 }
+    .weiter{ list-style:none; margin:16px 0 0; padding:0 }
+    .weiter li{ margin-bottom:12px }
+    .weiter a{ font-weight:600; text-decoration:none }
+    .weiter a:hover{ text-decoration:underline }
+    .weiter span{ display:block; font-size:15px; color:var(--leise); font-weight:400 }
+    /* Knopf 10 px Ecke, 44 px hoch (Brand Book §7a, «6 px» überholt am 06.11.). */
+    .knopf{ display:inline-flex; align-items:center; min-height:44px; background:var(--sand); color:var(--auf-sand);
+      text-decoration:none; padding:12px 24px; border-radius:10px; font-weight:600; font-size:15px; margin-top:4px }
+    .knopf:hover{ filter:brightness(1.05) }
+    .hinweis{ font-size:13px; color:var(--leise); margin:0 0 4px }
+    .leise{ font-size:13px; color:var(--leise) }
+    .vorbehalt{ font-size:15px; color:var(--leise); border-left:2px solid var(--rand);
+      padding-left:16px; margin:32px 0 }
+    footer{ border-top:1px solid var(--rand); margin-top:48px; padding:24px 0 64px;
+      font-size:13px; color:var(--leise) }
+    footer a{ color:var(--leise) }
+    /* Tippziele 44 px ohne neue Zeilenhöhe (Gruppe E, U8): Polster an Inline-Links verändert die Zeile nicht,
+       vergrössert aber die Fläche. 13 px Schrift × 1.65 ≈ 21 px + 2 × 12 px = 45 px. Wie footer a der Startseite. */
+    footer a, nav.krume a{ padding:12px 2px }
+    .marke{ padding:12px 0; margin:-12px 0 }
+    footer p{ margin-bottom:8px }
+    /* Sprachumschalter — leise, am Ende, nie als Hauptnavigation. */
+    footer .sprachen{ margin-top:16px }
+    footer .sprachen a{ text-decoration:underline }
+    footer .sprachen span[aria-current]{ color:var(--text); font-weight:600 }
+    /* Nur sichtbar, solange eine Sprache nicht gegengelesen ist. Ruhig, aber
+       nicht übersehbar: wer hier liest, soll wissen, woran er ist. Hinweisstreifen: 6 px (kleinste Rolle). */
+    .entwurf{ border:1px solid var(--sand); border-radius:6px; padding:12px 16px;
+      margin-bottom:24px; font-size:15px; color:var(--leise); background:var(--flaeche) }
+    /* Nach der Freigabe: nur noch die Angabe, welche Fassung gilt. Leise. */
+    .verbindlich{ margin-bottom:24px; font-size:13px; color:var(--leise) }
+    /* Kantonsliste auf der Hauptseite: zweispaltig, solange Platz ist (24 Einträge). */
+    ul.kantone{ columns:2; column-gap:32px }
+    ul.kantone li{ break-inside:avoid }
+    @media (max-width:600px){ h1{ font-size:28px } .vorspann{ font-size:16px } h2{ font-size:19px; margin-top:32px }
+      .karte{ padding:24px } ul.kantone{ columns:1 } }
+    /* ─── Hintergrundseite · Maloja-Stil ───────────────────────────────────
+       Überschriften in Hanken Grotesk (Markenhandbuch §3), Lesetext Lexend.
+       Bereichsfarbe Heidelbeere (Versicherungen, data/lebensbereiche.js):
+       --heidel für Grafik, --heidel-text (= skyDeep) für Text, beide AA. */
+    @font-face{ font-family:'Hanken Grotesk'; src:url('/fonts/hanken-grotesk-latin-600-normal.woff2') format('woff2');
+      font-weight:600; font-display:swap }
+    @font-face{ font-family:'Hanken Grotesk'; src:url('/fonts/hanken-grotesk-latin-700-normal.woff2') format('woff2');
+      font-weight:700; font-display:swap }
+    :root{ --heidel:#6787A5; --heidel-text:#4A6A88; --heidel-hauch:#E9EEF3;
+           --hl-plate:#FBFBFA; --hl-hi:#4A6A88; --hl-edge:#8A877F; --hl-mid:#C6C2BA; --hl-lo:#E2DFD9 }
+    @media (prefers-color-scheme: dark){
+      :root{ --heidel:#86A6C2; --heidel-text:#8CAAC6; --heidel-hauch:#2A3038;
+             --hl-plate:#2A2927; --hl-hi:#8CAAC6; --hl-edge:#7A766F; --hl-mid:#4D4A45; --hl-lo:#3A3936 }
+    }
+    h1,h2,h3{ font-family:'Hanken Grotesk','Lexend',-apple-system,sans-serif }
+    h1{ font-weight:700; font-size:36px; line-height:1.15; letter-spacing:-0.015em }
+    h2{ font-size:24px; font-weight:600; margin:56px 0 12px; line-height:1.25 }
+    h2 .nr{ display:inline-block; min-width:1.6em; color:var(--heidel-text) }
+    h3{ font-size:18px; font-weight:600; margin:28px 0 6px }
+    /* Kicker in Normalschrift wie in der App (Fassung 9, F9-A4, Stebler Studios 05.11.2026). */
+    .kicker{ font-size:13px; font-weight:600; color:var(--heidel-text); margin:18px 0 0 }
+    .stand{ font-size:14px; color:var(--leise); margin:0 0 4px }
+    h2[tabindex]:focus{ outline:none }
+    a:focus-visible, .knopf:focus-visible, summary:focus-visible{ outline:2px solid var(--text); outline-offset:2px }
+
+    /* Inhaltsverzeichnis: acht Fragen als ruhige, nummerierte Karte. */
+    nav.inhalt{ background:var(--flaeche); border:1px solid var(--rand); border-radius:16px; padding:18px 20px; margin:24px 0 8px }
+    nav.inhalt p{ margin:0 0 8px; font-size:13px; font-weight:600; color:var(--leise) }
+    nav.inhalt ol{ list-style:none; margin:0; padding:0; counter-reset:frage; columns:2 260px; column-gap:24px }
+    nav.inhalt li{ counter-increment:frage; margin:0; break-inside:avoid; display:flex; align-items:center; gap:10px; font-size:15px }
+    nav.inhalt li::before{ content:counter(frage); color:var(--heidel-text); font-weight:600; min-width:1em }
+    /* Gruppe D: Einträge ≥ 44 px Trefferfläche (vorher 25 px). */
+    nav.inhalt a{ text-decoration:none; display:inline-flex; align-items:center; min-height:44px } nav.inhalt a:hover{ text-decoration:underline }
+
+    .merke{ background:var(--heidel-hauch); border-radius:10px; padding:14px 18px; margin:22px 0 }
+
+    /* Tabellen */
+    /* position:relative hält auch absolut gesetzte Vorlese-Texte im Schiebebereich (sonst dehnen sie die Seite). */
+    .tabelle{ overflow-x:auto; margin:12px 0 18px; position:relative }
+    .tabelle[tabindex]:focus-visible{ outline:2px solid var(--text); outline-offset:2px }
+    table{ border-collapse:collapse; width:100%; font-size:15px; font-variant-numeric:tabular-nums }
+    caption{ text-align:left; font-size:14px; color:var(--leise); padding-bottom:6px }
+    th,td{ text-align:left; vertical-align:top; padding:8px 10px 8px 0; border-bottom:1px solid var(--rand) }
+    th{ font-weight:600 } th[scope="row"]{ font-weight:400 }
+    td.n,th.n{ text-align:right; white-space:nowrap }
+    .sr-only{ position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+    /* Zahlenansicht: Balken in der Tabelle, Fläche in Heidelbeere, ab null. */
+    .zahlen td.balken{ width:42%; padding-right:12px; vertical-align:middle }
+    .zahlen td.balken span{ display:block; height:10px; border-radius:3px; background:var(--heidel) }
+    /* Zweite Reihe (z. B. «nach Verbilligung»): gleiche Farbe, als Umriss — Form statt Farbe. */
+    .zahlen td.balken span.b1{ margin-top:3px; background:transparent; border:1.5px solid var(--heidel-text); height:8px }
+    .zahlen tr.ch th, .zahlen tr.ch td, .breit tr.ch th, .breit tr.ch td{ font-weight:600; border-top:1.5px solid var(--leise) }
+    .legende span{ display:inline-block; width:18px; height:9px; border-radius:2px; vertical-align:middle; margin-right:4px }
+    .legende span.b0{ background:var(--heidel) } .legende span.b1{ border:1.5px solid var(--heidel-text) }
+    .tabelle.breit table{ min-width:760px; font-size:14px } .tabelle.breit th[scope="col"]{ vertical-align:bottom }
+    .tabelle.zahlen:focus-visible, .tabelle.breit:focus-visible, .tabelle[role="region"]:focus-visible{ outline:2px solid var(--text); outline-offset:2px }
+    /* Breite Tabelle: die Kantonsspalte bleibt beim Verschieben stehen. */
+    .tabelle.breit th[scope="row"], .tabelle.breit tr > th:first-child{ position:sticky; left:0; background:var(--bg); z-index:1 }
+    @media (max-width:600px){ .zahlen th[scope="row"]{ white-space:normal } }
+    /* Kontrastmodus und Druck: Balken nicht nur als Hintergrund. */
+    @media (forced-colors:active){ .zahlen td.balken span.b0, .legende span.b0{ background:CanvasText; forced-color-adjust:none } }
+    .zahlen td.balken span, .legende span{ -webkit-print-color-adjust:exact; print-color-adjust:exact }
+    .zahlen th[scope="row"]{ white-space:nowrap }
+    @media (max-width:600px){ .zahlen td.balken{ width:30% } }
+
+    /* Abbildungen: Karte wie in der App — «Abb. n» oben links, Kurztitel oben
+       rechts, der Wert unten rechts; im Bild selbst steht kein Text. */
+    .abb{ margin:22px 0 26px }
+    .abb-karte{ background:var(--flaeche); border:1px solid var(--rand); border-radius:16px; padding:12px 16px 10px }
+    .abb-kopf,.abb-fuss{ display:flex; justify-content:space-between; gap:12px; margin:0; font-size:13px; color:var(--leise) }
+    .abb-fuss{ justify-content:flex-end }
+    .abb-wert{ color:var(--text); font-variant-numeric:tabular-nums }
+    .abb-bild svg{ display:block; width:100%; height:auto; max-height:460px; margin:4px auto }
+    .abb figcaption{ font-size:14px; color:var(--leise); margin-top:8px }
+    .abb figcaption strong{ color:var(--text); font-weight:600 }
+    .abb details{ margin-top:10px; font-size:15px } .abb summary{ cursor:pointer; color:var(--heidel-text) }
+    .abb{ container-type:inline-size }
+    details.bewegt{ margin-top:6px }
+    details.bewegt summary{ padding:12px 0; color:var(--heidel-text); font-weight:600; cursor:pointer }
+    details.bewegt iframe{ display:block; width:100%; border:0; border-radius:16px; height:calc(100cqi * 0.8 + 96px) }
+    details.bewegt.iso iframe{ height:calc(100cqi * 0.78 + 44px) }
+    p.bewegt{ margin:10px 0 0; font-size:15px }
+    p.bewegt a{ display:inline-block; padding:10px 0; color:var(--heidel-text); font-weight:600; text-underline-offset:3px }
+    p.bewegt .leise{ margin-left:8px; font-size:13px }
+
+    /* Strichfiguren (Hairline): eine Linie, Flächen in der Kartenfarbe, das
+       hervorgehobene Teil in Heidelbeere. Regeln nach dem Hairline-Kernel (MIT). */
+    .hl svg :where(path,polygon,ellipse,line){ fill:var(--hl-plate); stroke:var(--hl-mid); stroke-width:.9;
+      vector-effect:non-scaling-stroke; stroke-linejoin:round; stroke-linecap:round }
+    .hl svg .nf{ fill:none } .hl svg .fo{ stroke:none }
+    .hl svg .sil{ stroke:var(--hl-edge) } .hl svg .hi{ stroke:var(--hl-hi); stroke-width:1.3 } .hl svg .lo{ stroke:var(--hl-lo) }
+    .hl svg .dash{ stroke-dasharray:1 3 } .hl svg .dot{ stroke:none; fill:var(--hl-hi) }
+    .hl svg .dot.m{ fill:var(--hl-edge) } .hl svg .dot.off{ fill:var(--hl-lo) } .hl svg .ghost path{ fill:none; stroke:var(--hl-mid) }
+
+    /* Isometrische Figur (Anatomy): vier Töne, Granit statt Grau. Regeln nach iso.css (MIT). */
+    .iso{ --anatomy-paper:#FBFBFA; --anatomy-face:#FFFFFF; --anatomy-top:#FFFFFF;
+      --anatomy-shade-0:#DCD9D3; --anatomy-shade-1:#E5E2DC; --anatomy-shade-2:#EDEBE6; --anatomy-shade-3:#F4F3EF;
+      --anatomy-lit-top:#FFFFFF; --anatomy-lit-shade:#E9EEF3;
+      --anatomy-hi:#24262A; --anatomy-mid:#8A877F; --anatomy-lo:#B5B1A9; --anatomy-faint:#D6D3CC; --anatomy-lit:#4A6A88;
+      --anatomy-halo:#8A877F; --anatomy-halo-opacity:.28; --anatomy-dot:#3A3936; --anatomy-weight:.6px }
+    @media (prefers-color-scheme: dark){
+      .iso{ --anatomy-paper:#2A2927; --anatomy-face:#33322F; --anatomy-top:#34332F;
+        --anatomy-shade-0:#262523; --anatomy-shade-1:#292826; --anatomy-shade-2:#2D2C29; --anatomy-shade-3:#31302C;
+        --anatomy-lit-top:#3A4048; --anatomy-lit-shade:#323840;
+        --anatomy-hi:#E6E3DC; --anatomy-mid:#8E8A82; --anatomy-lo:#5E5B55; --anatomy-faint:#45433F; --anatomy-lit:#8CAAC6;
+        --anatomy-halo:#000000; --anatomy-halo-opacity:.5; --anatomy-dot:#E6E3DC }
+    }
+    .iso svg .iso-fill{ fill:var(--anatomy-paper); stroke:none }
+    .iso svg .iso-solid[data-lit]>.iso-fill{ fill:var(--anatomy-face) }
+    .iso svg .iso-shade,.iso svg .iso-top{ stroke:none }
+    .iso svg .iso-shade[data-shade="0"]{ fill:var(--anatomy-shade-0) } .iso svg .iso-shade[data-shade="1"]{ fill:var(--anatomy-shade-1) }
+    .iso svg .iso-shade[data-shade="2"]{ fill:var(--anatomy-shade-2) } .iso svg .iso-shade[data-shade="3"]{ fill:var(--anatomy-shade-3) }
+    .iso svg .iso-top{ fill:var(--anatomy-top) }
+    .iso svg .iso-solid[data-lit]>.iso-top{ fill:var(--anatomy-lit-top) } .iso svg .iso-solid[data-lit]>.iso-shade{ fill:var(--anatomy-lit-shade) }
+    .iso svg .iso-solid[data-lit]>.iso-edge{ stroke:var(--anatomy-lit) }
+    .iso svg .iso-halo{ fill:var(--anatomy-halo); stroke:none; filter:blur(9px); opacity:var(--anatomy-halo-opacity); transform:translateY(3px) }
+    .iso svg .iso-line{ fill:none; stroke:var(--anatomy-lo); stroke-width:var(--anatomy-weight); stroke-linecap:round; stroke-linejoin:round }
+    .iso svg .iso-line[data-tone="hi"]{ stroke:var(--anatomy-hi) } .iso svg .iso-line[data-tone="mid"]{ stroke:var(--anatomy-mid) }
+    .iso svg .iso-line[data-tone="lo"]{ stroke:var(--anatomy-lo) } .iso svg .iso-line[data-tone="faint"]{ stroke:var(--anatomy-faint) }
+    .iso svg .iso-line[data-tone="lit"]{ stroke:var(--anatomy-lit) }
+    .iso svg .iso-line[data-dotted]{ stroke-dasharray:.01 3.5; stroke-width:1 } .iso svg .iso-line[data-dashed]{ stroke-dasharray:3 3 }
+    .iso svg .iso-dots circle{ fill:var(--anatomy-dot); stroke:none; opacity:.32 }
+    .iso svg .iso-dots[data-tone="hi"] circle{ opacity:.85 } .iso svg .iso-dots[data-tone="mid"] circle{ opacity:.45 }
+    .iso svg .iso-dots[data-tone="lo"] circle{ opacity:.22 } .iso svg .iso-dots[data-tone="faint"] circle{ opacity:.12 }
+
+    /* Belege: hochgestellte Nummer, Sprung zur Quelle und zurück. */
+    /* Trefferfläche grösser als die Ziffer (a11y-Prüfung 04.11.2026), ohne die Zeile zu sprengen. */
+    sup.beleg{ font-size:.75em; line-height:0; vertical-align:super; margin-left:1px }
+    /* Unterstrichen schon im Ruhezustand (WCAG 1.4.1): --heidel-text hat gegen den
+       Fliesstext nur 2.68:1 (hell) bzw. 1.94:1 (dunkel), unter den 3:1, die eine reine
+       Farbunterscheidung bräuchte. Dünn und mit Abstand, damit die Ziffer ruhig bleibt;
+       beim Überfahren verdickt sie sich wie bei allen Links. */
+    sup.beleg a{ display:inline-block; min-width:24px; padding:10px 4px; margin:-10px -6px; text-align:center;
+      text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:2px;
+      color:var(--heidel-text); font-weight:600 }
+    sup.beleg a:hover{ text-decoration-thickness:2px }
+    /* Komma nur zwischen direkt aufeinanderfolgenden Belegen (Klasse «folge», gesetzt in
+       belegeSetzen). «sup + sup» griff auch über Text hinweg (Befund 05.11.2026). */
+    sup.beleg.folge::before{ content:","; color:var(--leise) }
+    :target{ scroll-margin-top:24px }
+    ol.quellen{ list-style:none; margin:8px 0 18px; padding:0 }
+    ol.quellen li{ display:grid; grid-template-columns:2.2em 1fr; gap:0 10px; padding:12px 0; border-bottom:1px solid var(--rand) }
+    ol.quellen li:target{ background:var(--heidel-hauch); border-radius:10px }
+    ol.quellen li:target .q-her, ol.quellen li:target .q-zurueck, ol.quellen li:target .q-art{ color:var(--text) }
+    .q-nr{ font-family:'Hanken Grotesk','Lexend',sans-serif; font-weight:600; color:var(--heidel-text); text-align:right; padding-top:1px }
+    .q-titel{ margin:0; font-weight:600 } .q-titel a{ text-underline-offset:3px }
+    .q-her{ margin:2px 0 0; font-size:14px; color:var(--leise) }
+    .q-belegt{ margin:4px 0 0; font-size:14px }
+    .q-zurueck{ margin:4px 0 0; font-size:13px; color:var(--leise) }
+    .q-zurueck a{ display:inline-block; min-width:24px; padding:8px 4px; margin:-8px 0; text-align:center;
+      color:var(--heidel-text); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:2px }
+    /* Gleicher Grund wie bei sup.beleg: gegen den leisen Text davor nur 1.10:1 / 1.01:1. */
+    .q-zurueck a:hover{ text-decoration-thickness:2px }
+    .q-art{ display:inline-block; font-size:12px; border:1px solid var(--rand); border-radius:6px; padding:0 6px; margin-left:6px; color:var(--leise) }
+    .anhang{ background:var(--flaeche); border:1px solid var(--rand); border-radius:16px; padding:16px 20px; margin:20px 0 }
+    .anhang h3{ margin-top:0 } .anhang p{ font-size:14px; color:var(--leise) }
+    @media (max-width:600px){ h1{ font-size:28px } h2{ font-size:21px } .abb-karte{ padding:10px 10px 8px } }
+    .schicht-bild{ margin:14px 0 0 } .schicht-bild .abb{ margin:0 }
+    .schicht-kurz{ font-size:20px; line-height:1.45; margin:16px 0 10px; font-weight:500 }
+    details.schicht-mehr{ border-top:1px solid var(--rand); border-bottom:1px solid var(--rand); margin:14px 0 }
+    details.schicht-mehr > summary{ padding:12px 0; min-height:44px; box-sizing:border-box; color:var(--heidel-text); font-weight:600; cursor:pointer }
+    details.schicht-mehr[open] > summary{ border-bottom:1px solid var(--rand); margin-bottom:6px }
+    nav.wege{ display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 0 }
+    a.weg{ display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 16px; border:1px solid var(--rand);
+           border-radius:10px; background:var(--flaeche); text-decoration:none; font-size:15px; color:var(--text) }
+    a.weg:hover{ border-color:var(--heidel) } a.weg span{ color:var(--heidel-text) }
+    .kern{ background:var(--flaeche); border:1px solid var(--rand); border-radius:16px; padding:16px 18px }
+    .kern .paar{ display:flex; flex-wrap:wrap; gap:8px 40px } .kern .paar p{ margin:0; font-size:15px }
+    .kern .zahl{ display:block; font-family:'Hanken Grotesk','Lexend',sans-serif; font-size:44px; font-weight:700; line-height:1.1; color:var(--heidel-text); margin:0 }
+    .kern .unter{ font-size:14px; color:var(--leise); margin:6px 0 0 }
+    ul.stab{ list-style:none; margin:0; padding:0 }
+    ul.stab li{ display:grid; grid-template-columns:minmax(0,9em) minmax(0,1fr) 4.5em; gap:10px; align-items:center; padding:5px 0; font-size:15px }
+    ul.stab li i{ display:block; height:12px; border-radius:3px; background:var(--heidel); -webkit-print-color-adjust:exact; print-color-adjust:exact }
+    ul.stab li b{ font-weight:400; text-align:right; font-variant-numeric:tabular-nums }
+    .zeit{ list-style:none; margin:0; padding:16px 18px; display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px }
+    .kern .zeit{ padding:10px 0 0 }
+    ul.chips{ display:flex; flex-wrap:wrap; gap:8px; list-style:none; margin:0; padding:0 }
+    ul.chips li{ margin:0; border:1px solid var(--rand); background:var(--bg); border-radius:10px; padding:6px 12px; font-size:15px }
+    .kern .dann{ font-family:'Hanken Grotesk','Lexend',sans-serif; font-size:20px; font-weight:600; color:var(--heidel-text); margin:12px 0 0 }
+    .formel{ display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:8px 10px; margin:0 }
+    @media (max-width:600px){ .formel{ grid-template-columns:1fr } .formel .op{ text-align:center } }
+    .formel .glied{ border:1px solid var(--rand); background:var(--bg); border-radius:10px; padding:8px 12px; font-size:15px }
+    .formel .glied strong{ display:block; font-family:'Hanken Grotesk','Lexend',sans-serif; color:var(--heidel-text) }
+    .formel .op{ font-size:20px; color:var(--leise) }
+    .irrtum{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin:0; padding:0; list-style:none }
+    .irrtum li{ background:var(--flaeche); border:1px solid var(--rand); border-radius:16px; padding:14px 16px }
+    .irrtum .falsch{ display:block; color:var(--leise); text-decoration:line-through; text-decoration-thickness:1.5px }
+    .irrtum .richtig{ display:block; margin-top:6px; font-weight:600 }
+    .zeit li{ border-top:3px solid var(--heidel); padding:8px 0 0 }
+    .zeit .jahr{ display:block; hyphens:auto; overflow-wrap:break-word; font-family:'Hanken Grotesk','Lexend',sans-serif; font-size:24px; font-weight:700; color:var(--heidel-text) }
+    .zeit .was{ font-size:15px }
+    @media (forced-colors:active){ ul.stab li i{ background:CanvasText; forced-color-adjust:none } .zeit li{ border-top-color:CanvasText } }
+    :root{ --heidel:#6C8343; --heidel-text:#5A6E36; --heidel-hauch:#EDF1E4 }
+    @media (prefers-color-scheme: dark){ :root{ --heidel:#9DBA6A; --heidel-text:#B4CD8A; --heidel-hauch:#2C3025 } }
+  </style>
+</head>
+<body>
+  <div class="rahmen">
+    <header>
+      <a class="marke" href="/"><svg viewBox="0 0 500 540" aria-hidden="true"><path d="M 0 190 C 0 169 7 152 22 138 L 89 78 C 102 66 119 65 131 78 C 177 122 206 136 270 153 C 299 163 321 172 302 193 C 284 208 228 224 182 242 C 128 264 92 294 92 330 L 92 467 C 92 529 0 529 0 468 Z" fill="currentColor"/><path d="M 176 92 L 265 7 C 278 -4 294 -3 307 10 L 392 110 C 405 101 421 96 434 110 L 479 154 C 493 168 500 186 500 205 L 500 280 C 455 234 433 196 379 175 C 335 157 282 143 240 127 C 216 118 194 105 176 92 Z" fill="currentColor"/><path d="M 200 331 C 200 286 269 248 322 242 C 410 230 500 278 500 349 C 500 414 431 467 328 467 L 328 375 C 328 345 275 312 275 351 L 275 529 C 275 562 200 563 200 517 Z" fill="currentColor"/></svg>Maloja&nbsp;Plana</a>
+      <nav class="krume" aria-label="Sie sind hier">
+        <a href="/">Start</a> › Umziehen
+      </nav>
+    </header>
+
+    <main>
+      <p class="kicker">Umziehen</p>
+      <h1>Umziehen in der Schweiz: was dazugehört</h1>
+      <p class="vorspann">Ein Umzug ist mehr als Kisten tragen. Die Gemeinde muss wissen, wo Sie wohnen, weil vieles daran hängt: welcher Kanton Ihre Steuern erhebt, welche Prämie Sie zahlen, wo Sie abstimmen. Diese Seite zeigt, was wann zu tun ist und warum, und was sich ändert, wenn Sie in einen anderen Kanton ziehen oder mit jemandem zusammenziehen.</p>
+      <p class="stand"><strong>Stand der Zahlen:</strong> keine Beträge auf dieser Seite. Gesetze in der im Dezember 2026 geltenden Fassung; Seiten von ch.ch und der Post gelesen am 6. Dezember 2026.</p>
+      <p class="hinweis">Orientierung, keine Rechtsberatung. Wie die Anmeldung genau läuft, sagt Ihre Gemeinde.</p>
+      <nav class="inhalt" aria-label="Inhalt dieser Seite">
+        <p>Neun Teile</p>
+        <ol role="list">
+          <li><a href="#gemeinde">Warum muss ich mich bei der Gemeinde melden?</a></li>
+          <li><a href="#online">Geht das auch online?</a></li>
+          <li><a href="#adresse">Wer muss die neue Adresse noch wissen?</a></li>
+          <li><a href="#kuendigen">Wie komme ich aus der alten Wohnung heraus?</a></li>
+          <li><a href="#abgabe">Was passiert bei der Wohnungsabgabe und mit der Kaution?</a></li>
+          <li><a href="#kanton">Was ändert sich, wenn ich den Kanton wechsle?</a></li>
+          <li><a href="#bewilligung">Ich habe eine Bewilligung L, B oder C — darf ich einfach umziehen?</a></li>
+          <li><a href="#zusammenziehen">Wir ziehen zusammen, ohne zu heiraten — was gilt?</a></li>
+          <li><a href="#fragen">Häufige Fragen</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="gemeinde" tabindex="-1"><span class="nr">1</span> Warum muss ich mich bei der Gemeinde melden?</h2>
+      <div class="schicht-bild"><ol class="zeit kern" role="list" aria-label="Was wann ansteht">
+        <li><span class="jahr">Vorher</span><span class="was">die alte Wohnung fristgerecht kündigen (Teil 4)</span></li>
+        <li><span class="jahr">Umzugstag</span><span class="was">Wohnung abgeben (Teil 5)</span></li>
+        <li><span class="jahr">14 Tage</span><span class="was">in der Regel: bei der neuen Gemeinde anmelden, bei der alten abmelden</span></li>
+        <li><span class="jahr">Danach</span><span class="was">die neue Adresse überall nachführen (Teil 3)</span></li>
+      </ol></div>
+      <p class="schicht-kurz">Melden Sie sich in der Regel innert 14 Tagen nach dem Umzug bei der neuen Gemeinde an und bei der alten ab.<sup class="beleg"><a href="#quelle-chch" id="beleg-chch-1" aria-label="Quelle 1">1</a></sup><sup class="beleg folge"><a href="#quelle-rhg" id="beleg-rhg-1" aria-label="Quelle 2">2</a></sup></p>
+      <details class="schicht-mehr">
+        <summary>Ausführlich lesen, mit Ausnahmen und Quellen</summary>
+        <p>Jede Gemeinde führt ein Einwohnerregister. Daraus erfahren andere Stellen, wo Sie wohnen, zum Beispiel das Stimmregister. Damit das Register stimmt, verlangt der Bund von den Kantonen, dass sich alle innert 14 Tagen nach dem Umzug melden.<sup class="beleg"><a href="#quelle-rhg" id="beleg-rhg-2" aria-label="Quelle 2">2</a></sup> Wie die Meldung genau läuft, regeln Kanton und Gemeinde.</p>
+        <p>In der Regel melden Sie sich innert 14 Tagen bei der neuen Gemeinde an und bei der alten ab. Ziehen Sie innerhalb derselben Gemeinde um, teilen Sie der Einwohnerkontrolle die neue Adresse mit.<sup class="beleg"><a href="#quelle-chch" id="beleg-chch-2" aria-label="Quelle 1">1</a></sup></p>
+        <p>Was Sie mitbringen müssen, sagt die Gemeinde; meist sind es ein Ausweis und der Mietvertrag.<sup class="beleg"><a href="#quelle-chch" id="beleg-chch-3" aria-label="Quelle 1">1</a></sup></p>
+        <p class="merke"><strong>Zu spät?</strong> Melden Sie sich so bald wie möglich an. Die Gemeinde sagt Ihnen, was nun gilt.</p>
+      </details>
+      <nav class="wege" aria-label="Weiter von: Warum muss ich mich bei der Gemeinde melden?"><a class="weg" href="/app/?beispiel#/umzug"><span aria-hidden="true">→</span> Umzug Schritt für Schritt (App)</a><a class="weg" href="#online"><span aria-hidden="true">→</span> Online melden</a></nav>
+
+      <h2 id="online" tabindex="-1"><span class="nr">2</span> Geht das auch online?</h2>
+      <div class="schicht-bild"></div>
+      <p class="schicht-kurz">Viele Gemeinden nehmen den Umzug online über eUmzugCH an. Ob Ihre dabei ist, zeigt die Seite nach Eingabe der Adresse.<sup class="beleg"><a href="#quelle-eumzug" id="beleg-eumzug-1" aria-label="Quelle 3">3</a></sup><sup class="beleg folge"><a href="#quelle-chch" id="beleg-chch-4" aria-label="Quelle 1">1</a></sup></p>
+      <details class="schicht-mehr">
+        <summary>Ausführlich lesen, mit Ausnahmen und Quellen</summary>
+        <p>Mit eUmzugCH melden Sie den Wohnortwechsel online, ohne auf die Gemeinde zu gehen. Das Angebot ist für Erwachsene gedacht, die selbst Verträge abschliessen dürfen, und nicht für Wochenaufenthalterinnen und Wochenaufenthalter.<sup class="beleg"><a href="#quelle-chch" id="beleg-chch-5" aria-label="Quelle 1">1</a></sup><sup class="beleg folge"><a href="#quelle-eumzug" id="beleg-eumzug-2" aria-label="Quelle 3">3</a></sup></p>
+        <p>Nicht alle Gemeinden machen mit. Ob Ihre alte und Ihre neue Gemeinde dabei sind, sehen Sie auf eumzug.swiss, sobald Sie die Adresse eingeben.<sup class="beleg"><a href="#quelle-eumzug" id="beleg-eumzug-3" aria-label="Quelle 3">3</a></sup> Sonst melden Sie sich am Schalter.</p>
+        <p>Online ändert nichts an der Frist: Auch dann gilt in der Regel 14 Tage nach dem Umzug.<sup class="beleg"><a href="#quelle-chch" id="beleg-chch-6" aria-label="Quelle 1">1</a></sup></p>
+      </details>
+      <nav class="wege" aria-label="Weiter von: Geht das auch online?"><a class="weg" href="#gemeinde"><span aria-hidden="true">→</span> Die Meldung bei der Gemeinde</a></nav>
+
+      <h2 id="adresse" tabindex="-1"><span class="nr">3</span> Wer muss die neue Adresse noch wissen?</h2>
+      <div class="schicht-bild"><ul class="irrtum kern" role="list">
+        <li><span class="falsch"><span class="sr-only">Irrtum: </span>Die Gemeinde meldet die neue Adresse allen weiter.</span><span class="richtig"><span class="sr-only">Richtig: </span>Vielen Stellen müssen Sie die Adresse selbst melden, einigen sogar mit Frist.</span></li>
+      </ul></div>
+      <p class="schicht-kurz">Post, Krankenkasse, Arbeitgeber, Bank und Versicherungen melden Sie selbst. Führerausweis, Fahrzeug und Militär haben je 14 Tage, der Hund zehn.<sup class="beleg"><a href="#quelle-vzv" id="beleg-vzv-1" aria-label="Quelle 4">4</a></sup><sup class="beleg folge"><a href="#quelle-mdv" id="beleg-mdv-1" aria-label="Quelle 5">5</a></sup><sup class="beleg folge"><a href="#quelle-tsv" id="beleg-tsv-1" aria-label="Quelle 6">6</a></sup></p>
+      <details class="schicht-mehr">
+        <summary>Ausführlich lesen, mit Ausnahmen und Quellen</summary>
+        <p>Selbst melden müssen Sie die neue Adresse der Post, der Krankenkasse, dem Arbeitgeber, der Bank und Ihren Versicherungen, zum Beispiel Hausrat, Haftpflicht und Auto. Bei der Post können Sie den Umzug melden und Ihre Briefe auf Wunsch eine Zeit lang an die neue Adresse nachsenden lassen.<sup class="beleg"><a href="#quelle-post" id="beleg-post-1" aria-label="Quelle 7">7</a></sup></p>
+        <h3>Wo eine Frist gilt</h3>
+        <ul>
+          <li><strong>Führerausweis:</strong> Die neue Adresse teilen Sie innert 14 Tagen der zuständigen Behörde am neuen Wohnsitz mit.<sup class="beleg"><a href="#quelle-vzv" id="beleg-vzv-2" aria-label="Quelle 4">4</a></sup></li>
+          <li><strong>Fahrzeug:</strong> Ändert sich etwas, das im Fahrzeugausweis steht, zum Beispiel Ihre Adresse, melden Sie es innert 14 Tagen. Steht das Fahrzeug neu in einem anderen Kanton, braucht es dort einen neuen Fahrzeugausweis. Massgebend ist, wo das Fahrzeug steht.<sup class="beleg"><a href="#quelle-vzv" id="beleg-vzv-3" aria-label="Quelle 4">4</a></sup></li>
+          <li><strong>Militärdienst:</strong> Wer militärdienstpflichtig ist, auch wer noch zur Rekrutierung muss, meldet die neue Adresse innert 14 Tagen dem Kreiskommando des Wohnsitzkantons.<sup class="beleg"><a href="#quelle-mg" id="beleg-mg-1" aria-label="Quelle 8">8</a></sup><sup class="beleg folge"><a href="#quelle-mdv" id="beleg-mdv-2" aria-label="Quelle 5">5</a></sup></li>
+          <li><strong>Hund:</strong> Die neue Adresse melden Sie innert zehn Tagen der zuständigen Stelle am neuen Wohnsitz. Sie trägt sie in die Hundedatenbank ein.<sup class="beleg"><a href="#quelle-tsv" id="beleg-tsv-2" aria-label="Quelle 6">6</a></sup></li>
+        </ul>
+        <p>Ob das Steueramt und die Ausgleichskasse die neue Adresse von der Gemeinde erhalten, können wir hier nicht sagen. Fragen Sie im Zweifel nach.</p>
+      </details>
+      <nav class="wege" aria-label="Weiter von: Wer muss die neue Adresse noch wissen?"><a class="weg" href="/app/?beispiel#/umzug"><span aria-hidden="true">→</span> Merkliste «Adresse überall nachführen» (App)</a><a class="weg" href="/app/?beispiel#/briefe"><span aria-hidden="true">→</span> Brief: Adressänderung (App)</a></nav>
+
+      <h2 id="kuendigen" tabindex="-1"><span class="nr">4</span> Wie komme ich aus der alten Wohnung heraus?</h2>
+      <div class="schicht-bild"><ol class="zeit kern" role="list" aria-label="Kündigung der Wohnung">
+        <li><span class="jahr">Schriftlich</span><span class="was">kündigen, mit Unterschrift</span></li>
+        <li><span class="jahr">Drei Monate</span><span class="was">Frist bis zu einem am Ort üblichen Termin, wenn im Vertrag nichts Längeres steht</span></li>
+        <li><span class="jahr">Früher</span><span class="was">mit einer passenden Nachmieterin oder einem passenden Nachmieter, oder im Einvernehmen mit der Vermieterschaft</span></li>
+      </ol></div>
+      <p class="schicht-kurz">Eine Wohnung kündigen Sie schriftlich, mit drei Monaten Frist auf einen am Ort üblichen Termin. Früher geht es mit einer passenden Nachmieterin oder einem passenden Nachmieter.<sup class="beleg"><a href="#quelle-or" id="beleg-or-1" aria-label="Quelle 9">9</a></sup></p>
+      <details class="schicht-mehr">
+        <summary>Ausführlich lesen, mit Ausnahmen und Quellen</summary>
+        <p>Hier geht es um den Fall, dass Sie selbst kündigen. Kündigt die Vermieterschaft Ihnen, gelten eigene Regeln; sie stehen auf der Seite «Mieten».</p>
+        <p>Eine Wohnung können Sie mit einer Frist von drei Monaten auf einen Termin kündigen, der am Ort üblich ist.<sup class="beleg"><a href="#quelle-or" id="beleg-or-2" aria-label="Quelle 9">9</a></sup> Der Vertrag kann eine längere Frist oder andere Termine vorsehen; schauen Sie im Mietvertrag nach.<sup class="beleg"><a href="#quelle-or" id="beleg-or-3" aria-label="Quelle 9">9</a></sup> Die Kündigung muss schriftlich sein. Das amtliche Formular braucht nur die Vermieterschaft, nicht Sie.<sup class="beleg"><a href="#quelle-or" id="beleg-or-4" aria-label="Quelle 9">9</a></sup></p>
+        <p><strong>Familienwohnung:</strong> Sind Sie verheiratet oder leben Sie in eingetragener Partnerschaft, braucht die Kündigung der gemeinsamen Wohnung die ausdrückliche Zustimmung der Ehepartnerin oder des Ehepartners, der Partnerin oder des Partners. Sonst ist sie ungültig.<sup class="beleg"><a href="#quelle-or" id="beleg-or-5" aria-label="Quelle 9">9</a></sup></p>
+        <p><strong>Früher ausziehen:</strong> Wollen Sie vor Ablauf der Frist ausziehen, schlagen Sie eine Person vor, die zahlungsfähig ist, für die Vermieterschaft zumutbar ist und den Vertrag zu den gleichen Bedingungen übernehmen will. Nur dann werden Sie von Ihren Pflichten aus dem Mietvertrag befreit. Ob eine Person zumutbar ist, kann umstritten sein. Sonst zahlen Sie die Miete, bis der Vertrag nach Gesetz oder Vertrag enden kann.<sup class="beleg"><a href="#quelle-or" id="beleg-or-6" aria-label="Quelle 9">9</a></sup> Sie können sich auch mit der Vermieterschaft auf ein früheres Ende einigen.</p>
+      </details>
+      <nav class="wege" aria-label="Weiter von: Wie komme ich aus der alten Wohnung heraus?"><a class="weg" href="/app/?beispiel#/briefe"><span aria-hidden="true">→</span> Brief: Wohnung kündigen (App)</a><a class="weg" href="/app/?beispiel#/umzug"><span aria-hidden="true">→</span> Schritt «Alte Wohnung kündigen» (App)</a></nav>
+
+      <h2 id="abgabe" tabindex="-1"><span class="nr">5</span> Was passiert bei der Wohnungsabgabe und mit der Kaution?</h2>
+      <div class="schicht-bild"></div>
+      <p class="schicht-kurz">Bei der Abgabe prüft die Vermieterschaft die Wohnung und muss Mängel sofort melden. Die Kaution beträgt höchstens drei Monatsmieten und liegt, wenn sie in Geld geleistet ist, auf einem Konto auf Ihren Namen.<sup class="beleg"><a href="#quelle-or" id="beleg-or-7" aria-label="Quelle 9">9</a></sup></p>
+      <details class="schicht-mehr">
+        <summary>Ausführlich lesen, mit Ausnahmen und Quellen</summary>
+        <p>Sie geben die Wohnung in dem Zustand zurück, der sich aus dem vertragsgemässen Gebrauch ergibt. Was sich durch normales Wohnen abnutzt, müssen Sie nicht ersetzen.<sup class="beleg"><a href="#quelle-or" id="beleg-or-8" aria-label="Quelle 9">9</a></sup></p>
+        <p>Bei der Rückgabe prüft die Vermieterschaft den Zustand der Wohnung und meldet Ihnen Mängel, für die Sie haften, sofort. Tut sie das nicht, verliert sie ihre Ansprüche, ausser bei Mängeln, die man bei einer üblichen Prüfung nicht erkennen konnte; solche muss sie sofort melden, sobald sie sie entdeckt.<sup class="beleg"><a href="#quelle-or" id="beleg-or-9" aria-label="Quelle 9">9</a></sup> Ein gemeinsames Protokoll bei der Abgabe hilft beiden Seiten.</p>
+        <h3>Die Kaution</h3>
+        <p>Eine Kaution darf höchstens drei Monatsmieten betragen. Ist sie in Geld oder Wertpapieren geleistet, muss die Vermieterschaft sie bei einer Bank auf einem Sparkonto oder in einem Depot auf Ihren Namen hinterlegen.<sup class="beleg"><a href="#quelle-or" id="beleg-or-10" aria-label="Quelle 9">9</a></sup> Die Bank gibt sie nur heraus, wenn Sie und die Vermieterschaft zustimmen, oder gestützt auf einen rechtskräftigen Zahlungsbefehl oder ein rechtskräftiges Urteil. Hat die Vermieterschaft innert eines Jahres nach Mietende keinen Anspruch rechtlich geltend gemacht, können Sie die Kaution von der Bank zurückverlangen.<sup class="beleg"><a href="#quelle-or" id="beleg-or-11" aria-label="Quelle 9">9</a></sup></p>
+        <h3>Die neue Wohnung</h3>
+        <p>Finden Sie die Miete der neuen Wohnung zu hoch, können Sie sie unter bestimmten Voraussetzungen innert 30 Tagen nach dem Einzug bei der Schlichtungsbehörde prüfen lassen.<sup class="beleg"><a href="#quelle-or" id="beleg-or-12" aria-label="Quelle 9">9</a></sup> Mehr dazu auf der Seite «Mieten».</p>
+      </details>
+      <nav class="wege" aria-label="Weiter von: Was passiert bei der Wohnungsabgabe und mit der Kaution?"><a class="weg" href="#kuendigen"><span aria-hidden="true">→</span> Kündigen</a></nav>
+
+      <h2 id="kanton" tabindex="-1"><span class="nr">6</span> Was ändert sich, wenn ich den Kanton wechsle?</h2>
+      <div class="schicht-bild"><ul class="irrtum kern" role="list">
+        <li><span class="falsch"><span class="sr-only">Irrtum: </span>Wer im Herbst umzieht, zahlt in zwei Kantonen Steuern, je für einen Teil des Jahres.</span><span class="richtig"><span class="sr-only">Richtig: </span>In der Regel zählt der Kanton, in dem Sie am Ende des Jahres wohnen, für das ganze Jahr.</span></li>
+      </ul></div>
+      <p class="schicht-kurz">Ziehen Sie innerhalb der Schweiz um, zahlen Sie die Steuern in der Regel für das ganze Jahr im Kanton, in dem Sie am Ende des Jahres wohnen. Die Prämie der Krankenkasse richtet sich nach dem neuen Wohnort.<sup class="beleg"><a href="#quelle-sthg" id="beleg-sthg-1" aria-label="Quelle 10">10</a></sup><sup class="beleg folge"><a href="#quelle-dbg" id="beleg-dbg-1" aria-label="Quelle 11">11</a></sup><sup class="beleg folge"><a href="#quelle-kvg" id="beleg-kvg-1" aria-label="Quelle 12">12</a></sup></p>
+      <details class="schicht-mehr">
+        <summary>Ausführlich lesen, mit Ausnahmen und Quellen</summary>
+        <h3>Steuern</h3>
+        <p>Ziehen Sie innerhalb der Schweiz um, sind Sie für das ganze Jahr in dem Kanton steuerpflichtig, in dem Sie am Ende des Jahres wohnen.<sup class="beleg"><a href="#quelle-sthg" id="beleg-sthg-2" aria-label="Quelle 10">10</a></sup><sup class="beleg folge"><a href="#quelle-dbg" id="beleg-dbg-2" aria-label="Quelle 11">11</a></sup> Eine Ausnahme ist Geld, das Sie auf einmal aus der Vorsorge beziehen, etwa aus der Pensionskasse. Es wird dort besteuert, wo Sie wohnen, wenn die Leistung fällig wird.<sup class="beleg"><a href="#quelle-sthg" id="beleg-sthg-3" aria-label="Quelle 10">10</a></sup><sup class="beleg folge"><a href="#quelle-dbg" id="beleg-dbg-3" aria-label="Quelle 11">11</a></sup> Besitzen Sie im alten Kanton ein Haus oder eine Wohnung, bleiben Sie dort für dieses Grundstück steuerpflichtig, also für den Ertrag und das Vermögen daraus.<sup class="beleg"><a href="#quelle-sthg" id="beleg-sthg-4" aria-label="Quelle 10">10</a></sup></p>
+        <p class="merke"><strong>Mit Quellensteuer gilt etwas anderes:</strong> Wird die Steuer direkt vom Lohn abgezogen, zählt der Wohnkanton im Zeitpunkt jeder Lohnzahlung.<sup class="beleg"><a href="#quelle-dbg" id="beleg-dbg-4" aria-label="Quelle 11">11</a></sup><sup class="beleg folge"><a href="#quelle-sthg" id="beleg-sthg-5" aria-label="Quelle 10">10</a></sup> Fragen Sie das Steueramt.</p>
+        <h3>Krankenkasse</h3>
+        <p>Für die Prämie ist der Wohnort massgebend.<sup class="beleg"><a href="#quelle-kvg" id="beleg-kvg-2" aria-label="Quelle 12">12</a></sup> Kantone können in Prämienregionen geteilt sein; welche Gemeinde zu welcher Region gehört, legt der Bund fest.<sup class="beleg"><a href="#quelle-regionen" id="beleg-regionen-1" aria-label="Quelle 13">13</a></sup> Melden Sie der Krankenkasse die neue Adresse; sie sagt Ihnen die neue Prämie. Vergleichen können Sie mit dem Prämienrechner des Bundes.<sup class="beleg"><a href="#quelle-priminfo" id="beleg-priminfo-1" aria-label="Quelle 14">14</a></sup></p>
+        <p>Ist Ihre Krankenkasse am neuen Wohnort nicht tätig, müssen Sie zu einer anderen Kasse wechseln. Die alte Versicherung endet erst, wenn die neue Kasse ihr bestätigt hat, dass Sie ohne Unterbruch versichert sind.<sup class="beleg"><a href="#quelle-kvg" id="beleg-kvg-3" aria-label="Quelle 12">12</a></sup> Sonst gelten für einen Wechsel die üblichen Termine: auf Ende Juni oder Ende Dezember mit drei Monaten Kündigungsfrist, oder, wenn Ihnen die Kasse eine neue Prämie mitteilt, mit einem Monat Frist.<sup class="beleg"><a href="#quelle-kvg" id="beleg-kvg-4" aria-label="Quelle 12">12</a></sup> Schliessen Sie die neue Versicherung so ab, dass sie ab dem Umzugstag gilt.</p>
+        <h3>Wie gross die Unterschiede sind</h3>
+        <p>Diese Seite nennt keine Zahlen je Kanton. Prämie, Steuern und Miete der 26 Kantone stehen nebeneinander auf der Seite <a href="/kantone-im-vergleich/">Kantone im Vergleich</a> und als Karten im <a href="/kantonsatlas/#karte-steuer">Kantonsatlas</a>: <a href="/kantonsatlas/#karte-steuer">Steuern</a>, <a href="/kantonsatlas/#karte-praemie">Prämie</a>, <a href="/kantonsatlas/#karte-miete">Miete</a>, <a href="/kantonsatlas/#karte-leer">leere Wohnungen</a>.</p>
+      </details>
+      <nav class="wege" aria-label="Weiter von: Was ändert sich, wenn ich den Kanton wechsle?"><a class="weg" href="/kantone-im-vergleich/"><span aria-hidden="true">→</span> Kantone im Vergleich</a><a class="weg" href="/app/?beispiel#/praemien"><span aria-hidden="true">→</span> Prämie prüfen (App)</a><a class="weg" href="/app/?beispiel#/tax"><span aria-hidden="true">→</span> Steuern ansehen (App)</a></nav>
+
+      <h2 id="bewilligung" tabindex="-1"><span class="nr">7</span> Ich habe eine Bewilligung L, B oder C — darf ich einfach umziehen?</h2>
+      <div class="schicht-bild"></div>
+      <p class="schicht-kurz">Mit L oder B beantragen Sie vor einem Wechsel in einen anderen Kanton die Bewilligung des neuen Kantons. Melden müssen Sie sich innert 14 Tagen am neuen Ort.<sup class="beleg"><a href="#quelle-aig" id="beleg-aig-1" aria-label="Quelle 15">15</a></sup><sup class="beleg folge"><a href="#quelle-vzae" id="beleg-vzae-1" aria-label="Quelle 16">16</a></sup></p>
+      <details class="schicht-mehr">
+        <summary>Ausführlich lesen, mit Ausnahmen und Quellen</summary>
+        <p>Wechseln Sie die Gemeinde oder den Kanton, melden Sie sich spätestens nach 14 Tagen am neuen Ort an und in derselben Frist am alten Ort ab.<sup class="beleg"><a href="#quelle-vzae" id="beleg-vzae-2" aria-label="Quelle 16">16</a></sup></p>
+        <p>Ziehen Sie mit einer Kurzaufenthaltsbewilligung (L) oder einer Aufenthaltsbewilligung (B) in einen anderen Kanton, beantragen Sie <strong>vorher</strong> die Bewilligung des neuen Kantons.<sup class="beleg"><a href="#quelle-aig" id="beleg-aig-2" aria-label="Quelle 15">15</a></sup> Mit B haben Sie Anspruch darauf, wenn Sie nicht arbeitslos sind und kein Grund für einen Widerruf der Bewilligung vorliegt. Mit einer Niederlassungsbewilligung (C) haben Sie Anspruch auf den Kantonswechsel, wenn kein Grund für einen Widerruf vorliegt.<sup class="beleg"><a href="#quelle-aig" id="beleg-aig-3" aria-label="Quelle 15">15</a></sup> Ob die Voraussetzungen erfüllt sind, entscheidet das Migrationsamt. Für einen nur vorübergehenden Aufenthalt in einem anderen Kanton braucht es keine Bewilligung.<sup class="beleg"><a href="#quelle-aig" id="beleg-aig-4" aria-label="Quelle 15">15</a></sup></p>
+        <p>Für Staatsangehörige der EU und der EFTA gilt dieses Gesetz nur, soweit das Abkommen über die Personenfreizügigkeit nichts anderes bestimmt.<sup class="beleg"><a href="#quelle-aig" id="beleg-aig-5" aria-label="Quelle 15">15</a></sup> Fragen Sie vor dem Umzug beim Migrationsamt des neuen Kantons nach, wie es bei Ihnen läuft.</p>
+      </details>
+      <nav class="wege" aria-label="Weiter von: Ich habe eine Bewilligung L, B oder C — darf ich einfach umziehen?"><a class="weg" href="/app/?beispiel#/bewilligung"><span aria-hidden="true">→</span> Aufenthalt und Fristen (App)</a></nav>
+
+      <h2 id="zusammenziehen" tabindex="-1"><span class="nr">8</span> Wir ziehen zusammen, ohne zu heiraten — was gilt?</h2>
+      <div class="schicht-bild"><ul class="irrtum kern" role="list">
+        <li><span class="falsch"><span class="sr-only">Irrtum: </span>Wer lange zusammenlebt, ist rechtlich wie verheiratet.</span><span class="richtig"><span class="sr-only">Richtig: </span>Ohne Trauschein gilt vieles nicht von selbst: kein Erbe, keine Witwen- oder Witwerrente. Vieles lässt sich aber selbst regeln.</span></li>
+      </ul></div>
+      <p class="schicht-kurz">Ohne Trauschein gelten viele Regeln der Ehe nicht. Wer gemeinsam mietet, haftet oft für die ganze Miete. Erben können Sie einander nur mit Testament oder Erbvertrag. Vieles lässt sich selbst regeln.<sup class="beleg"><a href="#quelle-or" id="beleg-or-13" aria-label="Quelle 9">9</a></sup><sup class="beleg folge"><a href="#quelle-zgb" id="beleg-zgb-1" aria-label="Quelle 17">17</a></sup></p>
+      <details class="schicht-mehr">
+        <summary>Ausführlich lesen, mit Ausnahmen und Quellen</summary>
+        <h3>Die Wohnung</h3>
+        <p>Unterschreiben Sie beide den Mietvertrag, sind Sie beide Mieterin oder Mieter. Oft steht im Vertrag, dass Sie solidarisch haften. Dann kann die Vermieterschaft die ganze Miete von jeder Person verlangen, bis alles bezahlt ist.<sup class="beleg"><a href="#quelle-or" id="beleg-or-14" aria-label="Quelle 9">9</a></sup> Schauen Sie im Vertrag nach. Der besondere Schutz der Familienwohnung aus Teil 4 gilt nur für Ehe und eingetragene Partnerschaft.<sup class="beleg"><a href="#quelle-or" id="beleg-or-15" aria-label="Quelle 9">9</a></sup></p>
+        <h3>Was wem gehört</h3>
+        <p>Ein Güterrecht wie in der Ehe gibt es für Sie nicht. Wer was bezahlt, wem Möbel und Anschaffungen gehören und was bei einer Trennung gilt, können Sie in einem Vertrag frei festhalten, soweit das Gesetz nichts anderes vorschreibt.<sup class="beleg"><a href="#quelle-or" id="beleg-or-16" aria-label="Quelle 9">9</a></sup> Eine einfache Liste, wer was mitgebracht hat, hilft später oft.</p>
+        <h3>Erben und Vorsorge</h3>
+        <p>Ihre Partnerin oder Ihr Partner ohne Trauschein erbt von Gesetzes wegen nichts. Soll sie oder er etwas erhalten, braucht es ein Testament oder einen Erbvertrag, im Rahmen der Pflichtteile.<sup class="beleg"><a href="#quelle-zgb" id="beleg-zgb-2" aria-label="Quelle 17">17</a></sup> Eine Witwen- oder Witwerrente der AHV gibt es nur nach einer Ehe oder eingetragenen Partnerschaft.<sup class="beleg"><a href="#quelle-ahvg" id="beleg-ahvg-1" aria-label="Quelle 18">18</a></sup><sup class="beleg folge"><a href="#quelle-atsg" id="beleg-atsg-1" aria-label="Quelle 19">19</a></sup></p>
+        <p>Die Pensionskasse kann in ihrem Reglement eine Leistung an die Partnerin oder den Partner vorsehen, zum Beispiel nach mindestens fünf Jahren ununterbrochenem Zusammenleben bis zum Tod. Ob sie das tut, steht im Reglement. Keinen Anspruch hat, wer schon eine Witwen- oder Witwerrente bezieht.<sup class="beleg"><a href="#quelle-bvg" id="beleg-bvg-1" aria-label="Quelle 20">20</a></sup></p>
+        <h3>Im Ernstfall</h3>
+        <p>Können Sie selbst nicht mehr entscheiden, darf Sie bei medizinischen Entscheiden die Person vertreten, die mit Ihnen im gemeinsamen Haushalt lebt und Ihnen regelmässig und persönlich beisteht. Vor ihr kommen aber andere, etwa eine Person aus Ihrer Patientenverfügung.<sup class="beleg"><a href="#quelle-zgb" id="beleg-zgb-3" aria-label="Quelle 17">17</a></sup></p>
+        <p>Für Geld und Post gibt es ohne Trauschein kein Vertretungsrecht von Gesetzes wegen, anders als in der Ehe. Vorsorgen lässt sich mit einem Vorsorgeauftrag.<sup class="beleg"><a href="#quelle-zgb" id="beleg-zgb-4" aria-label="Quelle 17">17</a></sup></p>
+        <h3>Steuern</h3>
+        <p>Jede Person füllt ihre eigene Steuererklärung aus.<sup class="beleg"><a href="#quelle-dbg" id="beleg-dbg-5" aria-label="Quelle 11">11</a></sup> Zusammengerechnet werden die Einkommen nur bei Ehe und eingetragener Partnerschaft.<sup class="beleg"><a href="#quelle-dbg" id="beleg-dbg-6" aria-label="Quelle 11">11</a></sup></p>
+        <h3>Kinder</h3>
+        <p>Sind die Eltern nicht verheiratet, entsteht das Kindesverhältnis zum Vater durch Anerkennung oder durch Urteil.<sup class="beleg"><a href="#quelle-zgb" id="beleg-zgb-5" aria-label="Quelle 17">17</a></sup> Für die gemeinsame elterliche Sorge geben die Eltern in der Regel eine gemeinsame Erklärung ab.<sup class="beleg"><a href="#quelle-zgb" id="beleg-zgb-6" aria-label="Quelle 17">17</a></sup></p>
+      </details>
+      <nav class="wege" aria-label="Weiter von: Wir ziehen zusammen, ohne zu heiraten — was gilt?"><a class="weg" href="/app/?beispiel#/zusammenziehen"><span aria-hidden="true">→</span> Zusammenziehen ohne Trauschein (App)</a><a class="weg" href="/app/?beispiel#/vorsorgeauftrag"><span aria-hidden="true">→</span> Vorsorgeauftrag und Patientenverfügung (App)</a></nav>
+
+      <h2 id="fragen" tabindex="-1"><span class="nr">9</span> Häufige Fragen</h2>
+      <div class="schicht-bild"></div>
+      <p class="schicht-kurz">Sechs Fragen, die oft gestellt werden, mit kurzen Antworten.</p>
+      <details class="schicht-mehr">
+        <summary>Ausführlich lesen, mit Ausnahmen und Quellen</summary>
+        <h3>Muss ich mich auch melden, wenn ich in derselben Gemeinde umziehe?</h3>
+        <p>Ja. Teilen Sie der Einwohnerkontrolle die neue Adresse mit.<sup class="beleg"><a href="#quelle-chch" id="beleg-chch-7" aria-label="Quelle 1">1</a></sup></p>
+        <h3>Ich habe die 14 Tage verpasst. Was jetzt?</h3>
+        <p>Melden Sie sich so bald wie möglich an. Die Gemeinde sagt Ihnen, was nun gilt.</p>
+        <h3>Ich ziehe im Dezember um. Wo zahle ich Steuern?</h3>
+        <p>In der Regel für das ganze Jahr in dem Kanton, in dem Sie am Ende des Jahres wohnen. Ausnahmen gibt es bei Quellensteuer, bei Geld aus der Vorsorge und bei einem Haus im alten Kanton (Teil 6).<sup class="beleg"><a href="#quelle-sthg" id="beleg-sthg-6" aria-label="Quelle 10">10</a></sup><sup class="beleg folge"><a href="#quelle-dbg" id="beleg-dbg-7" aria-label="Quelle 11">11</a></sup></p>
+        <h3>Muss ich bei einem Umzug die Krankenkasse wechseln?</h3>
+        <p>Nur wenn Ihre Kasse am neuen Wohnort nicht tätig ist. Sonst gelten die üblichen Termine für einen Wechsel (Teil 6).<sup class="beleg"><a href="#quelle-kvg" id="beleg-kvg-5" aria-label="Quelle 12">12</a></sup></p>
+        <h3>Kann ich früher aus dem Mietvertrag?</h3>
+        <p>Meist ja, wenn Sie eine passende Nachmieterin oder einen passenden Nachmieter vorschlagen. Ob die Person passt, kann umstritten sein (Teil 4).<sup class="beleg"><a href="#quelle-or" id="beleg-or-17" aria-label="Quelle 9">9</a></sup></p>
+        <h3>Erbt meine Partnerin, mein Partner ohne Trauschein?</h3>
+        <p>Nein, nur mit einem Testament oder einem Erbvertrag (Teil 8).<sup class="beleg"><a href="#quelle-zgb" id="beleg-zgb-7" aria-label="Quelle 17">17</a></sup></p>
+      </details>
+      <nav class="wege" aria-label="Weiter von: Häufige Fragen"><a class="weg" href="#gemeinde"><span aria-hidden="true">→</span> Zurück zum Anfang</a></nav>
+
+      <div class="karte">
+        <p><strong>Mit Ihren Angaben lässt sich das in der App durchrechnen.</strong></p>
+        <p>Ein Schweizer Lebensordner — Steuern, Prämienverbilligung, Sozialhilfe, Mindestlohn, Vorsorge und Notfallkarte an einem Ort. Alle Angaben bleiben auf Ihrem Gerät: kein Konto, keine Übermittlung an einen Server, kein Tracking. Kostenlos und quelloffen.</p>
+        <p>Die App ist zurzeit in einer <strong>geschlossenen Beta</strong> und braucht einen Zugangscode. <strong>Ohne Code lässt sich ein Beispiel ansehen</strong> — mit erfundenen Daten, es wird nichts gespeichert.</p>
+        <p><a class="knopf" href="/app/?beispiel#/umzug">Beispiel ansehen — ohne Zugangscode</a></p>
+      </div>
+
+      <h2 id="quellen">Quellen</h2>
+      <p class="leise">Die hochgestellten Nummern im Text führen hierher, «Zurück zum Text» wieder an die Stelle.</p>
+      <ol class="quellen">
+        <li id="quelle-chch">
+          <span class="q-nr">1</span>
+          <div>
+            <p class="q-titel"><a href="https://www.ch.ch/de/wohnen/umzug/ab-und-anmelden-bei-der-wohngemeinde/" rel="noopener">Ab- und Anmelden bei der Wohngemeinde</a></p>
+            <p class="q-her">ch.ch, Portal von Bund, Kantonen und Gemeinden · gelesen 06.12.2026</p>
+            <p class="q-belegt">Belegt: «in der Regel» innert 14 Tagen anmelden, bei der alten Gemeinde abmelden; Umzug in derselben Gemeinde; eUmzugCH für handlungsfähige Erwachsene, nicht für Wochenaufenthalt</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#beleg-chch-1" aria-label="Zurück zur Stelle 1 im Text">1</a> · <a href="#gemeinde" aria-label="Zurück zum Abschnitt mit Stelle 2; sie steht unter «Ausführlich lesen»">2</a> · <a href="#gemeinde" aria-label="Zurück zum Abschnitt mit Stelle 3; sie steht unter «Ausführlich lesen»">3</a> · <a href="#beleg-chch-4" aria-label="Zurück zur Stelle 4 im Text">4</a> · <a href="#online" aria-label="Zurück zum Abschnitt mit Stelle 5; sie steht unter «Ausführlich lesen»">5</a> · <a href="#online" aria-label="Zurück zum Abschnitt mit Stelle 6; sie steht unter «Ausführlich lesen»">6</a> · <a href="#fragen" aria-label="Zurück zum Abschnitt mit Stelle 7; sie steht unter «Ausführlich lesen»">7</a></p>
+          </div>
+        </li>
+        <li id="quelle-rhg">
+          <span class="q-nr">2</span>
+          <div>
+            <p class="q-titel"><a href="https://www.fedlex.admin.ch/eli/cc/2006/619/de" rel="noopener">Registerharmonisierungsgesetz (RHG)</a></p>
+            <p class="q-her">Systematische Sammlung des Bundesrechts, SR 431.02</p>
+            <p class="q-belegt">Belegt: Art. 11 Bst. a (die Kantone sorgen dafür, dass man sich innert 14 Tagen nach dem Umzug meldet)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#beleg-rhg-1" aria-label="Zurück zur Stelle 1 im Text">1</a> · <a href="#gemeinde" aria-label="Zurück zum Abschnitt mit Stelle 2; sie steht unter «Ausführlich lesen»">2</a></p>
+          </div>
+        </li>
+        <li id="quelle-eumzug">
+          <span class="q-nr">3</span>
+          <div>
+            <p class="q-titel"><a href="https://www.eumzug.swiss" rel="noopener">Wohnortwechsel online melden</a></p>
+            <p class="q-her">eUmzugCH (verlinkt von ch.ch) · gelesen 06.12.2026<span class="q-art">keine Behörde</span></p>
+            <p class="q-belegt">Belegt: Online-Meldung; ob eine Gemeinde mitmacht, zeigt die Seite nach Eingabe der Adresse</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#beleg-eumzug-1" aria-label="Zurück zur Stelle 1 im Text">1</a> · <a href="#online" aria-label="Zurück zum Abschnitt mit Stelle 2; sie steht unter «Ausführlich lesen»">2</a> · <a href="#online" aria-label="Zurück zum Abschnitt mit Stelle 3; sie steht unter «Ausführlich lesen»">3</a></p>
+          </div>
+        </li>
+        <li id="quelle-vzv">
+          <span class="q-nr">4</span>
+          <div>
+            <p class="q-titel"><a href="https://www.fedlex.admin.ch/eli/cc/1976/2423_2423_2423/de" rel="noopener">Verkehrszulassungsverordnung (VZV)</a></p>
+            <p class="q-her">Systematische Sammlung des Bundesrechts, SR 741.51</p>
+            <p class="q-belegt">Belegt: Art. 26 Abs. 2 (Führerausweis: neue Adresse innert 14 Tagen), 74 Abs. 1 Bst. b und Abs. 5 (Fahrzeugausweis, Meldung innert 14 Tagen), 77 (Standort)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#beleg-vzv-1" aria-label="Zurück zur Stelle 1 im Text">1</a> · <a href="#adresse" aria-label="Zurück zum Abschnitt mit Stelle 2; sie steht unter «Ausführlich lesen»">2</a> · <a href="#adresse" aria-label="Zurück zum Abschnitt mit Stelle 3; sie steht unter «Ausführlich lesen»">3</a></p>
+          </div>
+        </li>
+        <li id="quelle-mdv">
+          <span class="q-nr">5</span>
+          <div>
+            <p class="q-titel"><a href="https://www.fedlex.admin.ch/eli/cc/2017/810/de" rel="noopener">Verordnung über die Militärdienstpflicht (MDV)</a></p>
+            <p class="q-her">Systematische Sammlung des Bundesrechts, SR 512.21</p>
+            <p class="q-belegt">Belegt: Art. 41 Abs. 1 (innert 14 Tagen, Kreiskommando des Wohnsitzkantons)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#beleg-mdv-1" aria-label="Zurück zur Stelle 1 im Text">1</a> · <a href="#adresse" aria-label="Zurück zum Abschnitt mit Stelle 2; sie steht unter «Ausführlich lesen»">2</a></p>
+          </div>
+        </li>
+        <li id="quelle-tsv">
+          <span class="q-nr">6</span>
+          <div>
+            <p class="q-titel"><a href="https://www.fedlex.admin.ch/eli/cc/1995/3716_3716_3716/de" rel="noopener">Tierseuchenverordnung (TSV)</a></p>
+            <p class="q-her">Systematische Sammlung des Bundesrechts, SR 916.401</p>
+            <p class="q-belegt">Belegt: Art. 17d Abs. 3 (Hund: Adressänderung innert zehn Tagen an die Stelle des neuen Wohnsitzes), 17e (Eintrag in die Datenbank)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#beleg-tsv-1" aria-label="Zurück zur Stelle 1 im Text">1</a> · <a href="#adresse" aria-label="Zurück zum Abschnitt mit Stelle 2; sie steht unter «Ausführlich lesen»">2</a></p>
+          </div>
+        </li>
+        <li id="quelle-post">
+          <span class="q-nr">7</span>
+          <div>
+            <p class="q-titel"><a href="https://www.post.ch/de/empfangen/umzug" rel="noopener">Umzug melden und Post nachsenden lassen</a></p>
+            <p class="q-her">Die Schweizerische Post · gelesen 06.12.2026<span class="q-art">keine Behörde</span></p>
+            <p class="q-belegt">Belegt: Umzug melden, Nachsendung auf Wunsch</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#adresse" aria-label="Zurück zum Abschnitt mit Stelle 1; sie steht unter «Ausführlich lesen»">↩</a></p>
+          </div>
+        </li>
+        <li id="quelle-mg">
+          <span class="q-nr">8</span>
+          <div>
+            <p class="q-titel"><a href="https://www.fedlex.admin.ch/eli/cc/1995/4093_4093_4093/de" rel="noopener">Militärgesetz (MG)</a></p>
+            <p class="q-her">Systematische Sammlung des Bundesrechts, SR 510.10</p>
+            <p class="q-belegt">Belegt: Art. 27 Abs. 1 Bst. b (Meldepflicht der Militärdienstpflichtigen, auch der Stellungspflichtigen)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#adresse" aria-label="Zurück zum Abschnitt mit Stelle 1; sie steht unter «Ausführlich lesen»">↩</a></p>
+          </div>
+        </li>
+        <li id="quelle-or">
+          <span class="q-nr">9</span>
+          <div>
+            <p class="q-titel"><a href="https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de" rel="noopener">Obligationenrecht (OR)</a></p>
+            <p class="q-her">Systematische Sammlung des Bundesrechts, SR 220</p>
+            <p class="q-belegt">Belegt: Art. 19 (Vertragsfreiheit), 143 und 144 (Solidarität durch Erklärung, Wirkung), 257e (Kaution), 264 (vorzeitige Rückgabe), 266a Abs. 1, 266c (Frist Wohnung), 266l (Schriftform, Formular), 266m und 266o (Familienwohnung), 267 Abs. 1, 267a (Rückgabe, Prüfung, Mängel), 270 Abs. 1 (Anfangsmietzins), 544 Abs. 3 (einfache Gesellschaft)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#beleg-or-1" aria-label="Zurück zur Stelle 1 im Text">1</a> · <a href="#kuendigen" aria-label="Zurück zum Abschnitt mit Stelle 2; sie steht unter «Ausführlich lesen»">2</a> · <a href="#kuendigen" aria-label="Zurück zum Abschnitt mit Stelle 3; sie steht unter «Ausführlich lesen»">3</a> · <a href="#kuendigen" aria-label="Zurück zum Abschnitt mit Stelle 4; sie steht unter «Ausführlich lesen»">4</a> · <a href="#kuendigen" aria-label="Zurück zum Abschnitt mit Stelle 5; sie steht unter «Ausführlich lesen»">5</a> · <a href="#kuendigen" aria-label="Zurück zum Abschnitt mit Stelle 6; sie steht unter «Ausführlich lesen»">6</a> · <a href="#beleg-or-7" aria-label="Zurück zur Stelle 7 im Text">7</a> · <a href="#abgabe" aria-label="Zurück zum Abschnitt mit Stelle 8; sie steht unter «Ausführlich lesen»">8</a> · <a href="#abgabe" aria-label="Zurück zum Abschnitt mit Stelle 9; sie steht unter «Ausführlich lesen»">9</a> · <a href="#abgabe" aria-label="Zurück zum Abschnitt mit Stelle 10; sie steht unter «Ausführlich lesen»">10</a> · <a href="#abgabe" aria-label="Zurück zum Abschnitt mit Stelle 11; sie steht unter «Ausführlich lesen»">11</a> · <a href="#abgabe" aria-label="Zurück zum Abschnitt mit Stelle 12; sie steht unter «Ausführlich lesen»">12</a> · <a href="#beleg-or-13" aria-label="Zurück zur Stelle 13 im Text">13</a> · <a href="#zusammenziehen" aria-label="Zurück zum Abschnitt mit Stelle 14; sie steht unter «Ausführlich lesen»">14</a> · <a href="#zusammenziehen" aria-label="Zurück zum Abschnitt mit Stelle 15; sie steht unter «Ausführlich lesen»">15</a> · <a href="#zusammenziehen" aria-label="Zurück zum Abschnitt mit Stelle 16; sie steht unter «Ausführlich lesen»">16</a> · <a href="#fragen" aria-label="Zurück zum Abschnitt mit Stelle 17; sie steht unter «Ausführlich lesen»">17</a></p>
+          </div>
+        </li>
+        <li id="quelle-sthg">
+          <span class="q-nr">10</span>
+          <div>
+            <p class="q-titel"><a href="https://www.fedlex.admin.ch/eli/cc/1991/1256_1256_1256/de" rel="noopener">Steuerharmonisierungsgesetz (StHG)</a></p>
+            <p class="q-her">Systematische Sammlung des Bundesrechts, SR 642.14</p>
+            <p class="q-belegt">Belegt: Art. 4b Abs. 1 (Kanton am Ende der Steuerperiode; Kapitalleistungen), Abs. 2 (Liegenschaft), 38 Abs. 1 Bst. a (Quellensteuer)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#beleg-sthg-1" aria-label="Zurück zur Stelle 1 im Text">1</a> · <a href="#kanton" aria-label="Zurück zum Abschnitt mit Stelle 2; sie steht unter «Ausführlich lesen»">2</a> · <a href="#kanton" aria-label="Zurück zum Abschnitt mit Stelle 3; sie steht unter «Ausführlich lesen»">3</a> · <a href="#kanton" aria-label="Zurück zum Abschnitt mit Stelle 4; sie steht unter «Ausführlich lesen»">4</a> · <a href="#kanton" aria-label="Zurück zum Abschnitt mit Stelle 5; sie steht unter «Ausführlich lesen»">5</a> · <a href="#fragen" aria-label="Zurück zum Abschnitt mit Stelle 6; sie steht unter «Ausführlich lesen»">6</a></p>
+          </div>
+        </li>
+        <li id="quelle-dbg">
+          <span class="q-nr">11</span>
+          <div>
+            <p class="q-titel"><a href="https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de" rel="noopener">Bundesgesetz über die direkte Bundessteuer (DBG)</a></p>
+            <p class="q-her">Systematische Sammlung des Bundesrechts, SR 642.11</p>
+            <p class="q-belegt">Belegt: Art. 9 Abs. 1 und 1bis (zusammengerechnet nur bei Ehe und eingetragener Partnerschaft), 40 Abs. 1 (Steuerperiode), 124 Abs. 2 (eigene Erklärung), 105 Abs. 1 und 4 (Kanton am Ende der Steuerperiode; Kapitalleistungen), 107 Abs. 1 Bst. a (Quellensteuer), 124 (eigene Steuererklärung)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#beleg-dbg-1" aria-label="Zurück zur Stelle 1 im Text">1</a> · <a href="#kanton" aria-label="Zurück zum Abschnitt mit Stelle 2; sie steht unter «Ausführlich lesen»">2</a> · <a href="#kanton" aria-label="Zurück zum Abschnitt mit Stelle 3; sie steht unter «Ausführlich lesen»">3</a> · <a href="#kanton" aria-label="Zurück zum Abschnitt mit Stelle 4; sie steht unter «Ausführlich lesen»">4</a> · <a href="#zusammenziehen" aria-label="Zurück zum Abschnitt mit Stelle 5; sie steht unter «Ausführlich lesen»">5</a> · <a href="#zusammenziehen" aria-label="Zurück zum Abschnitt mit Stelle 6; sie steht unter «Ausführlich lesen»">6</a> · <a href="#fragen" aria-label="Zurück zum Abschnitt mit Stelle 7; sie steht unter «Ausführlich lesen»">7</a></p>
+          </div>
+        </li>
+        <li id="quelle-kvg">
+          <span class="q-nr">12</span>
+          <div>
+            <p class="q-titel"><a href="https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de" rel="noopener">Bundesgesetz über die Krankenversicherung (KVG)</a></p>
+            <p class="q-her">Systematische Sammlung des Bundesrechts, SR 832.10</p>
+            <p class="q-belegt">Belegt: Art. 7 Abs. 1 bis 3 und 5 (Wechsel; Ende bei Umzug aus dem Tätigkeitsgebiet; Ende erst mit Bestätigung der neuen Kasse), 61 Abs. 2 und 2bis (Wohnort massgebend, Prämienregionen)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#beleg-kvg-1" aria-label="Zurück zur Stelle 1 im Text">1</a> · <a href="#kanton" aria-label="Zurück zum Abschnitt mit Stelle 2; sie steht unter «Ausführlich lesen»">2</a> · <a href="#kanton" aria-label="Zurück zum Abschnitt mit Stelle 3; sie steht unter «Ausführlich lesen»">3</a> · <a href="#kanton" aria-label="Zurück zum Abschnitt mit Stelle 4; sie steht unter «Ausführlich lesen»">4</a> · <a href="#fragen" aria-label="Zurück zum Abschnitt mit Stelle 5; sie steht unter «Ausführlich lesen»">5</a></p>
+          </div>
+        </li>
+        <li id="quelle-regionen">
+          <span class="q-nr">13</span>
+          <div>
+            <p class="q-titel"><a href="https://www.bag.admin.ch/de/krankenversicherung-praemienregionen" rel="noopener">Prämienregionen</a></p>
+            <p class="q-her">Bundesamt für Gesundheit</p>
+            <p class="q-belegt">Belegt: Prämienregion je Gemeinde</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#kanton" aria-label="Zurück zum Abschnitt mit Stelle 1; sie steht unter «Ausführlich lesen»">↩</a></p>
+          </div>
+        </li>
+        <li id="quelle-priminfo">
+          <span class="q-nr">14</span>
+          <div>
+            <p class="q-titel"><a href="https://www.priminfo.admin.ch/de/praemien" rel="noopener">Prämienrechner (Priminfo)</a></p>
+            <p class="q-her">Bundesamt für Gesundheit</p>
+            <p class="q-belegt">Belegt: die eigene Prämie am neuen Ort vergleichen</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#kanton" aria-label="Zurück zum Abschnitt mit Stelle 1; sie steht unter «Ausführlich lesen»">↩</a></p>
+          </div>
+        </li>
+        <li id="quelle-aig">
+          <span class="q-nr">15</span>
+          <div>
+            <p class="q-titel"><a href="https://www.fedlex.admin.ch/eli/cc/2007/758/de" rel="noopener">Ausländer- und Integrationsgesetz (AIG)</a></p>
+            <p class="q-her">Systematische Sammlung des Bundesrechts, SR 142.20</p>
+            <p class="q-belegt">Belegt: Art. 2 Abs. 2 und 3 (EU/EFTA: Vorrang der Freizügigkeitsabkommen), 37 Abs. 1 bis 4 (Kantonswechsel mit L, B, C; vorübergehender Aufenthalt)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#beleg-aig-1" aria-label="Zurück zur Stelle 1 im Text">1</a> · <a href="#bewilligung" aria-label="Zurück zum Abschnitt mit Stelle 2; sie steht unter «Ausführlich lesen»">2</a> · <a href="#bewilligung" aria-label="Zurück zum Abschnitt mit Stelle 3; sie steht unter «Ausführlich lesen»">3</a> · <a href="#bewilligung" aria-label="Zurück zum Abschnitt mit Stelle 4; sie steht unter «Ausführlich lesen»">4</a> · <a href="#bewilligung" aria-label="Zurück zum Abschnitt mit Stelle 5; sie steht unter «Ausführlich lesen»">5</a></p>
+          </div>
+        </li>
+        <li id="quelle-vzae">
+          <span class="q-nr">16</span>
+          <div>
+            <p class="q-titel"><a href="https://www.fedlex.admin.ch/eli/cc/2007/759/de" rel="noopener">Verordnung über Zulassung, Aufenthalt und Erwerbstätigkeit (VZAE)</a></p>
+            <p class="q-her">Systematische Sammlung des Bundesrechts, SR 142.201</p>
+            <p class="q-belegt">Belegt: Art. 15 Abs. 1 (innert 14 Tagen am neuen Ort an- und am alten abmelden)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#beleg-vzae-1" aria-label="Zurück zur Stelle 1 im Text">1</a> · <a href="#bewilligung" aria-label="Zurück zum Abschnitt mit Stelle 2; sie steht unter «Ausführlich lesen»">2</a></p>
+          </div>
+        </li>
+        <li id="quelle-zgb">
+          <span class="q-nr">17</span>
+          <div>
+            <p class="q-titel"><a href="https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de" rel="noopener">Schweizerisches Zivilgesetzbuch (ZGB)</a></p>
+            <p class="q-her">Systematische Sammlung des Bundesrechts, SR 210</p>
+            <p class="q-belegt">Belegt: Art. 260 und 261 (Anerkennung, Vaterschaftsklage), 298a (gemeinsame Erklärung), 360 (Vorsorgeauftrag), 374 (Vertretungsrecht nur Ehe und eingetragene Partnerschaft), 378 Abs. 1 Ziff. 4 (Vertretung bei medizinischen Massnahmen, Urteilsunfähigkeit), 457 bis 466 (gesetzliche Erben), 481, 505, 512 (Testament, Erbvertrag)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#beleg-zgb-1" aria-label="Zurück zur Stelle 1 im Text">1</a> · <a href="#zusammenziehen" aria-label="Zurück zum Abschnitt mit Stelle 2; sie steht unter «Ausführlich lesen»">2</a> · <a href="#zusammenziehen" aria-label="Zurück zum Abschnitt mit Stelle 3; sie steht unter «Ausführlich lesen»">3</a> · <a href="#zusammenziehen" aria-label="Zurück zum Abschnitt mit Stelle 4; sie steht unter «Ausführlich lesen»">4</a> · <a href="#zusammenziehen" aria-label="Zurück zum Abschnitt mit Stelle 5; sie steht unter «Ausführlich lesen»">5</a> · <a href="#zusammenziehen" aria-label="Zurück zum Abschnitt mit Stelle 6; sie steht unter «Ausführlich lesen»">6</a> · <a href="#fragen" aria-label="Zurück zum Abschnitt mit Stelle 7; sie steht unter «Ausführlich lesen»">7</a></p>
+          </div>
+        </li>
+        <li id="quelle-ahvg">
+          <span class="q-nr">18</span>
+          <div>
+            <p class="q-titel"><a href="https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de" rel="noopener">Bundesgesetz über die Alters- und Hinterlassenenversicherung (AHVG)</a></p>
+            <p class="q-her">Systematische Sammlung des Bundesrechts, SR 831.10</p>
+            <p class="q-belegt">Belegt: Art. 23 und 24 (Witwen- und Witwerrente nur nach Ehe; für die eingetragene Partnerschaft gilt sie gemäss ATSG Art. 13a Abs. 2 wie für Witwer)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#zusammenziehen" aria-label="Zurück zum Abschnitt mit Stelle 1; sie steht unter «Ausführlich lesen»">↩</a></p>
+          </div>
+        </li>
+        <li id="quelle-atsg">
+          <span class="q-nr">19</span>
+          <div>
+            <p class="q-titel"><a href="https://www.fedlex.admin.ch/eli/cc/2002/510/de" rel="noopener">Bundesgesetz über den Allgemeinen Teil des Sozialversicherungsrechts (ATSG)</a></p>
+            <p class="q-her">Systematische Sammlung des Bundesrechts, SR 830.1</p>
+            <p class="q-belegt">Belegt: Art. 13a Abs. 2 (eingetragene Partnerschaft wie Witwer)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#zusammenziehen" aria-label="Zurück zum Abschnitt mit Stelle 1; sie steht unter «Ausführlich lesen»">↩</a></p>
+          </div>
+        </li>
+        <li id="quelle-bvg">
+          <span class="q-nr">20</span>
+          <div>
+            <p class="q-titel"><a href="https://www.fedlex.admin.ch/eli/cc/1983/797_797_797/de" rel="noopener">Bundesgesetz über die berufliche Alters-, Hinterlassenen- und Invalidenvorsorge (BVG)</a></p>
+            <p class="q-her">Systematische Sammlung des Bundesrechts, SR 831.40</p>
+            <p class="q-belegt">Belegt: Art. 20a Abs. 1 Bst. a (Begünstigung nach Reglement, fünf Jahre Lebensgemeinschaft), Abs. 2 (nicht bei laufender Witwen- oder Witwerrente)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#zusammenziehen" aria-label="Zurück zum Abschnitt mit Stelle 1; sie steht unter «Ausführlich lesen»">↩</a></p>
+          </div>
+        </li>
+      </ol>
+      <p class="leise">Maloja Plana steht mit diesen Stellen in keiner Verbindung; die Verlinkung bedeutet keine Zusammenarbeit und keine Billigung. Die Post ist ein Unternehmen, eUmzugCH ein Online-Angebot, das ch.ch verlinkt; die übrigen Quellen sind Gesetze des Bundes, ch.ch und Seiten von Bundesstellen.</p>
+
+      <div class="anhang">
+        <h3>Gesetzesstellen</h3>
+        <p>RHG Art. 11; VZAE Art. 15; AIG Art. 2, 37; StHG Art. 4b, 38; DBG Art. 9, 40, 105, 107, 124; KVG Art. 7, 61; VZV Art. 26, 74, 77; MG Art. 27; MDV Art. 41; TSV Art. 17d, 17e; OR Art. 19, 143, 144, 257e, 264, 266a, 266c, 266l, 266m, 266o, 267, 267a, 270, 544; ZGB Art. 260, 261, 298a, 360, 374, 378, 457 bis 466, 481, 505, 512; AHVG Art. 23, 24; ATSG Art. 13a; BVG Art. 20a;.</p>
+        <h3>Eigene Rechnungen</h3>
+        <p>Keine. Diese Seite rechnet nichts und nennt keine Beträge. Die eigene Prämie zeigt der Prämienrechner des Bundes, die Zahlen je Kanton die Seite «Kantone im Vergleich».</p>
+      </div>
+
+      <p class="vorbehalt">Diese Seite ist eine <strong>Orientierungshilfe auf Basis öffentlicher Informationen — keine Rechtsberatung</strong>. Sie vereinfacht und lässt Ausnahmen weg. Massgebend sind die Gesetze in ihrer geltenden Fassung, Ihr Mietvertrag und die Auskunft der zuständigen Stelle: Gemeinde, Migrationsamt, Steueramt, Krankenkasse oder Strassenverkehrsamt.</p>
+
+      <h2>Weiterlesen</h2>
+      <ul>
+          <li><a href="/was-steht-mir-zu/">Was steht mir zu?</a></li>
+          <li><a href="/praemienverbilligung/">Prämienverbilligung</a></li>
+          <li><a href="/sozialhilfe/">Sozialhilfe</a></li>
+          <li><a href="/steuern/">Steuern</a></li>
+          <li><a href="/ergaenzungsleistungen/">Ergänzungsleistungen</a></li>
+          <li><a href="/arbeitslosigkeit/">Arbeitslosigkeit</a></li>
+          <li><a href="/ahv-pensionierung/">AHV und Pensionierung</a></li>
+          <li><a href="/krankenkasse/">Krankenkasse erklärt</a></li>
+          <li><a href="/kantone-im-vergleich/">Kantone im Vergleich</a></li>
+          <li><a href="/politsystem/">Politik erklärt</a></li>
+          <li><a href="/kantonsatlas/">Kantonsatlas</a></li>
+          <li><a href="/rechtliches/">Impressum, Datenschutz und Haftungsausschluss</a></li>
+      </ul>
+    </main>
+
+    <footer>
+      <p>Maloja Plana ist ein Projekt von Stebler Studios, Basel ·
+      <a href="mailto:info@malojaplana.ch">info@malojaplana.ch</a></p>
+      <p>Quelloffen unter
+      <a href="https://www.gnu.org/licenses/agpl-3.0.html" rel="noopener">AGPL-3.0</a> ·
+      <a href="https://github.com/steblerstudios/maloja-plana" rel="noopener">Quellcode auf GitHub</a></p>
+      <p><a href="/rechtliches/">Impressum, Datenschutz und Haftungsausschluss</a> —
+      ohne Zugangscode lesbar.</p>
+      <!-- Melde-Weg VOR dem Beta-Gate. Die Adresse steht schon oben als Kontakt; hier
+           mit Betreff, damit eine Meldung im Postfach als solche erkennbar ist und nicht
+           zwischen allgemeinen Anfragen untergeht. Kein Formular: das waere ein
+           Datenabfluss und widerspricht local-first / CSP self-only. -->
+      <p><a href="mailto:info@malojaplana.ch?subject=Maloja%20Plana%3A%20Problem%20melden">Problem melden</a></p>
+      <p class="sprachen">Sprache: <span aria-current="true">Deutsch</span> <span class="leise">(diese Seite gibt es bisher nur auf Deutsch)</span></p>
+    </footer>
+  </div>
+</body>
+</html>

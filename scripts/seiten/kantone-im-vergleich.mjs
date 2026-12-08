@@ -34,7 +34,8 @@ export const KANTONE_IM_VERGLEICH = {
   vorbehalt:
     'Diese Seite ist eine <strong>Orientierungshilfe auf Basis öffentlicher Statistiken — keine Rechts-, Versicherungs- oder Finanzberatung</strong>. Sie vergleicht Durchschnitte, die verschieden erhoben werden und verschieden alt sind. Sie bewertet die Kantone nicht. Die Tabellen sind nach der Zahl sortiert, nicht nach Güte: Eine tiefe Zahl ist nicht besser und eine hohe nicht schlechter, hinter jeder stehen eigene Kosten, Löhne und Entscheide. Massgebend sind die zuständigen Stellen.',
   vorspann:
-    'Wer in der Schweiz umzieht, wechselt oft mehr als die Wohnung. Prämie, Steuern, Miete und die Hilfe, die es gibt, hängen vom Kanton ab. Diese Seite stellt die Zahlen der 26 Kantone nebeneinander, damit sichtbar wird, wie gross die Unterschiede sind. Sie bewertet die Kantone nicht.',
+    'Wer in der Schweiz umzieht, wechselt oft mehr als die Wohnung. Prämie, Steuern, Miete und die Hilfe, die es gibt, hängen vom Kanton ab. Diese Seite stellt die Zahlen der 26 Kantone nebeneinander, damit sichtbar wird, wie gross die Unterschiede sind. Sie bewertet die Kantone nicht. Was beim Umziehen sonst dazugehört, steht auf der Seite <a href="/umziehen/">Umziehen</a>.',
+  // 08.12.2026: letzter Satz mit Link nach Entscheid Stebler Studios (Konzept Umziehen, Frage 5).
   inhaltsverzeichnis: true,
   // Drei Schichten (Brand Book §8, 09.11.2026): zuerst ein Punktstreifen je
   // Zahl (scripts/seiten-vergleich.mjs, streifen), dann ein Satz aus dem

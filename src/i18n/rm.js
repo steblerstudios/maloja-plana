@@ -265,7 +265,7 @@ export default {
     // TODO(rm): provisorisch — Gegenlese (Kapitel Umzug aus de übertragen, 16.11.2026)
     fristVorbei: { sie: 'Ils 14 dis èn passads ils {date}. S’annunziai tuttina immediat — la vischnanca di, tge che vala ussa.', du: 'Ils 14 dis èn passads ils {date}. S’annunzia tuttina immediat — la vischnanca di, tge che vala ussa.' },
     // TODO(rm): provisorisch — Gegenlese (Kapitel Umzug aus de übertragen, 16.11.2026)
-    fristHinweis: 'S’annunziar il pli tard fin ils {date} — 14 dis suenter la midada d’abitaziun (Lescha davart l’armonisaziun dals registers, RHG Art. 11).',
+    fristHinweis: 'S’annunziar per regla fin ils {date} — 14 dis suenter la midada d’abitaziun (RHG Art. 11). Chantun e vischnanca reglan l’annunzia.',
     // TODO(rm): provisorisch — Gegenlese (Kapitel Umzug aus de übertragen, 16.11.2026)
     fristLabel: 'Data da la midada d’abitaziun',
     // TODO(rm): provisorisch — Quellenzeile deutsch wie de (fedlex ohne rm), Lücke gegenüber de geschlossen (16.11.2026)
@@ -299,7 +299,7 @@ export default {
     // TODO(rm): provisorisch — Gegenlese (Kapitel Umzug aus de übertragen, 16.11.2026)
     step2Text_kanton: { sie: 'Vus midais la vischnanca en il medem chantun: s’annunziar giu tar la vischnanca veglia, s’annunziar tar la nova — entaifer 14 dis. Prendai cun Vus il document d’identitad ed il contract da locaziun.', du: 'Ti midas la vischnanca en il medem chantun: s’annunziar giu tar la vischnanca veglia, s’annunziar tar la nova — entaifer 14 dis. Prenda cun tai il document d’identitad ed il contract da locaziun.' },
     // TODO(rm): provisorisch — Gegenlese (Kapitel Umzug aus de übertragen, 16.11.2026)
-    step2Text_extra: { sie: 'Vus midais en in auter chantun: s’annunziar giu tar la vischnanca veglia, s’annunziar en il nov chantun — entaifer 14 dis. Prendai cun Vus il document d’identitad ed il contract da locaziun. Sche Vus avais in permiss da dimora curta u in permiss da dimora (L u B), dovra la midada en in auter chantun ordavant ina permissiun dal nov chantun (Lescha davart ils esters e l’integraziun, AIG Art. 37).', du: 'Ti midas en in auter chantun: s’annunziar giu tar la vischnanca veglia, s’annunziar en il nov chantun — entaifer 14 dis. Prenda cun tai il document d’identitad ed il contract da locaziun. Sche ti has in permiss da dimora curta u in permiss da dimora (L u B), dovra la midada en in auter chantun ordavant ina permissiun dal nov chantun (Lescha davart ils esters e l’integraziun, AIG Art. 37).' },
+    step2Text_extra: { sie: 'Vus midais en in auter chantun: s’annunziar giu tar la vischnanca veglia, s’annunziar en il nov chantun — entaifer 14 dis. Prendai cun Vus il document d’identitad ed il contract da locaziun. Sche Vus avais in permiss da dimora curta u in permiss da dimora (L u B), dovra la midada en in auter chantun ordavant ina permissiun dal nov chantun. Cun B avais Vus il dretg da quella, sche Vus n’essas betg dischoccupà u dischoccupada e sch’i na dat nagin motiv da revocaziun (Lescha davart ils esters e l’integraziun, AIG Art. 37).', du: 'Ti midas en in auter chantun: s’annunziar giu tar la vischnanca veglia, s’annunziar en il nov chantun — entaifer 14 dis. Prenda cun tai il document d’identitad ed il contract da locaziun. Sche ti has in permiss da dimora curta u in permiss da dimora (L u B), dovra la midada en in auter chantun ordavant ina permissiun dal nov chantun. Cun B has ti il dretg da quella, sche ti n’es betg dischoccupà u dischoccupada e sch’i na dat nagin motiv da revocaziun (Lescha davart ils esters e l’integraziun, AIG Art. 37).' },
     // TODO(rm): provisorisch — Gegenlese (Kapitel Umzug aus de übertragen, 16.11.2026)
     changes_gemeinde: 'Chantun, uffizi da taglia e regiun da premias da la cassa da malsauns restan ils medems — ultra da l’adressa sa mida pauc.',
     // TODO(rm): provisorisch — Gegenlese (Kapitel Umzug aus de übertragen, 16.11.2026)
@@ -365,7 +365,7 @@ export default {
     // TODO(rm): provisorisch — Gegenlese (Kapitel Umzug aus de übertragen, 16.11.2026)
     step4Link: 'A la disditga da l’abitaziun',
     // TODO(rm): provisorisch — Gegenlese (Kapitel Umzug aus de übertragen, 16.11.2026)
-    footerFrist: { sie: 'Il termin da 14 dis prescriva il dretg federal (RHG Art. 11); co che l’annunzia funcziunescha exactamain, reglan chantun e vischnanca. En cas da dubi dumandai là.', du: 'Ils 14 dis prescriva il dretg federal (RHG Art. 11); co che l’annunzia funcziunescha exactamain, reglescha tia vischnanca. En cas da dubi dumonda là.' },
+    footerFrist: { sie: 'La Confederaziun pretenda dals chantuns ch’ins s’annunzia entaifer 14 dis suenter la midada d’abitaziun (RHG Art. 11). Ils detagls reglan chantun e vischnanca. En cas da dubi dumandai là.', du: 'La Confederaziun pretenda dals chantuns ch’ins s’annunzia entaifer 14 dis suenter la midada d’abitaziun (RHG Art. 11). Ils detagls reglan chantun e vischnanca. En cas da dubi dumonda là.' },
   },
   // TODO(rm): provisorischer DE-Fallback für unfallKrankheit — sauberes Romanisch nachziehen.
   unfallKrankheit: {

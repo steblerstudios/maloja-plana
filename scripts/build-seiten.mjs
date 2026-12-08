@@ -68,6 +68,8 @@ const WERKZEUG_IN_DER_APP = {
   // E-A (Wege durch Maloja, 07.11.2026): dieselben Daten wie Kantone im Vergleich, erste Karte ist die Prämie.
   // Politsystem bleibt bei der Startseite: kein Werkzeug rechnet Politik.
   kantonsatlas: 'praemien',
+  // 08.12.2026: der Ablauf «Umzug».
+  umziehen: 'umzug',
 };
 // Seit dem Umzug nach /app/ (Plan PR 3) direkt ins Beispiel: /app/?beispiel öffnet es ohne Klick (BetaGate).
 // Die Adresse kommt aus einer Quelle (scripts/seiten-ziele.mjs).
