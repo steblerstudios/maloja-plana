@@ -21,6 +21,10 @@ export const ERKLAERSEITE = {
   ergaenzungsleistungen: '/ergaenzungsleistungen/',
   alv: '/arbeitslosigkeit/',
   pensionierung: '/ahv-pensionierung/',
+  // Gesundheit (Entscheid Stebler Studios 06.12.2026): eine Seite für die drei App-Seiten, die sie spiegelt.
+  unfallkrankheit: '/krank-oder-verunfallt/',
+  iv: '/krank-oder-verunfallt/',
+  kvg: '/krank-oder-verunfallt/',
 };
 
 // Ergänzung A (Wege durch Maloja, Entscheid Stebler Studios 07.11.2026): aus dem Werkzeug zur passenden Karte
@@ -35,6 +39,8 @@ export const KANTONSKARTE = {
   sozialhilfe: '/kantonsatlas/#karte-sozialhilfe',
   ergaenzungsleistungen: '/kantonsatlas/#karte-el',
   stundenlohn: '/kantonsatlas/#karte-mindestlohn', // 14.11.2026
+  // Gesundheit (07.12.2026): nur die Karte, mit der das Werkzeug selbst rechnet (Arztrechnung).
+  kvg: '/kantonsatlas/#karte-taxpunkt',
 };
 
 const linkStil = (palette) => ({ color: palette.skyDeep || palette.text, fontWeight: weight.medium, textDecoration: 'underline', textUnderlineOffset: '2px' });
@@ -44,7 +50,8 @@ export const ErklaerseiteLink = ({ palette, t, view }) => {
   const karte = KANTONSKARTE[view];
   if (!href && !karte) return null;
   const zeile = (ziel, schluessel) => React.createElement('p', { key: schluessel, style: { margin: space.sm + 'px 0 0', fontSize: text.sm } },
-    React.createElement(ExternerLink, { t, href: ziel, hrefLang: 'de', style: linkStil(palette) }, t(schluessel)));
+    // Tippziel 44 px wie kleinerLink (a11y-Prüfung 07.12.2026: vorher rund 20 px).
+    React.createElement(ExternerLink, { t, href: ziel, hrefLang: 'de', style: { ...linkStil(palette), display: 'inline-block', minHeight: '44px', padding: '12px 0', boxSizing: 'border-box' } }, t(schluessel)));
   return React.createElement(React.Fragment, null,
     href && zeile(href, 'erklaerseite.link'),
     karte && zeile(karte, 'erklaerseite.karte'));
@@ -52,8 +59,9 @@ export const ErklaerseiteLink = ({ palette, t, view }) => {
 
 // ─── C-A · «Zum Verstehen» und «Auf der Karte» am Ende der Kapitelseite (Entscheid 07.11.2026) ───────────
 // Dieselbe Zuordnung wie im Organigramm (docs/design/seiten-architektur-organigramm.html): Erklärseiten zu
-// einem Thema an ihrem Kapitel, die Karten des Kantonsatlas nach Thema. Behörden und Gesundheit haben weder
-// Erklärseite noch Karte — dort steht keine Zeile. Namen deutsch wie im Beta-Tor; die Kartennamen sind die
+// einem Thema an ihrem Kapitel, die Karten des Kantonsatlas nach Thema. Behörden hat weder Erklärseite
+// noch Karte — dort steht keine Zeile. Gesundheit (Kapitelschlüssel `notfall`) hat seit 06.12.2026 die
+// Seite «Krank oder verunfallt» und seit 07.12.2026 vier Atlas-Karten im Teil «Gesundheit». Namen deutsch wie im Beta-Tor; die Kartennamen sind die
 // Titel über den Karten (Wächter appZurErklaerseite.test.js vergleicht sie mit der Seite).
 // Steht UNTER «Passend zu diesem Bereich», weil dort laut Regel nur Ziele in der App stehen, und nicht oben,
 // weil der Vorspann vor dem Inhalt am 27.09.2026 bewusst entfiel.
@@ -71,6 +79,10 @@ export const ZUM_VERSTEHEN = {
     karten: [[ATLAS + 'praemie', 'Prämie Erwachsene'], [ATLAS + 'lastnachipv', 'Prämienlast nach Verbilligung'], [ATLAS + 'el', 'Ergänzungsleistungen zur AHV']],
   },
   ausbildung: { seiten: [['/arbeitslosigkeit/', 'Arbeitslosigkeit']], karten: [[ATLAS + 'alq', 'Arbeitslosenquote']] },
+  notfall: {
+    seiten: [['/krank-oder-verunfallt/', 'Krank oder verunfallt']],
+    karten: [[ATLAS + 'ivquote', 'IV-Rentenquote'], [ATLAS + 'okpkosten', 'Kosten der Grundversicherung je Person'], [ATLAS + 'taxpunkt', 'Taxpunktwert in der Arztpraxis'], [ATLAS + 'mammografie', 'Mammografie-Programm']],
+  },
 };
 
 const kleinerLink = (palette, t, href, name) => React.createElement(ExternerLink, {

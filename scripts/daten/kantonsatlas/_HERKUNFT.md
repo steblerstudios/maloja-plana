@@ -18,6 +18,8 @@ Bauen von `scripts/seiten-figuren.mjs`, `scripts/seiten-vergleich.mjs` und `scri
 | `familienzulagen.json` | Kinder-, Ausbildungs- und Geburtszulagen 2026 | BSV, Arten und Ansätze der Familienzulagen 2026 |
 | `kita_abzug.json` | Höchstabzug Kinderdrittbetreuung je Kanton und Bund (`CH_BUND`), Steuerjahr 2026, mit Link je Kanton | ESTV/SSK Kantonsblätter (Februar 2026), DBG Art. 33 Abs. 3 |
 | `paths.json` | SVG-Pfade der 26 Kantone und der grossen Seen (800 × 520), für die Karten auf `/kantonsatlas/` | BFS GEOSTAT «Generalisierte Gemeindegrenzen», Stand 2021, OPEN-BY; aufbereitet mit swiss-maps 4.5.0 (BSD-3-Clause), vereinfacht mit `kantonsatlas/werkzeuge/topaths.js`. **Nicht belegt:** welche Ausgabe 2021 genau (vermutlich 1.1.2021, Bestellnummer ag-b-00.03-875-gg21); der Pfad der Quelldatei ist nirgends festgehalten (Rechtsprüfung 06.11.2026) |
+| `iv_quote.json` | Anteil der IV-Rentenbeziehenden an der versicherten Bevölkerung, Dezember 2025, je Kanton und Schweiz (seit 07.12.2026, Atlas-Teil «Gesundheit») | BSV, Statistik IV, Kantonsgrafik Dezember 2025; IV-Statistik 2025 |
+| `okp_kosten.json` | Leistungen der Grundversicherung je versicherte Person 2024, brutto und netto, Versichertenbestand (seit 07.12.2026, Atlas-Teil «Gesundheit») | BAG, EFIND 2024, Tabellen 1.1 und 1.2 |
 | `alimente.json` | Alimentenbevorschussung je Kanton (Höchstbetrag, Grenze, Rechtsgrundlage) — noch auf keiner Seite verwendet | kantonale Erlasse, abgerufen 24.10.2026 |
 
 **Gleich halten:** `node scripts/kantonsatlas-abgleich.mjs` vergleicht mit dem Atlas,

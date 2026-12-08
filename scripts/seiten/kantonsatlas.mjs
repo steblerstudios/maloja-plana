@@ -39,6 +39,7 @@ import { KANTONE_IM_VERGLEICH } from './kantone-im-vergleich.mjs';
 import { zahlen as zahlenKrankenkasse } from '../seiten-figuren.mjs';
 import { vergleichZahlen } from '../seiten-vergleich.mjs';
 import { appBeispiel } from '../seiten-ziele.mjs';
+import { TAXPUNKTWERT, TAXPUNKTWERT_UNBELEGT_2026, TAXPUNKTWERT_QUELLEN, TAXPUNKTWERT_DATA_VERSION, MAMMO_KANTONE_OHNE_PROGRAMM, MAMMO_GEO_STAND, MAMMO_GEO_URL } from '../../src/data/kvgLeistungen.js';
 
 const GEO = JSON.parse(readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), '..', 'daten', 'kantonsatlas', 'paths.json'), 'utf8'));
 for (const k of KANTONE) if (!GEO.cantons[k]) throw new Error(`Kantonsatlas-Karte: ${k} fehlt in paths.json`);
@@ -58,6 +59,9 @@ export const KARTEN_FRUCHT = {
   el: 'traube',                                       // Vorsorge
   sozialhilfe: 'zwetschge',                           // Behörden
   steuer: 'zwetschge', kinderzulage: 'zwetschge', kita: 'zwetschge', // Ausnahme, siehe Kopf
+  // Gesundheit (Entscheid Stebler Studios 06.12.2026, gebaut 07.12.2026): Hagebutte, die Farbe des
+  // Lebensbereichs Gesundheit (src/data/lebensbereiche.js, light #C67A4A).
+  ivQuote: 'hagebutte', okpKosten: 'hagebutte', taxpunkt: 'hagebutte', mammografie: 'hagebutte',
 };
 export const FRUCHT_STUFEN = {
   heidelbeere: { hell: ['#D3DEE9', '#98AFC4', '#6787A5', '#3D5A76'], dunkel: ['#2E3742', '#576A7D', '#86A6C2', '#D3E0EC'] },
@@ -65,6 +69,8 @@ export const FRUCHT_STUFEN = {
   haselnuss:   { hell: ['#E6DBCE', '#BEA98F', '#9C7F57', '#6D522D'], dunkel: ['#3F3426', '#78654A', '#BB9D73', '#E9DCCB'] },
   traube:      { hell: ['#E0DBE8', '#B3A7C2', '#8D7CA2', '#605174'], dunkel: ['#393440', '#6E647B', '#AB9BC0', '#E2DCEB'] },
   zwetschge:   { hell: ['#D9DDE2', '#A5ADB8', '#7A8593', '#4F5966'], dunkel: ['#32373D', '#616874', '#98A4B5', '#DADFE6'] },
+  // Farbton der Hagebutte (#C67A4A), Leuchtdichte je Stufe wie die Heidelbeere (gerechnet 07.12.2026).
+  hagebutte:   { hell: ['#ECDACE', '#CAA58D', '#AD7756', '#794D30'], dunkel: ['#433329', '#80614E', '#CB9777', '#F0DBCD'] },
 };
 const stufenVars = (s) => s.map((c, i) => `--k${i + 1}:${c}`).join('; ');
 const FRUCHT_CSS_HELL = Object.entries(FRUCHT_STUFEN).map(([f, s]) => `    .atlas .f-${f}{ ${stufenVars(s.hell)} }`).join('\n');
@@ -197,6 +203,138 @@ ${zeilen}
         </figure>`;
 }
 
+// ─── Gesundheit: Taxpunktwert mit Lücken, Mammografie in zwei Arten ─────────
+// Gebaut 07.12.2026 (Entscheid Stebler Studios 06.12.2026: «alle vier Karten»). Beide Werte führt die App
+// (src/data/kvgLeistungen.js), dort am Volltext der Quellen geprüft; die Seite liest sie, nichts ist abgetippt.
+//
+// Taxpunktwert: Für TAXPUNKTWERT_UNBELEGT_2026 fand Maloja keinen amtlichen Beleg für 2026; die App führt dort
+// den Wert 2025 als «provisorisch». Die Karte färbt diese Kantone darum nicht ein, sondern schraffiert sie, und
+// die Stufen werden nur aus den belegten Kantonen gerechnet. Ein Kanton ohne Beleg wird so nie in eine Stufe
+// gezogen, deren Wert er nicht belegt hat.
+const TPW_BELEGT = KANTONE.filter((k) => !TAXPUNKTWERT_UNBELEGT_2026.includes(k));
+for (const k of KANTONE) if (TAXPUNKTWERT[k] == null) throw new Error(`Kantonsatlas: Taxpunktwert ${k} fehlt`);
+for (const k of TPW_BELEGT) if (!TAXPUNKTWERT_QUELLEN[k]) throw new Error(`Kantonsatlas: Taxpunktwert ${k} ohne Quelle`);
+export function stufenTaxpunkt() {
+  const reihe = TPW_BELEGT.map((k) => ({ k, v: TAXPUNKTWERT[k] })).sort((a, b) => a.v - b.v);
+  const stufe = {};
+  reihe.forEach(({ k, v }) => { const erster = reihe.findIndex((r) => r.v === v); stufe[k] = Math.floor((erster * 4) / reihe.length) + 1; });
+  for (const k of TAXPUNKTWERT_UNBELEGT_2026) stufe[k] = 0;
+  const spannen = [1, 2, 3, 4].map((s) => {
+    const vs = reihe.filter(({ k }) => stufe[k] === s).map((r) => r.v);
+    return vs.length ? { s, min: Math.min(...vs), max: Math.max(...vs), n: vs.length } : null;
+  }).filter(Boolean);
+  return { stufe, spannen };
+}
+const tpw = (n) => Number(n).toFixed(2);
+// Fachprüfung 07.12.2026: BL und JU sind auch als Wert 2025 nicht gesichert (Kommentar in kvgLeistungen.js:
+// Zweitquellen nennen andere Zahlen, offene Anfrage K30).
+const TPW_UNSICHER = ['BL', 'JU'];
+// Herausgeber, wo der Link nicht auf die Stelle selbst führt (Fachprüfung 07.12.2026).
+const TPW_HERAUSGEBER = {
+  LU: 'Bundesverwaltungsgericht, Urteil C-437/2026, gibt den Beschluss des Regierungsrats Luzern wieder',
+  UR: 'Bundesverwaltungsgericht, Urteil C-409/2026, gibt den Beschluss des Regierungsrats Uri wieder',
+  OW: 'Ärztegesellschaften der Zentralschweiz (Tarifpartner, keine Behörde)',
+  NW: 'Ärztegesellschaften der Zentralschweiz (Tarifpartner, keine Behörde)',
+  SZ: 'Ärztegesellschaften der Zentralschweiz (Tarifpartner, keine Behörde)',
+};
+// SO: 0.84 gilt laut Beleg für santéservices und CSS, nur HSK hat 0.85 (Kommentar in kvgLeistungen.js).
+const TPW_GRUPPE = { SO: 'santéservices und CSS, für HSK 0.85' };
+const tpwText = (k) => (TAXPUNKTWERT_UNBELEGT_2026.includes(k) ? `${tpw(TAXPUNKTWERT[k])} Fr., Stand 2025, für 2026 nicht belegt` : `${tpw(TAXPUNKTWERT[k])} Fr.`);
+const tpwGruppe = (k) => { const g = TPW_GRUPPE[k] || (TAXPUNKTWERT_QUELLEN[k] && TAXPUNKTWERT_QUELLEN[k].gruppe); return g ? `gilt für ${g}` : ''; };
+// Schraffur für «kein Beleg», damit die Form nicht nur über die Farbe spricht (1.4.1). Steht im SVG der Taxpunkt-Karte
+// selbst, nicht in den gemeinsamen <defs>: Die erste Karte ist bei gewählter Brille ausgeblendet, und ein Muster in
+// einem ausgeblendeten SVG wird nicht aufgelöst (a11y-Prüfung 07.12.2026).
+const SCHRAFFUR = '<pattern id="ka-schraffur" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)"><rect width="7" height="7" class="k0-grund"/><line x1="0" y1="0" x2="0" y2="7" class="k0-linie"/></pattern>';
+
+function karteTaxpunkt(ctx) {
+  ctx.abb += 1;
+  const key = 'taxpunkt';
+  const id = 'karte-taxpunkt';
+  const titel = KARTEN_NAME_ATLAS.taxpunkt;
+  const { stufe, spannen } = stufenTaxpunkt();
+  const ohne = TAXPUNKTWERT_UNBELEGT_2026;
+  const flaechen = KANTONE.map((k) => `<g><title>${esc(`${de.cantons[k]}: ${tpwText(k)}`)}</title><use href="#ka-${k}" class="k${stufe[k]}"/></g>`).join('');
+  const seen = GEO.lakes.map((_, i) => `<use href="#ka-see-${i}" class="see"/>`).join('');
+  const spanne = (x) => (x.min === x.max ? `${tpw(x.min)} Fr.` : `${tpw(x.min)} bis ${tpw(x.max)} Fr.`);
+  const tiefK = TPW_BELEGT.find((k) => TAXPUNKTWERT[k] === spannen[0].min);
+  const hochK = TPW_BELEGT.find((k) => TAXPUNKTWERT[k] === spannen[spannen.length - 1].max);
+  const beschreibung = `${TPW_BELEGT.length} Kantone mit belegtem Wert 2026, eingefärbt in ${spannen.length} Stufen nach dem Taxpunktwert, von den tieferen zu den höheren Zahlen; am tiefsten im Kanton ${de.cantons[tiefK]} mit ${tpw(spannen[0].min)} Franken, am höchsten im Kanton ${de.cantons[hochK]} mit ${tpw(spannen[spannen.length - 1].max)} Franken. Schraffiert und ohne Stufe: ${ohne.length} Kantone ohne amtlichen Beleg für 2026 (${ohne.map((k) => de.cantons[k]).join(', ')}). Die Werte jedes Kantons stehen in der Tabelle bei der Karte.`;
+  const svg = `<svg viewBox="0 0 ${GEO.w} ${GEO.h}" role="img" aria-labelledby="${id}-t ${id}-d" focusable="false">` +
+    `<title id="${id}-t">Karte: ${esc(titel)}</title><desc id="${id}-d">${esc(beschreibung)}</desc>${SCHRAFFUR}${flaechen}${seen}</svg>`;
+  const brillen = BRILLEN.filter((b) => b.karten.includes(key));
+  // Sozio-Prüfung 07.12.2026: Werte 2025 (alter Tarif TARMED) nicht in dieselbe Reihe wie die Werte 2026 sortieren,
+  // sonst entstünde eine stille Rangliste aus nicht vergleichbaren Zahlen. Die Kantone ohne Beleg stehen darum unten.
+  const nachWert = (ks) => [...ks].sort((a, b) => TAXPUNKTWERT[a] - TAXPUNKTWERT[b] || de.cantons[a].localeCompare(de.cantons[b], 'de'));
+  const zeile = (k, hinweis) => `              <tr><th scope="row">${de.cantons[k]}</th><td class="n">${tpw(TAXPUNKTWERT[k])}</td><td>${hinweis}</td></tr>`;
+  const zeilen = [
+    '              <tbody>',
+    ...nachWert(TPW_BELEGT).map((k) => zeile(k, [tpwGruppe(k), `[[q:tpw${k}]]`].filter(Boolean).join(' '))),
+    '              </tbody><tbody>',
+    `              <tr><th scope="rowgroup" colspan="3">Ohne amtlichen Beleg für 2026: Wert 2025, noch nach dem alten Tarif TARMED, mit den übrigen nicht vergleichbar</th></tr>`,
+    ...[...ohne].sort((a, b) => de.cantons[a].localeCompare(de.cantons[b], 'de')).map((k) => zeile(k, TPW_UNSICHER.includes(k) ? 'letzter bekannter Wert, nicht gesichert: andere Quellen nennen andere Zahlen' : 'Stand 2025')),
+    '              </tbody>',
+  ].join('\n');
+  const W = KARTE_WERKZEUG[key];
+  return `
+        <figure class="abb atlas" id="${id}" data-brillen="${brillen.map((b) => b.id).join(' ')}">
+          <p class="atlas-zu">${esc(titel)}: zugeklappt, gehört nicht zur gewählten Brille. <a href="#${id}">Karte zeigen<span class="sr-only">: ${esc(titel)}</span></a></p>
+          <div class="abb-karte f-${KARTEN_FRUCHT[key]}">
+            <p class="abb-kopf" aria-hidden="true"><span>Abb. ${ctx.abb}</span><span>${esc(titel)}</span></p>
+            <div class="abb-bild">${svg}</div>
+            <p class="atlas-einheit">Fr. je Taxpunkt, Arztpraxis, 2026</p>
+            <ul class="atlas-legende" role="list">${spannen.map((x, i) => `<li><i class="k${x.s}" aria-hidden="true"></i><span class="sr-only">Stufe ${i + 1} von ${spannen.length}${i === 0 ? ', tiefste Zahlen' : i === spannen.length - 1 ? ', höchste Zahlen' : ''}: </span>${spanne(x)}</li>`).join('')}<li><i class="k0" aria-hidden="true"></i>kein Beleg für 2026 (${ohne.length})</li></ul>
+          </div>
+          <figcaption><strong>Abb. ${ctx.abb}.</strong> ${LEGENDE.taxpunkt}</figcaption>${W ? `
+          <p class="atlas-weiter"><a href="${appBeispiel(W.view)}">Mit Ihren Angaben rechnen: ${esc(W.name)}</a> <span>Ohne Zugangscode öffnet sich das Beispiel.</span></p>` : ''}
+          <details class="atlas-werte">
+            <summary>Taxpunktwert je Kanton als Tabelle</summary>
+            <div class="tabelle zahlen" tabindex="0" role="region" aria-label="Taxpunktwert je Kanton"><table>
+              <caption>Taxpunktwert für ärztliche Leistungen in der Arztpraxis, in Franken; belegte Kantone nach Wert sortiert, die übrigen darunter; Datenstand ${TAXPUNKTWERT_DATA_VERSION.split('-').reverse().join('.')}</caption>
+              <thead><tr><th scope="col">Kanton</th><th scope="col" class="n">Fr. je Taxpunkt</th><th scope="col">Beleg</th></tr></thead>
+${zeilen}
+            </table></div>
+          </details>
+        </figure>`;
+}
+
+// Mammografie: zwei Arten wie beim Mindestlohn. Quelle ist der Dachverband der kantonalen Programme, keine Behörde.
+const MAMMO_MIT = (k) => !MAMMO_KANTONE_OHNE_PROGRAMM.includes(k);
+export const MAMMO_STUFE = (k) => (MAMMO_MIT(k) ? 4 : 1);
+function karteMammografie(ctx) {
+  ctx.abb += 1;
+  const key = 'mammografie';
+  const id = 'karte-mammografie';
+  const titel = KARTEN_NAME_ATLAS.mammografie;
+  const mit = KANTONE.filter(MAMMO_MIT);
+  const ohne = KANTONE.filter((k) => !MAMMO_MIT(k));
+  const flaechen = KANTONE.map((k) => `<g><title>${esc(`${de.cantons[k]}: ${MAMMO_MIT(k) ? 'mit organisiertem Programm' : 'ohne organisiertes Programm'}`)}</title><use href="#ka-${k}" class="k${MAMMO_STUFE(k)}"/></g>`).join('');
+  const seen = GEO.lakes.map((_, i) => `<use href="#ka-see-${i}" class="see"/>`).join('');
+  const beschreibung = `Die 26 Kantone in zwei Gruppen: ${mit.length} Kantone mit organisiertem Programm zur Früherkennung von Brustkrebs, ${ohne.length} ohne (${ohne.map((k) => de.cantons[k]).join(', ')}).`;
+  const svg = `<svg viewBox="0 0 ${GEO.w} ${GEO.h}" role="img" aria-labelledby="${id}-t ${id}-d" focusable="false">` +
+    `<title id="${id}-t">Karte: ${esc(titel)}</title><desc id="${id}-d">${esc(beschreibung)}</desc>${flaechen}${seen}</svg>`;
+  const brillen = BRILLEN.filter((b) => b.karten.includes(key));
+  const zeilen = KANTONE.map((k) => `              <tr><th scope="row">${de.cantons[k]}</th><td>${MAMMO_MIT(k) ? 'ja' : 'nein'}</td></tr>`).join('\n');
+  return `
+        <figure class="abb atlas" id="${id}" data-brillen="${brillen.map((b) => b.id).join(' ')}">
+          <p class="atlas-zu">${esc(titel)}: zugeklappt, gehört nicht zur gewählten Brille. <a href="#${id}">Karte zeigen<span class="sr-only">: ${esc(titel)}</span></a></p>
+          <div class="abb-karte f-${KARTEN_FRUCHT[key]}">
+            <p class="abb-kopf" aria-hidden="true"><span>Abb. ${ctx.abb}</span><span>${esc(titel)}</span></p>
+            <div class="abb-bild">${svg}</div>
+            <p class="atlas-einheit">Kanton mit oder ohne organisiertes Programm</p>
+            <ul class="atlas-legende" role="list"><li><i class="k4" aria-hidden="true"></i>mit Programm (${mit.length})</li><li><i class="k1" aria-hidden="true"></i>ohne (${ohne.length})</li></ul>
+          </div>
+          <figcaption><strong>Abb. ${ctx.abb}.</strong> ${LEGENDE.mammografie}</figcaption>
+          <details class="atlas-werte">
+            <summary>Programm je Kanton als Tabelle</summary>
+            <div class="tabelle zahlen" tabindex="0" role="region" aria-label="Organisiertes Mammografie-Programm je Kanton"><table>
+              <caption>Organisiertes Programm zur Früherkennung von Brustkrebs, Stand ${MAMMO_GEO_STAND.replace(/^(\d+)\./, (m, mo) => ['', 'Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'][Number(mo)] + ' ')}, alphabetisch</caption>
+              <tr><th scope="col">Kanton</th><th scope="col">Programm</th></tr>
+${zeilen}
+            </table></div>
+          </details>
+        </figure>`;
+}
+
 // Alimente: Kantone, deren Höchstbetrag laut Daten an die höchste AHV-Waisenrente gekoppelt ist (Feld `bezug`),
 // nicht bloss gleich hoch (Fachprüfung 16.11.2026: vorher über chf === 1008 gezählt).
 export const ALIMENTE_GEKOPPELT = KANTONE.filter((k) => /waise|orphelin/i.test(ATLAS_DATEN.alimente[k].bezug) && ATLAS_DATEN.alimente[k].chf === 1008);
@@ -267,7 +405,11 @@ export const KARTE_WERKZEUG = {
   sozialhilfe: { view: 'sozialhilfe', name: 'Sozialhilfe' },
   el: { view: 'ergaenzungsleistungen', name: 'Ergänzungsleistungen' },
   mindestlohn: { view: 'stundenlohn', name: 'Stundenlohn' }, // 14.11.2026
+  // Gesundheit (07.12.2026): nur der Taxpunktwert hat ein Werkzeug, das damit rechnet (Arztrechnung).
+  taxpunkt: { view: 'kvg', name: 'KVG-Leistungen, Arztrechnung' },
 };
+// Namen der Karten ohne eigene Ebene in EBENEN (Sonderformen), für Brillen, Titel und App.
+export const KARTEN_NAME_ATLAS = { mindestlohn: 'Kantonaler Mindestlohn', taxpunkt: 'Taxpunktwert in der Arztpraxis', mammografie: 'Mammografie-Programm' };
 
 // Die Werte zu einer Karte: dieselbe Tabelle wie auf /kantone-im-vergleich/,
 // zugeklappt, damit die Karten auf dem Handy nahe beieinander stehen.
@@ -291,6 +433,11 @@ export const LEGENDE = {
   kita: `Höchster Steuerabzug für die Betreuung von Kindern durch Dritte, Steuerjahr 2026, je Kind. Für ${KITA_NICHT_VERGLICHEN.map((k) => de.cantons[k]).join(' und ')} ist nur der Wert 2025 ausgewiesen; dort ist der Abzug auf die Elternbeiträge an die Betreuung begrenzt, die Zahl ist also kein fester Höchstbetrag. [[q:estvKantonsblaetter]] [[q:estvDrittbetreuung]]`,
   alimente: `Höchster Betrag, den der Kanton je Kind und Monat vorschiesst, wenn Kinderalimente nicht bezahlt werden. ${ALIMENTE_GEKOPPELT.length} Kantone koppeln den Betrag an die höchste AHV-Waisenrente und stehen darum gleich hoch (${EBENEN.alimente.fmt(1008)} Franken, Stand 2026); bei mehreren steht der Betrag nicht im Gesetz, sondern folgt aus dieser Kopplung. Ob und wie viel jemand erhält, hängt in den meisten Kantonen von Einkommen und Vermögen ab; die Regeln sind je Kanton verschieden. ${KANTONE.filter((x) => ATLAS_DATEN.alimente[x].einheit).map((x) => `${de.cantons[x]} rechnet ${ATLAS_DATEN.alimente[x].einheit.replace(/^pro /, 'je ').replace(/ und Monat$/, '')}, nicht je Kind. `).join('')}${KANTONE.filter((x) => ATLAS_DATEN.alimente[x].sicher === false).length ? `Nicht gesichert ist der Betrag für ${und(KANTONE.filter((x) => ATLAS_DATEN.alimente[x].sicher === false).map((x) => `den Kanton ${de.cantons[x]}`))}.` : ''}`.trim(),
   mindestlohn: 'Kantone mit einem gesetzlichen Mindestlohn, Stand 2026. Die Farbe zeigt nur, ob es einen gibt, nicht, wie hoch er ist. Ausnahmen, etwa für Lernende, regelt jeder Kanton selbst.',
+  // Gesundheit (07.12.2026).
+  ivQuote: 'Anteil der Menschen, die im Dezember 2025 eine Rente der Invalidenversicherung bezogen, an der versicherten Bevölkerung. Gezählt sind Menschen, die in der Schweiz wohnen und das AHV-Alter noch nicht erreicht haben, mit der Bevölkerungszahl des Vorjahres; Renten ins Ausland fehlen. Die Quote steigt stark mit dem Alter. Die Kantone sind nicht gleich alt; das und anderes ist in der Karte nicht herausgerechnet. [[q:bsvIvStat]]',
+  okpKosten: 'Was die Leistungen der Grundversicherung 2024 im Durchschnitt je versicherte Person im Kanton kosteten, einschliesslich des Teils, den die Versicherten selbst tragen (Franchise, Selbstbehalt, Spitalbeitrag), aber ohne den Anteil, den der Kanton direkt dem Spital zahlt. [[q:kvg]] Gezählt nach Wohnkanton, ohne Versicherte mit Wohnsitz im Ausland. Die Kosten steigen stark mit dem Alter. Die Kantone sind nicht gleich alt; das und anderes ist in der Karte nicht herausgerechnet. [[q:efind]]',
+  taxpunkt: 'Taxpunktwert für ärztliche Leistungen in der Arztpraxis, 2026: Für die ärztlichen Leistungen auf der Rechnung gilt Zahl der Taxpunkte mal dieser Wert; Medikamente, Labor und Material werden anders abgerechnet. Die meisten Werte 2026 hat die Kantonsregierung vorläufig festgesetzt, sie können sich rückwirkend ändern. Mehrere Werte gelten nur für eine Versicherergruppe. Für die schraffierten Kantone hat Maloja für 2026 keinen amtlichen Beleg gefunden; die Tabelle nennt dort den Wert 2025. Die Stufen sind nur aus den belegten Kantonen gerechnet.',
+  mammografie: 'Kantone, die Frauen per Brief zur Mammografie einladen (organisiertes Programm zur Früherkennung von Brustkrebs). Die Liste stammt vom Dachverband der kantonalen Programme, keiner Behörde, und ändert sich, wenn ein Kanton ein Programm einführt. [[q:swissCancerScreening]]',
 };
 
 // Stufenfarben je Frucht, hell und dunkel, mit der Farbe der Seen. Im dunklen Modus ist die höchste Stufe
@@ -334,6 +481,15 @@ const BLOECKE_ATLAS = {
     nachher: werteTabelle('valq', 'Arbeitslosenquote je Kanton als Tabelle') }),
   'FIG:sozialhilfe': (ctx) => karte(ctx, 'sozialhilfe', {
     legende: LEGENDE.sozialhilfe }),
+  // Gesundheit (07.12.2026).
+  'FIG:ivquote': (ctx) => karte(ctx, 'ivQuote', {
+    legende: LEGENDE.ivQuote,
+    nachher: werteTabelle('vivquote', 'IV-Rentenquote je Kanton als Tabelle') }),
+  'FIG:okpkosten': (ctx) => karte(ctx, 'okpKosten', {
+    legende: LEGENDE.okpKosten,
+    nachher: werteTabelle('vokpkosten', 'Kosten je versicherte Person als Tabelle') }),
+  'FIG:taxpunkt': (ctx) => karteTaxpunkt(ctx),
+  'FIG:mammografie': (ctx) => karteMammografie(ctx),
   'FIG:el': (ctx) => karte(ctx, 'el', {
     legende: LEGENDE.el,
     nachher: werteTabelle('vunterstuetzung', 'Sozialhilfe und Ergänzungsleistungen je Kanton als Tabelle') }),
@@ -351,7 +507,7 @@ const QUELLEN_AUS_VERGLEICH = ['praemienKantone', 'estvStatistik', 'bagOkp', 'es
 // Keine selbst gewählte Schwelle (Rechtsprüfung 07.11.2026: wirkte wie eine Rangliste).
 const BEFUNDE_ABSCHNITT = {
   id: 'befunde',
-  titel: '9. Befunde',
+  titel: '10. Befunde',
   html: `
         <p>Manchmal zeigen die Zahlen selbst einen Unterschied: eine grosse Spanne oder eine beschlossene Regel, die noch nicht in Kraft ist. Hier stehen solche Befunde. Ein Befund ist eine Beobachtung, keine Forderung. Er nennt, was belegt ist, woher es kommt und wer die Regel festlegt. Was jemand daraus macht, steht nicht auf dieser Seite.</p>
         <article class="befund" aria-labelledby="befund-kita">
@@ -384,17 +540,17 @@ const BEFUNDE_ABSCHNITT = {
 // was es (noch) nicht gibt. Mindestlohn und Alimente seit 14.11.2026.
 export const BRILLEN = [
   { id: 'person', name: 'Person', frage: 'Was bedeutet der Wohnkanton für mich?',
-    text: 'Prämie, Steuern und was Familien erhalten oder abziehen können. Die Karten zeigen Durchschnitte je Kanton, nicht Ihre eigene Lage; die rechnet Maloja mit Ihren Angaben.',
-    karten: ['praemie', 'lastNachIpv', 'steuer', 'kinderzulage', 'kita', 'alimente'] },
+    text: 'Prämie, Steuern, was Familien erhalten oder abziehen können und ob der Kanton zur Mammografie einlädt. Die Karten zeigen Durchschnitte je Kanton, nicht Ihre eigene Lage; die rechnet Maloja mit Ihren Angaben.',
+    karten: ['praemie', 'lastNachIpv', 'steuer', 'kinderzulage', 'kita', 'alimente', 'mammografie'] },
   { id: 'firma', name: 'Firma', frage: 'Wie sieht es für die Mitarbeitenden am Standort aus?',
     text: 'Miete, Wohnungsmarkt, Arbeitslosenquote, Mindestlohn sowie Kinderzulage und Kita-Abzug. Es sind Werte je Kanton; einen Standortentscheid ersetzen sie nicht.',
     karten: ['miete', 'leer', 'alq', 'mindestlohn', 'kinderzulage', 'kita'] },
-  { id: 'kanton', name: 'Kanton oder Gemeinde', frage: 'Wie schwer wiegt die Prämie, wie häufig ist Unterstützung?',
-    text: 'Prämienlast nach der Verbilligung, Sozialhilfe, Ergänzungsleistungen (EL), Arbeitslosigkeit und Leerwohnungen im Kanton. Dazu die <a href="#befunde">Befunde</a>.',
-    karten: ['lastNachIpv', 'sozialhilfe', 'el', 'alq', 'leer'] },
-  { id: 'stiftung', name: 'Stiftung oder Verein', frage: 'Wo beziehen viele Menschen Unterstützung?',
-    text: 'Sozialhilfe, Ergänzungsleistungen, Arbeitslosenquote und Prämienlast nach der Verbilligung. Ein hoher Anteil zeigt, wo mehr Menschen Unterstützung beziehen, nicht, wo sie mehr nützt.',
-    karten: ['sozialhilfe', 'el', 'alq', 'lastNachIpv'] },
+  { id: 'kanton', name: 'Kanton oder Gemeinde', frage: 'Wie schwer wiegt die Prämie, wie häufig sind Sozialleistungen und Renten?',
+    text: 'Prämienlast nach der Verbilligung, Sozialhilfe, Ergänzungsleistungen (EL), Arbeitslosigkeit, Leerwohnungen, IV-Renten, Kosten der Grundversicherung und Taxpunktwert im Kanton. Dazu die <a href="#befunde">Befunde</a>.',
+    karten: ['lastNachIpv', 'sozialhilfe', 'el', 'alq', 'leer', 'ivQuote', 'okpKosten', 'taxpunkt'] },
+  { id: 'stiftung', name: 'Stiftung oder Verein', frage: 'Wo beziehen viele Menschen Sozialleistungen oder Renten?',
+    text: 'Sozialhilfe, Ergänzungsleistungen, Renten der Invalidenversicherung, Arbeitslosenquote und Prämienlast nach der Verbilligung. Ein hoher Anteil zeigt, wo mehr Menschen eine Leistung beziehen, nicht, wo sie mehr nützt.',
+    karten: ['sozialhilfe', 'el', 'ivQuote', 'alq', 'lastNachIpv'] },
 ];
 
 // ─── Brillen als Filter, ohne Skript (A, Brückenstück 09.11.2026) ────────────
@@ -456,7 +612,7 @@ ${BRILLEN.map((b) => `            <li><a href="#fuer-${b.id}">${b.name}<span cla
 ${BRILLEN.map((b) => `          <section class="brille" data-brille="${b.id}" aria-labelledby="brille-${b.id}">
             <h3 id="brille-${b.id}">${b.name}: ${b.frage}</h3>
             <p>${b.text}</p>
-            <ul role="list">${b.karten.map((k) => `<li><a href="#karte-${k.toLowerCase()}">${k === 'mindestlohn' ? 'Kantonaler Mindestlohn' : EBENEN[k].titel}</a></li>`).join('')}</ul>
+            <ul role="list">${b.karten.map((k) => `<li><a href="#karte-${k.toLowerCase()}">${KARTEN_NAME_ATLAS[k] || EBENEN[k].titel}</a></li>`).join('')}</ul>
           </section>`).join('\n')}
         </div>`,
 };
@@ -465,7 +621,7 @@ export const KANTONSATLAS = {
   pfad: 'kantonsatlas',
   titel: 'Kantonsatlas: die 26 Kantone auf der Karte',
   beschreibung:
-    'Prämie, Steuern, Miete, Familie, Arbeit und Unterstützung: zwölf Karten der Schweizer Kantone, mit Quelle und Stand, ohne Rangliste.',
+    'Prämie, Steuern, Miete, Familie, Arbeit, Unterstützung und Gesundheit: sechzehn Karten der Schweizer Kantone, mit Quelle und Stand, ohne Rangliste.',
   brotkrume: 'Kantonsatlas',
   kicker: 'Kantonsatlas',
   inhaltTitel: 'Inhalt',
@@ -544,6 +700,22 @@ export const KANTONSATLAS = {
 <!--FIG:el-->
         <p class="leise"><strong>Vorbehalt:</strong> Die Quoten zeigen, wer bezieht, nicht, wer Anspruch hätte. Wer eine Leistung nicht beantragt, fehlt. Eine hohe Quote kann auf mehr Bedarf hindeuten, aber auch darauf, dass die Leistung bekannter ist oder leichter beantragt wird. Was Ihnen zustehen könnte, zeigt die Seite <a href="/was-steht-mir-zu/">Was steht mir zu?</a></p>`,
     },
+    {
+      // Gesundheit (Entscheid Stebler Studios 06.12.2026, gebaut 07.12.2026).
+      id: 'gesundheit',
+      titel: '9. Gesundheit',
+      html: `
+        <p>Die Bundesgesetze über Kranken-, Unfall- und Invalidenversicherung gelten in der ganzen Schweiz gleich; einzelne Angebote wie ein Programm zur Mammografie hängen vom Kanton ab. Wie häufig eine Leistung bezogen wird und was die Behandlung kostet, unterscheidet sich aber von Kanton zu Kanton. Wer zahlt, wenn Sie krank oder verunfallt sind, erklärt die Seite <a href="/krank-oder-verunfallt/">Krank oder verunfallt</a>.</p>
+        <p>Im Dezember 2025 bezogen zwischen {{v.ivQuote.tief}} der versicherten Bevölkerung {{v.ivQuote.tiefName}} und {{v.ivQuote.hoch}} {{v.ivQuote.hochName}} eine Rente der Invalidenversicherung; in der ganzen Schweiz waren es {{v.ivQuote.ch}}.</p>
+<!--FIG:ivquote-->
+        <p>Was die Leistungen der Grundversicherung je versicherte Person kosten, reichte 2024 von {{v.okpKosten.tief}} Franken {{v.okpKosten.tiefName}} bis {{v.okpKosten.hoch}} Franken {{v.okpKosten.hochName}}. Warum die Kosten verschieden sind, ist nicht abschliessend geklärt; was man dazu weiss, steht auf der Seite <a href="/krankenkasse/">Krankenkasse erklärt</a>.</p>
+<!--FIG:okpkosten-->
+        <p>Der Preis einer ärztlichen Leistung entsteht aus Taxpunkten und dem Taxpunktwert. Die Tarifstruktur mit den Taxpunkten gilt in der ganzen Schweiz; den Taxpunktwert vereinbaren Ärztegesellschaften und Versicherer in der Regel je Kanton. Die Kantonsregierung genehmigt diese Vereinbarung; einigen sich die beiden nicht, setzt sie den Wert selbst fest (KVG Art. 43 Abs. 4 und 5, 46 Abs. 1 und 4, 47 Abs. 1 und 3). [[q:kvg]]</p>
+<!--FIG:taxpunkt-->
+        <p>Ob Sie zur Mammografie eingeladen werden, hängt davon ab, in welchem Kanton Sie wohnen.</p>
+<!--FIG:mammografie-->
+        <p class="leise"><strong>Vorbehalt:</strong> Die Karten zeigen nicht, ob die Menschen in einem Kanton kränker sind, ob Renten anders zugesprochen werden oder ob mehr behandelt wird. Die IV-Rente ist eine Versicherungsleistung, keine Sozialhilfe. Die Quote zeigt, wer eine Rente bezieht, nicht, wer Anspruch hätte.</p>`,
+    },
     BEFUNDE_ABSCHNITT,
   ],
   zahlen: () => ({ ...zahlenKrankenkasse(), ...vergleichZahlen(), }),
@@ -580,6 +752,12 @@ export const KANTONSATLAS = {
       return { key: `alimente${k}`, herausgeber: lexfind ? `LexFind (Sammlung der Erlasse), Kanton ${de.cantons[k]}` : `Kanton ${de.cantons[k]}`, titel: `Alimentenbevorschussung: ${a.recht.split(';')[0]}`, datum: `Stand ${a.jahr}`, url: a.url,
         belegt: abgeleitet ? `Kopplung an die höchste AHV-Waisenrente; der Betrag ${a.chf} Fr. ist daraus abgeleitet, nicht im Erlass genannt` : `höchster Vorschuss ${a.chf} Fr. ${a.einheit ? a.einheit.replace(/^pro /, 'pro ') : 'je Kind und Monat'}${a.sicher === false ? '; ob seither angepasst, nicht gesichert' : ''}`, amtlich: !lexfind };
     }),
+    // Gesundheit (07.12.2026).
+    { key: 'bsvIvStat', herausgeber: 'Bundesamt für Sozialversicherungen', titel: 'Statistik der Invalidenversicherung: Anteil der IV-Rentenbezüger/innen an der versicherten Bevölkerung nach Kanton, Dezember 2025; IV-Statistik 2025', datum: 'Datensatz abgerufen 07.12.2026', url: 'https://www.bsv.admin.ch/de/statistik-iv', belegt: 'Quote je Kanton, Schweiz 4,17 %, Definition der versicherten Bevölkerung (ständige Wohnbevölkerung bis AHV-Alter, Vorjahreswerte), Zunahme mit dem Alter', amtlich: true },
+    { key: 'efind', herausgeber: 'Bundesamt für Gesundheit', titel: 'EFIND 2024: Leistungen je versicherte Person nach Kanton, Alter, Geschlecht, Tabelle 1.1', datum: 'Stichtag 30.04.2025', url: 'https://www.bag.admin.ch/dam/de/sd-web/Rf0wOvVWkGNj/EFIND2024_d_Kosten_pro_Versicherte_nach_Kanton_Alter_Geschlecht_Spitalaufenthalt_PCGs.pdf', belegt: 'Bruttoleistungen je versicherte Person nach Wohnkanton und für die Schweiz', amtlich: true },
+    ...TPW_BELEGT.map((k) => ({ key: `tpw${k}`, herausgeber: TPW_HERAUSGEBER[k] || (TAXPUNKTWERT_QUELLEN[k].art === 'tarifpartner' ? `Ärztegesellschaft, Kanton ${de.cantons[k]} (Tarifpartner, keine Behörde)` : `Kanton ${de.cantons[k]}`), titel: `Taxpunktwert für ärztliche Leistungen 2026, Kanton ${de.cantons[k]}`, datum: TAXPUNKTWERT_QUELLEN[k].stand ? `Stand ${TAXPUNKTWERT_QUELLEN[k].stand}` : `Datenstand Maloja ${TAXPUNKTWERT_DATA_VERSION.split('-').reverse().join('.')}`, url: TAXPUNKTWERT_QUELLEN[k].url, belegt: `${tpw(TAXPUNKTWERT[k])} Fr. je Taxpunkt${tpwGruppe(k) ? `, ${tpwGruppe(k)}` : ''}`, amtlich: TAXPUNKTWERT_QUELLEN[k].art !== 'tarifpartner' })),
+    { key: 'kvg', herausgeber: 'Bundeskanzlei (Fedlex), SR 832.10', titel: 'Bundesgesetz über die Krankenversicherung (KVG), Art. 43, 46, 47 und 49a', datum: 'Fassung vom 1.7.2026, am Volltext gelesen 07.12.2026', url: 'https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de', belegt: 'Tarifstruktur für die ganze Schweiz, Tarifverträge, Genehmigung und Festsetzung durch die Kantonsregierung; Kantonsanteil am Spital, den der Kanton dem Spital zahlt', amtlich: true },
+    { key: 'swissCancerScreening', herausgeber: 'Swiss Cancer Screening (Dachverband der kantonalen Krebs-Früherkennungsprogramme, keine Behörde)', titel: 'Angebote in Ihrem Kanton: Früherkennungsprogramme Brustkrebs', datum: `Stand ${MAMMO_GEO_STAND}`, url: MAMMO_GEO_URL, belegt: 'Kantone mit organisiertem Programm', amtlich: false },
     { key: 'swissmaps', herausgeber: 'Interactive Things, swiss-maps 4.5.0', titel: 'swiss-maps: Geodaten der Schweiz als TopoJSON', datum: 'Version 4.5.0, BSD-3-Clause', url: 'https://github.com/interactivethings/swiss-maps', belegt: 'Aufbereitung der BFS-Grenzen, für diese Karten zusätzlich vereinfacht', amtlich: false },
   ],
   quellenHinweis:
@@ -610,6 +788,11 @@ ${FRUCHT_CSS_DUNKEL}
     .atlas svg .k3, .atlas-legende i.k3{ fill:var(--k3); background:var(--k3) }
     .atlas svg .k4, .atlas-legende i.k4{ fill:var(--k4); background:var(--k4) }
     .atlas svg .see{ fill:var(--k-see); stroke:none }
+    /* Gesundheit (07.12.2026): «kein Beleg» als Schraffur, nicht als fünfte Farbe. */
+    .atlas svg .k0{ fill:url(#ka-schraffur) }
+    .atlas svg .k0-grund{ fill:var(--flaeche) }
+    .atlas svg .k0-linie{ stroke:var(--leise); stroke-width:1.6 }
+    .atlas-legende i.k0{ background:repeating-linear-gradient(45deg, var(--leise) 0 1.6px, var(--flaeche) 1.6px 5px) }
     .atlas-einheit{ margin:6px 0 0; font-size:13px; color:var(--leise) }
     .atlas-legende{ list-style:none; padding:0; display:flex; flex-wrap:wrap; gap:6px 16px; margin:6px 0 4px; font-size:13px; color:var(--leise); font-variant-numeric:tabular-nums }
     .atlas-legende li{ display:inline-flex; align-items:center; gap:6px }
