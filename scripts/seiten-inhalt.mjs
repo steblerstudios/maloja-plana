@@ -21,6 +21,12 @@
 // getestet sind. Diese Seiten erklären die STRUKTUR und verweisen für die Zahlen
 // an die amtliche Stelle.
 //
+// Ausnahme, Entscheid Stebler Studios 08.12.2026: feste Brüche aus einem Bundesgesetz dürfen stehen,
+// ausgeschrieben («einen Viertel des Altersguthabens», BVG Art. 37 Abs. 2; «ein Fünftel des Tarifs»,
+// DBG Art. 38 Abs. 2). Sie ändern nicht jährlich. Beträge und jährlich angepasste Grenzen bleiben verboten.
+// Ebenso nennen die Bundesrecht-Seiten (`bundesrecht: true`) Fristen und Altersgrenzen, die das
+// Bundesrecht für alle gleich festlegt (Rechtsprüfung 16.11.2026); «KEINE FRISTEN» oben gilt für die übrigen.
+//
 // Rechtsnormen nur, wo sie sitzen: KVG (ohne Artikel — der Rahmen, nicht die
 // Einzelregel), Bundesverfassung Art. 12 (Hilfe in Notlagen), DBG (direkte
 // Bundessteuer). Nichts davon geraten.

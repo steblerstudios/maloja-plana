@@ -442,3 +442,13 @@ Sprung, Wege-Links und Landmarks unterscheidbar, Tippflächen und `lang` wie auf
 «Fragen Sie früh bei Ihrer Pensionskasse nach; zur Steuer gibt die Steuerverwaltung Ihres Kantons
 Auskunft.» Die fr/it/en/rm-Entwürfe der AHV-Seite und der neuen Seite tragen diese und die anderen
 späten Änderungen noch nicht (Entwürfe, ungeprüft).
+
+## Entscheide Stebler Studios · 08.12.2026 (Auswahl-Dialog)
+
+- **Brüche (K9):** «Ja, stehen lassen». Feste Brüche aus einem Bundesgesetz («einen Viertel», «ein Fünftel
+  des Tarifs») bleiben ausgeschrieben stehen. Festgehalten im Kopf von `scripts/seiten-inhalt.mjs`, dort
+  auch die Klarstellung zu Fristen auf Bundesrecht-Seiten.
+- **Prüfdatum:** «Ein Datum je Seite». Jede Erklärseite soll ein eigenes Prüfdatum tragen können; ohne
+  Eintrag gilt das gemeinsame. **Noch nicht umgesetzt:** eigener Schritt nach PR #953, weil er den
+  gemeinsamen Generator (`build-seiten.mjs`) und die Tests aller Seiten betrifft. Die Vorsorge-Seite
+  bekommt dann «Dezember 2026».
