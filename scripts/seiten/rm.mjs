@@ -455,7 +455,7 @@ export const SEITEN = [
           'Gea, en mesira limitada: Vus avais dretg sin dis senza controlla, che Vus stuais annunziar ordavant al RAV (art. 27 OACI). Quants che Vus avais, di Voss RAV.',
       },
     ],
-    quellen: ['arbeitSwiss'],
+    quellen: ['arbeitSwiss', 'fedlexAvig', 'fedlexAviv'],
   },
 
   // ─── AVS e pensiun (16.11.2026) ───────────────────────────────────────────
