@@ -109,6 +109,7 @@ const THEMEN = [
     ['/krankenkasse/', 'Warum die Krankenkasse so viel kostet', 'Gemeinsamer Topf, Franchise und Prämie — Schritt für Schritt.'],
     ['/ergaenzungsleistungen/', 'Ergänzungsleistungen', 'Wann EL in Frage kommen und warum sie keine Sozialhilfe sind.'],
     ['/ahv-pensionierung/', 'AHV und Pensionierung', 'Drei Säulen, Beitragslücken, Vorbezug und Aufschub.'],
+    ['/drei-saeulen/', 'Die drei Säulen', 'Pensionskasse und Säule 3a: was mit dem Geld geschieht und was Sie selbst tun müssen.'],
   ] },
   { k: 2, x: '75.9%', y: '84.9%', berichte: [   // Finanzen · (1215 | 609)
     ['/steuern/', 'Steuern', 'Warum derselbe Lohn je nach Wohnort anders besteuert wird.'],
@@ -1341,6 +1342,7 @@ ${GERAETE.map((g, i) => `            <label for="g${i + 1}" style="--x:${g.x}; -
             <li><a href="/ergaenzungsleistungen/">Ergänzungsleistungen</a></li>
             <li><a href="/arbeitslosigkeit/">Arbeitslosigkeit</a></li>
             <li><a href="/ahv-pensionierung/">AHV und Pensionierung</a></li>
+            <li><a href="/drei-saeulen/">Die drei Säulen</a></li>
           </ul>
         </nav>
         <nav aria-labelledby="f-recht">

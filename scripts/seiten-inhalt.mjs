@@ -21,6 +21,12 @@
 // getestet sind. Diese Seiten erklären die STRUKTUR und verweisen für die Zahlen
 // an die amtliche Stelle.
 //
+// Ausnahme, Entscheid Stebler Studios 08.12.2026: feste Brüche aus einem Bundesgesetz dürfen stehen,
+// ausgeschrieben («einen Viertel des Altersguthabens», BVG Art. 37 Abs. 2; «ein Fünftel des Tarifs»,
+// DBG Art. 38 Abs. 2). Sie ändern nicht jährlich. Beträge und jährlich angepasste Grenzen bleiben verboten.
+// Ebenso nennen die Bundesrecht-Seiten (`bundesrecht: true`) Fristen und Altersgrenzen, die das
+// Bundesrecht für alle gleich festlegt (Rechtsprüfung 16.11.2026); «KEINE FRISTEN» oben gilt für die übrigen.
+//
 // Rechtsnormen nur, wo sie sitzen: KVG (ohne Artikel — der Rahmen, nicht die
 // Einzelregel), Bundesverfassung Art. 12 (Hilfe in Notlagen), DBG (direkte
 // Bundessteuer). Nichts davon geraten.
@@ -268,6 +274,50 @@ export const QUELLEN = {
       it: 'Promemoria 3.01 «Rendite di vecchiaia e assegni per grandi invalidi dell’AVS»',
       en: 'Leaflet 3.01 “Old-age pensions and helplessness allowances of the AHV”',
       rm: 'Fegl d’infurmaziun 3.01 «Rentas da vegliadetgna ed indemnisaziuns d’impotenza da l’AVS»',
+    },
+  },
+  // Vorsorge: die drei Säulen (07.12.2026). Am 30.11.2026 vom link-checker gemessen: je 200 mit dem
+  // genannten Titel, Gegenprobe auf demselben Host 404. Andere Sprachen nicht gemessen, darum nur Deutsch
+  // (die Seite sagt das sichtbar). Konzept: docs/entscheide/erklaerseite-vorsorge-2026-12.md.
+  // 🛑 Die Auffangeinrichtung ist aeis.ch — chaeis.net ist seit spätestens 30.11.2026 eine Casino-Seite.
+  bsvBvg: {
+    url: 'https://www.bsv.admin.ch/de/bvg-3-saeule',
+    text: 'Bundesamt für Sozialversicherungen: Berufliche Vorsorge (BVG) und 3. Säule',
+    texte: {
+      fr: 'Office fédéral des assurances sociales : prévoyance professionnelle (LPP) et 3e pilier',
+      it: 'Ufficio federale delle assicurazioni sociali: previdenza professionale (LPP) e 3° pilastro',
+      en: 'Federal Social Insurance Office: occupational pensions (BVG) and pillar 3',
+      rm: 'Uffizi federal per las assicuranzas socialas: prevenziun professiunala (LPP) e 3. pitga',
+    },
+  },
+  bsvSaeule3a: {
+    url: 'https://www.bsv.admin.ch/de/die-dritte-saeule',
+    text: 'Bundesamt für Sozialversicherungen: Die dritte Säule (mit den Höchstbeträgen der Säule 3a)',
+    texte: {
+      fr: 'Office fédéral des assurances sociales : le troisième pilier (avec les montants maximaux du pilier 3a)',
+      it: 'Ufficio federale delle assicurazioni sociali: il terzo pilastro (con gli importi massimi del pilastro 3a)',
+      en: 'Federal Social Insurance Office: the third pillar (with the maximum amounts for pillar 3a)',
+      rm: 'Uffizi federal per las assicuranzas socialas: la terza pitga (cun ils imports maximals da la pitga 3a)',
+    },
+  },
+  zentralstelle2Saeule: {
+    url: 'https://sfbvg.ch/aufgaben/suche-nach-guthaben',
+    text: 'Zentralstelle 2. Säule (Sicherheitsfonds BVG): Suche nach vergessenen Guthaben',
+    texte: {
+      fr: 'Centrale du 2e pilier (Fonds de garantie LPP) : recherche d’avoirs oubliés',
+      it: 'Ufficio centrale del 2° pilastro (Fondo di garanzia LPP): ricerca di averi dimenticati',
+      en: 'Central Office 2nd Pillar (BVG Guarantee Fund): search for forgotten assets',
+      rm: 'Post central 2. pitga (Fond da garanzia LPP): tschertga d’avairs emblidads',
+    },
+  },
+  auffangeinrichtung: {
+    url: 'https://aeis.ch/',
+    text: 'Stiftung Auffangeinrichtung BVG',
+    texte: {
+      fr: 'Fondation institution supplétive LPP',
+      it: 'Fondazione istituto collettore LPP',
+      en: 'Substitute Pension Fund BVG (Stiftung Auffangeinrichtung BVG)',
+      rm: 'Fundaziun instituziun da substituziun LPP',
     },
   },
 };
@@ -976,7 +1026,7 @@ export const SEITEN = [
           <li><span class="jahr">Dritte Säule</span><span class="was">freiwillig; die Säule 3a ist steuerlich begünstigt</span></li>
         </ol>`,
         kurzAbsatz: 0,
-        wege: ['ergaenzungsleistungen'],
+        wege: ['drei-saeulen', 'ergaenzungsleistungen'],
         titel: 'Drei Säulen mit verschiedenen Aufgaben',
         absaetze: [
           'Die Altersvorsorge ruht auf drei Säulen (BV Art. 111). Die <strong>AHV</strong> ist die erste: Ihre Renten sollen den Existenzbedarf angemessen decken (BV Art. 112). Reichen sie dafür nicht, kommen Ergänzungsleistungen dazu (BV Art. 112a).',
@@ -1042,12 +1092,12 @@ export const SEITEN = [
           </ul>
         </div>`,
         kurzAbsatz: 0,
-        wege: ['ergaenzungsleistungen', 'praemienverbilligung'],
+        wege: ['drei-saeulen', 'ergaenzungsleistungen', 'praemienverbilligung'],
         titel: 'Was im Alter sonst noch zusteht',
         absaetze: [
           'Reichen Renten und Vermögen nicht für das Nötigste, kommen <strong>Ergänzungsleistungen</strong> in Frage. Sie sind ein gesetzlicher Anspruch und keine Sozialhilfe.',
           'Wer die ganze Altersrente oder Ergänzungsleistungen bezieht, in der Schweiz wohnt und im Alltag dauernd auf die Hilfe anderer angewiesen ist, etwa beim Ankleiden, bei der Körperpflege oder beim Essen, kann eine <strong>Hilflosenentschädigung</strong> der AHV erhalten, wenn die Hilflosigkeit seit mindestens sechs Monaten ununterbrochen besteht und kein Anspruch auf eine Hilflosenentschädigung der Unfall- oder Militärversicherung besteht. Sie hängt nicht von Einkommen und Vermögen ab (AHVG Art. 43bis, Merkblatt 3.01).',
-          'Bei der <strong>Pensionskasse</strong> entscheiden Sie zwischen Rente und Kapital. Einen Viertel können Sie gesetzlich als Kapital verlangen, mehr nur, wenn das Reglement es vorsieht; bei Verheirateten braucht es die schriftliche Zustimmung (BVG Art. 37, 37a). Bis wann Sie wählen müssen, steht im Reglement; ist das Kapital einmal ausbezahlt, lässt sich das nicht rückgängig machen. Lassen Sie sich früh beraten.',
+          'Bei der <strong>Pensionskasse</strong> entscheiden Sie zwischen Rente und Kapital. Einen Viertel können Sie gesetzlich als Kapital verlangen, mehr nur, wenn das Reglement es vorsieht; bei Verheirateten braucht es die schriftliche Zustimmung (BVG Art. 37, 37a). Bis wann Sie wählen müssen, steht im Reglement; ist das Kapital einmal ausbezahlt, lässt sich das nicht rückgängig machen. Fragen Sie früh bei Ihrer Pensionskasse nach; zur Steuer gibt die Steuerverwaltung Ihres Kantons Auskunft.',
         ],
       },
     ],
@@ -1079,6 +1129,167 @@ export const SEITEN = [
       },
     ],
     quellen: ['ahvMerkblatt', 'ahvMerkblattFlex'],
+    hintergrund: ['kantonsatlas'],
+  },
+
+  // ─── Vorsorge: die drei Säulen ────────────────────────────────────────────
+  // Versicherungen & Vorsorge. Spiegelt den Vorsorge-Rechner (`vorsorge`). Konzept, Entscheide Stebler
+  // Studios vom 30.11.2026 (neue Seite statt Ergänzung der AHV-Seite, Titel «die drei Säulen», zuerst nur
+  // Deutsch geprüft) und Prüfprotokoll: docs/entscheide/erklaerseite-vorsorge-2026-12.md.
+  //
+  // Die AHV steht hier nur kurz, mit Weg zu /ahv-pensionierung/. Schwerpunkt: Pensionskasse und Säule 3a.
+  // Fachprüfung (swiss-precision-pruefer) am Fedlex-Wortlaut am 30.11. (Konzept) und 07.12.2026 (Seite;
+  // 2 Blocker, 11 «sollte» eingearbeitet): BVG Fassung 1.1.2025, FZG 1.1.2024, FZV 1.8.2026, BVV 3
+  // 1.1.2025, BVV 2 1.8.2026, WEFV 1.10.2017, SR 837.174 1.1.2024, DBG 2.9.2026, StHG 1.1.2025,
+  // ZGB 1.7.2026, BV 3.3.2024. Keine Jahreszahl in Ziffern (Zahlen-Regel der Tests): die Grenze fürs
+  // Nachholen der 3a ist ausgeschrieben, die Übergangsbestimmung ohne ihr Datum genannt (Änderung der
+  // BVV 3 vom 6.11.2024, AS 2024 622, in Kraft 1.1.2025).
+  // 🛑 BVV 3 Art. 2 hat ab 1.6.2027 einen neuen Abs. 2 (AS 2026 325): die FAQ zu den Begünstigten der 3a
+  // ist so formuliert, dass sie vorher und nachher stimmt. Am 1.6.2027 trotzdem gegenlesen.
+  // Offen, nicht am Wortlaut geklärt: ob FZG Art. 25f auch für die 3a gilt (darum in der FAQ nicht behauptet).
+  {
+    pfad: 'drei-saeulen',
+    bundesrecht: true,
+    titel: 'Vorsorge: die drei Säulen',
+    beschreibung:
+      'Wie AHV, Pensionskasse und Säule 3a zusammenspielen, was beim Stellenwechsel mit dem Geld geschieht und was Sie selbst tun müssen. Ohne Beträge.',
+    brotkrume: 'Die drei Säulen',
+    vorspann:
+      'Neben der AHV, der ersten Säule, gibt es zwei weitere: die Pensionskasse als zweite Säule und die freiwillige Säule 3a als dritte. In beiden sammelt sich über die Jahre Geld an, auf das Sie Anspruch haben. Es kann aber liegen bleiben oder vergessen werden, zum Beispiel nach einem Stellenwechsel. Diese Seite zeigt, wie die drei Säulen zusammenspielen und an welchen Stellen Sie selbst handeln müssen.',
+    schichten: true,
+    abschnitte: [
+      {
+        id: 'aufgaben',
+        bild: `<ol class="zeit kern" role="list" aria-label="Die drei Säulen und ihre Aufgabe">
+          <li><span class="jahr">Erste Säule</span><span class="was">AHV, obligatorisch: soll das Nötigste zum Leben decken</span></li>
+          <li><span class="jahr">Zweite Säule</span><span class="was">Pensionskasse: soll mit der AHV die gewohnte Lebenshaltung in angemessener Weise ermöglichen</span></li>
+          <li><span class="jahr">Dritte Säule</span><span class="was">freiwillig; die Säule 3a ist steuerlich begünstigt</span></li>
+        </ol>`,
+        kurzAbsatz: 0,
+        wege: ['ahv-pensionierung', 'ergaenzungsleistungen'],
+        titel: 'Drei Säulen, drei Aufgaben',
+        absaetze: [
+          'Die Alters-, Hinterlassenen- und Invalidenvorsorge ruht auf drei Säulen (BV Art. 111 Abs. 1). Die <strong>AHV</strong> soll den Existenzbedarf angemessen decken, also das Nötigste zum Leben (BV Art. 112 Abs. 2 Bst. b). Die <strong>Pensionskasse</strong> soll zusammen mit der AHV die gewohnte Lebenshaltung in angemessener Weise ermöglichen (BV Art. 113 Abs. 2 Bst. a). Die <strong>dritte Säule</strong> ist freiwillig; Bund und Kantone fördern dieses eigene Sparen über die Steuern (BV Art. 111 Abs. 4). Steuerlich begünstigt ist dabei die Säule 3a.',
+          'Wie die AHV-Rente entsteht, warum Beitragslücken zählen und wie Sie die Rente anmelden, steht auf der Seite AHV und Pensionierung. Dort steht auch, was das <strong>Referenzalter</strong> ist: das Alter, ab dem die AHV-Rente ohne Kürzung beginnt. Diese Seite geht weiter zur Pensionskasse und zur Säule 3a.',
+        ],
+      },
+      {
+        id: 'pensionskasse',
+        bild: `<div class="kern">
+          <p class="unter" id="ausweis">Was auf dem Vorsorgeausweis steht:</p>
+          <ul class="chips" role="list" aria-labelledby="ausweis">
+            <li>Altersguthaben</li><li>versicherter Lohn</li><li>Leistungen bei Invalidität und Tod</li><li>oft auch: möglicher Einkauf</li>
+          </ul>
+        </div>`,
+        kurzAbsatz: 0,
+        titel: 'Wer in der Pensionskasse ist, und was der Vorsorgeausweis sagt',
+        absaetze: [
+          'In der Pensionskasse sind Angestellte obligatorisch versichert, deren Lohn bei einer Arbeitgeberin oder einem Arbeitgeber über der <strong>Eintrittsschwelle</strong> liegt (BVG Art. 2 Abs. 1). Versichert sind Tod und Invalidität ab dem 1. Januar nach dem siebzehnten Geburtstag, das Alter ab dem 1. Januar nach dem vierundzwanzigsten Geburtstag (BVG Art. 7 Abs. 1). Ausgenommen sind unter anderem kurze befristete Stellen und ein Nebenerwerb neben einer versicherten Haupttätigkeit (BVV 2 Art. 1j).',
+          'Versichert ist nicht der ganze Lohn, sondern der <strong>koordinierte Lohn</strong>: der Teil des Lohns, den das Gesetz mindestens zu versichern verlangt (BVG Art. 8). Viele Pensionskassen versichern mehr; was für Sie gilt, steht im Reglement Ihrer Kasse.',
+          'Wer bei mehreren Stellen je unter der Schwelle verdient, kann sich unter Umständen freiwillig versichern (BVG Art. 46). Selbständige sind nicht obligatorisch versichert, können sich aber freiwillig versichern (BVG Art. 4, 44).',
+          'Die Kasse muss Sie jedes Jahr informieren, unter anderem über Ihre Leistungsansprüche, den koordinierten Lohn, den Beitragssatz und das Altersguthaben (BVG Art. 86b Abs. 1 Bst. a). Dieses Blatt heisst meist <strong>Vorsorgeausweis</strong>. Darauf sehen Sie zum Beispiel, wie hoch Ihr Altersguthaben ist und oft auch, ob ein Einkauf möglich ist.',
+        ],
+      },
+      {
+        id: 'stellenwechsel',
+        bild: `<ol class="zeit kern" role="list" aria-label="Was mit dem Geld beim Austritt geschieht">
+          <li><span class="jahr">Neue Pensionskasse</span><span class="was">das Geld geht dorthin</span></li>
+          <li><span class="jahr">Keine neue Pensionskasse</span><span class="was">Sie sagen der alten, ob es auf ein Freizügigkeitskonto oder in eine Freizügigkeitspolice soll</span></li>
+          <li><span class="jahr">Keine Meldung</span><span class="was">frühestens nach sechs Monaten, spätestens nach zwei Jahren geht es an die Auffangeinrichtung</span></li>
+        </ol>`,
+        kurzAbsatz: 0,
+        wege: ['arbeitslosigkeit'],
+        titel: 'Stellenwechsel oder Stellenverlust: was mit dem Geld geschieht',
+        absaetze: [
+          'Verlassen Sie eine Pensionskasse, erhalten Sie eine <strong>Austrittsleistung</strong>, also Ihr angespartes Guthaben (FZG Art. 2 Abs. 1). Treten Sie in eine neue Pensionskasse ein, wird es dorthin überwiesen (FZG Art. 3 Abs. 1).',
+          'Gibt es keine neue Kasse, müssen Sie der alten mitteilen, wohin das Geld soll (FZG Art. 4 Abs. 1): auf ein <strong>Freizügigkeitskonto</strong>, ein Sparkonto nur für dieses Geld, oder in eine Freizügigkeitspolice (FZV Art. 10 Abs. 1). Ohne Ihre Mitteilung überweist die Kasse das Geld frühestens sechs Monate und spätestens zwei Jahre nach dem Austritt an die <strong>Auffangeinrichtung</strong>, die Stiftung Auffangeinrichtung BVG (FZG Art. 4 Abs. 2). Treten Sie später wieder in eine Pensionskasse ein, müssen Sie das melden, damit Ihre Freizügigkeitsgelder dorthin überwiesen werden (FZG Art. 4 Abs. 2bis).',
+          'Wer arbeitslos ist und Taggeld bezieht, ist über die Auffangeinrichtung gegen Tod und Invalidität versichert, sofern der versicherte Tageslohn über einer gesetzlichen Schwelle liegt (BVG Art. 2 Abs. 3, Art. 60 Abs. 2 Bst. e; Verordnung über die obligatorische berufliche Vorsorge von arbeitslosen Personen, Art. 1 Abs. 1). Fürs Alter wird in dieser Zeit nichts gutgeschrieben; das bisherige Guthaben liegt verzinst auf dem Freizügigkeitskonto. Die Altersvorsorge lässt sich freiwillig weiterführen (BVG Art. 47 Abs. 1).',
+          'Wer nach dem achtundfünfzigsten Geburtstag aus der Pensionskasse ausscheidet, weil die Arbeitgeberin oder der Arbeitgeber gekündigt hat, kann verlangen, bei der bisherigen Kasse versichert zu bleiben. Das Reglement kann das schon ab dem fünfundfünfzigsten Geburtstag erlauben (BVG Art. 47a Abs. 1, 7).',
+          'Haben Sie den Überblick über alte Konten verloren, hilft die <strong>Zentralstelle 2. Säule</strong>. Sie sammelt die Meldungen der Pensionskassen und Freizügigkeitseinrichtungen und gibt Ihnen auf Anfrage Auskunft (FZG Art. 24a, 24d Abs. 4).',
+        ],
+      },
+      {
+        id: 'einkauf',
+        bild: `<div class="kern">
+          <p class="unter" id="wohnen">Geld aus der Pensionskasse für eine eigene Wohnung:</p>
+          <ul class="chips" role="list" aria-labelledby="wohnen">
+            <li>nur für selbst bewohntes Eigentum</li><li>bis drei Jahre vor dem Anspruch auf Altersleistungen</li><li>bei Verheirateten mit schriftlicher Zustimmung</li><li>die späteren Leistungen werden kleiner</li>
+          </ul>
+        </div>`,
+        kurzAbsatz: 0,
+        wege: ['steuern'],
+        titel: 'Einkauf in die Pensionskasse und Wohneigentum',
+        absaetze: [
+          'Fehlt Ihnen etwas zu den vollen Leistungen nach Reglement, können Sie sich in die Pensionskasse <strong>einkaufen</strong> (FZG Art. 9 Abs. 2, BVG Art. 79b Abs. 1). Einkäufe können Sie vom steuerbaren Einkommen abziehen (DBG Art. 33 Abs. 1 Bst. d, StHG Art. 9 Abs. 2 Bst. d). Was Sie eingekauft haben, dürfen Sie in den folgenden drei Jahren nicht als Kapital beziehen (BVG Art. 79b Abs. 3).',
+          'Für <strong>selbst bewohntes Wohneigentum</strong> können Sie Geld aus der Pensionskasse vorbeziehen oder verpfänden (BVG Art. 30b, 30c). Vorbeziehen geht bis drei Jahre vor dem Anspruch auf Altersleistungen (BVG Art. 30c Abs. 1) und höchstens alle fünf Jahre (WEFV Art. 5 Abs. 3). Sind Sie verheiratet oder leben Sie in eingetragener Partnerschaft, braucht es die schriftliche Zustimmung der Partnerin oder des Partners (BVG Art. 30c Abs. 5).',
+          'Ein Vorbezug macht die späteren Leistungen kleiner und wird besteuert; die Kasse muss Sie darauf hinweisen (WEFV Art. 11). Sie bietet eine Zusatzversicherung für Invalidität und Tod an oder vermittelt eine (BVG Art. 30c Abs. 4); die Kosten tragen Sie (WEFV Art. 17).',
+          'Haben Sie Geld für Wohneigentum vorbezogen, können Sie sich erst wieder freiwillig einkaufen, wenn Sie den Vorbezug zurückgezahlt haben (BVG Art. 79b Abs. 3). Ausnahmen: wenn eine Rückzahlung nicht mehr zulässig ist und das Reglement den Einkauf erlaubt (BVV 2 Art. 60d), und wenn Sie wieder einkaufen, was bei einer Scheidung übertragen wurde (BVG Art. 79b Abs. 4).',
+        ],
+      },
+      {
+        id: 'saeule3a',
+        bild: `<ol class="zeit kern" role="list" aria-label="Die Säule 3a im Lauf der Jahre">
+          <li><span class="jahr">Mit Erwerbseinkommen</span><span class="was">jedes Jahr bis zum Höchstbetrag einzahlen und abziehen</span></li>
+          <li><span class="jahr">Fünf Jahre vor dem Referenzalter</span><span class="was">frühester normaler Bezug</span></li>
+          <li><span class="jahr">Referenzalter</span><span class="was">das Geld wird fällig, ausser Sie arbeiten weiter</span></li>
+        </ol>`,
+        kurzAbsatz: 0,
+        titel: 'Die Säule 3a: wer einzahlen darf, und wann Sie an das Geld kommen',
+        absaetze: [
+          'In die Säule 3a einzahlen können Angestellte und Selbständige mit Erwerbseinkommen (BVV 3 Art. 7 Abs. 1). Wer eine Pensionskasse hat, darf jedes Jahr bis zu einem festen Höchstbetrag einzahlen. Wer keine hat, darf in der Regel mehr einzahlen, höchstens aber einen Teil des Erwerbseinkommens; bei kleinem Einkommen kann das weniger sein (BVV 3 Art. 7 Abs. 1 Bst. a, b). Die Höchstbeträge werden von Zeit zu Zeit angepasst; die aktuellen nennt das Bundesamt für Sozialversicherungen. Einzahlungen können Sie vom steuerbaren Einkommen abziehen (DBG Art. 33 Abs. 1 Bst. e, StHG Art. 9 Abs. 2 Bst. e).',
+          'Wer nach dem Referenzalter weiterarbeitet, kann noch höchstens fünf Jahre lang einzahlen (BVV 3 Art. 7 Abs. 3).',
+          'Haben Sie in einem Jahr nicht den ganzen Betrag eingezahlt, können Sie das unter Bedingungen nachholen. Es geht für bis zu zehn Jahre zurück, aber nur für Jahre, in denen Sie Erwerbseinkommen hatten und hätten einzahlen dürfen. Sie müssen im laufenden Jahr den vollen Betrag einzahlen und ein schriftliches Gesuch stellen. Haben Sie die Altersleistung der Säule 3a schon bezogen, geht es nicht mehr (BVV 3 Art. 7a, 7b). Nachholen lassen sich nur Lücken ab dem Jahr zweitausendfünfundzwanzig (Übergangsbestimmung der BVV 3 zu dieser Änderung).',
+          'Ausbezahlt wird das Geld frühestens fünf Jahre vor dem Referenzalter. Es wird beim Referenzalter fällig, oder bis zu fünf Jahre später, wenn Sie weiter erwerbstätig sind (BVV 3 Art. 3 Abs. 1).',
+          'Früher geht es nur aus einem dieser Gründe. Erstens: Sie beziehen eine ganze Invalidenrente der IV und haben das Invaliditätsrisiko nicht versichert. Zweitens: Sie verlassen die Schweiz endgültig. Drittens: Sie machen sich selbständig und sind nicht mehr obligatorisch versichert. Viertens: Ihr Guthaben ist sehr klein. Fünftens: Sie wechseln zu einer anderen selbständigen Tätigkeit. Sechstens: Sie brauchen das Geld für selbst bewohntes Wohneigentum, auch um eine Hypothek zurückzuzahlen; das geht höchstens alle fünf Jahre (BVV 3 Art. 3 Abs. 2 bis 4). Bei Verheirateten braucht es für einen frühen Bezug die schriftliche Zustimmung (BVV 3 Art. 3 Abs. 6). Für einen Einkauf in die Pensionskasse können Sie das Geld dorthin übertragen (BVV 3 Art. 3a Abs. 1 Bst. a).',
+        ],
+      },
+      {
+        id: 'rente-kapital',
+        bild: `<div class="kern">
+          <p class="unter" id="steuer">Wie Geld aus der Vorsorge besteuert wird:</p>
+          <ul class="chips" role="list" aria-labelledby="steuer">
+            <li>Rente: zusammen mit dem übrigen Einkommen</li><li>Kapital: getrennt, im Jahr der Auszahlung</li>
+          </ul>
+        </div>`,
+        kurzAbsatz: 0,
+        wege: ['ahv-pensionierung', 'steuern'],
+        titel: 'Rente oder Kapital, früher oder später, und was die Steuer daraus macht',
+        absaetze: [
+          'Renten aus Pensionskasse und Säule 3a sind Einkommen. Sie werden zusammen mit dem übrigen Einkommen besteuert (DBG Art. 22 Abs. 1, StHG Art. 7 Abs. 1).',
+          'Kapital wird getrennt vom übrigen Einkommen besteuert, für das Jahr der Auszahlung; beim Bund zu einem Fünftel des ordentlichen Tarifs (DBG Art. 38). Auch die Kantone besteuern es für sich allein (StHG Art. 11 Abs. 3); wie hoch, legt jeder Kanton selbst fest (StHG Art. 1 Abs. 3).',
+          'Bei der Pensionskasse können Sie einen Viertel des Altersguthabens als Kapital verlangen; mehr nur, wenn das Reglement es vorsieht (BVG Art. 37 Abs. 2, Abs. 4 Bst. a). Das Reglement kann eine Frist setzen, bis wann Sie den Kapitalbezug anmelden müssen (BVG Art. 37 Abs. 4 Bst. b). Sind Sie verheiratet oder leben Sie in eingetragener Partnerschaft, braucht es die schriftliche Zustimmung der Partnerin oder des Partners (BVG Art. 37a Abs. 1). Kapital lässt sich in höchstens drei Schritten beziehen (BVG Art. 13a Abs. 2).',
+          'Die Altersleistung der Pensionskasse können Sie nach Gesetz ab dem dreiundsechzigsten Geburtstag vorbeziehen und bis zum siebzigsten aufschieben (BVG Art. 13 Abs. 2); das Reglement kann einen Bezug in der Regel ab dem achtundfünfzigsten Geburtstag vorsehen (BVV 2 Art. 1i). Geld auf einem Freizügigkeitskonto wird frühestens fünf Jahre vor dem Referenzalter ausbezahlt (FZV Art. 16 Abs. 1). Ist Kapital einmal ausbezahlt, lässt sich das nicht rückgängig machen. Fragen Sie früh bei Ihrer Pensionskasse nach, bis wann Sie sich entscheiden müssen; zur Steuer gibt die Steuerverwaltung Ihres Kantons Auskunft.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        frage: 'Wie finde ich vergessenes Geld aus einer früheren Pensionskasse?',
+        antwort:
+          'Fragen Sie bei der Zentralstelle 2. Säule nach. Sie gehört zum Sicherheitsfonds BVG und sagt Ihnen, bei welchen Pensionskassen oder Freizügigkeitseinrichtungen Guthaben auf Ihren Namen gemeldet sind (FZG Art. 24d Abs. 4). Den Anspruch machen Sie danach bei dieser Einrichtung geltend; die Zentralstelle selbst verwaltet kein Geld. Der Link steht unten bei den Quellen.',
+      },
+      {
+        frage: 'Ich bin selbständig. Habe ich eine Pensionskasse?',
+        antwort:
+          'Nein, nicht obligatorisch. Sie können sich aber freiwillig versichern: bei der Vorsorgeeinrichtung Ihres Berufes oder Ihrer Angestellten, und wenn das nicht geht, bei der Auffangeinrichtung (BVG Art. 4 Abs. 1, 44). Haben Sie keine Pensionskasse, gilt für die Säule 3a eine eigene Grenze: ein Teil Ihres Erwerbseinkommens, bis zu einem höheren Höchstbetrag. Bei kleinem Einkommen kann das weniger sein als für Angestellte mit Pensionskasse (BVV 3 Art. 7 Abs. 1 Bst. b).',
+      },
+      {
+        frage: 'Was geschieht bei einer Scheidung mit der Pensionskasse?',
+        antwort:
+          'Was beide während der Ehe bis zur Einleitung des Scheidungsverfahrens in der beruflichen Vorsorge angespart haben, wird grundsätzlich hälftig geteilt, auch Guthaben auf Freizügigkeitskonten und Vorbezüge für Wohneigentum (ZGB Art. 122, 123 Abs. 1). Es gibt Ausnahmen, und unter Bedingungen dürfen die Eheleute oder das Gericht davon abweichen (ZGB Art. 123 Abs. 2, 124b). Bezieht jemand schon eine Alters- oder Invalidenrente, gelten andere Regeln (ZGB Art. 124, 124a). Die Säule 3a wird nicht so geteilt; sie wird je nach Güterstand bei der Teilung des Vermögens berücksichtigt, und das Gericht kann Guthaben übertragen (BVV 3 Art. 4 Abs. 3).',
+      },
+      {
+        frage: 'Ich ziehe ins Ausland. Kann ich das Geld mitnehmen?',
+        antwort:
+          'Wer die Schweiz endgültig verlässt, kann sich die Austrittsleistung bar auszahlen lassen; bei Verheirateten braucht es die schriftliche Zustimmung (FZG Art. 5 Abs. 1 Bst. a, Abs. 2). Ziehen Sie in einen Staat der EU oder der EFTA und sind Sie dort weiter obligatorisch versichert, können Sie den gesetzlichen Mindestteil Ihres Altersguthabens nicht bar beziehen; er bleibt auf einem Freizügigkeitskonto in der Schweiz. Für Liechtenstein genügt dafür schon der Wohnsitz dort (FZG Art. 25f). Die Säule 3a können Sie bei einem endgültigen Wegzug beziehen, bei Verheirateten mit schriftlicher Zustimmung (BVV 3 Art. 3 Abs. 2 Bst. d, Abs. 6).',
+      },
+      {
+        frage: 'Was geschieht mit dem Geld, wenn ich sterbe?',
+        antwort:
+          'Die Pensionskasse richtet Leistungen an Hinterlassene aus, etwa an die Ehepartnerin oder den Ehepartner und an Kinder (BVG Art. 18 bis 22). Lebenspartnerinnen und Lebenspartner erhalten nur etwas, wenn das Reglement es vorsieht (BVG Art. 20a). Für die Säule 3a legt das Gesetz fest, wer das Geld in welcher Reihenfolge erhält. Sie können das in Grenzen anpassen (BVV 3 Art. 2).',
+      },
+    ],
+    quellen: ['bsvBvg', 'bsvSaeule3a', 'zentralstelle2Saeule', 'auffangeinrichtung'],
     hintergrund: ['kantonsatlas'],
   },
 ];

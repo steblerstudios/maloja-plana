@@ -21,6 +21,8 @@ export const ERKLAERSEITE = {
   ergaenzungsleistungen: '/ergaenzungsleistungen/',
   alv: '/arbeitslosigkeit/',
   pensionierung: '/ahv-pensionierung/',
+  // Vorsorge (07.12.2026): der Vorsorge-Rechner zeigt auf die Seite zur zweiten und dritten Säule.
+  vorsorge: '/drei-saeulen/',
 };
 
 // Ergänzung A (Wege durch Maloja, Entscheid Stebler Studios 07.11.2026): aus dem Werkzeug zur passenden Karte
@@ -67,7 +69,7 @@ export const ZUM_VERSTEHEN = {
     karten: [[ATLAS + 'steuer', "Steuern bei 80'000 Fr. Lohn"], [ATLAS + 'sozialhilfe', 'Sozialhilfequote']],
   },
   versicherungen: {
-    seiten: [['/krankenkasse/', 'Krankenkasse'], ['/praemienverbilligung/', 'Prämienverbilligung'], ['/ergaenzungsleistungen/', 'Ergänzungsleistungen'], ['/ahv-pensionierung/', 'AHV und Pensionierung']],
+    seiten: [['/krankenkasse/', 'Krankenkasse'], ['/praemienverbilligung/', 'Prämienverbilligung'], ['/ergaenzungsleistungen/', 'Ergänzungsleistungen'], ['/ahv-pensionierung/', 'AHV und Pensionierung'], ['/drei-saeulen/', 'Die drei Säulen']],
     karten: [[ATLAS + 'praemie', 'Prämie Erwachsene'], [ATLAS + 'lastnachipv', 'Prämienlast nach Verbilligung'], [ATLAS + 'el', 'Ergänzungsleistungen zur AHV']],
   },
   ausbildung: { seiten: [['/arbeitslosigkeit/', 'Arbeitslosigkeit']], karten: [[ATLAS + 'alq', 'Arbeitslosenquote']] },
@@ -96,6 +98,8 @@ export const ZumVerstehen = ({ palette, t, kapitel }) => {
 export const MEHR_DAZU = {
   politsystem: ['/politsystem/', 'Wie die Schweiz entscheidet'],
   kantone: ['/kantone-im-vergleich/', 'Kantone im Vergleich'],
+  // Vorsorge (07.12.2026): Pensionierung, Schritt «Pensionskasse: Rente oder Kapital».
+  vorsorge: ['/drei-saeulen/', 'Die drei Säulen'],
 };
 
 export const MehrDazu = ({ palette, t, seite }) => {
