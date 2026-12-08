@@ -487,3 +487,8 @@ Auf «Bauen» von Stebler Studios (08.12.2026). Hintergrundseite `/umziehen/`, n
 Offen für später: rm-Fassung der App-Texte von einer Person mit Romanisch gegenlesen lassen; Zivildienst nicht
 belegt (weggelassen); Revision der Hinterlassenenrenten (Teil 8, AHV) beim nächsten Prüfdatum ansehen.
 Nicht gepusht, nicht deployt.
+
+Nachtrag 08.12.2026: Den Bau von `/mieten/` hat Stebler Studios am 08.12. mit «Noch nicht» angehalten (gemeldet
+von der Sitzung «Mieten», ihr Stand ist nicht committet). Die Karten Miete und Leerwohnungsziffer in
+`ZUM_VERSTEHEN.wohnen` und die angepassten Wächter `appZurErklaerseite` und `wohnenMarktSet` kommen deshalb mit
+diesem Zweig; «Mieten» passt sich beim Weiterbauen daran an.
