@@ -12,4 +12,7 @@ import { KANTONE_IM_VERGLEICH } from './kantone-im-vergleich.mjs';
 import { POLITSYSTEM } from './politsystem.mjs';
 import { KANTONSATLAS } from './kantonsatlas.mjs';
 
-export const HINTERGRUND = [KRANKENKASSE, KANTONE_IM_VERGLEICH, POLITSYSTEM, KANTONSATLAS];
+// 07.12.2026: Vorsorgeauftrag und Patientenverfügung (Bau-Ja Stebler Studios 07.12.2026). Eigene Prüfungen: vorsorgeauftragSeite.test.js.
+import { VORSORGEAUFTRAG } from './vorsorgeauftrag.mjs';
+
+export const HINTERGRUND = [KRANKENKASSE, KANTONE_IM_VERGLEICH, POLITSYSTEM, KANTONSATLAS, VORSORGEAUFTRAG];

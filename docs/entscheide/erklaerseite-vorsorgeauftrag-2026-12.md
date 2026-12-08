@@ -452,3 +452,56 @@ Beispiele.
 
 **Wahlweise, nicht übernommen** (beim Bau entscheiden): Art. 362 Abs. 3 (neuer Auftrag ersetzt den alten), Art. 366
 Abs. 2, Art. 369 Abs. 2, Art. 370 verlangt keine Volljährigkeit (Unterschied zum Vorsorgeauftrag), Art. 472.
+
+---
+
+## Bau · 07.12.2026
+
+**Bau-Ja:** Stebler Studios, 07.12.2026, «ja bitte baue» (Antwort auf die Erklärseiten-Matrix, weitergeleitet von der
+Sitzung «Erklärseiten-Matrix»). Eigener Zweig ab `origin/main` (`claude/erklaerseite-vorsorgeauftrag`), nur Entwurfs-PR.
+
+**Gebaut als Hintergrundseite** (wie `/todesfall/`, `/krankenkasse/`), nicht in `seiten-inhalt.mjs`: nur Deutsch, nummerierte
+Quellen, `pruefenBis`. Grund: keine ungelesene Übersetzung von Vorsorge- und Erbrecht. Datei `scripts/seiten/vorsorgeauftrag.mjs`,
+eigener Wächter `src/__tests__/vorsorgeauftragSeite.test.js`.
+
+**Gemeinsame Dateien, je ein kleiner, angehängter Eintrag** (damit das Zusammenführen mit «Krank oder verunfallt», `/todesfall/`
+#951 und `/drei-saeulen/` #953 leicht bleibt): `scripts/seiten/hintergrund.mjs`, `scripts/build-seiten.mjs`
+(`WERKZEUG_IN_DER_APP`), `src/BetaGate.jsx`, `src/components/ErklaerseiteLink.jsx` (`ERKLAERSEITE.vorsorgeauftrag`,
+`ZUM_VERSTEHEN.notfall` ohne Karte), `src/Vorsorgeauftrag.jsx` (Rückweg-Link in Schritt 1), Tests `appZurErklaerseite`,
+`politsystemSeite`. Erwartbare Konflikte sind reine Listen-Ergänzungen (beide Einträge behalten).
+
+**Fachfrage Beistandschaften, am Fedlex-Wortlaut geklärt:** ZGB Art. 360 Abs. 1 verlangt eine «handlungsfähige Person»;
+handlungsunfähig sind nach Art. 17 Urteilsunfähige, Minderjährige und Personen unter umfassender Beistandschaft. Art. 393 Abs. 2
+(Begleitbeistandschaft schränkt nicht ein), 394 Abs. 2 (kann einschränken), 396 Abs. 2 (schränkt von Gesetzes wegen ein). Für den
+Vorsorgeauftrag bei teilweiser Einschränkung gibt es keine ausdrückliche Bestimmung. Die Seite sagt das so und verweist an die KESB.
+Rechts- und Fachprüfung am fertigen Text bestätigen das als redlich.
+
+### Prüfung am fertigen Text · 07.12.2026
+
+- **link-checker:** 6 externe Links 200 (Fedlex-ELI per SPARQL zu SR 210, 810.21, 832.105), 6 App-Ziele in `VALID_VIEWS`,
+  21 Anker, 12 interne Pfade. Kein Befund. Nachträglich ergänzt und geprüft: ZStGV `eli/cc/1999/490` (SPARQL zu SR 172.042.110, 200),
+  BVG `eli/cc/1983/797_797_797`.
+- **swiss-precision-pruefer:** kein Blocker. **Falsch, korrigiert:** (1/2) Eintragsgebühr Zivilstandsamt ist Bundestarif
+  (ZStGV Art. 1 Abs. 2, Anhang 1 Ziff. 23), nicht kantonal; (3) Organspende: Entnahme auch mit Zustimmung der Angehörigen
+  (TxG Art. 8 Abs. 3); (4) Erbfolge: neben den Grosseltern erbt kein Ehegatte, er erhält alles (ZGB Art. 462 Ziff. 3).
+  **Ungenau, ergänzt:** Art. 380 (urteilsunfähig, psychiatrische Klinik), 369 Abs. 2 (nur bei Gefährdung), 372 Abs. 1 (dringliche
+  Fälle), 378 Ziff. 5 (Nachkommen), 373 Ziff. 2 («nicht mehr gewahrt»), 381 Abs. 2 (oder Beistandschaft), 363 Abs. 2 Ziff. 2,
+  506 (andere Form verhindert); BVG Art. 20a (Pensionskasse für Paare ohne Trauschein); «oft nach der Bestattung» → «kann».
+- **rechts-pruefer:** dieselben zwei Muss-Befunde (Gebühr, Erbfolge), dazu umgesetzt: TxG Art. 8 Abs. 5 (eigener Wille geht vor),
+  Art. 379 (dringliche Fälle), Widerruf der Patientenverfügung in derselben Form, «Rechenschaft» statt «Rechnungen», «nicht
+  ausdrücklich», Art. 393 Abs. 2, Art. 370 Abs. 2 (natürliche Person), Art. 507 (Zeugen schreiben auf), Art. 512 (Erbvertrag
+  beurkundet), Erbschaftssteuer als Verweis an die Steuerverwaltung, Bestattung ohne unbelegte Zuständigkeitsaussage, Vorbehalt
+  nur noch für die KESB kantonal, Herausgeber Swisstransplant ohne Doppelung.
+- **copy-pruefer:** umgesetzt: KESB beim ersten Vorkommen ausgeschrieben und erklärt, «urteilsunfähig», «öffentlich beurkundet»,
+  «mutmasslicher Wille», «umfassende Beistandschaft», «fürsorgerische Unterbringung» erklärt; Vorspann ohne Angstton; «Gut zu
+  wissen» statt «Wichtig»; Titel Teil 2 in Sie-Form; holprige Sätze in Teil 1, 2, 4, 5 geglättet; einheitlich «Organspende-Karte».
+  Nicht übernommen: «Oft gedacht / Tatsächlich» statt «Irrtum / Richtig» (Hausstil wie `/todesfall/`, `/ergaenzungsleistungen/`).
+- **a11y:** Agent vom Nutzer gestoppt; Kontraste selbst gerechnet (WCAG): `--heidel-text` hell 5,5 bis 6,7 : 1, dunkel 6,1 bis 7,0 : 1;
+  `--heidel` (Linien) mindestens 3,9 : 1. Besteht AA.
+- **Tests:** ganzer Lauf 638 Dateien, 10 828 Tests grün. Ein Ausreisser im ersten Lauf (`erinnerungImBeispiel`, Zeitüberschreitung
+  unter Last) läuft einzeln und im zweiten Gesamtlauf durch.
+- **Sicht im Browser:** `/vorsorgeauftrag/index.html` auf dem Dev-Server, keine Konsolenfehler.
+
+**Nicht geprüft:** Säule 3a (darum nicht genannt), ob der Eintrag auf der Versichertenkarte heute praktisch angeboten wird.
+**Offen nach dem Merge:** sobald `/todesfall/` (#951) auf main ist, in Teil 5 und 6 auf die Seite statt auf den App-Ablauf verlinken.
+Kein Merge, kein Deploy: Stebler Studios.
