@@ -1,6 +1,7 @@
 import React from 'react';
 import { AblaufContainer, AblaufStep, AblaufLink, EreignisFrist, AblaufFooter, ablaufStyles } from './AblaufSchale.jsx';
 import { plusMonate, plusTage } from './utils/fristen.js';
+import { ErklaerseiteLink } from './components/ErklaerseiteLink.jsx';
 
 // Adoption — der Weg in Kürze — geführter Ablauf, gebaut 25.09.2026 auf Wunsch von Stebler Studios.
 // Inhalt aus der Fachprüfung (swiss-precision) vom 25.09.2026, jede Aussage am Gesetzeswortlaut
@@ -35,7 +36,9 @@ export const Adoption = ({ palette, t, onNavigate }) => {
         art: 'frist', buttonKey: 'adoption.step5Button', doneKey: 'adoption.step5Done', calendarKey: 'adoption.step5CalendarLink',
         reminderTitle: t('adoption.reminderTitle'), category: 'insurance',
       }),
-      onNavigate && React.createElement(AblaufLink, { palette, label: t('adoption.step5LinkEo'), onClick: () => onNavigate('eo') })
+      onNavigate && React.createElement(AblaufLink, { palette, label: t('adoption.step5LinkEo'), onClick: () => onNavigate('eo') }),
+      // 07.12.2026: Rückweg zur Erklärseite «Kinder und Geld».
+      React.createElement(ErklaerseiteLink, { palette, t, view: 'adoption' })
     ),
     React.createElement(AblaufFooter, { palette, t, quelle: t('adoption.quelle'), notes: [t('adoption.footerNote'), t('trust.localOnly')] })
   );

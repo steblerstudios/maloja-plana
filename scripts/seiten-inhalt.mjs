@@ -270,6 +270,53 @@ export const QUELLEN = {
       rm: 'Fegl d’infurmaziun 3.01 «Rentas da vegliadetgna ed indemnisaziuns d’impotenza da l’AVS»',
     },
   },
+  // Merkblätter 6.02, 6.04, 6.08, 6.11 für /familie/. Am 07.12.2026 per curl gemessen: .d/.f/.i (und .e
+  // ausser 6.08: 404) je 200, PDF, erste Zeile passt zum Thema. Stand der deutschen Fassungen:
+  // 6.02 1.1.2025, 6.04 1.1.2024, 6.08 1.1.2025, 6.11 1.1.2025.
+  merkblattMutterschaft: {
+    url: 'https://www.ahv-iv.ch/p/6.02.d',
+    text: 'Merkblatt 6.02 «Mutterschaftsentschädigung»',
+    sprachen: { fr: 'https://www.ahv-iv.ch/p/6.02.f', it: 'https://www.ahv-iv.ch/p/6.02.i', en: 'https://www.ahv-iv.ch/p/6.02.e' },
+    texte: {
+      fr: 'Mémento 6.02 « Allocation de maternité »',
+      it: 'Promemoria 6.02 «Indennità di maternità»',
+      en: 'Leaflet 6.02 “Maternity allowance”',
+      rm: 'Fegl d’infurmaziun 6.02 «Indemnisaziun da maternitad»',
+    },
+  },
+  merkblattAndererElternteil: {
+    url: 'https://www.ahv-iv.ch/p/6.04.d',
+    text: 'Merkblatt 6.04 «Entschädigung des andern Elternteils»',
+    sprachen: { fr: 'https://www.ahv-iv.ch/p/6.04.f', it: 'https://www.ahv-iv.ch/p/6.04.i', en: 'https://www.ahv-iv.ch/p/6.04.e' },
+    texte: {
+      fr: 'Mémento 6.04 « Allocation à l’autre parent »',
+      it: 'Promemoria 6.04 «Indennità per l’altro genitore»',
+      en: 'Leaflet 6.04 “Allowance for the other parent”',
+      rm: 'Fegl d’infurmaziun 6.04 «Indemnisaziun per l’auter genitur»',
+    },
+  },
+  merkblattAdoption: {
+    url: 'https://www.ahv-iv.ch/p/6.11.d',
+    text: 'Merkblatt 6.11 «Adoptionsentschädigung»',
+    sprachen: { fr: 'https://www.ahv-iv.ch/p/6.11.f', it: 'https://www.ahv-iv.ch/p/6.11.i', en: 'https://www.ahv-iv.ch/p/6.11.e' },
+    texte: {
+      fr: 'Mémento 6.11 « Allocation d’adoption »',
+      it: 'Promemoria 6.11 «Indennità di adozione»',
+      en: 'Leaflet 6.11 “Adoption allowance”',
+      rm: 'Fegl d’infurmaziun 6.11 «Indemnisaziun d’adopziun»',
+    },
+  },
+  merkblattFamilienzulagen: {
+    url: 'https://www.ahv-iv.ch/p/6.08.d',
+    text: 'Merkblatt 6.08 «Familienzulagen»',
+    sprachen: { fr: 'https://www.ahv-iv.ch/p/6.08.f', it: 'https://www.ahv-iv.ch/p/6.08.i' },
+    texte: {
+      fr: 'Mémento 6.08 « Allocations familiales »',
+      it: 'Promemoria 6.08 «Assegni familiari»',
+      en: 'Leaflet 6.08 “Family allowances”',
+      rm: 'Fegl d’infurmaziun 6.08 «Supplements per famiglias»',
+    },
+  },
 };
 
 // Eine Quelle in einer Sprache. Gibt es die Adresse dort nicht, kommt die
@@ -1079,6 +1126,149 @@ export const SEITEN = [
       },
     ],
     quellen: ['ahvMerkblatt', 'ahvMerkblattFlex'],
+    hintergrund: ['kantonsatlas'],
+  },
+
+  // ─── Kinder und Geld ──────────────────────────────────────────────────────
+  // Kandidat «Familie und Geld» aus der Landkarte (docs/entscheide/app-ueberblick-2026-11.md), Konzept und
+  // Entscheide Stebler Studios 06./07.12.2026: docs/entscheide/erklaerseite-familie-2026-12.md. Zuschnitt eng
+  // (ohne Heirat), Adresse /familie/, Adoption als eigener Teil, feste Werte aus dem Gesetz im Text, dazu die
+  // Mindestansätze der Familienzulagen mit Stand und Prüfdatum (Feld `betraege`).
+  //
+  // Am Fedlex-Wortlaut gelesen 30.11.2026 (EOG 1.6.2026, FamZG 1.1.2026, ZGB 1.7.2026, OR 1.10.2026,
+  // KVG 1.7.2026, DBG 2.9.2026), Fachprüfung swiss-precision-pruefer 30.11.2026 eingearbeitet:
+  // EOG Art. 16b, 16c, 16d, 16e, 16f, 16i, 16j, 16k, 16t Abs. 1 und 5, 16u, 16v Abs. 2, 16w;
+  // FamZG Art. 3, 5, 6, 7, 13, 15 Abs. 2, 19; KVG Art. 3, 5; ZGB Art. 255a, 260, 264, 264a, 264c, 276, 285,
+  // 287, 289, 290, 293; OR Art. 329f, 329g, 329j, 336c; DBG Art. 23 Bst. f, 33, 35. Aus fachgeprüften
+  // App-Texten (kind.*, adoption.*), nicht im Wortlaut gelesen: EOV Art. 29, ATSG Art. 24, AdoV Art. 4.
+  // Mindestansätze FamZG Art. 5 Abs. 1 und 2 (Verordnung vom 28.08.2024, AS 2024 493, seit 1.1.2025);
+  // auf Fedlex am 07.12.2026 keine Fassung ab 1.1.2027 (SPARQL, eli/cc/2008/51) — die Beträge gelten weiter.
+  {
+    pfad: 'familie',
+    titel: 'Kinder und Geld: was Familien zusteht',
+    beschreibung:
+      'Welche Zulagen und Entschädigungen es rund um ein Kind gibt, wer sie beantragt und was gilt, wenn Unterhalt nicht bezahlt wird.',
+    brotkrume: 'Kinder und Geld',
+    vorspann:
+      'Ein Kind bringt Ansprüche mit sich, die nicht von selbst kommen. Manches regelt der Bund für alle gleich, etwa den Erwerbsersatz nach der Geburt. Anderes legen die Kantone fest, etwa wie hoch die Familienzulagen sind und ob sie Alimente vorschiessen. Diese Seite ordnet, was es gibt und wer es anstossen muss.',
+    schichten: true,
+    // Benannte Ausnahme von der Regel «keine Beträge» (Entscheid Stebler Studios 07.12.2026, «Mit Betrag und
+    // Prüftermin»): nur diese Textstellen und die Stand-Zeile. Nach `pruefenBis` wird oeffentlicheSeiten.test.js
+    // rot: dann FamZG Art. 5 auf Fedlex lesen, Text und `stand` nachführen, `pruefenBis` neu setzen.
+    betraege: {
+      stand: 'gültig seit 1. Januar 2025, geprüft am 7. Dezember 2026',
+      pruefenBis: '2027-12-15',
+      texte: ['mindestens 215 Franken', 'mindestens 268 Franken'],
+    },
+    abschnitte: [
+      {
+        id: 'geburt',
+        bild: `<ol class="zeit kern" role="list" aria-label="Urlaub und Erwerbsersatz nach der Geburt">
+          <li><span class="jahr">Mutter</span><span class="was">14 Wochen ab der Geburt</span></li>
+          <li><span class="jahr">Anderer Elternteil</span><span class="was">2 Wochen, innert sechs Monaten nach der Geburt</span></li>
+          <li><span class="jahr">Taggeld</span><span class="was">80 Prozent des bisherigen Einkommens, bis zu einem Höchstbetrag</span></li>
+        </ol>`,
+        kurzAbsatz: 0,
+        titel: 'Nach der Geburt: Urlaub und Erwerbsersatz',
+        absaetze: [
+          'Nach der Geburt haben Mütter Anspruch auf 14 Wochen Mutterschaftsurlaub (OR Art. 329f) und erhalten während 98 Tagen ein Taggeld der Erwerbsersatzordnung (EO). Es beträgt 80 Prozent des durchschnittlichen Einkommens vor der Geburt, bis zu einem Höchstbetrag (EOG Art. 16c, 16e, 16f). Vorausgesetzt ist, dass die Mutter in den neun Monaten vor der Geburt obligatorisch in der AHV versichert war, davon mindestens fünf Monate erwerbstätig, und bei der Geburt angestellt oder selbständig ist oder im Betrieb des Ehepartners gegen Barlohn mitarbeitet (EOG Art. 16b). Auch eine Mutter, die bei der Geburt arbeitslos ist, kann Anspruch haben (EOV Art. 29).',
+          'Der andere Elternteil hat Anspruch auf zwei Wochen Urlaub und höchstens 14 Taggelder, zu beziehen innert sechs Monaten ab der Geburt (OR Art. 329g; EOG Art. 16i, 16j, 16k). Das gilt für den Vater, auch wenn er das Kind erst innert sechs Monaten nach der Geburt anerkennt, und für die Ehefrau der Mutter, wenn sie bei der Geburt rechtlich Elternteil ist; das ist sie, wenn das Kind durch eine Samenspende nach dem Fortpflanzungsmedizingesetz gezeugt wurde (ZGB Art. 255a).',
+          'Während der Schwangerschaft und in den 16 Wochen nach der Geburt darf der Arbeitgeber nicht kündigen, aber erst nach Ablauf der Probezeit (OR Art. 336c). Den Antrag auf Erwerbsersatz stellen Sie bei der Ausgleichskasse, in der Regel über den Arbeitgeber.',
+        ],
+      },
+      {
+        id: 'zulagen',
+        bild: `<div class="kern">
+          <p class="unter" id="zulagen-arten">Familienzulagen pro Kind:</p>
+          <ul class="chips" role="list" aria-labelledby="zulagen-arten">
+            <li>Kinderzulage</li><li>Ausbildungszulage</li><li>in manchen Kantonen Geburts- oder Adoptionszulage</li>
+          </ul>
+          <p class="unter">Sie kommen nicht von selbst: beantragen über den Arbeitgeber oder die Ausgleichskasse.</p>
+        </div>`,
+        kurzAbsatz: 0,
+        wege: ['kantonsatlas'],
+        titel: 'Familienzulagen: pro Kind, über den Arbeitgeber',
+        absaetze: [
+          'Für jedes Kind gibt es eine Kinderzulage, vom Geburtsmonat bis zum Ende des Monats, in dem das Kind 16 wird. Danach folgt die Ausbildungszulage, solange es in Ausbildung ist, längstens bis zum Ende des Monats, in dem es 25 wird (FamZG Art. 3). Der Bund schreibt für die Kinderzulage mindestens 215 Franken und für die Ausbildungszulage mindestens 268 Franken im Monat vor; die Kantone dürfen mehr zahlen und zusätzlich Geburts- und Adoptionszulagen vorsehen (FamZG Art. 3, 5). Was Ihr Kanton zahlt, zeigt der Kantonsatlas.',
+          'Anspruch haben Angestellte und Selbständige; bei Angestellten zahlt in der Regel der Arbeitgeber die Zulage mit dem Lohn aus (FamZG Art. 13, 15). Wer nur wenig verdient, etwa mit einem kleinen Teilzeitpensum, gilt dabei als nichterwerbstätig (FamZG Art. 13 Abs. 3, Art. 19). Auch Nichterwerbstätige haben Anspruch, wenn ihr steuerbares Einkommen eine Grenze nicht übersteigt und sie keine Ergänzungsleistungen beziehen (FamZG Art. 19).',
+          'Für dasselbe Kind gibt es nur eine Zulage derselben Art. Haben beide Eltern Anspruch, legt das Gesetz fest, wer sie erhält, zuerst die erwerbstätige Person (FamZG Art. 6, 7). Verpasste Zulagen lassen sich bis fünf Jahre zurück nachfordern (ATSG Art. 24).',
+        ],
+      },
+      {
+        id: 'versichern',
+        bild: `<ol class="zeit kern" role="list" aria-label="Das Kind versichern">
+          <li><span class="jahr">Innert drei Monaten</span><span class="was">bei einer Krankenkasse anmelden: Die Deckung gilt dann ab der Geburt</span></li>
+          <li><span class="jahr">Später</span><span class="was">Deckung erst ab der Anmeldung, allenfalls mit Prämienzuschlag</span></li>
+        </ol>`,
+        kurzAbsatz: 0,
+        wege: ['krankenkasse', 'praemienverbilligung', 'steuern'],
+        titel: 'Das Kind versichern, die Betreuung abziehen',
+        absaetze: [
+          'Melden Sie das Kind innert drei Monaten nach der Geburt bei einer Krankenkasse an; dann gilt die Deckung ab der Geburt. Wer später anmeldet, ist erst ab der Anmeldung versichert, und bei einer Verspätung ohne entschuldbaren Grund schulden die Eltern einen Prämienzuschlag (KVG Art. 3, 5).',
+          'Für Kinder verbilligen die Kantone die Prämien bei unteren und mittleren Einkommen besonders stark; mehr dazu auf der Seite zur Prämienverbilligung.',
+          'Bei den Steuern gibt es einen Abzug für jedes Kind (DBG Art. 35). Dazu lassen sich die Kosten abziehen, wenn Dritte ein Kind unter 14 Jahren betreuen, etwa eine Kita oder eine Tagesfamilie, und die Betreuung wegen Arbeit, Ausbildung oder Erwerbsunfähigkeit nötig ist; das Kind muss im selben Haushalt leben (DBG Art. 33 Abs. 3). Die Kantone haben eigene Abzüge; wie hoch der Abzug für die Betreuung ist, zeigt der Kantonsatlas.',
+        ],
+      },
+      {
+        id: 'adoption',
+        bild: `<div class="kern">
+          <p class="unter" id="adoption-voraus">Für eine Adoption vorausgesetzt ist unter anderem:</p>
+          <ul class="chips" role="list" aria-labelledby="adoption-voraus">
+            <li>mindestens 28 Jahre alt</li><li>als Ehepaar drei Jahre gemeinsamer Haushalt</li><li>eine Bewilligung vor der Aufnahme</li><li>ein Jahr Pflege vor der Adoption</li>
+          </ul>
+        </div>`,
+        kurzAbsatz: 0,
+        titel: 'Ein Kind adoptieren',
+        absaetze: [
+          'Wer ein Kind unter vier Jahren zur Adoption aufnimmt und erwerbstätig ist, hat Anspruch auf zwei Wochen Adoptionsurlaub und höchstens 14 Taggelder der EO, zu 80 Prozent des Einkommens wie nach einer Geburt. Die Bedingungen zu Versicherung und Erwerb sind dieselben; bezogen wird innert eines Jahres ab der Aufnahme. Adoptiert ein Paar gemeinsam, gibt es den Anspruch nur einmal; die beiden können ihn aufteilen, aber nicht gleichzeitig beziehen (OR Art. 329j; EOG Art. 16t, 16u, 16v, 16w). Für die Adoption des Kindes der Partnerin oder des Partners gibt es keine Entschädigung (EOG Art. 16t Abs. 5).',
+          'Gemeinsam adoptieren können Ehepaare, die seit mindestens drei Jahren einen gemeinsamen Haushalt führen und beide mindestens 28 Jahre alt sind; allein adoptieren kann, wer mindestens 28 ist (ZGB Art. 264a, 264b). Paare ohne Trauschein können nur das Kind der Partnerin oder des Partners adoptieren (ZGB Art. 264c).',
+          'Bevor ein Kind zur Adoption aufgenommen wird, braucht es eine Bewilligung der kantonalen Behörde, und vor der Adoption müssen Sie mindestens ein Jahr für das Kind gesorgt haben (AdoV Art. 4; ZGB Art. 264). Erste Anlaufstelle ist die Zentrale Behörde für Adoption Ihres Kantons.',
+        ],
+      },
+      {
+        id: 'unterhalt',
+        bild: `<ul class="irrtum" role="list">
+          <li><span class="falsch"><span class="sr-only">Irrtum: </span>Eine Abmachung unter den Eltern genügt.</span><span class="richtig"><span class="sr-only">Richtig: </span>Verbindlich wird der Unterhalt erst mit einem Vertrag, den die Behörde genehmigt, oder durch das Gericht.</span></li>
+          <li><span class="falsch"><span class="sr-only">Irrtum: </span>Wird nicht bezahlt, muss man dem Geld allein nachrennen.</span><span class="richtig"><span class="sr-only">Richtig: </span>Eine Fachstelle des Kantons hilft unentgeltlich beim Einfordern.</span></li>
+        </ul>`,
+        kurzAbsatz: 0,
+        wege: ['kantonsatlas', 'sozialhilfe'],
+        titel: 'Unterhalt, wenn die Eltern getrennt leben',
+        absaetze: [
+          'Beide Eltern sorgen nach ihren Kräften für den Unterhalt des Kindes, mit Geld, aber auch mit Pflege und Betreuung (ZGB Art. 276). Wie viel ein Elternteil zahlt, richtet sich nach den Bedürfnissen des Kindes und danach, was die Eltern leisten können (ZGB Art. 285). Der Unterhalt steht dem Kind zu (ZGB Art. 289).',
+          'Verbindlich wird er mit einem Unterhaltsvertrag, den die Kindesschutzbehörde genehmigt, oder durch das Gericht, etwa im Eheschutz (ZGB Art. 176, 287).',
+          'Wird der Unterhalt nicht bezahlt, hilft eine Fachstelle des Kantons auf Gesuch hin und unentgeltlich beim Einfordern (ZGB Art. 290). Ob und wie viel der Kanton vorschiesst, regelt jeder Kanton selbst (ZGB Art. 293); wie hoch der Vorschuss höchstens ist, zeigt der Kantonsatlas. Bei den Steuern versteuert der Elternteil die Alimente, der sie für ein minderjähriges Kind unter seiner elterlichen Sorge erhält, und wer sie zahlt, zieht sie ab (DBG Art. 23 Bst. f, Art. 33 Abs. 1 Bst. c).',
+        ],
+      },
+    ],
+    faq: [
+      {
+        frage: 'Wir sind nicht verheiratet. Bekommt der Vater trotzdem die zwei Wochen?',
+        antwort:
+          'Ja, wenn er das Kind bei der Geburt oder innert sechs Monaten danach anerkennt und die übrigen Bedingungen erfüllt (EOG Art. 16i; ZGB Art. 260). Die sechs Monate für den Bezug laufen aber ab der Geburt, nicht ab der Anerkennung: Wer spät anerkennt, hat weniger Zeit (EOG Art. 16j).',
+      },
+      {
+        frage: 'Wer bekommt die Kinderzulage, wenn beide Eltern arbeiten?',
+        antwort:
+          'Nur eine Person; die Reihenfolge steht im Gesetz (FamZG Art. 6, 7). Arbeiten die Eltern in verschiedenen Kantonen und schreibt der Kanton der zweiten Person einen höheren Mindestbetrag vor, erhält sie die Differenz (FamZG Art. 7 Abs. 2).',
+      },
+      {
+        frage: 'Endet die Mutterschaftsentschädigung, wenn ich früher wieder arbeite?',
+        antwort:
+          'Ja. Nimmt die Mutter die Erwerbstätigkeit vor dem Ende der 98 Tage wieder auf, endet der Anspruch (EOG Art. 16d).',
+      },
+      {
+        frage: 'Was gilt, wenn das Neugeborene lange im Spital bleibt?',
+        antwort:
+          'Bleibt das Kind unmittelbar nach der Geburt mindestens zwei Wochen ununterbrochen im Spital, verlängert sich die Entschädigung um die Dauer des Spitalaufenthalts, höchstens um 56 Tage. Die Mutter muss nachweisen, dass sie schon bei der Geburt beschlossen hatte, danach wieder zu arbeiten (EOG Art. 16c Abs. 3).',
+      },
+      {
+        frage: 'Bekommen wir Familienzulagen, wenn niemand von uns arbeitet?',
+        antwort:
+          'Unter Umständen ja: wenn das steuerbare Einkommen eine Grenze nicht übersteigt und Sie keine Ergänzungsleistungen beziehen. Zuständig ist die Ausgleichskasse des Wohnkantons (FamZG Art. 19).',
+      },
+    ],
+    quellen: ['merkblattMutterschaft', 'merkblattAndererElternteil', 'merkblattAdoption', 'merkblattFamilienzulagen'],
     hintergrund: ['kantonsatlas'],
   },
 ];

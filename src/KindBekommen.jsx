@@ -1,7 +1,7 @@
 import React from 'react';
 import { AblaufContainer, AblaufStep, AblaufLink, EreignisFrist, AblaufFooter, ablaufStyles } from './AblaufSchale.jsx';
 import { plusMonate } from './utils/fristen.js';
-import { VerstehenImWerkzeug } from './components/ErklaerseiteLink.jsx';
+import { VerstehenImWerkzeug, ErklaerseiteLink } from './components/ErklaerseiteLink.jsx';
 
 // Kind bekommen — geführter Ablauf. Geburt/Vaterschaft anmelden, Kind versichern (KK
 // innert 3 Monaten, rückwirkend), Familienzulagen (inkl. kantonaler Geburtszulage),
@@ -33,7 +33,9 @@ export const KindBekommen = ({ palette, t, onNavigate, kanton }) => {
     ),
     React.createElement(AblaufStep, { palette, title: t('kind.step3Title') },
       React.createElement('p', { style: s.stepText }, t('kind.step3Text')),
-      React.createElement(VerstehenImWerkzeug, { palette, t, karte: 'kinderzulage', kanton })
+      React.createElement(VerstehenImWerkzeug, { palette, t, karte: 'kinderzulage', kanton }),
+      // 07.12.2026: Rückweg zur Erklärseite «Kinder und Geld», wie bei den Abläufen EL und Pensionierung.
+      React.createElement(ErklaerseiteLink, { palette, t, view: 'kind' })
     ),
     React.createElement(AblaufStep, { palette, title: t('kind.step4Title') },
       React.createElement('p', { style: s.stepText }, t('kind.step4Text')),

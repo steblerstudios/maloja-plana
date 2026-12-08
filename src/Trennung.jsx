@@ -1,6 +1,6 @@
 import React from 'react';
 import { AblaufContainer, AblaufStep, AblaufLink, AblaufFooter, ablaufStyles } from './AblaufSchale.jsx';
-import { VerstehenImWerkzeug } from './components/ErklaerseiteLink.jsx';
+import { VerstehenImWerkzeug, ErklaerseiteLink } from './components/ErklaerseiteLink.jsx';
 
 // Trennung / Scheidung — geführter Ablauf, würdevoll und ruhig (kein Konflikt-Frame).
 // Beratung & Trennung vs. Scheidung, Wohnen & Adresse, Kinder & Unterhalt (inkl.
@@ -27,7 +27,9 @@ export const Trennung = ({ palette, t, onNavigate, kanton }) => {
     ),
     React.createElement(AblaufStep, { palette, title: t('trennung.step3Title') },
       React.createElement('p', { style: s.stepText }, t('trennung.step3Text')),
-      React.createElement(VerstehenImWerkzeug, { palette, t, karte: 'alimente', kanton })
+      React.createElement(VerstehenImWerkzeug, { palette, t, karte: 'alimente', kanton }),
+      // 07.12.2026: Rückweg zur Erklärseite «Kinder und Geld», Teil Unterhalt.
+      React.createElement(ErklaerseiteLink, { palette, t, view: 'trennung' })
     ),
     React.createElement(AblaufStep, { palette, title: t('trennung.step4Title') },
       React.createElement('p', { style: s.stepText }, t('trennung.step4Text')),
