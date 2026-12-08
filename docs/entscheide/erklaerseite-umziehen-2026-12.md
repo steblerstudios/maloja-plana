@@ -392,6 +392,28 @@ die Landkarte es dem Bereich Wohnen zuordnet und die App es in Wohnen führt. Fr
    «14 Tage (RHG Art. 11)» klingt nach Bundespflicht, ist aber ein Auftrag an die Kantone; beim Kantonswechsel mit
    B fehlt der Anspruch nach AIG Art. 37 Abs. 2. Als eigene kleine Aufgabe nachbessern — ja oder später?
 
+### Entscheide Stebler Studios, 07./08.12.2026 (zwei Auswahl-Dialoge in dieser Sitzung)
+
+**Das ist kein Bau-Ja.** Entschieden sind nur die Fragen; gebaut wird erst auf ein ausdrückliches «bauen».
+Frage 1 entschied Stebler Studios am 07.12. in der Sitzung «Mieten» (siehe oben).
+
+| # | Frage | Entscheid |
+|---|---|---|
+| 1 | Eine Seite oder zwei | **Zwei Seiten** (`/mieten/` und `/umziehen/`), Abgrenzung wie (f) |
+| 2 | Zusammenziehen ohne Trauschein | **Hier, als Teil 8** (wie die App). «Familie und Geld» verlinkt nur hierher |
+| 3 | Adresse | **`/umziehen/`**, Titel «Umziehen in der Schweiz: was dazugehört» |
+| 4 | Karten unten im Kapitel Wohnen | **Ja, Karten zusätzlich:** `ZUM_VERSTEHEN.wohnen.karten` bekommt Miete und Leerwohnungsziffer als Links auf den Atlas, obwohl sie oben schon als Bilder stehen. Namen = Kartentitel im Atlas (Wächter). Mit der Sitzung «Mieten» abstimmen: sie füllt `wohnen.seiten` und baut `KARTEN_NAME.leer` — nur ergänzen, nichts überschreiben |
+| 5 | Satz auf `/kantone-im-vergleich/` | **Ja, ein Satz mit Link** auf `/umziehen/` («Was beim Umziehen sonst dazugehört»). Ändert eine geprüfte Seite → Satz beim Bau vom `copy-pruefer` gegenlesen |
+| 6 | Teil 7 (Bewilligung L, B, C) | **Hier behalten, kurz:** drei Sätze (AIG Art. 37 Abs. 1–3, VZAE Art. 15) plus Link auf «Aufenthalt, Bewilligung, Einbürgerung», sobald es die Seite gibt |
+| 7 | Sprachen | **Zuerst nur Deutsch**, wie alle neuen Erklärseiten |
+| 8 | Zwei Ungenauigkeiten in der App | **Beim Bau mitnehmen:** `umzug.fristHinweis`/`footerFrist` (RHG Art. 11 als Auftrag an die Kantone) und `umzug.step2Text_extra` (Anspruch mit B nach AIG Art. 37 Abs. 2), in allen 5 Sprachen, mit `swiss-precision-pruefer` |
+
+Folgen für den Bau, zusätzlich zu Abschnitt d: `ZUM_VERSTEHEN.wohnen` = `seiten: [['/mieten/', 'Mieten'],
+['/umziehen/', 'Umziehen']]`, `karten: [Miete, Leerwohnungsziffer]`; der Kommentar in `ErklaerseiteLink.jsx:63`
+(«Bilder im Kapitel») wird angepasst; `ERKLAERSEITE.umzug` und `.zusammenziehen` wie in (d); ein Satz in
+`scripts/seiten/kantone-im-vergleich.mjs`; die zwei App-Texte in `src/i18n/*.js`. Wo (d) und (g) von dieser
+Tabelle abweichen, gilt die Tabelle.
+
 ---
 
 ## Prüfungen · 06.12.2026
