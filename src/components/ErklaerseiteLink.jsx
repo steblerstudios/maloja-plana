@@ -21,6 +21,8 @@ export const ERKLAERSEITE = {
   ergaenzungsleistungen: '/ergaenzungsleistungen/',
   alv: '/arbeitslosigkeit/',
   pensionierung: '/ahv-pensionierung/',
+  // 07.12.2026: Hintergrundseite «Vorsorgeauftrag und Patientenverfügung» am Ablauf Vorsorgeauftrag.
+  vorsorgeauftrag: '/vorsorgeauftrag/',
 };
 
 // Ergänzung A (Wege durch Maloja, Entscheid Stebler Studios 07.11.2026): aus dem Werkzeug zur passenden Karte
@@ -52,7 +54,7 @@ export const ErklaerseiteLink = ({ palette, t, view }) => {
 
 // ─── C-A · «Zum Verstehen» und «Auf der Karte» am Ende der Kapitelseite (Entscheid 07.11.2026) ───────────
 // Dieselbe Zuordnung wie im Organigramm (docs/design/seiten-architektur-organigramm.html): Erklärseiten zu
-// einem Thema an ihrem Kapitel, die Karten des Kantonsatlas nach Thema. Behörden und Gesundheit haben weder
+// einem Thema an ihrem Kapitel, die Karten des Kantonsatlas nach Thema. Behörden hat weder
 // Erklärseite noch Karte — dort steht keine Zeile. Namen deutsch wie im Beta-Tor; die Kartennamen sind die
 // Titel über den Karten (Wächter appZurErklaerseite.test.js vergleicht sie mit der Seite).
 // Steht UNTER «Passend zu diesem Bereich», weil dort laut Regel nur Ziele in der App stehen, und nicht oben,
@@ -71,6 +73,8 @@ export const ZUM_VERSTEHEN = {
     karten: [[ATLAS + 'praemie', 'Prämie Erwachsene'], [ATLAS + 'lastnachipv', 'Prämienlast nach Verbilligung'], [ATLAS + 'el', 'Ergänzungsleistungen zur AHV']],
   },
   ausbildung: { seiten: [['/arbeitslosigkeit/', 'Arbeitslosigkeit']], karten: [[ATLAS + 'alq', 'Arbeitslosenquote']] },
+  // 07.12.2026: Kapitel Gesundheit (Schlüssel `notfall`). Keine Karte, bis die Quellen-Logik steht (Entscheid G3).
+  notfall: { seiten: [['/vorsorgeauftrag/', 'Vorsorgeauftrag und Patientenverfügung']], karten: [] },
 };
 
 const kleinerLink = (palette, t, href, name) => React.createElement(ExternerLink, {
