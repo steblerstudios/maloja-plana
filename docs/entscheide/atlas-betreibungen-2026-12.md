@@ -92,12 +92,28 @@ einfacher zu lesen, und sie ist die, die Menschen kennen («ich habe einen Zahlu
 
 ### Was die Zahl ist und was nicht — so steht es in der Legende
 
-Entwurf Legende (ruhig, ohne Fachwörter):
+Entwurf Legende, **Fassung 2 nach dem `sozio-pruefer`** (ruhig, ohne Fachwörter):
 
-> Zahlungsbefehle, die die Betreibungsämter 2025 ausgestellt haben, gerechnet auf 1000 Einwohnerinnen und
-> Einwohner. Gezählt werden Zahlungsbefehle, nicht Menschen: Eine Person kann mehrere bekommen, und auch Firmen
-> erhalten Zahlungsbefehle. Ein Zahlungsbefehl ist eine Forderung, noch kein Urteil. Mit früheren Jahren lässt
-> sich die Zahl nicht vergleichen, weil die Ämter seit 2025 nach neuen Regeln zählen. [[q:bfsBetreibung]] [[q:bfsStatpop]]
+> Zahlungsbefehle, die die Betreibungsämter 2025 ausgestellt haben, geteilt durch die ständige Wohnbevölkerung am
+> 31.12.2025 und gerechnet auf 1000 Einwohnerinnen und Einwohner. Die Zahl sagt nicht, wie viele Menschen betrieben
+> wurden: 332 je 1000 heisst nicht, dass jede dritte Person einen Zahlungsbefehl bekam. Eine Person kann mehrere
+> bekommen. Auch Firmen sind enthalten, werden aber nicht zur Bevölkerung gezählt.
+> Das Amt prüft nicht, ob eine Forderung stimmt. Wer einen Zahlungsbefehl bekommt, kann bezahlen oder innert zehn
+> Tagen widersprechen. Die Karte sagt nichts darüber, ob Menschen in einem Kanton ihre Rechnungen zuverlässiger
+> bezahlen oder mehr Geldsorgen haben. Seit 2025 erhebt das BFS die Zahlen anders; mit früheren Jahren lassen sie
+> sich darum nur eingeschränkt vergleichen. [[q:bfsBetreibung]] [[q:bfsStatpop]]
+
+*(Fassung 1 sagte «nicht vergleichen» und «weil die Ämter nach neuen Regeln zählen». Beides ging über die Quelle
+hinaus: das BFS schreibt «erschwert bestimmte Vergleiche», und geändert hat der Fragebogen, nicht die Ämter.)*
+
+Vor dem Bau am Gesetzestext zu prüfen (`swiss-precision-pruefer`): «Das Amt prüft nicht, ob die Forderung stimmt»
+(SchKG Art. 69) und «zehn Tage» (SchKG Art. 74). Fallen sie durch, kommen die Sätze raus.
+
+Warum Zahlungsbefehle und nicht Verlustscheine: Zahlungsbefehle sind der erste Schritt und sagen noch nichts
+darüber, ob jemand zahlen kann. Verlustscheine wären näher an «nicht bezahlt», wirken aber stärker beschämend und
+laden noch mehr zum Schluss «ärmer» ein. Sie kommen als zweite Spalte in die Werte-Tabelle, mit «auch dies Fälle,
+nicht Personen». **Keine** Quote «x % der Zahlungsbefehle führen zur Pfändung» — Zahlungsbefehle und Pfändungen
+desselben Jahres betreffen nicht dieselben Fälle.
 
 Belegt durch:
 - «nicht Menschen» und «auch Firmen»: Die Tabelle zählt Betreibungsfälle und Zahlungsbefehle; 359 705 der
@@ -108,10 +124,15 @@ Belegt durch:
 
 ### Was die Karte bewusst **nicht** sagt
 
-- **Nicht «ärmer» oder «mehr Schulden».** Die Zahl misst, wie oft Gläubiger den Weg über das Betreibungsamt gehen.
-  Das hängt auch davon ab, wie schnell Krankenkassen, Steuerämter und andere Gläubiger in einem Kanton betreiben.
-  Die Krankenkasse *muss* nach Mahnung und Nachfrist betreiben (KVG Art. 64a Abs. 1–2, so im Schulden-Konzept
-  zitiert; vor dem Bau am Gesetzestext nachlesen).
+- **Nicht «ärmer» oder «mehr Schulden».** Die Zahl zeigt, wie oft Gläubiger den Weg über das Betreibungsamt gehen.
+  Woran die Unterschiede zwischen den Kantonen liegen, ist **nicht untersucht**. Mögliche Gründe sind die Praxis von
+  Gläubigern und Ämtern ebenso wie unterschiedliche Lebenslagen — die Karte entscheidet das nicht.
+  *(Fassung 1 behauptete hier, es hänge davon ab, «wie schnell» Gläubiger betreiben, und stützte das auf KVG
+  Art. 64a. Das war selbst eine unbelegte Ursache; und Art. 64a ist Bundesrecht, erklärt also keine Unterschiede
+  zwischen Kantonen.)*
+- **Keine Deutung über Sprachregionen.** Die höchsten Werte haben Freiburg, Jura, Wallis, Tessin, Solothurn, Waadt,
+  Genf und Neuenburg. Das lädt zu «die Westschweiz zahlt schlechter» ein — ein Schluss, den keine Quelle trägt.
+  Die Legende schliesst ihn ausdrücklich aus (Satz «… nichts darüber, ob Menschen … zuverlässiger bezahlen»).
 - **Kein Anteil der Gläubiger.** Die Aussage «viele Betreibungen kommen von Krankenkassen und Steuerämtern» ist
   **in der BFS-Statistik nicht belegt** — die Tabelle teilt nicht nach Gläubiger auf. Sie kommt darum nicht als
   Zahl auf die Karte. Ohne Studienquelle steht dort nur der Mechanismus (wer betreiben muss), kein Anteil.
@@ -152,7 +173,25 @@ Vorbild ist die Karte «Sozialhilfe» (`scripts/seiten/kantonsatlas.mjs`):
 
 ## 4. Gegenlesen des Konzepts
 
-*(folgt unten, nach dem Lauf des `sozio-pruefer`)*
+**`sozio-pruefer`, 08.12.2026** (las Konzept und `kantonsatlas.mjs`, nicht die xlsx; Gesetzesstellen aus dem
+Gedächtnis, nicht nachgelesen). Eingearbeitet:
+
+| Schwere | Befund | Was jetzt gilt |
+|---|---|---|
+| muss | 332 je 1000 liest sich als «jede dritte Person» | Legende sagt ausdrücklich, dass es kein Anteil der Menschen ist |
+| muss | «nicht vergleichbar» sagt mehr als das BFS | «nur eingeschränkt vergleichen», Fragebogen statt Ämter |
+| muss | Abschnitt «sagt nicht» behauptete selbst eine Ursache | ersetzt durch «nicht untersucht» |
+| muss | Karte zeigt die Sprachgrenze, lädt zu Deutung über Romands ein | Legende schliesst den Schluss aus |
+| sollte | Wahl Zahlungsbefehle offen begründen | begründet; Verlustscheine als Tabellenspalte |
+| sollte | «Forderung, kein Urteil» braucht den nächsten Schritt | «bezahlen oder innert zehn Tagen widersprechen», Frist noch zu prüfen |
+| sollte | Firmen im Zähler, nicht im Nenner | steht in der Legende |
+| sollte | Nenner nennen (ständige Bevölkerung, 31.12.) | steht in der Legende |
+| kann | Abschnitt neben «Unterstützung» legt Vergleich mit Sozialhilfe nahe | Abschnittstext sagt: «Ob es einen Zusammenhang mit der Sozialhilfe gibt, ist nicht untersucht.» |
+| kann | Grenzgänger und Personen ohne Wohnsitz: wo zählt das BFS sie? | **offen**, vor dem Bau in der Methodik des BFS nachlesen; sonst in der Legende als Einschränkung |
+| kann | Kantonswert verdeckt Stadt/Land | Satz «Werte je Kanton, nicht je Gemeinde» in den Abschnittstext (die Legende ist schon lang) |
+
+Für den `swiss-precision-pruefer` beim Bau: SchKG Art. 69 und 74 am Wortlaut, Raten gegen die xlsx nachrechnen,
+Zuordnung von Schuldnern im Ausland.
 
 ## 5. Entscheid
 
