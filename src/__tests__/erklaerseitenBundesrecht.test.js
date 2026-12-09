@@ -18,6 +18,9 @@ describe('Erklärseiten zu Bundesrecht: eigener Hinweis', () => {
     }
     expect(RAHMEN.de.kurzhinweisBund).not.toMatch(/keine Beträge und Fristen/);
     expect(RAHMEN.de.vorbehaltBund).not.toMatch(/keine Beträge, Fristen/);
+    // Wer Sätze nennt, darf nicht «keine Sätze» versprechen.
+    expect(RAHMEN.de.kurzhinweisSaetze).not.toMatch(/keine Beträge|Sätze nicht/);
+    expect(RAHMEN.de.vorbehaltSaetze).not.toMatch(/keine Beträge, Sätze/);
   });
 
   it('mindestens eine Seite ist so markiert, und es sind nicht alle', () => {
@@ -31,8 +34,10 @@ describe('Erklärseiten zu Bundesrecht: eigener Hinweis', () => {
       for (const s of SPRACHEN) {
         const html = lies(seite.pfad, s);
         const R = RAHMEN[s.code];
-        const kurz = seite.bundesrecht ? R.kurzhinweisBund : R.kurzhinweis;
-        const vor = seite.bundesrecht ? R.vorbehaltBund : R.vorbehalt;
+        // Feste Sätze (`saetze`, 06.12.2026) nur auf Deutsch; die Übersetzungen nennen sie nicht.
+        const mitSaetzen = seite.saetze && s.code === 'de';
+        const kurz = mitSaetzen ? R.kurzhinweisSaetze : seite.bundesrecht ? R.kurzhinweisBund : R.kurzhinweis;
+        const vor = mitSaetzen ? R.vorbehaltSaetze : seite.bundesrecht ? R.vorbehaltBund : R.vorbehalt;
         expect(html.replace(/&amp;/g, '&'), `${s.code} kurz`).toContain(kurz);
         expect(ohneTags(html), `${s.code} Vorbehalt`).toContain(ohneTags(vor));
       }

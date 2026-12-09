@@ -440,7 +440,7 @@ export const SEITEN = [
           'Yes, to a limited extent: you are entitled to control-free days, which you must report to the RAV in advance (Art. 27 AVIV). Your RAV will tell you how many you have.',
       },
     ],
-    quellen: ['arbeitSwiss'],
+    quellen: ['arbeitSwiss', 'fedlexAvig', 'fedlexAviv'],
   },
 
   // ─── AHV and retirement (16.11.2026) ──────────────────────────────────────
