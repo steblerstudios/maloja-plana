@@ -5042,3 +5042,354 @@ nicht den kantonalen, und kein bestimmtes Jahr).
   bei Alleinerziehenden über 20), nicht «linear gegen Stufen».
 - **Deckel** (Ordonnance Art. 20, höchstens die Jahresprämie) im Modulkopf für später benannt.
 
+
+---
+
+## Nachtrag 29.11.2026 — Werte 2027 für BE, BS, SH, GL, FR, GE, NE, JU
+
+Alle Quellen am 29.11.2026 von diesem Rechner abgerufen (curl; PDF mit `pdftotext -layout`, JU-Scan am Seitenbild).
+Die Blöcke unten sind die Belegkommentare, die mit den Werten 2027 in den Kantonsdateien eingetragen wurden
+(Zweig `feat/werte-2027`), wörtlich übernommen — dort stehen sie direkt beim Wert. Gegengeprüft vom
+swiss-precision-pruefer am 29.11.2026 (BE, BS, SH, GE ohne Befund; GL Fristtext ab 2027 korrigiert;
+JU Vermögensgrenze 150 000 aus der geltenden Ordonnance Art. 7a, auf die Art. 1 al. 2 des Arrêté 2027 verweist).
+
+### BE — `src/config/ipvBern.js`
+
+```
+// Prämienverbilligung (IPV) Kanton Bern — amtliche Stufentabelle, Jahre 2026 und 2027 (K31).
+// Belege 2027 (abgerufen 29.11.2026, gelesen mit pdftotext -layout bzw. als JSON):
+//   KKVV, BSG 842.111.1, «Zukünftige Version in Kraft ab: 01.01.2027 (Beschlussdatum:
+//     28.10.2026)», https://www.belex.sites.be.ch/app/de/texts_of_law/842.111.1 (Text über
+//     https://www.belex.sites.be.ch/api/de/texts_of_law/842.111.1/versions/3506/show_as_json).
+//     Gegenüber der Fassung 01.12.2025 geändert: Art. 10a Abs. 1 lit. d «zwischen 25'001 und
+//     36'000 Franken» (vorher 35'000), Art. 10a Abs. 3 «zwischen 36'001 und 50'000 Franken
+//     * 33.50 30 28» (vorher 35'001–45'000), Art. 10d Abs. 1 «Kinder erhalten 80 Prozent der
+//     Prämie verbilligt, wenn das massgebende jährliche Familieneinkommen 50'000 Franken nicht
+//     übersteigt» (vorher 45'000). UNVERÄNDERT (Textvergleich beider Fassungen): Art. 9 Abs. 1
+//     «17'000 Franken», Art. 9 Abs. 2 «fünf Prozent» und die Abzüge 13'000 / 9'750 / 2'200 /
+//     15'000 …, die Monatsbeträge 221/147/107/67 · 196/132/96/60 · 183/123/89/56, Art. 7,
+//     Art. 13 Abs. 2 lit. i (14'000) und lit. l (750'000).
+//   ASV, «Berechnungsschema — Gültig ab 1. Januar 2027» (PDF, geändert 25.11.2026),
+//     https://www.asv.dij.be.ch/content/dam/asv_dij/dokumente/de/pr%C3%A4mienverbilligung--informationen/Berechnungsschema%202027_de.pdf
+//     Stufen «bis 9'000 / bis 17'000 / bis 25'000 / bis 36'000 / bis 50'000 Franken»,
+//     Anspruchsgrenzen «nicht höher als Fr. 36'000» bzw. bei Familien «Fr. 50'000»,
+//     Kinder bis 18 «124.65» (R1) · «110.90» (R2) · «104.00» (R3) — der Betrag aus Art. 10d.
+//     Sozialabzüge und Vermögensfreibetrag wie 2026. Die R2-Liste führt neu «Clairval»;
+//     Reutigen fehlt weiter (REGION_STRITTIG bleibt).
+//   ASV, «Informationen zur Prämienverbilligung — Gültig ab 1. Januar 2027» (PDF, erstellt
+//     18.11.2026), https://www.asv.dij.be.ch/content/dam/asv_dij/dokumente/de/pr%C3%A4mienverbilligung--informationen/Informationsblatt%202027_de.pdf
+//     — «Bruttovermögen von mehr als Fr. 750'000» und «korrigiertes Reineinkommen … weniger als
+//     Fr. 14'000» weiterhin Antragsfälle; Konkubinat mit gemeinsamem Kind wie Ehepaar.
+// Werte 2027 (Belege 2027 oben). Geändert haben nur die oberen Stufengrenzen, die
+// Anspruchsgrenzen und der Kinderbetrag; alles Übrige bestätigen KKVV 2027 und Schema 2027.
+  // Schema 2027: «bis 9'000 / bis 17'000 / bis 25'000 / bis 36'000 / bis 50'000 Franken».
+  // Schema 2027 «nicht höher als Fr. 36'000» / Familien «nicht höher als Fr. 50'000»;
+  // KKVV 2027 Art. 10a Abs. 1 lit. d und Abs. 3, Art. 10d Abs. 1.
+  // Schema 2027, «Kinder bis 18 Jahre»: 124.65 / 110.90 / 104.00.
+// Werte je Anspruchsjahr, gewählt nach dem Kalenderjahr (Muster wie IPV_SZ_JAHRE). Fehlt ein
+// Jahr, rechnet die App nicht — für 2028 erst eintragen, wenn KKVV und Schema publiziert sind.
+// `werte`: Datensatz des Anspruchsjahres (Vorgabe 2026).
+  // Anspruchsjahr = laufendes Kalenderjahr (beWerte). 2027 ist seit 29.11.2026 eingetragen
+  // (KKVV 2027, Schema 2027). Für ein Jahr ohne Eintrag lieber keine Zahl als eine aus
+  // veralteten Stufen — die KKVV wird jährlich angepasst.
+  // Zweite Sicherung, falls je ein Datensatz eines vergangenen Jahres hereingereicht wird.
+```
+
+### BS — `src/config/ipvBaselStadt.js`
+
+```
+// Prämienverbilligung (IPV) Kanton Basel-Stadt — amtliche Stufentabelle, Jahre 2026 und 2027 (K31).
+//       ⟨überholt 29.11.2026, siehe [6]: Version 7120 trägt den Anhang 2 für 2027.⟩
+//   [6] KVO (SG 834.410), Version 7120 «Zukünftige Version in Kraft ab: 01.01.2027
+//       (Beschlussdatum: 03.11.2026)», «Stand 1. Januar 2027», gelesen 29.11.2026:
+//       https://www.gesetzessammlung.bs.ch/api/de/versions/7120/pdf_file (Anhänge:
+//       https://www.gesetzessammlung.bs.ch/api/de/versions/7120/annexes; Gegenprobe
+//       versions/9999999/pdf_file → HTTP 404). Anhang 2 (Anhang zu § 22 Abs. 2) «Fassung vom
+//       3. November 2026 (KB 07.11.2026)», Änderungstabelle «03.11.2026 01.01.2027 Anhang 2 Inhalt
+//       geändert». T 1 (Leistungsgrenzen) unverändert gegenüber 2026, T 3/T 4 neu. § 21 und § 22
+//       Abs. 1/2 im Wortlaut wie [1] (Fr. 4'000 je weitere Person ab neun Personen).
+//   [7] ASB, «Einkommensgruppen, -grenzen und IPV-Beiträge ab 1. Januar 2027 (Gemäss Beschluss des
+//       Regierungsrates vom 3. November 2026)», PDF erstellt 17.11.2026, geändert 24.11.2026, gelesen
+//       29.11.2026: https://media.bs.ch/original_file/76833565c8a5354a120f59538e2a9ec4226b731a/pv-beitragstabelle-berechnungsbeispiel-2027.pdf
+//       — Tabelle deckt sich Zahl für Zahl mit [6] (auch Gruppe 09, T 4 Erwachsene: 249 in beiden),
+//       Berechnungsbeispiel 2027 (62'000, 4 PH → Gruppe 5; 2 × 339 / 256 / 130, mit AVM 2 × 369 /
+//       262 / 136) — der Prüfstein der Tests 2027. Dazu ASB, «Merkblatt Prämienverbilligung (Ausgabe
+//       01.2027)», https://media.bs.ch/original_file/7fcd72fdd2d66327ced88ad069da42d22003beb3/pv-merkblatt-2027.pdf.
+//   SoHaG [2] und SoHaV [3] (Vermögensanteil, Freibeträge, hypothetisches Einkommen) gelten 2027
+//   unverändert: am 29.11.2026 über die API (texts_of_law/890.700 und 890.710) je aktuelle Version
+//   6622 bzw. 5476 ohne Enddatum und ohne künftige Version.
+// Werte 2027, wörtlich aus [6] Anhang 2 (Fassung vom 3. November 2026), gegengeprüft an [7].
+// T 1 (`grenzen`) ist in [6] Zahl für Zahl dieselbe wie 2026 (auch hier «85.000» in Gruppe 16, 4 PH;
+// [7] druckt 85'000) — darum übernommen. Vermögen und hypothetisches Einkommen stehen in der SoHaV
+// [3], die 2027 unverändert gilt (siehe Kopf).
+  // T 3, Gruppe 01–22. Fussnote b (Kinder ab Gruppe 05): «mind. 80 % der Richtprämie», Fussnote c
+  // (junge Erwachsene ab Gruppe 07): «mind. 50 % der Richtprämie».
+  // T 4 — besondere Versicherungsform. Gruppe 22 wie 2026 mit eigenem Muster (Erwachsene 27, junge
+  // Erwachsene und Kinder wie T 3: 237 / 130).
+// Werte je Anspruchsjahr, gewählt nach dem Kalenderjahr (Muster wie IPV_SZ_JAHRE). Fehlt ein Jahr,
+// rechnet die App nicht — der Jahres-Riegel. Für 2028: erst eintragen, wenn der Regierungsrat den
+// Anhang 2 beschlossen hat.
+// `werte`: Datensatz des Anspruchsjahres (Vorgabe 2026).
+// `werte`: Datensatz des Anspruchsjahres (Vorgabe 2026, wie das Beispiel [4]; 2027: IPV_BS_2027, Beispiel [7]).
+  // Die Beiträge legt der Regierungsrat jährlich fest (KVO Anhang 2). Anspruchsjahr = laufendes
+  // Kalenderjahr (bsWerte); 2027 ist seit 29.11.2026 eingetragen ([6], [7]). Für ein Jahr ohne
+  // Eintrag keine Zahl.
+  // Zweite Sicherung, falls je ein Datensatz eines vergangenen Jahres hereingereicht wird.
+```
+
+### SH — `src/config/ipvSchaffhausen.js`
+
+```
+// Prämienverbilligung (IPV) Kanton Schaffhausen — amtliches Selbstbehalt-Modell, Jahre 2026 und 2027 (K31).
+//   [6] Verordnung über den Vollzug des Krankenversicherungsgesetzes (SHR 832.111), Version 2153
+//       «Zukünftige Version in Kraft ab: 01.01.2027 (Beschlussdatum: 24.11.2026)», «Stand 1. Januar
+//       2027», gelesen 29.11.2026: https://rechtsbuch.sh.ch/api/de/versions/2153/pdf_file (Eintrag
+//       https://rechtsbuch.sh.ch/api/de/texts_of_law/832.111). Anhang 1 «Durchführung der
+//       Prämienverbilligung im Jahre 2027», Änderungstabelle «24.11.2026 01.01.2027 … 2026-31»:
+//       § A1-1 Richtprämien 2027 · § A1-1 Abs. 3 Steuerfaktoren «im Januar 2027» · § A1-2
+//       Versand-Grenzwerte 2027 · § A1-3 Fristen 2027.
+//   Für 2027 unverändert, je am 29.11.2026 nachgesehen: das Dekret [1] (SHR 832.110, aktuelle
+//   Version 1927 in Kraft seit 01.01.2025, ohne Enddatum, keine künftige Version) mit Selbstbehalt,
+//   Deckel, Mindestbetrag, Grundabzug und Vermögenszuschlag; das Steuergesetz [3]: Art. 37 Abs. 1
+//   lit. d und Art. 48 Abs. 1 stehen in Version 2078 (2026) und der künftigen Version 2079 (in Kraft
+//   ab 01.01.2027, Beschluss 15.12.2025) wortgleich, und Art. 240 Abs. 2 lässt lit. d «für die
+//   Steuerperioden 2022 bis 2029» gelten — für die Steuerwerte 2025 (zweites Vorjahr von 2027) also
+//   dieselben Ansätze. Das Merkblatt der SVA [4] ist am 29.11.2026 noch das für 2026 (nicht verwendet).
+// Werte 2027, wörtlich aus [6] Anhang 1; alles Übrige unverändert aus [1] und [3] (siehe Kopf).
+  // § A1-1 Abs. 1/2 [6]. e = «Personen der Jahrgänge 2001 und älter», j = «Personen der Jahrgänge
+  // 2002 – 2008», k = «Kinder (Jahrgänge 2009 und jünger)».
+  // § A1-3 Abs. 1 [6]: «ordentliche Frist zur Einreichung der Anträge: 30. April 2027», «letzte
+  // Nachfrist bei wichtigen Gründen gemäss § 15 Abs. 2: 15. Juni 2027».
+// Werte je Anspruchsjahr, gewählt nach dem Kalenderjahr (Muster wie IPV_SZ_JAHRE). Fehlt ein Jahr,
+// rechnet die App nicht — der Jahres-Riegel. Für 2028: erst eintragen, wenn der Anhang 1 für 2028
+// beschlossen ist.
+// `werte`: Datensatz des Anspruchsjahres (Vorgabe 2026).
+// `werte`: Datensatz des Anspruchsjahres (Vorgabe 2026).
+  // Der Anhang wird jährlich neu beschlossen (für 2026 am 18.11.2025, für 2027 am 24.11.2026 [6]).
+  // Anspruchsjahr = laufendes Kalenderjahr (shWerte); für ein Jahr ohne Eintrag lieber keine Zahl
+  // als eine aus veralteten Sätzen.
+  // Zweite Sicherung, falls je ein Datensatz eines vergangenen Jahres hereingereicht wird.
+  // § A1-1 [2]: «Personen der Jahrgänge 2000 und älter» sind 2026 Erwachsene ([6]: 2027 «2001 und älter») — erwachsen ist,
+```
+
+### GL — `src/config/ipvGlarus.js`
+
+```
+// Prämienverbilligung (IPV) Kanton Glarus — Richtprämie minus Selbstbehalt in Stufen, Jahre 2026 und 2027 (K31).
+// Belege für 2027 (an der Quelle gelesen 29.11.2026, curl von diesem Rechner; Dokumente über den Online-Schalter
+// gl.ch, Ordner «Steuerverwaltung / IPV Prämienverbilligung / 2027»,
+// https://www.gl.ch/verwaltung/finanzen-und-gesundheit/online-schalter.html/511/opendcategory/4655):
+//   [8] Fachstelle IPV, «Richtprämien für die Berechnung der Prämienverbilligung 2027», «8750 Glarus,
+//       18. Oktober 2026» (PDF erstellt 03.11.2026),
+//       https://www.gl.ch/public/upload/assets/67760/03%20Richtpr%C3%A4mien%202027.pdf:
+//       «a. für Erwachsene (über 25 Jahre): 5’579 Fr. b. für junge Erwachsene (18–25 Jahre): 4’029 Fr.
+//       c. für Kinder: 1’560 Fr.»
+//   [9] Fachstelle IPV, «Erläuterungen und Berechnungsbeispiele zur IPV 2027 — Gültig für das Jahr 2027» (PDF
+//       erstellt 03.11.2026), https://www.gl.ch/public/upload/assets/67755/04%20Erl%C3%A4uterungen%20und%20Berechnungsbeispiele%202027.pdf:
+//       «für das Jahr 2027 folgende Selbstbehalte» — dieselben sechs Stufen 9 %–14 % wie [2] Art. 1; Richtprämien
+//       wie [8]; anrechenbares Einkommen mit «10% des steuerbaren Vermögen», «Abzüge für Kinder bis 18 Jahre
+//       5000 pro Kind», bezahlte Alimente, «definitiven Steuerveranlagung 2025»; Grenzbetrag «CHF 85'000.00»,
+//       Kinder «mindestens 80 Prozent der Richtprämie». Zwei amtliche Beispiele, Prüfstein der Tests 2027:
+//       Alleinstehend 35'000, 9 % → 5'579 − 3'150 = 2'429; Eltern mit 2 Kindern 65'000, 12 % → 14'278 − 7'800 = 6'478.
+//   [10] Fachstelle IPV, «Merkblatt für das Jahr 2027» (PDF erstellt 03.11.2026),
+//       https://www.gl.ch/public/upload/assets/67759/02%20Merkblatt%20IPV%202027.pdf: Antrag «bis spätestens am
+//       31. Januar 2027»; «Die IPV muss dieses Jahr neu beantragt werden. Ab 2028 erhalten berechtigte Personen
+//       die IPV automatisch.»; «am 1. Januar 2027 im Kanton Glarus gemeldet»; Steuerveranlagung 2025.
+//   [11] Steuergesetz GL, GS VI C/1/1, Version 2516 «Version in Kraft von: 01.01.2025 bis: 31.12.2025
+//       (Beschlussdatum: 01.10.2024)» (https://gesetze.gl.ch/api/de/versions/2516/pdf_file_with_annexes), Art. 45
+//       Abs. 1: «77 300 Franken für alleinstehende Steuerpflichtige» · «154 600 Franken für … Steuerpflichtige, die
+//       allein mit Kindern … zusammenleben» · «25 800 Franken für jedes minderjährige … Kind» — Steuerperiode 2025
+//       = Bemessungsjahr 2027.
+//   Gesetzessammlung (API gesetze.gl.ch, 29.11.2026): EG KVG [1] Version 2683 «Stand 1. Januar 2027» ändert nur
+//   Art. 1 Abs. 1 und hebt Art. 27 auf (Landsgemeinde 03.05.2026, SBE 2026 45) — die IPV-Artikel 10–17 sind
+//   wortgleich mit Version 2376. PVV [2] (Version 2130) und VV PV [3] (Version 2133) haben keine künftige
+//   Version: Art. 1–4 PVV und Art. 6, 9 Abs. 3, 10 VV PV gelten 2027 unverändert.
+//
+// Ab 2027 auch IPV_GL_2027 (unten); welches Jahr gilt, entscheidet glWerte() nach dem Kalenderjahr.
+// Werte 2027, wörtlich aus [8]–[11]. Selbstbehalte, Vermögensanteil, Kinderabzug, Kindergarantie und
+// Grenzbetrag nennt [9] ausdrücklich für 2027; der Mindestbetrag je Person ([3] Art. 9 Abs. 3) und die Frist
+// ([3] Art. 6 Abs. 1, [10]) gelten unverändert (VV PV ohne künftige Version).
+  // [8] Ziff. 1 lit. a–c; [9] «Richtprämien 2027».
+  // [11] Art. 45 Abs. 1 Ziff. 1–3 (Stand 01.01.2025 — Steuerperiode 2025, vgl. [9] «Steuerveranlagung 2025»).
+// Werte je Anspruchsjahr, gewählt nach dem Kalenderjahr (Muster wie IPV_SZ_JAHRE). Fehlt ein Jahr, rechnet die
+// App nicht — der Jahres-Riegel. 2028: [10] kündigt den Automatismus an (Landsgemeinde 03.05.2026, EG KVG
+// Version 2686) — dann neu prüfen, nicht einfach fortschreiben.
+// 2027 dasselbe Bild: [9] 65'000, zwei Kinder → 6'478 passt nur zu (a); nach (b) wären es 7'558.
+// `werte`: Datensatz des Anspruchsjahres (Vorgabe 2026, wie die Beispiele [5]).
+  // Anspruchsjahr = laufendes Kalenderjahr (glWerte). 2027 seit 29.11.2026 eingetragen ([8]–[11]); für ein
+  // Jahr ohne Eintrag keine Zahl.
+  // Zweite Sicherung, falls je ein Datensatz eines vergangenen Jahres hereingereicht wird.
+```
+
+### FR — `src/config/ipvFreiburg.js`
+
+```
+// Prämienverbilligung (IPV) Kanton Freiburg — amtliches Stufenmodell, Jahre 2026 und 2027 (K31).
+//   [6] ECAS, «Mémento concernant la réduction des primes d'assurance-maladie 2027» (6 S., PDF erstellt
+//       20.11.2026, Fusszeile weiter «06.2023/ECAS»), verlinkt als «Mémento 2027» auf
+//       https://www.ecasfr.ch/fr/Assurances/Reduction-des-primes-d-assurance-maladie/Reduction-des-primes-d-assurance-maladie.html,
+//       Datei https://assets.caisseavsfr.ch/Htdocs/Files/v/4f6bfbf50f1010b816ac65b074846a93413131691801f20d6a7859c42570fc87.pdf/memento_rpi_f_2027.pdf
+//       (gelesen 29.11.2026, curl von diesem Rechner). Ziff. 8.1: «La prime moyenne 2027 est fixée comme il suit
+//       … région 1 (district de la Sarine) : CHF 596.-- par mois pour un adulte, CHF 436.-- … jeune adulte âgé
+//       de 19 à 25 ans et CHF 142.-- … enfant» · «région 2 (districts de la Broye, de la Glâne, de la Gruyère,
+//       du Lac, de la Singine et de la Veveyse) : CHF 547.-- … CHF 403.-- … CHF 130.--». Alles Übrige ist
+//       zeichengleich mit [3] (Textvergleich 29.11.2026): Grenzen-Tabelle Ziff. 1 (37'000 / 57'400 … / 65'000 …),
+//       x − 2 Jahre, 5 % der fortune imposable, Ausschluss 150'000 / 250'000, Frist «au plus tard le 31 août»,
+//       Kinder mindestens 80 %, Beispiel Ziff. 8 (33.33 % → 35.71 %), Stufentabelle Ziff. 12.1 (60 Stufen).
+//       ⚠️ Ziff. 8 beginnt 2027 mit «Pour 2025, la réduction est calculée …» (2026: «Pour 2026») — ein
+//       Übertragungsfehler im Satz über die Methode; die Prämien selbst stehen eindeutig unter «La prime moyenne
+//       2027». Die ORP [1] hat am 29.11.2026 keine künftige Version (BDLF-API: aktuell «en vigueur depuis le
+//       01.01.2024», keine future_versions), die LALAMal [2] ebenso nicht — Art. 2–7a und Annexe 1 gelten 2027.
+//       Gegenprobe gegen die EDI-Durchschnittsprämien 2027 (wie [5] für 2026): nicht gemacht.
+// Ab 2027 auch IPV_FR_2027 (unten); welches Jahr gilt, entscheidet frWerte() nach dem Kalenderjahr.
+// Werte 2027 aus [6]. Geändert haben nur die Durchschnittsprämien; Grenzen, Ausschluss, Vermögensanteil,
+// Kindersatz, Stufen und Frist nennt [6] für 2027 wortgleich (siehe Kopf).
+  // [6] Ziff. 8.1 «La prime moyenne 2027»: Region 1 596 / 436 / 142, Region 2 547 / 403 / 130 im Monat
+  // (2026: 569 / 415 / 136 und 524 / 386 / 124).
+// Werte je Anspruchsjahr, gewählt nach dem Kalenderjahr (Muster wie IPV_SZ_JAHRE). Fehlt ein Jahr, rechnet die
+// App nicht — der Jahres-Riegel. Für 2028 also wieder: erst eintragen, wenn die ECAS das Mémento publiziert hat.
+// Liefert Jahresbeträge in CHF, ungerundet. `werte`: Datensatz des Anspruchsjahres (Vorgabe 2026).
+  // Die Durchschnittsprämien ändern jährlich ([3] Ziff. 8.1). Anspruchsjahr = laufendes Kalenderjahr
+  // (frWerte); 2027 seit 29.11.2026 eingetragen ([6]). Für ein Jahr ohne Eintrag keine Zahl.
+  // Zweite Sicherung, falls je ein Datensatz eines vergangenen Jahres hereingereicht wird.
+```
+
+### GE — `src/config/ipvGenf.js`
+
+```
+// Prämienverbilligung (IPV) Kanton Genf — «subsides d'assurance-maladie», Jahre 2026 und 2027 (K31).
+// Belege ANSPRUCHSJAHR 2027 (an der Quelle gelesen 29.11.2026, Downloads mit curl, PDFs mit pdftotext -layout):
+//   [11] «Barèmes et catégories 2027 pour les subsides d'assurance-maladie», Département de la cohésion sociale,
+//        Service de l'assurance maladie, Date de publication 26 octobre 2026,
+//        https://www.ge.ch/document/baremes-categories-2027-subsides-assurance-maladie — PDF
+//        https://www.ge.ch/document/45327/telecharger («BAREME_2027_INTERNET - Indexé.xlsx», erstellt 28.10.2026,
+//        eine Seite, Textlayer). «Catégorie des subsides 2027»: Adulte 363 / 306 / 250 / 204 / 170 / 125 / 91 / 57 ·
+//        Jeune Adulte 242 (Gruppen 1–8) / 111 (Gruppe 9) · Enfant 137 (Gruppen 1–8) / 69 (Gruppe 9). Die Grenzen
+//        («Barème 2027 pour personnes seules avec ou sans charges légales», «… pour un couple …») sind Zelle für Zelle
+//        dieselben wie 2026 [1] (maschinell verglichen); Gruppe 9 bis 151'000 / 157'000 / 163'000 / 169'000.
+//   [12] «Communiqué hebdomadaire du Conseil d'Etat du 18 novembre 2026», «Indexation des subsides d'assurance-
+//        maladie pour 2027», https://www.ge.ch/document/45433/telecharger: «pour les adultes: 13,2% · pour les jeunes
+//        adultes: 10,4% · pour les enfants mineurs: 14,9%», Basis «prime moyenne 2024», «arrondis au franc supérieur»,
+//        Tabelle 320 → 363 … 50 → 57, Gruppe 9 100 → 111 (jeunes adultes) und 60 → 69 (enfants mineurs). Der
+//        Kinderbetrag der Gruppen 1–8 (137) steht nur im Barème [11] (Art. 22 Abs. 2 lit. a [2], keine Indexierung).
+//   [13] ge.ch, «Demander un subside d'assurance-maladie 2027» (https://www.ge.ch/demander-subside-assurance-maladie-2027,
+//        Dernière mise à jour 26 octobre 2026) mit den Unterseiten «Jeunes adultes (naissance entre 2002 et 2008)»
+//        (27.10.2026), «Revenus 2025 (RDU 2027) particulièrement bas» (26.10.2026: «Personne seule 15'000 francs ·
+//        … avec 1 enfant 18'000 … 4 enfants 27'000 · Couple seul sans enfant 20'000 …», «avant le 30 novembre 2027»)
+//        und «Revenu brut sup. à 200'000 ou fortune brute sup. à 250'000» (26.10.2026: «Revenu déterminant 2027 =
+//        (revenu brut 2025 * 0.95) + (fortune brute 2025 /15)», «avant le 30 novembre 2027»). Grundlage 2027 ist
+//        also der RDU aus dem Jahr 2025 (Abstand 2, wie 2026).
+//   Unverändertes Dauerrecht (nicht jährlich festgesetzt): LaLAMal [2], RaLAMal [3], LRDU [4] (1/15 des Vermögens),
+//   LIPP Art. 29 Abs. 2 [7] (Berufskosten-Pauschale).
+//
+// Werte 2027 aus [11]–[13]. Geändert haben nur die Beträge und die Jahrgänge der jungen Erwachsenen;
+// Grenzen, Gruppe 9, Untergrenzen, Vermögensgrenze und Frist nennen [11]/[13] für 2027 unverändert.
+  // [11] «Catégorie des subsides 2027», Zeile «Adulte», Gruppen 1–8 (= [12], Gesetzesbetrag × 1,132, aufgerundet).
+  // [12]: «pour les adultes: 13,2% · pour les jeunes adultes: 10,4% · pour les enfants mineurs: 14,9%».
+  // [11] Zeile «Enfant»: 137 in den Gruppen 1–8, 69 in Gruppe 9 (= [12]: 60 × 1,149 = 68.94 → 69).
+  // [11] Zeile «Jeune Adulte»: 242 / 111; [13]: «personnes adultes nées entre 2002 et 2008». NICHT gebaut.
+// Werte je Anspruchsjahr, gewählt nach dem Kalenderjahr (Muster wie IPV_SZ_JAHRE). Fehlt ein Jahr, rechnet die
+// App nicht — der Jahres-Riegel. Für 2028 also wieder: erst eintragen, wenn Barème und Arrêté publiziert sind.
+// `werte`: Datensatz des Anspruchsjahres (Vorgabe 2026).
+  // Das Barème gilt je Anspruchsjahr (Indexierung per Arrêté, Art. 9B [3]). Anspruchsjahr = laufendes
+  // Kalenderjahr (geWerte); 2027 ist seit 29.11.2026 eingetragen ([11]–[13]). Für ein Jahr ohne Eintrag lieber
+  // keine Zahl als eine aus den alten Beträgen.
+  // Zweite Sicherung, falls je ein Datensatz eines vergangenen Jahres hereingereicht wird.
+```
+
+### NE — `src/config/ipvNeuchatel.js`
+
+```
+// Prämienverbilligung (IPV) Kanton Neuenburg — Klassen S1–S15, Jahre 2026 und 2027 (K31).
+// Belege ANSPRUCHSJAHR 2027 (an der Quelle gelesen 29.11.2026, Downloads mit curl, PDFs mit pdftotext -layout):
+//   [8] Arrêté fixant les normes de classification et le montant des subsides en matière d'assurance-maladie
+//       obligatoire des soins pour l'année 2027, Conseil d'État, «Neuchâtel, le 11 novembre 2026», in Kraft
+//       1.1.2027 (Art. 26), hebt das Arrêté 2026 [1] auf (Art. 25). PDF https://www.ne.ch/sites/default/files/2026-11/ACE_Subsides_2027.pdf
+//       (erstellt 11.11.2026, 13 S., Textlayer). Art. 1 (Steuerveranlagung 2026) · Art. 3 («égal ou inférieur»)
+//       · Art. 5 (Kind 0–18) · Art. 7 (erwachsen ab Kalenderjahr der 26) · Art. 11 al. 1 («Subsides mensuels LAMal
+//       2027», Spalte «Adultes (dès 26 ans)» S1–S15: 639 / 607 / 542 / 478 / 413 / 349 / 291 / 233 / 182 / 125 /
+//       105 / 92 / 79 / 67 / 54; Spalte «Enfants (jusqu'à 18 ans)»: 166 in allen Klassen) · Art. 11 al. 2
+//       (Kürzung bei Wahlfranchise) · Art. 12 al. 1 lit. b (30 %, 4'000 / 2'000, höchstens 10'000) · Art. 16
+//       (15'000 + 3'000 je Kind) · Annexe «Pour un adulte seul avec et sans enfants» (Grenzen 0–10 Kinder,
+//       Zelle für Zelle dieselben wie 2026).
+//   [9] OCAB, «Règles et normes pour la fixation des subsides d'assurance-maladie 2027», Date de publication
+//       12 novembre 2026, Version 02, https://www.ne.ch/sites/default/files/2026-11/OCAB_R%C3%A8gles_et_normes_subsides_2027.pdf
+//       — dieselben Grenzen und Beträge wie [8]; Ziff. 2: «Les montants maximums des subsides pour l'année 2027
+//       incluent ceux définis dans l'Arrêté du Conseil d'État du 11 novembre 2026»; Rechenbeispiel Wahlfranchise
+//       mit «un subside mensuel de CHF 478.-» (= S4 Erwachsene).
+//   [10] ne.ch, «Subsides assurance-maladie (LAMal) 2027 : Classifications et montants selon le revenu
+//       déterminant» (gelesen 29.11.2026) — dieselben Beträge wie [8].
+//   [11] Rapport du Conseil d'État au Grand Conseil 26.016 vom 6. Juli 2026, Projet de décret «relatif à
+//       l'augmentation du financement des subsides … pour l'année 2027», Art. 2: «Lors de la fixation des subsides
+//       … pour l'année 2027, le Conseil d'État veille à maintenir l'intensité de l'aide» — 2027 gibt es also KEINEN
+//       eigenen ausserordentlichen Subside wie [2]; die Erhöhung steckt in den Beträgen des Arrêté [8] selbst
+//       (so auch [9] Ziff. 2). Darum 2027: `erwachseneZuschlag` überall 0. Der Décret 2026 [2] gilt nur «pour les
+//       mois de janvier à décembre 2026» (Art. 3 al. 1 [2]).
+//
+// Werte 2027 aus [8]–[11]. Geändert haben die Beträge, das Basisjahr und der Zuschlag (2027 im Arrêté selbst);
+// Grenzen, Vermögensanteil und -abzüge, Mindesteinkommen und ordentliche Franchise nennt [8] unverändert.
+  // [8] Art. 1: «sur la base des données disponibles résultant de leur taxation fiscale 2026».
+  // [8] Art. 11 al. 1, Spalte «Adultes (dès 26 ans)», S1 … S15, CHF im Monat.
+  // Kein ausserordentlicher Subside 2027 neben dem Arrêté ([9] Ziff. 2, [11]).
+  // [8] Art. 11 al. 1, Spalte «Enfants (jusqu'à 18 ans)»: 166 in allen Klassen S1–S15 («104%» von 160).
+  // Annexe [8] «Pour un adulte seul avec et sans enfants», 0–10 Kinder — dieselben Zahlen wie 2026.
+  // [8] Art. 12 al. 1 lit. b: «trente pour cent … après déduction de 4'000 francs pour une personne seule …
+  // et 2'000 francs par enfant mineur à charge, mais, par UER, au maximum 10'000 francs».
+  // [8] Art. 16 al. 1/3: «inférieur à 15'000 francs pour une personne seule», «augmentée de 3'000 francs par
+  // enfant mineur à charge».
+  // [8] Art. 11 al. 1: «pour la franchise annuelle au sens de l'article 103, alinéa 1 de l'ordonnance sur
+  // l'assurance-maladie» — die ordentliche Franchise (300).
+// Werte je Anspruchsjahr, gewählt nach dem Kalenderjahr (Muster wie IPV_SZ_JAHRE). Fehlt ein Jahr, rechnet die
+// App nicht — der Jahres-Riegel. Für 2028 also wieder: erst eintragen, wenn das Arrêté 2028 publiziert ist.
+// `werte`: Datensatz des Anspruchsjahres (Vorgabe 2026).
+  // [2] gilt nur für 2026. Anspruchsjahr = laufendes Kalenderjahr (neWerte); 2027 ist seit 29.11.2026
+  // eingetragen ([8]–[11]). Für ein Jahr ohne Eintrag lieber keine Zahl.
+  // Zweite Sicherung, falls je ein Datensatz eines vergangenen Jahres hereingereicht wird.
+```
+
+### JU — `src/config/ipvJura.js`
+
+```
+// Prämienverbilligung (IPV) Kanton Jura — Stufentabelle, Jahre 2026 und 2027 (K31).
+// Belege ANSPRUCHSJAHR 2027 (an der Quelle gelesen 29.11.2026, Downloads mit curl):
+//   [4] Arrêté concernant la réduction des primes dans l'assurance-maladie pour l'année 2027 (832.115.1),
+//       du 20 octobre 2026, Gouvernement de la République et Canton du Jura, «entre en vigueur le 1er janvier
+//       2027 et déploie ses effets jusqu'au 31 décembre 2027» (Art. 5), mit Annexe (Tabelle) und Supplément
+//       famille. PDF der ECAS https://www.ecasjura.ch/Htdocs/Files/v/541cd94ec24dffb7fc02171685bae264d91cd58fd7914cfc04fa4371e612e6cb.pdf/Arrete-2027-avec-annexes.pdf
+//       (5 S., Scan; Textlayer nur OCR und in der Tabelle unbrauchbar — die Tabelle Annexe 1 und der Supplément
+//       famille sind AM SEITENBILD gelesen, Seiten 4 und 5). Art. 1 al. 1: «le revenu imposable taxé
+//       définitivement pour l'année fiscale 2025» · al. 5: Abzüge 5'000 / 10'000 / 4'000 / 6'000 · al. 6: «majoré
+//       de 5 % de la fortune imposable (chiffre 890)» · al. 7 (neu gegenüber der Funktion `juMassgebend`): «majoré de
+//       la déduction fiscale pour couple marié (chiffre 680)» — betrifft nur Ehepaare, die die App nicht rechnet ·
+//       Art. 2 al. 2: Höchstbeträge 225 / 160 / 204 / 45 / 108 · Annexe 1: Erwachsene, junge Erwachsene und
+//       Minderjährige ohne Ausbildung Stufe für Stufe wie 2026, junge Erwachsene in Ausbildung 204 und Kinder 108
+//       bis «52'999», Erwachsene ab «27'000» 0.00 · Supplément famille: 330 bis 2'999, dann 315 … 15 bis 17'999.
+//   [5] ECAS / Gouvernement, «Communiqué de presse — Subsides des primes de l'assurance-maladie dans le canton du
+//       Jura pour 2027», Delémont, 23 octobre 2026, https://www.ecasjura.ch/Htdocs/Files/v/100990bdc13a5d5503edd05e1c52b4587c3fe1cd6766fce668997e695f6c146a.pdf/Communique-de-presse-RPI-2027.pdf
+//       — «26 999 francs pour les adultes et 52 999 francs pour le subside des enfants», «Le supplément maximal
+//       accordé par parent passera de 300 à 330 francs», «108 francs par mois pour les enfants (100 francs en
+//       2026)», «204 francs … (196 francs en 2026)», Grundlage «RDU selon décision de taxation 2025», Gesuch
+//       «jusqu'au 31 décembre 2027».
+//   Vermögensgrenze 2027: Art. 1 al. 2 [4] verweist für die «fortune déterminante» weiter auf Art. 7a der
+//   Ordonnance [2]; den Betrag (150'000) setzt die Ordonnance, nicht das Arrêté. Die ECAS verlinkt am 29.11.2026
+//   keine neuere Fassung als «valable dès 01.01.2026» — ÜBERNOMMEN aus dem Dauerrecht, nicht aus einer Quelle 2027.
+//
+// Werte 2027 aus [4]/[5]. Geändert haben das Basisjahr, Kinder (108), junge Erwachsene in Ausbildung (204) und
+// der Familienzuschlag; die übrigen Spalten der Annexe 1 sind Stufe für Stufe dieselben wie 2026 (am Seitenbild
+// verglichen), ebenso die Abzüge (Art. 1 al. 5 [4]) und die 5 % des Vermögens (al. 6).
+  // Art. 1 al. 1 [4]: «le revenu imposable taxé définitivement pour l'année fiscale 2025».
+  // Annexe 1 [4], Spalte «Adultes», «inférieur à 0» und Stufen 0 … 26 (Stufe 0 = «de 0 à 999»).
+  // Annexe 1 [4], «Adultes de moins de 25 ans révolus».
+  // Art. 2 al. 2 lit. c [4] und Annexe 1: «… en formation» 204 bis 52'999.
+  // Annexe 1 [4], «Mineurs de 16 à 18 ans qui ne suivent pas de formation».
+  // Art. 2 al. 2 lit. e [4] und Annexe 1: «Enfants de moins de 18 ans révolus» 108 bis 52'999.
+  // Annexe 1 [4]: Erwachsene bis «de 26'000 à 26'999», Kinder bis «de 52'000 à 52'999»; [5] «26 999» / «52 999».
+  // Supplément famille [4], Stufen 0 … 17 («de 0 à 999» … «de 17'000 à 17'999»; «inférieur à 0» wie Stufe 0).
+  // Art. 1 al. 5 [4].
+  // Art. 1 al. 6 [4]: «majoré de 5 % de la fortune imposable (chiffre 890)».
+  // Ordonnance Art. 7a [2] (Dauerrecht, siehe Kopf) — kein Betrag in [4]/[5].
+// Werte je Anspruchsjahr, gewählt nach dem Kalenderjahr (Muster wie IPV_SZ_JAHRE). Fehlt ein Jahr, zeigt die App
+// den Jahres-Grund. Für 2028 also wieder: erst eintragen, wenn das Arrêté 2028 publiziert ist.
+  // Art. 5 [1]: gilt «jusqu'au 31 décembre 2026»; Art. 5 [4]: 2027 «jusqu'au 31 décembre 2027». Anspruchsjahr
+  // = laufendes Kalenderjahr (juWerte); 2027 seit 29.11.2026 eingetragen. Ohne Eintrag der Jahres-Grund.
+```

@@ -204,6 +204,12 @@ export function ipvStGallen(data, hh, ipvData, youngAdultsCount, orientierung, l
   // Die Regierung legt die Werte jährlich bis 15. Dezember fürs Folgejahr fest (Art. 19
   // Abs. 1 [2]). Für 2027 lag am 20.09.2026 kein Beschluss vor — ab dem 01.01. des
   // Folgejahres darum lieber keine Zahl als eine aus veralteten Sätzen.
+  // 2027 geprüft am 29.11.2026: NICHT publiziert. sGS 331.538 in der Gesetzessammlung (API
+  // https://www.gesetzessammlung.sg.ch/api/de/texts_of_law/331.538): aktuelle Fassung weiterhin der
+  // «Regierungsbeschluss über die Prämienverbilligung 2026» (Erlass 09.12.2025), keine künftige Fassung.
+  // SVA St.Gallen (https://www.svasg.ch/produkte/ipv/): allgemeines Merkblatt nur «IPV 2026» (Form. 4100);
+  // Form. 4400 01.27 (Zuzüger 2027) nennt nur die Frist 31.03.2027, keine Werte; «ipv-referenzpraemien.pdf»
+  // ist noch der Auszug 2026. Referenzprämien, Belastungsgrenzen und Obergrenzen 2027 fehlen — nichts eingetragen.
   if (jahrVorbei(jahr)) return orientierung('jahr');
   if (mehrereErwachsene(hh, b)) return orientierung('haushalt');
   // Der Beschluss nennt einen Stichtag nur für die Prämienregion (Art. 2 Abs. 1 [1]:

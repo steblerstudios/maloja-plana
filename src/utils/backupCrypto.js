@@ -9,6 +9,7 @@ import { ALGO, SALT_BYTES, IV_BYTES, isSecureContext, deriveKey } from './crypto
 // Nur der Aktiv-Marker des Tresors — kein Zyklus (secureStore importiert backupCrypto nicht).
 import { isTresorActive } from './secureStore.js';
 import { validateBackupPayload } from './dataValidation.js';
+import { sperreBisNeuladen } from './schreibSperre.js';
 
 // Backup-spezifischer Datei-Kopf (kennzeichnet + versioniert das Backup-Format).
 const BACKUP_MAGIC = 'MALOJA_PLANA_BACKUP_V1';
@@ -296,6 +297,9 @@ export async function restoreBackup(backup) {
     return { success: false, blocked: false, errors: [], restored: [], error: (e && e.message) || String(e) };
   }
   const result = await applyBackup(backup);
+  // Gelungen: bis zum Neuladen schreibt das Auto-Save den alten Stand nicht mehr zurück
+  // (utils/schreibSperre.js). Gescheitert: applyBackup hat zurückgerollt, Speichern bleibt frei.
+  if (result.success) sperreBisNeuladen();
   return { ...result, blocked: false, errors: [] };
 }
 

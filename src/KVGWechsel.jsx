@@ -184,7 +184,7 @@ export const KVGWechsel = ({ palette, t, data, onNavigate, startWeg = null }) =>
       chosenPath === '3b'
         ? React.createElement('p', { key: 'a', style: s.stepText }, t('kvgWechsel.step3Note3b'))
         : React.createElement('p', { key: 'a', style: s.stepText }, t('kvgWechsel.step3Text')),
-      onNavigate && React.createElement(AblaufLink, { key: 'b', palette, label: t('kvgWechsel.step3Link'), onClick: () => onNavigate('briefe') }),
+      onNavigate && React.createElement(AblaufLink, { key: 'b', palette, label: t('kvgWechsel.step3Link'), onClick: () => onNavigate('briefe', undefined, 'insuranceSwitch') }),
     ] },
 
     // ── Schritt 4 — Frist sichern ──

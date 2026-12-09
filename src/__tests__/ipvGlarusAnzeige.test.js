@@ -93,12 +93,14 @@ describe('K31 IPV-Rechner, Kanton Glarus', () => {
   it('kein roher Schlüssel bleibt stehen: alle GL-Texte in allen fünf Sprachen', async () => {
     for (const sprache of ['de', 'fr', 'it', 'en', 'rm']) {
       const texte = TEXTE[sprache];
-      for (const k of ['vorbehaltGL', 'glKeinAnspruch', 'glUnterMindestbetrag', 'glFristLaeuft', 'glFristVorbei', 'glFristNichtAbgezogen', 'jahrGL', 'noteApplyGl']) {
+      for (const k of ['vorbehaltGL', 'glKeinAnspruch', 'glUnterMindestbetrag', 'glFristLaeuft', 'glFristVorbei', 'glFristVorbeiAuto', 'glFristNichtAbgezogen', 'jahrGL', 'noteApplyGl']) {
         expect(typeof texte.ipv[k], `${sprache}.js: ipv.${k} fehlt`).toBe('string');
         expect(texte.ipv[k].length).toBeGreaterThan(30);
       }
       expect(texte.ipv.vorbehaltGL).toContain('{basisjahr}');
       expect(texte.ipv.glFristVorbei).toContain('{folgejahr}');
+      expect(texte.ipv.glFristVorbeiAuto).toContain('{folgejahr}');
+      expect(texte.ipv.glFristVorbeiAuto).toContain('2026'); // Landsgemeinde 3.5.2026
       expect(texte.ipv.glFristNichtAbgezogen).toContain('{jahr}');
     }
   // Fünf Sprachdateien laden unter Last länger als 5 s (gemessen 28.09.2026).

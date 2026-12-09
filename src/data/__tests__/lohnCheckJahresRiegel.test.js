@@ -19,8 +19,8 @@ import rm from '../../i18n/rm.js';
 // laufende Jahr nicht belegt sind. Vorbild: `jahrVorbei` in config/kantonsModell.js (IPV).
 // Keine Beträge für 2027 erfunden: fehlen amtliche Werte, bleibt es beim Hinweis.
 
-// GE und BS haben seit 14.11.2026 amtliche Werte 2027; der Riegel greift für die übrigen.
-const KANTONE = ['NE', 'JU', 'TI'];
+// GE und BS haben seit 14.11.2026, NE seit 29.11.2026 amtliche Werte 2027; der Riegel greift für die übrigen.
+const KANTONE = ['JU', 'TI'];
 const zeit = (iso) => { vi.useFakeTimers({ toFake: ['Date'] }); vi.setSystemTime(new Date(iso)); };
 
 describe('Mindestlohn-Jahres-Riegel', () => {
@@ -34,13 +34,13 @@ describe('Mindestlohn-Jahres-Riegel', () => {
     expect(r.jahr).toBe(2026);
   });
 
-  it('01.01.2027 00:00:01: kein Urteil mit Werten 2026, sondern «nicht belegt» (NE)', () => {
+  it('01.01.2027 00:00:01: kein Urteil mit Werten 2026, sondern «nicht belegt» (JU)', () => {
     zeit('2027-01-01T00:00:01');
-    const r = pruefeStundenlohn(3000, 42, 'NE', 'brutto', 'no');
+    const r = pruefeStundenlohn(3000, 42, 'JU', 'brutto', 'no');
     expect(r.status).toBe('jahrNichtBelegt');
     expect(r.jahr).toBe(2026);
     expect(r.laufendesJahr).toBe(2027);
-    expect(r.kanton).toBe('NE');
+    expect(r.kanton).toBe('JU');
     // Kein Betrag aus 2026 darf mitlaufen — sonst zeigt ihn irgendeine Ansicht doch an.
     expect(r).not.toHaveProperty('mindestStunde');
     expect(r).not.toHaveProperty('mindestMonat');
@@ -76,19 +76,20 @@ describe('Mindestlohn-Jahres-Riegel', () => {
 
   it('pruefeLohn (Referenz-Rechnung) ist ebenfalls verriegelt', () => {
     zeit('2027-01-01T00:00:01');
-    const r = pruefeLohn(3000, 'NE');
+    const r = pruefeLohn(3000, 'JU');
     expect(r.status).toBe('jahrNichtBelegt');
     expect(r).not.toHaveProperty('mindestStunde');
     expect(pruefeLohn(3000, 'ZH').status).toBe('keinGesetz');
   });
 
-  it('die Rohdaten tragen ihr Jahr: 2027 für GE/BS, 2026 für die übrigen', () => {
+  it('die Rohdaten tragen ihr Jahr: 2027 für GE/NE/BS, 2026 für die übrigen', () => {
     zeit('2027-01-01T00:00:01');
     expect(getMindestlohn('GE')).toMatchObject({ chfStunde: 24.73, jahr: 2027 });
     expect(getMindestlohn('BS')).toMatchObject({ chfStunde: 22.50, jahr: 2027 });
-    expect(getMindestlohn('NE')).toMatchObject({ chfStunde: 21.35, jahr: 2026 });
+    expect(getMindestlohn('NE')).toMatchObject({ chfStunde: 21.52, jahr: 2027 });
+    expect(getMindestlohn('JU')).toMatchObject({ chfStunde: 21.40, jahr: 2026 });
     const jahre = Object.fromEntries(alleMindestlohnKantone().map((k) => [k.kanton, k.jahr]));
-    expect(jahre).toEqual({ GE: 2027, NE: 2026, JU: 2026, BS: 2027, TI: 2026 });
+    expect(jahre).toEqual({ GE: 2027, NE: 2027, JU: 2026, BS: 2027, TI: 2026 });
   });
 
   it('GE 2027: Befund mit dem neuen Satz 24.73', () => {
@@ -108,10 +109,10 @@ describe('Mindestlohn-Jahres-Riegel', () => {
       expect(s.mindestlohnNichtBelegt).toBeNull();
     });
 
-    it('2027: keine Marke, kein Betrag, kein Alarm — dafür der Hinweis mit Datenjahr (NE)', () => {
+    it('2027: keine Marke, kein Betrag, kein Alarm — dafür der Hinweis mit Datenjahr (TI)', () => {
       zeit('2027-01-01T00:00:01');
-      expect(mindestlohnBoden('NE')).toBeNull();
-      const s = lohnBandState({ income: 3000, canton: 'NE', hoursPerWeek: 42, incomeType: 'brutto', dreizehnter: 'no' });
+      expect(mindestlohnBoden('TI')).toBeNull();
+      const s = lohnBandState({ income: 3000, canton: 'TI', hoursPerWeek: 42, incomeType: 'brutto', dreizehnter: 'no' });
       expect(s.mindestlohn).toBeNull();
       expect(s.mlBreached).toBe(false);
       expect(s.konformMit13).toBe(false);
@@ -128,7 +129,7 @@ describe('Mindestlohn-Jahres-Riegel', () => {
 
   it('Stundenlohn-Rechner: 2027 je Lesart «nicht belegt» statt Befund', () => {
     zeit('2027-01-01T00:00:01');
-    const r = stundenlohnRechnen({ betrag: '20', wochenstunden: '42', kanton: 'NE', ferienForm: 'unklar', dreizehnter: 'nein', feiertag: 'nein' });
+    const r = stundenlohnRechnen({ betrag: '20', wochenstunden: '42', kanton: 'TI', ferienForm: 'unklar', dreizehnter: 'nein', feiertag: 'nein' });
     expect(r.status).toBe('gerechnet');
     const stati = Object.values(r.befunde).map((b) => b.status);
     expect(stati.length).toBeGreaterThan(0);
@@ -162,11 +163,12 @@ describe('Mindestlohn-Jahres-Riegel', () => {
       expect(s).not.toContain('21.40');
     });
 
-    it('2027 Neuenburg: Hinweis mit beiden Jahren, kein Betrag 21.35, kein «scheint unter»', () => {
+    // Betrag hier nicht prüfbar: der TI-Satz 2026 (20.00) ist zugleich die Eingabe der Testseite.
+    // Dass kein Betrag 2026 mitläuft, prüft der JU-Test oben (kein 21.40).
+    it('2027 Tessin: Hinweis mit beiden Jahren, kein «scheint unter»', () => {
       zeit('2027-01-01T00:00:01');
-      const s = seite('NE');
+      const s = seite('TI');
       expect(s).toContain('Die Mindestlöhne in dieser App sind für 2026 amtlich belegt. Für 2027 sind noch keine geprüften Werte erfasst');
-      expect(s).not.toContain('21.35');
       expect(s).not.toContain('scheint unter');
     });
   });

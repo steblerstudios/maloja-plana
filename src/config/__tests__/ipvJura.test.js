@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeAll, afterEach, vi } from 'vitest';
-import { IPV_JU, ipvJuraRechnen, juStufe, juMassgebend, juRiegel } from '../ipvJura.js';
+import { IPV_JU, IPV_JU_2027, IPV_JU_JAHRE, juWerte, ipvJuraRechnen, juStufe, juMassgebend, juRiegel } from '../ipvJura.js';
 import { calculateIPV, preloadPLZ, CANTONAL_IPV, IPV_MODULE } from '../cantonalData.js';
 
 // K31 — Prämienverbilligung Kanton Jura 2026.
@@ -145,8 +145,16 @@ describe('K31 calculateIPV für JU: bewusst keine Zahl, mit Grund', () => {
     ]) expect(calculateIPV(p)).toMatchObject({ belegt: false, amount: null, offen: 'steuerbaresEinkommen' });
   });
 
-  it('ab 2027: Grund «jahr»', () => {
-    vi.useFakeTimers(); vi.setSystemTime(new Date('2027-01-01T12:00:00'));
+  // ⟨29.11.2026: hier stand «ab 2027: Grund «jahr»» — das Arrêté 2027 [4] ist eingetragen.⟩
+  it('am 31.12.2026 und ab 1.1.2027: weiter der Jura-Grund (Arrêté 2027 eingetragen), keine Zahl', () => {
+    vi.useFakeTimers(); vi.setSystemTime(new Date('2026-12-31T20:00:00'));
+    expect(calculateIPV(person({}))).toMatchObject({ amount: null, offen: 'steuerbaresEinkommen' });
+    vi.setSystemTime(new Date('2027-01-01T12:00:00'));
+    expect(calculateIPV(person({}))).toMatchObject({ belegt: false, amount: null, offen: 'steuerbaresEinkommen' });
+  });
+
+  it('ab 2028: Grund «jahr», bis das Arrêté 2028 eingetragen ist', () => {
+    vi.useFakeTimers(); vi.setSystemTime(new Date('2028-01-01T12:00:00'));
     expect(calculateIPV(person({}))).toMatchObject({ amount: null, offen: 'jahr' });
   });
 });
@@ -172,5 +180,56 @@ describe('K31 JU: die Riegel für den Tag, an dem die Zahl kommt (juRiegel, heut
     expect(r(d({ finanzen: { securitiesValue: 100000, savingsAccount: 50001 } }))).toBe('vermoegenJU');
     // 60 000 erspart + 100 000 «übriges Vermögen»: nach Ziffer 740 unter der Grenze.
     expect(r(d({ finanzen: { savingsAccount: 60000, otherAssets: 100000 } }))).toBe(null);
+  });
+});
+
+// Anspruchsjahr 2027 — Quellen (gelesen 29.11.2026, Wortlaute im Kopf von ipvJura.js):
+//   [4] Arrêté … pour l'année 2027 (832.115.1), du 20 octobre 2026 — Annexe 1 und Supplément famille am Seitenbild gelesen
+//   [5] Communiqué de presse RPI 2027, Delémont, 23.10.2026
+describe('K31 JU Werte 2027 [4]/[5]', () => {
+  // Absichtlich nicht aus IPV_JU_2027 abgeleitet, damit ein Zahlendreher auffällt.
+  it('Art. 2 al. 2 [4]: Höchstbeträge 225 / 160 / 204 / 45 / 108; [5]: Kinder 108 (2026: 100), Ausbildung 204 (196)', () => {
+    expect(IPV_JU_2027.erwachsene[0]).toBe(225);
+    expect(IPV_JU_2027.jungeErwachsene[0]).toBe(160);
+    expect(IPV_JU_2027.jungeInAusbildung).toBe(204);
+    expect(IPV_JU_2027.minderjaehrigOhneAusbildung[0]).toBe(45);
+    expect(IPV_JU_2027.kind).toBe(108);
+    expect(IPV_JU_2027).toMatchObject({ jahr: 2027, basisjahr: 2025 });
+  });
+
+  it('Annexe 1 [4], Stufen 0 … 26 (Erwachsene, junge Erwachsene, Minderjährige ohne Ausbildung)', () => {
+    expect(IPV_JU_2027.erwachsene).toEqual([225, 215, 205, 195, 185, 175, 165, 155, 145, 125, 110, 100, 95, 90, 85, 75, 70, 65, 60, 55, 45, 40, 35, 30, 25, 20, 15]);
+    expect(IPV_JU_2027.jungeErwachsene).toEqual([160, 155, 150, 145, 140, 135, 130, 125, 120, 110, 100, 90, 85, 80, 75, 70, 65, 60, 55, 50, 45, 40, 35, 30, 25, 20, 15]);
+    expect(IPV_JU_2027.minderjaehrigOhneAusbildung).toEqual([45, 45, 45, 45, 40, 40, 40, 35, 35, 35, 30, 30, 30, 25, 25, 25, 20, 20, 20, 15, 15, 15, 10, 10, 10, 10, 10]);
+  });
+
+  it('Supplément famille [4]: 330 bis 2 999, 315 … 15 bis 17 999; [5] «de 300 à 330 francs»', () => {
+    expect(IPV_JU_2027.familienzuschlag).toEqual([330, 330, 330, 315, 295, 275, 250, 225, 200, 185, 165, 140, 110, 90, 70, 55, 35, 15]);
+  });
+
+  it('[5]: Grenzen 26 999 / 52 999; Art. 1 al. 5/6 [4]: Abzüge und 5 % Vermögen wie 2026', () => {
+    expect(IPV_JU_2027).toMatchObject({
+      grenze: { erwachsene: 27000, kinder: 53000 },
+      abzug: { ohneKindVerheiratetEtc: 5000, mitKind: 10000, kind12: 4000, kindAb3: 6000 },
+      vermoegenAnteil: 0.05, vermoegensgrenze: 150000,
+    });
+  });
+
+  it('Rechnung 2027: Stufe 0 mit Kind und Erwerb = 225 + 330 + 108; Stufe 26 Erwachsene 15, Stufe 27 nur das Kind', () => {
+    expect(ipvJuraRechnen({ revenuDeterminant: 500, kinderZahl: 1, erwerb: true, werte: IPV_JU_2027 })).toMatchObject({ monat: 663 });
+    expect(ipvJuraRechnen({ revenuDeterminant: 3500, kinderZahl: 1, erwerb: true, werte: IPV_JU_2027 }).zuschlag).toBe(315);
+    expect(ipvJuraRechnen({ revenuDeterminant: 26999, werte: IPV_JU_2027 }).monat).toBe(15);
+    expect(ipvJuraRechnen({ revenuDeterminant: 27000, kinderZahl: 2, werte: IPV_JU_2027 }).monat).toBe(216);
+    expect(ipvJuraRechnen({ revenuDeterminant: 53000, kinderZahl: 2, werte: IPV_JU_2027 }).monat).toBe(0);
+  });
+
+  it('Auswahl nach Jahr: 2026 und 2027 belegt, 2028 nicht; 2026 unverändert', () => {
+    expect(juWerte(2026)).toBe(IPV_JU);
+    expect(juWerte(2027)).toBe(IPV_JU_2027);
+    expect(juWerte(2028)).toBe(null);
+    expect(Object.keys(IPV_JU_JAHRE)).toEqual(['2026', '2027']);
+    expect(IPV_JU.kind).toBe(100);
+    expect(IPV_JU.familienzuschlag[0]).toBe(300);
+    expect(ipvJuraRechnen({ revenuDeterminant: 500, kinderZahl: 1, erwerb: true }).monat).toBe(625); // Vorgabe 2026
   });
 });

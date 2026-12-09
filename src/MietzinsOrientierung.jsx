@@ -3,7 +3,7 @@ import { RechnerForm } from './components/RechnerForm.jsx';
 import { hinweisZeichen } from './IconSystem.jsx';
 import { ExternerLink } from './components/ExternerLink.jsx';
 import { text, weight, radius, space, leading } from './config/tokens.js';
-import { mietzinsErgebnis, istJungErwachsen, mietzinsEinschaetzung } from './data/mietzinsbeitraege.js';
+import { mietzinsErgebnis, istJungErwachsen, mietzinsEinschaetzung, mietzinsVermoegensgrenze } from './data/mietzinsbeitraege.js';
 import { getCantonName } from './config/cantonalData.js';
 import { lookupPLZ } from './data/plzGemeinde.js';
 import { WohnenWerkzeug } from './bereiche/wohnen/wohnen.js';
@@ -45,7 +45,7 @@ export const MietzinsOrientierung = ({ palette, t, data, onNavigate, onUpdateDat
     info.residencyYears && { key: 'wohnsitz', text: t(canton === 'GE' ? 'mietzinsView.vorausWohnsitzGE' : info.residencyOderArbeit ? 'mietzinsView.vorausWohnsitzOderArbeit' : 'mietzinsView.vorausWohnsitz', { jahre: info.residencyYears }) },
     // ZG: Grenze steigt je Kind — mit den erfassten Kindern gerechnet, die Regel steht dabei.
     info.assetLimit && (info.assetPerChild
-      ? { key: 'vermoegen', text: t('mietzinsView.vorausVermoegenJeKind', { betrag: zahl(info.assetLimit + childrenCount * info.assetPerChild), basis: zahl(info.assetLimit), jeKind: zahl(info.assetPerChild) }) }
+      ? { key: 'vermoegen', text: t('mietzinsView.vorausVermoegenJeKind', { betrag: zahl(mietzinsVermoegensgrenze(info, householdSize, childrenCount, hh?.children)), basis: zahl(info.assetLimit), jeKind: zahl(info.assetPerChild), jeErwachsen: zahl(info.assetPerAdult || 0) }) }
       : { key: 'vermoegen', text: t('mietzinsView.vorausVermoegen', { betrag: zahl(info.assetLimit) }) }),
     canton === 'BS' && { key: 'mindestmiete', text: t('mietzinsView.vorausMindestmieteBS') },
     // ZG: höchstens zwei Zimmer mehr als Personen (Merkblatt Sept. 2025). Kennt die App die Zimmer, prüft sie mit.

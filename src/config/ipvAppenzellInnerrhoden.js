@@ -16,6 +16,13 @@
 //       Rückerstattung · Anhang A1-1: Richtprämien und Selbstbehalt 2026.
 //   [2] Gesundheitsamt AI, «Merkblatt zur individuellen Prämienverbilligung (IPV) 2026»
 //       (AI 511.2-34.5-1358131, PDF 09.12.2025) — vier Berechnungsbeispiele, der Prüfstein.
+//   ⏳ 2027 geprüft am 29.11.2026: NICHT eingetragen, die Werte 2027 sind nicht publiziert.
+//      · ai.clex.ch/api/de/texts_of_law/832.501 (StKB IPV): aktuelle Version 2395 «in Kraft seit:
+//        01.01.2026 (Beschlussdatum: 02.12.2025)», keine künftige Version — Anhang A1-1 also noch 2026.
+//      · ai.ch, Seite «Individuelle Prämienverbilligung»: Merkblätter IPV 2025 und 2026, kein 2027.
+//      · Mitteilungen der Standeskommission (Websuche): Festlegung für 2026 am 2. Dezember 2025, für
+//        2027 nichts gefunden.
+//      Wiedervorlage: nach der Standeskommissions-Sitzung Anfang Dezember 2026.
 //   [3] Steuergesetz (GS 640.000), «Aktuelle Version in Kraft seit: 01.01.2024»: Art. 37 Abs. 1
 //       lit. a (Kinderabzug 6'000 für das erste und zweite, 8'000 für jedes weitere Kind) ·
 //       Art. 38 Abs. 5 (auf 100 abgerundet) · Art. 45 Abs. 1/3 (steuerfreie Vermögensbeträge

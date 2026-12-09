@@ -291,6 +291,14 @@ die WAS nennt «erst Mitte November 2026». Ab 01.01.2027 zeigt die App für LU 
 
 ---
 
+**Frage 5 — Prozentsatz 2027 abgeschnitten?** (ergänzt 29.11.2026) Das Berechnungsbeispiel 2027 zeigt
+53'500 × 0,00007 = 3.745 als «13.74 %», der Online-Rechner schneidet ab (`parseInt(7e-6 × Einkommen × 1e3) / 100`).
+Rechnen die Verfügungen 2027 ebenso — Zuwachs auf zwei Stellen **abgeschnitten**? Und wenn ja: exakt, oder wie der
+Rechner in Gleitkomma, der bei runden Einkommen einen Hundertstel weniger zeigt (10 000 → 10.69 statt 10.70)?
+Wird zudem der Eigenanteil auf 5 Rappen gerundet, wie im Rechner (`ownPremiumShare`)?
+> **Wie wir es bis zur Antwort halten:** Nur 2027 wird abgeschnitten, exakt in ganzen Rappen (Entscheid Stebler
+> Studios 29.11.2026); 2026 bleibt ungerundet. Der Eigenanteil wird nicht gerundet.
+
 ## 8 · Sozialversicherungsstelle Uri — Deckel, Rundung, Aufteilung und das Alter
 
 *Aufgenommen 28.09.2026 beim Einbau von UR. Entwurf — **nicht gesendet**.*

@@ -29,6 +29,17 @@
 //       Antrag innert 30 Tagen, Auszahlung rückwirkend per 1. Januar an die Krankenkasse,
 //       «nur die effektive Prämie verbilligt».
 //
+// 2027 geprüft am 29.11.2026 (curl von diesem Rechner): die Parameter 2027 sind NICHT publiziert — kein IPV_SO_2027,
+// ab 01.01.2027 bleibt es beim Jahres-Riegel (`jahrVorbei` → keine Aussage). Geprüft:
+//   · https://www.akso.ch/dienstleistungen/praemienverbilligung-ipv — nur «2026-01-27-Verfuegung-Parameter-…»,
+//     «Merkblatt-IPV-2026», QS-Merkblatt 2026;
+//   · Medienmitteilung Regierungsrat 27.10.2026 «Beitrag zur Prämienverbilligung in der Krankenversicherung 2027»
+//     (https://so.ch/verwaltung/staatskanzlei/medien/medienmitteilung/news/beitrag-zur-praemienverbilligung-in-der-krankenversicherung-2027/):
+//     nur der Kantonsbeitrag (98 Mio., gesamt rund 221 Mio.); die Parameter legt das Departement «innerhalb des
+//     gesetzlichen Rahmens» fest — 2026 per Verfügung vom 27.01.2026 [1], für 2027 noch keine.
+//   Fehlend: Richtprämien 2027, Eigenanteil-Spanne, Einkommensgrenzwert, Vermögensanteil, Auszahlungslimite.
+//   Nicht fortgeschrieben.
+//
 // DAS MODELL IN EINEM SATZ
 // Verbilligt wird die Summe der Richtprämien, soweit sie einen Eigenanteil am massgebenden
 // Einkommen übersteigt; der Eigenanteil liegt 2026 zwischen 10 und 16 Prozent und steigt

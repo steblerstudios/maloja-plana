@@ -137,7 +137,7 @@ export const DEMO_DATA = {
     // Bis 25.10.2026 stand hier 30.09.2026 — im Beispiel schon vorbei. Die Erklärung 2025 ist eingereicht (0 offen).
     taxFilingDeadline: '2027-03-31',
     pendingTaxReturns: '0',
-    registryOffice: 'Kreisbüro 4',
+    registryOffice: 'Betreibungsamt Zürich 4',
     betreibungsStatus: 'none',
     courtCases: 'no',
     legalRepresentative: '',

@@ -169,6 +169,11 @@ export function ipvNidwalden(data, hh, ipvData, youngAdultsCount, orientierung) 
   const f = data.finanzen || {};
   const jahr = IPV_NW.jahr;
   // Die Verordnung gilt «für das Jahr 2026»; die für 2027 war am 28.09.2026 nicht publiziert.
+  // ⟨2027 geprüft am 29.11.2026: weiter nicht publiziert. NG 742.111 ohne künftige Version, letzte
+  // Änderung «2025-055» vom 16.12.2025 (https://gesetze.nw.ch/api/de/texts_of_law/742.111/show_as_json);
+  // AK Nidwalden führt nur das Merkblatt 2026, «…Merkblatt-Praemienverbilligung-2027.pdf» → 404.
+  // Es fehlen alle Werte 2027 (Richtprämien, Selbstbehalt, Vermögensanteil). Die Verordnung kam
+  // in den Vorjahren jeweils Anfang/Mitte Dezember.⟩
   if (jahrVorbei(jahr)) return orientierung('jahr');
   if (mehrereErwachsene(hh, b)) return orientierung('haushalt');
   // [3] «Erwachsene Jahrgang 2000 und älter» — Jahrgangstabelle für genau dieses Jahr.

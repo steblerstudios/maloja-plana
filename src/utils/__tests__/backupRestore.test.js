@@ -222,11 +222,13 @@ describe('Schnappschuss: leere Bereiche und Auto-Sicherung (K61)', () => {
     expect(map.has('or5_data_prerestore')).toBe(false);
   });
 
-  it('die Auto-Sicherung nutzt denselben Schnappschuss und bricht ab, wenn er scheitert', async () => {
+  // Seit 29.11.2026 geht die Auto-Sicherung durch restoreBackup hier (Schnappschuss inklusive).
+  // Das Verhalten prüft autoBackupWiederherstellen.test.js; hier nur: kein eigener Schreibweg mehr.
+  it('die Auto-Sicherung nutzt denselben Weg und schreibt nicht selbst', async () => {
     const { readFileSync } = await import('node:fs');
     const src = readFileSync(new URL('../autoBackup.js', import.meta.url), 'utf8');
-    expect(src).toContain("import { createPreRestoreSnapshot } from './prerestore.js'");
-    expect(src).toMatch(/try \{\s*createPreRestoreSnapshot\(\);\s*\} catch/);
+    expect(src).toContain("await import('./backupCrypto.js')");
+    expect(src).not.toContain("localStorage.setItem('or5_data'");
     expect(src).not.toContain("localStorage.setItem('or5_data_prerestore'");
   });
 });
