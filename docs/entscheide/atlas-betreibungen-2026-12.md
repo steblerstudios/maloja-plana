@@ -1,6 +1,6 @@
 # Kantonsatlas: Karte «Zahlungsbefehle je Kanton» — Quelle und Konzept
 
-**Stand:** 08.12.2026 · **Status:** Konzept, wartet auf Ja von Stebler Studios · **Gebaut:** noch nichts
+**Stand:** 09.12.2026 · **Status:** gebaut, Entwurfs-PR (siehe Abschnitt 6) · **Ja:** Stebler Studios, 08.12.2026
 **Anlass:** Konzept Erklärseite Schulden (`docs/entscheide/erklaerseite-schulden-2026-12.md`, Entwurfs-PR #952,
 Abschnitt (e)) schlägt eine dritte Karte im Bereich Finanzen vor. Am 06.12.2026 war keine amtliche Quelle
 auffindbar, weil die alten bfs.admin.ch-Adressen auf statistik.admin.ch umleiten und dort 404 liefern.
@@ -195,4 +195,37 @@ Zuordnung von Schuldnern im Ausland.
 
 ## 5. Entscheid
 
-*(offen — wird nach der Antwort von Stebler Studios eingetragen)*
+**Ja, bauen** — Stebler Studios, 08.12.2026, Auswahl-Dialog «Karte bauen» → «Ja, bauen». Umfang wie Abschnitt 3,
+Legende Fassung 2. Entwurfs-PR, kein Merge, kein Deploy.
+
+## 6. Bau und Prüfung (08./09.12.2026)
+
+**Gebaut:** `scripts/daten/kantonsatlas/betreibungen.json` (aus der xlsx und STATPOP erzeugt, nicht abgetippt;
+Herkunft in `_HERKUNFT.md`), Ebenen `betreibungen` und `verlustscheine` (`nurAtlas`) und Tabelle `TAB:vbetreibung`
+in `scripts/seiten-vergleich.mjs`, Karte, Legende, Abschnitt «9. Betreibungen», Quellen `bfsBetreibung`,
+`bfsStatpop`, `schkg` in `scripts/seiten/kantonsatlas.mjs`. Befunde jetzt «10.». Wächter in
+`src/__tests__/kantonsatlasSeite.test.js` (Summe = Schweiz, 3 031 541, Legende rahmt ehrlich) und
+`vorstellungAtlas.test.js` (dreizehn Karten).
+
+**`sozio-pruefer` am gebauten Text** — eingearbeitet:
+- *muss:* Karte aus der Brille «Stiftung oder Verein» genommen. Deren Satz «Ein hoher Anteil zeigt, wo mehr Menschen
+  Unterstützung beziehen» machte Zahlungsbefehle zu einem Mass für Not.
+- *sollte:* Brille «Kanton oder Gemeinde» nennt die Karte jetzt eigens («Fälle, nicht Menschen»); Abschnittstext sagt
+  direkt nach den Zahlen «Zahlungsbefehle, nicht Personen: Wer mehrere bekommt, zählt mehrfach»; Einstieg
+  «Wer Geld fordert, kann … die Betreibung verlangen» statt «Wer eine Rechnung nicht bezahlt …».
+- *kann:* Tabellen-Überschrift erklärt Verlustscheine und dass sie nicht dieselben Fälle sind; Satz zu Schuldnern
+  ohne Wohnsitz in der Schweiz («nicht geklärt») im Vorbehalt; Vorstellungsseite zählt «Betreibungen» mit auf.
+- *nicht übernommen:* Tabelle nach Kantonsname statt nach Wert sortieren. Alle Atlas-Tabellen sortieren nach Wert,
+  ohne Platzziffer; eine Ausnahme nur hier würde die Seite uneinheitlich machen. Offen für Stebler Studios.
+- *nicht übernommen:* «Das Amt prüft nicht, ob die Forderung stimmt» (SchKG Art. 69) — Art. 69 ist nicht
+  nachgelesen; der Satz bleibt draussen, bis er belegt ist.
+
+**`swiss-precision-pruefer`** — alle 27 Einträge maschinell gegen xlsx und STATPOP verglichen: keine Abweichung;
+Rundung und Stufen stimmen. SchKG Art. 74 Abs. 1 und 75 Abs. 1 am amtlichen Text (Fedlex, Fassung 01.01.2026)
+gelesen. Eingearbeitet: «innert 10 Tagen **nach der Zustellung**» und «in der Regel» (Ausnahmen Art. 75 Abs. 2–3,
+Art. 179, Betreibungsferien Art. 63); amtlicher Titel der STATPOP-Tabelle; Kopf dieser Datei.
+
+**App-Seite:** PR #952 (/schulden/) ist am 08.12.2026 noch offen. Darum **nicht** eingetragen:
+`KANTONSKARTE`/`VERSTEHEN`/`ZUM_VERSTEHEN.finanzen.karten` in `src/components/ErklaerseiteLink.jsx` und der Link auf
+/schulden/ im Atlas-Abschnitt. Nach dem Merge von #952: `ZUM_VERSTEHEN.finanzen.karten` um `betreibungen` ergänzen
+(Anker `/kantonsatlas/#karte-betreibungen`) und im Abschnitt «9. Betreibungen» auf `/schulden/` verweisen.
