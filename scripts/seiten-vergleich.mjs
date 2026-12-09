@@ -35,6 +35,7 @@ const A = {
   kita: lies('kita_abzug'),
   alimente: lies('alimente'),
   feiertage: lies('feiertage'),
+  betreibungen: lies('betreibungen'),
 };
 export { A as ATLAS_DATEN };
 
@@ -46,6 +47,8 @@ const tausender = (s) => s.replace(/\B(?=(\d{3})+(?!\d))/g, "'");
 const fr = (n) => tausender(String(Math.round(n)));
 const rp = (n) => { const [g, r] = Number(n).toFixed(2).split('.'); return `${tausender(g)}.${r}`; };
 const pz = (n, stellen = 1) => `${Number(n).toFixed(stellen).replace('.', ',')} %`;
+// Fälle je 1000 Einwohnerinnen und Einwohner, ungerundet (gerundet wird erst in der Anzeige).
+const je1000 = (z, feld) => (z[feld] / z.bev) * 1000;
 
 // ─── Die Ebenen ──────────────────────────────────────────────────────────────
 // wert(k) liefert den Kantonswert, ch den Wert der ganzen Schweiz (falls die
@@ -79,6 +82,13 @@ export const EBENEN = {
   // verschieden (`jahr`), VD nicht gesichert (`sicher: false`, Befund B1) — beides steht in der Tabelle.
   alimente: { titel: 'Alimentenbevorschussung', einheit: 'Fr. im Monat je Kind, höchstens', kurz: 'Höchster Vorschuss',
     wert: (k) => A.alimente[k].chf, ch: null, fmt: fr, quelle: 'alimente', nurAtlas: true }, // Quellen je Kanton nur auf /kantonsatlas/
+  // Betreibungen 2025 (Atlas 08.12.2026, docs/entscheide/atlas-betreibungen-2026-12.md): BFS T 06.02.03.16
+  // geteilt durch STATPOP 2025 (ständige Wohnbevölkerung am 31.12.2025). Eigene Rechnung, keine amtliche
+  // Kennzahl. Gezählt werden Zahlungsbefehle und Verlustscheine, nicht Menschen.
+  betreibungen: { titel: 'Zahlungsbefehle', einheit: 'je 1000 Einwohnerinnen und Einwohner', kurz: 'Zahlungsbefehle',
+    wert: (k) => je1000(A.betreibungen[k], 'zb'), ch: je1000(A.betreibungen.CH, 'zb'), fmt: fr, quelle: 'bfsBetreibung', nurAtlas: true },
+  verlustscheine: { titel: 'Pfändungsverlustscheine', einheit: 'je 1000 Einwohnerinnen und Einwohner', kurz: 'Verlustscheine',
+    wert: (k) => je1000(A.betreibungen[k], 'vs'), ch: je1000(A.betreibungen.CH, 'vs'), fmt: fr, quelle: 'bfsBetreibung', nurAtlas: true },
 };
 
 // Stand und wichtigster Vorbehalt je Zahl, für die Punktstreifen, die zuerst
@@ -292,6 +302,7 @@ export const BLOECKE_VERGLEICH = {
   'TAB:vkita': () => tabelle(['kita'], { caption: 'Höchster Abzug für Kinderbetreuung durch Dritte, Steuerjahr 2026, in Franken je Kind',
     zusatz: (k) => (k === null ? 'Hinweis' : KITA_NICHT_VERGLICHEN.includes(k) ? 'Wert 2025, auf Elternbeiträge begrenzt' : '') }),
   'TAB:valq': () => tabelle(['alq'], { caption: 'Arbeitslosenquote September 2026' }),
+  'TAB:vbetreibung': () => tabelle(['betreibungen', 'verlustscheine'], { caption: 'Zahlungsbefehle und Pfändungsverlustscheine 2025 je 1000 Einwohnerinnen und Einwohner. Gezählt werden Fälle, nicht Personen. Einen Verlustschein stellt das Amt aus, wenn eine Pfändung die Forderung nicht deckt; Verlustscheine betreffen nicht dieselben Fälle wie die Zahlungsbefehle desselben Jahres', sortiere: 'betreibungen' }),
   'TAB:valimente': () => tabelle(['alimente'], { caption: 'Höchster Vorschuss für Kinderalimente je Kind und Monat, in Franken',
     zusatz: (k) => (k === null ? 'Stand und Hinweis'
       : `${A.alimente[k].jahr}${A.alimente[k].einheit ? ` · ${A.alimente[k].einheit}` : ''}${A.alimente[k].sicher === false ? ' · <strong>nicht gesichert</strong>' : ''} [[q:alimente${k}]]`) }),
