@@ -22,7 +22,7 @@ import { BRILLEN, KARTE_MASS } from './kantonsatlas.mjs';
 // Brillen aus kantonsatlas.mjs, damit Name und Frage hier und dort dieselben sind.
 const ATLAS_KARTEN = new Set(BRILLEN.flatMap((b) => b.karten)).size;
 // Zahlen im Fliesstext ausgeschrieben wie «sieben Kapitel» (Copy-Prüfung 09.11.2026). Ändert sich die Zahl, hier ergänzen.
-const ATLAS_KARTEN_WORT = { 10: 'zehn', 11: 'elf', 12: 'zwölf' }[ATLAS_KARTEN];
+const ATLAS_KARTEN_WORT = { 10: 'zehn', 11: 'elf', 12: 'zwölf', 13: 'dreizehn', 14: 'vierzehn' }[ATLAS_KARTEN];
 if (!ATLAS_KARTEN_WORT) throw new Error(`vorstellung.mjs: ${ATLAS_KARTEN} Atlas-Karten, Wort fehlt`);
 
 // Warteliste (Entscheid Stebler Studios 09.11.2026, Plan «Sichtbarkeit», Weg 1): nur ein Mail-Entwurf.
@@ -1211,7 +1211,7 @@ ${SITUATIONEN.map(([, text], i) => `        <div class="tafel t${i + 1}"><p clas
     <section id="atlas" aria-labelledby="t-atlas">
       <p class="augenbraue">Kantonsatlas</p>
       <h2 id="t-atlas">Die Kantone auf der Karte.</h2>
-      <p class="unterzeile">Prämie, Steuern, Miete, Familie, Arbeit und Unterstützung: ${ATLAS_KARTEN_WORT} Karten der 26 Kantone aus öffentlichen Statistiken, frei zugänglich und ohne Rangliste. Welche Karten wichtig sind, hängt von der Frage ab. Vier Beispiele:</p>
+      <p class="unterzeile">Prämie, Steuern, Miete, Familie, Arbeit, Unterstützung und Betreibungen: ${ATLAS_KARTEN_WORT} Karten der 26 Kantone aus öffentlichen Statistiken, frei zugänglich und ohne Rangliste. Welche Karten wichtig sind, hängt von der Frage ab. Vier Beispiele:</p>
       <figure class="atlas-bild">
         <a href="/kantonsatlas/#karte-praemie"><img src="/kantonsatlas/karte-praemie.svg" width="${KARTE_MASS.w}" height="${KARTE_MASS.h}" loading="lazy" decoding="async" alt="Karte der 26 Kantone: mittlere Monatsprämie für Erwachsene 2027, in vier Stufen von tief bis hoch. Zur Karte im Kantonsatlas, mit den Werten jedes Kantons."></a>
         <figcaption>Ein Beispiel: die mittlere Monatsprämie 2027. Werte und Quelle stehen im Kantonsatlas.</figcaption>

@@ -25,9 +25,9 @@ describe('Vorstellungsseite: Abschnitt Kantonsatlas', () => {
   });
 
   it('die Zahl der Karten kommt aus den Brillen, ausgeschrieben wie «sieben Kapitel»', () => {
-    expect(new Set(BRILLEN.flatMap((b) => b.karten)).size).toBe(12);
-    expect(abschnitt).toContain('<a class="knopf zweit" href="/kantonsatlas/">Alle zwölf Karten ansehen</a>');
-    expect(abschnitt).toContain('zwölf Karten der 26 Kantone');
+    expect(new Set(BRILLEN.flatMap((b) => b.karten)).size).toBe(13); // 13 seit Betreibungen, 08.12.2026
+    expect(abschnitt).toContain('<a class="knopf zweit" href="/kantonsatlas/">Alle dreizehn Karten ansehen</a>');
+    expect(abschnitt).toContain('dreizehn Karten der 26 Kantone');
   });
 
   it('die Wege in den Atlas und «Zum Nachlesen» sind gross genug zum Tippen (44 px)', () => {
