@@ -30,7 +30,9 @@ describe('Dreier-Set Wohnen', () => {
     expect(QUELLE).toMatch(/key: 'leer'[\s\S]*?HaeuserRang[\s\S]*?HaeuserRang/);
     expect(QUELLE).toMatch(/import\('\.\.\/\.\.\/data\/kantonskarten\.js'\)/);
   });
-  it('am Kapitelende keine Atlas-Links mehr für Wohnen', () => {
-    expect(ZUM_VERSTEHEN.wohnen.karten).toEqual([]);
+  // Bis 08.12.2026 galt hier «keine Atlas-Links mehr für Wohnen». Entscheid Stebler Studios 08.12.2026
+  // (Konzept Umziehen, Frage 4): Miete und Leerwohnungsziffer stehen unten zusätzlich als Link.
+  it('am Kapitelende stehen Miete und Leerwohnungsziffer als Atlas-Link', () => {
+    expect(ZUM_VERSTEHEN.wohnen.karten.map(([h]) => h)).toEqual(['/kantonsatlas/#karte-miete', '/kantonsatlas/#karte-leer']);
   });
 });

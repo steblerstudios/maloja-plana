@@ -11,5 +11,7 @@ import { KRANKENKASSE } from './krankenkasse.mjs';
 import { KANTONE_IM_VERGLEICH } from './kantone-im-vergleich.mjs';
 import { POLITSYSTEM } from './politsystem.mjs';
 import { KANTONSATLAS } from './kantonsatlas.mjs';
+// 08.12.2026: Umziehen in der Schweiz (Entscheide Stebler Studios 07./08.12.2026). Eigene Prüfungen: umziehenSeite.test.js.
+import { UMZIEHEN } from './umziehen.mjs';
 
-export const HINTERGRUND = [KRANKENKASSE, KANTONE_IM_VERGLEICH, POLITSYSTEM, KANTONSATLAS];
+export const HINTERGRUND = [KRANKENKASSE, KANTONE_IM_VERGLEICH, POLITSYSTEM, KANTONSATLAS, UMZIEHEN];
