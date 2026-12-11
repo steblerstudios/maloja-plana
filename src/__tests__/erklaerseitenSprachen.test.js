@@ -195,6 +195,12 @@ describe('Erklärseiten in fünf Sprachen', () => {
           // «3.01» ist die amtliche Nummer eines AHV-Merkblatts, keine Zahl im
           // Sinn der Regel — und sie steht in der Quellenliste, nicht im Text.
           text = text.split('3.01').join(' ');
+          // Feste Konkordatsbeträge (`zahlen`, nur im deutschen Original, Entscheid 10.12.2026): Stand-Zeile mit
+          // Wartungstermin und die exakt genannten Beträge sind benannte Ausnahmen; alle übrigen bleiben verboten.
+          if (seite.zahlen) {
+            text = text.split(`${RAHMEN[sprache.code].zahlenStandLabel}: ${seite.zahlen.stand}.`).join(' ');
+            for (const betrag of seite.zahlen.erlaubt) text = text.split(betrag).join(' ');
+          }
           for (const muster of verboten) {
             expect(text, `${muster} auf /${sprache.praefix}${seite.pfad}/`).not.toMatch(muster);
           }

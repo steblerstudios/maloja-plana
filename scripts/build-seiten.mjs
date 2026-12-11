@@ -64,6 +64,8 @@ const WERKZEUG_IN_DER_APP = {
   arbeitslosigkeit: 'alv',
   // E3 (16.11.2026): der Ablauf «Pensionierung».
   'ahv-pensionierung': 'pensionierung',
+  // 10.12.2026: das Werkzeug «Stipendien» (Kurz-Check, Stipendienseite des eigenen Kantons).
+  stipendien: 'stipendien',
   'kantone-im-vergleich': 'praemien',
   // E-A (Wege durch Maloja, 07.11.2026): dieselben Daten wie Kantone im Vergleich, erste Karte ist die Prämie.
   // Politsystem bleibt bei der Startseite: kein Werkzeug rechnet Politik.
@@ -257,8 +259,11 @@ function seiteBauen(seite, sprache) {
   // Seiten zu reinem Bundesrecht (EL, ALV, AHV) tragen einen eigenen Hinweis: dort gelten Fristen und
   // Altersgrenzen überall gleich (Rechtsprüfung 16.11.2026). Das Merkmal steht nur im deutschen Original.
   const bund = !!(SEITEN.find((s) => s.pfad === seite.pfad) || {}).bundesrecht;
-  const kurzhinweis = bund ? R.kurzhinweisBund : R.kurzhinweis;
-  const vorbehalt = bund ? R.vorbehaltBund : R.vorbehalt;
+  // Feste Zahlen aus einem Konkordat (`zahlen`, /stipendien/, 10.12.2026): nur im deutschen Original,
+  // die Übersetzungen haben das Feld nicht und behalten den allgemeinen Hinweis.
+  const zahlen = seite.zahlen;
+  const kurzhinweis = zahlen ? R.kurzhinweisZahlen : bund ? R.kurzhinweisBund : R.kurzhinweis;
+  const vorbehalt = zahlen ? R.vorbehaltZahlen : bund ? R.vorbehaltBund : R.vorbehalt;
   const andere = inhalt.seiten.filter((s) => s.pfad !== seite.pfad);
 
   const abschnitte = seite.abschnitte.map((a) => {
@@ -366,7 +371,8 @@ function seiteBauen(seite, sprache) {
 ${hinweisOben(sprache)}      <h1>${esc(seite.titel)}</h1>
       <p class="vorspann">${seite.vorspann}</p>
 ${istErklaerseite ? `      <p class="hinweis">${esc(kurzhinweis)}${sprache.geprueft
-        ? `<br>\n      <strong class="stand">${esc(R.geprueftLabel)}: ${esc(sprache.geprueft)}.</strong>` : ''}</p>` : ''}
+        ? `<br>\n      <strong class="stand">${esc(R.geprueftLabel)}: ${esc(sprache.geprueft)}.</strong>` : ''}${zahlen
+        ? `<br>\n      <strong class="stand">${esc(R.zahlenStandLabel)}:</strong> ${esc(zahlen.stand)}.` : ''}</p>` : ''}
 
 ${abschnitte}${kantonsBlock}
 

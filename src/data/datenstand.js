@@ -114,6 +114,14 @@ export const DATENSAETZE = [
     async () => ausStempel((await import('./regionaleVerguenstigungen.js')).REGIO_DATA_VERSION)),
   D('stipendien', 'Stipendien', 'src/data/stipendienData.js', ['STIPENDIEN_DATA_VERSION'],
     async () => ausStempel((await import('./stipendienData.js')).STIPENDIEN_DATA_VERSION)),
+  // Eigener Turnus (Entscheid Stebler Studios 10.12.2026, «Franken mit Wartungsterminen»): die festen Beträge
+  // des Stipendien-Konkordats auf /stipendien/, alle 6 Monate ab dem Stand nachsehen, ob die Konferenz der
+  // Vereinbarungskantone sie angepasst hat (Art. 15 Abs. 3).
+  D('stipendien-konkordat', 'Stipendien-Konkordat: Höchstansätze und Alterslimite (/stipendien/)', 'src/data/stipendienData.js', ['STIPENDIEN_KONKORDAT'],
+    async () => {
+      const { STIPENDIEN_KONKORDAT } = await import('./stipendienData.js');
+      return { stand: STIPENDIEN_KONKORDAT.stand, quelle: STIPENDIEN_KONKORDAT.quelle };
+    }, 'monate:6'),
   D('asyl', 'Asyl', 'src/data/asylData.js', ['ASYL_GEPRUEFT_JE_JAHR', 'ASYL_DATA_VERSION'],
     async () => ausTabelle((await import('./asylData.js')).ASYL_GEPRUEFT_JE_JAHR)),
   D('plz', 'Postleitzahlen und Gemeinden', 'src/data/plzGemeinde.js', ['PLZ_DATA_VERSION'],

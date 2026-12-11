@@ -31,8 +31,10 @@ describe('Erklärseiten zu Bundesrecht: eigener Hinweis', () => {
       for (const s of SPRACHEN) {
         const html = lies(seite.pfad, s);
         const R = RAHMEN[s.code];
-        const kurz = seite.bundesrecht ? R.kurzhinweisBund : R.kurzhinweis;
-        const vor = seite.bundesrecht ? R.vorbehaltBund : R.vorbehalt;
+        // Feste Konkordatszahlen (`zahlen`, /stipendien/, 10.12.2026) nur auf Deutsch.
+        const mitZahlen = seite.zahlen && s.code === 'de';
+        const kurz = mitZahlen ? R.kurzhinweisZahlen : seite.bundesrecht ? R.kurzhinweisBund : R.kurzhinweis;
+        const vor = mitZahlen ? R.vorbehaltZahlen : seite.bundesrecht ? R.vorbehaltBund : R.vorbehalt;
         expect(html.replace(/&amp;/g, '&'), `${s.code} kurz`).toContain(kurz);
         expect(ohneTags(html), `${s.code} Vorbehalt`).toContain(ohneTags(vor));
       }
