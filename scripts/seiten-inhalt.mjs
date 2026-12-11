@@ -39,6 +39,17 @@ import { SEITEN as SEITEN_FR, SONDERSEITEN as SONDERSEITEN_FR } from './seiten/f
 import { SEITEN as SEITEN_IT, SONDERSEITEN as SONDERSEITEN_IT } from './seiten/it.mjs';
 import { SEITEN as SEITEN_EN, SONDERSEITEN as SONDERSEITEN_EN } from './seiten/en.mjs';
 import { SEITEN as SEITEN_RM, SONDERSEITEN as SONDERSEITEN_RM } from './seiten/rm.mjs';
+// Die festen Konkordatsbeträge für /stipendien/ (Entscheid 10.12.2026): eine Quelle, in der App wie auf der Seite.
+import { STIPENDIEN_KONKORDAT } from '../src/data/stipendienData.js';
+
+// «12'000 Franken» wie auf den übrigen Seiten (Kantonsatlas: 80'000 Fr.).
+const franken = (n) => `${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "'")} Franken`;
+const datumLang = (iso) => {
+  const [j, m, t] = iso.split('-').map(Number);
+  const MONAT = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+  return `${t}. ${MONAT[m - 1]} ${j}`;
+};
+const K = STIPENDIEN_KONKORDAT;
 
 export const BASIS = 'https://malojaplana.ch';
 
@@ -251,6 +262,62 @@ export const QUELLEN = {
       it: 'Ordinanza sull’assicurazione contro la disoccupazione, OADI (RS 837.02, raccolta sistematica)',
       en: 'Swiss Unemployment Insurance Ordinance (AVIV), SR 837.02',
       rm: 'AVIV, Arbeitslosenversicherungsverordnung (CS 837.02)',
+    },
+  },
+  // Stipendien (10.12.2026). Das Konkordat als amtliches PDF der EDK auf edudoc.ch: de per curl 200 und Text
+  // gelesen (06.12.2026), fr und it aus dem Sprachumschalter der EDK-Seite selbst, je per curl 200 mit
+  // application/pdf und dem passenden Titel im Text (10.12.2026). en/rm gibt es nicht.
+  edkKonkordat: {
+    url: 'https://edudoc.ch/record/106358/files/Konkordat_Stip_d.pdf',
+    text: 'EDK: Interkantonale Vereinbarung zur Harmonisierung von Ausbildungsbeiträgen (Stipendien-Konkordat)',
+    sprachen: {
+      fr: 'https://edudoc.ch/record/106357/files/Konkordat_Stip_f.pdf',
+      it: 'https://edudoc.ch/record/106359/files/Konkordat_Stip_it.pdf',
+    },
+    texte: {
+      fr: 'CDIP : Accord intercantonal sur l’harmonisation des régimes de bourses d’études (concordat sur les bourses d’études)',
+      it: 'CDPE: Accordo intercantonale sull’armonizzazione dei criteri per la concessione dei sussidi all’istruzione (concordato sulle borse di studio)',
+      en: 'EDK: Intercantonal Agreement on the Harmonisation of Training Grants (scholarship concordat)',
+      rm: 'EDK: Concordat davart ils stipendis',
+    },
+  },
+  // Teil «In der Lehre» auf /stipendien/: FamZG Art. 3 (Stand 1.1.2026) und AHVV Art. 49bis (Stand 1.1.2026) am
+  // 10.12.2026 im Browser gelesen. Nur die deutsche Adresse: fr/it nicht einzeln geöffnet, also nicht eingetragen.
+  fedlexFamzg: {
+    url: 'https://www.fedlex.admin.ch/eli/cc/2008/51/de#art_3',
+    text: 'Familienzulagengesetz, FamZG, Art. 3 (SR 836.2, Systematische Sammlung)',
+    texte: {
+      fr: 'Loi sur les allocations familiales, LAFam, art. 3 (RS 836.2)',
+      it: 'Legge sugli assegni familiari, LAFam, art. 3 (RS 836.2)',
+      en: 'Swiss Family Allowances Act (FamZG), Art. 3 (SR 836.2)',
+      rm: 'FamZG, Familienzulagengesetz, art. 3 (CS 836.2)',
+    },
+  },
+  fedlexAhvvArt49bis: {
+    url: 'https://www.fedlex.admin.ch/eli/cc/63/1185_1183_1185/de#art_49_bis',
+    text: 'AHV-Verordnung, AHVV, Art. 49bis (SR 831.101, Systematische Sammlung)',
+    texte: {
+      fr: 'Règlement sur l’AVS, RAVS, art. 49bis (RS 831.101)',
+      it: 'Ordinanza sull’assicurazione per la vecchiaia e per i superstiti, OAVS, art. 49bis (RS 831.101)',
+      en: 'Swiss Old-Age and Survivors’ Insurance Ordinance (AHVV), Art. 49bis (SR 831.101)',
+      rm: 'AHVV, art. 49bis (CS 831.101)',
+    },
+  },
+  // EDK-Themenseite: curl bekommt 403 (Bot-Sperre), im Browser am 06. und 10.12.2026 gelesen; fr/it aus ihrem
+  // eigenen Sprachumschalter, im Browser geöffnet (Titel «Bourses d’études - EDK», «Borse di studio - EDK»).
+  // Darauf stehen die Liste der Beitrittskantone und die Stipendienstellen aller Kantone.
+  edkStipendien: {
+    url: 'https://www.edk.ch/de/themen/stipendien',
+    text: 'EDK: Stipendien, mit Liste der Beitrittskantone und den Stipendienstellen aller Kantone',
+    sprachen: {
+      fr: 'https://www.edk.ch/fr/themes/bourses',
+      it: 'https://www.edk.ch/it/temi/borse-di-studio',
+    },
+    texte: {
+      fr: 'CDIP : Bourses d’études, avec la liste des cantons signataires et les services cantonaux des bourses',
+      it: 'CDPE: Borse di studio, con l’elenco dei Cantoni aderenti e gli uffici cantonali delle borse di studio',
+      en: 'EDK: Scholarships, with the list of member cantons and every canton’s scholarship office',
+      rm: 'EDK: Stipendis, cun la glista dals chantuns participants e dals posts chantunals',
     },
   },
   arbeitSwiss: {
@@ -1003,6 +1070,175 @@ export const SEITEN = [
       },
     ],
     quellen: ['arbeitSwiss', 'fedlexAvig', 'fedlexAviv'],
+    hintergrund: ['kantonsatlas', 'kantone-im-vergleich'],
+  },
+
+  // ─── Stipendien ───────────────────────────────────────────────────────────
+  // Kandidat 9 aus «Wo etwas fehlt» (docs/entscheide/app-ueberblick-2026-11.md), Konzept und Entscheide in
+  // docs/entscheide/erklaerseite-stipendien-2026-12.md. Kapitel Ausbildung & Arbeit. Gebaut 10.12.2026 auf das
+  // «bauen» von Stebler Studios.
+  //
+  // KEIN Bundesrecht: Stipendien sind kantonal. Was hier für mehrere Kantone gilt, steht im Stipendien-Konkordat
+  // der EDK vom 18.6.2009 (Text gelesen im amtlichen PDF, edudoc.ch/record/106358), dem 22 Kantone beigetreten
+  // sind (EDK-Liste Stand 2.9.2021; EDK-Seite am 10.12.2026: weiter 22). Nicht beigetreten: AI, NW, SO, SZ.
+  // Darum sagt der Vorspann einmal, dass die Regeln nur für die Konkordatskantone gelten (Fachprüfung 06.12.2026:
+  // zwingend), und die FAQ nennen es dort, wo es zählt.
+  //
+  // Belege je Aussage: Konkordat Art. 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19; Lesart Art. 11 und
+  // 18 nach EDK-Kurzinfo 27.10.2022. Teil Lehre: FamZG Art. 3 Abs. 1 Bst. b und Abs. 2 (Fedlex, Stand 1.1.2026),
+  // AHVV Art. 49bis Abs. 3 (Stand 1.1.2026), KVG Art. 65 Abs. 1bis (Stand 1.7.2026), alle am 10.12.2026 im
+  // Browser gelesen.
+  //
+  // 🟡 AUSNAHME VON «KEINE BETRÄGE» (Entscheid Stebler Studios 07.12. und 10.12.2026, «Zahlen und Franken, aber
+  // mit Wartungsterminen»): genau drei Frankenbeträge aus Art. 15 Abs. 1 und 2, die seit 2009 unverändert gelten,
+  // als «tiefster erlaubter Höchstbetrag» beschriftet. Sie kommen aus STIPENDIEN_KONKORDAT
+  // (src/data/stipendienData.js); `zahlen.erlaubt` sind die einzigen Franken, die der Wächter auf dieser Seite
+  // durchlässt, und `zahlen.pruefenBis` ist der Wartungstermin (Register: src/data/datenstand.js). Andere
+  // Beträge (Ausbildungszulage, Durchschnitte) stehen bewusst nicht hier, sondern auf dem Kantonsatlas.
+  {
+    pfad: 'stipendien',
+    titel: 'Stipendien: Geld für die Ausbildung',
+    beschreibung:
+      'Wer ein Stipendium bekommen kann, welcher Kanton zuständig ist und was Stipendium und Darlehen unterscheidet. Mit den Mindestregeln der Kantone.',
+    brotkrume: 'Stipendien',
+    vorspann:
+      'Reicht das Geld der Familie für eine Ausbildung nicht, helfen die Kantone: mit <strong>Stipendien</strong>, die man nicht zurückzahlt, und mit <strong>Darlehen</strong>, die man zurückzahlt. Jeder Kanton hat sein eigenes Gesetz. 22 Kantone haben sich in einem Konkordat auf Mindestregeln geeinigt; <strong>Appenzell Innerrhoden, Nidwalden, Solothurn und Schwyz</strong> sind nicht dabei. Die Regeln hier gelten für die Konkordatskantone; die übrigen setzen laut EDK viele davon ebenfalls um.',
+    schichten: true,
+    zahlen: {
+      stand: `Stipendien-Konkordat der EDK, gelesen am ${datumLang(K.stand)}; nächste Prüfung bis ${datumLang(K.pruefenBis)}`,
+      pruefenBis: K.pruefenBis,
+      erlaubt: [franken(K.hoechstansatzSekII), franken(K.hoechstansatzTertiaer), franken(K.zuschlagProKind)],
+    },
+    abschnitte: [
+      {
+        id: 'wer',
+        bild: `<div class="kern">
+          <p class="unter" id="stip-wer">Ein Gesuch stellen können:</p>
+          <ul class="chips" role="list" aria-labelledby="stip-wer">
+            <li>Schweizer Pass</li><li>Ausweis C</li><li>Ausweis B und seit fünf Jahren aufenthaltsberechtigt</li><li>anerkannte Flüchtlinge und Staatenlose</li><li>EU und EFTA, unter Bedingungen</li>
+          </ul>
+        </div>`,
+        kurzAbsatz: 0,
+        wege: ['was-steht-mir-zu'],
+        titel: 'Wer ein Stipendium bekommen kann',
+        absaetze: [
+          'Stipendien gibt es, wenn das Geld der Person in Ausbildung, ihrer Eltern und anderer, die von Gesetzes wegen zahlen müssen, nicht reicht (Konkordat Art. 3). Ein Gesuch stellen können Schweizerinnen und Schweizer mit Wohnsitz in der Schweiz, Ausländerinnen und Ausländer mit Niederlassungsbewilligung oder mit Aufenthaltsbewilligung, wenn sie seit fünf Jahren in der Schweiz aufenthaltsberechtigt sind, anerkannte Flüchtlinge und Staatenlose mit Wohnsitz in der Schweiz sowie Bürgerinnen und Bürger der EU und der EFTA, soweit sie nach dem Freizügigkeitsabkommen gleichgestellt sind (Konkordat Art. 5 Abs. 1).',
+          'Wer nur für die Ausbildung in die Schweiz gekommen ist, erhält kein kantonales Stipendium (Konkordat Art. 5 Abs. 2).',
+        ],
+      },
+      {
+        id: 'kanton',
+        bild: `<ol class="zeit kern" role="list" aria-label="Welcher Kanton zuständig ist">
+          <li><span class="jahr">In der Regel</span><span class="was">der Kanton, in dem die Eltern wohnen, nicht der Studienort</span></li>
+          <li><span class="jahr">Eigener Erwerb</span><span class="was">nach einer ersten Ausbildung zwei Jahre im Kanton gewohnt und vom eigenen Lohn gelebt: dieser Kanton</span></li>
+          <li><span class="jahr">Eltern im Ausland</span><span class="was">für Schweizerinnen und Schweizer der Heimatkanton</span></li>
+        </ol>`,
+        kurzAbsatz: 0,
+        titel: 'Welcher Kanton zuständig ist',
+        absaetze: [
+          'Das Gesuch geht an den Kanton des <strong>stipendienrechtlichen Wohnsitzes</strong> (Konkordat Art. 5 Abs. 3). Das ist in der Regel der Kanton, in dem die Eltern wohnen, nicht der Kanton, in dem Sie studieren (Konkordat Art. 6 Abs. 1 Bst. a).',
+          'Haben Sie nach einer ersten Ausbildung, die zu einem Beruf befähigt, mindestens zwei Jahre in einem Kanton gewohnt und von Ihrer eigenen Arbeit gelebt, ist dieser Kanton zuständig (Konkordat Art. 6 Abs. 1 Bst. d). Vier Jahre, in denen Sie von Ihrer Arbeit gelebt haben, zählen wie eine abgeschlossene erste Ausbildung; als Arbeit gelten auch ein eigener Haushalt mit Kindern oder Pflegebedürftigen, Militär- und Zivildienst sowie Arbeitslosigkeit (Konkordat Art. 7).',
+          'Wohnen die Eltern von Schweizerinnen und Schweizern im Ausland, ist der Heimatkanton zuständig; für anerkannte Flüchtlinge und Staatenlose, deren Eltern im Ausland wohnen, gilt ihr eigener Wohnsitz (Konkordat Art. 6 Abs. 1 Bst. b und c). Wohnen die Eltern in verschiedenen Kantonen, entscheidet in der Regel, wer die elterliche Sorge hat oder bei wem Sie hauptsächlich leben (Konkordat Art. 6 Abs. 2). Die Stipendienstellen aller Kantone verzeichnet die EDK.',
+        ],
+      },
+      {
+        id: 'ausbildung',
+        bild: `<div class="kern">
+          <p class="unter" id="stip-ausb">Unterstützt werden mindestens:</p>
+          <ul class="chips" role="list" aria-labelledby="stip-ausb">
+            <li>Berufslehre</li><li>Gymnasium und Fachmittelschule</li><li>Universität, Fachhochschule, Pädagogische Hochschule</li><li>höhere Berufsbildung</li><li>Passerellen und Brückenangebote</li>
+          </ul>
+        </div>`,
+        kurzAbsatz: 0,
+        titel: 'Welche Ausbildungen zählen',
+        absaetze: [
+          'Als Mindestregel unterstützen die Konkordatskantone die erste anerkannte Ausbildung auf der Sekundarstufe II, also Berufslehre, Gymnasium oder Fachmittelschule, und auf der Tertiärstufe, also Hochschule oder höhere Berufsbildung, dazu Passerellen und Brückenangebote (Konkordat Art. 8 Abs. 1, Art. 9, Art. 10 Abs. 1). Auf der Tertiärstufe reicht die Berechtigung mindestens bis zum Bachelor oder einem darauf aufbauenden Master; ein Studium nach einem Abschluss der höheren Berufsbildung zählt ebenfalls (Konkordat Art. 8 Abs. 2 und 3).',
+          'Für eine zweite Ausbildung oder eine Weiterbildung <strong>können</strong> die Kantone Stipendien geben, müssen aber nicht (Konkordat Art. 10 Abs. 2). Ein Kanton kann auch weitere Ausbildungen unterstützen (Konkordat Art. 9 Abs. 3).',
+          'Stipendien sind keine Belohnung für gute Noten: Vorausgesetzt ist, dass Sie die Aufnahme- und Promotionsbestimmungen Ihrer Ausbildung erfüllen (Konkordat Art. 11). Studienrichtung und Studienort wählen Sie frei; ist die gewählte Ausbildung nicht die günstigste, kann der Kanton den Beitrag angemessen kürzen (Konkordat Art. 14 Abs. 1 und 3).',
+        ],
+      },
+      {
+        id: 'form',
+        bild: `<ul class="irrtum" role="list">
+          <li><span class="falsch"><span class="sr-only">Irrtum: </span>Wer ein Stipendium bekommt, erhält ${franken(K.hoechstansatzTertiaer)} im Jahr.</span><span class="richtig"><span class="sr-only">Richtig: </span>Das ist der tiefste Höchstbetrag, den ein Konkordatskanton für ein Studium vorsehen muss. Wie viel Sie erhalten, rechnet der Kanton aus Ihrem Budget; meist ist es weniger.</span></li>
+          <li><span class="falsch"><span class="sr-only">Irrtum: </span>Ein Stipendium muss man später zurückzahlen.</span><span class="richtig"><span class="sr-only">Richtig: </span>Ein Stipendium nicht, ein Darlehen schon.</span></li>
+        </ul>`,
+        kurzAbsatz: 0,
+        wege: ['kantonsatlas'],
+        titel: 'Stipendium oder Darlehen, wie viel, wie lange',
+        absaetze: [
+          'Ein <strong>Stipendium</strong> müssen Sie nicht zurückzahlen, ein <strong>Darlehen</strong> schon (Konkordat Art. 12 Abs. 1). Für ein Studium darf ein Teil des Beitrags als Darlehen kommen; das Stipendium soll aber mindestens zwei Drittel ausmachen (Konkordat Art. 15 Abs. 4).',
+          `Wie viel es gibt, rechnet der Kanton mit einem Budget: Kosten für Ausbildung und Lebensunterhalt, abzüglich dessen, was Sie selbst und Ihre Eltern zumutbar beitragen können; ein Lehrlingslohn kann angerechnet werden (Konkordat Art. 17, Art. 18 Abs. 1). Damit es nicht zu wenig wird, legt das Konkordat einen tiefsten erlaubten Höchstbetrag fest: Der Kanton muss im Jahr bis mindestens <strong>${franken(K.hoechstansatzSekII)}</strong> für eine Ausbildung auf der Sekundarstufe II und bis mindestens <strong>${franken(K.hoechstansatzTertiaer)}</strong> für eine Ausbildung auf der Tertiärstufe gewähren können, dazu <strong>${franken(K.zuschlagProKind)}</strong> mehr für jedes Kind, für das die Person in Ausbildung sorgen muss (Konkordat Art. 15 Abs. 1 und 2). Das sind Mindestregeln für das Gesetz des Kantons, keine Beträge, die jemand automatisch erhält.`,
+          'Stipendien gibt es für die ganze Dauer der Ausbildung, bei mehrjährigen Ausbildungen bis zwei Semester über die vorgesehene Studienzeit hinaus. Wer die Ausbildung einmal wechselt, verliert den Anspruch nicht (Konkordat Art. 13). Müssen Sie aus sozialen, familiären oder gesundheitlichen Gründen in Teilzeit studieren, verlängert sich die Zeit (Konkordat Art. 16 Abs. 2).',
+        ],
+      },
+      {
+        id: 'lehre',
+        bild: `<div class="kern">
+          <p class="unter" id="stip-lehre">In der Lehre kommen zusammen:</p>
+          <ul class="chips" role="list" aria-labelledby="stip-lehre">
+            <li>Lehrlingslohn</li><li>Ausbildungszulage an die Eltern</li><li>Stipendium, wenn es nicht reicht</li><li>Prämienverbilligung</li>
+          </ul>
+        </div>`,
+        kurzAbsatz: 0,
+        wege: ['praemienverbilligung', 'kantonsatlas'],
+        titel: 'In der Lehre: Lohn, Zulage, Stipendium, Prämie',
+        absaetze: [
+          'Während der Lehre erhalten die Eltern statt der Kinderzulage eine <strong>Ausbildungszulage</strong>, bis zum Abschluss, längstens bis zum Ende des Monats, in dem Sie fünfundzwanzig werden (FamZG Art. 3 Abs. 1 Bst. b). Den Mindestbetrag legt der Bund fest, viele Kantone zahlen mehr (FamZG Art. 3 Abs. 2); wie viel Ihr Kanton zahlt, zeigt die Karte im Kantonsatlas. Verdienen Sie selbst im Durchschnitt mehr als die höchste volle AHV-Altersrente, gelten Sie nicht mehr als in Ausbildung und die Zulage entfällt (AHVV Art. 49bis Abs. 3).',
+          'Reicht das Geld trotzdem nicht, können Sie ein Stipendium beantragen; der Lehrlingslohn kann dabei im Budget angerechnet werden (Konkordat Art. 18 Abs. 1 Bst. a).',
+          'Für junge Erwachsene in Ausbildung verbilligt der Kanton bei unteren und mittleren Einkommen die Krankenkassenprämie um mindestens die Hälfte (KVG Art. 65 Abs. 1bis).',
+        ],
+      },
+      {
+        id: 'ablehnung',
+        bild: `<ol class="zeit kern" role="list" aria-label="Wenn der Kanton ablehnt">
+          <li><span class="jahr">Entscheid lesen</span><span class="was">warum abgelehnt: Einkommen, Ausbildung, Frist?</span></li>
+          <li><span class="jahr">Frist erfragen</span><span class="was">bis wann Sie sich wehren können, sagt die Stipendienstelle</span></li>
+          <li><span class="jahr">Weitere Hilfe</span><span class="was">private Stiftungen und Fonds; zuletzt die Sozialhilfe</span></li>
+        </ol>`,
+        kurzAbsatz: 0,
+        wege: ['sozialhilfe'],
+        titel: 'Wenn der Kanton ablehnt',
+        absaetze: [
+          'Lesen Sie zuerst, warum der Kanton abgelehnt hat. Wie und bis wann Sie sich gegen den Entscheid wehren können, ist kantonal geregelt; fragen Sie die Stipendienstelle, wenn es im Entscheid nicht steht, und warten Sie damit nicht.',
+          'Private Stiftungen und Fonds können ergänzen; viele Stipendienstellen kennen solche Adressen. In der App steht eine Liste mit Verzeichnissen, gratis und kostenpflichtige getrennt.',
+          'Die Sozialhilfe kommt erst, wenn andere Ansprüche wie Stipendien geprüft sind. Wie sie aufgebaut ist, erklärt die Seite zur Sozialhilfe.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        frage: 'Muss ich ein Stipendium zurückzahlen?',
+        antwort:
+          'Ein Stipendium nicht, ein Darlehen schon (Konkordat Art. 12 Abs. 1). Ob Ihr Kanton Ausnahmen kennt, steht in seinem Gesetz; die Stipendienstelle gibt Auskunft.',
+      },
+      {
+        frage: 'Ich bin über dreissig. Bin ich zu alt?',
+        antwort:
+          `Nicht unbedingt. In den Konkordatskantonen darf die Altersgrenze für Stipendien nicht unter ${K.alterslimiteMindestens} Jahren bei Beginn der Ausbildung liegen; für Darlehen legen die Kantone sie frei fest (Konkordat Art. 12 Abs. 2 und 3). In Appenzell Innerrhoden, Nidwalden, Solothurn und Schwyz gilt diese Mindestregel nicht; fragen Sie dort die Stipendienstelle.`,
+      },
+      {
+        frage: 'Zählt das Einkommen meiner Eltern auch, wenn ich ausgezogen bin?',
+        antwort:
+          'In der Regel ja. Der Kanton kann teilweise darauf verzichten, wenn Sie fünfundzwanzig sind, eine erste Ausbildung abgeschlossen und vor der neuen Ausbildung zwei Jahre von Ihrer eigenen Arbeit gelebt haben (Konkordat Art. 19).',
+      },
+      {
+        frage: 'Darf ich nebenher arbeiten?',
+        antwort:
+          'Ja. Ein gewisses Einkommen ist ohne Kürzung möglich. Wegen eines Nebenverdienstes gekürzt werden kann, wenn Stipendium und übrige Einnahmen die anerkannten Kosten übersteigen; einen kleinen eigenen Beitrag darf der Kanton ohnehin anrechnen (Konkordat Art. 18 Abs. 1 Bst. a und Abs. 3).',
+      },
+      {
+        frage: 'Ich habe die Ausbildung gewechselt. Was nun?',
+        antwort:
+          'Ein einmaliger Wechsel kostet den Anspruch nicht. Wie lange Sie weiter Stipendien erhalten, richtet sich nach der neuen Ausbildung; der Kanton kann die Zeit der ersten abziehen (Konkordat Art. 13 Abs. 2).',
+      },
+      {
+        frage: 'Gibt es Stipendien für eine Ausbildung im Ausland?',
+        antwort:
+          'Das ist möglich. Vorausgesetzt ist, dass Sie die Aufnahmebedingungen für eine gleichwertige Ausbildung in der Schweiz grundsätzlich auch erfüllen würden (Konkordat Art. 14 Abs. 2).',
+      },
+    ],
+    quellen: ['edkKonkordat', 'edkStipendien', 'fedlexFamzg', 'fedlexAhvvArt49bis', 'fedlexKvgArt65'],
     hintergrund: ['kantonsatlas', 'kantone-im-vergleich'],
   },
 

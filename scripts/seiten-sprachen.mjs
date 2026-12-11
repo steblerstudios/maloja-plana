@@ -141,6 +141,14 @@ export const RAHMEN = {
     vorbehaltSaetze:
       'Diese Seite ist eine <strong>Orientierungshilfe auf Basis öffentlicher Informationen — keine Rechts- oder Finanzberatung</strong>. Sie nennt bewusst keine Frankenbeträge oder Einkommensgrenzen: die ändern regelmässig. Feste Sätze, Anzahlen, Fristen und Altersgrenzen nennt sie nur, wo das Bundesrecht sie für die ganze Schweiz gleich festlegt. Auch diese können sich mit einer Gesetzesänderung ändern; welchen Stand sie haben, steht oben. Massgebend ist immer die Auskunft beziehungsweise die Verfügung der zuständigen Stelle, beim Taggeld die Verfügung Ihrer Arbeitslosenkasse.',
     saetzeStandLabel: 'Stand der Sätze',
+    // Kantonale Seiten mit festen Zahlen aus einem Konkordat (`zahlen` im deutschen Original, Entscheid Stebler
+    // Studios 07.12. und 10.12.2026 für /stipendien/: «Zahlen und Franken, aber mit Wartungsterminen»). Nur
+    // Deutsch: die Übersetzungen nennen die Beträge nicht und tragen den allgemeinen Hinweis.
+    kurzhinweisZahlen:
+      'Orientierung, keine Rechts- oder Finanzberatung — massgebend ist die zuständige Stelle. Diese Seite nennt nur Mindestregeln, die mehrere Kantone gemeinsam festgelegt haben; Beträge nur dort, wo sie fest im Text dieser Regeln stehen, mit dem Datum der nächsten Prüfung.',
+    vorbehaltZahlen:
+      'Diese Seite ist eine <strong>Orientierungshilfe auf Basis öffentlicher Informationen — keine Rechts- oder Finanzberatung</strong>. Sie nennt keine Einkommensgrenzen und keine Beträge, die jemand erhält: Die legt jeder Kanton selbst fest. Die Beträge auf dieser Seite sind Mindestregeln aus dem Stipendien-Konkordat und gelten nur in den Kantonen, die ihm beigetreten sind. Auch sie können sich ändern; welchen Stand sie haben und wann wir sie wieder prüfen, steht oben. Massgebend ist immer die Auskunft beziehungsweise die Verfügung der zuständigen Stelle, bei Stipendien der Stipendienstelle Ihres Kantons.',
+    zahlenStandLabel: 'Stand der Zahlen',
     karteTitel: 'Mit Ihren Angaben lässt sich das in der App durchrechnen.',
     karteText:
       'Ein Schweizer Lebensordner — Steuern, Prämienverbilligung, Sozialhilfe, Mindestlohn, ' +

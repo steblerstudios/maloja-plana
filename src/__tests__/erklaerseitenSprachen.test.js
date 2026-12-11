@@ -198,6 +198,12 @@ describe('Erklärseiten in fünf Sprachen', () => {
           // Seiten mit festen Sätzen (nur im deutschen Original, 06.12.2026): die sichtbare
           // Stand-Zeile ist eine benannte Ausnahme wie das Prüfdatum (oeffentlicheSeiten.test.js).
           if (seite.saetze) text = text.split(`${RAHMEN[sprache.code].saetzeStandLabel}: ${seite.saetze.stand}.`).join(' ');
+          // Feste Konkordatsbeträge (`zahlen`, nur im deutschen Original, Entscheid 10.12.2026): Stand-Zeile mit
+          // Wartungstermin und die exakt genannten Beträge sind benannte Ausnahmen; alle übrigen bleiben verboten.
+          if (seite.zahlen) {
+            text = text.split(`${RAHMEN[sprache.code].zahlenStandLabel}: ${seite.zahlen.stand}.`).join(' ');
+            for (const betrag of seite.zahlen.erlaubt) text = text.split(betrag).join(' ');
+          }
           for (const muster of verboten) {
             expect(text, `${muster} auf /${sprache.praefix}${seite.pfad}/`).not.toMatch(muster);
           }

@@ -443,6 +443,101 @@ export const SEITEN = [
     quellen: ['arbeitSwiss', 'fedlexAvig', 'fedlexAviv'],
   },
 
+  // ─── Scholarships (10.12.2026) ────────────────────────────────────────────
+  // Konkordat = scholarship concordat (EDK) · Stipendium = scholarship (grant) · Darlehen = study loan ·
+  // Ausbildungszulage = education allowance (FamZG) · AHVV · KVG as in the original.
+  // No franc amounts: they appear only in the German original (`zahlen`).
+  {
+    pfad: 'stipendien',
+    titel: 'Scholarships: money for education and training',
+    beschreibung:
+      'Who can get a scholarship, which canton is responsible and how a scholarship differs from a loan. With the minimum rules the cantons agreed on.',
+    brotkrume: 'Scholarships',
+    vorspann:
+      'If the family’s money is not enough for an education or training, the cantons help with education grants: <strong>scholarships</strong>, which you do not pay back, and <strong>loans</strong>, which you do. Every canton has its own law. Twenty-two cantons have agreed on common minimum rules in a concordat of the Swiss Conference of Cantonal Ministers of Education (EDK); <strong>Appenzell Innerrhoden, Nidwalden, Solothurn and Schwyz</strong> are not part of it. The rules on this page therefore apply to the concordat cantons; according to the EDK, the others also apply many of them.',
+    abschnitte: [
+      {
+        titel: 'Who can get a scholarship',
+        absaetze: [
+          'Scholarships are granted when the means of the person in training, their parents and others legally required to contribute are not enough (concordat Art. 3). You can apply if you are a Swiss citizen living in Switzerland, a foreign national with a settlement permit, or with a residence permit if you have been entitled to stay in Switzerland for five years, a recognised refugee or stateless person living in Switzerland, or an EU or EFTA citizen insofar as you are treated like Swiss citizens under the free movement agreement (concordat Art. 5 para. 1).',
+          'If you are in Switzerland only for your education, you do not receive a cantonal scholarship (concordat Art. 5 para. 2).',
+        ],
+      },
+      {
+        titel: 'Which canton is responsible',
+        absaetze: [
+          'You apply to the canton of your <strong>domicile for scholarship purposes</strong> (concordat Art. 5 para. 3). As a rule, this is the canton where your parents live, not the canton where you study (concordat Art. 6 para. 1 lit. a).',
+          'If, after a first vocational qualification, you lived in a canton for at least two years and supported yourself from your own work, that canton is responsible (concordat Art. 6 para. 1 lit. d). Four years of financial independence through your own work count like a completed first qualification; running a household with children or people needing care, military and civilian service, and unemployment also count as work (concordat Art. 7).',
+          'If the parents of Swiss citizens live abroad, the canton of origin is responsible; for recognised refugees and stateless persons whose parents live abroad, their own domicile counts (concordat Art. 6 para. 1 lit. b and c). If the parents live in different cantons, what usually decides is who has parental responsibility or with whom you mainly live (concordat Art. 6 para. 2). The EDK lists the scholarship offices of all cantons.',
+        ],
+      },
+      {
+        titel: 'Which programmes count',
+        absaetze: [
+          'As a minimum rule, the concordat cantons support the first recognised programme at upper-secondary level, that is an apprenticeship, Gymnasium or specialised upper-secondary school, and at tertiary level, that is a university or higher vocational education, as well as bridging programmes (concordat Art. 8 para. 1, Art. 9, Art. 10 para. 1). At tertiary level, entitlement extends at least to the bachelor’s degree or a consecutive master’s; studies after a higher vocational qualification also count (concordat Art. 8 paras. 2 and 3).',
+          'For a second programme or further training, the cantons <strong>may</strong> grant scholarships but do not have to (concordat Art. 10 para. 2). A canton may also support other programmes (concordat Art. 9 para. 3).',
+          'Scholarships are not a reward for good grades: you need to meet the admission and progression requirements of your programme (concordat Art. 11). You choose your field and place of study freely; if the programme you choose is not the cheapest, the canton may reduce the grant appropriately (concordat Art. 14 paras. 1 and 3).',
+        ],
+      },
+      {
+        titel: 'Scholarship or loan, how much, how long',
+        absaetze: [
+          'You do not have to pay back a <strong>scholarship</strong>; you do have to pay back a <strong>loan</strong> (concordat Art. 12 para. 1). For studies, part of the grant may be paid as a loan, but the scholarship should make up at least two thirds (concordat Art. 15 para. 4).',
+          'The canton works out the amount from a budget: costs of education and living, minus what you and your parents can reasonably contribute; an apprentice’s wage may be counted (concordat Art. 17, Art. 18 para. 1). The concordat sets a lowest permitted maximum amount that every concordat canton must be able to grant, with an extra amount for each child the person in training supports (concordat Art. 15 paras. 1 and 2). These are minimum rules for cantonal law, not amounts anyone receives automatically.',
+          'Scholarships are paid for the whole programme, for programmes lasting several years up to two semesters beyond the standard duration. Changing programme once does not cost you the entitlement (concordat Art. 13). If you have to study part-time for social, family or health reasons, the period is extended (concordat Art. 16 para. 2).',
+        ],
+      },
+      {
+        titel: 'During an apprenticeship: wage, allowance, scholarship, premium',
+        absaetze: [
+          'During the apprenticeship, your parents receive an <strong>education allowance</strong> instead of the child allowance, until the end of the training, at the latest until the end of the month in which you turn twenty-five (FamZG Art. 3 para. 1 lit. b). The Confederation sets the minimum, and many cantons pay more (FamZG Art. 3 para. 2); the cantonal atlas shows the amount in your canton. If you yourself earn on average more than the maximum full AHV old-age pension, you no longer count as being in education and the allowance stops (AHVV Art. 49bis para. 3).',
+          'If the money is still not enough, you can apply for a scholarship; the apprentice’s wage may be counted in the budget (concordat Art. 18 para. 1 lit. a).',
+          'For young adults in education, the canton reduces the health insurance premium for lower and middle incomes by at least half (KVG Art. 65 para. 1bis).',
+        ],
+      },
+      {
+        titel: 'If the canton says no',
+        absaetze: [
+          'First read why the canton refused. How and by when you can challenge the decision is set by the canton; ask the scholarship office if the decision does not say, and do not wait.',
+          'Private foundations and funds can help further; many scholarship offices know such addresses. The app contains a list of directories, free and paid ones shown separately.',
+          'Social assistance only comes once other entitlements such as scholarships have been checked. The page on social assistance explains how it works.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        frage: 'Do I have to pay back a scholarship?',
+        antwort:
+          'A scholarship no, a loan yes (concordat Art. 12 para. 1). Whether your canton has exceptions is set out in its law; the scholarship office can tell you.',
+      },
+      {
+        frage: 'I am over thirty. Am I too old?',
+        antwort:
+          'Not necessarily. In the concordat cantons, the age limit for scholarships may not be lower than 35 at the start of the programme; for loans, the cantons set it freely (concordat Art. 12 paras. 2 and 3). In Appenzell Innerrhoden, Nidwalden, Solothurn and Schwyz this minimum rule does not apply; ask the scholarship office there.',
+      },
+      {
+        frage: 'Does my parents’ income count even if I have moved out?',
+        antwort:
+          'As a rule, yes. The canton may partly disregard it if you are twenty-five, have completed a first qualification and supported yourself from your own work for two years before the new programme (concordat Art. 19).',
+      },
+      {
+        frage: 'May I work alongside my studies?',
+        antwort:
+          'Yes. A certain income is possible without a reduction. The grant may be reduced because of extra earnings if the scholarship and other income exceed the recognised costs; the canton may in any case count a small own contribution (concordat Art. 18 para. 1 lit. a and para. 3).',
+      },
+      {
+        frage: 'I changed programme. What now?',
+        antwort:
+          'Changing once does not cost you the entitlement. How long you continue to receive scholarships depends on the new programme; the canton may deduct the time spent on the first one (concordat Art. 13 para. 2).',
+      },
+      {
+        frage: 'Are there scholarships for studying abroad?',
+        antwort:
+          'That is possible. You must in principle also meet the admission requirements for an equivalent programme in Switzerland (concordat Art. 14 para. 2).',
+      },
+    ],
+    quellen: ['edkKonkordat', 'edkStipendien', 'fedlexFamzg', 'fedlexAhvvArt49bis', 'fedlexKvgArt65'],
+  },
   // ─── AHV and retirement (16.11.2026) ──────────────────────────────────────
   // German abbreviations as on the other English pages; terms follow leaflet 3.04 in English
   // (“reference age”, “early withdrawal”, “deferral”).

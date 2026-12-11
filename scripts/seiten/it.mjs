@@ -441,6 +441,101 @@ export const SEITEN = [
     quellen: ['arbeitSwiss', 'fedlexAvig', 'fedlexAviv'],
   },
 
+  // ─── Borse di studio (10.12.2026) ─────────────────────────────────────────
+  // Konkordat = concordato sulle borse di studio (CDPE) · Stipendium = borsa di studio · Darlehen = prestito di
+  // studio · Ausbildungszulage = assegno di formazione (LAFam) · AHVV = OAVS · KVG = LAMal.
+  // Senza importi in franchi: figurano solo nell’originale tedesco (`zahlen`).
+  {
+    pfad: 'stipendien',
+    titel: 'Borse di studio: soldi per la formazione',
+    beschreibung:
+      'Chi può ottenere una borsa di studio, quale Cantone è competente e cosa distingue borsa e prestito. Con le regole minime comuni ai Cantoni.',
+    brotkrume: 'Borse di studio',
+    vorspann:
+      'Se i soldi della famiglia non bastano per una formazione, i Cantoni aiutano con sussidi all’istruzione: con <strong>borse di studio</strong>, che non si restituiscono, e con <strong>prestiti</strong>, che si restituiscono. Ogni Cantone ha una propria legge. Ventidue Cantoni si sono accordati su regole minime comuni in un concordato della Conferenza dei direttori cantonali della pubblica educazione (CDPE); <strong>Appenzello Interno, Nidvaldo, Soletta e Svitto</strong> non ne fanno parte. Le regole di questa pagina valgono quindi per i Cantoni concordatari; secondo la CDPE anche gli altri ne applicano molte.',
+    abschnitte: [
+      {
+        titel: 'Chi può ottenere una borsa di studio',
+        absaetze: [
+          'Le borse di studio sono concesse quando i mezzi della persona in formazione, dei suoi genitori e delle altre persone tenute per legge a contribuire non bastano (art. 3 del concordato). Possono presentare una domanda le cittadine e i cittadini svizzeri domiciliati in Svizzera, le straniere e gli stranieri con permesso di domicilio o con permesso di dimora se da cinque anni hanno il diritto di soggiornare in Svizzera, i rifugiati e gli apolidi riconosciuti domiciliati in Svizzera, nonché i cittadini dell’UE e dell’AELS nella misura in cui sono equiparati in virtù dell’accordo sulla libera circolazione (art. 5 cpv. 1 del concordato).',
+          'Chi soggiorna in Svizzera solo per la formazione non ottiene una borsa di studio cantonale (art. 5 cpv. 2 del concordato).',
+        ],
+      },
+      {
+        titel: 'Quale Cantone è competente',
+        absaetze: [
+          'La domanda va presentata al Cantone del <strong>domicilio determinante per le borse di studio</strong> (art. 5 cpv. 3 del concordato). Di regola è il Cantone in cui vivono i genitori, non quello in cui si studia (art. 6 cpv. 1 lett. a del concordato).',
+          'Se dopo una prima formazione che abilita a una professione ha abitato almeno due anni in un Cantone vivendo del proprio lavoro, è competente questo Cantone (art. 6 cpv. 1 lett. d del concordato). Quattro anni di indipendenza finanziaria grazie al proprio lavoro equivalgono a una prima formazione conclusa; valgono come lavoro anche la gestione di un’economia domestica con figli o persone bisognose di cure, il servizio militare e civile e la disoccupazione (art. 7 del concordato).',
+          'Se i genitori di cittadine e cittadini svizzeri vivono all’estero, è competente il Cantone di attinenza; per i rifugiati e gli apolidi riconosciuti i cui genitori vivono all’estero vale il loro domicilio (art. 6 cpv. 1 lett. b e c del concordato). Se i genitori vivono in Cantoni diversi, decide di regola chi ha l’autorità parentale o presso chi si vive principalmente (art. 6 cpv. 2 del concordato). La CDPE elenca gli uffici delle borse di studio di tutti i Cantoni.',
+        ],
+      },
+      {
+        titel: 'Quali formazioni contano',
+        absaetze: [
+          'Come regola minima, i Cantoni concordatari sostengono la prima formazione riconosciuta del livello secondario II, cioè tirocinio, liceo o scuola specializzata, e del livello terziario, cioè scuola universitaria o formazione professionale superiore, oltre alle passerelle e alle offerte transitorie (art. 8 cpv. 1, art. 9 e art. 10 cpv. 1 del concordato). Nel livello terziario il diritto arriva almeno fino al bachelor o a un master consecutivo; conta anche uno studio dopo un diploma della formazione professionale superiore (art. 8 cpv. 2 e 3 del concordato).',
+          'Per una seconda formazione o un perfezionamento i Cantoni <strong>possono</strong> concedere borse di studio, ma non sono obbligati (art. 10 cpv. 2 del concordato). Un Cantone può sostenere anche altre formazioni (art. 9 cpv. 3 del concordato).',
+          'Le borse di studio non premiano i bei voti: occorre soddisfare le condizioni di ammissione e di promozione della propria formazione (art. 11 del concordato). Indirizzo e luogo di studio si scelgono liberamente; se la formazione scelta non è la meno cara, il Cantone può ridurre adeguatamente il contributo (art. 14 cpv. 1 e 3 del concordato).',
+        ],
+      },
+      {
+        titel: 'Borsa o prestito, quanto, per quanto tempo',
+        absaetze: [
+          'Una <strong>borsa di studio</strong> non va restituita, un <strong>prestito</strong> sì (art. 12 cpv. 1 del concordato). Per uno studio una parte del contributo può essere versata come prestito; la borsa deve però costituire almeno due terzi (art. 15 cpv. 4 del concordato).',
+          'Il Cantone calcola l’importo con un budget: spese di formazione e di sostentamento, meno quanto lei e i suoi genitori potete ragionevolmente contribuire; un salario di apprendista può essere computato (art. 17 e 18 cpv. 1 del concordato). Il concordato fissa un importo massimo minimo che ogni Cantone concordatario deve poter concedere, con un supplemento per ogni figlio a carico (art. 15 cpv. 1 e 2 del concordato). Sono regole minime per la legge cantonale, non importi che si ricevono automaticamente.',
+          'Le borse di studio sono versate per tutta la durata della formazione, per le formazioni pluriennali fino a due semestri oltre la durata prevista. Chi cambia formazione una volta non perde il diritto (art. 13 del concordato). Se deve studiare a tempo parziale per motivi sociali, familiari o di salute, la durata si prolunga (art. 16 cpv. 2 del concordato).',
+        ],
+      },
+      {
+        titel: 'Durante il tirocinio: salario, assegno, borsa, premio',
+        absaetze: [
+          'Durante il tirocinio i genitori ricevono al posto dell’assegno per i figli un <strong>assegno di formazione</strong>, fino alla fine della formazione, al più tardi fino alla fine del mese in cui si compiono venticinque anni (art. 3 cpv. 1 lett. b LAFam). La Confederazione fissa l’importo minimo, molti Cantoni versano di più (art. 3 cpv. 2 LAFam); l’atlante dei Cantoni mostra l’importo del suo Cantone. Se lei stesso guadagna in media più della rendita di vecchiaia completa massima dell’AVS, non è più considerato in formazione e l’assegno decade (art. 49bis cpv. 3 OAVS).',
+          'Se i soldi non bastano comunque, può chiedere una borsa di studio; il salario di apprendista può essere computato nel budget (art. 18 cpv. 1 lett. a del concordato).',
+          'Per i giovani adulti in formazione, il Cantone riduce di almeno la metà il premio della cassa malati per i redditi bassi e medi (art. 65 cpv. 1bis LAMal).',
+        ],
+      },
+      {
+        titel: 'Se il Cantone rifiuta',
+        absaetze: [
+          'Legga prima perché il Cantone ha rifiutato. Come e entro quando opporsi alla decisione è regolato dal Cantone; lo chieda all’ufficio delle borse di studio se la decisione non lo indica, e non aspetti.',
+          'Fondazioni e fondi privati possono completare; molti uffici delle borse di studio conoscono tali indirizzi. Nell’app c’è un elenco di repertori, gratuiti e a pagamento separati.',
+          'L’aiuto sociale interviene solo quando altri diritti come le borse di studio sono stati esaminati. La pagina sull’aiuto sociale spiega come è strutturato.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        frage: 'Devo restituire una borsa di studio?',
+        antwort:
+          'Una borsa di studio no, un prestito sì (art. 12 cpv. 1 del concordato). Se il suo Cantone prevede eccezioni, lo dice la sua legge; l’ufficio delle borse di studio la informa.',
+      },
+      {
+        frage: 'Ho più di trent’anni. Sono troppo vecchio?',
+        antwort:
+          'Non per forza. Nei Cantoni concordatari il limite d’età per le borse di studio non può essere inferiore a 35 anni all’inizio della formazione; per i prestiti i Cantoni lo fissano liberamente (art. 12 cpv. 2 e 3 del concordato). Ad Appenzello Interno, Nidvaldo, Soletta e Svitto questa regola minima non si applica; si informi presso l’ufficio delle borse di studio.',
+      },
+      {
+        frage: 'Il reddito dei miei genitori conta anche se sono andato a vivere da solo?',
+        antwort:
+          'Di regola sì. Il Cantone può rinunciarvi in parte se ha venticinque anni, ha concluso una prima formazione e prima della nuova formazione ha vissuto due anni del proprio lavoro (art. 19 del concordato).',
+      },
+      {
+        frage: 'Posso lavorare a lato?',
+        antwort:
+          'Sì. Un certo reddito è possibile senza riduzione. Una riduzione a causa di un guadagno accessorio è possibile se la borsa e le altre entrate superano le spese riconosciute; il Cantone può in ogni caso computare un piccolo contributo proprio (art. 18 cpv. 1 lett. a e cpv. 3 del concordato).',
+      },
+      {
+        frage: 'Ho cambiato formazione. E adesso?',
+        antwort:
+          'Un cambiamento unico non fa perdere il diritto. Per quanto tempo riceve ancora borse di studio dipende dalla nuova formazione; il Cantone può dedurre la durata della prima (art. 13 cpv. 2 del concordato).',
+      },
+      {
+        frage: 'Ci sono borse di studio per una formazione all’estero?',
+        antwort:
+          'È possibile. Occorre che lei soddisfi in linea di principio anche le condizioni di ammissione per una formazione equivalente in Svizzera (art. 14 cpv. 2 del concordato).',
+      },
+    ],
+    quellen: ['edkKonkordat', 'edkStipendien', 'fedlexFamzg', 'fedlexAhvvArt49bis', 'fedlexKvgArt65'],
+  },
   // ─── AVS e pensionamento (16.11.2026) ─────────────────────────────────────
   // LAVS = AHVG · OAVS = AHVV · Cost. = BV · LPP = BVG · OPP 3 = BVV 3 · LADI = AVIG ·
   // LPTD = ÜLG · età di riferimento = Referenzalter · conto individuale (CI) = IK.

@@ -449,6 +449,101 @@ export const SEITEN = [
     quellen: ['arbeitSwiss', 'fedlexAvig', 'fedlexAviv'],
   },
 
+  // ─── Bourses d’études (10.12.2026) ────────────────────────────────────────
+  // Konkordat = concordat sur les bourses d’études (CDIP) · Stipendium = bourse d’études · Darlehen = prêt
+  // d’études · Ausbildungszulage = allocation de formation professionnelle (LAFam) · AHVV = RAVS · KVG = LAMal.
+  // Sans montants en francs : ils figurent seulement dans l’original allemand (`zahlen`).
+  {
+    pfad: 'stipendien',
+    titel: 'Bourses d’études : de l’argent pour la formation',
+    beschreibung:
+      'Qui peut obtenir une bourse d’études, quel canton est compétent et ce qui distingue bourse et prêt. Avec les règles minimales communes aux cantons.',
+    brotkrume: 'Bourses d’études',
+    vorspann:
+      'Si l’argent de la famille ne suffit pas pour une formation, les cantons aident avec des aides à la formation : des <strong>bourses</strong>, que l’on ne rembourse pas, et des <strong>prêts</strong>, que l’on rembourse. Chaque canton a sa propre loi. Vingt-deux cantons se sont mis d’accord sur des règles minimales communes dans un concordat de la Conférence des directeurs cantonaux de l’instruction publique (CDIP) ; <strong>Appenzell Rhodes-Intérieures, Nidwald, Soleure et Schwytz</strong> n’en font pas partie. Les règles de cette page valent donc pour les cantons concordataires ; selon la CDIP, les autres en appliquent aussi beaucoup.',
+    abschnitte: [
+      {
+        titel: 'Qui peut obtenir une bourse',
+        absaetze: [
+          'Des bourses sont accordées lorsque les moyens de la personne en formation, de ses parents et des autres personnes tenues légalement de contribuer ne suffisent pas (art. 3 du concordat). Peuvent déposer une demande les Suissesses et les Suisses domiciliés en Suisse, les étrangères et les étrangers titulaires d’une autorisation d’établissement ou d’une autorisation de séjour s’ils séjournent légalement en Suisse depuis cinq ans, les réfugiés et les apatrides reconnus domiciliés en Suisse, ainsi que les ressortissants de l’UE et de l’AELE dans la mesure où ils sont assimilés en vertu de l’accord sur la libre circulation (art. 5, al. 1, du concordat).',
+          'Qui séjourne en Suisse uniquement pour sa formation n’obtient pas de bourse cantonale (art. 5, al. 2, du concordat).',
+        ],
+      },
+      {
+        titel: 'Quel canton est compétent',
+        absaetze: [
+          'La demande est adressée au canton du <strong>domicile déterminant en matière de bourses</strong> (art. 5, al. 3, du concordat). En règle générale, c’est le canton où vivent les parents, et non celui où vous étudiez (art. 6, al. 1, let. a, du concordat).',
+          'Si, après une première formation qualifiante, vous avez habité au moins deux ans dans un canton en vivant de votre propre travail, c’est ce canton qui est compétent (art. 6, al. 1, let. d, du concordat). Quatre ans d’indépendance financière par votre propre travail équivalent à une première formation achevée ; comptent aussi comme travail la tenue d’un ménage avec des enfants ou des personnes nécessitant des soins, le service militaire et civil ainsi que le chômage (art. 7 du concordat).',
+          'Si les parents de Suissesses et de Suisses vivent à l’étranger, le canton d’origine est compétent ; pour les réfugiés et les apatrides reconnus dont les parents vivent à l’étranger, c’est leur propre domicile qui compte (art. 6, al. 1, let. b et c, du concordat). Si les parents vivent dans des cantons différents, est déterminant en règle générale celui qui a l’autorité parentale ou chez qui vous vivez principalement (art. 6, al. 2, du concordat). La CDIP recense les services des bourses de tous les cantons.',
+        ],
+      },
+      {
+        titel: 'Quelles formations comptent',
+        absaetze: [
+          'Comme règle minimale, les cantons concordataires soutiennent la première formation reconnue du degré secondaire II, c’est-à-dire apprentissage, gymnase ou école de culture générale, et du degré tertiaire, c’est-à-dire haute école ou formation professionnelle supérieure, ainsi que les passerelles et les offres transitoires (art. 8, al. 1, art. 9 et art. 10, al. 1, du concordat). Au degré tertiaire, le droit va au moins jusqu’au bachelor ou à un master consécutif ; des études après un diplôme de la formation professionnelle supérieure comptent également (art. 8, al. 2 et 3, du concordat).',
+          'Pour une deuxième formation ou une formation continue, les cantons <strong>peuvent</strong> accorder des bourses, mais n’y sont pas tenus (art. 10, al. 2, du concordat). Un canton peut aussi soutenir d’autres formations (art. 9, al. 3, du concordat).',
+          'Les bourses ne récompensent pas de bonnes notes : il faut remplir les conditions d’admission et de promotion de sa formation (art. 11 du concordat). Vous choisissez librement l’orientation et le lieu d’études ; si la formation choisie n’est pas la moins chère, le canton peut réduire la contribution de manière appropriée (art. 14, al. 1 et 3, du concordat).',
+        ],
+      },
+      {
+        titel: 'Bourse ou prêt, combien, combien de temps',
+        absaetze: [
+          'Vous ne devez pas rembourser une <strong>bourse</strong>, mais un <strong>prêt</strong>, si (art. 12, al. 1, du concordat). Pour des études, une partie de la contribution peut être versée sous forme de prêt ; la bourse doit toutefois représenter au moins deux tiers (art. 15, al. 4, du concordat).',
+          'Le canton calcule le montant à l’aide d’un budget : frais de formation et d’entretien, moins ce que vous-même et vos parents pouvez raisonnablement apporter ; un salaire d’apprenti peut être pris en compte (art. 17 et 18, al. 1, du concordat). Le concordat fixe un montant maximal minimal que chaque canton concordataire doit pouvoir accorder, avec un supplément par enfant à charge (art. 15, al. 1 et 2, du concordat). Ce sont des règles minimales pour la loi cantonale, pas des montants que l’on reçoit automatiquement.',
+          'Les bourses sont versées pendant toute la durée de la formation, pour les formations de plusieurs années jusqu’à deux semestres au-delà de la durée prévue. Qui change une fois de formation ne perd pas son droit (art. 13 du concordat). Si vous devez étudier à temps partiel pour des raisons sociales, familiales ou de santé, la durée est prolongée (art. 16, al. 2, du concordat).',
+        ],
+      },
+      {
+        titel: 'En apprentissage : salaire, allocation, bourse, prime',
+        absaetze: [
+          'Pendant l’apprentissage, les parents reçoivent à la place de l’allocation pour enfant une <strong>allocation de formation professionnelle</strong>, jusqu’à la fin de la formation, au plus tard jusqu’à la fin du mois de vos vingt-cinq ans (art. 3, al. 1, let. b, LAFam). La Confédération fixe le montant minimal, de nombreux cantons versent davantage (art. 3, al. 2, LAFam) ; l’atlas des cantons montre le montant de votre canton. Si vous gagnez vous-même en moyenne plus que la rente de vieillesse complète maximale de l’AVS, vous n’êtes plus considéré comme en formation et l’allocation tombe (art. 49bis, al. 3, RAVS).',
+          'Si l’argent ne suffit toujours pas, vous pouvez demander une bourse ; le salaire d’apprenti peut être pris en compte dans le budget (art. 18, al. 1, let. a, du concordat).',
+          'Pour les jeunes adultes en formation, le canton réduit de moitié au moins la prime d’assurance-maladie des revenus bas et moyens (art. 65, al. 1bis, LAMal).',
+        ],
+      },
+      {
+        titel: 'Si le canton refuse',
+        absaetze: [
+          'Lisez d’abord pourquoi le canton a refusé. La manière et le délai pour contester la décision sont réglés par le canton ; demandez-les au service des bourses si la décision ne les mentionne pas, et n’attendez pas.',
+          'Des fondations et fonds privés peuvent compléter ; de nombreux services des bourses connaissent de telles adresses. L’application contient une liste de répertoires, gratuits et payants séparés.',
+          'L’aide sociale n’intervient que lorsque d’autres droits comme les bourses ont été examinés. La page sur l’aide sociale explique comment elle est conçue.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        frage: 'Dois-je rembourser une bourse ?',
+        antwort:
+          'Une bourse non, un prêt oui (art. 12, al. 1, du concordat). Si votre canton connaît des exceptions, c’est sa loi qui le dit ; le service des bourses vous renseigne.',
+      },
+      {
+        frage: 'J’ai plus de trente ans. Suis-je trop âgé ?',
+        antwort:
+          'Pas forcément. Dans les cantons concordataires, la limite d’âge pour les bourses ne peut pas être inférieure à 35 ans au début de la formation ; pour les prêts, les cantons la fixent librement (art. 12, al. 2 et 3, du concordat). À Appenzell Rhodes-Intérieures, Nidwald, Soleure et Schwytz, cette règle minimale ne s’applique pas ; renseignez-vous auprès du service des bourses.',
+      },
+      {
+        frage: 'Le revenu de mes parents compte-t-il aussi si j’ai quitté la maison ?',
+        antwort:
+          'En règle générale, oui. Le canton peut y renoncer en partie si vous avez vingt-cinq ans, avez achevé une première formation et avez vécu deux ans de votre propre travail avant la nouvelle formation (art. 19 du concordat).',
+      },
+      {
+        frage: 'Puis-je travailler à côté ?',
+        antwort:
+          'Oui. Un certain revenu est possible sans réduction. Une réduction en raison d’un gain accessoire est possible si la bourse et les autres revenus dépassent les frais reconnus ; le canton peut de toute façon prendre en compte une petite contribution personnelle (art. 18, al. 1, let. a, et al. 3, du concordat).',
+      },
+      {
+        frage: 'J’ai changé de formation. Et maintenant ?',
+        antwort:
+          'Un changement unique ne fait pas perdre le droit. La durée pendant laquelle vous recevez encore des bourses dépend de la nouvelle formation ; le canton peut déduire la durée de la première (art. 13, al. 2, du concordat).',
+      },
+      {
+        frage: 'Existe-t-il des bourses pour une formation à l’étranger ?',
+        antwort:
+          'C’est possible. Il faut que vous remplissiez en principe aussi les conditions d’admission pour une formation équivalente en Suisse (art. 14, al. 2, du concordat).',
+      },
+    ],
+    quellen: ['edkKonkordat', 'edkStipendien', 'fedlexFamzg', 'fedlexAhvvArt49bis', 'fedlexKvgArt65'],
+  },
   // ─── AVS et retraite (16.11.2026) ─────────────────────────────────────────
   // LAVS = AHVG · RAVS = AHVV · Cst. = BV · LPP = BVG · OPP 3 = BVV 3 · LACI = AVIG ·
   // LPtra = ÜLG · âge de référence = Referenzalter · compte individuel (CI) = IK.

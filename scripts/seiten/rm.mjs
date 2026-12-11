@@ -458,6 +458,101 @@ export const SEITEN = [
     quellen: ['arbeitSwiss', 'fedlexAvig', 'fedlexAviv'],
   },
 
+  // ─── Stipendis (10.12.2026) ───────────────────────────────────────────────
+  // TODO(rm): provisorisch, von Claude übersetzt, ungeprüft — Gegenlese durch Muttersprachlerin (Januar 2027).
+  // Stipendium = stipendi · Darlehen = emprest · Konkordat = concordat · Ausbildungszulage = supplement da
+  // scolaziun. Senza imports en francs: quels stattan mo en l’original tudestg (`zahlen`).
+  {
+    pfad: 'stipendien',
+    titel: 'Stipendis: daners per la scolaziun',
+    beschreibung:
+      'Tgi che po survegnir in stipendi, tge chantun ch’è cumpetent e tge che distingua stipendi ed emprest. Cun las reglas minimalas communablas dals chantuns.',
+    brotkrume: 'Stipendis',
+    vorspann:
+      'Sche ils daners da la famiglia na tanschan betg per ina scolaziun, gidan ils chantuns cun contribuziuns da scolaziun: cun <strong>stipendis</strong> che na ston betg vegnir restituids e cun <strong>emprests</strong> che ston vegnir restituids. Mintga chantun ha sia atgna lescha. Ventgadus chantuns èn sa cunvegnids en in concordat da la Conferenza dals directurs chantunals da l’educaziun publica (EDK) davart reglas minimalas communablas; <strong>Appenzell Dadens, Sutsilvania, Soloturn e Sviz</strong> na fan betg part. Las reglas da questa pagina valan perquai per ils chantuns dal concordat; tenor la EDK applitgan er ils auters bleras da quellas.',
+    abschnitte: [
+      {
+        titel: 'Tgi che po survegnir in stipendi',
+        absaetze: [
+          'Stipendis vegnan concedids, sche ils meds da la persuna en scolaziun, da ses geniturs e d’autras persunas ch’èn obligadas da lescha da contribuir na tanschan betg (art. 3 dal concordat). Ina dumonda pon far Svizras e Svizzers cun domicil en Svizra, persunas estras cun permissiun da domicil u cun permissiun da dimora, sch’ellas han dapi tschintg onns il dretg da star en Svizra, fugitivs e persunas senza naziunalitad renconuschids cun domicil en Svizra sco er burgais da la UE e da l’AECL, uschenavant ch’els èn parificads tenor la convenziun davart la libra circulaziun (art. 5 al. 1 dal concordat).',
+          'Tgi ch’è en Svizra mo per la scolaziun na survegn nagin stipendi chantunal (art. 5 al. 2 dal concordat).',
+        ],
+      },
+      {
+        titel: 'Tge chantun ch’è cumpetent',
+        absaetze: [
+          'La dumonda va al chantun dal <strong>domicil decisiv per ils stipendis</strong> (art. 5 al. 3 dal concordat). Per regla è quai il chantun nua che ils geniturs abitan, betg il chantun nua che Vus studegiais (art. 6 al. 1 lit. a dal concordat).',
+          'Sche Vus avais, suenter ina emprima scolaziun che qualifitgescha per ina professiun, abità almain dus onns en in chantun ed avais vivì da Voss agen lavur, è quest chantun cumpetent (art. 6 al. 1 lit. d dal concordat). Quatter onns d’independenza finanziala tras agen lavur valan sco ina emprima scolaziun terminada; sco lavur quintan er l’agen manaschi da chasada cun uffants u persunas che basegnan tgira, il servetsch militar e civil sco er la dischoccupaziun (art. 7 dal concordat).',
+          'Sche ils geniturs da Svizras e Svizzers abitan a l’exteriur, è il chantun d’origin cumpetent; per fugitivs e persunas senza naziunalitad renconuschids, dals quals ils geniturs abitan a l’exteriur, vala lur agen domicil (art. 6 al. 1 lit. b e c dal concordat). Sche ils geniturs abitan en chantuns differents, decida per regla tgi che ha la tgira parentala u tar tgi che Vus vivais principalmain (art. 6 al. 2 dal concordat). La EDK enumerescha ils posts da stipendis da tut ils chantuns.',
+        ],
+      },
+      {
+        titel: 'Tge scolaziuns che quintan',
+        absaetze: [
+          'Sco regla minimala sustegnan ils chantuns dal concordat l’emprima scolaziun renconuschida dal stgalim secundar II, quai vul dir giarsunadi, gimnasi u scola media spezialisada, e dal stgalim terziar, quai vul dir scola auta u furmaziun professiunala superiura, ultra da quai passarellas e purschidas da punt (art. 8 al. 1, art. 9 ed art. 10 al. 1 dal concordat). Sin il stgalim terziar cuntinuescha il dretg almain fin al bachelor u ad in master che sa basa sin quel; er in studi suenter in diplom da la furmaziun professiunala superiura quinta (art. 8 al. 2 e 3 dal concordat).',
+          'Per ina segunda scolaziun u ina furmaziun supplementara <strong>pon</strong> ils chantuns dar stipendis, ma ston betg (art. 10 al. 2 dal concordat). In chantun po er sustegnair autras scolaziuns (art. 9 al. 3 dal concordat).',
+          'Stipendis n’èn betg ina recumpensa per bunas notas: premissa è che Vus ademplias las disposiziuns d’admissiun e da promoziun da Vossa scolaziun (art. 11 dal concordat). La direcziun ed il lieu da studi tschernis Vus liberamain; sche la scolaziun tschernida n’è betg la pli bunmartgada, po il chantun reducir la contribuziun en moda adequata (art. 14 al. 1 e 3 dal concordat).',
+        ],
+      },
+      {
+        titel: 'Stipendi u emprest, quant, quant ditg',
+        absaetze: [
+          'In <strong>stipendi</strong> na stuais Vus betg restituir, in <strong>emprest</strong> gea (art. 12 al. 1 dal concordat). Per in studi po ina part da la contribuziun vegnir pajada sco emprest; il stipendi duai dentant far almain dus terzs (art. 15 al. 4 dal concordat).',
+          'Il chantun quinta l’import cun in budget: custs per la scolaziun e per viver, deducì quai che Vus e Voss geniturs pudais contribuir en moda raschunaivla; ina paja da giarsun po vegnir messa en quint (art. 17, art. 18 al. 1 dal concordat). Il concordat fixescha in import maximal il pli bass permess che mintga chantun dal concordat sto pudair conceder, cun in supplement per mintga uffant che la persuna en scolaziun sto mantegnair (art. 15 al. 1 e 2 dal concordat). Quai èn reglas minimalas per la lescha chantunala, betg imports che insatgi survegn automaticamain.',
+          'Stipendis dat quai durant l’entira durada da la scolaziun, per scolaziuns da plirs onns fin dus semesters sur la durada previsa. Tgi che mida ina giada la scolaziun na perda betg il dretg (art. 13 dal concordat). Sche Vus stuais studegiar a temp parzial per motivs socials, famigliars u da sanadad, sa prolunghescha il temp (art. 16 al. 2 dal concordat).',
+        ],
+      },
+      {
+        titel: 'Durant il giarsunadi: paja, supplement, stipendi, premi',
+        absaetze: [
+          'Durant il giarsunadi survegnan ils geniturs empè dal supplement per uffants in <strong>supplement da scolaziun</strong>, fin a la fin da la scolaziun, il pli tard fin a la fin dal mais che Vus cumplenis ventgatschintg onns (art. 3 al. 1 lit. b FamZG). La Confederaziun fixescha l’import minimal, blers chantuns pajan dapli (art. 3 al. 2 FamZG); l’atlas dals chantuns mussa l’import da Voss chantun. Sche Vus gudagnais sez en media dapli che la renta da vegliadetgna cumpleta maximala da l’AVS, na valais Vus betg pli sco en scolaziun ed il supplement croda davent (art. 49bis al. 3 AHVV).',
+          'Sch’ils daners na tanschan tuttina betg, pudais Vus dumandar in stipendi; la paja da giarsun po vegnir messa en quint en il budget (art. 18 al. 1 lit. a dal concordat).',
+          'Per giuvens creschids en scolaziun reducescha il chantun tar entradas bassas e mesaunas il premi da la cassa da malsauns almain per la mesadad (art. 65 al. 1bis LAMal).',
+        ],
+      },
+      {
+        titel: 'Sch’il chantun refusa',
+        absaetze: [
+          'Legiai l’emprim pertge ch’il chantun ha refusà. Co e fin cura che Vus pudais As defender cunter la decisiun, regla il chantun; dumandai il post da stipendis, sche la decisiun na di betg quai, e n’aspectai betg.',
+          'Fundaziuns e fonds privats pon cumplettar; blers posts da stipendis enconuschan talas adressas. En l’app stat ina glista da registers, gratuits e cun custs separads.',
+          'L’agid social vegn pir, cura ch’auters dretgs sco ils stipendis èn examinads. La pagina davart l’agid social declera co ch’el è construì.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        frage: 'Stoss jau restituir in stipendi?',
+        antwort:
+          'In stipendi na, in emprest gea (art. 12 al. 1 dal concordat). Sche Voss chantun enconuscha excepziuns, stat quai en sia lescha; il post da stipendis dat infurmaziun.',
+      },
+      {
+        frage: 'Jau hai dapli che trenta onns. Sun jau memia vegl?',
+        antwort:
+          'Betg necessariamain. En ils chantuns dal concordat na dastga il limit d’etad per stipendis betg esser sut 35 onns al cumenzament da la scolaziun; per emprests fixeschan ils chantuns quel liberamain (art. 12 al. 2 e 3 dal concordat). En Appenzell Dadens, Sutsilvania, Soloturn e Sviz na vala questa regla minimala betg; dumandai là il post da stipendis.',
+      },
+      {
+        frage: 'Quinta l’entrada da mes geniturs er, sche jau sun ì ord chasa?',
+        antwort:
+          'Per regla gea. Il chantun po renunziar parzialmain a quai, sche Vus avais ventgatschintg onns, avais terminà ina emprima scolaziun ed avais vivì avant la nova scolaziun dus onns da Voss agen lavur (art. 19 dal concordat).',
+      },
+      {
+        frage: 'Dastg jau lavurar sper il studi?',
+        antwort:
+          'Gea. Ina tscherta entrada è pussaivla senza reducziun. Pervia d’in gudogn supplementar po vegnir reducì, sche stipendi ed autras entradas surpassan ils custs renconuschids; ina pitschna contribuziun atgna dastga il chantun en mintga cas metter en quint (art. 18 al. 1 lit. a ed al. 3 dal concordat).',
+      },
+      {
+        frage: 'Jau hai midà la scolaziun. E uss?',
+        antwort:
+          'Ina midada unica na fa betg perder il dretg. Quant ditg che Vus survegnis anc stipendis, sa drizza tenor la nova scolaziun; il chantun po deducir il temp da l’emprima (art. 13 al. 2 dal concordat).',
+      },
+      {
+        frage: 'Datti stipendis per ina scolaziun a l’exteriur?',
+        antwort:
+          'Quai è pussaivel. Premissa è che Vus ademplias per princip er las cundiziuns d’admissiun per ina scolaziun equivalenta en Svizra (art. 14 al. 2 dal concordat).',
+      },
+    ],
+    quellen: ['edkKonkordat', 'edkStipendien', 'fedlexFamzg', 'fedlexAhvvArt49bis', 'fedlexKvgArt65'],
+  },
   // ─── AVS e pensiun (16.11.2026) ───────────────────────────────────────────
   // 🛑 Mit Sorgfalt gebaut, nicht geprüft. Abkürzungen nach dem Französischen: LAVS = AHVG ·
   // RAVS = AHVV · Cst. = BV · LPP = BVG · OPP 3 = BVV 3 · LACI = AVIG · LPtra = ÜLG.

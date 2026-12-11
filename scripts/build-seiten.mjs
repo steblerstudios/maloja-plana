@@ -64,6 +64,8 @@ const WERKZEUG_IN_DER_APP = {
   arbeitslosigkeit: 'alv',
   // E3 (16.11.2026): der Ablauf «Pensionierung».
   'ahv-pensionierung': 'pensionierung',
+  // 10.12.2026: das Werkzeug «Stipendien» (Kurz-Check, Stipendienseite des eigenen Kantons).
+  stipendien: 'stipendien',
   'kantone-im-vergleich': 'praemien',
   // E-A (Wege durch Maloja, 07.11.2026): dieselben Daten wie Kantone im Vergleich, erste Karte ist die Prämie.
   // Politsystem bleibt bei der Startseite: kein Werkzeug rechnet Politik.
@@ -260,8 +262,10 @@ function seiteBauen(seite, sprache) {
   // Feste Sätze aus dem Gesetz (`saetze`, 06.12.2026): steht nur im deutschen Original, die Übersetzungen
   // haben das Feld nicht und behalten den Bundesrecht-Hinweis.
   const saetze = seite.saetze;
-  const kurzhinweis = saetze ? R.kurzhinweisSaetze : bund ? R.kurzhinweisBund : R.kurzhinweis;
-  const vorbehalt = saetze ? R.vorbehaltSaetze : bund ? R.vorbehaltBund : R.vorbehalt;
+  // Feste Zahlen aus einem Konkordat (`zahlen`, /stipendien/, 10.12.2026): ebenfalls nur im deutschen Original.
+  const zahlen = seite.zahlen;
+  const kurzhinweis = zahlen ? R.kurzhinweisZahlen : saetze ? R.kurzhinweisSaetze : bund ? R.kurzhinweisBund : R.kurzhinweis;
+  const vorbehalt = zahlen ? R.vorbehaltZahlen : saetze ? R.vorbehaltSaetze : bund ? R.vorbehaltBund : R.vorbehalt;
   const andere = inhalt.seiten.filter((s) => s.pfad !== seite.pfad);
 
   const abschnitte = seite.abschnitte.map((a) => {
@@ -370,7 +374,8 @@ ${hinweisOben(sprache)}      <h1>${esc(seite.titel)}</h1>
       <p class="vorspann">${seite.vorspann}</p>
 ${istErklaerseite ? `      <p class="hinweis">${esc(kurzhinweis)}${sprache.geprueft
         ? `<br>\n      <strong class="stand">${esc(R.geprueftLabel)}: ${esc(sprache.geprueft)}.</strong>` : ''}${saetze
-        ? `<br>\n      <strong class="stand">${esc(R.saetzeStandLabel)}:</strong> ${esc(saetze.stand)}.` : ''}</p>` : ''}
+        ? `<br>\n      <strong class="stand">${esc(R.saetzeStandLabel)}:</strong> ${esc(saetze.stand)}.` : ''}${zahlen
+        ? `<br>\n      <strong class="stand">${esc(R.zahlenStandLabel)}:</strong> ${esc(zahlen.stand)}.` : ''}</p>` : ''}
 
 ${abschnitte}${kantonsBlock}
 
