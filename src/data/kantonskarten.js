@@ -1789,5 +1789,281 @@ export const KARTEN = {
     "text": "kein kantonaler Mindestlohn"
    }
   }
+ },
+ "stipendien": {
+  "titel": "Stipendienquote",
+  "einheit": "% der Personen in Ausbildung",
+  "anker": "karte-stipendien",
+  "frucht": "haselnuss",
+  "legende": "Anteil der Personen in einer Ausbildung nach der obligatorischen Schule (Lehre, Mittelschule, Hochschule, höhere Berufsbildung), die 2025 ein kantonales Stipendium bezogen haben, nach Wohnkanton. Die Karte zeigt, wie häufig Stipendien sind, nicht, wie viel jemand erhält und nicht, wie grosszügig ein Kanton ist: Manche Kantone geben vielen Menschen kleinere Beträge, andere wenigen grössere. Darum steht in der Tabelle der Median des Stipendiums daneben. Gezählt werden Lernende mit Wohnort in der Schweiz und Studierende, die vor dem Studium in der Schweiz wohnten. Darlehen sind nicht enthalten. Amtliche Kennzahl des BFS.",
+  "quellen": [
+   {
+    "text": "Bundesamt für Statistik (BFS), Bildungsindikatoren, Stipendien: Daten des Indikators, Tabelle T2 «Stipendien nach Wohnkanton», 2025, Stand 06.11.2026",
+    "url": "https://statistik.admin.ch/de/asset/36830465"
+   }
+  ],
+  "ch": "7,1 %",
+  "spannen": [
+   {
+    "s": 1,
+    "text": "2,7 % bis 4,4 %"
+   },
+   {
+    "s": 2,
+    "text": "4,7 % bis 5,5 %"
+   },
+   {
+    "s": 3,
+    "text": "5,7 % bis 8,8 %"
+   },
+   {
+    "s": 4,
+    "text": "9,5 % bis 14,3 %"
+   }
+  ],
+  "werte": {
+   "AG": {
+    "s": 3,
+    "text": "5,7 %"
+   },
+   "AR": {
+    "s": 2,
+    "text": "5,2 %"
+   },
+   "AI": {
+    "s": 1,
+    "text": "3,7 %"
+   },
+   "BL": {
+    "s": 2,
+    "text": "4,8 %"
+   },
+   "BS": {
+    "s": 4,
+    "text": "12,9 %"
+   },
+   "BE": {
+    "s": 1,
+    "text": "3,5 %"
+   },
+   "FR": {
+    "s": 3,
+    "text": "5,9 %"
+   },
+   "GE": {
+    "s": 4,
+    "text": "14,3 %"
+   },
+   "GL": {
+    "s": 2,
+    "text": "4,7 %"
+   },
+   "GR": {
+    "s": 4,
+    "text": "12,0 %"
+   },
+   "JU": {
+    "s": 3,
+    "text": "8,3 %"
+   },
+   "LU": {
+    "s": 1,
+    "text": "3,9 %"
+   },
+   "NE": {
+    "s": 3,
+    "text": "8,4 %"
+   },
+   "NW": {
+    "s": 1,
+    "text": "2,7 %"
+   },
+   "OW": {
+    "s": 1,
+    "text": "2,7 %"
+   },
+   "SH": {
+    "s": 4,
+    "text": "9,5 %"
+   },
+   "SZ": {
+    "s": 3,
+    "text": "6,6 %"
+   },
+   "SO": {
+    "s": 2,
+    "text": "5,4 %"
+   },
+   "SG": {
+    "s": 1,
+    "text": "2,9 %"
+   },
+   "TI": {
+    "s": 3,
+    "text": "8,8 %"
+   },
+   "TG": {
+    "s": 2,
+    "text": "5,5 %"
+   },
+   "UR": {
+    "s": 2,
+    "text": "4,9 %"
+   },
+   "VD": {
+    "s": 4,
+    "text": "11,3 %"
+   },
+   "VS": {
+    "s": 4,
+    "text": "10,9 %"
+   },
+   "ZG": {
+    "s": 1,
+    "text": "4,4 %"
+   },
+   "ZH": {
+    "s": 3,
+    "text": "6,3 %"
+   }
+  }
+ },
+ "ausbildungszulage": {
+  "titel": "Ausbildungszulage",
+  "einheit": "Fr. im Monat je Kind",
+  "anker": "karte-ausbildungszulage",
+  "frucht": "zwetschge",
+  "legende": "Ausbildungszulage 2026 je Kind und Monat, erster Ansatz für Arbeitnehmende. Sie ersetzt ab dem Beginn einer Ausbildung nach der obligatorischen Schule die Kinderzulage, längstens bis zum Ende des Monats, in dem das Kind fünfundzwanzig wird. Das Bundesgesetz legt ein Minimum fest, die Kantone dürfen mehr zahlen. Manche zahlen ab einem bestimmten Alter oder ab dem dritten Kind mehr; das zeigt die Karte nicht. Kantone mit gleichem Betrag stehen in derselben Stufe, darum sind die Stufen nicht gleich gross.",
+  "quellen": [
+   {
+    "text": "Bundesamt für Sozialversicherungen, Arten und Ansätze der Familienzulagen 2026, Stand 1.1.2026",
+    "url": "https://www.bsv.admin.ch/dam/de/sd-web/acU7RgJgeisY/Arten%20und%20Ans%C3%A4tze%20der%20Familienzulagen_2026.pdf"
+   }
+  ],
+  "ch": null,
+  "spannen": [
+   {
+    "s": 1,
+    "text": "268 bis 270"
+   },
+   {
+    "s": 2,
+    "text": "278 bis 290"
+   },
+   {
+    "s": 3,
+    "text": "298 bis 325"
+   },
+   {
+    "s": 4,
+    "text": "330 bis 477"
+   }
+  ],
+  "werte": {
+   "AG": {
+    "s": 2,
+    "text": "278"
+   },
+   "AR": {
+    "s": 2,
+    "text": "280"
+   },
+   "AI": {
+    "s": 3,
+    "text": "298"
+   },
+   "BL": {
+    "s": 1,
+    "text": "268"
+   },
+   "BS": {
+    "s": 3,
+    "text": "325"
+   },
+   "BE": {
+    "s": 3,
+    "text": "310"
+   },
+   "FR": {
+    "s": 3,
+    "text": "325"
+   },
+   "GE": {
+    "s": 4,
+    "text": "415"
+   },
+   "GL": {
+    "s": 1,
+    "text": "268"
+   },
+   "GR": {
+    "s": 2,
+    "text": "290"
+   },
+   "JU": {
+    "s": 3,
+    "text": "325"
+   },
+   "LU": {
+    "s": 1,
+    "text": "268"
+   },
+   "NE": {
+    "s": 3,
+    "text": "320"
+   },
+   "NW": {
+    "s": 3,
+    "text": "311"
+   },
+   "OW": {
+    "s": 1,
+    "text": "270"
+   },
+   "SH": {
+    "s": 2,
+    "text": "290"
+   },
+   "SZ": {
+    "s": 2,
+    "text": "280"
+   },
+   "SO": {
+    "s": 1,
+    "text": "268"
+   },
+   "SG": {
+    "s": 3,
+    "text": "298"
+   },
+   "TI": {
+    "s": 1,
+    "text": "268"
+   },
+   "TG": {
+    "s": 2,
+    "text": "280"
+   },
+   "UR": {
+    "s": 2,
+    "text": "290"
+   },
+   "VD": {
+    "s": 4,
+    "text": "425"
+   },
+   "VS": {
+    "s": 4,
+    "text": "477"
+   },
+   "ZG": {
+    "s": 4,
+    "text": "330"
+   },
+   "ZH": {
+    "s": 1,
+    "text": "268"
+   }
+  }
  }
 };

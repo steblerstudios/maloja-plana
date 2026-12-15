@@ -54,10 +54,11 @@ export const KARTEN_FRUCHT = {
   praemie: 'heidelbeere', lastNachIpv: 'heidelbeere', // Versicherungen
   miete: 'birne', leer: 'birne',                      // Wohnen
   alq: 'haselnuss', mindestlohn: 'haselnuss',         // Arbeit
+  stipendien: 'haselnuss',                            // Arbeit und Ausbildung (10.12.2026)
   alimente: 'zwetschge',                              // Familie, Ausnahme wie Kinderzulage
   el: 'traube',                                       // Vorsorge
   sozialhilfe: 'zwetschge',                           // Behörden
-  steuer: 'zwetschge', kinderzulage: 'zwetschge', kita: 'zwetschge', // Ausnahme, siehe Kopf
+  steuer: 'zwetschge', kinderzulage: 'zwetschge', ausbildungszulage: 'zwetschge', kita: 'zwetschge', // Ausnahme, siehe Kopf
 };
 export const FRUCHT_STUFEN = {
   heidelbeere: { hell: ['#D3DEE9', '#98AFC4', '#6787A5', '#3D5A76'], dunkel: ['#2E3742', '#576A7D', '#86A6C2', '#D3E0EC'] },
@@ -267,6 +268,7 @@ export const KARTE_WERKZEUG = {
   sozialhilfe: { view: 'sozialhilfe', name: 'Sozialhilfe' },
   el: { view: 'ergaenzungsleistungen', name: 'Ergänzungsleistungen' },
   mindestlohn: { view: 'stundenlohn', name: 'Stundenlohn' }, // 14.11.2026
+  stipendien: { view: 'stipendien', name: 'Stipendien' }, // 10.12.2026
 };
 
 // Die Werte zu einer Karte: dieselbe Tabelle wie auf /kantone-im-vergleich/,
@@ -290,6 +292,10 @@ export const LEGENDE = {
   kinderzulage: 'Kinderzulage 2026 je Kind und Monat, erster Ansatz für Arbeitnehmende. Viele Kantone zahlen ab einem bestimmten Alter oder ab dem dritten Kind mehr; das zeigt die Karte nicht. Kantone mit gleichem Betrag stehen in derselben Stufe, darum sind die Stufen nicht gleich gross. [[q:bsvFamz]]',
   kita: `Höchster Steuerabzug für die Betreuung von Kindern durch Dritte, Steuerjahr 2026, je Kind. Für ${KITA_NICHT_VERGLICHEN.map((k) => de.cantons[k]).join(' und ')} ist nur der Wert 2025 ausgewiesen; dort ist der Abzug auf die Elternbeiträge an die Betreuung begrenzt, die Zahl ist also kein fester Höchstbetrag. [[q:estvKantonsblaetter]] [[q:estvDrittbetreuung]]`,
   alimente: `Höchster Betrag, den der Kanton je Kind und Monat vorschiesst, wenn Kinderalimente nicht bezahlt werden. ${ALIMENTE_GEKOPPELT.length} Kantone koppeln den Betrag an die höchste AHV-Waisenrente und stehen darum gleich hoch (${EBENEN.alimente.fmt(1008)} Franken, Stand 2026); bei mehreren steht der Betrag nicht im Gesetz, sondern folgt aus dieser Kopplung. Ob und wie viel jemand erhält, hängt in den meisten Kantonen von Einkommen und Vermögen ab; die Regeln sind je Kanton verschieden. ${KANTONE.filter((x) => ATLAS_DATEN.alimente[x].einheit).map((x) => `${de.cantons[x]} rechnet ${ATLAS_DATEN.alimente[x].einheit.replace(/^pro /, 'je ').replace(/ und Monat$/, '')}, nicht je Kind. `).join('')}${KANTONE.filter((x) => ATLAS_DATEN.alimente[x].sicher === false).length ? `Nicht gesichert ist der Betrag für ${und(KANTONE.filter((x) => ATLAS_DATEN.alimente[x].sicher === false).map((x) => `den Kanton ${de.cantons[x]}`))}.` : ''}`.trim(),
+  // 10.12.2026 (Erklärseite /stipendien/): Ausbildungszulage aus derselben BSV-Tabelle wie die Kinderzulage.
+  ausbildungszulage: 'Ausbildungszulage 2026 je Kind und Monat, erster Ansatz für Arbeitnehmende. Sie ersetzt ab dem Beginn einer Ausbildung nach der obligatorischen Schule die Kinderzulage, längstens bis zum Ende des Monats, in dem das Kind fünfundzwanzig wird. Das Bundesgesetz legt ein Minimum fest, die Kantone dürfen mehr zahlen. Manche zahlen ab einem bestimmten Alter oder ab dem dritten Kind mehr; das zeigt die Karte nicht. Kantone mit gleichem Betrag stehen in derselben Stufe, darum sind die Stufen nicht gleich gross. [[q:bsvFamz]]',
+  // 10.12.2026, mit Lesehilfe nach dem Konzept (Fachprüfung 06.12.2026): Quote ist nicht Grosszügigkeit.
+  stipendien: 'Anteil der Personen in einer Ausbildung nach der obligatorischen Schule (Lehre, Mittelschule, Hochschule, höhere Berufsbildung), die 2025 ein kantonales Stipendium bezogen haben, nach Wohnkanton. Die Karte zeigt, wie häufig Stipendien sind, nicht, wie viel jemand erhält und nicht, wie grosszügig ein Kanton ist: Manche Kantone geben vielen Menschen kleinere Beträge, andere wenigen grössere. Darum steht in der Tabelle der Median des Stipendiums daneben. Gezählt werden Lernende mit Wohnort in der Schweiz und Studierende, die vor dem Studium in der Schweiz wohnten. Darlehen sind nicht enthalten. Amtliche Kennzahl des BFS. [[q:bfsStip]]',
   mindestlohn: 'Kantone mit einem gesetzlichen Mindestlohn, Stand 2026. Die Farbe zeigt nur, ob es einen gibt, nicht, wie hoch er ist. Ausnahmen, etwa für Lernende, regelt jeder Kanton selbst.',
 };
 
@@ -327,6 +333,12 @@ const BLOECKE_ATLAS = {
   'FIG:alimente': (ctx) => karte(ctx, 'alimente', {
     legende: LEGENDE.alimente,
     nachher: werteTabelle('valimente', 'Vorschuss je Kanton als Tabelle, mit Stand und Quelle') }),
+  'FIG:ausbildungszulage': (ctx) => karte(ctx, 'ausbildungszulage', {
+    legende: LEGENDE.ausbildungszulage,
+    nachher: werteTabelle('vausbildungszulage', 'Ausbildungszulage je Kanton als Tabelle') }),
+  'FIG:stipendien': (ctx) => karte(ctx, 'stipendien', {
+    legende: LEGENDE.stipendien,
+    nachher: werteTabelle('vstipendien', 'Stipendienquote und Median je Kanton als Tabelle') }),
   'FIG:mindestlohn': (ctx) => karteMindestlohn(ctx),
   'FIG:feiertage': () => feiertageBlock(),
   'FIG:alq': (ctx) => karte(ctx, 'alq', {
@@ -385,7 +397,7 @@ const BEFUNDE_ABSCHNITT = {
 export const BRILLEN = [
   { id: 'person', name: 'Person', frage: 'Was bedeutet der Wohnkanton für mich?',
     text: 'Prämie, Steuern und was Familien erhalten oder abziehen können. Die Karten zeigen Durchschnitte je Kanton, nicht Ihre eigene Lage; die rechnet Maloja mit Ihren Angaben.',
-    karten: ['praemie', 'lastNachIpv', 'steuer', 'kinderzulage', 'kita', 'alimente'] },
+    karten: ['praemie', 'lastNachIpv', 'steuer', 'kinderzulage', 'ausbildungszulage', 'kita', 'alimente'] },
   { id: 'firma', name: 'Firma', frage: 'Wie sieht es für die Mitarbeitenden am Standort aus?',
     text: 'Miete, Wohnungsmarkt, Arbeitslosenquote, Mindestlohn sowie Kinderzulage und Kita-Abzug. Es sind Werte je Kanton; einen Standortentscheid ersetzen sie nicht.',
     karten: ['miete', 'leer', 'alq', 'mindestlohn', 'kinderzulage', 'kita'] },
@@ -393,8 +405,8 @@ export const BRILLEN = [
     text: 'Prämienlast nach der Verbilligung, Sozialhilfe, Ergänzungsleistungen (EL), Arbeitslosigkeit und Leerwohnungen im Kanton. Dazu die <a href="#befunde">Befunde</a>.',
     karten: ['lastNachIpv', 'sozialhilfe', 'el', 'alq', 'leer'] },
   { id: 'stiftung', name: 'Stiftung oder Verein', frage: 'Wo beziehen viele Menschen Unterstützung?',
-    text: 'Sozialhilfe, Ergänzungsleistungen, Arbeitslosenquote und Prämienlast nach der Verbilligung. Ein hoher Anteil zeigt, wo mehr Menschen Unterstützung beziehen, nicht, wo sie mehr nützt.',
-    karten: ['sozialhilfe', 'el', 'alq', 'lastNachIpv'] },
+    text: 'Sozialhilfe, Ergänzungsleistungen, Arbeitslosenquote, Prämienlast nach der Verbilligung und Stipendien. Ein hoher Anteil zeigt, wo mehr Menschen Unterstützung beziehen, nicht, wo sie mehr nützt.',
+    karten: ['sozialhilfe', 'el', 'alq', 'lastNachIpv', 'stipendien'] },
 ];
 
 // ─── Brillen als Filter, ohne Skript (A, Brückenstück 09.11.2026) ────────────
@@ -465,7 +477,7 @@ export const KANTONSATLAS = {
   pfad: 'kantonsatlas',
   titel: 'Kantonsatlas: die 26 Kantone auf der Karte',
   beschreibung:
-    'Prämie, Steuern, Miete, Familie, Arbeit und Unterstützung: zwölf Karten der Schweizer Kantone, mit Quelle und Stand, ohne Rangliste.',
+    'Prämie, Steuern, Miete, Familie, Arbeit, Ausbildung und Unterstützung: vierzehn Karten der Schweizer Kantone, mit Quelle und Stand, ohne Rangliste.',
   brotkrume: 'Kantonsatlas',
   kicker: 'Kantonsatlas',
   inhaltTitel: 'Inhalt',
@@ -519,6 +531,8 @@ export const KANTONSATLAS = {
       html: `
         <p>Die Kinderzulage beträgt 2026 in allen Kantonen mindestens {{v.kinderzulage.tief}} Franken im Monat. Bei den Steuern lassen sich die Kosten für Kita, Tagesfamilie oder Hort bis zu einer Grenze abziehen, die fast jeder Kanton selbst festlegt.</p>
 <!--FIG:kinderzulage-->
+        <p>Sobald ein Kind nach der obligatorischen Schule eine Ausbildung beginnt, etwa eine Lehre, tritt die Ausbildungszulage an die Stelle der Kinderzulage. Sie beträgt 2026 in allen Kantonen mindestens {{v.ausbildungszulage.tief}} Franken im Monat. Was sonst noch Geld für die Ausbildung bringt, erklärt die Seite <a href="/stipendien/">Stipendien</a>.</p>
+<!--FIG:ausbildungszulage-->
 <!--FIG:kita-->
         <p class="leise">Ein tiefer Abzug sagt noch nicht, was Betreuung kostet: Das hängt auch davon ab, wie stark Kanton und Gemeinde die Plätze verbilligen.</p>
         <p>Werden Kinderalimente nicht bezahlt, kann der Kanton sie vorschiessen und das Geld danach beim Elternteil einfordern, der sie schuldet. Wie viel er höchstens vorschiesst, legt jeder Kanton selbst fest.</p>
@@ -533,6 +547,9 @@ export const KANTONSATLAS = {
         <p class="leise">Wer keine Stelle hat, aber nicht beim RAV gemeldet ist, fehlt in dieser Zahl. Es ist ein Monatswert, der saisonal schwankt.</p>
         <p>Einen Mindestlohn für die ganze Schweiz gibt es nicht. ${Object.keys(MINDESTLOHN).length} Kantone haben einen eigenen festgelegt.</p>
 <!--FIG:mindestlohn-->
+        <p>Reicht das Geld der Familie für eine Ausbildung nicht, helfen die Kantone mit Stipendien. 2025 bezogen in der ganzen Schweiz {{v.stipendien.ch}} der Personen in einer Ausbildung nach der obligatorischen Schule ein Stipendium, zwischen {{v.stipendien.tief}} {{v.stipendien.tiefName}} und {{v.stipendien.hoch}} {{v.stipendien.hochName}}. [[q:bfsStip]]</p>
+<!--FIG:stipendien-->
+        <p class="leise"><strong>Vorbehalt:</strong> Die Quote zeigt, wer ein Stipendium bezieht, nicht, wer Anspruch hätte; wer kein Gesuch stellt, fehlt. Woran die Unterschiede zwischen den Kantonen liegen, ist hier nicht untersucht. Wer ein Stipendium bekommen kann und welcher Kanton zuständig ist, erklärt die Seite <a href="/stipendien/">Stipendien</a>.</p>
 <!--FIG:feiertage-->`,
     },
     {
@@ -561,6 +578,9 @@ export const KANTONSATLAS = {
     // Rechtsprüfung 06.11.2026: Die BFS-Geodaten stehen unter «OPEN-BY» (freie Nutzung,
     // Quellenangabe mit Autor, Titel und Link Pflicht). swiss-maps (BSD-3-Clause) hat sie
     // aufbereitet. swisstopo nicht nennen: als Rechteinhaber nicht belegt.
+    // Stipendien (10.12.2026): xlsx per curl geladen (SHA-256 0750c6f7…), Werte erzeugt, nicht abgetippt;
+    // Blatt T2 «Stipendien nach Wohnkanton, 2025», Stand 06.11.2026 (docs/entscheide/erklaerseite-stipendien-2026-12.md).
+    { key: 'bfsStip', herausgeber: 'Bundesamt für Statistik (BFS), Bildungsindikatoren', titel: 'Stipendien: Daten des Indikators, Tabelle T2 «Stipendien nach Wohnkanton»', datum: '2025, Stand 06.11.2026', url: 'https://statistik.admin.ch/de/asset/36830465', belegt: 'Bezügerinnen und Bezüger von Stipendien in % der Personen in nachobligatorischer Ausbildung und Median des Stipendiums je Bezügerin und Bezüger, je Kanton und Schweiz; Quellen BFS STIP, SDL, SHIS-studex', amtlich: true },
     { key: 'karte', herausgeber: 'Bundesamt für Statistik (BFS), GEOSTAT', titel: 'Generalisierte Gemeindegrenzen: Geodaten', datum: 'Stand 2021; freie Nutzung, Quellenangabe Pflicht (OPEN-BY)', url: 'https://statistik.admin.ch/de/asset/15724821', belegt: 'Grenzen der Kantone und der grossen Seen, Grundlage der Karten', amtlich: true },
     // Mindestlohn (14.11.2026): Beträge aus src/data/lohnCheck.js, Quellen wie in der Atlas-Vorschau.
     { key: 'mlGe', herausgeber: 'République et canton de Genève', titel: 'Montant et calcul du salaire minimum', datum: 'gelesen 14.11.2026', url: 'https://www.ge.ch/appliquer-salaire-minimum-genevois/montant-calcul-du-salaire-minimum', belegt: '24.59 Fr. pro Stunde seit 1.1.2026, jährliche Anpassung an die Teuerung', amtlich: true },
