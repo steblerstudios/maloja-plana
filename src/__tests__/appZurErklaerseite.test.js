@@ -21,7 +21,7 @@ const t = createT({ de }, 'de', 'sie');
 
 describe('Werkzeuge verlinken ihre Erklärseite', () => {
   it('sieben Werkzeuge, je eine Erklärseite, die es gibt', () => {
-    expect(ERKLAERSEITE).toEqual({ sozialhilfe: '/sozialhilfe/', tax: '/steuern/', premium: '/praemienverbilligung/', praemien: '/krankenkasse/', ergaenzungsleistungen: '/ergaenzungsleistungen/', alv: '/arbeitslosigkeit/', pensionierung: '/ahv-pensionierung/' });
+    expect(ERKLAERSEITE).toEqual({ sozialhilfe: '/sozialhilfe/', tax: '/steuern/', premium: '/praemienverbilligung/', praemien: '/krankenkasse/', ergaenzungsleistungen: '/ergaenzungsleistungen/', alv: '/arbeitslosigkeit/', pensionierung: '/ahv-pensionierung/', stipendien: '/stipendien/' });
     for (const pfad of Object.values(ERKLAERSEITE)) {
       expect(fs.existsSync(path.resolve(process.cwd(), 'public', pfad.slice(1), 'index.html')), pfad).toBe(true);
     }
@@ -50,9 +50,9 @@ describe('Werkzeuge verlinken ihre Erklärseite', () => {
     const atlas = fs.readFileSync(path.resolve(process.cwd(), 'public', 'kantonsatlas', 'index.html'), 'utf8');
     const WERKZEUGE = [['PraemienOrientierung.jsx', 'praemien'], ['PremiumSubsidy.jsx', 'premium'], ['TaxCalculator.jsx', 'tax'],
       ['MietzinsOrientierung.jsx', 'mietzins'], ['AlvRechner.jsx', 'alv'], ['SozialhilfeView.jsx', 'sozialhilfe'], ['Ergaenzungsleistungen.jsx', 'ergaenzungsleistungen'],
-      ['Stundenlohn.jsx', 'stundenlohn']]; // Stundenlohn seit 14.11.2026
+      ['Stundenlohn.jsx', 'stundenlohn'], ['StipendienView.jsx', 'stipendien']]; // Stundenlohn seit 14.11.2026, Stipendien seit 10.12.2026
 
-    it('acht Werkzeuge, jedes Ziel ist eine Karte, die auf der Seite steht', () => {
+    it('neun Werkzeuge, jedes Ziel ist eine Karte, die auf der Seite steht', () => {
       expect(Object.keys(KANTONSKARTE).sort()).toEqual(WERKZEUGE.map(([, v]) => v).sort());
       for (const ziel of Object.values(KANTONSKARTE)) {
         expect(ziel, ziel).toMatch(/^\/kantonsatlas\/#karte-[a-z]+$/);
@@ -99,7 +99,7 @@ describe('Werkzeuge verlinken ihre Erklärseite', () => {
       for (const [href] of alle.flatMap((z) => z.seiten)) expect(fs.existsSync(path.resolve(process.cwd(), 'public', href.slice(1), 'index.html')), href).toBe(true);
       const karten = alle.flatMap((z) => z.karten);
       // Wohnen seit 20.11.2026 ohne Atlas-Links: Miete und Leerwohnungen stehen als Bilder im Kapitel (Dreier-Set).
-      expect(karten.length).toBe(8);
+      expect(karten.length).toBe(10); // +2 seit 10.12.2026: Stipendienquote, Ausbildungszulage
       for (const [href, name] of karten) expect(kopf(href.split('#')[1]), href).toBe(name);
     });
 

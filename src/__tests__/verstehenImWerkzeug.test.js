@@ -288,7 +288,7 @@ describe('Erst beim Aufklappen geladen', () => {
   // Ausgeweitet 09.11.2026 abends: jedes Werkzeug mit einer Karte in VERSTEHEN zeigt den Block, mit seinem Kanton.
   const WERKZEUGE = [['PraemienOrientierung.jsx', 'praemien'], ['PremiumSubsidy.jsx', 'premium'], ['TaxCalculator.jsx', 'tax'],
     ['MietzinsOrientierung.jsx', 'mietzins'], ['AlvRechner.jsx', 'alv'], ['SozialhilfeView.jsx', 'sozialhilfe'], ['Ergaenzungsleistungen.jsx', 'ergaenzungsleistungen'],
-    ['Stundenlohn.jsx', 'stundenlohn']];
+    ['Stundenlohn.jsx', 'stundenlohn'], ['StipendienView.jsx', 'stipendien']]; // Stipendien seit 10.12.2026
   it('jede Ansicht in VERSTEHEN hat ein Werkzeug, und umgekehrt', () => {
     expect(WERKZEUGE.map(([, v]) => v).sort()).toEqual(Object.keys(VERSTEHEN).sort());
   });

@@ -35,6 +35,8 @@ const A = {
   kita: lies('kita_abzug'),
   alimente: lies('alimente'),
   feiertage: lies('feiertage'),
+  // Stipendien 2025 (10.12.2026): BFS-Bildungsindikator «Stipendien nach Wohnkanton», aus der xlsx erzeugt.
+  stipendien: lies('stipendien'),
 };
 export { A as ATLAS_DATEN };
 
@@ -79,6 +81,14 @@ export const EBENEN = {
   // verschieden (`jahr`), VD nicht gesichert (`sicher: false`, Befund B1) — beides steht in der Tabelle.
   alimente: { titel: 'Alimentenbevorschussung', einheit: 'Fr. im Monat je Kind, höchstens', kurz: 'Höchster Vorschuss',
     wert: (k) => A.alimente[k].chf, ch: null, fmt: fr, quelle: 'alimente', nurAtlas: true }, // Quellen je Kanton nur auf /kantonsatlas/
+  // Ausbildungszulage 2026 (10.12.2026, Erklärseite /stipendien/ Teil «Lehre»): dieselbe BSV-Tabelle wie die
+  // Kinderzulage (familienzulagen.json, Feld `ausb`), erster Ansatz. Gesetzliches Minimum: FamZG Art. 5 Abs. 2.
+  ausbildungszulage: { titel: 'Ausbildungszulage', einheit: 'Fr. im Monat je Kind', kurz: 'Ausbildungszulage',
+    wert: (k) => A.famz[k].ausb, ch: null, fmt: fr, quelle: 'bsvFamz', nurAtlas: true },
+  // Stipendienquote 2025 (10.12.2026): Bezügerinnen und Bezüger von Stipendien in % der Personen in
+  // nachobligatorischer Ausbildung, nach Wohnkanton. Amtliche Kennzahl des BFS, keine eigene Rechnung.
+  stipendien: { titel: 'Stipendienquote', einheit: '% der Personen in Ausbildung', kurz: 'Stipendienquote',
+    wert: (k) => A.stipendien[k].q, ch: A.stipendien.CH.q, fmt: (n) => pz(n), quelle: 'bfsStip', nurAtlas: true },
 };
 
 // Stand und wichtigster Vorbehalt je Zahl, für die Punktstreifen, die zuerst
@@ -292,6 +302,9 @@ export const BLOECKE_VERGLEICH = {
   'TAB:vkita': () => tabelle(['kita'], { caption: 'Höchster Abzug für Kinderbetreuung durch Dritte, Steuerjahr 2026, in Franken je Kind',
     zusatz: (k) => (k === null ? 'Hinweis' : KITA_NICHT_VERGLICHEN.includes(k) ? 'Wert 2025, auf Elternbeiträge begrenzt' : '') }),
   'TAB:valq': () => tabelle(['alq'], { caption: 'Arbeitslosenquote September 2026' }),
+  'TAB:vstipendien': () => tabelle(['stipendien'], { caption: 'Stipendienquote 2025: Anteil der Personen in Ausbildung nach der obligatorischen Schule, die ein Stipendium beziehen, nach Wohnkanton. Daneben der Median des Stipendiums je Bezügerin und Bezüger',
+    zusatz: (k) => (k === null ? 'Median, Fr. im Jahr' : fr(A.stipendien[k].median)) }),
+  'TAB:vausbildungszulage': () => tabelle(['ausbildungszulage'], { caption: 'Ausbildungszulage 2026 je Kind und Monat (erster Ansatz), in Franken' }),
   'TAB:valimente': () => tabelle(['alimente'], { caption: 'Höchster Vorschuss für Kinderalimente je Kind und Monat, in Franken',
     zusatz: (k) => (k === null ? 'Stand und Hinweis'
       : `${A.alimente[k].jahr}${A.alimente[k].einheit ? ` · ${A.alimente[k].einheit}` : ''}${A.alimente[k].sicher === false ? ' · <strong>nicht gesichert</strong>' : ''} [[q:alimente${k}]]`) }),

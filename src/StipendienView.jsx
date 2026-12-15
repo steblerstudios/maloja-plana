@@ -11,6 +11,7 @@ import { PanelTitle } from './components/Heading.jsx';
 import { ExternerLink } from './components/ExternerLink.jsx';
 import { StatusForm } from './components/StatusForm.jsx';
 import { linkStil } from './components/PrimaryButton.jsx';
+import { ErklaerseiteLink, VerstehenImWerkzeug } from './components/ErklaerseiteLink.jsx';
 
 // Ergebnis-Marker des Berechtigungs-Checks: eigene FORM je Ton, damit sich
 // „Ja / Nein / Vielleicht" auch OHNE Farbe (Schwarzweiss-Modus) unterscheiden —
@@ -135,6 +136,10 @@ export const StipendienView = ({ palette, t, data, onNavigate }) => {
     // Checkliste bei Ablehnung
     React.createElement(PanelTitle, { palette, style: panelMargin }, t('stip.checklistTitle')),
     ['checklist1', 'checklist2', 'checklist3', 'checklist4'].map(k => li(t('stip.' + k), k)),
+
+    // 10.12.2026: «Ihr Kanton auf der Karte» (Stipendienquote) und der Weg zur Erklärseite /stipendien/.
+    React.createElement(VerstehenImWerkzeug, { palette, t, view: 'stipendien', kanton: canton }),
+    React.createElement(ErklaerseiteLink, { palette, t, view: 'stipendien' }),
 
     // Crosslink: weiter zu den offiziellen Behörden-Links
     onNavigate && React.createElement('button', {
