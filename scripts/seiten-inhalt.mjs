@@ -48,6 +48,22 @@ export const BASIS = 'https://malojaplana.ch';
 // gegengelesen hat. Zuletzt: Fachprüfung + Rechtsprüfung am 20.09.2026; Gruppe D am 11.11.2026.
 export const GEPRUEFT = 'November 2026';
 
+// Ein Datum je Seite (Entscheid Stebler Studios, 08.12.2026, Protokoll
+// docs/entscheide/erklaerseite-vorsorge-2026-12.md): Eine Seite, die später
+// oder einzeln geprüft wurde, trägt am Eintrag `geprueft: 'Dezember 2026'`.
+// Ohne Eintrag gilt das gemeinsame Datum der Sprache (`sprache.geprueft`,
+// für Deutsch = GEPRUEFT).
+//
+// Zwei Riegel:
+// - Ist die Sprache nicht freigegeben (`sprache.geprueft` null), steht gar kein
+//   Datum — auch dann nicht, wenn die Seite eines trägt. Sonst behauptete eine
+//   ungelesene Übersetzung eine Prüfung.
+// - Das Feld gilt nur in der Sprache, in deren Datei es steht. Ein Datum am
+//   deutschen Eintrag sagt, wann der deutsche Inhalt geprüft wurde, nicht wann
+//   eine Übersetzung gegengelesen wurde. Darum wird es nicht hinübergereicht.
+export const pruefdatum = (seite, sprache) =>
+  sprache.geprueft ? (seite.geprueft || sprache.geprueft) : null;
+
 // Geprüfte amtliche Quellen. Beim Ergänzen: erst Gegenprobe, dann eintragen.
 //
 // ─── SPRACHEN DER QUELLEN, gemessen 21.09.2026 ──────────────────────────────
