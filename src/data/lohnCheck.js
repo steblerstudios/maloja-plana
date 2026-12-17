@@ -28,7 +28,9 @@ const MINDESTLOHN_JE_JAHR = {
     // annualmente secondo l'indice nazionale dei prezzi al consumo"). Dass der Wert 2026
     // unverändert blieb, liegt nur daran, dass die LIK-Veränderung Nov.2025/Nov.2024
     // 0.0 % betrug — richtiges Ergebnis, falsche Begründung. Also: jährlich prüfen.
-    TI: { chfStunde: 20.00, indexiert: true },
+    // `obergrenze`: höchster Branchensatz (Decreto esecutivo 11.12.2025, Spanne 20.00–20.50) — nur für
+    // den Nutzertext «je nach Branche bis …», nie für ein Urteil.
+    TI: { chfStunde: 20.00, obergrenze: 20.50, indexiert: true },
   },
   // Werte 2027, eingetragen 14.11.2026. Nur, was der Kanton selbst veröffentlicht hat:
   //   GE 24.73 — ge.ch «Montant et calcul du salaire minimum»: «Il s'élèvera à 24.73 fr. en 2027»
@@ -50,7 +52,13 @@ const MINDESTLOHN_JE_JAHR = {
   //     tra una soglia inferiore di 20.50 franchi e una soglia superiore di 21.00 franchi»; Decreto
   //     «pubblicato sul Bollettino ufficiale del 9 ottobre 2026 ed entra in vigore il 1° gennaio 2027».
   //     https://www4.ti.ch/fileadmin/DFE/DE-USML/salario_minimo/20261012_-_FAQ_salario_minimo.pdf
-  //     Wie 2026 der konservative untere Wert. Den Erlass-Text selbst (PDF) nicht gelesen.
+  //     Wie 2026 der konservative untere Wert; `obergrenze` 21.00 = oberer Satz der Spanne, nur für den
+  //     Nutzertext. Erlass selbst gelesen von der Swiss-Precision-Prüfung 17.12.2026 (BU 2026 n. 34 vom
+  //     9.10.2026, S. 331–332): Art. 2 hebt den Decreto vom 11.12.2025 auf, Art. 3 «entra in vigore il
+  //     1° gennaio 2027»; Anhang je NOGA-Branche (45 von 87 Branchen bei 21.00, 30 bei 20.50).
+  //     `indexiert: false`: Die Spannen 2027 (20.50–21.00), 2028 (21.00–21.50) und 2029 (21.75–22.25)
+  //     legt das Gesetz fest; erst ab 1.1.2030 Anpassung nach dem LIK (FAQ USML Frage 4). Die Spannen
+  //     2028/2029 sind hier bewusst NICHT eingetragen — erst, wenn der Erlass je Branche vorliegt.
   // Noch nicht veröffentlicht (gemessen 17.12.2026): JU. jura.ch nennt weiter 21.40 «depuis le 1er
   // juillet 2024», ohne Wort zu 2027; das Gesetz lässt die Anpassung ins Ermessen der Regierung. Für JU
   // greift ab 1.1.2027 der Jahres-Riegel. LOHNCHECK_DATA_VERSION bleibt darum 2026.
@@ -58,7 +66,7 @@ const MINDESTLOHN_JE_JAHR = {
     GE: { chfStunde: 24.73, indexiert: true },
     NE: { chfStunde: 21.52, indexiert: true },
     BS: { chfStunde: 22.50, indexiert: true },
-    TI: { chfStunde: 20.50, indexiert: true },
+    TI: { chfStunde: 20.50, obergrenze: 21.00, indexiert: false },
   },
 };
 
@@ -91,7 +99,8 @@ export const LOHNCHECK_DATA_VERSION = '2026';
 
 // ─── Jahres-Riegel ───────────────────────────────────────────────────────────
 // Die Beträge oben sind für ihr `jahr` amtlich belegt, und vier der fünf Kantone passen
-// jährlich an (GE/NE/BS/TI `indexiert: true`). Ab dem 01.01. des Folgejahres rechnet die App
+// jährlich an (GE/NE/BS `indexiert: true`; TI 2027–2029 mit gesetzlich festen Spannen, die sich jedes
+// Jahr ändern). Ab dem 01.01. des Folgejahres rechnet die App
 // darum nicht still mit den alten Sätzen weiter — weder «ok» noch «unter dem Mindestlohn» —,
 // sondern sagt, dass die Werte für das laufende Jahr nicht belegt sind (Status
 // 'jahrNichtBelegt'). Gleiches Muster wie `jahrVorbei` in config/kantonsModell.js (IPV).
@@ -125,12 +134,13 @@ function nichtBelegt(kanton, ml, heute) {
 //  · **GE hat DREI Sätze, nicht einen:** 24.59 allgemein · **18.07** Landwirtschaft/
 //    Floriculture (Art. 39K al. 2) · Ferienjobs Studierender (Art. 39K al. 3, NEU in Kraft
 //    08.04.2026 nach der Volksabstimmung vom 08.03.2026). Der Code kennt nur den höchsten.
-//    Bei TI wurde bewusst der UNTERE Wert genommen (20.00) — bei GE steht der obere.
+//    Bei TI wurde bewusst der UNTERE Wert genommen (2026: 20.00, 2027: 20.50) — bei GE steht der obere.
 //    ⚠️ Fürs Wieder-Einschalten am Volltext klären: Die Ferienjob-Regel wird uneinheitlich
 //    referiert — teils als 75 % des Satzes (~18.44, max. 60 Tage/Jahr), teils als GANZE
 //    Ausnahme. Beides spricht fürs Ruhen; der Nutzertext sagt nur generisch „Ferienjobs".
 //  · **Ferien-/Feiertagszuschläge:** alle fünf definieren den Boden ohne Ferienzuschlag:
-//    GE Art. 39K al. 5 · TI Decreto 11.12.2025 · JU · NE LEmpl Art. 32d Abs. 3 (RSN 813.10,
+//    GE Art. 39K al. 5 · TI Decreto 11.12.2025 (2026) bzw. 7.10.2026, Anhang (ab 2027, ausdrücklich
+//    auch ohne Feiertagsentschädigung 3.60 %) · JU · NE LEmpl Art. 32d Abs. 3 (RSN 813.10,
 //    État au 1.1.2026: Ferien- UND Feiertagsentschädigung «non comprises») · BS MiLoG § 3
 //    Abs. 1 (SG 812.200, Stand 1.7.2022: «Zusätzlich ist der gesetzliche Ferienzuschlag
 //    geschuldet» — nur Ferien; Feiertage in BS nicht belegt, das Amt verlangt nur den
@@ -330,7 +340,8 @@ export function pruefeStundenlohn(monatslohnChf, stundenProWoche, kanton, einkom
   // Über dem VOLLEN Boden ist die Unterschreitung arithmetisch ausgeschlossen — ohne
   // Basis- und ohne 13.-Frage.
   if (lohnStunde >= ml.chfStunde) {
-    return { ...base, status: 'ok', mindestStunde: ml.chfStunde, jahr: ml.jahr };
+    // `obergrenze` nur, wo der Satz nach Branche gestuft ist (TI) — für den Satz «je nach Branche bis …».
+    return { ...base, status: 'ok', mindestStunde: ml.chfStunde, jahr: ml.jahr, ...(ml.obergrenze ? { obergrenze: ml.obergrenze } : {}) };
   }
 
   // Mit 13.: zwischen reduziertem (×12/13) und vollem Boden ist der Lohn qualifiziert

@@ -7,8 +7,9 @@
 // beantwortet, bleibt als Frage stehen — sie wird nicht mit einer Annahme zugedeckt.
 //
 // Warum der Grundlohn so wichtig ist: die kantonalen Mindestlöhne gelten OHNE Ferienzuschlag; ohne
-// Feiertagszuschlag ist nur für NE belegt (LEmpl Art. 32d Abs. 3). GE/TI/JU: an der Quelle offen
-// (Fachprüfung 19.10.2026) — die Rechnung zieht den Feiertagszuschlag ohnehin nie ab (sichere Seite). Wer
+// Feiertagszuschlag ist für NE belegt (LEmpl Art. 32d Abs. 3) und für TI ab 2027 (Decreto esecutivo
+// 7.10.2026, Anhang: Ferien- UND Feiertagsentschädigung 3.60 % kommen bei Stundenlohn hinzu). GE/JU: an
+// der Quelle offen (Fachprüfung 19.10.2026) — die Rechnung zieht den Feiertagszuschlag ohnehin nie ab (sichere Seite). Wer
 // «25 Fr. alles inklusive» verdient, hat in Wahrheit einen tieferen Grundlohn — genau den muss
 // man vergleichen. Der Feiertagszuschlag wird nie aus dem Betrag herausgerechnet.
 //
@@ -58,9 +59,10 @@ export const FERIEN_MIN_WOCHEN_BIS_20 = 5;
 // Arbeitgeber (UVV Art. 13 Abs. 1).
 export const NBU_MIN_WOCHENSTUNDEN = 8;
 
-// Tessin: der Mindestlohn ist nach Branche gestuft, 20.00 bis 20.50 (Decreto esecutivo 11.12.2025,
-// RL 843.620; data/lohnCheck.js führt den unteren Wert 20.00).
-export const TI_MINDESTLOHN_OBERGRENZE = 20.5;
+// Tessin: der Mindestlohn ist nach Branche gestuft. Unterer Satz und Obergrenze stehen je Jahr in
+// data/lohnCheck.js (2026: 20.00–20.50, Decreto 11.12.2025 · 2027: 20.50–21.00, Decreto 7.10.2026).
+// Bis 17.12.2026 stand hier eine feste `TI_MINDESTLOHN_OBERGRENZE = 20.5` ohne Jahr — ab 1.1.2027
+// hätte der Text «je nach Branche bis 20.50» gesagt (Befund swiss-precision-pruefer 17.12.2026).
 
 // Liest «25.50», «25,50», «1'200» — alles andere (Text, negativ, leer) ergibt 0.
 export const lies = (v) => {
@@ -103,7 +105,7 @@ function lesart(betrag, satzFerien, satzFeiertag, dreizehnter, inklusive, mitZus
 }
 
 // Mindestlohn am Grundlohn: in allen fünf Kantonen gilt der Mindestlohn OHNE Ferienzuschlag —
-// GE LIRT Art. 39K Abs. 5 · TI Decreto esecutivo 11.12.2025 · JU (data/lohnCheck.js, «Ferien-/
+// GE LIRT Art. 39K Abs. 5 · TI Decreto esecutivo 11.12.2025 (2026) bzw. 7.10.2026, Anhang (ab 2027) · JU (data/lohnCheck.js, «Ferien-/
 // Feiertagszuschläge») · NE LEmpl Art. 32d Abs. 3 (Ferien- und Feiertagsentschädigung nicht
 // eingerechnet) · BS MiLoG § 3 Abs. 1 («Zusätzlich ist der gesetzliche Ferienzuschlag
 // geschuldet»). Der Feiertagszuschlag wird hier nie aus dem Betrag herausgerechnet. Ohne Wochenstunden rechnet `pruefeStundenlohn` mit einer Stunde:

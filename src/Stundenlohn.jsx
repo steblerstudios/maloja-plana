@@ -6,7 +6,7 @@ import { CANTON_CODES, getCantonName } from './config/kantonPLZ.js';
 import { lohnStelleSatz } from './data/lohnRechtsstellen.js';
 import { betrag } from './utils/geld.js';
 import { ErklaerseiteLink, VerstehenImWerkzeug } from './components/ErklaerseiteLink.jsx';
-import { stundenlohnRechnen, stundenlohnErgebnis, lies, ARTEN, FERIEN_FORMEN, ANTWORTEN, TI_MINDESTLOHN_OBERGRENZE } from './utils/stundenlohn.js';
+import { stundenlohnRechnen, stundenlohnErgebnis, lies, ARTEN, FERIEN_FORMEN, ANTWORTEN } from './utils/stundenlohn.js';
 
 // «Was steht mir im Stundenlohn zu?» — Wunsch Stebler Studios 25.09.2026.
 // Flächen: A Anstellung · B Lohn · C Ferien und Zuschläge · D die Rechnung · E Einordnung
@@ -105,7 +105,7 @@ export const Stundenlohn = ({ palette, t, data, onUpdateData, onNavigate }) => {
     switch (b.status) {
       // Tessin: gestufter Mindestlohn — «ok» heisst nur: über dem tiefsten Satz.
       case 'ok': return vorsatz + (e.kanton === 'TI'
-        ? t('stundenlohnView.ml_okTI', { grund, mindest: zahlText(b.mindestStunde), jahr: b.jahr, obergrenze: zahlText(TI_MINDESTLOHN_OBERGRENZE) })
+        ? t('stundenlohnView.ml_okTI', { grund, mindest: zahlText(b.mindestStunde), jahr: b.jahr, obergrenze: zahlText(b.obergrenze ?? b.mindestStunde) })
         : t('stundenlohnView.ml_ok', { grund, mindest: zahlText(b.mindestStunde), kanton: kantonName, jahr: b.jahr }));
       case 'konformMit13': return vorsatz + t('stundenlohnView.ml_konformMit13', { grund, mindest: zahlText(b.mindestStunde), reduziert: zahlText(b.reduzierterBoden), kanton: kantonName })
         // Die Basler Besonderheit (13. nur bei anteiliger Auszahlung) gehört nur zu Basel-Stadt.

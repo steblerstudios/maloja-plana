@@ -181,6 +181,23 @@ describe('Mindestlohn-Jahres-Riegel', () => {
       expect(s).toContain('Ufficio dell’ispettorato del lavoro');
       expect(s).not.toContain('amtlich belegt');
     });
+
+    // Befund swiss-precision-pruefer 17.12.2026: die Obergrenze stand als feste Zahl (20.50) ohne Jahr.
+    const seiteMitLohn = (kanton, betrag) => renderToStaticMarkup(React.createElement(Stundenlohn, {
+      palette, t, onUpdateData: () => {},
+      data: { finanzen: { stundenlohnRechner: { betrag, wochenstunden: '42', kanton, ferienForm: 'dazu', dreizehnter: 'nein', feiertag: 'nein' } } },
+    })).replace(/<[^>]+>/g, ' ').replace(/&#x27;/g, "'").replace(/\s+/g, ' ');
+
+    it('Tessin «ok»: Obergrenze je Jahr — Dezember 2026 bis 20.50, ab 2027 bis 21.00', () => {
+      zeit('2026-12-20T10:00:00');
+      const dez = seiteMitLohn('TI', '20.80');
+      expect(dez).toContain('Je nach Branche liegt er bis CHF 20.50');
+      zeit('2027-01-05T10:00:00');
+      const jan = seiteMitLohn('TI', '20.80');
+      expect(jan).toContain('Stand 2027');
+      expect(jan).toContain('Je nach Branche liegt er bis CHF 21.00');
+      expect(jan).not.toContain('bis CHF 20.50');
+    });
   });
 
   describe('Hinweistext in allen fünf Sprachen', () => {
