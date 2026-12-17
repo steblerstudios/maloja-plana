@@ -1,6 +1,7 @@
 import React from 'react';
 import { AblaufContainer, AblaufStep, AblaufLink, EreignisFrist, AblaufFooter, ablaufStyles, AblaufWarnung } from './AblaufSchale.jsx';
 import { plusTage } from './utils/fristen.js';
+import { ErklaerseiteLink } from './components/ErklaerseiteLink.jsx';
 
 // Die Miete steigt — geführter Ablauf, gebaut 21.11.2026 auf Wunsch von Stebler Studios
 // (Lücke im Kapitel Wohnen: nichts zur laufenden Miete). Gleiche Bauweise wie «Wohnung gekündigt».
@@ -41,7 +42,9 @@ export const MieteSteigt = ({ palette, t, onNavigate }) => {
         labelKey: 'mieteSteigt.fristLabel', hinweisKey: 'mieteSteigt.fristHinweis', vorbeiKey: 'mieteSteigt.fristVorbei',
         art: 'frist', buttonKey: 'mieteSteigt.step1Button', doneKey: 'mieteSteigt.step1Done', calendarKey: 'mieteSteigt.step1CalendarLink',
         reminderTitle: t('mieteSteigt.reminderTitle'), category: 'admin',
-      })
+      }),
+      // Erklärseite Mieten (07.12.2026): Rückweg zur Seite, wie im Ablauf Pensionierung.
+      React.createElement(ErklaerseiteLink, { palette, t, view: 'mietesteigt' })
     ),
     React.createElement(AblaufStep, { palette, title: t('mieteSteigt.step2Title') },
       React.createElement('p', { style: s.stepText }, t('mieteSteigt.step2Text')),

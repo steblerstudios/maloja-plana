@@ -64,6 +64,8 @@ const WERKZEUG_IN_DER_APP = {
   arbeitslosigkeit: 'alv',
   // E3 (16.11.2026): der Ablauf «Pensionierung».
   'ahv-pensionierung': 'pensionierung',
+  // Mieten (07.12.2026): der Rechner «Mietbeiträge»; die beiden Abläufe stehen als Knöpfe in den Teilen.
+  mieten: 'mietzins',
   'kantone-im-vergleich': 'praemien',
   // E-A (Wege durch Maloja, 07.11.2026): dieselben Daten wie Kantone im Vergleich, erste Karte ist die Prämie.
   // Politsystem bleibt bei der Startseite: kein Werkzeug rechnet Politik.
@@ -231,7 +233,11 @@ function schichtAbschnitt(a, sprache) {
     const z = inhalt.seiten.find((s) => s.pfad === p) || HINTERGRUND.find((h) => h.pfad === p);
     if (!z) throw new Error(`Weg zu unbekannter Seite ${p}`);
     return `<a class="weg" href="${pfadIntern(z.pfad, sprache)}"><span aria-hidden="true">→</span> ${esc(z.brotkrume)}</a>`;
-  }).join('');
+  }).join('') +
+  // Knöpfe in die App an einem Teil (Mieten, Entscheid Stebler Studios 06.12.2026): [Ansicht, Text]. Gleiche
+  // Adresse wie «Beispiel ansehen» — ohne Code das Beispiel, mit Code die eigene App (seiten-ziele.mjs).
+  (a.app || []).map(([view, text]) =>
+    `<a class="weg" href="${esc(appBeispiel(view))}"><span aria-hidden="true">→</span> ${esc(text)}</a>`).join('');
   // Verweise (Karten zu den Themen) sind selbst das Bild, wenn kein eigenes da ist.
   const karten = !a.bild && a.verweise ? `<ul class="weiter">\n${a.verweise.map((p) => {
     const z = inhalt.seiten.find((s) => s.pfad === p);
@@ -257,8 +263,10 @@ function seiteBauen(seite, sprache) {
   // Seiten zu reinem Bundesrecht (EL, ALV, AHV) tragen einen eigenen Hinweis: dort gelten Fristen und
   // Altersgrenzen überall gleich (Rechtsprüfung 16.11.2026). Das Merkmal steht nur im deutschen Original.
   const bund = !!(SEITEN.find((s) => s.pfad === seite.pfad) || {}).bundesrecht;
-  const kurzhinweis = bund ? R.kurzhinweisBund : R.kurzhinweis;
-  const vorbehalt = bund ? R.vorbehaltBund : R.vorbehalt;
+  // Eine Seite kann eigene Hinweise tragen (Mieten, Rechtsprüfung 06.12.2026: Privatrecht, keine «Verfügung»,
+  // strenge Fristen). Dann gelten ihre, in jeder Sprache aus dem Eintrag dieser Sprache.
+  const kurzhinweis = seite.kurzhinweis || (bund ? R.kurzhinweisBund : R.kurzhinweis);
+  const vorbehalt = seite.vorbehalt || (bund ? R.vorbehaltBund : R.vorbehalt);
   const andere = inhalt.seiten.filter((s) => s.pfad !== seite.pfad);
 
   const abschnitte = seite.abschnitte.map((a) => {

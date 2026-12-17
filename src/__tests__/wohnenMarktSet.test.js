@@ -30,7 +30,9 @@ describe('Dreier-Set Wohnen', () => {
     expect(QUELLE).toMatch(/key: 'leer'[\s\S]*?HaeuserRang[\s\S]*?HaeuserRang/);
     expect(QUELLE).toMatch(/import\('\.\.\/\.\.\/data\/kantonskarten\.js'\)/);
   });
-  it('am Kapitelende keine Atlas-Links mehr für Wohnen', () => {
-    expect(ZUM_VERSTEHEN.wohnen.karten).toEqual([]);
+  // Entscheid Stebler Studios 08.12.2026 («Ja, Karten zusätzlich», Sitzung «Umziehen»): am Kapitelende wieder die
+  // Atlas-Links Miete und Leerwohnungsziffer, zusätzlich zu den Bildern im Kapitel.
+  it('am Kapitelende die Atlas-Links Miete und Leerwohnungsziffer', () => {
+    expect(ZUM_VERSTEHEN.wohnen.karten.map(([href]) => href)).toEqual(['/kantonsatlas/#karte-miete', '/kantonsatlas/#karte-leer']);
   });
 });

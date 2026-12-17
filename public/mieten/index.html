@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Strenger als die App-CSP: hier läuft gar kein Skript, und es gibt keine
+       Fremdressourcen. JSON-LD ist kein ausführbares Skript und braucht kein
+       script-src. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <!-- ERZEUGT — nicht von Hand bearbeiten.
+       Quelle: scripts/seiten-inhalt.mjs
+       Sprachen + Freigabe: scripts/seiten-sprachen.mjs
+       Generator: scripts/build-seiten.mjs
+       Neu bauen:  node scripts/build-seiten.mjs
+       Prüfen:     node scripts/build-seiten.mjs --pruefen -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <!-- Freigegeben: diese Sprache ist gegengelesen und darf indexiert werden. -->
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Stebler Studios">
+  <meta name="theme-color" content="#F2F2F0">
+  <title>Mieten: Kündigung, Mieterhöhung und Mietbeiträge — Maloja Plana</title>
+  <meta name="description" content="Was bei einer Kündigung oder Mieterhöhung gilt, warum die Frist von 30 Tagen zählt und wo es Hilfe an die Miete gibt. Eine Einordnung ohne Beträge.">
+  <link rel="canonical" href="https://malojaplana.ch/mieten/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Mieten: Kündigung, Mieterhöhung und Mietbeiträge">
+  <meta property="og:description" content="Was bei einer Kündigung oder Mieterhöhung gilt, warum die Frist von 30 Tagen zählt und wo es Hilfe an die Miete gibt. Eine Einordnung ohne Beträge.">
+  <meta property="og:url" content="https://malojaplana.ch/mieten/">
+  <meta property="og:image" content="https://malojaplana.ch/og-image.png">
+  <meta property="og:locale" content="de_CH">
+  <meta property="og:site_name" content="Maloja Plana">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mieten: Kündigung, Mieterhöhung und Mietbeiträge">
+  <meta name="twitter:description" content="Was bei einer Kündigung oder Mieterhöhung gilt, warum die Frist von 30 Tagen zählt und wo es Hilfe an die Miete gibt. Eine Einordnung ohne Beträge.">
+  <meta name="twitter:image" content="https://malojaplana.ch/og-image.png">
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/lexend-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://malojaplana.ch/mieten/#webpage",
+        "url": "https://malojaplana.ch/mieten/",
+        "name": "Mieten: Kündigung, Mieterhöhung und Mietbeiträge",
+        "description": "Was bei einer Kündigung oder Mieterhöhung gilt, warum die Frist von 30 Tagen zählt und wo es Hilfe an die Miete gibt. Eine Einordnung ohne Beträge.",
+        "inLanguage": "de-CH",
+        "isPartOf": {
+          "@id": "https://malojaplana.ch/#website"
+        },
+        "publisher": {
+          "@id": "https://malojaplana.ch/#org"
+        },
+        "about": {
+          "@id": "https://malojaplana.ch/#app"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://malojaplana.ch/mieten/#krume",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Maloja Plana",
+            "item": "https://malojaplana.ch/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Mieten",
+            "item": "https://malojaplana.ch/mieten/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://malojaplana.ch/mieten/#faq",
+        "isPartOf": {
+          "@id": "https://malojaplana.ch/mieten/#webpage"
+        },
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Darf ich weniger zahlen, wenn ich die Erhöhung für falsch halte?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ohne Anfechtung gilt die Erhöhung ab dem Termin, und wer weniger zahlt, gerät in Rückstand (OR Art. 257d). Wer innert 30 Tagen anficht, zahlt während des Verfahrens die bisherige Miete weiter (OR Art. 270e). Die Differenz zur Seite zu legen ist vorsichtig, falls die Erhöhung bestätigt wird."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Muss ich nach einer Kündigung sofort ausziehen?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In der Regel nicht: Das Mietverhältnis endet auf den Termin, auf den gekündigt wurde; eine zu kurz bemessene Kündigung gilt auf den nächsten Termin (OR Art. 266a Abs. 2). Mit einer Erstreckung kann es länger werden (OR Art. 272). Nach einer Kündigung wegen Zahlungsrückstand ist die Frist kurz, und eine Erstreckung ist ausgeschlossen (OR Art. 257d Abs. 2, 272a)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Was kostet das Verfahren bei der Schlichtungsbehörde?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Bei Wohnungsmieten werden im Schlichtungsverfahren keine Gerichtskosten erhoben. Eine eigene Anwältin oder einen eigenen Anwalt zahlen Sie selbst (ZPO Art. 113). Vor Gericht können Kosten entstehen."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Wir stehen zu zweit im Mietvertrag. Was gilt?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Eine Erhöhung fechten Sie gemeinsam an, und alle unterschreiben; ficht nur eine Person an, kann die Erhöhung trotzdem gültig werden (BGE 136 III 431). Eine Kündigung darf eine Person auch allein anfechten, wenn sie die übrigen Mitmietenden mit ins Verfahren nimmt (BGE 140 III 598)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Ich will selbst kündigen. Was gilt?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Bei Wohnungen gilt schriftlich eine Frist von drei Monaten auf einen ortsüblichen Termin, sofern der Vertrag keine längere Frist oder keinen anderen Termin vorsieht; bei der Familienwohnung braucht es die ausdrückliche Zustimmung der Ehe- oder eingetragenen Partnerin oder des Partners (OR Art. 266a, 266c, 266l, 266m). Wohnungsabgabe und Kaution gehören zum Umzug."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Gilt das auch für mein Einfamilienhaus?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Die Ausnahme für luxuriöse Wohnungen und grosse Einfamilienhäuser betrifft nur die Höhe der Miete (OR Art. 253b, VMWG Art. 2). Kündigungsschutz und Erstreckung gelten auch dort. Im Zweifel wahren Sie die 30 Tage und fragen bei der Schlichtungsbehörde nach."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Wer hilft mir?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Die Schlichtungsbehörde berät in Mietsachen (ZPO Art. 201). Der Mieterinnen- und Mieterverband ist ein Interessenverband der Mietenden; er berät, teils nur Mitglieder. Bei Geldsorgen berät der Sozialdienst der Gemeinde."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    *{ margin:0; padding:0; box-sizing:border-box }
+    @font-face{ font-family:'Lexend'; src:url('/fonts/lexend-latin-400-normal.woff2') format('woff2');
+      font-weight:400; font-display:swap }
+    @font-face{ font-family:'Lexend'; src:url('/fonts/lexend-latin-600-normal.woff2') format('woff2');
+      font-weight:600; font-display:swap }
+    /* Gruppe E, Gestaltung B (12.11.2026): Titel in Hanken Grotesk wie die Startseite (Brand Book §3),
+       die Datei liegt schon unter /fonts/. Alles andere bleibt Lexend. */
+    @font-face{ font-family:'Hanken Grotesk'; src:url('/fonts/hanken-grotesk-latin-600-normal.woff2') format('woff2');
+      font-weight:600; font-display:swap }
+    /* Gestaltung C: ein Gold, ein Leise-Ton — dieselben Werte wie website/index.html.
+       --sand ist die Fläche (Knopf), --sand-tief die Schrift (Links), hell 7A5F30, dunkel C4A06A. */
+    :root{ --bg:#F2F2F0; --flaeche:#FBFBFA; --text:#24262A; --leise:#575B61;
+           --rand:#E0DDD8; --sand:#C4A06A; --sand-tief:#7A5F30; --auf-sand:#2A2620 }
+    @media (prefers-color-scheme: dark){
+      :root{ --bg:#22211F; --flaeche:#2A2927; --text:#E8E6E1; --leise:#A8A5A0;
+             --rand:#3A3936; --sand:#C4A06A; --sand-tief:#C4A06A; --auf-sand:#2A2620 }
+      html{ color-scheme:dark }
+    }
+    body{ background:var(--bg); color:var(--text); line-height:1.65;
+      font-family:'Lexend',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+      -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; font-kerning:normal }
+    .rahmen{ max-width:680px; margin:0 auto; padding:0 24px }
+    a{ color:var(--sand-tief); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:2px }
+    /* Hover ohne Farbwechsel: Salbei #7E9F8C hatte auf #F2F2F0 nur 2.6:1 (WCAG 1.4.3 verlangt 4.5:1).
+       Die Rückmeldung kommt über die dickere Unterstreichung. */
+    a:hover{ text-decoration-thickness:2px }
+    header{ padding:24px 0 0 }
+    /* Gruppe D (11.11.2026): Trefferfläche ≥ 44 px. Gruppe E, C: Bildmarke 28 px wie auf der Startseite. */
+    .marke{ display:inline-flex; align-items:center; gap:10px; min-height:44px; font-weight:600; text-decoration:none;
+      font-size:16px; color:var(--text) }
+    .marke svg{ height:28px; width:auto; flex:none }
+    nav.krume{ font-size:13px; color:var(--leise); margin-top:16px }
+    main{ padding:8px 0 16px }
+    /* Gestaltung B: Grössen nur von der Skala 13 · 15 · 16 · 19 · 23 · 28 · 36 (Brand Book §7a). */
+    h1, h2, h3{ font-family:'Hanken Grotesk','Lexend',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-weight:600 }
+    h1{ font-size:36px; line-height:1.2; margin:16px 0 12px; letter-spacing:-0.015em }
+    .vorspann{ font-size:19px; color:var(--text); margin-bottom:8px }
+    h2{ font-size:23px; line-height:1.3; margin:48px 0 12px; letter-spacing:-0.005em }
+    h3{ font-size:19px; line-height:1.35; margin:24px 0 8px }
+    p{ margin-bottom:16px }
+    ul{ margin:0 0 16px 24px } li{ margin-bottom:8px }
+    /* Gestaltung D: Karte 12 px Ecke, innen 32 (am Handy 24), Abstand 32. */
+    .karte{ background:var(--flaeche); border:1px solid var(--rand); border-radius:12px;
+      padding:32px; margin:32px 0 }
+    .karte p:last-child{ margin-bottom:0 }
+    .weiter{ list-style:none; margin:16px 0 0; padding:0 }
+    .weiter li{ margin-bottom:12px }
+    .weiter a{ font-weight:600; text-decoration:none }
+    .weiter a:hover{ text-decoration:underline }
+    .weiter span{ display:block; font-size:15px; color:var(--leise); font-weight:400 }
+    /* Knopf 10 px Ecke, 44 px hoch (Brand Book §7a, «6 px» überholt am 06.11.). */
+    .knopf{ display:inline-flex; align-items:center; min-height:44px; background:var(--sand); color:var(--auf-sand);
+      text-decoration:none; padding:12px 24px; border-radius:10px; font-weight:600; font-size:15px; margin-top:4px }
+    .knopf:hover{ filter:brightness(1.05) }
+    .hinweis{ font-size:13px; color:var(--leise); margin:0 0 4px }
+    .leise{ font-size:13px; color:var(--leise) }
+    .vorbehalt{ font-size:15px; color:var(--leise); border-left:2px solid var(--rand);
+      padding-left:16px; margin:32px 0 }
+    footer{ border-top:1px solid var(--rand); margin-top:48px; padding:24px 0 64px;
+      font-size:13px; color:var(--leise) }
+    footer a{ color:var(--leise) }
+    /* Tippziele 44 px ohne neue Zeilenhöhe (Gruppe E, U8): Polster an Inline-Links verändert die Zeile nicht,
+       vergrössert aber die Fläche. 13 px Schrift × 1.65 ≈ 21 px + 2 × 12 px = 45 px. Wie footer a der Startseite. */
+    footer a, nav.krume a{ padding:12px 2px }
+    .marke{ padding:12px 0; margin:-12px 0 }
+    footer p{ margin-bottom:8px }
+    /* Sprachumschalter — leise, am Ende, nie als Hauptnavigation. */
+    footer .sprachen{ margin-top:16px }
+    footer .sprachen a{ text-decoration:underline }
+    footer .sprachen span[aria-current]{ color:var(--text); font-weight:600 }
+    /* Nur sichtbar, solange eine Sprache nicht gegengelesen ist. Ruhig, aber
+       nicht übersehbar: wer hier liest, soll wissen, woran er ist. Hinweisstreifen: 6 px (kleinste Rolle). */
+    .entwurf{ border:1px solid var(--sand); border-radius:6px; padding:12px 16px;
+      margin-bottom:24px; font-size:15px; color:var(--leise); background:var(--flaeche) }
+    /* Nach der Freigabe: nur noch die Angabe, welche Fassung gilt. Leise. */
+    .verbindlich{ margin-bottom:24px; font-size:13px; color:var(--leise) }
+    /* Kantonsliste auf der Hauptseite: zweispaltig, solange Platz ist (24 Einträge). */
+    ul.kantone{ columns:2; column-gap:32px }
+    ul.kantone li{ break-inside:avoid }
+    @media (max-width:600px){ h1{ font-size:28px } .vorspann{ font-size:16px } h2{ font-size:19px; margin-top:32px }
+      .karte{ padding:24px } ul.kantone{ columns:1 } }
+    :root{ --heidel:#6787A5; --heidel-text:#4A6A88; --heidel-hauch:#E9EEF3 }
+    @media (prefers-color-scheme: dark){ :root{ --heidel:#86A6C2; --heidel-text:#8CAAC6; --heidel-hauch:#2A3038 } }
+    .sr-only{ position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+    .schicht-bild{ margin:14px 0 0 } .schicht-bild .abb{ margin:0 }
+    .schicht-kurz{ font-size:20px; line-height:1.45; margin:16px 0 10px; font-weight:500 }
+    details.schicht-mehr{ border-top:1px solid var(--rand); border-bottom:1px solid var(--rand); margin:14px 0 }
+    details.schicht-mehr > summary{ padding:12px 0; min-height:44px; box-sizing:border-box; color:var(--heidel-text); font-weight:600; cursor:pointer }
+    details.schicht-mehr[open] > summary{ border-bottom:1px solid var(--rand); margin-bottom:6px }
+    nav.wege{ display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 0 }
+    a.weg{ display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 16px; border:1px solid var(--rand);
+           border-radius:10px; background:var(--flaeche); text-decoration:none; font-size:15px; color:var(--text) }
+    a.weg:hover{ border-color:var(--heidel) } a.weg span{ color:var(--heidel-text) }
+    .kern{ background:var(--flaeche); border:1px solid var(--rand); border-radius:16px; padding:16px 18px }
+    .kern .paar{ display:flex; flex-wrap:wrap; gap:8px 40px } .kern .paar p{ margin:0; font-size:15px }
+    .kern .zahl{ display:block; font-family:'Hanken Grotesk','Lexend',sans-serif; font-size:44px; font-weight:700; line-height:1.1; color:var(--heidel-text); margin:0 }
+    .kern .unter{ font-size:14px; color:var(--leise); margin:6px 0 0 }
+    ul.stab{ list-style:none; margin:0; padding:0 }
+    ul.stab li{ display:grid; grid-template-columns:minmax(0,9em) minmax(0,1fr) 4.5em; gap:10px; align-items:center; padding:5px 0; font-size:15px }
+    ul.stab li i{ display:block; height:12px; border-radius:3px; background:var(--heidel); -webkit-print-color-adjust:exact; print-color-adjust:exact }
+    ul.stab li b{ font-weight:400; text-align:right; font-variant-numeric:tabular-nums }
+    .zeit{ list-style:none; margin:0; padding:16px 18px; display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px }
+    .kern .zeit{ padding:10px 0 0 }
+    ul.chips{ display:flex; flex-wrap:wrap; gap:8px; list-style:none; margin:0; padding:0 }
+    ul.chips li{ margin:0; border:1px solid var(--rand); background:var(--bg); border-radius:10px; padding:6px 12px; font-size:15px }
+    .kern .dann{ font-family:'Hanken Grotesk','Lexend',sans-serif; font-size:20px; font-weight:600; color:var(--heidel-text); margin:12px 0 0 }
+    .formel{ display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:8px 10px; margin:0 }
+    @media (max-width:600px){ .formel{ grid-template-columns:1fr } .formel .op{ text-align:center } }
+    .formel .glied{ border:1px solid var(--rand); background:var(--bg); border-radius:10px; padding:8px 12px; font-size:15px }
+    .formel .glied strong{ display:block; font-family:'Hanken Grotesk','Lexend',sans-serif; color:var(--heidel-text) }
+    .formel .op{ font-size:20px; color:var(--leise) }
+    .irrtum{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin:0; padding:0; list-style:none }
+    .irrtum li{ background:var(--flaeche); border:1px solid var(--rand); border-radius:16px; padding:14px 16px }
+    .irrtum .falsch{ display:block; color:var(--leise); text-decoration:line-through; text-decoration-thickness:1.5px }
+    .irrtum .richtig{ display:block; margin-top:6px; font-weight:600 }
+    .zeit li{ border-top:3px solid var(--heidel); padding:8px 0 0 }
+    .zeit .jahr{ display:block; hyphens:auto; overflow-wrap:break-word; font-family:'Hanken Grotesk','Lexend',sans-serif; font-size:24px; font-weight:700; color:var(--heidel-text) }
+    .zeit .was{ font-size:15px }
+    @media (forced-colors:active){ ul.stab li i{ background:CanvasText; forced-color-adjust:none } .zeit li{ border-top-color:CanvasText } }
+  </style>
+</head>
+<body>
+  <div class="rahmen">
+    <header>
+      <a class="marke" href="/"><svg viewBox="0 0 500 540" aria-hidden="true"><path d="M 0 190 C 0 169 7 152 22 138 L 89 78 C 102 66 119 65 131 78 C 177 122 206 136 270 153 C 299 163 321 172 302 193 C 284 208 228 224 182 242 C 128 264 92 294 92 330 L 92 467 C 92 529 0 529 0 468 Z" fill="currentColor"/><path d="M 176 92 L 265 7 C 278 -4 294 -3 307 10 L 392 110 C 405 101 421 96 434 110 L 479 154 C 493 168 500 186 500 205 L 500 280 C 455 234 433 196 379 175 C 335 157 282 143 240 127 C 216 118 194 105 176 92 Z" fill="currentColor"/><path d="M 200 331 C 200 286 269 248 322 242 C 410 230 500 278 500 349 C 500 414 431 467 328 467 L 328 375 C 328 345 275 312 275 351 L 275 529 C 275 562 200 563 200 517 Z" fill="currentColor"/></svg>Maloja&nbsp;Plana</a>
+      <nav class="krume" aria-label="Sie sind hier">
+        <a href="/">Start</a> › Mieten
+      </nav>
+    </header>
+
+    <main>
+      <h1>Mieten: Kündigung, Mieterhöhung und Mietbeiträge</h1>
+      <p class="vorspann">Das Mietrecht steht im Obligationenrecht (OR Art. 253–273c). Es ist Bundesrecht und gilt in der ganzen Schweiz; die Formulare und einzelne Abläufe bestimmt der Kanton. Es schützt Mieterinnen und Mieter vor missbräuchlichen Mietzinsen und Kündigungen. Wer eine Kündigung oder eine Erhöhung prüfen lassen will, wendet sich an die Schlichtungsbehörde, und zwar in der Regel innert 30 Tagen. Mietbeiträge dagegen sind Sache der Kantone und Gemeinden und gibt es nur an einzelnen Orten.</p>
+      <p class="hinweis">Orientierung, keine Rechts- oder Finanzberatung — massgebend ist die zuständige Stelle. Diese Seite nennt keine Beträge. Die Fristen im Mietrecht sind streng: Im Zweifel fragen Sie vor Ablauf der Frist die Schlichtungsbehörde.<br>
+      <strong class="stand">Inhaltlich geprüft: November 2026.</strong></p>
+
+        <h2 id="frist">Die eine Frist: in der Regel 30 Tage ab Empfang</h2>
+        <div class="schicht-bild"><ol class="zeit kern" role="list" aria-label="Der Weg nach einem Brief der Vermieterschaft">
+          <li><span class="jahr">Brief</span><span class="was">Kündigung oder Erhöhung kommt an, oft als Einschreiben</span></li>
+          <li><span class="jahr">30 Tage</span><span class="was">Zeit, um bei der Schlichtungsbehörde anzufechten</span></li>
+          <li><span class="jahr">Verhandlung</span><span class="was">Einigung, Vorschlag der Behörde oder Weg ans Gericht</span></li>
+        </ol></div>
+        <p class="schicht-kurz">Wer eine Kündigung oder eine Mieterhöhung anfechten will, reicht das Begehren in der Regel innert 30 Tagen nach Empfang bei der Schlichtungsbehörde ein. Sie müssen dafür noch nicht wissen, ob Sie im Recht sind: Die Frist zu wahren genügt für den Anfang. Eine verpasste Frist lässt sich in der Regel nicht nachholen.</p>
+        <details class="schicht-mehr">
+          <summary>Ausführlich lesen</summary>
+          <p>Bei einer Kündigung gilt die Frist für die Anfechtung und für das Begehren um Erstreckung, also um mehr Zeit für den Auszug (OR Art. 273 Abs. 1 und Abs. 2 Bst. a). Bei einem befristeten Vertrag verlangt man die Erstreckung spätestens 60 Tage vor Ablauf der Vertragsdauer (OR Art. 273 Abs. 2 Bst. b).</p>
+          <p>Bei einer Erhöhung gelten die 30 Tage für die Anfechtung, ebenso wenn die Vermieterschaft neue Nebenkosten einführt oder bisherige Leistungen vermindert oder streicht (OR Art. 270b).</p>
+          <p>Wann ein Brief als empfangen gilt, ist nicht immer derselbe Tag. Eine Kündigung per Einschreiben gilt nach dem Bundesgericht in der Regel am Tag nach der Abholungseinladung als empfangen, auch während der Ferien (BGE 143 III 15). Bei einer Erhöhung kann die Frist bei einem Einschreiben einige Tage später enden (BGE 137 III 208, 140 III 244). Vorsichtig ist, ab dem Tag zu zählen, an dem der Brief oder die Abholungseinladung im Briefkasten lag.</p>
+        </details>
+        <nav class="wege" aria-label="Weiter von: Die eine Frist: in der Regel 30 Tage ab Empfang"><a class="weg" href="/app/?beispiel#/wohnunggekuendigt"><span aria-hidden="true">→</span> Frist ausrechnen: Wohnung gekündigt</a><a class="weg" href="/app/?beispiel#/mietesteigt"><span aria-hidden="true">→</span> Frist ausrechnen: Die Miete steigt</a></nav>
+
+        <h2 id="form">Die Form ist streng — die Frist gilt trotzdem</h2>
+        <div class="schicht-bild"><div class="kern">
+          <p class="unter" id="form-chips">Was die Vermieterschaft einhalten muss:</p>
+          <ul class="chips" role="list" aria-labelledby="form-chips">
+            <li>schriftlich</li><li>Formular des Kantons, ausser bei der Staffelmiete</li><li>bei der Familienwohnung: an beide separat</li><li>bei der Erhöhung: mit Begründung</li>
+          </ul>
+        </div></div>
+        <p class="schicht-kurz">Ob eine Kündigung oder eine Erhöhung nichtig ist, klärt die Schlichtungsbehörde. Die 30 Tage gelten trotzdem: Wer sich auf einen Formfehler verlässt und nichts unternimmt, riskiert, die Frist zu verpassen.</p>
+        <details class="schicht-mehr">
+          <summary>Ausführlich lesen</summary>
+          <p>Eine Kündigung durch die Vermieterschaft muss schriftlich und mit einem vom Kanton genehmigten Formular kommen. Ist die Wohnung die Familienwohnung, muss sie beiden Ehe- oder eingetragenen Partnern separat zugestellt werden. Fehlt eines davon, ist die Kündigung nichtig (OR Art. 266l, 266n, 266o).</p>
+          <p>Eine Erhöhung muss auf dem Formular und mit Begründung kommen. Nichtig ist sie, wenn das Formular oder die Begründung fehlt oder wenn die Vermieterschaft im selben Zug mit der Kündigung droht oder kündigt (OR Art. 269d Abs. 2). Sie muss mindestens zehn Tage vor Beginn der Kündigungsfrist mitgeteilt werden (OR Art. 269d Abs. 1); kommt sie zu spät, gilt sie erst auf den nächsten Termin (BGE 107 II 189). Bei einer Staffelmiete genügt die schriftliche Form (OR Art. 269d Abs. 5).</p>
+          <p>Wer eine Erhöhung für falsch hält, kann sie anfechten. Einfach weniger zu zahlen, kann zu einem Rückstand führen, und wer mit Mietzinsen oder Nebenkosten im Rückstand ist, kann gemahnt und gekündigt werden (OR Art. 257d).</p>
+        </details>
+
+        <h2 id="kuendigung">Wann eine Kündigung anfechtbar ist — und mehr Zeit zum Auszug</h2>
+        <div class="schicht-bild"><ul class="irrtum" role="list">
+          <li><span class="falsch"><span class="sr-only">Irrtum: </span>Eine Kündigung ohne Begründung gilt nicht.</span><span class="richtig"><span class="sr-only">Richtig: </span>Begründen muss die Vermieterschaft auf Verlangen. Anfechtbar ist eine Kündigung, die gegen Treu und Glauben verstösst.</span></li>
+          <li><span class="falsch"><span class="sr-only">Irrtum: </span>Nach einer Kündigung muss man sofort ausziehen.</span><span class="richtig"><span class="sr-only">Richtig: </span>Es gilt der Kündigungstermin, und eine Erstreckung kann mehr Zeit geben.</span></li>
+        </ul></div>
+        <p class="schicht-kurz">Eine Kündigung ist anfechtbar, wenn sie gegen Treu und Glauben verstösst; auf Verlangen muss sie begründet werden (OR Art. 271). Das Gesetz nennt Beispiele, etwa eine Kündigung, weil Sie nach Treu und Glauben Ansprüche aus dem Mietverhältnis geltend machen, oder während eines Schlichtungs- oder Gerichtsverfahrens zum Mietverhältnis (OR Art. 271a).</p>
+        <details class="schicht-mehr">
+          <summary>Ausführlich lesen</summary>
+          <p>Bis drei Jahre nach einem solchen Verfahren ist eine Kündigung ebenfalls anfechtbar, wenn die Vermieterseite zu einem erheblichen Teil unterlag, ihre Forderung zurückzog oder erheblich einschränkte, auf das Gericht verzichtete oder sich mit Ihnen einigte. Diese Sperren gelten unter anderem nicht bei dringendem Eigenbedarf oder Zahlungsrückstand (OR Art. 271a Abs. 3).</p>
+          <p>Bedeutet die Kündigung für Sie oder Ihre Familie eine Härte, die sich durch die Interessen der Vermieterschaft nicht rechtfertigen lässt, können Sie eine Erstreckung verlangen, also mehr Zeit bis zum Auszug (OR Art. 272, 272b). Ausgeschlossen ist sie unter anderem nach einer Kündigung wegen Zahlungsrückstand, schwerer Pflichtverletzung oder Konkurs der Mieterin oder des Mieters (OR Art. 272a).</p>
+        </details>
+        <nav class="wege" aria-label="Weiter von: Wann eine Kündigung anfechtbar ist — und mehr Zeit zum Auszug"><a class="weg" href="/app/?beispiel#/wohnunggekuendigt"><span aria-hidden="true">→</span> Zum Ablauf «Wohnung gekündigt»</a></nav>
+
+        <h2 id="erhoehung">Wann eine Mieterhöhung missbräuchlich ist — und wann man eine Senkung verlangen kann</h2>
+        <div class="schicht-bild"><ol class="zeit kern" role="list" aria-label="Referenzzinssatz und Miete">
+          <li><span class="jahr">Satz steigt</span><span class="was">eine Erhöhung kann begründet sein, mit Obergrenze</span></li>
+          <li><span class="jahr">Satz sinkt</span><span class="was">Sie können eine Senkung verlangen, schriftlich</span></li>
+        </ol></div>
+        <p class="schicht-kurz">Missbräuchlich ist ein Mietzins, der der Vermieterschaft einen übersetzten Ertrag bringt oder auf einem offensichtlich übersetzten Kaufpreis beruht (OR Art. 269). Nicht missbräuchlich ist er in der Regel, wenn er etwa im Rahmen der orts- oder quartierüblichen Mieten liegt, durch gestiegene Kosten oder Mehrleistungen begründet ist oder nur die Teuerung ausgleicht (OR Art. 269a).</p>
+        <details class="schicht-mehr">
+          <summary>Ausführlich lesen</summary>
+          <p>Zwei häufige Gründe haben Obergrenzen: die Änderung des Referenzzinssatzes und die Teuerung (VMWG Art. 13, 16). Den aktuellen Referenzzinssatz gibt der Bund vierteljährlich bekannt (VMWG Art. 12a); er steht beim Bundesamt für Wohnungswesen. Wir nennen ihn hier nicht, weil er sich ändert.</p>
+          <p>Sinken die Kosten wesentlich, etwa weil der Referenzzinssatz sinkt, können Sie eine Senkung auf den nächsten Kündigungstermin verlangen. Das Begehren geht zuerst schriftlich an die Vermieterschaft; sie hat 30 Tage für eine Antwort. Lehnt sie ab, senkt sie nur teilweise oder antwortet sie nicht, können Sie innert 30 Tagen die Schlichtungsbehörde anrufen (OR Art. 270a).</p>
+          <p>Bei einer Staffelmiete steht im Vertrag, um welchen Betrag die Miete wann steigt; anfechten lässt sich dann nur der Mietzins beim Einzug. Bei einer Indexmiete folgt die Miete dem Landesindex der Konsumentenpreise (OR Art. 269b, 269c, 270c, 270d). Auch den Mietzins beim Einzug kann man innert 30 Tagen nach Übernahme anfechten, aber nur in zwei Fällen: bei einer persönlichen oder familiären Notlage oder Wohnungsnot am Ort, oder wenn er gegenüber der Vormiete erheblich gestiegen ist (OR Art. 270 Abs. 1).</p>
+          <p>Nebenkosten schulden Sie nur, wenn sie im Vertrag besonders vereinbart sind; abgerechnet werden die tatsächlichen Aufwendungen, und Sie dürfen die Belege einsehen (OR Art. 257a, 257b). Bei Akontozahlungen kommt mindestens einmal im Jahr eine Abrechnung (VMWG Art. 4). Wer eine Abrechnung bestreitet, tut das am besten schriftlich und zahlt die unbestrittenen Beträge.</p>
+          <p>Nicht für jede Wohnung gelten die Regeln zur Höhe der Miete: ausgenommen sind «luxuriöse Wohnungen und Einfamilienhäuser mit sechs oder mehr Wohnräumen (ohne Anrechnung der Küche)» sowie Wohnungen, die von der öffentlichen Hand gefördert sind und deren Mietzinse eine Behörde kontrolliert (OR Art. 253b, VMWG Art. 2). Kündigungsschutz und Erstreckung gelten auch dort.</p>
+        </details>
+        <nav class="wege" aria-label="Weiter von: Wann eine Mieterhöhung missbräuchlich ist — und wann man eine Senkung verlangen kann"><a class="weg" href="/app/?beispiel#/mietesteigt"><span aria-hidden="true">→</span> Zum Ablauf «Die Miete steigt»</a></nav>
+
+        <h2 id="schlichtung">Die Schlichtungsbehörde: ohne Gerichtskosten, mit Fristen danach</h2>
+        <div class="schicht-bild"><ol class="zeit kern" role="list" aria-label="Das Verfahren bei der Schlichtungsbehörde">
+          <li><span class="jahr">Gesuch</span><span class="was">unterschrieben auf Papier oder mündlich, nicht per gewöhnlicher E-Mail</span></li>
+          <li><span class="jahr">Verhandlung</span><span class="was">persönlich erscheinen</span></li>
+          <li><span class="jahr">Danach</span><span class="was">Einigung, Vorschlag der Behörde (20 Tage) oder Klagebewilligung (30 Tage)</span></li>
+        </ol></div>
+        <p class="schicht-kurz">Zuständig ist die Schlichtungsbehörde am Ort der Wohnung (ZPO Art. 33); sie steht auf dem Formular. Sie ist mit Vertretungen beider Seiten besetzt und in Mietsachen auch Rechtsberatungsstelle (ZPO Art. 200, 201). Im Schlichtungsverfahren werden bei Wohnungsmieten keine Gerichtskosten erhoben; eine eigene Anwältin oder einen eigenen Anwalt zahlen Sie aber selbst (ZPO Art. 113).</p>
+        <details class="schicht-mehr">
+          <summary>Ausführlich lesen</summary>
+          <p>Reichen Sie das Gesuch unterschrieben auf Papier ein, elektronisch nur mit qualifizierter elektronischer Signatur, oder geben Sie es mündlich zu Protokoll; eine gewöhnliche E-Mail genügt nicht (ZPO Art. 130, 202). Erscheinen Sie zur Verhandlung: Wer das Gesuch gestellt hat und nicht kommt, dessen Gesuch gilt als zurückgezogen (ZPO Art. 206).</p>
+          <p>Die Behörde kann einen Entscheidvorschlag machen. Er gilt, wenn ihn niemand innert 20 Tagen ablehnt. Wer ihn ablehnt, erhält die Klagebewilligung und muss innert 30 Tagen ans Gericht, sonst gilt der Vorschlag doch, auch bei einer Erhöhung (ZPO Art. 210, 211).</p>
+          <p>Kommt keine Einigung zustande und macht die Behörde keinen Vorschlag, erhält bei einer Erhöhung die Vermieterschaft die Klagebewilligung, sonst die Partei, die das Gesuch gestellt hat. Wer sie erhält und an der Sache festhalten will, klagt innert 30 Tagen beim Gericht (ZPO Art. 209). Vor Gericht können Kosten entstehen; fragen Sie vorher nach (ZPO Art. 95, 106, 114).</p>
+          <p>Während des Verfahrens gilt der bisherige Mietvertrag unverändert weiter (OR Art. 270e).</p>
+        </details>
+
+        <h2 id="mietbeitraege">Wenn die Miete zu schwer wird: Mietbeiträge</h2>
+        <div class="schicht-bild"><div class="kern">
+          <p class="unter" id="beitraege-chips">In Maloja erfasst sind kantonale Programme in:</p>
+          <ul class="chips" role="list" aria-labelledby="beitraege-chips">
+            <li>Basel-Stadt</li><li>Basel-Landschaft, nur mit Kindern</li><li>Genf, für bestimmte Wohnungen</li><li>Zug, für geförderte Wohnungen</li>
+          </ul>
+          <p class="unter">Anderswo bei der Gemeinde oder beim Kanton nachfragen: Gemeinden können eigene Programme haben.</p>
+        </div></div>
+        <p class="schicht-kurz">Mietbeiträge regeln Kantone und Gemeinden selbst. Anders als bei der Prämienverbilligung schreibt das Bundesrecht sie nicht allen Kantonen vor; es gibt sie nur in einzelnen Kantonen und Gemeinden.</p>
+        <details class="schicht-mehr">
+          <summary>Ausführlich lesen</summary>
+          <p>In Maloja Plana erfasst sind vier kantonale Programme: Basel-Stadt, Basel-Landschaft (nur für Haushalte mit Kindern), Genf (nur für bestimmte, vom Kanton anerkannte Wohnungen) und Zug (nur für Wohnungen, die nach dem kantonalen Wohnraumförderungsgesetz gefördert sind). Fehlt Ihr Kanton in dieser Liste, heisst das nicht, dass es nichts gibt: Fragen Sie bei der Gemeinde oder beim Kanton nach. Ob Sie etwas erhalten, entscheidet immer die zuständige Stelle.</p>
+          <p>Reicht das Geld trotzdem nicht, berät der Sozialdienst der Gemeinde. Wer eine Rente der AHV oder IV bezieht und zu Hause lebt, dem rechnen die Ergänzungsleistungen die Miete samt Nebenkosten bis zu einem Höchstbetrag an (ELG Art. 10).</p>
+        </details>
+        <nav class="wege" aria-label="Weiter von: Wenn die Miete zu schwer wird: Mietbeiträge"><a class="weg" href="/sozialhilfe/"><span aria-hidden="true">→</span> Sozialhilfe</a><a class="weg" href="/ergaenzungsleistungen/"><span aria-hidden="true">→</span> Ergänzungsleistungen</a><a class="weg" href="/app/?beispiel#/mietzins"><span aria-hidden="true">→</span> Mietbeiträge für Ihren Kanton prüfen</a></nav>
+
+      <h2>Häufige Fragen</h2>
+        <h3>Darf ich weniger zahlen, wenn ich die Erhöhung für falsch halte?</h3>
+        <p>Ohne Anfechtung gilt die Erhöhung ab dem Termin, und wer weniger zahlt, gerät in Rückstand (OR Art. 257d). Wer innert 30 Tagen anficht, zahlt während des Verfahrens die bisherige Miete weiter (OR Art. 270e). Die Differenz zur Seite zu legen ist vorsichtig, falls die Erhöhung bestätigt wird.</p>
+
+        <h3>Muss ich nach einer Kündigung sofort ausziehen?</h3>
+        <p>In der Regel nicht: Das Mietverhältnis endet auf den Termin, auf den gekündigt wurde; eine zu kurz bemessene Kündigung gilt auf den nächsten Termin (OR Art. 266a Abs. 2). Mit einer Erstreckung kann es länger werden (OR Art. 272). Nach einer Kündigung wegen Zahlungsrückstand ist die Frist kurz, und eine Erstreckung ist ausgeschlossen (OR Art. 257d Abs. 2, 272a).</p>
+
+        <h3>Was kostet das Verfahren bei der Schlichtungsbehörde?</h3>
+        <p>Bei Wohnungsmieten werden im Schlichtungsverfahren keine Gerichtskosten erhoben. Eine eigene Anwältin oder einen eigenen Anwalt zahlen Sie selbst (ZPO Art. 113). Vor Gericht können Kosten entstehen.</p>
+
+        <h3>Wir stehen zu zweit im Mietvertrag. Was gilt?</h3>
+        <p>Eine Erhöhung fechten Sie gemeinsam an, und alle unterschreiben; ficht nur eine Person an, kann die Erhöhung trotzdem gültig werden (BGE 136 III 431). Eine Kündigung darf eine Person auch allein anfechten, wenn sie die übrigen Mitmietenden mit ins Verfahren nimmt (BGE 140 III 598).</p>
+
+        <h3>Ich will selbst kündigen. Was gilt?</h3>
+        <p>Bei Wohnungen gilt schriftlich eine Frist von drei Monaten auf einen ortsüblichen Termin, sofern der Vertrag keine längere Frist oder keinen anderen Termin vorsieht; bei der Familienwohnung braucht es die ausdrückliche Zustimmung der Ehe- oder eingetragenen Partnerin oder des Partners (OR Art. 266a, 266c, 266l, 266m). Wohnungsabgabe und Kaution gehören zum Umzug.</p>
+
+        <h3>Gilt das auch für mein Einfamilienhaus?</h3>
+        <p>Die Ausnahme für luxuriöse Wohnungen und grosse Einfamilienhäuser betrifft nur die Höhe der Miete (OR Art. 253b, VMWG Art. 2). Kündigungsschutz und Erstreckung gelten auch dort. Im Zweifel wahren Sie die 30 Tage und fragen bei der Schlichtungsbehörde nach.</p>
+
+        <h3>Wer hilft mir?</h3>
+        <p>Die Schlichtungsbehörde berät in Mietsachen (ZPO Art. 201). Der Mieterinnen- und Mieterverband ist ein Interessenverband der Mietenden; er berät, teils nur Mitglieder. Bei Geldsorgen berät der Sozialdienst der Gemeinde.</p>
+
+
+      <div class="karte">
+        <p><strong>Mit Ihren Angaben lässt sich das in der App durchrechnen.</strong></p>
+        <p>Ein Schweizer Lebensordner — Steuern, Prämienverbilligung, Sozialhilfe, Mindestlohn, Vorsorge und Notfallkarte an einem Ort. Alle Angaben bleiben auf Ihrem Gerät: kein Konto, keine Übermittlung an einen Server, kein Tracking. Kostenlos und quelloffen.</p>
+        <p>Die App ist zurzeit in einer <strong>geschlossenen Beta</strong> und braucht einen Zugangscode. <strong>Ohne Code lässt sich ein Beispiel ansehen</strong> — mit erfundenen Daten, es wird nichts gespeichert.</p>
+        <p><a class="knopf" href="/app/?beispiel#/mietzins">Beispiel ansehen — ohne Zugangscode</a></p>
+      </div>
+
+      <h2>Quellen und Rechner</h2>
+      <ul>
+          <li><a href="https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_253" rel="noopener">Obligationenrecht, Achter Titel: Die Miete, Art. 253–273c (SR 220, Systematische Sammlung)</a></li>
+          <li><a href="https://www.fedlex.admin.ch/eli/cc/1990/835_835_835/de" rel="noopener">Verordnung über die Miete und Pacht von Wohn- und Geschäftsräumen (VMWG, SR 221.213.11)</a></li>
+          <li><a href="https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_197" rel="noopener">Zivilprozessordnung, Schlichtungsverfahren und Kosten (ZPO, SR 272)</a></li>
+          <li><a href="https://www.bwo.admin.ch/de/referenzzinssatz" rel="noopener">Hypothekarischer Referenzzinssatz, Bundesamt für Wohnungswesen</a></li>
+          <li><a href="https://www.bwo.admin.ch/de/schlichtungsverfahren" rel="noopener">Schlichtungsverfahren Miete und Pacht, mit den Adressen der Schlichtungsbehörden (Bundesamt für Wohnungswesen)</a></li>
+          <li><a href="https://www.bwo.admin.ch/de/kantonale-hilfen" rel="noopener">Kantonale Hilfen, Übersicht des Bundesamts für Wohnungswesen</a></li>
+      </ul>
+      <p class="leise">Maloja Plana steht mit diesen Stellen in keiner Verbindung. Die Verlinkung bedeutet keine Zusammenarbeit und keine Billigung.</p>
+
+      <p class="vorbehalt">Diese Seite ist eine <strong>Orientierungshilfe auf Basis öffentlicher Informationen — keine Rechts- oder Finanzberatung</strong>; Maloja Plana prüft keinen Einzelfall. Sie nennt bewusst keine Beträge und keinen Referenzzinssatz: die ändern regelmässig. Fristen nennt sie, wo das Gesetz sie festlegt. Diese Fristen sind streng, eine verpasste Frist lässt sich in der Regel nicht nachholen. Im Zweifel fragen Sie vor Ablauf der Frist die Schlichtungsbehörde; sie berät in Mietsachen. Massgebend sind das Gesetz, die Schlichtungsbehörde und das Gericht, bei den Mietbeiträgen die Auskunft der zuständigen Stelle von Kanton oder Gemeinde.<br>
+      <strong>Inhaltlich geprüft: November 2026.</strong></p>
+
+      <h2>Weiterlesen</h2>
+      <ul>
+          <li><a href="/was-steht-mir-zu/">Was steht mir zu?</a></li>
+          <li><a href="/praemienverbilligung/">Prämienverbilligung</a></li>
+          <li><a href="/sozialhilfe/">Sozialhilfe</a></li>
+          <li><a href="/steuern/">Steuern</a></li>
+          <li><a href="/ergaenzungsleistungen/">Ergänzungsleistungen</a></li>
+          <li><a href="/arbeitslosigkeit/">Arbeitslosigkeit</a></li>
+          <li><a href="/ahv-pensionierung/">AHV und Pensionierung</a></li>
+          <li><a href="/kantonsatlas/">Kantonsatlas: die 26 Kantone auf der Karte</a></li>
+          <li><a href="/kantone-im-vergleich/">Kantone im Vergleich: was der Wohnort ausmacht</a></li>
+          <li><a href="/rechtliches/">Impressum, Datenschutz und Haftungsausschluss</a></li>
+      </ul>
+    </main>
+
+    <footer>
+      <p>Maloja Plana ist ein Projekt von Stebler Studios, Basel ·
+      <a href="mailto:info@malojaplana.ch">info@malojaplana.ch</a></p>
+      <p>Quelloffen unter
+      <a href="https://www.gnu.org/licenses/agpl-3.0.html" rel="noopener">AGPL-3.0</a> ·
+      <a href="https://github.com/steblerstudios/maloja-plana" rel="noopener">Quellcode auf GitHub</a></p>
+      <p><a href="/rechtliches/">Impressum, Datenschutz und Haftungsausschluss</a> —
+      ohne Zugangscode lesbar.</p>
+      <!-- Melde-Weg VOR dem Beta-Gate. Die Adresse steht schon oben als Kontakt; hier
+           mit Betreff, damit eine Meldung im Postfach als solche erkennbar ist und nicht
+           zwischen allgemeinen Anfragen untergeht. Kein Formular: das waere ein
+           Datenabfluss und widerspricht local-first / CSP self-only. -->
+      <p><a href="mailto:info@malojaplana.ch?subject=Maloja%20Plana%3A%20Problem%20melden">Problem melden</a></p>
+      <p class="sprachen">Sprache: <span aria-current="true">Deutsch</span> · <a href="/fr/mieten/" hreflang="fr" lang="fr">Français</a> · <a href="/it/mieten/" hreflang="it" lang="it">Italiano</a> · <a href="/en/mieten/" hreflang="en" lang="en">English</a> · <a href="/rm/mieten/" hreflang="rm" lang="rm">Rumantsch</a></p>
+    </footer>
+  </div>
+</body>
+</html>
