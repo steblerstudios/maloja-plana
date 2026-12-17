@@ -40,13 +40,25 @@ const MINDESTLOHN_JE_JAHR = {
   //     le salaire minimum de base s'élèvera à 21.52 francs/heure» (Landwirtschaft/Wein-/Gartenbau
   //     18.30 nach RSalMin Art. 4 und 5 — hier nicht abgebildet, wie 2026).
   //     https://www.ne.ch/communiques-de-presse/informations-breves-de-la-seance-du-conseil-detat-du-25-novembre-2026
-  // Noch nicht veröffentlicht (gemessen 29.11.2026): TI (neues Gesetz 2027, Decreto esecutivo mit den
-  // Beträgen nicht gefunden — Medien nennen nur eine Spanne 20.50–21.00), JU (keine Anpassung 2027
-  // gefunden). Für sie greift ab 1.1.2027 der Jahres-Riegel. LOHNCHECK_DATA_VERSION bleibt darum 2026.
+  //   TI 20.50 — eingetragen 17.12.2026. Decreto esecutivo concernente il salario minimo orario per
+  //     settore economico del 7 ottobre 2026 (valido dal 1° gennaio 2027), BU 2026 n. 034. Amtliche Seite
+  //     des USML (abgerufen 17.12.2026): «I salari devono essere compresi in un intervallo tra una soglia
+  //     inferiore di 20.50 franchi all'ora e una soglia superiore di 21.00 franchi all'ora»; Sätze je Branche
+  //     «Importi in vigore dal 1° gennaio 2027», z. B. NOGA 47 Detailhandel 20.50, NOGA 41 Hochbau 21.00.
+  //     https://www4.ti.ch/dfe/de/usml/salariominimo/salario-minimo-cantonale
+  //     Gegenprobe: FAQ des USML vom 12.10.2026, Fragen 4 und 5: «per il 2027 in un intervallo compreso
+  //     tra una soglia inferiore di 20.50 franchi e una soglia superiore di 21.00 franchi»; Decreto
+  //     «pubblicato sul Bollettino ufficiale del 9 ottobre 2026 ed entra in vigore il 1° gennaio 2027».
+  //     https://www4.ti.ch/fileadmin/DFE/DE-USML/salario_minimo/20261012_-_FAQ_salario_minimo.pdf
+  //     Wie 2026 der konservative untere Wert. Den Erlass-Text selbst (PDF) nicht gelesen.
+  // Noch nicht veröffentlicht (gemessen 17.12.2026): JU. jura.ch nennt weiter 21.40 «depuis le 1er
+  // juillet 2024», ohne Wort zu 2027; das Gesetz lässt die Anpassung ins Ermessen der Regierung. Für JU
+  // greift ab 1.1.2027 der Jahres-Riegel. LOHNCHECK_DATA_VERSION bleibt darum 2026.
   2027: {
     GE: { chfStunde: 24.73, indexiert: true },
     NE: { chfStunde: 21.52, indexiert: true },
     BS: { chfStunde: 22.50, indexiert: true },
+    TI: { chfStunde: 20.50, indexiert: true },
   },
 };
 

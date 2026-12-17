@@ -19,8 +19,9 @@ import rm from '../../i18n/rm.js';
 // laufende Jahr nicht belegt sind. Vorbild: `jahrVorbei` in config/kantonsModell.js (IPV).
 // Keine Beträge für 2027 erfunden: fehlen amtliche Werte, bleibt es beim Hinweis.
 
-// GE und BS haben seit 14.11.2026, NE seit 29.11.2026 amtliche Werte 2027; der Riegel greift für die übrigen.
-const KANTONE = ['JU', 'TI'];
+// GE und BS haben seit 14.11.2026, NE seit 29.11.2026, TI seit 17.12.2026 amtliche Werte 2027;
+// der Riegel greift für die übrigen (Stand 17.12.2026: nur noch JU).
+const KANTONE = ['JU'];
 const zeit = (iso) => { vi.useFakeTimers({ toFake: ['Date'] }); vi.setSystemTime(new Date(iso)); };
 
 describe('Mindestlohn-Jahres-Riegel', () => {
@@ -82,14 +83,15 @@ describe('Mindestlohn-Jahres-Riegel', () => {
     expect(pruefeLohn(3000, 'ZH').status).toBe('keinGesetz');
   });
 
-  it('die Rohdaten tragen ihr Jahr: 2027 für GE/NE/BS, 2026 für die übrigen', () => {
+  it('die Rohdaten tragen ihr Jahr: 2027 für GE/NE/BS/TI, 2026 für JU', () => {
     zeit('2027-01-01T00:00:01');
     expect(getMindestlohn('GE')).toMatchObject({ chfStunde: 24.73, jahr: 2027 });
     expect(getMindestlohn('BS')).toMatchObject({ chfStunde: 22.50, jahr: 2027 });
     expect(getMindestlohn('NE')).toMatchObject({ chfStunde: 21.52, jahr: 2027 });
+    expect(getMindestlohn('TI')).toMatchObject({ chfStunde: 20.50, jahr: 2027 });
     expect(getMindestlohn('JU')).toMatchObject({ chfStunde: 21.40, jahr: 2026 });
     const jahre = Object.fromEntries(alleMindestlohnKantone().map((k) => [k.kanton, k.jahr]));
-    expect(jahre).toEqual({ GE: 2027, NE: 2027, JU: 2026, BS: 2027, TI: 2026 });
+    expect(jahre).toEqual({ GE: 2027, NE: 2027, JU: 2026, BS: 2027, TI: 2027 });
   });
 
   it('GE 2027: Befund mit dem neuen Satz 24.73', () => {
@@ -109,10 +111,10 @@ describe('Mindestlohn-Jahres-Riegel', () => {
       expect(s.mindestlohnNichtBelegt).toBeNull();
     });
 
-    it('2027: keine Marke, kein Betrag, kein Alarm — dafür der Hinweis mit Datenjahr (TI)', () => {
+    it('2027: keine Marke, kein Betrag, kein Alarm — dafür der Hinweis mit Datenjahr (JU)', () => {
       zeit('2027-01-01T00:00:01');
-      expect(mindestlohnBoden('TI')).toBeNull();
-      const s = lohnBandState({ income: 3000, canton: 'TI', hoursPerWeek: 42, incomeType: 'brutto', dreizehnter: 'no' });
+      expect(mindestlohnBoden('JU')).toBeNull();
+      const s = lohnBandState({ income: 3000, canton: 'JU', hoursPerWeek: 42, incomeType: 'brutto', dreizehnter: 'no' });
       expect(s.mindestlohn).toBeNull();
       expect(s.mlBreached).toBe(false);
       expect(s.konformMit13).toBe(false);
@@ -129,7 +131,7 @@ describe('Mindestlohn-Jahres-Riegel', () => {
 
   it('Stundenlohn-Rechner: 2027 je Lesart «nicht belegt» statt Befund', () => {
     zeit('2027-01-01T00:00:01');
-    const r = stundenlohnRechnen({ betrag: '20', wochenstunden: '42', kanton: 'TI', ferienForm: 'unklar', dreizehnter: 'nein', feiertag: 'nein' });
+    const r = stundenlohnRechnen({ betrag: '20', wochenstunden: '42', kanton: 'JU', ferienForm: 'unklar', dreizehnter: 'nein', feiertag: 'nein' });
     expect(r.status).toBe('gerechnet');
     const stati = Object.values(r.befunde).map((b) => b.status);
     expect(stati.length).toBeGreaterThan(0);
@@ -163,13 +165,21 @@ describe('Mindestlohn-Jahres-Riegel', () => {
       expect(s).not.toContain('21.40');
     });
 
-    // Betrag hier nicht prüfbar: der TI-Satz 2026 (20.00) ist zugleich die Eingabe der Testseite.
-    // Dass kein Betrag 2026 mitläuft, prüft der JU-Test oben (kein 21.40).
-    it('2027 Tessin: Hinweis mit beiden Jahren, kein «scheint unter»', () => {
+    it('2027 Jura: Hinweis mit beiden Jahren, kein «scheint unter»', () => {
       zeit('2027-01-01T00:00:01');
-      const s = seite('TI');
+      const s = seite('JU');
       expect(s).toContain('Die Mindestlöhne in dieser App sind für 2026 amtlich belegt. Für 2027 sind noch keine geprüften Werte erfasst');
       expect(s).not.toContain('scheint unter');
+    });
+
+    // TI 2027 (Decreto esecutivo 7.10.2026): unterer Satz 20.50 — ein Grundlohn von 20.00 liegt darunter.
+    it('2027 Tessin: Befund mit dem Satz 2027 (20.50), Stelle UIL', () => {
+      zeit('2027-01-01T00:00:01');
+      const s = seite('TI');
+      expect(s).toContain('scheint unter');
+      expect(s).toContain('CHF 20.50 pro Stunde, Stand 2027');
+      expect(s).toContain('Ufficio dell’ispettorato del lavoro');
+      expect(s).not.toContain('amtlich belegt');
     });
   });
 
@@ -188,7 +198,7 @@ describe('Mindestlohn-Jahres-Riegel', () => {
       }
       expect(kapitel).toContain('{kanton}');
       // Bewusst ohne Stelle: Kontrollstellen sind für Streitfälle da (JU: Arbeitsgericht),
-      // und die TI-Stelle verliert per 01.01.2027 ihre Grundlage (lohnRechtsstellen.js).
+      // und beim Riegel gibt es keinen belegten Betrag, auf den eine Stelle sich beziehen könnte.
       expect(kapitel).not.toContain('{stelle}');
     });
   });

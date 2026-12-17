@@ -49,8 +49,12 @@ export const LOHN_KONTROLLSTELLEN = {
     stelle: 'Ufficio dell’ispettorato del lavoro',
     // ⚠️ MERKER 01.01.2027: Das RLSM wird auf diesen Termin AUFGEHOBEN (RL-Eintrag
     // „843.610 ABROGAZIONE (BU 2026, 241), 01.01.2027") — damit fällt die Rechtsgrundlage
-    // weg, die das UIL benennt; ein Nachfolger ist im RL nicht ausgewiesen. Vor jedem
-    // Deploy nach 2026 neu prüfen. Nebenbei: die kantonale Mindestlohn-Webpräsenz und die
+    // weg, die das UIL benennt; ein Nachfolger ist im RL nicht ausgewiesen.
+    // ✅ Geklärt 17.12.2026: Neues Regolamento della LSM vom 8.7.2026 (gilt ab 1.1.2027). FAQ des
+    // USML vom 12.10.2026, Frage 14: «Il Consiglio di Stato ha designato l'Ufficio dell'ispettorato
+    // del lavoro quale organo di controllo e di perseguimento delle infrazioni in questo ambito.»
+    // https://www4.ti.ch/fileadmin/DFE/DE-USML/salario_minimo/20261012_-_FAQ_salario_minimo.pdf
+    // Den Reglementstext selbst nicht gelesen (PDF ohne Textebene). Nebenbei: die kantonale Mindestlohn-Webpräsenz und die
     // Online-Meldung von „abusi salariali" laufen über das USML — ein ANDERES Amt als das
     // rechtlich bezeichnete UIL.
     verify: false, // geprüft 2026-07-15: LSM RL 843.600 Art. 4 · RLSM RL 843.610 Art. 6
