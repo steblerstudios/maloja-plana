@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Strenger als die App-CSP: hier läuft gar kein Skript, und es gibt keine
+       Fremdressourcen. JSON-LD ist kein ausführbares Skript und braucht kein
+       script-src. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <!-- ERZEUGT — nicht von Hand bearbeiten.
+       Quelle: scripts/seiten/aufenthalt.mjs · Zahlen und Bilder: scripts/seiten/aufenthalt.mjs
+       Sprachen + Freigabe: scripts/seiten-sprachen.mjs
+       Generator: scripts/build-seiten.mjs
+       Neu bauen:  node scripts/build-seiten.mjs
+       Prüfen:     node scripts/build-seiten.mjs --pruefen -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <!-- Hintergrundseite, nur Deutsch. Gegengelesen und indexierbar; Übersetzungen gibt es noch keine. -->
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Stebler Studios">
+  <meta name="theme-color" content="#F2F2F0">
+  <title>Aufenthalt in der Schweiz: Bewilligung, Niederlassung, Einbürgerung — Maloja Plana</title>
+  <meta name="description" content="Welcher Ausweis was erlaubt, wie man ihn verlängert, wann die Niederlassung möglich ist und wie die Einbürgerung abläuft. Mit den Wohnsitzfristen aller 26 Kantone.">
+  <link rel="canonical" href="https://malojaplana.ch/aufenthalt/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Aufenthalt in der Schweiz: Bewilligung, Niederlassung, Einbürgerung">
+  <meta property="og:description" content="Welcher Ausweis was erlaubt, wie man ihn verlängert, wann die Niederlassung möglich ist und wie die Einbürgerung abläuft. Mit den Wohnsitzfristen aller 26 Kantone.">
+  <meta property="og:url" content="https://malojaplana.ch/aufenthalt/">
+  <meta property="og:image" content="https://malojaplana.ch/og-image.png">
+  <meta property="og:locale" content="de_CH">
+  <meta property="og:site_name" content="Maloja Plana">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Aufenthalt in der Schweiz: Bewilligung, Niederlassung, Einbürgerung">
+  <meta name="twitter:description" content="Welcher Ausweis was erlaubt, wie man ihn verlängert, wann die Niederlassung möglich ist und wie die Einbürgerung abläuft. Mit den Wohnsitzfristen aller 26 Kantone.">
+  <meta name="twitter:image" content="https://malojaplana.ch/og-image.png">
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/lexend-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://malojaplana.ch/aufenthalt/#webpage",
+        "url": "https://malojaplana.ch/aufenthalt/",
+        "name": "Aufenthalt in der Schweiz: Bewilligung, Niederlassung, Einbürgerung",
+        "description": "Welcher Ausweis was erlaubt, wie man ihn verlängert, wann die Niederlassung möglich ist und wie die Einbürgerung abläuft. Mit den Wohnsitzfristen aller 26 Kantone.",
+        "inLanguage": "de-CH",
+        "isPartOf": {
+          "@id": "https://malojaplana.ch/#website"
+        },
+        "publisher": {
+          "@id": "https://malojaplana.ch/#org"
+        },
+        "about": {
+          "@id": "https://malojaplana.ch/#app"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://malojaplana.ch/aufenthalt/#krume",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Maloja Plana",
+            "item": "https://malojaplana.ch/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Aufenthalt",
+            "item": "https://malojaplana.ch/aufenthalt/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    *{ margin:0; padding:0; box-sizing:border-box }
+    @font-face{ font-family:'Lexend'; src:url('/fonts/lexend-latin-400-normal.woff2') format('woff2');
+      font-weight:400; font-display:swap }
+    @font-face{ font-family:'Lexend'; src:url('/fonts/lexend-latin-600-normal.woff2') format('woff2');
+      font-weight:600; font-display:swap }
+    /* Gruppe E, Gestaltung B (12.11.2026): Titel in Hanken Grotesk wie die Startseite (Brand Book §3),
+       die Datei liegt schon unter /fonts/. Alles andere bleibt Lexend. */
+    @font-face{ font-family:'Hanken Grotesk'; src:url('/fonts/hanken-grotesk-latin-600-normal.woff2') format('woff2');
+      font-weight:600; font-display:swap }
+    /* Gestaltung C: ein Gold, ein Leise-Ton — dieselben Werte wie website/index.html.
+       --sand ist die Fläche (Knopf), --sand-tief die Schrift (Links), hell 7A5F30, dunkel C4A06A. */
+    :root{ --bg:#F2F2F0; --flaeche:#FBFBFA; --text:#24262A; --leise:#575B61;
+           --rand:#E0DDD8; --sand:#C4A06A; --sand-tief:#7A5F30; --auf-sand:#2A2620 }
+    @media (prefers-color-scheme: dark){
+      :root{ --bg:#22211F; --flaeche:#2A2927; --text:#E8E6E1; --leise:#A8A5A0;
+             --rand:#3A3936; --sand:#C4A06A; --sand-tief:#C4A06A; --auf-sand:#2A2620 }
+      html{ color-scheme:dark }
+    }
+    body{ background:var(--bg); color:var(--text); line-height:1.65;
+      font-family:'Lexend',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+      -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; font-kerning:normal }
+    .rahmen{ max-width:680px; margin:0 auto; padding:0 24px }
+    a{ color:var(--sand-tief); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:2px }
+    /* Hover ohne Farbwechsel: Salbei #7E9F8C hatte auf #F2F2F0 nur 2.6:1 (WCAG 1.4.3 verlangt 4.5:1).
+       Die Rückmeldung kommt über die dickere Unterstreichung. */
+    a:hover{ text-decoration-thickness:2px }
+    header{ padding:24px 0 0 }
+    /* Gruppe D (11.11.2026): Trefferfläche ≥ 44 px. Gruppe E, C: Bildmarke 28 px wie auf der Startseite. */
+    .marke{ display:inline-flex; align-items:center; gap:10px; min-height:44px; font-weight:600; text-decoration:none;
+      font-size:16px; color:var(--text) }
+    .marke svg{ height:28px; width:auto; flex:none }
+    nav.krume{ font-size:13px; color:var(--leise); margin-top:16px }
+    main{ padding:8px 0 16px }
+    /* Gestaltung B: Grössen nur von der Skala 13 · 15 · 16 · 19 · 23 · 28 · 36 (Brand Book §7a). */
+    h1, h2, h3{ font-family:'Hanken Grotesk','Lexend',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-weight:600 }
+    h1{ font-size:36px; line-height:1.2; margin:16px 0 12px; letter-spacing:-0.015em }
+    .vorspann{ font-size:19px; color:var(--text); margin-bottom:8px }
+    h2{ font-size:23px; line-height:1.3; margin:48px 0 12px; letter-spacing:-0.005em }
+    h3{ font-size:19px; line-height:1.35; margin:24px 0 8px }
+    p{ margin-bottom:16px }
+    ul{ margin:0 0 16px 24px } li{ margin-bottom:8px }
+    /* Gestaltung D: Karte 12 px Ecke, innen 32 (am Handy 24), Abstand 32. */
+    .karte{ background:var(--flaeche); border:1px solid var(--rand); border-radius:12px;
+      padding:32px; margin:32px 0 }
+    .karte p:last-child{ margin-bottom:0 }
+    .weiter{ list-style:none; margin:16px 0 0; padding:0 }
+    .weiter li{ margin-bottom:12px }
+    .weiter a{ font-weight:600; text-decoration:none }
+    .weiter a:hover{ text-decoration:underline }
+    .weiter span{ display:block; font-size:15px; color:var(--leise); font-weight:400 }
+    /* Knopf 10 px Ecke, 44 px hoch (Brand Book §7a, «6 px» überholt am 06.11.). */
+    .knopf{ display:inline-flex; align-items:center; min-height:44px; background:var(--sand); color:var(--auf-sand);
+      text-decoration:none; padding:12px 24px; border-radius:10px; font-weight:600; font-size:15px; margin-top:4px }
+    .knopf:hover{ filter:brightness(1.05) }
+    .hinweis{ font-size:13px; color:var(--leise); margin:0 0 4px }
+    .leise{ font-size:13px; color:var(--leise) }
+    .vorbehalt{ font-size:15px; color:var(--leise); border-left:2px solid var(--rand);
+      padding-left:16px; margin:32px 0 }
+    footer{ border-top:1px solid var(--rand); margin-top:48px; padding:24px 0 64px;
+      font-size:13px; color:var(--leise) }
+    footer a{ color:var(--leise) }
+    /* Tippziele 44 px ohne neue Zeilenhöhe (Gruppe E, U8): Polster an Inline-Links verändert die Zeile nicht,
+       vergrössert aber die Fläche. 13 px Schrift × 1.65 ≈ 21 px + 2 × 12 px = 45 px. Wie footer a der Startseite. */
+    footer a, nav.krume a{ padding:12px 2px }
+    .marke{ padding:12px 0; margin:-12px 0 }
+    footer p{ margin-bottom:8px }
+    /* Sprachumschalter — leise, am Ende, nie als Hauptnavigation. */
+    footer .sprachen{ margin-top:16px }
+    footer .sprachen a{ text-decoration:underline }
+    footer .sprachen span[aria-current]{ color:var(--text); font-weight:600 }
+    /* Nur sichtbar, solange eine Sprache nicht gegengelesen ist. Ruhig, aber
+       nicht übersehbar: wer hier liest, soll wissen, woran er ist. Hinweisstreifen: 6 px (kleinste Rolle). */
+    .entwurf{ border:1px solid var(--sand); border-radius:6px; padding:12px 16px;
+      margin-bottom:24px; font-size:15px; color:var(--leise); background:var(--flaeche) }
+    /* Nach der Freigabe: nur noch die Angabe, welche Fassung gilt. Leise. */
+    .verbindlich{ margin-bottom:24px; font-size:13px; color:var(--leise) }
+    /* Kantonsliste auf der Hauptseite: zweispaltig, solange Platz ist (24 Einträge). */
+    ul.kantone{ columns:2; column-gap:32px }
+    ul.kantone li{ break-inside:avoid }
+    @media (max-width:600px){ h1{ font-size:28px } .vorspann{ font-size:16px } h2{ font-size:19px; margin-top:32px }
+      .karte{ padding:24px } ul.kantone{ columns:1 } }
+    /* ─── Hintergrundseite · Maloja-Stil ───────────────────────────────────
+       Überschriften in Hanken Grotesk (Markenhandbuch §3), Lesetext Lexend.
+       Bereichsfarbe Heidelbeere (Versicherungen, data/lebensbereiche.js):
+       --heidel für Grafik, --heidel-text (= skyDeep) für Text, beide AA. */
+    @font-face{ font-family:'Hanken Grotesk'; src:url('/fonts/hanken-grotesk-latin-600-normal.woff2') format('woff2');
+      font-weight:600; font-display:swap }
+    @font-face{ font-family:'Hanken Grotesk'; src:url('/fonts/hanken-grotesk-latin-700-normal.woff2') format('woff2');
+      font-weight:700; font-display:swap }
+    :root{ --heidel:#6787A5; --heidel-text:#4A6A88; --heidel-hauch:#E9EEF3;
+           --hl-plate:#FBFBFA; --hl-hi:#4A6A88; --hl-edge:#8A877F; --hl-mid:#C6C2BA; --hl-lo:#E2DFD9 }
+    @media (prefers-color-scheme: dark){
+      :root{ --heidel:#86A6C2; --heidel-text:#8CAAC6; --heidel-hauch:#2A3038;
+             --hl-plate:#2A2927; --hl-hi:#8CAAC6; --hl-edge:#7A766F; --hl-mid:#4D4A45; --hl-lo:#3A3936 }
+    }
+    h1,h2,h3{ font-family:'Hanken Grotesk','Lexend',-apple-system,sans-serif }
+    h1{ font-weight:700; font-size:36px; line-height:1.15; letter-spacing:-0.015em }
+    h2{ font-size:24px; font-weight:600; margin:56px 0 12px; line-height:1.25 }
+    h2 .nr{ display:inline-block; min-width:1.6em; color:var(--heidel-text) }
+    h3{ font-size:18px; font-weight:600; margin:28px 0 6px }
+    /* Kicker in Normalschrift wie in der App (Fassung 9, F9-A4, Stebler Studios 05.11.2026). */
+    .kicker{ font-size:13px; font-weight:600; color:var(--heidel-text); margin:18px 0 0 }
+    .stand{ font-size:14px; color:var(--leise); margin:0 0 4px }
+    h2[tabindex]:focus{ outline:none }
+    a:focus-visible, .knopf:focus-visible, summary:focus-visible{ outline:2px solid var(--text); outline-offset:2px }
+
+    /* Inhaltsverzeichnis: acht Fragen als ruhige, nummerierte Karte. */
+    nav.inhalt{ background:var(--flaeche); border:1px solid var(--rand); border-radius:16px; padding:18px 20px; margin:24px 0 8px }
+    nav.inhalt p{ margin:0 0 8px; font-size:13px; font-weight:600; color:var(--leise) }
+    nav.inhalt ol{ list-style:none; margin:0; padding:0; counter-reset:frage; columns:2 260px; column-gap:24px }
+    nav.inhalt li{ counter-increment:frage; margin:0; break-inside:avoid; display:flex; align-items:center; gap:10px; font-size:15px }
+    nav.inhalt li::before{ content:counter(frage); color:var(--heidel-text); font-weight:600; min-width:1em }
+    /* Gruppe D: Einträge ≥ 44 px Trefferfläche (vorher 25 px). */
+    nav.inhalt a{ text-decoration:none; display:inline-flex; align-items:center; min-height:44px } nav.inhalt a:hover{ text-decoration:underline }
+
+    .merke{ background:var(--heidel-hauch); border-radius:10px; padding:14px 18px; margin:22px 0 }
+
+    /* Tabellen */
+    /* position:relative hält auch absolut gesetzte Vorlese-Texte im Schiebebereich (sonst dehnen sie die Seite). */
+    .tabelle{ overflow-x:auto; margin:12px 0 18px; position:relative }
+    .tabelle[tabindex]:focus-visible{ outline:2px solid var(--text); outline-offset:2px }
+    table{ border-collapse:collapse; width:100%; font-size:15px; font-variant-numeric:tabular-nums }
+    caption{ text-align:left; font-size:14px; color:var(--leise); padding-bottom:6px }
+    th,td{ text-align:left; vertical-align:top; padding:8px 10px 8px 0; border-bottom:1px solid var(--rand) }
+    th{ font-weight:600 } th[scope="row"]{ font-weight:400 }
+    td.n,th.n{ text-align:right; white-space:nowrap }
+    .sr-only{ position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+    /* Zahlenansicht: Balken in der Tabelle, Fläche in Heidelbeere, ab null. */
+    .zahlen td.balken{ width:42%; padding-right:12px; vertical-align:middle }
+    .zahlen td.balken span{ display:block; height:10px; border-radius:3px; background:var(--heidel) }
+    /* Zweite Reihe (z. B. «nach Verbilligung»): gleiche Farbe, als Umriss — Form statt Farbe. */
+    .zahlen td.balken span.b1{ margin-top:3px; background:transparent; border:1.5px solid var(--heidel-text); height:8px }
+    .zahlen tr.ch th, .zahlen tr.ch td, .breit tr.ch th, .breit tr.ch td{ font-weight:600; border-top:1.5px solid var(--leise) }
+    .legende span{ display:inline-block; width:18px; height:9px; border-radius:2px; vertical-align:middle; margin-right:4px }
+    .legende span.b0{ background:var(--heidel) } .legende span.b1{ border:1.5px solid var(--heidel-text) }
+    .tabelle.breit table{ min-width:760px; font-size:14px } .tabelle.breit th[scope="col"]{ vertical-align:bottom }
+    .tabelle.zahlen:focus-visible, .tabelle.breit:focus-visible, .tabelle[role="region"]:focus-visible{ outline:2px solid var(--text); outline-offset:2px }
+    /* Breite Tabelle: die Kantonsspalte bleibt beim Verschieben stehen. */
+    .tabelle.breit th[scope="row"], .tabelle.breit tr > th:first-child{ position:sticky; left:0; background:var(--bg); z-index:1 }
+    @media (max-width:600px){ .zahlen th[scope="row"]{ white-space:normal } }
+    /* Kontrastmodus und Druck: Balken nicht nur als Hintergrund. */
+    @media (forced-colors:active){ .zahlen td.balken span.b0, .legende span.b0{ background:CanvasText; forced-color-adjust:none } }
+    .zahlen td.balken span, .legende span{ -webkit-print-color-adjust:exact; print-color-adjust:exact }
+    .zahlen th[scope="row"]{ white-space:nowrap }
+    @media (max-width:600px){ .zahlen td.balken{ width:30% } }
+
+    /* Abbildungen: Karte wie in der App — «Abb. n» oben links, Kurztitel oben
+       rechts, der Wert unten rechts; im Bild selbst steht kein Text. */
+    .abb{ margin:22px 0 26px }
+    .abb-karte{ background:var(--flaeche); border:1px solid var(--rand); border-radius:16px; padding:12px 16px 10px }
+    .abb-kopf,.abb-fuss{ display:flex; justify-content:space-between; gap:12px; margin:0; font-size:13px; color:var(--leise) }
+    .abb-fuss{ justify-content:flex-end }
+    .abb-wert{ color:var(--text); font-variant-numeric:tabular-nums }
+    .abb-bild svg{ display:block; width:100%; height:auto; max-height:460px; margin:4px auto }
+    .abb figcaption{ font-size:14px; color:var(--leise); margin-top:8px }
+    .abb figcaption strong{ color:var(--text); font-weight:600 }
+    .abb details{ margin-top:10px; font-size:15px } .abb summary{ cursor:pointer; color:var(--heidel-text) }
+    .abb{ container-type:inline-size }
+    details.bewegt{ margin-top:6px }
+    details.bewegt summary{ padding:12px 0; color:var(--heidel-text); font-weight:600; cursor:pointer }
+    details.bewegt iframe{ display:block; width:100%; border:0; border-radius:16px; height:calc(100cqi * 0.8 + 96px) }
+    details.bewegt.iso iframe{ height:calc(100cqi * 0.78 + 44px) }
+    p.bewegt{ margin:10px 0 0; font-size:15px }
+    p.bewegt a{ display:inline-block; padding:10px 0; color:var(--heidel-text); font-weight:600; text-underline-offset:3px }
+    p.bewegt .leise{ margin-left:8px; font-size:13px }
+
+    /* Strichfiguren (Hairline): eine Linie, Flächen in der Kartenfarbe, das
+       hervorgehobene Teil in Heidelbeere. Regeln nach dem Hairline-Kernel (MIT). */
+    .hl svg :where(path,polygon,ellipse,line){ fill:var(--hl-plate); stroke:var(--hl-mid); stroke-width:.9;
+      vector-effect:non-scaling-stroke; stroke-linejoin:round; stroke-linecap:round }
+    .hl svg .nf{ fill:none } .hl svg .fo{ stroke:none }
+    .hl svg .sil{ stroke:var(--hl-edge) } .hl svg .hi{ stroke:var(--hl-hi); stroke-width:1.3 } .hl svg .lo{ stroke:var(--hl-lo) }
+    .hl svg .dash{ stroke-dasharray:1 3 } .hl svg .dot{ stroke:none; fill:var(--hl-hi) }
+    .hl svg .dot.m{ fill:var(--hl-edge) } .hl svg .dot.off{ fill:var(--hl-lo) } .hl svg .ghost path{ fill:none; stroke:var(--hl-mid) }
+
+    /* Isometrische Figur (Anatomy): vier Töne, Granit statt Grau. Regeln nach iso.css (MIT). */
+    .iso{ --anatomy-paper:#FBFBFA; --anatomy-face:#FFFFFF; --anatomy-top:#FFFFFF;
+      --anatomy-shade-0:#DCD9D3; --anatomy-shade-1:#E5E2DC; --anatomy-shade-2:#EDEBE6; --anatomy-shade-3:#F4F3EF;
+      --anatomy-lit-top:#FFFFFF; --anatomy-lit-shade:#E9EEF3;
+      --anatomy-hi:#24262A; --anatomy-mid:#8A877F; --anatomy-lo:#B5B1A9; --anatomy-faint:#D6D3CC; --anatomy-lit:#4A6A88;
+      --anatomy-halo:#8A877F; --anatomy-halo-opacity:.28; --anatomy-dot:#3A3936; --anatomy-weight:.6px }
+    @media (prefers-color-scheme: dark){
+      .iso{ --anatomy-paper:#2A2927; --anatomy-face:#33322F; --anatomy-top:#34332F;
+        --anatomy-shade-0:#262523; --anatomy-shade-1:#292826; --anatomy-shade-2:#2D2C29; --anatomy-shade-3:#31302C;
+        --anatomy-lit-top:#3A4048; --anatomy-lit-shade:#323840;
+        --anatomy-hi:#E6E3DC; --anatomy-mid:#8E8A82; --anatomy-lo:#5E5B55; --anatomy-faint:#45433F; --anatomy-lit:#8CAAC6;
+        --anatomy-halo:#000000; --anatomy-halo-opacity:.5; --anatomy-dot:#E6E3DC }
+    }
+    .iso svg .iso-fill{ fill:var(--anatomy-paper); stroke:none }
+    .iso svg .iso-solid[data-lit]>.iso-fill{ fill:var(--anatomy-face) }
+    .iso svg .iso-shade,.iso svg .iso-top{ stroke:none }
+    .iso svg .iso-shade[data-shade="0"]{ fill:var(--anatomy-shade-0) } .iso svg .iso-shade[data-shade="1"]{ fill:var(--anatomy-shade-1) }
+    .iso svg .iso-shade[data-shade="2"]{ fill:var(--anatomy-shade-2) } .iso svg .iso-shade[data-shade="3"]{ fill:var(--anatomy-shade-3) }
+    .iso svg .iso-top{ fill:var(--anatomy-top) }
+    .iso svg .iso-solid[data-lit]>.iso-top{ fill:var(--anatomy-lit-top) } .iso svg .iso-solid[data-lit]>.iso-shade{ fill:var(--anatomy-lit-shade) }
+    .iso svg .iso-solid[data-lit]>.iso-edge{ stroke:var(--anatomy-lit) }
+    .iso svg .iso-halo{ fill:var(--anatomy-halo); stroke:none; filter:blur(9px); opacity:var(--anatomy-halo-opacity); transform:translateY(3px) }
+    .iso svg .iso-line{ fill:none; stroke:var(--anatomy-lo); stroke-width:var(--anatomy-weight); stroke-linecap:round; stroke-linejoin:round }
+    .iso svg .iso-line[data-tone="hi"]{ stroke:var(--anatomy-hi) } .iso svg .iso-line[data-tone="mid"]{ stroke:var(--anatomy-mid) }
+    .iso svg .iso-line[data-tone="lo"]{ stroke:var(--anatomy-lo) } .iso svg .iso-line[data-tone="faint"]{ stroke:var(--anatomy-faint) }
+    .iso svg .iso-line[data-tone="lit"]{ stroke:var(--anatomy-lit) }
+    .iso svg .iso-line[data-dotted]{ stroke-dasharray:.01 3.5; stroke-width:1 } .iso svg .iso-line[data-dashed]{ stroke-dasharray:3 3 }
+    .iso svg .iso-dots circle{ fill:var(--anatomy-dot); stroke:none; opacity:.32 }
+    .iso svg .iso-dots[data-tone="hi"] circle{ opacity:.85 } .iso svg .iso-dots[data-tone="mid"] circle{ opacity:.45 }
+    .iso svg .iso-dots[data-tone="lo"] circle{ opacity:.22 } .iso svg .iso-dots[data-tone="faint"] circle{ opacity:.12 }
+
+    /* Belege: hochgestellte Nummer, Sprung zur Quelle und zurück. */
+    /* Trefferfläche grösser als die Ziffer (a11y-Prüfung 04.11.2026), ohne die Zeile zu sprengen. */
+    sup.beleg{ font-size:.75em; line-height:0; vertical-align:super; margin-left:1px }
+    /* Unterstrichen schon im Ruhezustand (WCAG 1.4.1): --heidel-text hat gegen den
+       Fliesstext nur 2.68:1 (hell) bzw. 1.94:1 (dunkel), unter den 3:1, die eine reine
+       Farbunterscheidung bräuchte. Dünn und mit Abstand, damit die Ziffer ruhig bleibt;
+       beim Überfahren verdickt sie sich wie bei allen Links. */
+    sup.beleg a{ display:inline-block; min-width:24px; padding:10px 4px; margin:-10px -6px; text-align:center;
+      text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:2px;
+      color:var(--heidel-text); font-weight:600 }
+    sup.beleg a:hover{ text-decoration-thickness:2px }
+    /* Komma nur zwischen direkt aufeinanderfolgenden Belegen (Klasse «folge», gesetzt in
+       belegeSetzen). «sup + sup» griff auch über Text hinweg (Befund 05.11.2026). */
+    sup.beleg.folge::before{ content:","; color:var(--leise) }
+    :target{ scroll-margin-top:24px }
+    ol.quellen{ list-style:none; margin:8px 0 18px; padding:0 }
+    ol.quellen li{ display:grid; grid-template-columns:2.2em 1fr; gap:0 10px; padding:12px 0; border-bottom:1px solid var(--rand) }
+    ol.quellen li:target{ background:var(--heidel-hauch); border-radius:10px }
+    ol.quellen li:target .q-her, ol.quellen li:target .q-zurueck, ol.quellen li:target .q-art{ color:var(--text) }
+    .q-nr{ font-family:'Hanken Grotesk','Lexend',sans-serif; font-weight:600; color:var(--heidel-text); text-align:right; padding-top:1px }
+    .q-titel{ margin:0; font-weight:600 } .q-titel a{ text-underline-offset:3px }
+    .q-her{ margin:2px 0 0; font-size:14px; color:var(--leise) }
+    .q-belegt{ margin:4px 0 0; font-size:14px }
+    .q-zurueck{ margin:4px 0 0; font-size:13px; color:var(--leise) }
+    .q-zurueck a{ display:inline-block; min-width:24px; padding:8px 4px; margin:-8px 0; text-align:center;
+      color:var(--heidel-text); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:2px }
+    /* Gleicher Grund wie bei sup.beleg: gegen den leisen Text davor nur 1.10:1 / 1.01:1. */
+    .q-zurueck a:hover{ text-decoration-thickness:2px }
+    .q-art{ display:inline-block; font-size:12px; border:1px solid var(--rand); border-radius:6px; padding:0 6px; margin-left:6px; color:var(--leise) }
+    .anhang{ background:var(--flaeche); border:1px solid var(--rand); border-radius:16px; padding:16px 20px; margin:20px 0 }
+    .anhang h3{ margin-top:0 } .anhang p{ font-size:14px; color:var(--leise) }
+    @media (max-width:600px){ h1{ font-size:28px } h2{ font-size:21px } .abb-karte{ padding:10px 10px 8px } }
+    .schicht-bild{ margin:14px 0 0 } .schicht-bild .abb{ margin:0 }
+    .schicht-kurz{ font-size:20px; line-height:1.45; margin:16px 0 10px; font-weight:500 }
+    details.schicht-mehr{ border-top:1px solid var(--rand); border-bottom:1px solid var(--rand); margin:14px 0 }
+    details.schicht-mehr > summary{ padding:12px 0; min-height:44px; box-sizing:border-box; color:var(--heidel-text); font-weight:600; cursor:pointer }
+    details.schicht-mehr[open] > summary{ border-bottom:1px solid var(--rand); margin-bottom:6px }
+    nav.wege{ display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 0 }
+    a.weg{ display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 16px; border:1px solid var(--rand);
+           border-radius:10px; background:var(--flaeche); text-decoration:none; font-size:15px; color:var(--text) }
+    a.weg:hover{ border-color:var(--heidel) } a.weg span{ color:var(--heidel-text) }
+    .kern{ background:var(--flaeche); border:1px solid var(--rand); border-radius:16px; padding:16px 18px }
+    .kern .paar{ display:flex; flex-wrap:wrap; gap:8px 40px } .kern .paar p{ margin:0; font-size:15px }
+    .kern .zahl{ display:block; font-family:'Hanken Grotesk','Lexend',sans-serif; font-size:44px; font-weight:700; line-height:1.1; color:var(--heidel-text); margin:0 }
+    .kern .unter{ font-size:14px; color:var(--leise); margin:6px 0 0 }
+    ul.stab{ list-style:none; margin:0; padding:0 }
+    ul.stab li{ display:grid; grid-template-columns:minmax(0,9em) minmax(0,1fr) 4.5em; gap:10px; align-items:center; padding:5px 0; font-size:15px }
+    ul.stab li i{ display:block; height:12px; border-radius:3px; background:var(--heidel); -webkit-print-color-adjust:exact; print-color-adjust:exact }
+    ul.stab li b{ font-weight:400; text-align:right; font-variant-numeric:tabular-nums }
+    .zeit{ list-style:none; margin:0; padding:16px 18px; display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px }
+    .kern .zeit{ padding:10px 0 0 }
+    ul.chips{ display:flex; flex-wrap:wrap; gap:8px; list-style:none; margin:0; padding:0 }
+    ul.chips li{ margin:0; border:1px solid var(--rand); background:var(--bg); border-radius:10px; padding:6px 12px; font-size:15px }
+    .kern .dann{ font-family:'Hanken Grotesk','Lexend',sans-serif; font-size:20px; font-weight:600; color:var(--heidel-text); margin:12px 0 0 }
+    .formel{ display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:8px 10px; margin:0 }
+    @media (max-width:600px){ .formel{ grid-template-columns:1fr } .formel .op{ text-align:center } }
+    .formel .glied{ border:1px solid var(--rand); background:var(--bg); border-radius:10px; padding:8px 12px; font-size:15px }
+    .formel .glied strong{ display:block; font-family:'Hanken Grotesk','Lexend',sans-serif; color:var(--heidel-text) }
+    .formel .op{ font-size:20px; color:var(--leise) }
+    .irrtum{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin:0; padding:0; list-style:none }
+    .irrtum li{ background:var(--flaeche); border:1px solid var(--rand); border-radius:16px; padding:14px 16px }
+    .irrtum .falsch{ display:block; color:var(--leise); text-decoration:line-through; text-decoration-thickness:1.5px }
+    .irrtum .richtig{ display:block; margin-top:6px; font-weight:600 }
+    .zeit li{ border-top:3px solid var(--heidel); padding:8px 0 0 }
+    .zeit .jahr{ display:block; hyphens:auto; overflow-wrap:break-word; font-family:'Hanken Grotesk','Lexend',sans-serif; font-size:24px; font-weight:700; color:var(--heidel-text) }
+    .zeit .was{ font-size:15px }
+    @media (forced-colors:active){ ul.stab li i{ background:CanvasText; forced-color-adjust:none } .zeit li{ border-top-color:CanvasText } }
+  </style>
+</head>
+<body>
+  <div class="rahmen">
+    <header>
+      <a class="marke" href="/"><svg viewBox="0 0 500 540" aria-hidden="true"><path d="M 0 190 C 0 169 7 152 22 138 L 89 78 C 102 66 119 65 131 78 C 177 122 206 136 270 153 C 299 163 321 172 302 193 C 284 208 228 224 182 242 C 128 264 92 294 92 330 L 92 467 C 92 529 0 529 0 468 Z" fill="currentColor"/><path d="M 176 92 L 265 7 C 278 -4 294 -3 307 10 L 392 110 C 405 101 421 96 434 110 L 479 154 C 493 168 500 186 500 205 L 500 280 C 455 234 433 196 379 175 C 335 157 282 143 240 127 C 216 118 194 105 176 92 Z" fill="currentColor"/><path d="M 200 331 C 200 286 269 248 322 242 C 410 230 500 278 500 349 C 500 414 431 467 328 467 L 328 375 C 328 345 275 312 275 351 L 275 529 C 275 562 200 563 200 517 Z" fill="currentColor"/></svg>Maloja&nbsp;Plana</a>
+      <nav class="krume" aria-label="Sie sind hier">
+        <a href="/">Start</a> › Aufenthalt
+      </nav>
+    </header>
+
+    <main>
+      <p class="kicker">Aufenthalt erklärt</p>
+      <h1>Aufenthalt in der Schweiz: Bewilligung, Niederlassung, Einbürgerung</h1>
+      <p class="vorspann">Wer ohne Schweizer Pass in der Schweiz lebt, hat einen Ausweis. Er sagt, wie lange Sie bleiben dürfen und was erlaubt ist. Der Ausweis verlängert sich nicht von selbst, und der Weg zum Schweizer Pass führt über ein Gesuch. Diese Seite ordnet die Stufen: ankommen, Bewilligung, Niederlassung, Einbürgerung.</p>
+      <p class="stand"><strong>Stand der Zahlen:</strong> Gesetze und Verordnungen des Bundes in der geltenden Fassung, gelesen im Dezember 2026; SEM-Weisungen Ausländerbereich Stand 1. November 2026; kantonale Wohnsitzfristen gelesen am 6. und 7. Dezember 2026.</p>
+      <p class="hinweis">Orientierung, keine Rechtsberatung. Verbindlich sind Gemeinde, kantonales Migrationsamt und Staatssekretariat für Migration (SEM). Stand: Dezember 2026.</p>
+      <nav class="inhalt" aria-label="Inhalt dieser Seite">
+        <p>Acht Teile und häufige Fragen</p>
+        <ol role="list">
+          <li><a href="#zwei-wege">Zwei Wege: mit EU/EFTA-Pass oder ohne</a></li>
+          <li><a href="#ausweise">Die Ausweise L, B und C</a></li>
+          <li><a href="#ankommen">Ankommen: anmelden und eine Stelle antreten</a></li>
+          <li><a href="#dranbleiben">Dranbleiben: verlängern und Änderungen melden</a></li>
+          <li><a href="#niederlassung">Der Weg zur Niederlassung (C)</a></li>
+          <li><a href="#einbuergerung">Einbürgerung: Gemeinde, Kanton und Bund</a></li>
+          <li><a href="#asyl">Asyl und Schutz: ein eigenes Verfahren</a></li>
+          <li><a href="#wegziehen">Wegziehen: die Bewilligung erlischt</a></li>
+          <li><a href="#fragen">Häufige Fragen</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="zwei-wege" tabindex="-1"><span class="nr">1</span> Zwei Wege: mit EU/EFTA-Pass oder ohne</h2>
+      <div class="schicht-bild"><ul class="irrtum kern" role="list">
+          <li><strong>EU und EFTA</strong><span class="leise"> und ihre Familienangehörigen: zuerst das Freizügigkeitsabkommen</span></li>
+          <li><strong>alle anderen</strong><span class="leise">: das Ausländer- und Integrationsgesetz (AIG)</span></li>
+        </ul></div>
+      <p class="schicht-kurz">Für Staatsangehörige der EU und EFTA und ihre Familienangehörigen gilt zuerst das Freizügigkeitsabkommen, für alle anderen das Ausländer- und Integrationsgesetz.<sup class="beleg"><a href="#quelle-aig" id="beleg-aig-1" aria-label="Quelle 1">1</a></sup></p>
+      <details class="schicht-mehr">
+        <summary>Ausführlich lesen, mit Ausnahmen und Quellen</summary>
+        <p>Für Staatsangehörige der EU und der EFTA und für ihre Familienangehörigen gilt zuerst das Freizügigkeitsabkommen. Das gilt auch für Familienangehörige, die selbst keinen EU- oder EFTA-Pass haben. Das Ausländer- und Integrationsgesetz gilt für sie nur, wo das Abkommen nichts anderes regelt oder wo das Gesetz günstiger ist.<sup class="beleg"><a href="#quelle-aig" id="beleg-aig-2" aria-label="Quelle 1">1</a></sup><sup class="beleg folge"><a href="#quelle-fza" id="beleg-fza-1" aria-label="Quelle 2">2</a></sup></p>
+        <p>Für alle anderen gilt das Ausländer- und Integrationsgesetz (AIG) mit seiner Verordnung (VZAE). Die meisten Regeln auf dieser Seite stammen aus diesen beiden Erlassen.<sup class="beleg"><a href="#quelle-vzae" id="beleg-vzae-1" aria-label="Quelle 3">3</a></sup></p>
+      </details>
+      <nav class="wege" aria-label="Weiter von: Zwei Wege: mit EU/EFTA-Pass oder ohne"><a class="weg" href="/app/?beispiel#/zuzug"><span aria-hidden="true">→</span> In der App: Neu in der Schweiz</a></nav>
+
+      <h2 id="ausweise" tabindex="-1"><span class="nr">2</span> Die Ausweise L, B und C</h2>
+      <div class="schicht-bild"><ol class="zeit kern" role="list" aria-label="Die Stufen bis zum Schweizer Pass">
+          <li><span class="jahr">L</span><span class="was">Kurzaufenthalt, befristet</span></li>
+          <li><span class="jahr">B</span><span class="was">Aufenthalt, befristet, wird verlängert</span></li>
+          <li><span class="jahr">C</span><span class="was">Niederlassung, unbefristet</span></li>
+          <li><span class="jahr">Pass</span><span class="was">Einbürgerung auf Gesuch</span></li>
+        </ol></div>
+      <p class="schicht-kurz">L ist kurz und befristet, B ist befristet und wird verlängert, C ist unbefristet.<sup class="beleg"><a href="#quelle-aig" id="beleg-aig-3" aria-label="Quelle 1">1</a></sup></p>
+      <details class="schicht-mehr">
+        <summary>Ausführlich lesen, mit Ausnahmen und Quellen</summary>
+        <p><strong>L, Kurzaufenthalt:</strong> für befristete Aufenthalte bis zu einem Jahr. Sie lässt sich höchstens bis zu zwei Jahren verlängern.<sup class="beleg"><a href="#quelle-aig" id="beleg-aig-4" aria-label="Quelle 1">1</a></sup></p>
+        <p><strong>B, Aufenthalt:</strong> für einen Aufenthalt von mehr als einem Jahr, befristet. Sie wird verlängert, wenn die Voraussetzungen weiter erfüllt sind.<sup class="beleg"><a href="#quelle-aig" id="beleg-aig-5" aria-label="Quelle 1">1</a></sup></p>
+        <p><strong>C, Niederlassung:</strong> unbefristet und ohne Bedingungen. Wie man sie erhält, steht in Teil 5.<sup class="beleg"><a href="#quelle-aig" id="beleg-aig-6" aria-label="Quelle 1">1</a></sup></p>
+        <p>Daneben gibt es Ausweise für Asylsuchende, vorläufig Aufgenommene und Schutzbedürftige (N, F, S). Sie gehören zu einem eigenen Verfahren, siehe Teil 7.</p>
+      </details>
+      <nav class="wege" aria-label="Weiter von: Die Ausweise L, B und C"><a class="weg" href="/app/?beispiel#/bewilligung"><span aria-hidden="true">→</span> In der App: Aufenthaltsbewilligung verlängern</a></nav>
+
+      <h2 id="ankommen" tabindex="-1"><span class="nr">3</span> Ankommen: anmelden und eine Stelle antreten</h2>
+      <div class="schicht-bild"><ol class="zeit kern" role="list" aria-label="Die ersten Fristen">
+          <li><span class="jahr">14 Tage</span><span class="was">bei der Gemeinde anmelden</span></li>
+          <li><span class="jahr">vor der Arbeit</span><span class="was">anmelden, wenn eine Bewilligung nötig ist</span></li>
+        </ol></div>
+      <p class="schicht-kurz">Melden Sie sich innert 14 Tagen nach der Einreise bei der Gemeinde an, und vor dem ersten Arbeitstag, wenn Sie für die Arbeit eine Bewilligung brauchen.<sup class="beleg"><a href="#quelle-rhg" id="beleg-rhg-1" aria-label="Quelle 4">4</a></sup><sup class="beleg folge"><a href="#quelle-aig" id="beleg-aig-7" aria-label="Quelle 1">1</a></sup></p>
+      <details class="schicht-mehr">
+        <summary>Ausführlich lesen, mit Ausnahmen und Quellen</summary>
+        <p>Melden Sie sich bei der Einwohnerkontrolle Ihrer Wohngemeinde an, spätestens 14 Tage nach der Einreise. In manchen Kantonen nimmt eine andere Stelle die Anmeldung entgegen; das bestimmt der Kanton.<sup class="beleg"><a href="#quelle-rhg" id="beleg-rhg-2" aria-label="Quelle 4">4</a></sup></p>
+        <p>Wer hier arbeitet und dafür eine Bewilligung braucht, meldet sich schon vor dem ersten Arbeitstag an.<sup class="beleg"><a href="#quelle-aig" id="beleg-aig-8" aria-label="Quelle 1">1</a></sup> Wer ohne EU- oder EFTA-Pass aus dem Ausland zum Arbeiten herkommt, braucht eine Bewilligung; bei einer Anstellung beantragt sie die Arbeitgeberin oder der Arbeitgeber.<sup class="beleg"><a href="#quelle-aig" id="beleg-aig-9" aria-label="Quelle 1">1</a></sup></p>
+        <p>Welche Bewilligung und welche Unterlagen nötig sind, hängt von Staatsangehörigkeit und Zweck des Aufenthalts ab. Auskunft geben die Gemeinde und das kantonale Migrationsamt.</p>
+      </details>
+      <nav class="wege" aria-label="Weiter von: Ankommen: anmelden und eine Stelle antreten"><a class="weg" href="/app/?beispiel#/zuzug"><span aria-hidden="true">→</span> In der App: Neu in der Schweiz, mit Frist im Kalender</a></nav>
+
+      <h2 id="dranbleiben" tabindex="-1"><span class="nr">4</span> Dranbleiben: verlängern und Änderungen melden</h2>
+      <div class="schicht-bild"><ol class="zeit kern" role="list" aria-label="Verlängern und melden">
+          <li><span class="jahr">14 Tage vorher</span><span class="was">Verlängerung spätestens beantragen</span></li>
+          <li><span class="jahr">14 Tage</span><span class="was">Umzug melden</span></li>
+          <li><span class="jahr">vorher</span><span class="was">Bewilligung des neuen Kantons</span></li>
+        </ol></div>
+      <p class="schicht-kurz">Die Bewilligung verlängert sich nicht von selbst: Das Gesuch muss spätestens 14 Tage vor Ablauf eingereicht sein.<sup class="beleg"><a href="#quelle-vzae" id="beleg-vzae-2" aria-label="Quelle 3">3</a></sup></p>
+      <details class="schicht-mehr">
+        <summary>Ausführlich lesen, mit Ausnahmen und Quellen</summary>
+        <p>Die Aufenthaltsbewilligung (B) wird nicht automatisch verlängert. Das Gesuch muss spätestens 14 Tage vor Ablauf eingereicht sein, frühestens drei Monate davor.<sup class="beleg"><a href="#quelle-vzae" id="beleg-vzae-3" aria-label="Quelle 3">3</a></sup> Die Niederlassung (C) selbst ist unbefristet, ihr Ausweis aber nicht: Er muss spätestens 14 Tage vor Ablauf zur Verlängerung vorgelegt werden.<sup class="beleg"><a href="#quelle-vzae" id="beleg-vzae-4" aria-label="Quelle 3">3</a></sup></p>
+        <p>Einen Umzug innerhalb der Schweiz melden Sie innert 14 Tagen.<sup class="beleg"><a href="#quelle-vzae" id="beleg-vzae-5" aria-label="Quelle 3">3</a></sup> Mit einer Kurzaufenthalts- oder Aufenthaltsbewilligung (L oder B) braucht der Wechsel in einen anderen Kanton vorher eine Bewilligung des neuen Kantons.<sup class="beleg"><a href="#quelle-aig" id="beleg-aig-10" aria-label="Quelle 1">1</a></sup></p>
+        <p>Mit einer Aufenthaltsbewilligung (B) zur Erwerbstätigkeit können Sie die Stelle ohne weitere Bewilligung wechseln. Mit einer Kurzaufenthaltsbewilligung (L) geht das nur aus wichtigen Gründen und mit Bewilligung.<sup class="beleg"><a href="#quelle-aig" id="beleg-aig-11" aria-label="Quelle 1">1</a></sup> Mit EU- oder EFTA-Pass wechseln Sie Stelle und Kanton frei.<sup class="beleg"><a href="#quelle-fza" id="beleg-fza-2" aria-label="Quelle 2">2</a></sup></p>
+      </details>
+      <nav class="wege" aria-label="Weiter von: Dranbleiben: verlängern und Änderungen melden"><a class="weg" href="/app/?beispiel#/bewilligung"><span aria-hidden="true">→</span> In der App: Frist zum Verlängern berechnen</a><a class="weg" href="/app/?beispiel#/umzug"><span aria-hidden="true">→</span> In der App: Umzug</a></nav>
+
+      <h2 id="niederlassung" tabindex="-1"><span class="nr">5</span> Der Weg zur Niederlassung (C)</h2>
+      <div class="schicht-bild"><ul class="irrtum" role="list">
+          <li><span class="falsch"><span class="sr-only">Irrtum: </span>Prämienverbilligung gefährdet die Bewilligung.</span><span class="richtig"><span class="sr-only">Richtig: </span>Sie gilt im Ausländerrecht in der Regel nicht als Sozialhilfe.</span></li>
+        </ul></div>
+      <p class="schicht-kurz">In der Regel nach zehn Jahren, davon die letzten fünf ohne Unterbruch mit Aufenthaltsbewilligung, ist die Niederlassung (C) möglich; bei guter Integration frühestens nach fünf Jahren.<sup class="beleg"><a href="#quelle-aig" id="beleg-aig-12" aria-label="Quelle 1">1</a></sup></p>
+      <details class="schicht-mehr">
+        <summary>Ausführlich lesen, mit Ausnahmen und Quellen</summary>
+        <p>In der Regel nach zehn Jahren Aufenthalt, davon die letzten fünf ohne Unterbruch mit Aufenthaltsbewilligung, kann die Niederlassungsbewilligung (C) erteilt werden. Mitgezählt werden Jahre mit Kurzaufenthalts- oder Aufenthaltsbewilligung. Bei erfolgreicher Integration, vor allem mit guten Kenntnissen einer Landessprache, frühestens nach fünf Jahren. Es ist eine Kann-Bestimmung.<sup class="beleg"><a href="#quelle-aig" id="beleg-aig-13" aria-label="Quelle 1">1</a></sup></p>
+        <p>Zur Integration zählen etwa die öffentliche Sicherheit und Ordnung, die Werte der Bundesverfassung, Sprachkenntnisse und die Teilnahme am Wirtschaftsleben oder an einer Ausbildung.<sup class="beleg"><a href="#quelle-aig" id="beleg-aig-14" aria-label="Quelle 1">1</a></sup></p>
+        <h3>Prämienverbilligung, Ergänzungsleistungen, Sozialhilfe</h3>
+        <p><strong>Prämienverbilligung</strong> gilt im Ausländerrecht in der Regel nicht als Sozialhilfe. Ausnahme: Ist Ihre Bewilligung an genügend eigene Mittel geknüpft, fragen Sie vorher beim Migrationsamt oder bei einer Beratungsstelle nach.<sup class="beleg"><a href="#quelle-semWeisungen" id="beleg-semWeisungen-1" aria-label="Quelle 5">5</a></sup></p>
+        <p><strong>Ergänzungsleistungen (EL)</strong> gelten ebenfalls nicht als Sozialhilfe. Wer jährliche EL bezieht, kann aber in der Regel keine Familienangehörigen nachziehen, und die EL-Stelle meldet den Bezug dem Migrationsamt.<sup class="beleg"><a href="#quelle-semWeisungen" id="beleg-semWeisungen-2" aria-label="Quelle 5">5</a></sup><sup class="beleg folge"><a href="#quelle-aig" id="beleg-aig-15" aria-label="Quelle 1">1</a></sup></p>
+        <p><strong>Sozialhilfe</strong> kann Folgen haben: Sie kann zum Widerruf einer Bewilligung führen. Bei der Niederlassung sind die Hürden höher, und die C kann auch durch eine B ersetzt werden. Das Amt wägt den Einzelfall ab.<sup class="beleg"><a href="#quelle-aig" id="beleg-aig-16" aria-label="Quelle 1">1</a></sup> Wer in Not ist, soll Hilfe beantragen und sich gleichzeitig beraten lassen.</p>
+      </details>
+      <nav class="wege" aria-label="Weiter von: Der Weg zur Niederlassung (C)"><a class="weg" href="/praemienverbilligung/"><span aria-hidden="true">→</span> Prämienverbilligung</a><a class="weg" href="/ergaenzungsleistungen/"><span aria-hidden="true">→</span> Ergänzungsleistungen</a><a class="weg" href="/kantonsatlas/#karte-niederlassung"><span aria-hidden="true">→</span> Auf der Karte: Niederlassung C</a></nav>
+
+      <h2 id="einbuergerung" tabindex="-1"><span class="nr">6</span> Einbürgerung: Gemeinde, Kanton und Bund</h2>
+      <div class="schicht-bild"><ol class="zeit kern" role="list" aria-label="Wer bei der Einbürgerung entscheidet">
+          <li><span class="jahr">Gemeinde</span><span class="was">je nach Kanton: Gesuch und Prüfung</span></li>
+          <li><span class="jahr">Kanton</span><span class="was">prüft und sichert zu</span></li>
+          <li><span class="jahr">Bund</span><span class="was">SEM erteilt die Bewilligung</span></li>
+          <li><span class="jahr">Kanton</span><span class="was">entscheidet</span></li>
+        </ol></div>
+      <p class="schicht-kurz">Für die ordentliche Einbürgerung braucht es die Niederlassung (C) und zehn Jahre Aufenthalt, dazu eine kantonale Wohnsitzfrist von zwei bis fünf Jahren.<sup class="beleg"><a href="#quelle-bueg" id="beleg-bueg-1" aria-label="Quelle 6">6</a></sup></p>
+      <details class="schicht-mehr">
+        <summary>Ausführlich lesen, mit Ausnahmen und Quellen</summary>
+        <p><strong>Voraussetzungen:</strong> beim Gesuch eine Niederlassungsbewilligung (C) und insgesamt zehn Jahre Aufenthalt in der Schweiz, davon drei in den letzten fünf Jahren vor dem Gesuch. Jahre zwischen dem 8. und dem 18. Geburtstag zählen doppelt; tatsächlich hier gelebt haben müssen Sie aber mindestens sechs Jahre.<sup class="beleg"><a href="#quelle-bueg" id="beleg-bueg-2" aria-label="Quelle 6">6</a></sup></p>
+        <p>Angerechnet werden Jahre mit Aufenthalts- oder Niederlassungsbewilligung (B, C) und mit Legitimationskarte des EDA, Jahre mit vorläufiger Aufnahme (F) zur Hälfte. Jahre mit Ausweis L, N oder S zählen nicht.<sup class="beleg"><a href="#quelle-bueg" id="beleg-bueg-3" aria-label="Quelle 6">6</a></sup><sup class="beleg folge"><a href="#quelle-semHandbuch" id="beleg-semHandbuch-1" aria-label="Quelle 7">7</a></sup></p>
+        <p><strong>Integration und Sprache:</strong> Der Bund verlangt eine erfolgreiche Integration. In einer Landessprache gilt mündlich mindestens das Niveau B1, schriftlich A2.<sup class="beleg"><a href="#quelle-bueg" id="beleg-bueg-4" aria-label="Quelle 6">6</a></sup><sup class="beleg folge"><a href="#quelle-buev" id="beleg-buev-1" aria-label="Quelle 8">8</a></sup> Wer in den drei Jahren vor dem Gesuch oder während des Verfahrens Sozialhilfe bezieht, erfüllt die Voraussetzung nicht, ausser sie wird vollständig zurückbezahlt.<sup class="beleg"><a href="#quelle-buev" id="beleg-buev-2" aria-label="Quelle 8">8</a></sup> Behinderung, Krankheit oder andere gewichtige persönliche Umstände werden angemessen berücksichtigt, und die Kantone können weitere Kriterien vorsehen.<sup class="beleg"><a href="#quelle-bueg" id="beleg-bueg-5" aria-label="Quelle 6">6</a></sup></p>
+        <p><strong>Das Gesuch:</strong> Wo Sie es einreichen, bestimmt der Kanton, oft ist es die Gemeinde. Das Verfahren in Kanton und Gemeinde regelt das kantonale Recht; eine Frist des Bundes dafür gibt es nicht. Eine Ablehnung muss begründet werden.<sup class="beleg"><a href="#quelle-bueg" id="beleg-bueg-6" aria-label="Quelle 6">6</a></sup><sup class="beleg folge"><a href="#quelle-semKantone" id="beleg-semKantone-1" aria-label="Quelle 9">9</a></sup> Kann der Kanton die Einbürgerung zusichern, erteilt das Staatssekretariat für Migration (SEM) die Bewilligung des Bundes, in der Regel innert acht Monaten nach Eingang der vollständigen Unterlagen.<sup class="beleg"><a href="#quelle-buev" id="beleg-buev-3" aria-label="Quelle 8">8</a></sup> Danach entscheidet der Kanton innert eines Jahres.<sup class="beleg"><a href="#quelle-bueg" id="beleg-bueg-7" aria-label="Quelle 6">6</a></sup> Gemeinde, Kanton und Bund können Gebühren verlangen, höchstens kostendeckend; die Beträge sind je Kanton verschieden.<sup class="beleg"><a href="#quelle-bueg" id="beleg-bueg-8" aria-label="Quelle 6">6</a></sup></p>
+        <p><strong>Erleichtert:</strong> Wer mit einer Schweizerin oder einem Schweizer verheiratet ist, seit drei Jahren in ehelicher Gemeinschaft lebt und insgesamt fünf Jahre in der Schweiz gewohnt hat, davon das letzte Jahr vor dem Gesuch, kann ein Gesuch um erleichterte Einbürgerung stellen. In der Schweiz geborene Personen der dritten Ausländergeneration können es unter bestimmten Voraussetzungen vor dem 25. Geburtstag. Hier entscheidet das SEM, in der Regel innert zwölf Monaten.<sup class="beleg"><a href="#quelle-bueg" id="beleg-bueg-9" aria-label="Quelle 6">6</a></sup><sup class="beleg folge"><a href="#quelle-buev" id="beleg-buev-4" aria-label="Quelle 8">8</a></sup><sup class="beleg folge"><a href="#quelle-semOrdentlich" id="beleg-semOrdentlich-1" aria-label="Quelle 10">10</a></sup></p>
+        <h3>Wie lange in Ihrem Kanton?</h3>
+        <p>Jeder Kanton verlangt eine eigene Mindestwohndauer, im Rahmen von zwei bis fünf Jahren.<sup class="beleg"><a href="#quelle-bueg" id="beleg-bueg-10" aria-label="Quelle 6">6</a></sup> Manche Kantone nennen nur eine Frist für die Gemeinde; die Zeit in der Gemeinde ist dann zugleich die Zeit im Kanton. Die Spalte «mindestens» zeigt deshalb die längere der beiden. Ausnahmen, etwa für Jugendliche oder eingetragene Partnerschaften, stehen im jeweiligen Gesetz.</p>
+        <div class="tabelle" tabindex="0" role="region" aria-label="Mindestwohndauer für die Einbürgerung je Kanton"><table>
+          <caption>Mindestwohndauer für die ordentliche Einbürgerung, je Kanton</caption>
+          <tr><th scope="col">Kanton</th><th scope="col" class="n">mindestens</th><th scope="col">im Kanton</th><th scope="col">in der Gemeinde</th><th scope="col">Bedingung</th></tr>
+          <tr><th scope="row">Aargau</th><td class="n">5 Jahre</td><td>5 J.</td><td>3 J.</td><td>in der Gemeinde ununterbrochen vor der Einreichung<sup class="beleg"><a href="#quelle-ktAG" id="beleg-ktAG-1" aria-label="Quelle 11">11</a></sup></td></tr>
+          <tr><th scope="row">Appenzell Ausserrhoden</th><td class="n">3 Jahre</td><td>–</td><td>3 J.</td><td>in derselben Gemeinde<sup class="beleg"><a href="#quelle-ktAR" id="beleg-ktAR-1" aria-label="Quelle 12">12</a></sup></td></tr>
+          <tr><th scope="row">Appenzell Innerrhoden</th><td class="n">5 Jahre</td><td>5 J.</td><td>–</td><td>davon zwei Jahre unmittelbar und ununterbrochen vor der Einbürgerung<sup class="beleg"><a href="#quelle-ktAI" id="beleg-ktAI-1" aria-label="Quelle 13">13</a></sup></td></tr>
+          <tr><th scope="row">Basel-Landschaft</th><td class="n">5 Jahre</td><td>5 J.</td><td>2 bis 5, legt die Gemeinde fest J.</td><td>vor der Einreichung des Gesuchs<sup class="beleg"><a href="#quelle-ktBL" id="beleg-ktBL-1" aria-label="Quelle 14">14</a></sup></td></tr>
+          <tr><th scope="row">Basel-Stadt</th><td class="n">2 Jahre</td><td>–</td><td>2 J.</td><td>ununterbrochen<sup class="beleg"><a href="#quelle-ktBS" id="beleg-ktBS-1" aria-label="Quelle 15">15</a></sup></td></tr>
+          <tr><th scope="row">Bern</th><td class="n">2 Jahre</td><td>–</td><td>2 J.</td><td>ununterbrochen<sup class="beleg"><a href="#quelle-ktBE" id="beleg-ktBE-1" aria-label="Quelle 16">16</a></sup></td></tr>
+          <tr><th scope="row">Freiburg</th><td class="n">3 Jahre</td><td>3 J.</td><td>höchstens 3, legt die Gemeinde fest J.</td><td>zwei der drei Jahre in den letzten fünf Jahren vor dem Gesuch<sup class="beleg"><a href="#quelle-ktFR" id="beleg-ktFR-1" aria-label="Quelle 17">17</a></sup></td></tr>
+          <tr><th scope="row">Genf</th><td class="n">2 Jahre</td><td>2 J.</td><td>–</td><td>tatsächlich im Kanton gewohnt, davon die zwölf Monate vor dem Gesuch<sup class="beleg"><a href="#quelle-ktGE" id="beleg-ktGE-1" aria-label="Quelle 18">18</a></sup></td></tr>
+          <tr><th scope="row">Glarus</th><td class="n">5 Jahre</td><td>5 J.</td><td>3 J.</td><td>im Kanton insgesamt; in der Gemeinde die letzten drei Jahre ohne Unterbruch<sup class="beleg"><a href="#quelle-ktGL" id="beleg-ktGL-1" aria-label="Quelle 19">19</a></sup></td></tr>
+          <tr><th scope="row">Graubünden</th><td class="n">5 Jahre</td><td>–</td><td>5 J.</td><td>davon zwei Jahre unmittelbar vor dem Gesuch<sup class="beleg"><a href="#quelle-ktGR" id="beleg-ktGR-1" aria-label="Quelle 20">20</a></sup></td></tr>
+          <tr><th scope="row">Jura</th><td class="n">2 Jahre</td><td>–</td><td>2 J.</td><td>in der Regel unmittelbar vor dem Gesuch<sup class="beleg"><a href="#quelle-ktJU" id="beleg-ktJU-1" aria-label="Quelle 21">21</a></sup></td></tr>
+          <tr><th scope="row">Luzern</th><td class="n">3 Jahre</td><td>–</td><td>3 in den letzten 5 J.</td><td>und mindestens ein Jahr ununterbrochen unmittelbar vor der Einbürgerung<sup class="beleg"><a href="#quelle-ktLU" id="beleg-ktLU-1" aria-label="Quelle 22">22</a></sup></td></tr>
+          <tr><th scope="row">Neuenburg</th><td class="n">2 Jahre</td><td>2 J.</td><td>–</td><td>seit zwei Jahren bei der Einreichung<sup class="beleg"><a href="#quelle-ktNE" id="beleg-ktNE-1" aria-label="Quelle 23">23</a></sup></td></tr>
+          <tr><th scope="row">Nidwalden</th><td class="n">5 Jahre</td><td>5 J.</td><td>5 J.</td><td>unmittelbar vor dem Gesuch, ununterbrochen<sup class="beleg"><a href="#quelle-ktNW" id="beleg-ktNW-1" aria-label="Quelle 24">24</a></sup></td></tr>
+          <tr><th scope="row">Obwalden</th><td class="n">5 Jahre</td><td>5 J.</td><td>5 J.</td><td>unmittelbar vor dem Gesuch, ununterbrochen, im Kanton und in derselben Gemeinde<sup class="beleg"><a href="#quelle-ktOW" id="beleg-ktOW-1" aria-label="Quelle 25">25</a></sup></td></tr>
+          <tr><th scope="row">Schaffhausen</th><td class="n">2 Jahre</td><td>–</td><td>2 J.</td><td>ohne Unterbruch<sup class="beleg"><a href="#quelle-ktSH" id="beleg-ktSH-1" aria-label="Quelle 26">26</a></sup></td></tr>
+          <tr><th scope="row">Schwyz</th><td class="n">5 Jahre</td><td>–</td><td>5 J.</td><td>ununterbrochen bei der Einreichung<sup class="beleg"><a href="#quelle-ktSZ" id="beleg-ktSZ-1" aria-label="Quelle 27">27</a></sup></td></tr>
+          <tr><th scope="row">Solothurn</th><td class="n">4 Jahre</td><td>4 J.</td><td>2 J.</td><td>im Kanton zwei der vier Jahre unmittelbar vor dem Gesuch<sup class="beleg"><a href="#quelle-ktSO" id="beleg-ktSO-1" aria-label="Quelle 28">28</a></sup></td></tr>
+          <tr><th scope="row">St. Gallen</th><td class="n">5 Jahre</td><td>5 J.</td><td>5 J.</td><td>die letzten fünf Jahre ununterbrochen im Kanton und in der politischen Gemeinde<sup class="beleg"><a href="#quelle-ktSG" id="beleg-ktSG-1" aria-label="Quelle 29">29</a></sup></td></tr>
+          <tr><th scope="row">Tessin</th><td class="n">5 Jahre</td><td>5 J.</td><td>3 J.</td><td>in der Gemeinde davon die letzten zwei Jahre ununterbrochen vor dem Gesuch<sup class="beleg"><a href="#quelle-ktTI" id="beleg-ktTI-1" aria-label="Quelle 30">30</a></sup></td></tr>
+          <tr><th scope="row">Thurgau</th><td class="n">5 Jahre</td><td>5 J.</td><td>3 J.</td><td>im Kanton insgesamt; in der Gemeinde ohne Unterbruch<sup class="beleg"><a href="#quelle-ktTG" id="beleg-ktTG-1" aria-label="Quelle 31">31</a></sup></td></tr>
+          <tr><th scope="row">Uri</th><td class="n">5 Jahre</td><td>–</td><td>5 J.</td><td>die letzten fünf Jahre ununterbrochen<sup class="beleg"><a href="#quelle-ktUR" id="beleg-ktUR-1" aria-label="Quelle 32">32</a></sup></td></tr>
+          <tr><th scope="row">Waadt</th><td class="n">2 Jahre</td><td>2 J.</td><td>1, wenn die Gemeinde es verlangt J.</td><td>zwei volle Jahre im Kanton, davon das Jahr vor dem Gesuch<sup class="beleg"><a href="#quelle-ktVD" id="beleg-ktVD-1" aria-label="Quelle 33">33</a></sup></td></tr>
+          <tr><th scope="row">Wallis</th><td class="n">5 Jahre</td><td>5 J.</td><td>3 J.</td><td>drei Jahre in zwei verschiedenen Gemeinden genügen ebenfalls<sup class="beleg"><a href="#quelle-ktVS" id="beleg-ktVS-1" aria-label="Quelle 34">34</a></sup></td></tr>
+          <tr><th scope="row">Zug</th><td class="n">5 Jahre</td><td>5 J.</td><td>3 J.</td><td>in der Gemeinde die letzten drei Jahre ununterbrochen<sup class="beleg"><a href="#quelle-ktZG" id="beleg-ktZG-1" aria-label="Quelle 35">35</a></sup></td></tr>
+          <tr><th scope="row">Zürich</th><td class="n">2 Jahre</td><td>–</td><td>2 J.</td><td>seit zwei Jahren bei der Gesuchstellung; unter 25 genügen zwei Jahre im Kanton<sup class="beleg"><a href="#quelle-ktZH" id="beleg-ktZH-1" aria-label="Quelle 36">36</a></sup></td></tr>
+        </table></div>
+      </details>
+      <nav class="wege" aria-label="Weiter von: Einbürgerung: Gemeinde, Kanton und Bund"><a class="weg" href="/app/?beispiel#/einbuergerung"><span aria-hidden="true">→</span> In der App: Einbürgerung</a><a class="weg" href="/politsystem/"><span aria-hidden="true">→</span> Politik erklärt: Gemeinde, Kanton, Bund</a><a class="weg" href="/kantonsatlas/#karte-einbuergerung"><span aria-hidden="true">→</span> Auf der Karte: Einbürgerungen</a></nav>
+
+      <h2 id="asyl" tabindex="-1"><span class="nr">7</span> Asyl und Schutz: ein eigenes Verfahren</h2>
+      <div class="schicht-bild"><ul class="chips" role="list" aria-label="Ausweise im Asylbereich">
+          <li>N · Asylgesuch läuft</li><li>F · vorläufig aufgenommen</li><li>S · Schutzbedürftige</li><li>B · anerkannte Flüchtlinge</li>
+        </ul></div>
+      <p class="schicht-kurz">Die Fristen gegen einen Entscheid sind sehr kurz, oft nur wenige Arbeitstage. Ihre Frist steht im Entscheid. Gehen Sie am selben Tag zur Rechtsvertretung.<sup class="beleg"><a href="#quelle-asylg" id="beleg-asylg-1" aria-label="Quelle 37">37</a></sup></p>
+      <details class="schicht-mehr">
+        <summary>Ausführlich lesen, mit Ausnahmen und Quellen</summary>
+        <p>Wer in der Schweiz Schutz sucht, durchläuft ein eigenes Verfahren nach dem Asylgesetz. Zuständig ist das Staatssekretariat für Migration (SEM).<sup class="beleg"><a href="#quelle-semAsylverfahren" id="beleg-semAsylverfahren-1" aria-label="Quelle 38">38</a></sup></p>
+        <p><strong>Die Ausweise:</strong> N während des Verfahrens; F für vorläufig Aufgenommene, wenn eine Wegweisung nicht möglich, nicht zulässig oder nicht zumutbar ist, F ist keine Bewilligung<sup class="beleg"><a href="#quelle-aig" id="beleg-aig-17" aria-label="Quelle 1">1</a></sup>; S für Schutzbedürftige; B für anerkannte Flüchtlinge mit Asyl.</p>
+        <p><strong>Arbeiten mit Ausweis F</strong> ist in der ganzen Schweiz erlaubt. Die Stelle wird vorher gemeldet, von der Arbeitgeberseite oder bei selbständiger Arbeit von Ihnen selbst.<sup class="beleg"><a href="#quelle-aig" id="beleg-aig-18" aria-label="Quelle 1">1</a></sup></p>
+        <p><strong>Fristen:</strong> Gegen einen Entscheid gelten sehr kurze Fristen, oft nur wenige Arbeitstage. Ihre Frist steht im Entscheid.<sup class="beleg"><a href="#quelle-asylg" id="beleg-asylg-2" aria-label="Quelle 37">37</a></sup> Im Bundesasylzentrum gibt es eine unentgeltliche Beratung und Rechtsvertretung. Hält sie eine Beschwerde für aussichtslos, kann sie das Mandat beenden; wenden Sie sich dann sofort an eine Rechtsberatungsstelle, die Frist läuft weiter.<sup class="beleg"><a href="#quelle-asylg" id="beleg-asylg-3" aria-label="Quelle 37">37</a></sup><sup class="beleg folge"><a href="#quelle-sfh" id="beleg-sfh-1" aria-label="Quelle 39">39</a></sup></p>
+        <p>Mehr zum Verfahren, zu den Rechten und zur Beratung in Ihrem Kanton zeigt die Seite «Asyl und Schutz» in der App. Eine eigene Erklärseite zum Asyl ist vorgesehen.</p>
+      </details>
+      <nav class="wege" aria-label="Weiter von: Asyl und Schutz: ein eigenes Verfahren"><a class="weg" href="/app/?beispiel#/asyl"><span aria-hidden="true">→</span> In der App: Asyl und Schutz, mit Beratung im Kanton</a><a class="weg" href="/kantonsatlas/#karte-ausweisf"><span aria-hidden="true">→</span> Auf der Karte: Ausweis F und Arbeit</a></nav>
+
+      <h2 id="wegziehen" tabindex="-1"><span class="nr">8</span> Wegziehen: die Bewilligung erlischt</h2>
+      <div class="schicht-bild"><ol class="zeit kern" role="list" aria-label="Wegzug mit Ausländerausweis">
+          <li><span class="jahr">vorher</span><span class="was">für die C: Gesuch ans Migrationsamt</span></li>
+          <li><span class="jahr">14 Tage vorher</span><span class="was">bei der Gemeinde abmelden</span></li>
+          <li><span class="jahr">Abmeldung</span><span class="was">die Bewilligung erlischt</span></li>
+        </ol></div>
+      <p class="schicht-kurz">Mit Ausländerausweis melden Sie sich spätestens 14 Tage vor der Ausreise ab; mit der Abmeldung erlischt die Bewilligung.<sup class="beleg"><a href="#quelle-vzae" id="beleg-vzae-6" aria-label="Quelle 3">3</a></sup><sup class="beleg folge"><a href="#quelle-aig" id="beleg-aig-19" aria-label="Quelle 1">1</a></sup></p>
+      <details class="schicht-mehr">
+        <summary>Ausführlich lesen, mit Ausnahmen und Quellen</summary>
+        <p>Mit Ausländerausweis melden Sie sich spätestens 14 Tage vor der Ausreise bei der Gemeinde ab.<sup class="beleg"><a href="#quelle-vzae" id="beleg-vzae-7" aria-label="Quelle 3">3</a></sup> Mit der Abmeldung erlischt Ihre Bewilligung. Ohne Abmeldung erlischt sie nach sechs Monaten im Ausland; kurze Besuche in der Schweiz unterbrechen diese Frist nicht.<sup class="beleg"><a href="#quelle-aig" id="beleg-aig-20" aria-label="Quelle 1">1</a></sup><sup class="beleg folge"><a href="#quelle-vzae" id="beleg-vzae-8" aria-label="Quelle 3">3</a></sup></p>
+        <p>Für die Niederlassung (C) <strong>kann</strong> das Migrationsamt auf begründetes Gesuch die Bewilligung bis vier Jahre aufrechterhalten. Es entscheidet nach Ermessen. Das Gesuch muss vor Ablauf der sechs Monate dort sein; stellen Sie es am besten vor der Ausreise und vor der Abmeldung.<sup class="beleg"><a href="#quelle-aig" id="beleg-aig-21" aria-label="Quelle 1">1</a></sup><sup class="beleg folge"><a href="#quelle-vzae" id="beleg-vzae-9" aria-label="Quelle 3">3</a></sup><sup class="beleg folge"><a href="#quelle-semWeisungen" id="beleg-semWeisungen-3" aria-label="Quelle 5">5</a></sup></p>
+        <p>Was beim Wegzug sonst zu erledigen ist, etwa Krankenkasse, AHV und Pensionskasse, zeigt der Ablauf «Wegzug ins Ausland» in der App.</p>
+      </details>
+      <nav class="wege" aria-label="Weiter von: Wegziehen: die Bewilligung erlischt"><a class="weg" href="/app/?beispiel#/wegzug"><span aria-hidden="true">→</span> In der App: Wegzug ins Ausland, mit Krankenkasse und AHV</a></nav>
+
+      <h2 id="fragen" tabindex="-1">Häufige Fragen</h2>
+      <div class="schicht-bild"></div>
+      <p class="schicht-kurz">Die Antworten beschreiben die Regel. Ob sie für Sie gilt, entscheidet das Migrationsamt im Einzelfall.</p>
+      <details class="schicht-mehr">
+        <summary>Ausführlich lesen, mit Ausnahmen und Quellen</summary>
+        <h3>Schadet die Prämienverbilligung meiner Bewilligung?</h3>
+        <p>In der Regel nicht. Sie gilt im Ausländerrecht nicht als Sozialhilfe. Ist Ihre Bewilligung an genügend eigene Mittel geknüpft, fragen Sie vorher beim Migrationsamt oder bei einer Beratungsstelle nach.<sup class="beleg"><a href="#quelle-semWeisungen" id="beleg-semWeisungen-4" aria-label="Quelle 5">5</a></sup></p>
+        <h3>Und Sozialhilfe?</h3>
+        <p>Sozialhilfe kann zum Widerruf einer Bewilligung führen; bei der C sind die Hürden höher.<sup class="beleg"><a href="#quelle-aig" id="beleg-aig-22" aria-label="Quelle 1">1</a></sup> Für die Einbürgerung gilt: Wer in den drei Jahren vor dem Gesuch oder während des Verfahrens Sozialhilfe bezieht, erfüllt die Voraussetzung nicht, ausser sie wird vollständig zurückbezahlt.<sup class="beleg"><a href="#quelle-buev" id="beleg-buev-5" aria-label="Quelle 8">8</a></sup> Wer in Not ist, soll Hilfe beantragen und sich gleichzeitig beraten lassen.</p>
+        <h3>Darf ich mit B in einen anderen Kanton ziehen?</h3>
+        <p>Erst mit einer Bewilligung des neuen Kantons.<sup class="beleg"><a href="#quelle-aig" id="beleg-aig-23" aria-label="Quelle 1">1</a></sup></p>
+        <h3>Zählen die Jahre mit Ausweis S für die Einbürgerung?</h3>
+        <p>Nein. Jahre mit Ausweis S werden nicht an die Aufenthaltsdauer angerechnet.<sup class="beleg"><a href="#quelle-semHandbuch" id="beleg-semHandbuch-2" aria-label="Quelle 7">7</a></sup></p>
+        <h3>Darf ich mit Ausweis F arbeiten?</h3>
+        <p>Ja, in der ganzen Schweiz. Die Stelle wird vorher gemeldet.<sup class="beleg"><a href="#quelle-aig" id="beleg-aig-24" aria-label="Quelle 1">1</a></sup></p>
+        <h3>Verliere ich die C, wenn ich länger ins Ausland gehe?</h3>
+        <p>Mit der Abmeldung erlischt sie sofort, ohne Abmeldung nach sechs Monaten im Ausland. Auf begründetes Gesuch kann das Migrationsamt sie bis vier Jahre aufrechterhalten; stellen Sie das Gesuch vor der Ausreise.<sup class="beleg"><a href="#quelle-aig" id="beleg-aig-25" aria-label="Quelle 1">1</a></sup><sup class="beleg folge"><a href="#quelle-vzae" id="beleg-vzae-10" aria-label="Quelle 3">3</a></sup></p>
+        <h3>Ich habe einen negativen Asylentscheid. Was jetzt?</h3>
+        <p>Heute noch zur Rechtsvertretung. Ihre Frist steht im Entscheid.<sup class="beleg"><a href="#quelle-asylg" id="beleg-asylg-4" aria-label="Quelle 37">37</a></sup></p>
+      </details>
+      <nav class="wege" aria-label="Weiter von: Häufige Fragen"><a class="weg" href="/was-steht-mir-zu/"><span aria-hidden="true">→</span> Was steht mir zu?</a></nav>
+
+      <div class="karte">
+        <p><strong>Mit Ihren Angaben lässt sich das in der App durchrechnen.</strong></p>
+        <p>Ein Schweizer Lebensordner — Steuern, Prämienverbilligung, Sozialhilfe, Mindestlohn, Vorsorge und Notfallkarte an einem Ort. Alle Angaben bleiben auf Ihrem Gerät: kein Konto, keine Übermittlung an einen Server, kein Tracking. Kostenlos und quelloffen.</p>
+        <p>Die App ist zurzeit in einer <strong>geschlossenen Beta</strong> und braucht einen Zugangscode. <strong>Ohne Code lässt sich ein Beispiel ansehen</strong> — mit erfundenen Daten, es wird nichts gespeichert.</p>
+        <p><a class="knopf" href="/app/?beispiel#/bewilligung">Beispiel ansehen — ohne Zugangscode</a></p>
+      </div>
+
+      <h2 id="quellen">Quellen</h2>
+      <p class="leise">Die hochgestellten Nummern im Text führen hierher, «Zurück zum Text» wieder an die Stelle.</p>
+      <ol class="quellen">
+        <li id="quelle-aig">
+          <span class="q-nr">1</span>
+          <div>
+            <p class="q-titel"><a href="https://www.fedlex.admin.ch/eli/cc/2007/758/de" rel="noopener">Bundesgesetz über die Ausländerinnen und Ausländer und über die Integration (AIG)</a></p>
+            <p class="q-her">Systematische Sammlung des Bundesrechts, SR 142.20</p>
+            <p class="q-belegt">Belegt: Art. 2 (Geltung neben dem Freizügigkeitsabkommen), 11 und 12 (Bewilligung, Anmeldung vor Stellenantritt), 32 bis 34 (L, B, C), 37 und 38 (Kantons- und Stellenwechsel), 43 (Familiennachzug und EL), 58a (Integrationskriterien), 61 (Erlöschen, Aufrechterhaltung der C), 62 und 63 (Widerruf, Rückstufung), 83 und 85a (vorläufige Aufnahme, Erwerbstätigkeit), 96 (Ermessen), 97 (Meldung der EL)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#beleg-aig-1" aria-label="Zurück zur Stelle 1 im Text">1</a> · <a href="#zwei-wege" aria-label="Zurück zum Abschnitt mit Stelle 2; sie steht unter «Ausführlich lesen»">2</a> · <a href="#beleg-aig-3" aria-label="Zurück zur Stelle 3 im Text">3</a> · <a href="#ausweise" aria-label="Zurück zum Abschnitt mit Stelle 4; sie steht unter «Ausführlich lesen»">4</a> · <a href="#ausweise" aria-label="Zurück zum Abschnitt mit Stelle 5; sie steht unter «Ausführlich lesen»">5</a> · <a href="#ausweise" aria-label="Zurück zum Abschnitt mit Stelle 6; sie steht unter «Ausführlich lesen»">6</a> · <a href="#beleg-aig-7" aria-label="Zurück zur Stelle 7 im Text">7</a> · <a href="#ankommen" aria-label="Zurück zum Abschnitt mit Stelle 8; sie steht unter «Ausführlich lesen»">8</a> · <a href="#ankommen" aria-label="Zurück zum Abschnitt mit Stelle 9; sie steht unter «Ausführlich lesen»">9</a> · <a href="#dranbleiben" aria-label="Zurück zum Abschnitt mit Stelle 10; sie steht unter «Ausführlich lesen»">10</a> · <a href="#dranbleiben" aria-label="Zurück zum Abschnitt mit Stelle 11; sie steht unter «Ausführlich lesen»">11</a> · <a href="#beleg-aig-12" aria-label="Zurück zur Stelle 12 im Text">12</a> · <a href="#niederlassung" aria-label="Zurück zum Abschnitt mit Stelle 13; sie steht unter «Ausführlich lesen»">13</a> · <a href="#niederlassung" aria-label="Zurück zum Abschnitt mit Stelle 14; sie steht unter «Ausführlich lesen»">14</a> · <a href="#niederlassung" aria-label="Zurück zum Abschnitt mit Stelle 15; sie steht unter «Ausführlich lesen»">15</a> · <a href="#niederlassung" aria-label="Zurück zum Abschnitt mit Stelle 16; sie steht unter «Ausführlich lesen»">16</a> · <a href="#asyl" aria-label="Zurück zum Abschnitt mit Stelle 17; sie steht unter «Ausführlich lesen»">17</a> · <a href="#asyl" aria-label="Zurück zum Abschnitt mit Stelle 18; sie steht unter «Ausführlich lesen»">18</a> · <a href="#beleg-aig-19" aria-label="Zurück zur Stelle 19 im Text">19</a> · <a href="#wegziehen" aria-label="Zurück zum Abschnitt mit Stelle 20; sie steht unter «Ausführlich lesen»">20</a> · <a href="#wegziehen" aria-label="Zurück zum Abschnitt mit Stelle 21; sie steht unter «Ausführlich lesen»">21</a> · <a href="#fragen" aria-label="Zurück zum Abschnitt mit Stelle 22; sie steht unter «Ausführlich lesen»">22</a> · <a href="#fragen" aria-label="Zurück zum Abschnitt mit Stelle 23; sie steht unter «Ausführlich lesen»">23</a> · <a href="#fragen" aria-label="Zurück zum Abschnitt mit Stelle 24; sie steht unter «Ausführlich lesen»">24</a> · <a href="#fragen" aria-label="Zurück zum Abschnitt mit Stelle 25; sie steht unter «Ausführlich lesen»">25</a></p>
+          </div>
+        </li>
+        <li id="quelle-fza">
+          <span class="q-nr">2</span>
+          <div>
+            <p class="q-titel"><a href="https://www.fedlex.admin.ch/eli/cc/2002/243/de" rel="noopener">Abkommen zwischen der Schweiz und der EG und ihren Mitgliedstaaten über die Freizügigkeit (FZA)</a></p>
+            <p class="q-her">Systematische Sammlung des Bundesrechts, SR 0.142.112.681</p>
+            <p class="q-belegt">Belegt: Freizügigkeit für Staatsangehörige der EU und EFTA und ihre Familienangehörigen</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#zwei-wege" aria-label="Zurück zum Abschnitt mit Stelle 1; sie steht unter «Ausführlich lesen»">1</a> · <a href="#dranbleiben" aria-label="Zurück zum Abschnitt mit Stelle 2; sie steht unter «Ausführlich lesen»">2</a></p>
+          </div>
+        </li>
+        <li id="quelle-vzae">
+          <span class="q-nr">3</span>
+          <div>
+            <p class="q-titel"><a href="https://www.fedlex.admin.ch/eli/cc/2007/759/de" rel="noopener">Verordnung über Zulassung, Aufenthalt und Erwerbstätigkeit (VZAE)</a></p>
+            <p class="q-her">Systematische Sammlung des Bundesrechts, SR 142.201</p>
+            <p class="q-belegt">Belegt: Art. 15 (Umzug und Abmeldung), 59 und 63 (Verlängerung von B und Ausweis C), 79 (Aufrechterhaltung der C)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#zwei-wege" aria-label="Zurück zum Abschnitt mit Stelle 1; sie steht unter «Ausführlich lesen»">1</a> · <a href="#beleg-vzae-2" aria-label="Zurück zur Stelle 2 im Text">2</a> · <a href="#dranbleiben" aria-label="Zurück zum Abschnitt mit Stelle 3; sie steht unter «Ausführlich lesen»">3</a> · <a href="#dranbleiben" aria-label="Zurück zum Abschnitt mit Stelle 4; sie steht unter «Ausführlich lesen»">4</a> · <a href="#dranbleiben" aria-label="Zurück zum Abschnitt mit Stelle 5; sie steht unter «Ausführlich lesen»">5</a> · <a href="#beleg-vzae-6" aria-label="Zurück zur Stelle 6 im Text">6</a> · <a href="#wegziehen" aria-label="Zurück zum Abschnitt mit Stelle 7; sie steht unter «Ausführlich lesen»">7</a> · <a href="#wegziehen" aria-label="Zurück zum Abschnitt mit Stelle 8; sie steht unter «Ausführlich lesen»">8</a> · <a href="#wegziehen" aria-label="Zurück zum Abschnitt mit Stelle 9; sie steht unter «Ausführlich lesen»">9</a> · <a href="#fragen" aria-label="Zurück zum Abschnitt mit Stelle 10; sie steht unter «Ausführlich lesen»">10</a></p>
+          </div>
+        </li>
+        <li id="quelle-rhg">
+          <span class="q-nr">4</span>
+          <div>
+            <p class="q-titel"><a href="https://www.fedlex.admin.ch/eli/cc/2006/619/de" rel="noopener">Registerharmonisierungsgesetz (RHG)</a></p>
+            <p class="q-her">Systematische Sammlung des Bundesrechts, SR 431.02</p>
+            <p class="q-belegt">Belegt: Art. 11 Bst. a: Anmeldung innert 14 Tagen</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#beleg-rhg-1" aria-label="Zurück zur Stelle 1 im Text">1</a> · <a href="#ankommen" aria-label="Zurück zum Abschnitt mit Stelle 2; sie steht unter «Ausführlich lesen»">2</a></p>
+          </div>
+        </li>
+        <li id="quelle-semWeisungen">
+          <span class="q-nr">5</span>
+          <div>
+            <p class="q-titel"><a href="https://www.sem.admin.ch/dam/de/sd-web/ttbe59Oe39ie/weisungen-aig-d.pdf" rel="noopener">Weisungen und Erläuterungen Ausländerbereich (Weisungen AIG)</a></p>
+            <p class="q-her">Staatssekretariat für Migration (SEM) · Stand 1. November 2026</p>
+            <p class="q-belegt">Belegt: Ziff. 6.13.1, S. 141–142: EL und Prämienverbilligung sind im Ausländerrecht keine Sozialhilfe, Vorbehalt «ausreichende finanzielle Mittel», Meldung der EL; Aufrechterhaltung der Niederlassungsbewilligung nach Ermessen</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#niederlassung" aria-label="Zurück zum Abschnitt mit Stelle 1; sie steht unter «Ausführlich lesen»">1</a> · <a href="#niederlassung" aria-label="Zurück zum Abschnitt mit Stelle 2; sie steht unter «Ausführlich lesen»">2</a> · <a href="#wegziehen" aria-label="Zurück zum Abschnitt mit Stelle 3; sie steht unter «Ausführlich lesen»">3</a> · <a href="#fragen" aria-label="Zurück zum Abschnitt mit Stelle 4; sie steht unter «Ausführlich lesen»">4</a></p>
+          </div>
+        </li>
+        <li id="quelle-bueg">
+          <span class="q-nr">6</span>
+          <div>
+            <p class="q-titel"><a href="https://www.fedlex.admin.ch/eli/cc/2016/404/de" rel="noopener">Bundesgesetz über das Schweizer Bürgerrecht (BüG)</a></p>
+            <p class="q-her">Systematische Sammlung des Bundesrechts, SR 141.0</p>
+            <p class="q-belegt">Belegt: Art. 9 (C und zehn Jahre), 11 und 12 (Integration), 13 bis 16 (Verfahren), 18 (kantonale Wohnsitzfrist), 21, 24a und 25 (erleichterte Einbürgerung), 33 (Anrechnung), 35 (Gebühren)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#beleg-bueg-1" aria-label="Zurück zur Stelle 1 im Text">1</a> · <a href="#einbuergerung" aria-label="Zurück zum Abschnitt mit Stelle 2; sie steht unter «Ausführlich lesen»">2</a> · <a href="#einbuergerung" aria-label="Zurück zum Abschnitt mit Stelle 3; sie steht unter «Ausführlich lesen»">3</a> · <a href="#einbuergerung" aria-label="Zurück zum Abschnitt mit Stelle 4; sie steht unter «Ausführlich lesen»">4</a> · <a href="#einbuergerung" aria-label="Zurück zum Abschnitt mit Stelle 5; sie steht unter «Ausführlich lesen»">5</a> · <a href="#einbuergerung" aria-label="Zurück zum Abschnitt mit Stelle 6; sie steht unter «Ausführlich lesen»">6</a> · <a href="#einbuergerung" aria-label="Zurück zum Abschnitt mit Stelle 7; sie steht unter «Ausführlich lesen»">7</a> · <a href="#einbuergerung" aria-label="Zurück zum Abschnitt mit Stelle 8; sie steht unter «Ausführlich lesen»">8</a> · <a href="#einbuergerung" aria-label="Zurück zum Abschnitt mit Stelle 9; sie steht unter «Ausführlich lesen»">9</a> · <a href="#einbuergerung" aria-label="Zurück zum Abschnitt mit Stelle 10; sie steht unter «Ausführlich lesen»">10</a></p>
+          </div>
+        </li>
+        <li id="quelle-semHandbuch">
+          <span class="q-nr">7</span>
+          <div>
+            <p class="q-titel"><a href="https://www.sem.admin.ch/dam/de/sd-web/SnQ10LzoHfe8/hb-bueg20-kap3.pdf" rel="noopener">Handbuch Bürgerrecht, Kapitel 3: Formelle Einbürgerungsvoraussetzungen</a></p>
+            <p class="q-her">Staatssekretariat für Migration (SEM) · PDF vom 21.02.2024, gelesen 07.12.2026</p>
+            <p class="q-belegt">Belegt: S. 10: Aufenthalte mit Ausweis L, G, N und S werden nicht angerechnet</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#einbuergerung" aria-label="Zurück zum Abschnitt mit Stelle 1; sie steht unter «Ausführlich lesen»">1</a> · <a href="#fragen" aria-label="Zurück zum Abschnitt mit Stelle 2; sie steht unter «Ausführlich lesen»">2</a></p>
+          </div>
+        </li>
+        <li id="quelle-buev">
+          <span class="q-nr">8</span>
+          <div>
+            <p class="q-titel"><a href="https://www.fedlex.admin.ch/eli/cc/2016/405/de" rel="noopener">Verordnung über das Schweizer Bürgerrecht (BüV)</a></p>
+            <p class="q-her">Systematische Sammlung des Bundesrechts, SR 141.01</p>
+            <p class="q-belegt">Belegt: Art. 6 (Sprache B1/A2), 7 Abs. 3 (Sozialhilfe), 23 Abs. 1 und 2 (Fristen des SEM)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#einbuergerung" aria-label="Zurück zum Abschnitt mit Stelle 1; sie steht unter «Ausführlich lesen»">1</a> · <a href="#einbuergerung" aria-label="Zurück zum Abschnitt mit Stelle 2; sie steht unter «Ausführlich lesen»">2</a> · <a href="#einbuergerung" aria-label="Zurück zum Abschnitt mit Stelle 3; sie steht unter «Ausführlich lesen»">3</a> · <a href="#einbuergerung" aria-label="Zurück zum Abschnitt mit Stelle 4; sie steht unter «Ausführlich lesen»">4</a> · <a href="#fragen" aria-label="Zurück zum Abschnitt mit Stelle 5; sie steht unter «Ausführlich lesen»">5</a></p>
+          </div>
+        </li>
+        <li id="quelle-semKantone">
+          <span class="q-nr">9</span>
+          <div>
+            <p class="q-titel"><a href="https://www.sem.admin.ch/de/kantonale-einbuergerungsbehoerden" rel="noopener">Kantonale Einbürgerungsbehörden</a></p>
+            <p class="q-her">Staatssekretariat für Migration (SEM)</p>
+            <p class="q-belegt">Belegt: wohin das Gesuch geht</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#einbuergerung" aria-label="Zurück zum Abschnitt mit Stelle 1; sie steht unter «Ausführlich lesen»">↩</a></p>
+          </div>
+        </li>
+        <li id="quelle-semOrdentlich">
+          <span class="q-nr">10</span>
+          <div>
+            <p class="q-titel"><a href="https://www.sem.admin.ch/de/ordentliche-einbuergerung" rel="noopener">Die ordentliche Einbürgerung</a></p>
+            <p class="q-her">Staatssekretariat für Migration (SEM) · veröffentlicht 31.07.2026</p>
+            <p class="q-belegt">Belegt: Überblick über die Voraussetzungen und das Verfahren</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#einbuergerung" aria-label="Zurück zum Abschnitt mit Stelle 1; sie steht unter «Ausführlich lesen»">↩</a></p>
+          </div>
+        </li>
+        <li id="quelle-ktAG">
+          <span class="q-nr">11</span>
+          <div>
+            <p class="q-titel"><a href="https://gesetzessammlungen.ag.ch/app/de/texts_of_law/121.200" rel="noopener">Gesetz über das Kantons- und das Gemeindebürgerrecht (KBüG), SAR 121.200, § 4</a></p>
+            <p class="q-her">Kanton Aargau, amtliche Gesetzessammlung · Fassung vom 1.7.2024, gelesen am 6./7.12.2026</p>
+            <p class="q-belegt">Belegt: Wohnsitzfrist für die ordentliche Einbürgerung: 5 Jahre (in der Gemeinde ununterbrochen vor der Einreichung)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#einbuergerung" aria-label="Zurück zum Abschnitt mit Stelle 1; sie steht unter «Ausführlich lesen»">↩</a></p>
+          </div>
+        </li>
+        <li id="quelle-ktAR">
+          <span class="q-nr">12</span>
+          <div>
+            <p class="q-titel"><a href="https://ar.clex.ch/app/de/texts_of_law/121.1" rel="noopener">Gesetz über das Landrecht und das Gemeindebürgerrecht, bGS 121.1, Art. 4</a></p>
+            <p class="q-her">Kanton Appenzell Ausserrhoden, amtliche Gesetzessammlung · Fassung vom 1.1.2013, gelesen am 6./7.12.2026</p>
+            <p class="q-belegt">Belegt: Wohnsitzfrist für die ordentliche Einbürgerung: 3 Jahre (in derselben Gemeinde)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#einbuergerung" aria-label="Zurück zum Abschnitt mit Stelle 1; sie steht unter «Ausführlich lesen»">↩</a></p>
+          </div>
+        </li>
+        <li id="quelle-ktAI">
+          <span class="q-nr">13</span>
+          <div>
+            <p class="q-titel"><a href="https://ai.clex.ch/app/de/texts_of_law/141.000" rel="noopener">Landsgemeindebeschluss über die Erteilung des Bürgerrechtes, GS 141.000, Art. 1</a></p>
+            <p class="q-her">Kanton Appenzell Innerrhoden, amtliche Gesetzessammlung · Art. 1 in Kraft seit 1.1.1997, gelesen am 6./7.12.2026</p>
+            <p class="q-belegt">Belegt: Wohnsitzfrist für die ordentliche Einbürgerung: 5 Jahre (davon zwei Jahre unmittelbar und ununterbrochen vor der Einbürgerung)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#einbuergerung" aria-label="Zurück zum Abschnitt mit Stelle 1; sie steht unter «Ausführlich lesen»">↩</a></p>
+          </div>
+        </li>
+        <li id="quelle-ktBL">
+          <span class="q-nr">14</span>
+          <div>
+            <p class="q-titel"><a href="https://bl.clex.ch/app/de/texts_of_law/110" rel="noopener">Bürgerrechtsgesetz, SGS 110, § 8</a></p>
+            <p class="q-her">Kanton Basel-Landschaft, amtliche Gesetzessammlung · Fassung vom 1.1.2018, gelesen am 6./7.12.2026</p>
+            <p class="q-belegt">Belegt: Wohnsitzfrist für die ordentliche Einbürgerung: 5 Jahre (vor der Einreichung des Gesuchs)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#einbuergerung" aria-label="Zurück zum Abschnitt mit Stelle 1; sie steht unter «Ausführlich lesen»">↩</a></p>
+          </div>
+        </li>
+        <li id="quelle-ktBS">
+          <span class="q-nr">15</span>
+          <div>
+            <p class="q-titel"><a href="https://www.gesetzessammlung.bs.ch/app/de/texts_of_law/121.100" rel="noopener">Bürgerrechtsgesetz (BüRG), SG 121.100, § 3</a></p>
+            <p class="q-her">Kanton Basel-Stadt, amtliche Gesetzessammlung · Fassung vom 1.7.2026, gelesen am 6./7.12.2026</p>
+            <p class="q-belegt">Belegt: Wohnsitzfrist für die ordentliche Einbürgerung: 2 Jahre (ununterbrochen)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#einbuergerung" aria-label="Zurück zum Abschnitt mit Stelle 1; sie steht unter «Ausführlich lesen»">↩</a></p>
+          </div>
+        </li>
+        <li id="quelle-ktBE">
+          <span class="q-nr">16</span>
+          <div>
+            <p class="q-titel"><a href="https://www.belex.sites.be.ch/app/de/texts_of_law/121.1" rel="noopener">Gesetz über das Kantons- und Gemeindebürgerrecht (KBüG), BSG 121.1, Art. 11</a></p>
+            <p class="q-her">Kanton Bern, amtliche Gesetzessammlung · Fassung vom 1.9.2026, gelesen am 6./7.12.2026</p>
+            <p class="q-belegt">Belegt: Wohnsitzfrist für die ordentliche Einbürgerung: 2 Jahre (ununterbrochen)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#einbuergerung" aria-label="Zurück zum Abschnitt mit Stelle 1; sie steht unter «Ausführlich lesen»">↩</a></p>
+          </div>
+        </li>
+        <li id="quelle-ktFR">
+          <span class="q-nr">17</span>
+          <div>
+            <p class="q-titel"><a href="https://bdlf.fr.ch/app/de/texts_of_law/114.1.1" rel="noopener">Gesetz über das freiburgische Bürgerrecht (BRG), SGF 114.1.1, Art. 9</a></p>
+            <p class="q-her">Kanton Freiburg, amtliche Gesetzessammlung · Fassung vom 1.1.2024, gelesen am 6./7.12.2026</p>
+            <p class="q-belegt">Belegt: Wohnsitzfrist für die ordentliche Einbürgerung: 3 Jahre (zwei der drei Jahre in den letzten fünf Jahren vor dem Gesuch)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#einbuergerung" aria-label="Zurück zum Abschnitt mit Stelle 1; sie steht unter «Ausführlich lesen»">↩</a></p>
+          </div>
+        </li>
+        <li id="quelle-ktGE">
+          <span class="q-nr">18</span>
+          <div>
+            <p class="q-titel"><a href="https://silgeneve.ch/legis/data/rsg/rsg_a4_05.htm" rel="noopener">Loi sur le droit de cité genevois (LDCG), rsGE A 4 05, art. 17</a></p>
+            <p class="q-her">Kanton Genf, amtliche Gesetzessammlung · in Kraft seit 1.9.2024, gelesen am 6./7.12.2026</p>
+            <p class="q-belegt">Belegt: Wohnsitzfrist für die ordentliche Einbürgerung: 2 Jahre (tatsächlich im Kanton gewohnt, davon die zwölf Monate vor dem Gesuch)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#einbuergerung" aria-label="Zurück zum Abschnitt mit Stelle 1; sie steht unter «Ausführlich lesen»">↩</a></p>
+          </div>
+        </li>
+        <li id="quelle-ktGL">
+          <span class="q-nr">19</span>
+          <div>
+            <p class="q-titel"><a href="https://gesetze.gl.ch/app/de/texts_of_law/I-C.12.2" rel="noopener">Kantonales Bürgerrechtsgesetz (KBüG), GS I C/12/2, Art. 8</a></p>
+            <p class="q-her">Kanton Glarus, amtliche Gesetzessammlung · Fassung vom 1.1.2023, gelesen am 6./7.12.2026</p>
+            <p class="q-belegt">Belegt: Wohnsitzfrist für die ordentliche Einbürgerung: 5 Jahre (im Kanton insgesamt; in der Gemeinde die letzten drei Jahre ohne Unterbruch)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#einbuergerung" aria-label="Zurück zum Abschnitt mit Stelle 1; sie steht unter «Ausführlich lesen»">↩</a></p>
+          </div>
+        </li>
+        <li id="quelle-ktGR">
+          <span class="q-nr">20</span>
+          <div>
+            <p class="q-titel"><a href="https://www.gr-lex.gr.ch/app/de/texts_of_law/130.100" rel="noopener">Bürgerrechtsgesetz des Kantons Graubünden (KBüG), BR 130.100, Art. 4</a></p>
+            <p class="q-her">Kanton Graubünden, amtliche Gesetzessammlung · Fassung vom 1.1.2026, gelesen am 6./7.12.2026</p>
+            <p class="q-belegt">Belegt: Wohnsitzfrist für die ordentliche Einbürgerung: 5 Jahre (davon zwei Jahre unmittelbar vor dem Gesuch)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#einbuergerung" aria-label="Zurück zum Abschnitt mit Stelle 1; sie steht unter «Ausführlich lesen»">↩</a></p>
+          </div>
+        </li>
+        <li id="quelle-ktJU">
+          <span class="q-nr">21</span>
+          <div>
+            <p class="q-titel"><a href="https://rsju.jura.ch/fr/viewdocument.html?idn=20008&amp;id=34142" rel="noopener">Loi sur le droit de cité (LDC), RSJU 141.1, art. 3</a></p>
+            <p class="q-her">Kanton Jura, amtliche Gesetzessammlung · Fassung vom 1.1.2013, gelesen am 6./7.12.2026</p>
+            <p class="q-belegt">Belegt: Wohnsitzfrist für die ordentliche Einbürgerung: 2 Jahre (in der Regel unmittelbar vor dem Gesuch)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#einbuergerung" aria-label="Zurück zum Abschnitt mit Stelle 1; sie steht unter «Ausführlich lesen»">↩</a></p>
+          </div>
+        </li>
+        <li id="quelle-ktLU">
+          <span class="q-nr">22</span>
+          <div>
+            <p class="q-titel"><a href="https://srl.lu.ch/app/de/texts_of_law/2" rel="noopener">Kantonales Bürgerrechtsgesetz (KBüG), SRL Nr. 2, §§ 17 und 18</a></p>
+            <p class="q-her">Kanton Luzern, amtliche Gesetzessammlung · Fassung vom 1.1.2018, gelesen am 6./7.12.2026</p>
+            <p class="q-belegt">Belegt: Wohnsitzfrist für die ordentliche Einbürgerung: 3 Jahre (und mindestens ein Jahr ununterbrochen unmittelbar vor der Einbürgerung)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#einbuergerung" aria-label="Zurück zum Abschnitt mit Stelle 1; sie steht unter «Ausführlich lesen»">↩</a></p>
+          </div>
+        </li>
+        <li id="quelle-ktNE">
+          <span class="q-nr">23</span>
+          <div>
+            <p class="q-titel"><a href="https://rsn.ne.ch/DATA/program/books/rsne/htm/131.0.htm" rel="noopener">Loi sur le droit de cité neuchâtelois (LDCN), RSN 131.0, art. 14</a></p>
+            <p class="q-her">Kanton Neuenburg, amtliche Gesetzessammlung · État au 1.1.2026, gelesen am 6./7.12.2026</p>
+            <p class="q-belegt">Belegt: Wohnsitzfrist für die ordentliche Einbürgerung: 2 Jahre (seit zwei Jahren bei der Einreichung)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#einbuergerung" aria-label="Zurück zum Abschnitt mit Stelle 1; sie steht unter «Ausführlich lesen»">↩</a></p>
+          </div>
+        </li>
+        <li id="quelle-ktNW">
+          <span class="q-nr">24</span>
+          <div>
+            <p class="q-titel"><a href="https://gesetze.nw.ch/app/de/texts_of_law/121.1" rel="noopener">Kantonales Bürgerrechtsgesetz (kBüG), NG 121.1, Art. 6</a></p>
+            <p class="q-her">Kanton Nidwalden, amtliche Gesetzessammlung · Fassung vom 1.1.2026, gelesen am 6./7.12.2026</p>
+            <p class="q-belegt">Belegt: Wohnsitzfrist für die ordentliche Einbürgerung: 5 Jahre (unmittelbar vor dem Gesuch, ununterbrochen)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#einbuergerung" aria-label="Zurück zum Abschnitt mit Stelle 1; sie steht unter «Ausführlich lesen»">↩</a></p>
+          </div>
+        </li>
+        <li id="quelle-ktOW">
+          <span class="q-nr">25</span>
+          <div>
+            <p class="q-titel"><a href="https://gdb.ow.ch/app/de/texts_of_law/111.2" rel="noopener">Bürgerrechtsgesetz (BRG), GDB 111.2, Art. 5</a></p>
+            <p class="q-her">Kanton Obwalden, amtliche Gesetzessammlung · Fassung vom 1.9.2023, gelesen am 6./7.12.2026</p>
+            <p class="q-belegt">Belegt: Wohnsitzfrist für die ordentliche Einbürgerung: 5 Jahre (unmittelbar vor dem Gesuch, ununterbrochen, im Kanton und in derselben Gemeinde)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#einbuergerung" aria-label="Zurück zum Abschnitt mit Stelle 1; sie steht unter «Ausführlich lesen»">↩</a></p>
+          </div>
+        </li>
+        <li id="quelle-ktSH">
+          <span class="q-nr">26</span>
+          <div>
+            <p class="q-titel"><a href="https://rechtsbuch.sh.ch/app/de/texts_of_law/141.100" rel="noopener">Bürgerrechtsgesetz, SHR 141.100, Art. 7</a></p>
+            <p class="q-her">Kanton Schaffhausen, amtliche Gesetzessammlung · Fassung vom 1.1.2023, gelesen am 6./7.12.2026</p>
+            <p class="q-belegt">Belegt: Wohnsitzfrist für die ordentliche Einbürgerung: 2 Jahre (ohne Unterbruch)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#einbuergerung" aria-label="Zurück zum Abschnitt mit Stelle 1; sie steht unter «Ausführlich lesen»">↩</a></p>
+          </div>
+        </li>
+        <li id="quelle-ktSZ">
+          <span class="q-nr">27</span>
+          <div>
+            <p class="q-titel"><a href="https://www.sz.ch/public/upload/assets/3640/110_100.pdf" rel="noopener">Bürgerrechtsgesetz (KBüG), SRSZ 110.100, § 3</a></p>
+            <p class="q-her">Kanton Schwyz, amtliche Gesetzessammlung · Fassung vom 1.1.2014, gelesen am 6./7.12.2026</p>
+            <p class="q-belegt">Belegt: Wohnsitzfrist für die ordentliche Einbürgerung: 5 Jahre (ununterbrochen bei der Einreichung)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#einbuergerung" aria-label="Zurück zum Abschnitt mit Stelle 1; sie steht unter «Ausführlich lesen»">↩</a></p>
+          </div>
+        </li>
+        <li id="quelle-ktSO">
+          <span class="q-nr">28</span>
+          <div>
+            <p class="q-titel"><a href="https://bgs.so.ch/app/de/texts_of_law/112.11" rel="noopener">Bürgerrechtsgesetz, BGS 112.11, §§ 14 und 18</a></p>
+            <p class="q-her">Kanton Solothurn, amtliche Gesetzessammlung · Fassung vom 1.1.2024, gelesen am 6./7.12.2026</p>
+            <p class="q-belegt">Belegt: Wohnsitzfrist für die ordentliche Einbürgerung: 4 Jahre (im Kanton zwei der vier Jahre unmittelbar vor dem Gesuch)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#einbuergerung" aria-label="Zurück zum Abschnitt mit Stelle 1; sie steht unter «Ausführlich lesen»">↩</a></p>
+          </div>
+        </li>
+        <li id="quelle-ktSG">
+          <span class="q-nr">29</span>
+          <div>
+            <p class="q-titel"><a href="https://www.gesetzessammlung.sg.ch/app/de/texts_of_law/121.1" rel="noopener">Gesetz über das St.Galler Bürgerrecht (BRG), sGS 121.1, Art. 9</a></p>
+            <p class="q-her">Kanton St. Gallen, amtliche Gesetzessammlung · Fassung vom 1.1.2018, gelesen am 6./7.12.2026</p>
+            <p class="q-belegt">Belegt: Wohnsitzfrist für die ordentliche Einbürgerung: 5 Jahre (die letzten fünf Jahre ununterbrochen im Kanton und in der politischen Gemeinde)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#einbuergerung" aria-label="Zurück zum Abschnitt mit Stelle 1; sie steht unter «Ausführlich lesen»">↩</a></p>
+          </div>
+        </li>
+        <li id="quelle-ktTI">
+          <span class="q-nr">30</span>
+          <div>
+            <p class="q-titel"><a href="https://m3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/legge/num/4" rel="noopener">Legge sulla cittadinanza ticinese e sull'attinenza comunale (LCCit), RL 141.100, art. 12 e 13</a></p>
+            <p class="q-her">Kanton Tessin, amtliche Gesetzessammlung · letzte Änderung 1.9.2021, gelesen am 6./7.12.2026</p>
+            <p class="q-belegt">Belegt: Wohnsitzfrist für die ordentliche Einbürgerung: 5 Jahre (in der Gemeinde davon die letzten zwei Jahre ununterbrochen vor dem Gesuch)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#einbuergerung" aria-label="Zurück zum Abschnitt mit Stelle 1; sie steht unter «Ausführlich lesen»">↩</a></p>
+          </div>
+        </li>
+        <li id="quelle-ktTG">
+          <span class="q-nr">31</span>
+          <div>
+            <p class="q-titel"><a href="https://www.rechtsbuch.tg.ch/app/de/texts_of_law/141.1" rel="noopener">Gesetz über das Kantons- und Gemeindebürgerrecht (KBüG), RB 141.1, § 4</a></p>
+            <p class="q-her">Kanton Thurgau, amtliche Gesetzessammlung · Fassung vom 1.1.2018, gelesen am 6./7.12.2026</p>
+            <p class="q-belegt">Belegt: Wohnsitzfrist für die ordentliche Einbürgerung: 5 Jahre (im Kanton insgesamt; in der Gemeinde ohne Unterbruch)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#einbuergerung" aria-label="Zurück zum Abschnitt mit Stelle 1; sie steht unter «Ausführlich lesen»">↩</a></p>
+          </div>
+        </li>
+        <li id="quelle-ktUR">
+          <span class="q-nr">32</span>
+          <div>
+            <p class="q-titel"><a href="https://rechtsbuch.ur.ch/app/de/texts_of_law/1.4121" rel="noopener">Kantonales Bürgerrechtsgesetz (KBüG), RB 1.4121, Art. 4</a></p>
+            <p class="q-her">Kanton Uri, amtliche Gesetzessammlung · Fassung vom 1.1.2018, gelesen am 6./7.12.2026</p>
+            <p class="q-belegt">Belegt: Wohnsitzfrist für die ordentliche Einbürgerung: 5 Jahre (die letzten fünf Jahre ununterbrochen)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#einbuergerung" aria-label="Zurück zum Abschnitt mit Stelle 1; sie steht unter «Ausführlich lesen»">↩</a></p>
+          </div>
+        </li>
+        <li id="quelle-ktVD">
+          <span class="q-nr">33</span>
+          <div>
+            <p class="q-titel"><a href="https://prestations.vd.ch/pub/blv-publication/actes/consolide/141.11" rel="noopener">Loi sur le droit de cité vaudois (LDCV), BLV 141.11, art. 12 et 13</a></p>
+            <p class="q-her">Kanton Waadt, amtliche Gesetzessammlung · Fassung vom 1.1.2018, gelesen am 6./7.12.2026</p>
+            <p class="q-belegt">Belegt: Wohnsitzfrist für die ordentliche Einbürgerung: 2 Jahre (zwei volle Jahre im Kanton, davon das Jahr vor dem Gesuch)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#einbuergerung" aria-label="Zurück zum Abschnitt mit Stelle 1; sie steht unter «Ausführlich lesen»">↩</a></p>
+          </div>
+        </li>
+        <li id="quelle-ktVS">
+          <span class="q-nr">34</span>
+          <div>
+            <p class="q-titel"><a href="https://lex.vs.ch/app/de/texts_of_law/141.1" rel="noopener">Gesetz über das Walliser Bürgerrecht, SGS 141.1, Art. 3</a></p>
+            <p class="q-her">Kanton Wallis, amtliche Gesetzessammlung · Fassung vom 1.1.2013, gelesen am 6./7.12.2026</p>
+            <p class="q-belegt">Belegt: Wohnsitzfrist für die ordentliche Einbürgerung: 5 Jahre (drei Jahre in zwei verschiedenen Gemeinden genügen ebenfalls)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#einbuergerung" aria-label="Zurück zum Abschnitt mit Stelle 1; sie steht unter «Ausführlich lesen»">↩</a></p>
+          </div>
+        </li>
+        <li id="quelle-ktZG">
+          <span class="q-nr">35</span>
+          <div>
+            <p class="q-titel"><a href="https://bgs.zg.ch/app/de/texts_of_law/121.3" rel="noopener">Bürgerrechtsgesetz, BGS 121.3, § 10</a></p>
+            <p class="q-her">Kanton Zug, amtliche Gesetzessammlung · Fassung vom 1.1.2025, gelesen am 6./7.12.2026</p>
+            <p class="q-belegt">Belegt: Wohnsitzfrist für die ordentliche Einbürgerung: 5 Jahre (in der Gemeinde die letzten drei Jahre ununterbrochen)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#einbuergerung" aria-label="Zurück zum Abschnitt mit Stelle 1; sie steht unter «Ausführlich lesen»">↩</a></p>
+          </div>
+        </li>
+        <li id="quelle-ktZH">
+          <span class="q-nr">36</span>
+          <div>
+            <p class="q-titel"><a href="https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung/zhlex-ls/erlass-141_1-2021_11_15-2023_07_01-121.html" rel="noopener">Kantonales Bürgerrechtsgesetz (KBüG), LS 141.1, § 5</a></p>
+            <p class="q-her">Kanton Zürich, amtliche Gesetzessammlung · Fassung vom 1.7.2023, gelesen am 6./7.12.2026</p>
+            <p class="q-belegt">Belegt: Wohnsitzfrist für die ordentliche Einbürgerung: 2 Jahre (seit zwei Jahren bei der Gesuchstellung; unter 25 genügen zwei Jahre im Kanton)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#einbuergerung" aria-label="Zurück zum Abschnitt mit Stelle 1; sie steht unter «Ausführlich lesen»">↩</a></p>
+          </div>
+        </li>
+        <li id="quelle-asylg">
+          <span class="q-nr">37</span>
+          <div>
+            <p class="q-titel"><a href="https://www.fedlex.admin.ch/eli/cc/1999/358/de" rel="noopener">Asylgesetz (AsylG)</a></p>
+            <p class="q-her">Systematische Sammlung des Bundesrechts, SR 142.31</p>
+            <p class="q-belegt">Belegt: Art. 102f (unentgeltliche Beratung und Rechtsvertretung), 102h Abs. 4 (Ende des Mandats), 102l (Rechtsberatung nach Zuweisung an den Kanton), 108 (Beschwerdefristen)</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#beleg-asylg-1" aria-label="Zurück zur Stelle 1 im Text">1</a> · <a href="#asyl" aria-label="Zurück zum Abschnitt mit Stelle 2; sie steht unter «Ausführlich lesen»">2</a> · <a href="#asyl" aria-label="Zurück zum Abschnitt mit Stelle 3; sie steht unter «Ausführlich lesen»">3</a> · <a href="#fragen" aria-label="Zurück zum Abschnitt mit Stelle 4; sie steht unter «Ausführlich lesen»">4</a></p>
+          </div>
+        </li>
+        <li id="quelle-semAsylverfahren">
+          <span class="q-nr">38</span>
+          <div>
+            <p class="q-titel"><a href="https://www.sem.admin.ch/de/asylverfahren" rel="noopener">Das Asylverfahren</a></p>
+            <p class="q-her">Staatssekretariat für Migration (SEM)</p>
+            <p class="q-belegt">Belegt: Ablauf des Asylverfahrens, Bundesasylzentren</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#asyl" aria-label="Zurück zum Abschnitt mit Stelle 1; sie steht unter «Ausführlich lesen»">↩</a></p>
+          </div>
+        </li>
+        <li id="quelle-sfh">
+          <span class="q-nr">39</span>
+          <div>
+            <p class="q-titel"><a href="https://www.fluechtlingshilfe.ch/" rel="noopener">Rechtsberatungsstellen für Asylsuchende</a></p>
+            <p class="q-her">Schweizerische Flüchtlingshilfe (privater Verein)<span class="q-art">keine Behörde</span></p>
+            <p class="q-belegt">Belegt: Verzeichnis der Rechtsberatungsstellen</p>
+            <p class="q-zurueck">Zurück zum Text: <a href="#asyl" aria-label="Zurück zum Abschnitt mit Stelle 1; sie steht unter «Ausführlich lesen»">↩</a></p>
+          </div>
+        </li>
+      </ol>
+      <p class="leise">Maloja Plana steht mit diesen Stellen in keiner Verbindung; die Verlinkung bedeutet keine Zusammenarbeit und keine Billigung. Die Schweizerische Flüchtlingshilfe ist ein privater Verein, keine Behörde. Ihr Verzeichnis nennt Rechtsberatungsstellen; die Rechtsvertretung im Bundesasylzentrum wird vom SEM zugeteilt (AsylG Art. 102f, 102h). Einige kantonale Gesetzessammlungen zeigen ihren Text erst im Browser an.</p>
+
+      <div class="anhang">
+        <h3>Gesetzesstellen</h3>
+        <p>AIG Art. 2, 11, 12, 32, 33, 34, 37, 38, 41, 43, 58a, 61, 62, 63, 83, 85a, 96, 97 Abs. 3 Bst. dter; VZAE Art. 15, 59, 63, 79; RHG Art. 11 Bst. a; BüG Art. 9, 11 bis 16, 18, 21, 24a, 25, 33, 35; BüV Art. 6, 7, 23; AsylG Art. 102f, 102h, 102l, 108; ELG Art. 26a.</p>
+        <h3>Eigene Rechnungen</h3>
+        <p>Spalte «mindestens» der Kantonstabelle: die längere der beiden Fristen (Kanton, Gemeinde) aus dem jeweiligen Gesetz. Wo die Gemeinde die Frist festlegt (FR, BL, VD), zählt die Frist des Kantons.</p>
+      </div>
+
+      <p class="vorbehalt">Diese Seite ist eine <strong>Orientierungshilfe auf Basis öffentlicher Informationen — keine Rechtsberatung</strong>. Sie beschreibt die Regel; ob sie für Sie gilt, entscheiden die Behörden im Einzelfall. Massgebend sind der Gesetzestext, Ihre Verfügung und die zuständige Stelle. Kostenlose Beratung bieten unter anderem die Beratungsstellen für Migrantinnen und Migranten in Ihrem Kanton.</p>
+
+      <h2>Weiterlesen</h2>
+      <ul>
+          <li><a href="/was-steht-mir-zu/">Was steht mir zu?</a></li>
+          <li><a href="/praemienverbilligung/">Prämienverbilligung</a></li>
+          <li><a href="/sozialhilfe/">Sozialhilfe</a></li>
+          <li><a href="/steuern/">Steuern</a></li>
+          <li><a href="/ergaenzungsleistungen/">Ergänzungsleistungen</a></li>
+          <li><a href="/arbeitslosigkeit/">Arbeitslosigkeit</a></li>
+          <li><a href="/ahv-pensionierung/">AHV und Pensionierung</a></li>
+          <li><a href="/krankenkasse/">Krankenkasse erklärt</a></li>
+          <li><a href="/kantone-im-vergleich/">Kantone im Vergleich</a></li>
+          <li><a href="/politsystem/">Politik erklärt</a></li>
+          <li><a href="/kantonsatlas/">Kantonsatlas</a></li>
+          <li><a href="/rechtliches/">Impressum, Datenschutz und Haftungsausschluss</a></li>
+      </ul>
+    </main>
+
+    <footer>
+      <p>Maloja Plana ist ein Projekt von Stebler Studios, Basel ·
+      <a href="mailto:info@malojaplana.ch">info@malojaplana.ch</a></p>
+      <p>Quelloffen unter
+      <a href="https://www.gnu.org/licenses/agpl-3.0.html" rel="noopener">AGPL-3.0</a> ·
+      <a href="https://github.com/steblerstudios/maloja-plana" rel="noopener">Quellcode auf GitHub</a></p>
+      <p><a href="/rechtliches/">Impressum, Datenschutz und Haftungsausschluss</a> —
+      ohne Zugangscode lesbar.</p>
+      <!-- Melde-Weg VOR dem Beta-Gate. Die Adresse steht schon oben als Kontakt; hier
+           mit Betreff, damit eine Meldung im Postfach als solche erkennbar ist und nicht
+           zwischen allgemeinen Anfragen untergeht. Kein Formular: das waere ein
+           Datenabfluss und widerspricht local-first / CSP self-only. -->
+      <p><a href="mailto:info@malojaplana.ch?subject=Maloja%20Plana%3A%20Problem%20melden">Problem melden</a></p>
+      <p class="sprachen">Sprache: <span aria-current="true">Deutsch</span> <span class="leise">(diese Seite gibt es bisher nur auf Deutsch)</span></p>
+    </footer>
+  </div>
+</body>
+</html>

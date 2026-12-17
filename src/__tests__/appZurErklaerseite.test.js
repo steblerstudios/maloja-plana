@@ -89,9 +89,9 @@ describe('Werkzeuge verlinken ihre Erklärseite', () => {
     const atlas = fs.readFileSync(path.resolve(process.cwd(), 'public', 'kantonsatlas', 'index.html'), 'utf8');
     const kopf = (anker) => (atlas.match(new RegExp(`<figure class="abb atlas" id="${anker}"[^>]*>[\\s\\S]*?<p class="abb-kopf"[^>]*><span>[^<]*</span><span>([^<]*)</span>`)) || [])[1];
 
-    it('fünf Kapitel, Behörden und Gesundheit ohne Zeile', () => {
-      expect(Object.keys(ZUM_VERSTEHEN).sort()).toEqual(['ausbildung', 'basis', 'finanzen', 'versicherungen', 'wohnen']);
-      for (const k of ['behoerden', 'notfall']) expect(renderToStaticMarkup(React.createElement(ZumVerstehen, { palette: LIGHT_PALETTE, t, kapitel: k }))).toBe('');
+    it('sechs Kapitel, Gesundheit ohne Zeile', () => {
+      expect(Object.keys(ZUM_VERSTEHEN).sort()).toEqual(['ausbildung', 'basis', 'behoerden', 'finanzen', 'versicherungen', 'wohnen']);
+      for (const k of ['notfall']) expect(renderToStaticMarkup(React.createElement(ZumVerstehen, { palette: LIGHT_PALETTE, t, kapitel: k }))).toBe('');
     });
 
     it('jede Erklärseite existiert, jede Karte steht auf der Seite und trägt dort denselben Namen', () => {
@@ -99,7 +99,8 @@ describe('Werkzeuge verlinken ihre Erklärseite', () => {
       for (const [href] of alle.flatMap((z) => z.seiten)) expect(fs.existsSync(path.resolve(process.cwd(), 'public', href.slice(1), 'index.html')), href).toBe(true);
       const karten = alle.flatMap((z) => z.karten);
       // Wohnen seit 20.11.2026 ohne Atlas-Links: Miete und Leerwohnungen stehen als Bilder im Kapitel (Dreier-Set).
-      expect(karten.length).toBe(8);
+      // Behörden seit 10.12.2026 mit vier Karten (Konzept Aufenthalt, G4).
+      expect(karten.length).toBe(12);
       for (const [href, name] of karten) expect(kopf(href.split('#')[1]), href).toBe(name);
     });
 
@@ -129,7 +130,8 @@ describe('Werkzeuge verlinken ihre Erklärseite', () => {
 
   // D-A (07.11.2026): «Mehr dazu: <Seite>» am passenden Schritt.
   describe('Abläufe: Mehr dazu', () => {
-    it.each([['Einbuergerung.jsx', 'politsystem'], ['ZuzugAusland.jsx', 'politsystem'], ['UmzugAblauf.jsx', 'kantone']])('%s → %s', (datei, seite) => {
+    it.each([['Einbuergerung.jsx', 'politsystem'], ['ZuzugAusland.jsx', 'politsystem'], ['UmzugAblauf.jsx', 'kantone'],
+      ['BewilligungFristen.jsx', 'aufenthalt'], ['ZuzugAusland.jsx', 'aufenthalt'], ['Einbuergerung.jsx', 'aufenthalt'], ['Wegzug.jsx', 'aufenthalt']])('%s → %s', (datei, seite) => {
       expect(quelle(datei)).toContain(`MehrDazu, { `);
       expect(quelle(datei)).toContain(`seite: '${seite}'`);
       const html = renderToStaticMarkup(React.createElement(MehrDazu, { palette: LIGHT_PALETTE, t, seite }));

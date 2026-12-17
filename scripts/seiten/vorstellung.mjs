@@ -22,7 +22,7 @@ import { BRILLEN, KARTE_MASS } from './kantonsatlas.mjs';
 // Brillen aus kantonsatlas.mjs, damit Name und Frage hier und dort dieselben sind.
 const ATLAS_KARTEN = new Set(BRILLEN.flatMap((b) => b.karten)).size;
 // Zahlen im Fliesstext ausgeschrieben wie «sieben Kapitel» (Copy-Prüfung 09.11.2026). Ändert sich die Zahl, hier ergänzen.
-const ATLAS_KARTEN_WORT = { 10: 'zehn', 11: 'elf', 12: 'zwölf' }[ATLAS_KARTEN];
+const ATLAS_KARTEN_WORT = { 10: 'zehn', 11: 'elf', 12: 'zwölf', 16: 'sechzehn' }[ATLAS_KARTEN];
 if (!ATLAS_KARTEN_WORT) throw new Error(`vorstellung.mjs: ${ATLAS_KARTEN} Atlas-Karten, Wort fehlt`);
 
 // Warteliste (Entscheid Stebler Studios 09.11.2026, Plan «Sichtbarkeit», Weg 1): nur ein Mail-Entwurf.
@@ -102,6 +102,7 @@ const THEMEN = [
   { k: 5, x: '34.9%', y: '69.3%', berichte: [   // Behörden · Strassenpunkt (558 | 453)
     ['/was-steht-mir-zu/', 'Was steht mir zu?', 'Warum Unterstützung auf Bund, Kantone und Gemeinden verteilt ist.'],
     ['/politsystem/', 'Wie die Schweiz entscheidet', 'Wie in der Schweiz ein Gesetz entsteht und wo Sie mitreden.'],
+    ['/aufenthalt/', 'Aufenthalt in der Schweiz', 'Welcher Ausweis was erlaubt, und wie es bis zur Einbürgerung weitergeht.'],
     ['/kantone-im-vergleich/', 'Kantone im Vergleich', 'Die Zahlen der 26 Kantone nebeneinander, mit Quelle und Stand, ohne Rangliste.'],
   ] },
   { k: 3, x: '54.6%', y: '71.5%', berichte: [   // Versicherungen · (874 | 475)
@@ -1341,6 +1342,7 @@ ${GERAETE.map((g, i) => `            <label for="g${i + 1}" style="--x:${g.x}; -
             <li><a href="/ergaenzungsleistungen/">Ergänzungsleistungen</a></li>
             <li><a href="/arbeitslosigkeit/">Arbeitslosigkeit</a></li>
             <li><a href="/ahv-pensionierung/">AHV und Pensionierung</a></li>
+            <li><a href="/aufenthalt/">Aufenthalt in der Schweiz</a></li>
           </ul>
         </nav>
         <nav aria-labelledby="f-recht">

@@ -1,6 +1,7 @@
 import React from 'react';
 import { AblaufContainer, AblaufStep, AblaufLink, EreignisFrist, AblaufFooter, ablaufStyles } from './AblaufSchale.jsx';
 import { plusTage } from './utils/fristen.js';
+import { MehrDazu } from './components/ErklaerseiteLink.jsx';
 
 // Aufenthaltsbewilligung verlängern (B/L) — geführter Ablauf, on-mission für Zugewanderte.
 // Rechtzeitig verlängern (kommt nicht automatisch), Unterlagen, Meldepflichten, Ausblick
@@ -38,7 +39,9 @@ export const BewilligungFristen = ({ palette, t, onNavigate }) => {
     React.createElement(AblaufStep, { palette, title: t('bewilligung.step4Title') },
       React.createElement('p', { style: s.stepText }, t('bewilligung.step4Text')),
       onNavigate && React.createElement(AblaufLink, { palette, label: t('bewilligung.step4LinkIpv'), onClick: () => onNavigate('premium') }),
-      onNavigate && React.createElement(AblaufLink, { palette, label: t('bewilligung.step4LinkSituation'), onClick: () => onNavigate('situationen') })
+      onNavigate && React.createElement(AblaufLink, { palette, label: t('bewilligung.step4LinkSituation'), onClick: () => onNavigate('situationen') }),
+      // Erklärseite Aufenthalt (10.12.2026): der Weg zur C und die Einbürgerung im Zusammenhang.
+      React.createElement(MehrDazu, { palette, t, seite: 'aufenthalt' })
     ),
     React.createElement(AblaufFooter, { palette, t, quelle: t('bewilligung.quelle'), notes: [t('bewilligung.footerNote'), t('trust.localOnly')] })
   );

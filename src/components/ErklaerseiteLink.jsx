@@ -52,8 +52,9 @@ export const ErklaerseiteLink = ({ palette, t, view }) => {
 
 // ─── C-A · «Zum Verstehen» und «Auf der Karte» am Ende der Kapitelseite (Entscheid 07.11.2026) ───────────
 // Dieselbe Zuordnung wie im Organigramm (docs/design/seiten-architektur-organigramm.html): Erklärseiten zu
-// einem Thema an ihrem Kapitel, die Karten des Kantonsatlas nach Thema. Behörden und Gesundheit haben weder
-// Erklärseite noch Karte — dort steht keine Zeile. Namen deutsch wie im Beta-Tor; die Kartennamen sind die
+// einem Thema an ihrem Kapitel, die Karten des Kantonsatlas nach Thema. Gesundheit hat weder Erklärseite noch
+// Karte — dort steht keine Zeile. Behörden seit 10.12.2026: Aufenthalt und Politik erklärt, vier Atlas-Karten
+// (docs/entscheide/erklaerseite-aufenthalt-2026-12.md, G4). Namen deutsch wie im Beta-Tor; die Kartennamen sind die
 // Titel über den Karten (Wächter appZurErklaerseite.test.js vergleicht sie mit der Seite).
 // Steht UNTER «Passend zu diesem Bereich», weil dort laut Regel nur Ziele in der App stehen, und nicht oben,
 // weil der Vorspann vor dem Inhalt am 27.09.2026 bewusst entfiel.
@@ -71,6 +72,10 @@ export const ZUM_VERSTEHEN = {
     karten: [[ATLAS + 'praemie', 'Prämie Erwachsene'], [ATLAS + 'lastnachipv', 'Prämienlast nach Verbilligung'], [ATLAS + 'el', 'Ergänzungsleistungen zur AHV']],
   },
   ausbildung: { seiten: [['/arbeitslosigkeit/', 'Arbeitslosigkeit']], karten: [[ATLAS + 'alq', 'Arbeitslosenquote']] },
+  behoerden: {
+    seiten: [['/aufenthalt/', 'Aufenthalt'], ['/politsystem/', 'Wie die Schweiz entscheidet']],
+    karten: [[ATLAS + 'auslaender', 'Ausländische Wohnbevölkerung'], [ATLAS + 'niederlassung', 'Niederlassung C'], [ATLAS + 'einbuergerung', 'Einbürgerungen'], [ATLAS + 'ausweisf', 'Ausweis F und Arbeit']],
+  },
 };
 
 const kleinerLink = (palette, t, href, name) => React.createElement(ExternerLink, {
@@ -96,6 +101,8 @@ export const ZumVerstehen = ({ palette, t, kapitel }) => {
 export const MEHR_DAZU = {
   politsystem: ['/politsystem/', 'Wie die Schweiz entscheidet'],
   kantone: ['/kantone-im-vergleich/', 'Kantone im Vergleich'],
+  // 10.12.2026: an Bewilligung, Zuzug, Einbürgerung und Wegzug (Konzept Aufenthalt, Teil d). Asyl bekommt später /asyl/ (G1).
+  aufenthalt: ['/aufenthalt/', 'Aufenthalt in der Schweiz'],
 };
 
 export const MehrDazu = ({ palette, t, seite }) => {
@@ -196,7 +203,9 @@ const Aufklapper = ({ palette, t, titel, teil, laden, props }) => {
 // («Kind»: Kinderzulage, Kita-Abzug; «Trennung»: Alimente). Ein Ablauf kann so mehrere Karten zeigen.
 // Kartennamen für den Titel des Aufklappers, wenn ein Ablauf mehrere Karten zeigt (a11y-Prüfung 16.11.2026:
 // zweimal «Ihr Kanton auf der Karte» war für Vorlese-Programme nicht zu unterscheiden). Deutsch wie im Atlas.
-export const KARTEN_NAME = { kinderzulage: 'Kinderzulage', kita: 'Abzug für Kinderbetreuung', alimente: 'Alimentenbevorschussung' };
+export const KARTEN_NAME = { kinderzulage: 'Kinderzulage', kita: 'Abzug für Kinderbetreuung', alimente: 'Alimentenbevorschussung',
+  // Behörden (10.12.2026): Abläufe «Neu in der Schweiz» und «Einbürgerung».
+  auslaender: 'Ausländische Wohnbevölkerung', einbuergerung: 'Einbürgerungen' };
 
 export const VerstehenImWerkzeug = ({ palette, t, view, karte, kanton, altersklasse }) => {
   const v = karte ? { karte } : VERSTEHEN[view];

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { AblaufContainer, AblaufStep, AblaufLink, EreignisFrist, AblaufFooter, ablaufStyles, AblaufWarnung } from './AblaufSchale.jsx';
 import { plusMonate, plusTage } from './utils/fristen.js';
 import { freiwilligeAhv } from './data/freiwilligeAhv.js';
+import { MehrDazu } from './components/ErklaerseiteLink.jsx';
 
 // Wegzug ins Ausland — geführter Ablauf, gebaut 25.09.2026 auf Wunsch von Stebler Studios.
 // Inhalt aus der Fachprüfung (swiss-precision) vom 25.09.2026, jede Aussage am Gesetzeswortlaut
@@ -35,7 +36,9 @@ export const Wegzug = ({ palette, t, onNavigate }) => {
       React.createElement('p', { style: { ...s.stepText, marginTop: '8px' } }, t('wegzug.step1Ausweis')),
       onNavigate && React.createElement(AblaufLink, { palette, label: t('wegzug.abgrenzungLink'), onClick: () => onNavigate('umzug') }),
       onNavigate && React.createElement(AblaufLink, { palette, label: t('wegzug.step1LinkAusweis'), onClick: () => onNavigate('ausweis') }),
-      onNavigate && React.createElement(AblaufLink, { palette, label: t('wegzug.step1LinkTresor'), onClick: () => onNavigate('tresor') })
+      onNavigate && React.createElement(AblaufLink, { palette, label: t('wegzug.step1LinkTresor'), onClick: () => onNavigate('tresor') }),
+      // Erklärseite Aufenthalt (10.12.2026): wann die Bewilligung erlischt und wie die C erhalten bleibt.
+      React.createElement(MehrDazu, { palette, t, seite: 'aufenthalt' })
     ),
     React.createElement(AblaufStep, { palette, title: t('wegzug.step2Title') },
       React.createElement('p', { style: s.stepText }, t('wegzug.step2Text')),

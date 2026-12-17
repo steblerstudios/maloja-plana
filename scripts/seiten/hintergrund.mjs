@@ -11,5 +11,7 @@ import { KRANKENKASSE } from './krankenkasse.mjs';
 import { KANTONE_IM_VERGLEICH } from './kantone-im-vergleich.mjs';
 import { POLITSYSTEM } from './politsystem.mjs';
 import { KANTONSATLAS } from './kantonsatlas.mjs';
+import { AUFENTHALT } from './aufenthalt.mjs';
 
-export const HINTERGRUND = [KRANKENKASSE, KANTONE_IM_VERGLEICH, POLITSYSTEM, KANTONSATLAS];
+// Aufenthalt (10.12.2026): nur Deutsch nach Entscheid G6, darum hier und nicht in seiten-inhalt.mjs.
+export const HINTERGRUND = [KRANKENKASSE, KANTONE_IM_VERGLEICH, POLITSYSTEM, KANTONSATLAS, AUFENTHALT];

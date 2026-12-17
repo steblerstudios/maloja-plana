@@ -1789,5 +1789,285 @@ export const KARTEN = {
     "text": "kein kantonaler Mindestlohn"
    }
   }
+ },
+ "auslaender": {
+  "titel": "Ausländische Wohnbevölkerung",
+  "einheit": "% der ständigen Wohnbevölkerung, Ende 2025",
+  "anker": "karte-auslaender",
+  "frucht": "zwetschge",
+  "legende": "Anteil der ständigen Wohnbevölkerung ohne Schweizer Pass, Ende 2025. Mitgezählt sind auch Asylsuchende und vorläufig Aufgenommene, die seit mindestens zwölf Monaten hier leben.",
+  "quellen": [
+   {
+    "text": "Bundesamt für Statistik (BFS), Statistik der Bevölkerung und der Haushalte (STATPOP): ständige Wohnbevölkerung nach Kanton und Staatsangehörigkeit (Kategorie), Tabelle px-x-0102010000_101, Jahre 2024 und 2025, abgerufen 10.12.2026",
+    "url": "https://www.pxweb.bfs.admin.ch/pxweb/de/px-x-0102010000_101/-/px-x-0102010000_101.px/"
+   }
+  ],
+  "ch": "27,7 %",
+  "spannen": [
+   {
+    "s": 1,
+    "text": "13,0 % bis 18,6 %"
+   },
+   {
+    "s": 2,
+    "text": "21,2 % bis 25,9 %"
+   },
+   {
+    "s": 3,
+    "text": "26,5 % bis 29,2 %"
+   },
+   {
+    "s": 4,
+    "text": "29,4 % bis 41,9 %"
+   }
+  ],
+  "werte": {
+   "AG": {
+    "s": 3,
+    "text": "28,1 %"
+   },
+   "AR": {
+    "s": 1,
+    "text": "18,2 %"
+   },
+   "AI": {
+    "s": 1,
+    "text": "13,0 %"
+   },
+   "BL": {
+    "s": 2,
+    "text": "25,9 %"
+   },
+   "BS": {
+    "s": 4,
+    "text": "39,2 %"
+   },
+   "BE": {
+    "s": 1,
+    "text": "18,6 %"
+   },
+   "FR": {
+    "s": 2,
+    "text": "25,8 %"
+   },
+   "GE": {
+    "s": 4,
+    "text": "41,9 %"
+   },
+   "GL": {
+    "s": 3,
+    "text": "26,9 %"
+   },
+   "GR": {
+    "s": 2,
+    "text": "21,2 %"
+   },
+   "JU": {
+    "s": 1,
+    "text": "16,5 %"
+   },
+   "LU": {
+    "s": 2,
+    "text": "21,9 %"
+   },
+   "NE": {
+    "s": 3,
+    "text": "27,3 %"
+   },
+   "NW": {
+    "s": 1,
+    "text": "18,1 %"
+   },
+   "OW": {
+    "s": 1,
+    "text": "17,4 %"
+   },
+   "SH": {
+    "s": 4,
+    "text": "29,4 %"
+   },
+   "SZ": {
+    "s": 2,
+    "text": "24,3 %"
+   },
+   "SO": {
+    "s": 2,
+    "text": "25,9 %"
+   },
+   "SG": {
+    "s": 3,
+    "text": "27,2 %"
+   },
+   "TI": {
+    "s": 4,
+    "text": "29,8 %"
+   },
+   "TG": {
+    "s": 3,
+    "text": "27,9 %"
+   },
+   "UR": {
+    "s": 1,
+    "text": "15,8 %"
+   },
+   "VD": {
+    "s": 4,
+    "text": "34,3 %"
+   },
+   "VS": {
+    "s": 3,
+    "text": "26,5 %"
+   },
+   "ZG": {
+    "s": 4,
+    "text": "30,6 %"
+   },
+   "ZH": {
+    "s": 3,
+    "text": "29,2 %"
+   }
+  }
+ },
+ "einbuergerung": {
+  "titel": "Einbürgerungen",
+  "einheit": "je 100 Personen ohne Schweizer Pass, 2025",
+  "anker": "karte-einbuergerung",
+  "frucht": "zwetschge",
+  "legende": "Einbürgerungen 2025 von Menschen mit Wohnsitz in der Schweiz, je 100 Personen der ständigen ausländischen Wohnbevölkerung Ende 2024. Die Karte zeigt nicht, wie leicht oder schwer die Einbürgerung in einem Kanton ist: Wie viele die Voraussetzungen erfüllen und ein Gesuch stellen, ist überall anders.",
+  "quellen": [
+   {
+    "text": "Staatssekretariat für Migration (SEM), Einbürgerungen vom 1.1.2025 bis 31.12.2025 nach Kanton, Jahr 2025",
+    "url": "https://www.sem.admin.ch/dam/de/sd-web/ylaWut7yqOvn/einbuergerungen-kanton.xlsx"
+   },
+   {
+    "text": "Bundesamt für Statistik (BFS), Statistik der Bevölkerung und der Haushalte (STATPOP): ständige Wohnbevölkerung nach Kanton und Staatsangehörigkeit (Kategorie), Tabelle px-x-0102010000_101, Jahre 2024 und 2025, abgerufen 10.12.2026",
+    "url": "https://www.pxweb.bfs.admin.ch/pxweb/de/px-x-0102010000_101/-/px-x-0102010000_101.px/"
+   }
+  ],
+  "ch": "1,66",
+  "spannen": [
+   {
+    "s": 1,
+    "text": "0,52 bis 1,13"
+   },
+   {
+    "s": 2,
+    "text": "1,15 bis 1,30"
+   },
+   {
+    "s": 3,
+    "text": "1,32 bis 1,67"
+   },
+   {
+    "s": 4,
+    "text": "1,69 bis 2,34"
+   }
+  ],
+  "werte": {
+   "AG": {
+    "s": 3,
+    "text": "1,62"
+   },
+   "AR": {
+    "s": 2,
+    "text": "1,25"
+   },
+   "AI": {
+    "s": 1,
+    "text": "0,52"
+   },
+   "BL": {
+    "s": 3,
+    "text": "1,63"
+   },
+   "BS": {
+    "s": 4,
+    "text": "1,89"
+   },
+   "BE": {
+    "s": 4,
+    "text": "1,77"
+   },
+   "FR": {
+    "s": 1,
+    "text": "1,13"
+   },
+   "GE": {
+    "s": 3,
+    "text": "1,32"
+   },
+   "GL": {
+    "s": 1,
+    "text": "1,10"
+   },
+   "GR": {
+    "s": 4,
+    "text": "1,69"
+   },
+   "JU": {
+    "s": 2,
+    "text": "1,30"
+   },
+   "LU": {
+    "s": 3,
+    "text": "1,41"
+   },
+   "NE": {
+    "s": 3,
+    "text": "1,66"
+   },
+   "NW": {
+    "s": 2,
+    "text": "1,30"
+   },
+   "OW": {
+    "s": 1,
+    "text": "0,61"
+   },
+   "SH": {
+    "s": 3,
+    "text": "1,67"
+   },
+   "SZ": {
+    "s": 1,
+    "text": "1,04"
+   },
+   "SO": {
+    "s": 1,
+    "text": "1,01"
+   },
+   "SG": {
+    "s": 3,
+    "text": "1,47"
+   },
+   "TI": {
+    "s": 1,
+    "text": "1,08"
+   },
+   "TG": {
+    "s": 2,
+    "text": "1,20"
+   },
+   "UR": {
+    "s": 2,
+    "text": "1,15"
+   },
+   "VD": {
+    "s": 4,
+    "text": "1,86"
+   },
+   "VS": {
+    "s": 2,
+    "text": "1,21"
+   },
+   "ZG": {
+    "s": 4,
+    "text": "1,83"
+   },
+   "ZH": {
+    "s": 4,
+    "text": "2,34"
+   }
+  }
  }
 };
