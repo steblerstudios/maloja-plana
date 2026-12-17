@@ -333,9 +333,9 @@ describe('Einordnung im gerenderten Text', () => {
     expect(txt).toContain('NE LEmpl Art. 32d Abs. 3');
     expect(txt).toContain('BS MiLoG § 3 Abs. 1');
     expect(txt).not.toContain('Art. 32a ff.');
-    // Fachprüfung 19.10.2026: «ohne Feiertagszuschlag» ist nur für NE belegt, für GE/TI/JU nicht.
-    expect(txt).toContain('In Genf, Neuenburg, im Tessin, im Jura und in Basel-Stadt gilt der Mindestlohn ohne Ferienzuschlag; in Neuenburg ausdrücklich auch ohne Feiertagszuschlag (LEmpl Art. 32d Abs. 3).');
-  });
+    // Fachprüfung 19.10.2026: «ohne Feiertagszuschlag» war nur für NE belegt, für GE/TI/JU nicht.
+    // Seit 17.12.2026 auch für TI ab 2027 (Decreto esecutivo 7.10.2026, Anhang); GE/JU weiter nicht.
+    expect(txt).toContain('In Genf, Neuenburg, im Tessin, im Jura und in Basel-Stadt gilt der Mindestlohn ohne Ferienzuschlag; in Neuenburg ausdrücklich auch ohne Feiertagszuschlag (LEmpl Art. 32d Abs. 3), im Tessin ab 2027 ebenso (Feiertagsentschädigung 3,60 %, Decreto esecutivo vom 7.10.2026, Anhang).');  });
 
   it('OR 324a Abs. 4: Schriftform, NAV oder GAV; Zürich/Winterthur ohne unbelegtes Urteil und Datum', () => {
     const txt = seite({ art: 'befristet', betrag: '25', kanton: 'ZH' });

@@ -150,6 +150,10 @@ export const Stundenlohn = ({ palette, t, data, onUpdateData, onNavigate }) => {
         React.createElement('p', { style: absatz }, befundSatz(key)))),
       // GE/NE/TI/JU: Mindestlohn ohne Feiertagszuschlag — der wird nie herausgerechnet, also die Annahme offen sagen.
       ['GE', 'NE', 'TI', 'JU'].includes(e.kanton) && e.feiertag !== 'nein' && React.createElement('p', { style: absatz }, t('stundenlohnView.ml_feiertagAnnahme')),
+      // Tessin ab 2027: Feiertagsentschädigung 3.60 % ist bei Stundenlohn Pflicht (Decreto esecutivo 7.10.2026,
+      // Anhang). Ist keine vereinbart, ein ruhiger Hinweis — kein Urteil (Befund swiss-precision-pruefer 17.12.2026).
+      e.kanton === 'TI' && e.feiertag === 'nein' && befundKeys.some((k) => r.befunde[k].jahr >= 2027)
+        && React.createElement('p', { style: absatz }, t('stundenlohnView.ml_feiertagPflichtTI')),
       React.createElement('p', { style: absatz }, r.bvg === 'unbekannt'
         ? t('stundenlohnView.bvg_unbekannt')
         : t('stundenlohnView.bvg_' + r.bvg, { jahr: betrag(r.jahreslohn), tief: betrag(r.jahrTief), hoch: betrag(r.jahrHoch), schwelle: betrag(r.bvgSchwelle) })),

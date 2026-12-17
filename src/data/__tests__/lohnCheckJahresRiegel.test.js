@@ -198,6 +198,36 @@ describe('Mindestlohn-Jahres-Riegel', () => {
       expect(jan).toContain('Je nach Branche liegt er bis CHF 21.00');
       expect(jan).not.toContain('bis CHF 20.50');
     });
+
+    // Decreto esecutivo 7.10.2026, Anhang: bei Stundenlohn kommt in TI die Feiertagsentschädigung 3.60 % dazu.
+    it('Tessin 2027, «kein Feiertagszuschlag»: ruhiger Hinweis auf die Feiertagsentschädigung', () => {
+      zeit('2027-01-05T10:00:00');
+      const jan = seiteMitLohn('TI', '22');
+      expect(jan).toContain('Feiertagsentschädigung von 3,60 %');
+      zeit('2026-12-20T10:00:00');
+      expect(seiteMitLohn('TI', '22')).not.toContain('Feiertagsentschädigung von 3,60 %');
+      zeit('2027-01-05T10:00:00');
+      expect(seiteMitLohn('GE', '26')).not.toContain('Feiertagsentschädigung von 3,60 %');
+    });
+  });
+
+  describe('Lohn-Barometer Tessin: tiefster Satz und Obergrenze', () => {
+    afterEach(() => { vi.useRealTimers(); });
+    it('Marke trägt die Obergrenze je Jahr, andere Kantone nicht', () => {
+      zeit('2026-12-20T10:00:00');
+      expect(mindestlohnBoden('TI')).toMatchObject({ chfStunde: 20.00, obergrenze: 20.50, jahr: 2026 });
+      zeit('2027-01-05T10:00:00');
+      expect(mindestlohnBoden('TI')).toMatchObject({ chfStunde: 20.50, obergrenze: 21.00, jahr: 2027 });
+      expect(mindestlohnBoden('GE')).not.toHaveProperty('obergrenze');
+    });
+
+    it('Text in allen fünf Sprachen mit Platzhalter, ohne feste Zahl', () => {
+      for (const s of [de, fr, it_, en, rm]) {
+        expect(s.lohnEinordnung.mindestlohnBranche).toContain('{obergrenze}');
+        expect(s.lohnEinordnung.mindestlohnBranche).not.toMatch(/\d/);
+        expect(s.stundenlohnView.ml_feiertagPflichtTI).toMatch(/3[,.]60/);
+      }
+    });
   });
 
   describe('Hinweistext in allen fünf Sprachen', () => {
