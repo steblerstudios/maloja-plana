@@ -23,6 +23,17 @@ kommt der Changelog immer mit, nie doppelt.*
   der Schicht und `secureStore.js` kein Code mehr direkt auf diese Schlüssel zugreift.
   Grundlage, damit der Tresor die Daten später nur im Arbeitsspeicher halten kann
   (Plan `docs/design/tresor-2b-ui-plan.md`, Entscheid E1). Startbündel 63,21 kB (+0,26 kB).
+- **Tresor 2b-UI, Abschnitt 2: keine Klartext-Kopien neben dem Tresor.** Wer den (noch
+  schlafenden) Tresor einschaltet, behält nirgends mehr eine lesbare Kopie: die automatischen
+  Schnappschüsse werden mit dem Tresor-Schlüssel verschlüsselt (Entscheid E2, der Rückfallpunkt
+  bleibt), die Kopie vor dem Datenumzug (`or5_data_premigration`) und die über «Teilen»
+  wartenden Dateien werden entfernt, Dateien ohne Eintrag in der Liste verschlüsselt. Solange
+  der Tresor aktiv ist, gehen neue Dateien und Schnappschüsse nur verschlüsselt nach IndexedDB,
+  gesperrt gar nicht; Datenumzug und Wiederherstellen legen keine Kopie in localStorage an.
+  Ausschalten macht Dateien und Schnappschüsse wieder lesbar. Der Schlüssel lebt nur im
+  Arbeitsspeicher (`utils/tresorSitzung.js`), Krypto wird nachgeladen. **Ohne Tresor ändert
+  sich nichts.** Test durchsucht localStorage, IndexedDB und Cache nach einem Testwert.
+  Startbündel 63,54 kB (+0,33 kB).
 
 ---
 
