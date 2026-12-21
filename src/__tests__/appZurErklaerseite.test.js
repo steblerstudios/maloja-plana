@@ -27,7 +27,7 @@ describe('Werkzeuge verlinken ihre Erklärseite', () => {
     expect(ERKLAERSEITE).toEqual({ sozialhilfe: '/sozialhilfe/', tax: '/steuern/', premium: '/praemienverbilligung/', praemien: '/krankenkasse/', ergaenzungsleistungen: '/ergaenzungsleistungen/', alv: '/arbeitslosigkeit/', pensionierung: '/ahv-pensionierung/',
       vorsorge: '/drei-saeulen/', unfallkrankheit: '/krank-oder-verunfallt/', iv: '/krank-oder-verunfallt/', kvg: '/krank-oder-verunfallt/',
       schulden: '/schulden/', mahnung: '/schulden/', betreibung: '/schulden/', selbstmahnen: '/schulden/#selbst-mahnen', betreibungsauszug: '/schulden/#register',
-      todesfall: '/todesfall/' });
+      todesfall: '/todesfall/', vorsorgeauftrag: '/vorsorgeauftrag/' });
     for (const ziel of Object.values(ERKLAERSEITE)) {
       const [pfad, anker] = ziel.split('#');
       const datei = path.resolve(process.cwd(), 'public', pfad.slice(1), 'index.html');
@@ -39,7 +39,7 @@ describe('Werkzeuge verlinken ihre Erklärseite', () => {
   it.each([['SozialhilfeView.jsx', 'sozialhilfe'], ['TaxCalculator.jsx', 'tax'], ['PremiumSubsidy.jsx', 'premium'], ['PraemienOrientierung.jsx', 'praemien'], ['Ergaenzungsleistungen.jsx', 'ergaenzungsleistungen'], ['AlvRechner.jsx', 'alv'], ['Pensionierung.jsx', 'pensionierung'],
     ['UnfallKrankheit.jsx', 'unfallkrankheit'], ['IvVerfahren.jsx', 'iv'], ['KVGLeistungen.jsx', 'kvg'],
     ['SchuldenManager.jsx', 'schulden'], ['MahnungErhalten.jsx', 'mahnung'], ['BetreibungErhalten.jsx', 'betreibung'], ['SelbstMahnen.jsx', 'selbstmahnen'], ['BetreibungsAuszug.jsx', 'betreibungsauszug'],
-    ['Todesfall.jsx', 'todesfall']])(
+    ['Todesfall.jsx', 'todesfall'], ['Vorsorgeauftrag.jsx', 'vorsorgeauftrag']])(
     '%s zeigt den Link', (datei, view) => {
       expect(quelle(datei)).toContain(`ErklaerseiteLink, { palette, t, view: '${view}' }`);
     });
@@ -105,6 +105,8 @@ describe('Werkzeuge verlinken ihre Erklärseite', () => {
     it('sechs Kapitel, Behörden ohne Zeile (Gesundheit seit 06.12.2026 mit «Krank oder verunfallt»)', () => {
       expect(Object.keys(ZUM_VERSTEHEN).sort()).toEqual(['ausbildung', 'basis', 'finanzen', 'notfall', 'versicherungen', 'wohnen']);
       for (const k of ['behoerden']) expect(renderToStaticMarkup(React.createElement(ZumVerstehen, { palette: LIGHT_PALETTE, t, kapitel: k }))).toBe('');
+      // 07.12.2026: Gesundheit (`notfall`) zeigt auch die Seite Vorsorgeauftrag.
+      expect(renderToStaticMarkup(React.createElement(ZumVerstehen, { palette: LIGHT_PALETTE, t, kapitel: 'notfall' }))).toContain('/vorsorgeauftrag/');
     });
 
     it('jede Erklärseite existiert, jede Karte steht auf der Seite und trägt dort denselben Namen', () => {

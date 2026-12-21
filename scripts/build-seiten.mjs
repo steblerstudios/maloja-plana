@@ -75,6 +75,8 @@ const WERKZEUG_IN_DER_APP = {
   // E-A (Wege durch Maloja, 07.11.2026): dieselben Daten wie Kantone im Vergleich, erste Karte ist die Prämie.
   // Politsystem bleibt bei der Startseite: kein Werkzeug rechnet Politik.
   kantonsatlas: 'praemien',
+  // 07.12.2026: der Ablauf «Vorsorgeauftrag und Patientenverfügung».
+  vorsorgeauftrag: 'vorsorgeauftrag',
   // 07.12.2026: der Ablauf «Todesfall im Umfeld».
   todesfall: 'todesfall',
 };
