@@ -36,7 +36,8 @@ dafür der vorgesehene Weg und sollte vor jedem Bau laufen (Empfehlung E1, § 9)
 | `.ics`-Export mit RRULE und Erinnerung 1 Tag vorher (`icsExport.js`, reiner Generator, im Browser) | live | «Fristen als Kalenderdatei» |
 | Hash-Router (`#/seite`, `utils/hashRouter.js`) | live | Einstiegsadresse, die nie an den Server geht |
 | Sprachen de, fr, it, en, rm (rm ungeprüft markiert) | live | Mehrsprachigkeit |
-| Beta-Code-Wand (`BetaGateTor.jsx`): wer keinen gespeicherten Zugang hat, sieht erst die Wand; **Beispiel ist ohne Code erreichbar, eigene Nutzung nicht** | live (Beta) | **Hürde**, siehe § 7, Punkt 1 |
+| **Öffentliche statische Erklärseiten vor der Code-Wand** (`scripts/build-seiten.mjs`, `scripts/seiten-inhalt.mjs`, Ausgabe unter `public/<pfad>/`, z. B. `praemienverbilligung/`, `ergaenzungsleistungen/`, `rechtliches/`, in 5 Sprachen): Entscheid Stebler Studios, `SESSION_START.md` um Z. 1488: «öffentliche Erklärseiten **vor** dem Gate, die App dahinter». Kein Code, kein JavaScript-Zustand nötig | live | **Hier setzt die Fassung an** (§ 4, Variante A/B) |
+| Beta-Code-Wand (`BetaGateTor.jsx`): wer keinen gespeicherten Zugang hat, sieht erst die Wand; **Beispiel ist ohne Code erreichbar, eigene Nutzung in der App nicht**. Laut Sophie (21.12.) ist die Wand der **spätere Anmelde-Ort** (vgl. ADR-011: Stufen 0 bis 2); die Erklärseiten für Ratsuchende bleiben auch dann frei | live (Beta) | Kein Hindernis für Erklärungen; nur für «eigene Daten anlegen» (§ 7, Punkt 1) |
 | CSP `default-src 'self'; img-src 'self' data: blob:; connect-src 'self'` (`index.html`) | live | Grenze: Logos der Stellen müssen **mitgeliefert** werden, nie von aussen geladen |
 | Marke: nicht eingetragen; Name, Logo, Erscheinungsbild von der AGPL ausgenommen (`trademark-notice.md`, README) | – | Grundlage für «Name der Stelle» vs. «Name Maloja» |
 
@@ -67,13 +68,28 @@ Aufwand in Entwicklertagen (Schätzung, kein Messwert), Risiko als erste Einsch�
 
 | | Variante | Was die Person sieht | Aufwand | Risiko |
 |---|---|---|---|---|
-| **A** | **Link mit Stellennamen** (`malojaplana.ch/#/stelle/beispielstelle`) | Kopfzeile «Mitgegeben von Beispielstelle», sonst das normale Maloja | klein (3–5): Stellenverzeichnis als Datei, Kopfzeile, Test, 5 Sprachen | Vortäuschung (jede/r kann eine Adresse bauen, siehe § 7 Punkt 2) → nur Kennungen aus dem Verzeichnis, unbekannte Kennung zeigt nichts |
+| **A** | **Link mit Stellennamen** (App: `malojaplana.ch/#/stelle/beispielstelle`; **oder** statische Seite `malojaplana.ch/…/<kennung>/` ohne Code, § 4a) | Kopfzeile «Mitgegeben von Beispielstelle», sonst das normale Maloja | klein (3–5): Stellenverzeichnis als Datei, Kopfzeile, Test, 5 Sprachen | Vortäuschung (jede/r kann eine Adresse bauen, siehe § 7 Punkt 2) → nur Kennungen aus dem Verzeichnis, unbekannte Kennung zeigt nichts |
 | **B** | **Eigener Einstieg** (Seite «Für Ratsuchende von …») | Erklärung, was Maloja kann und nicht kann; Knöpfe «Beispiel ansehen», «Fristen als Kalenderdatei», «Eigene Daten anlegen»; Logo der Stelle | mittel (8–12): neue Seite nachgeladen (Startbündel 65 kB!), Texte je Stelle, Beispiel-Einsprung, Fristen-Hilfsrechner | Pflegeaufwand je Stelle; Gefahr, dass Maloja wie ein Produkt der Stelle aussieht → Zeile «Maloja Plana, quelloffen, von Stebler Studios» bleibt immer sichtbar |
 | **C** | **Gedrucktes Blatt mit QR** (A5 oder A4, je Stelle) | Name der Stelle, 3 Sätze, QR, URL, Raum für Stempel der Stelle | klein (3–4), baut auf `buildFlyerHtml`; gedruckt wird auf dem Gerät | schwächster Träger bei der Vorwahl der Sprache; QR verweist auf A oder B, nicht auf sich |
 | **D** | **Eigene Instanz der Stelle** (Fork, eigenes Hosting, eigenes Aussehen) | Alles unter der Adresse der Stelle | Betrieb liegt bei der Stelle; für Maloja nur Lizenz und Regeln | **AGPL und Marke** (§ 5); Aktualitätsrisiko: die Instanz zeigt veraltete Werte; mögliches Haftungs- und Rufrisiko für Zahlen, die wir nicht mehr liefern (offen, K48 B3) |
 | **E** | **«Weitergeben»-Knopf in der App** (Sophie gibt Flyer/Blatt selbst weiter; die App selbst führt keine Stellen) | wie heute | schon gebaut (Flyer) | trägt das Ziel «Stelle als Kanal» nicht |
 
 **Zusammenhang:** C ist der Träger, A die Mindestlösung, B das, was die Matrix meint («eigener Einstieg»). D ist **kein** Teil dieser Runde.
+
+## 4a. Neu nach Sophies Rückmeldung (21.12.): auf die Erklärseiten aufsetzen
+
+Weil die öffentlichen Erklärseiten schon **vor** der Wand liegen, ist die einfachste Fassung eine **statische Stellen-Seite** im gleichen Bauweg (`scripts/build-seiten.mjs`): Name der Stelle, Logo aus dem Build, 3 Sätze, Links zu den Erklärseiten und zum Beispiel. Kein Code, keine Wand, kein Speicher, nichts Laufzeit-Gefährliches (kein Parameter, der Text einsetzt; das Spoofing-Risiko aus § 7 Punkt 2 sinkt auf «wer darf in den Build»).
+
+Abwägung gegenüber dem Fragment-Link (§ 3 Punkt 4):
+
+| | Fragment in der App (`#/stelle/…`) | Statische Seite (`/…/kennung/`) |
+|---|---|---|
+| Kennung im Hoster-Protokoll | nein (nur IP) | **ja** (Pfad steht im Protokoll) |
+| Wand | ja, Beispiel umgeht sie | **nein** |
+| Suchmaschinen sehen die Seite | nein (hinter der Wand) | ja, wenn nicht gesperrt (`robots.txt`: für Stellen-Seiten `noindex` zu entscheiden) |
+| Pflege je Stelle | Verzeichnisdatei | Eintrag im Seitenbau |
+
+Offen, für den Bau zu entscheiden (nicht jetzt): ob die Kennung im Protokoll stehen darf (ruhig, weil Rückschluss nur auf «jemand über Stelle X», nicht auf eine Person) und ob die Stellen-Seiten für Suchmaschinen unsichtbar sein sollen. Der Rechtsprüfer hat angemerkt, dass schon der Abruf der Erklärseiten beim Hoster Personendaten (IP) bearbeitet; dafür gibt es die Seite «Rechtliches» (`scripts/seiten-inhalt.mjs` Z. 1096).
 
 ## 5. Offene Fragen für `rechts-pruefer` (nicht entschieden)
 
@@ -117,8 +133,7 @@ Weg: **nicht vor** Prüfung 2 (E1) und den Antworten aus § 5.
 
 ## 7. Risiken (erste Sicht, `sicherheits-pruefer` hat sie ergänzt, § 10)
 
-1. **Beta-Code-Wand.** Die Wand prüft im Browser gegen einen gespeicherten Hash (`BetaGate.jsx:23,75`); sie ist **kein Datenschutz**, Codes zu verteilen schwächt nichts. Wer über die Stelle kommt und eigene Daten anlegen will, steht an der Code-Wand. Das ist für diese Zielgruppe die grösste Hürde. Entscheid
-   nötig: Code mitgeben (Stelle verteilt Codes?), Wand für Fassung lockern, oder Fassung erst nach Ende der Beta (E4).
+1. **Beta-Code-Wand (für eigene Daten, nicht für Erklärungen).** Erklärseiten und Beispiel brauchen keinen Code (§ 2). Die Wand prüft im Browser gegen einen gespeicherten Hash (`BetaGate.jsx:23,75`); sie ist **kein Datenschutz**, Codes zu verteilen schwächt nichts. Wer über die Stelle kommt und eigene Daten anlegen will, steht an der Code-Wand. Für diese Zielgruppe gilt: die Stelle gibt eine **Erklärseite** und das **Beispiel** weiter, nicht die App mit Konto. Wer eigene Daten anlegen will, kommt an die Wand, die später der Anmelde-Ort wird (E4, entschieden).
 2. **Vortäuschung.** Ein freier Parameter für den Stellennamen erlaubt jedem, einen Link zu bauen, der «Mitgegeben von Pro Senectute» zeigt. Gegenmittel (Bauvorgaben): Kennung nur nach `^[a-z0-9-]{2,40}$` und mit `Object.hasOwn` oder `Map` (sonst treffen `__proto__`/`constructor`); Namen im Druck nur über `esc()` (`flyerGenerator.js:15`); Logo nur als `<img>` aus dem Build, nie SVG ins HTML; Links zur Stelle nur `https` mit `rel="noopener noreferrer"`, keine Weiterleitung über Parameter; auf dem Blatt die Adresse ausgeschrieben neben dem QR («beginnt mit malojaplana.ch»), gegen überklebte QR. Kennungen nur aus einem
    Verzeichnis im Quelltext (jede Stelle ist reviewte Eintragung), nie freier Text aus der Adresse; Logo nur als mitgeliefertes Bild. (Ob «mitgegeben von» als Empfehlung der Stelle verstanden wird, ist offen, § 5 Frage 4.)
 3. **Gemeinsame Geräte.** In der Beratung wird ein Gerät der Stelle genutzt; Maloja speichert im Browser. Die nächste Person sieht die Daten. **Wichtig (belegt, `BetaGate.jsx:153,161`):** Ist auf dem Gerät ein Zugang gespeichert, öffnet auch ein Beispiel-Link die echte App mit den Daten der Person davor. Regel für die Fassung: auf Geräten der Stelle **nie einen Zugang speichern**, nur Beispiel;
@@ -141,19 +156,32 @@ Weg: **nicht vor** Prüfung 2 (E1) und den Antworten aus § 5.
 - **Blatt (C):** Name der Stelle, 3 Sätze, QR, URL, freie Fläche für Stempel; Sprache wählbar vor dem Druck.
 - Vor dem Bau 2–3 Varianten im echten Maloja (Beispiel Maria, 375 px, hell/dunkel), wie im Plan beschrieben.
 
-## 9. Entscheide für Sophie (mit Empfehlung)
+## 9. Entscheide für Sophie
 
-| # | Entscheid | Empfehlung | Warum |
+**Stand 21.12.2026, Sophie im Auswahl-Dialog:**
+
+| # | Entscheid | Antwort Sophie | Folge |
 |---|---|---|---|
-| **E1** | Vor jedem Bau **Prüfung 2** laufen lassen (10 Stellen, 2 Wochen, CHF 0) | **Ja, zuerst.** Eine Seite für die Stellen vorbereiten; Entwurf: dieses Konzept §§ 1, 3, 6 | Alles andere ist Annahme. Ohne Gespräch bauen wir für eine Nachfrage, die nicht belegt ist. |
-| **E2** | Welche Variante bauen, falls E1 trägt | **A + C** (Link mit Stellenname und Blatt mit QR), B erst nach 2–3 Gesprächen | kleinster Schritt, nutzt Bestand (Flyer, Beispiel, `.ics`), kein Pflegeapparat |
-| **E3** | Einstiegsadresse | **Fragment** (`#/stelle/<kennung>`), nicht Query | der Server erfährt nicht, über welche Stelle jemand kam |
-| **E4** | Beta-Code-Wand und die Fassung | **Fassung erst bauen, wenn geklärt**: Beispiel braucht keinen Code; für eigene Daten Code mitgeben **oder** Beta-Ende abwarten | Die Wand wäre sonst die erste Erfahrung der Ratsuchenden |
-| **E5** | Pilot-Umfang | **Höchstens 3 Stellen** (z. B. Sozialdienst, Pro Senectute, Integrationsstelle), je mit Kennung im Verzeichnis | Pflegeaufwand und Prüfung überschaubar; deckt das TODO «1× Caritas/HEKS, 1× Gemeinde, 1× Integration» |
-| **E6** | Rechtsfragen aus § 5 | **Vor E2 an `rechts-pruefer` und anschliessend an eine juristische Fachperson** (Fragen 1–3 zuerst) | AGPL-Zweitlizenz ohne Abtretung und nicht eingetragene Marke sind die zwei Punkte, die niemand von Hand lösen sollte |
-| **E7** | Erlösweg | **Keinen festlegen.** O1 als Standard, O2 und O4 als Optionen nach E1 prüfen | Nachfrage und Zahlungsbereitschaft nicht belegt |
-| **E8** | Namensgebung gegenüber den Stellen | **«Maloja Plana» bleibt, Stelle erscheint als «mitgegeben von»**, nie als Anbieterin | vermeidet Verwechslung; verlangt keinen Markenschritt |
-| **E9** | Marke beim IGE eintragen (ca. CHF 550 laut `trademark-notice.md`, nicht gegen den IGE-Tarif geprüft; dort empfohlen: Klassen 9 und 42) | **Vor dem ersten Gespräch mit einer Stelle** entscheiden, nicht danach | Weitergabe an Stellen macht den Namen sichtbarer; Eintragung dauert |
+| **E1** | Prüfung 2 vor dem Bau? | «b», also nicht zuerst fragen, sondern bauen; «im Januar, wenn wir aus der Beta rauswollen, gehen wir auf a nochmals» | Bau in **eigener späterer Sitzung** (diese Runde bleibt Konzept, Plan Punkt D). **Prüfung 2 (10 Stellen anfragen) im Januar 2027 beim Beta-Ende.** Ohne Gespräch bleibt die Nachfrage bis dahin Annahme. |
+| **E2** | Welche Variante? | «hä?», offen | Empfehlung bleibt **A + C** (Link mit Stellenname plus gedrucktes Blatt mit QR); mit § 4a: A als **statische Stellen-Seite**. B später. Nochmals vorlegen, wenn gebaut wird (dann mit Varianten im echten Maloja, wie im Plan). |
+| **E4** | Beta-Code-Wand? | Wand = späterer Anmelde-Ort; Erklärseiten für Ratsuchende gehen so oder so ohne Code; beides hängt zusammen («hatten wir doch gesagt») | Bestätigt durch den Bestand (`SESSION_START.md` um Z. 1488, ADR-011). **Kein Entscheid mehr offen:** Fassung setzt auf die öffentlichen Erklärseiten und das Beispiel; eigene Daten bleiben hinter der Wand. |
+| **E9** | Marke vor dem ersten Gespräch eintragen? | «ja a, aber prüfe den IGE noch» | Ja. IGE geprüft (unten). Eintragung selbst ist **nicht ausgelöst**, nur entschieden; erst nach der juristischen Klärung (§ 5 Frage 3) und Sophies Auftrag. |
+
+**IGE-Gebühren, gelesen am 21.12.2026** auf [ige.ch, Kosten und Gebühren](https://www.ige.ch/de/etwas-schuetzen/marken/anmeldung-in-der-schweiz/kosten-und-gebuehren), Seitenstand «1. Juli 2024» (kein neueres Datum; Stand 2026 **nicht belegt**):
+- Hinterlegungsgebühr **CHF 450** (zehn Jahre), e-Rabatt CHF 100 (Bedingungen nicht gelesen), Klassenzuschlag **ab der vierten Klasse** CHF 100 je Klasse. Klassen 9 und 42 liegen damit in der Grundgebühr. Expressprüfung CHF 400, Widerspruch CHF 800, Löschung CHF 800.
+- **Verlängerung** nach zehn Jahren CHF **550**.
+- **Korrektur:** «ca. CHF 550 für drei Klassen» in `docs/legal/trademark-notice.md` ist **die Verlängerungsgebühr**, nicht die Anmeldung. Das Konzept hat die Zahl vorher übernommen; sie ist hier ersetzt. Die Datei `trademark-notice.md` ist **nicht** geändert (ausserhalb dieser Aufgabe), sollte aber nachgeführt werden.
+- Vor der Anmeldung die Gebührenverordnung prüfen (von der Seite verlinkt, nicht abgerufen).
+
+**Weiter offen (Empfehlung aus dem Konzept, noch nicht entschieden):**
+
+| # | Entscheid | Empfehlung |
+|---|---|---|
+| E3 | Einstiegsadresse | Fragment (`#`), falls App-Weg; bei statischer Seite siehe § 4a |
+| E5 | Pilot-Umfang | höchstens 3 Stellen (Sozialdienst, Alterszentrum, Integrationsstelle) |
+| E6 | Rechtsfragen § 5 | vor dem Bau an die Juristin, zusammen mit `k48-fragen-juristin.md` |
+| E7 | Erlösweg | keinen festlegen; O1 als Standard, O2 und O4 nach Prüfung 2 prüfen |
+| E8 | Name | «Maloja Plana» bleibt, Stelle nur als «mitgegeben von» |
 
 ## 10. Befunde der Prüfer (eingearbeitet)
 
