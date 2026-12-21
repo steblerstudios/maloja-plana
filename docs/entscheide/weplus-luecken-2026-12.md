@@ -60,5 +60,8 @@ Für jedes sichtbare Blatt zeige ich vor dem Bau 2–3 Varianten mit Empfehlung,
 
 ## 4. Entscheide
 
-- [ ] Ansatz Vorbereitungsblatt statt ausgefülltes amtliches PDF
-- [ ] Welche Punkte (A–D) jetzt
+- [x] **Ansatz:** Sophie 21.12.2026 (Auswahl-Dialog, Antwort «a und b oder aber immer oder nicht?»), gelesen als:
+  für EL **und** HE immer das Vorbereitungsblatt. Amtliches PDF ausfüllen nicht gebaut (nur HE möglich,
+  bricht bei Formularwechsel); bei Bedarf später neu fragen.
+- [x] **Umfang:** Sophie 21.12.2026: «und alle in verschieden sitzungen bitte», A, B, C, D. Je Punkt eine eigene
+  Sitzung mit eigenem Zweig; D nur Konzept.
