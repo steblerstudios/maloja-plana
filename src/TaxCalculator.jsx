@@ -26,6 +26,8 @@ import { GlossarText } from './GlossarBegriff.jsx';
 import { betrag } from './utils/geld.js';
 import { beitragsNotizKey } from './utils/monatsrechnung.js';
 import { knopfStil, linkStil } from './components/PrimaryButton.jsx';
+import { SteuerMuenzen } from './bereiche/finanzen/bilder.jsx';
+import { DARK_PALETTE } from './config/constants.js';
 
 const TaxImport = React.lazy(() => import('./TaxImport.jsx'));
 const TAX_IMPORT_ANKER = 'mp-steuer-import';
@@ -483,11 +485,18 @@ export const TaxCalculator = ({ palette, t, data, onSave, onImport, onNavigate, 
                 t('tax.basedOnHauptort', { year: KANTONAL_DATA_VERSION })
               )
             ),
-            React.createElement('div', { 'aria-live': 'polite', style: { marginBottom: space.md, padding: '12px', background: palette.sky + '18', borderRadius: radius.md, border: '1px solid ' + palette.sky } },
-              React.createElement('div', { style: { fontSize: text.sm, color: palette.mid, marginBottom: space.xs } }, t('tax.totalEstimate')),
-              React.createElement('div', { style: { fontSize: text.lg, fontWeight: weight.semi, color: palette.text } }, '~ ' + betrag(kantonal.total, { hoechstens: 2 })),
-              React.createElement('div', { style: { fontSize: text.xs, color: palette.mid, marginTop: space.xs } },
-                t('tax.totalNote')
+            React.createElement('div', { 'aria-live': 'polite', style: { marginBottom: space.md, padding: '12px', background: palette.sky + '18', borderRadius: radius.md, border: '1px solid ' + palette.sky, display: 'flex', gap: space.md + 'px', alignItems: 'flex-end' } },
+              // Grösse je Ort (Bauplan Finanzen, 21.11.2026): derselbe Steuerstapel wie im Kapitel, hier mittel. Eine Münze = 1 %
+              // des Nettolohns im Jahr, wie ihn dieser Rechner nimmt; Bund grau unten.
+              income > 0 && React.createElement('div', { 'aria-hidden': 'true', 'data-ort': 'werkzeug', style: { flexShrink: 0 } },
+                React.createElement(SteuerMuenzen, { palette, isDarkMode: palette.bg === DARK_PALETTE.bg, px: 40, anteil: kantonal.total / income, bundAnteil: (steuern.bund?.steuer || 0) / income })),
+              React.createElement('div', { style: { minWidth: 0 } },
+                React.createElement('div', { style: { fontSize: text.sm, color: palette.mid, marginBottom: space.xs } }, t('tax.totalEstimate')),
+                React.createElement('div', { style: { fontSize: text.lg, fontWeight: weight.semi, color: palette.text } }, '~ ' + betrag(kantonal.total, { hoechstens: 2 })),
+                React.createElement('div', { style: { fontSize: text.xs, color: palette.mid, marginTop: space.xs } },
+                  t('tax.totalNote')
+                ),
+                income > 0 && React.createElement('div', { style: { fontSize: text.xs, color: palette.mid, marginTop: space.xs } }, t('instrumente.steuerMuenzLegende'))
               )
             )
           );

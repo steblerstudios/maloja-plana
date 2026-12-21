@@ -1,0 +1,250 @@
+{
+  "definition": "P1 Amtssprache(n) des Kantons laut Kantonsverfassung (Fedlex SR 131.211–131.235). wert = Liste ISO-639-1-Codes (de, fr, it, rm) oder null, wenn die Verfassung keine Bestimmung enthält. Zitate aus der deutschen Fedlex-Fassung (bei FR/VS/GE/NE/VD/JU/TI ist die deutsche Fassung eine Übersetzung). Sprache des Kantons ist nicht Sprache der Gemeinde.",
+  "abgerufen": "2026-11-29",
+  "quelle_methode": "Fedlex SPARQL (fedlex.data.admin.ch/sparqlendpoint), jeweils neueste Konsolidierung mit Gültigkeit <= 2026-11-29, HTML aus dem Fedlex-Filestore; Volltextsuche je Verfassung. Fedlex führt Kantonsverfassungen erst nach Gewährleistung durch die Bundesversammlung nach; die kantonale Fassung kann neuer sein.",
+  "werte": {
+    "ZH": {
+      "wert": [
+        "de"
+      ],
+      "erlass": "Verfassung des Kantons Zürich vom 27. Februar 2005 (SR 131.211)",
+      "artikel": "Art. 48",
+      "stand": "Fedlex-Konsolidierung gültig ab 2024-07-01",
+      "url": "https://www.fedlex.admin.ch/eli/cc/2006/14_fga/de",
+      "notiz": "«Die Amtssprache ist Deutsch.»"
+    },
+    "BE": {
+      "wert": [
+        "de",
+        "fr"
+      ],
+      "erlass": "Verfassung des Kantons Bern vom 6. Juni 1993 (KV) (SR 131.212)",
+      "artikel": "Art. 6",
+      "stand": "Fedlex-Konsolidierung gültig ab 2026-01-01",
+      "url": "https://www.fedlex.admin.ch/eli/cc/1994/1_401_401_361_fga/de",
+      "notiz": "Abs. 1: «Das Deutsche und das Französische sind die bernischen Landes- und Amtssprachen.» Abs. 2–3 teilen nach Gebiet zu: Französisch in der Verwaltungsregion Berner Jura; Deutsch und Französisch in der Verwaltungsregion Seeland sowie im Verwaltungskreis Biel/Bienne; Deutsch in den übrigen Verwaltungsregionen sowie im Verwaltungskreis Seeland. Gemeinden der Region Seeland: Deutsch und Französisch für Biel/Bienne und Leubringen, Deutsch für die übrigen. Abs. 5: an kantonsweit zuständige Behörden in der Amtssprache der Wahl."
+    },
+    "LU": {
+      "wert": [
+        "de"
+      ],
+      "erlass": "Verfassung des Kantons Luzern vom 17. Juni 2007 (SR 131.213)",
+      "artikel": "§ 7",
+      "stand": "Fedlex-Konsolidierung gültig ab 2016-03-03",
+      "url": "https://www.fedlex.admin.ch/eli/cc/2008/359_fga/de",
+      "notiz": "«Die Amtssprache ist Deutsch.»"
+    },
+    "UR": {
+      "wert": null,
+      "erlass": "Verfassung des Kantons Uri vom 28. Oktober 1984 (SR 131.214)",
+      "artikel": null,
+      "stand": "Fedlex-Konsolidierung gültig ab 2021-09-21",
+      "url": "https://www.fedlex.admin.ch/eli/cc/1985/2_621_625_589_fga/de",
+      "notiz": "Verfassung enthält keine Bestimmung zur Amts- oder Landessprache (Volltextsuche nach «Sprach»/«Amtssprach»/«deutsch» in der Fedlex-Fassung: nur Diskriminierungsverbot, Sprachenfreiheit o. ä.). Keine allgemeine kantonale Amtssprachen-Norm gefunden. Bereichsbestimmung: Verordnung über die Verwaltungsrechtspflege (RB 2.2345): «Die Amtssprache ist Deutsch.» (gefunden über LexFind-Volltextsuche, Artikelnummer und Fassung nicht am Original geprüft). Deutsch ist damit nur für einzelne Bereiche belegt, nicht als allgemeine Amtssprache des Kantons."
+    },
+    "SZ": {
+      "wert": [
+        "de"
+      ],
+      "erlass": "Verfassung des Kantons Schwyz vom 24. November 2010 (SR 131.215)",
+      "artikel": "§ 44",
+      "stand": "Fedlex-Konsolidierung gültig ab 2019-03-22",
+      "url": "https://www.fedlex.admin.ch/eli/cc/2012/1262_fga/de",
+      "notiz": "«Die Amtssprache ist Deutsch.»"
+    },
+    "OW": {
+      "wert": null,
+      "erlass": "Verfassung des Kantons Obwalden vom 19. Mai 1968 (SR 131.216.1)",
+      "artikel": null,
+      "stand": "Fedlex-Konsolidierung gültig ab 2018-09-17",
+      "url": "https://www.fedlex.admin.ch/eli/cc/1968/2_53_49_93_fga/de",
+      "notiz": "Verfassung enthält keine Bestimmung zur Amts- oder Landessprache (Volltextsuche nach «Sprach»/«Amtssprach»/«deutsch» in der Fedlex-Fassung: nur Diskriminierungsverbot, Sprachenfreiheit o. ä.). Keine allgemeine kantonale Amtssprachen-Norm gefunden. Bereichsbestimmung: Ausführungsbestimmungen über das Grundbuch (GDB 213.410): «Die Amtssprache ist Deutsch.» (gefunden über LexFind-Volltextsuche, Artikelnummer und Fassung nicht am Original geprüft). Deutsch ist damit nur für einzelne Bereiche belegt, nicht als allgemeine Amtssprache des Kantons."
+    },
+    "NW": {
+      "wert": null,
+      "erlass": "Verfassung des Kantons Nidwalden vom 10. Oktober 1965 (SR 131.216.2)",
+      "artikel": null,
+      "stand": "Fedlex-Konsolidierung gültig ab 2026-01-01",
+      "url": "https://www.fedlex.admin.ch/eli/cc/1965/3_619_631_611_fga/de",
+      "notiz": "Verfassung enthält keine Bestimmung zur Amts- oder Landessprache (Volltextsuche nach «Sprach»/«Amtssprach»/«deutsch» in der Fedlex-Fassung: nur Diskriminierungsverbot, Sprachenfreiheit o. ä.). Keine allgemeine kantonale Amtssprachen-Norm gefunden. nur Bereichsbestimmungen gefunden (z. B. EG ZGB NG 211.1: Register in deutscher Sprache) (gefunden über LexFind-Volltextsuche, Artikelnummer und Fassung nicht am Original geprüft). Deutsch ist damit nur für einzelne Bereiche belegt, nicht als allgemeine Amtssprache des Kantons."
+    },
+    "GL": {
+      "wert": null,
+      "erlass": "Verfassung des Kantons Glarus vom 1. Mai 1988 (SR 131.217)",
+      "artikel": null,
+      "stand": "Fedlex-Konsolidierung gültig ab 2026-01-01",
+      "url": "https://www.fedlex.admin.ch/eli/cc/1989/3_730_706_654_fga/de",
+      "notiz": "Verfassung enthält keine Bestimmung zur Amts- oder Landessprache (Volltextsuche nach «Sprach»/«Amtssprach»/«deutsch» in der Fedlex-Fassung: nur Diskriminierungsverbot, Sprachenfreiheit o. ä.). Keine allgemeine kantonale Amtssprachen-Norm gefunden. Bereichsbestimmung: Gesetz über die Verwaltungsrechtspflege (GS III G/1): «Die Amtssprache ist Deutsch.»; Gerichtsorganisationsgesetz (III A/2): Gerichtssprache Deutsch (gefunden über LexFind-Volltextsuche, Artikelnummer und Fassung nicht am Original geprüft). Deutsch ist damit nur für einzelne Bereiche belegt, nicht als allgemeine Amtssprache des Kantons."
+    },
+    "ZG": {
+      "wert": null,
+      "erlass": "Verfassung des Kantons Zug vom 31. Januar 1894 (SR 131.218)",
+      "artikel": null,
+      "stand": "Fedlex-Konsolidierung gültig ab 2024-09-27",
+      "url": "https://www.fedlex.admin.ch/eli/cc/1894/2_278_126_278_fga/de",
+      "notiz": "Verfassung enthält keine Bestimmung zur Amts- oder Landessprache (Volltextsuche nach «Sprach»/«Amtssprach»/«deutsch» in der Fedlex-Fassung: nur Diskriminierungsverbot, Sprachenfreiheit o. ä.). Keine allgemeine kantonale Amtssprachen-Norm gefunden. Bereichsbestimmungen: Vollziehungsverordnung über das Zivilstandswesen (BGS 212.1) «Amtssprache ist Deutsch.»; Verordnung Übersetzungswesen (BGS 161.15) nennt «Amtssprache (Deutsch)» (gefunden über LexFind-Volltextsuche, Artikelnummer und Fassung nicht am Original geprüft). Deutsch ist damit nur für einzelne Bereiche belegt, nicht als allgemeine Amtssprache des Kantons."
+    },
+    "FR": {
+      "wert": [
+        "fr",
+        "de"
+      ],
+      "erlass": "Verfassung des Kantons Freiburg vom 16. Mai 2004 (SR 131.219)",
+      "artikel": "Art. 6 (und Art. 17 Abs. 2)",
+      "stand": "Fedlex-Konsolidierung gültig ab 2025-01-01",
+      "url": "https://www.fedlex.admin.ch/eli/cc/2004/2129_cc/de",
+      "notiz": "Abs. 1: «Französisch und Deutsch sind die Amtssprachen des Kantons.» Abs. 2: Territorialitätsprinzip. Abs. 3: «Die Amtssprache der Gemeinden ist Französisch oder Deutsch. In Gemeinden mit einer bedeutenden angestammten sprachlichen Minderheit können Französisch und Deutsch Amtssprachen sein.» Art. 17 Abs. 2: an kantonsweit zuständige Behörden in der Amtssprache der Wahl. Gemeindeliste steht NICHT in der Verfassung."
+    },
+    "SO": {
+      "wert": null,
+      "erlass": "Verfassung des Kantons Solothurn vom 8. Juni 1986 (SR 131.221)",
+      "artikel": null,
+      "stand": "Fedlex-Konsolidierung gültig ab 2025-08-01",
+      "url": "https://www.fedlex.admin.ch/eli/cc/1987/2_642_626_526_fga/de",
+      "notiz": "Verfassung enthält keine Bestimmung zur Amts- oder Landessprache (Volltextsuche nach «Sprach»/«Amtssprach»/«deutsch» in der Fedlex-Fassung: nur Diskriminierungsverbot, Sprachenfreiheit o. ä.). Keine allgemeine kantonale Amtssprachen-Norm gefunden. Bereichsbestimmung: Verordnung über den Zivilstandsdienst (BGS 212.11): «Die Amtssprache ist deutsch.» (gefunden über LexFind-Volltextsuche, Artikelnummer und Fassung nicht am Original geprüft). Deutsch ist damit nur für einzelne Bereiche belegt, nicht als allgemeine Amtssprache des Kantons."
+    },
+    "BS": {
+      "wert": [
+        "de"
+      ],
+      "erlass": "Verfassung des Kantons Basel-Stadt vom 23. März 2005 (SR 131.222.1)",
+      "artikel": "§ 76",
+      "stand": "Fedlex-Konsolidierung gültig ab 2023-01-19",
+      "url": "https://www.fedlex.admin.ch/eli/cc/2006/614_fga/de",
+      "notiz": "Abs. 1: «Amtssprache ist Deutsch.» Abs. 2: Behörden dürfen auch andere Sprachen verwenden."
+    },
+    "BL": {
+      "wert": [
+        "de"
+      ],
+      "erlass": "Verfassung des Kantons Basel-Landschaft vom 17. Mai 1984 (SR 131.222.2)",
+      "artikel": "§ 57",
+      "stand": "Fedlex-Konsolidierung gültig ab 2023-11-20",
+      "url": "https://www.fedlex.admin.ch/eli/cc/1985/2_1157_1173_1041_fga/de",
+      "notiz": "Abs. 1: «Amtssprache ist Deutsch.» Abs. 2: Eingaben in einer anderen Amtssprache des Bundes werden entgegengenommen."
+    },
+    "SH": {
+      "wert": null,
+      "erlass": "Verfassung des Kantons Schaffhausen vom 17. Juni 2002 (SR 131.223)",
+      "artikel": null,
+      "stand": "Fedlex-Konsolidierung gültig ab 2024-11-24",
+      "url": "https://www.fedlex.admin.ch/eli/cc/2003/1135_fga/de",
+      "notiz": "Verfassung enthält keine Bestimmung zur Amts- oder Landessprache (Volltextsuche nach «Sprach»/«Amtssprach»/«deutsch» in der Fedlex-Fassung: nur Diskriminierungsverbot, Sprachenfreiheit o. ä.). Keine allgemeine kantonale Amtssprachen-Norm gefunden. Bereichsbestimmung: Kantonale Zivilstandsverordnung (SHR 211.111): «Amtssprache ist Deutsch.» (gefunden über LexFind-Volltextsuche, Artikelnummer und Fassung nicht am Original geprüft). Deutsch ist damit nur für einzelne Bereiche belegt, nicht als allgemeine Amtssprache des Kantons."
+    },
+    "AR": {
+      "wert": null,
+      "erlass": "Verfassung des Kantons Appenzell A. Rh. vom 30. April 1995 (SR 131.224.1)",
+      "artikel": null,
+      "stand": "Fedlex-Konsolidierung gültig ab 2023-11-26",
+      "url": "https://www.fedlex.admin.ch/eli/cc/1996/1_1021_965_841_fga/de",
+      "notiz": "Verfassung enthält keine Bestimmung zur Amts- oder Landessprache (Volltextsuche nach «Sprach»/«Amtssprach»/«deutsch» in der Fedlex-Fassung: nur Diskriminierungsverbot, Sprachenfreiheit o. ä.). Keine allgemeine kantonale Amtssprachen-Norm gefunden. Bereichsbestimmung: Verordnung über das Zivilstandswesen (bGS 212.11): «Die Amtssprache ist Deutsch.» (gefunden über LexFind-Volltextsuche, Artikelnummer und Fassung nicht am Original geprüft). Deutsch ist damit nur für einzelne Bereiche belegt, nicht als allgemeine Amtssprache des Kantons. Neue KV vom 30.11.2025 (in Kraft ab 01.01.2027, Fedlex eli/cc/2026/1445_ff) ebenfalls ohne Sprachartikel."
+    },
+    "AI": {
+      "wert": null,
+      "erlass": "Verfassung für den Eidgenössischen Stand Appenzell I. Rh. vom 24. November 1872 (SR 131.224.2)",
+      "artikel": null,
+      "stand": "Fedlex-Konsolidierung gültig ab 2023-09-20",
+      "url": "https://www.fedlex.admin.ch/eli/cc/1872/3_842_832_842_fga/de",
+      "notiz": "Verfassung enthält keine Bestimmung zur Amts- oder Landessprache (Volltextsuche nach «Sprach»/«Amtssprach»/«deutsch» in der Fedlex-Fassung: nur Diskriminierungsverbot, Sprachenfreiheit o. ä.). Keine allgemeine kantonale Amtssprachen-Norm gefunden. Bereichsbestimmungen: Zivilstandsverordnung (GS 211.110) «Amtssprache ist Deutsch.»; Verwaltungsverfahrensgesetz (GS 172.600) und Gerichtsorganisationsgesetz (GS 173.000) mit Artikel «Amtssprache» (gefunden über LexFind-Volltextsuche, Artikelnummer und Fassung nicht am Original geprüft). Deutsch ist damit nur für einzelne Bereiche belegt, nicht als allgemeine Amtssprache des Kantons. Neue KV vom 28.04.2024 (Fedlex eli/fga/2025/1432; Inkrafttreten bestimmt der Grosse Rat, Datum nicht belegt) ebenfalls ohne Sprachartikel."
+    },
+    "SG": {
+      "wert": null,
+      "erlass": "Verfassung des Kantons St. Gallen vom 10. Juni 2001 (SR 131.225)",
+      "artikel": null,
+      "stand": "Fedlex-Konsolidierung gültig ab 2010-06-08",
+      "url": "https://www.fedlex.admin.ch/eli/cc/2002/258_fga/de",
+      "notiz": "Verfassung enthält keine Bestimmung zur Amts- oder Landessprache (Volltextsuche nach «Sprach»/«Amtssprach»/«deutsch» in der Fedlex-Fassung: nur Diskriminierungsverbot, Sprachenfreiheit o. ä.). Keine allgemeine kantonale Amtssprachen-Norm gefunden. Bereichsbestimmungen: Verordnung über das Grundbuch (sGS 914.13) und Zivilstandsverordnung (sGS 912.1): «Amtssprache ist Deutsch.» (gefunden über LexFind-Volltextsuche, Artikelnummer und Fassung nicht am Original geprüft). Deutsch ist damit nur für einzelne Bereiche belegt, nicht als allgemeine Amtssprache des Kantons."
+    },
+    "GR": {
+      "wert": [
+        "de",
+        "rm",
+        "it"
+      ],
+      "erlass": "Verfassung des Kantons Graubünden vom 14. September 2003 (SR 131.226)",
+      "artikel": "Art. 3",
+      "stand": "Fedlex-Konsolidierung gültig ab 2023-09-20",
+      "url": "https://www.fedlex.admin.ch/eli/cc/2004/232_fga/de",
+      "notiz": "Abs. 1: «Deutsch, Rätoromanisch und Italienisch sind die gleichwertigen Landes- und Amtssprachen des Kantons.» Abs. 3: «Die Gemeinden bestimmen ihre Amts- und Schulsprachen im Rahmen ihrer Zuständigkeiten und im Zusammenwirken mit dem Kanton.» Die Verfassung nennt keine Gemeinden; die Sprache der Gemeinde ergibt sich aus Gesetz/Gemeinderecht (nicht erhoben)."
+    },
+    "AG": {
+      "wert": [
+        "de"
+      ],
+      "erlass": "Verfassung des Kantons Aargau vom 25. Juni 1980 (SR 131.227)",
+      "artikel": "§ 71a",
+      "stand": "Fedlex-Konsolidierung gültig ab 2024-06-30",
+      "url": "https://www.fedlex.admin.ch/eli/cc/1981/2_249_249_253_fga/de",
+      "notiz": "«Die Amtssprache ist Deutsch.» Behörden können auch in anderen Landessprachen oder Englisch verkehren (Bedingungen im Text)."
+    },
+    "TG": {
+      "wert": null,
+      "erlass": "Verfassung des Kantons Thurgau vom 16. März 1987 (SR 131.228)",
+      "artikel": null,
+      "stand": "Fedlex-Konsolidierung gültig ab 2020-09-17",
+      "url": "https://www.fedlex.admin.ch/eli/cc/1989/3_873_833_773_fga/de",
+      "notiz": "Verfassung enthält keine Bestimmung zur Amts- oder Landessprache (Volltextsuche nach «Sprach»/«Amtssprach»/«deutsch» in der Fedlex-Fassung: nur Diskriminierungsverbot, Sprachenfreiheit o. ä.). Keine allgemeine kantonale Amtssprachen-Norm gefunden. Bereichsbestimmungen: Gesetz über die Verwaltungsrechtspflege (RB 170.1) und Gesetz über die Zivil- und Strafrechtspflege (RB 271.1) mit Artikel «Amtssprache» (gefunden über LexFind-Volltextsuche, Artikelnummer und Fassung nicht am Original geprüft). Deutsch ist damit nur für einzelne Bereiche belegt, nicht als allgemeine Amtssprache des Kantons."
+    },
+    "TI": {
+      "wert": [
+        "it"
+      ],
+      "erlass": "Verfassung von Republik und Kanton Tessin vom 14. Dezember 1997 (SR 131.229)",
+      "artikel": "Art. 1 Abs. 1",
+      "stand": "Fedlex-Konsolidierung gültig ab 2023-09-20",
+      "url": "https://www.fedlex.admin.ch/eli/cc/1998/5_5494_4818_4364_fga/de",
+      "notiz": "«Der Kanton Tessin ist eine demokratische Republik italienischer Kultur und Sprache.» Das Wort «Amtssprache» kommt in der Verfassung NICHT vor; die Zuordnung zu Italienisch ist eine Lesart von Art. 1, kein ausdrücklicher Amtssprachen-Artikel."
+    },
+    "VD": {
+      "wert": [
+        "fr"
+      ],
+      "erlass": "Verfassung des Kantons Waadt vom 14. April 2003 (SR 131.231)",
+      "artikel": "Art. 3",
+      "stand": "Fedlex-Konsolidierung gültig ab 2023-06-18",
+      "url": "https://www.fedlex.admin.ch/eli/cc/2003/1136_fga/de",
+      "notiz": "«Die Amtssprache des Kantons ist Französisch.»"
+    },
+    "VS": {
+      "wert": [
+        "fr",
+        "de"
+      ],
+      "erlass": "Verfassung des Kantons Wallis vom 8. März 1907 (SR 131.232)",
+      "artikel": "Art. 12",
+      "stand": "Fedlex-Konsolidierung gültig ab 2023-03-06",
+      "url": "https://www.fedlex.admin.ch/eli/cc/1907/5_611_1_1_fga/de",
+      "notiz": "Abs. 1: «Die französische und die deutsche Sprache sind als Landessprachen erklärt.» Abs. 2: Gleichberechtigung in Gesetzgebung und Verwaltung. Die Verfassung sagt «Landessprachen», nicht «Amtssprachen», und teilt keine Gebiete/Gemeinden zu (Art. 62: Kantonsrichter sollen beide Sprachen kennen)."
+    },
+    "NE": {
+      "wert": [
+        "fr"
+      ],
+      "erlass": "Verfassung von Republik und Kanton Neuenburg vom 24. September 2000 (SR 131.233)",
+      "artikel": "Art. 4",
+      "stand": "Fedlex-Konsolidierung gültig ab 2024-11-24",
+      "url": "https://www.fedlex.admin.ch/eli/cc/2001/523_fga/de",
+      "notiz": "«Amtssprache des Kantons ist das Französische.»"
+    },
+    "GE": {
+      "wert": [
+        "fr"
+      ],
+      "erlass": "Verfassung der Republik und des Kantons Genf vom 14. Oktober 2012 (KV-GE) (SR 131.234)",
+      "artikel": "Art. 5",
+      "stand": "Fedlex-Konsolidierung gültig ab 2025-08-16",
+      "url": "https://www.fedlex.admin.ch/eli/cc/2013/1846_fga/de",
+      "notiz": "Abs. 1: «Amtssprache ist das Französische.»"
+    },
+    "JU": {
+      "wert": [
+        "fr"
+      ],
+      "erlass": "Verfassung der Republik und des Kantons Jura vom 20. März 1977 (SR 131.235)",
+      "artikel": "Art. 3",
+      "stand": "Fedlex-Konsolidierung gültig ab 2026-01-01",
+      "url": "https://www.fedlex.admin.ch/eli/cc/1977/2_264_259_261_fga/de",
+      "notiz": "«Das Französische ist Landes- und Amtssprache der Republik und des Kantons Jura.»"
+    }
+  }
+}

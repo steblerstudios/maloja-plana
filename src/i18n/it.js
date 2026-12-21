@@ -2869,6 +2869,17 @@ export default {
     vorsorgeImNotfall: "Previdenza nel capitolo Emergenza",
   },
   // Capitolo Autorità secondo il piano (21.11.2026, scena «casa comunale»).
+  // Finanzen · «Kanton im Vergleich» (Stebler Studios 29.11.2026, BAUPLAN-FINANZEN.md)
+  finanzenVergleich: {
+    titel: "Imposte a confronto",
+    einstieg: "{kanton} a confronto: quante imposte paga una persona non sposata con un salario lordo di 80 000 franchi.",
+    einstiegOhne: "I cantoni a confronto: imposte su un salario di 80 000 franchi.",
+    steuerAria: "Imposte su un salario di 80 000 franchi, tutti i cantoni in ordine di altezza, {kanton}: {wert}",
+    steuerRangLegende: "Ogni pila è un cantone, in ordine di altezza. Qui non c’è un valore per tutta la Svizzera.",
+    hoeher: "{n} cantoni su {von} sono più alti.",
+    hoeherEins: "Un cantone su {von} è più alto.",
+    hoechster: "Nessun cantone è più alto.",
+  },
   // Kapitel Ausbildung & Arbeit nach Bauplan (29.11.2026): Szene Treppenhaus — Meterstab, Treppe, Fenster mit Sonne.
   // Namen der Feiertage (Schlüssel aus src/data/feiertage.js, Kantonsatlas/SECO).
   feiertage: {
@@ -7082,6 +7093,15 @@ export default {
     selbstbehalt: 'Aliquota',
   },
   instrumente: {
+    // Bauplan Finanzen (Entwurf 20.11.2026): Steuer als Münzbalken, gemessen am Nettoeinkommen.
+    steuerMuenzZeile: '≈ {betrag} all’anno · ≈ {pct} % del reddito netto',
+    steuerMuenzLegende: 'Una moneta = 1 % · in grigio: Confederazione',
+    vermoegenMuenzZeile: '≈ {pct} % del reddito annuo',
+    muenzRegel: 'Una moneta = 1 % del reddito annuo',
+    lohnAusprobieren: 'Provare: un altro salario',
+    lohnReglerLabel: 'Salario netto al mese',
+    lohnZurueck: 'Tornare al salario attuale',
+    steuerKarteSatz: { sie: 'Calcolato per 80\'000 franchi lordi, celibe o nubile, nel capoluogo — perciò non è la stessa cifra della Sua pila qui sopra.', du: 'Calcolato per 80\'000 franchi lordi, celibe o nubile, nel capoluogo — perciò non è la stessa cifra della tua pila qui sopra.' },
     title: { sie: 'I Suoi strumenti', du: 'I tuoi strumenti' },
     intro: { sie: 'Quattro controlli tranquilli a colpo d\'occhio — ne tocchi uno.', du: 'Quattro controlli tranquilli a colpo d\'occhio — toccane uno.' },
     tacho: 'Croce della franchigia',

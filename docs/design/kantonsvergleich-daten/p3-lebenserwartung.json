@@ -1,0 +1,118 @@
+{
+ "quelle": "BFS, Grafik gr-d-01.04.02.03.09 «Lebenserwartung bei Geburt in den Kantonen 2018/2023», Quelle BFS BEVNAT/STATPOP, veröffentlicht 13.10.2026; Fussnoten: BE mit Gemeinde Moutier, JU ohne",
+ "url": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/36854187",
+ "daten_url": "https://datawrapper.dwcdn.net/527535e269382ea000b00b347f200028/5/dataset.csv",
+ "abgerufen": "2026-11-29",
+ "definition": "Lebenserwartung bei Geburt, Durchschnitt 2018–2023, getrennt nach Geschlecht",
+ "einheit": "Jahre",
+ "werte": {
+  "AI": {
+   "maenner": 82.1,
+   "frauen": 87.2
+  },
+  "ZG": {
+   "maenner": 83.4,
+   "frauen": 86.5
+  },
+  "TI": {
+   "maenner": 82.3,
+   "frauen": 86.5
+  },
+  "GE": {
+   "maenner": 82.5,
+   "frauen": 86.4
+  },
+  "OW": {
+   "maenner": 82.7,
+   "frauen": 86.2
+  },
+  "NW": {
+   "maenner": 83.7,
+   "frauen": 86.0
+  },
+  "BL": {
+   "maenner": 82.7,
+   "frauen": 86.0
+  },
+  "VD": {
+   "maenner": 81.7,
+   "frauen": 86.0
+  },
+  "LU": {
+   "maenner": 81.8,
+   "frauen": 85.7
+  },
+  "SH": {
+   "maenner": 81.3,
+   "frauen": 85.7
+  },
+  "UR": {
+   "maenner": 82.8,
+   "frauen": 85.6
+  },
+  "SZ": {
+   "maenner": 81.7,
+   "frauen": 85.6
+  },
+  "AR": {
+   "maenner": 81.6,
+   "frauen": 85.6
+  },
+  "GR": {
+   "maenner": 81.6,
+   "frauen": 85.6
+  },
+  "VS": {
+   "maenner": 81.0,
+   "frauen": 85.5
+  },
+  "ZH": {
+   "maenner": 82.0,
+   "frauen": 85.3
+  },
+  "BE": {
+   "maenner": 81.4,
+   "frauen": 85.3
+  },
+  "AG": {
+   "maenner": 81.8,
+   "frauen": 85.3
+  },
+  "TG": {
+   "maenner": 81.4,
+   "frauen": 85.3
+  },
+  "FR": {
+   "maenner": 81.3,
+   "frauen": 85.2
+  },
+  "GL": {
+   "maenner": 80.5,
+   "frauen": 85.1
+  },
+  "BS": {
+   "maenner": 80.7,
+   "frauen": 85.1
+  },
+  "JU": {
+   "maenner": 80.6,
+   "frauen": 85.1
+  },
+  "SG": {
+   "maenner": 80.8,
+   "frauen": 85.0
+  },
+  "NE": {
+   "maenner": 80.9,
+   "frauen": 85.0
+  },
+  "SO": {
+   "maenner": 81.4,
+   "frauen": 84.9
+  }
+ },
+ "ch": {
+  "maenner": 81.6,
+  "frauen": 85.5
+ }
+}

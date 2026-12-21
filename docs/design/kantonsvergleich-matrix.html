@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kantonsvergleich je Kapitel · Matrix</title>
+<style>
+  :root { --text:#2B2F36; --mid:#5E6670; --bg:#FAF8F4; --karte:#FFFFFF; --linie:#E4E0D8; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:24px 16px 40px; background:var(--bg); color:var(--text);
+         font:15px/1.45 -apple-system, "Segoe UI", system-ui, sans-serif; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  .unter { color:var(--mid); margin:0 0 18px; max-width:75ch; }
+  .zeile { display:grid; grid-template-columns:180px repeat(3, 1fr); gap:10px; margin-bottom:10px; }
+  .kopf { font-size:12px; color:var(--mid); text-transform:uppercase; letter-spacing:.04em; padding:0 4px; }
+  .kapitel { border-radius:10px; padding:12px; color:#fff; font-weight:600; display:flex; flex-direction:column; justify-content:center; }
+  .kapitel small { font-weight:400; opacity:.9; font-size:12px; margin-top:2px; }
+  .zelle { background:var(--karte); border:1px solid var(--linie); border-left:5px solid var(--f); border-radius:10px; padding:10px 12px; }
+  .zelle b { display:block; font-size:14px; }
+  .bild { font-size:13px; color:var(--mid); }
+  .marke { display:inline-block; margin-top:6px; font-size:11.5px; padding:1px 7px; border-radius:9px; }
+  .ok { background:#E4EBD8; color:#3B4A1A; }
+  .vor { background:#F5E6CF; color:#6B4512; }
+  .offen { background:#ECEAF0; color:#4A4458; }
+  .fuss { margin-top:18px; font-size:13px; color:var(--mid); max-width:80ch; }
+  .fuss li { margin:3px 0; }
+  @media (max-width:760px) { .zeile { grid-template-columns:1fr; } .kopf { display:none; } }
+</style>
+</head>
+<body>
+<h1>Kantonsvergleich je Kapitel</h1>
+<p class="unter">Stand 29.11.2026 abends, nach deinen Entscheiden. Jedes Kapitel hat drei Vergleiche, keiner kommt doppelt vor.
+Der Rand jeder Karte zeigt die Farbe des Bereichs. Gebaut sind bisher Wohnen, bei Behörden Sozialhilfe und EL, bei Finanzen die Steuern bei 80'000 und bei Arbeit Helm und Waage (#940).</p>
+
+<div class="zeile"><div class="kopf">Kapitel</div><div class="kopf">Vergleich 1</div><div class="kopf">Vergleich 2</div><div class="kopf">Vergleich 3</div></div>
+
+<div id="matrix"></div>
+
+<ul class="fuss">
+  <li><span class="marke ok">belegt</span> Quelle amtlich, Wert für alle 26 Kantone geprüft.</li>
+  <li><span class="marke vor">vor dem Bau</span> Belegt, aber eine Aufgabe ist offen (steht in der Karte).</li>
+  <li><span class="marke offen">Form offen</span> Die Bildart fehlt noch; sie darf keine schon vergebene Form wiederholen.</li>
+  <li>Doppelt: keines. Steuer nur bei Finanzen, EL nur bei Behörden, Prämie und Prämienlast nur bei Gesundheit.</li>
+  <li>Ausführlich, mit Quellen und Wortlaut deiner Entscheide: docs/design/kantonsvergleich-matrix.md.</li>
+</ul>
+
+<script>
+const F = { birne:'#7E9A4E', aprikose:'#C4A870', hagebutte:'#C67A4A', haselnuss:'#A8895E', zwetschge:'#5A6472', heidel:'#6E90B0', traube:'#7E6E93', kirsche:'#B96470' };
+const M = [
+  ['Wohnen','', F.birne, [
+    ['Mietbeiträge','Kachelkarte','ok','gebaut',F.birne],
+    ['Miete 3 Zimmer','Karte in Stufen','ok','gebaut',F.birne],
+    ['Leerwohnungsziffer','Häuser-Rang','ok','gebaut',F.birne]]],
+  ['Finanzen','', F.aprikose, [
+    ["Steuern bei 80'000 Fr.",'Münzstapel-Rang','ok','gebaut',F.aprikose],
+    ['Günstigste bis teuerste Gemeinde','Strich von–bis','vor','Tessin korrigiert; bei Gleichständen keinen Namen',F.aprikose],
+    ["Steuern bei 50'000 / 120'000 Fr.",'Karte in Stufen','ok','belegt',F.aprikose]]],
+  ['Gesundheit','', F.hagebutte, [
+    ['Prämie Erwachsene','Kachelkarte Koffer','ok','belegt',F.hagebutte],
+    ['Prämienlast vor/nach Verbilligung','Prämien-Thermometer','ok','belegt',F.hagebutte],
+    ['Bezugsquote Prämienverbilligung','Rangfolge','vor','Satz zum Vorbehalt nötig',F.hagebutte]]],
+  ['Ausbildung & Arbeit','', F.haselnuss, [
+    ['Arbeitslosenquote','Kachelkarte Helm','ok','gebaut (#940)',F.haselnuss],
+    ['Mindestlohn','Kachelkarte Waage','ok','gebaut (#940)',F.haselnuss],
+    ['Feiertage','Liste des eigenen Kantons','vor','dein Bau-Ja fehlt; AI unsicher',F.haselnuss]]],
+  ['Behörden','', F.zwetschge, [
+    ['Sozialhilfequote','Kachelkarte Schirm','ok','gebaut',F.zwetschge],
+    ['EL zur AHV','Kachelkarte Puzzle','ok','gebaut',F.zwetschge],
+    ['SKOS-Richtlinien: wie fest verankert','Form offen','vor','SKOS-Anfrage senden (6 Kantone unklar)',F.zwetschge]]],
+  ['Versicherungen','mit Vorsorge', F.heidel, [
+    ['Gebäudeversicherung ja/nein','Zwei-Gruppen-Karte','vor','7 Kantone ohne, nur durch Ausschluss belegt',F.heidel],
+    ["Steuer auf Kapitalbezug 100'000 / 500'000",'Rangfolge mit Umschalter','ok','belegt (ESTV)',F.traube],
+    ['Pflegeheim: Gesamtkosten pro Tag','Form offen','ok','belegt (BFS 2025)',F.traube]]],
+  ['Basis','Familie', F.kirsche, [
+    ['Kinderzulage','Karte in Stufen','ok','belegt',F.kirsche],
+    ['Abzug für Kinderbetreuung','Rangfolge','ok','belegt',F.kirsche],
+    ['Alimentenbevorschussung','Form offen','vor','FR und VD nicht gesichert',F.kirsche]]],
+];
+const T = { ok:'belegt', vor:'vor dem Bau', offen:'Form offen' };
+document.getElementById('matrix').innerHTML = M.map(([name, sub, farbe, zellen]) =>
+  `<div class="zeile"><div class="kapitel" style="background:${farbe}">${name}${sub?`<small>${sub}</small>`:''}</div>` +
+  zellen.map(([titel, bild, s, notiz, f]) =>
+    `<div class="zelle" style="--f:${f}"><b>${titel}</b><span class="bild">${bild}</span><br>` +
+    `<span class="marke ${s}">${s==='ok' && notiz!=='belegt' ? notiz : T[s]}</span>` +
+    (s==='vor' ? `<div class="bild" style="margin-top:4px">${notiz}</div>` : '') +
+    (bild==='Form offen' ? ` <span class="marke offen">Form offen</span>` : '') + `</div>`).join('') + `</div>`).join('');
+</script>
+</body>
+</html>

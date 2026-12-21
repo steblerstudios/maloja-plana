@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kantonsvergleich · Formen je Karte · Vorschlag</title>
+<style>
+  :root { --text:#2B2F36; --mid:#5E6670; --bg:#FAF8F4; --karte:#FFFFFF; --linie:#E4E0D8; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:24px 16px 40px; background:var(--bg); color:var(--text);
+         font:15px/1.45 -apple-system, "Segoe UI", system-ui, sans-serif; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  .unter { color:var(--mid); margin:0 0 14px; max-width:80ch; }
+  .regeln { background:#fff; border:1px solid var(--linie); border-radius:10px; padding:10px 14px; margin-bottom:16px; font-size:14px; max-width:80ch; }
+  .regeln li { margin:2px 0; }
+  .kapitel { background:var(--karte); border:1px solid var(--linie); border-radius:12px; padding:12px 14px; margin-bottom:12px; }
+  .kapitel h2 { font-size:15px; margin:0 0 8px; display:flex; gap:8px; align-items:center; }
+  .kapitel h2 i { width:13px; height:13px; border-radius:50%; display:inline-block; }
+  .reihe-kopf { font-size:13px; color:var(--mid); margin:8px 0 5px; }
+  .karten { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px; }
+  @media (max-width:640px) { .karten { grid-template-columns:1fr; } }
+  .k { border:1px solid var(--linie); border-radius:9px; padding:8px 10px; display:flex; gap:10px; align-items:center; background:#fff; }
+  .k svg { flex:0 0 46px; width:46px; height:46px; }
+  .k b { display:block; font-size:13.5px; }
+  .k .art { font-size:12.5px; color:var(--mid); }
+  .m { display:inline-block; margin-top:3px; font-size:11px; padding:1px 7px; border-radius:9px; }
+  .fest { background:#E4EBD8; color:#3B4A1A; }
+  .vor { background:#DCE7F2; color:#22415E; }
+  .neu { background:#F5E6CF; color:#6B4512; }
+  .warn { margin-top:8px; font-size:13px; background:#FBEDE8; color:#7A2E1E; border-radius:8px; padding:6px 10px; }
+  .fuss { margin-top:12px; font-size:13px; color:var(--mid); max-width:80ch; }
+</style>
+</head>
+<body>
+<h1>Formen je Karte · Vorschlag</h1>
+<p class="unter">Stand 30.11.2026. Jede Karte im Kantonsvergleich bekommt eine Bildart. Grün = von dir schon entschieden oder gebaut.
+Blau = mein Vorschlag. Orange = Vorschlag, der etwas schon Gebautes ändern würde. Die kleinen Bilder sind nur Andeutungen, keine fertigen Zeichnungen.</p>
+
+<ul class="regeln">
+  <li><b>In einer Reihe drei verschiedene Bildarten.</b> Höchstens eine Kachelkarte pro Reihe, denn dreimal Karte hat dich bei Behörden gestört.</li>
+  <li><b>Eine Kachel-Form gehört nur einem Kapitel.</b> Häuschen nur bei Wohnen.</li>
+  <li><b>Jede Karte in der Farbe ihres Bereichs.</b></li>
+  <li><b>Bildarten:</b> Kachelkarte mit Form · Landkarte in Stufen · Rangfolge (Stapel oder Balken) · Thermometer · Spanne von–bis · Gruppen (Kantone als Kürzel in 2–3 Gruppen) · Liste.</li>
+</ul>
+
+<div id="seite"></div>
+
+<p class="fuss">Vergeben sind schon: Haus (Wohnen), Münze (Mindestlohn, gelb; Münzstapel bei den Steuern), Schirm (Sozialhilfe), Puzzle (EL),
+Koffer (Prämie), Helm (Arbeitslosenquote). Die Waage ist seit dem 30.11. wieder frei. Neue Formen kommen aus den Zeichen, die die App schon hat
+(Sanduhr, Schild, Kerze, Pflegebett, Schulhut, Herz mit Puls, Pfeil herein).</p>
+
+<script>
+const F = { birne:'#7E9A4E', gold:'#C4A870', zwetschge:'#5A6472', apfel:'#5A7868', kirsche:'#B96470', heidel:'#6E90B0', traube:'#7E6E93', haselnuss:'#A8895E', baumnuss:'#8A6D4B', hagebutte:'#C67A4A', vogelbeere:'#B0524C' };
+// Kleine Andeutungen der Bildarten (48×48).
+const svg = (inhalt) => `<svg viewBox="0 0 48 48" aria-hidden="true">${inhalt}</svg>`;
+const G = {
+  haus: (c) => svg(`<path d="M10 40V22L24 10L38 22V40Z" fill="${c}"/>`),
+  muenze: (c) => svg(`<circle cx="24" cy="24" r="15" fill="${c}"/><circle cx="24" cy="24" r="11" fill="none" stroke="#fff" stroke-width="1.5" opacity=".7"/>`),
+  stapel: (c) => svg([0,1,2].map(i=>`<g>${[...Array(2+i*2)].map((_,j)=>`<ellipse cx="${10+i*14}" cy="${40-j*4}" rx="6" ry="2.4" fill="${c}" stroke="#fff" stroke-width=".8"/>`).join('')}</g>`).join('')),
+  schirm: (c) => svg(`<path d="M8 26Q8 10 24 10Q40 10 40 26Z" fill="${c}"/><path d="M24 26V38Q24 41 21 41" stroke="${c}" stroke-width="2.5" fill="none"/>`),
+  puzzle: (c) => svg(`<path d="M10 16H18a4 4 0 0 1 8 0H36V25a4 4 0 0 1 0 8V40H10Z" fill="${c}"/>`),
+  koffer: (c) => svg(`<rect x="8" y="16" width="32" height="24" rx="4" fill="${c}"/><rect x="18" y="10" width="12" height="6" rx="2" fill="none" stroke="${c}" stroke-width="2.5"/><path d="M24 22v12M18 28h12" stroke="#fff" stroke-width="3"/>`),
+  helm: (c) => svg(`<path d="M8 32Q8 12 24 12Q40 12 40 32Z" fill="${c}"/><rect x="5" y="31" width="38" height="5" rx="2" fill="${c}"/>`),
+  waage: (c) => svg(`<path d="M24 10V38M14 40H34M10 16H38" stroke="${c}" stroke-width="2.5"/><path d="M6 28L10 17L14 28Z M34 28L38 17L42 28Z" fill="${c}"/>`),
+  sanduhr: (c) => svg(`<path d="M13 8H35M13 40H35M15 8Q15 20 24 24Q15 28 15 40M33 8Q33 20 24 24Q33 28 33 40" stroke="${c}" stroke-width="2.5" fill="none"/><path d="M18 38Q24 31 30 38Z" fill="${c}"/>`),
+  schild: (c) => svg(`<path d="M24 7L39 12V24Q39 36 24 42Q9 36 9 24V12Z" fill="${c}"/>`),
+  kerze: (c) => svg(`<rect x="18" y="22" width="12" height="20" rx="2" fill="${c}"/><path d="M24 7Q30 14 24 19Q18 14 24 7Z" fill="${c}"/>`),
+  bett: (c) => svg(`<rect x="7" y="24" width="34" height="8" rx="2" fill="${c}"/><rect x="7" y="16" width="4" height="24" fill="${c}"/><rect x="37" y="20" width="4" height="20" fill="${c}"/><rect x="12" y="19" width="9" height="5" rx="2" fill="${c}"/>`),
+  schulhut: (c) => svg(`<path d="M4 20L24 11L44 20L24 29Z" fill="${c}"/><path d="M13 25V33Q24 39 35 33V25" fill="${c}"/>`),
+  herzpuls: (c) => svg(`<path d="M24 40Q6 28 8 17Q11 9 18 10Q22 11 24 15Q26 11 30 10Q37 9 40 17Q42 28 24 40Z" fill="${c}"/><path d="M10 24H18L21 18L25 30L28 24H38" stroke="#fff" stroke-width="2" fill="none"/>`),
+  pfeil: (c) => svg(`<rect x="22" y="10" width="18" height="28" rx="3" fill="none" stroke="${c}" stroke-width="2.5"/><path d="M6 24H28M21 17L28 24L21 31" stroke="${c}" stroke-width="3" fill="none"/>`),
+  karte: (c) => svg(`<path d="M6 14L18 9L30 14L42 9V36L30 41L18 36L6 41Z" fill="${c}" opacity=".35"/><path d="M18 9V36M30 14V41" stroke="${c}"/><path d="M6 14L18 9L18 36L6 41Z" fill="${c}" opacity=".9"/>`),
+  rang: (c) => svg([30,24,18,13,8].map((h,i)=>`<rect x="${6+i*8}" y="${42-h}" width="6" height="${h}" rx="1" fill="${c}" opacity="${1-i*.12}"/>`).join('')),
+  thermo: (c) => svg(`<rect x="20" y="6" width="8" height="28" rx="4" fill="none" stroke="${c}" stroke-width="2"/><rect x="22" y="18" width="4" height="16" fill="${c}"/><circle cx="24" cy="38" r="6" fill="${c}"/>`),
+  spanne: (c) => svg(`<path d="M8 24H40" stroke="${c}" stroke-width="3"/><circle cx="8" cy="24" r="4" fill="${c}"/><circle cx="40" cy="24" r="4" fill="${c}"/><path d="M24 16V32" stroke="${c}" stroke-width="2" stroke-dasharray="2 2"/>`),
+  gruppen: (c) => svg([[6,10],[18,10],[30,10],[6,22],[18,22],[6,34]].map(([x,y],i)=>`<rect x="${x}" y="${y}" width="10" height="8" rx="2" fill="${c}" opacity="${i<3?1:i<5?.6:.3}"/>`).join('')),
+  liste: (c) => svg([10,20,30].map(y=>`<circle cx="10" cy="${y+2}" r="2.5" fill="${c}"/><rect x="16" y="${y}" width="24" height="4" rx="2" fill="${c}" opacity=".6"/>`).join('')),
+};
+// [Titel, Bildart-Text, Glyph, Status]
+const K = [
+  ['Wohnen', F.birne, [['Wohnen', [
+    ['Mietbeiträge','Kachelkarte Haus','haus','fest'],
+    ['Miete 3 Zimmer','Landkarte in Stufen','karte','fest'],
+    ['Leerwohnungsziffer','Rangfolge aus Häusern','rang','fest']]]]],
+  ['Finanzen', F.gold, [['Finanzen', [
+    ["Steuern bei 80'000",'Rangfolge aus Münzstapeln','stapel','fest'],
+    ['Günstigste bis teuerste Gemeinde','Spanne von–bis','spanne','fest'],
+    ["Steuern bei 50'000 / 120'000",'Landkarte in Stufen','karte','fest']]]]],
+  ['Behörden', F.zwetschge, [['Behörden', [
+    ['Sozialhilfequote','Kachelkarte Schirm','schirm','fest'],
+    ['EL zur AHV','Rangfolge (statt Puzzle-Karte)','rang','neu'],
+    ['SKOS-Richtlinien','Gruppen: Gesetz · Verordnung · Handbuch','gruppen','vor']]],
+  ], 'Heute zeigt Behörden zwei Kachelkarten (Schirm, Puzzle). Mit SKOS wären es drei, genau das, was dich gestört hat. Vorschlag: EL wird eine Rangfolge, SKOS eine Gruppen-Ansicht.'],
+  ['Basis', F.apfel, [['Person · für alle', [
+    ['Lebenserwartung','Landkarte in Stufen','karte','vor'],
+    ['Anmeldefrist nach dem Umzug','Kachelkarte Sanduhr, Ausnahmen markiert','sanduhr','vor'],
+    ['Amtssprache(n)','Gruppen nach Sprache, eigene Gruppe «Verfassung schweigt»','gruppen','vor']]],
+    ['Familie · offen mit Kindern', [
+    ['Kinderzulage','Landkarte in Stufen','karte','vor'],
+    ['Abzug für Kinderbetreuung','Rangfolge','rang','vor'],
+    ['Alimentenbevorschussung','Kachelkarte «Pfeil herein» (Vorschuss)','pfeil','vor']], F.kirsche]]],
+  ['Versicherungen', F.heidel, [['Versicherungen · für alle', [
+    ['Gebäudeversicherung','Kachelkarte Schild, ja/nein','schild','vor'],
+    ['Hausrat gegen Feuer Pflicht','Gruppen: Anstalt · frei · keine gefunden','gruppen','vor'],
+    ['Unbezahlte Prämien','Rangfolge','rang','vor']]],
+    ['Vorsorge · offen ab einem Alter', [
+    ["Steuer auf Kapitalbezug 100'000 / 500'000",'Rangfolge mit Umschalter','rang','fest'],
+    ['Pflegeheim: Gesamtkosten pro Tag','Landkarte in Stufen','karte','vor'],
+    ['Pflegeheimplätze je 1000 ab 80','Kachelkarte Pflegebett','bett','vor']], F.traube]]],
+  ['Ausbildung & Arbeit', F.haselnuss, [['Arbeit · für alle', [
+    ['Arbeitslosenquote','Kachelkarte Helm','helm','fest'],
+    ['Mindestlohn','Kachelkarte Münzen in Gelb (30.11.)','muenze','fest'],
+    ['Feiertage','Liste des eigenen Kantons','liste','fest']]],
+    ['Ausbildung · offen in Ausbildung', [
+    ['Gymnasiale Maturitätsquote','Kachelkarte Schulhut','schulhut','vor'],
+    ['Berufsmaturitätsquote','Landkarte in Stufen, direkt neben der Matur','karte','vor'],
+    ['Stipendien: Anteil','Rangfolge','rang','vor']], F.baumnuss]],
+  'Bei Arbeit stehen zwei Kachelkarten nebeneinander (Helm, Münzen). Das hast du so entschieden; ich frage nur, ob es bleibt.'],
+  ['Gesundheit', F.hagebutte, [['Gesundheit · für alle', [
+    ['Prämie Erwachsene','Kachelkarte Arztkoffer','koffer','fest'],
+    ['Prämienlast','Thermometer','thermo','fest'],
+    ['Bezugsquote Prämienverbilligung','Rangfolge','rang','vor']]],
+    ['Notfall · zugeklappt, bis man ihn braucht', [
+    ['Hausärzt:innen pro 1000','Kachelkarte Herz mit Puls','herzpuls','vor'],
+    ['Nutzung der Notfallstationen','Rangfolge','rang','vor'],
+    ['Apotheken pro 100 000','Landkarte in Stufen','karte','vor']], F.vogelbeere]]],
+];
+const MK = { fest:['fest','entschieden'], vor:['vor','Vorschlag'], neu:['neu','ändert Gebautes'] };
+const reihe = ([titel, karten, farbe], kapFarbe) => { const c = farbe || kapFarbe;
+  return `<p class="reihe-kopf"><b>${titel}</b></p><div class="karten">` + karten.map(([t, art, gl, s]) =>
+    `<div class="k">${G[gl](c)}<div><b>${t}</b><span class="art">${art}</span><br><span class="m ${MK[s][0]}">${MK[s][1]}</span></div></div>`).join('') + `</div>`; };
+document.getElementById('seite').innerHTML = K.map(([name, farbe, reihen, warn]) =>
+  `<section class="kapitel"><h2><i style="background:${farbe}"></i>${name}</h2>` + reihen.map((r) => reihe(r, farbe)).join('') +
+  (warn ? `<div class="warn">${warn}</div>` : '') + `</section>`).join('');
+</script>
+</body>
+</html>
