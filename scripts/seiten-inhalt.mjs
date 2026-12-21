@@ -1166,6 +1166,7 @@ export const SEITEN = [
   {
     pfad: 'drei-saeulen',
     bundesrecht: true,
+    geprueft: 'Dezember 2026',
     titel: 'Vorsorge: die drei Säulen',
     beschreibung:
       'Wie AHV, Pensionskasse und Säule 3a zusammenspielen, was beim Stellenwechsel mit dem Geld geschieht und was Sie selbst tun müssen. Ohne Beträge.',
