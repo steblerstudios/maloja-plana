@@ -245,6 +245,9 @@ export function berechneRentenzuschlag({ geschlecht, geburtsjahr, durchschnittli
  * @param {number} params.durchschnittlichesJahreseinkommen - Massgebendes Einkommen (Brutto)
  * @param {number} params.beitragsjahre - Anzahl Beitragsjahre (max 44)
  * @param {number} [params.erziehungsjahre=0] - Jahre mit Erziehungsgutschriften
+ * @param {number} [params.betreuungsjahre=0] - Jahre mit Betreuungsgutschriften
+ * @param {number} [params.betreuendeAnzahl=1] - wie viele Personen die Gutschrift teilen (AHVV Art. 52i)
+ * @param {boolean} [params.partnerBetreutMit=false] - die Ehepartnerin oder der Ehepartner ist eine davon
  * @param {number} [params.bezugAlter] - Gewünschtes Bezugsalter (default: Referenzalter)
  * @param {number} [params.geburtsmonat] - 1–12; nur für die volle Beitragsdauer der Frauen JG 1961–63
  * @param {boolean} [params.verheiratet=false] - für die Plafonierung
@@ -265,6 +268,8 @@ export function berechneAltersrente({
   beitragsjahre,
   erziehungsjahre = 0,
   betreuungsjahre = 0,
+  betreuendeAnzahl = 1,
+  partnerBetreutMit = false,
   bezugAlter,
   verheiratet = false,
   gutschriftTeilen = verheiratet,
@@ -290,8 +295,17 @@ export function berechneAltersrente({
   // Ziff. 1: «zwingend»). Gilt für die Ehejahre, also auch nach Scheidung/Verwitwung — darum ein
   // eigener Schalter neben `verheiratet` (Plafonierung). Annahme: alle erfassten Gutschriftjahre
   // fallen in die Ehe — die App kennt das Heiratsjahr nicht.
-  const gutschriftJahre = (erziehungsjahre || 0) + (betreuungsjahre || 0);
-  const gutschriftGeteilt = !!gutschriftTeilen && gutschriftJahre > 0;
+  //
+  // Betreuen mehrere Personen dieselbe Person, «so wird die Betreuungsgutschrift zu gleichen Teilen
+  // auf alle anspruchsberechtigten Personen aufgeteilt» (AHVV Art. 52i, Stand 1.1.2026). Darum zählt
+  // ein Betreuungsjahr hier nur als 1 ÷ Anzahl Betreuende. Erst danach die Ehe-Teilung (Abs. 6).
+  // Betreut die Ehepartnerin oder der Ehepartner mit, erhalten beide je 1 ÷ Anzahl; beide Anteile werden hälftig
+  // geteilt, also kommt auf das eigene Konto wieder 1 ÷ Anzahl (Fachprüfung 21.12.2026, aus dem Wortlaut von
+  // AHVV 52i und AHVG 29septies Abs. 6 hergeleitet). Darum dann die Betreuung nicht nochmals halbieren.
+  const anzahlBetreuende = Number.isInteger(betreuendeAnzahl) && betreuendeAnzahl > 0 ? betreuendeAnzahl : 1;
+  const gutschriftGeteilt = !!gutschriftTeilen && ((erziehungsjahre || 0) + (betreuungsjahre || 0)) > 0;
+  const partnerAnteilZurueck = gutschriftGeteilt && !!partnerBetreutMit && anzahlBetreuende > 1 ? 2 : 1;
+  const gutschriftJahre = (erziehungsjahre || 0) + ((betreuungsjahre || 0) / anzahlBetreuende) * partnerAnteilZurueck;
   const volleDauer = volleBeitragsdauer({ geburtsjahr, geburtsmonat, geschlecht });
 
   // Ungekürzte Rente für eine Beitragsdauer: Vollrente (Skala 44) aus dem aufgewerteten Einkommen,
@@ -392,6 +406,8 @@ export function berechneAltersrente({
     gutschriftJahre,
     erziehungsjahre: erziehungsjahre || 0,
     betreuungsjahre: betreuungsjahre || 0,
+    betreuendeAnzahl: anzahlBetreuende,
+    partnerBetreutMit: partnerAnteilZurueck === 2,
     plafoniert,
     rentePartner: verheiratet ? rentePartner : null,
     totalEhepaar: verheiratet ? Math.round((rente + rentePartner) * 100) / 100 : null,
