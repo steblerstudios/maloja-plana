@@ -120,3 +120,15 @@ function gutschriftFuer({ he, erreichbar, mind180Tage, erziehung, referenzalter,
   }
   return { status: GUTSCHRIFT_STATUS.OFFEN, grund: heAnerkannt ? 'fragen_offen' : 'he_offen', ...basis };
 }
+
+// Jährliche Erinnerung «Betreuungsgutschrift anmelden» (Entscheid Sophie 21.12.2026, Variante a).
+// Das Gesetz kennt KEINEN Stichtag im Jahr: «jährlich schriftlich anmelden» (AHVG Art. 29septies Abs. 1),
+// und nach fünf Jahren ab Ende des Betreuungsjahres wird die Gutschrift nicht mehr vermerkt (Abs. 5).
+// Angemeldet wird fürs Vorjahr (KSBGS Rz 2003). Der 15. Januar ist ein VORSCHLAG von Maloja, keine Frist.
+// Rückgabe: der nächste 15. Januar ab heute (heute eingeschlossen), als ISO-Datum.
+export function naechsteAnmeldeErinnerung(heute = new Date()) {
+  const jahr = heute.getFullYear();
+  const diesesJahr = new Date(jahr, 0, 15);
+  const heuteTag = new Date(jahr, heute.getMonth(), heute.getDate());
+  return (heuteTag <= diesesJahr ? jahr : jahr + 1) + '-01-15';
+}

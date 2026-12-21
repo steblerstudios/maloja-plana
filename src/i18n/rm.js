@@ -536,6 +536,15 @@ export default {
     // TODO(rm): provisorisch — deutscher Rückfall nach Fachkorrektur, rm-Fassung fehlt (24.09.2026)
     step1Text: 'Eine Betreuungsgutschrift erhält, wer Verwandte betreut, die eine Hilflosenentschädigung (AHV, IV, Unfall- oder Militärversicherung) beziehen und leicht erreichbar sind — in der Regel höchstens 30 km oder eine Stunde entfernt. Verwandte sind die auf- und absteigende Linie, etwa Eltern, Grosseltern, Kinder und Enkel, sowie Geschwister; gleichgestellt sind Ehefrau oder Ehemann, eingetragene Partnerin oder eingetragener Partner, Schwiegereltern, Stiefkinder und eine Lebenspartnerin oder ein Lebenspartner nach fünf Jahren ununterbrochen im gemeinsamen Haushalt (AHVG Art. 29septies Abs. 1, ATSG Art. 13a). Die Gutschrift erhöht die spätere AHV-Rente, gleich hoch wie die Erziehungsgutschrift (AHVG Art. 29septies, AHVV Art. 52g). Jedes Jahr bei der Ausgleichskasse am Wohnsitz der betreuten Person anmelden; nach fünf Jahren verfällt der Anspruch für das betreffende Jahr.',
     step1Link: 'Endatar en il calculatur da prevenziun',
+    // rm ungeprüft F5
+    erinnerung: {
+      text: { sie: 'I na dat nagin termin fix en l’onn. Maloja propona ils 15 da schaner: Lura annunzias Vus l’onn passà (KSBGS cifra 2003). In onn ch’na vegn betg annunzià entaifer tschintg onns na dat nagina bunificaziun pli (AHVG Art. 29septies al. 5).', du: 'I na dat nagin termin fix en l’onn. Maloja propona ils 15 da schaner: Lura annunzias ti l’onn passà (KSBGS cifra 2003). In onn ch’na vegn betg annunzià entaifer tschintg onns na dat nagina bunificaziun pli (AHVG Art. 29septies al. 5).' },
+      button: 'Ma regurdar mintg’onn ils 15 da schaner',
+      done: 'Notà en il chalender, mintg’onn ils 15 da schaner.',
+      kalender: 'Al chalender',
+      titel: 'Annunziar la bunificaziun d’assistenza per l’onn passà',
+      notiz: 'Tar la cassa da cumpensaziun chantunala al domicil da la persuna tgirada. Suttascrivan la persuna che tgira e la persuna tgirada u sia represchentanza (AHVV Art. 52l). Proposta da Maloja, nagin termin legal.',
+    },
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
     stepLohnTitle: { sie: '2 · Laschar indemnisar Voss stgaffiment', du: '2 · Laschar indemnisar tes stgaffiment' },
     stepLohnText: 'Tgira è lavur — ed ella dastga vegnir indemnisada. Tschertas organisaziuns (datiers da la Spitex) engaschan confamigliars che tgiran e pajan in salari per ura. Qua ina stima grossa:',

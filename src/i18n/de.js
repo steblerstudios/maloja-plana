@@ -387,6 +387,14 @@ export default {
     step1Title: '1 · Betreuungsgutschrift der AHV',
     step1Text: 'Eine Betreuungsgutschrift erhält, wer Verwandte betreut, die eine Hilflosenentschädigung (AHV, IV, Unfall- oder Militärversicherung) beziehen und leicht erreichbar sind — in der Regel höchstens 30 km oder eine Stunde entfernt. Verwandte sind die auf- und absteigende Linie, etwa Eltern, Grosseltern, Kinder und Enkel, sowie Geschwister; gleichgestellt sind Ehefrau oder Ehemann, eingetragene Partnerin oder eingetragener Partner, Schwiegereltern, Stiefkinder und eine Lebenspartnerin oder ein Lebenspartner nach fünf Jahren ununterbrochen im gemeinsamen Haushalt (AHVG Art. 29septies Abs. 1, ATSG Art. 13a). Die Gutschrift erhöht die spätere AHV-Rente, gleich hoch wie die Erziehungsgutschrift (AHVG Art. 29septies, AHVV Art. 52g). Jedes Jahr bei der Ausgleichskasse am Wohnsitz der betreuten Person anmelden; nach fünf Jahren verfällt der Anspruch für das betreffende Jahr.',
     step1Link: 'Im Vorsorge-Rechner eintragen',
+    erinnerung: {
+      text: { sie: 'Einen festen Stichtag im Jahr gibt es nicht. Maloja schlägt den 15. Januar vor: Dann melden Sie das vergangene Jahr an (KSBGS Rz 2003). Wer ein Jahr nicht innert fünf Jahren anmeldet, erhält dafür keine Gutschrift mehr (AHVG Art. 29septies Abs. 5).', du: 'Einen festen Stichtag im Jahr gibt es nicht. Maloja schlägt den 15. Januar vor: Dann meldest du das vergangene Jahr an (KSBGS Rz 2003). Wer ein Jahr nicht innert fünf Jahren anmeldet, erhält dafür keine Gutschrift mehr (AHVG Art. 29septies Abs. 5).' },
+      button: 'Jedes Jahr am 15. Januar erinnern',
+      done: 'Im Kalender notiert, jedes Jahr am 15. Januar.',
+      kalender: 'Zum Kalender',
+      titel: 'Betreuungsgutschrift fürs Vorjahr anmelden',
+      notiz: 'Bei der kantonalen Ausgleichskasse am Wohnsitz der betreuten Person. Unterschreiben die betreuende und die betreute Person oder ihre Vertretung (AHVV Art. 52l). Vorschlag von Maloja, keine gesetzliche Frist.',
+    },
     stepLohnTitle: { sie: '2 · Ihren Einsatz entlöhnen lassen', du: '2 · Deinen Einsatz entlöhnen lassen' },
     stepLohnText: 'Pflege ist Arbeit — und sie darf entlöhnt werden. Manche (Spitex-nahen) Organisationen stellen pflegende Angehörige an und zahlen einen Stundenlohn. So sieht eine grobe Schätzung aus:',
     entl: {

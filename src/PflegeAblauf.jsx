@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { AblaufContainer, AblaufStep, AblaufLink, AblaufFooter, ablaufStyles } from './AblaufSchale.jsx';
+import { AblaufContainer, AblaufStep, AblaufLink, AblaufFooter, FristButton, ablaufStyles } from './AblaufSchale.jsx';
 import { PflegeEntloehnung } from './PflegeEntloehnung.jsx';
 import { HilflosenRechner } from './HilflosenRechner.jsx';
 import { PflegeUebersicht } from './PflegeUebersicht.jsx';
+import { naechsteAnmeldeErinnerung } from './data/pflegeUebersicht.js';
 
 // Pflegende Angehörige — geführter Ablauf, der die oft übersehenen Ansprüche bündelt:
 // Betreuungsgutschrift (AHV, hebt die eigene Rente), Betreuungsentschädigung (EO,
@@ -24,6 +25,21 @@ export const PflegeAblauf = ({ palette, t, onNavigate }) => {
     // Schritt 1 — Betreuungsgutschrift der AHV (hebt die eigene spätere Rente)
     React.createElement(AblaufStep, { palette, title: t('pflege.step1Title'), icon: 'vorsorge' },
       React.createElement('p', { style: s.stepText }, t('pflege.step1Text')),
+      // Jährliche Erinnerung (Entscheid Sophie 21.12.2026, Variante a): 15. Januar als Vorschlag, kein Stichtag.
+      React.createElement('p', { style: s.stepText }, t('pflege.erinnerung.text')),
+      React.createElement(FristButton, {
+        palette, t, onNavigate,
+        buttonLabel: t('pflege.erinnerung.button'),
+        doneLabel: t('pflege.erinnerung.done'),
+        calendarLabel: t('pflege.erinnerung.kalender'),
+        reminder: {
+          title: t('pflege.erinnerung.titel'),
+          dueDate: naechsteAnmeldeErinnerung(),
+          category: 'insurance',
+          recurrence: 'yearly',
+          notes: t('pflege.erinnerung.notiz'),
+        },
+      }),
       onNavigate && React.createElement(AblaufLink, { palette, label: t('pflege.step1Link'), onClick: () => onNavigate('vorsorge') })
     ),
     // Schritt 2 — Entlöhnung: pflegende Angehörige können angestellt und bezahlt werden (Orientierungs-Rechner)

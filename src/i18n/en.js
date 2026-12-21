@@ -384,6 +384,14 @@ export default {
     step1Title: '1 · AHV caregiving credit',
     step1Text: 'A caregiving credit goes to anyone who cares for relatives who receive a helplessness allowance (AHV, IV, accident or military insurance) and are easily reachable — as a rule at most 30 km or one hour away. Relatives are those in the direct line, for example parents, grandparents, children and grandchildren, and siblings; a wife or husband, a registered partner, parents-in-law, stepchildren and a partner after five uninterrupted years in a shared household count the same (AHVG Art. 29septies para. 1, ATSG Art. 13a). The credit raises the later AHV pension, by the same amount as the child-rearing credit (AHVG Art. 29septies, AHVV Art. 52g). Register it every year with the compensation office where the cared-for person lives; after five years the entitlement for that year lapses.',
     step1Link: 'Enter in the pension calculator',
+    erinnerung: {
+      text: 'There is no fixed date in the year. Maloja suggests 15 January: that is when you register the past year (KSBGS margin no. 2003). A year not registered within five years no longer earns a credit (AHVG Art. 29septies para. 5).',
+      button: 'Remind me every year on 15 January',
+      done: 'Saved in the calendar, every year on 15 January.',
+      kalender: 'To the calendar',
+      titel: 'Register the care credit for the previous year',
+      notiz: 'With the cantonal compensation office where the person cared for lives. Signed by the carer and by the person cared for or their representative (AHVV Art. 52l). A suggestion from Maloja, not a legal deadline.',
+    },
     stepLohnTitle: '2 · Getting paid for your care',
     stepLohnText: 'Care is work — and it may be paid. Some (Spitex-affiliated) organisations employ caring relatives and pay an hourly wage. Here is a rough estimate:',
     entl: {

@@ -384,6 +384,14 @@ export default {
     step1Title: '1 · Accredito per compiti assistenziali (AVS)',
     step1Text: 'Un accredito per compiti assistenziali spetta a chi assiste parenti che ricevono un assegno per grandi invalidi (AVS, AI, assicurazione infortuni o militare) e sono facilmente raggiungibili — di regola al massimo 30 km o un’ora. Sono parenti quelli in linea ascendente o discendente, ad esempio genitori, nonni, figli e nipoti, nonché fratelli e sorelle; sono equiparati la moglie o il marito, la o il partner registrato, i suoceri, i figliastri e la o il partner dopo cinque anni ininterrotti di comunione domestica (LAVS art. 29septies cpv. 1, LPGA art. 13a). L’accredito aumenta la futura rendita AVS, dello stesso importo dell’accredito per compiti educativi (LAVS art. 29septies, OAVS art. 52g). Annunciarlo ogni anno alla cassa di compensazione del domicilio della persona assistita; dopo cinque anni il diritto per l’anno in questione si estingue.',
     step1Link: 'Inserire nel calcolatore di previdenza',
+    erinnerung: {
+      text: { sie: 'Non c’è una data fissa nell’anno. Maloja propone il 15 gennaio: in quel momento annuncia l’anno trascorso (circolare UFAS 318.104.01, 2003). Un anno non annunciato entro cinque anni non dà più diritto all’accredito (art. 29septies cpv. 5 LAVS).', du: 'Non c’è una data fissa nell’anno. Maloja propone il 15 gennaio: in quel momento annunci l’anno trascorso (circolare UFAS 318.104.01, 2003). Un anno non annunciato entro cinque anni non dà più diritto all’accredito (art. 29septies cpv. 5 LAVS).' },
+      button: 'Ricordamelo ogni anno il 15 gennaio',
+      done: 'Annotato nel calendario, ogni anno il 15 gennaio.',
+      kalender: 'Al calendario',
+      titel: 'Annunciare l’accredito per compiti assistenziali dell’anno precedente',
+      notiz: 'Presso la cassa di compensazione cantonale del domicilio della persona assistita. Firmano la persona che assiste e la persona assistita o chi la rappresenta (art. 52l OAVS). Proposta di Maloja, non un termine legale.',
+    },
     stepLohnTitle: { sie: '2 · Farsi retribuire il proprio impegno', du: '2 · Farsi retribuire il proprio impegno' },
     stepLohnText: 'L’assistenza è lavoro — e può essere retribuita. Alcune organizzazioni (vicine a Spitex) assumono i familiari curanti e versano un salario orario. Ecco una stima approssimativa:',
     entl: {

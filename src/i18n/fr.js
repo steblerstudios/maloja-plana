@@ -384,6 +384,14 @@ export default {
     step1Title: '1 · Bonification pour tâches d’assistance (AVS)',
     step1Text: 'Une bonification pour tâches d’assistance revient à qui prend en charge des parents bénéficiant d’une allocation pour impotent (AVS, AI, assurance-accidents ou militaire) et facilement atteignables — en règle générale à 30 km ou une heure au plus. Sont des parents ceux en ligne ascendante ou descendante, par exemple père et mère, grands-parents, enfants et petits-enfants, ainsi que les frères et sœurs ; sont assimilés l’épouse ou l’époux, la ou le partenaire enregistré, les beaux-parents, les enfants du conjoint et la ou le partenaire après cinq ans de ménage commun ininterrompu (LAVS art. 29septies al. 1, LPGA art. 13a). La bonification augmente la rente AVS future, du même montant que la bonification pour tâches éducatives (LAVS art. 29septies, RAVS art. 52g). L’annoncer chaque année à la caisse de compensation du domicile de la personne prise en charge ; après cinq ans, le droit s’éteint pour l’année concernée.',
     step1Link: 'Saisir dans le calculateur de prévoyance',
+    erinnerung: {
+      text: { sie: 'Il n’existe pas de date fixe dans l’année. Maloja propose le 15 janvier : vous annoncez alors l’année écoulée (circulaire OFAS 318.104.01, 2003). Une année qui n’est pas annoncée dans les cinq ans ne donne plus de bonification (art. 29septies al. 5 LAVS).', du: 'Il n’existe pas de date fixe dans l’année. Maloja propose le 15 janvier : tu annonces alors l’année écoulée (circulaire OFAS 318.104.01, 2003). Une année qui n’est pas annoncée dans les cinq ans ne donne plus de bonification (art. 29septies al. 5 LAVS).' },
+      button: 'Me rappeler chaque année le 15 janvier',
+      done: 'Noté dans le calendrier, chaque année le 15 janvier.',
+      kalender: 'Vers le calendrier',
+      titel: 'Annoncer la bonification pour tâches d’assistance de l’année précédente',
+      notiz: 'Auprès de la caisse de compensation cantonale du domicile de la personne prise en charge. Signée par la personne qui assiste et par la personne prise en charge ou sa représentation (art. 52l RAVS). Proposition de Maloja, pas un délai légal.',
+    },
     stepLohnTitle: { sie: '2 · Faire rémunérer votre engagement', du: '2 · Faire rémunérer ton engagement' },
     stepLohnText: 'Les soins sont un travail — et ils peuvent être rémunérés. Certaines organisations (proches de Spitex) engagent les proches aidant·es et versent un salaire horaire. Voici une estimation approximative :',
     entl: {

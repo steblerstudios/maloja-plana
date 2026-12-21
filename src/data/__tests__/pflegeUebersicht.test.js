@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { berechnePflegeUebersicht as uebersicht, GUTSCHRIFT_STATUS as S } from '../pflegeUebersicht.js';
+import { berechnePflegeUebersicht as uebersicht, GUTSCHRIFT_STATUS as S, naechsteAnmeldeErinnerung } from '../pflegeUebersicht.js';
 import { berechneHilflosenentschaedigung } from '../hilflosenentschaedigung.js';
 
 const he = (p, person = p.traeger || 'iv') => ({ ...berechneHilflosenentschaedigung({ stichtag: 2026, ...p }), person });
@@ -86,5 +86,20 @@ describe('Pflege-Übersicht · getrennte Töpfe, kein Gesamttotal', () => {
   });
   it('Ergebnis-Art ist SCHÄTZUNG', () => {
     expect(uebersicht({ stichtag: 2026 }).ergebnis.art).toBe('schaetzung');
+  });
+});
+
+describe('naechsteAnmeldeErinnerung (Vorschlag 15. Januar, kein Stichtag)', () => {
+  it('im Dezember: Januar des nächsten Jahres', () => {
+    expect(naechsteAnmeldeErinnerung(new Date(2026, 11, 21))).toBe('2027-01-15');
+  });
+  it('am 15. Januar selbst: heute', () => {
+    expect(naechsteAnmeldeErinnerung(new Date(2027, 0, 15, 18, 30))).toBe('2027-01-15');
+  });
+  it('am 16. Januar: nächstes Jahr', () => {
+    expect(naechsteAnmeldeErinnerung(new Date(2027, 0, 16))).toBe('2028-01-15');
+  });
+  it('Anfang Januar: dieses Jahr', () => {
+    expect(naechsteAnmeldeErinnerung(new Date(2027, 0, 2))).toBe('2027-01-15');
   });
 });
