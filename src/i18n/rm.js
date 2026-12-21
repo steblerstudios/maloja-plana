@@ -527,6 +527,27 @@ export default {
     step4Link: 'Guardar la survista dals debits',
     footerNote: 'Il led dovra temp, e la gronda part dals pass pon spetgar. In post da cussegliaziun u l’interpresa da pompas funebras gida a mantegnair la survista. Quai è orientaziun, betg cussegl giuridic.',
   },
+  // rm ungeprüft F5 (ganzer Block vertretung)
+  vertretung: {
+    title: 'Tgi surpiglia, sche jau na poss betg pli?',
+    intro: { sie: 'Per persunas che tgiran insatgi. Sche Vus na pudais tuttenina betg pli, stat qua, tgi che Vus tgirais, tge ch’è necessari mintga di e tgi ch’ins po clamar. Stampar e metter là, nua ch’ins al chatta.', du: 'Per persunas che tgiran insatgi. Sche ti na pos tuttenina betg pli, stat qua, tgi che ti tgiras, tge ch’è necessari mintga di e tgi ch’ins po clamar. Stampar e metter là, nua ch’ins al chatta.' },
+    vorlaeufig: 'En l’exempel e cun empruvar na vegn nagut memorisà.',
+    betreute: { titel: 'Tgi che jau tgir', satz: 'Num, relaziun e nua che la persuna abita.', dazu: 'Ulteriura persuna', zeile: 'Persuna tgirada {n}' },
+    taeglich: { titel: 'Tge ch’è necessari mintga di', satz: 'Medicaments ed uras, mangiar, termins, disas, tge che quietescha. Cun agens pleds.', label: 'Tge ch’insatgi sto savair' },
+    einspringen: { titel: 'Tgi che surpiglia', satz: 'Confamigliars, vischinanza, Spitex, pratica dal medi. Cun numer da telefon e per tge.', dazu: 'Ulteriura persuna u ulteriur post', zeile: 'Tgi che surpiglia, endataziun {n}' },
+    unterlagen: { titel: 'Nua che las documentaziuns èn', satz: 'Plan da medicaments, clavs, carta d’assicuranza, disposiziuns.', label: 'Lieu e remartgas' },
+    feld: { name: 'Num', beziehung: 'Relaziun', ort: 'Domicil', telefon: 'Numer da telefon', wofuer: 'Per tge' },
+    entfernen: 'Allontanar {name}',
+    ohneName: 'endataziun',
+    drucken: 'Stampar il fegl',
+    druckSatz: 'Nagut na banduna l’apparat. Parts vidas cumparan sco lingias per emplenir a maun.',
+    druckLeer: 'Anc vid. Cun stampar resulta in fegl cun lingias per emplenir a maun.',
+    druckFehler: 'La fanestra da stampa n’ha betg pudì vegnir averta. Empruvai anc ina giada.',
+    druckVon: 'Emplenì da {name}',
+    druckStand: 'Stadi {datum}',
+    druckFuss: 'Fatg cun Maloja Plana. Las indicaziuns derivan da la persuna che tgira e n’èn betg controlladas.',
+    zumPflegeAblauf: 'Dapli davart «Tgirar confamigliars»',
+  },
   pflege: {
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
     quelle: 'Quellen: [[AHVG Art. 29septies|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de#art_29_septies]], [[EOG Art. 16n|https://www.fedlex.admin.ch/eli/cc/1952/1021_1046_1050/de#art_16_n]], [[OR Art. 329h|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_329_h]], [[OR Art. 329i|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_329_i]], [[OR Art. 336c|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_336_c]], [[IVG Art. 42ter|https://www.fedlex.admin.ch/eli/cc/1959/827_857_845/de#art_42_ter]], [[AHVG Art. 43bis|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de#art_43_bis]] (geprüft im September 2026 · Art. 42ter/43bis geprüft im Oktober 2026 · OR Art. 329i/336c geprüft im Dezember 2026).',
@@ -539,7 +560,7 @@ export default {
     // rm ungeprüft F5
     erinnerung: {
       text: { sie: 'I na dat nagin termin fix en l’onn. Maloja propona ils 15 da schaner: Lura annunzias Vus l’onn passà (KSBGS cifra 2003). In onn ch’na vegn betg annunzià entaifer tschintg onns na dat nagina bunificaziun pli (AHVG Art. 29septies al. 5).', du: 'I na dat nagin termin fix en l’onn. Maloja propona ils 15 da schaner: Lura annunzias ti l’onn passà (KSBGS cifra 2003). In onn ch’na vegn betg annunzià entaifer tschintg onns na dat nagina bunificaziun pli (AHVG Art. 29septies al. 5).' },
-      button: 'Ma regurdar mintg’onn ils 15 da schaner',
+      button: 'Termin «Annunziar la bunificaziun d’assistenza» en il chalender',
       done: 'Notà en il chalender, mintg’onn ils 15 da schaner.',
       kalender: 'Al chalender',
       titel: 'Annunziar la bunificaziun d’assistenza per l’onn passà',
@@ -618,6 +639,8 @@ export default {
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
     step4Text: { sie: 'Vus na stuais betg purtar quai sulet/a. Servetschs da sgravi, Pro Senectute, Pro Infirmis e la Spitex accumpognan e sgravan. La situaziun da vita correspundenta raduna ulteriurs dretgs en in sulet lieu.', du: 'Ti na stos betg purtar quai sulet/a. Servetschs da sgravi, Pro Senectute, Pro Infirmis e la Spitex accumpognan e sgravan. La situaziun da vita correspundenta raduna ulteriurs dretgs en in sulet lieu.' },
     step4Link: 'Vesair la situaziun «Tgirar confamigliars»',
+    // rm ungeprüft F5
+    vertretungLink: { sie: 'Tgi surpiglia, sche Vus na pudais betg pli? Emplenir il fegl', du: 'Tgi surpiglia, sche ti na pos betg pli? Emplenir il fegl' },
     footerNote: 'Orientaziun, betg cussegliaziun giuridica. Dretgs e termins vegnan sclerids da la cassa da cumpensaziun u dad in post da cussegliaziun.',
   },
   hilflos: {
@@ -5098,6 +5121,10 @@ export default {
     portemonnaie: 'Carta per la bursa',
     portemonnaieSub: 'Per stampar, per prender cun sai',
     portemonnaieLeer: 'L’emprim endatar las indicaziuns sutvart',
+    // rm ungeprüft F5
+    vertretungSub: 'Sche jau tgir insatgi e na poss betg pli',
+    // rm ungeprüft F5
+    vertretungSubDa: 'Emplenì · guardar, stampar',
     vorsorgeTitel: 'Prevenziun',
     // TODO(rm): provisorisch — deutsch, Kapitel 7 (10.11.2026)
     pvSchonFrage: 'Schon eine Patientenverfügung, zum Beispiel auf Papier?',

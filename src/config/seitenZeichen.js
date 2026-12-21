@@ -152,6 +152,7 @@ export const SEITEN_ZEICHEN = {
   notfalleinstieg: { zeichen: 'herzPuls', mit: 'notfall' },
   notfallkarte: { zeichen: 'hoerer', mit: 'notfall' },
   notfallpass: { zeichen: 'handy', mit: 'notfall' },
+  vertretung: { zeichen: 'pflegebett', mit: 'notfall' },
   patientenverfuegung: { zeichen: 'blattHerz', mit: 'notfall' },
   vorsorgeauftrag: { zeichen: 'blatt', mit: 'vorsorge' },
   organ: { zeichen: 'herz', mit: 'notfall' },

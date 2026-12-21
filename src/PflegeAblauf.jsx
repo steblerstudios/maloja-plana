@@ -68,7 +68,9 @@ export const PflegeAblauf = ({ palette, t, onNavigate }) => {
     // Schritt 6 — Entlastung & Beratung: du musst es nicht allein tragen
     React.createElement(AblaufStep, { palette, title: t('pflege.step4Title') },
       React.createElement('p', { style: s.stepText }, t('pflege.step4Text')),
-      onNavigate && React.createElement(AblaufLink, { palette, label: t('pflege.step4Link'), onClick: () => onNavigate('situationen') })
+      onNavigate && React.createElement(AblaufLink, { palette, label: t('pflege.step4Link'), onClick: () => onNavigate('situationen') }),
+      // «Wer übernimmt, wenn ich ausfalle?» wohnt im Kapitel Gesundheit (Entscheid 21.12.2026, Variante A).
+      onNavigate && React.createElement(AblaufLink, { palette, label: t('pflege.vertretungLink'), onClick: () => onNavigate('vertretung') })
     ),
     React.createElement(AblaufFooter, { palette, t, quelle: t('pflege.quelle'), notes: [t('pflege.footerNote'), t('trust.localOnly')] })
   );

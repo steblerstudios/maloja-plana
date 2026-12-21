@@ -97,6 +97,7 @@ export const SEARCH_VIEWS = [
     // Lebenslagen C1+C2 (07.11.2026): Krise und Gewalt finden die Hilfe im Notfall-Block (legal.resources.help1–4).
     'krise', 'gewalt', 'häusliche gewalt', 'suizid', 'dargebotene hand', 'opferhilfe', 'frauenhaus', 'crise', 'violence', 'crisi', 'violenza', 'crisis'] },
   { view: 'notfallkarte', bereich: 'notfall', nav: 'notfallkarte.title', icon: 'herzPuls', aliases: ['notfallkarte', 'carte d’urgence', 'scheda d’emergenza', 'emergency card', 'notruf', 'vorlesekarte', '144', '112', '117', '118', '1414', 'rega', 'appel d’urgence', 'chiamata d’emergenza', 'emergency call'] },
+  { view: 'vertretung', bereich: 'notfall', nav: 'vertretung.title', icon: 'ereignisPflege', aliases: ['vertretung', 'wer übernimmt', 'ausfallen', 'notfallplan', 'pflegende angehörige', 'remplacement', 'proches aidants', 'sostituzione', 'familiari curanti', 'stand-in', 'carer emergency plan'] },
   { view: 'notfallpass', bereich: 'notfall', nav: 'notfallpass.title', icon: 'herzPuls', aliases: ['notfallpass', 'notfall-id', 'medical id', 'fiche médicale', 'cartella clinica'] },
   { view: 'briefe', nav: 'briefe.title', icon: 'document', aliases: ['briefe', 'brief', 'briefvorlage', 'vorlage', 'kündigungsschreiben', 'lettre', 'lettera', 'letter'] },
   // «Unterlagen drucken» (F7-S2, 27.10.2026): Lebensmappe, Behörden- und Notfall-Dossier auf einer Seite. Der
