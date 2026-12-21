@@ -84,6 +84,34 @@
   th { font-weight: 500; background: #ECECEA; }
   .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 6px; border: 1px solid rgba(0,0,0,.1); }
   footer { margin-top: 48px; font-size: 13px; color: #5E6167; }
+
+  /* 1b · mehr Farbe */
+  .f1 .kachel { border: 1.5px solid var(--kr); }
+  .f2 .kachel { background: var(--hauch); border: 1.5px solid var(--kr); }
+  .f3 .kachel { background: var(--stark); border-color: transparent; }
+  .f3 .dunkel .kachel .satz { color: #BDC0C5; }
+
+  /* 3a · direkt verglichen */
+  .vergleich { background: #FAFAF8; border: 1px solid #DCDAD6; border-radius: 16px; padding: 16px; margin-top: 16px; }
+  .vergleich .steuer { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .vergleich .steuer label { font-size: 13px; display: inline-flex; gap: 6px; align-items: center; min-height: 44px; }
+  .bahnen { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px; }
+  .bahn h4 { margin: 0 0 6px; font-size: 15px; font-weight: 500; }
+  .bahn .feld2 { height: 210px; overflow: hidden; border-radius: 12px; background: #F2F2F0; padding: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-content: start; }
+  .bahn .kachel { margin: 0; --t: 1; }
+  .zeitlupe .bahn .kachel { --t: 4; }
+  .bahn .feld2 .kachel { opacity: 0; transform: translateY(24px); }
+  .bahn .feld2.laeuft .kachel { opacity: 1; transform: none; }
+  .heute .feld2 .kachel { transition: opacity calc(400ms * var(--t)) var(--ease-heute), transform calc(400ms * var(--t)) var(--ease-heute); }
+  .feder .feld2 .kachel { transition: opacity calc(400ms * var(--t)) var(--ease-ruhig), transform calc(550ms * var(--t)) var(--feder); }
+  .feder .feld2.laeuft .kachel:nth-child(2) { transition-delay: calc(60ms * var(--t)); }
+  .feder .feld2.laeuft .kachel:nth-child(3) { transition-delay: calc(120ms * var(--t)); }
+  .feder .feld2.laeuft .kachel:nth-child(4) { transition-delay: calc(180ms * var(--t)); }
+  .bahn .druck { margin-top: 8px; cursor: pointer; user-select: none; }
+  .heute .druck:active { opacity: 0.7; }
+  .feder .druck { transition: transform calc(150ms * var(--t)) var(--ease-ruhig); }
+  .feder .druck:active { transform: scale(0.97); }
+  .kurve { display: block; margin-top: 8px; }
 </style>
 </head>
 <body>
@@ -147,6 +175,62 @@
     </section>
   </div>
 
+  <!-- ───────────── 1b · Mehr Farbe ───────────── -->
+  <h2>1b · Mehr Farbe — Rand oder kräftigerer Grund?</h2>
+  <p class="lead">Gewählt: A · Hauch. Deine Frage: «kann die Kachel nicht auch einen farbigen Hintergrund haben oder komplett in der Farbe umrandet sein?» Hier drei Stufen dazu. Der Rand ist 1.5 px.</p>
+  <div class="reihe">
+    <section class="variante f1">
+      <h3>1 · Nur Rand in Kapitelfarbe</h3>
+      <div class="bühnen">
+        <div class="bühne hell"><div class="modus">Hell</div>
+          <div class="kachel" style="--kr:#C4A870"><svg width="34" height="24"><rect x="2" y="4" width="28" height="16" rx="3" fill="none" stroke="#C4A870" stroke-width="2"/><rect x="4" y="12" width="16" height="6" fill="#C4A870"/></svg><div class="zahl">4.4 <small>Monate</small></div><div class="satz">So lange reicht Ihr Notgroschen</div></div>
+          <div class="kachel" style="--kr:#6E90B0"><svg width="28" height="26"><path d="M14 2 L26 7 V14 C26 20 20 24 14 25 C8 24 2 20 2 14 V7 Z" fill="#6E90B0"/></svg><div class="zahl">8/8</div><div class="satz">So viel Ihrer Absicherung ist eingetragen</div></div>
+        </div>
+        <div class="bühne dunkel"><div class="modus">Dunkel</div>
+          <div class="kachel" style="--kr:#D2B77E"><svg width="34" height="24"><rect x="2" y="4" width="28" height="16" rx="3" fill="none" stroke="#D2B77E" stroke-width="2"/><rect x="4" y="12" width="16" height="6" fill="#D2B77E"/></svg><div class="zahl">4.4 <small>Monate</small></div><div class="satz">So lange reicht Ihr Notgroschen</div></div>
+          <div class="kachel" style="--kr:#86A6C2"><svg width="28" height="26"><path d="M14 2 L26 7 V14 C26 20 20 24 14 25 C8 24 2 20 2 14 V7 Z" fill="#86A6C2"/></svg><div class="zahl">8/8</div><div class="satz">So viel Ihrer Absicherung ist eingetragen</div></div>
+        </div>
+      </div>
+      <p class="notiz"><b>Was:</b> Papier wie heute, aber der Rand ist die Kapitelfarbe statt der grauen Haarlinie.</p>
+      <p class="notiz ok">Schrift unverändert (14.5:1 / 11.2:1). Gleiche Sprache wie die Oberkante der Abschnitte im Kapitel.</p>
+      <p class="bruch">Rand hell sichtbar unterschiedlich stark: Finanzen-Ocker nur 2.0:1 gegen den Grund, Behörden 5.4:1 — Ocker wirkt blass, Schiefer hart. Für die Kachel nicht vorgeschrieben (sie trägt Text), aber man sieht es.</p>
+    </section>
+
+    <section class="variante empf f2">
+      <h3>2 · Hauch + Rand <span class="marke">Empfehlung</span></h3>
+      <div class="bühnen">
+        <div class="bühne hell"><div class="modus">Hell</div>
+          <div class="kachel" style="--hauch:#F6F3ED;--kr:#C4A870"><svg width="34" height="24"><rect x="2" y="4" width="28" height="16" rx="3" fill="none" stroke="#C4A870" stroke-width="2"/><rect x="4" y="12" width="16" height="6" fill="#C4A870"/></svg><div class="zahl">4.4 <small>Monate</small></div><div class="satz">So lange reicht Ihr Notgroschen</div></div>
+          <div class="kachel" style="--hauch:#EFF2F2;--kr:#6E90B0"><svg width="28" height="26"><path d="M14 2 L26 7 V14 C26 20 20 24 14 25 C8 24 2 20 2 14 V7 Z" fill="#6E90B0"/></svg><div class="zahl">8/8</div><div class="satz">So viel Ihrer Absicherung ist eingetragen</div></div>
+        </div>
+        <div class="bühne dunkel"><div class="modus">Dunkel</div>
+          <div class="kachel" style="--hauch:#3F3B31;--kr:#D2B77E"><svg width="34" height="24"><rect x="2" y="4" width="28" height="16" rx="3" fill="none" stroke="#D2B77E" stroke-width="2"/><rect x="4" y="12" width="16" height="6" fill="#D2B77E"/></svg><div class="zahl">4.4 <small>Monate</small></div><div class="satz">So lange reicht Ihr Notgroschen</div></div>
+          <div class="kachel" style="--hauch:#363939;--kr:#86A6C2"><svg width="28" height="26"><path d="M14 2 L26 7 V14 C26 20 20 24 14 25 C8 24 2 20 2 14 V7 Z" fill="#86A6C2"/></svg><div class="zahl">8/8</div><div class="satz">So viel Ihrer Absicherung ist eingetragen</div></div>
+        </div>
+      </div>
+      <p class="notiz"><b>Was:</b> der gewählte Hauch, dazu der Rand in Kapitelfarbe. Der Rand fasst, der Hauch füllt.</p>
+      <p class="notiz ok">Schrift wie bei A: hell ≥ 13.0:1 / 5.3:1, dunkel ≥ 8.7:1 / 4.6:1.</p>
+      <p class="bruch">Regel G («getrennt wird mit einer Haarlinie»): die Linie ist farbig statt grau — Ausnahme fürs Markenbuch, nur für Kacheln und Abschnitte.</p>
+    </section>
+
+    <section class="variante f3">
+      <h3>3 · Kräftiger Grund</h3>
+      <div class="bühnen">
+        <div class="bühne hell"><div class="modus">Hell</div>
+          <div class="kachel" style="--stark:#F1EDE2"><svg width="34" height="24"><rect x="2" y="4" width="28" height="16" rx="3" fill="none" stroke="#C4A870" stroke-width="2"/><rect x="4" y="12" width="16" height="6" fill="#C4A870"/></svg><div class="zahl">4.4 <small>Monate</small></div><div class="satz">So lange reicht Ihr Notgroschen</div></div>
+          <div class="kachel" style="--stark:#E4E9EC"><svg width="28" height="26"><path d="M14 2 L26 7 V14 C26 20 20 24 14 25 C8 24 2 20 2 14 V7 Z" fill="#6E90B0"/></svg><div class="zahl">8/8</div><div class="satz">So viel Ihrer Absicherung ist eingetragen</div></div>
+        </div>
+        <div class="bühne dunkel"><div class="modus">Dunkel</div>
+          <div class="kachel" style="--stark:#4C4638"><svg width="34" height="24"><rect x="2" y="4" width="28" height="16" rx="3" fill="none" stroke="#D2B77E" stroke-width="2"/><rect x="4" y="12" width="16" height="6" fill="#D2B77E"/></svg><div class="zahl">4.4 <small>Monate</small></div><div class="satz">So lange reicht Ihr Notgroschen</div></div>
+          <div class="kachel" style="--stark:#3D4345"><svg width="28" height="26"><path d="M14 2 L26 7 V14 C26 20 20 24 14 25 C8 24 2 20 2 14 V7 Z" fill="#86A6C2"/></svg><div class="zahl">8/8</div><div class="satz">So viel Ihrer Absicherung ist eingetragen</div></div>
+        </div>
+      </div>
+      <p class="notiz"><b>Was:</b> doppelt so viel Farbe wie A (hell 16 %, dunkel 20 %), ohne Rand.</p>
+      <p class="notiz">Hell hält alles: Text ≥ 11.7:1, leise ≥ 4.8:1. Dunkel fällt die leise Schrift unter AA (Finanzen 3.9:1) — sie muss dort heller werden (<code>#BDC0C5</code>, dann ≥ 5.1:1, so gezeigt).</p>
+      <p class="bruch">Eine neue leise Schriftfarbe nur für dunkle Kacheln — ein Ton mehr in der Palette. Neben dem getönten Kapitelkopf wird die Übersicht deutlich farbiger.</p>
+    </section>
+  </div>
+
   <!-- ───────────── 2 · Ecken ───────────── -->
   <h2>2 · Ecken</h2>
   <p class="lead">Heute: Knopf 10, Karte 16, Blatt 24 (Regel C: «Ecke wächst mit der Grösse»). Apple zeichnet Ecken «kontinuierlich» (Squircle): die Rundung setzt weicher an, die Ecke wirkt weniger wie ein Kreisviertel. Im Web geht das seit Kurzem mit <code>corner-shape: squircle</code> — <b>nur in Chromium-Browsern</b>; Safari und Firefox zeigen die normale Rundung (Stand meiner Kenntnis, vor dem Bauen im Simulator prüfen). Die anderen Projekte im Studio: Karten 16–20 px (<code>--rund: 1.25rem</code>), Knöpfe als Pille.</p>
@@ -185,6 +269,28 @@
   <!-- ───────────── 3 · Bewegung ───────────── -->
   <h2>3 · Bewegung</h2>
   <p class="lead">Heute: eine Kurve für alles (<code>cubic-bezier(0.4, 0, 0.2, 1)</code>, die Material-Standardkurve), Zeiten 150 / 250 / 400 / 600 ms nach Regel E. Apple nutzt Federn ohne Nachschwingen: schnell los, lange weich auslaufen. «Stardust» lebt heute nur auf der Startseite (Körner, wenn ein Aufkleber sich setzt). Bei «weniger Bewegung» steht in allen drei Varianten alles sofort da.</p>
+
+  <div class="vergleich" id="vergleich">
+    <h3>3a · Heute und B direkt nebeneinander</h3>
+    <p class="notiz">B ändert drei Dinge, die man sehen kann: <b>(1)</b> die Kacheln kommen nacheinander statt alle auf einmal, <b>(2)</b> die Bewegung setzt schneller ein und läuft länger weich aus (wie ein Blatt, das sich setzt), <b>(3)</b> eine Kachel gibt beim Drücken ein wenig nach. Mit «Zeitlupe» läuft alles viermal langsamer — so sieht man den Unterschied deutlich; in der App ist er bewusst klein.</p>
+    <div class="steuer">
+      <button type="button" id="beide" style="font:inherit;font-size:13px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #808286;background:#FAFAF8;color:#24262A;cursor:pointer">Beide abspielen</button>
+      <label><input type="checkbox" id="lupe" checked> Zeitlupe (×4)</label>
+    </div>
+    <div class="bahnen">
+      <div class="bahn heute"><h4>Heute</h4>
+        <div class="feld2"><div class="kachel hell"><div class="zahl">4.4</div><div class="satz">Notgroschen</div></div><div class="kachel hell"><div class="zahl">8/8</div><div class="satz">Absicherung</div></div><div class="kachel hell"><div class="zahl">30 %</div><div class="satz">Wohnkosten</div></div><div class="kachel hell"><div class="zahl">15/15</div><div class="satz">Grundordnung</div></div></div>
+        <div class="kachel hell druck"><div class="satz">Hier drücken und halten</div></div>
+        <svg class="kurve" viewBox="0 0 120 60" width="120" height="60" aria-label="Kurve heute"><path d="M0 60 C48 60 24 0 120 0" fill="none" stroke="#5E6167" stroke-width="2"/></svg>
+      </div>
+      <div class="bahn feder"><h4>B · Ruhige Feder</h4>
+        <div class="feld2"><div class="kachel hell"><div class="zahl">4.4</div><div class="satz">Notgroschen</div></div><div class="kachel hell"><div class="zahl">8/8</div><div class="satz">Absicherung</div></div><div class="kachel hell"><div class="zahl">30 %</div><div class="satz">Wohnkosten</div></div><div class="kachel hell"><div class="zahl">15/15</div><div class="satz">Grundordnung</div></div></div>
+        <div class="kachel hell druck"><div class="satz">Hier drücken und halten</div></div>
+        <svg class="kurve" viewBox="0 0 120 60" width="120" height="60" aria-label="Kurve Feder"><path d="M0 60 L7 52 L19 35 L34 19 L48 9 L64 4 L79 1 L120 0" fill="none" stroke="#7A5F30" stroke-width="2"/></svg>
+      </div>
+    </div>
+    <p class="notiz">Die Kurven unten: links die heutige (langsamer Start, gleichmässig), rechts die Feder (sofort los, lange Bremsspur).</p>
+  </div>
   <div class="reihe">
     <section class="variante mA">
       <h3>A · Wie heute</h3>
@@ -237,6 +343,14 @@
       f.classList.remove('laeuft'); void f.offsetWidth;
       requestAnimationFrame(function () { f.classList.add('laeuft'); });
     });
+  });
+  var v = document.getElementById('vergleich'), lupe = document.getElementById('lupe');
+  function setzeLupe() { v.classList.toggle('zeitlupe', lupe.checked); }
+  lupe.addEventListener('change', setzeLupe); setzeLupe();
+  document.getElementById('beide').addEventListener('click', function () {
+    var felder = v.querySelectorAll('.feld2');
+    felder.forEach(function (f) { f.classList.remove('laeuft'); void f.offsetWidth; });
+    requestAnimationFrame(function () { felder.forEach(function (f) { f.classList.add('laeuft'); }); });
   });
 </script>
 </body>
