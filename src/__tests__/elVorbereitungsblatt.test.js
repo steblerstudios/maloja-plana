@@ -39,16 +39,44 @@ describe('EL-Stellen je Kanton', () => {
     expect(elStelleFuer('ZH', '').gemeinde).toBe(true);
   });
 
-  it('VD und VS nennen die Einreichungsstelle, BE nicht', () => {
+  it('Einreichungsort je Kanton (Fachprüfung 21.12.2026, Wortlaut in docs/sources)', () => {
+    for (const k of ['BE', 'BL', 'GR', 'JU', 'LU', 'SO', 'TG', 'TI', 'VS']) expect(elStelleFuer(k).einreichen, k).toBe('zweigstelle');
     expect(elStelleFuer('VD').einreichen).toBe('agence');
-    expect(elStelleFuer('VS').einreichen).toBe('zweigstelle');
-    expect(elStelleFuer('BE').einreichen).toBe(null);
+    for (const k of ['BS', 'GE']) expect(elStelleFuer(k).einreichen, k).toBe(null);
+    expect(elStelleFuer('ZH', 'Zürich').einreichen).toBe(null);
+    for (const k of ['AG', 'AI', 'AR', 'FR', 'GL', 'NE', 'NW', 'OW', 'SG', 'SH', 'SZ', 'UR', 'ZG']) expect(elStelleFuer(k).einreichen, k).toBe('regel');
     expect(elStelleFuer('XX')).toBe(null);
   });
 });
 
 describe('Vorbereitungsblatt EL', () => {
-  afterEach(() => vi.restoreAllMocks());
+  afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
+
+  it('Einreichungsort steht auf dem Blatt: VD, VS, Regel, ZH-Gemeinde', () => {
+    expect(elVorbereitungsblatt({ basis: { canton: 'VD' } }, t, { lang: 'de', heute })).toContain(t('elBlatt.einreichen.agence'));
+    expect(elVorbereitungsblatt({ basis: { canton: 'VS' } }, t, { lang: 'de', heute })).toContain(t('elBlatt.einreichen.zweigstelle'));
+    expect(elVorbereitungsblatt({ basis: { canton: 'SG' } }, t, { lang: 'de', heute })).toContain(t('elBlatt.einreichen.regel'));
+    const uster = elVorbereitungsblatt({ basis: { canton: 'ZH' }, wohnen: { city: 'Uster' } }, t, { lang: 'de', heute });
+    expect(uster).toContain(t('elBlatt.stelleGemeinde'));
+    expect(uster).toContain('https://www.zh.ch/de/soziales/ergaenzungsleistungen-ahv-iv.html');
+    expect(elVorbereitungsblatt({ basis: { canton: 'BS' } }, t, { lang: 'de', heute })).not.toMatch(/AHV-Zweigstelle/);
+  });
+
+  it('«nicht einreichen» steht oben, «ein allfälliger Anspruch», TI-Formular italienisch', () => {
+    const html = elVorbereitungsblatt({ basis: { canton: 'TI' } }, t, { lang: 'de', heute });
+    expect(html.indexOf(t('elBlatt.nichtEinreichen'))).toBeLessThan(html.indexOf(t('elBlatt.abschnitt.stelle')));
+    expect(t('elBlatt.anspruchAb')).toMatch(/^Ein allfälliger Anspruch/);
+    expect(html).toContain('Das verlinkte Formular ist auf Italienisch.');
+  });
+
+  it('Konkubinat ist kein Zivilstand: Linie; Rappen bleiben; unbekannte Auswahl wird Linie', () => {
+    const inhalt = elBlattInhalt({ basis: { maritalStatus: 'cohabiting' }, finanzen: { ahvRente: '1234.5', ivBezug: 'gibtsnicht' } }, t);
+    const person = inhalt.abschnitte.find((a) => a.key === 'person');
+    expect(person.zeilen.find((z) => z.label === 'Zivilstand').wert).toBe('');
+    const renten = inhalt.abschnitte.find((a) => a.key === 'renten');
+    expect(renten.zeilen[0].wert).toBe('CHF 1’234.50');
+    expect(renten.zeilen[3].wert).toBe('');
+  });
 
   it('Beispiel Maria: Stelle der Stadt Zürich, Werte wie erfasst', () => {
     const html = elVorbereitungsblatt(DEMO_DATA, t, { lang: 'de', heute });
@@ -122,6 +150,5 @@ describe('Vorbereitungsblatt EL', () => {
     elVorbereitungsblatt(DEMO_DATA, t, { lang: 'de', heute });
     expect(setItem).not.toHaveBeenCalled();
     expect(fetchSpy).not.toHaveBeenCalled();
-    vi.unstubAllGlobals();
   });
 });

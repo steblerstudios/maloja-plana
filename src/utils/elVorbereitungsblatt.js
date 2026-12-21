@@ -33,12 +33,15 @@ const datum = (v) => {
   return p.length === 3 ? p[2] + '.' + p[1] + '.' + p[0] : String(v);
 };
 
-// Betrag genau wie eingetragen (gerundet auf Franken), 0 und leer bleiben leer.
+// Betrag genau wie eingetragen, mit Rappen, wenn welche erfasst sind (Qualitätsprüfung 21.12.2026: vorher
+// gerundet). 0 und leer bleiben eine Linie. Was sich nicht als Zahl lesen lässt («1'000»), steht wörtlich da,
+// statt still zu verschwinden.
 const franken = (v) => {
   if (leer(v)) return '';
   const n = Number(v);
-  if (!Number.isFinite(n) || n <= 0) return '';
-  return betragEcht(Math.round(n));
+  if (!Number.isFinite(n)) return String(v).trim();
+  if (n <= 0) return '';
+  return betragEcht(n, { stellen: Number.isInteger(n) ? 0 : 2 });
 };
 
 // Feldname wie im Kapitel, ohne «CHF» (feldName.js). Selects tragen ihn unter `.label`, andere Felder direkt.
@@ -48,7 +51,13 @@ const feldLabel = (t, kapitel, k) => {
   const roh = mitLabel && mitLabel !== pfad + '.label' ? mitLabel : t(pfad);
   return feldNameOhneEinheit(typeof roh === 'string' ? roh : '', 'currency');
 };
-const option = (t, kapitel, k, v, sel = k) => (leer(v) ? '' : t('chapters.' + kapitel + '.fields.' + sel + '.options.' + v));
+// Auswahl als Text. Ein Wert, den es nicht (mehr) gibt, wird eine leere Linie, nie der rohe Schlüssel.
+const option = (t, kapitel, k, v, sel = k) => {
+  if (leer(v)) return '';
+  const pfad = 'chapters.' + kapitel + '.fields.' + sel + '.options.' + v;
+  const text = t(pfad);
+  return typeof text === 'string' && text && text !== pfad ? text : '';
+};
 
 // Eine Zeile: Beschriftung + Wert (leer = Linie im Blatt).
 const zeile = (label, wert, zusatz = '') => ({ label, wert: wert || '', zusatz: wert ? zusatz : '' });
@@ -69,7 +78,8 @@ export function elBlattAbschnitte(data, t) {
       zeile(t('elBlatt.name'), getFullName(b)),
       zeile(feldLabel(t, 'basis', 'dateOfBirth'), datum(b.dateOfBirth)),
       zeile(feldLabel(t, 'basis', 'ahv'), b.ahv),
-      zeile(feldLabel(t, 'basis', 'maritalStatus'), option(t, 'basis', 'maritalStatus', b.maritalStatus)),
+      // Konkubinat ist kein Zivilstand im Sinn des Formulars (Fachprüfung 21.12.2026): dann eine Linie.
+      zeile(feldLabel(t, 'basis', 'maritalStatus'), b.maritalStatus === 'cohabiting' ? '' : option(t, 'basis', 'maritalStatus', b.maritalStatus)),
       zeile(feldLabel(t, 'basis', 'nationality'), option(t, 'basis', 'nationality', b.nationality)),
       zeile(feldLabel(t, 'basis', 'phone'), b.phone),
     ] },
@@ -92,13 +102,13 @@ export function elBlattAbschnitte(data, t) {
       zeile(feldLabel(t, 'finanzen', 'familienzulagen'), franken(f.familienzulagen)),
       zeile(feldLabel(t, 'finanzen', 'alimenteReceived'), franken(f.alimenteReceived)),
     ] },
-    { key: 'vermoegen', titel: t('elBlatt.abschnitt.vermoegen'), zeilen: [
+    { key: 'vermoegen', titel: t('elBlatt.abschnitt.vermoegen'), hinweis: t('elBlatt.stichtag'), zeilen: [
       zeile(feldLabel(t, 'finanzen', 'savingsAccount'), franken(f.savingsAccount)),
       zeile(feldLabel(t, 'finanzen', 'securitiesValue'), franken(f.securitiesValue)),
       zeile(feldLabel(t, 'finanzen', 'otherAssets'), franken(f.otherAssets)),
       zeile(feldLabel(t, 'finanzen', 'pension3aBalance'), franken(f.pension3aBalance)),
       zeile(feldLabel(t, 'finanzen', 'pension3bBalance'), franken(f.pension3bBalance)),
-      zeile(feldLabel(t, 'wohnen', 'propertyValue'), franken(w.propertyValue)),
+      zeile(feldLabel(t, 'wohnen', 'propertyValue'), franken(w.propertyValue), t('elBlatt.steuerwert')),
     ] },
     { key: 'wohnen', titel: t('elBlatt.abschnitt.wohnen'), zeilen: [
       zeile(feldLabel(t, 'wohnen', 'rentAmount'), franken(w.rentAmount), proMonat),
@@ -144,7 +154,7 @@ export function elBlattInhalt(data, t) {
   };
 }
 
-const linkZeile = (url, text) => `<a href="${esc(url)}">${esc(text)}</a><div class="el-url">${esc(url)}</div>`;
+const linkZeile = (url, text) => `<a href="${esc(url)}" rel="noopener noreferrer">${esc(text)}</a><div class="el-url">${esc(url)}</div>`;
 
 function stelleHtml(stelle, t, lang) {
   if (!stelle) {
@@ -161,7 +171,7 @@ function stelleHtml(stelle, t, lang) {
   teile.push(stelle.formular
     ? `<p>${linkZeile(stelle.formular, t('elBlatt.formular'))}</p>`
     : `<p>${linkZeile(stelle.seite, t('elBlatt.seite'))}</p><p class="el-klein">${esc(t('elBlatt.formularNachfragen'))}</p>`);
-  if (stelle.einreichen) teile.push(`<p class="el-klein">${esc(t('elBlatt.einreichen.' + stelle.einreichen))}</p>`);
+  if (stelle.einreichen && !stelle.gemeinde) teile.push(`<p class="el-klein">${esc(t('elBlatt.einreichen.' + stelle.einreichen))}</p>`);
   if (stelle.sprache && stelle.sprache !== lang) teile.push(`<p class="el-klein">${esc(t('elBlatt.formularSprache', { sprache: t('elBlatt.sprache.' + stelle.sprache) }))}</p>`);
   return teile.join('\n');
 }
@@ -203,6 +213,7 @@ function elVorbereitungsblattRoh(data, t, { lang = 'de', heute = new Date() } = 
     .el-rahmen { background: ${DRUCK.papier}; border-radius: 6px; padding: 14px 16px; margin-bottom: 24px; }
     .el-rahmen h2 { border: none; margin-bottom: 6px; padding: 0; }
     .el-stellenname { font-weight: 600; }
+    .el-wichtig { font-weight: 600; margin-bottom: 6px; }
     .el-klein { font-size: 11px; color: ${DRUCK.grau}; line-height: 1.5; margin-top: 4px; }
     .el-url { font-size: 10px; color: ${DRUCK.grau}; overflow-wrap: anywhere; }
     a { color: ${DRUCK.tinte}; }
@@ -239,6 +250,7 @@ function elVorbereitungsblattRoh(data, t, { lang = 'de', heute = new Date() } = 
     </header>
 
     <div class="el-rahmen">
+      <p class="el-wichtig">${esc(t('elBlatt.nichtEinreichen'))}</p>
       <p>${esc(t('elBlatt.zweck'))}</p>
       <p class="el-klein">${esc(t('elBlatt.anspruchAb'))}</p>
     </div>

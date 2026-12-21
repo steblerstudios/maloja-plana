@@ -9,24 +9,44 @@ Vorbereitungsblatt EL (Punkt A, `docs/entscheide/weplus-luecken-2026-12.md`).
   Überbrückungsleistungen» (curl 200, gelesen 21.12.2026). Name und Telefon je Kanton von dort.
   Wortlaut der Einleitung: «Sie befinden sich in der Regel bei der kantonalen Ausgleichskasse des Wohnkantons.»
 - **Merkblatt 5.02** «Ihr Recht auf Ergänzungsleistungen zur AHV und IV», Stand 1.1.2026,
-  Ausgabe November 2025 (https://www.ahv-iv.ch/p/5.02.d), S. 1: «Ein Anspruch auf
+  Ausgabe November 2025 (https://www.ahv-iv.ch/p/5.02.d), Abschnitt «Auf einen Blick»: «Ein Anspruch auf
   Ergänzungsleistungen entsteht mit der Einreichung des offiziellen Antragsformulars oder unter
   gewissen Voraussetzungen rückwirkend, wenn in den sechs Monaten vor dem Antrag ein Rentenentscheid
-  eröffnet wurde.» S. 2: «Die Zweigstelle Ihres Wohnortes hilft Ihnen beim Ausfüllen des
-  EL-Anmeldeformulars.» S. 3: Ausnahmen mit eigener Einreichungsstelle **BS, GE, ZH**
+  eröffnet wurde.» Abschnitt «So kommen Sie zu Ihrem Recht»: «Die Zweigstelle Ihres Wohnortes hilft Ihnen beim Ausfüllen des
+  EL-Anmeldeformulars.» Direkt darunter: Ausnahmen mit eigener Einreichungsstelle **BS, GE, ZH**
   (ZH: «Zusatzleistungsstelle der Wohnsitzgemeinde», eigene Ämter für die Städte Zürich und Winterthur).
 - **Merkblatt 5.01**, Stand 1.1.2025, Ziffer 15: Anspruch bei der zuständigen EL-Stelle geltend
   machen, dort gibt es die amtlichen Formulare; einreichen können die Person, ihre Stellvertretung
   oder eine nahe verwandte Person.
+- **Merkblatt 5.01**, Ziffer 20: «Das Gesuch um EL müssen Sie in der Regel bei der AHV-Zweigstelle am
+  Wohnort einreichen.» (Ziffer 21 «Wo erhalte ich Auskunft?» betrifft die Auskunft, nicht die Einreichung.
+  Bis zur Fachprüfung vom 21.12.2026 stand im Blatt für die meisten Kantone «bei der Stelle selbst»; das war
+  falsch und ist korrigiert.)
+- **Einreichungsort ausdrücklich im Formular** (Formulare heruntergeladen und gelesen 21.12.2026):
+  - BE: «Bitte reichen Sie die vollständig ausgefüllte Anmeldung … bei der AHV-Zweigstelle Ihrer Wohnsitzgemeinde ein.»
+  - BL: «… an die Gemeindeverwaltung / AHV-Zweigstelle Ihrer Einwohnergemeinde abzugeben. Senden Sie dieses Formular bitte nicht an die SVA Basel-Landschaft.»
+  - GR: «Die Anmeldung ist bei der AHV-Zweigstelle der Wohnsitzgemeinde einzureichen.»
+  - JU, VS: «Ce formulaire doit être présenté ou envoyé par courrier postal à l’agence AVS de votre commune de domicile».
+  - LU: «Das Formular ist bei der AHV-Zweigstelle der Wohngemeinde einzureichen.»
+  - SO: «Das Formular ist immer bei der AHV-Zweigstelle Ihrer Wohnsitzgemeinde oder der entsprechenden Sozialregion einzureichen.»
+  - TG: «Die Anmeldung ist bei der AHV-Zweigstelle Ihrer Wohnsitzgemeinde einzureichen.»
+  - TI: «La richiesta compilata va consegnata all’agenzia AVS del Comune di domicilio; la data di consegna sarà determinante per la decorrenza del diritto alle PC».
+  - In FR, NW, OW, SH, SZ, UR keinen ausdrücklichen Satz gefunden (NW: Teil «Bericht der Gemeindezweigstelle»);
+    AG, AI, AR, GL, NE, SG, ZG ohne gelesenes Formular. Dort zeigt das Blatt die Regel aus Merkblatt 5.01
+    und sagt, dass das Formular den Ort nennt (`einreichen: 'regel'`).
 - **VD:** Seite der Caisse cantonale vaudoise: «la demande … doit obligatoirement être déposée
   auprès de l'agence d'assurances sociales de votre région de domicile».
-- **VS:** Formular der Caisse AVS du Valais, S. 1: «Ce formulaire doit être présenté ou envoyé par
+- **VS:** Formular der Caisse AVS du Valais, erste Seite: «Ce formulaire doit être présenté ou envoyé par
   courrier postal à l'agence AVS de votre commune de domicile».
 
 ## Belegliste (Grundlage für das Blatt)
 
-Das Blatt nennt nur Belege, die **in allen drei** folgenden amtlichen Listen vorkommen, und sagt
-dazu, dass das Formular des Kantons massgebend ist:
+Das Blatt nennt nur Belege, die in den folgenden amtlichen Listen vorkommen (alle in BE, JU und VD,
+ausser «Aufenthaltsbewilligung»: BE und VD), zeigt sie je nach Lage (Lohn nur mit Lohn, Miete oder
+Eigentum, Bewilligung nur ohne Schweizer Staatsangehörigkeit) und sagt dazu, dass das Formular des
+Kantons massgebend ist. Entscheid zur Gestaltung: Sophie, 21.12.2026, Variante 1 (Stelle in
+Schritt 3, Kästchen nur bei den Belegen), nach Vorschau im echten Maloja (Beispiel Maria, 375 px,
+hell und dunkel).
 
 - BE, Anmeldeformular (akbern.ch/Htdocs/Files/v/5984.pdf): «Beizulegen >>» Rentenentscheid /
   aktuelle Gutschriftsanzeige; Lohnausweis Vorjahr und aktuelle Lohnabrechnung; Steuererklärung
@@ -107,3 +127,30 @@ GEGENPROBE
 404 https://www.zh.ch/de/erfunden-xyz.html
 200 https://finfo.zas.admin.ch/ahv/jsp/front.jsp?app=AK-XX&form=EL-Erfunden
 ```
+
+## Nachträge aus den Prüfungen (21.12.2026)
+
+- **ZH genauer als das Merkblatt.** Seite des Kantons (zh.ch/de/soziales/ergaenzungsleistungen-ahv-iv.html):
+  «Diese befindet sich im Kanton Zürich bei der Wohngemeinde oder der Sozialversicherungsanstalt des Kantons
+  Zürich (SVA).» und «Im Kanton Zürich sind 40 Durchführungsstellen für den Vollzug der Zusatzleistungen
+  verantwortlich.» Die Suche der Seite nennt je Gemeinde die Stelle. Das Blatt sagt darum «eine Stelle der
+  Gemeinde oder die SVA Zürich» und verweist auf diese Seite.
+- **Anspruchsbeginn in fr und it gelesen.** Mémento 5.02 f, S. 1: «ce droit prend naissance à la date de dépôt
+  du formulaire officiel de demande voire, sous certaines conditions rétroactivement …». Promemoria 5.02 i,
+  S. 1: «Il diritto a PC nasce al più presto alla data in cui è inoltrato il modulo di richiesta ufficiale …».
+  Das Blatt sagt in allen Sprachen «ein allfälliger Anspruch … frühestens», damit es keine Zusage liest.
+- **VD-Liste (Wortlaut, Auszug).** «Liste des justificatifs à préparer pour votre demande de prestations
+  complémentaires AVS/AI»: Permis de séjour – Copie du permis; Déclaration d’impôt – Dernière déclaration
+  complète; Décision de taxation – Dernière décision fiscale; Rente AVS/AI – Avis bancaire/postal de la rente
+  mensuelle + décision; Rente LPP – Preuve de rente + décision; Revenu d’activité salariée – Certificat de
+  salaire + fiches; Loyer – Contrat de bail + dernière facture …; Assurance-maladie – Police / attestation;
+  Comptes bancaires/postaux – Relevés de tous vos comptes …; Titres – État au 31.12. …; Capital LPP –
+  Attestation du capital …; Assurance-vie (3e pilier) – Contrat + valeur de rachat …; Biens immobiliers –
+  Registre foncier + dernière estimation; Dettes hypothécaires – Relevé de dettes ….
+- **Domains, die vom Verzeichnis abweichen.** Die Verzeichnis-Adressen leiten weiter (curl -L, 21.12.2026):
+  sva-ag.ch → www.sva-aargau.ch, ksvafr.ch → www.ecasfr.ch, avs.vs.ch → www.avsvalais.ch. BS: Die Seite
+  verlinkt von bs.ch auf das Online-Formular des Kantons bei ktbs.jaxforms.com (Titel «Kanton Basel-Stadt –
+  Onlineformular»); verlinkt ist es, weil bs.ch selbst dorthin führt.
+- **Offen:** Die rätoromanischen Texte sind provisorisch (Marke in rm.js) und brauchen eine Gegenlese. Bei
+  blockiertem Druckfenster legt `openPrintWindow` das Blatt als HTML-Datei in die Downloads (bestehendes
+  Verhalten aller Druckblätter, nicht Teil dieses Auftrags).

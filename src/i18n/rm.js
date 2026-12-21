@@ -1197,11 +1197,13 @@ export default {
   // TODO(rm): provisorisch — Gegenlese (Vorbereitungsblatt EL, 21.12.2026; ungeprüft)
   elBlatt: {
     titel: 'Fegl da preparaziun per las prestaziuns supplementaras',
+    nichtEinreichen: 'Per plaschair betg inoltrar empè dal formular. Quest fegl na remplazza betg il formular uffizial d’annunzia.',
     ohneName: 'Num anc betg endatà',
     erstellt: 'Creà ils {date} cun Maloja Plana',
-    zweck: { sie: 'Quest fegl ordinescha quai che Vus avais endatà en Maloja. Transferi las indicaziuns en il formular uffizial d’annunzia da Voss chantun, agiunschai ils mussaments e suttascrivai il formular. Il fegl sez n’è nagina annunzia. Ils imports stattan uschia sco ch’els èn endatads en Maloja; il formular dumonda insaquants per onn.', du: 'Quest fegl ordinescha quai che ti has endatà en Maloja. Transferescha las indicaziuns en il formular uffizial d’annunzia da tes chantun, agiunscha ils mussaments e suttascriva il formular. Il fegl sez n’è nagina annunzia. Ils imports stattan uschia sco ch’els èn endatads en Maloja; il formular dumonda insaquants per onn.' },
-    anspruchAb: 'Il dretg nascha cun inoltrar il formular uffizial d’annunzia; retroactivamain mo sut tschertas premissas (fegl d’infurmaziun AVS/AI 5.02, 2026).',
+    zweck: { sie: 'Quest fegl ordinescha quai che Vus avais endatà en Maloja. Transferi las indicaziuns en il formular uffizial d’annunzia da Voss chantun, agiunschai ils mussaments e suttascrivai il formular. Ils imports stattan uschia sco ch’els èn endatads en Maloja; il formular dumonda insaquants per onn.', du: 'Quest fegl ordinescha quai che ti has endatà en Maloja. Transferescha las indicaziuns en il formular uffizial d’annunzia da tes chantun, agiunscha ils mussaments e suttascriva il formular. Ils imports stattan uschia sco ch’els èn endatads en Maloja; il formular dumonda insaquants per onn.' },
+    anspruchAb: 'In eventual dretg nascha il pli baud cun inoltrar il formular uffizial d’annunzia; retroactivamain mo sut tschertas premissas, per exempel sch’ina decisiun da renta è vegnida communitgada en ils sis mais avant l’annunzia (fegl d’infurmaziun AVS/AI 5.02, 2026).',
     proMonat: 'per mais',
+    stichtag: 'La data da referenza per las valurs stat en il formular.', steuerwert: 'Formular: valur tenor la decleraziun da taglia',
     netto: 'net',
     brutto: 'brut',
     name: 'Num',
@@ -1210,7 +1212,7 @@ export default {
     erwachseneImHaushalt: 'Creschids en l’economia',
     kinderImHaushalt: 'Uffants en l’economia',
     abschnitt: {
-      stelle: 'Nua che l’annunzia va',
+      stelle: 'Post cumpetent e formular',
       person: 'Datas persunalas',
       adresse: 'Adressa ed economia',
       renten: 'Rentas',
@@ -1223,13 +1225,13 @@ export default {
     formular: 'Formular d’annunzia',
     seite: 'Pagina dal post davart l’annunzia',
     formularNachfragen: 'Il formular è sin questa pagina u survegnibel tar il post. Sch’insatge n’è betg cler, per plaschair dumandar là.',
-    stelleGemeinde: 'En il chantun Turitg retschaiva il post da prestaziuns supplementaras da la vischnanca da domicil l’annunzia. La pagina dal chantun maina a la glista da las vischnancas.',
+    stelleGemeinde: 'En il chantun Turitg è cumpetent tenor la vischnanca da domicil in post da la vischnanca u la SVA Zürich. La pagina dal chantun mussa il post cumpetent per mintga vischnanca.',
     stelleOhneKanton: 'Il chantun da domicil n’è anc betg endatà en Maloja. Il post cumpetent stat en il register da l’AVS/AI.',
     verzeichnis: 'Register dals posts chantunals da prestaziuns supplementaras',
     einreichen: {
       agence: 'En il chantun Vad va il formular a l’Agence d’assurances sociales da la regiun da domicil.',
-      zweigstelle: 'En il Vallais va il formular a l’agentura AVS da la vischnanca da domicil.',
-      gemeinde: 'Cumpetenta è la vischnanca da domicil (fegl d’infurmaziun 5.02).',
+      zweigstelle: 'Il formular emplenì va a l’agentura AVS da la vischnanca da domicil; uschia stat quai en il formular dal chantun.', regel: 'Per regla va il formular a l’agentura AVS al lieu da domicil (fegl d’infurmaziun AVS/AI 5.01). Nua exactamain, stat en il formular.',
+      gemeinde: 'Cumpetent è in post da la vischnanca da domicil u la SVA Zürich (pagina dal chantun Turitg).',
     },
     formularSprache: 'Il formular collià è per {sprache}.',
     sprache: {
@@ -1256,7 +1258,7 @@ export default {
     screen: {
       stelleTitel: 'Post cumpetent',
       ohneKanton: 'Uschespert ch’il chantun da domicil è endatà, cumpara qua il post cumpetent.',
-      gemeinde: 'Post da prestaziuns supplementaras da la vischnanca da domicil',
+      gemeinde: 'Post da la vischnanca u SVA Zürich',
       knopf: 'Avrir il fegl da preparaziun',
       knopfHinweis: { sie: 'Ordinescha Vossas indicaziuns da Maloja per il formular uffizial. Na quinta nagut, na trametta nagut.', du: 'Ordinescha tias indicaziuns da Maloja per il formular uffizial. Na quinta nagut, na trametta nagut.' },
     },
