@@ -2,6 +2,8 @@ import React from 'react';
 import { AblaufContainer, AblaufStep, AblaufLink, EreignisFrist, AblaufFooter, ablaufStyles } from './AblaufSchale.jsx';
 import { plusMonate } from './utils/fristen.js';
 import { ErklaerseiteLink, VerstehenImWerkzeug } from './components/ErklaerseiteLink.jsx';
+// Punkt A (21.12.2026, Sophie wählte Variante 1): Stelle des Wohnkantons und Vorbereitungsblatt in Schritt 3.
+import { ElAnmeldungVorbereiten } from './components/ElAnmeldungVorbereiten.jsx';
 
 // Ergänzungsleistungen beantragen — geführter Ablauf, gebaut 25.09.2026 auf Wunsch von Stebler Studios.
 // Inhalt aus der Fachprüfung (swiss-precision) vom 25.09.2026, jede Aussage am Gesetzeswortlaut
@@ -43,6 +45,7 @@ export const Ergaenzungsleistungen = ({ palette, t, data, onNavigate }) => {
         art: 'frist', buttonKey: 'ergaenzungsleistungen.heimButton', doneKey: 'ergaenzungsleistungen.step3Done', calendarKey: 'ergaenzungsleistungen.step3CalendarLink',
         reminderTitle: t('ergaenzungsleistungen.heimReminderTitle'), category: 'insurance',
       }),
+      React.createElement(ElAnmeldungVorbereiten, { palette, t, data }),
       onNavigate && React.createElement(AblaufLink, { palette, label: t('ergaenzungsleistungen.step3LinkPension'), onClick: () => onNavigate('pensionierung') }),
       onNavigate && React.createElement(AblaufLink, { palette, label: t('ergaenzungsleistungen.step3LinkIv'), onClick: () => onNavigate('iv') })
     ),

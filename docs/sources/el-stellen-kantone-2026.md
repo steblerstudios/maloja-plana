@@ -1,0 +1,109 @@
+# EL-Stellen und Anmeldeformulare je Kanton — Belege
+
+Stand der Erhebung: **21.12.2026**. Grundlage für `src/data/elStellen.js` und das
+Vorbereitungsblatt EL (Punkt A, `docs/entscheide/weplus-luecken-2026-12.md`).
+
+## Quellen
+
+- **Verzeichnis der Stellen:** ahv-iv.ch, «Kantonale Stellen für Ergänzungsleistungen /
+  Überbrückungsleistungen» (curl 200, gelesen 21.12.2026). Name und Telefon je Kanton von dort.
+  Wortlaut der Einleitung: «Sie befinden sich in der Regel bei der kantonalen Ausgleichskasse des Wohnkantons.»
+- **Merkblatt 5.02** «Ihr Recht auf Ergänzungsleistungen zur AHV und IV», Stand 1.1.2026,
+  Ausgabe November 2025 (https://www.ahv-iv.ch/p/5.02.d), S. 1: «Ein Anspruch auf
+  Ergänzungsleistungen entsteht mit der Einreichung des offiziellen Antragsformulars oder unter
+  gewissen Voraussetzungen rückwirkend, wenn in den sechs Monaten vor dem Antrag ein Rentenentscheid
+  eröffnet wurde.» S. 2: «Die Zweigstelle Ihres Wohnortes hilft Ihnen beim Ausfüllen des
+  EL-Anmeldeformulars.» S. 3: Ausnahmen mit eigener Einreichungsstelle **BS, GE, ZH**
+  (ZH: «Zusatzleistungsstelle der Wohnsitzgemeinde», eigene Ämter für die Städte Zürich und Winterthur).
+- **Merkblatt 5.01**, Stand 1.1.2025, Ziffer 15: Anspruch bei der zuständigen EL-Stelle geltend
+  machen, dort gibt es die amtlichen Formulare; einreichen können die Person, ihre Stellvertretung
+  oder eine nahe verwandte Person.
+- **VD:** Seite der Caisse cantonale vaudoise: «la demande … doit obligatoirement être déposée
+  auprès de l'agence d'assurances sociales de votre région de domicile».
+- **VS:** Formular der Caisse AVS du Valais, S. 1: «Ce formulaire doit être présenté ou envoyé par
+  courrier postal à l'agence AVS de votre commune de domicile».
+
+## Belegliste (Grundlage für das Blatt)
+
+Das Blatt nennt nur Belege, die **in allen drei** folgenden amtlichen Listen vorkommen, und sagt
+dazu, dass das Formular des Kantons massgebend ist:
+
+- BE, Anmeldeformular (akbern.ch/Htdocs/Files/v/5984.pdf): «Beizulegen >>» Rentenentscheid /
+  aktuelle Gutschriftsanzeige; Lohnausweis Vorjahr und aktuelle Lohnabrechnung; Steuererklärung
+  des Vorjahres, Zins-/Kapitalausweis aller Konti/Wertschriften; Policen mit Rückkaufswert;
+  aktuelle Krankenkassen-Policen; Eigenmietwertblatt, Hypothekarzinsen; Aufenthaltsbewilligung.
+- JU, «Liste des documents à joindre aux demandes officielles» (2026): extraits de compte,
+  dépôts de titres, valeur de rachat assurances-vie, 2e/3e pilier; justificatifs rente AVS/AI et
+  autres rentes; certificat de salaire; polices LAMal/LCA; bail à loyer et preuve de paiement;
+  dernière décision de taxation; si propriétaire: estimation de l'immeuble, dette hypothécaire.
+- VD, «Liste des justificatifs à préparer» (verlinkt auf der Seite der Caisse vaudoise).
+
+## Messung der Links (curl, 21.12.2026)
+
+Je Link: Status nach Weiterleitungen und Titel (HTML) bzw. PDF-Signatur und Grösse.
+Gegenprobe mit erfundenem Pfad: sva-aargau.ch 404, akbern.ch 410, zh.ch 404,
+**finfo.zas.admin.ch 200** (auch für ein erfundenes Formular) — darum sind die Online-Formulare
+von AR, GL und ZG auf finfo **nicht** verlinkt, sondern die Formular-Seite der Stelle.
+
+Nicht direkt verlinkt (Feld `formular: null`, das Blatt führt zur Seite und sagt «bei der Stelle
+nachfragen»): AG (Formular erscheint nur per Skript), AI (Download-Link mit wechselndem Hash),
+AR, GL, ZG (finfo, s. o.), NE (nur Anleitung gefunden), ZH Gemeinden und Stadt Zürich.
+
+```
+AG	seite	200 text/html; charset=utf-8	Anmeldung Ergänzungsleistungen | SVA Aargau
+AI	seite	200 text/html; charset=UTF-8	Formulare Ergänzungsleistungen - Ausgleichskasse Appenzell Innerrhoden
+AR	seite	200 text/html; charset=UTF-8	Ergänzungsleistungen (EL)
+AR	formular	200 text/html;charset=UTF-8	AHV-IV
+BE	seite	200 text/html; charset=utf-8	Ergänzungsleistungen
+BE	formular	200 application/pdf	PDF 112228
+BL	seite	200 text/html; charset=utf-8	SVA Basel-Landschaft: Jährliche Ergänzungsleistungen (EL)
+BL	formular	200 application/pdf	PDF 1107301
+BS	seite	200 text/html;charset=utf-8	Ergänzungsleistungen beantragen | Kanton Basel-Stadt
+BS	formular	200 text/html;charset=UTF-8	Kanton Basel-Stadt - Onlineformular ( asb_antrag_ergaenzungsleistung )
+FR	seite	200 text/html; charset=utf-8	Prestations complémentaires
+FR	formular	200 application/pdf	PDF 1639621
+GE	seite	200 text/html; charset=utf-8	Prestations complémentaires AVS/AI | ge.ch
+GE	formular	200 text/html; charset=utf-8	Formulaire de demande de prestations complémentaires AVS/AI | ge.ch
+GL	seite	200 text/html; charset=UTF-8	Ergänzungsleistungen (EL)
+GL	formular	200 text/html;charset=UTF-8	AHV-IV
+GR	seite	200 text/html; charset=UTF-8	Ergänzungsleistungen EL - SVA Kanton Graubünden deutsch
+GR	formular	200 application/pdf	PDF 1015724
+JU	seite	200 text/html; charset=utf-8	Prestations complémentaires
+JU	formular	200 application/pdf	PDF 933222
+LU	seite	200 text/html; charset=utf-8	Ergänzungsleistungen (EL) | WAS Luzern
+LU	formular	200 application/pdf	PDF 156553
+NE	seite	200 text/html; charset=utf-8	Prestations complémentaires
+NW	seite	200 text/html; charset=UTF-8	Ergänzungsleistungen (EL)
+NW	formular	200 application/pdf	PDF 144961
+OW	seite	200 text/html; charset=UTF-8	Formulare Ergänzungsleistungen
+OW	formular	200 application/pdf	PDF 302255
+SG	seite	200 text/html; charset=utf-8	Formulare Ergänzungsleistungen (EL) – SVA St.Gallen
+SG	formular	200 text/html; charset=utf-8	Anmeldung für Ergänzungsleistungen (EL) – SVA St.Gallen
+SH	seite	200 text/html; charset=UTF-8	Anmeldung | SVA Schaffhausen
+SH	formular	200 application/pdf	PDF 1202397
+SO	seite	200 text/html; charset=UTF-8	Ergänzungsleistungen (EL)
+SO	formular	200 application/pdf	PDF 1075351
+SZ	seite	200 text/html; charset=UTF-8	Ergänzungsleistungen
+SZ	formular	200 application/pdf	PDF 740810
+TG	seite	200 text/html; charset=UTF-8	Ergänzungsleistungen (EL) - Sozialversicherungszentrum Thurgau
+TG	formular	200 application/pdf	PDF 552285
+TI	seite	200 text/html; charset=utf-8	Prestazioni complementari - come fare richiesta - IAS (DSS) - Repubbli
+TI	formular	200 application/pdf	PDF 943654
+UR	seite	200 text/html; charset=UTF-8	Ergänzungsleistungen
+UR	formular	200 application/pdf	PDF 1952338
+VD	seite	200 text/html; charset=utf-8	Prestations complémentaires
+VD	formular	200 application/pdf	PDF 406736
+VS	seite	200 text/html; charset=utf-8	Prestations complémentaires
+VS	formular	200 application/pdf	PDF 491600
+ZG	seite	200 text/html; charset=UTF-8	Ergänzungsleistungen (EL)
+ZG	formular	200 text/html;charset=UTF-8	AHV-IV
+ZH	seite	200 text/html;charset=utf-8	Ergänzungsleistungen zur AHV und IV | Kanton Zürich
+ZHS	seite	200 text/html;charset=utf-8	Amt für Zusatzleistungen zur AHV/IV | Stadt Zürich
+ZHW	seite	200 text/html;charset=utf-8	Zusatzleistungen zur AHV &#x2F; IV | Stadt Winterthur
+ZHW	formular	200 application/pdf	PDF 2324539
+GEGENPROBE
+404 https://www.sva-aargau.ch/xyz-erfunden-404
+410 https://www.akbern.ch/Htdocs/Files/v/99999999.pdf
+404 https://www.zh.ch/de/erfunden-xyz.html
+200 https://finfo.zas.admin.ch/ahv/jsp/front.jsp?app=AK-XX&form=EL-Erfunden
+```
