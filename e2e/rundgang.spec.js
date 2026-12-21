@@ -52,9 +52,13 @@ async function besuche(page, hash) {
   // Nachgeladene Ansicht: kurz Luft für React.lazy und springeZuAnker (bis 2 s).
   await page.waitForTimeout(400);
   const adresse = await page.evaluate(() => window.location.hash);
+  // Eine Ansicht, die gar nichts zeigt (z. B. fehlt in ANSICHTEN), wirft keinen Fehler. Text zählen reicht nicht:
+  // die Leistungs-Zeile unten im Hauptbereich steht immer da (gemessen 29.11.2026). Darum: mindestens eine
+  // Überschrift im Hauptbereich — jede Ansicht hat eine, die leere hat keine.
+  const inhalt = await page.evaluate(() => document.querySelectorAll('#mp-main h1, #mp-main h2, #mp-main h3').length);
   page.off('pageerror', aufFehler);
   page.off('console', aufKonsole);
-  return { fehler, konsole, adresse };
+  return { fehler, konsole, adresse, inhalt };
 }
 
 // Vier Teile laufen parallel (je ein Browser, derselbe Dev-Server): ~1,5 statt 6 Minuten.
@@ -80,8 +84,9 @@ test(`Teil ${teil + 1}/${TEILE}: jede Seite und jede Umleitung lädt ohne Abstur
   const ziele = gefiltert.filter((_, i) => i % TEILE === teil);
 
   for (const z of ziele) {
-    const { fehler, konsole, adresse } = await besuche(page, z.hash);
+    const { fehler, konsole, adresse, inhalt } = await besuche(page, z.hash);
     for (const f of fehler) probleme.push(`${z.hash}: ${f}`);
+    if (inhalt === 0) probleme.push(`${z.hash}: keine Überschrift im Hauptbereich — Ansicht zeigt nichts`);
     for (const k of konsole) nebenbei.push(`${z.hash}: ${k}`);
 
     const u = umleitungen[z.view];

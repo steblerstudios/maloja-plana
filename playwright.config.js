@@ -8,7 +8,9 @@ const PORT = 5175;
 
 export default defineConfig({
   testDir: './e2e',
-  timeout: 5 * 60 * 1000, // ein Teil geht ein Viertel der Seiten nacheinander durch
+  // Ein Teil geht ein Viertel der Seiten nacheinander durch: normal 3–4 Min., unter Last (direkt nach der
+  // Vitest-Suite, gemessen 29.11.2026) über 5. Die Grenze fängt Hänger, nicht langsame Maschinen.
+  timeout: 10 * 60 * 1000,
   expect: { timeout: 10_000 },
   fullyParallel: true,
   workers: 4,

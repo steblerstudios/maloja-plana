@@ -7,6 +7,7 @@ import { parseHash, UMLEITUNGEN, VALID_VIEWS } from '../utils/hashRouter.js';
 import { MIT_ANGABEN_ANKER } from '../Lebenssituationen.jsx';
 import { Schnellcheck } from '../Schnellcheck.jsx';
 import { SEARCH_VIEWS, ansichtName } from '../config/ansichtenRegister.js';
+import { ansichtInMain } from './_ansichten.js';
 
 // ─────────────────────────────────────────────────────────────
 // Ansprüche an EINEM Ort (F7-L5, Gruppe A, docs/entscheide/seiten-buendeln.md §2 A und §7).
@@ -38,7 +39,7 @@ describe('#/schnellcheck und #/ansprueche führen auf «Was steht mir zu?»', ()
     expect(main).not.toMatch(/view === 'schnellcheck'/);
     expect(main).not.toMatch(/view === 'ansprueche'/);
     expect(main).toContain('const umleitung = UMLEITUNGEN[viewName];');
-    expect(main).toMatch(/view === 'situationen' && React\.createElement\(Lebenssituationen/);
+    expect(ansichtInMain(main, 'situationen')?.komponente).toBe('Lebenssituationen');
   });
 
   it('«Neben dem eigenen Stand rechnen» steht jetzt auf «Was steht mir zu?»', () => {
