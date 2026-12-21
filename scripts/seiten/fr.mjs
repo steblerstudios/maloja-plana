@@ -446,7 +446,7 @@ export const SEITEN = [
           'Oui, dans une mesure limitée : vous avez droit à des jours sans contrôle, que vous devez annoncer à l’avance à l’ORP (art. 27 OACI). Votre ORP vous dit combien vous en avez.',
       },
     ],
-    quellen: ['arbeitSwiss'],
+    quellen: ['arbeitSwiss', 'fedlexAvig', 'fedlexAviv'],
   },
 
   // ─── AVS et retraite (16.11.2026) ─────────────────────────────────────────
