@@ -109,8 +109,8 @@ describe('Werkzeuge verlinken ihre Erklärseite', () => {
       for (const [href] of alle.flatMap((z) => z.seiten)) expect(fs.existsSync(path.resolve(process.cwd(), 'public', href.slice(1), 'index.html')), href).toBe(true);
       const karten = alle.flatMap((z) => z.karten);
       // Wohnen seit 20.11.2026 ohne Atlas-Links: Miete und Leerwohnungen stehen als Bilder im Kapitel (Dreier-Set).
-      // Gesundheit seit 07.12.2026 mit vier Karten.
-      expect(karten.length).toBe(12);
+      // Gesundheit seit 07.12.2026 mit vier Karten, Finanzen seit 21.12.2026 mit den Zahlungsbefehlen.
+      expect(karten.length).toBe(13);
       for (const [href, name] of karten) expect(kopf(href.split('#')[1]), href).toBe(name);
     });
 
