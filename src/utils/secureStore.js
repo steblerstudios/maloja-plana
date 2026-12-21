@@ -22,6 +22,7 @@ import {
 import {
   hydrateDocs, splitDocsForMigration, saveDocBlob, deleteDocBlob,
 } from './docBlobs.js';
+import { PERSOENLICHE_SCHLUESSEL } from './persoenlicherSpeicher.js';
 
 // Datensatz-Format V2 trägt die Iterationszahl im Kopf (V1 = alt, ohne → 100k).
 const TRESOR_MAGIC = 'MALOJA_PLANA_TRESOR_V2';
@@ -38,7 +39,9 @@ export const TRESOR_MIN_PASSPHRASE = 12;
 // Alle persönlichen Stores, die der Tresor schützt (Spec §2). Rohe Strings —
 // bewusst nicht JSON.parse/-stringify, um Serialisierungs-Drift zu vermeiden.
 // Ausnahme: or5_docs wird beim Sammeln mit den IndexedDB-Blobs hydriert.
-export const TRESOR_STORES = ['or5_data', 'or5_docs', 'or5_reminders', 'or5_merkliste', 'or5_contacts'];
+// Die Liste selbst steht in persoenlicherSpeicher.js (eine Quelle, Tresor 2b-UI §1).
+// Dieses Modul darf die Stores als einziges direkt in localStorage anfassen.
+export const TRESOR_STORES = PERSOENLICHE_SCHLUESSEL;
 const DOCS_STORE = 'or5_docs';
 
 // ── base64 ⇄ Bytes (Chiffretext muss als String in localStorage) ──

@@ -7,28 +7,19 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
-import { fremdeListeHandler } from '../hooks/useFremdeListe.js';
 
 const lies = (f) => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
 
-describe('fremdeListeHandler', () => {
-  it('lädt neu, wenn ein anderer Tab genau diese Liste ändert', () => {
-    let stand = ['alt'];
-    const h = fremdeListeHandler('or5_merkliste', () => ['alt', 'aus Tab B'], (v) => { stand = v; });
-    h({ key: 'or5_merkliste' });
-    expect(stand).toEqual(['alt', 'aus Tab B']);
-  });
-
-  it('lädt neu nach localStorage.clear() in einem anderen Tab (key null)', () => {
-    let stand = ['alt'];
-    fremdeListeHandler('or5_reminders', () => [], (v) => { stand = v; })({ key: null });
-    expect(stand).toEqual([]);
-  });
-
-  it('übergeht Änderungen an anderen Schlüsseln', () => {
-    let gesetzt = false;
-    fremdeListeHandler('or5_merkliste', () => [], () => { gesetzt = true; })({ key: 'or5_theme' });
-    expect(gesetzt).toBe(false);
+// Seit Tresor 2b-UI §1 hört der Hook über die Speicher-Schicht. Welche Ereignisse
+// zählen (genau dieser Schlüssel, clear() mit key null, andere Schlüssel nicht), belegt
+// utils/__tests__/persoenlicherSpeicher.test.js › abonnieren — dieselben drei Fälle,
+// die hier bis dahin am eigenen Handler standen.
+describe('useFremdeListe hört über die Speicher-Schicht', () => {
+  it('abonniert genau den Schlüssel und lädt die Liste neu', () => {
+    const src = lies('hooks/useFremdeListe.js');
+    expect(src).toMatch(/import \{ abonnieren \} from '\.\.\/utils\/persoenlicherSpeicher\.js';/);
+    expect(src).toMatch(/return abonnieren\(key, \(\) => ref\.current\.setzen\(ref\.current\.laden\(\)\)\);/);
+    expect(src).not.toMatch(/addEventListener\('storage'/);
   });
 });
 

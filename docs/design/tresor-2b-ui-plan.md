@@ -73,6 +73,11 @@ erzwungener Sicherung, Ausschalten, Fehlerzustände, Texte in 5 Sprachen × Sie/
    Ohne Tresor reicht es 1:1 an localStorage durch. Alle 15 Stellen darauf umstellen.
    Wächter-Test: ausserhalb der Schicht und `secureStore.js` greift kein Code mehr direkt auf
    die fünf Schlüssel zu. Volle Suite grün, Startbündel byte-nah unverändert.
+   *Gebaut 21.12.2026 (Entwurfs-PR, nicht gemergt):* Schicht mit `lesen`, `schreiben`,
+   `entfernen`, `abonnieren`; die Naht für Abschnitt 3 ist `quelle()` in der Schicht.
+   Wächter `src/__tests__/persoenlicherSpeicherWaechter.test.js`. Startbündel 62,96 → 63,21 kB.
+   Bewusst nicht erfasst (ganzer Speicher, keine einzelnen Stores): `storageMonitor.js`
+   (Grössenmessung) und der Löschweg `datenLoeschen.js` — in Abschnitt 2/3 mitdenken.
 2. **Klartext-Ränder schliessen.** Schnappschüsse verschlüsselt (E2), `premigration` und
    `GETEILT_CACHE` in `purgePlaintext`, Dok-Blobs bei aktivem Tresor nur verschlüsselt speichern.
    Tests: nach dem Einschalten findet eine Durchsuchung von localStorage, IndexedDB und Cache

@@ -3,18 +3,19 @@
 // CalendarReminders.jsx nutzt dieselben load/save-Funktionen (eine Quelle der Wahrheit).
 
 import { inDays } from './helpers.js';
+import { lesen, schreiben } from './persoenlicherSpeicher.js';
 
 const STORAGE_KEY = 'or5_reminders';
 
 const todayISO = () => inDays(0);
 
 export const loadReminders = () => {
-  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+  try { return JSON.parse(lesen(STORAGE_KEY) || '[]'); }
   catch { return []; }
 };
 
 export const saveReminders = (reminders) => {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(reminders)); return true; }
+  try { schreiben(STORAGE_KEY, JSON.stringify(reminders)); return true; }
   catch { return false; } // Speicher voll — Misserfolg melden statt still schlucken
 };
 

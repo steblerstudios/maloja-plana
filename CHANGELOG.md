@@ -11,6 +11,19 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 die Versionsnummer + Datum, und `package.json` wird im selben PR angehoben — so
 kommt der Changelog immer mit, nie doppelt.*
 
+### Intern
+- **Tresor 2b-UI, Abschnitt 1: eine Speicher-Schicht für die persönlichen Daten.** Angaben,
+  Dokumentliste, Kalender, Merkliste und Kontakte (`or5_data`, `or5_docs`, `or5_reminders`,
+  `or5_merkliste`, `or5_contacts`) gehen nur noch über `utils/persoenlicherSpeicher.js`
+  (`lesen`, `schreiben`, `entfernen`, `abonnieren`). Ohne Tresor reicht sie 1:1 an localStorage
+  durch, samt `storage`-Ereignis für den Abgleich zwischen Tabs; **für niemanden ändert sich
+  etwas**. Umgestellt: Start und Datenumzug, Auto-Save, Datei- und automatische Sicherung,
+  Schnappschuss vor dem Wiederherstellen, Kalender, Dokument-Fristen, Mitteilungen, Banner,
+  Merkliste, Export-Vorschau, Abgleich zwischen Tabs. Ein Wächter-Test hält fest, dass ausser
+  der Schicht und `secureStore.js` kein Code mehr direkt auf diese Schlüssel zugreift.
+  Grundlage, damit der Tresor die Daten später nur im Arbeitsspeicher halten kann
+  (Plan `docs/design/tresor-2b-ui-plan.md`, Entscheid E1). Startbündel 63,21 kB (+0,26 kB).
+
 ---
 
 ## [0.1.49-beta] — 2026-11-02 (Deploy durch Stebler Studios)

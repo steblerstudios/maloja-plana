@@ -13,23 +13,25 @@
 //
 // Die Sperre nach fremder Änderung (K116) gilt für alle drei: hat ein anderer Tab
 // gespeichert, schreibt dieser Tab nicht mehr zurück. Ebenso die Sperre des Löschwegs
-// (utils/datenLoeschen.js): sie ersetzt `setItem` auf dem Prototyp, darum hier immer
-// `storage.setItem(…)` zur Aufrufzeit, nie eine vorher gemerkte Methode.
+// (utils/datenLoeschen.js): sie ersetzt `setItem` auf dem Prototyp. Geschrieben wird über
+// die Speicher-Schicht (utils/persoenlicherSpeicher.js, Tresor 2b-UI §1); sie schlägt
+// `localStorage.setItem` bei jedem Aufruf frisch nach, nie eine vorher gemerkte Methode.
 // Dazu die Sperre nach einer Wiederherstellung (utils/schreibSperre.js): bis zum Neuladen
 // darf der alte Stand aus dem Speicher den wiederhergestellten nicht überschreiben.
 import { istSchreibGesperrt } from './schreibSperre.js';
+import { schreiben } from './persoenlicherSpeicher.js';
 
 export const AUTOSAVE_RUHE_MS = 5000;
 export const AUTOSAVE_HOECHST_MS = 30000;
 
 // Schreibt, falls etwas offen ist. `zuletzt` hält den zuletzt geschriebenen Stand
 // ({ data, docs }) und rückt nur bei Erfolg vor — bei Fehler versucht es die nächste Runde.
-export function speichereFallsOffen({ storage, data, documents, zuletzt, fremdGeaendert }) {
+export function speichereFallsOffen({ data, documents, zuletzt, fremdGeaendert }) {
   if (fremdGeaendert || istSchreibGesperrt()) return { status: 'gesperrt' };
   if (data === zuletzt.data && documents === zuletzt.docs) return { status: 'unveraendert' };
   try {
-    storage.setItem('or5_data', JSON.stringify(data));
-    storage.setItem('or5_docs', JSON.stringify(documents));
+    schreiben('or5_data', JSON.stringify(data));
+    schreiben('or5_docs', JSON.stringify(documents));
     zuletzt.data = data;
     zuletzt.docs = documents;
     return { status: 'gespeichert' };

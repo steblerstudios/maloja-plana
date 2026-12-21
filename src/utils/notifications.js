@@ -7,6 +7,7 @@
 // Phase 3 (future):  Background sync for periodic reminder checks
 
 import { inDays } from './helpers.js';
+import { lesen } from './persoenlicherSpeicher.js';
 
 // Pfadneutral: unter `/app/` gebaut (BASE_URL), liegt auch der Service Worker dort und
 // gilt nur für diesen Ordner — nie für die Website daneben.
@@ -136,7 +137,7 @@ export const checkOverdueReminders = (t) => {
   if (getNotificationPrefs().overdueReminders === false) return;
 
   try {
-    const reminders = JSON.parse(localStorage.getItem('or5_reminders') || '[]');
+    const reminders = JSON.parse(lesen('or5_reminders') || '[]');
     const today = inDays(0);
     const overdue = reminders.filter(r => !r.done && r.dueDate < today);
 

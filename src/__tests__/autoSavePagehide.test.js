@@ -17,6 +17,13 @@ import {
 
 const lies = (p) => fs.readFileSync(path.resolve(__dirname, '..', p), 'utf8');
 
+// Seit Tresor 2b-UI §1 schreibt speichereFallsOffen über die Speicher-Schicht, die
+// `localStorage` zur Aufrufzeit nachschlägt. Der Ersatz wird darum dort eingesetzt.
+const speichere = ({ storage, ...rest }) => {
+  globalThis.localStorage = storage;
+  return speichereFallsOffen(rest);
+};
+
 const ersatzSpeicher = () => {
   const m = new Map();
   return { m, setItem: (k, v) => m.set(k, String(v)), getItem: (k) => (m.has(k) ? m.get(k) : null) };
@@ -31,7 +38,7 @@ const aufbauen = ({ fremdGeaendert = false } = {}) => {
   const alt = { person: { firstName: 'Alt' } };
   const zuletzt = { data: alt, docs: [] };
   const neu = { person: { firstName: 'Neu' } };
-  const speichern = () => speichereFallsOffen({ storage, data: neu, documents: [], zuletzt, fremdGeaendert });
+  const speichern = () => speichere({ storage, data: neu, documents: [], zuletzt, fremdGeaendert });
   const timer = setInterval(speichern, AUTOSAVE_RUHE_MS);
   const abmelden = beimVerlassenSpeichern(fenster, dokument, speichern);
   return { storage, fenster, dokument, aufraeumen: () => { clearInterval(timer); abmelden(); } };
@@ -92,10 +99,10 @@ describe('B4 · speichereFallsOffen', () => {
     const storage = ersatzSpeicher();
     const data = { a: 1 };
     const zuletzt = { data: null, docs: null };
-    expect(speichereFallsOffen({ storage, data, documents: [], zuletzt, fremdGeaendert: false }).status).toBe('gespeichert');
+    expect(speichere({ storage, data, documents: [], zuletzt, fremdGeaendert: false }).status).toBe('gespeichert');
     expect(zuletzt.data).toBe(data);
     storage.m.clear();
-    expect(speichereFallsOffen({ storage, data, documents: zuletzt.docs, zuletzt, fremdGeaendert: false }).status).toBe('unveraendert');
+    expect(speichere({ storage, data, documents: zuletzt.docs, zuletzt, fremdGeaendert: false }).status).toBe('unveraendert');
     expect(storage.m.size).toBe(0);
   });
 
@@ -103,7 +110,7 @@ describe('B4 · speichereFallsOffen', () => {
     const storage = { setItem: () => { const e = new Error('voll'); e.name = 'QuotaExceededError'; throw e; } };
     const alt = { a: 0 };
     const zuletzt = { data: alt, docs: [] };
-    const r = speichereFallsOffen({ storage, data: { a: 1 }, documents: [], zuletzt, fremdGeaendert: false });
+    const r = speichere({ storage, data: { a: 1 }, documents: [], zuletzt, fremdGeaendert: false });
     expect(r.status).toBe('fehler');
     expect(r.fehler.name).toBe('QuotaExceededError');
     expect(zuletzt.data).toBe(alt);
@@ -113,7 +120,7 @@ describe('B4 · speichereFallsOffen', () => {
     class Speicher { constructor() { this.m = new Map(); } setItem(k, v) { this.m.set(k, v); } }
     const storage = new Speicher();
     Object.getPrototypeOf(storage).setItem = function () {};
-    speichereFallsOffen({ storage, data: { a: 1 }, documents: [], zuletzt: { data: null, docs: null }, fremdGeaendert: false });
+    speichere({ storage, data: { a: 1 }, documents: [], zuletzt: { data: null, docs: null }, fremdGeaendert: false });
     expect(storage.m.size).toBe(0);
   });
 });
@@ -135,7 +142,7 @@ describe('B4 · Höchstwartezeit bei Dauertippen', () => {
     for (let i = 0; i < 31; i++) {
       aufraeumen();
       const data = { n: i };
-      const speichern = () => speichereFallsOffen({ storage, data, documents: [], zuletzt, fremdGeaendert: false });
+      const speichern = () => speichere({ storage, data, documents: [], zuletzt, fremdGeaendert: false });
       const timer = setInterval(speichern, AUTOSAVE_RUHE_MS);
       const hoechst = setTimeout(speichern, hoechstWarteRest(erste, Date.now()));
       aufraeumen = () => { clearInterval(timer); clearTimeout(hoechst); };
@@ -165,6 +172,8 @@ describe('B4 · main.jsx hängt alle drei Auslöser an dieselbe Speicherfunktion
   });
 
   it('schreibt über den echten localStorage zur Aufrufzeit (Löschsperre greift)', () => {
-    expect(effekt).toMatch(/speichereFallsOffen\(\{ storage: localStorage,/);
+    expect(effekt).toMatch(/speichereFallsOffen\(\{ data, documents, zuletzt, fremdGeaendert \}\)/);
+    const util = fs.readFileSync(path.resolve(__dirname, '../utils/autoSave.js'), 'utf8');
+    expect(util).toMatch(/import \{ schreiben \} from '\.\/persoenlicherSpeicher\.js';/);
   });
 });
