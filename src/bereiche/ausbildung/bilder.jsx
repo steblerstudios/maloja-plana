@@ -170,7 +170,7 @@ export const Jahreskalender = ({ palette, tage = [], heuteIso = '', naechster = 
   const kinder = [
     h('rect', { key: 'blatt', x: 10, y: 18, width: 280, height: 226, rx: 6, fill: palette.surface || palette.bg, stroke: palette.border, strokeWidth: 1.5 }),
     ...Array.from({ length: 14 }, (_, i) => h('circle', { key: 'r' + i, cx: 24 + i * 19.3, cy: 18, r: 4, fill: 'none', stroke: palette.mid, strokeWidth: 2 })),
-    h('text', { key: 'jahr', x: 150, y: 42, textAnchor: 'middle', fontSize: 13, fontWeight: 700, fill: palette.text }, String(jahr)),
+    h('text', { key: 'jahr', x: 150, y: 42, textAnchor: 'middle', fontSize: 14, fontWeight: 700, fill: palette.text }, String(jahr)),
   ];
   for (let m = 1; m <= 12; m++) {
     const c = (m - 1) % 3, z = Math.floor((m - 1) / 3), x = 22 + c * 90, y = 52 + z * 47, w = 78;
@@ -178,7 +178,7 @@ export const Jahreskalender = ({ palette, tage = [], heuteIso = '', naechster = 
     const name = new Date(Date.UTC(jahr, m - 1, 15)).toLocaleDateString(locale, { month: 'short', timeZone: 'UTC' }).replace('.', '').toUpperCase();
     kinder.push(
       h('rect', { key: 'm' + m, 'data-monat': m, 'data-vorbei': mVorbei ? 'ja' : 'nein', x, y, width: w, height: 40, rx: 4, fill: mVorbei ? palette.bg : gold, opacity: mVorbei ? 0.6 : 0.18 }),
-      h('text', { key: 'mt' + m, x: x + 6, y: y + 15, fontSize: 13, fontWeight: 700, fill: mVorbei ? palette.mid : palette.text }, name),
+      h('text', { key: 'mt' + m, x: x + 6, y: y + 15, fontSize: 14, fontWeight: 700, fill: mVorbei ? palette.mid : palette.text }, name),
       h('line', { key: 'ml' + m, x1: x + 6, x2: x + w - 6, y1: y + 30, y2: y + 30, stroke: palette.border, strokeWidth: 2 }));
     // Feiertage an aufeinanderfolgenden Tagen (Weihnachten und Stephanstag, Karfreitag und Ostermontag) lägen übereinander:
     // dann rückt der spätere Punkt so weit nach rechts, dass beide ganz zu sehen sind (Reihenfolge bleibt, Lage ungefähr).

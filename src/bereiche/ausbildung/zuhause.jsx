@@ -4,7 +4,7 @@ import { bereichFillColor } from '../../data/lebensbereiche.js';
 import { CHAPTER_KEYS } from '../../config/constants.js';
 import { BRANCHENLOHN } from '../../data/branchenLohn.js';
 import { LOHN_REFERENZ } from '../../data/lohnEinordnung.js';
-import { zahl, betrag } from '../../utils/geld.js';
+import { zahl, betrag, PROZENT } from '../../utils/geld.js';
 import { linkStil, auswahlStil } from '../../components/PrimaryButton.jsx';
 import { lohnLage, lohnLageWert, lohnBasisHinweis, LohnMindestlohnZeilen, LohnSoGerechnet } from '../../components/LohnEinordnung.jsx';
 import { Belege } from '../../components/Belege.jsx';
@@ -269,7 +269,7 @@ export const AusbildungZuhause = ({ palette, t, ausbildung, allData, onNavigate,
     h('div', { style: { display: 'flex', gap: space.xs + 'px ' + space.lg + 'px', flexWrap: 'wrap', marginTop: space.sm + 'px' } },
       String(d.jobTitle || '').trim() && kleineZahl(feldName(t, 'jobTitle'), String(d.jobTitle).trim(), 'funktion'),
       seit && kleineZahl(feldName(t, 'employmentStart'), seit, 'seit'),
-      pensum && kleineZahl(t('instrumente.pensum'), zahl(pensum.stunden, { hoechstens: 1 }) + ' ' + t('instrumente.stunden') + ' · ≈ ' + pensum.prozent + ' %', 'pensum')),
+      pensum && kleineZahl(t('instrumente.pensum'), zahl(pensum.stunden, { hoechstens: 1 }) + ' ' + t('instrumente.stunden') + ' · ≈ ' + pensum.prozent + PROZENT, 'pensum')),
     formular());
 
   // 2 · Erklärungen am Bild (<details> wie bei Wohnen und Behörden)

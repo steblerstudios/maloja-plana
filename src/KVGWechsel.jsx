@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { text, weight, space, radius, leading } from './config/tokens.js';
 import { addTodo } from './utils/merkliste.js';
 import { werktagAmOderDavor } from './utils/fristen.js';
-import { AblaufContainer, AblaufStep, AblaufLink, FristButton, AblaufFooter, ablaufStyles, useAblaufStand, ablaufTextFarbe, AblaufWarnung } from './AblaufSchale.jsx';
+import { AblaufContainer, AblaufStep, AblaufLink, FristButton, AblaufFooter, ablaufStyles, useAblaufStand, AblaufWarnung } from './AblaufSchale.jsx';
 import { hinweisZeichen, erledigtZeichen } from './IconSystem.jsx';
 import { GlossarText } from './GlossarBegriff.jsx';
 import { useVorlaeufig } from './hooks/vorlaeufigContext.js';

@@ -78,7 +78,7 @@ describe('Bauplan Finanzen · jedes Bild einmal in der Szene', () => {
     const offen = szene(DEMO_DATA, 'steuern');
     expect(offen).toContain('data-teil="ring-unter-steuern"');
     expect(offen).toContain('So viel Einkommenssteuer im Jahr, grob geschätzt');
-    expect(offen).toContain('Eine Münze = 1 %');
+    expect(offen).toContain('Eine Münze = 1\u202f%');
   });
   it('Hauptzahlen stehen unter bzw. neben ihrem Bild (Regel «Zahl»)', () => {
     expect(html.indexOf('data-instrument-zahl="lohn"')).toBeGreaterThan(html.indexOf('data-bild="muenz-lohn"'));
@@ -237,8 +237,8 @@ describe('Bauplan Finanzen · Varianten wie Wohnen', () => {
     const prozent = (html) => Number(html.match(/data-bild="steuer-muenzen" data-prozent="(\d+)"/)[1]);
     const tief = probe(4000), hoch = probe(9000);
     expect(prozent(hoch)).toBeGreaterThan(prozent(tief));
-    expect(hoch).toContain('CHF 5’035');
-    expect(tief).toContain('CHF 35');
+    expect(hoch).toContain('CHF\u00a05’035');
+    expect(tief).toContain('CHF\u00a035');
     expect(hoch).toContain('Zurück auf den heutigen Lohn');
     expect(szene(DEMO_DATA)).not.toContain('Zurück auf den heutigen Lohn');
     expect(DEMO_DATA.finanzen.monthlyIncome).toBe('6200');
