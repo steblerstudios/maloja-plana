@@ -205,7 +205,7 @@ export default {
   },
   umzug: {
     fristVorbei: 'The 14 days ended on {date}. Register right away anyway — the commune will tell you what applies now.',
-    fristHinweis: 'Register by {date} at the latest — 14 days after the move (Register Harmonisation Act, RHG Art. 11).',
+    fristHinweis: 'As a rule, register by {date} — 14 days after the move (RHG Art. 11). The canton and municipality set out how registration works.',
     fristLabel: 'Moving date',
     quelle: 'Sources: [[RHG Art. 11|https://www.fedlex.admin.ch/eli/cc/2006/619/de#art_11]], [[OR Art. 266c|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_266_c]], [[AIG Art. 37|https://www.fedlex.admin.ch/eli/cc/2007/758/de#art_37]] (German text where no English exists, checked September 2026).',
     title: 'Moving home',
@@ -222,7 +222,7 @@ export default {
     step2Text: 'In Switzerland you register with your new municipality within 14 days of moving, and deregister from the old one. Bring an ID and your tenancy agreement.',
     step2Text_gemeinde: 'You stay in the same municipality — there is no real deregistration and registration. Just report your new address to the residents\' office within 14 days. Bring an ID and your tenancy agreement.',
     step2Text_kanton: 'You change municipality within the same canton: deregister from the old one, register with the new one — within 14 days. Bring an ID and your tenancy agreement.',
-    step2Text_extra: 'You move to a different canton: deregister from the old municipality, register in the new canton — within 14 days. Bring an ID and your tenancy agreement. If you hold a short-term or residence permit (L or B), moving to another canton first requires a permit from the new canton (Foreign Nationals and Integration Act, AIG Art. 37).',
+    step2Text_extra: 'You move to a different canton: deregister from the old municipality, register in the new canton — within 14 days. Bring an ID and your tenancy agreement. If you hold a short-term or residence permit (L or B), moving to another canton first requires a permit from the new canton. With a B permit you are entitled to it if you are not unemployed and there are no grounds for revocation (Foreign Nationals and Integration Act, AIG Art. 37).',
     changes_gemeinde: 'Canton, tax office and health-insurance premium region stay the same — apart from the address, little changes.',
     changes_kanton: 'The canton stays, but the new municipality may have a different tax rate, and your health-insurance premium region may change. Both are worth checking.',
     changes_extra: 'A different canton means new cantonal taxes, often a different health-insurance premium (new region), and re-registering vehicles and licence plates. Check the premium and taxes for the new canton.',
@@ -259,7 +259,7 @@ export default {
     step4Title: '4 · Cancel the old flat',
     step4Text: 'If you rent: give notice on the old flat in good time. You find a template in the letter templates.',
     step4Link: 'To the tenancy cancellation',
-    footerFrist: 'Federal law sets the 14-day deadline (RHG Art. 11); how registration works in detail is up to the canton and municipality. When in doubt, ask there.',
+    footerFrist: 'The federal government requires the cantons to make people register within 14 days of moving (RHG Art. 11). The details are set by the canton and municipality. When in doubt, ask there.',
   },
   unfallKrankheit: {
     quelle: 'Sources: [[UVG Art. 45|https://www.fedlex.admin.ch/eli/cc/1982/1676_1676_1676/de#art_45]], [[KVG Art. 8|https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de#art_8]] (German text where no English exists, checked September 2026).',

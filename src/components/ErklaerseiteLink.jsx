@@ -21,6 +21,9 @@ export const ERKLAERSEITE = {
   ergaenzungsleistungen: '/ergaenzungsleistungen/',
   alv: '/arbeitslosigkeit/',
   pensionierung: '/ahv-pensionierung/',
+  // 08.12.2026: Hintergrundseite «Umziehen» am Ablauf Umzug; Zusammenziehen springt auf ihren Teil 8.
+  umzug: '/umziehen/',
+  zusammenziehen: '/umziehen/#zusammenziehen',
   // 07.12.2026: «Kinder und Geld» spiegelt den EO-Rechner und drei Abläufe; die Trennung springt zum Teil Unterhalt.
   // Die Heirat nicht: sie gehört nicht zum Zuschnitt (Entscheid Stebler Studios 06.12.2026).
   eo: '/familie/',
@@ -92,7 +95,12 @@ export const ZUM_VERSTEHEN = {
     karten: [[ATLAS + 'kinderzulage', 'Kinderzulage'], [ATLAS + 'geburt', 'Geburts- und Adoptionszulage'], [ATLAS + 'kita', 'Abzug für Kinderbetreuung'], [ATLAS + 'alimente', 'Alimentenbevorschussung']],
   },
   // Wohnen: Miete und Leerwohnungen stehen seit 20.11.2026 als Bilder im Kapitel (Dreier-Set, bereiche/wohnen/zuhause.jsx).
-  wohnen: { seiten: [], karten: [] },
+  // 08.12.2026 (Entscheid Stebler Studios, Konzept Umziehen Frage 4): trotzdem auch unten als Link, damit die
+  // Leerwohnungsziffer einen Weg aus der App hat. Dazu die Erklärseite; «Mieten» kommt aus der eigenen Sitzung dazu.
+  wohnen: {
+    seiten: [['/umziehen/', 'Umziehen']],
+    karten: [[ATLAS + 'miete', 'Miete 3 Zimmer'], [ATLAS + 'leer', 'Leerwohnungsziffer']],
+  },
   finanzen: {
     seiten: [['/sozialhilfe/', 'Sozialhilfe'], ['/steuern/', 'Steuern'], ['/schulden/', 'Schulden und Betreibung']],
     karten: [[ATLAS + 'steuer', "Steuern bei 80'000 Fr. Lohn"], [ATLAS + 'sozialhilfe', 'Sozialhilfequote'], [ATLAS + 'betreibungen', 'Zahlungsbefehle']],

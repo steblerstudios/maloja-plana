@@ -23,13 +23,14 @@ describe('Werkzeuge verlinken ihre Erklärseite', () => {
   // Seit 06.12.2026: vier App-Seiten (Schulden, Mahnung, Zahlungsbefehl, Selbst mahnen) teilen /schulden/, dazu der
   // Betreibungsauszug; drei App-Seiten teilen «Krank oder verunfallt» (Gesundheit, 06.12.2026); der Ablauf Todesfall führt auf
   // die Hintergrundseite /todesfall/ (07.12.2026); «Kinder und Geld» spiegelt EO-Rechner und drei Abläufe, die
-  // Trennung mit Sprungmarke /familie/#unterhalt (07.12.2026).
+  // Trennung mit Sprungmarke /familie/#unterhalt (07.12.2026); Umzug und Zusammenziehen führen auf /umziehen/ (08.12.2026).
   it('Werkzeuge und Abläufe, je eine Erklärseite, die es gibt', () => {
     expect(ERKLAERSEITE).toEqual({ sozialhilfe: '/sozialhilfe/', tax: '/steuern/', premium: '/praemienverbilligung/', praemien: '/krankenkasse/', ergaenzungsleistungen: '/ergaenzungsleistungen/', alv: '/arbeitslosigkeit/', pensionierung: '/ahv-pensionierung/',
       vorsorge: '/drei-saeulen/', unfallkrankheit: '/krank-oder-verunfallt/', iv: '/krank-oder-verunfallt/', kvg: '/krank-oder-verunfallt/',
       schulden: '/schulden/', mahnung: '/schulden/', betreibung: '/schulden/', selbstmahnen: '/schulden/#selbst-mahnen', betreibungsauszug: '/schulden/#register',
       todesfall: '/todesfall/', vorsorgeauftrag: '/vorsorgeauftrag/',
-      eo: '/familie/', kind: '/familie/', adoption: '/familie/', trennung: '/familie/#unterhalt' });
+      eo: '/familie/', kind: '/familie/', adoption: '/familie/', trennung: '/familie/#unterhalt',
+      umzug: '/umziehen/', zusammenziehen: '/umziehen/#zusammenziehen' });
     for (const ziel of Object.values(ERKLAERSEITE)) {
       const [pfad, anker] = ziel.split('#');
       const datei = path.resolve(process.cwd(), 'public', pfad.slice(1), 'index.html');
@@ -42,7 +43,8 @@ describe('Werkzeuge verlinken ihre Erklärseite', () => {
     ['UnfallKrankheit.jsx', 'unfallkrankheit'], ['IvVerfahren.jsx', 'iv'], ['KVGLeistungen.jsx', 'kvg'],
     ['SchuldenManager.jsx', 'schulden'], ['MahnungErhalten.jsx', 'mahnung'], ['BetreibungErhalten.jsx', 'betreibung'], ['SelbstMahnen.jsx', 'selbstmahnen'], ['BetreibungsAuszug.jsx', 'betreibungsauszug'],
     ['Todesfall.jsx', 'todesfall'], ['Vorsorgeauftrag.jsx', 'vorsorgeauftrag'],
-    ['EOrechner.jsx', 'eo'], ['KindBekommen.jsx', 'kind'], ['Adoption.jsx', 'adoption'], ['Trennung.jsx', 'trennung']])(
+    ['EOrechner.jsx', 'eo'], ['KindBekommen.jsx', 'kind'], ['Adoption.jsx', 'adoption'], ['Trennung.jsx', 'trennung'],
+    ['UmzugAblauf.jsx', 'umzug'], ['Zusammenziehen.jsx', 'zusammenziehen']])(
     '%s zeigt den Link', (datei, view) => {
       expect(quelle(datei)).toContain(`ErklaerseiteLink, { palette, t, view: '${view}' }`);
     });
@@ -116,10 +118,10 @@ describe('Werkzeuge verlinken ihre Erklärseite', () => {
       const alle = Object.values(ZUM_VERSTEHEN);
       for (const [href] of alle.flatMap((z) => z.seiten)) expect(fs.existsSync(path.resolve(process.cwd(), 'public', href.slice(1), 'index.html')), href).toBe(true);
       const karten = alle.flatMap((z) => z.karten);
-      // Wohnen seit 20.11.2026 ohne Atlas-Links: Miete und Leerwohnungen stehen als Bilder im Kapitel (Dreier-Set).
+      // Wohnen: Miete und Leerwohnungen seit 08.12.2026 zusätzlich als Link (Entscheid Konzept Umziehen, Frage 4).
       // Gesundheit seit 07.12.2026 mit vier Karten, Finanzen seit 21.12.2026 mit den Zahlungsbefehlen, Basis seit
       // 07.12.2026 mit Geburts-/Adoptionszulage und Alimenten.
-      expect(karten.length).toBe(15);
+      expect(karten.length).toBe(17);
       for (const [href, name] of karten) expect(kopf(href.split('#')[1]), href).toBe(name);
     });
 
@@ -141,10 +143,13 @@ describe('Werkzeuge verlinken ihre Erklärseite', () => {
       expect(html).toContain('href="/kantonsatlas/#karte-el"');
     });
 
-    // Seit 20.11.2026 zeigt das Kapitel Wohnen Miete und Leerwohnungen selbst (Dreier-Set): keine Zeile, keine leere Sektion.
-    it('Wohnen: keine Links mehr, und keine leere Sektion', () => {
+    // Seit 20.11.2026 zeigt das Kapitel Wohnen Miete und Leerwohnungen selbst (Dreier-Set). Seit 08.12.2026 stehen
+    // sie unten trotzdem als Link (Entscheid Stebler Studios), dazu die Erklärseite «Umziehen».
+    it('Wohnen: Umziehen und zwei Karten, auch die Leerwohnungsziffer', () => {
       const html = renderToStaticMarkup(React.createElement(ZumVerstehen, { palette: LIGHT_PALETTE, t, kapitel: 'wohnen' }));
-      expect(html).toBe('');
+      expect(html).toContain('href="/umziehen/"');
+      expect(html).toContain('href="/kantonsatlas/#karte-miete"');
+      expect(html).toContain('href="/kantonsatlas/#karte-leer"');
     });
   });
 
