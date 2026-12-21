@@ -492,7 +492,7 @@ export const SEITEN = [
         absaetze: [
           'If pensions and assets are not enough for the bare necessities, <strong>supplementary benefits</strong> come into question. They are a legal entitlement, not social assistance.',
           'Anyone who draws the full old-age pension or receives supplementary benefits, lives in Switzerland and permanently depends on other people’s help in daily life, for example to dress, wash or eat, can receive a <strong>helplessness allowance</strong> from the AHV if the helplessness has lasted without interruption for at least six months and there is no entitlement to a helplessness allowance from accident or military insurance. It does not depend on income or assets (Art. 43bis AHVG, leaflet 3.01).',
-          'With the <strong>pension fund</strong>, you choose between a pension and a lump sum. By law you can take a quarter as a lump sum, more only if the fund’s regulations allow it; married people need written consent (Art. 37 and 37a BVG). The deadline for choosing is in the regulations; once the lump sum has been paid out, it cannot be undone. Seek advice early.',
+          'With the <strong>pension fund</strong>, you choose between a pension and a lump sum. By law you can take a quarter as a lump sum, more only if the fund’s regulations allow it; married people need written consent (Art. 37 and 37a BVG). The deadline for choosing is in the regulations; once the lump sum has been paid out, it cannot be undone. Ask your pension fund early; for tax questions, your canton’s tax administration can help.',
         ],
       },
     ],
@@ -533,10 +533,10 @@ export const SEITEN = [
     pfad: 'drei-saeulen',
     titel: 'Pension provision: the three pillars',
     beschreibung:
-      'How the AHV, the pension fund and pillar 3a fit together, what happens to the money when you change jobs, when you can access it and what you have to do yourself. No amounts.',
+      'How the AHV, the pension fund and pillar 3a fit together, what happens to the money when you change jobs and what you have to do yourself. No amounts.',
     brotkrume: 'The three pillars',
     vorspann:
-      'Besides the AHV, the first pillar, there are two more: the pension fund as the second pillar and the voluntary pillar 3a as the third. In both, money that belongs to you builds up over the years. It does not simply disappear, but it can be left lying or forgotten, for example after a change of job. This page shows how the three pillars fit together and at which points you need to act yourself.',
+      'Besides the AHV, the first pillar, there are two more: the pension fund as the second pillar and the voluntary pillar 3a as the third. In both, money you are entitled to builds up over the years. But it can be left lying or forgotten, for example after a change of job. This page shows how the three pillars fit together and at which points you need to act yourself.',
     abschnitte: [
       {
         titel: 'Three pillars, three tasks',
@@ -551,14 +551,14 @@ export const SEITEN = [
           'Employees whose salary with one employer is above the <strong>entry threshold</strong> are compulsorily insured in a pension fund (Art. 2 para. 1 BVG). Death and disability are insured from 1 January after the seventeenth birthday, old age from 1 January after the twenty-fourth birthday (Art. 7 para. 1 BVG). Exceptions include short fixed-term jobs and a side job alongside an insured main occupation (Art. 1j BVV 2).',
           'It is not your whole salary that is insured, but the <strong>coordinated salary</strong>: the part of the salary that the law requires to be insured as a minimum (Art. 8 BVG). Many pension funds insure more; what applies to you is set out in your fund’s regulations.',
           'If you have several jobs and earn below the threshold in each, you may be able to insure yourself voluntarily (Art. 46 BVG). Self-employed people are not compulsorily insured but can insure themselves voluntarily (Art. 4 and 44 BVG).',
-          'The fund must inform you every year, among other things about your benefit entitlements, the coordinated salary, the contribution rate and your retirement assets (Art. 86b para. 1 let. a BVG). This document is usually called the <strong>pension certificate</strong>. It is worth taking a quick look at it every year.',
+          'The fund must inform you every year, among other things about your benefit entitlements, the coordinated salary, the contribution rate and your retirement assets (Art. 86b para. 1 let. a BVG). This document is usually called the <strong>pension certificate</strong>. It shows you, for example, how much your retirement assets are and often also whether a buy-in is possible.',
         ],
       },
       {
         titel: 'Changing or losing your job: what happens to the money',
         absaetze: [
           'If you leave a pension fund, you receive a <strong>vested benefit</strong>, that is, the assets you have saved (Art. 2 para. 1 FZG). If you join a new pension fund, it is transferred there (Art. 3 para. 1 FZG).',
-          'If there is no new fund, you must tell the old one where the money should go (Art. 4 para. 1 FZG): to a <strong>vested benefits account</strong>, a savings account only for this money, or into a vested benefits policy (Art. 10 para. 1 FZV). Without your notice, the fund transfers the money no earlier than six months and no later than two years after you leave to the <strong>Substitute Pension Fund</strong>, a foundation provided for by law (Art. 4 para. 2 FZG). If you later join a pension fund again, you must report this so that your vested benefits are transferred there (Art. 4 para. 2bis FZG).',
+          'If there is no new fund, you must tell the old one where the money should go (Art. 4 para. 1 FZG): to a <strong>vested benefits account</strong>, a savings account only for this money, or into a vested benefits policy (Art. 10 para. 1 FZV). Without your notice, the fund transfers the money no earlier than six months and no later than two years after you leave to the <strong>Substitute Pension Fund</strong>, the Stiftung Auffangeinrichtung BVG (Art. 4 para. 2 FZG). If you later join a pension fund again, you must report this so that your vested benefits are transferred there (Art. 4 para. 2bis FZG).',
           'If you are unemployed and receive daily allowances, you are insured against death and disability through the Substitute Pension Fund, provided the insured daily wage is above a statutory threshold (Art. 2 para. 3 and Art. 60 para. 2 let. e BVG; Ordinance on Compulsory Occupational Pension Provision for Unemployed Persons, Art. 1 para. 1). Nothing is credited for old age during this time; your existing assets stay in the vested benefits account and earn interest. Retirement provision can be continued voluntarily (Art. 47 para. 1 BVG).',
           'If you leave the pension fund after your fifty-eighth birthday because your employer terminated your employment, you can ask to remain insured with your previous fund. The regulations may allow this from your fifty-fifth birthday (Art. 47a paras. 1 and 7 BVG).',
           'If you have lost track of old accounts, the <strong>Central Office 2nd Pillar</strong> can help. It collects reports from pension funds and vested benefits institutions and gives you information on request (Art. 24a and 24d para. 4 FZG).',
@@ -580,7 +580,7 @@ export const SEITEN = [
           'If you keep working after reference age, you can continue paying in for at most five more years (Art. 7 para. 3 BVV 3).',
           'If you did not pay in the full amount in a given year, you can make up for it under certain conditions. This goes back up to ten years, but only for years in which you had earned income and could have paid in. You must pay the full amount in the current year and submit a written application. If you have already drawn the pillar 3a retirement benefit, it is no longer possible (Art. 7a and 7b BVV 3). Only gaps from the year two thousand and twenty-five onwards can be made up (transitional provision of the BVV 3 for this amendment).',
           'The money is paid out no earlier than five years before reference age. It becomes due at reference age, or up to five years later if you are still in gainful employment (Art. 3 para. 1 BVV 3).',
-          'Earlier withdrawal is only possible for certain reasons. You receive a full disability pension from the IV and have not insured the disability risk. You leave Switzerland for good, become self-employed and are no longer compulsorily insured, or your assets are very small. You switch to a different self-employed activity. You need the money for an owner-occupied home, including to repay a mortgage; this is possible at most every five years (Art. 3 paras. 2–4 BVV 3). For married people, an early withdrawal requires written consent (Art. 3 para. 6 BVV 3). For a buy-in to the pension fund, you can transfer the money there (Art. 3a para. 1 let. a BVV 3).',
+          'Earlier withdrawal is only possible for one of these reasons. First: you receive a full disability pension from the IV and have not insured the disability risk. Second: you leave Switzerland for good. Third: you become self-employed and are no longer compulsorily insured. Fourth: your assets are very small. Fifth: you switch to a different self-employed activity. Sixth: you need the money for an owner-occupied home, including to repay a mortgage; this is possible at most every five years (Art. 3 paras. 2–4 BVV 3). For married people, an early withdrawal requires written consent (Art. 3 para. 6 BVV 3). For a buy-in to the pension fund, you can transfer the money there (Art. 3a para. 1 let. a BVV 3).',
         ],
       },
       {
@@ -589,7 +589,7 @@ export const SEITEN = [
           'Pensions from the pension fund and pillar 3a are income. They are taxed together with your other income (Art. 22 para. 1 DBG, Art. 7 para. 1 StHG).',
           'A lump sum is taxed separately from other income, for the year of payment; at federal level at one fifth of the ordinary rate (Art. 38 DBG). The cantons also tax it on its own (Art. 11 para. 3 StHG); each canton decides how much (Art. 1 para. 3 StHG).',
           'With the pension fund, you can ask for a quarter of your retirement assets as a lump sum; more only if the regulations provide for it (Art. 37 para. 2 and para. 4 let. a BVG). The regulations may set a deadline by which you must give notice of a lump-sum withdrawal (Art. 37 para. 4 let. b BVG). If you are married or in a registered partnership, your spouse’s or partner’s written consent is required (Art. 37a para. 1 BVG). A lump sum can be drawn in at most three steps (Art. 13a para. 2 BVG).',
-          'By law, you can draw the pension fund’s retirement benefit early from your sixty-third birthday and defer it until your seventieth (Art. 13 para. 2 BVG); the regulations can usually allow it from your fifty-eighth birthday (Art. 1i BVV 2). Money in a vested benefits account is paid out no earlier than five years before reference age (Art. 16 para. 1 FZV). Once a lump sum has been paid out, it cannot be undone. Get advice early.',
+          'By law, you can draw the pension fund’s retirement benefit early from your sixty-third birthday and defer it until your seventieth (Art. 13 para. 2 BVG); the regulations can usually allow it from your fifty-eighth birthday (Art. 1i BVV 2). Money in a vested benefits account is paid out no earlier than five years before reference age (Art. 16 para. 1 FZV). Once a lump sum has been paid out, it cannot be undone. Ask your pension fund early by when you have to decide; for tax questions, your canton’s tax administration can help.',
         ],
       },
     ],
@@ -597,7 +597,7 @@ export const SEITEN = [
       {
         frage: 'How do I find forgotten money from a former pension fund?',
         antwort:
-          'Ask the Central Office 2nd Pillar. It is part of the BVG Guarantee Fund and tells you with which pension funds or vested benefits institutions assets are registered in your name (Art. 24d para. 4 FZG). The link is below under sources.',
+          'Ask the Central Office 2nd Pillar. It is part of the BVG Guarantee Fund and tells you with which pension funds or vested benefits institutions assets are registered in your name (Art. 24d para. 4 FZG). You then claim the money from that institution; the Central Office itself does not manage any money. The link is below under sources.',
       },
       {
         frage: 'I am self-employed. Do I have a pension fund?',

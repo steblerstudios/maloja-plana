@@ -452,3 +452,19 @@ späten Änderungen noch nicht (Entwürfe, ungeprüft).
   Eintrag gilt das gemeinsame. **Noch nicht umgesetzt:** eigener Schritt nach PR #953, weil er den
   gemeinsamen Generator (`build-seiten.mjs`) und die Tests aller Seiten betrifft. Die Vorsorge-Seite
   bekommt dann «Dezember 2026».
+
+## Nachtrag · 21.12.2026 · Übersetzungen nachgeführt
+
+Die fr/it/en/rm-Entwürfe tragen jetzt die späten deutschen Änderungen (Rechts- und Barrierefreiheits-Prüfung
+vom 07.12.):
+- Einleitung: «Geld, auf das Sie Anspruch haben» statt «Geld, das Ihnen gehört / geht nicht verloren».
+- Vorsorgeausweis: was darauf steht, statt «lohnt sich, jedes Jahr hineinzuschauen».
+- Auffangeinrichtung mit Namen statt «vom Gesetz vorgesehene Stiftung» (fr/it amtliche Namen; rm mit dem
+  deutschen Namen, weil es keinen amtlichen rätoromanischen gibt).
+- Säule 3a, früher Bezug: «Erstens … Sechstens» wie im Deutschen.
+- Rente oder Kapital und AHV-Seite Teil 5: Pensionskasse und kantonale Steuerverwaltung statt «Lassen Sie
+  sich früh beraten».
+- Häufige Frage 1: «Die Zentralstelle selbst verwaltet kein Geld» ergänzt.
+- Kurzbeschreibung: «wann Sie an das Geld kommen» gestrichen, wie im Deutschen.
+
+Weiterhin Entwürfe ohne menschliche Gegenlesung (`freigegeben: false`, noindex). Tests: 637 Dateien grün.
