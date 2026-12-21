@@ -378,7 +378,7 @@ export default {
     footerNote: 'Le deuil prend du temps, et la plupart des démarches peuvent attendre. Un service de conseil ou l’entreprise de pompes funèbres aide à garder une vue d’ensemble. Ceci est une orientation, pas un conseil juridique.',
   },
   pflege: {
-    quelle: 'Sources : [[LAVS art. 29septies|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/fr#art_29_septies]], [[LAPG art. 16n|https://www.fedlex.admin.ch/eli/cc/1952/1021_1046_1050/fr#art_16_n]], [[CO art. 329h|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/fr#art_329_h]], [[LAI art. 42ter|https://www.fedlex.admin.ch/eli/cc/1959/827_857_845/fr#art_42_ter]], [[LAVS art. 43bis|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/fr#art_43_bis]] (vérifié en septembre 2026 · art. 42ter/43bis vérifiés en octobre 2026).',
+    quelle: 'Sources : [[LAVS art. 29septies|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/fr#art_29_septies]], [[LAPG art. 16n|https://www.fedlex.admin.ch/eli/cc/1952/1021_1046_1050/fr#art_16_n]], [[CO art. 329h|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/fr#art_329_h]], [[CO art. 329i|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/fr#art_329_i]], [[CO art. 336c|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/fr#art_336_c]], [[LAI art. 42ter|https://www.fedlex.admin.ch/eli/cc/1959/827_857_845/fr#art_42_ter]], [[LAVS art. 43bis|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/fr#art_43_bis]] (vérifié en septembre 2026 · art. 42ter/43bis vérifiés en octobre 2026 · CO art. 329i/336c vérifiés en décembre 2026).',
     title: 'Aider un proche',
     intro: 'Les soins prodigués en silence passent souvent inaperçus — pourtant des droits existent, que beaucoup ne demandent jamais. Un aperçu : bonification de rente, indemnité, soutien.',
     step1Title: '1 · Bonification pour tâches d’assistance (AVS)',
@@ -401,6 +401,7 @@ export default {
     },
     step2Title: '3 · Indemnité de prise en charge (APG)',
     step2Text: 'Soigner un enfant gravement malade ou accidenté donne droit à un congé de prise en charge payé, indemnisé par les allocations pour perte de gain (APG). Pour un membre adulte de la famille ou la ou le partenaire, il n’y a pas d’APG, mais un congé payé par l’employeur : au plus trois jours par événement et dix jours par an (CO art. 329h).',
+    step2Urlaub: 'Congé de prise en charge d’un enfant : la personne salariée qui a droit à cette allocation APG peut prendre un congé de 14 semaines au plus, dans un délai-cadre de 18 mois dès le premier jour indemnisé. Si les deux parents sont salariés, chacun a droit à sept semaines au plus ; ils peuvent répartir le congé autrement. Le congé peut être pris en une fois ou sous forme de journées ; l’employeur doit être informé sans délai (CO art. 329i). Après le temps d’essai, l’employeur ne peut pas résilier le contrat pendant ce temps, au plus pendant six mois dès le début du délai-cadre (CO art. 336c al. 1 let. cquater).',
     step2Link: 'Voir les allocations pour perte de gain (APG)',
     step3Title: '4 · Allocation pour impotent de la personne aidée',
     step3Text: 'Si la personne aidée a régulièrement besoin d’aide au quotidien, elle peut avoir droit à une allocation pour impotent — indépendamment du revenu. Elle aide à financer les soins nécessaires.',

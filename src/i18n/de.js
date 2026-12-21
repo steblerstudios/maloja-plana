@@ -381,7 +381,7 @@ export default {
     footerNote: 'Trauer braucht Zeit, und die meisten Schritte haben Aufschub. Eine Beratungsstelle oder das Bestattungsinstitut hilft beim Überblick. Dies ist Orientierung, keine Rechtsberatung.',
   },
   pflege: {
-    quelle: 'Quellen: [[AHVG Art. 29septies|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de#art_29_septies]], [[EOG Art. 16n|https://www.fedlex.admin.ch/eli/cc/1952/1021_1046_1050/de#art_16_n]], [[OR Art. 329h|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_329_h]], [[IVG Art. 42ter|https://www.fedlex.admin.ch/eli/cc/1959/827_857_845/de#art_42_ter]], [[AHVG Art. 43bis|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de#art_43_bis]] (geprüft im September 2026 · Art. 42ter/43bis geprüft im Oktober 2026).',
+    quelle: 'Quellen: [[AHVG Art. 29septies|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de#art_29_septies]], [[EOG Art. 16n|https://www.fedlex.admin.ch/eli/cc/1952/1021_1046_1050/de#art_16_n]], [[OR Art. 329h|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_329_h]], [[OR Art. 329i|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_329_i]], [[OR Art. 336c|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_336_c]], [[IVG Art. 42ter|https://www.fedlex.admin.ch/eli/cc/1959/827_857_845/de#art_42_ter]], [[AHVG Art. 43bis|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de#art_43_bis]] (geprüft im September 2026 · Art. 42ter/43bis geprüft im Oktober 2026 · OR Art. 329i/336c geprüft im Dezember 2026).',
     title: 'Angehörige pflegen',
     intro: 'Pflege, die still geleistet wird, bleibt oft unbeachtet — dabei bestehen Ansprüche, die vielen unbekannt sind. Hier ein Überblick: Rentengutschrift, Entschädigung, Entlastung.',
     step1Title: '1 · Betreuungsgutschrift der AHV',
@@ -404,6 +404,7 @@ export default {
     },
     step2Title: '3 · Betreuungsentschädigung (EO)',
     step2Text: 'Für die Pflege eines schwer kranken oder verunfallten Kindes gibt es bezahlten Betreuungsurlaub, entschädigt über die Erwerbsersatzordnung (EO). Für ein erwachsenes Familienmitglied oder die Lebenspartnerin bzw. den Lebenspartner gibt es keine EO, aber bezahlten Urlaub von der Arbeitgeberin oder dem Arbeitgeber: höchstens drei Tage je Ereignis und zehn Tage im Jahr (OR Art. 329h).',
+    step2Urlaub: 'Betreuungsurlaub für ein Kind: Wer Anspruch auf diese EO-Entschädigung hat und angestellt ist, darf höchstens 14 Wochen Urlaub nehmen, innerhalb von 18 Monaten ab dem ersten Taggeld. Sind beide Eltern angestellt, hat jeder Elternteil Anspruch auf höchstens sieben Wochen; sie können den Urlaub anders aufteilen. Er kann am Stück oder tageweise bezogen werden; die Arbeitgeberin oder der Arbeitgeber ist unverzüglich zu informieren (OR Art. 329i). Nach der Probezeit darf in dieser Zeit nicht gekündigt werden, längstens sechs Monate ab Beginn der 18 Monate (OR Art. 336c Abs. 1 Bst. cquater).',
     step2Link: 'Erwerbsersatz (EO) ansehen',
     step3Title: '4 · Hilflosenentschädigung der gepflegten Person',
     step3Text: 'Braucht die gepflegte Person im Alltag regelmässig Hilfe, hat sie allenfalls Anspruch auf eine Hilflosenentschädigung — unabhängig vom Einkommen. Sie hilft mit, die nötige Betreuung zu finanzieren.',

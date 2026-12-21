@@ -529,7 +529,7 @@ export default {
   },
   pflege: {
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-    quelle: 'Quellen: [[AHVG Art. 29septies|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de#art_29_septies]], [[EOG Art. 16n|https://www.fedlex.admin.ch/eli/cc/1952/1021_1046_1050/de#art_16_n]], [[OR Art. 329h|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_329_h]], [[IVG Art. 42ter|https://www.fedlex.admin.ch/eli/cc/1959/827_857_845/de#art_42_ter]], [[AHVG Art. 43bis|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de#art_43_bis]] (geprüft im September 2026 · Art. 42ter/43bis geprüft im Oktober 2026).',
+    quelle: 'Quellen: [[AHVG Art. 29septies|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de#art_29_septies]], [[EOG Art. 16n|https://www.fedlex.admin.ch/eli/cc/1952/1021_1046_1050/de#art_16_n]], [[OR Art. 329h|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_329_h]], [[OR Art. 329i|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_329_i]], [[OR Art. 336c|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_336_c]], [[IVG Art. 42ter|https://www.fedlex.admin.ch/eli/cc/1959/827_857_845/de#art_42_ter]], [[AHVG Art. 43bis|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de#art_43_bis]] (geprüft im September 2026 · Art. 42ter/43bis geprüft im Oktober 2026 · OR Art. 329i/336c geprüft im Dezember 2026).',
     title: 'Tgirar confamigliars',
     intro: 'Tgira che vegn prestada en silenzi resta savens senza attenziun — malgrà che quai dat dretgs che blers na dumondan mai. Ina survista: bonificaziun da renta, indemnisaziun, sgravi.',
     step1Title: '1 · Bonificaziun d’assistenza da l’AVS',
@@ -556,6 +556,8 @@ export default {
     step2Title: '3 · Indemnisaziun d’assistenza (IPG)',
     // TODO(rm): provisorisch — Gegenlese (aus aktuellem de neu übertragen, vorher veraltet, 16.11.2026)
     step2Text: "Per tgirar in uffant grevamain malsaun u blessà datti in congedi d’assistenza pajà, indemnisà tras l’urden davart las indemnisaziuns per perdita da gudogn (IPG). Per in commember creschì da la famiglia u per la partenaria u il partenari da vita na datti nagina IPG, ma in congedi pajà da la patruna u dal patrun: il pli 3 dis per eveniment e 10 dis per onn (OR Art. 329h).",
+    // rm ungeprüft F5
+    step2Urlaub: "Congedi d’assistenza per in uffant: Tgi ch’ha dretg da questa indemnisaziun IPG ed è emploià po prender maximalmain 14 emnas congedi, entaifer 18 mais a partir da l’emprima indemnisaziun dal di. Sch’omadus geniturs èn emploiads, ha mintga genitur dretg da maximalmain set emnas; els pon repartir il congedi auter. El po vegnir prendì en ina giada u a dis; l’emploiadra u l’emploiader sto vegnir infurmà immediatamain (DO art. 329i). Suenter il temp d’emprova na dastga il contract betg vegnir disdit durant quest temp, maximalmain durant sis mais a partir dal cumenzament dals 18 mais (DO art. 336c al. 1 lit. cquater).",
     step2Link: 'Vesair l’indemnisaziun per perdita da gudogn (IPG)',
     step3Title: '4 · Indemnisaziun d’impotenza da la persuna tgirada',
     step3Text: 'Sche la persuna tgirada dovra regularmain agid en il mintgadi, po ella avair dretg ad ina indemnisaziun d’impotenza — independentamain da l’entrada. Ella gida a finanziar la tgira necessaria.',

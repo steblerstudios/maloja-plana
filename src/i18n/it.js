@@ -378,7 +378,7 @@ export default {
     footerNote: 'Il lutto richiede tempo, e la maggior parte dei passi può attendere. Un servizio di consulenza o l’impresa di pompe funebri aiuta a mantenere la visione d’insieme. Questo è orientamento, non consulenza legale.',
   },
   pflege: {
-    quelle: 'Fonti: [[LAVS art. 29septies|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/it#art_29_septies]], [[LIPG art. 16n|https://www.fedlex.admin.ch/eli/cc/1952/1021_1046_1050/it#art_16_n]], [[CO art. 329h|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/it#art_329_h]], [[LAI art. 42ter|https://www.fedlex.admin.ch/eli/cc/1959/827_857_845/it#art_42_ter]], [[LAVS art. 43bis|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/it#art_43_bis]] (verificato a settembre 2026 · art. 42ter/43bis verificati a ottobre 2026).',
+    quelle: 'Fonti: [[LAVS art. 29septies|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/it#art_29_septies]], [[LIPG art. 16n|https://www.fedlex.admin.ch/eli/cc/1952/1021_1046_1050/it#art_16_n]], [[CO art. 329h|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/it#art_329_h]], [[CO art. 329i|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/it#art_329_i]], [[CO art. 336c|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/it#art_336_c]], [[LAI art. 42ter|https://www.fedlex.admin.ch/eli/cc/1959/827_857_845/it#art_42_ter]], [[LAVS art. 43bis|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/it#art_43_bis]] (verificato a settembre 2026 · art. 42ter/43bis verificati a ottobre 2026 · CO art. 329i/336c verificati a dicembre 2026).',
     title: 'Assistere i propri cari',
     intro: 'L’assistenza prestata in silenzio spesso passa inosservata — eppure esistono diritti che molti non richiedono mai. Una panoramica: accredito per la rendita, indennità, sgravio.',
     step1Title: '1 · Accredito per compiti assistenziali (AVS)',
@@ -401,6 +401,7 @@ export default {
     },
     step2Title: '3 · Indennità di assistenza (IPG)',
     step2Text: 'Assistere un figlio gravemente malato o infortunato dà diritto a un congedo di assistenza retribuito, indennizzato tramite le indennità di perdita di guadagno (IPG). Per un familiare adulto o la o il partner non c’è IPG, ma un congedo pagato dal datore o dalla datrice di lavoro: al massimo tre giorni per evento e dieci giorni all’anno (CO art. 329h).',
+    step2Urlaub: 'Congedo di assistenza per un figlio: chi è dipendente e ha diritto a questa indennità IPG può prendere un congedo di al massimo 14 settimane, entro un termine quadro di 18 mesi dal primo giorno di indennità. Se entrambi i genitori sono dipendenti, ognuno ha diritto ad al massimo sette settimane; possono ripartire il congedo diversamente. Il congedo può essere preso in una volta sola o a giorni; il datore di lavoro va informato senza indugio (CO art. 329i). Dopo il periodo di prova, in questo tempo il datore di lavoro non può disdire il rapporto, al massimo per sei mesi dall’inizio del termine quadro (CO art. 336c cpv. 1 lett. cquater).',
     step2Link: 'Vedi indennità di perdita di guadagno (IPG)',
     step3Title: '4 · Assegno per grandi invalidi della persona assistita',
     step3Text: 'Se la persona assistita ha regolarmente bisogno di aiuto nella vita quotidiana, può avere diritto a un assegno per grandi invalidi — indipendentemente dal reddito. Aiuta a finanziare l’assistenza necessaria.',

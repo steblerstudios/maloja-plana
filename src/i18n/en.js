@@ -378,7 +378,7 @@ export default {
     footerNote: 'Grief takes time, and most steps can wait. A counselling service or the funeral home helps you keep an overview. This is orientation, not legal advice.',
   },
   pflege: {
-    quelle: 'Sources: [[AHVG Art. 29septies|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de#art_29_septies]], [[EOG Art. 16n|https://www.fedlex.admin.ch/eli/cc/1952/1021_1046_1050/de#art_16_n]], [[OR Art. 329h|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_329_h]], [[IVG Art. 42ter|https://www.fedlex.admin.ch/eli/cc/1959/827_857_845/de#art_42_ter]], [[AHVG Art. 43bis|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de#art_43_bis]] (German text where no English exists, checked September 2026 · Art. 42ter/43bis checked October 2026).',
+    quelle: 'Sources: [[AHVG Art. 29septies|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de#art_29_septies]], [[EOG Art. 16n|https://www.fedlex.admin.ch/eli/cc/1952/1021_1046_1050/de#art_16_n]], [[OR Art. 329h|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_329_h]], [[OR Art. 329i|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_329_i]], [[OR Art. 336c|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_336_c]], [[IVG Art. 42ter|https://www.fedlex.admin.ch/eli/cc/1959/827_857_845/de#art_42_ter]], [[AHVG Art. 43bis|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de#art_43_bis]] (German text where no English exists, checked September 2026 · Art. 42ter/43bis checked October 2026 · OR Art. 329i/336c checked December 2026).',
     title: 'Caring for relatives',
     intro: 'Care given quietly often goes unnoticed — yet it comes with entitlements many people never claim. An overview: pension credit, compensation, support.',
     step1Title: '1 · AHV caregiving credit',
@@ -401,6 +401,7 @@ export default {
     },
     step2Title: '3 · Caregiving compensation (EO)',
     step2Text: 'Caring for a seriously ill or injured child comes with paid care leave, compensated through the income compensation scheme (EO). For an adult family member or your partner there is no EO, but paid leave from your employer: at most three days per event and ten days a year (OR Art. 329h).',
+    step2Urlaub: 'Care leave for a child: employees entitled to this EO compensation may take up to 14 weeks of leave, within a period of 18 months from the first daily allowance. If both parents are employed, each parent is entitled to up to seven weeks; they may split the leave differently. The leave can be taken in one block or as single days; the employer must be told without delay (OR Art. 329i). After the probation period, the employer may not give notice during this time, for at most six months from the start of the 18 months (OR Art. 336c para. 1 let. cquater).',
     step2Link: 'View income compensation (EO)',
     step3Title: '4 · Helplessness allowance of the person cared for',
     step3Text: 'If the person you care for regularly needs help in daily life, they may be entitled to a helplessness allowance — regardless of income. It helps fund the care needed.',

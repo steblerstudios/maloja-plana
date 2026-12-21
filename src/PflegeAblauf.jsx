@@ -34,6 +34,8 @@ export const PflegeAblauf = ({ palette, t, onNavigate }) => {
     // Schritt 3 — Betreuungsentschädigung (EO): bezahlter Urlaub für die Pflege
     React.createElement(AblaufStep, { palette, title: t('pflege.step2Title') },
       React.createElement('p', { style: s.stepText }, t('pflege.step2Text')),
+      // OR Art. 329i (Betreuungsurlaub krankes Kind) und Art. 336c Abs. 1 Bst. cquater, Fedlex gelesen 21.12.2026
+      React.createElement('p', { style: s.stepText }, t('pflege.step2Urlaub')),
       onNavigate && React.createElement(AblaufLink, { palette, label: t('pflege.step2Link'), onClick: () => onNavigate('eo') })
     ),
     // Schritt 4 — Hilflosenentschädigung der gepflegten Person (finanziert Betreuung), mit Rechner
