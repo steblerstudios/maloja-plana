@@ -44,7 +44,7 @@ const txt = (v) => (leer(v) ? '' : String(v).trim());
  * @param {'ich'|'andere'} p.fuer Für wen das Blatt ist; beim Kind immer das Kind
  * @param {Function} p.t
  */
-export function heBlatt({ daten, rechner = {}, fuer = 'ich', t }) {
+export function heBlatt({ daten, rechner = {}, fuer = 'ich', t, stichtag }) {
   const person = PERSONEN.includes(rechner.person) ? rechner.person : 'iv';
   const kind = person === 'kind';
   const eigene = !kind && fuer === 'ich';
@@ -79,7 +79,7 @@ export function heBlatt({ daten, rechner = {}, fuer = 'ich', t }) {
 
   const r = berechneHilflosenentschaedigung({
     traeger: person === 'ahv' ? 'ahv' : 'iv', grad: rechner.grad ?? null, wohnen: rechner.wohnen || 'zuhause',
-    minderjaehrig: kind, besitzstandIV: !!rechner.besitzstandIV, intensivStunden: rechner.intensivStunden || 0,
+    minderjaehrig: kind, besitzstandIV: !!rechner.besitzstandIV, intensivStunden: rechner.intensivStunden || 0, stichtag,
   });
 
   return {
@@ -98,11 +98,17 @@ export function heBlatt({ daten, rechner = {}, fuer = 'ich', t }) {
   };
 }
 
-// Schätzung fürs Begleitblatt: nur ein Betrag, wenn der Rechner einen hat; sonst Spanne oder nichts.
-function schaetzungSatz(r, t) {
-  if (r.anspruch && r.totalMonat) return t('heBlatt.begleit.schaetzung', { betrag: betragEcht(r.totalMonat), jahr: r.jahr });
-  if (r.grund === 'grad_offen' && r.spanne) return t('heBlatt.begleit.spanne', { min: betragEcht(r.spanne.min), max: betragEcht(r.spanne.max), jahr: r.jahr });
-  return '';
+// Schätzung fürs Begleitblatt: nur ein Betrag, wenn der Rechner einen hat; sonst Spanne oder der Grund, warum es
+// keinen gibt — dieselben Sätze wie im Rechner. Dazu wie im Rechner, ob die Werte gerechnet (2027: aus den neuen
+// Renten, keine amtliche Tabelle) oder noch nicht nachgeführt sind (swiss-precision-pruefer 21.12.2026).
+const GRUND_SATZ = { minderjaehrig_heim: 'hilflos.kindHeim', besitzstand_klaeren: 'hilflos.besitzstandKlaeren', ahv_leicht_heim: 'hilflos.ahvLeichtHeim' };
+function schaetzungSaetze(r, t) {
+  let satz = '';
+  if (r.anspruch && r.totalMonat) satz = t('heBlatt.begleit.schaetzung', { betrag: betragEcht(r.totalMonat), jahr: r.jahr });
+  else if (r.grund === 'grad_offen' && r.spanne) satz = t('heBlatt.begleit.spanne', { min: betragEcht(r.spanne.min), max: betragEcht(r.spanne.max), jahr: r.jahr });
+  else if (GRUND_SATZ[r.grund]) return [t(GRUND_SATZ[r.grund])];
+  if (!satz) return [];
+  return [satz, r.gerechnet ? t('hilflos.gerechnetNote', { jahr: r.jahr }) : '', r.belegt === false ? t('hilflos.nichtNachgefuehrt') : ''];
 }
 
 const linien = (anzahl) => '<div class="he-linien">' + '<span></span>'.repeat(anzahl) + '</div>';
@@ -121,7 +127,8 @@ function verrichtungenHtml(blatt, t) {
 }
 
 function heBlattHtmlRoh({ daten, rechner, fuer, t, lang = 'de', heute = new Date() }) {
-  const blatt = heBlatt({ daten, rechner, fuer, t });
+  // Beträge gelten am Tag des Drucks — dasselbe Datum wie «Erstellt am».
+  const blatt = heBlatt({ daten, rechner, fuer, t, stichtag: heute });
   const p = blatt.person;
   const formularName = t('heBlatt.formular.' + p);
   const link = formularLink(p, lang);
@@ -203,7 +210,7 @@ ${linien(3)}
       wohnen: t('hilflos.wohnen.' + blatt.wohnen),
       grad: blatt.grad ? t('hilflos.grad.' + blatt.grad) : t('hilflos.grad.offen'),
     }),
-    schaetzungSatz(r, t),
+    ...schaetzungSaetze(r, t),
     t('heBlatt.begleit.gradIvStelle'),
     t('heBlatt.begleit.wer'),
     t('heBlatt.begleit.lokal'),

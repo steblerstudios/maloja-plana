@@ -566,7 +566,7 @@ export default {
       schaetzung: 'Schätzung: etwa {betrag} pro Monat (Stand {jahr}). Gerechnet aus dem selbst gewählten Grad.',
       spanne: 'Je nach Grad etwa {min} bis {max} pro Monat (Stand {jahr}).',
       gradIvStelle: 'Den Grad legt die IV-Stelle nach einer Abklärung fest. Der Betrag kann darum anders ausfallen (Merkblatt 4.13 Ziff. 3 und 6, Merkblatt 3.01 Ziff. 28).',
-      wer: 'Anmelden dürfen die Person selbst, ihre gesetzliche Vertretung oder wer sie regelmässig unterstützt oder dauernd betreut (IVV Art. 66 Abs. 1; für die AHV über AHVV Art. 67 Abs. 1ter).',
+      wer: 'Anmelden dürfen die Person selbst, ihre gesetzliche Vertretung, Behörden oder wer sie regelmässig unterstützt oder dauernd betreut (IVV Art. 66 Abs. 1; für die AHV über AHVV Art. 67 Abs. 1ter).',
       lokal: 'Das Blatt wurde auf diesem Gerät erstellt und nirgends hin gesendet.',
       keineBeratung: 'Orientierung, keine Rechtsberatung. Auskunft geben die IV-Stelle und die Ausgleichskasse.',
     },

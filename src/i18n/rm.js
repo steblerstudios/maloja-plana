@@ -721,7 +721,7 @@ export default {
       schaetzung: 'Stimaziun: var {betrag} per mais (stadi {jahr}). Quint dal grad tschernì sez.',
       spanne: 'Tenor il grad var {min} fin {max} per mais (stadi {jahr}).',
       gradIvStelle: 'Il grad fixescha il post AI suenter ina examinaziun; perquai po il import esser auter (fegl d’infurmaziun 4.13 cifra 3 e 6, fegl d’infurmaziun 3.01 cifra 28).',
-      wer: 'S’annunziar pon la persuna sezza, sia represchentanza legala u tgi che la sustegna regularmain u la tgira permanentamain (IVV art. 66 al. 1; per l’AVS tras AHVV art. 67 al. 1ter).',
+      wer: 'S’annunziar pon la persuna sezza, sia represchentanza legala, autoritads u tgi che la sustegna regularmain u la tgira permanentamain (IVV art. 66 al. 1; per l’AVS tras AHVV art. 67 al. 1ter).',
       lokal: 'Il fegl è vegnì fatg sin quest apparat e n’è vegnì tramess nagliur.',
       keineBeratung: 'Orientaziun, nagin cussegl giuridic. Infurmaziuns dattan il post AI e la cassa da cumpensaziun.',
     },

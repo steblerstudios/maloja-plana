@@ -161,3 +161,19 @@ describe('Vorbereitungsblatt HE — nur lesen', () => {
     expect(src).not.toMatch(/localStorage|indexedDB|setItem|onUpdateData|speichern\(/);
   });
 });
+
+describe('Vorbereitungsblatt HE — Schätzung wie im Rechner gekennzeichnet', () => {
+  it('2027: gerechnete Werte tragen den Hinweis «gerechnet»', () => {
+    const h27 = heBlattHtml({ daten, rechner: { person: 'iv', grad: 'mittel' }, t, heute: new Date(2027, 1, 1) });
+    expect(h27).toContain('hilflos.gerechnetNote');
+    expect(h27).toMatch(/CHF 1’280.*2027/);
+    const h26 = heBlattHtml({ daten, rechner: { person: 'iv', grad: 'mittel' }, t, heute: new Date(2026, 11, 21) });
+    expect(h26).not.toContain('hilflos.gerechnetNote');
+    expect(h26).toMatch(/CHF 1’260.*2026/);
+  });
+
+  it('kein Betrag: der Grund aus dem Rechner steht da (AHV leicht im Heim, Kind im Heim)', () => {
+    expect(heBlattHtml({ daten, rechner: { person: 'ahv', grad: 'leicht', wohnen: 'heim' }, t })).toContain('hilflos.ahvLeichtHeim');
+    expect(heBlattHtml({ daten, rechner: { person: 'kind', wohnen: 'heim' }, t })).toContain('hilflos.kindHeim');
+  });
+});

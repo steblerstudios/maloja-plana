@@ -563,7 +563,7 @@ export default {
       schaetzung: 'Estimate: about {betrag} per month (as of {jahr}). Based on the degree you chose.',
       spanne: 'Depending on the degree, about {min} to {max} per month (as of {jahr}).',
       gradIvStelle: 'The IV office sets the degree after an assessment, so the amount may differ (fact sheet 4.13 no. 3 and 6, fact sheet 3.01 no. 28).',
-      wer: 'The registration can be made by the person, their legal representative, or whoever regularly supports or permanently cares for them (IVV Art. 66 para. 1; for the AHV via AHVV Art. 67 para. 1ter).',
+      wer: 'The registration can be made by the person, their legal representative, authorities, or whoever regularly supports or permanently cares for them (IVV Art. 66 para. 1; for the AHV via AHVV Art. 67 para. 1ter).',
       lokal: 'The sheet was created on this device and sent nowhere.',
       keineBeratung: 'For orientation only, not legal advice. The IV office and the compensation office can give information.',
     },

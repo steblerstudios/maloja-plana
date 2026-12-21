@@ -563,7 +563,7 @@ export default {
       schaetzung: 'Estimation : environ {betrag} par mois (état {jahr}). Calculée à partir du degré choisi soi-même.',
       spanne: 'Selon le degré, environ {min} à {max} par mois (état {jahr}).',
       gradIvStelle: 'L’office AI fixe le degré après une évaluation ; le montant peut donc différer (mémento 4.13 ch. 3 et 6, mémento 3.01 ch. 28).',
-      wer: 'Peuvent déposer la demande la personne elle-même, sa représentation légale ou qui l’assiste régulièrement ou lui prodigue des soins permanents (RAI art. 66 al. 1 ; pour l’AVS via RAVS art. 67 al. 1ter).',
+      wer: 'Peuvent déposer la demande la personne elle-même, sa représentation légale, des autorités ou qui l’assiste régulièrement ou lui prodigue des soins permanents (RAI art. 66 al. 1 ; pour l’AVS via RAVS art. 67 al. 1ter).',
       lokal: 'La feuille a été créée sur cet appareil et n’a été envoyée nulle part.',
       keineBeratung: 'Orientation, pas un conseil juridique. L’office AI et la caisse de compensation renseignent.',
     },

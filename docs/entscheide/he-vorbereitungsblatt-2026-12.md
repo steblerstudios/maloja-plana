@@ -117,3 +117,17 @@ sie in «Zahlungsverbindung», das bleibt dem Formular).
 - **Ausnahme Nachzahlung:** IVG Art. 48 Abs. 2 und AHVG Art. 46 Abs. 2 zweiter Satz (länger, wer den Sachverhalt
   nicht kennen konnte und sich innert zwölf Monaten nach Kenntnis meldet) → im Fristsatz «in der Regel» plus
   Ausnahme.
+
+## 6. Prüfer (21.12.2026) — kein Blocker
+
+| Prüfer | eingearbeitet | bewusst offen gelassen |
+|---|---|---|
+| rechts | «ersetzt das Formular nicht», letzte Seite nicht beilegen; AHV-Zuständigkeit mit ATSG Art. 29 Abs. 3/30; Fristsatz mit Ausnahme; AHVV Art. 67 Abs. 1ter genannt; Untertitel dunkel; zweiter Elternteil (001.005 fragt beide) | keine Fusszeile je Druckseite (Browser-Druck kann sie nicht zuverlässig) |
+| copy | Fristsatz positiv («Auch eine späte Anmeldung ist möglich»); Überwachung eindeutig (gleiche Richtung wie im Formular, damit das Übertragen stimmt); Isolation ruhiger; fr «annoncé·e»; rm «persunas impotentas»; en-Formulierungen | «Bettlägerig» bleibt (Formularbegriff) |
+| swiss-precision | Begleitblatt zeigt wie der Rechner «gerechnet» (2027) bzw. «nicht nachgeführt»; Gründe ohne Betrag; «Behörden» bei der Legitimation (IVV Art. 66 Abs. 1); Stichtag = Druckdatum | amtliche fr/it-Bezeichnung der lebenspraktischen Begleitung für die Gegenlese im Januar |
+| qualität | Datum nach Ortszeit; Tests für Kind/Eltern, echtes fr, 2026/2027 | Komponententest für den Knopf (Logik ist in `heBlatt` getestet) |
+
+Was swiss-precision nicht selbst lesen konnte (kein Netz), wurde in dieser Sitzung am Original gelesen:
+Empfängerauswahl 009.002 und 001.004 («Bitte wählen Sie die IV-Stelle Ihres Wohnkantons»), ATSG Art. 29/30,
+AHVG Art. 43bis Abs. 5 und Art. 46 Abs. 2, AHVV Art. 67 Abs. 1 und 1ter, IVV Art. 40 und 66. 001.005 fragt keinen
+Intensivpflege-Aufwand im Abschnitt Hilflosigkeit ab (Abschnitt 5 gelesen).

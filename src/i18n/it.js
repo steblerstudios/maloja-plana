@@ -563,7 +563,7 @@ export default {
       schaetzung: 'Stima: circa {betrag} al mese (stato {jahr}). Calcolata dal grado scelto personalmente.',
       spanne: 'A seconda del grado, circa da {min} a {max} al mese (stato {jahr}).',
       gradIvStelle: 'Il grado è stabilito dall’ufficio AI dopo un accertamento; l’importo può quindi essere diverso (opuscolo 4.13 n. 3 e 6, opuscolo 3.01 n. 28).',
-      wer: 'Possono presentare la richiesta la persona stessa, la sua rappresentanza legale o chi la assiste regolarmente o la cura permanentemente (OAI art. 66 cpv. 1; per l’AVS tramite OAVS art. 67 cpv. 1ter).',
+      wer: 'Possono presentare la richiesta la persona stessa, la sua rappresentanza legale, autorità o chi la assiste regolarmente o la cura permanentemente (OAI art. 66 cpv. 1; per l’AVS tramite OAVS art. 67 cpv. 1ter).',
       lokal: 'Il foglio è stato creato su questo dispositivo e non è stato inviato da nessuna parte.',
       keineBeratung: 'Orientamento, non consulenza giuridica. Informano l’ufficio AI e la cassa di compensazione.',
     },
