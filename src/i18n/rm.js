@@ -9199,9 +9199,9 @@ export default {
     // TODO(rm): provisorisch — Gegenlese (F7, 27.10.2026)
     kapitelLink: 'Al chapitel {name}',
     // TODO(rm): Gegenlese durch Muttersprache (Pilot 21.12.2026).
-    mehrDazu: 'Dapli detagls ({n})',
-    wenigerDazu: 'Mussar damain',
-    rechtsgrundlage: 'Basa legala',
+    // «Dapli davart quai» wie erklaerseite.mehrDazu; «Funtauna» wie die Quellenzeilen in rm.js.
+    mehrDazu: 'Dapli davart quai',
+    beleg: 'Funtauna',
   },
   // F7-A10 (27.10.2026): eigener Ablauf «Jemand schuldet Geld» — Text und Quellen 1:1 aus mahnung.step6*.
   selbstMahnen: {

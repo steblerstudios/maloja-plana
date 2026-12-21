@@ -7961,9 +7961,8 @@ export default {
     fristErinnerung: 'Reminder on {date}',
     verwandtTitel: 'Related events',
     kapitelLink: 'Go to the {name} chapter',
-    mehrDazu: 'More detail ({n})',
-    wenigerDazu: 'Show less',
-    rechtsgrundlage: 'Legal basis',
+    mehrDazu: 'More detail',
+    beleg: 'Reference',
   },
   // F7-A10 (27.10.2026): eigener Ablauf «Jemand schuldet Geld» — Text und Quellen 1:1 aus mahnung.step6*.
   selbstMahnen: {

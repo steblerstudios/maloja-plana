@@ -7,7 +7,7 @@ import { useIsMobile } from './hooks/useIsMobile.js';
 import { erinnerungSichern, loadReminders, saveReminders } from './utils/reminders.js';
 import { useVorlaeufig } from './hooks/vorlaeufigContext.js';
 import { GlossarText } from './GlossarBegriff.jsx';
-import { Belege } from './components/Belege.jsx';
+import { Belege, AufklappPfeil } from './components/Belege.jsx';
 import { istVorbei } from './utils/fristen.js';
 import { formatDE } from './utils/helpers.js';
 import { parseHash } from './utils/hashRouter.js';
@@ -17,7 +17,7 @@ import { CHAPTER_KEYS } from './config/constants.js';
 import { bereichColor, astKapitel } from './data/lebensbereiche.js';
 import { kontrast, lesbareFarbe, kachelZeichenFarbe } from './utils/lebensbereichFruechte.js';
 import { ablaufStandLaden, ablaufStandSichern } from './utils/ablaufStand.js';
-import PrimaryButton, { knopfStil, linkStil, KNOPF_RADIUS } from './components/PrimaryButton.jsx';
+import PrimaryButton, { knopfStil, linkStil } from './components/PrimaryButton.jsx';
 import { Kalenderblatt } from './components/Kalenderblatt.jsx';
 
 // Wiederverwendbare Ablauf-Schale: die ruhigen, gemeinsamen Bausteine eines geführten
@@ -321,26 +321,33 @@ export const verweiseTrennen = (satz) => {
   return teile.length ? teile : [{ text: satz }];
 };
 
+// Prüfung 21.12.2026 (a11y-pruefer, polygrafin) eingearbeitet:
+// - Name kurz («§ Beleg»), der Verweis steht nur im aufgeklappten Text (aria-controls) — sonst las
+//   der Screenreader ihn bis zu dreimal (Name, title, Text). Kein `title`: auf Touch unsichtbar.
+// - «Beleg» statt «Rechtsgrundlage»: auch ein Bundesgerichtsentscheid ist Beleg, aber keine Grundlage.
+// - Ruhig im Satz: Fliesstextgrösse, normales Gewicht, keine Fläche. Offen = unterstrichen, damit der
+//   Zustand nicht an einer Farbe hängt (der alte Flächenton erreichte nur 4,29:1).
+// - Tippziel 24 × 24 px (WCAG 2.5.8; im Fliesstext ausgenommen, wir halten es trotzdem ein).
+// - Im Druck und beim Kopieren steht ein Leerzeichen vor dem Verweis.
 export const ParagrafMarke = ({ palette, t, verweis }) => {
   const [offen, setOffen] = useState(false);
+  const id = useId();
   return React.createElement(React.Fragment, null,
     React.createElement('button', {
-      type: 'button', 'aria-expanded': offen, onClick: () => setOffen(!offen),
-      'aria-label': t('ablauf.rechtsgrundlage') + ': ' + verweis,
-      title: verweis, className: 'mp-paragraf',
+      type: 'button', 'aria-expanded': offen, 'aria-controls': id, onClick: () => setOffen(!offen),
+      'aria-label': '§ ' + t('ablauf.beleg'), className: 'mp-paragraf',
       style: {
         display: 'inline-flex', alignItems: 'center', justifyContent: 'center', verticalAlign: 'baseline',
-        // Schmal, damit der Satzpunkt anschliesst; Höhe 24 px (WCAG 2.5.8, Ziel im Fliesstext).
-        minWidth: '16px', minHeight: '24px', margin: '0 0 0 2px', padding: '0 2px',
-        border: 'none', borderRadius: KNOPF_RADIUS, cursor: 'pointer',
-        background: offen ? palette.border : 'transparent', color: palette.sandDeep,
-        fontSize: text.xs, fontWeight: weight.semi, lineHeight: 1,
+        minWidth: '24px', minHeight: '24px', margin: '0 0 0 ' + space['2xs'] + 'px', padding: 0,
+        border: 'none', background: 'transparent', cursor: 'pointer', color: palette.sandDeep,
+        fontSize: 'inherit', fontWeight: weight.normal, lineHeight: 1,
+        textDecoration: offen ? 'underline' : 'none', textUnderlineOffset: '3px',
       },
     }, '§'),
     React.createElement('span', {
-      className: 'mp-paragraf-text', hidden: !offen,
-      style: { fontSize: text.xs, color: palette.mid, marginInlineStart: '2px' },
-    }, '(' + verweis + ')'));
+      id, className: 'mp-paragraf-text', hidden: !offen,
+      style: { fontSize: text.xs, color: palette.mid },
+    }, ' (' + verweis + ')'));
 };
 
 // Ein Satz mit §-Marken statt Klammer-Verweisen. `children` ist der übersetzte Text.
@@ -352,24 +359,21 @@ export const RechtsText = ({ palette, t, children }) => {
 };
 
 // «Mehr dazu»: der Kernsatz eines Schritts bleibt stehen, die vertiefenden Absätze klappen auf.
-// Regel aus der Inventur: Was Geld oder Rechte kostet (Frist, Warnung, Säumnis), gehört NICHT hier
-// hinein, sondern bleibt sichtbar. Im Druck immer offen (print.css, .mp-belege-liste).
+// 🛑 Regel: Was Geld oder Rechte kostet (Frist, Warnung, Säumnis, «gilt als»), gehört NICHT hier
+// hinein, sondern bleibt sichtbar. Wächter: __tests__/wenigerText.test.js (sucht «innert»/«gilt als»
+// in jedem Absatz hinter `mehr(…)`). Im Druck immer offen (print.css, .mp-belege-liste).
+// Fester Name «Mehr dazu», der Zustand steht in aria-expanded und im Pfeil (APG-Muster, a11y-pruefer).
 export const Vertiefung = ({ palette, t, children }) => {
   const [offen, setOffen] = useState(false);
   const id = useId();
-  const n = React.Children.toArray(children).filter(Boolean).length;
-  if (!n) return null;
+  if (!React.Children.toArray(children).filter(Boolean).length) return null;
   return React.createElement('div', { 'data-vertiefung': '', style: { marginTop: space.xs + 'px' } },
     React.createElement('button', {
       type: 'button', 'aria-expanded': offen, 'aria-controls': id, onClick: () => setOffen(!offen),
-      style: { ...knopfStil(palette, 'leise'), fontSize: text.sm, color: palette.sandDeep, minHeight: '44px', padding: 0, gap: '8px', justifyContent: 'flex-start' },
+      style: { ...knopfStil(palette, 'leise'), fontSize: text.sm, color: palette.sandDeep, minHeight: '44px', padding: 0, gap: space.sm + 'px', justifyContent: 'flex-start' },
     },
-      // Gezeichneter Pfeil wie bei den Belegen (keine Glyphe im Text, glyphenImText.test.js).
-      React.createElement('span', { 'aria-hidden': 'true', style: {
-        width: '6px', height: '6px', borderRight: '1.5px solid currentColor', borderBottom: '1.5px solid currentColor',
-        transform: offen ? 'rotate(45deg)' : 'rotate(-45deg)', margin: offen ? '0 2px 3px' : '0 3px 0 0', flexShrink: 0,
-      } }),
-      offen ? t('ablauf.wenigerDazu') : t('ablauf.mehrDazu', { n })),
+      React.createElement(AufklappPfeil, { offen }),
+      t('ablauf.mehrDazu')),
     React.createElement('div', { id, className: 'mp-belege-liste', hidden: !offen }, children));
 };
 

@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
+import fs from 'node:fs';
+import path from 'node:path';
 import { LIGHT_PALETTE } from '../config/constants.js';
 import { verweiseTrennen, RechtsText, Vertiefung, istInfoSchritt, AblaufStep } from '../AblaufSchale.jsx';
 import de from '../i18n/de.js';
@@ -12,7 +14,7 @@ import rm from '../i18n/rm.js';
 // Pilot «weniger Text» (21.12.2026, Ablauf «Die Miete steigt»): Gesetzesverweise wandern aus dem
 // Satz in eine §-Marke, vertiefende Absätze hinter «Mehr dazu». Der Text selbst bleibt unverändert.
 
-const t = (k, p) => (k === 'ablauf.mehrDazu' ? 'Mehr dazu (' + p.n + ')' : k === 'ablauf.wenigerDazu' ? 'Weniger anzeigen' : 'Rechtsgrundlage');
+const t = (k) => (k === 'ablauf.mehrDazu' ? 'Mehr dazu' : 'Beleg');
 const sie = (v) => (typeof v === 'string' ? v : v.sie);
 
 describe('verweiseTrennen', () => {
@@ -42,21 +44,25 @@ describe('verweiseTrennen', () => {
 });
 
 describe('RechtsText', () => {
-  it('setzt eine §-Marke mit Klartext-Namen für Screenreader', () => {
+  it('setzt eine §-Marke mit kurzem Namen; der Verweis steht einmal, im verknüpften Text', () => {
     const html = renderToStaticMarkup(React.createElement(RechtsText, { palette: LIGHT_PALETTE, t }, 'Fechten Sie an (OR Art. 270b Abs. 1).'));
-    expect(html).toContain('aria-label="Rechtsgrundlage: OR Art. 270b Abs. 1"');
+    expect(html).toContain('aria-label="§ Beleg"');
     expect(html).toContain('>§</button>');
+    expect(html).not.toContain('title=');
+    expect(html.match(/OR Art\. 270b Abs\. 1/g)).toHaveLength(1);
+    const id = html.match(/aria-controls="([^"]+)"/)[1];
+    expect(html).toContain(`id="${id}"`);
     expect(html).toContain('hidden=""');
-    expect(html).toContain('(OR Art. 270b Abs. 1)'); // für den Druck vorhanden, nur verborgen
+    expect(html).toContain('> (OR Art. 270b Abs. 1)</span>'); // Leerzeichen davor: Druck und Kopieren
   });
 });
 
 describe('Vertiefung', () => {
-  it('ist zu, zählt die Absätze und bleibt für den Druck im DOM', () => {
+  it('ist zu, hat einen festen Namen und bleibt für den Druck im DOM', () => {
     const html = renderToStaticMarkup(React.createElement(Vertiefung, { palette: LIGHT_PALETTE, t },
       React.createElement('p', { key: 1 }, 'Eins'), React.createElement('p', { key: 2 }, 'Zwei')));
     expect(html).toContain('aria-expanded="false"');
-    expect(html).toContain('Mehr dazu (2)');
+    expect(html).toMatch(/<\/span>Mehr dazu<\/button>/);
     expect(html).toContain('mp-belege-liste');
     expect(html).toContain('Zwei');
   });
@@ -67,4 +73,32 @@ describe('Vertiefung', () => {
       React.createElement(Vertiefung, { t }, React.createElement('p', null, 'Mehr')));
     expect(istInfoSchritt(schritt)).toBe(true);
   });
+});
+
+// 🛑 Die Regel, die im Pilot einmal gebrochen wurde (Kündigungsfrist OR 273 lag hinter «Mehr dazu»,
+// Blocker rechts-pruefer und polygrafin, 21.12.2026): Was beim Nichtlesen Rechte kostet, wird nicht
+// zugeklappt. Heuristik über den deutschen Text jedes Absatzes, der in einer Ansicht hinter `mehr(…)`
+// steht: kein «innert»/«innerhalb» (Frist) und kein «gilt als» (Säumnisfolge). Ein Treffer heisst nicht
+// zwingend Fehler, aber er verlangt einen bewussten Entscheid mit Fachprüfung.
+describe('Hinter «Mehr dazu» liegt keine Frist', () => {
+  const SRC = path.resolve(__dirname, '..');
+  const ansichten = fs.readdirSync(SRC).filter((f) => f.endsWith('.jsx'))
+    .map((f) => [f, fs.readFileSync(path.join(SRC, f), 'utf8')])
+    .filter(([, src]) => /\bVertiefung\b/.test(src) && !/^export const Vertiefung/m.test(src));
+
+  it('mindestens eine Ansicht nutzt die Vertiefung', () => {
+    expect(ansichten.map(([f]) => f)).toContain('MieteSteigt.jsx');
+  });
+
+  for (const [datei, src] of ansichten) {
+    it(datei, () => {
+      const schluessel = [...src.matchAll(/\bmehr\(([^)]*)\)/g)].flatMap((m) => [...m[1].matchAll(/'([\w.]+)'/g)].map((x) => x[1]));
+      expect(schluessel.length).toBeGreaterThan(0);
+      const fristen = schluessel.filter((k) => {
+        const [ns, key] = k.split('.');
+        return /\binnert\b|\binnerhalb\b|\bgilt als\b/.test(sie(de[ns][key]));
+      });
+      expect(fristen).toEqual([]);
+    });
+  }
 });

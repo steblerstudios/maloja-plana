@@ -18,6 +18,12 @@ import { plusTage } from './utils/fristen.js';
 // UI-Umbauplan»): kein Wort geändert, nur umgeordnet. Gesetzesverweise im Satz → §-Marke (RechtsText),
 // vertiefende Absätze → «Mehr dazu» (Vertiefung). Sichtbar bleibt, was Geld oder Rechte kostet:
 // Frist, gemeinsames Anfechten, Warnungen zum Zahlen, Form des Gesuchs, Kosten, Säumnis.
+// Nach der Prüfung vom 21.12.2026 (rechts-pruefer, a11y-pruefer, polygrafin) zusätzlich sichtbar:
+// Kündigungsfrist OR 273 (step4SchutzFrist, Blocker), Entscheidvorschlag 20/30 Tage, Klagefrist
+// (step4Verfahren), Mietzins beim Einzug 30 Tage (abgrenzung) und die Staffel-Ausnahme direkt unter
+// dem Formular-Satz (sonst wird «nichtig ohne Formular» zur Halbwahrheit). Zugeklappt bleibt nur,
+// was beim Nichtlesen keine Rechte kostet: Formular-Inhalt, späte Mitteilung, Indexmiete,
+// Referenzzins-Hinweis, Ausnahmen, Kündigungsschutz-Gründe.
 //
 // Wortlaut gelesen aus den amtlichen Fedlex-Dateien: OR Fassung 01.10.2026, VMWG 01.10.2025,
 // ZPO 01.07.2026 (DE, FR, IT).
@@ -54,8 +60,9 @@ export const MieteSteigt = ({ palette, t, onNavigate }) => {
     ),
     React.createElement(AblaufStep, { palette, title: t('mieteSteigt.step2Title') },
       kern('mieteSteigt.step2Text'),
+      absatz('mieteSteigt.step2Staffel'),
       warnung('mieteSteigt.step2Zahlen'),
-      mehr('mieteSteigt.step2Formular', 'mieteSteigt.step2Zeit', 'mieteSteigt.step2Staffel', 'mieteSteigt.step2Index'),
+      mehr('mieteSteigt.step2Formular', 'mieteSteigt.step2Zeit', 'mieteSteigt.step2Index'),
       onNavigate && React.createElement(AblaufLink, { palette, label: t('mieteSteigt.step2Link'), onClick: () => onNavigate('tresor', undefined, 'wohnen') })
     ),
     React.createElement(AblaufStep, { palette, title: t('mieteSteigt.step3Title') },
@@ -69,7 +76,10 @@ export const MieteSteigt = ({ palette, t, onNavigate }) => {
       absatz('schlichtungMiete.form'),
       absatz('schlichtungMiete.kosten'),
       absatz('schlichtungMiete.saeumnis'),
-      mehr('mieteSteigt.step4Verfahren', 'schlichtungMiete.vorschlag', 'mieteSteigt.step4Schutz', 'mieteSteigt.step4SchutzFrist'),
+      absatz('schlichtungMiete.vorschlag'),
+      absatz('mieteSteigt.step4Verfahren'),
+      mehr('mieteSteigt.step4Schutz'),
+      absatz('mieteSteigt.step4SchutzFrist'),
       onNavigate && React.createElement(AblaufLink, { palette, label: t('nav.wohnunggekuendigt'), onClick: () => onNavigate('wohnunggekuendigt') })
     ),
     React.createElement(AblaufStep, { palette, title: t('mieteSteigt.step5Title') },
@@ -83,7 +93,7 @@ export const MieteSteigt = ({ palette, t, onNavigate }) => {
       kern('mieteSteigt.step7Text'),
       onNavigate && React.createElement(AblaufLink, { palette, label: t('mieteSteigt.step7LinkMietzins'), onClick: () => onNavigate('mietzins') }),
       onNavigate && React.createElement(AblaufLink, { palette, label: t('mieteSteigt.step7LinkSozialhilfe'), onClick: () => onNavigate('sozialhilfe') }),
-      mehr('mieteSteigt.abgrenzung')
+      absatz('mieteSteigt.abgrenzung')
     ),
     React.createElement(AblaufFooter, { palette, t, quelle: t('mieteSteigt.quelle'), notes: [t('mieteSteigt.footerNote'), t('trust.localOnly')] })
   );
