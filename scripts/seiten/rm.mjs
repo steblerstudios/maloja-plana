@@ -455,7 +455,7 @@ export const SEITEN = [
           'Gea, en mesira limitada: Vus avais dretg sin dis senza controlla, che Vus stuais annunziar ordavant al RAV (art. 27 OACI). Quants che Vus avais, di Voss RAV.',
       },
     ],
-    quellen: ['arbeitSwiss'],
+    quellen: ['arbeitSwiss', 'fedlexAvig', 'fedlexAviv'],
   },
 
   // ─── AVS e pensiun (16.11.2026) ───────────────────────────────────────────
@@ -507,7 +507,7 @@ export const SEITEN = [
         absaetze: [
           'Sche rentas e facultad na tanschan betg per il minimum per viver, entran <strong>prestaziuns cumplementaras</strong> en dumonda. Ellas èn in dretg legal e betg agid social.',
           'Tgi che retschaiva l’entira renta da vegliadetgna u prestaziuns cumplementaras, abita en Svizra e dependa en la vita da mintgadi permanentamain da l’agid d’auters, per exempel per sa trair en, per la tgira dal corp u per mangiar, po survegnir ina <strong>indemnisaziun d’impotenza</strong> da l’AVS, sche l’impotenza dura senza interrupziun dapi almain sis mais e sch’i na exista nagin dretg sin ina indemnisaziun d’impotenza da l’assicuranza cunter accidents u da l’assicuranza militara. Ella na dependa betg da l’entrada e da la facultad (art. 43bis LAVS, fegl d’infurmaziun 3.01).',
-          'Tar la <strong>cassa da pensiun</strong> decidais Vus tranter renta e chapital. In quart pudais Vus pretender legalmain sco chapital, dapli mo sch’il reglament prevesa quai; per persunas maridadas dovri il consentiment en scrit (art. 37 e 37a LPP). Fin cura che Vus stuais tscherner, stat en il reglament; sch’il chapital è pajà ora, na sa lascha quai betg pli far nunfatg. Laschai Vus cussegliar baud.',
+          'Tar la <strong>cassa da pensiun</strong> decidais Vus tranter renta e chapital. In quart pudais Vus pretender legalmain sco chapital, dapli mo sch’il reglament prevesa quai; per persunas maridadas dovri il consentiment en scrit (art. 37 e 37a LPP). Fin cura che Vus stuais tscherner, stat en il reglament; sch’il chapital è pajà ora, na sa lascha quai betg pli far nunfatg. Dumandai baud tar Vossa cassa da pensiun; davart las taglias dat l’administraziun da taglia da Voss chantun infurmaziun.',
         ],
       },
     ],
@@ -539,6 +539,419 @@ export const SEITEN = [
       },
     ],
     quellen: ['ahvMerkblatt', 'ahvMerkblattFlex'],
+  },
+
+  // ─── Prevenziun: las trais pitgas (07.12.2026) ────────────────────────────
+  // 🛑 Mit Sorgfalt gebaut, nicht geprüft. Abkürzungen nach dem Französischen: Cst. = BV ·
+  // LPP = BVG · LFLP = FZG · OLP = FZV · OPP 2 = BVV 2 · OPP 3 = BVV 3 · OEPL = WEFV ·
+  // LIFD = DBG · LHID = StHG · CCS = ZGB (wie oben in dieser Datei).
+  {
+    pfad: 'drei-saeulen',
+    titel: 'Prevenziun: las trais pitgas',
+    beschreibung:
+      'Co che l’AVS, la cassa da pensiun e la pitga 3a funcziunan ensemen, tge che capita cun il daner tar ina midada da plazza e tge che Vus stuais far sez. Senza imports.',
+    brotkrume: 'Las trais pitgas',
+    vorspann:
+      'Ultra da l’AVS, l’emprima pitga, datti duas ulteriuras: la cassa da pensiun sco segunda pitga e la pitga 3a facultativa sco terza. En omaduas s’accumulescha durant ils onns daner, sin il qual Vus avais in dretg. El po dentant restar giu u vegnir emblidà, per exempel suenter ina midada da plazza. Questa pagina mussa co che las trais pitgas funcziunan ensemen e nua che Vus stuais agir sez.',
+    abschnitte: [
+      {
+        titel: 'Trais pitgas, trais incumbensas',
+        absaetze: [
+          'La prevenziun per la vegliadetgna, per survivents e per invaliditad sa basa sin trais pitgas (art. 111 al. 1 Cst.). L’<strong>AVS</strong> duai cuvrir adequatamain il basegn per viver, pia il pli necessari (art. 112 al. 2 lit. b Cst.). La <strong>cassa da pensiun</strong> duai pussibilitar ensemen cun l’AVS da mantegnair en moda adequata il standard da viver usità (art. 113 al. 2 lit. a Cst.). La <strong>terza pitga</strong> è facultativa; la Confederaziun ed ils chantuns promovan quest agen spargnar tras las taglias (art. 111 al. 4 Cst.). Favurisada fiscalmain è la pitga 3a.',
+          'Co che la renta da l’AVS resulta, pertge che largias da contribuziun quintan e co che Vus annunziais la renta, stat sin la pagina AVS e pensiun. Là stat era tge che la <strong>vegliadetgna da referenza</strong> è: la vegliadetgna a partir da la quala la renta da l’AVS cumenza senza reducziun. Questa pagina va vinavant a la cassa da pensiun ed a la pitga 3a.',
+        ],
+      },
+      {
+        titel: 'Tgi ch’è en la cassa da pensiun, e tge ch’il certificat da prevenziun di',
+        absaetze: [
+          'En la cassa da pensiun èn emploiadas ed emploiads assicurads obligatoricamain, sche lur paja tar ina patruna u in patrun è sur la <strong>limita d’entrada</strong> (art. 2 al. 1 LPP). Assicurads èn mort ed invaliditad a partir dal 1. da schaner suenter il deschsettavel anniversari, la vegliadetgna a partir dal 1. da schaner suenter il ventgaquatteravel anniversari (art. 7 al. 1 LPP). Exceptadas èn tranter auter plazzas curtas e limitadas ed ina activitad accessorica sper ina activitad principala assicurada (art. 1j OPP 2).',
+          'Assicurada n’è betg l’entira paja, mabain la <strong>paja coordinada</strong>: la part da la paja che la lescha pretenda d’assicurar almain (art. 8 LPP). Bleras cassas da pensiun assicureschan dapli; tge che vala per Vus, stat en il reglament da Vossa cassa.',
+          'Tgi che gudogna en pliras plazzas mintgamai sut la limita, po sa laschar assicurar sut tschertas circumstanzas facultativamain (art. 46 LPP). Persunas independentas n’èn betg assicuradas obligatoricamain, pon dentant sa laschar assicurar facultativamain (art. 4 e 44 LPP).',
+          'La cassa sto infurmar Vus mintga onn, tranter auter davart Voss dretgs sin prestaziuns, la paja coordinada, la quota da contribuziun e l’avair da vegliadetgna (art. 86b al. 1 lit. a LPP). Quest fegl sa numna per il solit <strong>certificat da prevenziun</strong>. Là vesais Vus per exempel, quant grond che Voss avair da vegliadetgna è e savens era, sch’ina cumpra è pussaivla.',
+        ],
+      },
+      {
+        titel: 'Midada u perdita da la plazza: tge che capita cun il daner',
+        absaetze: [
+          'Sche Vus bandunais ina cassa da pensiun, survegnis Vus ina <strong>prestaziun da sortida</strong>, pia Voss avair spargnà (art. 2 al. 1 LFLP). Sche Vus entrais en ina nova cassa da pensiun, vegn ella transferida là (art. 3 al. 1 LFLP).',
+          'Sch’i na dat nagina nova cassa, stuais Vus communitgar a la veglia, nua ch’il daner duai ir (art. 4 al. 1 LFLP): sin in <strong>conto da libra circulaziun</strong>, in conto da spargn mo per quest daner, u en ina polissa da libra circulaziun (art. 10 al. 1 OLP). Senza Vossa communicaziun transferescha la cassa il daner il pli baud sis mais ed il pli tard dus onns suenter la sortida a l’<strong>instituziun da substituziun</strong>, la Stiftung Auffangeinrichtung BVG (art. 4 al. 2 LFLP). Sche Vus entrais pli tard puspè en ina cassa da pensiun, stuais Vus annunziar quai, per che Voss daners da libra circulaziun vegnian transferids là (art. 4 al. 2bis LFLP).',
+          'Tgi ch’è dischoccupà e retschaiva pajaments per di, è assicurà tras l’instituziun da substituziun cunter mort ed invaliditad, sche la paja per di assicurada è sur ina limita legala (art. 2 al. 3 ed art. 60 al. 2 lit. e LPP; ordinaziun davart la prevenziun professiunala obligatorica da persunas dischoccupadas, art. 1 al. 1). Per la vegliadetgna na vegn nagut accredità durant quest temp; l’avair existent resta cun tschains sin il conto da libra circulaziun. La prevenziun per la vegliadetgna sa lascha cuntinuar facultativamain (art. 47 al. 1 LPP).',
+          'Tgi che banduna la cassa da pensiun suenter il tschuncantottavel anniversari, perquai che la patruna u il patrun ha disdì, po pretender da restar assicurà tar la cassa da fin uss. Il reglament po permetter quai gia a partir dal tschuncantatschintgavel anniversari (art. 47a al. 1 e 7 LPP).',
+          'Sche Vus avais pers la survista sur vegls contos, gida il <strong>Post central 2. pitga</strong>. El rimna las annunzias da las cassas da pensiun e da las instituziuns da libra circulaziun e dat a Vus infurmaziuns sin dumonda (art. 24a e 24d al. 4 LFLP).',
+        ],
+      },
+      {
+        titel: 'Cumpra en la cassa da pensiun e proprietad d’abitar',
+        absaetze: [
+          'Sch’i As manca insatge per las prestaziuns cumplettas tenor reglament, pudais Vus far ina <strong>cumpra</strong> en la cassa da pensiun (art. 9 al. 2 LFLP, art. 79b al. 1 LPP). Cumpras pudais Vus deducir da l’entrada taxabla (art. 33 al. 1 lit. d LIFD, art. 9 al. 2 lit. d LHID). Tge che Vus avais cumprà, na dastgais Vus betg retrair sco chapital durant ils trais onns suandants (art. 79b al. 3 LPP).',
+          'Per <strong>proprietad d’abitar per l’agen diever</strong> pudais Vus retrair ordavant u impegnar daner da la cassa da pensiun (art. 30b e 30c LPP). Retrair ordavant va fin trais onns avant il dretg sin prestaziuns da vegliadetgna (art. 30c al. 1 LPP) e maximalmain mintga tschintg onns (art. 5 al. 3 OEPL). Per persunas maridadas u en partenadi registrà dovri il consentiment en scrit da l’autra persuna (art. 30c al. 5 LPP).',
+          'Ina retratga ordavant fa pli pitschnas las prestaziuns futuras e vegn taxada; la cassa sto far attent Vus a quai (art. 11 OEPL). Ella porscha u intermediescha in’assicuranza supplementara per invaliditad e mort (art. 30c al. 4 LPP); ils custs pajais Vus (art. 17 OEPL).',
+          'Sche Vus avais retratg ordavant daner per proprietad d’abitar, pudais Vus far danovamain cumpras facultativas pir, cur che Vus avais restituì la retratga (art. 79b al. 3 LPP). Excepziuns: sch’ina restituziun n’è betg pli admessa ed il reglament permetta la cumpra (art. 60d OPP 2), e sche Vus cumprais puspè quai ch’è vegnì transferì tar in divorzi (art. 79b al. 4 LPP).',
+        ],
+      },
+      {
+        titel: 'La pitga 3a: tgi che dastga pajar en, e cura che Vus pudais retrair il daner',
+        absaetze: [
+          'En la pitga 3a pon pajar en emploiadas ed emploiads sco era persunas independentas cun entrada da gudogn (art. 7 al. 1 OPP 3). Tgi che ha ina cassa da pensiun, dastga pajar en mintga onn fin ad in import maximal fix. Tgi che n’ha nagina, dastga per regla pajar en dapli, maximalmain dentant ina part da l’entrada da gudogn; tar ina pitschna entrada po quai esser damain (art. 7 al. 1 lit. a e b OPP 3). Ils imports maximals vegnan adattads da temp en temp; ils actuals indetga l’Uffizi federal per las assicuranzas socialas. Pajaments pudais Vus deducir da l’entrada taxabla (art. 33 al. 1 lit. e LIFD, art. 9 al. 2 lit. e LHID).',
+          'Tgi che lavura vinavant suenter la vegliadetgna da referenza, po anc pajar en maximalmain tschintg onns (art. 7 al. 3 OPP 3).',
+          'Sche Vus n’avais betg pajà en l’entir import en in onn, pudais Vus recuperar quai sut tschertas cundiziuns. I va enavos fin diesch onns, ma mo per onns, en ils quals Vus avevas entradas da gudogn e avessas dastgà pajar en. Vus stuais pajar en l’onn current l’entir import e far ina dumonda en scrit. Sche Vus avais gia retratg la prestaziun da vegliadetgna da la pitga 3a, na va quai betg pli (art. 7a e 7b OPP 3). Recuperar sa laschan mo largias a partir da l’onn duamillaventgatschintg (disposiziun transitorica da l’OPP 3 tar questa midada).',
+          'Pajà ora vegn il daner il pli baud tschintg onns avant la vegliadetgna da referenza. El scada cun la vegliadetgna da referenza, u fin tschintg onns pli tard, sche Vus exercitais vinavant in’activitad da gudogn (art. 3 al. 1 OPP 3).',
+          'Pli baud va quai mo per in da quests motivs. Emprim: Vus retschavais ina renta d’invaliditad entira da l’AI e n’avais betg assicurà il ristg d’invaliditad. Segund: Vus bandunais la Svizra definitivamain. Terz: Vus cumenzais in’activitad independenta e l’assicuranza obligatorica na vala betg pli per Vus. Quart: Voss avair è fitg pitschen. Tschintgavel: Vus midais ad in’autra activitad independenta. Sisavel: Vus duvrais il daner per proprietad d’abitar per l’agen diever, era per restituir ina ipoteca; quai va maximalmain mintga tschintg onns (art. 3 al. 2 fin 4 OPP 3). Per persunas maridadas dovri per ina retratga anticipada il consentiment en scrit (art. 3 al. 6 OPP 3). Per ina cumpra en la cassa da pensiun pudais Vus transferir il daner là (art. 3a al. 1 lit. a OPP 3).',
+        ],
+      },
+      {
+        titel: 'Renta u chapital, pli baud u pli tard, e tge che la taglia fa da quai',
+        absaetze: [
+          'Rentas da la cassa da pensiun e da la pitga 3a èn entradas. Ellas vegnan taxadas ensemen cun las ulteriuras entradas (art. 22 al. 1 LIFD, art. 7 al. 1 LHID).',
+          'Chapital vegn taxà separadamain da las ulteriuras entradas, per l’onn dal pajament; tar la Confederaziun tar in tschintgavel da la tariffa ordinaria (art. 38 LIFD). Era ils chantuns taxeschan el separadamain (art. 11 al. 3 LHID); quant aut, fixescha mintga chantun sez (art. 1 al. 3 LHID).',
+          'Tar la cassa da pensiun pudais Vus pretender in quart da l’avair da vegliadetgna sco chapital; dapli mo sch’il reglament prevesa quai (art. 37 al. 2 ed al. 4 lit. a LPP). Il reglament po fixar in termin, fin cura che Vus stuais annunziar la retratga da chapital (art. 37 al. 4 lit. b LPP). Per persunas maridadas u en partenadi registrà dovri il consentiment en scrit da l’autra persuna (art. 37a al. 1 LPP). Chapital sa lascha retrair en maximalmain trais pass (art. 13a al. 2 LPP).',
+          'La prestaziun da vegliadetgna da la cassa da pensiun pudais Vus tenor lescha retrair ordavant a partir dal sessantatravel anniversari e spustar fin al settantavel (art. 13 al. 2 LPP); il reglament po prevair ina retratga per regla a partir dal tschuncantottavel anniversari (art. 1i OPP 2). Daner sin in conto da libra circulaziun vegn pajà ora il pli baud tschintg onns avant la vegliadetgna da referenza (art. 16 al. 1 OLP). Sch’il chapital è pajà ora, na sa lascha quai betg pli far nunfatg. Dumandai baud tar Vossa cassa da pensiun, fin cura che Vus stuais decider; davart las taglias dat l’administraziun da taglia da Voss chantun infurmaziun.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        frage: 'Co chat jau daner emblidà d’ina pli veglia cassa da pensiun?',
+        antwort:
+          'Dumandai tar il Post central 2. pitga. El fa part dal Fond da garanzia LPP e As di, tar tge cassas da pensiun u instituziuns da libra circulaziun ch’èn annunziads avairs sin Voss num (art. 24d al. 4 LFLP). Il dretg faschais Vus valair silsuenter tar questa instituziun; il Post central sez n’administrescha nagin daner. La colliaziun stat sutvart tar las funtaunas.',
+      },
+      {
+        frage: 'Jau exercitesch in’activitad independenta. Hai jau ina cassa da pensiun?',
+        antwort:
+          'Na, betg obligatoricamain. Vus pudais dentant As laschar assicurar facultativamain: tar l’instituziun da prevenziun da Voss mastergn u da Voss persunal, e sche quai na va betg, tar l’instituziun da substituziun (art. 4 al. 1 e 44 LPP). Sche Vus n’avais nagina cassa da pensiun, vala per la pitga 3a ina atgna limita: ina part da Vossa entrada da gudogn, fin ad in import maximal pli aut. Tar ina pitschna entrada po quai esser damain che per emploiadas ed emploiads cun cassa da pensiun (art. 7 al. 1 lit. b OPP 3).',
+      },
+      {
+        frage: 'Tge capita tar in divorzi cun la cassa da pensiun?',
+        antwort:
+          'Quai che omadus han spargnà en la prevenziun professiunala durant il lètg fin a l’introducziun da la procedura da divorzi, vegn per princip partì a mesas, era avairs sin contos da libra circulaziun e retratgas anticipadas per proprietad d’abitar (art. 122 e 123 al. 1 CCS). I dat excepziuns, e sut tschertas cundiziuns dastgan ils conjugals u la dretgira divergiar da quai (art. 123 al. 2 e 124b CCS). Sche insatgi retschaiva gia ina renta da vegliadetgna u d’invaliditad, valan autras reglas (art. 124 e 124a CCS). La pitga 3a na vegn betg partida uschia; ella vegn resguardada tenor il regim dals bains tar la partiziun da la facultad, e la dretgira po transferir avairs (art. 4 al. 3 OPP 3).',
+      },
+      {
+        frage: 'Jau ma transfer a l’exteriur. Poss jau prender cun mai il daner?',
+        antwort:
+          'Tgi che banduna la Svizra definitivamain, po sa laschar pajar ora la prestaziun da sortida en daner bar; per persunas maridadas dovri il consentiment en scrit (art. 5 al. 1 lit. a ed al. 2 LFLP). Sche Vus As transferis en in stadi da l’UE u da l’AECL e l’assicuranza obligatorica vala là vinavant per Vus, na pudais Vus betg retrair en daner bar la part minimala legala da Voss avair da vegliadetgna; ella resta sin in conto da libra circulaziun en Svizra. Per il Liechtenstein basta gia il domicil là (art. 25f LFLP). La pitga 3a pudais Vus retrair tar ina partenza definitiva, per persunas maridadas cun consentiment en scrit (art. 3 al. 2 lit. d ed al. 6 OPP 3).',
+      },
+      {
+        frage: 'Tge capita cun il daner, sche jau mor?',
+        antwort:
+          'La cassa da pensiun paja prestaziuns a survivents, per exempel a la consorta u al consort ed ad uffants (art. 18 fin 22 LPP). Partenarias e partenaris da vita survegnan mo insatge, sch’il reglament prevesa quai (art. 20a LPP). Per la pitga 3a fixescha la lescha, tgi che survegn il daner en tge urden. Vus pudais adattar quai entaifer tschertas limitas (art. 2 OPP 3).',
+      },
+    ],
+    quellen: ['bsvBvg', 'bsvSaeule3a', 'zentralstelle2Saeule', 'auffangeinrichtung'],
+  },
+
+  // ─── Malsaun u accidentà (06.12.2026) ─────────────────────────────────────
+  // 🛑 Mit Sorgfalt gebaut, nicht geprüft. Abkürzungen nach dem Französischen: LAA = UVG ·
+  // OLAA = UVV · LAMal = KVG · OAMal = KVV · LAI = IVG · LPGA = ATSG · LAM = MVG · LCA = VVG ·
+  // CO = OR · LPP = BVG. Suva bleibt stehen. Wie bei der Dischoccupaziun ohne die festen Sätze
+  // (keine Prozentzahlen, keine Frankenbeträge) — das deutsche Original nennt sie.
+  {
+    pfad: 'krank-oder-verunfallt',
+    titel: 'Malsaun u accidentà: tgi che paja tge',
+    beschreibung:
+      'Cura che l’assicuranza cunter accidents paja e cura la cassa da malsauns, co ch’i va vinavant cun la paja e tge che l’AI fa, sch’i dura pli ditg.',
+    brotkrume: 'Malsaun u accidentà',
+    vorspann:
+      'Sch’insatge è in accident u ina malsogna, para d’esser ina formalitad. En Svizra decida quai tge assicuranza che paja, sche Vus stuais purtar sez ina part e co ch’i va vinavant cun la paja. L’assicuranza cunter accidents è reglada en la lescha davart l’assicuranza cunter accidents (LAA), la cassa da malsauns en la lescha davart l’assicuranza da malsauns (LAMal), l’assicuranza d’invaliditad (AI) en la lescha davart l’assicuranza d’invaliditad (LAI). Noziuns cuminaivlas stattan en la part generala dal dretg da las assicuranzas socialas (LPGA). Questas leschas federalas valan en tut la Svizra en il medem moda.',
+    abschnitte: [
+      {
+        titel: 'Accident u malsogna: la differenza quinta',
+        absaetze: [
+          'En cas d’accident paja per regla l’assicuranza cunter accidents, en cas da malsogna la cassa da malsauns. Perquai vala la paina da savair tge che vala sco accident.',
+          'In <strong>accident</strong> è l’effect nuschaivel, subit e betg intenziunà d’in factur extern nunusità sin il corp, che donnegia la sanadad u maina a la mort (art. 4 LPGA). Sch’insatge era «nunusità», è savens precis la dumonda davart la quala ins disputa.',
+          'Ina <strong>malsogna</strong> è mintga donn a la sanadad corporala, mentala u psichica che n’è betg la consequenza d’in accident e che pretenda ina examinaziun u in tractament u chaschuna ina inabilitad da lavurar (art. 3 al. 1 LPGA). Ina excepziun è la <strong>malsogna professiunala</strong>: tgi che vegn malsaun pervia da la lavur, per exempel pervia da substanzas cun las qualas el u ella lavura, è savens protegì tras l’assicuranza cunter accidents sco en cas d’accident. La cumprova è severa: sche las substanzas u las lavurs stattan sin la glista dal Cussegl federal, sto la malsogna esser chaschunada principalmain da quellas; tar autras malsognas sto ella esser chaschunada per gronda part da la lavur (art. 9 al. 1, 2 e 3 LAA).',
+          'Tranteren datti ina glista che surprenda blers: rumpaduras d’ossa, dislocaziuns da giugadiras, sfendaduras dal menisc, sfendaduras da musculs, stiraduras da musculs, sfendaduras da tendinas, blessuras da ligaments e blessuras dal timpan paja l’assicuranza cunter accidents era senza accident en il senn stretg, uschenavant ch’ellas na derivan betg principalmain d’usira u d’ina malsogna (art. 6 al. 2 LAA).',
+          'La cassa da malsauns paja en cas da malsogna, da maternitad e d’accident, uschenavant che nagina assicuranza cunter accidents na surpiglia ils custs (art. 1a al. 2 LAMal).',
+        ],
+      },
+      {
+        titel: 'En cas d’accident: tgi ch’è assicurà',
+        absaetze: [
+          'Tgi ch’è emploià, è assicurà cunter accidents tras la plazza. Tgi che n’è betg u mo pauc emploià, tras la cassa da malsauns.',
+          'Emploiadas ed emploiads èn assicurads obligatoricamain cunter accidents (art. 1a al. 1 lit. a LAA). Sche Vus lavurais tar la medema patruna u il medem patrun almain 8 uras per emna, vala quai era en il temp liber (art. 13 al. 1 OLAA). Sutvart n’èn accidents en il temp liber betg assicurads tras la plazza, il viadi a la lavur quinta lura dentant sco accident professiunal (art. 7 al. 2 ed art. 8 al. 2 LAA, art. 13 al. 2 OLAA).',
+          'Tgi che retschaiva indemnisaziun da dischoccupaziun u ademplescha las premissas per quai, è assicurà cunter accidents, per regla tar la Suva (art. 1a al. 1 lit. b ed art. 66 al. 3bis LAA). Tgi che presta servetsch militar, servetsch da protecziun civila u servetsch civil, è assicurà tras l’assicuranza militara, cunter malsogna ed accident (art. 1a al. 1 lit. a ed n LAM); l’assicuranza cunter accidents tras la plazza è suspendida durant quest temp (art. 3 al. 4 LAA).',
+          'Tgi che n’è betg emploià, per exempel sco uffant, en scola, durant il studi senza plazza, sco persuna independenta u suenter la pensiunaziun, è assicurà cunter accidents tras la cassa da malsauns (art. 1a al. 2 lit. b LAMal). Lura purtais Vus sco en cas da malsogna ina part dals custs sez (art. 64 al. 1 e 2 LAMal); per uffants è questa part pli pitschna (art. 64 al. 4 LAMal). Persunas independentas pon s’assicurar voluntarmain tenor la LAA (art. 4 al. 1 LAA).',
+          'Sch’in accident sto vegnir tractà medicinalmain u chaschuna ina inabilitad da lavurar, annunziai el immediatamain a la patruna u al patrun u directamain a l’assicuranza; la patruna u il patrun annunzia l’accident vinavant (art. 45 al. 1 e 2 LAA). Persunas dischoccupadas annunzian l’accident a la cassa da dischoccupaziun u a l’assicuranza (art. 45 al. 2bis LAA). Tar in accident renconuschì tenor la LAA na datti nagina franchisa e nagina part da custs sco tar la cassa da malsauns: Vus avais dretg sin il tractament adequat da las consequenzas da l’accident, en l’ospital en la partiziun generala (art. 10 al. 1 LAA). Ina stanza singula n’è pia betg cuverta da l’assicuranza obligatorica cunter accidents; ina assicuranza supplementara la po cuvrir.',
+          'Sch’ina blessura returna pli tard u mussa consequenzas tardivas, paja l’assicuranza cunter accidents era lura, sch’il connex cun l’accident è cumprovà; per persunas che retschavan gia ina renta d’invaliditad valan reglas pli stretgas (art. 11 OLAA). Noss cussegl: Conservai l’annunzia d’accident ed ils rapports medicinals era suenter la guariziun.',
+        ],
+      },
+      {
+        titel: 'En cas da malsogna: tge che la cassa da malsauns paja',
+        absaetze: [
+          'L’assicuranza da basa paja quai ch’è efficazi, adequat ed economic, e las prestaziuns èn las medemas tar tut las cassas. Ina part purtais Vus sez; co che quai funcziuna cun franchisa e part da custs, stat sin la pagina davart la cassa da malsauns.',
+          'L’assicuranza da basa surpiglia las prestaziuns che servan a la diagnosa u al tractament d’ina malsogna e da sias consequenzas (art. 25 al. 1 LAMal), sch’ellas èn efficazias, adequatas ed economicas (art. 32 al. 1 LAMal). Autras prestaziuns na dastga ella betg surpigliar (art. 34 al. 1 LAMal). Tge prestaziuns ch’i èn precisamain, stat en l’ordinaziun da la Confederaziun davart las prestaziuns da l’assicuranza da malsauns.',
+          'Tractaments dentals paja l’assicuranza da basa mo en cas stretgs, per exempel tar ina malsogna greva e betg evitabla dal sistem da masticar, pervia d’ina malsogna generala greva u suenter in accident, per il qual nagina assicuranza cunter accidents na paja (art. 31 LAMal).',
+          'Tge che va sur quai ora, per exempel ina stanza singula en l’ospital, cuvra il pli ina assicuranza supplementara facultativa. Là stuais Vus respunder avant la conclusiun las dumondas davart Vossa sanadad onestamain e cumplettamain, e l’assicuranza decida silsuenter, sch’e cun tge cundiziuns ch’ella Vus accepta (art. 4 al. 1 e 2 LCA).',
+          'Senza autra cunvegna stuais Vus pajar sez il quint dal medi e retschavais ils daners enavos da la cassa. Sche la cassa e la pratica han fixà che la cassa pajia directamain, survegnis Vus senza dumandar ina copia dal quint che Vus pudais controllar (art. 42 al. 1, 2 e 3 LAMal). Tar ina dimora en l’ospital paja la cassa sia part adina directamain (art. 42 al. 2 LAMal). Perquai paran ils quints differents.',
+        ],
+      },
+      {
+        titel: 'Sche Vus na pudais betg lavurar: la paja',
+        absaetze: [
+          'Durant in tschert temp paja la patruna u il patrun la paja vinavant, suenter in pajament per di, sch’i dat in.',
+          '<strong>En cas da malsogna:</strong> Sche la relaziun da lavur ha durà dapli che trais mais u è vegnida fatga per dapli che trais mais, paja la patruna u il patrun la paja vinavant per in temp limità: l’emprim onn da servetsch trais emnas, suenter in temp adequatamain pli lung (art. 324a al. 1 e 2 CO). Quant ditg che quai è, na di betg la lescha; quai dependa da la pratica da las dretgiras, dal contract da lavur u d’in contract collectiv da lavur. Tras ina cunvegna en scrit u in contract collectiv da lavur po valair empè ina assicuranza da pajaments per di en cas da malsogna, sch’ella è almain equivalenta (art. 324a al. 4 CO). La lescha na prescriva betg ina tala assicuranza (art. 1a al. 1 ed art. 67 al. 1 LAMal). Sche Vus avais ina, stat en il contract da lavur u en il contract collectiv da lavur.',
+          '<strong>En cas d’accident:</strong> L’assicuranza cunter accidents paja in pajament per di a partir dal terz di suenter il di da l’accident (art. 16 al. 2 LAA): tar inabilitad da lavurar totala ina quota dal gudogn assicurà fixada en la lescha, tar inabilitad parziala correspundentamain main (art. 17 al. 1 LAA). Decisiva è l’ultima paja avant l’accident, fin ad in limit maximal legal (art. 15 al. 2 e 3 LAA). Persunas dischoccupadas survegnan tant sco da la cassa da dischoccupaziun (art. 17 al. 2 LAA). Per il temp d’aspectanza fin al pajament per di paja la patruna u il patrun almain quatter tschintgavels da la paja (art. 324b al. 3 CO). Sch’il pajament per di è pli bass che quatter tschintgavels da la paja, per exempel pervia dal limit maximal, paja la patruna u il patrun la differenza per il temp limità sco en cas da malsogna (art. 324b al. 1 e 2 CO).',
+          'Sche Voss uffant, Vossa partenaria, Voss partenari u in auter commember da la famiglia è malsaun, dastgais Vus restar davent da la lavur per la tgira necessaria cun l’entira paja: fin a trais dis per cas ed il pli diesch dis per onn (art. 329h CO).',
+          'Sche Vus na pudais betg lavurar dal tut u per part pervia da malsogna u accident senza atgna culpa, na dastga la patruna u il patrun betg disdir durant in tschert temp suenter il temp d’emprova: l’emprim onn da servetsch 30 dis, dal segund fin al tschintgavel onn 90 dis, a partir dal sisavel onn 180 dis. Ina disdetga durant quest temp na vala betg; sch’ella è vegnida avant, stat il termin da disdetga airi e cuntinuescha suenter (art. 336c al. 1 lit. b ed al. 2 CO). Laschai Vus cussegliar en quest cas.',
+          'Sco inabel da lavurar vala tgi che na po betg pli prestar dal tut u per part lavur supportabla en la professiun da fin qua. Sch’i dura ditg, quinta era quai che fiss supportabel en in’autra professiun (art. 6 LPGA). A partir da cura che Vus duvrais in attest medicinal, reglan il contract da lavur, il reglament dal persunal u il contract collectiv da lavur.',
+        ],
+      },
+      {
+        titel: 'Sch’i dura pli ditg: l’AI',
+        absaetze: [
+          'Inoltrai baud ina dumonda tar l’AI. Ella emprova emprim da Vus tegnair en la vita da lavur ed examinescha pir suenter ina renta.',
+          'Tgi ch’è inabel da lavurar u ristga da daventar quai per pli ditg, po s’annunziar tar l’AI u vegnir annunzià (art. 3abis al. 2 LAI), era da confamigliars en la medema chasada, da la patruna u dal patrun, da la medica u dal medi, da l’assicuranza da pajaments per di en cas da malsogna u da l’assicuranza cunter accidents (art. 3b al. 2 LAI). Tgi che Vus annunzia, sto Vus infurmar ordavant (art. 3b al. 3 LAI). <strong>Questa annunzia na remplazza betg la dumonda:</strong> Prestaziuns da l’AI, era ina renta, datti pir, sche Vus inoltrais cun il formular ina dumonda tar il post da l’AI, ed ina renta cumenza il pli baud sis mais suenter questa dumonda (art. 29 al. 1 LPGA; art. 29 al. 1 LAI). Sch’il post da l’AI Vus envida d’inoltrar ina dumonda e Vus na faschais betg quai immediatamain, pon prestaziuns ultra da quai vegnir reducidas u refusadas (art. 3c al. 6 ed art. 7b al. 2 lit. a LAI).',
+          'Emprim vegnan mesiras, per che Vus pudais restabilir, mantegnair u meglierar Vossa capacitad da gudogn (art. 8 al. 1 LAI). Ina renta datti pir, sche quai na tanscha betg, sche Vus essas stà durant in onn senza interrupziun essenziala en media inabel da lavurar en ina mesira minimala fixada en la lescha e suenter essas invalid en ina mesira minimala fixada en la lescha (art. 28 al. 1 LAI), ed il pli baud sis mais suenter la dumonda, betg suenter l’annunzia (art. 29 al. 1 LAI).',
+          'L’autezza da la renta suonda il grad d’invaliditad: a partir d’in tschert grad datti ina renta entira, sutvart ina part (art. 28 al. 1 lit. c ed art. 28b al. 2, 3 e 4 LAI).',
+          'Avant che l’AI decida, trametta ella in preavis. Sche Vus n’essas betg d’accord, preschentai Voss obiecziuns entaifer 30 dis (art. 57a al. 3 LAI). Cunter la decisiun na datti nagina opposiziun: Vus faschais entaifer 30 dis directamain recurs tar la dretgira chantunala d’assicuranzas (art. 69 al. 1 lit. a LAI; art. 60 al. 1 LPGA). La procedura davant dretgira custa ina taxa; tgi ch’ha pauc daners, po dumandar ina represchentanza gratuita (art. 69 al. 1bis LAI; art. 61 LPGA).',
+          'Dasperas pon ulteriuras prestaziuns currer parallel. Suenter in accident po l’assicuranza cunter accidents pajar ina agna renta d’invaliditad, a partir d’in tschert grad d’invaliditad, sche l’accident è capità avant la vegliadetgna da referenza (art. 18 al. 1 LAA). Sche Vus eras assicurà en ina cassa da pensiun, paja quella prestaziuns d’invaliditad, sche Vus essas invalid en il senn da l’AI en ina mesira minimala fixada en la lescha e sche Vus eras assicurà là al cumenzament da l’inabilitad da lavurar (art. 23 lit. a LPP). Sche l’entrada na tanscha betg, entran en dumonda prestaziuns cumplementaras a l’AI, reducziun da premi ed agid social. Quai èn dretgs, betg ina favur.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        frage: 'Jau hai stortà il schanugl cun far jogging, senza dar giu. Paja l’assicuranza cunter accidents?',
+        antwort:
+          'Forsa gea. Sfendaduras dal menisc, da ligaments e da tendinas stattan sin la glista da l’art. 6 al. 2 LAA, che l’assicuranza cunter accidents surpiglia era senza dar giu, uschenavant che la blessura na deriva betg principalmain d’usira u d’ina malsogna. Annunziai quai sco in accident; decider vegn l’assicuranza.',
+      },
+      {
+        frage: 'La cassa da malsauns e l’assicuranza cunter accidents sa stumplan il quint. Tgi che paja en il fratemp?',
+        antwort:
+          'Sch’igl è dispità, sche l’assicuranza da malsauns, cunter accidents, militara u d’invaliditad paja, pudais Vus pretender che la cassa da malsauns pajia provisoricamain il tractament, ed in pajament per di, sche Vus avais tar la cassa ina assicuranza da pajaments per di tenor la LAMal (art. 70 al. 1 ed al. 2 lit. a LPGA). S’annunziai per quai tar tut las assicuranzas che vegnan en dumonda (art. 70 al. 3 LPGA).',
+      },
+      {
+        frage: 'Jau lavur main che 8 uras per emna. Sun jau assicurà en il temp liber?',
+        antwort:
+          'Betg tras la plazza (art. 13 al. 1 OLAA), mabain tras la cassa da malsauns (art. 1a al. 2 lit. b LAMal). La cuvrida d’accidents tar la cassa po suspender mo tgi che cumprova d’esser assicurà cumplainamain tenor la LAA (art. 8 al. 1 LAMal). Laschai ella perquai inclusa.',
+      },
+      {
+        frage: 'Tge capita cun l’assicuranza cunter accidents, sche jau perd mia plazza?',
+        antwort:
+          'Ella na finescha betg l’ultim di da lavur, mabain cun il trentaunavel di suenter il di, al qual il dretg sin almain la mesadad da la paja finescha (art. 3 al. 2 LAA). Cun ina cunvegna speziala sa lascha ella prolungar per fin a sis mais (art. 3 al. 3 LAA). Sche Vus retschavais suenter indemnisaziun da dischoccupaziun, essas Vus assicurà tar la Suva. Uschiglio cuvra la cassa da malsauns puspè automaticamain accidents (art. 8 al. 2 LAMal). Communitgar stuais Vus quai tuttina; tgi che na fa betg quai, da quel po ella pretender suenter la part da la premia inclusiv tschains da retard (art. 10 al. 1 e 2 LAMal).',
+      },
+      {
+        frage: 'Tge paja l’assicuranza da basa, sche jau vegn malsaun a l’exteriur?',
+        antwort:
+          'Sch’in tractament daventa necessari durant ina dimora temporara a l’exteriur ed il return n’è betg adequat, surpiglia l’assicuranza da basa il tractament, ma il pli fin al dubel da quai ch’ella pajass en Svizra (art. 34 al. 2 LAMal; art. 36 al. 2 e 4 OAMal). Per ils stadis da l’UE e da l’EFTA valan ultra da quai reglas spezialas tranter ils stadis (art. 36 al. 5 OAMal). Franchisa e part da custs valan era a l’exteriur. Precis en pajais cun pretschs medicinals auts po quai esser memia pauc; il rest po cuvrir ina assicuranza da viadi. Tgi che viagia a l’exteriur per sa laschar tractar, n’ha nagin cas d’urgenza.',
+      },
+      {
+        frage: 'Insatgi auter ha chaschunà l’accident. Stoss jau disputar sez cun la cuntrapart?',
+        antwort:
+          'Per quai che Vossa assicuranza paja, na. Ella paja tuttina e pretenda suenter sezza ils daners enavos da la persuna responsabla u da sia assicuranza; fin a l’autezza da sias prestaziuns passan Voss dretgs sin ella (art. 72 al. 1 LPGA). Quai che va sur quai ora, per exempel Vossa agna participaziun als custs, in donn material u ina satisfacziun, stuais Vus far valair sez; laschai Vus cussegliar per quai.',
+      },
+      {
+        frage: 'Jau hai gì en il temp liber in accident pervia da levsenn. Paja l’assicuranza cunter accidents tuttina?',
+        antwort:
+          'Il tractament paja ella. Sche Vus avais chaschunà in accident en il temp liber cun negligientscha greva, reducescha ella ils pajaments per di dals emprims dus onns; tgi che procura per confamigliars, perda il pli la mesadad (art. 37 al. 2 LAA). En cas d’in ristg extraordinari, quai vul dir sche Vus As exponis senza mesiras da precauziun raschunaivlas ad in privel particularmain grond, reducescha ella las prestaziuns en daners sco pajament per di e renta per la mesadad e las refusa en cas particularmain gravs (art. 39 LAA; art. 50 OLAA). Salvaments da persunas èn exceptads da quai. En cas da dubi dumandai l’assicuranza.',
+      },
+      {
+        frage: 'Tgi ma gida tar la procedura da l’AI?',
+        antwort:
+          'Il post da l’AI da Voss chantun da domicil dat infurmaziuns. Era posts da cussegliaziun per persunas cun impediment, per exempel Pro Infirmis, cusseglian; dumandai là tge ch’i custa e sch’els gidan a scriver obiecziuns.',
+      },
+    ],
+    quellen: ['ahvMerkblattUvg', 'ahvMerkblattIvRente', 'bsvIV'],
+  },
+
+  // ─── Debits, monituri e scussiun (06.12.2026) ─────────────────────────────
+  // 🛑 Mit Sorgfalt gebaut, nicht geprüft. Abkürzungen nach dem Französischen: LP = SchKG · CO = OR ·
+  // LAMal = KVG · LIFD = DBG · CP = StGB · CPC = ZPO. Fachwörter aus src/i18n/rm.js (Blöcke mahnung,
+  // betreibung, selbstMahnen): admoniziun · scussiun · cumond da pajament · opposiziun · uffizi da scussiun ·
+  // attestat da deficit · pegnerament · minimum existenzial · surannaziun · vacanzas da scussiun.
+  // Wo rm.js keinen Begriff hat, steht der deutsche in Klammern dahinter.
+  {
+    pfad: 'schulden',
+    titel: 'Debits, admoniziun, scussiun: tge che munta mintga stgalim',
+    beschreibung:
+      'Tge ch’in’admoniziun munta, tge ch’in cumond da pajament è, tge termin che quinta, tge che resta tar in pegnerament e nua ch’i dat agid. In’orientaziun quieta senza imports.',
+    brotkrume: 'Debits e scussiun',
+    vorspann:
+      'En Svizra na vegn in quint avert betg dad oz a damaun davant dretgira. I dat stgalims: per il solit l’emprim il quint ed in’admoniziun, pir suenter forsa ina scussiun tar l’uffizi da scussiun. Sin mintga stgalim datti vias, e las bleras restan avertas, sch’ins reagescha. Quai è reglà en il dretg d’obligaziuns (CO) ed en la lescha federala davart la scussiun e davart il concurs (LP); omaduas valan en tut la Svizra.',
+    quellenHinweis:
+      'Maloja Plana n’ha nagina colliaziun cun quests posts. La colliaziun na munta nagina collavuraziun e nagina approvaziun. Betg tut èn autoritads: K-Tipp e SRF èn medias, Schuldenberatung Schweiz è ina associaziun da posts spezialisads. Lur valitaziuns n’èn naginas infurmaziuns uffizialas.',
+    abschnitte: [
+      {
+        titel: 'L’admoniziun: ina regurdientscha, anc nagina scussiun',
+        absaetze: [
+          'In’admoniziun è ina regurdientscha e metta en retard, ma ella n’è anc nagina scussiun. Ina scussiun cumenza pir cun il cumond da pajament da l’uffizi da scussiun (art. 38 al. 2 LP).',
+          'Sch’in quint è scadì, As metta l’admoniziun en retard; sch’i era cunvegnì in di da pajament fix, essas Vus gia en retard suenter quel di (art. 102 CO). A partir da lura dastga la partida che scuda pretender tschains da retard (art. 104 CO). Il termin da pajament sin l’admoniziun fixescha la partida che scuda, betg la lescha. Tgi che s’annunzia entaifer quest termin, tegna avertas las bleras vias.',
+          'Controllai l’import, il numer dal quint e la prestaziun. Sche Vus avais gia pajà, tramettai la cumprova; sch’insatge è fallà, contestai la pretensiun en scrit. In’admoniziun n’è dal reminent betg prescritta avant ina scussiun: la dumonda da scussiun basegna mo las indicaziuns legalas (art. 67 LP). La cassa da malsauns sto dentant l’emprim admonir (art. 64a al. 1 e 2 LAMal).',
+        ],
+      },
+      {
+        titel: 'Tge che dastga vegnir tiers e tge betg',
+        absaetze: [
+          'Permess è il tschains da retard, ma nagin tschains da retard sin tschains da retard (art. 104 e 105 al. 3 CO). Ina taxa d’admoniziun na prevesa il dretg d’obligaziuns betg; debitada è ella per regla mo, sch’ella è vegnida cunvegnida ordavant.',
+          'Tenor K-Tipp e SRF Kassensturz èn taxas d’admoniziun e d’incasso per regla mo debitadas, sch’ellas èn vegnidas cunvegnidas ordavant. In ulteriur donn stuess la partida che scuda cumprovar (art. 106 CO); en cas da dispita decida ina dretgira. Sch’i s’annunzia in biro d’incasso, vala la paina da dumandar il plainpudair u la cessiun. Ils custs da sia represchentanza davant l’uffizi da scussiun na dastgan betg vegnir adossads a Vus (art. 27 al. 2 LP).',
+          'Pretensiuns privatas surannan per il solit suenter diesch onns, fits sco era quints d’artisans e da medis suenter tschintg (art. 127 e 128 CO). La surannaziun stuais Vus far valair sez (art. 142 CO). In pajament parzial, ina renconuschientscha u ina scussiun la laschan cumenzar da nov (art. 135 CO); suenter ina renconuschientscha da debit en scrit importa il nov termin adina diesch onns (art. 137 al. 2 CO). Taglias e restanzas tar la cassa da malsauns suondan atgnas reglas.',
+        ],
+      },
+      {
+        titel: 'Fit, cassa da malsauns, taglias, multas: qua valan reglas fixas',
+        absaetze: [
+          'Tar il fit, la cassa da malsauns, las taglias e las multas fixescha la lescha atgns termins ed atgnas consequenzas. Quests quints vala perquai la paina da guardar l’emprim.',
+          'Fit: sch’il fit è en retard, po la locatura fixar en scrit in termin da pajament e smanatschar la disditga; tar abitaziuns e localitads da fatschenta importa il termin almain trenta dis (art. 257d CO). Cassa da malsauns: suenter l’admoniziun e la dumonda da pajament cun termin supplementar sto la cassa far ina scussiun. Uschè ditg che restanzas èn avertas, na pudais Vus per regla betg midar la cassa (art. 64a LAMal).',
+          'Taglias: tar la taglia federala directa po l’autoritad d’incassament (Bezugsbehörde) conceder dapli temp u ratas en cas d’ina grevezza considerabla. Ina dumonda da remissiun (Erlassgesuch) vegn tractada mo, sch’ella vegn inoltrada avant la consegna d’in cumond da pajament (art. 166 e 167 LIFD). Per las taglias chantunalas e communalas vala il dretg chantunal. Multas: l’autoritad po ordinar ratas e conceder sin dumonda dapli temp; sin dumonda è era lavur d’utilitad publica pussaivla. Sch’ina multa na vegn betg pajada per atgna culpa, la remplazza ina paina da detenziun substitutiva (art. 35, 79a e 106 CP). Per multas disciplinaras valan atgnas reglas.',
+        ],
+      },
+      {
+        titel: 'Il cumond da pajament: diesch dis per l’opposiziun',
+        absaetze: [
+          'In cumond da pajament n’è anc nagina sentenzia e nagina inscripziun en il register penal. Senza opposiziun entaifer diesch dis po la partida che scuda dentant il pli baud ventg dis suenter la consegna pretender la cuntinuaziun, per il solit il pegnerament (art. 74 e 88 LP). Sche Vus essas malsegir, dumandai entaifer ils diesch dis ina cussegliaziun da debits.',
+          'L’opposiziun fais Vus tar l’uffizi da scussiun, a bucca u en scrit, entaifer diesch dis a partir da la consegna (art. 74 al. 1 LP). Ella na basegna nagina motivaziun (art. 75 al. 1). Ella va era immediatamain tar la persuna che surdat il cumond da pajament. Sche Vus contestais mo ina part, numnai l’import contestà (art. 74 al. 2). Las vacanzas da scussiun na ferman betg il termin; sche sia fin croda en ellas, sa prolungescha el fin il terz di suenter, senza quintar ils sondas, las dumengias ed ils dis da festa (art. 56 e 63). Per debits da cambi (Wechselschulden) valan atgnas reglas pli curtas. Pli baud n’è mai fallà.',
+          'Suenter in’opposiziun sto la partida che scuda sa drizzar ad ina dretgira u, tar autoritads e tar la cassa da malsauns, far ina decisiun per cuntinuar (art. 79 fin 82). Sche la pretensiun è la finala gista, purtais Vus ils custs da scussiun ed ultra da quai eventualmain custs da process (art. 68, art. 106 CPC).',
+        ],
+      },
+      {
+        titel: 'En il register: tgi che vesa la scussiun e quant ditg',
+        absaetze: [
+          'Ina scussiun stat en il register da scussiun, betg en il register penal. Consultar al po mo tgi che renda credibel in interess, per exempel avant la conclusiun d’in contract da locaziun (art. 8a al. 1 e 2 LP).',
+          'Terzas persunas vesan ina scussiun fin tschintg onns suenter la fin da la procedura (art. 8a al. 4). Ella na vegn betg mussada, sch’ella è nulla u è vegnida annullada, sche Vus avais gudagnà ina plant da restituziun (Rückforderungsklage) u sche la partida che scuda l’ha retratga (art. 8a al. 3 lit. a fin c). Tgi che paja po dumandar ch’ella vegnia retratga; sch’ella la retira, decida la partida che scuda.',
+          'Sche Vus avais fatg opposiziun, pudais Vus pretender il pli baud trais mais suenter la consegna che terzas persunas na vesian betg pli la scussiun. L’uffizi fixescha lura a la partida che scuda ventg dis per cumprovar ch’ella haja introducì ina procedura per eliminar l’opposiziun; sch’ella porta la cumprova, resta la scussiun visibla, ed ella daventa puspè visibla, sche la cumprova vegn pli tard u sche la scussiun va vinavant (art. 8a al. 3 lit. d). Il parlament ha decidì in’infurmaziun da scussiun per tut la Svizra; ella n’è anc betg en vigur.',
+        ],
+      },
+      {
+        titel: 'Pegnerament e minimum existenzial: tge che As resta',
+        absaetze: [
+          'Tar in pegnerament dal salari resta quai che Vus e Vossa famiglia duvrais absolutamain: il minimum existenzial tenor il dretg da scussiun (art. 93 al. 1 LP). Spargns pon dentant vegnir pegnerads.',
+          'Betg pegnerabels èn tranter auter objects indispensabels per il diever persunal, sustegns da l’agid social, rentas da l’AVS e da l’AI sco era prestaziuns cumplementaras (art. 92 LP). Il minimum existenzial fixescha l’uffizi da scussiun; el n’è betg la medema cifra sco il basegn fundamental da l’agid social.',
+          'Il salari vegn pegnerà il pli ditg in onn (art. 93 al. 2). Sin Vossa dumonda lascha l’uffizi durant il pegnerament ultra da quai transferir dal salari l’import per las premias currentas e las participaziuns als custs da l’assicuranza da basa e paja directamain la cassa da malsauns, uschenavant ch’ellas fan part dal minimum existenzial (art. 93 al. 4).',
+        ],
+      },
+      {
+        titel: 'L’attestat da deficit, e co ch’i va vinavant',
+        absaetze: [
+          'Sche quai ch’è pegnerà na tanscha betg, survegn la partida che scuda in attestat da deficit. La pretensiun che resulta da quel surannescha ventg onns suenter l’emissiun, tschains n’èn betg debitads sin quella (art. 149 al. 4 e 149a al. 1 LP). Er in concurs privat na stizza betg ils debits (art. 265 al. 2). Laschai Vus cussegliar d’ina cussegliaziun da debits avant mintga pass.',
+          'Sch’i n’era insumma nagut pegnerabel, vala il document da pegnerament (Pfändungsurkunde) sez sco attestat da deficit; sch’i na tanscheva mo betg, vala el sco attestat provisoric (art. 115). Sche la pretensiun vegn pajada tar l’uffizi da scussiun che ha emess l’attestat da deficit, vegn l’inscripziun stizzada (art. 149a al. 2 e 3).',
+          'Ultra da la cussegliaziun datti duas vias cun la dretgira: la reglaziun privata dals debits en enclegientscha (einvernehmliche private Schuldenbereinigung) tar la dretgira da concordat (Nachlassgericht) (art. 333) e la decleraziun d’insolvenza, il concurs privat (Privatkonkurs). La dretgira al avra mo, sch’i na dat nagina perspectiva d’ina reglaziun dals debits, e la dretgira po pretender in’anticipaziun dals custs (Kostenvorschuss) (art. 191, 194 al. 1 e 169). In concurs privat na stizza betg ils debits: sin basa dals attestats da deficit po puspè vegnir fatga ina scussiun, uschespert che nova facultad è avant maun (art. 265 al. 2). Il parlament ha decidì ina procedura da sanaziun (Sanierungsverfahren) per persunas privatas; ella n’è anc betg en vigur. Laschai Vus cussegliar d’ina cussegliaziun da debits avant mintgin da quests pass.',
+        ],
+      },
+      {
+        titel: 'Sch’insatgi As stat debit daners',
+        absaetze: [
+          'Sch’insatgi As stat debit daners, metta in’admoniziun la persuna en retard, premess che la pretensiun saja scadida (art. 102 al. 1 CO). Cumenzai en moda amiaivla, fixai in termin cler e tramettai l’admoniziun uschia che Vus pudais cumprovar la spediziun.',
+          'Ina scussiun pretendais Vus cun la dumonda da scussiun tar l’uffizi da scussiun al domicil da la persuna che ha il debit, en scrit u a bucca (art. 46 al. 1 e 67 LP). Ils custs pajais Vus ordavant; sche la pretensiun è gista, als porta la finala la persuna che ha il debit (art. 68 al. 1). L’uffizi cumpetent chattais Vus sur il Betreibungsschalter da l’Uffizi federal da giustia.',
+          'Sche l’autra vart fa opposiziun, dovri per la cuntinuaziun l’eliminaziun da l’opposiziun tras la dretgira (Rechtsöffnung) u ina plant (art. 79 fin 82). Ina scussiun chargia era l’autra persuna; savens vala la paina d’in discurs ordavant.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        frage: 'Stat ina scussiun en il register penal?',
+        antwort:
+          'Na. Ella stat en il register da scussiun. Terzas persunas la vesan mo, sch’ellas rendan credibel in interess, ed il pli ditg fin tschintg onns suenter la fin da la procedura; dretgiras ed autoritads administrativas pon er suenter anc pretender extracts (art. 8a LP).',
+      },
+      {
+        frage: 'Stoss jau pajar taxas d’admoniziun?',
+        antwort:
+          'Il dretg d’obligaziuns na prevesa nagina taxa d’admoniziun. Tenor K-Tipp e SRF Kassensturz èn taxas per regla mo debitadas, sch’ellas èn vegnidas cunvegnidas ordavant. In ulteriur donn stuess la partida che scuda cumprovar (art. 106 CO). En cas da dispita decida ina dretgira.',
+      },
+      {
+        frage: 'Jau hai mancà ils diesch dis. È tut pers?',
+        antwort:
+          'Betg per forza, ma uss quinta il temp: la partida che scuda po pretender la cuntinuaziun. In restabiliment dal termin (Wiederherstellung) datti mo tar in impediment senza atgna culpa, cun ina dumonda motivada a l’autoritad da surveglianza u a la dretgira, entaifer il medem termin a partir da la fin da l’impediment (art. 33 al. 4 LP). I restan autras vias: l’annullaziun u la suspensiun tras la dretgira, sche Vus cumprovais cun documents ch’il debit, inclusiv tschains e custs, è pajà u ch’i è vegnida concedida ina prolungaziun dal termin da pajament (Stundung) (art. 85), la plant da constataziun (Feststellungsklage) (art. 85a) e la restituziun d’in import pajà ch’ins na deva betg (Nichtschuld) entaifer in onn (art. 86). Dumandai svelt tar ina cussegliaziun da debits.',
+      },
+      {
+        frage: 'Po l’entir salari vegnir pegnerà?',
+        antwort:
+          'Na. Pegnerà vegn mo quai che stat sur il minimum existenzial che l’uffizi da scussiun fixescha, e mintga pegnerament dal salari dura il pli ditg in onn (art. 93 al. 1 e 2 LP). Ina nova scussiun po purtar in nov pegnerament.',
+      },
+      {
+        frage: 'Po insatgi far ina scussiun cunter mai, er sche jau na stun debit nagut?',
+        antwort:
+          'Pretender ina scussiun po mintga persuna. Ella sto inditgar a l’uffizi da scussiun il document da la pretensiun u il motiv da la pretensiun (art. 67 al. 1 cifra 4 LP). Sche la pretensiun exista, decida pir ina dretgira u, tar autoritads e tar la cassa da malsauns, ina decisiun, sche Vus faschais opposiziun (art. 79 fin 84). Perquai è l’opposiziun entaifer diesch dis impurtanta. Suenter pudais Vus sut tschertas circumstanzas pretender che terzas persunas na vesian betg pli la scussiun (art. 8a al. 3 lit. d). Cunter decisiuns da l’uffizi da scussiun datti il recurs a l’autoritad da surveglianza entaifer diesch dis (art. 17 al. 2). Ina scussiun nulla constatescha l’autoritad da surveglianza er senza recurs (art. 22 al. 1).',
+      },
+      {
+        frage: 'Nua chat jau ina cussegliaziun da debits, e quant custa ella?',
+        antwort:
+          'Posts spezialisads en Vossa regiun numna Schuldenberatung Schweiz, l’associaziun dals posts spezialisads. Quant ch’ina cussegliaziun custa, di il post. Il parlament ha decidì che ils chantuns duain procurar en l’avegnir che persunas insolventas possian sa laschar cussegliar gratuitamain, sch’i sa tracta d’ina procedura da sanaziun u da reglaziun dals debits; questa regla en il nov art. 25 LP n’è anc betg en vigur.',
+      },
+    ],
+    quellen: ['fedlexSchkg', 'fedlexOr', 'betreibungsschalter', 'schuldenFachstellen', 'ktippMahngebuehren', 'srfInkasso'],
+  },
+
+  // ─── Uffants e daners (07.12.2026) ────────────────────────────────────────
+  // 🛑 Mit Sorgfalt gebaut, nicht geprüft. Abkürzungen nach dem Französischen: CO = OR · CCS = ZGB ·
+  // LAPG = EOG · OAPG = EOV · LAFam = FamZG · LPGA = ATSG · LAMal = KVG · LIFD = DBG · OAdo = AdoV.
+  // Die Mindestbeträge FamZG Art. 5 stehen nur im deutschen Original (benannte Ausnahme dort);
+  // hier sinngemäss ohne Beträge. Kantonsatlas bleibt als Eigenname (Seite nur auf Deutsch).
+  {
+    pfad: 'familie',
+    titel: 'Uffants e daners: tge che famiglias tutga',
+    beschreibung:
+      'Tge allocaziuns ed indemnisaziuns ch’i dat per in uffant, tgi che las dumonda e tge che vala, sch’il mantegniment na vegn betg pajà.',
+    brotkrume: 'Uffants e daners',
+    vorspann:
+      'In uffant porta cun sai dretgs che na vegnan betg da sasezza. Tschertas chaussas regla la Confederaziun per tuts medem, per exempel la cumpensaziun da gudogn suenter la naschientscha. Autras fixeschan ils chantuns, per exempel quant autas che las allocaziuns per famiglia èn e sch’els anticipeschan las contribuziuns da mantegniment. Questa pagina ordinescha tge ch’i dat e tgi che sto l’iniziar.',
+    abschnitte: [
+      {
+        titel: 'Suenter la naschientscha: congedi e cumpensaziun da gudogn',
+        absaetze: [
+          'Suenter la naschientscha han mammas dretg sin 14 emnas congedi da maternitad (art. 329f CO) e retschaivan durant 98 dis in pajament per di da la cumpensaziun da gudogn (EO). El munta 80 pertschient da l’entrada media avant la naschientscha, fin ad in import maximal (art. 16c, 16e e 16f LAPG). Premissa è che la mamma era assicurada obligatoricamain en l’AVS durant ils nov mais avant la naschientscha, da quels almain tschintg mais cun activitad da gudogn, e ch’ella è a la naschientscha emploiada u independenta u lavura cunter paja en daners bluts en l’interpresa da la consorta u dal consort (art. 16b LAPG). Era ina mamma ch’è dischoccupada a la naschientscha po avair dretg (art. 29 OAPG).',
+          'L’auter genitur ha dretg sin duas emnas congedi ed il pli 14 pajaments per di, da retrair entaifer sis mais suenter la naschientscha (art. 329g CO; art. 16i, 16j e 16k LAPG). Quai vala per il bab, era sch’el renconuscha l’uffant pir entaifer sis mais suenter la naschientscha, e per la consorta da la mamma, sch’ella è a la naschientscha genitur tenor la lescha; quai è ella, sche l’uffant è vegnì concepì cun ina donaziun da sperma tenor la lescha davart la medischina da reproducziun (art. 255a CCS).',
+          'Durant la gravidanza e durant las 16 emnas suenter la naschientscha na dastga il patrun betg disdir, ma pir suenter la fin dal temp d’emprova (art. 336c CO). La dumonda per la cumpensaziun da gudogn faschais Vus tar la cassa da cumpensaziun, per regla sur il patrun.',
+        ],
+      },
+      {
+        titel: 'Allocaziuns per famiglia: per uffant, sur il patrun',
+        absaetze: [
+          'Per mintga uffant datti in’allocaziun per uffants, dal mais da la naschientscha fin a la fin dal mais, en il qual l’uffant cumplenescha 16 onns. Suenter suonda l’allocaziun da furmaziun, uschè ditg che l’uffant è en furmaziun, il pli ditg fin a la fin dal mais, en il qual el cumplenescha 25 onns (art. 3 LAFam). La Confederaziun prescriva in import minimal per l’allocaziun per uffants e per l’allocaziun da furmaziun; ils chantuns dastgan pajar dapli e prevair ultra da quai allocaziuns da naschientscha e d’adopziun (art. 3 e 5 LAFam). Tge che Voss chantun paja, mussa il Kantonsatlas.',
+          'Dretg han emploiadas ed emploiads sco er persunas independentas; tar emploiadas ed emploiads paja per regla il patrun l’allocaziun cun la paja (art. 13 e 15 LAFam). Tgi che gudogna mo pauc, per exempel cun in pitschen pensum parzial, vala qua sco persuna senza activitad da gudogn (art. 13 al. 3 e art. 19 LAFam). Era persunas senza activitad da gudogn han dretg, sche lur entrada taxabla na surpassa betg ina limita e sch’ellas na retschaivan naginas prestaziuns cumplementaras (art. 19 LAFam).',
+          'Per il medem uffant datti mo in’allocaziun da la medema sort. Sch’omadus geniturs han dretg, fixescha la lescha tgi che la survegn, l’emprim la persuna cun activitad da gudogn (art. 6 e 7 LAFam). Allocaziuns tralaschadas sa laschan pretender suenter fin tschintg onns enavos (art. 24 LPGA).',
+        ],
+      },
+      {
+        titel: 'Assicurar l’uffant, deducir la tgira',
+        absaetze: [
+          'Annunziai l’uffant entaifer trais mais suenter la naschientscha tar ina cassa da malsauns; lura vala la cuvrida a partir da la naschientscha. Tgi che annunzia pli tard, è assicurà pir a partir da l’annunzia, e tar in retard senza motiv perstgisabel debiteschan ils geniturs in supplement da premia (art. 3 e 5 LAMal).',
+          'Per uffants reduceschan ils chantuns las premias tar entradas bassas e mesaunas en moda spezialmain ferma; dapli sin la pagina Reducziun individuala da premi.',
+          'Tar las taglias datti ina deducziun per mintga uffant (art. 35 LIFD). Ultra da quai sa laschan deducir ils custs, sche terzas persunas tgiran in uffant sut 14 onns, per exempel ina canorta u ina famiglia da di, e sche la tgira è necessaria pervia da lavur, furmaziun u incapacitad da gudogn; l’uffant sto viver en la medema chasada (art. 33 al. 3 LIFD). Ils chantuns han atgnas deducziuns; quant auta che la deducziun per la tgira è, mussa il Kantonsatlas.',
+        ],
+      },
+      {
+        titel: 'Adoptar in uffant',
+        absaetze: [
+          'Tgi che prenda si in uffant sut quatter onns per l’adopziun ed ha in’activitad da gudogn, ha dretg sin duas emnas congedi d’adopziun ed il pli 14 pajaments per di da la EO, a 80 pertschient da l’entrada sco suenter ina naschientscha. Las cundiziuns davart l’assicuranza e l’activitad da gudogn èn las medemas; retratg vegn entaifer in onn a partir da la recepziun. Sch’in pèr adoptescha communablamain, datti il dretg mo ina giada; omadus al pon divider, ma betg retrair al medem temp (art. 329j CO; art. 16t, 16u, 16v e 16w LAPG). Per l’adopziun da l’uffant da la partenaria u dal partenari na datti nagina indemnisaziun (art. 16t al. 5 LAPG).',
+          'Adoptar communablamain pon pèrs maridads che mainan dapi almain trais onns ina chasada cuminaivla e che han omadus almain 28 onns; adoptar sulet po tgi ch’ha almain 28 onns (art. 264a e 264b CCS). Pèrs betg maridads pon adoptar mo l’uffant da la partenaria u dal partenari (art. 264c CCS).',
+          'Avant ch’in uffant vegn prendì si per l’adopziun, dovri ina permissiun da l’autoritad chantunala, ed avant l’adopziun stuais Vus avair procurà almain in onn per l’uffant (art. 4 OAdo; art. 264 CCS). Emprim post da contact è l’autoritad centrala per l’adopziun da Voss chantun.',
+        ],
+      },
+      {
+        titel: 'Mantegniment, sch’ils geniturs vivan separads',
+        absaetze: [
+          'Omadus geniturs procuran tenor lur forzas per il mantegniment da l’uffant, cun daners, ma era cun tgira ed assistenza (art. 276 CCS). Quant ch’in genitur paja, sa drizza tenor ils basegns da l’uffant e tenor quai ch’ils geniturs pon prestar (art. 285 CCS). Il mantegniment tutga a l’uffant (art. 289 CCS).',
+          'Liant daventa el cun in contract da mantegniment che l’autoritad per la protecziun d’uffants approvescha, u tras la dretgira, per exempel en la protecziun da la lètg (art. 176 e 287 CCS).',
+          'Sch’il mantegniment na vegn betg pajà, gida in post spezialisà dal chantun sin dumonda e gratuitamain d’al incassar (art. 290 CCS). Sch’e quant ch’il chantun anticipescha, regla mintga chantun sez (art. 293 CCS); quant aut che l’anticipaziun è il pli, mussa il Kantonsatlas. Tar las taglias taglia il genitur las contribuziuns da mantegniment, ch’el retschaiva per in uffant minorenn sut sia autoritad parentala, e tgi che las paja, las deducescha (art. 23 lit. f e art. 33 al. 1 lit. c LIFD).',
+        ],
+      },
+    ],
+    faq: [
+      {
+        frage: 'Nus n’essan betg maridads. Survegn il bab tuttina las duas emnas?',
+        antwort:
+          'Gea, sch’el renconuscha l’uffant a la naschientscha u entaifer sis mais suenter ed ademplescha las ulteriuras cundiziuns (art. 16i LAPG; art. 260 CCS). Ils sis mais per retrair curran dentant a partir da la naschientscha, betg a partir da la renconuschientscha: tgi che renconuscha tard, ha main temp (art. 16j LAPG).',
+      },
+      {
+        frage: 'Tgi survegn l’allocaziun per uffants, sch’omadus geniturs lavuran?',
+        antwort:
+          'Mo ina persuna; la successiun stat en la lescha (art. 6 e 7 LAFam). Sch’ils geniturs lavuran en differents chantuns e sch’il chantun da la segunda persuna prescriva in import minimal pli aut, survegn ella la differenza (art. 7 al. 2 LAFam).',
+      },
+      {
+        frage: 'Finescha l’indemnisaziun da maternitad, sche jau cumenz pli baud puspè a lavurar?',
+        antwort:
+          'Gea. Sche la mamma reprenda l’activitad da gudogn avant la fin dals 98 dis, finescha il dretg (art. 16d LAPG).',
+      },
+      {
+        frage: 'Tge vala, sch’il nov naschì resta ditg en l’ospital?',
+        antwort:
+          'Sche l’uffant resta directamain suenter la naschientscha almain duas emnas senza interrupziun en l’ospital, sa prolunghescha l’indemnisaziun per la durada da la dimora en l’ospital, il pli per 56 dis. La mamma sto cumprovar ch’ella aveva gia decidì a la naschientscha da puspè lavurar suenter (art. 16c al. 3 LAPG).',
+      },
+      {
+        frage: 'Survegnin nus allocaziuns per famiglia, sche nagin da nus lavura?',
+        antwort:
+          'Sut tschertas circumstanzas gea: sche l’entrada taxabla na surpassa betg ina limita e sche Vus na retschavais naginas prestaziuns cumplementaras. Cumpetenta è la cassa da cumpensaziun dal chantun da domicil (art. 19 LAFam).',
+      },
+    ],
+    quellen: ['merkblattMutterschaft', 'merkblattAndererElternteil', 'merkblattAdoption', 'merkblattFamilienzulagen'],
   },
 ];
 

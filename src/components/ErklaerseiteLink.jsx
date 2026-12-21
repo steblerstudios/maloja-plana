@@ -24,6 +24,28 @@ export const ERKLAERSEITE = {
   // 08.12.2026: Hintergrundseite «Umziehen» am Ablauf Umzug; Zusammenziehen springt auf ihren Teil 8.
   umzug: '/umziehen/',
   zusammenziehen: '/umziehen/#zusammenziehen',
+  // 07.12.2026: «Kinder und Geld» spiegelt den EO-Rechner und drei Abläufe; die Trennung springt zum Teil Unterhalt.
+  // Die Heirat nicht: sie gehört nicht zum Zuschnitt (Entscheid Stebler Studios 06.12.2026).
+  eo: '/familie/',
+  kind: '/familie/',
+  adoption: '/familie/',
+  trennung: '/familie/#unterhalt',
+  // 07.12.2026: Hintergrundseite «Vorsorgeauftrag und Patientenverfügung» am Ablauf Vorsorgeauftrag.
+  vorsorgeauftrag: '/vorsorgeauftrag/',
+  // 07.12.2026: Hintergrundseite «Wenn jemand stirbt» am Ablauf Todesfall.
+  todesfall: '/todesfall/',
+  // 06.12.2026: eine Seite für vier App-Seiten (docs/entscheide/erklaerseite-schulden-2026-12.md).
+  schulden: '/schulden/',
+  mahnung: '/schulden/',
+  betreibung: '/schulden/',
+  selbstmahnen: '/schulden/#selbst-mahnen', // direkt zum Teil «Wenn Ihnen jemand Geld schuldet»
+  betreibungsauszug: '/schulden/#register', // 07.12.2026: Teil «Im Register»
+  // Vorsorge (07.12.2026): der Vorsorge-Rechner zeigt auf die Seite zur zweiten und dritten Säule.
+  vorsorge: '/drei-saeulen/',
+  // Gesundheit (Entscheid Stebler Studios 06.12.2026): eine Seite für die drei App-Seiten, die sie spiegelt.
+  unfallkrankheit: '/krank-oder-verunfallt/',
+  iv: '/krank-oder-verunfallt/',
+  kvg: '/krank-oder-verunfallt/',
 };
 
 // Ergänzung A (Wege durch Maloja, Entscheid Stebler Studios 07.11.2026): aus dem Werkzeug zur passenden Karte
@@ -38,6 +60,8 @@ export const KANTONSKARTE = {
   sozialhilfe: '/kantonsatlas/#karte-sozialhilfe',
   ergaenzungsleistungen: '/kantonsatlas/#karte-el',
   stundenlohn: '/kantonsatlas/#karte-mindestlohn', // 14.11.2026
+  // Gesundheit (07.12.2026): nur die Karte, mit der das Werkzeug selbst rechnet (Arztrechnung).
+  kvg: '/kantonsatlas/#karte-taxpunkt',
 };
 
 const linkStil = (palette) => ({ color: palette.skyDeep || palette.text, fontWeight: weight.medium, textDecoration: 'underline', textUnderlineOffset: '2px' });
@@ -47,7 +71,8 @@ export const ErklaerseiteLink = ({ palette, t, view }) => {
   const karte = KANTONSKARTE[view];
   if (!href && !karte) return null;
   const zeile = (ziel, schluessel) => React.createElement('p', { key: schluessel, style: { margin: space.sm + 'px 0 0', fontSize: text.sm } },
-    React.createElement(ExternerLink, { t, href: ziel, hrefLang: 'de', style: linkStil(palette) }, t(schluessel)));
+    // Tippziel 44 px wie kleinerLink (a11y-Prüfung 07.12.2026: vorher rund 20 px).
+    React.createElement(ExternerLink, { t, href: ziel, hrefLang: 'de', style: { ...linkStil(palette), display: 'inline-block', minHeight: '44px', padding: '12px 0', boxSizing: 'border-box' } }, t(schluessel)));
   return React.createElement(React.Fragment, null,
     href && zeile(href, 'erklaerseite.link'),
     karte && zeile(karte, 'erklaerseite.karte'));
@@ -55,14 +80,20 @@ export const ErklaerseiteLink = ({ palette, t, view }) => {
 
 // ─── C-A · «Zum Verstehen» und «Auf der Karte» am Ende der Kapitelseite (Entscheid 07.11.2026) ───────────
 // Dieselbe Zuordnung wie im Organigramm (docs/design/seiten-architektur-organigramm.html): Erklärseiten zu
-// einem Thema an ihrem Kapitel, die Karten des Kantonsatlas nach Thema. Behörden und Gesundheit haben weder
-// Erklärseite noch Karte — dort steht keine Zeile. Namen deutsch wie im Beta-Tor; die Kartennamen sind die
+// einem Thema an ihrem Kapitel, die Karten des Kantonsatlas nach Thema. Behörden hat weder Erklärseite
+// noch Karte — dort steht keine Zeile. Gesundheit (Kapitelschlüssel `notfall`) hat seit 06.12.2026 die
+// Seite «Krank oder verunfallt» und seit 07.12.2026 vier Atlas-Karten im Teil «Gesundheit». Namen deutsch wie im Beta-Tor; die Kartennamen sind die
 // Titel über den Karten (Wächter appZurErklaerseite.test.js vergleicht sie mit der Seite).
 // Steht UNTER «Passend zu diesem Bereich», weil dort laut Regel nur Ziele in der App stehen, und nicht oben,
 // weil der Vorspann vor dem Inhalt am 27.09.2026 bewusst entfiel.
 const ATLAS = '/kantonsatlas/#karte-';
 export const ZUM_VERSTEHEN = {
-  basis: { seiten: [], karten: [[ATLAS + 'kinderzulage', 'Kinderzulage'], [ATLAS + 'kita', 'Abzug für Kinderbetreuung']] },
+  // 07.12.2026: die Seite «Kinder und Geld», dazu die Karten Geburts- und Adoptionszulage (neu) und Alimente (fehlte);
+  // die Hintergrundseite Todesfall steht ebenfalls im Kapitel Basis.
+  basis: {
+    seiten: [['/familie/', 'Kinder und Geld'], ['/todesfall/', 'Todesfall']],
+    karten: [[ATLAS + 'kinderzulage', 'Kinderzulage'], [ATLAS + 'geburt', 'Geburts- und Adoptionszulage'], [ATLAS + 'kita', 'Abzug für Kinderbetreuung'], [ATLAS + 'alimente', 'Alimentenbevorschussung']],
+  },
   // Wohnen: Miete und Leerwohnungen stehen seit 20.11.2026 als Bilder im Kapitel (Dreier-Set, bereiche/wohnen/zuhause.jsx).
   // 08.12.2026 (Entscheid Stebler Studios, Konzept Umziehen Frage 4): trotzdem auch unten als Link, damit die
   // Leerwohnungsziffer einen Weg aus der App hat. Dazu die Erklärseite; «Mieten» kommt aus der eigenen Sitzung dazu.
@@ -71,14 +102,20 @@ export const ZUM_VERSTEHEN = {
     karten: [[ATLAS + 'miete', 'Miete 3 Zimmer'], [ATLAS + 'leer', 'Leerwohnungsziffer']],
   },
   finanzen: {
-    seiten: [['/sozialhilfe/', 'Sozialhilfe'], ['/steuern/', 'Steuern']],
-    karten: [[ATLAS + 'steuer', "Steuern bei 80'000 Fr. Lohn"], [ATLAS + 'sozialhilfe', 'Sozialhilfequote']],
+    seiten: [['/sozialhilfe/', 'Sozialhilfe'], ['/steuern/', 'Steuern'], ['/schulden/', 'Schulden und Betreibung']],
+    karten: [[ATLAS + 'steuer', "Steuern bei 80'000 Fr. Lohn"], [ATLAS + 'sozialhilfe', 'Sozialhilfequote'], [ATLAS + 'betreibungen', 'Zahlungsbefehle']],
   },
   versicherungen: {
-    seiten: [['/krankenkasse/', 'Krankenkasse'], ['/praemienverbilligung/', 'Prämienverbilligung'], ['/ergaenzungsleistungen/', 'Ergänzungsleistungen'], ['/ahv-pensionierung/', 'AHV und Pensionierung']],
+    seiten: [['/krankenkasse/', 'Krankenkasse'], ['/praemienverbilligung/', 'Prämienverbilligung'], ['/ergaenzungsleistungen/', 'Ergänzungsleistungen'], ['/ahv-pensionierung/', 'AHV und Pensionierung'], ['/drei-saeulen/', 'Die drei Säulen']],
     karten: [[ATLAS + 'praemie', 'Prämie Erwachsene'], [ATLAS + 'lastnachipv', 'Prämienlast nach Verbilligung'], [ATLAS + 'el', 'Ergänzungsleistungen zur AHV']],
   },
   ausbildung: { seiten: [['/arbeitslosigkeit/', 'Arbeitslosigkeit']], karten: [[ATLAS + 'alq', 'Arbeitslosenquote']] },
+  // Gesundheit (Schlüssel `notfall`): «Krank oder verunfallt» (06.12.2026) und Vorsorgeauftrag (07.12.2026), dazu die
+  // vier Atlas-Karten im Teil «Gesundheit» (07.12.2026).
+  notfall: {
+    seiten: [['/krank-oder-verunfallt/', 'Krank oder verunfallt'], ['/vorsorgeauftrag/', 'Vorsorgeauftrag und Patientenverfügung']],
+    karten: [[ATLAS + 'ivquote', 'IV-Rentenquote'], [ATLAS + 'okpkosten', 'Kosten der Grundversicherung je Person'], [ATLAS + 'taxpunkt', 'Taxpunktwert in der Arztpraxis'], [ATLAS + 'mammografie', 'Mammografie-Programm']],
+  },
 };
 
 const kleinerLink = (palette, t, href, name) => React.createElement(ExternerLink, {
@@ -104,6 +141,8 @@ export const ZumVerstehen = ({ palette, t, kapitel }) => {
 export const MEHR_DAZU = {
   politsystem: ['/politsystem/', 'Wie die Schweiz entscheidet'],
   kantone: ['/kantone-im-vergleich/', 'Kantone im Vergleich'],
+  // Vorsorge (07.12.2026): Pensionierung, Schritt «Pensionskasse: Rente oder Kapital».
+  vorsorge: ['/drei-saeulen/', 'Die drei Säulen'],
 };
 
 export const MehrDazu = ({ palette, t, seite }) => {
