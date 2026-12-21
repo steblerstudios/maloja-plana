@@ -459,7 +459,7 @@ Wächter: `src/__tests__/knopfarten.test.js`.
 | **Gefahr** | leer, Rand + Schrift `roseDeep`; gefüllt nur im letzten Bestätigungsschritt | nur wenn etwas verloren geht |
 | **Leise** | goldener Text ohne Rand | Aufklapper («Mehr zeigen ›», «ändern ›») |
 | **Link** | goldener Text, immer unterstrichen | führt woanders hin, löst nichts aus |
-| **Auswahl** | gewählt Sand gefüllt, sonst Rand `border` | Reiter, Segmente, Chips, Schalter |
+| **Auswahl** | gewählt Sand gefüllt, sonst Rand `border`. **Ausnahme Kapitel-Reiter «Angaben / Dokumente»** (seit 21.12.2026): Linie — gewählt Strich 3 px in `sandDeep` unter dem Wort, Textfarbe halbfett; sonst leise | Reiter, Segmente, Chips, Schalter |
 
 - **Rundung:** alle Knöpfe und Auswahlen **10 px** (`KNOPF_RADIUS` = `radius.md`, Regel C in §7a; überholt 6 px am 06.11.2026). Kreise nur für
   reine Symbolknöpfe ohne Text (Plus in der Leiste, runde Icon-Knöpfe). Keine Pillen an Textknöpfen.
@@ -721,3 +721,16 @@ ein wörtlich übernommener Satz kann allein zu absolut werden. *(Stebler Studio
 *Erledigt:* Granit-Palette · Wortmarke (Gipfel-M, **abgelöst 24.09.2026**) · **Markenpaket 1.0 in App, Icons und Link-Vorschau** · Typo-Entscheid (Lexend/Hanken/Atkinson) ·
 Voice-Entscheid + **Anrede-Toggle DE/IT/RM umgesetzt** · Kapitel-Icons · Bergketten-Karte ·
 **Brand Guidelines gebündelt (dieses Dokument)**.
+
+### Feedback-Durchgang 21.12.2026 *(Vorschlag eines Kollegen, «Vorschlag Gestaltung Maloja Plana.pdf»)*
+
+| Was | Entscheid |
+|---|---|
+| **Kapitelkopf** | Landschaftsband 160 px (vorher 112), Bergbild in der Kapitelfarbe getönt (`Landschaftsband` mit `ton`, Mischmodus «color») |
+| **Abschnitte im Kapitel** | je eine Karte: `surface`, Haarlinie `border`, **Oberkante 3 px in der Kapitelfarbe** (`bereichsTon`), **kein Schatten**. Löst «eine Liste, keine Karte je Abschnitt» (27.09.2026) ab. Wächter `kapitelMuster.test.js` |
+| **Reiter Angaben / Dokumente** | Linie statt Sand-Fläche (siehe Knopfarten, Auswahl) |
+| **Kopfzeile** | Lupe, Zahnrad, Menü, Dunkel/Hell und Auge ohne Kästchen, Tippfläche 44 px; das Auge behält Sand, solange die Beträge verborgen sind |
+| **Reduzierte Bewegung** | Blatt der Übersicht deckend (wie bei reduzierter Transparenz) — sonst lief «Frühe Version» über den Hero-Titel |
+| **Abgelehnt** | Papier im Hellmodus (gefiel nicht, die App bleibt Granit) · Schieferblau im Dunkelmodus · Buchschrift Source Serif (§3 bleibt: Hanken Grotesk) |
+
+Entschieden von Stebler Studios am 21.12.2026 («Ja, so umsetzen»; Papier zurück). Reiter und Abschnitte: «B und D vielleicht» — eingebaut zum Ansehen in der App, noch nicht endgültig.

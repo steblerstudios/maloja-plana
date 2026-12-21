@@ -30,11 +30,18 @@ const render = (key, data = DEMO_DATA[key], extra = {}) => renderToStaticMarkup(
 const nurText = (html) => html.replace(/\u00AD/g, '').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#x27;/g, "'").replace(/[ \t\n]+/g, ' '); // geschützte Leerzeichen bleiben
 
 describe('M1 · Angaben als eine ruhige Liste', () => {
-  it('eine Liste, keine Karte je Abschnitt (kein gestrichelter oder getönter Kasten)', () => {
+  // Seit 21.12.2026 (Feedback-Durchgang, Stebler Studios «D») ist jeder Abschnitt eine Karte: Papierfläche,
+  // Haarlinie, Oberkante 3 px in der Kapitelfarbe. Weiter verboten: gestrichelte Kästen. Vorher hiess der
+  // Wächter «eine Liste, keine Karte je Abschnitt» (Entscheid 27.09.2026).
+  it('jeder Abschnitt eine ruhige Karte mit Oberkante in der Kapitelfarbe, nie gestrichelt', () => {
     const html = render('wohnen');
     const liste = html.slice(html.indexOf('data-teil="angaben-liste"'));
     expect(html).toContain('data-teil="angaben-liste"');
-    expect(liste.slice(0, liste.indexOf('data-teil="passend"'))).not.toMatch(/<section[^>]*style="[^"]*(dashed|background:)/);
+    const abschnitte = liste.slice(0, liste.indexOf('data-teil="passend"'));
+    expect(abschnitte).not.toMatch(/<section[^>]*style="[^"]*dashed/);
+    const karten = abschnitte.match(/<section[^>]*style="[^"]*"/g) || [];
+    expect(karten.length).toBeGreaterThan(0);
+    for (const k of karten) expect(k).toMatch(/border-top:3px solid/);
   });
   it('PLZ und Ort in einer Zeile', () => {
     const text = nurText(render('wohnen'));

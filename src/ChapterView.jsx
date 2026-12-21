@@ -1979,9 +1979,15 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
         key: g.key, id: 'mp-section-' + g.key, 'aria-labelledby': 'mp-abschnitt-' + g.key, 'data-abschnitt': offen ? 'offen' : 'liste',
         style: {
           scrollMarginTop: 'var(--mp-sprungabstand)',
-          borderTop: '1px solid ' + palette.border + '88',
+          // Abschnitt als Karte (Feedback-Durchgang 21.12.2026, Stebler Studios «D»): Papierfläche mit Haarlinie,
+          // Oberkante 3 px in der Kapitelfarbe, kein Schatten (Material statt Effekt). Vorher Liste mit Haarlinien.
+          background: palette.surface,
+          border: '1px solid ' + palette.border,
+          borderTop: '3px solid ' + (bereichsTon(chapter.key, palette) || palette.border),
+          padding: '0 ' + space.md + 'px ' + space.xs + 'px',
+          marginBottom: space.ms + 'px',
           // Beim Ändern trägt der Abschnitt eine Linie in Sand am Rand — er bleibt in der Liste.
-          ...(offen ? { borderLeft: '2px solid ' + palette.sand, paddingLeft: space.sm + 'px' } : {}),
+          ...(offen ? { borderLeft: '2px solid ' + palette.sand } : {}),
         },
       },
         React.createElement('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: space.sm + 'px', minHeight: '44px' } },
@@ -2513,35 +2519,27 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
     // Tabs
     // marginBottom klein halten: der Sektions-Reiter darunter soll als Unter-Ebene
     // von „Angaben" gelesen werden, nicht losgelöst tief darunter schweben.
-    !wohnSzene && React.createElement('div', { style: { display: 'flex', gap: space.sm + 'px', marginBottom: space.sm + 'px', borderBottom: '1px solid ' + palette.border, paddingBottom: space.md + 'px' } },
-      React.createElement('button', {
-        onClick: () => setExpandedSection('fields'),
-        'aria-pressed': expandedSection === 'fields',
-        style: {
-          minHeight: '44px', padding: space.sm + 'px ' + space.md + 'px',
-          background: expandedSection === 'fields' ? palette.sand : 'transparent',
-          color: expandedSection === 'fields' ? palette.onSand : palette.text,
-          border: 'none',
-          borderRadius: KNOPF_RADIUS + ' ' + KNOPF_RADIUS + ' 0 0',
-          cursor: 'pointer',
-          fontWeight: weight.semi,
-          fontSize: text.sm
-        }
-      }, tr('chapterView.fields')),
-      React.createElement('button', {
-        onClick: () => setExpandedSection('documents'),
-        'aria-pressed': expandedSection === 'documents',
-        style: {
-          minHeight: '44px', padding: space.sm + 'px ' + space.md + 'px',
-          background: expandedSection === 'documents' ? palette.sand : 'transparent',
-          color: expandedSection === 'documents' ? palette.onSand : palette.text,
-          border: 'none',
-          borderRadius: KNOPF_RADIUS + ' ' + KNOPF_RADIUS + ' 0 0',
-          cursor: 'pointer',
-          fontWeight: weight.semi,
-          fontSize: text.sm
-        }
-      }, tr('chapterView.documents'))
+    // Reiter als Linie (Feedback-Durchgang 21.12.2026, Stebler Studios «B»): der gewählte Reiter trägt
+    // einen Strich in Sand (3 px, sandDeep: hell 5,3:1 statt 2,1:1 — WCAG 1.4.11) auf der Haarlinie und Textfarbe,
+    // der andere leise. Vorher Sand gefüllt.
+    !wohnSzene && React.createElement('div', { 'data-reiter': 'linie', style: { display: 'flex', gap: space.lg + 'px', marginBottom: space.md + 'px', borderBottom: '1px solid ' + palette.border } },
+      ...[['fields', tr('chapterView.fields')], ['documents', tr('chapterView.documents')]].map(([k, label]) => {
+        const gewaehlt = expandedSection === k;
+        return React.createElement('button', {
+          key: k,
+          onClick: () => setExpandedSection(k),
+          'aria-pressed': gewaehlt,
+          style: {
+            minHeight: '44px', padding: 0, marginBottom: '-1px',
+            background: 'transparent',
+            color: gewaehlt ? palette.text : palette.mid,
+            border: 'none', borderBottom: '3px solid ' + (gewaehlt ? palette.sandDeep : 'transparent'),
+            cursor: 'pointer',
+            fontWeight: gewaehlt ? weight.semi : weight.normal,
+            fontSize: text.sm
+          }
+        }, label);
+      })
     ),
 
     // Fields Tab — seit 27.09.2026 die Abschnittsliste (abschnittsliste oben).
