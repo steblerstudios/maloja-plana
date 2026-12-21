@@ -229,8 +229,8 @@ Quelle der Wahrheit: [`src/config/tokens.js`](../../src/config/tokens.js) (JS-Sp
   Bedienhöhe · `md` Felder, Knöpfe (`KNOPF_RADIUS`), Symbolkacheln · `lg` Karten · `xl` Blätter · `full` Marken,
   Pillen, Kreise. *(Bis 06.11.2026 war `sm` der Normalfall für alles — überholt.)*
 - **Shadow** (subtil): `sm` bis `xl` mit `rgba(0,0,0,0.06…0.12)`
-- **Motion:** Easing `cubic-bezier(0.4,0,0.2,1)` · Dauer `fast 150 · normal 250 · slow 400 ·
-  cinematic 600` (ms)
+- **Motion:** Easing `cubic-bezier(0.4,0,0.2,1)` · Feder `feder` (seit 21.12.2026, Erscheinen und Nachgeben der
+  Kacheln) · Dauer `fast 150 · normal 250 · slow 400 · cinematic 600` (ms) · Staffel 60 ms
 - **Font-Stack:** Body `'Lexend', sans-serif` · Display `'Hanken Grotesk', sans-serif`
 
 ### 7a. Verhältnisse — woher die Werte kommen
@@ -734,3 +734,15 @@ Voice-Entscheid + **Anrede-Toggle DE/IT/RM umgesetzt** · Kapitel-Icons · Bergk
 | **Abgelehnt** | Papier im Hellmodus (gefiel nicht, die App bleibt Granit) · Schieferblau im Dunkelmodus · Buchschrift Source Serif (§3 bleibt: Hanken Grotesk) |
 
 Entschieden von Stebler Studios am 21.12.2026 («Ja, so umsetzen»; Papier zurück). Reiter und Abschnitte: «B und D vielleicht» — eingebaut zum Ansehen in der App, noch nicht endgültig.
+
+### Farbe, Ecken, Bewegung 21.12.2026 *(Skizze `docs/design/farbe-ecken-motion-2026-12-21.html`)*
+
+| Was | Entscheid |
+|---|---|
+| **Kacheln der Übersicht** | **Hauch** (Variante A): deckend, in die Kapitelfarbe getaucht — Fläche hell 8 % / dunkel 12 % (beim Überfahren 14 % / 18 %), **Rand als Hauch** 35 % / 40 % der Kapitelfarbe statt grauer Haarlinie. Gemischt mit `color-mix` auf `surface`. Kapitel je Kachel: `KACHEL_KAPITEL` in `InstrumentePanel.jsx` (= Kapitelzeile). Kleine Zusatzzeilen dunkel in `mid` statt `soft` (soft hätte 4.05:1). Kontraste: Text hell ≥ 13.0:1, dunkel ≥ 8.7:1; leise ≥ 5.3:1 / ≥ 4.6:1 |
+| **Regel G, Ausnahme** | Kacheln trennen sich über ihren Ton und einen farbigen Hauch-Rand, nicht über die graue Haarlinie. Bleibt Material (deckend), kein Glas, kein Schatten |
+| **Bewegung** | **Ruhige Feder** (Variante B): neue Kurve `feder` / `--mp-ease-feder` (kritisch gedämpft, `linear()`), Kacheln erscheinen nacheinander (`--mp-staffel` 60 ms = fast × 0,4), beim Drücken geben sie nach (0.98, unter der Grenze 1.04). Bei weniger Bewegung: nichts davon (Gerät und App-Schalter). Browser ohne `linear()` zeigen die Kachel ohne Bewegung |
+| **Verworfen** | Voll gefüllte Kacheln mit weisser Schrift (brauchten abgedunkelte Kapitelfarben, bricht §8) · Stardust-Körner in der App (grenzt an «gamifiziert nicht») |
+| **Offen** | Ecken (Knopf 10 / Karte 16 / Blatt 24 bleiben vorerst) · ob Hauch und Rand auch auf die Abschnitts-Karten im Kapitel gehen |
+
+Wächter: `src/components/__tests__/kachelFarbeBewegung.test.js`. Entschieden von Stebler Studios am 21.12.2026 (Füllung «A · Hauch», Rand «vlt der rand als hauch?», Bewegung «B · Ruhige Feder») — eingebaut zum Ansehen in der App.

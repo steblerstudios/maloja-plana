@@ -75,6 +75,8 @@ export const shadow = {
 
 // ─── Motion ─────────────────────────────────────────────────
 export const ease = 'cubic-bezier(0.4, 0, 0.2, 1)';
+// Ruhige Feder (21.12.2026): kritisch gedämpft, für Erscheinen und Nachgeben. Spiegel von --mp-ease-feder.
+export const feder = 'linear(0, 0.13 6%, 0.42 16%, 0.69 28%, 0.85 40%, 0.94 53%, 0.98 66%, 1)';
 
 export const duration = {
   fast:   150,

@@ -16,7 +16,7 @@ import { bisReferenzalter } from '../utils/referenzalterAbstand.js';
 import { istLernend } from '../utils/anstellung.js';
 import { getRentComparison } from '../data/mietpreise.js';
 import { getHouseholdInfo } from '../config/cantonalData.js';
-import { bereichFillColor } from '../data/lebensbereiche.js';
+import { bereichFillColor, chapterColor } from '../data/lebensbereiche.js';
 import { reserveTankState } from '../data/reserveTank.js';
 import { monthlyExpenses } from '../data/haushaltskosten.js';
 import { steuernFuerProfil, steuerEingabenAusDaten } from '../data/kantonaleSteuerdaten.js';
@@ -28,6 +28,18 @@ import { franchiseVorschlag, gesundheitskostenBisher, parseFranchise, kreuzState
 import { ladeFranchiseOpt } from '../data/franchiseLaden.js';
 import { giltAlsVerheiratet } from '../utils/zivilstand.js';
 import { zahl, betrag as chfBetrag } from '../utils/geld.js';
+
+// Kapitel je Kachel — bestimmt die Farbe (Hauch und Rand). Dieselben Ziele wie die onClick-Wege unten;
+// Kacheln, die in ein Werkzeug führen, tragen die Farbe des Kapitels, in dessen Zeile sie stehen.
+export const KACHEL_KAPITEL = {
+  tacho: 'versicherungen', wechselfrist: 'versicherungen', schild: 'versicherungen',
+  steuerfrist: 'behoerden', gaenge: 'behoerden',
+  bereit: 'notfall', franchise: 'notfall',
+  lohn: 'ausbildung', dienst: 'ausbildung', pensum: 'ausbildung', ferien: 'ausbildung',
+  ausweis: 'basis', referenz: 'basis', grundordnung: 'basis',
+  steuer: 'finanzen', tank: 'finanzen',
+  wohnkosten: 'wohnen', miete: 'wohnen',
+};
 import { PanelTitle } from './Heading.jsx';
 import { text, weight, space, radius, leading, duration, ease, INSTRUMENT_GROESSE } from '../config/tokens.js';
 
@@ -519,6 +531,17 @@ export const InstrumentePanel = ({ palette, t, data, onNavigate, eingebettet = f
     },
   ];
 
+  // Kachel in der Farbe ihres Kapitels (Farb-Durchgang 21.12.2026, Stebler Studios: Füllung A «Hauch», Rand «als Hauch»).
+  // Deckend (Regel G), nur getönt: Fläche hell 8 % / dunkel 12 % Kapitelfarbe, Rand 35 % / 40 %. Kontraste in
+  // docs/design/farbe-ecken-motion-2026-12-21.html (Text hell ≥ 13:1, dunkel ≥ 8.7:1; leise ≥ 5.3:1 / ≥ 4.6:1).
+  const dunkel = palette.bg === DARK_PALETTE.bg;
+  const ton = (key, anteil) => {
+    const f = chapterColor(KACHEL_KAPITEL[key], dunkel);
+    return f ? 'color-mix(in srgb, ' + f + ' ' + anteil + '%, ' + palette.surface + ')' : null;
+  };
+  const kachelFlaeche = (key, hover) => ton(key, dunkel ? (hover ? 18 : 12) : (hover ? 14 : 8)) || (hover ? palette.up : 'transparent');
+  const kachelRand = (key, hover) => ton(key, dunkel ? (hover ? 60 : 40) : (hover ? 55 : 35)) || palette.border + '44';
+
   // F7-D10: in der Kapitel-Zeile nur die Kacheln dieses Kapitels, ohne Titel.
   const kacheln = nur ? nur.map((k) => tiles.find((x) => x.key === k)).filter(Boolean) : tiles;
   const titel = h(PanelTitle, {
@@ -535,21 +558,23 @@ export const InstrumentePanel = ({ palette, t, data, onNavigate, eingebettet = f
     // Festes 2-Spalten-Raster: bei genau vier Instrumenten ergibt das ein ruhiges
     // 2×2 statt eines verwaisten 3+1 (auto-fit liess bei ~570 px drei Kacheln zu).
     h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: space.sm + 'px' } },
-      kacheln.map(tile => h('button', {
+      kacheln.map((tile, i) => h('button', {
         key: tile.key,
         onClick: tile.onClick,
+        // Bewegung B «Ruhige Feder» (21.12.2026): erscheint nacheinander, gibt beim Drücken nach (tokens.css, .mp-kachel).
+        className: 'mp-kachel','data-kachel-kapitel': KACHEL_KAPITEL[tile.key] || '',
         ...(tile.zahl ? { 'aria-label': tile.name + ': ' + tile.zahl.wert + (tile.zahl.einheit ? ' ' + tile.zahl.einheit : '') + '. ' + tile.satz + (tile.mehr && tile.mehr.length ? '. ' + tile.mehr.join(' ') : ''), title: tile.name } : {}),
         style: {
           // Die Säule trägt mehrere Sätze: In der Finanzen-Zeile hat jede Kachel die ganze Breite, sonst brechen sie auf dem Handy in viele kurze Zeilen.
           ...(nur?.includes('steuer') || (zuhause && ARBEIT_GROSS.includes(tile.key)) ? { gridColumn: '1 / -1' } : {}),
           display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px',
-          padding: space.md + 'px', background: 'transparent', color: palette.text,
-          border: '1px solid ' + palette.border + '44', borderRadius: radius.md,
-          cursor: 'pointer', fontFamily: 'inherit', textAlign: 'center',
-          transition: 'background ' + duration.normal + 'ms ' + ease + ', border-color ' + duration.normal + 'ms ' + ease,
+          padding: space.md + 'px', background: kachelFlaeche(tile.key, false), color: palette.text,
+          border: '1px solid ' + kachelRand(tile.key, false), borderRadius: radius.md,
+          cursor: 'pointer', fontFamily: 'inherit', textAlign: 'center', '--mp-i': i,
+          transition: 'background ' + duration.normal + 'ms ' + ease + ', border-color ' + duration.normal + 'ms ' + ease + ', transform ' + duration.fast + 'ms var(--mp-ease-feder)',
         },
-        onMouseEnter: (e) => { e.currentTarget.style.background = palette.up; e.currentTarget.style.borderColor = palette.sage + '55'; },
-        onMouseLeave: (e) => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.borderColor = palette.border + '44'; },
+        onMouseEnter: (e) => { e.currentTarget.style.background = kachelFlaeche(tile.key, true); e.currentTarget.style.borderColor = kachelRand(tile.key, true); },
+        onMouseLeave: (e) => { e.currentTarget.style.background = kachelFlaeche(tile.key, false); e.currentTarget.style.borderColor = kachelRand(tile.key, false); },
       },
         // Spiegel Startseite: ein Behälter, eine Breite für alle Instrumente (INSTRUMENT_GROESSE.klein, Brand Book «Instrumente»).
         h('div', { 'data-instrument-glyph': tile.key, style: zuhause && ARBEIT_GROSS.includes(tile.key)
@@ -565,7 +590,8 @@ export const InstrumentePanel = ({ palette, t, data, onNavigate, eingebettet = f
         tile.zahl
           ? h('div', { style: { fontSize: text.sm, color: palette.mid, lineHeight: leading.normal } }, tile.satz)
           : h('div', { style: { fontSize: text.sm, fontWeight: weight.medium } }, tile.name),
-        tile.zahl && tile.mehr && tile.mehr.length > 0 && h('div', { style: { fontSize: text.xs, color: palette.soft, lineHeight: leading.normal } },
+        // Dunkel auf dem Hauch: `soft` hätte nur 4.05–4.46:1, `mid` hält ≥ 4.62:1 (21.12.2026).
+        tile.zahl && tile.mehr && tile.mehr.length > 0 && h('div', { style: { fontSize: text.xs, color: dunkel ? palette.mid : palette.soft, lineHeight: leading.normal } },
           tile.mehr.map((z, i) => h('span', { key: i, style: { display: 'block', marginTop: i ? '2px' : 0 } }, z))),
         !tile.zahl && h('div', { style: { fontSize: text.xs, color: palette.mid, lineHeight: leading.normal } }, tile.sub)
       ))

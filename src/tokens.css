@@ -89,6 +89,11 @@
   --mp-duration-normal: 250ms;
   --mp-duration-slow: 400ms;
   --mp-duration-cinematic: 600ms;
+  /* Ruhige Feder (Farb-Durchgang 21.12.2026, Variante B): kritisch gedämpft, kein Nachschwingen — setzt
+     sofort ein und läuft lange weich aus, wie ein Blatt, das sich setzt. Für Erscheinen und Nachgeben.
+     Browser ohne linear() verwerfen die Regel und zeigen die Kachel einfach ohne Bewegung. Spiegel: tokens.js `feder`. */
+  --mp-ease-feder: linear(0, 0.13 6%, 0.42 16%, 0.69 28%, 0.85 40%, 0.94 53%, 0.98 66%, 1);
+  --mp-staffel: 60ms; /* Abstand, mit dem Kacheln nacheinander erscheinen (= fast 150 × 0,4) */
 
   /* ─── Shadows (subtle, premium) ───────────────────────── */
   --mp-shadow-sm:  0 1px 3px rgba(0,0,0,0.06);
@@ -482,6 +487,22 @@ html.mp-readable body {
   letter-spacing: 0.01em;
   line-height: 1.6;
 }
+
+/* ─── Kacheln der Übersicht: Ruhige Feder (21.12.2026, Variante B) ──
+   Erscheinen nacheinander (Index --mp-i aus InstrumentePanel.jsx), beim Drücken leicht nachgeben (0.98, unter
+   der Grenze 1.04 aus §8). Bei weniger Bewegung: keine Animation, keine Verzögerung, kein Nachgeben — die
+   globale Regel kürzt nur Dauern, die Verzögerung liesse die Kacheln sonst kurz unsichtbar. */
+.mp-kachel {
+  animation: slideUp var(--mp-duration-slow) var(--mp-ease-feder) backwards; /* nicht «both»: sonst hielte die Animation transform fest und das Nachgeben beim Drücken griffe nicht */
+  animation-delay: calc(var(--mp-i, 0) * var(--mp-staffel));
+}
+.mp-kachel:active { transform: scale(0.98); }
+@media (prefers-reduced-motion: reduce) {
+  .mp-kachel { animation: none; }
+  .mp-kachel:active { transform: none; }
+}
+:root[data-reduce-motion="1"] .mp-kachel { animation: none; }
+:root[data-reduce-motion="1"] .mp-kachel:active { transform: none; }
 
 /* ─── Micro-feedback animations ────────────────────────── */
 /* Drittel-Haus (11.11.2026): die Füllung steigt beim Erscheinen. Still bei «weniger Bewegung» (Block unten). */
