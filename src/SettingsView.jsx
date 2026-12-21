@@ -5,6 +5,7 @@ import { Icon } from './IconSystem.jsx';
 import { groupSettingsControls, alsSchalter, zeilenLabelKey } from './settingsGroups.js';
 import { DatenLoeschen, letzteSicherungDatum } from './components/DatenLoeschen.jsx';
 import { NotificationSettings } from './NotificationSettings.jsx';
+import { NutzungsZaehlung } from './components/NutzungsZaehlung.jsx';
 import { Schalter } from './components/Schalter.jsx';
 import { KNOPF_RADIUS } from './components/PrimaryButton.jsx';
 
@@ -112,6 +113,8 @@ export const SettingsView = ({ palette, t, controls, onEditBasis, onExport, demo
         )
       )
     ),
+
+    React.createElement(NutzungsZaehlung, { palette, t, demoMode }),
 
     // ── E18 · Alle Daten auf diesem Gerät löschen (eigene Karte, ruhig am Ende) ──
     React.createElement(DatenLoeschen, { palette, t, demoMode, onExport })

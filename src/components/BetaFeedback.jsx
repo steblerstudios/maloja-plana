@@ -6,6 +6,8 @@ import { text, weight, leading, space, radius } from '../config/tokens.js';
 import { knopfStil, linkStil, auswahlStil } from './PrimaryButton.jsx';
 import { useT } from '../i18n/index.js';
 import { betaFeedbackText, betaFeedbackHref } from '../utils/betaFeedbackMail.js';
+import { tageLoeschen } from '../utils/nutzungsTage.js';
+import { nutzungstageImMonat, feedbackRuht, feedbackMerken } from '../utils/nutzungsAnzeige.js';
 import { version as APP_VERSION } from '../../package.json';
 
 // Beta-Feedback (26.10.2026, Entscheid Stebler Studios): der Knopf hiess «Feedback senden», schickte
@@ -14,35 +16,42 @@ import { version as APP_VERSION } from '../../package.json';
 // eigenen Klick im Mailprogramm; wer keins hat, kopiert den Text. Auf dem Gerät bleibt nur
 // der Merker «erledigt», die Antworten selbst nicht.
 const BetaFeedback = ({ palette, t }) => {
-  const storageKey = 'or5_beta_feedback';
   const { lang } = useT();
-  // 'neu' = Formular · 'offen' = Entwurf eben geöffnet (diese Sitzung) · 'frueher' = schon erledigt
+  // 'neu' = Formular · 'offen' = Entwurf eben geöffnet (diese Sitzung) · 'frueher' = beantwortet,
+  // ruht · 'weg' = weggeklickt, ruht. Nach 90 Tagen ist wieder 'neu' (Stebler Studios, 02.11.2026).
   const [phase, setPhase] = useState(() => {
-    try { return localStorage.getItem(storageKey) === 'done' ? 'frueher' : 'neu'; } catch { return 'neu'; }
+    const ruht = feedbackRuht();
+    return ruht === 'beantwortet' ? 'frueher' : ruht === 'weggeklickt' ? 'weg' : 'neu';
   });
   const [expanded, setExpanded] = useState(false);
   const [q1, setQ1] = useState('');
   const [q2, setQ2] = useState('');
   const [q3, setQ3] = useState('');
   const [kopie, setKopie] = useState(''); // '' · 'ok' · 'fehler'
+  // Zahl der Tage im Monat: bleibt auf dem Gerät, geht nur angekreuzt in den Entwurf (02.11.2026).
+  const [tage, setTage] = useState(() => nutzungstageImMonat());
+  const [nutzungMit, setNutzungMit] = useState(false);
 
   const leer = !q1 && !q2 && !q3.trim();
-  const entwurf = betaFeedbackText({ q1, q2, q3, t, version: APP_VERSION, lang });
+  const entwurf = betaFeedbackText({ q1, q2, q3, t, version: APP_VERSION, lang, nutzungstage: nutzungMit ? tage : null });
   const href = betaFeedbackHref(entwurf);
 
   const kopieren = async () => {
-    // Erst beim Klick geladen: hält das Startbündel unter dem size-limit.
+    // Erst beim Klick geladen: hält das Startbündel unter dem size-limit (#655).
     const ok = await import('../utils/zwischenablage.js')
       .then((m) => m.inZwischenablage(t('beta.feedback.to') + ': info@malojaplana.ch\n\n' + entwurf))
       .catch(() => false);
     setKopie(ok ? 'ok' : 'fehler');
   };
 
-  // «Text kopieren» ist eine Handlung (Nebenknopf), «erneut öffnen» ein Link (Fassung 9).
+  // Knopfarten (Fassung 9): «Text kopieren» ist eine Handlung (Nebenknopf), «erneut öffnen» ein Link,
+  // «Diesmal nicht» leise (Zählen ja, drängen nein), «Zahl löschen» Gefahr (es geht etwas verloren).
   const kopierKnopf = knopfStil(palette, 'neben');
   const kopieHinweis = kopie && React.createElement('div', {
     role: 'status', style: { fontSize: text.sm, color: palette.mid, marginTop: space.xs + 'px' },
   }, t(kopie === 'ok' ? 'beta.feedback.copied' : 'beta.feedback.copyFailed'));
+
+  if (phase === 'weg') return null;
 
   if (phase === 'frueher') {
     return React.createElement('div', {
@@ -74,7 +83,13 @@ const BetaFeedback = ({ palette, t }) => {
       React.createElement('button', {
         onClick: () => setExpanded(true),
         style: knopfStil(palette, 'neben')
-      }, t('beta.feedback.title'))
+      }, t('beta.feedback.title')),
+      React.createElement('div', null,
+        React.createElement('button', {
+          type: 'button', style: knopfStil(palette, 'leise'),
+          onClick: () => { feedbackMerken(true); setPhase('weg'); },
+        }, t('beta.feedback.diesmalNicht'))
+      )
     );
   }
 
@@ -86,7 +101,7 @@ const BetaFeedback = ({ palette, t }) => {
   // Erst den Merker setzen, dann das Mailprogramm öffnen. Die Antworten werden nicht
   // gespeichert — sie stehen im Entwurf, und den schickt die Person selbst.
   const handleSubmit = () => {
-    try { localStorage.setItem(storageKey, 'done'); } catch { /* ignore */ }
+    feedbackMerken();
     try { window.location.href = href; } catch { /* Kopier-Ausweg bleibt */ }
     setPhase('offen');
   };
@@ -131,6 +146,18 @@ const BetaFeedback = ({ palette, t }) => {
           boxSizing: 'border-box',
         }
       })
+    ),
+
+    tage > 0 && React.createElement('div', { style: { marginBottom: space.lg + 'px' } },
+      React.createElement('label', { style: { display: 'flex', alignItems: 'flex-start', gap: space.sm + 'px', minHeight: '44px', cursor: 'pointer', fontSize: text.sm, color: palette.text } },
+        React.createElement('input', { type: 'checkbox', checked: nutzungMit, onChange: (e) => setNutzungMit(e.target.checked), style: { marginTop: '3px' } }),
+        React.createElement('span', null, t('beta.feedback.nutzungKaestchen', { n: tage }))
+      ),
+      React.createElement('div', { style: { fontSize: text.sm, color: palette.mid } }, t('beta.feedback.nutzungHinweis')),
+      React.createElement('button', {
+        type: 'button', style: { ...knopfStil(palette, 'gefahr'), marginTop: space.sm + 'px' },
+        onClick: () => { tageLoeschen(); setTage(0); setNutzungMit(false); },
+      }, t('beta.feedback.nutzungLoeschen'))
     ),
 
     // Vorschau: genau der Text, der im Entwurf steht — erst wenn etwas beantwortet ist.

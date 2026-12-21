@@ -15,7 +15,8 @@
 // (HTML, JS, CSS), keine Angaben — so bleibt Maloja nach dem Neustart auch offline
 // nutzbar. Nur der Teilen-Cache oben enthält Angaben; er wird gelöscht.
 // Bewusst behalten: `or5_beta_access` — kein persönlicher Inhalt; ohne ihn stünde man
-// nach dem Neustart vor der Code-Wand.
+// nach dem Neustart vor der Code-Wand. Ebenso `or5_nutzungstage_aus`: Wer das Zählen
+// abgelehnt hat, soll nach dem Löschen nicht wieder gezählt werden.
 //
 // Reihenfolge: zuerst Schreiben und neues Öffnen sperren (sonst könnte der Auto-Save
 // oder die Auto-Sicherung zwischen Löschen und Neustart alles zurückschreiben), dann
@@ -32,7 +33,8 @@
 
 import { GETEILT_CACHE } from './teilenEmpfang.js';
 
-export const BEHALTEN = ['or5_beta_access'];
+// Die Ablehnung der Zählung übersteht «Alle Daten löschen» (PR #652, 02.11.2026).
+export const BEHALTEN = ['or5_beta_access', 'or5_nutzungstage_aus'];
 // Caches mit persönlichem Inhalt (nicht der App-Cache).
 export const APP_CACHES = [GETEILT_CACHE];
 // Alt-Namen sind meist gar nicht vorhanden; ihr «Löschen» gelingt dann trotzdem.
