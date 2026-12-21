@@ -14,6 +14,7 @@ import { PageTitle, PanelTitle } from './components/Heading.jsx';
 import MirrorCards from './MirrorCards.jsx';
 import { blutgruppeLabel } from './utils/blutgruppe.js';
 import { kapitelBereichsfarbe, bereichsTon } from './utils/lebensbereichFruechte.js';
+import { chapterColor } from './data/lebensbereiche.js';
 import { betrag, betraegeVerborgen, VERBORGEN, mitEchtenBetraegen } from './utils/geld.js';
 import { ExternerLink } from './components/ExternerLink.jsx';
 import { arbeitsKanton, kantonHatMindestlohn, stundenAufMonat, stundenAufJahr, pruefeStundenlohn, wochenstundenUnplausibel, wochenstundenZuTiefFuerMonatslohn, LOHNCHECK_DATA_VERSION, WAGECLAIM_BEREIT } from './data/lohnCheck.js';
@@ -1981,8 +1982,16 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
           scrollMarginTop: 'var(--mp-sprungabstand)',
           // Abschnitt als Karte (Feedback-Durchgang 21.12.2026, Stebler Studios «D»): Papierfläche mit Haarlinie,
           // Oberkante 3 px in der Kapitelfarbe, kein Schatten (Material statt Effekt). Vorher Liste mit Haarlinien.
-          background: palette.surface,
-          border: '1px solid ' + palette.border,
+          // Hauch und Rand als Hauch wie die Kacheln der Übersicht (21.12.2026, «Ja, auch dort») — aber dunkel nur 6 %
+          // statt 12 %: in den Abschnitten stehen Eingabefelder und kleine graue Schrift. Bei 12 % fiele der Feldrand
+          // auf 2.94:1 (WCAG 1.4.11 will 3:1) und `soft` auf 4.05:1. Bei 6 % / hell 8 %: Feldrand ≥ 3.3:1, soft ≥ 4.6:1.
+          ...(() => {
+            const f = chapterColor(chapter.key, isDarkMode);
+            const mische = (anteil) => 'color-mix(in srgb, ' + f + ' ' + anteil + '%, ' + palette.surface + ')';
+            return f
+              ? { background: mische(isDarkMode ? 6 : 8), border: '1px solid ' + mische(isDarkMode ? 40 : 35) }
+              : { background: palette.surface, border: '1px solid ' + palette.border };
+          })(),
           borderTop: '3px solid ' + (bereichsTon(chapter.key, palette) || palette.border),
           padding: '0 ' + space.md + 'px ' + space.xs + 'px',
           marginBottom: space.ms + 'px',

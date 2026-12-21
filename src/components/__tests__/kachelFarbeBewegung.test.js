@@ -42,4 +42,17 @@ describe('Kacheln der Übersicht: Farbe und Bewegung (21.12.2026)', () => {
     expect(css).toContain(':root[data-reduce-motion="1"] .mp-kachel { animation: none; }');
     expect(css).toMatch(/\.mp-kachel:active \{ transform: scale\(0\.98\); \}/);
   });
+  it('Abschnitte im Kapitel: schwächerer Hauch (hell 8 %, dunkel 6 %), Feldrand ≥ 3:1 und leise Schrift ≥ 4.5:1', () => {
+    const quelle = readFileSync(new URL('../../ChapterView.jsx', import.meta.url), 'utf8');
+    expect(quelle).toContain('mische(isDarkMode ? 6 : 8)');
+    for (const kapitel of new Set(Object.values(KACHEL_KAPITEL))) {
+      const hell = misch(LIGHT_PALETTE.surface, chapterColor(kapitel, false), 0.08);
+      const dunkel = misch(DARK_PALETTE.surface, chapterColor(kapitel, true), 0.06);
+      expect(kontrast(LIGHT_PALETTE.feldrand, hell)).toBeGreaterThanOrEqual(3);
+      expect(kontrast(DARK_PALETTE.feldrand, dunkel)).toBeGreaterThanOrEqual(3);
+      expect(kontrast(LIGHT_PALETTE.soft, hell)).toBeGreaterThanOrEqual(4.5);
+      expect(kontrast(DARK_PALETTE.soft, dunkel)).toBeGreaterThanOrEqual(4.5);
+      expect(kontrast(DARK_PALETTE.mid, dunkel)).toBeGreaterThanOrEqual(4.5);
+    }
+  });
 });
