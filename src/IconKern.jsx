@@ -321,6 +321,12 @@ const _ordner = () => React.createElement('svg', { viewBox: '0 0 24 24', fill: '
   React.createElement('path', { d: 'M3 10.5 H21', opacity: '0.45' })
 );
 
+// Handy: Weg auf den Startbildschirm, in der Kopfzeile am Handy (28.11.2026, Variante D).
+const _handy = () => React.createElement('svg', { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: '1.8', strokeLinecap: 'round' },
+  React.createElement('rect', { x: '6.5', y: '2.5', width: '11', height: '19', rx: '2' }),
+  React.createElement('path', { d: 'M11 18.5h2' })
+);
+
 const _search = () => React.createElement('svg', { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: '2', strokeLinecap: 'round' },
   React.createElement('circle', { cx: '10', cy: '10', r: '7' }),
   React.createElement('path', { d: 'M 21 21 L 15 15' })
@@ -527,6 +533,7 @@ const _iconFactories = {
   kalenderFrist: _kalenderFrist,
   kalenderUeberfaellig: _kalenderUeberfaellig,
   search: _search,
+  handy: _handy,
 
   // Semantic icons
   home: _home,
