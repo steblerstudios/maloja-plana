@@ -232,6 +232,41 @@ describe('ahvRechner', () => {
         expect(r.erziehungsgutschrift).toBe(16495); // 16 × 45 360 ÷ 44
       });
 
+      // AHVV Art. 52i (Stand 1.1.2026): «so wird die Betreuungsgutschrift zu gleichen Teilen auf alle
+      // anspruchsberechtigten Personen aufgeteilt». Vorher zählte jedes Betreuungsjahr voll.
+      describe('Betreuung zu mehreren (AHVV Art. 52i)', () => {
+        const basis = { geburtsjahr: 1970, durchschnittlichesJahreseinkommen: 40000, beitragsjahre: 44 };
+
+        it('allein: volle Betreuungsgutschrift', () => {
+          const r = berechneAltersrente({ ...basis, betreuungsjahre: 4 });
+          expect(r.erziehungsgutschrift).toBe(4124); // 4 × 45 360 ÷ 44 = 4123.6
+        });
+
+        it('zu zweit: halbe Betreuungsgutschrift', () => {
+          const r = berechneAltersrente({ ...basis, betreuungsjahre: 4, betreuendeAnzahl: 2 });
+          expect(r.erziehungsgutschrift).toBe(2062); // 4 × 45 360 ÷ 2 ÷ 44 = 2061.8
+          expect(r.betreuendeAnzahl).toBe(2);
+        });
+
+        it('zu dritt und verheiratet: erst durch drei, dann hälftig', () => {
+          const r = berechneAltersrente({ ...basis, betreuungsjahre: 3, betreuendeAnzahl: 3, verheiratet: true });
+          expect(r.erziehungsgutschrift).toBe(515); // 3 × 45 360 ÷ 3 ÷ 44 ÷ 2 = 515.45
+        });
+
+        it('teilt nur die Betreuung, nicht die Erziehung', () => {
+          const r = berechneAltersrente({ ...basis, erziehungsjahre: 10, betreuungsjahre: 4, betreuendeAnzahl: 2 });
+          expect(r.erziehungsgutschrift).toBe(12371); // (10 + 4 ÷ 2) × 45 360 ÷ 44 = 12370.9
+        });
+
+        it('ungültige Anzahl zählt wie allein', () => {
+          for (const n of [0, -1, 1.5, '2', null, undefined, NaN]) {
+            const r = berechneAltersrente({ ...basis, betreuungsjahre: 4, betreuendeAnzahl: n });
+            expect(r.erziehungsgutschrift).toBe(4124);
+            expect(r.betreuendeAnzahl).toBe(1);
+          }
+        });
+      });
+
       it('geschieden: Gutschrift geteilt (Ehejahre), aber keine Plafonierung', () => {
         // Merkblatt 1.07 Ziff. 1: «während der Kalenderjahre der Ehe (zwingend) hälftig geteilt»
         const r = berechneAltersrente({

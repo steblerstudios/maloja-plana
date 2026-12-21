@@ -7420,6 +7420,8 @@ export default {
     erziehungsjahreHint: 'Jahre mit Kindern unter 16',
     betreuungsjahre: 'Betreuungsjahre',
     betreuungsjahreHint: 'Jahre mit Pflege naher Angehöriger (jährlich anmelden)',
+    betreuendeAnzahl: 'Betreuende Personen',
+    betreuendeAnzahlHint: { sie: 'Wie viele Personen betreuen dieselbe Person, Sie mitgezählt? Die Gutschrift wird zu gleichen Teilen geteilt (AHVV Art. 52i). Leer = niemand sonst.', du: 'Wie viele Personen betreuen dieselbe Person, du mitgezählt? Die Gutschrift wird zu gleichen Teilen geteilt (AHVV Art. 52i). Leer = niemand sonst.' },
     gutschriftHinweis: 'Pro Kalenderjahr zählt nur eine Gutschrift (Erziehung oder Betreuung).',
     gutschriftGeteilt: 'Für die Ehejahre wird die Gutschrift je zur Hälfte auf beide geteilt — auch nach einer Scheidung oder Verwitwung. Gerechnet ist so, als fielen alle eingetragenen Jahre in die Ehe.',
     verheiratet: 'Verheiratet oder in eingetragener Partnerschaft',

@@ -7312,6 +7312,8 @@ export default {
     erziehungsjahreHint: 'Years with children under 16',
     betreuungsjahre: 'Caregiving years',
     betreuungsjahreHint: 'Years caring for close relatives (register annually)',
+    betreuendeAnzahl: 'People providing care',
+    betreuendeAnzahlHint: 'How many people care for the same person, including you? The credit is split in equal parts (AHVV Art. 52i). Empty = no one else.',
     gutschriftHinweis: 'Only one credit counts per calendar year (child-rearing or caregiving).',
     gutschriftGeteilt: 'For the years of marriage the credit is split in half between both spouses — also after a divorce or the death of a spouse. The calculation assumes all entered years fall within the marriage.',
     verheiratet: 'Married or in a registered partnership',

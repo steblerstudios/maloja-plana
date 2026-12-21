@@ -7311,6 +7311,8 @@ export default {
     erziehungsjahreHint: 'Années avec enfants de moins de 16 ans',
     betreuungsjahre: 'Années de prise en charge',
     betreuungsjahreHint: 'Années à soigner des proches (à annoncer chaque année)',
+    betreuendeAnzahl: 'Personnes qui assurent la prise en charge',
+    betreuendeAnzahlHint: { sie: 'Combien de personnes s’occupent de la même personne, vous compris ? La bonification est répartie à parts égales (art. 52i RAVS). Vide = seul·e.', du: 'Combien de personnes s’occupent de la même personne, toi compris·e ? La bonification est répartie à parts égales (art. 52i RAVS). Vide = seul·e.' },
     gutschriftHinweis: 'Une seule bonification par année civile (éducation ou assistance).',
     gutschriftGeteilt: 'Pour les années de mariage, la bonification est partagée par moitié entre les deux conjoints — aussi après un divorce ou un veuvage. Le calcul part du principe que toutes les années indiquées tombent dans le mariage.',
     verheiratet: 'Marié(e) ou en partenariat enregistré',

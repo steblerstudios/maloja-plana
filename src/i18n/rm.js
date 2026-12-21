@@ -8603,6 +8603,10 @@ export default {
     erziehungsjahreHint: 'Onns cun uffants sut 16',
     betreuungsjahre: 'Onns da tgira',
     betreuungsjahreHint: 'Onns da tgirar confamigliars datiers (annunziar mintg\'onn)',
+    // rm ungeprüft F5
+    betreuendeAnzahl: 'Persunas che tgiran',
+    // rm ungeprüft F5
+    betreuendeAnzahlHint: { sie: 'Quantas persunas tgiran la medema persuna, Vus inclus? La bunificaziun vegn repartida en parts eguals (art. 52i OAVS). Vid = nagina autra persuna.', du: 'Quantas persunas tgiran la medema persuna, ti inclus? La bunificaziun vegn repartida en parts eguals (art. 52i OAVS). Vid = nagina autra persuna.' },
     gutschriftHinweis: 'Per onn chalendar quinta mo ina bonificaziun (educaziun u tgira).',
     // TODO(rm): provisorisch — Gegenlese (AHV B8, 21.10.2026)
     gutschriftGeteilt: 'Per ils onns da matrimoni vegn la bonificaziun repartida per mesadad tranter ils dus conjugals — er suenter in divorzi u la mort dal conjugal. Il quint suppona che tut ils onns inditgads crodian en il matrimoni.',
