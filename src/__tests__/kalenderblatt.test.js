@@ -81,14 +81,15 @@ describe('Kalenderblatt', () => {
     expect(html).toMatch(new RegExp('data-teil="blatt" style="[^"]*border:1px solid ' + LIGHT_PALETTE.sky));
   });
 
-  // Seit dem Bauplan Behörden (21.11.2026) hängt das Blatt am Anschlagbrett neben dem Gemeindehaus; das Brett trägt
-  // den Bereich, darum ohne eigenen Themen-Stempel.
-  it('Kapitel Behörden zeigt die Steuerfrist als blaues Blatt am Anschlagbrett', () => {
+  // Seit dem Bauplan Behörden (21.11.2026) trägt das Gemeindehaus den Bereich, darum ohne eigenen Themen-Stempel. Seit
+  // 28.11.2026 hängt das Blatt über der Tür des Hauses (gezeichnet im SVG, gleiche Gestalt: Rahmen und Kante in `sky`).
+  it('Kapitel Behörden zeigt die Steuerfrist als blaues Blatt über der Tür des Gemeindehauses', () => {
     const html = renderToStaticMarkup(React.createElement(BehoerdenInstrument, {
       palette: LIGHT_PALETTE, t: (k) => k, behoerden: { taxFilingDeadline: '2099-03-31' }, lang: 'de',
     }));
     expect(html).toContain('data-teil="kalenderblatt" data-zustand="offen"');
-    expect(html).toContain('border:1px solid ' + LIGHT_PALETTE.sky);
-    expect(html).toMatch(/data-teil="anschlagbrett"[\s\S]*data-teil="kalenderblatt"/);
+    expect(html).toMatch(new RegExp('data-teil="kalenderblatt" data-zustand="offen"[^>]*><rect[^>]*stroke="' + LIGHT_PALETTE.sky + '"'));
+    expect(html).toMatch(/data-teil="gemeindehaus"[\s\S]*data-teil="kalenderblatt"/);
+    expect(html).not.toContain('anschlagbrett');
   });
 });
