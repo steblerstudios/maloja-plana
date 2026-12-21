@@ -8,14 +8,14 @@
 ## Hohe Wirkung
 
 ### Lebens-Spinnennetz (Zusammenhänge sichtbar machen)
-> Quelle: `docs/archive/concepts/spinnennetz/`
+> Quelle: `../_maloja-archiv/docs-archive-2026-07-14/concepts/spinnennetz/`
 
 Ein Umzug beeinflusst Steuern, Krankenkasse, IPV, Mietvertrag, Einwohneramt, Kinderbetreuung. Maloja könnte bei Änderungen in einem Bereich automatisch zeigen, welche anderen Bereiche betroffen sind — ruhig, nicht als Warnung, sondern als Orientierung.
 
 **Warum wertvoll:** Das ist der Kern von "Ordnung" — nicht nur Formulare, sondern Zusammenhänge verstehen.
 
 ### Vorsorge-Generator (Dokumente aus Stammdaten)
-> Quelle: `docs/archive/research-2026-05/ESTATE_GENERATOR_ARCHITECTURE.md`
+> Quelle: `../_maloja-archiv/docs-archive-2026-07-14/research-2026-05/ESTATE_GENERATOR_ARCHITECTURE.md`
 
 Vorsorgeauftrag, Patientenverfügung, Testament-Entwurf aus bereits erfassten Daten vorbefüllen. Kein Rechtstext generieren, aber Struktur und Stammdaten bereitstellen.
 

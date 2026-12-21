@@ -8,6 +8,11 @@
 > Leitfrage (aus dem Swiss-Life-Model): *„Hilft das den Menschen, ihre Schweizer
 > Lebensrealität ruhiger, verständlicher und mit weniger Aufwand zu organisieren?"*
 
+> **⟨Nachtrag 21.12.2026⟩ «Hub `finanzuebersicht`» ist überholt.** Seit 24.10.2026 hat die
+> Finanzübersicht keine eigene Seite mehr: `#/finanzuebersicht` führt ins Kapitel Finanzen
+> (`src/main.jsx`, UMLEITUNGEN). Wo unten `FinanzUebersicht.jsx` oder der Hub als Ziel steht, ist
+> der Stand vor diesem Datum beschrieben. Die Abschnitte bleiben als Beleg stehen.
+
 > **⟨Nachtrag 25.09.2026⟩ Zehn weitere Abläufe:** Vorsorgeauftrag & Patientenverfügung, Ergänzungsleistungen
 > beantragen, Zusammenziehen ohne Trauschein, Adoption, Wegzug ins Ausland, Pass/Identitätskarte,
 > Betreibungsauszug, Lehre, 18 werden, Militär-/Zivildienst → **34** Abläufe. Damit sind aus dieser Datei
