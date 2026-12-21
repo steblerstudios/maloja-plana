@@ -54,15 +54,8 @@ export const leistungenLage = (profil, { fertig = false } = {}) => {
 export const WEG_NAME = { ipv: 'dashboard.quickCheckIpv', soz: 'nav.sozialhilfe', el: 'schnellcheck.el' };
 
 // ── Tür im Gemeindehaus (Stebler Studios 23.11.2026, «3 klingt gut»: die Tür ist die eigene Gemeinde) ─────────────────
-// Die Gemeinde kommt aus der Postleitzahl bei Wohnen (data/plzGemeinde.js, swisstopo, Amtliches Ortschaftenverzeichnis).
-// Nur eindeutig: die PLZ gehört zu genau einer Gemeinde. Kein Abgleich mit dem Ort (Fachprüfung 23.11.2026, Blocker):
-// der Ort bei Wohnen ist der Postort, nicht die Gemeinde — «1032 Romanel-sur-Lausanne» liegt zu 19 % in Lausanne,
-// 638 solche Paare. Lieber kein Name als die falsche Gemeinde über der Tür. `treffer`: lookupPLZ(plz).
-export const gemeindeLage = (treffer) => {
-  const liste = Array.isArray(treffer) ? treffer : [];
-  if (liste.length === 0) return { state: 'ohne' };
-  return liste.length === 1 ? { state: 'eindeutig', ...liste[0] } : { state: 'mehrdeutig' };
-};
+// Die Rechnung liegt seit den Behörden-Fäden (28.11.2026) in utils/gemeinde.js, weil Wohnen sie auch braucht.
+export { gemeindeLage } from '../../utils/gemeinde.js';
 
 // Der Link, den die Person selbst eingetragen hat — nur http(s), sonst keiner (kein «javascript:», keine Leerzeichen).
 // «www.musterhausen.ch» wird zu «https://www.musterhausen.ch». Ergebnis: die Adresse oder null.
