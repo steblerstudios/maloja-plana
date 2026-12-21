@@ -88,6 +88,8 @@ export function mindestlohnBoden(canton) {
     monat: Math.round(ml.chfStunde * (LSE_VOLLZEIT_STUNDEN_WOCHE * 52 / 12)), // 40 Std. — Marke
     monatVollzeit: Math.round(ml.chfStunde * STUNDEN_PRO_MONAT),              // 42 Std. — Text
     jahr: ml.jahr,
+    // TI: nach Branche gestuft — der Text sagt «tiefster Satz, je nach Branche bis …» (17.12.2026).
+    ...(ml.obergrenze ? { obergrenze: ml.obergrenze } : {}),
   };
 }
 
