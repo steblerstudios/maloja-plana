@@ -540,6 +540,123 @@ export const SEITEN = [
     ],
     quellen: ['ahvMerkblatt', 'ahvMerkblattFlex'],
   },
+
+  // ─── Debits, monituri e scussiun (06.12.2026) ─────────────────────────────
+  // 🛑 Mit Sorgfalt gebaut, nicht geprüft. Abkürzungen nach dem Französischen: LP = SchKG · CO = OR ·
+  // LAMal = KVG · LIFD = DBG · CP = StGB · CPC = ZPO. Fachwörter aus src/i18n/rm.js (Blöcke mahnung,
+  // betreibung, selbstMahnen): admoniziun · scussiun · cumond da pajament · opposiziun · uffizi da scussiun ·
+  // attestat da deficit · pegnerament · minimum existenzial · surannaziun · vacanzas da scussiun.
+  // Wo rm.js keinen Begriff hat, steht der deutsche in Klammern dahinter.
+  {
+    pfad: 'schulden',
+    titel: 'Debits, admoniziun, scussiun: tge che munta mintga stgalim',
+    beschreibung:
+      'Tge ch’in’admoniziun munta, tge ch’in cumond da pajament è, tge termin che quinta, tge che resta tar in pegnerament e nua ch’i dat agid. In’orientaziun quieta senza imports.',
+    brotkrume: 'Debits e scussiun',
+    vorspann:
+      'En Svizra na vegn in quint avert betg dad oz a damaun davant dretgira. I dat stgalims: per il solit l’emprim il quint ed in’admoniziun, pir suenter forsa ina scussiun tar l’uffizi da scussiun. Sin mintga stgalim datti vias, e las bleras restan avertas, sch’ins reagescha. Quai è reglà en il dretg d’obligaziuns (CO) ed en la lescha federala davart la scussiun e davart il concurs (LP); omaduas valan en tut la Svizra.',
+    quellenHinweis:
+      'Maloja Plana n’ha nagina colliaziun cun quests posts. La colliaziun na munta nagina collavuraziun e nagina approvaziun. Betg tut èn autoritads: K-Tipp e SRF èn medias, Schuldenberatung Schweiz è ina associaziun da posts spezialisads. Lur valitaziuns n’èn naginas infurmaziuns uffizialas.',
+    abschnitte: [
+      {
+        titel: 'L’admoniziun: ina regurdientscha, anc nagina scussiun',
+        absaetze: [
+          'In’admoniziun è ina regurdientscha e metta en retard, ma ella n’è anc nagina scussiun. Ina scussiun cumenza pir cun il cumond da pajament da l’uffizi da scussiun (art. 38 al. 2 LP).',
+          'Sch’in quint è scadì, As metta l’admoniziun en retard; sch’i era cunvegnì in di da pajament fix, essas Vus gia en retard suenter quel di (art. 102 CO). A partir da lura dastga la partida che scuda pretender tschains da retard (art. 104 CO). Il termin da pajament sin l’admoniziun fixescha la partida che scuda, betg la lescha. Tgi che s’annunzia entaifer quest termin, tegna avertas las bleras vias.',
+          'Controllai l’import, il numer dal quint e la prestaziun. Sche Vus avais gia pajà, tramettai la cumprova; sch’insatge è fallà, contestai la pretensiun en scrit. In’admoniziun n’è dal reminent betg prescritta avant ina scussiun: la dumonda da scussiun basegna mo las indicaziuns legalas (art. 67 LP). La cassa da malsauns sto dentant l’emprim admonir (art. 64a al. 1 e 2 LAMal).',
+        ],
+      },
+      {
+        titel: 'Tge che dastga vegnir tiers e tge betg',
+        absaetze: [
+          'Permess è il tschains da retard, ma nagin tschains da retard sin tschains da retard (art. 104 e 105 al. 3 CO). Ina taxa d’admoniziun na prevesa il dretg d’obligaziuns betg; debitada è ella per regla mo, sch’ella è vegnida cunvegnida ordavant.',
+          'Tenor K-Tipp e SRF Kassensturz èn taxas d’admoniziun e d’incasso per regla mo debitadas, sch’ellas èn vegnidas cunvegnidas ordavant. In ulteriur donn stuess la partida che scuda cumprovar (art. 106 CO); en cas da dispita decida ina dretgira. Sch’i s’annunzia in biro d’incasso, vala la paina da dumandar il plainpudair u la cessiun. Ils custs da sia represchentanza davant l’uffizi da scussiun na dastgan betg vegnir adossads a Vus (art. 27 al. 2 LP).',
+          'Pretensiuns privatas surannan per il solit suenter diesch onns, fits sco era quints d’artisans e da medis suenter tschintg (art. 127 e 128 CO). La surannaziun stuais Vus far valair sez (art. 142 CO). In pajament parzial, ina renconuschientscha u ina scussiun la laschan cumenzar da nov (art. 135 CO); suenter ina renconuschientscha da debit en scrit importa il nov termin adina diesch onns (art. 137 al. 2 CO). Taglias e restanzas tar la cassa da malsauns suondan atgnas reglas.',
+        ],
+      },
+      {
+        titel: 'Fit, cassa da malsauns, taglias, multas: qua valan reglas fixas',
+        absaetze: [
+          'Tar il fit, la cassa da malsauns, las taglias e las multas fixescha la lescha atgns termins ed atgnas consequenzas. Quests quints vala perquai la paina da guardar l’emprim.',
+          'Fit: sch’il fit è en retard, po la locatura fixar en scrit in termin da pajament e smanatschar la disditga; tar abitaziuns e localitads da fatschenta importa il termin almain trenta dis (art. 257d CO). Cassa da malsauns: suenter l’admoniziun e la dumonda da pajament cun termin supplementar sto la cassa far ina scussiun. Uschè ditg che restanzas èn avertas, na pudais Vus per regla betg midar la cassa (art. 64a LAMal).',
+          'Taglias: tar la taglia federala directa po l’autoritad d’incassament (Bezugsbehörde) conceder dapli temp u ratas en cas d’ina grevezza considerabla. Ina dumonda da remissiun (Erlassgesuch) vegn tractada mo, sch’ella vegn inoltrada avant la consegna d’in cumond da pajament (art. 166 e 167 LIFD). Per las taglias chantunalas e communalas vala il dretg chantunal. Multas: l’autoritad po ordinar ratas e conceder sin dumonda dapli temp; sin dumonda è era lavur d’utilitad publica pussaivla. Sch’ina multa na vegn betg pajada per atgna culpa, la remplazza ina paina da detenziun substitutiva (art. 35, 79a e 106 CP). Per multas disciplinaras valan atgnas reglas.',
+        ],
+      },
+      {
+        titel: 'Il cumond da pajament: diesch dis per l’opposiziun',
+        absaetze: [
+          'In cumond da pajament n’è anc nagina sentenzia e nagina inscripziun en il register penal. Senza opposiziun entaifer diesch dis po la partida che scuda dentant il pli baud ventg dis suenter la consegna pretender la cuntinuaziun, per il solit il pegnerament (art. 74 e 88 LP). Sche Vus essas malsegir, dumandai entaifer ils diesch dis ina cussegliaziun da debits.',
+          'L’opposiziun fais Vus tar l’uffizi da scussiun, a bucca u en scrit, entaifer diesch dis a partir da la consegna (art. 74 al. 1 LP). Ella na basegna nagina motivaziun (art. 75 al. 1). Ella va era immediatamain tar la persuna che surdat il cumond da pajament. Sche Vus contestais mo ina part, numnai l’import contestà (art. 74 al. 2). Las vacanzas da scussiun na ferman betg il termin; sche sia fin croda en ellas, sa prolungescha el fin il terz di suenter, senza quintar ils sondas, las dumengias ed ils dis da festa (art. 56 e 63). Per debits da cambi (Wechselschulden) valan atgnas reglas pli curtas. Pli baud n’è mai fallà.',
+          'Suenter in’opposiziun sto la partida che scuda sa drizzar ad ina dretgira u, tar autoritads e tar la cassa da malsauns, far ina decisiun per cuntinuar (art. 79 fin 82). Sche la pretensiun è la finala gista, purtais Vus ils custs da scussiun ed ultra da quai eventualmain custs da process (art. 68, art. 106 CPC).',
+        ],
+      },
+      {
+        titel: 'En il register: tgi che vesa la scussiun e quant ditg',
+        absaetze: [
+          'Ina scussiun stat en il register da scussiun, betg en il register penal. Consultar al po mo tgi che renda credibel in interess, per exempel avant la conclusiun d’in contract da locaziun (art. 8a al. 1 e 2 LP).',
+          'Terzas persunas vesan ina scussiun fin tschintg onns suenter la fin da la procedura (art. 8a al. 4). Ella na vegn betg mussada, sch’ella è nulla u è vegnida annullada, sche Vus avais gudagnà ina plant da restituziun (Rückforderungsklage) u sche la partida che scuda l’ha retratga (art. 8a al. 3 lit. a fin c). Tgi che paja po dumandar ch’ella vegnia retratga; sch’ella la retira, decida la partida che scuda.',
+          'Sche Vus avais fatg opposiziun, pudais Vus pretender il pli baud trais mais suenter la consegna che terzas persunas na vesian betg pli la scussiun. L’uffizi fixescha lura a la partida che scuda ventg dis per cumprovar ch’ella haja introducì ina procedura per eliminar l’opposiziun; sch’ella porta la cumprova, resta la scussiun visibla, ed ella daventa puspè visibla, sche la cumprova vegn pli tard u sche la scussiun va vinavant (art. 8a al. 3 lit. d). Il parlament ha decidì in’infurmaziun da scussiun per tut la Svizra; ella n’è anc betg en vigur.',
+        ],
+      },
+      {
+        titel: 'Pegnerament e minimum existenzial: tge che As resta',
+        absaetze: [
+          'Tar in pegnerament dal salari resta quai che Vus e Vossa famiglia duvrais absolutamain: il minimum existenzial tenor il dretg da scussiun (art. 93 al. 1 LP). Spargns pon dentant vegnir pegnerads.',
+          'Betg pegnerabels èn tranter auter objects indispensabels per il diever persunal, sustegns da l’agid social, rentas da l’AVS e da l’AI sco era prestaziuns cumplementaras (art. 92 LP). Il minimum existenzial fixescha l’uffizi da scussiun; el n’è betg la medema cifra sco il basegn fundamental da l’agid social.',
+          'Il salari vegn pegnerà il pli ditg in onn (art. 93 al. 2). Sin Vossa dumonda lascha l’uffizi durant il pegnerament ultra da quai transferir dal salari l’import per las premias currentas e las participaziuns als custs da l’assicuranza da basa e paja directamain la cassa da malsauns, uschenavant ch’ellas fan part dal minimum existenzial (art. 93 al. 4).',
+        ],
+      },
+      {
+        titel: 'L’attestat da deficit, e co ch’i va vinavant',
+        absaetze: [
+          'Sche quai ch’è pegnerà na tanscha betg, survegn la partida che scuda in attestat da deficit. La pretensiun che resulta da quel surannescha ventg onns suenter l’emissiun, tschains n’èn betg debitads sin quella (art. 149 al. 4 e 149a al. 1 LP). Er in concurs privat na stizza betg ils debits (art. 265 al. 2). Laschai Vus cussegliar d’ina cussegliaziun da debits avant mintga pass.',
+          'Sch’i n’era insumma nagut pegnerabel, vala il document da pegnerament (Pfändungsurkunde) sez sco attestat da deficit; sch’i na tanscheva mo betg, vala el sco attestat provisoric (art. 115). Sche la pretensiun vegn pajada tar l’uffizi da scussiun che ha emess l’attestat da deficit, vegn l’inscripziun stizzada (art. 149a al. 2 e 3).',
+          'Ultra da la cussegliaziun datti duas vias cun la dretgira: la reglaziun privata dals debits en enclegientscha (einvernehmliche private Schuldenbereinigung) tar la dretgira da concordat (Nachlassgericht) (art. 333) e la decleraziun d’insolvenza, il concurs privat (Privatkonkurs). La dretgira al avra mo, sch’i na dat nagina perspectiva d’ina reglaziun dals debits, e la dretgira po pretender in’anticipaziun dals custs (Kostenvorschuss) (art. 191, 194 al. 1 e 169). In concurs privat na stizza betg ils debits: sin basa dals attestats da deficit po puspè vegnir fatga ina scussiun, uschespert che nova facultad è avant maun (art. 265 al. 2). Il parlament ha decidì ina procedura da sanaziun (Sanierungsverfahren) per persunas privatas; ella n’è anc betg en vigur. Laschai Vus cussegliar d’ina cussegliaziun da debits avant mintgin da quests pass.',
+        ],
+      },
+      {
+        titel: 'Sch’insatgi As stat debit daners',
+        absaetze: [
+          'Sch’insatgi As stat debit daners, metta in’admoniziun la persuna en retard, premess che la pretensiun saja scadida (art. 102 al. 1 CO). Cumenzai en moda amiaivla, fixai in termin cler e tramettai l’admoniziun uschia che Vus pudais cumprovar la spediziun.',
+          'Ina scussiun pretendais Vus cun la dumonda da scussiun tar l’uffizi da scussiun al domicil da la persuna che ha il debit, en scrit u a bucca (art. 46 al. 1 e 67 LP). Ils custs pajais Vus ordavant; sche la pretensiun è gista, als porta la finala la persuna che ha il debit (art. 68 al. 1). L’uffizi cumpetent chattais Vus sur il Betreibungsschalter da l’Uffizi federal da giustia.',
+          'Sche l’autra vart fa opposiziun, dovri per la cuntinuaziun l’eliminaziun da l’opposiziun tras la dretgira (Rechtsöffnung) u ina plant (art. 79 fin 82). Ina scussiun chargia era l’autra persuna; savens vala la paina d’in discurs ordavant.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        frage: 'Stat ina scussiun en il register penal?',
+        antwort:
+          'Na. Ella stat en il register da scussiun. Terzas persunas la vesan mo, sch’ellas rendan credibel in interess, ed il pli ditg fin tschintg onns suenter la fin da la procedura; dretgiras ed autoritads administrativas pon er suenter anc pretender extracts (art. 8a LP).',
+      },
+      {
+        frage: 'Stoss jau pajar taxas d’admoniziun?',
+        antwort:
+          'Il dretg d’obligaziuns na prevesa nagina taxa d’admoniziun. Tenor K-Tipp e SRF Kassensturz èn taxas per regla mo debitadas, sch’ellas èn vegnidas cunvegnidas ordavant. In ulteriur donn stuess la partida che scuda cumprovar (art. 106 CO). En cas da dispita decida ina dretgira.',
+      },
+      {
+        frage: 'Jau hai mancà ils diesch dis. È tut pers?',
+        antwort:
+          'Betg per forza, ma uss quinta il temp: la partida che scuda po pretender la cuntinuaziun. In restabiliment dal termin (Wiederherstellung) datti mo tar in impediment senza atgna culpa, cun ina dumonda motivada a l’autoritad da surveglianza u a la dretgira, entaifer il medem termin a partir da la fin da l’impediment (art. 33 al. 4 LP). I restan autras vias: l’annullaziun u la suspensiun tras la dretgira, sche Vus cumprovais cun documents ch’il debit, inclusiv tschains e custs, è pajà u ch’i è vegnida concedida ina prolungaziun dal termin da pajament (Stundung) (art. 85), la plant da constataziun (Feststellungsklage) (art. 85a) e la restituziun d’in import pajà ch’ins na deva betg (Nichtschuld) entaifer in onn (art. 86). Dumandai svelt tar ina cussegliaziun da debits.',
+      },
+      {
+        frage: 'Po l’entir salari vegnir pegnerà?',
+        antwort:
+          'Na. Pegnerà vegn mo quai che stat sur il minimum existenzial che l’uffizi da scussiun fixescha, e mintga pegnerament dal salari dura il pli ditg in onn (art. 93 al. 1 e 2 LP). Ina nova scussiun po purtar in nov pegnerament.',
+      },
+      {
+        frage: 'Po insatgi far ina scussiun cunter mai, er sche jau na stun debit nagut?',
+        antwort:
+          'Pretender ina scussiun po mintga persuna. Ella sto inditgar a l’uffizi da scussiun il document da la pretensiun u il motiv da la pretensiun (art. 67 al. 1 cifra 4 LP). Sche la pretensiun exista, decida pir ina dretgira u, tar autoritads e tar la cassa da malsauns, ina decisiun, sche Vus faschais opposiziun (art. 79 fin 84). Perquai è l’opposiziun entaifer diesch dis impurtanta. Suenter pudais Vus sut tschertas circumstanzas pretender che terzas persunas na vesian betg pli la scussiun (art. 8a al. 3 lit. d). Cunter decisiuns da l’uffizi da scussiun datti il recurs a l’autoritad da surveglianza entaifer diesch dis (art. 17 al. 2). Ina scussiun nulla constatescha l’autoritad da surveglianza er senza recurs (art. 22 al. 1).',
+      },
+      {
+        frage: 'Nua chat jau ina cussegliaziun da debits, e quant custa ella?',
+        antwort:
+          'Posts spezialisads en Vossa regiun numna Schuldenberatung Schweiz, l’associaziun dals posts spezialisads. Quant ch’ina cussegliaziun custa, di il post. Il parlament ha decidì che ils chantuns duain procurar en l’avegnir che persunas insolventas possian sa laschar cussegliar gratuitamain, sch’i sa tracta d’ina procedura da sanaziun u da reglaziun dals debits; questa regla en il nov art. 25 LP n’è anc betg en vigur.',
+      },
+    ],
+    quellen: ['fedlexSchkg', 'fedlexOr', 'betreibungsschalter', 'schuldenFachstellen', 'ktippMahngebuehren', 'srfInkasso'],
+  },
 ];
 
 export const SONDERSEITEN = [
