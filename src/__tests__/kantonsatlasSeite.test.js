@@ -20,7 +20,7 @@ const lies = (pfad) => fs.readFileSync(path.resolve(process.cwd(), 'public', pfa
 const html = lies('kantonsatlas');
 const text = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 // Karten mit vier Stufen. Dazu kommt die Mindestlohn-Karte mit zwei Arten (eigener Test unten, 14.11.2026).
-const KARTEN = ['praemie', 'lastNachIpv', 'steuer', 'miete', 'leer', 'kinderzulage', 'kita', 'alimente', 'alq', 'sozialhilfe', 'el'];
+const KARTEN = ['praemie', 'lastNachIpv', 'steuer', 'miete', 'leer', 'kinderzulage', 'kita', 'alimente', 'alq', 'sozialhilfe', 'el', 'betreibungen', 'ivQuote', 'okpKosten'];
 const karte = (key) => html.match(new RegExp(`<figure class="abb atlas" id="karte-${key.toLowerCase()}"[^>]*>[\\s\\S]*?</figure>`))[0];
 
 describe('/kantonsatlas/', () => {
@@ -28,8 +28,31 @@ describe('/kantonsatlas/', () => {
     expect(HINTERGRUND).toContain(KANTONSATLAS);
   });
 
-  it('zeigt dreizehn Karten, jede mit allen 26 Kantonen', () => {
-    expect((html.match(/<figure class="abb atlas"/g) || []).length).toBe(KARTEN.length + 2); // + Mindestlohn und Geburts-/Adoptionszulage (eigene Form, zwei Gruppen)
+  // Betreibungen (08.12.2026, docs/entscheide/atlas-betreibungen-2026-12.md): Zahlen aus der BFS-Tabelle
+  // T 06.02.03.16 und STATPOP 2025. Die Legende darf die Rate nicht als Anteil der Menschen ausgeben.
+  it('Betreibungen: Kantone ergeben die Schweiz, die Legende rahmt die Zahl ehrlich', () => {
+    const B = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'scripts/daten/kantonsatlas/betreibungen.json'), 'utf8'));
+    for (const feld of ['zb', 'pv', 'vs', 'bev']) {
+      expect(KANTONE.reduce((s, k) => s + B[k][feld], 0), feld).toBe(B.CH[feld]);
+    }
+    expect(B.CH.zb).toBe(3031541); // BFS-Medienmitteilung 21.05.2026
+    expect(EBENEN.betreibungen.fmt(EBENEN.betreibungen.ch)).toBe('332');
+    const f = karte('betreibungen');
+    expect(f).toContain('f-zwetschge');
+    for (const satz of ['nicht, wie viele Menschen betrieben wurden', 'auch Firmen sind enthalten', 'zuverlässiger bezahlen', 'nur eingeschränkt vergleichen', 'Eigene Rechnung']) {
+      expect(f, satz).toContain(satz);
+    }
+    // Keine Rangliste, kein Urteil über die Kantone.
+    expect(f).not.toMatch(/ärmer|Rang|schlechter|besser/);
+    const abschnitt = html.match(/<h2 id="betreibungen"[\s\S]*?(?=<h2 )/)[0];
+    expect(abschnitt).toContain('nicht untersucht');
+    expect(abschnitt).toContain('SchKG Art. 74');
+  });
+
+  // Sonderformen ohne Stufen aus EBENEN: Mindestlohn (14.11.2026), Geburts-/Adoptionszulage, Taxpunktwert und
+  // Mammografie (07.12.2026).
+  it('zeigt achtzehn Karten, jede mit allen 26 Kantonen', () => {
+    expect((html.match(/<figure class="abb atlas"/g) || []).length).toBe(KARTEN.length + 4);
     for (const key of KARTEN) {
       const uses = [...karte(key).matchAll(/<use href="#ka-([A-Z]{2})" class="k(\d)"\/>/g)];
       expect(uses.map((u) => u[1]).sort(), key).toEqual([...KANTONE].sort());

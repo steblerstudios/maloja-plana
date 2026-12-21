@@ -18,6 +18,9 @@ describe('Erklärseiten zu Bundesrecht: eigener Hinweis', () => {
     }
     expect(RAHMEN.de.kurzhinweisBund).not.toMatch(/keine Beträge und Fristen/);
     expect(RAHMEN.de.vorbehaltBund).not.toMatch(/keine Beträge, Fristen/);
+    // Wer Sätze nennt, darf nicht «keine Sätze» versprechen.
+    expect(RAHMEN.de.kurzhinweisSaetze).not.toMatch(/keine Beträge|Sätze nicht/);
+    expect(RAHMEN.de.vorbehaltSaetze).not.toMatch(/keine Beträge, Sätze/);
   });
 
   it('mindestens eine Seite ist so markiert, und es sind nicht alle', () => {
@@ -33,10 +36,12 @@ describe('Erklärseiten zu Bundesrecht: eigener Hinweis', () => {
         const R = RAHMEN[s.code];
         // Seiten mit benannten Beträgen (/familie/, 07.12.2026): Deutsch mit eigenem Hinweis, die Übersetzungen
         // ohne Beträge, aber mit Bundesrechts-Fristen, darum mit dem Bundesrechts-Hinweis.
+        // Feste Sätze (`saetze`, 06.12.2026) nur auf Deutsch; die Übersetzungen nennen sie nicht.
         const eigen = seite.betraege && s.code === 'de';
+        const mitSaetzen = seite.saetze && s.code === 'de';
         const wieBund = seite.bundesrecht || (seite.betraege && s.code !== 'de');
-        const kurz = eigen ? R.kurzhinweisBetraege : wieBund ? R.kurzhinweisBund : R.kurzhinweis;
-        const vor = eigen ? R.vorbehaltBetraege : wieBund ? R.vorbehaltBund : R.vorbehalt;
+        const kurz = eigen ? R.kurzhinweisBetraege : mitSaetzen ? R.kurzhinweisSaetze : wieBund ? R.kurzhinweisBund : R.kurzhinweis;
+        const vor = eigen ? R.vorbehaltBetraege : mitSaetzen ? R.vorbehaltSaetze : wieBund ? R.vorbehaltBund : R.vorbehalt;
         expect(html.replace(/&amp;/g, '&'), `${s.code} kurz`).toContain(kurz);
         expect(ohneTags(html), `${s.code} Vorbehalt`).toContain(ohneTags(vor));
       }

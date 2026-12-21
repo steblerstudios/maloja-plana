@@ -10,6 +10,7 @@ import { formatDE } from './utils/helpers.js';
 import { leseBetrag } from './briefGenerator.js';
 import { Icon, hinweisZeichen } from './IconSystem.jsx';
 import { ExternerLink } from './components/ExternerLink.jsx';
+import { ErklaerseiteLink } from './components/ErklaerseiteLink.jsx';
 import { LegendenMarke } from './components/LegendenMarke.jsx';
 import { text, weight, space, radius, visuallyHiddenStyle } from './config/tokens.js';
 import { useVorlesenContext } from './hooks/vorlesenContext.js';
@@ -561,7 +562,9 @@ export const SchuldenManager = ({ palette, t, data, onSave, onNavigate, vorlaeuf
           onNavigate && React.createElement('div', { style: { marginTop: space.sm } },
             React.createElement(AblaufLink, { palette, label: t('schulden.situationLink'), onClick: () => onNavigate('situationen') }),
             React.createElement(AblaufLink, { palette, label: t('schulden.mahnungLink'), onClick: () => onNavigate('mahnung') })
-          )
+          ),
+          // Erklärseite /schulden/ (06.12.2026).
+          React.createElement(ErklaerseiteLink, { palette, t, view: 'schulden' })
         ) },
       stelle: React.createElement(OfficialLinkBox, { palette, t, data, ids: ['caritas-schulden'], alsZeilen: true }),
       quelle: React.createElement('div', { style: { fontSize: text.xs, color: palette.mid, marginTop: space.sm, lineHeight: 1.5 } }, renderSource(t('schulden.planQuelle'), null, t)),

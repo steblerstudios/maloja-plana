@@ -24,7 +24,7 @@
 import { writeFileSync, readFileSync, mkdirSync, existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BASIS, SEITEN, SONDERSEITEN, GEPRUEFT, inhaltFuer, quelleFuer } from './seiten-inhalt.mjs';
+import { BASIS, SEITEN, SONDERSEITEN, GEPRUEFT, inhaltFuer, quelleFuer, pruefdatum } from './seiten-inhalt.mjs';
 import { SPRACHEN, RAHMEN, SPRACHNAME } from './seiten-sprachen.mjs';
 import { HINTERGRUND } from './seiten/hintergrund.mjs';
 import { zahlen, einsetzen, BLOECKE as BLOECKE_FIGUREN, BEWEGT, bewegtSkripte, bewegtGemeinsam, praemieBuehneSvg } from './seiten-figuren.mjs';
@@ -66,10 +66,21 @@ const WERKZEUG_IN_DER_APP = {
   'ahv-pensionierung': 'pensionierung',
   // Kinder und Geld (07.12.2026): der EO-Rechner, das einzige Werkzeug der fünf Familien-Seiten der App.
   familie: 'eo',
+  // 06.12.2026: «Rechnung offen» — die Ansicht fragt zuerst, ob eine Mahnung oder ein Zahlungsbefehl kam.
+  schulden: 'mahnung',
+  // Vorsorge (07.12.2026): der Vorsorge-Rechner (AHV, Pensionskasse, Säule 3a, Kapitalsteuer).
+  'drei-saeulen': 'vorsorge',
+  // Gesundheit (06.12.2026): der Ablauf «Unfall oder Krankheit». Knöpfe je Teil (kvg, iv) folgen mit
+  // der eigenen Aufgabe «Erklärseiten: Knöpfe je Teil in die App».
+  'krank-oder-verunfallt': 'unfallkrankheit',
   'kantone-im-vergleich': 'praemien',
   // E-A (Wege durch Maloja, 07.11.2026): dieselben Daten wie Kantone im Vergleich, erste Karte ist die Prämie.
   // Politsystem bleibt bei der Startseite: kein Werkzeug rechnet Politik.
   kantonsatlas: 'praemien',
+  // 07.12.2026: der Ablauf «Vorsorgeauftrag und Patientenverfügung».
+  vorsorgeauftrag: 'vorsorgeauftrag',
+  // 07.12.2026: der Ablauf «Todesfall im Umfeld».
+  todesfall: 'todesfall',
 };
 // Seit dem Umzug nach /app/ (Plan PR 3) direkt ins Beispiel: /app/?beispiel öffnet es ohne Klick (BetaGate).
 // Die Adresse kommt aus einer Quelle (scripts/seiten-ziele.mjs).
@@ -264,8 +275,13 @@ function seiteBauen(seite, sprache) {
   // aus dem Bundesrecht; sie tragen darum den Hinweis der Bundesrechts-Seiten, nicht «keine Fristen».
   const mitBetraegen = !!(SEITEN.find((s) => s.pfad === seite.pfad) || {}).betraege;
   const betraege = sprache.code === 'de' && mitBetraegen ? seite.betraege : null;
-  const kurzhinweis = betraege ? R.kurzhinweisBetraege : (bund || mitBetraegen) ? R.kurzhinweisBund : R.kurzhinweis;
-  const vorbehalt = betraege ? R.vorbehaltBetraege : (bund || mitBetraegen) ? R.vorbehaltBund : R.vorbehalt;
+  // Feste Sätze aus dem Gesetz (`saetze`, 06.12.2026): steht nur im deutschen Original, die Übersetzungen
+  // haben das Feld nicht und behalten den Bundesrecht-Hinweis.
+  const saetze = seite.saetze;
+  const kurzhinweis = betraege ? R.kurzhinweisBetraege : saetze ? R.kurzhinweisSaetze : (bund || mitBetraegen) ? R.kurzhinweisBund : R.kurzhinweis;
+  const vorbehalt = betraege ? R.vorbehaltBetraege : saetze ? R.vorbehaltSaetze : (bund || mitBetraegen) ? R.vorbehaltBund : R.vorbehalt;
+  // Seiten-Datum vor dem gemeinsamen; ohne Freigabe der Sprache gar keins.
+  const geprueft = pruefdatum(seite, sprache);
   const andere = inhalt.seiten.filter((s) => s.pfad !== seite.pfad);
 
   const abschnitte = seite.abschnitte.map((a) => {
@@ -372,8 +388,9 @@ function seiteBauen(seite, sprache) {
     <main>
 ${hinweisOben(sprache)}      <h1>${esc(seite.titel)}</h1>
       <p class="vorspann">${seite.vorspann}</p>
-${istErklaerseite ? `      <p class="hinweis">${esc(kurzhinweis)}${sprache.geprueft
-        ? `<br>\n      <strong class="stand">${esc(R.geprueftLabel)}: ${esc(sprache.geprueft)}.</strong>` : ''}${betraege
+${istErklaerseite ? `      <p class="hinweis">${esc(kurzhinweis)}${geprueft
+        ? `<br>\n      <strong class="stand">${esc(R.geprueftLabel)}: ${esc(geprueft)}.</strong>` : ''}${saetze
+        ? `<br>\n      <strong class="stand">${esc(R.saetzeStandLabel)}:</strong> ${esc(saetze.stand)}.` : ''}${betraege
         ? `<br>\n      <strong class="stand">${esc(R.betraegeStandLabel)}: ${esc(betraege.stand)}.</strong>` : ''}</p>` : ''}
 
 ${abschnitte}${kantonsBlock}
@@ -393,10 +410,10 @@ ${istErklaerseite ? `      <div class="karte">
       <ul>
 ${quellen}
       </ul>
-      <p class="leise">${esc((!seite.quellen.some((s) => s.startsWith('skos')) && R.quellenLeiseOhneSkos) || R.quellenLeise)}</p>` : ''}
+      <p class="leise">${esc(seite.quellenHinweis || (!seite.quellen.some((s) => s.startsWith('skos')) && R.quellenLeiseOhneSkos) || R.quellenLeise)}</p>` : ''}
 
-${istErklaerseite ? `      <p class="vorbehalt">${vorbehalt}${sprache.geprueft
-        ? `<br>\n      <strong>${esc(R.geprueftLabel)}: ${esc(sprache.geprueft)}.</strong>${R.originalGeprueft ? ` ${esc(R.originalGeprueft)}` : ''}` : ''}</p>` : ''}
+${istErklaerseite ? `      <p class="vorbehalt">${vorbehalt}${geprueft
+        ? `<br>\n      <strong>${esc(R.geprueftLabel)}: ${esc(geprueft)}.</strong>${R.originalGeprueft ? ` ${esc(R.originalGeprueft)}` : ''}` : ''}</p>` : ''}
 
       <h2>${esc(R.weiterlesenTitel)}</h2>
       <ul>

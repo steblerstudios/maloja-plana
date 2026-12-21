@@ -3,6 +3,7 @@ import { text, weight, space, radius, leading } from './config/tokens.js';
 import { AblaufContainer, AblaufStep, AblaufLink, AblaufFooter, ablaufStyles } from './AblaufSchale.jsx';
 import { hinweisZeichen } from './IconSystem.jsx';
 import { GlossarText } from './GlossarBegriff.jsx';
+import { ErklaerseiteLink } from './components/ErklaerseiteLink.jsx';
 
 // Unfall oder Krankheit — was tun? Der 4. geführte Ablauf auf der Schale.
 // Ruhige Orientierung: zuerst der Notfall (Nummern), dann der zentrale Schweizer
@@ -65,7 +66,9 @@ export const UnfallKrankheit = ({ palette, t, chapters, onNavigate }) => {
           React.createElement('div', { style: s.cardText }, t('unfallKrankheit.step2KrankheitText'))
         )
       ),
-      React.createElement('div', { style: s.note }, hinweisZeichen(), React.createElement(GlossarText, { palette, t }, t('unfallKrankheit.step2Note')))
+      React.createElement('div', { style: s.note }, hinweisZeichen(), React.createElement(GlossarText, { palette, t }, t('unfallKrankheit.step2Note'))),
+      // Gesundheit (06.12.2026): die Erklärseite zur Frage dieses Schritts.
+      React.createElement(ErklaerseiteLink, { palette, t, view: 'unfallkrankheit' })
     ),
 
     // ── Schritt 3 — Wenn du nicht arbeiten kannst ──

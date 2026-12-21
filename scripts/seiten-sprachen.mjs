@@ -139,6 +139,14 @@ export const RAHMEN = {
     vorbehaltBetraege:
       'Diese Seite ist eine <strong>Orientierungshilfe auf Basis öffentlicher Informationen — keine Rechts- oder Finanzberatung</strong>. Beträge nennt sie nur, wo das Bundesrecht einen Mindestbetrag für die ganze Schweiz festlegt, mit dem Stand darüber; was Ihr Kanton zahlt, kann höher sein. Fristen und feste Sätze nennt sie, wo das Bundesrecht sie für alle gleich festlegt. Massgebend ist immer die Auskunft beziehungsweise die Verfügung der zuständigen Stelle.',
     betraegeStandLabel: 'Stand der Beträge',
+    // Bundesrecht-Seiten, die feste Sätze aus dem Gesetz nennen (`saetze` im deutschen Original,
+    // Entscheid Stebler Studios 06.12.2026 «Prozente, auch bei Arbeitslosigkeit»). Nur Deutsch: die
+    // Übersetzungen nennen die Sätze nicht und tragen weiter kurzhinweisBund / vorbehaltBund.
+    kurzhinweisSaetze:
+      'Orientierung, keine Rechts- oder Finanzberatung — massgebend ist die zuständige Stelle. Diese Seite nennt bewusst keine Frankenbeträge; feste Sätze, Anzahlen und Fristen nur, wo das Bundesrecht sie für alle gleich festlegt.',
+    vorbehaltSaetze:
+      'Diese Seite ist eine <strong>Orientierungshilfe auf Basis öffentlicher Informationen — keine Rechts- oder Finanzberatung</strong>. Sie nennt bewusst keine Frankenbeträge oder Einkommensgrenzen: die ändern regelmässig. Feste Sätze, Anzahlen, Fristen und Altersgrenzen nennt sie nur, wo das Bundesrecht sie für die ganze Schweiz gleich festlegt. Auch diese können sich mit einer Gesetzesänderung ändern; welchen Stand sie haben, steht oben. Massgebend ist immer die Auskunft beziehungsweise die Verfügung der zuständigen Stelle, beim Taggeld die Verfügung Ihrer Arbeitslosenkasse.',
+    saetzeStandLabel: 'Stand der Sätze',
     karteTitel: 'Mit Ihren Angaben lässt sich das in der App durchrechnen.',
     karteText:
       'Ein Schweizer Lebensordner — Steuern, Prämienverbilligung, Sozialhilfe, Mindestlohn, ' +

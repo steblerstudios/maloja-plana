@@ -22,7 +22,7 @@ import { BRILLEN, KARTE_MASS } from './kantonsatlas.mjs';
 // Brillen aus kantonsatlas.mjs, damit Name und Frage hier und dort dieselben sind.
 const ATLAS_KARTEN = new Set(BRILLEN.flatMap((b) => b.karten)).size;
 // Zahlen im Fliesstext ausgeschrieben wie «sieben Kapitel» (Copy-Prüfung 09.11.2026). Ändert sich die Zahl, hier ergänzen.
-const ATLAS_KARTEN_WORT = { 10: 'zehn', 11: 'elf', 12: 'zwölf', 13: 'dreizehn' }[ATLAS_KARTEN];
+const ATLAS_KARTEN_WORT = { 10: 'zehn', 11: 'elf', 12: 'zwölf', 13: 'dreizehn', 14: 'vierzehn', 15: 'fünfzehn', 16: 'sechzehn', 17: 'siebzehn', 18: 'achtzehn' }[ATLAS_KARTEN];
 if (!ATLAS_KARTEN_WORT) throw new Error(`vorstellung.mjs: ${ATLAS_KARTEN} Atlas-Karten, Wort fehlt`);
 
 // Warteliste (Entscheid Stebler Studios 09.11.2026, Plan «Sichtbarkeit», Weg 1): nur ein Mail-Entwurf.
@@ -109,10 +109,13 @@ const THEMEN = [
     ['/krankenkasse/', 'Warum die Krankenkasse so viel kostet', 'Gemeinsamer Topf, Franchise und Prämie — Schritt für Schritt.'],
     ['/ergaenzungsleistungen/', 'Ergänzungsleistungen', 'Wann EL in Frage kommen und warum sie keine Sozialhilfe sind.'],
     ['/ahv-pensionierung/', 'AHV und Pensionierung', 'Drei Säulen, Beitragslücken, Vorbezug und Aufschub.'],
+    ['/drei-saeulen/', 'Die drei Säulen', 'Pensionskasse und Säule 3a: was mit dem Geld geschieht und was Sie selbst tun müssen.'],
   ] },
   { k: 2, x: '75.9%', y: '84.9%', berichte: [   // Finanzen · (1215 | 609)
     ['/steuern/', 'Steuern', 'Warum derselbe Lohn je nach Wohnort anders besteuert wird.'],
     ['/sozialhilfe/', 'Sozialhilfe', 'Wer entscheidet und woraus sie sich zusammensetzt.'],
+    // 06.12.2026; der Satz steht so in der Beschreibung der Seite (seiten-inhalt.mjs), gekürzt.
+    ['/schulden/', 'Schulden und Betreibung', 'Was eine Mahnung bedeutet, was ein Zahlungsbefehl ist und welche Frist zählt.'],
   ] },
 ];
 
@@ -1211,7 +1214,7 @@ ${SITUATIONEN.map(([, text], i) => `        <div class="tafel t${i + 1}"><p clas
     <section id="atlas" aria-labelledby="t-atlas">
       <p class="augenbraue">Kantonsatlas</p>
       <h2 id="t-atlas">Die Kantone auf der Karte.</h2>
-      <p class="unterzeile">Prämie, Steuern, Miete, Familie, Arbeit und Unterstützung: ${ATLAS_KARTEN_WORT} Karten der 26 Kantone aus öffentlichen Statistiken, frei zugänglich und ohne Rangliste. Welche Karten wichtig sind, hängt von der Frage ab. Vier Beispiele:</p>
+      <p class="unterzeile">Prämie, Steuern, Miete, Familie, Arbeit, Unterstützung, Betreibungen und Gesundheit: ${ATLAS_KARTEN_WORT} Karten der 26 Kantone aus öffentlichen Statistiken, frei zugänglich und ohne Rangliste. Welche Karten wichtig sind, hängt von der Frage ab. Vier Beispiele:</p>
       <figure class="atlas-bild">
         <a href="/kantonsatlas/#karte-praemie"><img src="/kantonsatlas/karte-praemie.svg" width="${KARTE_MASS.w}" height="${KARTE_MASS.h}" loading="lazy" decoding="async" alt="Karte der 26 Kantone: mittlere Monatsprämie für Erwachsene 2027, in vier Stufen von tief bis hoch. Zur Karte im Kantonsatlas, mit den Werten jedes Kantons."></a>
         <figcaption>Ein Beispiel: die mittlere Monatsprämie 2027. Werte und Quelle stehen im Kantonsatlas.</figcaption>
@@ -1342,6 +1345,9 @@ ${GERAETE.map((g, i) => `            <label for="g${i + 1}" style="--x:${g.x}; -
             <li><a href="/arbeitslosigkeit/">Arbeitslosigkeit</a></li>
             <li><a href="/ahv-pensionierung/">AHV und Pensionierung</a></li>
             <li><a href="/familie/">Kinder und Geld</a></li>
+            <li><a href="/schulden/">Schulden und Betreibung</a></li>
+            <li><a href="/drei-saeulen/">Die drei Säulen</a></li>
+            <li><a href="/krank-oder-verunfallt/">Krank oder verunfallt</a></li>
           </ul>
         </nav>
         <nav aria-labelledby="f-recht">
