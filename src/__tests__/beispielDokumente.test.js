@@ -183,8 +183,8 @@ describe('K24 · Verdrahtung in main.jsx', () => {
 
   it('der Auto-Save schreibt weiterhin nur die echte Liste nach or5_docs', () => {
     // Seit B4 (10/2026) schreibt utils/autoSave.js; main.jsx reicht `documents` durch, nie `docs`.
-    expect(quelle).toMatch(/speichereFallsOffen\(\{ storage: localStorage, data, documents, /);
+    expect(quelle).toMatch(/speichereFallsOffen\(\{ data, documents, /);
     const util = fs.readFileSync(path.resolve(__dirname, '../utils/autoSave.js'), 'utf8');
-    expect(util).toContain("storage.setItem('or5_docs', JSON.stringify(documents));");
+    expect(util).toContain("schreiben('or5_docs', JSON.stringify(documents));");
   });
 });

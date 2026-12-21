@@ -198,7 +198,7 @@ describe('Schreibsperre nach dem Wiederherstellen — der alte Stand kommt nicht
     // «pagehide» während der 1,5 s bis zum Neuladen.
     const alterStand = { basis: { canton: 'BS', name: 'gerade getippt' } };
     const zuletzt = { data: VORHER, docs: [] };
-    const r = speichereFallsOffen({ storage: localStorage, data: alterStand, documents: [], zuletzt, fremdGeaendert: false });
+    const r = speichereFallsOffen({ data: alterStand, documents: [], zuletzt, fremdGeaendert: false });
     expect(r.status).toBe('gesperrt');
     expect(JSON.parse(localStorage.getItem('or5_data'))).toEqual(NACHHER);
   });
@@ -208,7 +208,7 @@ describe('Schreibsperre nach dem Wiederherstellen — der alte Stand kommt nicht
     await restoreBackup('backup_1');
     expect(istSchreibGesperrt()).toBe(false);
     const zuletzt = { data: VORHER, docs: [] };
-    const r = speichereFallsOffen({ storage: localStorage, data: { basis: { canton: 'BE' } }, documents: [], zuletzt, fremdGeaendert: false });
+    const r = speichereFallsOffen({ data: { basis: { canton: 'BE' } }, documents: [], zuletzt, fremdGeaendert: false });
     expect(r.status).toBe('gespeichert');
   });
 });

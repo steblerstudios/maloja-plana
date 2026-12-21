@@ -7,6 +7,7 @@
 // No network. No cloud. Fully local.
 import { hydrateDocs } from './docBlobs.js';
 import { openIDB, openIDBWithStore } from './idbUtils.js';
+import { lesen } from './persoenlicherSpeicher.js';
 // Wiederherstellen läuft über backupCrypto.restoreBackup (nachgeladen in restoreBackup unten):
 // dort Prüfung, Schnappschuss vor dem Wiederherstellen (prerestore.js) und Schreibsperre.
 
@@ -85,7 +86,7 @@ const openBackupDB = async () => {
  * hydrierten Dokument-Blobs liefern → Snapshots bleiben vollständig.
  */
 async function hydratedDocsString() {
-  const raw = localStorage.getItem('or5_docs');
+  const raw = lesen('or5_docs');
   try {
     const parsed = JSON.parse(raw || '[]');
     return JSON.stringify(await hydrateDocs(parsed));
@@ -136,10 +137,10 @@ export async function createBackup() {
   }
 
   try {
-    const data = localStorage.getItem('or5_data');
-    const reminders = localStorage.getItem('or5_reminders');
-    const contacts = localStorage.getItem('or5_contacts');
-    const merkliste = localStorage.getItem('or5_merkliste');
+    const data = lesen('or5_data');
+    const reminders = lesen('or5_reminders');
+    const contacts = lesen('or5_contacts');
+    const merkliste = lesen('or5_merkliste');
 
     // Don't backup empty data
     if (!data || data === '{}') {
@@ -267,7 +268,7 @@ export async function compareWithBackup(backupId) {
     if (!snapshot || !snapshot.data) return { added: [], removed: [], changed: [] };
 
     const oldData = JSON.parse(snapshot.data);
-    const currentRaw = localStorage.getItem('or5_data');
+    const currentRaw = lesen('or5_data');
     const currentData = currentRaw ? JSON.parse(currentRaw) : {};
 
     const added = [];
@@ -306,10 +307,10 @@ export async function compareWithBackup(backupId) {
  */
 export async function createManualBackup() {
   try {
-    const data = localStorage.getItem('or5_data');
-    const reminders = localStorage.getItem('or5_reminders');
-    const contacts = localStorage.getItem('or5_contacts');
-    const merkliste = localStorage.getItem('or5_merkliste');
+    const data = lesen('or5_data');
+    const reminders = lesen('or5_reminders');
+    const contacts = lesen('or5_contacts');
+    const merkliste = lesen('or5_merkliste');
 
     if (!data || data === '{}') {
       return { success: false, id: null, error: 'empty_data' };

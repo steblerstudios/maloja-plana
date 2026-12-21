@@ -4,15 +4,12 @@
 // hatte. K116 (fremdeAenderung.js) schützt nur Angaben und Dokumente; dies ergänzt es für
 // die zwei Listen.
 //
-// Das `storage`-Ereignis kommt nur in den übrigen Tabs an, nie im schreibenden selbst.
-// `key === null` heisst `localStorage.clear()`. Schreibt dieser Tab danach dieselbe Liste
-// zurück, ändert sich der Wert nicht und es entsteht kein Ping-Pong.
+// Gehört wird über die Speicher-Schicht (utils/persoenlicherSpeicher.js, Tresor 2b-UI §1):
+// sie meldet Änderungen an genau diesem Schlüssel aus anderen Tabs und `localStorage.clear()`.
+// Schreibt dieser Tab danach dieselbe Liste zurück, ändert sich der Wert nicht und es
+// entsteht kein Ping-Pong.
 import { useEffect, useRef } from 'react';
-
-export const fremdeListeHandler = (key, laden, setzen) => (e) => {
-  if (!e || (e.key !== key && e.key !== null)) return;
-  setzen(laden());
-};
+import { abonnieren } from '../utils/persoenlicherSpeicher.js';
 
 // aktiv=false (Beispiel, Ausprobieren, von aussen gereichte Liste): nichts übernehmen.
 export const useFremdeListe = (key, laden, setzen, aktiv = true) => {
@@ -20,8 +17,6 @@ export const useFremdeListe = (key, laden, setzen, aktiv = true) => {
   ref.current = { laden, setzen };
   useEffect(() => {
     if (!aktiv || typeof window === 'undefined') return undefined;
-    const handler = fremdeListeHandler(key, () => ref.current.laden(), (v) => ref.current.setzen(v));
-    window.addEventListener('storage', handler);
-    return () => window.removeEventListener('storage', handler);
+    return abonnieren(key, () => ref.current.setzen(ref.current.laden()));
   }, [key, aktiv]);
 };

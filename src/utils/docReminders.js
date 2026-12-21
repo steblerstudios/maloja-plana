@@ -5,18 +5,19 @@
 
 import { inDays } from './helpers.js';
 import { plusTage } from './fristen.js';
+import { lesen, schreiben } from './persoenlicherSpeicher.js';
 
 const REMINDERS_KEY = 'or5_reminders';
 const DOC_REMINDER_PREFIX = 'doc_expiry_';
 
 const loadReminders = () => {
-  try { return JSON.parse(localStorage.getItem(REMINDERS_KEY) || '[]'); }
+  try { return JSON.parse(lesen(REMINDERS_KEY) || '[]'); }
   catch { return []; }
 };
 
 // K94: Speicher voll/gesperrt → Misserfolg melden statt den Abgleich (App-Start) abbrechen.
 const saveReminders = (reminders) => {
-  try { localStorage.setItem(REMINDERS_KEY, JSON.stringify(reminders)); return true; }
+  try { schreiben(REMINDERS_KEY, JSON.stringify(reminders)); return true; }
   catch { return false; }
 };
 

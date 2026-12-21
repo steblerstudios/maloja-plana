@@ -2,6 +2,7 @@ import React, { useEffect, useId, useRef } from 'react';
 import { PrimaryButton, SecondaryButton } from './PrimaryButton.jsx';
 import { text, weight, radius, space, leading } from '../config/tokens.js';
 import { leiteKategorienAb } from '../exportVorschau.js';
+import { lesen } from '../utils/persoenlicherSpeicher.js';
 
 // ─── Export-Vorschau (Bau-Liste K3, IDEEN §13) ─────────────────────────────
 // Ruhiger Zwischenschritt vor Export, Dossier und Brief: zeigt in Worten, welche
@@ -19,7 +20,7 @@ import { leiteKategorienAb } from '../exportVorschau.js';
 // (privates Fenster) → dann 0, die Vorschau bleibt benutzbar.
 function gespeicherteAnzahl(key) {
   try {
-    const v = JSON.parse(localStorage.getItem(key) || '[]');
+    const v = JSON.parse(lesen(key) || '[]');
     return Array.isArray(v) ? v.length : 0;
   } catch {
     return 0;
