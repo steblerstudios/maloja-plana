@@ -3126,7 +3126,7 @@ export default {
     fahneViertel: '¼ consulenza budget',
     titel: 'Costi abitativi al mese',
     titelAusprobiert: 'Costi abitativi al mese · in prova',
-    anteil: '{pct}% del reddito (CHF {einkommen})',
+    anteil: '{pct}% del reddito netto (CHF {einkommen})',
     anteilBrutto: '{pct}% del reddito lordo (CHF {einkommen})',
     drittel: 'un terzo',
     faustregel: 'Un orientamento approssimativo spesso usato: costi abitativi fino a circa un terzo del reddito. Non è un limite fisso — con un reddito basso anche meno può già essere stretto.',

@@ -5466,7 +5466,7 @@ export default {
     zurueck: 'Enavos al tschains dad oz',
     ausprobierteMiete: 'Tschains empruvà: CHF {amount}',
     anteilEigen: { sie: "{pct} % da Vossa atgna entrada (CHF {einkommen})", du: "{pct} % da tia atgna entrada (CHF {einkommen})" },
-    anteilHaushalt: { sie: "{pct} % da las entradas da Vossa economia da chasa (Vus e partenari/a, CHF {einkommen})", du: "{pct} % da las entradas nettas da tia economia da chasa (ti e partenari/a, CHF {einkommen})" },
+    anteilHaushalt: { sie: "{pct} % da las entradas nettas da Vossa economia da chasa (Vus e partenari/a, CHF {einkommen})", du: "{pct} % da las entradas nettas da tia economia da chasa (ti e partenari/a, CHF {einkommen})" },
     viertel: 'in quart: recumandaziun da la Budgetberatung Schweiz',
     hausRest: 'tut il rest',
     hausSie: { sie: 'Vus', du: 'ti' },

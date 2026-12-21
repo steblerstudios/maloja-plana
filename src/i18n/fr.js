@@ -3125,7 +3125,7 @@ export default {
     fahneViertel: '¼ conseil budgétaire',
     titel: 'Frais de logement par mois',
     titelAusprobiert: 'Frais de logement par mois · à l\'essai',
-    anteil: '{pct} % du revenu (CHF {einkommen})',
+    anteil: '{pct} % du revenu net (CHF {einkommen})',
     anteilBrutto: '{pct} % du revenu brut (CHF {einkommen})',
     drittel: 'un tiers',
     faustregel: 'Repère approximatif souvent utilisé : des frais de logement jusqu\'à environ un tiers du revenu. Ce n\'est pas une limite fixe — avec un petit revenu, moins peut déjà être serré.',
