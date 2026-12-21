@@ -76,7 +76,8 @@ export default defineConfig({
     // dieses Exclude zaehlt `npm test` die Tests jeder offenen Parallel-Sitzung
     // mit (Zahlen vervielfacht, fremde halbfertige Branches faerben das
     // Ergebnis rot). Das Deploy-Gate muss nur diesen Arbeitsbaum messen.
-    exclude: [...configDefaults.exclude, '**/.claude/**'],
+    // `e2e/` ist der Browser-Rundgang (Playwright, `npm run e2e`) — eigener Runner, nicht vitest.
+    exclude: [...configDefaults.exclude, '**/.claude/**', 'e2e/**'],
     // Feste Test-Uhr (22.10.2026), sonst wird die Suite am 1.1.2027 rot.
     setupFiles: ['./src/__tests__/festeUhr.setup.js'],
     // Zeitgrenze 30 s statt 5 s (Verbesserungen B2, 06.11.2026). Gemessen: unter normaler Last braucht kein

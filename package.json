@@ -14,6 +14,7 @@
     "lint": "eslint src",
     "test": "vitest",
     "size": "size-limit",
+    "e2e": "playwright test",
     "datenstand": "node scripts/datenstand-pruefen.mjs"
   },
   "size-limit": [
@@ -33,6 +34,7 @@
     "@capacitor/core": "^8.4.3",
     "@capacitor/ios": "^8.4.3",
     "@eslint/js": "^9.39.5",
+    "@playwright/test": "^1.65.1",
     "@size-limit/file": "^12.1.0",
     "@vitejs/plugin-react": "^5.2.0",
     "eslint": "^9.39.5",
