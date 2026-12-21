@@ -21,6 +21,12 @@ export const ERKLAERSEITE = {
   ergaenzungsleistungen: '/ergaenzungsleistungen/',
   alv: '/arbeitslosigkeit/',
   pensionierung: '/ahv-pensionierung/',
+  // 06.12.2026: eine Seite für vier App-Seiten (docs/entscheide/erklaerseite-schulden-2026-12.md).
+  schulden: '/schulden/',
+  mahnung: '/schulden/',
+  betreibung: '/schulden/',
+  selbstmahnen: '/schulden/#selbst-mahnen', // direkt zum Teil «Wenn Ihnen jemand Geld schuldet»
+  betreibungsauszug: '/schulden/#register', // 07.12.2026: Teil «Im Register»
   // Vorsorge (07.12.2026): der Vorsorge-Rechner zeigt auf die Seite zur zweiten und dritten Säule.
   vorsorge: '/drei-saeulen/',
   // Gesundheit (Entscheid Stebler Studios 06.12.2026): eine Seite für die drei App-Seiten, die sie spiegelt.
@@ -73,7 +79,7 @@ export const ZUM_VERSTEHEN = {
   // Wohnen: Miete und Leerwohnungen stehen seit 20.11.2026 als Bilder im Kapitel (Dreier-Set, bereiche/wohnen/zuhause.jsx).
   wohnen: { seiten: [], karten: [] },
   finanzen: {
-    seiten: [['/sozialhilfe/', 'Sozialhilfe'], ['/steuern/', 'Steuern']],
+    seiten: [['/sozialhilfe/', 'Sozialhilfe'], ['/steuern/', 'Steuern'], ['/schulden/', 'Schulden und Betreibung']],
     karten: [[ATLAS + 'steuer', "Steuern bei 80'000 Fr. Lohn"], [ATLAS + 'sozialhilfe', 'Sozialhilfequote']],
   },
   versicherungen: {

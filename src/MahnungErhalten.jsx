@@ -4,6 +4,7 @@ import { leseBetrag } from './briefGenerator.js';
 import { verzugszins, zinsEingabeStatus, SATZ_GESETZ } from './utils/verzugszins.js';
 import { zahl } from './utils/geld.js';
 import { text, radius, space, weight } from './config/tokens.js';
+import { ErklaerseiteLink } from './components/ErklaerseiteLink.jsx';
 
 // Mahnung erhalten — die Stufe VOR der Betreibung, gebaut 27.09.2026 auf Wunsch von
 // Stebler Studios. Hier ist der Spielraum am grössten: prüfen, bestreiten, Raten anfragen.
@@ -55,7 +56,9 @@ export const MahnungTeil = ({ palette, t, onNavigate }) => {
     // Schritt 1 — Einordnen: Verzug ja, Betreibung nein (OR 102, SchKG 38 Abs. 2)
     React.createElement(AblaufStep, { palette, title: t('mahnung.step1Title') },
       React.createElement('p', { style: s.stepText }, t('mahnung.step1Text')),
-      onNavigate && React.createElement(AblaufLink, { palette, label: t('mahnung.step1LinkBetreibung'), onClick: () => onNavigate('betreibung') })
+      onNavigate && React.createElement(AblaufLink, { palette, label: t('mahnung.step1LinkBetreibung'), onClick: () => onNavigate('betreibung') }),
+      // Erklärseite /schulden/ (06.12.2026): die Stufen im Zusammenhang.
+      React.createElement(ErklaerseiteLink, { palette, t, view: 'mahnung' })
     ),
 
     // Schritt 2 — Stimmt die Forderung? Inkl. Verjährung und die Falle «Anzahlung = Anerkennung»

@@ -40,6 +40,8 @@ const ERKLAERSEITEN = [
   ['/ergaenzungsleistungen/', 'Ergänzungs­leistungen', 'seite:ergaenzungsleistungen'],
   ['/arbeitslosigkeit/', 'Arbeitslosigkeit', 'seite:alv'],
   ['/ahv-pensionierung/', 'AHV und Pensionierung', 'seite:vorsorge'],
+  // 06.12.2026: eine Seite für Schulden, Mahnung, Zahlungsbefehl und Selbst mahnen.
+  ['/schulden/', 'Schulden und Betreibung', 'seite:schulden'],
   // Vorsorge (07.12.2026). Zeichen des Ablaufs Pensionierung: das Vorsorge-Zeichen trägt schon die AHV-Seite.
   ['/drei-saeulen/', 'Die drei Säulen', 'seite:pensionierung'],
   // Gesundheit (06.12.2026).
