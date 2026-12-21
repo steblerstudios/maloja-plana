@@ -21,7 +21,7 @@ describe('Kantonsatlas: Lesart der Farben stimmt in beiden Modi', () => {
   it('Beschreibungen der Karten und Vorlesetext der Legende ohne Farbwort', () => {
     // Mindestlohn und Mammografie (07.12.2026) haben zwei Gruppen statt Stufen: ohne Farbwort, aber ohne «tiefer/höher».
     const beschreibungen = [...seite.matchAll(/<desc id="karte-(?!mindestlohn|mammografie)[a-z]+-d">([^<]+)<\/desc>/g)].map((m) => m[1]);
-    for (const zwei of ['mindestlohn', 'mammografie']) expect(seite.match(new RegExp(`<desc id="karte-${zwei}-d">([^<]+)<\/desc>`))[1]).not.toMatch(/\bhell\b|\bdunkel\b|Farbe/i);
+    for (const zwei of ['mindestlohn', 'mammografie']) expect(seite.match(new RegExp(`<desc id="karte-${zwei}-d">([^<]+)</desc>`))[1]).not.toMatch(/\bhell\b|\bdunkel\b|Farbe/i);
     expect(beschreibungen.length).toBeGreaterThan(5);
     for (const d of beschreibungen) {
       expect(d).not.toMatch(/\bhell\b|\bdunkel\b/i);
