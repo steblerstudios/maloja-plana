@@ -78,9 +78,9 @@
 
   /* ─── Border radii ────────────────────────────────────── */
   --mp-radius-sm:  6px;
-  --mp-radius-md:  10px;
-  --mp-radius-lg:  16px;
-  --mp-radius-xl:  24px;
+  --mp-radius-md:  12px; /* Ecken B, 21.12.2026 (vorher 10 · 16 · 24) */
+  --mp-radius-lg:  20px;
+  --mp-radius-xl:  28px;
   --mp-radius-full: 9999px; /* Stand 17.09.2026 nirgends genutzt (K53); bleibt als Stufe der Skala stehen */
 
   /* ─── Transitions ─────────────────────────────────────── */
@@ -486,6 +486,19 @@ html.mp-readable, html.mp-readable * {
 html.mp-readable body {
   letter-spacing: 0.01em;
   line-height: 1.6;
+}
+
+/* ─── Kontinuierliche Ecke (Ecken B, 21.12.2026) ──────────────
+   Wie Apple: die Rundung setzt sanft an statt als Kreisviertel. Nur auf den drei Rollen-Radien
+   (Knopf/Feld 12, Karte 20, Blatt 28), nie auf Kreisen und Pillen — dort würde aus dem Kreis ein Quadrat
+   mit weichen Ecken. Die Komponenten setzen den Radius inline, darum hängt die Regel am gerenderten Stil.
+   Browser ohne corner-shape (nach Stand 21.12.2026 u. a. Safari, damit auch die iPhone-App) zeigen die
+   normale Rundung. Wächter: src/__tests__/eckenKontinuierlich.test.js */
+@supports (corner-shape: squircle) {
+  [style*="border-radius: 12px"], [style*="border-radius: 20px"], [style*="border-radius: 28px"],
+  .mp-sprachlage-karte, .mp-sprachlage-knopf {
+    corner-shape: squircle;
+  }
 }
 
 /* ─── Kacheln der Übersicht: Ruhige Feder (21.12.2026, Variante B) ──

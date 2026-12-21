@@ -31,15 +31,15 @@ const knopfProps = (src) => {
 
 describe('Knopfarten: der Baustein', () => {
   for (const [name, p] of [['hell', LIGHT_PALETTE], ['dunkel', DARK_PALETTE]]) {
-    it(`${name}: Hauptknopf Sand, Neben und Link sandDeep, Gefahr roseDeep, alles 10 px`, () => {
-      expect(KNOPF_RADIUS).toBe('10px');
-      for (const art of ['haupt', 'neben', 'gefahr', 'leise']) expect(knopfStil(p, art).borderRadius).toBe('10px');
+    it(`${name}: Hauptknopf Sand, Neben und Link sandDeep, Gefahr roseDeep, alles 12 px (Ecken B, 21.12.2026)`, () => {
+      expect(KNOPF_RADIUS).toBe('12px');
+      for (const art of ['haupt', 'neben', 'gefahr', 'leise']) expect(knopfStil(p, art).borderRadius).toBe('12px');
       expect(knopfStil(p, 'haupt')).toMatchObject({ background: p.sand, color: p.onSand });
       expect(knopfStil(p, 'neben')).toMatchObject({ background: 'transparent', color: p.sandDeep, border: '1px solid ' + p.sandDeep });
       expect(knopfStil(p, 'gefahr')).toMatchObject({ color: p.roseDeep, border: '1px solid ' + p.roseDeep });
       expect(knopfStil(p, 'gefahr', { gefuellt: true })).toMatchObject({ background: p.roseBtn, color: '#fff' });
       expect(linkStil(p)).toMatchObject({ color: p.sandDeep, textDecoration: 'underline' });
-      expect(auswahlStil(p, true)).toMatchObject({ background: p.sand, color: p.onSand, borderRadius: '10px' });
+      expect(auswahlStil(p, true)).toMatchObject({ background: p.sand, color: p.onSand, borderRadius: '12px' });
       expect(knopfStil(p, 'haupt').minHeight).toBe('44px');
     });
   }

@@ -53,9 +53,9 @@ export const radius = {
   hair: 2,  // feine Balken und Markierungen (Fortschritt, Tacho, Diagramme)
   xs:   4,  // kleine Marken, Abzeichen, Knöpfe in dichten Tabellen
   sm:   6,
-  md:   10,
-  lg:   16,
-  xl:   24,
+  md:   12, // Ecken B, 21.12.2026 (vorher 10): Knopf/Feld 44 hoch → ¼ ≈ 11 → 12
+  lg:   20, // Karte (vorher 16)
+  xl:   28, // Blatt (vorher 24). Dazu die kontinuierliche Ecke (Squircle) in tokens.css
   full: 9999, // Pillen und Kreise. Ersetzt seit 25.09.2026 die rohen '999px' und das nie
             // definierte `radius.pill` (fiel still auf 10 px zurück, IDEEN §15)
 };

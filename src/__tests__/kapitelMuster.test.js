@@ -135,7 +135,7 @@ describe('M6 · «Als Nächstes» ruhig', () => {
     const ende = html.slice(html.indexOf('data-teil="als-naechstes"'));
     expect(ende).toMatch(/^[^>]*text-align:center/);
     // Fassung 9 (05.11.2026, M9): Nebenknopf aus dem Baustein — leer, Rand, KNOPF_RADIUS statt Pille.
-    expect(ende).toMatch(/<button[^>]*border-radius:10px[^>]*background:transparent[^>]*border:1px solid/);
+    expect(ende).toMatch(/<button[^>]*border-radius:12px[^>]*background:transparent[^>]*border:1px solid/);
     expect(ende).not.toMatch(/<button[^>]*border-radius:9999px/);
     expect(ende).not.toMatch(/text-transform:uppercase/);
   });
@@ -164,7 +164,7 @@ describe('M7 · Passend wie im Entwurf', () => {
     expect(passend).not.toContain('Steuern schätzen, Abzüge, Frist verlängern');
   });
   it('Symbole in einer Kachel (36 px)', () => {
-    expect(render('wohnen').split('data-teil="passend"')[1]).toMatch(/width:36px;height:36px;border-radius:10px/);
+    expect(render('wohnen').split('data-teil="passend"')[1]).toMatch(/width:36px;height:36px;border-radius:12px/);
   });
 });
 

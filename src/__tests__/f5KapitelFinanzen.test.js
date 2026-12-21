@@ -32,7 +32,7 @@ describe('Kopf wie im Entwurf — für alle Kapitel (M5)', () => {
     expect(kopf).toMatch(/background-image:url\([^)]*landschaft[^)]*\.webp\)/);
     const titel = kapitel(key).title.replace(/&/g, '&amp;');
     expect(kopf).toMatch(new RegExp('<nav aria-label="' + t('nav.pfad') + '"[\\s\\S]*?' + t('nav.backToDashboard') + '[\\s\\S]*?<li aria-current="page"[^>]*>' + titel + '</li>'));
-    expect(kopf).toMatch(/width:52px;height:52px;border-radius:16px/);
+    expect(kopf).toMatch(/width:52px;height:52px;border-radius:20px/); // Ecken B 21.12.2026 (vorher 16)
     // Titel trägt die Textfarbe, nicht die Bereichsfarbe
     expect(html).toMatch(new RegExp('<h2[^>]*color:' + LIGHT_PALETTE.text));
     // keine Karte mehr um das Kapitel
