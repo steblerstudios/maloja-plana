@@ -10,6 +10,7 @@
 //   4. Failures leave original data intact
 
 import { organspendeMigrieren } from './organspendeMigration.js';
+import { tresorAktiv } from './tresorSitzung.js';
 
 export const CURRENT_DATA_VERSION = 5;
 
@@ -112,10 +113,15 @@ export function migrateData(rawData) {
     return { data: current, migrated: false, fromVersion, toVersion: version, error: null };
   }
 
-  // Snapshot pre-migration data for safety
+  // Snapshot pre-migration data for safety.
+  // Bei aktivem Tresor (2b-UI, Abschnitt 2) bleibt die Kopie im Arbeitsspeicher: eine
+  // Klartext-Kopie in localStorage hebelte die Verschlüsselung aus. Das Zurückfallen
+  // unten braucht sie nur innerhalb dieses Aufrufs.
+  const imTresor = tresorAktiv();
+  let sicherung;
   try {
-    const snapshot = JSON.stringify(input);
-    localStorage.setItem('or5_data_premigration', snapshot);
+    sicherung = JSON.stringify(input);
+    if (!imTresor) localStorage.setItem('or5_data_premigration', sicherung);
   } catch (e) {
     // If we can't even snapshot, don't risk migration
     console.error('[migration] Cannot create safety snapshot:', e.message);
@@ -140,7 +146,7 @@ export function migrateData(rawData) {
     console.error('[migration] Migration failed:', e.message);
     // Restore from snapshot
     try {
-      const restored = JSON.parse(localStorage.getItem('or5_data_premigration'));
+      const restored = JSON.parse(imTresor ? sicherung : localStorage.getItem('or5_data_premigration'));
       return { data: restored, migrated: false, fromVersion, toVersion: fromVersion, error: 'migration_failed' };
     } catch {
       return { data: input, migrated: false, fromVersion, toVersion: fromVersion, error: 'migration_failed' };

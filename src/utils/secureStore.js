@@ -20,15 +20,22 @@ import {
   PBKDF2_ITERATIONS, PBKDF2_ITERATIONS_TRESOR,
 } from './cryptoCore.js';
 import {
-  hydrateDocs, splitDocsForMigration, saveDocBlob, deleteDocBlob,
+  hydrateDocs, splitDocsForMigration, saveDocBlobKlartext, deleteDocBlob,
+  blobsUmschreiben,
 } from './docBlobs.js';
 import { PERSOENLICHE_SCHLUESSEL } from './persoenlicherSpeicher.js';
+import {
+  LOCKED_FLAG, VERSCHLUESSELT_PRAEFIX, tresorAktiv, sitzung, sitzungSetzen, sitzungBeenden,
+} from './tresorSitzung.js';
+import { schnappschuesseUmschreiben, schnappschussOeffnen, schnappschussVerpacken } from './autoBackup.js';
+import { GETEILT_CACHE } from './teilenEmpfang.js';
 
 // Datensatz-Format V2 trägt die Iterationszahl im Kopf (V1 = alt, ohne → 100k).
 const TRESOR_MAGIC = 'MALOJA_PLANA_TRESOR_V2';
 const TRESOR_MAGIC_V1 = 'MALOJA_PLANA_VAULT_V1'; // nur fürs freundliche Erkennen von Alt-Datensätzen
 export const TRESOR_RECORD_KEY = 'or5_tresor';   // Chiffretext-Datensatz (base64)
-export const LOCKED_FLAG = 'or5_locked';         // '1' = Tresor aktiv
+// '1' = Tresor aktiv. Steht in tresorSitzung.js (Startbündel, ohne Krypto), hier nur weitergereicht.
+export { LOCKED_FLAG };
 
 // Passphrase-Mindestlänge für den Tresor. Er schützt ALLE persönlichen Daten at
 // rest → bewusst strenger als der Backup-Export (≥4). Entscheid Stebler Studios
@@ -134,6 +141,25 @@ async function decryptRecord(iv, ciphertext, key) {
   return JSON.parse(new TextDecoder().decode(plaintext));
 }
 
+// ── Klartext-Ränder (Tresor 2b-UI, Abschnitt 2, E2) ──
+// Verschlüsselt einen beliebigen JSON-Wert mit dem Laufzeit-Schlüssel der Sitzung —
+// gleiches Format wie der Datensatz (V2, frischer IV je Aufruf). Für Schnappschüsse
+// und Dok-Blobs. Ohne Sitzung (gesperrt) wird nichts verschlüsselt, sondern abgewiesen.
+function sitzungOderFehler(s) {
+  if (!s || !s.key) throw new Error('Tresor ist gesperrt.');
+  return s;
+}
+export async function verschluesseln(wert, s = sitzung()) {
+  const { key, salt, iterations = PBKDF2_ITERATIONS_TRESOR } = sitzungOderFehler(s);
+  return encryptBundle(wert, key, salt, iterations);
+}
+export async function entschluesseln(record, s = sitzung()) {
+  const { key } = sitzungOderFehler(s);
+  let parsed;
+  try { parsed = unpackRecord(record); } catch { throw new Error('Tresor-Datensatz beschädigt oder ungültig.'); }
+  return decryptRecord(parsed.iv, parsed.ciphertext, key);
+}
+
 // ── localStorage-Grenze: Stores sammeln / zurückschreiben / löschen ──
 
 // Sammelt die Tresor-Stores als rohe Strings. or5_docs wird mit den echten
@@ -168,7 +194,9 @@ async function writeStoresDehydrated(bundle) {
     try { docs = JSON.parse(bundle[DOCS_STORE]); } catch { docs = null; }
     if (Array.isArray(docs)) {
       const { metaDocs, blobs } = splitDocsForMigration(docs);
-      for (const id of Object.keys(blobs)) await saveDocBlob(id, blobs[id]);
+      // Ausdrücklich Klartext: beim Ausschalten ist der Marker noch gesetzt, saveDocBlob
+      // würde sonst wieder verschlüsseln.
+      for (const id of Object.keys(blobs)) await saveDocBlobKlartext(id, blobs[id]);
       localStorage.setItem(DOCS_STORE, JSON.stringify(metaDocs));
     } else {
       localStorage.setItem(DOCS_STORE, bundle[DOCS_STORE]);
@@ -181,7 +209,7 @@ async function writeStoresDehydrated(bundle) {
 // — sonst überlebte ein vollständiger unverschlüsselter Datensatz neben dem
 // Chiffrat (🔴 Vorbedingung 2). `hydratedDocs` sind die schon hydrierten Docs,
 // deren Blobs wir gezielt aus idb löschen.
-async function purgePlaintext(hydratedDocs) {
+async function purgePlaintext(hydratedDocs, s) {
   for (const k of TRESOR_STORES) {
     localStorage.removeItem(k);
     localStorage.removeItem(k + '_prerestore');
@@ -197,13 +225,52 @@ async function purgePlaintext(hydratedDocs) {
       }
     }
   }
+  await klartextRaenderSchliessen(s);
+}
+
+// Die Ränder ausserhalb der fünf Stores (Tresor 2b-UI, Abschnitt 2). Jeder Schritt für
+// sich best-effort: ein Fehler an einer Stelle darf die anderen nicht aufhalten.
+// Exportiert, damit Abschnitt 3 nach dem Entsperren Ausreisser nachräumen kann
+// (z. B. eine Datei, die bei gesperrtem Tresor über «Teilen» angekommen ist).
+export async function klartextRaenderSchliessen(s = sitzung()) {
+  sitzungOderFehler(s);
+  // 1 · Kopie vor dem Datenumzug (dataMigration.js). Bei aktivem Tresor entsteht keine neue.
+  try { localStorage.removeItem('or5_data_premigration'); } catch { /* weiter */ }
+
+  // 2 · Automatische Schnappschüsse (E2): verschlüsseln statt löschen, damit der
+  //     Rückfallpunkt bleibt. Gelingt das für einen nicht, fliegt er raus — lieber
+  //     ein Schnappschuss weniger als einer im Klartext.
+  try {
+    await schnappschuesseUmschreiben(async (snap) => {
+      if (snap.tresor != null) return snap;
+      try { return await schnappschussVerpacken(snap, s); } catch { return null; }
+    });
+  } catch { /* Datenbank nicht lesbar: beim nächsten Entsperren erneut (Abschnitt 3) */ }
+
+  // 3 · Dok-Blobs ohne Eintrag in or5_docs (Waisen, z. B. nach einem abgebrochenen
+  //     Wiederherstellen) liegen noch im Klartext: an Ort und Stelle verschlüsseln.
+  try {
+    await blobsUmschreiben(async (file) => {
+      if (typeof file !== 'string' || file.startsWith(VERSCHLUESSELT_PRAEFIX)) return file;
+      try { return VERSCHLUESSELT_PRAEFIX + await verschluesseln(file, s); } catch { return null; }
+    });
+  } catch { /* weiter */ }
+
+  // 4 · Geteilte Dateien im Service-Worker-Cache. Der Service Worker kennt keinen
+  //     Schlüssel, also leeren. Die Einstellungen (Abschnitt 4) bitten VOR dem
+  //     Einschalten, wartende Dateien erst einzuordnen.
+  try {
+    if (typeof caches !== 'undefined' && caches && typeof caches.delete === 'function') {
+      await caches.delete(GETEILT_CACHE);
+    }
+  } catch { /* weiter */ }
 }
 
 // ── Öffentliche Lebenszyklus-API ──
 
 // Ist der Tresor aktiv? (Marker im Klartext — vor dem Entsperren lesbar.)
 export function isTresorActive() {
-  try { return localStorage.getItem(LOCKED_FLAG) === '1'; } catch { return false; }
+  return tresorAktiv();
 }
 
 // Aktivieren: Klartext-Stores (inkl. Doc-Blobs) einmalig verschlüsseln, Marker
@@ -233,7 +300,10 @@ export async function activateTresor(passphrase, { backupConfirmed = false } = {
   const record = await encryptBundle(bundle, key, salt, iterations);
   localStorage.setItem(TRESOR_RECORD_KEY, record);
   localStorage.setItem(LOCKED_FLAG, '1');
-  await purgePlaintext(hydratedDocs);
+  // Ab hier verschlüsseln Schnappschüsse und neue Dok-Blobs mit diesem Schlüssel.
+  const s = { key, salt, iterations };
+  sitzungSetzen(s);
+  await purgePlaintext(hydratedDocs, s);
   return { key, salt, bundle };
 }
 
@@ -255,6 +325,7 @@ export async function unlockTresor(passphrase) {
   const { iterations, salt, iv, ciphertext } = parsed;
   const key = await deriveKey(passphrase, salt, iterations);
   const bundle = await decryptRecord(iv, ciphertext, key);
+  sitzungSetzen({ key, salt, iterations }); // erst nach gelungener Entschlüsselung
   return { key, salt, bundle, iterations };
 }
 
@@ -267,11 +338,30 @@ export async function persistTresor(bundle, key, salt, iterations = PBKDF2_ITERA
 }
 
 // Deaktivieren: entschlüsseln, Klartext (inkl. Doc-Blobs) zurückschreiben,
-// Tresor-Spuren entfernen.
+// Tresor-Spuren entfernen. Dazu (Abschnitt 2): was während der Tresor-Zeit
+// verschlüsselt abgelegt wurde — Dok-Blobs und Schnappschüsse —, wieder in Klartext,
+// sonst wären es nach dem Ende der Sitzung unlesbare Reste.
 export async function deactivateTresor(passphrase) {
-  const { bundle } = await unlockTresor(passphrase);
+  const { bundle, key, salt, iterations } = await unlockTresor(passphrase);
+  const s = { key, salt, iterations };
+  await blobsUmschreiben(async (file) => {
+    if (typeof file !== 'string' || !file.startsWith(VERSCHLUESSELT_PRAEFIX)) return file;
+    // Nicht entschlüsselbar (fremder Schlüssel): stehen lassen, nie löschen.
+    try { return await entschluesseln(file.slice(VERSCHLUESSELT_PRAEFIX.length), s); } catch { return file; }
+  });
+  // Schnappschüsse sind Rückfallpunkte, nicht die Daten selbst: ist ihre Datenbank
+  // nicht lesbar, geht das Ausschalten trotzdem durch (die Daten kommen aus dem Datensatz).
+  try {
+    await schnappschuesseUmschreiben(async (snap) => {
+      if (snap.tresor == null) return snap;
+      try { return await schnappschussOeffnen(snap, s); } catch { return snap; }
+    });
+  } catch (e) {
+    console.warn('[tresor] Schnappschüsse nicht entschlüsselt:', e && e.message);
+  }
   await writeStoresDehydrated(bundle);
   localStorage.removeItem(TRESOR_RECORD_KEY);
   localStorage.removeItem(LOCKED_FLAG);
+  sitzungBeenden();
   return bundle;
 }

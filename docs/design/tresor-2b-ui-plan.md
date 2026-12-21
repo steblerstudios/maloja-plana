@@ -82,6 +82,22 @@ erzwungener Sicherung, Ausschalten, Fehlerzustände, Texte in 5 Sprachen × Sie/
    `GETEILT_CACHE` in `purgePlaintext`, Dok-Blobs bei aktivem Tresor nur verschlüsselt speichern.
    Tests: nach dem Einschalten findet eine Durchsuchung von localStorage, IndexedDB und Cache
    keinen der Testwerte mehr im Klartext.
+   *Gebaut 21.12.2026 (gestapelter Entwurfs-PR auf Abschnitt 1, nicht gemergt):* Laufzeit-
+   Schlüssel in `utils/tresorSitzung.js` (Startbündel, ohne Krypto); `activateTresor` und
+   `unlockTresor` setzen ihn, `deactivateTresor` löscht ihn. Schnappschüsse tragen bei aktivem
+   Tresor den Inhalt nur im Feld `tresor` (Format V2), Dok-Blobs als `maloja-tresor:` + Datensatz.
+   Beim Einschalten zusätzlich: Waisen-Blobs verschlüsselt, `premigration` und `GETEILT_CACHE`
+   entfernt (`klartextRaenderSchliessen`, exportiert für Abschnitt 3). `*_prerestore`: bei
+   aktivem Tresor **gar keine** Kopie (kein Code liest sie; Rückfall sind die verschlüsselten
+   Schnappschüsse). Ausschalten entschlüsselt Blobs und Schnappschüsse. Test
+   `src/utils/__tests__/tresorKlartextRaender.test.js`. Startbündel 63,21 → 63,54 kB.
+   **Offen für Abschnitt 3/4:** (a) Dateien, die bei aktivem Tresor über «Teilen» ankommen,
+   legt der Service Worker wieder im Klartext ab (er kennt keinen Schlüssel) — nach dem
+   Entsperren übernehmen oder `klartextRaenderSchliessen` aufrufen. (b) Vor dem Einschalten
+   wartende geteilte Dateien einordnen lassen, sonst sind sie weg. (c) Wiederherstellen bei
+   aktivem Tresor schreibt über die Schicht — erst sicher, wenn sie in den Arbeitsspeicher
+   schreibt; R4 (Schnappschuss vorher) dann als verschlüsselter Schnappschuss. (d) Gesperrt
+   verweigert `saveDocBlob`; die Wand muss das Hochladen vorher verhindern.
 3. **Entsperren beim Start.** Wand produktiv und lazy; Naht in `main.jsx` vor dem ersten Lesen;
    `unlockTresor` → Schicht im Arbeitsspeicher; Speichern über `persistTresor` (gebündelt, nicht
    bei jedem Tastendruck); E4 und E5. Drei Zustände (leer, Fehler, lädt) gemäss `src/CLAUDE.md`.
