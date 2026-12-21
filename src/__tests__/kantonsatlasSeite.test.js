@@ -20,7 +20,7 @@ const lies = (pfad) => fs.readFileSync(path.resolve(process.cwd(), 'public', pfa
 const html = lies('kantonsatlas');
 const text = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 // Karten mit vier Stufen. Dazu kommt die Mindestlohn-Karte mit zwei Arten (eigener Test unten, 14.11.2026).
-const KARTEN = ['praemie', 'lastNachIpv', 'steuer', 'miete', 'leer', 'kinderzulage', 'kita', 'alimente', 'alq', 'sozialhilfe', 'el'];
+const KARTEN = ['praemie', 'lastNachIpv', 'steuer', 'miete', 'leer', 'kinderzulage', 'kita', 'alimente', 'alq', 'sozialhilfe', 'el', 'ivQuote', 'okpKosten'];
 const karte = (key) => html.match(new RegExp(`<figure class="abb atlas" id="karte-${key.toLowerCase()}"[^>]*>[\\s\\S]*?</figure>`))[0];
 
 describe('/kantonsatlas/', () => {
@@ -28,8 +28,9 @@ describe('/kantonsatlas/', () => {
     expect(HINTERGRUND).toContain(KANTONSATLAS);
   });
 
-  it('zeigt zwölf Karten, jede mit allen 26 Kantonen', () => {
-    expect((html.match(/<figure class="abb atlas"/g) || []).length).toBe(KARTEN.length + 1);
+  // Sonderformen ohne Stufen aus EBENEN: Mindestlohn (14.11.2026), Taxpunktwert und Mammografie (07.12.2026).
+  it('zeigt sechzehn Karten, jede mit allen 26 Kantonen', () => {
+    expect((html.match(/<figure class="abb atlas"/g) || []).length).toBe(KARTEN.length + 3);
     for (const key of KARTEN) {
       const uses = [...karte(key).matchAll(/<use href="#ka-([A-Z]{2})" class="k(\d)"\/>/g)];
       expect(uses.map((u) => u[1]).sort(), key).toEqual([...KANTONE].sort());
