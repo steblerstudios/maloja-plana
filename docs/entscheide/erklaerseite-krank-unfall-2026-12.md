@@ -584,3 +584,23 @@ Kinder (Fedlex, OR Fassung 1.10.2026, Volltext gelesen) — der Text gibt den Wo
 **Offen, nicht auf diesem Zweig:** «Inhaltlich geprüft: November 2026» ist das sprachweite Datum (`GEPRUEFT`)
 und passt für diese Seite nicht (Bau-Änderung für alle Seiten nötig); «Verfügung der zuständigen Stelle» in
 `vorbehaltSaetze` gehört zu PR #950.
+
+## Nachtrag · 21.12.2026 · die drei offenen Quellenfragen
+
+1. **Untere Altersgrenze der «versicherten Bevölkerung» (IV-Rentenquote).** IV-Statistik 2025, Hinweise:
+   «ständige Wohnbevölkerung per Jahresende, gegliedert nach Alter (bis AHV-Alter)», Werte des Vorjahres
+   (https://www.bsv.admin.ch/dam/de/sd-web/99WlVbmoEw8O/iv_stat_2025_DE.pdf). Eine Untergrenze nennt die
+   Statistik nicht. «18 Jahre bis AHV-Alter» steht nur im BSV-Hintergrunddokument zum Rentenanstieg
+   (12.02.2026), nicht für die Kantonstabelle. **Text belassen**: «wohnen in der Schweiz und haben das AHV-Alter
+   noch nicht erreicht» ist der Wortlaut der Statistik. «Ab 18» wird nicht behauptet, solange es für diese
+   Tabelle nicht wörtlich belegt ist.
+2. **Mammografie.** Swiss Cancer Screening, Seite «Teilnahme»: «Alle Frauen zwischen 50 und 69/74 Jahren»,
+   Einladung alle 2 Jahre; das Programm donna nennt 50 bis 75 und «schriftlich». **«Per Brief» ist nur für
+   donna belegt** → Legende geändert: «lädt Frauen ab 50 Jahren alle zwei Jahre ein; bis zu welchem Alter,
+   legt jedes Programm selbst fest», neue Quelle `swissCancerScreeningTeilnahme`.
+   Gleicher Satz «per Brief» steht auf `main` in der App (`src/i18n/*.js`, `mammoGeoNote`): nicht auf diesem
+   Zweig geändert, eigener kleiner Schritt (fünf Sprachen).
+3. **EFIND 2025 ist erschienen** (BAG, 24.09.2026, Datenjahr 2025;
+   https://www.bag.admin.ch/de/individualdaten-krankenversicherung-statistik, Tabelle 3.1 brutto/netto). Die
+   Kostenkarte zeigt weiter EFIND 2024. **Offen:** `okp_kosten.json` im Kantonsatlas-Repo auf 2025 nachziehen
+   (Daten herunterladen, Abgleich, Fachprüfung) — braucht Stebler Studios' Ja zum Herunterladen.
