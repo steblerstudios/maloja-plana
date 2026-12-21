@@ -137,7 +137,14 @@ describe('Rechtsvorschlag — Betreibungsamt', () => {
 describe('Eigene Kartenwahl schlägt die Vorwahl', () => {
   const ui = lies('BriefGenerator.jsx');
   it('Kartenklick markiert eigene Wahl und belegt aus dem Profil vor', () => {
-    expect(ui).toContain('onClick: () => { eigeneWahlRef.current = true; setSelected(tmpl.key); setAngaben(briefVorbelegung(tmpl.key, data));');
+    expect(ui).toContain('eigeneWahlRef.current = true; setSelected(tmpl.key); setAngaben(briefVorbelegung(tmpl.key, data));');
+  });
+  it('Klick auf die schon gewählte Karte setzt Eingetipptes nicht zurück (Vortor 06.12.2026)', () => {
+    // Sonst stünde nach einem zweiten Klick wieder die Profil-Adresse (neue Wohnung) in der Mietkündigung.
+    const klick = ui.indexOf('onClick: () => { if (tmpl.key === selected) { setSprung((n) => n + 1); return; }');
+    const reset = ui.indexOf('setAngaben(briefVorbelegung(tmpl.key, data))');
+    expect(klick).toBeGreaterThan(-1);
+    expect(reset).toBeGreaterThan(klick);
   });
   it('Vorwahl-Angaben gelten nur ohne eigene Wahl', () => {
     expect(ui).toContain('selected && !eigeneWahlRef.current && selected === initialTemplate && initialAngaben');
