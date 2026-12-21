@@ -8,11 +8,17 @@ import landschaft from '../assets/berge/landschaft.webp?url';
 // Material statt Effekt — die Pille ist Papier (surface) mit Haarlinie, ohne Unschärfe.
 
 export const BAND_HOEHE = 112;
+// Kapitelkopf als Auftakt (Feedback-Durchgang 21.12.2026): grösseres Band, Bild in der Kapitelfarbe getönt.
+export const BAND_HOEHE_KAPITEL = 160;
 
 // grund: Farbe oben im Verlauf (Bereichston). margin: wie weit das Band in den Seitenrand greift.
-export const Landschaftsband = ({ palette, grund, margin = '0 -24px', ...rest }) =>
-  React.createElement('div', { 'aria-hidden': 'true', ...rest, style: { position: 'relative', height: BAND_HOEHE + 'px', margin, overflow: 'hidden' } },
-    React.createElement('div', { style: { position: 'absolute', inset: 0, backgroundImage: 'url(' + landschaft + ')', backgroundSize: 'cover', backgroundPosition: 'center 72%', opacity: 0.5 } }),
+// ton (optional): Kapitelfarbe. Färbt das Bergbild ein (Mischmodus «color»: Helligkeit des Bildes,
+// Farbton des Kapitels) — wie die «Schicht in der Kapitelfarbe» der Startseite (§7e P). Ohne ton wie bisher.
+// hoehe (optional): Bandhöhe in px, Voreinstellung BAND_HOEHE.
+export const Landschaftsband = ({ palette, grund, margin = '0 -24px', ton, hoehe = BAND_HOEHE, ...rest }) =>
+  React.createElement('div', { 'aria-hidden': 'true', ...rest, style: { position: 'relative', height: hoehe + 'px', margin, overflow: 'hidden', isolation: 'isolate' } },
+    React.createElement('div', { style: { position: 'absolute', inset: 0, backgroundImage: 'url(' + landschaft + ')', backgroundSize: 'cover', backgroundPosition: 'center 72%', opacity: ton ? 0.6 : 0.5 } }),
+    ton && React.createElement('div', { 'data-band-ton': '', style: { position: 'absolute', inset: 0, background: ton, mixBlendMode: 'color', opacity: 0.85 } }),
     React.createElement('div', { style: { position: 'absolute', inset: '0 0 -1px 0', background: 'linear-gradient(to bottom, ' + grund + ' 0%, transparent 45%, ' + palette.bg + ' 100%)' } })
   );
 

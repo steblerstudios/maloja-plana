@@ -24,7 +24,7 @@ describe('Q1: Landschaftsband der Kapitelseiten ohne Überbreite', () => {
     expect(rand, 'Seitenrand von main nicht gefunden').not.toBeNull();
     expect(rand[1]).toBe(rand[2]);
     const kapitel = quelle('ChapterView.jsx');
-    expect(kapitel).toContain("React.createElement(Landschaftsband, { palette, grund: kachelGrund, margin: '0 -" + rand[1] + "px' })");
+    expect(kapitel).toContain("React.createElement(Landschaftsband, { palette, grund: kachelGrund, margin: '0 -" + rand[1] + "px',");
   });
 });
 

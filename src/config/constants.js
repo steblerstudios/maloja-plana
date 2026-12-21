@@ -35,12 +35,16 @@ export const DARK_PALETTE = {
 };
 
 export const LIGHT_PALETTE = {
-  bg: '#F2F2F0', surface: '#FAFAF8', up: '#ECECEA', top: '#E4E4E2',
+  // Papier statt Granit (Feedback-Durchgang 21.12.2026, Stebler Studios «Ja, so umsetzen»): dieselbe
+  // Creme wie die Startseite (§7e: Seite #FCF0E4, Fläche #FFF8F0, Haarlinie #E6DACB), damit App und
+  // Startseite ein Produkt sind. Helligkeit wie das alte Granit → alle Textfarben bleiben ≥ AA
+  // (mid 4.92 auf top, skyDeep/goldDeep 4.48 auf top, feldrand 3.05 auf top). Alt: #F2F2F0/#FAFAF8/#ECECEA/#E4E4E2.
+  bg: '#FCF0E4', surface: '#FFF8F0', up: '#F6EBDE', top: '#F0E3D3',
   // mid/soft: Sekundär-/Feintext. Alt-mid (#6A6E74) fiel auf getönten Flächen unter
   // AA: up 4.33 / sageMist 4.49 / top 4.03. Neue Werte halten ≥4.5:1 auf ALLEN Flächen
   // (surface/bg/up/sageMist/top) — mid #5E6167 ≥4.88, soft #5A5D63 ≥5.19. Bleibt ruhig-grau.
-  border: '#DCDAD6', text: '#24262A', mid: '#5E6167', soft: '#5A5D63',
-  // feldrand: siehe DARK_PALETTE. #808286: 3,25 auf up, 3,68 auf surface, heller als mid.
+  border: '#E6DACB', text: '#24262A', mid: '#5E6167', soft: '#5A5D63',
+  // feldrand: siehe DARK_PALETTE. #808286: 3,27 auf up, 3,65 auf surface, heller als mid.
   feldrand: '#808286',
   gold: '#C4A870', sage: '#5A7868', rose: '#B87070', sky: '#6E90B0', sand: '#C4A06A',
   onSand: '#2A2620', // dunkler Granit-Text auf Sand-Buttons (WCAG-AA; Sand ist in hell+dunkel gleich)

@@ -174,15 +174,15 @@
   display: grid; grid-template-columns: 1fr auto auto; align-items: center; column-gap: var(--mp-space-xs);
   max-width: 34em;
   padding: var(--mp-space-xs) var(--mp-space-xs) var(--mp-space-xs) var(--mp-space-md);
-  border: 1px solid #DCDAD6; border-radius: var(--mp-radius-md);
-  background: #FAFAF8; color: #24262A; box-shadow: var(--mp-shadow-md);
+  border: 1px solid #E6DACB; border-radius: var(--mp-radius-md);
+  background: #FFF8F0; color: #24262A; box-shadow: var(--mp-shadow-md);
   font-size: var(--mp-text-sm); line-height: var(--mp-leading-normal);
   animation: fadeIn var(--mp-duration-slow) var(--mp-ease-default);
 }
 .mp-sprachlage-karte p { margin: var(--mp-space-sm) var(--mp-space-xs) var(--mp-space-sm) 0; color: inherit; }
 .mp-sprachlage-knopf, .mp-sprachlage-zu {
   min-height: 44px; min-width: 44px; padding: 0 var(--mp-space-md);
-  border: 1px solid #DCDAD6; border-radius: var(--mp-radius-sm);
+  border: 1px solid #E6DACB; border-radius: var(--mp-radius-sm);
   background: transparent; color: #24262A;
   font: inherit; font-weight: var(--mp-weight-medium); cursor: pointer;
 }
@@ -302,7 +302,11 @@ html { overflow-x: clip; }
    Scroll-Zeitachse nicht zuverlässig. */
 @media (prefers-reduced-motion: reduce) { .mp-berg-buehne { animation: none; } }
 :root[data-reduce-motion="1"] .mp-berg-buehne { animation: none; }
-/* Wer weniger Transparenz eingestellt hat, bekommt eine deckende Seite. */
+/* Wer weniger Transparenz eingestellt hat, bekommt eine deckende Seite.
+   Dasselbe bei reduzierter Bewegung (Feedback-Durchgang 21.12.2026): dort tritt der Berg nicht
+   zurück (Animation aus, oben), er bleibt samt Titel scharf stehen — und die durchsichtige Seite lief
+   beim Scrollen mit «Frühe Version» Schrift über Schrift über den Titel. Die deckende Seite ist
+   ruhig (keine Bewegung) und schiebt sich wie ein Blatt über den Berg. */
 @media (prefers-reduced-transparency: reduce) {
   .mp-blatt::before {
     content: '';
@@ -313,6 +317,26 @@ html { overflow-x: clip; }
     z-index: -1;
     pointer-events: none;
   }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mp-blatt::before {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0; left: 50%;
+    width: 100vw; margin-left: -50vw;
+    background: linear-gradient(transparent, var(--mp-seite) var(--mp-space-xl));
+    z-index: -1;
+    pointer-events: none;
+  }
+}
+:root[data-reduce-motion="1"] .mp-blatt::before {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0; left: 50%;
+  width: 100vw; margin-left: -50vw;
+  background: linear-gradient(transparent, var(--mp-seite) var(--mp-space-xl));
+  z-index: -1;
+  pointer-events: none;
 }
 
 /* Abschnitte ohne eigene Kachel («Ihr Alltag», Instrumente, Tipps …) bleiben

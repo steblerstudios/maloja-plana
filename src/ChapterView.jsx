@@ -13,7 +13,7 @@ import { knopfStil, linkStil, auswahlStil, KNOPF_RADIUS } from './components/Pri
 import { PageTitle, PanelTitle } from './components/Heading.jsx';
 import MirrorCards from './MirrorCards.jsx';
 import { blutgruppeLabel } from './utils/blutgruppe.js';
-import { kapitelBereichsfarbe } from './utils/lebensbereichFruechte.js';
+import { kapitelBereichsfarbe, bereichsTon } from './utils/lebensbereichFruechte.js';
 import { betrag, betraegeVerborgen, VERBORGEN, mitEchtenBetraegen } from './utils/geld.js';
 import { ExternerLink } from './components/ExternerLink.jsx';
 import { arbeitsKanton, kantonHatMindestlohn, stundenAufMonat, stundenAufJahr, pruefeStundenlohn, wochenstundenUnplausibel, wochenstundenZuTiefFuerMonatslohn, LOHNCHECK_DATA_VERSION, WAGECLAIM_BEREIT } from './data/lohnCheck.js';
@@ -40,7 +40,7 @@ import { zahl } from './utils/geld.js';
 import { kalenderdatum } from './utils/datumAnzeige.js';
 import { abschnittGruppen } from './utils/abschnitte.js';
 // Dasselbe Bild wie das Bergpanorama der Übersicht (BergLandschaft) — im Cache, kein zweiter Download.
-import { Landschaftsband, pfadPilleStil } from './components/Landschaftsband.jsx';
+import { Landschaftsband, pfadPilleStil, BAND_HOEHE_KAPITEL } from './components/Landschaftsband.jsx';
 import { mindestlohnNichtAnwendbar, sumAllExpenses, eigeneEinnahmen } from './utils/monatsrechnung.js';
 import { nichtberufsunfallStatus } from './utils/nichtberufsunfall.js';
 import { calculateMonthlyBudget } from './budgetSync.js';
@@ -2324,7 +2324,7 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
 
   return React.createElement('div', { 'data-kapitel': chapter.key },
     React.createElement('div', { 'data-kapitelkopf': 'band', style: { textAlign: 'left', marginBottom: space.lg + 'px' } },
-      React.createElement(Landschaftsband, { palette, grund: kachelGrund, margin: '0 -20px' }),
+      React.createElement(Landschaftsband, { palette, grund: kachelGrund, margin: '0 -20px', ton: bereichsTon(chapter.key, palette), hoehe: BAND_HOEHE_KAPITEL }),
       React.createElement('nav', { 'aria-label': tr('nav.pfad'), style: { position: 'relative', marginTop: '-46px', marginBottom: space.md + 'px' } },
         React.createElement('ol', { style: { listStyle: 'none', margin: 0, ...pfadPilleStil(palette), fontSize: text.sm } },
           React.createElement('li', null, React.createElement('button', {
