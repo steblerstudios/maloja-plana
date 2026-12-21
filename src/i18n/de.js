@@ -8097,6 +8097,10 @@ export default {
     fristErinnerung: 'Erinnerung am {date}',
     verwandtTitel: 'Verwandte Ereignisse',
     kapitelLink: 'Zum Kapitel {name}',
+    // Pilot «Miete steigt» (21.12.2026): Aufklappen vertiefender Absätze und §-Marke für Gesetzesverweise.
+    mehrDazu: 'Mehr dazu ({n})',
+    wenigerDazu: 'Weniger anzeigen',
+    rechtsgrundlage: 'Rechtsgrundlage',
   },
   // F7-A10 (27.10.2026): eigener Ablauf «Jemand schuldet Geld» — Text und Quellen 1:1 aus mahnung.step6*.
   selbstMahnen: {

@@ -7960,6 +7960,9 @@ export default {
     fristErinnerung: 'Rappel le {date}',
     verwandtTitel: 'Événements liés',
     kapitelLink: 'Vers le chapitre {name}',
+    mehrDazu: 'En savoir plus ({n})',
+    wenigerDazu: 'Afficher moins',
+    rechtsgrundlage: 'Base légale',
   },
   // F7-A10 (27.10.2026): eigener Ablauf «Jemand schuldet Geld» — Text und Quellen 1:1 aus mahnung.step6*.
   selbstMahnen: {

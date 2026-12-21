@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, createContext, useContext } from 'react';
+import React, { useState, useRef, useEffect, useId, createContext, useContext } from 'react';
 import { PageTitle, PanelTitle } from './components/Heading.jsx';
 import { Icon, HinweisZeichen, hinweisZeichen } from './IconSystem.jsx';
 import { text, weight, space, radius, leading, fontFamilyDisplay, visuallyHiddenStyle } from './config/tokens.js';
@@ -17,7 +17,7 @@ import { CHAPTER_KEYS } from './config/constants.js';
 import { bereichColor, astKapitel } from './data/lebensbereiche.js';
 import { kontrast, lesbareFarbe, kachelZeichenFarbe } from './utils/lebensbereichFruechte.js';
 import { ablaufStandLaden, ablaufStandSichern } from './utils/ablaufStand.js';
-import PrimaryButton, { knopfStil, linkStil } from './components/PrimaryButton.jsx';
+import PrimaryButton, { knopfStil, linkStil, KNOPF_RADIUS } from './components/PrimaryButton.jsx';
 import { Kalenderblatt } from './components/Kalenderblatt.jsx';
 
 // Wiederverwendbare Ablauf-Schale: die ruhigen, gemeinsamen Bausteine eines geführten
@@ -139,7 +139,9 @@ const hatAktion = (k) => {
   if (!k || typeof k !== 'object' || !k.type) return false;
   if (typeof k.type === 'string') return !OHNE_AKTION.has(k.type) || !!k.props.onClick || hatAktion(k.props.children);
   if (k.type === GlossarText || k.type === Icon || k.type === HinweisZeichen) return false;
-  if (k.type === React.Fragment) return hatAktion(k.props.children);
+  // §-Marke und «Mehr dazu» öffnen nur Text, sie machen einen Schritt nicht zur Aufgabe.
+  if (k.type === RechtsText) return false;
+  if (k.type === React.Fragment || k.type === Vertiefung) return hatAktion(k.props.children);
   return true;
 };
 export const istInfoSchritt = (schritt) => (schritt.props.info !== undefined ? !!schritt.props.info : !hatAktion(schritt.props.children));
@@ -295,6 +297,80 @@ export const AblaufStep = ({ palette, title, icon, titelStyle, children }) => {
       : React.createElement(PanelTitle, { palette, style: stil }, title),
     children
   );
+};
+
+// ── Weniger Text, gleiches Wissen (Pilot «Miete steigt», 21.12.2026) ─────────────────────────────
+// Inventur 21.12.2026: 747 Gesetzesverweise stehen mitten im Fliesstext und unterbrechen fast jeden
+// langen Absatz. `RechtsText` zieht sie aus dem Satz und setzt an ihre Stelle eine leise §-Marke;
+// ein Tipp zeigt den Verweis wieder an. Am Text ändert sich nichts — die Erkennung ist dieselbe in
+// allen fünf Sprachen («OR Art. 270b Abs. 1», «CO art. 270b al. 1», «CO art. 270b cpv. 1»,
+// «BGE/ATF/DTF …», Folgeverweise wie «(Bst. d)»). Im Druck steht der Verweis ausgeschrieben.
+const VERWEIS = /\s*\(([^()]*?(?:\b[Aa]rt\.|\bBGE\b|\bATF\b|\bDTF\b|\bAbs\.|\bBst\.|\bal\.|\bcpv\.|\bpara\.|\blett?\.)[^()]*)\)/g;
+
+// Zerlegt einen Satz in Textstücke und Verweise: [{ text }, { verweis }, …]. Ohne Verweis: ein Stück.
+export const verweiseTrennen = (satz) => {
+  if (typeof satz !== 'string') return [{ text: satz }];
+  const teile = [];
+  let rest = 0;
+  for (const m of satz.matchAll(VERWEIS)) {
+    if (m.index > rest) teile.push({ text: satz.slice(rest, m.index) });
+    teile.push({ verweis: m[1].trim() });
+    rest = m.index + m[0].length;
+  }
+  if (rest < satz.length) teile.push({ text: satz.slice(rest) });
+  return teile.length ? teile : [{ text: satz }];
+};
+
+export const ParagrafMarke = ({ palette, t, verweis }) => {
+  const [offen, setOffen] = useState(false);
+  return React.createElement(React.Fragment, null,
+    React.createElement('button', {
+      type: 'button', 'aria-expanded': offen, onClick: () => setOffen(!offen),
+      'aria-label': t('ablauf.rechtsgrundlage') + ': ' + verweis,
+      title: verweis, className: 'mp-paragraf',
+      style: {
+        display: 'inline-flex', alignItems: 'center', justifyContent: 'center', verticalAlign: 'baseline',
+        // Schmal, damit der Satzpunkt anschliesst; Höhe 24 px (WCAG 2.5.8, Ziel im Fliesstext).
+        minWidth: '16px', minHeight: '24px', margin: '0 0 0 2px', padding: '0 2px',
+        border: 'none', borderRadius: KNOPF_RADIUS, cursor: 'pointer',
+        background: offen ? palette.border : 'transparent', color: palette.sandDeep,
+        fontSize: text.xs, fontWeight: weight.semi, lineHeight: 1,
+      },
+    }, '§'),
+    React.createElement('span', {
+      className: 'mp-paragraf-text', hidden: !offen,
+      style: { fontSize: text.xs, color: palette.mid, marginInlineStart: '2px' },
+    }, '(' + verweis + ')'));
+};
+
+// Ein Satz mit §-Marken statt Klammer-Verweisen. `children` ist der übersetzte Text.
+export const RechtsText = ({ palette, t, children }) => {
+  if (typeof children !== 'string' || !t) return children;
+  return React.createElement(React.Fragment, null, verweiseTrennen(children).map((teil, i) => (teil.verweis
+    ? React.createElement(ParagrafMarke, { key: i, palette, t, verweis: teil.verweis })
+    : teil.text)));
+};
+
+// «Mehr dazu»: der Kernsatz eines Schritts bleibt stehen, die vertiefenden Absätze klappen auf.
+// Regel aus der Inventur: Was Geld oder Rechte kostet (Frist, Warnung, Säumnis), gehört NICHT hier
+// hinein, sondern bleibt sichtbar. Im Druck immer offen (print.css, .mp-belege-liste).
+export const Vertiefung = ({ palette, t, children }) => {
+  const [offen, setOffen] = useState(false);
+  const id = useId();
+  const n = React.Children.toArray(children).filter(Boolean).length;
+  if (!n) return null;
+  return React.createElement('div', { 'data-vertiefung': '', style: { marginTop: space.xs + 'px' } },
+    React.createElement('button', {
+      type: 'button', 'aria-expanded': offen, 'aria-controls': id, onClick: () => setOffen(!offen),
+      style: { ...knopfStil(palette, 'leise'), fontSize: text.sm, color: palette.sandDeep, minHeight: '44px', padding: 0, gap: '8px', justifyContent: 'flex-start' },
+    },
+      // Gezeichneter Pfeil wie bei den Belegen (keine Glyphe im Text, glyphenImText.test.js).
+      React.createElement('span', { 'aria-hidden': 'true', style: {
+        width: '6px', height: '6px', borderRight: '1.5px solid currentColor', borderBottom: '1.5px solid currentColor',
+        transform: offen ? 'rotate(45deg)' : 'rotate(-45deg)', margin: offen ? '0 2px 3px' : '0 3px 0 0', flexShrink: 0,
+      } }),
+      offen ? t('ablauf.wenigerDazu') : t('ablauf.mehrDazu', { n })),
+    React.createElement('div', { id, className: 'mp-belege-liste', hidden: !offen }, children));
 };
 
 // «Verwandte Ereignisse» (Entwurf W): keine Station, steht immer unten über dem Fuss.
