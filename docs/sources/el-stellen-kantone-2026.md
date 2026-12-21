@@ -31,9 +31,26 @@ Vorbereitungsblatt EL (Punkt A, `docs/entscheide/weplus-luecken-2026-12.md`).
   - SO: «Das Formular ist immer bei der AHV-Zweigstelle Ihrer Wohnsitzgemeinde oder der entsprechenden Sozialregion einzureichen.»
   - TG: «Die Anmeldung ist bei der AHV-Zweigstelle Ihrer Wohnsitzgemeinde einzureichen.»
   - TI: «La richiesta compilata va consegnata all’agenzia AVS del Comune di domicilio; la data di consegna sarà determinante per la decorrenza del diritto alle PC».
-  - In FR, NW, OW, SH, SZ, UR keinen ausdrücklichen Satz gefunden (NW: Teil «Bericht der Gemeindezweigstelle»);
-    AG, AI, AR, GL, NE, SG, ZG ohne gelesenes Formular. Dort zeigt das Blatt die Regel aus Merkblatt 5.01
-    und sagt, dass das Formular den Ort nennt (`einreichen: 'regel'`).
+  - **Nachtrag 22.12.2026 (die übrigen 13 Kantone, Formulare und Seiten der Stellen gelesen):**
+    - ZG, Seite der Ausgleichskasse: «Reichen Sie das ausgefüllte, unterzeichnete Formular zusammen mit allen
+      Beilagen bei der AHV-Zweigstelle in Ihrer Wohngemeinde ein.» → `zweigstelle`
+    - NE, Seite der Caisse AVS: «La demande doit être déposée formellement auprès de l'agence régionale AVS de
+      son lieu de domicile à l'aide du formulaire officiel.»; Anleitung «Préparer votre demande»: «transmettez
+      votre dossier à l'agence régionale AVS de votre domicile» → `agenceRegionale`
+    - FR, Formular: «La formule de demande doit être complétée, signée et adressée, avec les justificatifs, à la
+      Caisse de compensation, Case postale, 1762 Givisiez.» → bei der Stelle (`null`)
+    - OW, Seite der Ausgleichskasse: «Reichen Sie uns das vollständig ausgefüllte und unterschriebene Formular
+      per Post ein.» → `null`
+    - SG, Formular 5010 (07.2026): «Dann senden Sie die Anmeldung für Ergänzungsleistungen an uns.» → `null`
+    - SH, Seite der SVA: «… meldet sich direkt beim Sozialversicherungsamt Schaffhausen mit dem entsprechenden
+      Formular an. Dieses kann auch bei der AHV-Zweigstelle der Wohngemeinde bezogen werden.» → `null`
+    - UR, Formular (als Bild gelesen): «… können Sie bei der Sozialversicherungsstelle Uri Ergänzungsleistungen
+      (EL) beantragen.», Anschrift an die Stelle → `null`
+    - **Weiter offen, `einreichen: 'regel'`:** AG (Seite nennt die «SVA-Gemeindezweigstelle Ihres Wohnortes»
+      nur für Beratung und Unterstützung; das Formular erscheint nur per Skript), AI (Formular ohne Satz zum
+      Einreichungsort), AR und GL (nur Online-Formular auf finfo), NW (Formular mit Teil «Bericht der
+      Gemeindezweigstelle», aber ohne Satz), SZ (Formular und «EL-Doku» ohne Satz). Dort zeigt das Blatt die Regel
+      aus Merkblatt 5.01 und sagt, dass das Formular den Ort nennt.
 - **VD:** Seite der Caisse cantonale vaudoise: «la demande … doit obligatoirement être déposée
   auprès de l'agence d'assurances sociales de votre région de domicile».
 - **VS:** Formular der Caisse AVS du Valais, erste Seite: «Ce formulaire doit être présenté ou envoyé par

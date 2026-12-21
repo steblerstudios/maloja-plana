@@ -966,6 +966,7 @@ export default {
     stelleOhneKanton: 'Il Cantone di domicilio non è ancora inserito in Maloja. L’organo competente figura nell’elenco dell’AVS/AI.',
     verzeichnis: 'Elenco degli organi PC cantonali',
     einreichen: {
+      agenceRegionale: 'Il modulo compilato va all’agenzia regionale AVS del luogo di domicilio; lo indica la pagina dell’organo.',
       agence: 'Nel Cantone di Vaud il modulo va all’Agence d’assurances sociales della regione di domicilio.',
       zweigstelle: 'Il modulo compilato va all’agenzia AVS del Comune di domicilio; lo indica il modulo del Cantone.', regel: 'Di regola il modulo va all’agenzia AVS del luogo di domicilio (promemoria AVS/AI 5.01). Il modulo indica dove esattamente.',
       gemeinde: 'È competente un servizio del Comune di domicilio o la SVA Zürich (pagina del Cantone di Zurigo).',
@@ -3184,6 +3185,7 @@ export default {
     localOnly: { sie: 'I Suoi dati restano su questo dispositivo.', du: 'I tuoi dati restano su questo dispositivo.' },
     localBadge: { sie: 'Salvataggio locale — i Suoi dati restano su questo dispositivo', du: 'Salvataggio locale — i tuoi dati restano su questo dispositivo' },
     dbBlocked: { sie: 'Maloja è aperto in un\'altra scheda. Chiuda le altre schede per poter salvare i documenti.', du: 'Maloja è aperto in un\'altra scheda. Chiudi le altre schede per poter salvare i documenti.' },
+    druckAlsDatei: { sie: 'La finestra di stampa è stata bloccata. Il documento si trova quindi come file nei Suoi download. Contiene dati personali; cancelli il file quando non Le serve più.', du: 'La finestra di stampa è stata bloccata. Il documento si trova quindi come file nei tuoi download. Contiene dati personali; cancella il file quando non ti serve più.' },
     chapterTrust: { sie: 'I Suoi dati vengono salvati solo localmente. Nessun server, nessun account.', du: 'I tuoi dati vengono salvati solo localmente. Nessun server, nessun account.' },
     detail1: { sie: 'Nessun account, nessun login, nessun server. I Suoi dati esistono solo in questo browser.', du: 'Nessun account, nessun login, nessun server. I tuoi dati esistono solo in questo browser.' },
     detail2: 'Niente viene inviato, salvato o tracciato — nemmeno da noi. Codice sorgente aperto su GitHub.',

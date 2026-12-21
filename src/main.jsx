@@ -150,7 +150,7 @@ import { knopfStil, linkStil, KNOPF_RADIUS } from './components/PrimaryButton.js
 // Glossar nachgeladen (23.11.2026, Startbündel-Deckel 65 kB): die Leistungs-Zeile unten ist sein
 // einziger Nutzer im Startbündel. Bis es da ist, steht derselbe Satz ohne Glossar-Unterstreichung.
 const GlossarText = lazyMitTexten(() => import('./GlossarBegriff.jsx').then((m) => ({ default: m.GlossarText })));
-import { inDays } from './utils/helpers.js';
+import { inDays, DRUCK_ALS_DATEI } from './utils/helpers.js';
 // heuteIso (utils/fristen.js) zog die ganze Fristen-Datei ins Startbündel; inDays(0) liefert dasselbe (lokal,
 // YYYY-MM-DD) und liegt ohnehin hier (Startbündel-Diät 26.10.2026).
 import { uebernehmen, nachSchuldenSpeichern } from './utils/offenePosten.js';
@@ -613,6 +613,8 @@ const AppInner = ({ demo }) => {
   const [ersetzenFragen, setErsetzenFragen] = useState(false);
   const [isOffline, setIsOffline] = useState(!navigator.onLine);
   const [dbBlocked, setDbBlocked] = useState(false);
+  // Druckfenster blockiert, Dokument als Datei gespeichert (utils/helpers.js openPrintWindow, 22.12.2026).
+  const [druckAlsDatei, setDruckAlsDatei] = useState(false);
   const [installPrompt, setInstallPrompt] = useState(null);
   // Läuft die Seite schon als installierte App, ist jeder Installations-Hinweis
   // falsch. Einmal beim Start bestimmt — der Modus wechselt nicht mitten drin.
@@ -822,13 +824,16 @@ const AppInner = ({ demo }) => {
     const on = () => setIsOffline(false);
     const off = () => setIsOffline(true);
     const blocked = () => setDbBlocked(true);
+    const alsDatei = () => setDruckAlsDatei(true);
     window.addEventListener('online', on);
     window.addEventListener('offline', off);
     window.addEventListener('maloja:db-blocked', blocked);
+    window.addEventListener(DRUCK_ALS_DATEI, alsDatei);
     return () => {
       window.removeEventListener('online', on);
       window.removeEventListener('offline', off);
       window.removeEventListener('maloja:db-blocked', blocked);
+      window.removeEventListener(DRUCK_ALS_DATEI, alsDatei);
     };
   }, []);
   useEffect(() => {
@@ -1441,6 +1446,23 @@ const AppInner = ({ demo }) => {
       React.createElement('div', { role: 'status', style: { flex: 1, minWidth: 0, fontSize: text.xs, color: palette.mid } }, t('trust.dbBlocked')),
       React.createElement('button', {
         onClick: () => setDbBlocked(false),
+        style: { ...knopfStil(palette, 'neben'), flexShrink: 0 }
+      }, t('common.close'))
+    ),
+    // Ruhig, nicht rot: nichts ist schiefgegangen, die Datei liegt nur an einem anderen Ort als erwartet.
+    druckAlsDatei && React.createElement('div', {
+      'data-band': 'druck-als-datei',
+      style: {
+        padding: '12px 16px',
+        background: palette.up,
+        borderBottom: '1px solid ' + palette.border,
+        display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px',
+        flexWrap: 'wrap',
+      }
+    },
+      React.createElement('div', { role: 'status', style: { flex: 1, minWidth: 0, fontSize: text.xs, color: palette.text } }, t('trust.druckAlsDatei')),
+      React.createElement('button', {
+        onClick: () => setDruckAlsDatei(false),
         style: { ...knopfStil(palette, 'neben'), flexShrink: 0 }
       }, t('common.close'))
     ),

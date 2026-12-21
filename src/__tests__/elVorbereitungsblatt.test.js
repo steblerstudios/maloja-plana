@@ -40,11 +40,12 @@ describe('EL-Stellen je Kanton', () => {
   });
 
   it('Einreichungsort je Kanton (Fachprüfung 21.12.2026, Wortlaut in docs/sources)', () => {
-    for (const k of ['BE', 'BL', 'GR', 'JU', 'LU', 'SO', 'TG', 'TI', 'VS']) expect(elStelleFuer(k).einreichen, k).toBe('zweigstelle');
+    for (const k of ['BE', 'BL', 'GR', 'JU', 'LU', 'SO', 'TG', 'TI', 'VS', 'ZG']) expect(elStelleFuer(k).einreichen, k).toBe('zweigstelle');
     expect(elStelleFuer('VD').einreichen).toBe('agence');
-    for (const k of ['BS', 'GE']) expect(elStelleFuer(k).einreichen, k).toBe(null);
+    expect(elStelleFuer('NE').einreichen).toBe('agenceRegionale');
+    for (const k of ['BS', 'GE', 'FR', 'OW', 'SG', 'SH', 'UR']) expect(elStelleFuer(k).einreichen, k).toBe(null);
     expect(elStelleFuer('ZH', 'Zürich').einreichen).toBe(null);
-    for (const k of ['AG', 'AI', 'AR', 'FR', 'GL', 'NE', 'NW', 'OW', 'SG', 'SH', 'SZ', 'UR', 'ZG']) expect(elStelleFuer(k).einreichen, k).toBe('regel');
+    for (const k of ['AG', 'AI', 'AR', 'GL', 'NW', 'SZ']) expect(elStelleFuer(k).einreichen, k).toBe('regel');
     expect(elStelleFuer('XX')).toBe(null);
   });
 });
@@ -55,7 +56,8 @@ describe('Vorbereitungsblatt EL', () => {
   it('Einreichungsort steht auf dem Blatt: VD, VS, Regel, ZH-Gemeinde', () => {
     expect(elVorbereitungsblatt({ basis: { canton: 'VD' } }, t, { lang: 'de', heute })).toContain(t('elBlatt.einreichen.agence'));
     expect(elVorbereitungsblatt({ basis: { canton: 'VS' } }, t, { lang: 'de', heute })).toContain(t('elBlatt.einreichen.zweigstelle'));
-    expect(elVorbereitungsblatt({ basis: { canton: 'SG' } }, t, { lang: 'de', heute })).toContain(t('elBlatt.einreichen.regel'));
+    expect(elVorbereitungsblatt({ basis: { canton: 'SZ' } }, t, { lang: 'de', heute })).toContain(t('elBlatt.einreichen.regel'));
+    expect(elVorbereitungsblatt({ basis: { canton: 'NE' } }, t, { lang: 'de', heute })).toContain(t('elBlatt.einreichen.agenceRegionale'));
     const uster = elVorbereitungsblatt({ basis: { canton: 'ZH' }, wohnen: { city: 'Uster' } }, t, { lang: 'de', heute });
     expect(uster).toContain(t('elBlatt.stelleGemeinde'));
     expect(uster).toContain('https://www.zh.ch/de/soziales/ergaenzungsleistungen-ahv-iv.html');

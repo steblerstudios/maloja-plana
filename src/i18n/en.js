@@ -966,6 +966,7 @@ export default {
     stelleOhneKanton: 'The canton of residence is not yet entered in Maloja. The responsible office is listed in the AHV/IV directory.',
     verzeichnis: 'Directory of cantonal supplementary benefits offices',
     einreichen: {
+      agenceRegionale: 'The completed form goes to the regional AHV agency at the place of residence; this is stated on the office’s page.',
       agence: 'In the canton of Vaud, the form goes to the Agence d’assurances sociales of the region of residence.',
       zweigstelle: 'The completed form goes to the AHV branch office of the municipality of residence; this is stated in the canton’s form.', regel: 'As a rule, the form goes to the AHV branch office at the place of residence (AHV/IV leaflet 5.01). The form states exactly where.',
       gemeinde: 'An office of the municipality of residence or SVA Zürich is responsible (canton of Zurich page).',
@@ -3184,6 +3185,7 @@ export default {
     localOnly: 'Your data stays on this device.',
     localBadge: 'Stored locally — your data stays on this device',
     dbBlocked: 'Maloja is open in another tab. Please close the other tabs so documents can be saved.',
+    druckAlsDatei: 'The print window was blocked, so the document was saved as a file in your downloads. It contains personal details; delete the file when you no longer need it.',
     chapterTrust: 'Your entries are stored locally only. No server, no account.',
     detail1: 'No account, no login, no server. Your data exists only in this browser on this device.',
     detail2: 'Nothing is sent, stored, or tracked — not even by us. Source code is open on GitHub.',

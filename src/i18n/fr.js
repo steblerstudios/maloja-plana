@@ -966,6 +966,7 @@ export default {
     stelleOhneKanton: 'Le canton de domicile n’est pas encore saisi dans Maloja. L’organe compétent figure dans le répertoire de l’AVS/AI.',
     verzeichnis: 'Répertoire des organes PC cantonaux',
     einreichen: {
+      agenceRegionale: 'Le formulaire rempli est à déposer auprès de l’agence régionale AVS du lieu de domicile ; c’est ce qu’indique la page de l’organe.',
       agence: 'Dans le canton de Vaud, le formulaire est à déposer auprès de l’agence d’assurances sociales de la région de domicile.',
       zweigstelle: 'Le formulaire rempli est à remettre à l’agence AVS de la commune de domicile ; c’est ce qu’indique le formulaire du canton.', regel: 'En règle générale, le formulaire est à remettre à l’agence AVS du lieu de domicile (mémento AVS/AI 5.01). Le formulaire indique où exactement.',
       gemeinde: 'Un service de la commune de domicile ou la SVA Zürich est compétent (page du canton de Zurich).',
@@ -3183,6 +3184,7 @@ export default {
     localOnly: { sie: 'Vos données restent sur cet appareil.', du: 'Tes données restent sur cet appareil.' },
     localBadge: { sie: 'Stockage local — vos données restent sur cet appareil', du: 'Stockage local — tes données restent sur cet appareil' },
     dbBlocked: { sie: 'Maloja est ouvert dans un autre onglet. Veuillez fermer les autres onglets pour que les documents puissent être enregistrés.', du: 'Maloja est ouvert dans un autre onglet. Ferme les autres onglets pour que les documents puissent être enregistrés.' },
+    druckAlsDatei: { sie: 'La fenêtre d’impression a été bloquée. Le document se trouve donc sous forme de fichier dans vos téléchargements. Il contient des données personnelles ; supprimez le fichier lorsque vous n’en avez plus besoin.', du: 'La fenêtre d’impression a été bloquée. Le document se trouve donc sous forme de fichier dans tes téléchargements. Il contient des données personnelles ; supprime le fichier lorsque tu n’en as plus besoin.' },
     chapterTrust: { sie: 'Vos données sont stockées uniquement en local. Aucun serveur, aucun compte.', du: 'Tes données sont stockées uniquement en local. Aucun serveur, aucun compte.' },
     detail1: { sie: 'Pas de compte, pas de connexion, pas de serveur. Vos données existent uniquement dans ce navigateur.', du: 'Pas de compte, pas de connexion, pas de serveur. Tes données existent uniquement dans ce navigateur.' },
     detail2: 'Rien n\'est envoyé, stocké ou suivi — même pas par nous. Code source ouvert sur GitHub.',
