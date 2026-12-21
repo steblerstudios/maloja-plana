@@ -32,18 +32,18 @@ export const Vorsorgeauftrag = ({ palette, t, chapters, onNavigate, data, onUpda
       const abweichend = abweichendeVertretung(antworten, data?.notfall?.pvAntworten);
       return React.createElement('div', null,
         React.createElement(PanelTitle, { palette, as: 'h2', style: { margin: '0 0 ' + space.sm + 'px' } }, t('va.ui.vorschauTitel')),
-        abweichend && React.createElement('p', { role: 'note', style: { fontSize: text.sm, color: palette.text, background: palette.surface, border: '1px solid ' + palette.border, borderRadius: radius.sm, padding: '10px 12px', margin: '0 0 ' + space.sm + 'px', lineHeight: leading.normal } },
+        abweichend && React.createElement('p', { role: 'note', style: { fontSize: text.sm, color: palette.text, background: palette.surface, border: '1px solid ' + palette.border, borderRadius: radius.md, padding: '12px 12px', margin: '0 0 ' + space.sm + 'px', lineHeight: leading.normal } },
           hinweisZeichen(), t('va.ui.abweichend')),
         // C — Warnsatz, abgesetzt und als «nicht abschreiben» markiert
-        React.createElement('div', { style: { border: '2px dashed ' + palette.sky, borderRadius: radius.sm, padding: '10px 12px', margin: '0 0 ' + space.sm + 'px', fontSize: text.sm, color: palette.text, lineHeight: leading.normal } },
+        React.createElement('div', { style: { border: '2px dashed ' + palette.sky, borderRadius: radius.md, padding: '12px 12px', margin: '0 0 ' + space.sm + 'px', fontSize: text.sm, color: palette.text, lineHeight: leading.normal } },
           React.createElement('strong', { style: { color: palette.text } }, t('va.vorlage.nichtAbschreiben')), ' ', t('va.vorlage.warnung')),
         // D — der Text zum Abschreiben
-        React.createElement('div', { style: { padding: space.md + 'px', background: palette.surface, border: '1px solid ' + palette.border, borderRadius: radius.sm, fontSize: text.body, color: palette.text, lineHeight: leading.relaxed } },
+        React.createElement('div', { style: { padding: space.md + 'px', background: palette.surface, border: '1px solid ' + palette.border, borderRadius: radius.lg, fontSize: text.body, color: palette.text, lineHeight: leading.relaxed } },
           React.createElement('div', { style: { fontSize: text.lg, marginBottom: space.sm + 'px', color: palette.text } }, t('va.doc.titel')),
           v.saetze.map((z, i) => React.createElement('p', { key: i, style: { margin: '0 0 ' + space.sm + 'px' } }, z))),
         React.createElement('div', { style: { display: 'flex', flexWrap: 'wrap', gap: space.sm + 'px', marginTop: space.md + 'px' } },
           React.createElement('button', { type: 'button', style: knopf(true), onClick: () => openPrintWindow(vorlageHtml(antworten, data, t, lang)) },
-            React.createElement(Icon, { name: 'drucker', size: 16, style: { verticalAlign: '-3px', marginRight: '6px' } }), t('va.ui.drucken')),
+            React.createElement(Icon, { name: 'drucker', size: 16, style: { verticalAlign: '-3px', marginRight: '8px' } }), t('va.ui.drucken')),
           React.createElement('button', { type: 'button', style: knopf(false), onClick: zumAnfang }, t('va.ui.aendern')),
           React.createElement('button', { type: 'button', style: knopf(false), onClick: () => setVorlageOffen(false) }, t('va.ui.zurueckZumWegweiser'))
         )
@@ -85,6 +85,8 @@ export const Vorsorgeauftrag = ({ palette, t, chapters, onNavigate, data, onUpda
       onNavigate && React.createElement(AblaufLink, { palette, label: t('vorsorgeauftrag.step5LinkDossier'), onClick: () => onNavigate('notfalldossier') })
     ),
     // Testament — nur Wegweiser, kein Generator (Rechtsprüfung 27.09.2026).
+    // Sprungmarke für die Kachel «Testament» im Block Vorsorge (UMLEITUNGEN.testament, 07.11.2026).
+    React.createElement('div', { id: 'mp-testament', 'aria-hidden': 'true' }),
     React.createElement(AblaufStep, { palette, title: t('vorsorgeauftrag.step6Title') },
       React.createElement('p', { style: s.stepText }, t('vorsorgeauftrag.step6Text')),
       React.createElement(AblaufWarnung, { palette }, t('vorsorgeauftrag.step6Warn')),

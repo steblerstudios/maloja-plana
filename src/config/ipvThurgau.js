@@ -87,6 +87,12 @@ export function ipvThurgau(data, hh, ipvData, youngAdultsCount, orientierung) {
   // Beträge 2026 nennt. ⚠️ Dessen Satz «rechnet die App wieder» stimmt für TG auch mit neuen
   // Werten nicht (Fachprüfung #474, 💡 1) — bewusst so gelassen: der gemeinsame Text gilt für
   // alle Kantone, und ab 2027 sind die TG-Ansätze im Grund-Text ohnehin zu erneuern.
+  // 2027 geprüft am 29.11.2026: Ansätze 2027 NICHT beschlossen. Rechtsbuch TG KVV (RB 832.10): künftige
+  // Version «in Kraft ab: 01.01.2027 (Beschlussdatum: 03.11.2026)» (PDF
+  // https://www.rechtsbuch.tg.ch/api/de/versions/3060/pdf_file) ändert nur Anhang 1; § 14 trägt dort noch die
+  // Fassung vom 25.11.2025 (48/2025). Das ist KEIN Beleg, dass die Werte 2027 gleich bleiben — der Regierungsrat
+  // ändert § 14 jedes Jahr Ende November/Anfang Dezember. Zudem kündigte der Kanton im Juni 2025 eine Ausweitung
+  // der IPV ab 2027 an; das TG KVG (RB 832.1) hat noch keine künftige Version. Nichts eingetragen.
   if (jahrVorbei(IPV_TG.jahr)) return orientierung('jahr');
   return orientierung('tgSteuerbetrag');
 }

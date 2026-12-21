@@ -55,12 +55,13 @@ export default {
         // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026) [gilt für text]
         betreuungsgutscheine: { titel: 'Buns da chüra (structura da di)', text: { sie: 'Blers vischnancas e chantuns reduceschan ils custs da la chüra extrafamigliara tenor l’entrada. Dumandai tar Vossa vischnanca per buns da chüra u plazzas subvenziunadas.', du: 'Blers vischnancas e chantuns reduceschan ils custs da la chüra extrafamigliara tenor l’entrada. Dumonda tar tia vischnanca per buns da chüra u plazzas subvenziunadas.' } },
         // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026) [gilt für text]
-        familienEL: { titel: 'Prestaziuns cumplementaras per famiglias', text: { sie: 'Ihr Wohnkanton kennt Ergänzungsleistungen für Familien mit knappem Einkommen. Ob und wie viel Sie erhalten, hängt von den Bedingungen des Kantons ab, etwa vom Alter der Kinder und vom Einkommen. Die offizielle Seite Ihres Kantons nennt sie.', du: 'Dein Wohnkanton kennt Ergänzungsleistungen für Familien mit knappem Einkommen. Ob und wie viel du erhältst, hängt von den Bedingungen des Kantons ab, etwa vom Alter der Kinder und vom Einkommen. Die offizielle Seite deines Kantons nennt sie.' } },
+        familienEL: { titel: 'Prestaziuns cumplementaras per famiglias', text: { sie: 'Voss chantun da domicil enconuscha prestaziuns cumplementaras per famiglias cun entradas modestas. Sche e quant che Vus survegnis, dependa da las cundiziuns dal chantun, per exempel da la vegliadetgna dals uffants, da las entradas, da la durada dal domicil en il chantun e dal status da dimora. La pagina uffiziala da Voss chantun las numna.', du: 'Tes chantun da domicil enconuscha prestaziuns cumplementaras per famiglias cun entradas modestas. Sche e quant che ti survegns, dependa da las cundiziuns dal chantun, per exempel da la vegliadetgna dals uffants, da las entradas, da la durada dal domicil en il chantun e dal status da dimora. La pagina uffiziala da tes chantun las numna.' } },
         // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026) [gilt für text]
         mutterschaftsbeihilfe: { titel: 'Agid da maternitad', text: { sie: 'Tscherts chantuns pajan, suenter la naschientscha e durant plirs mais, in agid per pudair tgirar sez Voss uffant pitschen, sche l’entrada na cuvra betg il basegn vital.', du: 'Tscherts chantuns pajan, suenter la naschientscha e durant plirs mais, in agid per pudair tgirar sez tes uffant pitschen, sche l’entrada na cuvra betg il basegn vital.' } },
         // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026) [gilt für text]
         kulturlegi: { titel: 'KulturLegi (Caritas)', text: { sie: 'La legitimaziun per pitschens budgets: almain 30% sconti sin millis purschidas en cultura, sport, furmaziun (p.ex. curs) e sanadad (p.ex. tractament dals dents). La purschida variescha tenor regiun — Vossa KulturLegi chantunala mussa tge che vala tar Vus.', du: 'La legitimaziun per pitschens budgets: almain 30% sconti sin millis purschidas en cultura, sport, furmaziun (p.ex. curs) e sanadad (p.ex. tractament dals dents). La purschida variescha tenor regiun — tia KulturLegi chantunala mussa tge che vala tar tai.' } },
-        rekaFerien: { titel: 'Vacanzas Reka per 200.–', text: 'Cun la KulturLegi pussibilitescha la Fundaziun Reka a famiglias e persunas sulettas pertutgadas da la povradad ina emna da vacanzas per circa 200 francs — abitaziun e viadi cun il traffic public inclus.' },
+        // TODO(rm): provisorisch — Gegenlese (Übersetzung aus de, 16.11.2026)
+        rekaFerien: { titel: 'Vacanzas Reka per 200.–', text: 'Famiglias cun uffants minorens e cun in budget stretg passentan in’emna da vacanzas en in’abitaziun da vacanzas Reka u en in albierg da giuventetgna per ina contribuziun da solidaritad da 200 francs; per geniturs sulets datti atgnas emnas da vacanzas favuraivlas.' },
       },
     },
     alleinerziehend: {
@@ -71,11 +72,12 @@ export default {
       berechtigungen: {
         alimente: { titel: 'Avanzament dals alimors & agid d’incasso', text: 'Sche las contribuziuns d’mantegniment n’arrivan betg, po la vischnanca las avanzar ed gidar a las incassar — uschia che l’uffant na resta betg senza.' },
         ipv: { titel: 'Reducziun da las premias (RIP)', text: 'Chasadas cun in sulet genitur han savens dretg sin in agid per las premias da la cassa da malsauns — per il genitur ed ils uffants.' },
-        familienzulagen: { titel: 'Supplements da famiglia', text: 'Supplements per uffants e da furmaziun per mintga uffant — recuperabels retroactivamain sche emblidads. Els suondan il genitur che lavura.' },
+        // TODO(rm): provisorisch — Gegenlese (aus aktuellem de neu übertragen, vorher veraltet, 16.11.2026)
+        familienzulagen: { titel: 'Supplements da famiglia', text: "Supplements per uffants e da furmaziun per mintga uffant — supplements emblidads pon vegnir pretendids fin tschintg onns enavos (ATSG Art. 24). Han omadus geniturs il dretg, fixescha la lescha ina successiun (FamZG Art. 7); senza activitad da gudogn datti els cun entradas bassas e senza prestaziuns cumplementaras (FamZG Art. 19)." },
         // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026) [gilt für text]
         betreuungsgutscheine: { titel: 'Buns da chüra (structura da di)', text: { sie: 'Blers vischnancas e chantuns reduceschan ils custs da la chüra extrafamigliara tenor l’entrada. Dumandai tar Vossa vischnanca per buns da chüra u plazzas subvenziunadas.', du: 'Blers vischnancas e chantuns reduceschan ils custs da la chüra extrafamigliara tenor l’entrada. Dumonda tar tia vischnanca per buns da chüra u plazzas subvenziunadas.' } },
         // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026) [gilt für text]
-        familienEL: { titel: 'Prestaziuns cumplementaras per famiglias', text: { sie: 'Ihr Wohnkanton kennt Ergänzungsleistungen für Familien mit knappem Einkommen. Ob und wie viel Sie erhalten, hängt von den Bedingungen des Kantons ab, etwa vom Alter der Kinder und vom Einkommen. Die offizielle Seite Ihres Kantons nennt sie.', du: 'Dein Wohnkanton kennt Ergänzungsleistungen für Familien mit knappem Einkommen. Ob und wie viel du erhältst, hängt von den Bedingungen des Kantons ab, etwa vom Alter der Kinder und vom Einkommen. Die offizielle Seite deines Kantons nennt sie.' } },
+        familienEL: { titel: 'Prestaziuns cumplementaras per famiglias', text: { sie: 'Voss chantun da domicil enconuscha prestaziuns cumplementaras per famiglias cun entradas modestas. Sche e quant che Vus survegnis, dependa da las cundiziuns dal chantun, per exempel da la vegliadetgna dals uffants, da las entradas, da la durada dal domicil en il chantun e dal status da dimora. La pagina uffiziala da Voss chantun las numna.', du: 'Tes chantun da domicil enconuscha prestaziuns cumplementaras per famiglias cun entradas modestas. Sche e quant che ti survegns, dependa da las cundiziuns dal chantun, per exempel da la vegliadetgna dals uffants, da las entradas, da la durada dal domicil en il chantun e dal status da dimora. La pagina uffiziala da tes chantun las numna.' } },
         // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026) [gilt für text]
         mutterschaftsbeihilfe: { titel: 'Agid da maternitad', text: { sie: 'Tscherts chantuns pajan, suenter la naschientscha e durant plirs mais, in agid per pudair tgirar sez Voss uffant pitschen, sche l’entrada na cuvra betg il basegn vital.', du: 'Tscherts chantuns pajan, suenter la naschientscha e durant plirs mais, in agid per pudair tgirar sez tes uffant pitschen, sche l’entrada na cuvra betg il basegn vital.' } },
         sozialhilfe: { titel: 'Agid social cumplementar', text: 'L’agid social renconuscha il basegn pli grond d’ina chasada cun in sulet genitur e po cumplettar in bass retgav.' },
@@ -91,7 +93,8 @@ export default {
         iv: { titel: 'Prestaziuns da l’AI', text: 'Reintegraziun avant la renta: mesiras professiunalas, meds auxiliars e sche necessari ina renta. S’annunziar baud quinta il pli.' },
         // TODO(rm): provisorisch — Gegenlese (Du-Fassung neu, K124, 24.09.2026) [gilt für text]
         hilflosenentschaedigung: { titel: 'Indemnisaziun per persunas impotentas', text: { sie: 'In import mensil sche Vus avais regularmain basegn d’agid en la vita da mintgadi — independent dal retgav.', du: 'In import mensil sche ti has regularmain basegn d’agid en la vita da mintgadi — independent dal retgav.' } },
-        el: { titel: 'Prestaziuns cumplementaras (PC)', text: 'Sche ina renta u in retgav na cuvran betg las custas da viver, cumpletteschan las PC. Quai è in dretg, betg cura.' },
+        // TODO(rm): provisorisch — Gegenlese (Übersetzung aus de, 16.11.2026)
+        el: { titel: 'Prestaziuns cumplementaras (PC)', text: 'Sche la renta AI u l’indemnisaziun per persunas impotentas na cuvran ensemen cun las ulteriuras entradas betg ils custs da viver, cumplettan las PC, sut ulteriuras cundiziuns (facultad, durada da dimora). Quai è in dretg, betg carezza.' },
         ipv: { titel: 'Reducziun da las premias (RIP)', text: 'Tgi che survegn PC survegn la premia quintada sco import forfetar — il pli aut la premia media chantunala. Quai n’è betg ina exoneraziun. Cun in bass retgav senza PC ha ins savens tuttina dretg sin in agid.' },
         steuern: { titel: 'Deducziuns fiscalas pervia da l’impediment', text: 'Las custas da malsogna ed impediment — chüra, meds auxiliars, viadis — pon vegnir deducidas dal retgav imponibel.' },
         serafe: { titel: 'Exoneraziun da la taxa da radio/televisiun', text: 'Tgi che survegn prestaziuns cumplementaras (PC) è exonerà da la taxa SERAFE sin dumonda — recuperabel retroactivamain.' },
@@ -121,8 +124,10 @@ export default {
       intro: 'Las emnas primaras portan cun sai termins silenzius e dretgs facils da perder — intgins pass fatgs baud spargnan lu problems pli tard.',
       berechtigungen: {
         kkErst: { titel: 'S’annunziar tar la cassa da malsauns', text: 'L’assicuranza da basa è obligatorica e sto vegnir concludida entaifer trais mais suenter l’arriv — la protecziun vala lura retroactivamain dapi l’emprim di.' },
-        bewilligung: { titel: 'Annunzia & permiss da dimora', text: 'Innert 14 Tagen bei der Wohngemeinde anmelden — wer eine Bewilligung braucht und hier arbeitet, schon vor dem ersten Arbeitstag. Die Aufenthaltsbewilligung folgt. Termins e documents varieschan tenor naziunalitad e chantun.' },
-        quellensteuer: { titel: 'Taglia a la funtauna', text: 'Ohne Niederlassungsbewilligung (C) wird die Steuer in der Regel direkt vom Lohn abgezogen — nicht aber bei Ehe mit einer Person mit Schweizer Bürgerrecht oder C-Bewilligung (DBG Art. 83). Abzüge lassen sich über eine nachträgliche ordentliche Veranlagung geltend machen: auf Antrag bis 31. März des Folgejahres, der Antrag ist endgültig (DBG Art. 89a, QStV Art. 10).' },
+        // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
+        bewilligung: { titel: 'Annunzia & permiss da dimora', text: "Innert 14 Tagen bei der Wohngemeinde anmelden — wer eine Bewilligung braucht und hier arbeitet, schon vor dem ersten Arbeitstag. Die Aufenthaltsbewilligung folgt. Fristen und Unterlagen unterscheiden sich je nach Nationalität und Kanton." },
+        // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
+        quellensteuer: { titel: 'Taglia a la funtauna', text: "Ohne Niederlassungsbewilligung (C) wird die Steuer in der Regel direkt vom Lohn abgezogen — nicht aber in rechtlich und tatsächlich ungetrennter Ehe mit einer Person mit Schweizer Bürgerrecht oder C-Bewilligung (DBG Art. 83). Abzüge lassen sich über eine nachträgliche ordentliche Veranlagung geltend machen: auf Antrag bis 31. März des Folgejahres (DBG Art. 89a, QStV Art. 10). Der Antrag ist endgültig (QStV Art. 10 Abs. 1) — er gilt auch für die Ehepartnerin oder den Ehepartner (DBG Art. 89a Abs. 2)." },
         ipv: { titel: 'Reducziun da premias (IPV)', text: 'Novs arrivads cun in bass u med entrada pon retschaiver agid dal chantun per las premias da la cassa da malsauns — gia l’emprim onn.' },
         mietzins: { titel: 'Agid per la pigiun', text: 'Intgins chantuns e vischnancas participeschan a la pigiun sch’ella grava fitg sin in modest entrada — da controllar suenter il transferiment.' },
       },
@@ -136,7 +141,8 @@ export default {
         stipendien: { titel: 'Stipendis & contribuziuns da furmaziun', text: { sie: 'Stipendis ed emprests chantunals sustegnan emprendissadi e studi — tenor Vossa entrada e quella da Voss geniturs, cun termins d’annunzia.', du: 'Stipendis ed emprests chantunals sustegnan emprendissadi e studi — tenor tes entrada e quel da tes geniturs, cun termins d’annunzia.' } },
         ipv: { titel: 'Reducziun da premias (IPV)', text: 'Giuvens creschids en furmaziun cun bass entrada han savens dretg sin agid per las premias da la cassa da malsauns — per sasezs.' },
         franchise: { titel: 'Tscherner la franchisa', text: 'Sut 26 onns è la premia pli bassa; cun paucas visitas medicinalas spargna ina franchisa pli auta dapli — da revair mintga atun.' },
-        ahv: { titel: 'Contribuziuns AVS & largias', text: 'Dapi l’onn suenter ils 20 onns èn ils contribuziuns AVS debitas era senza lavur — students senza activitad pajan il contribut minimal. Onns che mancan reduceschan la renta futura.' },
+        // TODO(rm): provisorisch — Gegenlese (Übersetzung aus de, 16.11.2026)
+        ahv: { titel: 'Contribuziuns AVS & largias', text: 'A partir da l’onn suenter il 20avel anniversari èn las contribuziuns AVS debitas, era senza lavur — persunas che studeschan senza activitad da gudogn pajan fin la fin da l’onn, en il qual ellas vegnan 25 onns, la contribuziun minimala. Onns che mancan reduceschan pli tard la renta.' },
         waisenrente: { titel: 'Renta d’orfen en furmaziun', text: 'Sch’in genitur è mort, cuntinuescha la renta d’orfen durant la furmaziun — fin 25 onns. I va facilmain emblidà ch’ella na finescha betg simplamain cun 18.' },
       },
     },
@@ -158,7 +164,8 @@ export default {
       berechtigungen: {
         // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026) [gilt für text]
         pensionierung: { titel: 'Transiziun en la pensiun', text: { sie: 'Stais Vus prest da pensiun? L’annunzia a l’AVS, la tscherna tranter renta u chapital da la cassa da pensiun ed il retratg spustà da la 3. columna ston vegnir decidids baud — l’access guidà mussa ils pass e las scadenzas.', du: 'Stas ti prest da pensiun? L’annunzia a l’AVS, la tscherna tranter renta u chapital da la cassa da pensiun ed il retratg spustà da la 3. columna ston vegnir decidids baud — l’access guidà mussa ils pass e las scadenzas.' } },
-        el: { titel: 'Prestaziuns cumplementaras (PC)', text: 'Sche la renta da l’AVS na cuvra betg ils cuosts da viver e la pigiun, cumpletteschan las PC quella. In dretg, betg carezza.' },
+        // TODO(rm): provisorisch — Gegenlese (Übersetzung aus de, 16.11.2026)
+        el: { titel: 'Prestaziuns cumplementaras (PC)', text: 'Sche la renta AVS na cuvra betg ils custs da viver e la pigiun, cumplettan las PC quella, sut ulteriuras cundiziuns (facultad, durada da dimora). In dretg, betg carezza.' },
         ipv: { titel: 'Reducziun da premias (IPV)', text: 'Pensiunads cun bass entrada — e tuts cun prestaziuns cumplementaras — pon laschar gidar il chantun a pajar las premias da la cassa da malsauns.' },
         hilflosenentschaedigung: { titel: 'Indemnisaziun per impotenza', text: 'In import mensil sche ti dovras regularmain agid en il mintgadi — independent da l’entrada e separà da las PC.' },
         steuern: { titel: 'Deducziuns en la vegliadetgna', text: 'Cuosts da malsogna, tgira ed impediment pon vegnir deducids da l’entrada taxabla — igl è utigl da tegnair las quittanzas durant l’onn.' },
@@ -178,7 +185,8 @@ export default {
         ipv: { titel: 'Reducziun da premias (IPV)', text: 'In pli bass entrada avra savens in nov dretg sin agid per las premias da la cassa da malsauns — dumandar danovamain tar il chantun, betg spetgar.' },
         sozialhilfe: { titel: 'Agid social (era suenter la fin dals dretgs)', text: 'Sche las indemnisaziuns èn exauridas, po l’agid social surpuntar la largia. In dretg, betg carezza — e separà da l’URC.' },
         franchise: { titel: 'Controllar la franchisa', text: 'Cun in pli bass entrada po ina franchisa bassa esser pli segira, ina auta pli favuraivla sche ins va darar tar il medi — controllar mintg’atun.' },
-        steuern: { titel: 'Taglias cun in pli bass entrada', text: 'Las indemnisaziuns da dischoccupaziun èn taxablas, ma in pli bass entrada annual munta per ordinari main taglias — la taglia a la funtauna è savens rembursabla.' },
+        // TODO(rm): provisorisch — Gegenlese (Kapitel 5 nachgeführt, 16.11.2026)
+        steuern: { titel: 'Taglias cun in pli bass entrada', text: "Las indemnisaziuns da dischoccupaziun èn taxablas, ma ina entrada annuala pli bassa munta per ordinari main taglias. Tgi che vegn taxà a la funtauna, a quel deducescha la cassa da dischoccupaziun la taglia a la funtauna era da l’indemnisaziun (DBG Art. 84 al. 2 lit. b). Sch’i è vegnì deducì memia bler, po vegnir dumandada fin ils 31 da mars da l’onn suandant ina taxaziun ordinaria posteriura (DBG Art. 89a al. 3). Ella vala lura era per ils onns suandants, uschè ditg che la taglia a la funtauna fiss debita (DBG Art. 89a al. 5 cun Art. 89 al. 5); la dumonda na po betg vegnir retratga (QStV Art. 10 al. 1). Per la taglia chantunala e communala valan las reglas dal chantun." },
       },
     },
     // TODO(rm): provisorisch, von Muttersprachler:in gegenlesen.
@@ -204,7 +212,8 @@ export default {
       intro: 'Suenter la mort d’in genitur han ils uffants dretgs clers che van facilmain a perder en in temp grev — ina renta d’orfen, e sustegn cumplementar sch’ella na tanscha betg.',
       berechtigungen: {
         waisenrente: { titel: 'Renta d’orfen (AVS/AI)', text: 'In uffant che ha pers in genitur retschaiva ina renta mensila — fin 18 onns, u 25 en furmaziun. Ella vegn dumandada tar la cassa da cumpensaziun.' },
-        el: { titel: 'Prestaziuns cumplementaras (PC)', text: 'Sche la renta d’orfen na cuvra betg ils cuosts da viver, pon las PC cumplettar — era per uffants e giuvenils en furmaziun. In dretg, betg carezza.' },
+        // TODO(rm): provisorisch — Gegenlese (Übersetzung aus de, 16.11.2026)
+        el: { titel: 'Prestaziuns cumplementaras (PC)', text: 'Sche la renta d’orfen na cuvra betg ils custs da viver, pon las PC cumplettar — era per uffants e persunas giuvnas en furmaziun, sut ulteriuras cundiziuns (facultad, durada da dimora). In dretg, betg carezza.' },
         stipendien: { titel: 'Stipendis', text: 'Ultra da la renta d’orfen pon stipendis chantunals sustegnair ina furmaziun u studi — controllar en parallel, cun agens termins.' },
         steuern: { titel: 'Facilitaziun fiscala', text: 'Il genitur survivent po far valair la tarifa parentala e las deducziuns per uffants; era tscherts cuosts en connex cun la mort pon sbassar la taglia.' },
       },
@@ -213,7 +222,7 @@ export default {
   // TODO(rm): provisorischer DE-Fallback für zusatzWechsel — sauberes Romanisch nachziehen.
   zusatzWechsel: {
     title: 'Zusatzversicherung wechseln',
-    intro: 'Die Zusatzversicherung ist getrennt von der Grundversicherung — eigene Regeln, eigene Fristen. Ein ruhiger Weg in vier Schritten.',
+    intro: 'Die Zusatzversicherung ist getrennt von der Grundversicherung — eigene Regeln, eigene Fristen. Vier Schritte: prüfen, Aufnahme abwarten, kündigen, Frist notieren.',
     // TODO(rm): DE-Fallback — Sie-Fassung aus de übernommen (K124, 24.09.2026)
     step1Title: { sie: '1 · Welche Zusatz haben Sie?', du: '1 · Welche Zusatz hast du?' },
     // TODO(rm): DE-Fallback — Sie-Fassung aus de übernommen (K124, 24.09.2026)
@@ -240,7 +249,7 @@ export default {
     step3Link: 'Zu den Briefvorlagen',
     step4Title: '4 · Frist sichern',
     // TODO(rm): DE-Fallback — Sie-Fassung aus de übernommen (K124, 24.09.2026)
-    step4Text: { sie: 'Viele Zusatzversicherungen kündigt man 3 Monate aufs Jahresende — also bis Ende September {year}. Prüfen Sie die genaue Frist in Ihrer Police.', du: 'Viele Zusatzversicherungen kündigt man 3 Monate aufs Jahresende — also bis Ende September {year}. Prüfe die genaue Frist in deiner Police.' },
+    step4Text: { sie: 'Viele Zusatzversicherungen kündigt man 3 Monate aufs Jahresende; die Kündigung muss dann bis Ende September {year} eingegangen sein. Vor Ende des dritten Vertragsjahres geht das nur, wenn Ihre Police es erlaubt (VVG Art. 35a). Prüfen Sie die genaue Frist in Ihrer Police.', du: 'Viele Zusatzversicherungen kündigt man 3 Monate aufs Jahresende; die Kündigung muss dann bis Ende September {year} eingegangen sein. Vor Ende des dritten Vertragsjahres geht das nur, wenn deine Police es erlaubt (VVG Art. 35a). Prüfe die genaue Frist in deiner Police.' },
     step4Button: 'Termin «Desdir l’assicuranza supplementara» en il chalender ({date})',
     step4Done: 'Im Kalender notiert.',
     step4CalendarLink: 'Zum Kalender',
@@ -249,50 +258,66 @@ export default {
     footerFrist: { sie: 'Die Kündigungsfrist steht in Ihrer Police — sie kann von der Faustregel abweichen.', du: 'Die Kündigungsfrist steht in deiner Police — sie kann von der Faustregel abweichen.' },
     reminderTitle: 'Zusatzversicherung kündigen — Frist',
     // TODO(rm): DE-Fallback — Sie-Fassung aus de übernommen (K124, 24.09.2026)
-    reminderNotes: { sie: 'Ordentliche Kündigung der Zusatzversicherung (oft 3 Monate aufs Jahresende). Erst kündigen, wenn die neue Zusatzversicherung Sie aufgenommen hat. Genaue Frist in der Police prüfen.', du: 'Ordentliche Kündigung der Zusatzversicherung (oft 3 Monate aufs Jahresende). Erst kündigen, wenn die neue Zusatzversicherung dich aufgenommen hat. Genaue Frist in der Police prüfen.' },
+    reminderNotes: { sie: 'Ordentliche Kündigung der Zusatzversicherung (oft 3 Monate aufs Jahresende, muss dann eingegangen sein). Vor Ende des dritten Vertragsjahres nur, wenn die Police es erlaubt. Erst kündigen, wenn die neue Zusatzversicherung Sie aufgenommen hat. Genaue Frist in der Police prüfen.', du: 'Ordentliche Kündigung der Zusatzversicherung (oft 3 Monate aufs Jahresende, muss dann eingegangen sein). Vor Ende des dritten Vertragsjahres nur, wenn die Police es erlaubt. Erst kündigen, wenn die neue Zusatzversicherung dich aufgenommen hat. Genaue Frist in der Police prüfen.' },
   },
   // TODO(rm): provisorischer DE-Fallback für umzug — sauberes Romanisch nachziehen.
   umzug: {
-    // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
-    fristVorbei: { sie: 'Die 14 Tage waren am {date} vorbei. Melden Sie sich trotzdem sofort an — die Gemeinde sagt, was nun gilt.', du: 'Die 14 Tage waren am {date} vorbei. Melde dich trotzdem sofort an — die Gemeinde sagt, was nun gilt.' },
-    // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
-    fristHinweis: 'Anmelden bis spätestens {date} — 14 Tage nach dem Umzug (RHG Art. 11).',
-    // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
-    fristLabel: 'Umzugsdatum',
-    quelle: 'Quellen: [[RHG Art. 11|https://www.fedlex.admin.ch/eli/cc/2006/619/de#art_11]], [[OR Art. 266c|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_266_c]] (geprüft im September 2026).',
-    title: 'Umzug',
-    intro: 'Ein Umzug zieht viele kleine Schritte nach sich. Hier der ruhige Überblick — Adresse, Gemeinde, alte Wohnung. Eines nach dem anderen.',
-    step1Title: '1 · Neue Adresse',
-    step1Known: 'Erfasst: {address}. Stimmt sie noch?',
-    // TODO(rm): DE-Fallback — Sie-Fassung aus de übernommen (K124, 24.09.2026)
-    step1Note: { sie: 'Noch keine Adresse erfasst. Tragen Sie sie im Kapitel Wohnen ein — dann setzt sie sich überall richtig ein.', du: 'Noch keine Adresse erfasst. Trag sie im Kapitel Wohnen ein — dann setzt sie sich überall richtig ein.' },
-    step1Link: 'Adresse im Kapitel Wohnen',
-    step2Title: '2 · Bei der Gemeinde an- und abmelden',
-    typeLabel: 'Welche Art Umzug ist das?',
-    typeGemeinde: 'In derselben Gemeinde',
-    typeKanton: 'Andere Gemeinde, gleicher Kanton',
-    typeExtra: 'In einen anderen Kanton',
-    // TODO(rm): DE-Fallback — Sie-Fassung aus de übernommen (K124, 24.09.2026)
-    step2Text: { sie: 'In der Schweiz melden Sie sich innert 14 Tagen nach dem Umzug bei der neuen Gemeinde an und bei der alten ab. Nehmen Sie Ausweis und Mietvertrag mit.', du: 'In der Schweiz meldest du dich innert 14 Tagen nach dem Umzug bei der neuen Gemeinde an und bei der alten ab. Nimm Ausweis und Mietvertrag mit.' },
-    // TODO(rm): DE-Fallback — Sie-Fassung aus de übernommen (K124, 24.09.2026)
-    step2Text_gemeinde: { sie: 'Sie bleiben in derselben Gemeinde — eine richtige Ab- und Anmeldung entfällt. Melden Sie nur Ihre neue Adresse der Einwohnerkontrolle, innert 14 Tagen. Nehmen Sie Ausweis und Mietvertrag mit.', du: 'Du bleibst in derselben Gemeinde — eine richtige Ab- und Anmeldung entfällt. Melde nur deine neue Adresse der Einwohnerkontrolle, innert 14 Tagen. Nimm Ausweis und Mietvertrag mit.' },
-    // TODO(rm): DE-Fallback — Sie-Fassung aus de übernommen (K124, 24.09.2026)
-    step2Text_kanton: { sie: 'Sie wechseln die Gemeinde im selben Kanton: bei der alten Gemeinde abmelden, bei der neuen anmelden — innert 14 Tagen. Nehmen Sie Ausweis und Mietvertrag mit.', du: 'Du wechselst die Gemeinde im selben Kanton: bei der alten Gemeinde abmelden, bei der neuen anmelden — innert 14 Tagen. Nimm Ausweis und Mietvertrag mit.' },
-    // TODO(rm): DE-Fallback — Sie-Fassung aus de übernommen (K124, 24.09.2026)
-    step2Text_extra: { sie: 'Sie ziehen in einen anderen Kanton: bei der alten Gemeinde abmelden, im neuen Kanton anmelden — innert 14 Tagen. Nehmen Sie Ausweis und Mietvertrag mit.', du: 'Du ziehst in einen anderen Kanton: bei der alten Gemeinde abmelden, im neuen Kanton anmelden — innert 14 Tagen. Nimm Ausweis und Mietvertrag mit.' },
-    changes_gemeinde: 'Kanton, Steueramt und Krankenkassen-Prämienregion bleiben gleich — ausser der Adresse ändert sich wenig.',
-    // TODO(rm): DE-Fallback — Sie-Fassung aus de übernommen (K124, 24.09.2026)
-    changes_kanton: { sie: 'Der Kanton bleibt, aber die neue Gemeinde kann einen anderen Steuerfuss haben, und Ihre Krankenkassen-Prämienregion kann sich ändern. Beides lohnt sich zu prüfen.', du: 'Der Kanton bleibt, aber die neue Gemeinde kann einen anderen Steuerfuss haben, und deine Krankenkassen-Prämienregion kann sich ändern. Beides lohnt sich zu prüfen.' },
-    // TODO(rm): DE-Fallback — Sie-Fassung aus de übernommen (K124, 24.09.2026)
-    changes_extra: { sie: 'Ein anderer Kanton bedeutet neue kantonale Steuern, oft eine andere Krankenkassen-Prämie (neue Region) und das Ummelden von Fahrzeugen und Kontrollschildern. Prüfen Sie Prämie und Steuern für den neuen Kanton.', du: 'Ein anderer Kanton bedeutet neue kantonale Steuern, oft eine andere Krankenkassen-Prämie (neue Region) und das Ummelden von Fahrzeugen und Kontrollschildern. Prüf Prämie und Steuern für den neuen Kanton.' },
-    changesLinkPraemien: 'Krankenkassen-Prämie prüfen',
-    changesLinkTax: 'Steuern ansehen',
+    // TODO(rm): provisorisch — Gegenlese (Kapitel Umzug aus de übertragen, 16.11.2026)
+    fristVorbei: { sie: 'Ils 14 dis èn passads ils {date}. S’annunziai tuttina immediat — la vischnanca di, tge che vala ussa.', du: 'Ils 14 dis èn passads ils {date}. S’annunzia tuttina immediat — la vischnanca di, tge che vala ussa.' },
+    // TODO(rm): provisorisch — Gegenlese (Kapitel Umzug aus de übertragen, 16.11.2026)
+    fristHinweis: 'S’annunziar il pli tard fin ils {date} — 14 dis suenter la midada d’abitaziun (Lescha davart l’armonisaziun dals registers, RHG Art. 11).',
+    // TODO(rm): provisorisch — Gegenlese (Kapitel Umzug aus de übertragen, 16.11.2026)
+    fristLabel: 'Data da la midada d’abitaziun',
+    // TODO(rm): provisorisch — Quellenzeile deutsch wie de (fedlex ohne rm), Lücke gegenüber de geschlossen (16.11.2026)
+    quelle: 'Quellen: [[RHG Art. 11|https://www.fedlex.admin.ch/eli/cc/2006/619/de#art_11]], [[OR Art. 266c|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_266_c]], [[AIG Art. 37|https://www.fedlex.admin.ch/eli/cc/2007/758/de#art_37]] (geprüft im September 2026).',
+    // TODO(rm): provisorisch — Gegenlese (Übersetzung aus de, 16.11.2026)
+    title: 'Midada d’abitaziun',
+    // TODO(rm): provisorisch — Gegenlese (Kapitel Umzug aus de übertragen, 16.11.2026)
+    intro: 'Ina midada d’abitaziun porta cun sai blers pass pitschens. Qua la survista quieta — adressa, vischnanca, abitaziun veglia. Ina chaussa suenter l’autra.',
+    // TODO(rm): provisorisch — Gegenlese (Kapitel Umzug aus de übertragen, 16.11.2026)
+    step1Title: '1 · Nova adressa',
+    // TODO(rm): provisorisch — Gegenlese (Kapitel Umzug aus de übertragen, 16.11.2026)
+    step1Known: 'Registrà: {address}. È ella anc gista?',
+    // TODO(rm): provisorisch — Gegenlese (Kapitel Umzug aus de übertragen, 16.11.2026)
+    step1Note: { sie: 'Anc nagina adressa registrada. Inscrivai ella en il chapitel Abitar — lura vegn ella inserida dapertut correctamain.', du: 'Anc nagina adressa registrada. Inscriva ella en il chapitel Abitar — lura vegn ella inserida dapertut correctamain.' },
+    // TODO(rm): provisorisch — Gegenlese (Kapitel Umzug aus de übertragen, 16.11.2026)
+    step1Link: 'Adressa en il chapitel Abitar',
+    // TODO(rm): provisorisch — Gegenlese (Kapitel Umzug aus de übertragen, 16.11.2026)
+    step2Title: '2 · S’annunziar e s’annunziar giu tar la vischnanca',
+    // TODO(rm): provisorisch — Gegenlese (Kapitel Umzug aus de übertragen, 16.11.2026)
+    typeLabel: 'Tge gener da midada d’abitaziun è quai?',
+    // TODO(rm): provisorisch — Gegenlese (Kapitel Umzug aus de übertragen, 16.11.2026)
+    typeGemeinde: 'En la medema vischnanca',
+    // TODO(rm): provisorisch — Gegenlese (Kapitel Umzug aus de übertragen, 16.11.2026)
+    typeKanton: 'Autra vischnanca, medem chantun',
+    // TODO(rm): provisorisch — Gegenlese (Kapitel Umzug aus de übertragen, 16.11.2026)
+    typeExtra: 'En in auter chantun',
+    // TODO(rm): provisorisch — Gegenlese (Kapitel Umzug aus de übertragen, 16.11.2026)
+    step2Text: { sie: 'En Svizra As annunziais Vus entaifer 14 dis suenter la midada d’abitaziun tar la nova vischnanca ed As annunziais giu tar la veglia. Prendai cun Vus il document d’identitad ed il contract da locaziun.', du: 'En Svizra t’annunzias ti entaifer 14 dis suenter la midada d’abitaziun tar la nova vischnanca e t’annunzias giu tar la veglia. Prenda cun tai il document d’identitad ed il contract da locaziun.' },
+    // TODO(rm): provisorisch — Gegenlese (Kapitel Umzug aus de übertragen, 16.11.2026)
+    step2Text_gemeinde: { sie: 'Vus restais en la medema vischnanca — ina vaira annunzia ed annunzia giu croda davent. Annunziai mo Vossa nova adressa a la controlla dals abitants, entaifer 14 dis. Prendai cun Vus il document d’identitad ed il contract da locaziun.', du: 'Ti restas en la medema vischnanca — ina vaira annunzia ed annunzia giu croda davent. Annunzia mo tia nova adressa a la controlla dals abitants, entaifer 14 dis. Prenda cun tai il document d’identitad ed il contract da locaziun.' },
+    // TODO(rm): provisorisch — Gegenlese (Kapitel Umzug aus de übertragen, 16.11.2026)
+    step2Text_kanton: { sie: 'Vus midais la vischnanca en il medem chantun: s’annunziar giu tar la vischnanca veglia, s’annunziar tar la nova — entaifer 14 dis. Prendai cun Vus il document d’identitad ed il contract da locaziun.', du: 'Ti midas la vischnanca en il medem chantun: s’annunziar giu tar la vischnanca veglia, s’annunziar tar la nova — entaifer 14 dis. Prenda cun tai il document d’identitad ed il contract da locaziun.' },
+    // TODO(rm): provisorisch — Gegenlese (Kapitel Umzug aus de übertragen, 16.11.2026)
+    step2Text_extra: { sie: 'Vus midais en in auter chantun: s’annunziar giu tar la vischnanca veglia, s’annunziar en il nov chantun — entaifer 14 dis. Prendai cun Vus il document d’identitad ed il contract da locaziun. Sche Vus avais in permiss da dimora curta u in permiss da dimora (L u B), dovra la midada en in auter chantun ordavant ina permissiun dal nov chantun (Lescha davart ils esters e l’integraziun, AIG Art. 37).', du: 'Ti midas en in auter chantun: s’annunziar giu tar la vischnanca veglia, s’annunziar en il nov chantun — entaifer 14 dis. Prenda cun tai il document d’identitad ed il contract da locaziun. Sche ti has in permiss da dimora curta u in permiss da dimora (L u B), dovra la midada en in auter chantun ordavant ina permissiun dal nov chantun (Lescha davart ils esters e l’integraziun, AIG Art. 37).' },
+    // TODO(rm): provisorisch — Gegenlese (Kapitel Umzug aus de übertragen, 16.11.2026)
+    changes_gemeinde: 'Chantun, uffizi da taglia e regiun da premias da la cassa da malsauns restan ils medems — ultra da l’adressa sa mida pauc.',
+    // TODO(rm): provisorisch — Gegenlese (Kapitel Umzug aus de übertragen, 16.11.2026)
+    changes_kanton: { sie: 'Il chantun resta, ma la nova vischnanca po avair in auter pe da taglia, e Vossa regiun da premias da la cassa da malsauns po sa midar. Omaduas chaussas valan la paina da controllar.', du: 'Il chantun resta, ma la nova vischnanca po avair in auter pe da taglia, e tia regiun da premias da la cassa da malsauns po sa midar. Omaduas chaussas valan la paina da controllar.' },
+    // TODO(rm): provisorisch — Gegenlese (Kapitel Umzug aus de übertragen, 16.11.2026)
+    changes_extra: { sie: 'In auter chantun munta novas taglias chantunalas, savens in’autra premia da la cassa da malsauns (nova regiun) e l’annunzia nova da vehichels e da numers da controlla. Controllai la premia e las taglias per il nov chantun.', du: 'In auter chantun munta novas taglias chantunalas, savens in’autra premia da la cassa da malsauns (nova regiun) e l’annunzia nova da vehichels e da numers da controlla. Controllescha la premia e las taglias per il nov chantun.' },
+    // TODO(rm): provisorisch — Gegenlese (Kapitel Umzug aus de übertragen, 16.11.2026)
+    changesLinkPraemien: 'Controllar la premia da la cassa da malsauns',
+    // TODO(rm): provisorisch — Gegenlese (Kapitel Umzug aus de übertragen, 16.11.2026)
+    changesLinkTax: 'Guardar las taglias',
     linkMietzins: 'Verifitgar ils contributs da fittanza',
     linkAddressChange: 'Crear ina brev da midada d’adressa',
     linkKkErst: 'Nov en Svizra? Cassa da malsauns per l’emprima giada',
     step2Button: 'Termin «Annunzia a la vischnanca» en il chalender ({date})',
-    step2Done: 'Im Kalender notiert.',
-    step2CalendarLink: 'Zum Kalender',
+    // TODO(rm): provisorisch — Gegenlese (Kapitel Umzug aus de übertragen, 16.11.2026)
+    step2Done: 'Notà en il chalender.',
+    // TODO(rm): provisorisch — Gegenlese (Kapitel Umzug aus de übertragen, 16.11.2026)
+    step2CalendarLink: 'Al chalender',
     // rm ungeprüft F5
     fristKarteTitel: 'Annunzia a la vischnanca',
     // rm ungeprüft F5
@@ -305,40 +330,54 @@ export default {
     passNachfuehren: 'Actualisar',
     // rm ungeprüft F5
     passKuendigen: 'Desdir',
-    reminderTitle: 'Bei der neuen Gemeinde anmelden',
-    reminderNotes: 'Innert 14 Tagen nach dem Umzug bei der neuen Gemeinde anmelden (und bei der alten abmelden). Ausweis und Mietvertrag mitnehmen.',
-    step3Title: '3 · Adresse überall nachführen',
-    // TODO(rm): DE-Fallback — Sie-Fassung aus de übernommen (K124, 24.09.2026)
-    step3Text: { sie: 'Diese Stellen sollten Ihre neue Adresse kennen:', du: 'Diese Stellen sollten deine neue Adresse kennen:' },
-    step3Post: 'Post — Nachsendeauftrag einrichten',
-    step3Kk: 'Krankenkasse',
-    step3Employer: 'Arbeitgeber',
-    step3Ahv: 'Ausgleichskasse / AHV',
-    step3Tax: 'Steueramt',
-    step3Insurance: 'Weitere Versicherungen (Hausrat, Haftpflicht, Auto)',
-    step3Bank: 'Bank & Karten',
-    step3Subs: 'Abos, Vereine, Ärztin/Arzt',
+    // TODO(rm): provisorisch — Gegenlese (Kapitel Umzug aus de übertragen, 16.11.2026)
+    reminderTitle: 'S’annunziar tar la nova vischnanca',
+    // TODO(rm): provisorisch — Gegenlese (Kapitel Umzug aus de übertragen, 16.11.2026)
+    reminderNotes: 'S’annunziar entaifer 14 dis suenter la midada d’abitaziun tar la nova vischnanca (e s’annunziar giu tar la veglia). Prender cun sai il document d’identitad ed il contract da locaziun.',
+    // TODO(rm): provisorisch — Gegenlese (Kapitel Umzug aus de übertragen, 16.11.2026)
+    step3Title: '3 · Actualisar l’adressa dapertut',
+    // TODO(rm): provisorisch — Gegenlese (Kapitel Umzug aus de übertragen, 16.11.2026)
+    step3Text: { sie: 'Quests posts duessan enconuscher Vossa nova adressa:', du: 'Quests posts duessan enconuscher tia nova adressa:' },
+    // TODO(rm): provisorisch — Gegenlese (Kapitel Umzug aus de übertragen, 16.11.2026)
+    step3Post: 'Posta — endrizzar in urden da renviament',
+    // TODO(rm): provisorisch — Gegenlese (Kapitel Umzug aus de übertragen, 16.11.2026)
+    step3Kk: 'Cassa da malsauns',
+    // TODO(rm): provisorisch — Gegenlese (Kapitel Umzug aus de übertragen, 16.11.2026)
+    step3Employer: 'Patrun u patruna',
+    // TODO(rm): provisorisch — Gegenlese (Kapitel Umzug aus de übertragen, 16.11.2026)
+    step3Ahv: 'Cassa da cumpensaziun / AVS',
+    // TODO(rm): provisorisch — Gegenlese (Kapitel Umzug aus de übertragen, 16.11.2026)
+    step3Tax: 'Uffizi da taglia',
+    // TODO(rm): provisorisch — Gegenlese (Kapitel Umzug aus de übertragen, 16.11.2026)
+    step3Insurance: 'Ulteriuras assicuranzas (inventari da chasa, responsabladad civila, auto)',
+    // TODO(rm): provisorisch — Gegenlese (Kapitel Umzug aus de übertragen, 16.11.2026)
+    step3Bank: 'Banca & cartas',
+    // TODO(rm): provisorisch — Gegenlese (Kapitel Umzug aus de übertragen, 16.11.2026)
+    step3Subs: 'Abunaments, uniuns, medica/medi',
     step3Add: 'notar',
     step3Added: 'notà',
     step3AddAll: 'Agiuntar tut a la glista',
     step3TodoPrefix: 'Midar adressa:',
-    step4Title: '4 · Alte Wohnung kündigen',
-    // TODO(rm): DE-Fallback — Sie-Fassung aus de übernommen (K124, 24.09.2026)
-    step4Text: { sie: 'Falls Sie zur Miete wohnen: kündigen Sie die alte Wohnung fristgerecht. Eine Vorlage finden Sie bei den Briefvorlagen.', du: 'Falls du zur Miete wohnst: kündige die alte Wohnung fristgerecht. Eine Vorlage findest du bei den Briefvorlagen.' },
-    step4Link: 'Zur Mietkündigung',
-    // TODO(rm): DE-Fallback — Sie-Fassung aus de übernommen (K124, 24.09.2026)
-    footerFrist: { sie: 'Die 14-Tage-Frist ist eine Orientierung — manche Gemeinden handhaben sie etwas anders. Fragen Sie im Zweifel bei Ihrer Gemeinde nach.', du: 'Die 14-Tage-Frist ist eine Orientierung — manche Gemeinden handhaben sie etwas anders. Frag im Zweifel bei deiner Gemeinde nach.' },
+    // TODO(rm): provisorisch — Gegenlese (Kapitel Umzug aus de übertragen, 16.11.2026)
+    step4Title: '4 · Desdir l’abitaziun veglia',
+    // TODO(rm): provisorisch — Gegenlese (Kapitel Umzug aus de übertragen, 16.11.2026)
+    step4Text: { sie: 'Sche Vus abitais a fit, stuais Vus desdir l’abitaziun veglia a temp. In model chattais Vus tar ils models da brevs.', du: 'Sche ti abitas a fit, stos ti desdir l’abitaziun veglia a temp. In model chattas ti tar ils models da brevs.' },
+    // TODO(rm): provisorisch — Gegenlese (Kapitel Umzug aus de übertragen, 16.11.2026)
+    step4Link: 'A la disditga da l’abitaziun',
+    // TODO(rm): provisorisch — Gegenlese (Kapitel Umzug aus de übertragen, 16.11.2026)
+    footerFrist: { sie: 'Il termin da 14 dis prescriva il dretg federal (RHG Art. 11); co che l’annunzia funcziunescha exactamain, reglan chantun e vischnanca. En cas da dubi dumandai là.', du: 'Ils 14 dis prescriva il dretg federal (RHG Art. 11); co che l’annunzia funcziunescha exactamain, reglescha tia vischnanca. En cas da dubi dumonda là.' },
   },
   // TODO(rm): provisorischer DE-Fallback für unfallKrankheit — sauberes Romanisch nachziehen.
   unfallKrankheit: {
     quelle: 'Quellen: [[UVG Art. 45|https://www.fedlex.admin.ch/eli/cc/1982/1676_1676_1676/de#art_45]], [[KVG Art. 8|https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de#art_8]] (geprüft im September 2026).',
     title: 'Unfall oder Krankheit — was tun?',
-    intro: 'Wenn etwas passiert, zählt zuerst die Hilfe — dann die Administration. Hier der ruhige Überblick: Notfall, wer zahlt, Arbeitsunfähigkeit, Belege.',
+    intro: 'Wenn etwas passiert, zählt zuerst die Hilfe — dann die Administration. Hier der Überblick: Notfall, wer zahlt, Arbeitsunfähigkeit, Belege.',
     step1Title: '1 · Im Notfall zuerst',
     step1Text: 'Bei ernster Gefahr sofort anrufen:',
     num_sani: 'Sanität (Ambulanz)',
     num_rega: 'Rega (Luftrettung)',
     num_tox: 'Tox Info (Vergiftungen)',
+    num_polizei: 'Polizei',
     num_euro: 'Notruf (allgemein, auch aus dem Ausland)',
     step1Note: 'Diese App ist Orientierung, kein Ersatz für den Notruf.',
     // TODO(rm): DE-Fallback — Sie-Fassung aus de übernommen (K124, 24.09.2026)
@@ -347,7 +386,7 @@ export default {
     step2Intro: 'In der Schweiz hängt das davon ab, ob es ein Unfall oder eine Krankheit war:',
     step2UnfallTitle: 'Bei einem Unfall',
     // TODO(rm): DE-Fallback — Sie-Fassung aus de übernommen (K124, 24.09.2026)
-    step2UnfallText: { sie: 'Über die Unfallversicherung (UVG). Wer angestellt ist und mind. 8 Std./Woche arbeitet, ist über den Arbeitgeber versichert (auch in der Freizeit) — melden Sie den Unfall dem Arbeitgeber, er meldet ihn der Unfallversicherung (z.B. Suva). Selbständige, Nicht-Erwerbstätige oder unter 8 Std.: der Unfall muss in der Krankenkasse eingeschlossen sein.', du: 'Über die Unfallversicherung (UVG). Wer angestellt ist und mind. 8 Std./Woche arbeitet, ist über den Arbeitgeber versichert (auch in der Freizeit) — melde den Unfall dem Arbeitgeber, er meldet ihn der Unfallversicherung (z.B. Suva). Selbständige, Nicht-Erwerbstätige oder unter 8 Std.: der Unfall muss in der Krankenkasse eingeschlossen sein.' },
+    step2UnfallText: { sie: 'Über die Unfallversicherung (UVG). Als angestellte Person sind Sie über Ihre Arbeitgeberin oder Ihren Arbeitgeber gegen Berufsunfälle versichert; arbeiten Sie bei derselben Arbeitgeberin oder demselben Arbeitgeber mindestens 8 Std./Woche, auch in der Freizeit (UVV Art. 13 Abs. 1) — melden Sie den Unfall dort, die Meldung an die Unfallversicherung (z. B. Suva) macht die Arbeitgeberin oder der Arbeitgeber. Unter 8 Std. gilt der Arbeitsweg als Berufsunfall, Unfälle in der Freizeit sind dann nicht obligatorisch über die Arbeitsstelle versichert (UVV Art. 13 Abs. 2; UVG Art. 8 Abs. 2). Für Freizeitunfälle unter 8 Std. sowie für Selbständige und Nicht-Erwerbstätige deckt die Krankenkasse den Unfall — die Unfalldeckung dort darum nicht sistieren (KVG Art. 8 Abs. 1). Ausnahme: Wer arbeitslos ist und Arbeitslosenentschädigung bezieht oder die Voraussetzungen dafür erfüllt, ist obligatorisch bei der Suva gegen Unfall versichert (UVG Art. 1a Abs. 1 Bst. b, Art. 66 Abs. 3bis). Diese Deckung endet mit dem 31. Tag nach dem letzten Anspruch oder Bezug (UVG Art. 3 Abs. 2) — dann den Unfall wieder in der Krankenkasse einschliessen.', du: 'Über die Unfallversicherung (UVG). Als angestellte Person bist du über deine Arbeitgeberin oder deinen Arbeitgeber gegen Berufsunfälle versichert; arbeitest du bei derselben Arbeitgeberin oder demselben Arbeitgeber mindestens 8 Std./Woche, auch in der Freizeit (UVV Art. 13 Abs. 1) — melde den Unfall dort, die Meldung an die Unfallversicherung (z. B. Suva) macht die Arbeitgeberin oder der Arbeitgeber. Unter 8 Std. gilt der Arbeitsweg als Berufsunfall, Unfälle in der Freizeit sind dann nicht obligatorisch über die Arbeitsstelle versichert (UVV Art. 13 Abs. 2; UVG Art. 8 Abs. 2). Für Freizeitunfälle unter 8 Std. sowie für Selbständige und Nicht-Erwerbstätige deckt die Krankenkasse den Unfall — die Unfalldeckung dort darum nicht sistieren (KVG Art. 8 Abs. 1). Ausnahme: Wer arbeitslos ist und Arbeitslosenentschädigung bezieht oder die Voraussetzungen dafür erfüllt, ist obligatorisch bei der Suva gegen Unfall versichert (UVG Art. 1a Abs. 1 Bst. b, Art. 66 Abs. 3bis). Diese Deckung endet mit dem 31. Tag nach dem letzten Anspruch oder Bezug (UVG Art. 3 Abs. 2) — dann den Unfall wieder in der Krankenkasse einschliessen.' }, // TODO(rm): übersetzen (UVV Art. 13, 10.11.)
     step2KrankheitTitle: 'Bei Krankheit',
     // TODO(rm): DE-Fallback — Sie-Fassung aus de übernommen (K124, 24.09.2026)
     step2KrankheitText: { sie: 'Über die Krankenkasse (Grundversicherung). Sie tragen Franchise und Selbstbehalt. Behandlungen und Rechnungen reichen Sie über Ihre Kasse ein.', du: 'Über die Krankenkasse (Grundversicherung). Du trägst Franchise und Selbstbehalt. Behandlungen und Rechnungen reichst du über deine Kasse ein.' },
@@ -356,7 +395,7 @@ export default {
     step3Title: { sie: '3 · Wenn Sie nicht arbeiten können', du: '3 · Wenn du nicht arbeiten kannst' },
     // TODO(rm): DE-Fallback — Sie-Fassung aus de übernommen (K124, 24.09.2026)
     // TODO(rm): provisorisch — deutscher Rückfall nach Fachkorrektur, rm-Fassung fehlt (24.09.2026)
-    step3Text: { sie: 'Informieren Sie Ihren Arbeitgeber und holen Sie ein Arztzeugnis — ab wann es nötig ist, regeln Arbeitsvertrag, Personalreglement oder GAV. Den Lohnausfall federt die Lohnfortzahlung oder ein Krankentaggeld (KTG) ab — bei einem Unfall die Unfallversicherung.', du: 'Informiere deinen Arbeitgeber und hol ein Arztzeugnis — ab wann es nötig ist, regeln Arbeitsvertrag, Personalreglement oder GAV. Den Lohnausfall federt die Lohnfortzahlung oder ein Krankentaggeld (KTG) ab — bei einem Unfall die Unfallversicherung.' },
+    step3Text: { sie: 'Informieren Sie Ihre Arbeitgeberin oder Ihren Arbeitgeber und holen Sie ein Arztzeugnis — ab wann es nötig ist, regeln Arbeitsvertrag, Personalreglement oder GAV. Den Lohnausfall federt die Lohnfortzahlung oder ein Krankentaggeld (KTG) ab — bei einem Unfall die Unfallversicherung.', du: 'Informiere deine Arbeitgeberin oder deinen Arbeitgeber und hol ein Arztzeugnis — ab wann es nötig ist, regeln Arbeitsvertrag, Personalreglement oder GAV. Den Lohnausfall federt die Lohnfortzahlung oder ein Krankentaggeld (KTG) ab — bei einem Unfall die Unfallversicherung.' },
     step3Link: 'Versicherungen ansehen',
     step3LinkIv: 'Dauert es länger: Krankheit & IV',
     step4Title: '4 · Belege sammeln & ablegen',
@@ -369,14 +408,14 @@ export default {
   // TODO(rm): provisorischer DE-Fallback für neuerJob — sauberes Romanisch nachziehen.
   neuerJob: {
     // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
-    fristVorbei: 'Die gesetzliche Probezeit von einem Monat endete am {date}. Steht im Vertrag eine längere, gilt jene.',
+    fristVorbei: "Die gesetzliche Probezeit von einem Monat endete am {date}, ausser sie hat sich durch Krankheit, Unfall oder Militär- oder Zivildienst verlängert. Steht im Vertrag eine längere, gilt jene.",
     // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
-    fristHinweis: 'Ohne andere Abrede endet die Probezeit nach einem Monat, am {date} (OR Art. 335b). Der Vertrag kann bis zu drei Monate vorsehen — dann gilt jenes Datum.',
+    fristHinweis: "Ohne andere Abrede endet die Probezeit nach einem Monat, am {date} (OR Art. 335b). Der Vertrag kann bis zu drei Monate vorsehen, dann gilt jenes Datum. Tage mit Krankheit, Unfall oder Militär- oder Zivildienst in der Probezeit verlängern sie.",
     // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
     fristLabel: 'Erster Arbeitstag',
-    quelle: 'Quellen: [[OR Art. 335b|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_335_b]], [[BVG Art. 7|https://www.fedlex.admin.ch/eli/cc/1983/797_797_797/de#art_7]] (geprüft im September 2026).',
-    title: 'Neuer Job',
-    intro: 'Ein neuer Job verändert mehr als nur den Lohn. Hier der ruhige Überblick, was dazugehört — Vertrag, Vorsorge, Versicherungen, Steuern, Fristen.',
+    quelle: "Quellen: [[OR Art. 335b|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_335_b]], [[BVG Art. 7|https://www.fedlex.admin.ch/eli/cc/1983/797_797_797/de#art_7]], [[UVV Art. 13|https://www.fedlex.admin.ch/eli/cc/1983/38_38_38/de#art_13]] (geprüft im November 2026).",
+    title: "Neue Stelle",
+    intro: "Eine neue Stelle verändert mehr als den Lohn: Vertrag, Vorsorge, Versicherungen, Steuern und Fristen.",
     step1Title: '1 · Arbeitsvertrag prüfen & ablegen',
     // TODO(rm): DE-Fallback — Sie-Fassung aus de übernommen (K124, 24.09.2026)
     step1Text: { sie: 'Prüfen Sie Pensum, Lohn, Probezeit, Kündigungsfrist und Ferien. Legen Sie den Vertrag im Lebensordner ab — Sie brauchen ihn immer wieder.', du: 'Prüfe Pensum, Lohn, Probezeit, Kündigungsfrist und Ferien. Leg den Vertrag im Lebensordner ab — du brauchst ihn immer wieder.' },
@@ -389,7 +428,7 @@ export default {
     step3Title: '3 · Unfall & Krankentaggeld',
     // TODO(rm): DE-Fallback — Sie-Fassung aus de übernommen (K124, 24.09.2026)
     // TODO(rm): provisorisch — deutscher Rückfall nach Fachkorrektur, rm-Fassung fehlt (24.09.2026)
-    step3Text: { sie: 'Ab 8 Std./Woche sind Sie über den Arbeitgeber unfallversichert (UVG) — dann können Sie die Unfalldeckung in der Krankenkasse abwählen und sparen Prämie. Ob ein Krankentaggeld (KTG) besteht, steht im Arbeitsvertrag oder Personalreglement; zahlen Sie mit, sehen Sie den Abzug auf der Lohnabrechnung.', du: 'Ab 8 Std./Woche bist du über den Arbeitgeber unfallversichert (UVG) — dann kannst du die Unfalldeckung in der Krankenkasse abwählen und sparst Prämie. Ob ein Krankentaggeld (KTG) besteht, steht im Arbeitsvertrag oder Personalreglement; zahlst du mit, siehst du den Abzug auf der Lohnabrechnung.' },
+    step3Text: { sie: "Als angestellte Person sind Sie über die Stelle gegen Berufsunfälle versichert. Arbeiten Sie bei derselben Arbeitgeberin oder demselben Arbeitgeber mindestens 8 Stunden pro Woche, sind Sie auch gegen Unfälle in der Freizeit versichert (UVV Art. 13 Abs. 1). Dann können Sie die Unfalldeckung in der Krankenkasse sistieren lassen und sparen Prämie (KVG Art. 8 Abs. 1). Endet die Deckung über die Stelle, deckt die Krankenkasse Unfälle wieder (KVG Art. 8 Abs. 2). Ob ein Krankentaggeld (KTG) besteht, steht im Arbeitsvertrag oder Personalreglement; zahlen Sie mit, sehen Sie den Abzug auf der Lohnabrechnung.", du: "Als angestellte Person bist du über die Stelle gegen Berufsunfälle versichert. Arbeitest du bei derselben Arbeitgeberin oder demselben Arbeitgeber mindestens 8 Stunden pro Woche, bist du auch gegen Unfälle in der Freizeit versichert (UVV Art. 13 Abs. 1). Dann kannst du die Unfalldeckung in der Krankenkasse sistieren lassen und sparst Prämie (KVG Art. 8 Abs. 1). Endet die Deckung über die Stelle, deckt die Krankenkasse Unfälle wieder (KVG Art. 8 Abs. 2). Ob ein Krankentaggeld (KTG) besteht, steht im Arbeitsvertrag oder Personalreglement; zahlst du mit, siehst du den Abzug auf der Lohnabrechnung." }, // TODO(rm): übersetzen (UVV Art. 13, KVG Art. 8, 11.11.)
     step3Link: 'Unfall oder Krankheit — was tun?',
     step4Title: '4 · Steuern',
     // TODO(rm): DE-Fallback — Sie-Fassung aus de übernommen (K124, 24.09.2026)
@@ -398,12 +437,12 @@ export default {
     step4Link: 'Steuern berechnen',
     step5Title: '5 · Probezeit & Ferien',
     // TODO(rm): DE-Fallback — Sie-Fassung aus de übernommen (K124, 24.09.2026)
-    step5Text: { sie: 'Während der Probezeit gilt eine kürzere Kündigungsfrist — notieren Sie sich das Probezeit-Ende. Ferienanspruch: mindestens 4 Wochen pro Jahr (5 Wochen bis 20 Jahre).', du: 'Während der Probezeit gilt eine kürzere Kündigungsfrist — notier dir das Probezeit-Ende. Ferienanspruch: mindestens 4 Wochen pro Jahr (5 Wochen bis 20 Jahre).' },
+    step5Text: { sie: "In der Probezeit kann der Vertrag mit sieben Tagen Frist gekündigt werden, sofern der Vertrag nichts anderes vorsieht (OR Art. 335b). Notieren Sie sich das Ende. Sind Sie in der Probezeit krank, verunfallt oder im Militär- oder Zivildienst, verlängert sie sich um diese Tage. Ferienanspruch: mindestens 4 Wochen pro Jahr, bis 20 Jahre 5 Wochen.", du: "In der Probezeit kann der Vertrag mit sieben Tagen Frist gekündigt werden, sofern der Vertrag nichts anderes vorsieht (OR Art. 335b). Notier dir das Ende. Bist du in der Probezeit krank, verunfallt oder im Militär- oder Zivildienst, verlängert sie sich um diese Tage. Ferienanspruch: mindestens 4 Wochen pro Jahr, bis 20 Jahre 5 Wochen." },
     step5Button: 'Promemoria «Fin da la temporada d’emprova» en il chalender ({date})',
     step5Done: 'Im Kalender notiert.',
     step5CalendarLink: 'Zum Kalender',
     reminderTitle: 'Probezeit-Ende prüfen',
-    reminderNotes: 'Während der Probezeit gilt eine kürzere Kündigungsfrist. Die genaue Dauer steht im Arbeitsvertrag (oft 1–3 Monate) — Datum anpassen.',
+    reminderNotes: "In der Probezeit gilt eine Kündigungsfrist von sieben Tagen, sofern der Vertrag nichts anderes vorsieht. Die genaue Dauer steht im Arbeitsvertrag (oft 1 bis 3 Monate). Tage mit Krankheit, Unfall oder Militär- oder Zivildienst in der Probezeit verlängern sie: Datum anpassen.",
     // TODO(rm): DE-Fallback — Sie-Fassung aus de übernommen (K124, 24.09.2026)
     footerProbe: { sie: 'Die Probezeit-Dauer steht im Vertrag (oft 1–3 Monate); die Erinnerung ist eine Orientierung, passen Sie sie an.', du: 'Die Probezeit-Dauer steht im Vertrag (oft 1–3 Monate); die Erinnerung ist eine Orientierung, pass sie an.' },
   },
@@ -412,31 +451,34 @@ export default {
     // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
     step1DateVorbei: { sie: 'Der späteste Tag war der {date}. Melden Sie sich jetzt sofort an — Taggeld gibt es ab dem Tag der Anmeldung, nicht rückwirkend (AVIG Art. 10).', du: 'Der späteste Tag war der {date}. Melde dich jetzt sofort an — Taggeld gibt es ab dem Tag der Anmeldung, nicht rückwirkend (AVIG Art. 10).' },
     // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
-    step2Vorbei: 'Die Deckung über den alten Arbeitgeber endete am {date}.',
+    step2Vorbei: "Die Unfalldeckung über die bisherige Stelle endete am {date}. Eine Abredeversicherung ist danach nicht mehr möglich (UVV Art. 8); bleibt der Einschluss in der Krankenkasse.",
     // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
     step2Ohne: { sie: 'Tragen Sie oben das Ende des Arbeitsverhältnisses ein, dann erscheint hier das Datum.', du: 'Trag oben das Ende des Arbeitsverhältnisses ein, dann erscheint hier das Datum.' },
     // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
-    step2Hinweis: 'Die Deckung über den alten Arbeitgeber endet am {date} (UVG Art. 3).',
+    step2Hinweis: "Die Unfalldeckung über die bisherige Stelle endet am {date} (UVG Art. 3). Eine Abredeversicherung muss vorher abgeschlossen sein, spätestens am {date} (UVV Art. 8). Fragen Sie den Versicherer, bis wann die Prämie bezahlt sein muss.",
     // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
     step1DateLabel: 'Ende des Arbeitsverhältnisses (laut Kündigung)',
+    // TODO(rm): provisorisch — deutscher Rückfall (Kapitel 5, 10.11.2026), Übersetzung braucht eine Person, die Romanisch schreibt.
+    step1Sperrfrist: { sie: "Hat die Arbeitgeberin oder der Arbeitgeber nach der Probezeit gekündigt und sind Sie während der Kündigungsfrist ohne eigenes Verschulden krank oder verunfallt (oder gilt eine andere Sperrfrist, etwa wegen Schwangerschaft oder Dienstpflicht), steht die Frist eine Zeit lang still. Das Arbeitsverhältnis endet dann später, meist an einem späteren Monatsende (OR Art. 336c Abs. 2 und 3). Tragen Sie dann das neue Ende ein, der Tag für die RAV-Anmeldung verschiebt sich mit.", du: "Hat die Arbeitgeberin oder der Arbeitgeber nach der Probezeit gekündigt und bist du während der Kündigungsfrist ohne eigenes Verschulden krank oder verunfallt (oder gilt eine andere Sperrfrist, etwa wegen Schwangerschaft oder Dienstpflicht), steht die Frist eine Zeit lang still. Das Arbeitsverhältnis endet dann später, meist an einem späteren Monatsende (OR Art. 336c Abs. 2 und 3). Trag dann das neue Ende ein, der Tag für die RAV-Anmeldung verschiebt sich mit." },
     step1DateHint: 'Spätestens am {date} anmelden, wenn ab dann Taggeld beansprucht wird (AVIG Art. 17). Früher ist besser — die Anmeldung geht auch online über arbeit.swiss.',
     step1Button: 'Termin «Annunzia URC» en il chalender ({date})',
     reminderRavTitle: 'RAV-Anmeldung — spätestens heute',
-    quelle: 'Quellen: [[AVIG Art. 17|https://www.fedlex.admin.ch/eli/cc/1982/2184_2184_2184/de#art_17]], [[AVIV Art. 19|https://www.fedlex.admin.ch/eli/cc/1983/1205_1205_1205/de#art_19]], [[UVG Art. 3|https://www.fedlex.admin.ch/eli/cc/1982/1676_1676_1676/de#art_3]] (geprüft im September 2026).',
+    // TODO(rm): provisorisch — Quellenzeile deutsch wie de (fedlex ohne rm), Lücke gegenüber de geschlossen (16.11.2026)
+    quelle: "Quellen: [[AVIG Art. 17|https://www.fedlex.admin.ch/eli/cc/1982/2184_2184_2184/de#art_17]], [[OR Art. 336c|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_336_c]], [[AVIG Art. 30|https://www.fedlex.admin.ch/eli/cc/1982/2184_2184_2184/de#art_30]], [[AVIV Art. 19|https://www.fedlex.admin.ch/eli/cc/1983/1205_1205_1205/de#art_19]], [[AVIV Art. 44|https://www.fedlex.admin.ch/eli/cc/1983/1205_1205_1205/de#art_44]], [[AVIV Art. 45|https://www.fedlex.admin.ch/eli/cc/1983/1205_1205_1205/de#art_45]], [[UVG Art. 3|https://www.fedlex.admin.ch/eli/cc/1982/1676_1676_1676/de#art_3]], [[UVV Art. 8|https://www.fedlex.admin.ch/eli/cc/1983/38_38_38/de#art_8]] (geprüft im November 2026).",
     title: 'Stelle verloren — was tun?',
-    intro: 'Wenn die Stelle wegfällt, zählt jeder Tag. Hier der ruhige Überblick: zuerst die wichtigste Anmeldung, dann Versicherungen, Vorsorge und Unterlagen.',
+    intro: "Wenn die Stelle wegfällt, zählt jeder Tag. Zuerst die Anmeldung beim RAV, dann Versicherungen, Vorsorge und Unterlagen.",
     step1Title: '1 · Beim RAV anmelden — sofort',
     // TODO(rm): DE-Fallback — Sie-Fassung aus de übernommen (K124, 24.09.2026)
     // TODO(rm): provisorisch — deutscher Rückfall nach Fachkorrektur, rm-Fassung fehlt (24.09.2026)
-    step1Text: { sie: 'Das Arbeitslosentaggeld gibt es erst ab dem Tag der Anmeldung — nicht rückwirkend. Melden Sie sich darum spätestens am ersten Tag, für den Sie Taggeld beanspruchen, beim RAV an — online über arbeit.swiss oder persönlich (AVIG Art. 17, AVIV Art. 19). Schon während der Kündigungsfrist sollten Sie sich bewerben und die Bemühungen festhalten.', du: 'Das Arbeitslosentaggeld gibt es erst ab dem Tag der Anmeldung — nicht rückwirkend. Melde dich darum spätestens am ersten Tag, für den du Taggeld beanspruchst, beim RAV an — online über arbeit.swiss oder persönlich (AVIG Art. 17, AVIV Art. 19). Schon während der Kündigungsfrist solltest du dich bewerben und die Bemühungen festhalten.' },
+    step1Text: { sie: "Taggeld gibt es erst ab dem Tag der Anmeldung, nicht rückwirkend. Melden Sie sich darum spätestens am ersten Tag, für den Sie Taggeld beanspruchen, beim RAV (Regionales Arbeitsvermittlungszentrum) an, online über arbeit.swiss oder persönlich (AVIG Art. 17). Bewerben Sie sich schon während der Kündigungsfrist und halten Sie die Bemühungen fest. Fehlen sie oder reichen sie nicht, gibt es Einstelltage, also Tage ohne Taggeld (AVIG Art. 30).", du: "Taggeld gibt es erst ab dem Tag der Anmeldung, nicht rückwirkend. Melde dich darum spätestens am ersten Tag, für den du Taggeld beanspruchst, beim RAV (Regionales Arbeitsvermittlungszentrum) an, online über arbeit.swiss oder persönlich (AVIG Art. 17). Bewirb dich schon während der Kündigungsfrist und halte die Bemühungen fest. Fehlen sie oder reichen sie nicht, gibt es Einstelltage, also Tage ohne Taggeld (AVIG Art. 30)." },
     step1Link: 'Taggeld abschätzen',
     step2Title: '2 · Versicherungen — die unsichtbare Lücke',
     // TODO(rm): DE-Fallback — Sie-Fassung aus de übernommen (K124, 24.09.2026)
-    step2Text: { sie: 'Die Unfalldeckung über den alten Arbeitgeber endet mit dem 31. Tag nach dem Ende des Lohnanspruchs. Beziehen Sie danach Arbeitslosentaggeld, sind Sie über die Arbeitslosenversicherung weiter gegen Unfall versichert. Sonst den Unfall in der Krankenkasse einschliessen (oder eine Abredeversicherung abschliessen). Die Grundversicherung läuft normal weiter.', du: 'Die Unfalldeckung über den alten Arbeitgeber endet mit dem 31. Tag nach dem Ende des Lohnanspruchs. Beziehst du danach Arbeitslosentaggeld, bist du über die Arbeitslosenversicherung weiter gegen Unfall versichert. Sonst den Unfall in der Krankenkasse einschliessen (oder eine Abredeversicherung abschliessen). Die Grundversicherung läuft normal weiter.' },
+    step2Text: { sie: "Die Unfalldeckung über die bisherige Stelle endet mit dem 31. Tag nach dem Ende des Lohnanspruchs. Beziehen Sie danach Taggeld, sind Sie über die Arbeitslosenversicherung weiter gegen Unfall versichert. Sonst schliessen Sie den Unfall in der Krankenkasse ein oder schliessen vor dem Ende der Deckung eine Abredeversicherung ab. Die Grundversicherung läuft normal weiter.", du: "Die Unfalldeckung über die bisherige Stelle endet mit dem 31. Tag nach dem Ende des Lohnanspruchs. Beziehst du danach Taggeld, bist du über die Arbeitslosenversicherung weiter gegen Unfall versichert. Sonst schliesst du den Unfall in der Krankenkasse ein oder schliesst vor dem Ende der Deckung eine Abredeversicherung ab. Die Grundversicherung läuft normal weiter." },
     step2Button: 'Termin «Unfalldeckung» en il chalender ({date})',
     step2Done: 'Frist im Kalender gespeichert.',
     step2CalendarLink: 'Im Kalender ansehen',
-    reminderTitle: 'Unfall in Krankenkasse einschliessen — Deckung endet',
+    reminderTitle: "Unfalldeckung endet: Krankenkasse oder Abredeversicherung",
     step2LinkUk: 'Unfall oder Krankheit — was tun?',
     step2LinkKk: 'Krankenkasse ansehen',
     step3Title: '3 · Pensionskasse (Freizügigkeit)',
@@ -448,7 +490,7 @@ export default {
     step4Text: { sie: 'Verlangen Sie ein qualifiziertes Arbeitszeugnis. Sammeln Sie Kündigung, Lohnabrechnungen und Ihre Arbeitsbemühungen und legen Sie alles im Lebensordner ab.', du: 'Verlang ein qualifiziertes Arbeitszeugnis. Sammle Kündigung, Lohnabrechnungen und deine Arbeitsbemühungen und leg alles im Lebensordner ab.' },
     step4Link: 'Im Lebensordner ablegen',
     // TODO(rm): DE-Fallback — Sie-Fassung aus de übernommen (K124, 24.09.2026)
-    footerSperrzeit: { sie: 'Wenn Sie selbst kündigen oder die Kündigung verschuldet haben, kann das RAV Einstelltage verhängen — lassen Sie sich vorher beraten.', du: 'Wenn du selbst kündigst oder die Kündigung verschuldet hast, kann das RAV Einstelltage verhängen — lass dich vorher beraten.' },
+    footerSperrzeit: { sie: "Wer selbst kündigt, ohne dass eine neue Stelle zugesichert ist, oder die Kündigung verschuldet hat, wird in der Regel eingestellt: je nach Verschulden 1 bis 60 Tage ohne Taggeld. Ausgenommen ist, wem das Bleiben an der Stelle nicht zuzumuten war. Wer eine zumutbare Stelle ohne entschuldbaren Grund aufgibt, verschuldet schwer, das gibt 31 bis 60 Tage. Diese Einstelltage gehen von der Höchstzahl der Taggelder ab, und darüber verfügt die Arbeitslosenkasse (AVIG Art. 30, AVIV Art. 44 und 45). Lassen Sie sich vor einer eigenen Kündigung beraten.", du: "Wer selbst kündigt, ohne dass eine neue Stelle zugesichert ist, oder die Kündigung verschuldet hat, wird in der Regel eingestellt: je nach Verschulden 1 bis 60 Tage ohne Taggeld. Ausgenommen ist, wem das Bleiben an der Stelle nicht zuzumuten war. Wer eine zumutbare Stelle ohne entschuldbaren Grund aufgibt, verschuldet schwer, das gibt 31 bis 60 Tage. Diese Einstelltage gehen von der Höchstzahl der Taggelder ab, und darüber verfügt die Arbeitslosenkasse (AVIG Art. 30, AVIV Art. 44 und 45). Lass dich vor einer eigenen Kündigung beraten." },
   },
   // TODO(rm): provisorischer Fallback auf Deutsch — sauberes Romanisch nachziehen.
   // Bewusst kein erfundenes RM; RM-Sprechende verstehen DE. Übersetzung folgt im i18n-Durchgang.
@@ -477,7 +519,7 @@ export default {
     stepElText: 'Survivents pon avair dretg ad ina renta da vaivas, vaivs u orfens. Sche ella na cuvra betg ils custs da viver, pon prestaziuns cumplementaras (PC) la cumplettar — betg ina almosna, mabain in dretg legal.',
     step4Title: '5 · Ierta & lubientscha',
     // TODO(rm): provisorisch — deutscher Rückfall nach Fachkorrektur, rm-Fassung fehlt (24.09.2026)
-    step4Text: 'Für den Nachlass braucht es je nach Situation einen Erbschein; ein Testament wird von der zuständigen Behörde eröffnet — welche das ist, regelt der Kanton (ZGB Art. 557). Wichtig: Ist der Nachlass überschuldet, kann das Erbe innert drei Monaten ausgeschlagen werden — sonst übernimmt man die Schulden mit. Bei Unsicherheit lieber früh beraten lassen.',
+    step4Text: "Für den Nachlass braucht es je nach Situation einen Erbschein; ein Testament wird von der zuständigen Behörde eröffnet — welche das ist, regelt der Kanton (ZGB Art. 557). Ist der Nachlass überschuldet, kann das Erbe innert drei Monaten ausgeschlagen werden; wer nicht ausschlägt, übernimmt auch die Schulden. Vorsicht schon vorher: Wer vor Ablauf der Frist mehr tut, als den Nachlass bloss zu verwalten, etwa Dinge an sich nimmt, das Konto leert oder nicht dringende Schulden daraus begleicht, kann das Recht zum Ausschlagen verlieren (ZGB Art. 571 Abs. 2). Bei Unsicherheit lieber früh beraten lassen.",
     step4Button: 'Termin «Examinar/refusar l’ierta» en il chalender ({date})',
     step4Done: 'Termin memorisà en il chalender.',
     step4CalendarLink: 'Guardar en il chalender',
@@ -489,10 +531,10 @@ export default {
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
     quelle: 'Quellen: [[AHVG Art. 29septies|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de#art_29_septies]], [[EOG Art. 16n|https://www.fedlex.admin.ch/eli/cc/1952/1021_1046_1050/de#art_16_n]], [[OR Art. 329h|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_329_h]], [[IVG Art. 42ter|https://www.fedlex.admin.ch/eli/cc/1959/827_857_845/de#art_42_ter]], [[AHVG Art. 43bis|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de#art_43_bis]] (geprüft im September 2026 · Art. 42ter/43bis geprüft im Oktober 2026).',
     title: 'Tgirar confamigliars',
-    intro: 'Tgira che vegn prestada en silenzi resta savens senza attenziun — malgrà che quai dat dretgs che blers na dumondan mai. Ina survista calma: bonificaziun da renta, indemnisaziun, sgravi.',
+    intro: 'Tgira che vegn prestada en silenzi resta savens senza attenziun — malgrà che quai dat dretgs che blers na dumondan mai. Ina survista: bonificaziun da renta, indemnisaziun, sgravi.',
     step1Title: '1 · Bonificaziun d’assistenza da l’AVS',
     // TODO(rm): provisorisch — deutscher Rückfall nach Fachkorrektur, rm-Fassung fehlt (24.09.2026)
-    step1Text: 'Wer nahe Angehörige betreut, die eine Hilflosenentschädigung (AHV, IV, Unfall- oder Militärversicherung) beziehen und leicht erreichbar sind — höchstens 30 km oder eine Stunde entfernt —, hat Anspruch auf eine Betreuungsgutschrift. Sie erhöht die spätere AHV-Rente, gleich hoch wie die Erziehungsgutschrift (AHVG Art. 29septies, AHVV Art. 52g). Jedes Jahr bei der Ausgleichskasse am Wohnsitz der betreuten Person anmelden; nach fünf Jahren verfällt der Anspruch für das betreffende Jahr.',
+    step1Text: 'Eine Betreuungsgutschrift erhält, wer Verwandte betreut, die eine Hilflosenentschädigung (AHV, IV, Unfall- oder Militärversicherung) beziehen und leicht erreichbar sind — in der Regel höchstens 30 km oder eine Stunde entfernt. Verwandte sind die auf- und absteigende Linie, etwa Eltern, Grosseltern, Kinder und Enkel, sowie Geschwister; gleichgestellt sind Ehefrau oder Ehemann, eingetragene Partnerin oder eingetragener Partner, Schwiegereltern, Stiefkinder und eine Lebenspartnerin oder ein Lebenspartner nach fünf Jahren ununterbrochen im gemeinsamen Haushalt (AHVG Art. 29septies Abs. 1, ATSG Art. 13a). Die Gutschrift erhöht die spätere AHV-Rente, gleich hoch wie die Erziehungsgutschrift (AHVG Art. 29septies, AHVV Art. 52g). Jedes Jahr bei der Ausgleichskasse am Wohnsitz der betreuten Person anmelden; nach fünf Jahren verfällt der Anspruch für das betreffende Jahr.',
     step1Link: 'Endatar en il calculatur da prevenziun',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
     stepLohnTitle: { sie: '2 · Laschar indemnisar Voss stgaffiment', du: '2 · Laschar indemnisar tes stgaffiment' },
@@ -512,11 +554,56 @@ export default {
       extLink: { sie: 'Chattar ina organisaziun Spitex en Vossa regiun', du: 'Chattar ina organisaziun Spitex en tia regiun' },
     },
     step2Title: '3 · Indemnisaziun d’assistenza (IPG)',
-    step2Text: 'Tgirar in uffant grevamain malsaun u blessà dat dretg ad ina vacanza d’assistenza pajada, indemnisada tras las indemnisaziuns per perdita da gudogn (IPG). Er curtas vacanzas per confamigliars creschids èn pussaivlas.',
+    // TODO(rm): provisorisch — Gegenlese (aus aktuellem de neu übertragen, vorher veraltet, 16.11.2026)
+    step2Text: "Per tgirar in uffant grevamain malsaun u blessà datti in congedi d’assistenza pajà, indemnisà tras l’urden davart las indemnisaziuns per perdita da gudogn (IPG). Per in commember creschì da la famiglia u per la partenaria u il partenari da vita na datti nagina IPG, ma in congedi pajà da la patruna u dal patrun: il pli 3 dis per eveniment e 10 dis per onn (OR Art. 329h).",
     step2Link: 'Vesair l’indemnisaziun per perdita da gudogn (IPG)',
     step3Title: '4 · Indemnisaziun d’impotenza da la persuna tgirada',
     step3Text: 'Sche la persuna tgirada dovra regularmain agid en il mintgadi, po ella avair dretg ad ina indemnisaziun d’impotenza — independentamain da l’entrada. Ella gida a finanziar la tgira necessaria.',
-    step4Title: '5 · Sgravi & cussegliaziun',
+    // «Was zusammenkommt» (19.11.2026) — Logik und Quellen: data/pflegeUebersicht.js
+    // TODO(rm): Gegenlese durch Fachperson — Titel («Was zusammenkommt»), bunificaziun/bonificaziun angleichen.
+    uebersicht: {
+      title: "5 · Tge che sa suonda",
+      text: "Ils imports dals pass 2 e 4 appartegnan a persunas differentas. Qua stattan els in sper l’auter, ensemen cun la bunificaziun per incumbensas d’assistenza per la renta pli tard.",
+      monat: "mais",
+      jahr: "onn d’assistenza",
+      heute: "oz",
+      angerechnet: "messa a quint, betg pajada ora",
+      anDich: { sie: "Per Vus: salari per la tgira", du: "Per tai: salari per la tgira" },
+      anDichSub: "Grondezza dal pass 2, mo sch’ina organisaziun emploia.",
+      anGepflegte: "Per la persuna tgirada: indemnisaziun d’impotenza",
+      gradOffen: "Spazi, uschè ditg ch’il grad è avert (pass 4).",
+      keineHe: "Nagin dretg tenor las indicaziuns en il pass 4.",
+      leer: "Anc naginas indicaziuns",
+      rente: { sie: "Pli tard en Vossa renta: bunificaziun per incumbensas d’assistenza", du: "Pli tard en tia renta: bunificaziun per incumbensas d’assistenza" },
+      gutschriftNein: "Nagina bunificaziun",
+      betragHinweis: "Valur actuala. Decisiv è l’import al cumenzament da la renta (art. 29septies al. 4 LAVS). La bunificaziun na vegn betg pajada ora, mabain messa a quint sin il conto AVS.",
+      grund: {
+        ja: "Annunziar mintga onn en scrit a la cassa da cumpensaziun (art. 29septies al. 1 LAVS).",
+        heim: "Sche la persuna tgirada viva en in center da tgira, na datti nagina bunificaziun per incumbensas d’assistenza (KSBGS cifra 3010.2, BGE 144 V 159).",
+        keine_he: "Senza dretg ad ina indemnisaziun d’impotenza na datti nagina bunificaziun per incumbensas d’assistenza (art. 29septies al. 1 LAVS).",
+        zu_weit_einzelfall: "Per regla vala la persuna sco facilmain cuntanschibla fin 30 km u in’ura (art. 52g OAVS). Tar distanzas pli grondas decida la cassa da cumpensaziun en il cas singul.",
+        zu_wenig: "L’assistenza sto vegnir prestada en ina dimensiun predominanta durant almain 180 dis per onn chalender (KSBGS cifra 3015).",
+        referenzalter: "A partir da la vegliadetgna da referenza na datti nagina bunificaziun pli; ella vegn messa a quint il pli tard fin la fin da l’onn precedent (KSBGS cifra 1003).",
+        erziehung: "Tgi che ha sez dretg a bunificaziuns per incumbensas d’educaziun, na survegn nagina bunificaziun per incumbensas d’assistenza, independentamain da tgi ch’el u ella tgira (art. 29septies al. 2 LAVS).",
+        erziehung_vorrang: "Per l’assistenza da l’agen uffant: uschè ditg ch’i exista in dretg ad ina bunificaziun per incumbensas d’educaziun, per regla fin 16 onns, na datti nagina bunificaziun per incumbensas d’assistenza (art. 29septies al. 2 LAVS; KSBGS cifra 1002). Tats, tattas ed auters parents la pon survegnir era pli baud.",
+        fragen_offen: "Pussaivel, sche las dumondas survart vegnan respundidas correspundentamain.",
+        he_offen: "Pussaivel uschespert ch’i exista in dretg ad ina indemnisaziun d’impotenza; mintga grad basta, ina retratga effectiva n’è betg necessaria (art. 29septies al. 1 LAVS; KSBGS cifra 1001.1).",
+      },
+      geteiltSub: "Import cumplet {voll}. Tar persunas maridadas partì per mesadad (art. 29septies al. 6 LAVS), auter che sch’il conjugal n’è betg assicurà en l’AVS, sch’in ha cuntanschì la vegliadetgna da referenza, u en l’onn da la maridaglia, da la dissoluziun da la lètg u da la mort (KSBGS cifras 6003–6005). Tar pliras persunas cun dretg en parts egualas (art. 52i OAVS).",
+      hinweisJahre: "Mess a quint vegnan mo onns chalender entirs; l’onn che il dretg nascha na quinta per regla betg (KSBGS cifra 5001). Annunzià vegn mintgamai per l’onn precedent (cifra 2003), il pli baud a partir da l’onn suenter il 17avel anniversari (cifra 1003).",
+      frageErreichbar: "Abita la persuna tgirada maximalmain 30 km davent u è ella cuntanschibla entaifer in’ura?",
+      frage180: { sie: "Assistais Vus en ina dimensiun predominanta durant almain 180 dis per onn?", du: "Assistas ti en ina dimensiun predominanta durant almain 180 dis per onn?" },
+      frageErziehung: { sie: "Avais Vus la tgira parentala per in uffant sut 16 onns?", du: "Has ti la tgira parentala per in uffant sut 16 onns?" },
+      frageReferenzalter: { sie: "Avais Vus cuntanschì la vegliadetgna da referenza da l’AVS?", du: "Has ti cuntanschì la vegliadetgna da referenza da l’AVS?" },
+      frageVerheiratet: { sie: "Essas Vus maridà·da?", du: "Es ti maridà·da?" },
+      frageAnzahl: { sie: "Quants parents, Vus inclus, adempleschan las premissas ed annunzian la bunificaziun?", du: "Quants parents, ti inclus, adempleschan las premissas ed annunzian la bunificaziun?" },
+      keinTotal: "Intenziunadamain senza summa totala: salari, indemnisaziun d’impotenza e bunificaziun van a differents posts e èn differentas prestaziuns.",
+      lohnUndGutschrift: "Influenzescha in salari per la medema tgira la bunificaziun? En la lescha ed en las directivas davart la bunificaziun n’avain nus chattà nagina regla. Per plaschair sclerir cun la cassa da cumpensaziun.",
+      eoHinweis: "Per geniturs cun activitad da gudogn d’in uffant grevamain malsaun u accidentà po vegnir vitiers l’indemnisaziun d’assistenza (IPG) (pass 3, art. 16n LIPG).",
+      stand: "Imports stadi {jahr}. Stimaziun betg liianta; decider fan la cassa da cumpensaziun e l’uffizi AI.",
+      linkVorsorge: "Tge che la bunificaziun munta per la renta: en il quintader da prevenziun",
+    },
+    step4Title: "6 · Sgravi & cussegliaziun",
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
     step4Text: { sie: 'Vus na stuais betg purtar quai sulet/a. Servetschs da sgravi, Pro Senectute, Pro Infirmis e la Spitex accumpognan e sgravan. La situaziun da vita correspundenta raduna ulteriurs dretgs en in sulet lieu.', du: 'Ti na stos betg purtar quai sulet/a. Servetschs da sgravi, Pro Senectute, Pro Infirmis e la Spitex accumpognan e sgravan. La situaziun da vita correspundenta raduna ulteriurs dretgs en in sulet lieu.' },
     step4Link: 'Vesair la situaziun «Tgirar confamigliars»',
@@ -563,9 +650,9 @@ export default {
   },
   iv: {
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-    quelle: 'Quellen: [[IVG Art. 28|https://www.fedlex.admin.ch/eli/cc/1959/827_857_845/de#art_28]], [[IVG Art. 29|https://www.fedlex.admin.ch/eli/cc/1959/827_857_845/de#art_29]], [[OR Art. 324a|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_324_a]], [[IVG Art. 42|https://www.fedlex.admin.ch/eli/cc/1959/827_857_845/de#art_42]], [[IVG Art. 48|https://www.fedlex.admin.ch/eli/cc/1959/827_857_845/de#art_48]], [[IVG Art. 42ter|https://www.fedlex.admin.ch/eli/cc/1959/827_857_845/de#art_42_ter]] (geprüft im September 2026 · Art. 42ter geprüft im Oktober 2026).',
+    quelle: 'Quellen: [[IVG Art. 28|https://www.fedlex.admin.ch/eli/cc/1959/827_857_845/de#art_28]], [[IVG Art. 29|https://www.fedlex.admin.ch/eli/cc/1959/827_857_845/de#art_29]], [[OR Art. 324a|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_324_a]], [[IVG Art. 42|https://www.fedlex.admin.ch/eli/cc/1959/827_857_845/de#art_42]], [[IVG Art. 48|https://www.fedlex.admin.ch/eli/cc/1959/827_857_845/de#art_48]], [[IVG Art. 42ter|https://www.fedlex.admin.ch/eli/cc/1959/827_857_845/de#art_42_ter]], [[IVG Art. 57a|https://www.fedlex.admin.ch/eli/cc/1959/827_857_845/de#art_57_a]], [[IVG Art. 69|https://www.fedlex.admin.ch/eli/cc/1959/827_857_845/de#art_69]] (geprüft im September 2026 · Art. 42ter geprüft im Oktober 2026).',
     title: 'Malsogna & AI',
-    intro: 'Ina malsogna u limitaziun pli lunga auza dumondas davart salari, assicuranza ed existenza. Ina survista calma, legibla cun pauca energia: inabilitad da lavurar, s’annunziar baud a l’AI, segirar l’existenza, retschaiver sustegn.',
+    intro: 'Ina malsogna u limitaziun pli lunga auza dumondas davart salari, assicuranza ed existenza. Ina survista, legibla cun pauca energia: inabilitad da lavurar, s’annunziar baud a l’AI, segirar l’existenza, retschaiver sustegn.',
     step1Title: '1 · Inabilitad da lavurar — salari & indemnisaziun',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
     step1Text: { sie: 'Laschai attestar l’inabilitad da lavurar dad in medi ed infurmai il patrun. Per in temp cuntinuescha il salari; lura intervegn — sche Vus n’avais ina — in’indemnisaziun da malsogna (IGM). Sche la chaschun è in accident, vala l’assicuranza d’accidents (LAINF).', du: 'Lascha attestar l’inabilitad da lavurar dad in medi ed infurmescha il patrun. Per in temp cuntinuescha il salari; lura intervegn — sche ti n’has ina — in’indemnisaziun da malsogna (IGM). Sche la chaschun è in accident, vala l’assicuranza d’accidents (LAINF).' },
@@ -584,7 +671,21 @@ export default {
     step3Link: 'Examinar il dretg',
     stepHeTitle: '4 · Indemnisaziun d’impotenza',
     stepHeText: 'Tgi che dovra per motivs da sanadad permanentamain agid en il mintgadi, survegliaziun u accumpagnament, ha eventualmain dretg ad ina indemnisaziun d’impotenza — independentamain da l’entrada. Ils posts AI dattan infurmaziuns.',
-    step4Title: '5 · Sustegn & sgraventscha',
+    // TODO(rm): provisorisch — deutsch, Kapitel 7 (10.11.2026)
+    stepRechtTitle: '5 · Vorbescheid und Entscheid',
+    // TODO(rm): provisorisch — deutsch, Kapitel 7 (10.11.2026)
+    stepRechtText: { sie: 'Bevor die IV entscheidet, schickt sie einen Vorbescheid. Sind Sie nicht einverstanden, bringen Sie innert 30 Tagen Ihre Einwände vor (IVG Art. 57a). Gegen den Entscheid (Verfügung) gibt es bei der IV keine Einsprache: Sie erheben innert 30 Tagen direkt Beschwerde beim kantonalen Versicherungsgericht (IVG Art. 69, ATSG Art. 60). Das Gericht legt Kosten von 200 bis 1000 Franken fest; bei knappen Mitteln ist ein unentgeltlicher Rechtsbeistand möglich (IVG Art. 69 Abs. 1bis, ATSG Art. 61). Eine Beratungsstelle hilft beim Schreiben.', du: 'Bevor die IV entscheidet, schickt sie einen Vorbescheid. Bist du nicht einverstanden, bringst du innert 30 Tagen deine Einwände vor (IVG Art. 57a). Gegen den Entscheid (Verfügung) gibt es bei der IV keine Einsprache: Du erhebst innert 30 Tagen direkt Beschwerde beim kantonalen Versicherungsgericht (IVG Art. 69, ATSG Art. 60). Das Gericht legt Kosten von 200 bis 1000 Franken fest; bei knappen Mitteln ist ein unentgeltlicher Rechtsbeistand möglich (IVG Art. 69 Abs. 1bis, ATSG Art. 61). Eine Beratungsstelle hilft beim Schreiben.' },
+    // TODO(rm): provisorisch — deutsch, Kapitel 7 (10.11.2026)
+    stepRechtLabel: 'Vorbescheid erhalten am',
+    // TODO(rm): provisorisch — deutsch, Kapitel 7 (10.11.2026)
+    stepRechtHinweis: { sie: 'Ihre Einwände müssen spätestens am {date} eingereicht sein (IVG Art. 57a Abs. 3). Kam der Vorbescheid eingeschrieben und haben Sie ihn erst später abgeholt, zählt der 7. Tag nach dem ersten Zustellversuch als Erhalt (ATSG Art. 38 Abs. 2bis) — geben Sie dann dieses Datum ein.', du: 'Deine Einwände müssen spätestens am {date} eingereicht sein (IVG Art. 57a Abs. 3). Kam der Vorbescheid eingeschrieben und hast du ihn erst später abgeholt, zählt der 7. Tag nach dem ersten Zustellversuch als Erhalt (ATSG Art. 38 Abs. 2bis) — gib dann dieses Datum ein.' },
+    // TODO(rm): provisorisch — deutsch, Kapitel 7 (10.11.2026)
+    stepRechtVorbei: { sie: 'Nach unserer Rechnung endete die Frist für Einwände am {date}. Wegen Feiertagen oder Gerichtsferien kann sie länger laufen. Fragen Sie sofort bei der IV-Stelle oder einer Beratungsstelle nach, was noch möglich ist.', du: 'Nach unserer Rechnung endete die Frist für Einwände am {date}. Wegen Feiertagen oder Gerichtsferien kann sie länger laufen. Frag sofort bei der IV-Stelle oder einer Beratungsstelle nach, was noch möglich ist.' },
+    // TODO(rm): provisorisch — deutsch, Kapitel 7 (10.11.2026)
+    stepRechtButton: 'Frist «Einwände zum Vorbescheid» in den Kalender ({date})',
+    // TODO(rm): provisorisch — deutsch, Kapitel 7 (10.11.2026)
+    stepRechtReminder: 'IV-Vorbescheid: Einwände einreichen (30 Tage)',
+    step4Title: '6 · Sustegn & sgraventscha',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
     step4Text: { sie: 'Vus na stuais betg purtar quai sulet. Posts da cussegliaziun (p.ex. Pro Infirmis) As accumpognan tras la procedura AI. Pensai era al mandat preventiv ed a las directivas dal pazient, uschè ditg che Vus pudais decider sez — quai prenda squetsch per pli tard.', du: 'Ti na stos betg purtar quai sulet. Posts da cussegliaziun (p.ex. Pro Infirmis) t’accumpognan tras la procedura AI. Pensa era al mandat preventiv ed a las directivas dal pazient, uschè ditg che ti pos decider sez — quai prenda squetsch per pli tard.' },
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
@@ -601,7 +702,7 @@ export default {
     quelle: 'Quellen: [[VZAE Art. 59|https://www.fedlex.admin.ch/eli/cc/2007/759/de#art_59]], [[AIG Art. 33|https://www.fedlex.admin.ch/eli/cc/2007/758/de#art_33]] (geprüft im September 2026).',
     title: 'Renovar l’autorisaziun da dimora',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
-    intro: { sie: 'L’autorisaziun da dimora (B u L) scada e na vegn betg renovada automaticamain — Vus stuais far ina dumonda a temp. Ina survista calma: termin, documents, obligaziuns d’annunzia e la vista enavant.', du: 'L’autorisaziun da dimora (B u L) scada e na vegn betg renovada automaticamain — ti stos far ina dumonda a temp. Ina survista calma: termin, documents, obligaziuns d’annunzia e la vista enavant.' },
+    intro: { sie: 'L’autorisaziun da dimora (B u L) scada e na vegn betg renovada automaticamain — Vus stuais far ina dumonda a temp. Ina survista: termin, documents, obligaziuns d’annunzia e la vista enavant.', du: 'L’autorisaziun da dimora (B u L) scada e na vegn betg renovada automaticamain — ti stos far ina dumonda a temp. Ina survista: termin, documents, obligaziuns d’annunzia e la vista enavant.' },
     step1Title: '1 · Renovar a temp',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
     step1Text: { sie: 'Fai la dumonda da renovaziun var dus fin trais mais avant la scadenza, tar la vischnanca u l’uffizi chantunal da migraziun. L’autorisaziun na sa renova betg da sasezza. Tgi che emblida il termin ristga largias en il dretg da dimora — notai perquai bain la data da scadenza.', du: 'Fai la dumonda da renovaziun var dus fin trais mais avant la scadenza, tar la vischnanca u l’uffizi chantunal da migraziun. L’autorisaziun na sa renova betg da sasezza. Tgi che emblida il termin ristga largias en il dretg da dimora — nota perquai bain la data da scadenza.' },
@@ -615,12 +716,12 @@ export default {
     step3Title: '3 · Annunziar midadas',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
     // TODO(rm): provisorisch — deutscher Rückfall nach Fachkorrektur, rm-Fassung fehlt (24.09.2026)
-    step3Text: { sie: 'Einen Adresswechsel oder eine Heirat müssen Sie melden — das gehört zu den Pflichten der Bewilligung. Mit Aufenthaltsbewilligung (B) können Sie die Stelle ohne weitere Bewilligung wechseln; mit Kurzaufenthaltsbewilligung (L) braucht ein Stellenwechsel eine Bewilligung (AIG Art. 38). Für einen Umzug in einen anderen Kanton braucht es vorher dessen Bewilligung (AIG Art. 37). Eine späte Meldung kann Probleme machen.', du: 'Einen Adresswechsel oder eine Heirat musst du melden — das gehört zu den Pflichten der Bewilligung. Mit Aufenthaltsbewilligung (B) kannst du die Stelle ohne weitere Bewilligung wechseln; mit Kurzaufenthaltsbewilligung (L) braucht ein Stellenwechsel eine Bewilligung (AIG Art. 38). Für einen Umzug in einen anderen Kanton braucht es vorher dessen Bewilligung (AIG Art. 37). Eine späte Meldung kann Probleme machen.' },
+    step3Text: { sie: 'Einen Umzug melden Sie innert 14 Tagen (VZAE Art. 15); was die Gemeinde sonst braucht, etwa nach einer Heirat, sagt sie selbst. Mit einer Aufenthaltsbewilligung (B) zur Erwerbstätigkeit können Sie die Stelle ohne weitere Bewilligung wechseln; mit Kurzaufenthaltsbewilligung (L) nur aus wichtigen Gründen und mit Bewilligung (AIG Art. 38). Eine L lässt sich höchstens bis zwei Jahre verlängern (AIG Art. 32). Mit EU/EFTA-Pass wechseln Sie Stelle und Kanton frei (Freizügigkeitsabkommen). Für einen Umzug in einen anderen Kanton braucht es vorher dessen Bewilligung (AIG Art. 37). Eine späte Meldung kann Probleme machen.', du: 'Einen Umzug meldest du innert 14 Tagen (VZAE Art. 15); was die Gemeinde sonst braucht, etwa nach einer Heirat, sagt sie selbst. Mit einer Aufenthaltsbewilligung (B) zur Erwerbstätigkeit kannst du die Stelle ohne weitere Bewilligung wechseln; mit Kurzaufenthaltsbewilligung (L) nur aus wichtigen Gründen und mit Bewilligung (AIG Art. 38). Eine L lässt sich höchstens bis zwei Jahre verlängern (AIG Art. 32). Mit EU/EFTA-Pass wechselst du Stelle und Kanton frei (Freizügigkeitsabkommen). Für einen Umzug in einen anderen Kanton braucht es vorher dessen Bewilligung (AIG Art. 37). Eine späte Meldung kann Probleme machen.' },
     step3Link: 'Guardar il move da chasa',
     step4Title: '4 · Vista enavant: l’autorisaziun C',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
     // TODO(rm): provisorisch — deutscher Rückfall nach Fachkorrektur, rm-Fassung fehlt (24.09.2026)
-    step4Text: { sie: 'In der Regel nach zehn Jahren Aufenthalt, davon die letzten fünf ununterbrochen mit Aufenthaltsbewilligung, können Sie die Niederlassungsbewilligung (C) erhalten; bei guter Integration frühestens nach fünf Jahren (AIG Art. 34). Sie ist unbefristet und sicherer. Wichtig sind die Integrationskriterien wie Sprache, Arbeit und keine Sozialhilfeabhängigkeit (AIG Art. 58a). Gut zu wissen: Die Prämienverbilligung (IPV) gilt im Ausländerrecht nicht als Sozialhilfe (SEM-Weisungen AIG, Ziff. 6.13.1). Lassen Sie aus Sorge kein Geld liegen, das Ihnen zusteht. Ist Ihre Bewilligung an ausreichende eigene Mittel geknüpft, klären Sie das vorher mit dem Migrationsamt oder einer Beratungsstelle.', du: 'In der Regel nach zehn Jahren Aufenthalt, davon die letzten fünf ununterbrochen mit Aufenthaltsbewilligung, kannst du die Niederlassungsbewilligung (C) erhalten; bei guter Integration frühestens nach fünf Jahren (AIG Art. 34). Sie ist unbefristet und sicherer. Wichtig sind die Integrationskriterien wie Sprache, Arbeit und keine Sozialhilfeabhängigkeit (AIG Art. 58a). Gut zu wissen: Die Prämienverbilligung (IPV) gilt im Ausländerrecht nicht als Sozialhilfe (SEM-Weisungen AIG, Ziff. 6.13.1). Lass aus Sorge kein Geld liegen, das dir zusteht. Ist deine Bewilligung an ausreichende eigene Mittel geknüpft, kläre das vorher mit dem Migrationsamt oder einer Beratungsstelle.' },
+    step4Text: { sie: 'In der Regel nach zehn Jahren Aufenthalt, davon die letzten fünf ununterbrochen mit Aufenthaltsbewilligung, können Sie die Niederlassungsbewilligung (C) erhalten; bei guter Integration frühestens nach fünf Jahren (AIG Art. 34). Sie ist unbefristet und sicherer. Wichtig sind die Integrationskriterien wie Sprache, Arbeit und keine Sozialhilfeabhängigkeit (AIG Art. 58a, 62). Gut zu wissen: Die Prämienverbilligung (IPV) gilt im Ausländerrecht nicht als Sozialhilfe (SEM-Weisungen AIG, Ziff. 6.13.1). Lassen Sie aus Sorge kein Geld liegen, das Ihnen zusteht. Ist Ihre Bewilligung an ausreichende eigene Mittel geknüpft, klären Sie das vorher mit dem Migrationsamt oder einer Beratungsstelle.', du: 'In der Regel nach zehn Jahren Aufenthalt, davon die letzten fünf ununterbrochen mit Aufenthaltsbewilligung, kannst du die Niederlassungsbewilligung (C) erhalten; bei guter Integration frühestens nach fünf Jahren (AIG Art. 34). Sie ist unbefristet und sicherer. Wichtig sind die Integrationskriterien wie Sprache, Arbeit und keine Sozialhilfeabhängigkeit (AIG Art. 58a, 62). Gut zu wissen: Die Prämienverbilligung (IPV) gilt im Ausländerrecht nicht als Sozialhilfe (SEM-Weisungen AIG, Ziff. 6.13.1). Lass aus Sorge kein Geld liegen, das dir zusteht. Ist deine Bewilligung an ausreichende eigene Mittel geknüpft, kläre das vorher mit dem Migrationsamt oder einer Beratungsstelle.' },
     step4LinkIpv: 'Verifitgar la reducziun da premias (RIP)',
     step4LinkSituation: 'Guardar la situaziun «nov arrivà»',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
@@ -628,9 +729,9 @@ export default {
   },
   fuehrerausweis: {
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-    quelle: 'Quellen: [[VZV Art. 27|https://www.fedlex.admin.ch/eli/cc/1976/2423_2423_2423/de#art_27]], [[SVG Art. 15a|https://www.fedlex.admin.ch/eli/cc/1959/679_705_685/de#art_15_a]] (geprüft im September 2026).',
+    quelle: 'Quellen: [[VZV Art. 27|https://www.fedlex.admin.ch/eli/cc/1976/2423_2423_2423/de#art_27]], [[SVG Art. 15a|https://www.fedlex.admin.ch/eli/cc/1959/679_705_685/de#art_15_a]], [[VZV Art. 151l|https://www.fedlex.admin.ch/eli/cc/1976/2423_2423_2423/de#art_151_l]] (geprüft im November 2026).',
     title: 'Permess da manar',
-    intro: 'Il permess da manar na scada betg en Svizra — tuttina èsi bun da tegnair en egl intgins puncts: baratar il vegl permess da palpiri, la controlla medicinala a partir da 75 onns ed il temp da prova per novs manaders. Qua ina survista calma.',
+    intro: 'Il permess da manar na scada betg en Svizra — tuttina èsi bun da tegnair en egl intgins puncts: baratar il vegl permess da palpiri, la controlla medicinala a partir da 75 onns ed il temp da prova per novs manaders. Qua ina survista.',
     step1Title: '2 · Deponer il permess a segir',
     step1Text: 'Deponra tes permess en il format da carta da credit en tes register da vita — uschia al chattas ti svelt en cas da perdita u d’ina controlla.',
     step1Link: 'Deponer en il register da vita',
@@ -639,14 +740,21 @@ export default {
     step2Text: { sie: 'Avais Vus anc il vegl permess da manar blau da palpiri? El n’è betg pli valaivel dapi il 1. da november 2024. Baratai el en il format da carta da credit tar l’uffizi chantunal da traffic — il permess sez n’ha nagina data da scadenza.', du: 'Has ti anc il vegl permess da manar blau da palpiri? El n’è betg pli valaivel dapi il 1. da november 2024. Barata el en il format da carta da credit tar l’uffizi chantunal da traffic — il permess sez n’ha nagina data da scadenza.' },
     step2Link: 'Al dossier da las autoritads',
     step3Title: '4 · A partir da 75: controlla medicinala',
-    step3Text: 'A partir da tes 75avel anniversari fa part mintga dus onns ina controlla medicinala da traffic. L’invit vegn dal chantun — i giova d’avair il termin en egl.',
+    // TODO(rm): provisorisch — Gegenlese (aus aktuellem de neu übertragen, vorher veraltet, 16.11.2026)
+    step3Text: "L’emprima examinaziun medicinala da traffic è debita curt suenter il 75avel anniversari, suenter mintga dus onns. Il chantun regorda da quai (VZV Art. 27).",
     step3Button: 'Promemoria «Controlla medicinala» en il chalender',
     step3Done: 'Regurdientscha memorisada en il chalender.',
     step3CalendarLink: 'Guardar en il chalender',
+    // TODO(rm): provisorisch — Gegenlese (Kapitel 6, 10.11.2026)
+    kontrolleLabel: 'Letzte verkehrsmedizinische Untersuchung am',
+    // TODO(rm): provisorisch — Gegenlese (Kapitel 6, 10.11.2026)
+    kontrolleHinweis: 'Das nächste Untersuchungsergebnis muss spätestens zwei Jahre nach der letzten Untersuchung vorliegen, um den {date}. Der Kanton erinnert rund drei Monate vorher (VZV Art. 27).',
+    // TODO(rm): provisorisch — Gegenlese (Kapitel 6, 10.11.2026)
+    kontrolleVorbei: { sie: 'Der {date} ist vorbei. Ist keine Einladung gekommen, fragen Sie beim Strassenverkehrsamt nach.', du: 'Der {date} ist vorbei. Ist keine Einladung gekommen, frag beim Strassenverkehrsamt nach.' },
     reminderTitle: 'Controlla medicinala da traffic (a partir da 75, mintga 2 onns)',
     step4Title: '5 · Nov al volant: permess a prova',
     // TODO(rm): provisorisch — deutscher Rückfall nach Fachkorrektur, rm-Fassung fehlt (24.09.2026)
-    step4Text: 'Wer die Fahrprüfung besteht, bekommt den Führerausweis zuerst auf Probe — für drei Jahre (SVG Art. 15a). Innert zwölf Monaten gehört ein eintägiger Weiterausbildungskurs dazu (VZV Art. 27c); wer ihn versäumt, riskiert eine Busse (VZV Art. 148). Unbefristet wird der Ausweis erst, wenn die Probezeit vorbei und der Kurs besucht ist (SVG Art. 15b); nachholen lässt sich der Kurs mit einer Fahrbewilligung für den Kurstag (VZV Art. 24b).',
+    step4Text: 'Wer die Fahrprüfung besteht, bekommt den Führerausweis zuerst auf Probe — für drei Jahre (SVG Art. 15a). Innert zwölf Monaten gehört ein eintägiger Weiterausbildungskurs dazu (VZV Art. 27c); wer ihn versäumt, riskiert eine Busse (VZV Art. 148). Unbefristet wird der Ausweis erst, wenn die Probezeit vorbei und der Kurs besucht ist (SVG Art. 15b); ist die Probezeit ohne Kurs abgelaufen, ist Fahren nicht mehr erlaubt — ausser zum Kurs, mit einer Fahrbewilligung für den Kurstag (VZV Art. 24a, 24b).',
     step5Title: '1 · Perdita u furt',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
     step5Text: { sie: 'Sch’il permess è svanì, dumandai in duplicat tar l’uffizi chantunal da traffic. Ina copia u ina foto en il register da vita gida da tegnair las infurmaziuns a portada da man.', du: 'Sch’il permess è svanì, dumonda in duplicat tar l’uffizi chantunal da traffic. Ina copia u ina foto en il register da vita gida da tegnair las infurmaziuns a portada da man.' },
@@ -669,7 +777,7 @@ export default {
     reminderTitle: 'Annunziar la maridaglia a l’uffizi da stadi civil',
     step2Title: '2 · Num & stadi civil',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
-    step2Text: { sie: 'Vus pudais mantegnair Voss num actual u tscherner in num da famiglia cuminaivel. Suenter la maridaglia mida il stadi civil — pensai ad adattar documents d’identitad, datas AVS ed indicaziuns tar il patrun.', du: 'Vus pudais mantegnair voss num actual u tscherner in num da famiglia cuminaivel. Suenter la maridaglia mida il stadi civil — pensai ad adattar documents d’identitad, datas AVS ed indicaziuns tar il patrun.' },
+    step2Text: { sie: "Vus pudais mantegnair Voss num actual u tscherner in num da famiglia cuminaivel: il num da nubil d’ina da las duas persunas (ZGB Art. 160). Suenter la maridaglia mida il stadi civil — pensai ad adattar documents d’identitad, datas AVS ed indicaziuns tar il patrun.", du: "Ti pos mantegnair tes num actual, u vus tschernis in num da famiglia cuminaivel: il num da nubil d’ina da vus duas persunas (ZGB Art. 160). Suenter la maridaglia mida il stadi civil — pensa ad adattar documents d’identitad, datas AVS ed indicaziuns tar il patrun." },
     step3Title: '3 · Taglias',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
     step3Text: { sie: 'Maridads e partenaris registrads vegnan taxads cuminaivlamain — per tut l’onn a partir da l’onn da la maridaglia. Quai po augmentar u sminuir la grevezza fiscala. Tgi che vegn taxà a la funtauna duess laschar adattar la tariffa. Era Vossa reducziun da premias (RIP) po sa midar cun il retgav cuminaivel — quai na capita betg dapertut da sez. Dumandai tar il post cumpetent, era sch’i sto vegnir annunzià e fin cura.', du: 'Maridads e partenaris registrads vegnan taxads cuminaivlamain — per tut l’onn a partir da l’onn da la maridaglia. Quai po augmentar u sminuir la grevezza fiscala. Tgi che vegn taxà a la funtauna duess laschar adattar la tariffa. Era tia reducziun da premias (RIP) po sa midar cun il retgav cuminaivel — quai na capita betg dapertut da sez. Dumonda tar il post cumpetent, era sch’i sto vegnir annunzià e fin cura.' },
@@ -685,7 +793,7 @@ export default {
     // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
     fristVorbei: 'Die drei Monate sind am {date} abgelaufen. Das Kind trotzdem sofort anmelden: Die Deckung beginnt dann mit der Anmeldung, und die Kasse kann einen Prämienzuschlag verlangen (KVG Art. 5).',
     // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
-    fristHinweis: 'Die drei Monate enden am {date} (KVG Art. 3). Bis dahin angemeldet, gilt die Deckung rückwirkend ab Geburt.',
+    fristHinweis: 'Die drei Monate enden am {date} (KVG Art. 3 und 5). Bis dahin angemeldet, gilt die Deckung rückwirkend ab Geburt.',
     // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
     fristLabel: 'Geburtsdatum des Kindes',
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
@@ -709,7 +817,7 @@ export default {
     step4Title: '4 · Indemnisaziuns & chüra',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
     // TODO(rm): provisorisch — deutscher Rückfall nach Fachkorrektur, rm-Fassung fehlt (24.09.2026)
-    step4Text: { sie: 'Mütter haben Anspruch auf 14 Wochen Mutterschaftsentschädigung, wenn sie in den neun Monaten vor der Geburt versichert und davon mindestens fünf Monate erwerbstätig waren (EOG Art. 16b). Der andere Elternteil hat Anspruch auf 2 Wochen, zu beziehen innert sechs Monaten nach der Geburt (EOG Art. 16j) — beides über die EO. Denken Sie früh an die Kinderbetreuung (Kita, Tagesfamilie) und an die Steuerabzüge dafür.', du: 'Mütter haben Anspruch auf 14 Wochen Mutterschaftsentschädigung, wenn sie in den neun Monaten vor der Geburt versichert und davon mindestens fünf Monate erwerbstätig waren (EOG Art. 16b). Der andere Elternteil hat Anspruch auf 2 Wochen, zu beziehen innert sechs Monaten nach der Geburt (EOG Art. 16j) — beides über die EO. Denk früh an die Kinderbetreuung (Kita, Tagesfamilie) und an die Steuerabzüge dafür.' },
+    step4Text: { sie: "Mütter haben Anspruch auf 14 Wochen Mutterschaftsentschädigung, wenn sie in den neun Monaten vor der Geburt obligatorisch AHV-versichert und davon mindestens fünf Monate erwerbstätig waren und am Tag der Geburt angestellt oder selbständig sind oder im Betrieb des Ehepartners gegen Barlohn mitarbeiten (EOG Art. 16b). Eine Mutter, die bei der Geburt arbeitslos ist, hat ebenfalls Anspruch, wenn sie bis zur Geburt Arbeitslosentaggeld bezog oder am Tag der Geburt die dafür nötige Beitragsdauer erfüllt (EOV Art. 29). Der andere Elternteil hat Anspruch auf 2 Wochen, zu beziehen innert sechs Monaten nach der Geburt, wenn er oder sie bei der Geburt oder innert sechs Monaten danach rechtlicher Elternteil ist und die Bedingungen zu Versicherung und Erwerb ähnlich erfüllt (EOG Art. 16i und 16j) — beides über die EO. Denken Sie früh an die Kinderbetreuung (Kita, Tagesfamilie) und an die Steuerabzüge dafür.", du: "Mütter haben Anspruch auf 14 Wochen Mutterschaftsentschädigung, wenn sie in den neun Monaten vor der Geburt obligatorisch AHV-versichert und davon mindestens fünf Monate erwerbstätig waren und am Tag der Geburt angestellt oder selbständig sind oder im Betrieb des Ehepartners gegen Barlohn mitarbeiten (EOG Art. 16b). Eine Mutter, die bei der Geburt arbeitslos ist, hat ebenfalls Anspruch, wenn sie bis zur Geburt Arbeitslosentaggeld bezog oder am Tag der Geburt die dafür nötige Beitragsdauer erfüllt (EOV Art. 29). Der andere Elternteil hat Anspruch auf 2 Wochen, zu beziehen innert sechs Monaten nach der Geburt, wenn er oder sie bei der Geburt oder innert sechs Monaten danach rechtlicher Elternteil ist und die Bedingungen zu Versicherung und Erwerb ähnlich erfüllt (EOG Art. 16i und 16j) — beides über die EO. Denk früh an die Kinderbetreuung (Kita, Tagesfamilie) und an die Steuerabzüge dafür." },
     step4Link: 'Guardar las IPG',
     step5Title: '5 · Verifitgar danovamain tes dretgs',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
@@ -733,7 +841,7 @@ export default {
     step2Link: 'Guardar il move da chasa',
     step3Title: '3 · Uffants & mantegniment',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
-    step3Text: { sie: 'Cun uffants van avant la chüra e la responsabladad — il bainstar dals uffants stat en il center. Il mantegniment dals uffants ed eventualmain dal conjugal vegn reglà; en cas da dischaccord gida l’APMA u la dretgira. Sche l’auter genitur na paja betg il mantegniment concordà, po Vossa vischnanca al pajar anticipadamain (anticipaziun dal mantegniment) e gidar a l’incassar (agid d’incasso) — Vus na stuais betg currer suenter ils daners suletta. Prendai Vus temp, betg tut sto vegnir decidì immediat.', du: 'Cun uffants van avant la chüra e la responsabladad — il bainstar dals uffants stat en il center. Il mantegniment dals uffants ed eventualmain dal conjugal vegn reglà; en cas da dischaccord gida l’APMA u la dretgira. Sche l’auter genitur na paja betg il mantegniment concordà, po tia vischnanca al pajar anticipadamain (anticipaziun dal mantegniment) e gidar a l’incassar (agid d’incasso) — ti na stos betg currer suenter ils daners suletta. Prendai vus temp, betg tut sto vegnir decidì immediat.' },
+    step3Text: { sie: "Cun uffants van avant la chüra e l’assistenza — il bainstar dals uffants stat en il center. Il mantegniment dals uffants vegn reglà en in contract che l’APMA approvescha, u da la dretgira; in eventual mantegniment dal conjugal tras ina cunvegna u en la protecziun da la lètg da la dretgira (ZGB Art. 176, 287). Sche Vus na vegnis betg d’accord, decida la dretgira. Sch’il mantegniment è fixà uschia e na vegn betg pajà, gida il post spezialisà da Voss chantun a l’incassar (agid d’incasso); las alimentaziuns per uffants po el ultra da quai pajar ordavant (anticipaziun da las alimentaziuns), las premissas regla il chantun. Ina cunvegna senza furma na basta betg per quai — Vus na stuais betg currer suenter ils daners sulets. Prendai temp, betg tut sto vegnir decidì immediat.", du: "Cun uffants van avant la chüra e l’assistenza — il bainstar dals uffants stat en il center. Il mantegniment dals uffants vegn reglà en in contract che l’APMA approvescha, u da la dretgira; in eventual mantegniment dal conjugal tras ina cunvegna u en la protecziun da la lètg da la dretgira (ZGB Art. 176, 287). Sche vus na vegnis betg d’accord, decida la dretgira. Sch’il mantegniment è fixà uschia e na vegn betg pajà, gida il post spezialisà da tes chantun a l’incassar (agid d’incasso); las alimentaziuns per uffants po el ultra da quai pajar ordavant (anticipaziun da las alimentaziuns), las premissas regla il chantun. Ina cunvegna senza furma na basta betg per quai — ti na stos betg currer suenter ils daners sulet. Prenda temp, betg tut sto vegnir decidì immediat." },
     step4Title: '4 · Finanzas & taglias',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
     // TODO(rm): provisorisch — Gegenlese (Steuern ganzes Trennungsjahr, 24.09.2026)
@@ -753,7 +861,7 @@ export default {
   },
   selbstaendigkeit: {
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-    quelle: 'Quellen: [[AHV-Merkblatt 2.02|https://www.ahv-iv.ch/p/2.02.d]], [[UVG Art. 4|https://www.fedlex.admin.ch/eli/cc/1982/1676_1676_1676/de#art_4]] (geprüft im September 2026).',
+    quelle: "Quellen: [[AHV-Merkblatt 2.02|https://www.ahv-iv.ch/p/2.02.d]], [[UVG Art. 4|https://www.fedlex.admin.ch/eli/cc/1982/1676_1676_1676/de#art_4]], [[MWSTG Art. 10|https://www.fedlex.admin.ch/eli/cc/2009/615/de#art_10]], [[BVV 3 Art. 7|https://www.fedlex.admin.ch/eli/cc/1985/1778_1778_1778/de#art_7]] (geprüft im November 2026).",
     title: 'Daventar independent',
     intro: 'Il pass en la independenza porta libertad — e responsabladad che il patrun ha purtà avant. Bler na va betg pli automaticamain. Ina survista calma: status AVS, tip d’activitad, largias d’assicuranza e taglias.',
     step1Title: '1 · Laschar renconuscher tes status AVS',
@@ -769,12 +877,16 @@ export default {
     step2Text: { sie: 'Resta l’independenza in supplement sper in plaz (gudogn accessoric) u vegn ella Voss gudogn principal? Quai influenzeschia Voss contributs AVS, Vossa prevenziun e sche Vus stuais As assecurar cunter la perdita da gudogn. Sco gudogn principal croda la rait da segirezza dal patrun dal tut davent — e cunter dischoccupaziun (AD) n’essas Vus betg assicurà. Sche il gudogn resta stgars u irregular, na stais Vus betg senza sustegn: il stadi da vita «bass gudogn» rimna quai che As stat tuttina a disposiziun (reducziun da premias, contribuziun al fittanza, agid social cumplementar).', du: 'Resta l’independenza in supplement sper in plaz (gudogn accessoric) u vegn ella tes gudogn principal? Quai influenzeschia tes contributs AVS, tia prevenziun e sche ti stos t’assecurar cunter la perdita da gudogn. Sco gudogn principal croda la rait da segirezza dal patrun dal tut davent — e cunter dischoccupaziun (AD) n’es ti betg assicurà. Sche il gudogn resta stgars u irregular, na stas ti betg senza sustegn: il stadi da vita «bass gudogn» rimna quai che ta stat tuttina a disposiziun (reducziun da premias, contribuziun al fittanza, agid social cumplementar).' },
     step2LinkSituation: 'Guardar la situaziun «bass gudogn»',
     step3Title: '3 · Serrar las largias d’assicuranza',
-    step3Text: 'Sco independent n’es ti betg pli assicurà automaticamain cunter accidents (LAINF) e na pajas betg pli en ina cassa da pensiun (LPP). Includa l’accident en tia cassa da malsauns u assecurescha’t voluntarmain, pensa ad ina indemnisaziun da malsogna (IGM) e fabritgescha tia prevenziun cul pilaster 3a u la LPP facultativa.',
+    // TODO(rm): Gegenlese — Kapitel 5 (10.11.2026): Sie-Fassung aus den Vus-Formen der Nachbarsätze gebildet,
+    // Satz zur grossen Säule 3a neu — beides von einer Person gegenlesen lassen, die Romanisch schreibt.
+    step3Text: { sie: "Sco independent n’essas Vus betg pli assicurà automaticamain cunter accidents (LAINF) e na pajais betg pli en ina cassa da pensiun (LPP). Includai l’accident en Vossa cassa da malsauns u As assecurai voluntarmain, pensai ad ina indemnisaziun da malsogna (IGM) e fabritgai Vossa prevenziun cul pilaster 3a u la LPP facultativa. Senza cassa da pensiun pudais Vus pajar en il pilaster 3a fin 20 % dal gudogn, maximalmain {max3a} francs ({jahr3a}).", du: "Sco independent n’es ti betg pli assicurà automaticamain cunter accidents (LAINF) e na pajas betg pli en ina cassa da pensiun (LPP). Includa l’accident en tia cassa da malsauns u assecurescha’t voluntarmain, pensa ad ina indemnisaziun da malsogna (IGM) e fabritgescha tia prevenziun cul pilaster 3a u la LPP facultativa. Senza cassa da pensiun pos ti pajar en il pilaster 3a fin 20 % dal gudogn, maximalmain {max3a} francs ({jahr3a})." },
     step3LinkUk: 'Accident u malsogna — tge che conta',
     step3LinkVorsorge: 'Guardar la prevenziun',
-    step4Title: '4 · Metter da maint taglias & TVA',
+    // TODO(rm): provisorisch — Kapitel 5, deutscher Rückfall (10.11.2026)
+    step4Title: "4 · AHV-Beiträge, Steuern und Mehrwertsteuer zurücklegen",
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
-    step4Text: { sie: 'Voss gudogn na vegn betg pli taxà a la funtauna — metti perquai da maint daners per la factura da taglia dapi l’entschatta (pajaments a quint). Da 100 000 francs da svieuta annuala vegnis Vus suttamess a la TVA. Ina contabilitad netta dapi l’emprim di spargna bler pli tard.', du: 'Tes gudogn na vegn betg pli taxà a la funtauna — metti perquai da maint daners per la factura da taglia dapi l’entschatta (pajaments a quint). Da 100 000 francs da svieuta annuala vegns ti suttamess a la TVA. Ina contabilitad netta dapi l’emprim di spargna bler pli tard.' },
+    // TODO(rm): provisorisch — Kapitel 5, deutscher Rückfall (10.11.2026): AHV-Akontobeiträge neu, alter Satz war fachlich falsch
+    step4Text: { sie: "Die AHV/IV/EO-Beiträge zahlen Sie selbst, als Akontobeiträge jedes Quartal an die Ausgleichskasse. Ab {grenze} Franken Jahreseinkommen sind es {satz} %, darunter weniger, mindestens aber {mindest} Franken im Jahr, dazu Verwaltungskosten. Im Nebenerwerb bis 2 500 Franken im Jahr gibt es Beiträge nur auf Wunsch. Wer zu spät zahlt, zahlt {zins} % Verzugszins im Jahr (AHVG Art. 8, AHVV Art. 21 und 42, AHV-Merkblatt 2.02; Stand {jahr}). Legen Sie auch für die Steuern von Anfang an Geld zurück: Sie werden nicht vom Lohn abgezogen, sondern in Raten oder mit der Schlussrechnung bezahlt. Mehrwertsteuerpflichtig werden Sie ab 100 000 Franken steuerbarem Umsatz im Jahr, im In- und Ausland zusammengezählt, ohne von der Steuer ausgenommene Leistungen (MWSTG Art. 10). Eine saubere Buchhaltung von Tag eins erspart später viel.", du: "Die AHV/IV/EO-Beiträge zahlst du selbst, als Akontobeiträge jedes Quartal an die Ausgleichskasse. Ab {grenze} Franken Jahreseinkommen sind es {satz} %, darunter weniger, mindestens aber {mindest} Franken im Jahr, dazu Verwaltungskosten. Im Nebenerwerb bis 2 500 Franken im Jahr gibt es Beiträge nur auf Wunsch. Wer zu spät zahlt, zahlt {zins} % Verzugszins im Jahr (AHVG Art. 8, AHVV Art. 21 und 42, AHV-Merkblatt 2.02; Stand {jahr}). Leg auch für die Steuern von Anfang an Geld zurück: Sie werden nicht vom Lohn abgezogen, sondern in Raten oder mit der Schlussrechnung bezahlt. Mehrwertsteuerpflichtig wirst du ab 100 000 Franken steuerbarem Umsatz im Jahr, im In- und Ausland zusammengezählt, ohne von der Steuer ausgenommene Leistungen (MWSTG Art. 10). Eine saubere Buchhaltung von Tag eins erspart später viel." },
     step4Link: 'Guardar las taglias',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
     footerNote: { sie: 'Planisai Vossa prevenziun conscientamain — la largia senza cassa da pensiun As tutga pir decennis pli tard. In cussegl tar la cassa da cumpensaziun u in servetsch da cussegliaziun da fundaziun vala la paina. Quai è orientaziun, betg cussegl giuridic u fiscal.', du: 'Planisescha tia prevenziun conscientamain — la largia senza cassa da pensiun at tutga pir decennis pli tard. In cussegl tar la cassa da cumpensaziun u in servetsch da cussegliaziun da fundaziun vala la paina. Quai è orientaziun, betg cussegl giuridic u fiscal.' },
@@ -782,50 +894,126 @@ export default {
   // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
   wohnungGekuendigt: {
     title: 'Wohnung gekündigt — was tun?',
-    intro: { sie: 'Eine Kündigung der Wohnung trifft tief. Sie ist aber zuerst ein Brief mit klaren Regeln — und Sie haben Rechte und Zeit. Wichtig ist jetzt nur eines: die 30-Tage-Frist ab Empfang. Hier der ruhige Überblick.', du: 'Eine Kündigung der Wohnung trifft tief. Sie ist aber zuerst ein Brief mit klaren Regeln — und du hast Rechte und Zeit. Wichtig ist jetzt nur eines: die 30-Tage-Frist ab Empfang. Hier der ruhige Überblick.' },
+    // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
+    intro: { sie: "Eine Kündigung ist zuerst ein Brief mit klaren Regeln — und Sie haben Rechte und Zeit. Zuerst zählt die 30-Tage-Frist ab Empfang. Hier der ruhige Überblick.", du: "Eine Kündigung ist zuerst ein Brief mit klaren Regeln — und du hast Rechte und Zeit. Zuerst zählt die 30-Tage-Frist ab Empfang. Hier der ruhige Überblick." },
     step1Title: { sie: '1 · Ruhig bleiben — Sie haben 30 Tage', du: '1 · Ruhig bleiben — du hast 30 Tage' },
-    step1Text: { sie: 'Wer eine Kündigung anfechten will, reicht das Begehren innert 30 Tagen nach Empfang bei der Schlichtungsbehörde ein (OR Art. 273 Abs. 1). Innert derselben 30 Tage verlangen Sie auch eine Erstreckung, wenn Sie mehr Zeit für den Auszug brauchen (OR Art. 273 Abs. 2). Das geht schriftlich oder mündlich zu Protokoll (ZPO Art. 202). Sie müssen noch nicht wissen, ob Sie im Recht sind — die Frist zu wahren genügt für den Anfang.', du: 'Wer eine Kündigung anfechten will, reicht das Begehren innert 30 Tagen nach Empfang bei der Schlichtungsbehörde ein (OR Art. 273 Abs. 1). Innert derselben 30 Tage verlangst du auch eine Erstreckung, wenn du mehr Zeit für den Auszug brauchst (OR Art. 273 Abs. 2). Das geht schriftlich oder mündlich zu Protokoll (ZPO Art. 202). Du musst noch nicht wissen, ob du im Recht bist — die Frist zu wahren genügt für den Anfang.' },
+    // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
+    step1Text: { sie: "Wer eine Kündigung anfechten will, reicht das Begehren innert 30 Tagen nach Empfang bei der Schlichtungsbehörde ein (OR Art. 273 Abs. 1). Innert derselben 30 Tage verlangen Sie auch eine Erstreckung, wenn Sie mehr Zeit für den Auszug brauchen (OR Art. 273 Abs. 2 Bst. a). Sie müssen noch nicht wissen, ob Sie im Recht sind — die Frist zu wahren genügt für den Anfang. Wie Sie einreichen und wie es danach weitergeht, steht in Schritt 4.", du: "Wer eine Kündigung anfechten will, reicht das Begehren innert 30 Tagen nach Empfang bei der Schlichtungsbehörde ein (OR Art. 273 Abs. 1). Innert derselben 30 Tage verlangst du auch eine Erstreckung, wenn du mehr Zeit für den Auszug brauchst (OR Art. 273 Abs. 2 Bst. a). Du musst noch nicht wissen, ob du im Recht bist — die Frist zu wahren genügt für den Anfang. Wie du einreichst und wie es danach weitergeht, steht in Schritt 4." },
     fristLabel: 'Empfangen am (bei einem Einschreiben: der Tag, an dem die Abholungseinladung im Briefkasten lag)',
-    fristHinweis: { sie: 'Die 30 Tage enden am {date} (OR Art. 273). Als Empfang gilt, wenn die Kündigung in Ihren Bereich gelangt ist — bei einem Einschreiben nicht erst der Tag, an dem Sie es auf der Post holen. Fällt der letzte Tag auf ein Wochenende oder einen Feiertag, kann die Frist länger sein; das rechnen wir nicht ein. Reichen Sie so ein, dass das Gesuch spätestens an diesem Tag bei der Schlichtungsbehörde ist.', du: 'Die 30 Tage enden am {date} (OR Art. 273). Als Empfang gilt, wenn die Kündigung in deinen Bereich gelangt ist — bei einem Einschreiben nicht erst der Tag, an dem du es auf der Post holst. Fällt der letzte Tag auf ein Wochenende oder einen Feiertag, kann die Frist länger sein; das rechnen wir nicht ein. Reiche so ein, dass das Gesuch spätestens an diesem Tag bei der Schlichtungsbehörde ist.' },
-    fristVorbei: { sie: 'Die 30 Tage waren am {date} vorbei. Fragen Sie trotzdem sofort bei der Schlichtungsbehörde nach — sie ist in Mietsachen auch Rechtsberatungsstelle (ZPO Art. 201) und sagt, was jetzt noch möglich ist.', du: 'Die 30 Tage waren am {date} vorbei. Frag trotzdem sofort bei der Schlichtungsbehörde nach — sie ist in Mietsachen auch Rechtsberatungsstelle (ZPO Art. 201) und sagt, was jetzt noch möglich ist.' },
-    step1Befristet: { sie: 'Bei einem befristeten Mietvertrag gilt für die Erstreckung eine andere Frist: spätestens 60 Tage vor Ablauf der Vertragsdauer (OR Art. 273 Abs. 2 Bst. b).', du: 'Bei einem befristeten Mietvertrag gilt für die Erstreckung eine andere Frist: spätestens 60 Tage vor Ablauf der Vertragsdauer (OR Art. 273 Abs. 2 Bst. b).' },
+    // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
+    fristHinweis: { sie: "Die 30 Tage enden am {date} (Obligationenrecht, OR Art. 273). Als Empfang gilt, wenn die Kündigung in Ihren Bereich gelangt ist — bei einem Einschreiben nicht erst der Tag, an dem Sie es auf der Post holen. Fällt der letzte Tag auf ein Wochenende oder einen Feiertag, kann die Frist länger sein; das rechnen wir nicht ein. Reichen Sie so ein, dass das Gesuch spätestens an diesem Tag bei der Schlichtungsbehörde ist.", du: "Die 30 Tage enden am {date} (Obligationenrecht, OR Art. 273). Als Empfang gilt, wenn die Kündigung in deinen Bereich gelangt ist — bei einem Einschreiben nicht erst der Tag, an dem du es auf der Post holst. Fällt der letzte Tag auf ein Wochenende oder einen Feiertag, kann die Frist länger sein; das rechnen wir nicht ein. Reiche so ein, dass das Gesuch spätestens an diesem Tag bei der Schlichtungsbehörde ist." },
+    // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
+    fristVorbei: { sie: "Die 30 Tage waren am {date} vorbei. Fragen Sie trotzdem sofort bei der Schlichtungsbehörde nach — sie ist in Mietsachen auch Rechtsberatungsstelle und sagt, was jetzt noch möglich ist.", du: "Die 30 Tage waren am {date} vorbei. Frag trotzdem sofort bei der Schlichtungsbehörde nach — sie ist in Mietsachen auch Rechtsberatungsstelle und sagt, was jetzt noch möglich ist." },
+    // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
+    step1Befristet: { sie: "Bei einem befristeten Mietvertrag gilt für die Erstreckung eine andere Frist: spätestens 60 Tage vor Ablauf der Vertragsdauer.", du: "Bei einem befristeten Mietvertrag gilt für die Erstreckung eine andere Frist: spätestens 60 Tage vor Ablauf der Vertragsdauer." },
     step1Button: 'Termin «Kündigung anfechten» en il chalender ({date})',
     step1Done: 'Frist im Kalender gespeichert.',
     step1CalendarLink: 'Im Kalender ansehen',
     reminderTitle: 'Wohnungskündigung — Schlichtungsbehörde, 30-Tage-Frist',
     step2Title: '2 · Stimmt die Form?',
-    step2Text: { sie: 'Die Vermieterschaft muss schriftlich und mit einem vom Kanton genehmigten Formular kündigen; das Formular sagt, wie Sie anfechten oder eine Erstreckung verlangen (OR Art. 266l). Ist die Wohnung die Familienwohnung, muss die Kündigung Ihnen und Ihrem Ehegatten bzw. Ihrer eingetragenen Partnerin oder Ihrem eingetragenen Partner separat zugestellt werden (OR Art. 266n). Fehlt eines davon, ist die Kündigung nichtig (OR Art. 266o). Ob das zutrifft, klärt die Schlichtungsbehörde — halten Sie die 30 Tage trotzdem ein.', du: 'Die Vermieterschaft muss schriftlich und mit einem vom Kanton genehmigten Formular kündigen; das Formular sagt, wie du anfechtest oder eine Erstreckung verlangst (OR Art. 266l). Ist die Wohnung die Familienwohnung, muss die Kündigung dir und deinem Ehegatten bzw. deiner eingetragenen Partnerin oder deinem eingetragenen Partner separat zugestellt werden (OR Art. 266n). Fehlt eines davon, ist die Kündigung nichtig (OR Art. 266o). Ob das zutrifft, klärt die Schlichtungsbehörde — halte die 30 Tage trotzdem ein.' },
+    // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
+    step2Text: { sie: "Die Vermieterschaft muss schriftlich und mit einem vom Kanton genehmigten Formular kündigen; das Formular sagt, wie Sie anfechten oder eine Erstreckung verlangen. Ist die Wohnung die Familienwohnung, muss die Kündigung Ihnen und Ihrer Ehepartnerin oder Ihrem Ehepartner bzw. Ihrer eingetragenen Partnerin oder Ihrem eingetragenen Partner separat zugestellt werden. Fehlt eines davon, ist die Kündigung nichtig. Ob das zutrifft, klärt die Schlichtungsbehörde — halten Sie die 30 Tage trotzdem ein.", du: "Die Vermieterschaft muss schriftlich und mit einem vom Kanton genehmigten Formular kündigen; das Formular sagt, wie du anfechtest oder eine Erstreckung verlangst. Ist die Wohnung die Familienwohnung, muss die Kündigung dir und deiner Ehepartnerin oder deinem Ehepartner bzw. deiner eingetragenen Partnerin oder deinem eingetragenen Partner separat zugestellt werden. Fehlt eines davon, ist die Kündigung nichtig. Ob das zutrifft, klärt die Schlichtungsbehörde — halte die 30 Tage trotzdem ein." },
     step2Link: 'Kündigung und Umschlag ablegen',
     step3Title: '3 · Missbräuchlich oder zu hart?',
-    step3Text: { sie: 'Eine Kündigung ist anfechtbar, wenn sie gegen Treu und Glauben verstösst; auf Verlangen muss sie begründet werden (OR Art. 271). Das Gesetz nennt Beispiele, etwa eine Kündigung, weil Sie Ansprüche aus dem Mietverhältnis geltend machen, oder während eines Verfahrens zum Mietverhältnis und bis drei Jahre danach (OR Art. 271a). Bei Zahlungsrückstand oder dringendem Eigenbedarf gilt diese Sperre nicht. Bedeutet der Auszug eine Härte, kann das Mietverhältnis bei Wohnungen um höchstens vier Jahre erstreckt werden (OR Art. 272, 272b); lehnt die Behörde die Anfechtung ab, prüft sie die Erstreckung von sich aus (OR Art. 273 Abs. 5).', du: 'Eine Kündigung ist anfechtbar, wenn sie gegen Treu und Glauben verstösst; auf Verlangen muss sie begründet werden (OR Art. 271). Das Gesetz nennt Beispiele, etwa eine Kündigung, weil du Ansprüche aus dem Mietverhältnis geltend machst, oder während eines Verfahrens zum Mietverhältnis und bis drei Jahre danach (OR Art. 271a). Bei Zahlungsrückstand oder dringendem Eigenbedarf gilt diese Sperre nicht. Bedeutet der Auszug eine Härte, kann das Mietverhältnis bei Wohnungen um höchstens vier Jahre erstreckt werden (OR Art. 272, 272b); lehnt die Behörde die Anfechtung ab, prüft sie die Erstreckung von sich aus (OR Art. 273 Abs. 5).' },
-    step3Warn: 'Nach einer Kündigung wegen Zahlungsrückstand ist eine Erstreckung ausgeschlossen (OR Art. 272a).',
-    step4Title: '4 · Zur Schlichtungsbehörde — ohne Gerichtskosten',
-    step4Text: { sie: 'Zuständig ist die Schlichtungsbehörde für Mietsachen am Ort der Wohnung. Sie ist paritätisch besetzt und in Mietsachen auch Rechtsberatungsstelle (ZPO Art. 200, 201). Im Schlichtungsverfahren werden in Mietstreitigkeiten keine Gerichtskosten erhoben (ZPO Art. 113 Abs. 2); eine eigene Anwältin oder einen eigenen Anwalt zahlen Sie aber selbst (ZPO Art. 113 Abs. 1). Kommt es danach zu einem Gerichtsverfahren, kann es Kosten geben — fragen Sie vorher nach.', du: 'Zuständig ist die Schlichtungsbehörde für Mietsachen am Ort der Wohnung. Sie ist paritätisch besetzt und in Mietsachen auch Rechtsberatungsstelle (ZPO Art. 200, 201). Im Schlichtungsverfahren werden in Mietstreitigkeiten keine Gerichtskosten erhoben (ZPO Art. 113 Abs. 2); eine eigene Anwältin oder einen eigenen Anwalt zahlst du aber selbst (ZPO Art. 113 Abs. 1). Kommt es danach zu einem Gerichtsverfahren, kann es Kosten geben — frag vorher nach.' },
+    // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
+    step3Text: { sie: "Eine Kündigung ist anfechtbar, wenn sie gegen Treu und Glauben verstösst; auf Verlangen muss sie begründet werden. Das Gesetz nennt Beispiele, etwa eine Kündigung, weil Sie Ansprüche aus dem Mietverhältnis geltend machen, oder während eines Schlichtungs- oder Gerichtsverfahrens zum Mietverhältnis, ausser Sie haben das Verfahren missbräuchlich eingeleitet. Bis drei Jahre danach ist eine Kündigung ebenfalls anfechtbar, wenn die Vermieterseite im Verfahren zu einem erheblichen Teil unterlag, ihre Forderung oder Klage zurückzog oder erheblich einschränkte, darauf verzichtete, ans Gericht zu gelangen, oder sich mit Ihnen einigte. Beide Sperren gelten nicht bei dringendem Eigenbedarf, Zahlungsrückstand, schwerer Verletzung Ihrer Pflichten, Eigentümerwechsel, wichtigen Gründen oder Konkurs. Bedeutet der Auszug eine Härte, kann das Mietverhältnis bei Wohnungen um höchstens vier Jahre erstreckt werden; lehnt die Behörde die Anfechtung ab, prüft sie die Erstreckung von sich aus.", du: "Eine Kündigung ist anfechtbar, wenn sie gegen Treu und Glauben verstösst; auf Verlangen muss sie begründet werden. Das Gesetz nennt Beispiele, etwa eine Kündigung, weil du Ansprüche aus dem Mietverhältnis geltend machst, oder während eines Schlichtungs- oder Gerichtsverfahrens zum Mietverhältnis, ausser du hast das Verfahren missbräuchlich eingeleitet. Bis drei Jahre danach ist eine Kündigung ebenfalls anfechtbar, wenn die Vermieterseite im Verfahren zu einem erheblichen Teil unterlag, ihre Forderung oder Klage zurückzog oder erheblich einschränkte, darauf verzichtete, ans Gericht zu gelangen, oder sich mit dir einigte. Beide Sperren gelten nicht bei dringendem Eigenbedarf, Zahlungsrückstand, schwerer Verletzung deiner Pflichten, Eigentümerwechsel, wichtigen Gründen oder Konkurs. Bedeutet der Auszug eine Härte, kann das Mietverhältnis bei Wohnungen um höchstens vier Jahre erstreckt werden; lehnt die Behörde die Anfechtung ab, prüft sie die Erstreckung von sich aus." },
+    // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
+    step3Warn: "Ausgeschlossen ist eine Erstreckung nach einer Kündigung wegen Zahlungsrückstand, schwerer Pflichtverletzung oder Konkurs der Mieterin oder des Mieters, und bei Verträgen, die ausdrücklich bis zu einem Umbau oder Abbruch befristet sind (OR Art. 272a).",
+    step4Title: '4 · Zur Schlichtungsbehörde — und danach',
+    // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
+    step4Text: { sie: "Zuständig ist die Schlichtungsbehörde für Mietsachen am Ort der Wohnung; das Kündigungsformular listet die Schlichtungsbehörden und ihre örtliche Zuständigkeit auf (VMWG Art. 9 Abs. 1 Bst. e). Sie ist paritätisch besetzt und in Mietsachen auch Rechtsberatungsstelle (ZPO Art. 200 Abs. 1, Art. 201 Abs. 2).", du: "Zuständig ist die Schlichtungsbehörde für Mietsachen am Ort der Wohnung; das Kündigungsformular listet die Schlichtungsbehörden und ihre örtliche Zuständigkeit auf (VMWG Art. 9 Abs. 1 Bst. e). Sie ist paritätisch besetzt und in Mietsachen auch Rechtsberatungsstelle (ZPO Art. 200 Abs. 1, Art. 201 Abs. 2)." },
+    // TODO(rm): provisorisch — deutscher Rückfall (23.11.2026), Gegenlese offen
+    step4Anwalt: { sie: 'Eine eigene Anwältin oder einen eigenen Anwalt zahlen Sie aber selbst (ZPO Art. 113 Abs. 1).', du: 'Eine eigene Anwältin oder einen eigenen Anwalt zahlst du aber selbst (ZPO Art. 113 Abs. 1).' },
+    // TODO(rm): provisorisch — deutscher Rückfall (23.11.2026), Gegenlese offen
+    step4Danach: { sie: 'Kommt keine Einigung zustande und macht die Behörde keinen Entscheidvorschlag, erhalten Sie die Klagebewilligung, weil Sie das Gesuch gestellt haben (ZPO Art. 209 Abs. 1 Bst. b). Wollen Sie an der Anfechtung oder der Erstreckung festhalten, reichen Sie innert 30 Tagen Klage beim Gericht ein (ZPO Art. 209 Abs. 4). Mit dem Schlichtungsgesuch allein ist die Sache dann nicht erledigt: Lassen Sie die 30 Tage verstreichen, können Sie die Kündigung in der Regel nicht mehr anfechten — fragen Sie im Zweifel die Schlichtungsbehörde. Erscheinen Sie nicht zur Verhandlung, ist die Frist zum Anfechten in der Regel vorbei — die Kündigung bleibt dann bestehen.', du: 'Kommt keine Einigung zustande und macht die Behörde keinen Entscheidvorschlag, erhältst du die Klagebewilligung, weil du das Gesuch gestellt hast (ZPO Art. 209 Abs. 1 Bst. b). Willst du an der Anfechtung oder der Erstreckung festhalten, reich innert 30 Tagen Klage beim Gericht ein (ZPO Art. 209 Abs. 4). Mit dem Schlichtungsgesuch allein ist die Sache dann nicht erledigt: Lässt du die 30 Tage verstreichen, kannst du die Kündigung in der Regel nicht mehr anfechten — frag im Zweifel die Schlichtungsbehörde. Erscheinst du nicht zur Verhandlung, ist die Frist zum Anfechten in der Regel vorbei — die Kündigung bleibt dann bestehen.' },
+    // TODO(rm): provisorisch — deutscher Rückfall (23.11.2026), Gegenlese offen
+    step4Gericht: { sie: 'Die Kostenfreiheit gilt nur im Schlichtungsverfahren; vor Gericht können Gerichtskosten entstehen, und wer unterliegt, trägt in der Regel auch die Anwaltskosten der Gegenseite (ZPO Art. 113 Abs. 2 Bst. c, Art. 114, Art. 95 Abs. 3, Art. 106 Abs. 1). Fragen Sie vorher nach.', du: 'Die Kostenfreiheit gilt nur im Schlichtungsverfahren; vor Gericht können Gerichtskosten entstehen, und wer unterliegt, trägt in der Regel auch die Anwaltskosten der Gegenseite (ZPO Art. 113 Abs. 2 Bst. c, Art. 114, Art. 95 Abs. 3, Art. 106 Abs. 1). Frag vorher nach.' },
     step5Title: '5 · Nächste Wohnung und Geld im Blick',
     step5Text: { sie: 'Der Ablauf «Umzug» ordnet Anmeldung, Adresse und alte Wohnung. Wird die Miete zu schwer oder fehlt das Geld für den Wechsel, zeigen «Mietzins» und «Sozialhilfe», welche Unterstützung es gibt.', du: 'Der Ablauf «Umzug» ordnet Anmeldung, Adresse und alte Wohnung. Wird die Miete zu schwer oder fehlt das Geld für den Wechsel, zeigen «Mietzins» und «Sozialhilfe», welche Unterstützung es gibt.' },
     step5LinkUmzug: 'Zum Ablauf Umzug',
     step5LinkMietzins: 'Mietzinsbeiträge prüfen',
     step5LinkSozialhilfe: 'Sozialhilfe verstehen',
-    abgrenzung: { sie: 'Wollen Sie selbst kündigen? Das geht schriftlich, bei Wohnungen mit drei Monaten Frist auf einen ortsüblichen Termin, sofern der Vertrag keine längere Frist oder keinen anderen Termin vorsieht (OR Art. 266a, 266c, 266l); bei der Familienwohnung nur mit ausdrücklicher Zustimmung Ihres Ehegatten bzw. Ihrer eingetragenen Partnerin oder Ihres eingetragenen Partners (OR Art. 266m).', du: 'Willst du selbst kündigen? Das geht schriftlich, bei Wohnungen mit drei Monaten Frist auf einen ortsüblichen Termin, sofern der Vertrag keine längere Frist oder keinen anderen Termin vorsieht (OR Art. 266a, 266c, 266l); bei der Familienwohnung nur mit ausdrücklicher Zustimmung deines Ehegatten bzw. deiner eingetragenen Partnerin oder deines eingetragenen Partners (OR Art. 266m).' },
+    // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
+    abgrenzung: { sie: "Wollen Sie selbst kündigen? Das geht schriftlich, bei Wohnungen mit drei Monaten Frist auf einen ortsüblichen Termin, sofern der Vertrag keine längere Frist oder keinen anderen Termin vorsieht (OR Art. 266a, 266c, 266l); für möblierte Zimmer gilt eine Frist von zwei Wochen auf Ende einer einmonatigen Mietdauer (OR Art. 266e); bei der Familienwohnung nur mit ausdrücklicher Zustimmung Ihrer Ehepartnerin oder Ihres Ehepartners bzw. Ihrer eingetragenen Partnerin oder Ihres eingetragenen Partners (OR Art. 266m).", du: "Willst du selbst kündigen? Das geht schriftlich, bei Wohnungen mit drei Monaten Frist auf einen ortsüblichen Termin, sofern der Vertrag keine längere Frist oder keinen anderen Termin vorsieht (OR Art. 266a, 266c, 266l); für möblierte Zimmer gilt eine Frist von zwei Wochen auf Ende einer einmonatigen Mietdauer (OR Art. 266e); bei der Familienwohnung nur mit ausdrücklicher Zustimmung deiner Ehepartnerin oder deines Ehepartners bzw. deiner eingetragenen Partnerin oder deines eingetragenen Partners (OR Art. 266m)." },
     footerNote: { sie: 'Quai è orientaziun, betg cussegl giuridic. Die Schlichtungsbehörde berät in Mietsachen, und der Mieterverband begleitet Mitglieder.', du: 'Quai è orientaziun, betg cussegl giuridic. Die Schlichtungsbehörde berät in Mietsachen, und der Mieterverband begleitet Mitglieder.' },
-    quelle: 'Quellen: [[OR Art. 266l|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_266_l]], [[OR Art. 266n|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_266_n]], [[OR Art. 266o|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_266_o]], [[OR Art. 271|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_271]], [[OR Art. 271a|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_271_a]], [[OR Art. 272|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_272]], [[OR Art. 273|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_273]], [[ZPO Art. 113|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_113]], [[ZPO Art. 201|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_201]], [[ZPO Art. 202|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_202]]; Empfang: [[BGE 143 III 15|https://relevancy.bger.ch/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F143-III-15%3Ade&lang=de&type=show_document]] (geprüft im September 2026).',
+    // TODO(rm): provisorisch — Quellenzeile deutsch wie de (fedlex ohne rm), Lücke gegenüber de geschlossen (16.11.2026)
+    quelle: 'Quellen: [[OR Art. 266l|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_266_l]], [[OR Art. 266n|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_266_n]], [[OR Art. 266o|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_266_o]], [[OR Art. 271|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_271]], [[OR Art. 271a|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_271_a]], [[OR Art. 272|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_272]], [[OR Art. 272a|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_272_a]], [[OR Art. 272b|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_272_b]], [[OR Art. 273|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_273]], [[ZPO Art. 95|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_95]], [[ZPO Art. 106|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_106]], [[ZPO Art. 113|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_113]], [[ZPO Art. 114|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_114]], [[ZPO Art. 130|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_130]], [[ZPO Art. 200|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_200]], [[ZPO Art. 201|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_201]], [[ZPO Art. 202|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_202]], [[ZPO Art. 206|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_206]], [[ZPO Art. 209|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_209]], [[ZPO Art. 210|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_210]], [[ZPO Art. 211|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_211]], [[VMWG Art. 9|https://www.fedlex.admin.ch/eli/cc/1990/835_835_835/de#art_9]]; Empfang: [[BGE 143 III 15|https://relevancy.bger.ch/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F143-III-15%3Ade&lang=de&type=show_document]] (geprüft im November 2026).',
+  },
+  // TODO(rm): provisorisch — deutscher Rückfall (gemeinsame Schlichtungs-Sätze 23.11.2026), Gegenlese offen
+  // Schlichtung in Mietsachen — Sätze, die für «Wohnung gekündigt» UND «Die Miete steigt» gleich gelten
+  // (Fachprüfung 23.11.2026). Nur hier ändern, damit die beiden Abläufe nicht auseinanderlaufen.
+  schlichtungMiete: {
+    form: { sie: 'Reichen Sie das Gesuch unterschrieben auf Papier ein — elektronisch nur mit qualifizierter elektronischer Signatur — oder geben Sie es mündlich bei der Schlichtungsbehörde zu Protokoll; eine gewöhnliche E-Mail genügt nicht (ZPO Art. 202 Abs. 1, Art. 130). Nennen Sie die Vermieterschaft, was Sie verlangen und worum es geht (ZPO Art. 202 Abs. 2).', du: 'Reich das Gesuch unterschrieben auf Papier ein — elektronisch nur mit qualifizierter elektronischer Signatur — oder gib es mündlich bei der Schlichtungsbehörde zu Protokoll; eine gewöhnliche E-Mail genügt nicht (ZPO Art. 202 Abs. 1, Art. 130). Nenn die Vermieterschaft, was du verlangst und worum es geht (ZPO Art. 202 Abs. 2).' },
+    kosten: { sie: 'Bei der Miete von Wohn- und Geschäftsräumen werden im Schlichtungsverfahren keine Gerichtskosten erhoben (ZPO Art. 113 Abs. 2 Bst. c).', du: 'Bei der Miete von Wohn- und Geschäftsräumen werden im Schlichtungsverfahren keine Gerichtskosten erhoben (ZPO Art. 113 Abs. 2 Bst. c).' },
+    saeumnis: { sie: 'Erscheinen Sie zur Verhandlung: Wer das Gesuch gestellt hat und nicht kommt, dessen Gesuch gilt als zurückgezogen (ZPO Art. 206 Abs. 1).', du: 'Erschein zur Verhandlung: Wer das Gesuch gestellt hat und nicht kommt, dessen Gesuch gilt als zurückgezogen (ZPO Art. 206 Abs. 1).' },
+    vorschlag: { sie: 'Die Behörde kann einen Entscheidvorschlag machen: Er gilt, wenn ihn niemand innert 20 Tagen ablehnt. Wer ihn ablehnt, erhält die Klagebewilligung und muss innert 30 Tagen ans Gericht, sonst gilt der Vorschlag doch (ZPO Art. 210 Abs. 1 Bst. b, Art. 211 Abs. 1–3, Art. 209 Abs. 4).', du: 'Die Behörde kann einen Entscheidvorschlag machen: Er gilt, wenn ihn niemand innert 20 Tagen ablehnt. Wer ihn ablehnt, erhält die Klagebewilligung und muss innert 30 Tagen ans Gericht, sonst gilt der Vorschlag doch (ZPO Art. 210 Abs. 1 Bst. b, Art. 211 Abs. 1–3, Art. 209 Abs. 4).' },
+  },
+  // TODO(rm): provisorisch — deutscher Rückfall (neue Seite 21.11.2026), Gegenlese offen
+  mieteSteigt: {
+    title: 'Die Miete steigt — was tun?',
+    intro: { sie: 'Eine Mietzinserhöhung muss klare Regeln einhalten — und Sie können sie prüfen lassen; das Schlichtungsverfahren kostet keine Gerichtskosten. Zuerst zählt die 30-Tage-Frist ab Empfang. Dazu: was gilt, wenn der Referenzzinssatz sinkt, und wie Sie die Nebenkostenabrechnung prüfen.', du: 'Eine Mietzinserhöhung muss klare Regeln einhalten — und du kannst sie prüfen lassen; das Schlichtungsverfahren kostet keine Gerichtskosten. Zuerst zählt die 30-Tage-Frist ab Empfang. Dazu: was gilt, wenn der Referenzzinssatz sinkt, und wie du die Nebenkostenabrechnung prüfst.' },
+    step1Title: '1 · Die Frist: 30 Tage ab Empfang',
+    step1Text: { sie: 'Halten Sie die Erhöhung für missbräuchlich, fechten Sie sie innert 30 Tagen bei der Schlichtungsbehörde an (OR Art. 270b Abs. 1). Sie müssen noch nicht wissen, ob Sie im Recht sind — die Frist zu wahren genügt für den Anfang. Dieselbe Frist gilt, wenn die Vermieterschaft neue Nebenkosten einführt oder bisherige Leistungen vermindert oder streicht (OR Art. 270b Abs. 2).', du: 'Hältst du die Erhöhung für missbräuchlich, fichtst du sie innert 30 Tagen bei der Schlichtungsbehörde an (OR Art. 270b Abs. 1). Du musst noch nicht wissen, ob du im Recht bist — die Frist zu wahren genügt für den Anfang. Dieselbe Frist gilt, wenn die Vermieterschaft neue Nebenkosten einführt oder bisherige Leistungen vermindert oder streicht (OR Art. 270b Abs. 2).' },
+    step1Gemeinsam: { sie: 'Stehen mehrere Personen im Mietvertrag, etwa ein Paar, reichen Sie das Gesuch gemeinsam ein und alle unterschreiben. Ficht nur eine Person an, kann die Erhöhung trotzdem gültig werden (Bundesgericht, BGE 136 III 431).', du: 'Stehen mehrere Personen im Mietvertrag, etwa ein Paar, reicht ihr das Gesuch gemeinsam ein und alle unterschreiben. Ficht nur eine Person an, kann die Erhöhung trotzdem gültig werden (Bundesgericht, BGE 136 III 431).' },
+    fristLabel: 'Empfangen am — der Tag, an dem der Brief oder die Abholungseinladung im Briefkasten lag (nicht der Tag des Öffnens oder Abholens)',
+    fristHinweis: { sie: 'Nach unserer vorsichtigen Rechnung ist der {date} der letzte Tag (OR Art. 270b Abs. 1). Wir zählen bewusst ab dem frühesten Tag, an dem der Brief oder die Abholungseinladung bei Ihnen lag. Bei einem Einschreiben kann die Frist nach der Rechtsprechung zur Mitteilung von Mietzinserhöhungen einige Tage später enden, ebenso wenn der letzte Tag auf ein Wochenende oder einen Feiertag fällt — beides rechnen wir nicht ein. Reichen Sie so ein, dass das Gesuch spätestens an diesem Tag bei der Schlichtungsbehörde ist.', du: 'Nach unserer vorsichtigen Rechnung ist der {date} der letzte Tag (OR Art. 270b Abs. 1). Wir zählen bewusst ab dem frühesten Tag, an dem der Brief oder die Abholungseinladung bei dir lag. Bei einem Einschreiben kann die Frist nach der Rechtsprechung zur Mitteilung von Mietzinserhöhungen einige Tage später enden, ebenso wenn der letzte Tag auf ein Wochenende oder einen Feiertag fällt — beides rechnen wir nicht ein. Reich so ein, dass das Gesuch spätestens an diesem Tag bei der Schlichtungsbehörde ist.' },
+    fristVorbei: { sie: 'Nach unserer vorsichtigen Rechnung war der {date} der letzte Tag. Bei einem Einschreiben kann die Frist einige Tage später enden — reichen Sie sofort ein und fragen Sie bei der Schlichtungsbehörde nach. Sie ist in Mietsachen auch Rechtsberatungsstelle und sagt, was jetzt noch möglich ist.', du: 'Nach unserer vorsichtigen Rechnung war der {date} der letzte Tag. Bei einem Einschreiben kann die Frist einige Tage später enden — reich sofort ein und frag bei der Schlichtungsbehörde nach. Sie ist in Mietsachen auch Rechtsberatungsstelle und sagt, was jetzt noch möglich ist.' },
+    step1Button: 'Frist «Mietzinserhöhung anfechten» in den Kalender ({date})',
+    step1Done: 'Frist im Kalender gespeichert.',
+    step1CalendarLink: 'Im Kalender ansehen',
+    reminderTitle: 'Mietzinserhöhung — Schlichtungsbehörde, 30-Tage-Frist',
+    step2Title: '2 · Ist die Mitteilung gültig?',
+    step2Text: 'Eine Erhöhung muss auf einem vom Kanton genehmigten Formular kommen. Nichtig ist sie in drei Fällen: wenn das Formular fehlt, wenn die Begründung fehlt oder wenn die Vermieterschaft im selben Zug mit der Kündigung droht oder kündigt (OR Art. 269d Abs. 2).',
+    step2Formular: 'Das Formular nennt den bisherigen und den neuen Mietzins samt Nebenkosten, ab wann die Erhöhung gilt, die Begründung — bei mehreren Gründen je mit eigenem Betrag — und die zuständige Schlichtungsbehörde. Die Begründung darf in einem Begleitschreiben stehen, wenn das Formular ausdrücklich darauf hinweist (VMWG Art. 19).',
+    step2Zeit: { sie: 'Die Erhöhung muss Ihnen mindestens zehn Tage vor Beginn der Kündigungsfrist mitgeteilt werden (OR Art. 269d Abs. 1). Kommt sie zu spät, ist sie nicht nichtig, gilt aber erst auf den nächsten zulässigen Kündigungstermin (Bundesgericht, BGE 107 II 189).', du: 'Die Erhöhung muss dir mindestens zehn Tage vor Beginn der Kündigungsfrist mitgeteilt werden (OR Art. 269d Abs. 1). Kommt sie zu spät, ist sie nicht nichtig, gilt aber erst auf den nächsten zulässigen Kündigungstermin (Bundesgericht, BGE 107 II 189).' },
+    step2Zahlen: { sie: 'Auch wenn Sie die Erhöhung für nichtig halten: Fechten Sie sie innert der Frist an, statt einfach weniger zu zahlen. Wer mit Mietzinsen oder Nebenkosten im Rückstand ist, kann gemahnt und gekündigt werden (OR Art. 257d).', du: 'Auch wenn du die Erhöhung für nichtig hältst: Fecht sie innert der Frist an, statt einfach weniger zu zahlen. Wer mit Mietzinsen oder Nebenkosten im Rückstand ist, kann gemahnt und gekündigt werden (OR Art. 257d).' },
+    step2Staffel: 'Staffelmiete: Steht im Vertrag schon, um wie viele Franken die Miete wann steigt, genügt für die Mitteilung die schriftliche Form ohne Formular (OR Art. 269d Abs. 5). Gültig ist eine Staffel nur bei einem Vertrag über mindestens drei Jahre, höchstens einer Erhöhung im Jahr und Beträgen in Franken (OR Art. 269c). Die einzelnen Stufen lassen sich nicht anfechten, nur der Mietzins beim Einzug (OR Art. 270d).',
+    step2Index: 'Indexmiete: Folgt die Miete laut Vertrag dem Landesindex der Konsumentenpreise — gültig nur bei einem Vertrag über mindestens fünf Jahre (OR Art. 269b) —, darf eine Erhöhung die Zunahme des Indexes nicht übersteigen, und sinkt der Index, ist die Miete entsprechend anzupassen. Die Erhöhung kommt ebenfalls auf dem Formular, mit mindestens 30 Tagen Frist auf ein Monatsende (VMWG Art. 17, Art. 19 Abs. 2). Anfechten lässt sich nur, ob sie der Änderung des Indexes entspricht (OR Art. 270c).',
+    step2Link: 'Formular, Begründung und Umschlag ablegen',
+    step3Title: '3 · Trägt die Begründung?',
+    step3Text: 'Missbräuchlich ist ein Mietzins, der der Vermieterschaft einen übersetzten Ertrag bringt oder auf einem offensichtlich übersetzten Kaufpreis beruht (OR Art. 269). Nicht missbräuchlich ist er in der Regel, wenn er etwa im Rahmen der orts- oder quartierüblichen Mieten liegt, durch gestiegene Kosten oder Mehrleistungen begründet ist oder nur die Teuerung auf dem risikotragenden Kapital ausgleicht (OR Art. 269a). Zwei häufige Gründe haben Obergrenzen: Steigt der Referenzzinssatz um einen Viertelprozentpunkt, darf die Miete in der Regel um höchstens 3 Prozent steigen, solange der Satz unter 5 Prozent liegt (VMWG Art. 13 Abs. 1 Bst. c). Für die Teuerung sind es höchstens 40 Prozent der Steigerung des Landesindexes der Konsumentenpreise (VMWG Art. 16) — das gilt nicht für eine Indexmiete.',
+    step3Hinweis: 'Den aktuellen Referenzzinssatz gibt der Bund vierteljährlich bekannt (VMWG Art. 12a); er steht beim Bundesamt für Wohnungswesen (Link bei den Quellen unten). Maloja rechnet die Erhöhung nicht nach — ob sie trägt, prüfen im Streitfall die Schlichtungsbehörde und allenfalls das Gericht.',
+    step3Ausnahmen: { sie: 'Nicht jede Wohnung ist so geschützt: Für luxuriöse Wohnungen und Einfamilienhäuser mit sechs oder mehr Wohnräumen (ohne Küche) gelten diese Regeln nicht, und bei Wohnungen, die von der öffentlichen Hand gefördert sind und deren Mieten eine Behörde kontrolliert, lässt sich der Mietzins nicht auf diesem Weg anfechten (OR Art. 253b, VMWG Art. 2). Im Zweifel fechten Sie trotzdem fristgerecht an — ob die Ausnahme greift, klärt die Schlichtungsbehörde. Der Schutz vor einer Kündigung aus Schritt 4 gilt in beiden Fällen weiter (VMWG Art. 2).', du: 'Nicht jede Wohnung ist so geschützt: Für luxuriöse Wohnungen und Einfamilienhäuser mit sechs oder mehr Wohnräumen (ohne Küche) gelten diese Regeln nicht, und bei Wohnungen, die von der öffentlichen Hand gefördert sind und deren Mieten eine Behörde kontrolliert, lässt sich der Mietzins nicht auf diesem Weg anfechten (OR Art. 253b, VMWG Art. 2). Im Zweifel fichtst du trotzdem fristgerecht an — ob die Ausnahme greift, klärt die Schlichtungsbehörde. Der Schutz vor einer Kündigung aus Schritt 4 gilt in beiden Fällen weiter (VMWG Art. 2).' },
+    step4Title: '4 · Zur Schlichtungsbehörde',
+    step4Text: { sie: 'Die zuständige Schlichtungsbehörde steht auf dem Formular. Solange keine Einigung zustande kommt, gilt der bisherige Mietvertrag während des Verfahrens unverändert weiter (OR Art. 270e) — legen Sie die Differenz zur neuen Miete zur Seite, falls die Erhöhung bestätigt wird.', du: 'Die zuständige Schlichtungsbehörde steht auf dem Formular. Solange keine Einigung zustande kommt, gilt der bisherige Mietvertrag während des Verfahrens unverändert weiter (OR Art. 270e) — leg die Differenz zur neuen Miete zur Seite, falls die Erhöhung bestätigt wird.' },
+    step4Verfahren: { sie: 'Einigt man sich nicht, geht bei einer Erhöhung die Klagebewilligung an die Vermieterschaft — will sie die Erhöhung durchsetzen, muss sie ans Gericht (ZPO Art. 209 Abs. 1 Bst. a). Geht es um neue Nebenkosten oder gestrichene Leistungen, fragen Sie die Schlichtungsbehörde, wer die Klagebewilligung erhält — sind Sie es, haben Sie 30 Tage für das Gericht (ZPO Art. 209 Abs. 1 Bst. b, Abs. 4).', du: 'Einigt man sich nicht, geht bei einer Erhöhung die Klagebewilligung an die Vermieterschaft — will sie die Erhöhung durchsetzen, muss sie ans Gericht (ZPO Art. 209 Abs. 1 Bst. a). Geht es um neue Nebenkosten oder gestrichene Leistungen, frag die Schlichtungsbehörde, wer die Klagebewilligung erhält — bist du es, hast du 30 Tage für das Gericht (ZPO Art. 209 Abs. 1 Bst. b, Abs. 4).' },
+    step4Schutz: { sie: 'Schutz vor einer Kündigung: Anfechtbar ist eine Kündigung, weil Sie nach Treu und Glauben Ansprüche aus dem Mietverhältnis geltend machen oder weil die Vermieterschaft eine Mietzinsanpassung oder eine andere einseitige Änderung zu Ihren Lasten durchsetzen will (OR Art. 271a Abs. 1 Bst. a und b). Anfechtbar ist auch jede Kündigung während des Verfahrens, ausser es wurde missbräuchlich eingeleitet (Bst. d), und eine Kündigung bis drei Jahre danach, wenn die Vermieterschaft dort zu einem erheblichen Teil unterlegen ist, ihre Forderung zurückgezogen oder erheblich eingeschränkt, auf das Gericht verzichtet oder sich mit Ihnen geeinigt hat (Bst. e) — auch nach einer schriftlich belegten Einigung ausserhalb eines Verfahrens (Abs. 2).', du: 'Schutz vor einer Kündigung: Anfechtbar ist eine Kündigung, weil du nach Treu und Glauben Ansprüche aus dem Mietverhältnis geltend machst oder weil die Vermieterschaft eine Mietzinsanpassung oder eine andere einseitige Änderung zu deinen Lasten durchsetzen will (OR Art. 271a Abs. 1 Bst. a und b). Anfechtbar ist auch jede Kündigung während des Verfahrens, ausser es wurde missbräuchlich eingeleitet (Bst. d), und eine Kündigung bis drei Jahre danach, wenn die Vermieterschaft dort zu einem erheblichen Teil unterlegen ist, ihre Forderung zurückgezogen oder erheblich eingeschränkt, auf das Gericht verzichtet oder sich mit dir geeinigt hat (Bst. e) — auch nach einer schriftlich belegten Einigung ausserhalb eines Verfahrens (Abs. 2).' },
+    step4SchutzFrist: { sie: 'Für die Zeit während und nach dem Verfahren gibt es Ausnahmen, etwa bei Zahlungsrückstand oder dringendem Eigenbedarf (OR Art. 271a Abs. 3). Eine Kündigung fechten Sie innert 30 Tagen nach Empfang bei der Schlichtungsbehörde an (OR Art. 273 Abs. 1). Hier zählt der Tag, an dem die Kündigung oder die Abholungseinladung im Briefkasten lag — einen Aufschub für das Einschreiben gibt es nicht, auch nicht während Ferien (Bundesgericht, BGE 143 III 15).', du: 'Für die Zeit während und nach dem Verfahren gibt es Ausnahmen, etwa bei Zahlungsrückstand oder dringendem Eigenbedarf (OR Art. 271a Abs. 3). Eine Kündigung fichtst du innert 30 Tagen nach Empfang bei der Schlichtungsbehörde an (OR Art. 273 Abs. 1). Hier zählt der Tag, an dem die Kündigung oder die Abholungseinladung im Briefkasten lag — einen Aufschub für das Einschreiben gibt es nicht, auch nicht während Ferien (Bundesgericht, BGE 143 III 15).' },
+    step5Title: '5 · Der Referenzzinssatz ist gesunken? Senkung verlangen',
+    step5Text: { sie: 'Ändern sich die Berechnungsgrundlagen wesentlich, vor allem weil Kosten sinken — etwa der Referenzzinssatz —, und bringt die Miete der Vermieterschaft deshalb einen übersetzten Ertrag, können Sie eine Senkung auf den nächstmöglichen Kündigungstermin verlangen (OR Art. 270a Abs. 1). Das Begehren geht zuerst schriftlich an die Vermieterschaft; sie hat 30 Tage Zeit für eine Antwort. Lehnt sie ab, senkt sie nur teilweise oder antwortet sie nicht rechtzeitig, können Sie innert 30 Tagen die Schlichtungsbehörde anrufen — gerechnet ab Empfang der Antwort oder ab dem Ende ihrer 30 Tage; warten Sie nicht auf eine Antwort, die nicht kommt (OR Art. 270a Abs. 2). Erhalten Sie danach eine Klagebewilligung, haben Sie 30 Tage für den Gang ans Gericht (ZPO Art. 209 Abs. 4). Die Vermieterschaft darf eine Senkung mit inzwischen gestiegenen Kosten verrechnen (VMWG Art. 13 Abs. 1) — darum fällt sie manchmal kleiner aus als erwartet. Bei einer Staffelmiete ist keine Senkung möglich (OR Art. 270d), bei einer Indexmiete zählt nur der Index (OR Art. 270c).', du: 'Ändern sich die Berechnungsgrundlagen wesentlich, vor allem weil Kosten sinken — etwa der Referenzzinssatz —, und bringt die Miete der Vermieterschaft deshalb einen übersetzten Ertrag, kannst du eine Senkung auf den nächstmöglichen Kündigungstermin verlangen (OR Art. 270a Abs. 1). Das Begehren geht zuerst schriftlich an die Vermieterschaft; sie hat 30 Tage Zeit für eine Antwort. Lehnt sie ab, senkt sie nur teilweise oder antwortet sie nicht rechtzeitig, kannst du innert 30 Tagen die Schlichtungsbehörde anrufen — gerechnet ab Empfang der Antwort oder ab dem Ende ihrer 30 Tage; wart nicht auf eine Antwort, die nicht kommt (OR Art. 270a Abs. 2). Erhältst du danach eine Klagebewilligung, hast du 30 Tage für den Gang ans Gericht (ZPO Art. 209 Abs. 4). Die Vermieterschaft darf eine Senkung mit inzwischen gestiegenen Kosten verrechnen (VMWG Art. 13 Abs. 1) — darum fällt sie manchmal kleiner aus als erwartet. Bei einer Staffelmiete ist keine Senkung möglich (OR Art. 270d), bei einer Indexmiete zählt nur der Index (OR Art. 270c).' },
+    step6Title: '6 · Die Nebenkostenabrechnung prüfen',
+    step6Text: { sie: 'Nebenkosten schulden Sie nur, wenn sie im Mietvertrag besonders vereinbart sind (OR Art. 257a Abs. 2). Abgerechnet werden die tatsächlichen Aufwendungen, etwa für Heizung und Warmwasser (OR Art. 257b Abs. 1). Zahlen Sie Akontobeträge, muss mindestens einmal im Jahr eine Abrechnung kommen; bei einer Pauschale muss die Vermieterschaft auf Durchschnittswerte dreier Jahre abstellen (VMWG Art. 4 Abs. 1 und 2). Sie dürfen die Belege einsehen — fragen Sie danach (OR Art. 257b Abs. 2). Neue Nebenkosten einführen geht nur mit dem Formular, und dann gilt die 30-Tage-Frist aus Schritt 1 (OR Art. 269d Abs. 3, 270b Abs. 2); für die gewöhnliche Jahresabrechnung gilt diese Frist nicht.', du: 'Nebenkosten schuldest du nur, wenn sie im Mietvertrag besonders vereinbart sind (OR Art. 257a Abs. 2). Abgerechnet werden die tatsächlichen Aufwendungen, etwa für Heizung und Warmwasser (OR Art. 257b Abs. 1). Zahlst du Akontobeträge, muss mindestens einmal im Jahr eine Abrechnung kommen; bei einer Pauschale muss die Vermieterschaft auf Durchschnittswerte dreier Jahre abstellen (VMWG Art. 4 Abs. 1 und 2). Du darfst die Belege einsehen — frag danach (OR Art. 257b Abs. 2). Neue Nebenkosten einführen geht nur mit dem Formular, und dann gilt die 30-Tage-Frist aus Schritt 1 (OR Art. 269d Abs. 3, 270b Abs. 2); für die gewöhnliche Jahresabrechnung gilt diese Frist nicht.' },
+    step6Zahlen: { sie: 'Bestreiten Sie eine Abrechnung schriftlich und verlangen Sie die Belege — zahlen Sie aber die unbestrittenen Beträge. Wer mit Nebenkosten im Rückstand ist, kann wie bei der Miete gemahnt und gekündigt werden (OR Art. 257d).', du: 'Bestreite eine Abrechnung schriftlich und verlang die Belege — zahl aber die unbestrittenen Beträge. Wer mit Nebenkosten im Rückstand ist, kann wie bei der Miete gemahnt und gekündigt werden (OR Art. 257d).' },
+    step7Title: '7 · Wenn die Miete zu schwer wird',
+    step7Text: { sie: 'Manche Kantone und Gemeinden zahlen Beiträge an die Miete. Reicht das Geld trotzdem nicht, berät Sie der Sozialdienst Ihrer Gemeinde.', du: 'Manche Kantone und Gemeinden zahlen Beiträge an die Miete. Reicht das Geld trotzdem nicht, berät dich der Sozialdienst deiner Gemeinde.' },
+    step7LinkMietzins: 'Mietbeiträge prüfen',
+    step7LinkSozialhilfe: 'Sozialhilfe verstehen',
+    abgrenzung: { sie: 'Für den Mietzins beim Einzug gilt eine eigene Regel: Er lässt sich innert 30 Tagen nach Übernahme der Wohnung anfechten, aber nur in zwei Fällen — wenn Sie sich wegen einer persönlichen oder familiären Notlage oder wegen des örtlichen Wohnungsmarkts zum Vertrag gezwungen sahen, oder wenn er gegenüber der Vormiete erheblich gestiegen ist (OR Art. 270 Abs. 1).', du: 'Für den Mietzins beim Einzug gilt eine eigene Regel: Er lässt sich innert 30 Tagen nach Übernahme der Wohnung anfechten, aber nur in zwei Fällen — wenn du dich wegen einer persönlichen oder familiären Notlage oder wegen des örtlichen Wohnungsmarkts zum Vertrag gezwungen sahst, oder wenn er gegenüber der Vormiete erheblich gestiegen ist (OR Art. 270 Abs. 1).' },
+    footerNote: { sie: 'Quai è orientaziun, betg cussegl giuridic. Sie müssen das nicht allein durchstehen — die Schlichtungsbehörde berät in Mietsachen, und der Mieterverband begleitet Mitglieder. Dies ist Orientierung, keine Rechtsberatung; kantonale Formulare und Abläufe unterscheiden sich.', du: 'Quai è orientaziun, betg cussegl giuridic. Du musst das nicht allein durchstehen — die Schlichtungsbehörde berät in Mietsachen, und der Mieterverband begleitet Mitglieder. Dies ist Orientierung, keine Rechtsberatung; kantonale Formulare und Abläufe unterscheiden sich.' },
+    quelle: 'Quellen: [[OR Art. 253b|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_253_b]], [[OR Art. 257a|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_257_a]], [[OR Art. 257b|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_257_b]], [[OR Art. 257d|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_257_d]], [[OR Art. 269|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_269]], [[OR Art. 269a|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_269_a]], [[OR Art. 269b|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_269_b]], [[OR Art. 269c|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_269_c]], [[OR Art. 269d|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_269_d]], [[OR Art. 270|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_270]], [[OR Art. 270a|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_270_a]], [[OR Art. 270b|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_270_b]], [[OR Art. 270c|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_270_c]], [[OR Art. 270d|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_270_d]], [[OR Art. 270e|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_270_e]], [[OR Art. 271a|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_271_a]], [[OR Art. 273|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_273]], [[VMWG Art. 2|https://www.fedlex.admin.ch/eli/cc/1990/835_835_835/de#art_2]], [[VMWG Art. 4|https://www.fedlex.admin.ch/eli/cc/1990/835_835_835/de#art_4]], [[VMWG Art. 12a|https://www.fedlex.admin.ch/eli/cc/1990/835_835_835/de#art_12_a]], [[VMWG Art. 13|https://www.fedlex.admin.ch/eli/cc/1990/835_835_835/de#art_13]], [[VMWG Art. 16|https://www.fedlex.admin.ch/eli/cc/1990/835_835_835/de#art_16]], [[VMWG Art. 17|https://www.fedlex.admin.ch/eli/cc/1990/835_835_835/de#art_17]], [[VMWG Art. 19|https://www.fedlex.admin.ch/eli/cc/1990/835_835_835/de#art_19]], [[ZPO Art. 113|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_113]], [[ZPO Art. 130|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_130]], [[ZPO Art. 201|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_201]], [[ZPO Art. 202|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_202]], [[ZPO Art. 206|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_206]], [[ZPO Art. 209|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_209]], [[ZPO Art. 210|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_210]], [[ZPO Art. 211|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_211]], [[BGE 107 II 189|https://relevancy.bger.ch/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F107-II-189%3Ade&lang=de&type=show_document]], [[BGE 136 III 431|https://relevancy.bger.ch/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F136-III-431%3Ade&lang=de&type=show_document]], [[BGE 143 III 15|https://relevancy.bger.ch/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F143-III-15%3Ade&lang=de&type=show_document]], [[BWO: Referenzzinssatz|https://www.bwo.admin.ch/de/referenzzinssatz]] (geprüft im November 2026).',
   },
   // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
   quellensteuer: {
     title: 'Quellensteuer — prüfen, was abgezogen wird',
-    intro: { sie: 'Ohne Niederlassungsbewilligung (C) zieht der Arbeitgeber die Steuer direkt vom Lohn ab. Das meiste läuft von selbst — ein paar Dinge prüfen Sie am besten selbst: den Tarifcode, die jährliche Frist und den Wechsel, sobald sich Ihre Lage ändert.', du: 'Ohne Niederlassungsbewilligung (C) zieht der Arbeitgeber die Steuer direkt vom Lohn ab. Das meiste läuft von selbst — ein paar Dinge prüfst du am besten selbst: den Tarifcode, die jährliche Frist und den Wechsel, sobald sich deine Lage ändert.' },
+    // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
+    intro: { sie: "Ohne Niederlassungsbewilligung (C) zieht die Arbeitgeberin oder der Arbeitgeber die Steuer direkt vom Lohn ab. Das meiste läuft von selbst — ein paar Dinge prüfen Sie am besten selbst: den Tarifcode, die jährliche Frist und den Wechsel, sobald sich Ihre Lage ändert.", du: "Ohne Niederlassungsbewilligung (C) zieht die Arbeitgeberin oder der Arbeitgeber die Steuer direkt vom Lohn ab. Das meiste läuft von selbst — ein paar Dinge prüfst du am besten selbst: den Tarifcode, die jährliche Frist und den Wechsel, sobald sich deine Lage ändert." },
     step1Title: '1 · Bin ich quellensteuerpflichtig?',
-    step1Text: { sie: 'Quellensteuer zahlt, wer in der Schweiz wohnt, angestellt arbeitet und keine Niederlassungsbewilligung (C) hat (DBG Art. 83 Abs. 1). Leben Sie in ungetrennter Ehe mit einer Person mit Schweizer Bürgerrecht oder Niederlassungsbewilligung, gilt sie für Sie nicht — Sie werden ordentlich besteuert (DBG Art. 83 Abs. 2). Auch Taggelder etwa der Arbeitslosen- oder Unfallversicherung unterliegen der Quellensteuer (QStV Art. 3).', du: 'Quellensteuer zahlt, wer in der Schweiz wohnt, angestellt arbeitet und keine Niederlassungsbewilligung (C) hat (DBG Art. 83 Abs. 1). Lebst du in ungetrennter Ehe mit einer Person mit Schweizer Bürgerrecht oder Niederlassungsbewilligung, gilt sie für dich nicht — du wirst ordentlich besteuert (DBG Art. 83 Abs. 2). Auch Taggelder etwa der Arbeitslosen- oder Unfallversicherung unterliegen der Quellensteuer (QStV Art. 3).' },
+    // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
+    step1Text: { sie: "Quellensteuer zahlt, wer in der Schweiz wohnt, angestellt arbeitet und keine Niederlassungsbewilligung (C) hat (Bundesgesetz über die direkte Bundessteuer, DBG Art. 83 Abs. 1). Leben Sie in ungetrennter Ehe mit einer Person mit Schweizer Bürgerrecht oder Niederlassungsbewilligung, gilt sie für Sie nicht — Sie werden ordentlich besteuert (DBG Art. 83 Abs. 2). Auch Taggelder etwa der Arbeitslosen- oder Unfallversicherung unterliegen der Quellensteuer (Quellensteuerverordnung, QStV Art. 3).", du: "Quellensteuer zahlt, wer in der Schweiz wohnt, angestellt arbeitet und keine Niederlassungsbewilligung (C) hat (Bundesgesetz über die direkte Bundessteuer, DBG Art. 83 Abs. 1). Lebst du in ungetrennter Ehe mit einer Person mit Schweizer Bürgerrecht oder Niederlassungsbewilligung, gilt sie für dich nicht — du wirst ordentlich besteuert (DBG Art. 83 Abs. 2). Auch Taggelder etwa der Arbeitslosen- oder Unfallversicherung unterliegen der Quellensteuer (Quellensteuerverordnung, QStV Art. 3)." },
     step1Hinweis: 'Wer im Ausland wohnt und in der Schweiz arbeitet (z. B. Grenzgängerinnen und Grenzgänger), folgt anderen Regeln (DBG Art. 91). Dieser Ablauf gilt für Personen mit Wohnsitz in der Schweiz.',
     step1Link: 'Aufenthaltsbewilligung ansehen',
     step2Title: '2 · Lohnabrechnung: Stimmt der Tarifcode?',
-    step2Text: { sie: 'Auf der Lohnabrechnung steht ein Tarifcode. Er richtet sich nach Ihrer Lebenslage, zum Beispiel A (alleinstehend, ohne Kinder im Haushalt), B (verheiratet, eine Person erwerbstätig), C (verheiratet, beide erwerbstätig) oder H (alleinstehend mit Kindern im Haushalt) (QStV Art. 1). Ändert sich etwas — Heirat, Trennung, Geburt, Stelle der Partnerin oder des Partners —, melden Sie es dem Arbeitgeber (QStV Art. 5). Er muss Ihnen eine Bestätigung über den Abzug ausstellen (DBG Art. 88).', du: 'Auf der Lohnabrechnung steht ein Tarifcode. Er richtet sich nach deiner Lebenslage, zum Beispiel A (alleinstehend, ohne Kinder im Haushalt), B (verheiratet, eine Person erwerbstätig), C (verheiratet, beide erwerbstätig) oder H (alleinstehend mit Kindern im Haushalt) (QStV Art. 1). Ändert sich etwas — Heirat, Trennung, Geburt, Stelle der Partnerin oder des Partners —, melde es dem Arbeitgeber (QStV Art. 5). Er muss dir eine Bestätigung über den Abzug ausstellen (DBG Art. 88).' },
+    // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
+    step2Text: { sie: "Auf der Lohnabrechnung steht ein Tarifcode. Er richtet sich nach Ihrer Lebenslage, zum Beispiel A (alleinstehend, ohne Kinder im Haushalt), B (verheiratet, eine Person erwerbstätig), C (verheiratet, beide erwerbstätig) oder H (alleinstehend mit Kindern im Haushalt) (QStV Art. 1). Ändert sich etwas — Heirat, Trennung, Geburt, Stelle der Partnerin oder des Partners —, melden Sie es der Arbeitgeberin oder dem Arbeitgeber (QStV Art. 5). Der Betrieb muss Ihnen eine Bestätigung über den Abzug ausstellen (DBG Art. 88).", du: "Auf der Lohnabrechnung steht ein Tarifcode. Er richtet sich nach deiner Lebenslage, zum Beispiel A (alleinstehend, ohne Kinder im Haushalt), B (verheiratet, eine Person erwerbstätig), C (verheiratet, beide erwerbstätig) oder H (alleinstehend mit Kindern im Haushalt) (QStV Art. 1). Ändert sich etwas — Heirat, Trennung, Geburt, Stelle der Partnerin oder des Partners —, melde es der Arbeitgeberin oder dem Arbeitgeber (QStV Art. 5). Der Betrieb muss dir eine Bestätigung über den Abzug ausstellen (DBG Art. 88)." },
     step2Link: 'Lohnabrechnung im Lebensordner ablegen',
     step3Title: '3 · Abzug falsch? Eine Verfügung verlangen',
-    step3Text: { sie: 'Sind Sie mit dem Abzug nicht einverstanden oder fehlt die Bestätigung, können Sie bei der kantonalen Steuerbehörde bis am 31. März des Folgejahres eine Verfügung verlangen (DBG Art. 137). Dagegen ist eine Einsprache möglich (DBG Art. 139). Hat der Arbeitgeber zu viel abgezogen, muss er Ihnen die Differenz zurückzahlen (DBG Art. 138).', du: 'Bist du mit dem Abzug nicht einverstanden oder fehlt die Bestätigung, kannst du bei der kantonalen Steuerbehörde bis am 31. März des Folgejahres eine Verfügung verlangen (DBG Art. 137). Dagegen ist eine Einsprache möglich (DBG Art. 139). Hat der Arbeitgeber zu viel abgezogen, muss er dir die Differenz zurückzahlen (DBG Art. 138).' },
+    // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
+    step3Text: { sie: "Sind Sie mit dem Abzug nicht einverstanden oder fehlt die Bestätigung, können Sie bei der kantonalen Steuerbehörde bis am 31. März des Folgejahres eine Verfügung verlangen (DBG Art. 137). Dagegen ist eine Einsprache möglich (DBG Art. 139). Hat die Arbeitgeberin oder der Arbeitgeber zu viel abgezogen, muss der Betrieb Ihnen die Differenz zurückzahlen (DBG Art. 138).", du: "Bist du mit dem Abzug nicht einverstanden oder fehlt die Bestätigung, kannst du bei der kantonalen Steuerbehörde bis am 31. März des Folgejahres eine Verfügung verlangen (DBG Art. 137). Dagegen ist eine Einsprache möglich (DBG Art. 139). Hat die Arbeitgeberin oder der Arbeitgeber zu viel abgezogen, muss der Betrieb dir die Differenz zurückzahlen (DBG Art. 138)." },
     step4Title: '4 · Nachträgliche ordentliche Veranlagung — Pflicht oder Antrag',
-    step4Text: { sie: 'Pflicht ist sie, wenn Ihr Bruttolohn in einem Steuerjahr mindestens 120 000 Franken beträgt (DBG Art. 89, QStV Art. 9) oder wenn Sie Einkünfte haben, die nicht an der Quelle besteuert werden — dann verlangen Sie das Formular bis am 31. März des Folgejahres selbst (DBG Art. 89 Abs. 4). Sonst können Sie die Veranlagung bis am 31. März des Folgejahres beantragen, etwa um Abzüge geltend zu machen (DBG Art. 89a). Wichtig: Der Antrag kann nicht zurückgezogen werden und gilt bis zum Ende der Quellensteuerpflicht (QStV Art. 10).', du: 'Pflicht ist sie, wenn dein Bruttolohn in einem Steuerjahr mindestens 120 000 Franken beträgt (DBG Art. 89, QStV Art. 9) oder wenn du Einkünfte hast, die nicht an der Quelle besteuert werden — dann verlangst du das Formular bis am 31. März des Folgejahres selbst (DBG Art. 89 Abs. 4). Sonst kannst du die Veranlagung bis am 31. März des Folgejahres beantragen, etwa um Abzüge geltend zu machen (DBG Art. 89a). Wichtig: Der Antrag kann nicht zurückgezogen werden und gilt bis zum Ende der Quellensteuerpflicht (QStV Art. 10).' },
-    step4Kanton: { sie: 'Für Kantons- und Gemeindesteuer gelten die gleichen Grundsätze (StHG Art. 33a, 33b); Formulare und Zuständigkeit unterscheiden sich je nach Kanton. Fragen Sie im Zweifel die Steuerverwaltung Ihres Wohnkantons.', du: 'Für Kantons- und Gemeindesteuer gelten die gleichen Grundsätze (StHG Art. 33a, 33b); Formulare und Zuständigkeit unterscheiden sich je nach Kanton. Frag im Zweifel die Steuerverwaltung deines Wohnkantons.' },
+    // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
+    step4Text: { sie: "Pflicht ist sie, wenn Ihr Bruttoeinkommen in einem Steuerjahr mindestens 120 000 Franken beträgt, einschliesslich Taggelder; bei Ehepaaren genügt es, wenn eine Person es erreicht (DBG Art. 89, QStV Art. 9). Pflicht ist sie auch, wenn Sie Einkünfte haben, die nicht an der Quelle besteuert werden — dann verlangen Sie das Formular bis am 31. März des Folgejahres selbst (DBG Art. 89 Abs. 4). Sonst können Sie die Veranlagung bis am 31. März des Folgejahres beantragen, etwa um Abzüge geltend zu machen (DBG Art. 89a). Wichtig: Der Antrag ist endgültig. Er kann nicht zurückgezogen werden und gilt bis zum Ende der Quellensteuerpflicht (QStV Art. 10). Er gilt auch für Ihre Ehepartnerin oder Ihren Ehepartner (DBG Art. 89a Abs. 2).", du: "Pflicht ist sie, wenn dein Bruttoeinkommen in einem Steuerjahr mindestens 120 000 Franken beträgt, einschliesslich Taggelder; bei Ehepaaren genügt es, wenn eine Person es erreicht (DBG Art. 89, QStV Art. 9). Pflicht ist sie auch, wenn du Einkünfte hast, die nicht an der Quelle besteuert werden — dann verlangst du das Formular bis am 31. März des Folgejahres selbst (DBG Art. 89 Abs. 4). Sonst kannst du die Veranlagung bis am 31. März des Folgejahres beantragen, etwa um Abzüge geltend zu machen (DBG Art. 89a). Wichtig: Der Antrag ist endgültig. Er kann nicht zurückgezogen werden und gilt bis zum Ende der Quellensteuerpflicht (QStV Art. 10). Er gilt auch für deine Ehepartnerin oder deinen Ehepartner (DBG Art. 89a Abs. 2)." },
+    // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
+    step4Kanton: { sie: "Für Kantons- und Gemeindesteuer gelten die gleichen Grundsätze (StHG Art. 33a, 33b). Formulare und Zuständigkeit unterscheiden sich je nach Kanton. Fragen Sie im Zweifel die Steuerverwaltung Ihres Wohnkantons.", du: "Für Kantons- und Gemeindesteuer gelten die gleichen Grundsätze (StHG Art. 33a, 33b). Formulare und Zuständigkeit unterscheiden sich je nach Kanton. Frag im Zweifel die Steuerverwaltung deines Wohnkantons." },
     fristLabel: 'Ein Datum aus dem betreffenden Steuerjahr (z. B. einer Lohnabrechnung)',
     fristHinweis: { sie: 'Antrag oder Formular-Anforderung bis am {date} bei der kantonalen Steuerbehörde einreichen (DBG Art. 89a, Art. 89 Abs. 4). Verlassen Sie die Schweiz vorher, endet die Frist schon mit der Abmeldung.', du: 'Antrag oder Formular-Anforderung bis am {date} bei der kantonalen Steuerbehörde einreichen (DBG Art. 89a, Art. 89 Abs. 4). Verlässt du die Schweiz vorher, endet die Frist schon mit der Abmeldung.' },
     fristVorbei: { sie: 'Die Frist für dieses Steuerjahr endete am {date}. Für ein späteres Steuerjahr gilt wieder der 31. März des Folgejahres — fragen Sie bei der kantonalen Steuerbehörde nach.', du: 'Die Frist für dieses Steuerjahr endete am {date}. Für ein späteres Steuerjahr gilt wieder der 31. März des Folgejahres — frag bei der kantonalen Steuerbehörde nach.' },
@@ -838,49 +1026,53 @@ export default {
     step5Text: { sie: 'Erhalten Sie die Niederlassungsbewilligung (C) oder heiraten Sie eine Person mit Schweizer Bürgerrecht oder Niederlassungsbewilligung, werden Sie für das ganze Steuerjahr ordentlich veranlagt; die Quellensteuer ist ab dem Folgemonat nicht mehr geschuldet, bereits Abgezogenes wird angerechnet (QStV Art. 12). Nach einer Scheidung oder Trennung gilt ohne eigene Niederlassungsbewilligung ab dem Folgemonat wieder die Quellensteuer (QStV Art. 13).', du: 'Erhältst du die Niederlassungsbewilligung (C) oder heiratest du eine Person mit Schweizer Bürgerrecht oder Niederlassungsbewilligung, wirst du für das ganze Steuerjahr ordentlich veranlagt; die Quellensteuer ist ab dem Folgemonat nicht mehr geschuldet, bereits Abgezogenes wird angerechnet (QStV Art. 12). Nach einer Scheidung oder Trennung gilt ohne eigene Niederlassungsbewilligung ab dem Folgemonat wieder die Quellensteuer (QStV Art. 13).' },
     step5LinkBew: 'Bewilligung ansehen',
     step5LinkHeirat: 'Heirat — was ändert sich?',
-    footerNote: 'Quai è orientaziun, betg cussegl giuridic. Quellensteuer-Tarife und Formulare legt jeder Kanton fest; die Beträge unterscheiden sich darum von Kanton zu Kanton. Maloja rechnet hier nichts aus — verbindlich ist die Auskunft der kantonalen Steuerverwaltung. Dies ist Orientierung, keine Steuerberatung.',
+    // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
+    footerNote: "Quai è orientaziun, betg cussegl giuridic. Quellensteuer-Tarife und Formulare legt jeder Kanton fest; die Beträge unterscheiden sich darum von Kanton zu Kanton. Maloja rechnet hier nichts aus — verbindlich ist die Auskunft der kantonalen Steuerverwaltung. Dies ist Orientierung, keine Steuerberatung.",
     quelle: 'Quellen: [[DBG Art. 83|https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de#art_83]], [[DBG Art. 89|https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de#art_89]], [[DBG Art. 89a|https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de#art_89_a]], [[DBG Art. 137|https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de#art_137]], [[QStV Art. 1|https://www.fedlex.admin.ch/eli/cc/2018/274/de#art_1]], [[QStV Art. 9|https://www.fedlex.admin.ch/eli/cc/2018/274/de#art_9]], [[QStV Art. 10|https://www.fedlex.admin.ch/eli/cc/2018/274/de#art_10]], [[QStV Art. 12|https://www.fedlex.admin.ch/eli/cc/2018/274/de#art_12]], [[StHG Art. 33b|https://www.fedlex.admin.ch/eli/cc/1991/1256_1256_1256/de#art_33_b]] (geprüft im September 2026).',
   },
   // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
   aussteuerung: {
     title: 'Ausgesteuert — wie weiter?',
-    intro: { sie: 'Die Taggelder der Arbeitslosenversicherung sind aufgebraucht oder die Rahmenfrist ist abgelaufen. Das ist ein Einschnitt — aber kein Ende der Unterstützung. Hier der ruhige Überblick: was jetzt wegfällt, was Sie selbst anmelden müssen und welche Hilfe es danach gibt.', du: 'Die Taggelder der Arbeitslosenversicherung sind aufgebraucht oder die Rahmenfrist ist abgelaufen. Das ist ein Einschnitt — aber kein Ende der Unterstützung. Hier der ruhige Überblick: was jetzt wegfällt, was du selbst anmelden musst und welche Hilfe es danach gibt.' },
+    intro: { sie: "Die Taggelder der Arbeitslosenversicherung sind aufgebraucht oder die Rahmenfrist ist abgelaufen. Hier steht, was jetzt wegfällt, was Sie selbst anmelden müssen und welche Hilfe es danach gibt.", du: "Die Taggelder der Arbeitslosenversicherung sind aufgebraucht oder die Rahmenfrist ist abgelaufen. Hier steht, was jetzt wegfällt, was du selbst anmelden musst und welche Hilfe es danach gibt." },
     step1Title: '1 · Was «ausgesteuert» bedeutet',
-    step1Text: { sie: 'Die Arbeitslosenversicherung zahlt innerhalb einer Rahmenfrist von zwei Jahren eine Höchstzahl von Taggeldern — je nach Beitragszeit und Alter (AVIG Art. 9, 27). Ausgesteuert ist, wer diese Taggelder aufgebraucht hat oder wessen Rahmenfrist abgelaufen ist, ohne dass eine neue eröffnet werden kann (ÜLG Art. 3 Abs. 2). Haben Sie seither wieder genug Beitragszeit gesammelt, kann eine neue Rahmenfrist beginnen — fragen Sie beim RAV nach (AVIG Art. 9, 13).', du: 'Die Arbeitslosenversicherung zahlt innerhalb einer Rahmenfrist von zwei Jahren eine Höchstzahl von Taggeldern — je nach Beitragszeit und Alter (AVIG Art. 9, 27). Ausgesteuert ist, wer diese Taggelder aufgebraucht hat oder wessen Rahmenfrist abgelaufen ist, ohne dass eine neue eröffnet werden kann (ÜLG Art. 3 Abs. 2). Hast du seither wieder genug Beitragszeit gesammelt, kann eine neue Rahmenfrist beginnen — frag beim RAV nach (AVIG Art. 9, 13).' },
-    step1Link: 'Arbeitslosentaggeld ansehen',
+    step1Text: { sie: 'Die Arbeitslosenversicherung zahlt innerhalb einer Rahmenfrist von zwei Jahren eine Höchstzahl von Taggeldern — je nach Beitragszeit und Alter (AVIG Art. 9, 27). Ausgesteuert ist, wer diese Taggelder aufgebraucht hat oder wessen Rahmenfrist abgelaufen ist, ohne dass eine neue eröffnet werden kann (ÜLG Art. 3 Abs. 2). Haben Sie seither wieder genug Beitragszeit gesammelt, kann eine neue Rahmenfrist beginnen — fragen Sie beim RAV (Regionales Arbeitsvermittlungszentrum) nach (AVIG Art. 9, 13).', du: 'Die Arbeitslosenversicherung zahlt innerhalb einer Rahmenfrist von zwei Jahren eine Höchstzahl von Taggeldern — je nach Beitragszeit und Alter (AVIG Art. 9, 27). Ausgesteuert ist, wer diese Taggelder aufgebraucht hat oder wessen Rahmenfrist abgelaufen ist, ohne dass eine neue eröffnet werden kann (ÜLG Art. 3 Abs. 2). Hast du seither wieder genug Beitragszeit gesammelt, kann eine neue Rahmenfrist beginnen — frag beim RAV (Regionales Arbeitsvermittlungszentrum) nach (AVIG Art. 9, 13).' },
+    step1Link: "Taggeld abschätzen",
     step2Title: '2 · Unfall und Krankenkasse — die Deckung wechselt',
-    step2Text: { sie: 'Solange Sie Taggeld bezogen, waren Sie über die Arbeitslosenversicherung gegen Unfall versichert. Diese Deckung endet mit dem 31. Tag nach dem letzten Taggeld (UVG Art. 3 Abs. 2). Danach deckt Ihre Krankenkasse Unfälle — melden Sie ihr, dass die Unfalldeckung wieder aufgenommen werden muss (KVG Art. 8, 10). Die Grundversicherung selbst läuft weiter.', du: 'Solange du Taggeld bezogen hast, warst du über die Arbeitslosenversicherung gegen Unfall versichert. Diese Deckung endet mit dem 31. Tag nach dem letzten Taggeld (UVG Art. 3 Abs. 2). Danach deckt deine Krankenkasse Unfälle — melde ihr, dass die Unfalldeckung wieder aufgenommen werden muss (KVG Art. 8, 10). Die Grundversicherung selbst läuft weiter.' },
+    step2Text: { sie: 'Solange Sie Taggeld bezogen, waren Sie über die Arbeitslosenversicherung gegen Unfall versichert. Diese Deckung endet mit dem 31. Tag nach dem letzten Taggeld. Waren die Voraussetzungen für Taggeld danach noch erfüllt, zählen die 31 Tage erst ab dem letzten Tag, an dem sie erfüllt waren. Das genaue Datum erfahren Sie bei der Arbeitslosenkasse oder der Suva (UVG Art. 3 Abs. 2). Danach deckt Ihre Krankenkasse Unfälle — melden Sie ihr, dass die Unfalldeckung wieder aufgenommen werden muss (KVG Art. 8, 10). Die Grundversicherung selbst läuft weiter.', du: 'Solange du Taggeld bezogen hast, warst du über die Arbeitslosenversicherung gegen Unfall versichert. Diese Deckung endet mit dem 31. Tag nach dem letzten Taggeld. Waren die Voraussetzungen für Taggeld danach noch erfüllt, zählen die 31 Tage erst ab dem letzten Tag, an dem sie erfüllt waren. Das genaue Datum erfährst du bei der Arbeitslosenkasse oder der Suva (UVG Art. 3 Abs. 2). Danach deckt deine Krankenkasse Unfälle — melde ihr, dass die Unfalldeckung wieder aufgenommen werden muss (KVG Art. 8, 10). Die Grundversicherung selbst läuft weiter.' },
     fristLabel: { sie: 'Letzter Tag, für den Sie Taggeld erhalten haben (laut Abrechnung der Arbeitslosenkasse)', du: 'Letzter Tag, für den du Taggeld erhalten hast (laut Abrechnung der Arbeitslosenkasse)' },
-    fristHinweis: { sie: 'Die Unfalldeckung über die Arbeitslosenversicherung endet am {date} (UVG Art. 3). Melden Sie es vorher der Krankenkasse.', du: 'Die Unfalldeckung über die Arbeitslosenversicherung endet am {date} (UVG Art. 3). Melde es vorher der Krankenkasse.' },
-    fristVorbei: { sie: 'Die Unfalldeckung über die Arbeitslosenversicherung endete am {date}. Melden Sie es jetzt der Krankenkasse, falls noch nicht geschehen.', du: 'Die Unfalldeckung über die Arbeitslosenversicherung endete am {date}. Melde es jetzt der Krankenkasse, falls noch nicht geschehen.' },
+    fristHinweis: { sie: 'Die Unfalldeckung über die Arbeitslosenversicherung endet frühestens am {date} (UVG Art. 3 Abs. 2). Melden Sie es vorher der Krankenkasse.', du: 'Die Unfalldeckung über die Arbeitslosenversicherung endet frühestens am {date} (UVG Art. 3 Abs. 2). Melde es vorher der Krankenkasse.' },
+    fristVorbei: { sie: 'Die Unfalldeckung über die Arbeitslosenversicherung endete frühestens am {date}. Melden Sie es jetzt der Krankenkasse, falls noch nicht geschehen.', du: 'Die Unfalldeckung über die Arbeitslosenversicherung endete frühestens am {date}. Melde es jetzt der Krankenkasse, falls noch nicht geschehen.' },
     step2Button: 'Termin «Unfall in Krankenkasse» en il chalender ({date})',
     step2Done: 'Frist im Kalender gespeichert.',
     step2CalendarLink: 'Im Kalender ansehen',
-    reminderTitle: 'Krankenkasse: Unfalldeckung wieder aufnehmen — Deckung über die ALV endet',
+    reminderTitle: 'Krankenkasse: Unfalldeckung wieder aufnehmen — Deckung über die Arbeitslosenversicherung endet',
     step2LinkKk: 'Krankenkasse ansehen',
     step2LinkUk: 'Unfall oder Krankheit — was tun?',
     step3Title: '3 · AHV-Beiträge und Pensionskasse — Lücken vermeiden',
-    step3Text: { sie: 'Mit dem Taggeld hat die Arbeitslosenkasse auch Ihre AHV-Beiträge bezahlt (AVIG Art. 22a). Ohne Erwerb sind Sie ab jetzt als nichterwerbstätige Person selbst beitragspflichtig (AHVG Art. 3, 10) — melden Sie sich bei der AHV-Ausgleichskasse, denn fehlende Beitragsjahre können die spätere Rente kürzen (AHVG Art. 29ter). Zahlt Ihre Ehepartnerin oder Ihr Ehepartner mindestens den doppelten Mindestbeitrag, gelten Ihre Beiträge als bezahlt (AHVG Art. 3 Abs. 3). Das Pensionskassen-Guthaben bleibt auf dem Freizügigkeitskonto (FZG Art. 5); den Schutz bei Tod und Invalidität können Sie bei der Auffangeinrichtung weiterführen (BVG Art. 47).', du: 'Mit dem Taggeld hat die Arbeitslosenkasse auch deine AHV-Beiträge bezahlt (AVIG Art. 22a). Ohne Erwerb bist du ab jetzt als nichterwerbstätige Person selbst beitragspflichtig (AHVG Art. 3, 10) — melde dich bei der AHV-Ausgleichskasse, denn fehlende Beitragsjahre können die spätere Rente kürzen (AHVG Art. 29ter). Zahlt deine Ehepartnerin oder dein Ehepartner mindestens den doppelten Mindestbeitrag, gelten deine Beiträge als bezahlt (AHVG Art. 3 Abs. 3). Das Pensionskassen-Guthaben bleibt auf dem Freizügigkeitskonto (FZG Art. 5); den Schutz bei Tod und Invalidität kannst du bei der Auffangeinrichtung weiterführen (BVG Art. 47).' },
+    // TODO(rm): provisorisch — deutscher Rückfall (Kapitel 5, 10.11.2026), Übersetzung braucht eine Person, die Romanisch schreibt.
+    step3Text: { sie: "Mit dem Taggeld hat die Arbeitslosenkasse auch Ihre AHV-Beiträge bezahlt (AVIG Art. 22a). Ohne Erwerb können Sie als nichterwerbstätige Person selbst beitragspflichtig werden (AHVG Art. 10). Melden Sie sich bei der AHV-Ausgleichskasse, denn fehlende Beitragsjahre können die spätere Rente kürzen (AHVG Art. 29ter).\n\nOb Sie für ein Jahr als nichterwerbstätig gelten, stellt die Ausgleichskasse je Kalenderjahr fest. Auch das Taggeld zählt dabei als Lohn, und den Arbeitgeberanteil darauf hat die Arbeitslosenkasse bezahlt (AVIG Art. 22a Abs. 1 und 2). Erreichen die AHV-Beiträge auf Lohn und Taggeld dieses Jahres, zusammen mit dem Anteil von Arbeitgeberin, Arbeitgeber oder Arbeitslosenkasse, nicht die Hälfte des Beitrags als Nichterwerbstätige, zahlen Sie für dieses Jahr Beiträge als Nichterwerbstätige; Ihre eigenen Beiträge müssen zudem den Mindestbeitrag erreichen (AHVV Art. 28bis). Die schon bezahlten Beiträge werden auf Ihr Verlangen angerechnet, wenn Sie sie nachweisen (AHVV Art. 30). Ob das schon das Jahr der Aussteuerung betrifft, hängt von Ihrem Vermögen und den bereits bezahlten Beiträgen ab. Das rechnet die Ausgleichskasse aus.\n\nZahlt Ihre Ehepartnerin oder Ihr Ehepartner mindestens den doppelten Mindestbeitrag, gelten Ihre Beiträge als bezahlt (AHVG Art. 3 Abs. 3). Das Pensionskassen-Guthaben bleibt auf dem Freizügigkeitskonto (FZG Art. 5). Den Schutz bei Tod und Invalidität können Sie bei der Auffangeinrichtung weiterführen (BVG Art. 47).\n\nIn die Säule 3a einzahlen können nur Arbeitnehmende und Selbständigerwerbende (BVV 3 Art. 7 Abs. 1). Wer nach der Aussteuerung nicht erwerbstätig ist, kann darum nicht neu einzahlen. Was im Jahr der Aussteuerung noch eingezahlt werden kann, sagt die 3a-Stiftung oder die kantonale Steuerverwaltung.", du: "Mit dem Taggeld hat die Arbeitslosenkasse auch deine AHV-Beiträge bezahlt (AVIG Art. 22a). Ohne Erwerb kannst du als nichterwerbstätige Person selbst beitragspflichtig werden (AHVG Art. 10). Melde dich bei der AHV-Ausgleichskasse, denn fehlende Beitragsjahre können die spätere Rente kürzen (AHVG Art. 29ter).\n\nOb du für ein Jahr als nichterwerbstätig giltst, stellt die Ausgleichskasse je Kalenderjahr fest. Auch das Taggeld zählt dabei als Lohn, und den Arbeitgeberanteil darauf hat die Arbeitslosenkasse bezahlt (AVIG Art. 22a Abs. 1 und 2). Erreichen die AHV-Beiträge auf Lohn und Taggeld dieses Jahres, zusammen mit dem Anteil von Arbeitgeberin, Arbeitgeber oder Arbeitslosenkasse, nicht die Hälfte des Beitrags als Nichterwerbstätige, zahlst du für dieses Jahr Beiträge als Nichterwerbstätige; deine eigenen Beiträge müssen zudem den Mindestbeitrag erreichen (AHVV Art. 28bis). Die schon bezahlten Beiträge werden auf dein Verlangen angerechnet, wenn du sie nachweist (AHVV Art. 30). Ob das schon das Jahr der Aussteuerung betrifft, hängt von deinem Vermögen und den bereits bezahlten Beiträgen ab. Das rechnet die Ausgleichskasse aus.\n\nZahlt deine Ehepartnerin oder dein Ehepartner mindestens den doppelten Mindestbeitrag, gelten deine Beiträge als bezahlt (AHVG Art. 3 Abs. 3). Das Pensionskassen-Guthaben bleibt auf dem Freizügigkeitskonto (FZG Art. 5). Den Schutz bei Tod und Invalidität kannst du bei der Auffangeinrichtung weiterführen (BVG Art. 47).\n\nIn die Säule 3a einzahlen können nur Arbeitnehmende und Selbständigerwerbende (BVV 3 Art. 7 Abs. 1). Wer nach der Aussteuerung nicht erwerbstätig ist, kann darum nicht neu einzahlen. Was im Jahr der Aussteuerung noch eingezahlt werden kann, sagt die 3a-Stiftung oder die kantonale Steuerverwaltung." },
     step3Link: 'Vorsorge ansehen',
     step4Title: '4 · Geld zum Leben: Sozialhilfe, Prämienverbilligung, ab 60 Überbrückungsleistungen',
     step4Text: { sie: 'Wer in Not gerät und nicht selbst für sich sorgen kann, hat Anspruch auf Hilfe (BV Art. 12). Zuständig ist die Sozialhilfe Ihrer Wohngemeinde; Regeln und Beträge legt jeder Kanton fest. Mit tieferem Einkommen besteht oft Anspruch auf Prämienverbilligung (KVG Art. 65). Ergänzungsleistungen gibt es erst mit einer Leistung der AHV oder IV, etwa einer Rente oder einem IV-Taggeld, das seit mindestens sechs Monaten ununterbrochen läuft (ELG Art. 4).', du: 'Wer in Not gerät und nicht selbst für sich sorgen kann, hat Anspruch auf Hilfe (BV Art. 12). Zuständig ist die Sozialhilfe deiner Wohngemeinde; Regeln und Beträge legt jeder Kanton fest. Mit tieferem Einkommen besteht oft Anspruch auf Prämienverbilligung (KVG Art. 65). Ergänzungsleistungen gibt es erst mit einer Leistung der AHV oder IV, etwa einer Rente oder einem IV-Taggeld, das seit mindestens sechs Monaten ununterbrochen läuft (ELG Art. 4).' },
-    step4Uel: { sie: 'Ab 60: Wer im Monat des 60. Geburtstags oder später ausgesteuert wird, kann Überbrückungsleistungen erhalten, wenn weitere Voraussetzungen erfüllt sind — unter anderem mindestens 20 Jahre AHV-Versicherung und ein Vermögen unter einer gesetzlichen Schwelle (ÜLG Art. 3, 5). Sie gibt es erst ab dem Monat der Anmeldung, nicht rückwirkend (ÜLG Art. 14); anmelden bei der EL-Stelle Ihres Wohnkantons (ÜLG Art. 19). Keinen Anspruch hat, wer Anspruch auf eine IV-Rente hat oder die AHV-Rente vorbezieht (ÜLG Art. 5 Abs. 3). Ist absehbar, dass Sie im Referenzalter Anspruch auf Ergänzungsleistungen haben werden, enden die Überbrückungsleistungen schon, sobald Sie die AHV-Rente frühestens vorbeziehen können (ÜLG Art. 3 Abs. 1 Bst. b). Ob das absehbar ist, prüft die zuständige Stelle von sich aus; solange der Anspruch auf Ergänzungsleistungen nicht klar ist, werden die Überbrückungsleistungen weiter ausgerichtet (ÜLV Art. 1 Abs. 1, 2). Vorbeziehen lässt sich die Rente ab dem 63. Geburtstag, für Frauen der Jahrgänge 1961 bis 1969 ab dem 62. (AHVG Art. 40, 40c und Übergangsbestimmungen AHV 21). Ob die Überbrückungsleistungen in diesem Fall für Frauen dieser Jahrgänge schon mit 62 enden, nennt das Gesetz nicht ausdrücklich (ÜLG Art. 3 Abs. 1 Bst. b); fragen Sie bei der EL-Stelle Ihres Wohnkantons nach, ab wann das für Sie gilt. Wer eine vorbezogene Altersrente bezieht, erfüllt eine der Voraussetzungen für Ergänzungsleistungen; ob und wie viel es gibt, hängt von Einnahmen, Ausgaben und Vermögen ab (ELG Art. 4, 9, 9a). Die vorbezogene Rente wird gekürzt, auch über das Referenzalter hinaus (AHVG Art. 40a; AHVV Art. 56bis).', du: 'Ab 60: Wer im Monat des 60. Geburtstags oder später ausgesteuert wird, kann Überbrückungsleistungen erhalten, wenn weitere Voraussetzungen erfüllt sind — unter anderem mindestens 20 Jahre AHV-Versicherung und ein Vermögen unter einer gesetzlichen Schwelle (ÜLG Art. 3, 5). Sie gibt es erst ab dem Monat der Anmeldung, nicht rückwirkend (ÜLG Art. 14); anmelden bei der EL-Stelle deines Wohnkantons (ÜLG Art. 19). Keinen Anspruch hat, wer Anspruch auf eine IV-Rente hat oder die AHV-Rente vorbezieht (ÜLG Art. 5 Abs. 3). Ist absehbar, dass du im Referenzalter Anspruch auf Ergänzungsleistungen haben wirst, enden die Überbrückungsleistungen schon, sobald du die AHV-Rente frühestens vorbeziehen kannst (ÜLG Art. 3 Abs. 1 Bst. b). Ob das absehbar ist, prüft die zuständige Stelle von sich aus; solange der Anspruch auf Ergänzungsleistungen nicht klar ist, werden die Überbrückungsleistungen weiter ausgerichtet (ÜLV Art. 1 Abs. 1, 2). Vorbeziehen lässt sich die Rente ab dem 63. Geburtstag, für Frauen der Jahrgänge 1961 bis 1969 ab dem 62. (AHVG Art. 40, 40c und Übergangsbestimmungen AHV 21). Ob die Überbrückungsleistungen in diesem Fall für Frauen dieser Jahrgänge schon mit 62 enden, nennt das Gesetz nicht ausdrücklich (ÜLG Art. 3 Abs. 1 Bst. b); frag bei der EL-Stelle deines Wohnkantons nach, ab wann das für dich gilt. Wer eine vorbezogene Altersrente bezieht, erfüllt eine der Voraussetzungen für Ergänzungsleistungen; ob und wie viel es gibt, hängt von Einnahmen, Ausgaben und Vermögen ab (ELG Art. 4, 9, 9a). Die vorbezogene Rente wird gekürzt, auch über das Referenzalter hinaus (AHVG Art. 40a; AHVV Art. 56bis).' },
+    step4Uel: { sie: 'Ab 60: Wer im Monat des 60. Geburtstags oder später ausgesteuert wird, kann Überbrückungsleistungen erhalten, wenn weitere Voraussetzungen erfüllt sind — unter anderem mindestens 20 Jahre AHV-Versicherung und ein Vermögen unter einer gesetzlichen Schwelle (ÜLG Art. 3, 5). Sie gibt es erst ab dem Monat der Anmeldung, nicht rückwirkend (ÜLG Art. 14). Anmelden können Sie sich bei der Stelle für Ergänzungsleistungen (EL) Ihres Wohnkantons (ÜLG Art. 19). Keinen Anspruch hat, wer Anspruch auf eine IV-Rente hat oder die AHV-Rente vorbezieht (ÜLG Art. 5 Abs. 3).\n\nIst absehbar, dass Sie im Referenzalter Anspruch auf Ergänzungsleistungen haben werden, enden die Überbrückungsleistungen schon, sobald Sie die AHV-Rente frühestens vorbeziehen können (ÜLG Art. 3 Abs. 1 Bst. b). Ob das absehbar ist, prüft die zuständige Stelle von sich aus; solange der Anspruch auf Ergänzungsleistungen nicht klar ist, werden die Überbrückungsleistungen weiter ausgerichtet (ÜLV Art. 1 Abs. 1, 2). Vorbeziehen lässt sich die Rente ab dem 63. Geburtstag, für Frauen der Jahrgänge 1961 bis 1969 ab dem 62. (AHVG Art. 40, 40c und Übergangsbestimmungen AHV 21). Ob die Überbrückungsleistungen in diesem Fall für Frauen dieser Jahrgänge schon mit 62 enden, nennt das Gesetz nicht ausdrücklich (ÜLG Art. 3 Abs. 1 Bst. b); fragen Sie bei der EL-Stelle Ihres Wohnkantons nach, ab wann das für Sie gilt. Wer eine vorbezogene Altersrente bezieht, erfüllt eine der Voraussetzungen für Ergänzungsleistungen; ob und wie viel es gibt, hängt von Einnahmen, Ausgaben und Vermögen ab (ELG Art. 4, 9, 9a). Die vorbezogene Rente wird gekürzt, auch über das Referenzalter hinaus (AHVG Art. 40a; AHVV Art. 56bis).', du: 'Ab 60: Wer im Monat des 60. Geburtstags oder später ausgesteuert wird, kann Überbrückungsleistungen erhalten, wenn weitere Voraussetzungen erfüllt sind — unter anderem mindestens 20 Jahre AHV-Versicherung und ein Vermögen unter einer gesetzlichen Schwelle (ÜLG Art. 3, 5). Sie gibt es erst ab dem Monat der Anmeldung, nicht rückwirkend (ÜLG Art. 14). Anmelden kannst du dich bei der Stelle für Ergänzungsleistungen (EL) deines Wohnkantons (ÜLG Art. 19). Keinen Anspruch hat, wer Anspruch auf eine IV-Rente hat oder die AHV-Rente vorbezieht (ÜLG Art. 5 Abs. 3).\n\nIst absehbar, dass du im Referenzalter Anspruch auf Ergänzungsleistungen haben wirst, enden die Überbrückungsleistungen schon, sobald du die AHV-Rente frühestens vorbeziehen kannst (ÜLG Art. 3 Abs. 1 Bst. b). Ob das absehbar ist, prüft die zuständige Stelle von sich aus; solange der Anspruch auf Ergänzungsleistungen nicht klar ist, werden die Überbrückungsleistungen weiter ausgerichtet (ÜLV Art. 1 Abs. 1, 2). Vorbeziehen lässt sich die Rente ab dem 63. Geburtstag, für Frauen der Jahrgänge 1961 bis 1969 ab dem 62. (AHVG Art. 40, 40c und Übergangsbestimmungen AHV 21). Ob die Überbrückungsleistungen in diesem Fall für Frauen dieser Jahrgänge schon mit 62 enden, nennt das Gesetz nicht ausdrücklich (ÜLG Art. 3 Abs. 1 Bst. b); frag bei der EL-Stelle deines Wohnkantons nach, ab wann das für dich gilt. Wer eine vorbezogene Altersrente bezieht, erfüllt eine der Voraussetzungen für Ergänzungsleistungen; ob und wie viel es gibt, hängt von Einnahmen, Ausgaben und Vermögen ab (ELG Art. 4, 9, 9a). Die vorbezogene Rente wird gekürzt, auch über das Referenzalter hinaus (AHVG Art. 40a; AHVV Art. 56bis).' },
     step4LinkSoz: 'Sozialhilfe ansehen',
     step4LinkIpv: 'Prämienverbilligung prüfen',
     step5Title: '5 · Weiter Stellen suchen — auch ohne Taggeld',
     step5Text: { sie: 'Die öffentliche Arbeitsvermittlung steht Stellensuchenden mit Arbeitsberechtigung in der Schweiz offen und ist unentgeltlich (AVG Art. 26, 27) — auch ohne Taggeld. Finden Sie wieder Arbeit und sammeln Sie genug Beitragszeit, entsteht ein neuer Anspruch (AVIG Art. 9, 13). Manche Kantone haben eigene Programme für Ausgesteuerte — fragen Sie beim RAV oder beim Sozialdienst nach.', du: 'Die öffentliche Arbeitsvermittlung steht Stellensuchenden mit Arbeitsberechtigung in der Schweiz offen und ist unentgeltlich (AVG Art. 26, 27) — auch ohne Taggeld. Findest du wieder Arbeit und sammelst genug Beitragszeit, entsteht ein neuer Anspruch (AVIG Art. 9, 13). Manche Kantone haben eigene Programme für Ausgesteuerte — frag beim RAV oder beim Sozialdienst nach.' },
     step5Link: 'Lebenslauf bearbeiten',
-    footerNote: 'Quai è orientaziun, betg cussegl giuridic. Sozialhilfe, Prämienverbilligung und Programme für Ausgesteuerte regelt jeder Kanton selbst — Beträge und Abläufe unterscheiden sich. Dieser Ablauf nennt darum bewusst keine Beträge. Dies ist Orientierung, keine Rechtsberatung; verbindlich ist die Auskunft der zuständigen Stelle.',
-    quelle: 'Quellen: [[AVIG Art. 9|https://www.fedlex.admin.ch/eli/cc/1982/2184_2184_2184/de#art_9]], [[AVIG Art. 27|https://www.fedlex.admin.ch/eli/cc/1982/2184_2184_2184/de#art_27]], [[UVG Art. 3|https://www.fedlex.admin.ch/eli/cc/1982/1676_1676_1676/de#art_3]], [[KVG Art. 10|https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de#art_10]], [[AHVG Art. 10|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de#art_10]], [[BVG Art. 47|https://www.fedlex.admin.ch/eli/cc/1983/797_797_797/de#art_47]], [[ÜLG Art. 5|https://www.fedlex.admin.ch/eli/cc/2021/373/de#art_5]], [[ÜLG Art. 3|https://www.fedlex.admin.ch/eli/cc/2021/373/de#art_3]], [[ÜLV Art. 1|https://www.fedlex.admin.ch/eli/cc/2021/376/de#art_1]], [[AHVG Art. 40|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de#art_40]], [[AHVG Art. 40a|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de#art_40_a]], [[AHVG Art. 40c|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de#art_40_c]], [[AHVV Art. 56bis|https://www.fedlex.admin.ch/eli/cc/63/1185_1183_1185/de#art_56_bis]], [[ELG Art. 4|https://www.fedlex.admin.ch/eli/cc/2007/804/de#art_4]], [[ELG Art. 9|https://www.fedlex.admin.ch/eli/cc/2007/804/de#art_9]], [[ELG Art. 9a|https://www.fedlex.admin.ch/eli/cc/2007/804/de#art_9_a]], [[BV Art. 12|https://www.fedlex.admin.ch/eli/cc/1999/404/de#art_12]] (geprüft im November 2026).',
+    // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
+    footerNote: "Quai è orientaziun, betg cussegl giuridic. Sozialhilfe, Prämienverbilligung und Programme für Ausgesteuerte regelt jeder Kanton selbst — Beträge und Abläufe unterscheiden sich. Dieser Ablauf nennt darum bewusst keine Beträge. Dies ist Orientierung, keine Rechtsberatung; verbindlich ist die Auskunft der zuständigen Stelle.",
+    // TODO(rm): provisorisch — Quellenzeile deutsch wie de (fedlex ohne rm), Lücke gegenüber de geschlossen (16.11.2026)
+    quelle: 'Quellen: [[AVIG Art. 9|https://www.fedlex.admin.ch/eli/cc/1982/2184_2184_2184/de#art_9]], [[AVIG Art. 27|https://www.fedlex.admin.ch/eli/cc/1982/2184_2184_2184/de#art_27]], [[UVG Art. 3|https://www.fedlex.admin.ch/eli/cc/1982/1676_1676_1676/de#art_3]], [[KVG Art. 10|https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de#art_10]], [[AHVG Art. 10|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de#art_10]], [[AHVV Art. 28bis|https://www.fedlex.admin.ch/eli/cc/63/1185_1183_1185/de#art_28_bis]], [[BVV 3 Art. 7|https://www.fedlex.admin.ch/eli/cc/1985/1778_1778_1778/de#art_7]], [[BVG Art. 47|https://www.fedlex.admin.ch/eli/cc/1983/797_797_797/de#art_47]], [[ÜLG Art. 5|https://www.fedlex.admin.ch/eli/cc/2021/373/de#art_5]], [[ÜLG Art. 3|https://www.fedlex.admin.ch/eli/cc/2021/373/de#art_3]], [[ÜLV Art. 1|https://www.fedlex.admin.ch/eli/cc/2021/376/de#art_1]], [[AHVG Art. 40|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de#art_40]], [[AHVG Art. 40a|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de#art_40_a]], [[AHVG Art. 40c|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de#art_40_c]], [[AHVV Art. 56bis|https://www.fedlex.admin.ch/eli/cc/63/1185_1183_1185/de#art_56_bis]], [[ELG Art. 4|https://www.fedlex.admin.ch/eli/cc/2007/804/de#art_4]], [[ELG Art. 9|https://www.fedlex.admin.ch/eli/cc/2007/804/de#art_9]], [[ELG Art. 9a|https://www.fedlex.admin.ch/eli/cc/2007/804/de#art_9_a]], [[BV Art. 12|https://www.fedlex.admin.ch/eli/cc/1999/404/de#art_12]] (geprüft im November 2026).',
   },
   // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
   zuzug: {
     title: 'Neu in der Schweiz',
-    intro: { sie: 'Wer aus dem Ausland in die Schweiz zieht, hat in den ersten Wochen ein paar Fristen, die leicht untergehen. Hier der ruhige Überblick: Gemeinde und Bewilligung, Krankenkasse, AHV und Steuern, Führerausweis, Schule — eines nach dem anderen. Vieles hängt von Ihrer Staatsangehörigkeit und vom Kanton ab.', du: 'Wer aus dem Ausland in die Schweiz zieht, hat in den ersten Wochen ein paar Fristen, die leicht untergehen. Hier der ruhige Überblick: Gemeinde und Bewilligung, Krankenkasse, AHV und Steuern, Führerausweis, Schule — eines nach dem anderen. Vieles hängt von deiner Staatsangehörigkeit und vom Kanton ab.' },
+    intro: { sie: 'Wer aus dem Ausland in die Schweiz zieht, hat in den ersten Wochen ein paar Fristen, die leicht untergehen. Hier der Überblick: Gemeinde und Bewilligung, Krankenkasse, AHV und Steuern, Führerausweis, Schule — eines nach dem anderen. Vieles hängt von Ihrer Staatsangehörigkeit und vom Kanton ab.', du: 'Wer aus dem Ausland in die Schweiz zieht, hat in den ersten Wochen ein paar Fristen, die leicht untergehen. Hier der Überblick: Gemeinde und Bewilligung, Krankenkasse, AHV und Steuern, Führerausweis, Schule — eines nach dem anderen. Vieles hängt von deiner Staatsangehörigkeit und vom Kanton ab.' },
     step1Title: '1 · Bei der Gemeinde anmelden — und die Bewilligung',
-    step1Text: { sie: 'Melden Sie sich bei der Einwohnerkontrolle Ihrer Wohngemeinde an, spätestens 14 Tage nach der Einreise (RHG Art. 11, VZAE Art. 10). Wer hier arbeitet und eine Bewilligung braucht, meldet sich schon vor dem ersten Arbeitstag an (AIG Art. 12); für eine Erwerbstätigkeit braucht es immer eine Bewilligung, bei einer Anstellung beantragt sie der Arbeitgeber (AIG Art. 11). Welche Bewilligung und welche Unterlagen, hängt von Staatsangehörigkeit und Aufenthaltszweck ab; für EU/EFTA gelten eigene Regeln (VFP Art. 9). Auskunft gibt die Gemeinde oder das kantonale Migrationsamt.', du: 'Melde dich bei der Einwohnerkontrolle deiner Wohngemeinde an, spätestens 14 Tage nach der Einreise (RHG Art. 11, VZAE Art. 10). Wer hier arbeitet und eine Bewilligung braucht, meldet sich schon vor dem ersten Arbeitstag an (AIG Art. 12); für eine Erwerbstätigkeit braucht es immer eine Bewilligung, bei einer Anstellung beantragt sie der Arbeitgeber (AIG Art. 11). Welche Bewilligung und welche Unterlagen, hängt von Staatsangehörigkeit und Aufenthaltszweck ab; für EU/EFTA gelten eigene Regeln (VFP Art. 9). Auskunft gibt die Gemeinde oder das kantonale Migrationsamt.' },
+    step1Text: { sie: 'Melden Sie sich bei der Einwohnerkontrolle Ihrer Wohngemeinde an, spätestens 14 Tage nach der Einreise (RHG Art. 11). Wer hier arbeitet und eine Bewilligung braucht, meldet sich schon vor dem ersten Arbeitstag an (AIG Art. 12); ohne EU/EFTA-Pass braucht eine Erwerbstätigkeit immer eine Bewilligung, bei einer Anstellung beantragt sie die Arbeitgeberin oder der Arbeitgeber (AIG Art. 11). Mit EU/EFTA-Pass genügt für eine Stelle bis drei Monate eine Meldung (VFP Art. 9 Abs. 1bis). Welche Bewilligung und welche Unterlagen, hängt von Staatsangehörigkeit und Aufenthaltszweck ab; für EU/EFTA gelten eigene Regeln (VFP Art. 9). Auskunft gibt die Gemeinde oder das kantonale Migrationsamt.', du: 'Melde dich bei der Einwohnerkontrolle deiner Wohngemeinde an, spätestens 14 Tage nach der Einreise (RHG Art. 11). Wer hier arbeitet und eine Bewilligung braucht, meldet sich schon vor dem ersten Arbeitstag an (AIG Art. 12); ohne EU/EFTA-Pass braucht eine Erwerbstätigkeit immer eine Bewilligung, bei einer Anstellung beantragt sie die Arbeitgeberin oder der Arbeitgeber (AIG Art. 11). Mit EU/EFTA-Pass genügt für eine Stelle bis drei Monate eine Meldung (VFP Art. 9 Abs. 1bis). Welche Bewilligung und welche Unterlagen, hängt von Staatsangehörigkeit und Aufenthaltszweck ab; für EU/EFTA gelten eigene Regeln (VFP Art. 9). Auskunft gibt die Gemeinde oder das kantonale Migrationsamt.' },
     fristLabel: 'Tag der Einreise in die Schweiz',
-    fristHinweis: 'Anmelden bis spätestens {date}, 14 Tage nach der Einreise (VZAE Art. 10). Wer vorher zu arbeiten beginnt: schon vor dem ersten Arbeitstag (AIG Art. 12).',
+    fristHinweis: 'Anmelden bis spätestens {date}, 14 Tage nach der Einreise (RHG Art. 11). Wer vorher zu arbeiten beginnt: schon vor dem ersten Arbeitstag (AIG Art. 12).',
     fristVorbei: { sie: 'Die 14 Tage waren am {date} vorbei. Melden Sie sich trotzdem sofort an — die Gemeinde sagt, was nun gilt.', du: 'Die 14 Tage waren am {date} vorbei. Melde dich trotzdem sofort an — die Gemeinde sagt, was nun gilt.' },
     step1Button: 'Termin «Anmeldung Gemeinde» en il chalender ({date})',
     step1Done: 'Frist im Kalender gespeichert.',
@@ -893,12 +1085,12 @@ export default {
     step2LinkKkErst: 'Krankenkasse zum ersten Mal',
     step2LinkIpv: 'Prämienverbilligung prüfen',
     step3Title: '3 · AHV, Arbeit und Quellensteuer',
-    step3Text: { sie: 'Wer in der Schweiz wohnt oder arbeitet, ist in der AHV versichert (AHVG Art. 1a) und erhält eine AHV-Nummer (AHVG Art. 50c); einen Versicherungsausweis können Sie bei der Ausgleichskasse verlangen. Sind Sie nicht erwerbstätig, zahlen Sie ab dem 1. Januar nach dem 20. Geburtstag selbst Beiträge (AHVG Art. 3). Ohne Niederlassungsbewilligung (C) wird die Steuer auf dem Lohn meist direkt abgezogen — die Quellensteuer (DBG Art. 83); was dabei zu prüfen ist, zeigt der eigene Ablauf.', du: 'Wer in der Schweiz wohnt oder arbeitet, ist in der AHV versichert (AHVG Art. 1a) und erhält eine AHV-Nummer (AHVG Art. 50c); einen Versicherungsausweis kannst du bei der Ausgleichskasse verlangen. Bist du nicht erwerbstätig, zahlst du ab dem 1. Januar nach dem 20. Geburtstag selbst Beiträge (AHVG Art. 3). Ohne Niederlassungsbewilligung (C) wird die Steuer auf dem Lohn meist direkt abgezogen — die Quellensteuer (DBG Art. 83); was dabei zu prüfen ist, zeigt der eigene Ablauf.' },
-    step3LinkJob: 'Neuer Job: Vertrag, Pensionskasse, Versicherung',
+    step3Text: { sie: 'Wer in der Schweiz wohnt oder arbeitet, ist in der AHV versichert (AHVG Art. 1a) und erhält eine AHV-Nummer (AHVG Art. 50c); einen Versicherungsausweis können Sie bei der Ausgleichskasse verlangen. Sind Sie nicht erwerbstätig, zahlen Sie ab dem 1. Januar nach dem 20. Geburtstag selbst Beiträge (AHVG Art. 3 Abs. 1bis). Ohne Niederlassungsbewilligung (C) wird die Steuer auf dem Lohn meist direkt abgezogen — die Quellensteuer (DBG Art. 83); was dabei zu prüfen ist, zeigt der eigene Ablauf.', du: 'Wer in der Schweiz wohnt oder arbeitet, ist in der AHV versichert (AHVG Art. 1a) und erhält eine AHV-Nummer (AHVG Art. 50c); einen Versicherungsausweis kannst du bei der Ausgleichskasse verlangen. Bist du nicht erwerbstätig, zahlst du ab dem 1. Januar nach dem 20. Geburtstag selbst Beiträge (AHVG Art. 3 Abs. 1bis). Ohne Niederlassungsbewilligung (C) wird die Steuer auf dem Lohn meist direkt abgezogen — die Quellensteuer (DBG Art. 83); was dabei zu prüfen ist, zeigt der eigene Ablauf.' },
+    step3LinkJob: 'Neue Stelle: Vertrag, Pensionskasse, Versicherung',
     step3LinkQst: 'Quellensteuer — prüfen, was abgezogen wird',
     step3LinkVorsorge: 'AHV und Vorsorge ansehen',
     step4Title: '4 · Führerausweis umtauschen',
-    step4Text: { sie: 'Mit Ihrem gültigen ausländischen Führerausweis dürfen Sie zuerst weiterfahren. Wohnen Sie aber seit zwölf Monaten in der Schweiz, brauchen Sie einen schweizerischen Ausweis (VZV Art. 42). Den Umtausch beantragen Sie beim kantonalen Strassenverkehrsamt; in der Regel gehört eine Kontrollfahrt dazu, die nicht wiederholt werden kann (VZV Art. 44). Für Ausweise aus manchen Staaten kann darauf verzichtet werden — ob das für Ihren gilt, sagt das Strassenverkehrsamt. Beantragen Sie den Umtausch früh.', du: 'Mit deinem gültigen ausländischen Führerausweis darfst du zuerst weiterfahren. Wohnst du aber seit zwölf Monaten in der Schweiz, brauchst du einen schweizerischen Ausweis (VZV Art. 42). Den Umtausch beantragst du beim kantonalen Strassenverkehrsamt; in der Regel gehört eine Kontrollfahrt dazu, die nicht wiederholt werden kann (VZV Art. 44). Für Ausweise aus manchen Staaten kann darauf verzichtet werden — ob das für deinen gilt, sagt das Strassenverkehrsamt. Beantrag den Umtausch früh.' },
+    step4Text: { sie: 'Mit Ihrem gültigen ausländischen Führerausweis dürfen Sie zuerst weiterfahren. Wohnen Sie aber seit zwölf Monaten in der Schweiz, dürfen Sie nur noch mit einem schweizerischen Ausweis fahren (VZV Art. 42). Den Umtausch beantragen Sie beim kantonalen Strassenverkehrsamt; in der Regel gehört eine Kontrollfahrt dazu, die nicht wiederholt werden kann (VZV Art. 44). Ob in Ihrem Fall eine Kontrollfahrt nötig ist, sagt das Strassenverkehrsamt. Beantragen Sie den Umtausch früh.', du: 'Mit deinem gültigen ausländischen Führerausweis darfst du zuerst weiterfahren. Wohnst du aber seit zwölf Monaten in der Schweiz, darfst du nur noch mit einem schweizerischen Ausweis fahren (VZV Art. 42). Den Umtausch beantragst du beim kantonalen Strassenverkehrsamt; in der Regel gehört eine Kontrollfahrt dazu, die nicht wiederholt werden kann (VZV Art. 44). Ob in deinem Fall eine Kontrollfahrt nötig ist, sagt das Strassenverkehrsamt. Beantrag den Umtausch früh.' },
     fristHinweisFa: 'Spätestens am {date} sollte der schweizerische Ausweis da sein — nach zwölf Monaten Wohnsitz genügt der ausländische nicht mehr (VZV Art. 42).',
     fristVorbeiFa: { sie: 'Die zwölf Monate waren am {date} um. Waren Sie seither nicht länger als drei Monate am Stück im Ausland, brauchen Sie jetzt den schweizerischen Ausweis — melden Sie sich beim Strassenverkehrsamt.', du: 'Die zwölf Monate waren am {date} um. Warst du seither nicht länger als drei Monate am Stück im Ausland, brauchst du jetzt den schweizerischen Ausweis — melde dich beim Strassenverkehrsamt.' },
     step4Button: 'Termin «Führerausweis umtauschen» en il chalender ({date})',
@@ -907,18 +1099,19 @@ export default {
     step4Link: 'Führerausweis: was sonst noch gilt',
     step5Title: '5 · Kinder und Schule',
     step5Text: { sie: 'Der Grundschulunterricht ist obligatorisch und an öffentlichen Schulen unentgeltlich (BV Art. 19, 62). Zuständig sind die Kantone: Wann ein Kind eingeschult wird, wie die Anmeldung läuft und ob es Sprachkurse für Neuankommende gibt, ist je nach Kanton und Gemeinde verschieden. Fragen Sie bei der Anmeldung in der Gemeinde nach der Schulverwaltung.', du: 'Der Grundschulunterricht ist obligatorisch und an öffentlichen Schulen unentgeltlich (BV Art. 19, 62). Zuständig sind die Kantone: Wann ein Kind eingeschult wird, wie die Anmeldung läuft und ob es Sprachkurse für Neuankommende gibt, ist je nach Kanton und Gemeinde verschieden. Frag bei der Anmeldung in der Gemeinde nach der Schulverwaltung.' },
-    footerNote: { sie: 'Quai è orientaziun, betg cussegl giuridic. Vieles hängt von Ihrer Staatsangehörigkeit (EU/EFTA oder nicht) und vom Kanton ab. Verbindlich sind die Gemeinde und das kantonale Migrationsamt. Dies ist Orientierung, keine Rechtsberatung.', du: 'Quai è orientaziun, betg cussegl giuridic. Vieles hängt von deiner Staatsangehörigkeit (EU/EFTA oder nicht) und vom Kanton ab. Verbindlich sind die Gemeinde und das kantonale Migrationsamt. Dies ist Orientierung, keine Rechtsberatung.' },
+    // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
+    footerNote: { sie: "Quai è orientaziun, betg cussegl giuridic. Vieles hängt von Ihrer Staatsangehörigkeit (EU/EFTA oder nicht) und vom Kanton ab. Verbindlich sind die Gemeinde und das kantonale Migrationsamt. Dies ist Orientierung, keine Rechtsberatung.", du: "Quai è orientaziun, betg cussegl giuridic. Vieles hängt von deiner Staatsangehörigkeit (EU/EFTA oder nicht) und vom Kanton ab. Verbindlich sind die Gemeinde und das kantonale Migrationsamt. Dies ist Orientierung, keine Rechtsberatung." },
     quelle: 'Quellen: [[VZAE Art. 10|https://www.fedlex.admin.ch/eli/cc/2007/759/de#art_10]], [[AIG Art. 12|https://www.fedlex.admin.ch/eli/cc/2007/758/de#art_12]], [[RHG Art. 11|https://www.fedlex.admin.ch/eli/cc/2006/619/de#art_11]], [[KVG Art. 3|https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de#art_3]], [[AHVG Art. 1a|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de#art_1_a]], [[VZV Art. 42|https://www.fedlex.admin.ch/eli/cc/1976/2423_2423_2423/de#art_42]], [[BV Art. 62|https://www.fedlex.admin.ch/eli/cc/1999/404/de#art_62]] (geprüft im September 2026).',
   },
   // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
   einbuergerung: {
     title: 'Einbürgerung',
-    intro: 'Den Schweizer Pass erhält man nicht mit der Zeit von selbst: Man stellt ein Gesuch, und drei Ebenen entscheiden mit — Gemeinde, Kanton und Bund. Hier der ruhige Überblick über die ordentliche Einbürgerung: Voraussetzungen, Integration und Sprache, das Gesuch, der Weg bis zum Entscheid. Am Schluss kurz die erleichterte Einbürgerung.',
+    intro: 'Den Schweizer Pass erhält man nicht mit der Zeit von selbst: Man stellt ein Gesuch, und drei Ebenen entscheiden mit — Gemeinde, Kanton und Bund. Hier der Überblick über die ordentliche Einbürgerung: Voraussetzungen, Integration und Sprache, das Gesuch, der Weg bis zum Entscheid. Am Schluss kurz die erleichterte Einbürgerung.',
     step1Title: '1 · Die Voraussetzungen: C-Bewilligung und zehn Jahre',
-    step1Text: { sie: 'Für die ordentliche Einbürgerung braucht es beim Gesuch eine Niederlassungsbewilligung (C) und insgesamt zehn Jahre Aufenthalt in der Schweiz, davon drei in den letzten fünf Jahren vor dem Gesuch (BüG Art. 9). Jahre zwischen dem 8. und dem 18. Geburtstag zählen doppelt, tatsächlich hier gelebt haben müssen Sie aber mindestens sechs Jahre; Jahre mit vorläufiger Aufnahme (F) zählen zur Hälfte (BüG Art. 33). Dazu kommt eine Mindestwohndauer im Kanton, je nach Kanton zwei bis fünf Jahre (BüG Art. 18) — wie lange genau, sagt die kantonale Einbürgerungsbehörde.', du: 'Für die ordentliche Einbürgerung braucht es beim Gesuch eine Niederlassungsbewilligung (C) und insgesamt zehn Jahre Aufenthalt in der Schweiz, davon drei in den letzten fünf Jahren vor dem Gesuch (BüG Art. 9). Jahre zwischen dem 8. und dem 18. Geburtstag zählen doppelt, tatsächlich hier gelebt haben musst du aber mindestens sechs Jahre; Jahre mit vorläufiger Aufnahme (F) zählen zur Hälfte (BüG Art. 33). Dazu kommt eine Mindestwohndauer im Kanton, je nach Kanton zwei bis fünf Jahre (BüG Art. 18) — wie lange genau, sagt die kantonale Einbürgerungsbehörde.' },
+    step1Text: { sie: 'Für die ordentliche Einbürgerung braucht es beim Gesuch eine Niederlassungsbewilligung (C) und insgesamt zehn Jahre Aufenthalt in der Schweiz, davon drei in den letzten fünf Jahren vor dem Gesuch (BüG Art. 9). Jahre zwischen dem 8. und dem 18. Geburtstag zählen doppelt, tatsächlich hier gelebt haben müssen Sie aber mindestens sechs Jahre; Jahre mit vorläufiger Aufnahme (F) zählen zur Hälfte, Jahre mit L, N oder S gar nicht (BüG Art. 33). Dazu kommt eine Mindestwohndauer im Kanton, je nach Kanton zwei bis fünf Jahre (BüG Art. 18) — wie lange genau, sagt die kantonale Einbürgerungsbehörde.', du: 'Für die ordentliche Einbürgerung braucht es beim Gesuch eine Niederlassungsbewilligung (C) und insgesamt zehn Jahre Aufenthalt in der Schweiz, davon drei in den letzten fünf Jahren vor dem Gesuch (BüG Art. 9). Jahre zwischen dem 8. und dem 18. Geburtstag zählen doppelt, tatsächlich hier gelebt haben musst du aber mindestens sechs Jahre; Jahre mit vorläufiger Aufnahme (F) zählen zur Hälfte, Jahre mit L, N oder S gar nicht (BüG Art. 33). Dazu kommt eine Mindestwohndauer im Kanton, je nach Kanton zwei bis fünf Jahre (BüG Art. 18) — wie lange genau, sagt die kantonale Einbürgerungsbehörde.' },
     step1LinkBewilligung: 'Aufenthaltsbewilligung und Weg zur C',
     step2Title: '2 · Integration und Sprache',
-    step2Text: 'Der Bund verlangt eine erfolgreiche Integration (BüG Art. 11, 12): die öffentliche Sicherheit und Ordnung beachten, die Werte der Bundesverfassung respektieren, sich im Alltag in einer Landessprache verständigen, am Wirtschaftsleben oder an einer Ausbildung teilnehmen und die Integration der Familie unterstützen. Für die Sprache gilt mündlich mindestens Niveau B1 und schriftlich A2; wer mindestens fünf Jahre die Schule in einer Landessprache besucht hat, erfüllt das (BüV Art. 6). Wer in den drei Jahren vor dem Gesuch oder während des Verfahrens Sozialhilfe bezieht, erfüllt die Teilnahme am Wirtschaftsleben nicht, ausser sie wurde vollständig zurückbezahlt (BüV Art. 7). Behinderung, Krankheit oder andere gewichtige persönliche Umstände werden angemessen berücksichtigt (BüG Art. 12 Abs. 2). Die Kantone können weitere Kriterien vorsehen, etwa einen Test über Kenntnisse der Schweiz (BüV Art. 2).',
+    step2Text: 'Der Bund verlangt eine erfolgreiche Integration (BüG Art. 11, 12): die öffentliche Sicherheit und Ordnung beachten, die Werte der Bundesverfassung respektieren, sich im Alltag in einer Landessprache verständigen, am Wirtschaftsleben oder an einer Ausbildung teilnehmen und die Integration der Familie unterstützen. Für die Sprache gilt mündlich mindestens Niveau B1 und schriftlich A2; wer mindestens fünf Jahre die Schule in einer Landessprache besucht hat, erfüllt das (BüV Art. 6). Wer in den drei Jahren vor dem Gesuch oder während des Verfahrens Sozialhilfe bezieht, erfüllt die Teilnahme am Wirtschaftsleben nicht, ausser sie wurde vollständig zurückbezahlt (BüV Art. 7). Behinderung, Krankheit oder andere gewichtige persönliche Umstände werden angemessen berücksichtigt (BüG Art. 12 Abs. 2). Die Kantone können weitere Integrationskriterien vorsehen (BüG Art. 12 Abs. 3). Zudem müssen Sie mit den Lebensverhältnissen in der Schweiz vertraut sein; die kantonale Behörde kann dazu einen Test verlangen (BüG Art. 11 Bst. b; BüV Art. 2).',
     step2LinkTresor: 'Sprachnachweis und Zeugnisse ablegen',
     step3Title: '3 · Das Gesuch: Gemeinde und Kanton',
     step3Text: { sie: 'Wo Sie das Gesuch einreichen, bestimmt der Kanton (BüG Art. 13); das Verfahren in Kanton und Gemeinde regelt das kantonale Recht, je nach Kanton entscheidet auch eine Gemeindeversammlung mit (BüG Art. 15). Eine Ablehnung muss begründet werden (BüG Art. 16). Der Kanton prüft Integration und Vertrautheit mit den Verhältnissen in der Schweiz (BüG Art. 34). Ziehen Sie während des Verfahrens um, bleibt die bisherige Behörde nur zuständig, wenn sie diese Prüfung schon abgeschlossen hat (BüG Art. 18) — fragen Sie vor einem Umzug bei der Einbürgerungsbehörde nach.', du: 'Wo du das Gesuch einreichst, bestimmt der Kanton (BüG Art. 13); das Verfahren in Kanton und Gemeinde regelt das kantonale Recht, je nach Kanton entscheidet auch eine Gemeindeversammlung mit (BüG Art. 15). Eine Ablehnung muss begründet werden (BüG Art. 16). Der Kanton prüft Integration und Vertrautheit mit den Verhältnissen in der Schweiz (BüG Art. 34). Ziehst du während des Verfahrens um, bleibt die bisherige Behörde nur zuständig, wenn sie diese Prüfung schon abgeschlossen hat (BüG Art. 18) — frag vor einem Umzug bei der Einbürgerungsbehörde nach.' },
@@ -929,7 +1122,8 @@ export default {
     step5Title: '5 · Kurz: erleichterte Einbürgerung',
     step5Text: { sie: 'Mit einer Schweizerin oder einem Schweizer verheiratet? Dann ist ein Gesuch um erleichterte Einbürgerung möglich, wenn Sie seit drei Jahren in ehelicher Gemeinschaft leben und insgesamt fünf Jahre in der Schweiz gewohnt haben, davon das letzte Jahr vor dem Gesuch (BüG Art. 21). In der Schweiz geborene Personen der dritten Ausländergeneration können unter bestimmten Voraussetzungen ebenfalls erleichtert eingebürgert werden; das Gesuch muss vor dem 25. Geburtstag eingereicht sein (BüG Art. 24a). Bei der erleichterten Einbürgerung entscheidet das SEM (BüG Art. 25).', du: 'Mit einer Schweizerin oder einem Schweizer verheiratet? Dann ist ein Gesuch um erleichterte Einbürgerung möglich, wenn du seit drei Jahren in ehelicher Gemeinschaft lebst und insgesamt fünf Jahre in der Schweiz gewohnt hast, davon das letzte Jahr vor dem Gesuch (BüG Art. 21). In der Schweiz geborene Personen der dritten Ausländergeneration können unter bestimmten Voraussetzungen ebenfalls erleichtert eingebürgert werden; das Gesuch muss vor dem 25. Geburtstag eingereicht sein (BüG Art. 24a). Bei der erleichterten Einbürgerung entscheidet das SEM (BüG Art. 25).' },
     step5LinkHeirat: 'Heirat oder Partnerschaft',
-    footerNote: 'Quai è orientaziun, betg cussegl giuridic. Voraussetzungen, Ablauf und Gebühren sind je nach Kanton und Gemeinde verschieden. Verbindlich sind die kantonale Einbürgerungsbehörde und das SEM. Dies ist Orientierung, keine Rechtsberatung.',
+    // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
+    footerNote: "Quai è orientaziun, betg cussegl giuridic. Voraussetzungen, Ablauf und Gebühren sind je nach Kanton und Gemeinde verschieden. Verbindlich sind die kantonale Einbürgerungsbehörde und das SEM. Dies ist Orientierung, keine Rechtsberatung.",
     quelle: 'Quellen: [[BüG Art. 9|https://www.fedlex.admin.ch/eli/cc/2016/404/de#art_9]], [[BüG Art. 12|https://www.fedlex.admin.ch/eli/cc/2016/404/de#art_12]], [[BüG Art. 18|https://www.fedlex.admin.ch/eli/cc/2016/404/de#art_18]], [[BüG Art. 21|https://www.fedlex.admin.ch/eli/cc/2016/404/de#art_21]], [[BüV Art. 6|https://www.fedlex.admin.ch/eli/cc/2016/405/de#art_6]], [[BüV Art. 7|https://www.fedlex.admin.ch/eli/cc/2016/405/de#art_7]] (geprüft im September 2026).',
   },
   // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
@@ -941,9 +1135,9 @@ export default {
     step6LinkBw: 'Fixar ils giavischs da sepultura',
     step4LinkPv: 'Far ina disposiziun da pazient en dumondas',
     title: 'Vorsorgeauftrag und Patientenverfügung',
-    intro: 'Niemand denkt gern daran, einmal nicht mehr selbst entscheiden zu können. Wer es heute ordnet, nimmt den Nächsten später viel ab — und bestimmt selbst, wer handelt und was medizinisch gelten soll. Hier der ruhige Überblick in fünf Schritten.',
+    intro: 'Niemand denkt gern daran, einmal nicht mehr selbst entscheiden zu können. Wer es heute ordnet, nimmt den Nächsten später viel ab — und bestimmt selbst, wer handelt und was medizinisch gelten soll. Hier der Überblick in fünf Schritten.',
     step1Title: '1 · Wer handelt, wenn nichts geregelt ist?',
-    step1Text: { sie: 'Leben Sie verheiratet oder in eingetragener Partnerschaft im gemeinsamen Haushalt, darf Ihr Ehegatte bzw. Ihre eingetragene Partnerin oder Ihr eingetragener Partner Sie von Gesetzes wegen vertreten — für den üblichen Unterhalt, die ordentliche Verwaltung von Einkommen und Vermögen und nötigenfalls die Post (ZGB Art. 374). Für ausserordentliche Vermögensgeschäfte braucht es die Zustimmung der Erwachsenenschutzbehörde (KESB). Für Paare ohne Trauschein gilt dieses Vertretungsrecht nicht; reicht die eigene Vorsorge nicht, ordnet die KESB wenn nötig eine Beistandschaft an (ZGB Art. 389, 390).', du: 'Lebst du verheiratet oder in eingetragener Partnerschaft im gemeinsamen Haushalt, darf dein Ehegatte bzw. deine eingetragene Partnerin oder dein eingetragener Partner dich von Gesetzes wegen vertreten — für den üblichen Unterhalt, die ordentliche Verwaltung von Einkommen und Vermögen und nötigenfalls die Post (ZGB Art. 374). Für ausserordentliche Vermögensgeschäfte braucht es die Zustimmung der Erwachsenenschutzbehörde (KESB). Für Paare ohne Trauschein gilt dieses Vertretungsrecht nicht; reicht die eigene Vorsorge nicht, ordnet die KESB wenn nötig eine Beistandschaft an (ZGB Art. 389, 390).' },
+    step1Text: { sie: 'Führen Sie mit der Person, mit der Sie verheiratet sind oder in eingetragener Partnerschaft leben, einen gemeinsamen Haushalt, oder leistet sie Ihnen regelmässig und persönlich Beistand, darf sie Sie von Gesetzes wegen vertreten, sofern kein Vorsorgeauftrag und keine entsprechende Beistandschaft besteht. Das gilt für den üblichen Unterhalt, die ordentliche Verwaltung von Einkommen und Vermögen und nötigenfalls die Post (ZGB Art. 374). Für ausserordentliche Vermögensgeschäfte braucht es die Zustimmung der Erwachsenenschutzbehörde (KESB). Für Paare ohne Trauschein gilt dieses Vertretungsrecht nicht; reicht die eigene Vorsorge nicht, ordnet die KESB wenn nötig eine Beistandschaft an (ZGB Art. 389, 390).', du: 'Führst du mit der Person, mit der du verheiratet bist oder in eingetragener Partnerschaft lebst, einen gemeinsamen Haushalt, oder leistet sie dir regelmässig und persönlich Beistand, darf sie dich von Gesetzes wegen vertreten, sofern kein Vorsorgeauftrag und keine entsprechende Beistandschaft besteht. Das gilt für den üblichen Unterhalt, die ordentliche Verwaltung von Einkommen und Vermögen und nötigenfalls die Post (ZGB Art. 374). Für ausserordentliche Vermögensgeschäfte braucht es die Zustimmung der Erwachsenenschutzbehörde (KESB). Für Paare ohne Trauschein gilt dieses Vertretungsrecht nicht; reicht die eigene Vorsorge nicht, ordnet die KESB wenn nötig eine Beistandschaft an (ZGB Art. 389, 390).' },
     step2Title: '2 · Der Vorsorgeauftrag — wer für mich handelt',
     step2Text: { sie: 'Mit einem Vorsorgeauftrag beauftragen Sie eine Person oder Organisation, im Fall Ihrer Urteilsunfähigkeit für Sie zu sorgen: für Ihre Person, Ihr Vermögen oder die Vertretung im Rechtsverkehr; Sie können Weisungen geben und eine Ersatzperson bestimmen (ZGB Art. 360). Errichten können Sie ihn, solange Sie handlungsfähig sind: ganz von Hand geschrieben, datiert und unterzeichnet — von Anfang bis Ende — oder öffentlich beurkundet (ZGB Art. 361). Widerrufen können Sie ihn jederzeit in einer dieser Formen oder indem Sie die Urkunde vernichten (ZGB Art. 362).', du: 'Mit einem Vorsorgeauftrag beauftragst du eine Person oder Organisation, im Fall deiner Urteilsunfähigkeit für dich zu sorgen: für deine Person, dein Vermögen oder die Vertretung im Rechtsverkehr; du kannst Weisungen geben und eine Ersatzperson bestimmen (ZGB Art. 360). Errichten kannst du ihn, solange du handlungsfähig bist: ganz von Hand geschrieben, datiert und unterzeichnet — von Anfang bis Ende — oder öffentlich beurkundet (ZGB Art. 361). Widerrufen kannst du ihn jederzeit in einer dieser Formen oder indem du die Urkunde vernichtest (ZGB Art. 362).' },
     step2Warn: 'Ein am Computer geschriebener und nur unterschriebener Vorsorgeauftrag erfüllt die Form nicht — nur ganz von Hand oder öffentlich beurkundet (ZGB Art. 361).',
@@ -951,13 +1145,14 @@ export default {
     step3Title: '3 · Auffindbar machen',
     step3Text: { sie: 'Auf Antrag trägt das Zivilstandsamt ein, dass Sie einen Vorsorgeauftrag errichtet haben und wo er liegt (ZGB Art. 361 Abs. 3). Wird eine Person urteilsunfähig, erkundigt sich die KESB dort, prüft den Auftrag und händigt der beauftragten Person eine Urkunde über ihre Befugnisse aus (ZGB Art. 363). Sagen Sie der beauftragten Person, dass es den Auftrag gibt und wo er liegt.', du: 'Auf Antrag trägt das Zivilstandsamt ein, dass du einen Vorsorgeauftrag errichtet hast und wo er liegt (ZGB Art. 361 Abs. 3). Wird eine Person urteilsunfähig, erkundigt sich die KESB dort, prüft den Auftrag und händigt der beauftragten Person eine Urkunde über ihre Befugnisse aus (ZGB Art. 363). Sag der beauftragten Person, dass es den Auftrag gibt und wo er liegt.' },
     step4Title: '4 · Die Patientenverfügung — was medizinisch gelten soll',
-    step4Text: { sie: 'In einer Patientenverfügung legen Sie fest, welchen medizinischen Massnahmen Sie zustimmen oder nicht, und Sie können eine Person bestimmen, die dann mit der Ärztin oder dem Arzt entscheidet (ZGB Art. 370). Sie muss schriftlich, datiert und unterzeichnet sein — von Hand schreiben müssen Sie sie nicht, eine Vorlage genügt (ZGB Art. 371). Die Ärztin oder der Arzt folgt ihr, ausser sie verstösst gegen das Gesetz oder es bestehen begründete Zweifel an Ihrem Willen (ZGB Art. 372). Ohne Patientenverfügung entscheiden der Reihe nach bestimmte nahe Personen — auch wer mit Ihnen im gemeinsamen Haushalt lebt und Ihnen regelmässig und persönlich beisteht (ZGB Art. 378).', du: 'In einer Patientenverfügung legst du fest, welchen medizinischen Massnahmen du zustimmst oder nicht, und du kannst eine Person bestimmen, die dann mit der Ärztin oder dem Arzt entscheidet (ZGB Art. 370). Sie muss schriftlich, datiert und unterzeichnet sein — von Hand schreiben musst du sie nicht, eine Vorlage genügt (ZGB Art. 371). Die Ärztin oder der Arzt folgt ihr, ausser sie verstösst gegen das Gesetz oder es bestehen begründete Zweifel an deinem Willen (ZGB Art. 372). Ohne Patientenverfügung entscheiden der Reihe nach bestimmte nahe Personen — auch wer mit dir im gemeinsamen Haushalt lebt und dir regelmässig und persönlich beisteht (ZGB Art. 378).' },
+    step4Text: { sie: 'In einer Patientenverfügung legen Sie fest, welchen medizinischen Massnahmen Sie zustimmen oder nicht, und Sie können eine Person bestimmen, die dann mit der Ärztin oder dem Arzt entscheidet (ZGB Art. 370). Sie muss schriftlich, datiert und unterzeichnet sein — von Hand schreiben müssen Sie sie nicht, eine Vorlage genügt (ZGB Art. 371). Die Ärztin oder der Arzt folgt ihr, ausser sie verstösst gegen das Gesetz oder es bestehen begründete Zweifel an Ihrem Willen (ZGB Art. 372). Fehlt eine Patientenverfügung oder sagt sie zu einer Frage nichts, entscheidet der Reihe nach: die in der Patientenverfügung oder im Vorsorgeauftrag bezeichnete Person, eine Beiständin oder ein Beistand mit Vertretungsrecht bei medizinischen Massnahmen, dann nahe Personen — auch wer mit Ihnen im gemeinsamen Haushalt lebt und Ihnen regelmässig und persönlich beisteht. Sie entscheiden nach Ihrem mutmasslichen Willen und Ihren Interessen (ZGB Art. 378).', du: 'In einer Patientenverfügung legst du fest, welchen medizinischen Massnahmen du zustimmst oder nicht, und du kannst eine Person bestimmen, die dann mit der Ärztin oder dem Arzt entscheidet (ZGB Art. 370). Sie muss schriftlich, datiert und unterzeichnet sein — von Hand schreiben musst du sie nicht, eine Vorlage genügt (ZGB Art. 371). Die Ärztin oder der Arzt folgt ihr, ausser sie verstösst gegen das Gesetz oder es bestehen begründete Zweifel an deinem Willen (ZGB Art. 372). Fehlt eine Patientenverfügung oder sagt sie zu einer Frage nichts, entscheidet der Reihe nach: die in der Patientenverfügung oder im Vorsorgeauftrag bezeichnete Person, eine Beiständin oder ein Beistand mit Vertretungsrecht bei medizinischen Massnahmen, dann nahe Personen — auch wer mit dir im gemeinsamen Haushalt lebt und dir regelmässig und persönlich beisteht. Sie entscheiden nach deinem mutmasslichen Willen und deinen Interessen (ZGB Art. 378).' },
     step5Title: '5 · Hinweis auf die Karte, Kopie ins Dossier',
     step5Text: { sie: 'Dass es eine Patientenverfügung gibt und wo sie liegt, können Sie auf Ihrer Krankenkassen-Versichertenkarte eintragen lassen (ZGB Art. 371 Abs. 2; VVK Art. 6); wer solche Einträge vornehmen kann, ist dazu aber nicht verpflichtet. Ein Hinweis im Notfallpass und bei Ihren Nächsten hilft zusätzlich. Halten Sie in Maloja fest, dass beide Dokumente bestehen und wo sie liegen.', du: 'Dass es eine Patientenverfügung gibt und wo sie liegt, kannst du auf deiner Krankenkassen-Versichertenkarte eintragen lassen (ZGB Art. 371 Abs. 2; VVK Art. 6); wer solche Einträge vornehmen kann, ist dazu aber nicht verpflichtet. Ein Hinweis im Notfallpass und bei deinen Nächsten hilft zusätzlich. Halte in Maloja fest, dass beide Dokumente bestehen und wo sie liegen.' },
     step5LinkNotfall: 'Im Notfall-Kapitel festhalten',
     step5LinkPass: 'Notfallpass ansehen',
     step5LinkDossier: 'Notfall-Dossier für Angehörige',
-    footerNote: 'Quai è orientaziun, betg cussegl giuridic. Diese Dokumente sind persönlich; Vorlagen und Beratung bieten Fachstellen, Ärztinnen und Ärzte sowie Notariate. Dies ist Orientierung, keine Rechtsberatung; die Abläufe bei KESB und Zivilstandsamt unterscheiden sich je nach Kanton.',
+    // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
+    footerNote: "Quai è orientaziun, betg cussegl giuridic. Diese Dokumente sind persönlich; Vorlagen und Beratung bieten Fachstellen, Ärztinnen und Ärzte sowie Notariate. Dies ist Orientierung, keine Rechtsberatung; die Abläufe bei KESB und Zivilstandsamt unterscheiden sich je nach Kanton.",
     quelle: 'Quellen: [[ZGB Art. 360|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_360]], [[ZGB Art. 361|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_361]], [[ZGB Art. 363|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_363]], [[ZGB Art. 370|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_370]], [[ZGB Art. 371|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_371]], [[ZGB Art. 372|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_372]], [[ZGB Art. 374|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_374]], [[ZGB Art. 378|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_378]], [[VVK Art. 6|https://www.fedlex.admin.ch/eli/cc/2007/101/de#art_6]] (geprüft im September 2026).',
   },
   // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
@@ -965,24 +1160,24 @@ export default {
     title: 'Ergänzungsleistungen beantragen',
     intro: 'Reichen AHV- oder IV-Rente und Einkommen nicht für den Lebensbedarf, ergänzen die Ergänzungsleistungen (EL) sie. Sie sind ein gesetzlicher Anspruch, kein Entgegenkommen. Wichtig ist vor allem eines: EL gibt es in der Regel erst ab dem Monat der Anmeldung — früh anmelden lohnt sich.',
     step1Title: '1 · Kommen EL in Frage?',
-    step1Text: 'EL setzen eine Leistung der AHV oder IV voraus — etwa eine Alters-, Hinterlassenen- oder IV-Rente, eine Hilflosenentschädigung der IV oder ein IV-Taggeld, das seit mindestens sechs Monaten ununterbrochen läuft —, dazu Wohnsitz und gewöhnlichen Aufenthalt in der Schweiz (ELG Art. 4). Wer sich länger als drei Monate am Stück oder im Kalenderjahr insgesamt im Ausland aufhält, unterbricht den Aufenthalt. Ausländerinnen und Ausländer müssen in der Regel zehn Jahre ununterbrochen hier gelebt haben, Flüchtlinge und Staatenlose fünf Jahre (ELG Art. 5). Ohne AHV- oder IV-Leistung ist die Sozialhilfe der Wohngemeinde zuständig.',
+    step1Text: 'EL setzen eine Leistung der AHV oder IV voraus — etwa eine Alters-, Hinterlassenen- oder IV-Rente, eine Hilflosenentschädigung der IV oder ein IV-Taggeld, das seit mindestens sechs Monaten ununterbrochen läuft —, dazu Wohnsitz und gewöhnlichen Aufenthalt in der Schweiz (ELG Art. 4). Wer sich länger als drei Monate am Stück oder im Kalenderjahr insgesamt im Ausland aufhält, unterbricht den Aufenthalt. Ausländerinnen und Ausländer müssen in der Regel zehn Jahre ununterbrochen hier gelebt haben, Flüchtlinge und Staatenlose fünf Jahre (ELG Art. 5). Ohne AHV- oder IV-Leistung ist in der Regel die Sozialhilfe der Wohngemeinde zuständig. Ausnahme: Wer nur wegen fehlender Mindestbeitragsdauer keine AHV- oder IV-Rente hat, kann trotzdem EL bekommen (ELG Art. 4 Abs. 1 Bst. b und d).',
     step1LinkAnspruch: 'Ansprüche in Ruhe prüfen',
     step1LinkSozialhilfe: 'Ohne AHV/IV-Rente: Sozialhilfe verstehen',
-    step1Nichtbezug: 'Nicht alle, denen EL zustehen, melden sich an. Eine Studie im Auftrag des Bundes (2025) nennt aus der Fachliteratur als häufige Gründe: Man versteht nicht, wie die EL funktionieren, es fehlt an Unterstützung, oder die Anmeldung ist aufwendig. Eine Studie zu Sozialleistungen in Basel-Stadt, darunter die EL, fand zusätzlich Scham und Unsicherheit, auch bei Menschen, die von ihrem Anspruch wussten. Beide Studien betreffen die EL zur AHV. Wer unsicher ist, fragt bei der EL-Stelle nach: Dafür ist sie da.',
+    step1Nichtbezug: 'Nicht alle, denen EL zustehen, melden sich an. Eine Studie im Auftrag des Bundes (2025) nennt aus der Fachliteratur als häufige Gründe: Man versteht nicht, wie die EL funktionieren, es fehlt an Unterstützung, oder die Anmeldung ist aufwendig. Eine Studie zu Sozialleistungen in Basel-Stadt, darunter die EL, fand zusätzlich Scham und Unsicherheit, auch bei Menschen, die von ihrem Anspruch wussten. Eine neuere Studie für Basel-Stadt (2026) fand: Ob jemand verzichtet, hängt am stärksten von der Höhe des Fehlbetrags ab; bei vielen, die nichts beziehen, ist dieser Betrag klein. Alle drei Studien betreffen die EL zur AHV. Wer unsicher ist, fragt bei der EL-Stelle nach: Dafür ist sie da.',
     step2Title: '2 · Vermögen: die Schwelle',
-    step2Text: { sie: 'Anspruch hat nur, wessen Reinvermögen unter der Vermögensschwelle liegt: 100 000 Franken für Alleinstehende, 200 000 Franken für Ehepaare, 50 000 Franken für rentenberechtigte Waisen und Kinder mit Kinderrente (ELG Art. 9a, Stand 2026); eine selbst bewohnte eigene Liegenschaft zählt dabei nicht mit. Vermögen, auf das Sie verzichtet haben — etwa durch eine Schenkung —, wird mitgezählt (ELG Art. 11a). Wie hoch die EL ist, rechnet die EL-Stelle: Sie deckt die Lücke zwischen anerkannten Ausgaben und anrechenbaren Einnahmen (ELG Art. 9).', du: 'Anspruch hat nur, wessen Reinvermögen unter der Vermögensschwelle liegt: 100 000 Franken für Alleinstehende, 200 000 Franken für Ehepaare, 50 000 Franken für rentenberechtigte Waisen und Kinder mit Kinderrente (ELG Art. 9a, Stand 2026); eine selbst bewohnte eigene Liegenschaft zählt dabei nicht mit. Vermögen, auf das du verzichtet hast — etwa durch eine Schenkung —, wird mitgezählt (ELG Art. 11a). Wie hoch die EL ist, rechnet die EL-Stelle: Sie deckt die Lücke zwischen anerkannten Ausgaben und anrechenbaren Einnahmen (ELG Art. 9).' },
+    step2Text: { sie: 'Anspruch hat nur, wessen Reinvermögen unter der Vermögensschwelle liegt: 100 000 Franken für Alleinstehende, 200 000 Franken für Ehepaare, 50 000 Franken für rentenberechtigte Waisen und Kinder mit Kinderrente; eine selbst bewohnte eigene Liegenschaft zählt dabei nicht mit (ELG Art. 9a, Stand 2026). Vermögen, auf das Sie verzichtet haben — etwa durch eine Schenkung —, wird mitgezählt (ELG Art. 11a). Wie hoch die EL ist, rechnet die EL-Stelle: Sie deckt die Lücke zwischen anerkannten Ausgaben und anrechenbaren Einnahmen (ELG Art. 9).', du: 'Anspruch hat nur, wessen Reinvermögen unter der Vermögensschwelle liegt: 100 000 Franken für Alleinstehende, 200 000 Franken für Ehepaare, 50 000 Franken für rentenberechtigte Waisen und Kinder mit Kinderrente; eine selbst bewohnte eigene Liegenschaft zählt dabei nicht mit (ELG Art. 9a, Stand 2026). Vermögen, auf das du verzichtet hast — etwa durch eine Schenkung —, wird mitgezählt (ELG Art. 11a). Wie hoch die EL ist, rechnet die EL-Stelle: Sie deckt die Lücke zwischen anerkannten Ausgaben und anrechenbaren Einnahmen (ELG Art. 9).' },
     step3Title: '3 · Anmelden — beim Wohnkanton, so früh wie möglich',
-    step3Text: { sie: 'Zuständig ist der Kanton, in dem Sie Wohnsitz haben; welche Stelle die Anmeldung entgegennimmt, bestimmt der Kanton — z. B. die kantonale Ausgleichskasse, nie aber die Sozialhilfebehörde (ELG Art. 21). Der Anspruch beginnt mit dem Monat, in dem Sie die Anmeldung einreichen (ELG Art. 12) — wer im laufenden Monat noch einreicht, verliert keinen Monat. Über die Anmeldung soll in der Regel innert 90 Tagen entschieden werden; sonst gibt es unter Umständen Vorschüsse (ELV Art. 21).', du: 'Zuständig ist der Kanton, in dem du Wohnsitz hast; welche Stelle die Anmeldung entgegennimmt, bestimmt der Kanton — z. B. die kantonale Ausgleichskasse, nie aber die Sozialhilfebehörde (ELG Art. 21). Der Anspruch beginnt mit dem Monat, in dem du die Anmeldung einreichst (ELG Art. 12) — wer im laufenden Monat noch einreicht, verliert keinen Monat. Über die Anmeldung soll in der Regel innert 90 Tagen entschieden werden; sonst gibt es unter Umständen Vorschüsse (ELV Art. 21).' },
+    step3Text: { sie: 'Zuständig ist der Kanton, in dem Sie Wohnsitz haben; welche Stelle die Anmeldung entgegennimmt, bestimmt der Kanton — z. B. die kantonale Ausgleichskasse, nie aber die Sozialhilfebehörde (ELG Art. 21). Der Anspruch beginnt mit dem Monat, in dem Sie die Anmeldung einreichen; wer im laufenden Monat noch einreicht, verliert keinen Monat (ELG Art. 12). Über die Anmeldung soll in der Regel innert 90 Tagen entschieden werden; sonst gibt es unter Umständen Vorschüsse (ELV Art. 21).', du: 'Zuständig ist der Kanton, in dem du Wohnsitz hast; welche Stelle die Anmeldung entgegennimmt, bestimmt der Kanton — z. B. die kantonale Ausgleichskasse, nie aber die Sozialhilfebehörde (ELG Art. 21). Der Anspruch beginnt mit dem Monat, in dem du die Anmeldung einreichst; wer im laufenden Monat noch einreicht, verliert keinen Monat (ELG Art. 12). Über die Anmeldung soll in der Regel innert 90 Tagen entschieden werden; sonst gibt es unter Umständen Vorschüsse (ELV Art. 21).' },
     fristLabel: 'Verfügung über die AHV- oder IV-Rente (oder deren Änderung) erhalten am — bei einem Einschreiben: der Tag der Abholungseinladung',
     fristHinweis: { sie: 'Melden Sie sich bis am {date} an, dann beginnt die EL schon mit dem Monat, in dem Sie die Rente angemeldet haben — frühestens mit dem Rentenanspruch (ELV Art. 22). Wochenenden und Feiertage rechnen wir nicht ein — früher ist nie falsch.', du: 'Melde dich bis am {date} an, dann beginnt die EL schon mit dem Monat, in dem du die Rente angemeldet hast — frühestens mit dem Rentenanspruch (ELV Art. 22). Wochenenden und Feiertage rechnen wir nicht ein — früher ist nie falsch.' },
-    fristVorbei: { sie: 'Die sechs Monate waren am {date} vorbei. Anmelden können Sie sich trotzdem: Die EL beginnt dann mit dem Monat Ihrer Anmeldung (ELG Art. 12) — darum am besten noch diesen Monat.', du: 'Die sechs Monate waren am {date} vorbei. Anmelden kannst du dich trotzdem: Die EL beginnt dann mit dem Monat deiner Anmeldung (ELG Art. 12) — darum am besten noch diesen Monat.' },
+    fristVorbei: { sie: 'Die sechs Monate waren am {date} vorbei. Anmelden können Sie sich trotzdem: Die EL beginnt dann mit dem Monat Ihrer Anmeldung, darum am besten noch diesen Monat (ELG Art. 12).', du: 'Die sechs Monate waren am {date} vorbei. Anmelden kannst du dich trotzdem: Die EL beginnt dann mit dem Monat deiner Anmeldung, darum am besten noch diesen Monat (ELG Art. 12).' },
     step3Button: 'Termin «EL rückwirkend anmelden» en il chalender ({date})',
     step3Done: 'Frist im Kalender gespeichert.',
     step3CalendarLink: 'Im Kalender ansehen',
     reminderTitle: 'Ergänzungsleistungen — Anmeldung innert 6 Monaten nach Rentenverfügung',
     heimLabel: 'Eintritt ins Heim oder Spital am',
     heimHinweis: { sie: 'Melden Sie sich bis am {date} an, dann besteht der Anspruch ab dem Monat des Eintritts (ELG Art. 12 Abs. 2).', du: 'Melde dich bis am {date} an, dann besteht der Anspruch ab dem Monat des Eintritts (ELG Art. 12 Abs. 2).' },
-    heimVorbei: { sie: 'Die sechs Monate waren am {date} vorbei. Anmelden können Sie sich trotzdem: Die EL beginnt dann mit dem Monat Ihrer Anmeldung (ELG Art. 12) — darum am besten noch diesen Monat.', du: 'Die sechs Monate waren am {date} vorbei. Anmelden kannst du dich trotzdem: Die EL beginnt dann mit dem Monat deiner Anmeldung (ELG Art. 12) — darum am besten noch diesen Monat.' },
+    heimVorbei: { sie: 'Die sechs Monate waren am {date} vorbei. Anmelden können Sie sich trotzdem: Die EL beginnt dann mit dem Monat Ihrer Anmeldung, darum am besten noch diesen Monat (ELG Art. 12).', du: 'Die sechs Monate waren am {date} vorbei. Anmelden kannst du dich trotzdem: Die EL beginnt dann mit dem Monat deiner Anmeldung, darum am besten noch diesen Monat (ELG Art. 12).' },
     heimButton: 'Termin «EL nach Heimeintritt» en il chalender ({date})',
     heimReminderTitle: 'Ergänzungsleistungen — Anmeldung innert 6 Monaten nach Heim- oder Spitaleintritt',
     step3LinkPension: 'Zum Ablauf Pensionierung',
@@ -994,35 +1189,44 @@ export default {
     step5Title: '5 · Später: Rückerstattung aus dem Nachlass',
     step5Text: 'Rechtmässig bezogene EL müssen nach dem Tod aus dem Nachlass zurückerstattet werden — aber nur aus dem Teil, der 40 000 Franken übersteigt; bei Ehepaaren erst aus dem Nachlass der zweitverstorbenen Person (ELG Art. 16a). Das ist kein Grund, auf EL zu verzichten.',
     step5LinkTodesfall: 'Todesfall im Umfeld',
-    footerNote: { sie: 'Quai è orientaziun, betg cussegl giuridic. Die EL-Stelle Ihres Kantons informiert und rechnet Ihren Anspruch aus (ELG Art. 21). Dies ist Orientierung, keine Rechtsberatung; Beträge, vergütete Kosten und Anmeldestellen unterscheiden sich je nach Kanton.', du: 'Quai è orientaziun, betg cussegl giuridic. Die EL-Stelle deines Kantons informiert und rechnet deinen Anspruch aus (ELG Art. 21). Dies ist Orientierung, keine Rechtsberatung; Beträge, vergütete Kosten und Anmeldestellen unterscheiden sich je nach Kanton.' },
-    quelle: 'Quellen: [[ELG Art. 4|https://www.fedlex.admin.ch/eli/cc/2007/804/de#art_4]], [[ELG Art. 5|https://www.fedlex.admin.ch/eli/cc/2007/804/de#art_5]], [[ELG Art. 9a|https://www.fedlex.admin.ch/eli/cc/2007/804/de#art_9_a]], [[ELG Art. 12|https://www.fedlex.admin.ch/eli/cc/2007/804/de#art_12]], [[ELG Art. 14|https://www.fedlex.admin.ch/eli/cc/2007/804/de#art_14]], [[ELG Art. 16a|https://www.fedlex.admin.ch/eli/cc/2007/804/de#art_16_a]], [[ELG Art. 21|https://www.fedlex.admin.ch/eli/cc/2007/804/de#art_21]], [[ELV Art. 21|https://www.fedlex.admin.ch/eli/cc/1971/37_37_37/de#art_21]], [[ELV Art. 22|https://www.fedlex.admin.ch/eli/cc/1971/37_37_37/de#art_22]] (geprüft im September 2026); [[Medienmitteilung BSV zur Studie Ecoplan/Interface, 4.12.2025|https://www.admin.ch/de/newnsb/NVMCO0Uym_s2toZHrVwo6]], [[Studie BFH für Basel-Stadt, 2021|https://www.bs.ch/news/2021-studie-nichtbezug-von-bedarfsabhaengigen-sozialleistungen-im-kanton-basel-stadt-ausmass-und-beweggruende]] (geprüft im November 2026).',
+    // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
+    footerNote: { sie: "Quai è orientaziun, betg cussegl giuridic. Die EL-Stelle Ihres Kantons informiert und rechnet Ihren Anspruch aus (ELG Art. 21). Dies ist Orientierung, keine Rechtsberatung; Beträge, vergütete Kosten und Anmeldestellen unterscheiden sich je nach Kanton.", du: "Quai è orientaziun, betg cussegl giuridic. Die EL-Stelle deines Kantons informiert und rechnet deinen Anspruch aus (ELG Art. 21). Dies ist Orientierung, keine Rechtsberatung; Beträge, vergütete Kosten und Anmeldestellen unterscheiden sich je nach Kanton." },
+    quelle: 'Quellen: [[ELG Art. 4|https://www.fedlex.admin.ch/eli/cc/2007/804/de#art_4]], [[ELG Art. 5|https://www.fedlex.admin.ch/eli/cc/2007/804/de#art_5]], [[ELG Art. 9a|https://www.fedlex.admin.ch/eli/cc/2007/804/de#art_9_a]], [[ELG Art. 12|https://www.fedlex.admin.ch/eli/cc/2007/804/de#art_12]], [[ELG Art. 14|https://www.fedlex.admin.ch/eli/cc/2007/804/de#art_14]], [[ELG Art. 16a|https://www.fedlex.admin.ch/eli/cc/2007/804/de#art_16_a]], [[ELG Art. 21|https://www.fedlex.admin.ch/eli/cc/2007/804/de#art_21]], [[ELV Art. 21|https://www.fedlex.admin.ch/eli/cc/1971/37_37_37/de#art_21]], [[ELV Art. 22|https://www.fedlex.admin.ch/eli/cc/1971/37_37_37/de#art_22]] (geprüft im September 2026); [[Medienmitteilung BSV zur Studie Ecoplan/Interface, 4.12.2025|https://www.admin.ch/de/newnsb/NVMCO0Uym_s2toZHrVwo6]], [[Studie BFH für Basel-Stadt, 2021|https://www.bs.ch/news/2021-studie-nichtbezug-von-bedarfsabhaengigen-sozialleistungen-im-kanton-basel-stadt-ausmass-und-beweggruende]], [[Medienmitteilung Basel-Stadt zur Studie BFH, 12.2.2026|https://www.bs.ch/medienmitteilungen/wsu/2026-neue-studie-zum-nichtbezug-von-sozialleistungen-zeigt-positive-entwicklungen]] (geprüft im November 2026).',
   },
   // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
   zusammenziehen: {
     title: 'Zusammenziehen ohne Trauschein',
     intro: 'Zusammenziehen ist schön — und rechtlich weniger geregelt, als viele denken. Für Paare ohne Trauschein gelten viele Regeln der Ehe nicht: beim Erben, bei der Rente, im Ernstfall. Vieles lässt sich aber selbst ordnen. Hier der ruhige Überblick.',
     step1Title: '1 · Der Mietvertrag',
-    step1Text: { sie: 'Unterschreiben Sie beide, sind Sie beide Mieterin oder Mieter. Steht im Vertrag, dass Sie solidarisch haften, kann die Vermieterschaft den ganzen Mietzins von jeder Person verlangen, bis alles bezahlt ist (OR Art. 143, 144). Der besondere Schutz der Familienwohnung — etwa dass eine Kündigung die Zustimmung des Partners braucht — gilt nur für Ehe und eingetragene Partnerschaft (OR Art. 266m). Lesen Sie die Klauseln vor dem Unterschreiben in Ruhe.', du: 'Unterschreibt ihr beide, seid ihr beide Mieterin oder Mieter. Steht im Vertrag, dass ihr solidarisch haftet, kann die Vermieterschaft den ganzen Mietzins von jeder Person verlangen, bis alles bezahlt ist (OR Art. 143, 144). Der besondere Schutz der Familienwohnung — etwa dass eine Kündigung die Zustimmung des Partners braucht — gilt nur für Ehe und eingetragene Partnerschaft (OR Art. 266m). Lies die Klauseln vor dem Unterschreiben in Ruhe.' },
+    // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
+    step1Text: { sie: "Unterschreiben Sie beide, sind Sie beide Mieterin oder Mieter. Wer gemeinsam mietet, bildet meist eine einfache Gesellschaft und haftet dann solidarisch, auch ohne Vertragsklausel; viele Verträge halten das zusätzlich fest: Die Vermieterschaft kann den ganzen Mietzins von jeder Person verlangen, bis alles bezahlt ist. Kündigen können Sie die Wohnung nur gemeinsam. Der besondere Schutz der Familienwohnung — etwa dass eine Kündigung die Zustimmung der Ehepartnerin oder des Ehepartners braucht — gilt nur für Ehe und eingetragene Partnerschaft. Lesen Sie die Klauseln vor dem Unterschreiben in Ruhe.", du: "Unterschreibst du mit deiner Partnerin oder deinem Partner, seid ihr beide Mieterin oder Mieter. Wer gemeinsam mietet, bildet meist eine einfache Gesellschaft und haftet dann solidarisch, auch ohne Vertragsklausel; viele Verträge halten das zusätzlich fest: Die Vermieterschaft kann den ganzen Mietzins von jeder Person verlangen, bis alles bezahlt ist. Kündigen könnt ihr die Wohnung nur gemeinsam. Der besondere Schutz der Familienwohnung — etwa dass eine Kündigung die Zustimmung der Ehepartnerin oder des Ehepartners braucht — gilt nur für Ehe und eingetragene Partnerschaft. Lies die Klauseln vor dem Unterschreiben in Ruhe." },
     step1LinkUmzug: 'Zum Ablauf Umzug',
     step1LinkMietzins: 'Mietzinsbeiträge prüfen',
     step2Title: '2 · Ein Konkubinatsvertrag — was wem gehört',
-    step2Text: { sie: 'Ein Güterrecht wie in der Ehe gibt es für Sie nicht. Was Sie untereinander regeln wollen — wer was bezahlt, wem Möbel und Anschaffungen gehören, was bei einer Trennung gilt —, können Sie in einem Vertrag frei festhalten, soweit das Gesetz nichts anderes vorschreibt (OR Art. 19). Eine einfache Liste, wer was mitgebracht hat, hilft später oft.', du: 'Ein Güterrecht wie in der Ehe gibt es für euch nicht. Was ihr untereinander regeln wollt — wer was bezahlt, wem Möbel und Anschaffungen gehören, was bei einer Trennung gilt —, könnt ihr in einem Vertrag frei festhalten, soweit das Gesetz nichts anderes vorschreibt (OR Art. 19). Eine einfache Liste, wer was mitgebracht hat, hilft später oft.' },
+    // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
+    step2Text: { sie: "Ein Güterrecht wie in der Ehe gibt es für Sie nicht. Was Sie untereinander regeln wollen — wer was bezahlt, wem Möbel und Anschaffungen gehören, was bei einer Trennung gilt —, können Sie in einem Vertrag frei festhalten, soweit das Gesetz nichts anderes vorschreibt. Eine einfache Liste, wer was mitgebracht hat, hilft später oft.", du: "Ein Güterrecht wie in der Ehe gibt es für euch nicht. Was ihr untereinander regeln wollt — wer was bezahlt, wem Möbel und Anschaffungen gehören, was bei einer Trennung gilt —, könnt ihr in einem Vertrag frei festhalten, soweit das Gesetz nichts anderes vorschreibt. Eine einfache Liste, wer was mitgebracht hat, hilft später oft." },
     step3Title: '3 · Erben und Vorsorge — nichts geht von selbst',
-    step3Text: { sie: 'Ihre Partnerin oder Ihr Partner ohne Trauschein ist keine gesetzliche Erbin und kein gesetzlicher Erbe (ZGB Art. 457–466). Soll sie oder er etwas erhalten, braucht es ein Testament oder einen Erbvertrag (ZGB Art. 481); ein eigenhändiges Testament ist gültig, wenn es ganz von Hand geschrieben, datiert und unterschrieben ist (ZGB Art. 505). Pflichtteile haben nur Nachkommen, Ehegatten und eingetragene Partner (ZGB Art. 470, 471). Eine Witwen- oder Witwerrente der AHV gibt es nur nach einer Ehe (AHVG Art. 23, 24); gemeinsame Kinder erhalten aber eine Waisenrente (AHVG Art. 25).', du: 'Deine Partnerin oder dein Partner ohne Trauschein ist keine gesetzliche Erbin und kein gesetzlicher Erbe (ZGB Art. 457–466). Soll sie oder er etwas erhalten, braucht es ein Testament oder einen Erbvertrag (ZGB Art. 481); ein eigenhändiges Testament ist gültig, wenn es ganz von Hand geschrieben, datiert und unterschrieben ist (ZGB Art. 505). Pflichtteile haben nur Nachkommen, Ehegatten und eingetragene Partner (ZGB Art. 470, 471). Eine Witwen- oder Witwerrente der AHV gibt es nur nach einer Ehe (AHVG Art. 23, 24); gemeinsame Kinder erhalten aber eine Waisenrente (AHVG Art. 25).' },
-    step3Vorsorge: { sie: 'Die Pensionskasse kann eine Leistung an Ihre Partnerin oder Ihren Partner vorsehen — wenn Sie in den letzten fünf Jahren bis zum Tod ununterbrochen zusammengelebt haben oder sie oder er für gemeinsame Kinder aufkommen muss; ob sie das tut, steht in ihrem Reglement (BVG Art. 20a). Fragen Sie Ihre Pensionskasse, was gilt und ob sie eine Meldung braucht. Bei der Säule 3a gehört die Partnerin oder der Partner unter denselben Bedingungen zum Kreis der Begünstigten, nach einem überlebenden Ehegatten oder eingetragenen Partner (BVV 3 Art. 2, Stand 2026).', du: 'Die Pensionskasse kann eine Leistung an deine Partnerin oder deinen Partner vorsehen — wenn ihr in den letzten fünf Jahren bis zum Tod ununterbrochen zusammengelebt habt oder sie oder er für gemeinsame Kinder aufkommen muss; ob sie das tut, steht in ihrem Reglement (BVG Art. 20a). Frag deine Pensionskasse, was gilt und ob sie eine Meldung braucht. Bei der Säule 3a gehört die Partnerin oder der Partner unter denselben Bedingungen zum Kreis der Begünstigten, nach einem überlebenden Ehegatten oder eingetragenen Partner (BVV 3 Art. 2, Stand 2026).' },
+    // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
+    step3Text: { sie: "Ihre Partnerin oder Ihr Partner ohne Trauschein ist keine gesetzliche Erbin und kein gesetzlicher Erbe. Soll sie oder er etwas erhalten, braucht es ein Testament oder einen Erbvertrag; ein eigenhändiges Testament ist gültig, wenn es ganz von Hand geschrieben, datiert und unterschrieben ist. Pflichtteile haben nur Nachkommen, Ehepartner, Ehepartnerinnen und Personen in eingetragener Partnerschaft. Eine Witwen- oder Witwerrente der AHV gibt es nur nach einer Ehe oder eingetragenen Partnerschaft; gemeinsame Kinder erhalten aber eine Waisenrente.", du: "Deine Partnerin oder dein Partner ohne Trauschein ist keine gesetzliche Erbin und kein gesetzlicher Erbe. Soll sie oder er etwas erhalten, braucht es ein Testament oder einen Erbvertrag; ein eigenhändiges Testament ist gültig, wenn es ganz von Hand geschrieben, datiert und unterschrieben ist. Pflichtteile haben nur Nachkommen, Ehepartner, Ehepartnerinnen und Personen in eingetragener Partnerschaft. Eine Witwen- oder Witwerrente der AHV gibt es nur nach einer Ehe oder eingetragenen Partnerschaft; gemeinsame Kinder erhalten aber eine Waisenrente." },
+    // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
+    step3Vorsorge: { sie: "Die Pensionskasse kann eine Leistung an Ihre Partnerin oder Ihren Partner vorsehen — wenn Sie in den letzten fünf Jahren bis zum Tod ununterbrochen zusammengelebt haben oder sie oder er für gemeinsame Kinder aufkommen muss; ob sie das tut, steht in ihrem Reglement. Fragen Sie Ihre Pensionskasse, was gilt und ob sie eine Meldung braucht. Bei der Säule 3a gehört die Partnerin oder der Partner unter denselben Bedingungen zum Kreis der Begünstigten, nach einer überlebenden Ehepartnerin, einem überlebenden Ehepartner oder einer überlebenden Person in eingetragener Partnerschaft.", du: "Die Pensionskasse kann eine Leistung an deine Partnerin oder deinen Partner vorsehen — wenn ihr in den letzten fünf Jahren bis zum Tod ununterbrochen zusammengelebt habt oder sie oder er für gemeinsame Kinder aufkommen muss; ob sie das tut, steht in ihrem Reglement. Frag deine Pensionskasse, was gilt und ob sie eine Meldung braucht. Bei der Säule 3a gehört die Partnerin oder der Partner unter denselben Bedingungen zum Kreis der Begünstigten, nach einer überlebenden Ehepartnerin, einem überlebenden Ehepartner oder einer überlebenden Person in eingetragener Partnerschaft." },
     step3LinkBehoerden: 'Testament im Lebensordner festhalten',
     step3LinkVorsorge: 'Vorsorge ansehen',
     step4Title: '4 · Im Ernstfall und bei den Steuern',
-    step4Text: { sie: 'Bei medizinischen Entscheiden darf die Person, die mit Ihnen im gemeinsamen Haushalt lebt und Ihnen regelmässig und persönlich beisteht, Sie vertreten — aber erst nach einer Person, die Sie in einer Patientenverfügung oder einem Vorsorgeauftrag bestimmt haben (ZGB Art. 378). Für Geld, Post und Verträge hat sie ohne Vorsorgeauftrag kein Vertretungsrecht (ZGB Art. 374). Bei der direkten Bundessteuer füllt jede Person ihre eigene Erklärung aus; zusammengerechnet werden nur Ehepaare und eingetragene Partnerschaften (DBG Art. 9). Bei Prämienverbilligung und Sozialhilfe kann der Kanton den Haushalt anders betrachten.', du: 'Bei medizinischen Entscheiden darf die Person, die mit dir im gemeinsamen Haushalt lebt und dir regelmässig und persönlich beisteht, dich vertreten — aber erst nach einer Person, die du in einer Patientenverfügung oder einem Vorsorgeauftrag bestimmt hast (ZGB Art. 378). Für Geld, Post und Verträge hat sie ohne Vorsorgeauftrag kein Vertretungsrecht (ZGB Art. 374). Bei der direkten Bundessteuer füllt jede Person ihre eigene Erklärung aus; zusammengerechnet werden nur Ehepaare und eingetragene Partnerschaften (DBG Art. 9). Bei Prämienverbilligung und Sozialhilfe kann der Kanton den Haushalt anders betrachten.' },
+    // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
+    step4Text: { sie: "Bei medizinischen Entscheiden darf die Person, die mit Ihnen im gemeinsamen Haushalt lebt und Ihnen regelmässig und persönlich beisteht, Sie vertreten — aber erst nach einer Person, die Sie in einer Patientenverfügung oder einem Vorsorgeauftrag bestimmt haben, nach einer Beiständin oder einem Beistand mit Vertretungsrecht und nach einer Ehepartnerin, einem Ehepartner oder eingetragenen Partnerin oder Partner, die oder der mit Ihnen zusammenlebt oder Ihnen regelmässig beisteht. Für Geld, Post und Verträge hat sie ohne Vorsorgeauftrag kein Vertretungsrecht. Bei der direkten Bundessteuer füllt jede Person ihre eigene Erklärung aus; zusammengerechnet werden nur Ehepaare und eingetragene Partnerschaften. Bei Prämienverbilligung und Sozialhilfe kann der Kanton den Haushalt anders betrachten.", du: "Bei medizinischen Entscheiden darf die Person, die mit dir im gemeinsamen Haushalt lebt und dir regelmässig und persönlich beisteht, dich vertreten — aber erst nach einer Person, die du in einer Patientenverfügung oder einem Vorsorgeauftrag bestimmt hast, nach einer Beiständin oder einem Beistand mit Vertretungsrecht und nach einer Ehepartnerin, einem Ehepartner oder eingetragenen Partnerin oder Partner, die oder der mit dir zusammenlebt oder dir regelmässig beisteht. Für Geld, Post und Verträge hat sie ohne Vorsorgeauftrag kein Vertretungsrecht. Bei der direkten Bundessteuer füllt jede Person ihre eigene Erklärung aus; zusammengerechnet werden nur Ehepaare und eingetragene Partnerschaften. Bei Prämienverbilligung und Sozialhilfe kann der Kanton den Haushalt anders betrachten." },
     step4LinkVorsorgeauftrag: 'Vorsorgeauftrag und Patientenverfügung',
     step4LinkTax: 'Steuern ansehen',
     step5Title: '5 · Kinder',
-    step5Text: { sie: 'Sind die Eltern nicht verheiratet, entsteht das Kindesverhältnis zum Vater durch Anerkennung, etwa beim Zivilstandsamt (ZGB Art. 260). Die gemeinsame elterliche Sorge braucht eine gemeinsame Erklärung der Eltern; bis dahin hat die Mutter die Sorge allein (ZGB Art. 298a). Lebt ein Kind aus einer früheren Beziehung bei Ihnen, kann nach mindestens drei Jahren gemeinsamem Haushalt auch eine Stiefkindadoption in Frage kommen (ZGB Art. 264c).', du: 'Sind die Eltern nicht verheiratet, entsteht das Kindesverhältnis zum Vater durch Anerkennung, etwa beim Zivilstandsamt (ZGB Art. 260). Die gemeinsame elterliche Sorge braucht eine gemeinsame Erklärung der Eltern; bis dahin hat die Mutter die Sorge allein (ZGB Art. 298a). Lebt ein Kind aus einer früheren Beziehung bei euch, kann nach mindestens drei Jahren gemeinsamem Haushalt auch eine Stiefkindadoption in Frage kommen (ZGB Art. 264c).' },
+    // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
+    step5Text: { sie: "Sind die Eltern nicht verheiratet, entsteht das Kindesverhältnis zum Vater durch Anerkennung, etwa beim Zivilstandsamt. Die gemeinsame elterliche Sorge braucht eine gemeinsame Erklärung der Eltern; bis dahin hat die Mutter die Sorge allein. Lebt ein Kind aus einer früheren Beziehung bei Ihnen, kann nach mindestens drei Jahren gemeinsamem Haushalt auch eine Stiefkindadoption in Frage kommen.", du: "Sind die Eltern nicht verheiratet, entsteht das Kindesverhältnis zum Vater durch Anerkennung, etwa beim Zivilstandsamt. Die gemeinsame elterliche Sorge braucht eine gemeinsame Erklärung der Eltern; bis dahin hat die Mutter die Sorge allein. Lebt ein Kind aus einer früheren Beziehung bei euch, kann nach mindestens drei Jahren gemeinsamem Haushalt auch eine Stiefkindadoption in Frage kommen." },
     step5LinkKind: 'Kind bekommen',
     step5LinkAdoption: 'Adoption — der Weg in Kürze',
     relatedHeirat: 'Heiraten — was ändert sich?',
-    footerNote: 'Quai è orientaziun, betg cussegl giuridic. Vieles davon lässt sich mit wenigen Dokumenten ordnen. Für Testament, Erbvertrag oder Konkubinatsvertrag beraten Notariate und Fachstellen. Dies ist Orientierung, keine Rechtsberatung; Steuern, Erbschaftssteuern und Prämienverbilligung unterscheiden sich je nach Kanton.',
-    quelle: 'Quellen: [[OR Art. 19|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_19]], [[OR Art. 143|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_143]], [[OR Art. 266m|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_266_m]], [[ZGB Art. 457|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_457]], [[ZGB Art. 470|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_470]], [[ZGB Art. 481|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_481]], [[ZGB Art. 505|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_505]], [[ZGB Art. 298a|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_298_a]], [[ZGB Art. 378|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_378]], [[BVG Art. 20a|https://www.fedlex.admin.ch/eli/cc/1983/797_797_797/de#art_20_a]], [[BVV 3 Art. 2|https://www.fedlex.admin.ch/eli/cc/1985/1778_1778_1778/de#art_2]], [[AHVG Art. 23|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de#art_23]], [[DBG Art. 9|https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de#art_9]] (geprüft im September 2026).',
+    // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
+    footerNote: "Quai è orientaziun, betg cussegl giuridic. Vieles davon lässt sich mit wenigen Dokumenten ordnen. Für Testament, Erbvertrag oder Konkubinatsvertrag beraten Notariate und Fachstellen. Dies ist Orientierung, keine Rechtsberatung; Steuern, Erbschaftssteuern und Prämienverbilligung unterscheiden sich je nach Kanton.",
+    // TODO(rm): provisorisch — Quellenzeile deutsch wie de (fedlex ohne rm), Lücke gegenüber de geschlossen (16.11.2026)
+    quelle: 'Quellen: [[OR Art. 19|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_19]], [[OR Art. 143|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_143]], [[OR Art. 144|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_144]], [[OR Art. 544|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_544]], [[OR Art. 266m|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_266_m]], [[ZGB Art. 457|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_457]], [[ZGB Art. 470|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_470]], [[ZGB Art. 471|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_471]], [[ZGB Art. 481|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_481]], [[ZGB Art. 505|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_505]], [[ZGB Art. 260|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_260]], [[ZGB Art. 264c|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_264_c]], [[ZGB Art. 298a|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_298_a]], [[ZGB Art. 374|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_374]], [[ZGB Art. 378|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_378]], [[BVG Art. 20a|https://www.fedlex.admin.ch/eli/cc/1983/797_797_797/de#art_20_a]], [[BVV 3 Art. 2|https://www.fedlex.admin.ch/eli/cc/1985/1778_1778_1778/de#art_2]], [[ATSG Art. 13a|https://www.fedlex.admin.ch/eli/cc/2002/510/de#art_13_a]], [[AHVG Art. 23|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de#art_23]], [[AHVG Art. 25|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de#art_25]], [[DBG Art. 9|https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de#art_9]] (geprüft im September 2026).',
   },
   // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
   adoption: {
@@ -1047,27 +1251,33 @@ export default {
     step5CalendarLink: 'Im Kalender ansehen',
     reminderTitle: 'Adoption — Urlaub und EO-Entschädigung innert 1 Jahr ab Aufnahme',
     step5LinkEo: 'EO-Entschädigung berechnen',
-    footerNote: { sie: 'Quai è orientaziun, betg cussegl giuridic. Die Zentrale Behörde für Adoption Ihres Kantons ist die erste Anlaufstelle. Dies ist Orientierung, keine Rechtsberatung; Abläufe, Gebühren und Wartezeiten unterscheiden sich je nach Kanton und Herkunftsland.', du: 'Quai è orientaziun, betg cussegl giuridic. Die Zentrale Behörde für Adoption deines Kantons ist die erste Anlaufstelle. Dies ist Orientierung, keine Rechtsberatung; Abläufe, Gebühren und Wartezeiten unterscheiden sich je nach Kanton und Herkunftsland.' },
+    // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
+    footerNote: { sie: "Quai è orientaziun, betg cussegl giuridic. Die Zentrale Behörde für Adoption Ihres Kantons ist die erste Anlaufstelle. Dies ist Orientierung, keine Rechtsberatung; Abläufe, Gebühren und Wartezeiten unterscheiden sich je nach Kanton und Herkunftsland.", du: "Quai è orientaziun, betg cussegl giuridic. Die Zentrale Behörde für Adoption deines Kantons ist die erste Anlaufstelle. Dies ist Orientierung, keine Rechtsberatung; Abläufe, Gebühren und Wartezeiten unterscheiden sich je nach Kanton und Herkunftsland." },
     quelle: 'Quellen: [[ZGB Art. 264|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_264]], [[ZGB Art. 264a|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_264_a]], [[ZGB Art. 264b|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_264_b]], [[ZGB Art. 264c|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_264_c]], [[ZGB Art. 264d|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_264_d]], [[ZGB Art. 265a|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_265_a]], [[ZGB Art. 267|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_267]], [[ZGB Art. 268|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_268]], [[AdoV Art. 4|https://www.fedlex.admin.ch/eli/cc/2011/505/de#art_4]], [[BG-HAÜ Art. 3|https://www.fedlex.admin.ch/eli/cc/2002/639/de#art_3]], [[EOG Art. 16t|https://www.fedlex.admin.ch/eli/cc/1952/1021_1046_1050/de#art_16_t]], [[EOG Art. 16u|https://www.fedlex.admin.ch/eli/cc/1952/1021_1046_1050/de#art_16_u]], [[OR Art. 329j|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_329_j]] (geprüft im September 2026).',
   },
   // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
   wegzug: {
     title: 'Wegzug ins Ausland',
-    intro: { sie: 'Ein Wegzug aus der Schweiz löst vieles zugleich: Gemeinde, Krankenkasse, AHV, Pensionskasse, Steuern. Nicht alles muss am selben Tag erledigt sein — und manches hängt davon ab, wohin Sie ziehen. Hier der ruhige Überblick, eines nach dem anderen.', du: 'Ein Wegzug aus der Schweiz löst vieles zugleich: Gemeinde, Krankenkasse, AHV, Pensionskasse, Steuern. Nicht alles muss am selben Tag erledigt sein — und manches hängt davon ab, wohin du ziehst. Hier der ruhige Überblick, eines nach dem anderen.' },
+    intro: { sie: 'Ein Wegzug aus der Schweiz löst vieles zugleich: Gemeinde, Krankenkasse, AHV, Pensionskasse, Steuern. Nicht alles muss am selben Tag erledigt sein — und manches hängt davon ab, wohin Sie ziehen. Hier der Überblick, eines nach dem anderen.', du: 'Ein Wegzug aus der Schweiz löst vieles zugleich: Gemeinde, Krankenkasse, AHV, Pensionskasse, Steuern. Nicht alles muss am selben Tag erledigt sein — und manches hängt davon ab, wohin du ziehst. Hier der Überblick, eines nach dem anderen.' },
     abgrenzung: { sie: 'Sie bleiben in der Schweiz? Dann gilt der Ablauf «Umzug».', du: 'Du bleibst in der Schweiz? Dann gilt der Ablauf «Umzug».' },
     abgrenzungLink: 'Zum Ablauf Umzug',
     step1Title: '1 · Bei der Gemeinde abmelden',
-    step1Text: { sie: 'Melden Sie sich bei Ihrer Wohngemeinde ab. Frist und Unterlagen regelt der Kanton — das Bundesrecht verpflichtet die Kantone nur, die Meldepflichten festzulegen (RHG Art. 11). Fragen Sie bei der Einwohnerkontrolle nach, was sie braucht. Bei Schweizer Staatsangehörigen meldet die Gemeinde die Abmeldung ins Ausland dem EDA (ASG Art. 12 Abs. 4); im neuen Land melden Sie sich bei der zuständigen Schweizer Vertretung an (ASG Art. 11 Abs. 1, Art. 12 Abs. 2).', du: 'Melde dich bei deiner Wohngemeinde ab. Frist und Unterlagen regelt der Kanton — das Bundesrecht verpflichtet die Kantone nur, die Meldepflichten festzulegen (RHG Art. 11). Frag bei der Einwohnerkontrolle nach, was sie braucht. Bei Schweizer Staatsangehörigen meldet die Gemeinde die Abmeldung ins Ausland dem EDA (ASG Art. 12 Abs. 4); im neuen Land meldest du dich bei der zuständigen Schweizer Vertretung an (ASG Art. 11 Abs. 1, Art. 12 Abs. 2).' },
+    step1Text: { sie: 'Melden Sie sich bei Ihrer Wohngemeinde ab. Mit Schweizer Pass legt der Kanton Frist und Unterlagen fest (RHG Art. 11). Fragen Sie bei der Einwohnerkontrolle nach, was sie braucht. Bei Schweizer Staatsangehörigen meldet die Gemeinde die Abmeldung ins Ausland dem EDA (ASG Art. 12 Abs. 4); im neuen Land melden Sie sich bei der zuständigen Schweizer Vertretung an (ASG Art. 11 Abs. 1, Art. 12 Abs. 2).', du: 'Melde dich bei deiner Wohngemeinde ab. Mit Schweizer Pass legt der Kanton Frist und Unterlagen fest (RHG Art. 11). Frag bei der Einwohnerkontrolle nach, was sie braucht. Bei Schweizer Staatsangehörigen meldet die Gemeinde die Abmeldung ins Ausland dem EDA (ASG Art. 12 Abs. 4); im neuen Land meldest du dich bei der zuständigen Schweizer Vertretung an (ASG Art. 11 Abs. 1, Art. 12 Abs. 2).' },
     step1Ausweis: { sie: 'Prüfen Sie vor der Abreise Pass und Identitätskarte. Wer im Ausland wohnt, beantragt einen neuen Ausweis bei der Schweizer Vertretung, bei der die Anmeldung erfolgt ist (VAwG Art. 6 Abs. 2).', du: 'Prüf vor der Abreise Pass und Identitätskarte. Wer im Ausland wohnt, beantragt einen neuen Ausweis bei der Schweizer Vertretung, bei der die Anmeldung erfolgt ist (VAwG Art. 6 Abs. 2).' },
+    step1Bewilligung: { sie: 'Mit Ausländerausweis gilt eine Frist des Bundes: Melden Sie sich spätestens 14 Tage vor der Ausreise ab (VZAE Art. 15). Mit der Abmeldung erlischt Ihre Bewilligung (AIG Art. 61 Abs. 1 Bst. a). Eine Niederlassungsbewilligung (C) kann auf Gesuch bis vier Jahre aufrechterhalten werden (AIG Art. 61 Abs. 2); das Gesuch muss vor Ablauf von sechs Monaten beim Migrationsamt sein (VZAE Art. 79 Abs. 2). Stellen Sie es am besten vor der Ausreise.', du: 'Mit Ausländerausweis gilt eine Frist des Bundes: Melde dich spätestens 14 Tage vor der Ausreise ab (VZAE Art. 15). Mit der Abmeldung erlischt deine Bewilligung (AIG Art. 61 Abs. 1 Bst. a). Eine Niederlassungsbewilligung (C) kann auf Gesuch bis vier Jahre aufrechterhalten werden (AIG Art. 61 Abs. 2); das Gesuch muss vor Ablauf von sechs Monaten beim Migrationsamt sein (VZAE Art. 79 Abs. 2). Stell es am besten vor der Ausreise.' },
+    abmeldeHinweis: { sie: 'Mit Ausländerausweis melden Sie sich spätestens am {date} ab, 14 Tage vor der Ausreise (VZAE Art. 15). Mit Schweizer Pass sagt die Gemeinde, bis wann.', du: 'Mit Ausländerausweis meldest du dich spätestens am {date} ab, 14 Tage vor der Ausreise (VZAE Art. 15). Mit Schweizer Pass sagt die Gemeinde, bis wann.' },
+    abmeldeVorbei: { sie: 'Der {date} ist vorbei. Mit Ausländerausweis fragen Sie zuerst beim Migrationsamt nach, was nun gilt, und melden sich dann ab.', du: 'Der {date} ist vorbei. Mit Ausländerausweis fragst du zuerst beim Migrationsamt nach, was nun gilt, und meldest dich dann ab.' },
+    step1Button: 'Frist «Abmelden» in den Kalender ({date})',
+    abmeldeReminder: 'Bei der Gemeinde abmelden (mit Ausländerausweis 14 Tage vor der Ausreise)',
     step1LinkAusweis: 'Pass oder Identitätskarte erneuern',
     step1LinkTresor: 'Abmeldebestätigung ablegen',
     step2Title: '2 · Krankenkasse: die Grundversicherung endet mit dem Wohnsitz',
     step2Text: { sie: 'Die obligatorische Grundversicherung knüpft an den Wohnsitz in der Schweiz (KVG Art. 3 Abs. 1; KVV Art. 1 Abs. 1). Sie endet, wenn die Versicherungspflicht nicht mehr besteht (KVG Art. 5 Abs. 3) — eine Kündigung mit Frist wie beim Kassenwechsel braucht es dafür nicht. Für ausländische Staatsangehörige mit Bewilligung endet sie am Tag des bei der Gemeinde gemeldeten Wegzugs, spätestens am Tag der tatsächlichen Ausreise (KVV Art. 7 Abs. 3). Melden Sie Ihrer Krankenkasse den Wegzug schriftlich, am besten mit der Abmeldebestätigung der Gemeinde.', du: 'Die obligatorische Grundversicherung knüpft an den Wohnsitz in der Schweiz (KVG Art. 3 Abs. 1; KVV Art. 1 Abs. 1). Sie endet, wenn die Versicherungspflicht nicht mehr besteht (KVG Art. 5 Abs. 3) — eine Kündigung mit Frist wie beim Kassenwechsel braucht es dafür nicht. Für ausländische Staatsangehörige mit Bewilligung endet sie am Tag des bei der Gemeinde gemeldeten Wegzugs, spätestens am Tag der tatsächlichen Ausreise (KVV Art. 7 Abs. 3). Melde deiner Krankenkasse den Wegzug schriftlich, am besten mit der Abmeldebestätigung der Gemeinde.' },
-    step2Warn: { sie: 'Wichtige Ausnahme: Wer in einem EU/EFTA-Staat wohnt, kann nach dem Freizügigkeits- oder EFTA-Abkommen weiter der Schweizer Versicherung unterstellt sein (KVV Art. 1 Abs. 2 Bst. d und e). Ziehen Sie in die EU/EFTA, klären Sie das mit Ihrer Krankenkasse, bevor Sie etwas beenden. Zusatzversicherungen sind eigene Verträge — ihre Bedingungen sagen, wie sie enden.', du: 'Wichtige Ausnahme: Wer in einem EU/EFTA-Staat wohnt, kann nach dem Freizügigkeits- oder EFTA-Abkommen weiter der Schweizer Versicherung unterstellt sein (KVV Art. 1 Abs. 2 Bst. d und e). Ziehst du in die EU/EFTA, klär das mit deiner Krankenkasse, bevor du etwas beendest. Zusatzversicherungen sind eigene Verträge — ihre Bedingungen sagen, wie sie enden.' },
+    step2Warn: { sie: 'Wichtige Ausnahme: Wer in einem EU-Staat, in Island, Norwegen oder einem Staat mit einem entsprechenden Sozialversicherungsabkommen (etwa dem Vereinigten Königreich) wohnt, kann weiter der Schweizer Versicherung unterstellt sein (KVV Art. 1 Abs. 2 Bst. d, e und ebis). Ziehen Sie in eines dieser Länder, klären Sie das mit Ihrer Krankenkasse, bevor Sie etwas beenden. Zusatzversicherungen sind eigene Verträge — ihre Bedingungen sagen, wie sie enden.', du: 'Wichtige Ausnahme: Wer in einem EU-Staat, in Island, Norwegen oder einem Staat mit einem entsprechenden Sozialversicherungsabkommen (etwa dem Vereinigten Königreich) wohnt, kann weiter der Schweizer Versicherung unterstellt sein (KVV Art. 1 Abs. 2 Bst. d, e und ebis). Ziehst du in eines dieser Länder, klär das mit deiner Krankenkasse, bevor du etwas beendest. Zusatzversicherungen sind eigene Verträge — ihre Bedingungen sagen, wie sie enden.' },
     step2LinkKk: 'Krankenkasse ansehen',
     step2LinkZusatz: 'Zusatzversicherung',
     step3Title: '3 · AHV: freiwillig weiterversichern — nur unter Bedingungen',
-    step3Text: 'Mit dem Wohnsitz (und ohne Erwerb in der Schweiz) endet die obligatorische AHV (AHVG Art. 1a Abs. 1 Bst. a und b). Weiterführen können sie etwa Personen, die für einen Arbeitgeber mit Sitz in der Schweiz im Ausland arbeiten und von ihm entlöhnt werden, wenn er einverstanden ist, sowie nicht erwerbstätige Studierende bis Ende des Jahres, in dem sie 30 werden (AHVG Art. 1a Abs. 3). Der freiwilligen Versicherung beitreten können nur Schweizer Staatsangehörige und Staatsangehörige der EU/EFTA, die nicht in einem EU/EFTA-Staat leben und unmittelbar vorher mindestens fünf aufeinanderfolgende Jahre obligatorisch versichert waren (AHVG Art. 2 Abs. 1). Die Beitrittserklärung geht schriftlich an die Schweizerische Ausgleichskasse, innerhalb eines Jahres ab dem Ausscheiden aus der obligatorischen Versicherung — danach ist ein Beitritt nicht mehr möglich (VFV Art. 2, Art. 8 Abs. 1). Der Mindestbeitrag beträgt 870 Franken im Jahr (AHVG Art. 2 Abs. 4 und 5, Stand 2026).',
+    step3Text: 'Mit dem Wohnsitz (und ohne Erwerb in der Schweiz) endet die obligatorische AHV (AHVG Art. 1a Abs. 1 Bst. a und b). Weiterführen können sie etwa Personen, die für einen Arbeitgeber mit Sitz in der Schweiz im Ausland arbeiten und von ihm entlöhnt werden, wenn er einverstanden ist, sowie nicht erwerbstätige Studierende bis Ende des Jahres, in dem sie 30 werden (AHVG Art. 1a Abs. 3). Der freiwilligen Versicherung beitreten können nur Schweizer Staatsangehörige und Staatsangehörige der EU/EFTA, die nicht in einem EU/EFTA-Staat leben und unmittelbar vorher mindestens fünf aufeinanderfolgende Jahre obligatorisch versichert waren (AHVG Art. 2 Abs. 1). Die Beitrittserklärung geht schriftlich an die Schweizerische Ausgleichskasse, innerhalb eines Jahres ab dem Ausscheiden aus der obligatorischen Versicherung — danach ist ein Beitritt nicht mehr möglich (VFV Art. 2, Art. 8 Abs. 1). Der Mindestbeitrag für AHV und IV zusammen beträgt {min} Franken im Jahr (AHV {ahv}, IV {iv} Franken); dazu kommen 5 % Verwaltungskosten (AHVG Art. 2 Abs. 4 und 5, IVG Art. 3 Abs. 1bis, VFV Art. 13b und 18a, Verordnung des EDI über den Höchstansatz der Verwaltungskostenbeiträge in der AHV, SR 831.143.41, Art. 1; Beträge für {jahr}).',
     fristLabel: { sie: 'Wegzugsdatum (der Tag, an dem Sie die Schweiz verlassen bzw. auf den Sie sich abmelden)', du: 'Wegzugsdatum (der Tag, an dem du die Schweiz verlässt bzw. auf den du dich abmeldest)' },
     fristHinweis: { sie: 'Das gilt nur, wenn Sie beitreten können: als Schweizer Staatsangehörige oder Staatsangehörige der EU/EFTA, nicht bei einem Wegzug in einen EU/EFTA-Staat und nach mindestens fünf aufeinanderfolgenden Jahren obligatorischer Versicherung unmittelbar davor (AHVG Art. 2 Abs. 1). Dann sollte die Beitrittserklärung spätestens am {date} bei der Schweizerischen Ausgleichskasse sein (VFV Art. 8 Abs. 1). Gerechnet ab dem Wegzug — endet Ihre obligatorische Versicherung später, ist die echte Frist länger. Früher ist nie falsch.', du: 'Das gilt nur, wenn du beitreten kannst: als Schweizer Staatsangehörige oder Staatsangehöriger der EU/EFTA, nicht bei einem Wegzug in einen EU/EFTA-Staat und nach mindestens fünf aufeinanderfolgenden Jahren obligatorischer Versicherung unmittelbar davor (AHVG Art. 2 Abs. 1). Dann sollte die Beitrittserklärung spätestens am {date} bei der Schweizerischen Ausgleichskasse sein (VFV Art. 8 Abs. 1). Gerechnet ab dem Wegzug — endet deine obligatorische Versicherung später, ist die echte Frist länger. Früher ist nie falsch.' },
     fristVorbei: { sie: 'Die Jahresfrist war am {date} vorbei, gerechnet ab dem Wegzug. Endete Ihre obligatorische Versicherung später, kann sie noch laufen — fragen Sie sofort bei der Schweizerischen Ausgleichskasse nach.', du: 'Die Jahresfrist war am {date} vorbei, gerechnet ab dem Wegzug. Endete deine obligatorische Versicherung später, kann sie noch laufen — frag sofort bei der Schweizerischen Ausgleichskasse nach.' },
@@ -1079,9 +1289,9 @@ export default {
     step4Title: '4 · Pensionskasse und Säule 3a',
     step4Text: { sie: 'Wer die Schweiz endgültig verlässt, kann die Barauszahlung der Austrittsleistung verlangen (FZG Art. 5 Abs. 1 Bst. a). Sind Sie verheiratet oder leben Sie in eingetragener Partnerschaft, braucht es die schriftliche Zustimmung Ihres Ehegatten bzw. Ihrer eingetragenen Partnerin oder Ihres eingetragenen Partners (FZG Art. 5 Abs. 2). Ziehen Sie in einen EU-Staat, nach Island oder Norwegen und sind Sie dort weiterhin obligatorisch für Alter, Tod und Invalidität versichert — oder wohnen Sie in Liechtenstein —, können Sie den obligatorischen Teil (Altersguthaben nach BVG) nicht bar beziehen (FZG Art. 25f Abs. 1). Teilen Sie Ihrer Pensionskasse mit, wohin das Geld soll; sonst überweist sie es frühestens nach sechs Monaten, spätestens nach zwei Jahren an die Auffangeinrichtung (FZG Art. 4 Abs. 2).', du: 'Wer die Schweiz endgültig verlässt, kann die Barauszahlung der Austrittsleistung verlangen (FZG Art. 5 Abs. 1 Bst. a). Bist du verheiratet oder lebst du in eingetragener Partnerschaft, braucht es die schriftliche Zustimmung deines Ehegatten bzw. deiner eingetragenen Partnerin oder deines eingetragenen Partners (FZG Art. 5 Abs. 2). Ziehst du in einen EU-Staat, nach Island oder Norwegen und bist du dort weiterhin obligatorisch für Alter, Tod und Invalidität versichert — oder wohnst du in Liechtenstein —, kannst du den obligatorischen Teil (Altersguthaben nach BVG) nicht bar beziehen (FZG Art. 25f Abs. 1). Teil deiner Pensionskasse mit, wohin das Geld soll; sonst überweist sie es frühestens nach sechs Monaten, spätestens nach zwei Jahren an die Auffangeinrichtung (FZG Art. 4 Abs. 2).' },
     step4Saeule3a: { sie: 'Die Säule 3a darf vorzeitig ausbezahlt werden, wenn eine Vorsorgeeinrichtung nach FZG Art. 5 zur Barauszahlung verpflichtet wäre (BVV 3 Art. 3 Abs. 2 Bst. d); Verheiratete brauchen auch hier die schriftliche Zustimmung (BVV 3 Art. 3 Abs. 6). Ob das bei Ihrem Zielland gilt, bestätigt Ihre 3a-Stiftung.', du: 'Die Säule 3a darf vorzeitig ausbezahlt werden, wenn eine Vorsorgeeinrichtung nach FZG Art. 5 zur Barauszahlung verpflichtet wäre (BVV 3 Art. 3 Abs. 2 Bst. d); Verheiratete brauchen auch hier die schriftliche Zustimmung (BVV 3 Art. 3 Abs. 6). Ob das bei deinem Zielland gilt, bestätigt deine 3a-Stiftung.' },
-    step4Steuer: { sie: 'Wohnen Sie bei der Auszahlung schon im Ausland, wird auf dem Kapital eine Quellensteuer abgezogen (DBG Art. 96; bei öffentlich-rechtlichen Kassen Art. 95), immer, auch wenn ein Doppelbesteuerungsabkommen besteht (QStV Art. 19 Abs. 1). Die direkte Bundessteuer darauf wird zinslos zurückerstattet, wenn Sie innert drei Jahren seit der Auszahlung bei der kantonalen Steuerbehörde einen Antrag stellen und eine Bestätigung der Steuerbehörde Ihres neuen Wohnsitzstaats beilegen (QStV Art. 19 Abs. 2). Für die Kantons- und Gemeindesteuer gilt kantonales Recht — fragen Sie dort nach. Lassen Sie sich vor dem Bezug beraten.', du: 'Wohnst du bei der Auszahlung schon im Ausland, wird auf dem Kapital eine Quellensteuer abgezogen (DBG Art. 96; bei öffentlich-rechtlichen Kassen Art. 95), immer, auch wenn ein Doppelbesteuerungsabkommen besteht (QStV Art. 19 Abs. 1). Die direkte Bundessteuer darauf wird zinslos zurückerstattet, wenn du innert drei Jahren seit der Auszahlung bei der kantonalen Steuerbehörde einen Antrag stellst und eine Bestätigung der Steuerbehörde deines neuen Wohnsitzstaats beilegst (QStV Art. 19 Abs. 2). Für die Kantons- und Gemeindesteuer gilt kantonales Recht — frag dort nach. Lass dich vor dem Bezug beraten.' },
+    step4Steuer: { sie: 'Wohnen Sie bei der Auszahlung schon im Ausland, wird auf dem Kapital eine Quellensteuer abgezogen (DBG Art. 96; bei öffentlich-rechtlichen Kassen Art. 95), immer, auch wenn ein Doppelbesteuerungsabkommen besteht (QStV Art. 19 Abs. 1). Die direkte Bundessteuer darauf wird zinslos zurückerstattet, wenn Sie innert drei Jahren seit der Auszahlung bei der kantonalen Steuerbehörde einen Antrag stellen und eine Bestätigung der Steuerbehörde Ihres neuen Wohnsitzstaats beilegen (QStV Art. 19 Abs. 2). Das setzt voraus, dass die Schweiz mit Ihrem neuen Wohnsitzstaat ein Doppelbesteuerungsabkommen hat und Sie dort im Sinne dieses Abkommens ansässig sind (QStV Art. 19 Abs. 2 Bst. b). Für die Kantons- und Gemeindesteuer gilt kantonales Recht — fragen Sie dort nach. Lassen Sie sich vor dem Bezug beraten.', du: 'Wohnst du bei der Auszahlung schon im Ausland, wird auf dem Kapital eine Quellensteuer abgezogen (DBG Art. 96; bei öffentlich-rechtlichen Kassen Art. 95), immer, auch wenn ein Doppelbesteuerungsabkommen besteht (QStV Art. 19 Abs. 1). Die direkte Bundessteuer darauf wird zinslos zurückerstattet, wenn du innert drei Jahren seit der Auszahlung bei der kantonalen Steuerbehörde einen Antrag stellst und eine Bestätigung der Steuerbehörde deines neuen Wohnsitzstaats beilegst (QStV Art. 19 Abs. 2). Das setzt voraus, dass die Schweiz mit deinem neuen Wohnsitzstaat ein Doppelbesteuerungsabkommen hat und du dort im Sinne dieses Abkommens ansässig bist (QStV Art. 19 Abs. 2 Bst. b). Für die Kantons- und Gemeindesteuer gilt kantonales Recht — frag dort nach. Lass dich vor dem Bezug beraten.' },
     fristRueckLabel: 'Kapital ausbezahlt am (steht auf der Abrechnung der Kasse oder Stiftung)',
-    fristRueckHinweis: { sie: 'Antrag auf Rückerstattung (direkte Bundessteuer) spätestens am {date} bei der kantonalen Steuerbehörde (QStV Art. 19 Abs. 2). Legen Sie die Bestätigung Ihres Wohnsitzstaats bei. Für die Kantons- und Gemeindesteuer kann eine andere Frist gelten.', du: 'Antrag auf Rückerstattung (direkte Bundessteuer) spätestens am {date} bei der kantonalen Steuerbehörde (QStV Art. 19 Abs. 2). Leg die Bestätigung deines Wohnsitzstaats bei. Für die Kantons- und Gemeindesteuer kann eine andere Frist gelten.' },
+    fristRueckHinweis: { sie: 'Nur mit Doppelbesteuerungsabkommen: Antrag auf Rückerstattung (direkte Bundessteuer) spätestens am {date} bei der kantonalen Steuerbehörde (QStV Art. 19 Abs. 2). Legen Sie die Bestätigung Ihres Wohnsitzstaats bei. Für die Kantons- und Gemeindesteuer kann eine andere Frist gelten.', du: 'Nur mit Doppelbesteuerungsabkommen: Antrag auf Rückerstattung (direkte Bundessteuer) spätestens am {date} bei der kantonalen Steuerbehörde (QStV Art. 19 Abs. 2). Leg die Bestätigung deines Wohnsitzstaats bei. Für die Kantons- und Gemeindesteuer kann eine andere Frist gelten.' },
     fristRueckVorbei: { sie: 'Die drei Jahre waren am {date} vorbei. Fragen Sie trotzdem bei der kantonalen Steuerbehörde nach, was noch möglich ist.', du: 'Die drei Jahre waren am {date} vorbei. Frag trotzdem bei der kantonalen Steuerbehörde nach, was noch möglich ist.' },
     step4Button: 'Termin «Quellensteuer zurückfordern» en il chalender ({date})',
     step4Done: 'Frist im Kalender gespeichert.',
@@ -1090,29 +1300,30 @@ export default {
     step4LinkVorsorge: 'Freizügigkeit und AHV im Vorsorge-Rechner',
     step4LinkTresor: 'Unterlagen der Pensionskasse ablegen',
     step5Title: '5 · Steuern, Führerausweis, Post',
-    step5Text: { sie: 'Die Steuerpflicht in der Schweiz endet mit dem Wegzug (DBG Art. 8 Abs. 2). Besteuert wird das Einkommen bis dahin; der Satz richtet sich nach dem auf zwölf Monate gerechneten Einkommen (DBG Art. 40 Abs. 3). Für Steuerpflichtige, die die Schweiz dauernd verlassen wollen, wird die Steuer schon an dem Tag fällig, an dem sie Anstalten zur Ausreise treffen (DBG Art. 161 Abs. 4 Bst. a) — melden Sie den Wegzug darum früh dem Steueramt. Kantons- und Gemeindesteuern regelt der Kanton. Für den Führerausweis im neuen Land gelten dessen Regeln; die dortige Behörde gibt Auskunft. Ob und wie die Post ins Ausland nachgesandt werden kann, sagt die Post.', du: 'Die Steuerpflicht in der Schweiz endet mit dem Wegzug (DBG Art. 8 Abs. 2). Besteuert wird das Einkommen bis dahin; der Satz richtet sich nach dem auf zwölf Monate gerechneten Einkommen (DBG Art. 40 Abs. 3). Für Steuerpflichtige, die die Schweiz dauernd verlassen wollen, wird die Steuer schon an dem Tag fällig, an dem sie Anstalten zur Ausreise treffen (DBG Art. 161 Abs. 4 Bst. a) — melde den Wegzug darum früh dem Steueramt. Kantons- und Gemeindesteuern regelt der Kanton. Für den Führerausweis im neuen Land gelten dessen Regeln; die dortige Behörde gibt Auskunft. Ob und wie die Post ins Ausland nachgesandt werden kann, sagt die Post.' },
+    step5Text: { sie: 'Die Steuerpflicht in der Schweiz endet mit dem Wegzug (DBG Art. 8 Abs. 2); für Grundstücke, Geschäftsbetriebe oder Betriebsstätten in der Schweiz bleibt sie bestehen (DBG Art. 4 Abs. 1). Besteuert wird das Einkommen bis dahin; der Satz richtet sich nach dem auf zwölf Monate gerechneten Einkommen (DBG Art. 40 Abs. 3). Für Steuerpflichtige, die die Schweiz dauernd verlassen wollen, wird die Steuer schon an dem Tag fällig, an dem sie Anstalten zur Ausreise treffen (DBG Art. 161 Abs. 4 Bst. a) — melden Sie den Wegzug darum früh dem Steueramt. Kantons- und Gemeindesteuern regelt der Kanton. Für den Führerausweis im neuen Land gelten dessen Regeln; die dortige Behörde gibt Auskunft. Ob und wie die Post ins Ausland nachgesandt werden kann, sagt die Post.', du: 'Die Steuerpflicht in der Schweiz endet mit dem Wegzug (DBG Art. 8 Abs. 2); für Grundstücke, Geschäftsbetriebe oder Betriebsstätten in der Schweiz bleibt sie bestehen (DBG Art. 4 Abs. 1). Besteuert wird das Einkommen bis dahin; der Satz richtet sich nach dem auf zwölf Monate gerechneten Einkommen (DBG Art. 40 Abs. 3). Für Steuerpflichtige, die die Schweiz dauernd verlassen wollen, wird die Steuer schon an dem Tag fällig, an dem sie Anstalten zur Ausreise treffen (DBG Art. 161 Abs. 4 Bst. a) — melde den Wegzug darum früh dem Steueramt. Kantons- und Gemeindesteuern regelt der Kanton. Für den Führerausweis im neuen Land gelten dessen Regeln; die dortige Behörde gibt Auskunft. Ob und wie die Post ins Ausland nachgesandt werden kann, sagt die Post.' },
     step5LinkTax: 'Steuern ansehen',
     step5LinkFuehrerausweis: 'Führerausweis',
     step5LinkUmzug: 'Wer braucht meine neue Adresse? (Ablauf Umzug)',
     step5LinkBriefe: 'Adressänderung als Brief',
-    footerNote: { sie: 'Quai è orientaziun, betg cussegl giuridic. Wohin Sie ziehen, entscheidet über vieles — besonders EU/EFTA oder nicht. Dies ist Orientierung, keine Rechtsberatung und keine Steuer- oder Vorsorgeberatung; verbindlich sind Gemeinde, Krankenkasse, Schweizerische Ausgleichskasse, Pensionskasse und Steueramt. Kantonale Regeln unterscheiden sich.', du: 'Quai è orientaziun, betg cussegl giuridic. Wohin du ziehst, entscheidet über vieles — besonders EU/EFTA oder nicht. Dies ist Orientierung, keine Rechtsberatung und keine Steuer- oder Vorsorgeberatung; verbindlich sind Gemeinde, Krankenkasse, Schweizerische Ausgleichskasse, Pensionskasse und Steueramt. Kantonale Regeln unterscheiden sich.' },
-    quelle: 'Quellen: [[RHG Art. 11|https://www.fedlex.admin.ch/eli/cc/2006/619/de#art_11]], [[KVG Art. 5|https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de#art_5]], [[KVV Art. 7|https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de#art_7]], [[AHVG Art. 2|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de#art_2]], [[VFV Art. 8|https://www.fedlex.admin.ch/eli/cc/1961/419_429_439/de#art_8]], [[FZG Art. 5|https://www.fedlex.admin.ch/eli/cc/1994/2386_2386_2386/de#art_5]], [[FZG Art. 25f|https://www.fedlex.admin.ch/eli/cc/1994/2386_2386_2386/de#art_25_f]], [[QStV Art. 19|https://www.fedlex.admin.ch/eli/cc/2018/274/de#art_19]], [[DBG Art. 8|https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de#art_8]] (geprüft im September 2026).',
+    // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
+    footerNote: { sie: "Quai è orientaziun, betg cussegl giuridic. Wohin Sie ziehen, entscheidet über vieles — besonders EU/EFTA oder nicht. Dies ist Orientierung, keine Rechtsberatung und keine Steuer- oder Vorsorgeberatung; verbindlich sind Gemeinde, Krankenkasse, Schweizerische Ausgleichskasse, Pensionskasse und Steueramt. Kantonale Regeln unterscheiden sich.", du: "Quai è orientaziun, betg cussegl giuridic. Wohin du ziehst, entscheidet über vieles — besonders EU/EFTA oder nicht. Dies ist Orientierung, keine Rechtsberatung und keine Steuer- oder Vorsorgeberatung; verbindlich sind Gemeinde, Krankenkasse, Schweizerische Ausgleichskasse, Pensionskasse und Steueramt. Kantonale Regeln unterscheiden sich." },
+    quelle: 'Quellen: [[RHG Art. 11|https://www.fedlex.admin.ch/eli/cc/2006/619/de#art_11]], [[KVG Art. 5|https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de#art_5]], [[KVV Art. 7|https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de#art_7]], [[AHVG Art. 2|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de#art_2]], [[VFV Art. 8|https://www.fedlex.admin.ch/eli/cc/1961/419_429_439/de#art_8]], [[FZG Art. 5|https://www.fedlex.admin.ch/eli/cc/1994/2386_2386_2386/de#art_5]], [[FZG Art. 25f|https://www.fedlex.admin.ch/eli/cc/1994/2386_2386_2386/de#art_25_f]], [[QStV Art. 19|https://www.fedlex.admin.ch/eli/cc/2018/274/de#art_19]], [[DBG Art. 8|https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de#art_8]], [[VZAE Art. 15|https://www.fedlex.admin.ch/eli/cc/2007/759/de#art_15]], [[AIG Art. 61|https://www.fedlex.admin.ch/eli/cc/2007/758/de#art_61]] (geprüft im November 2026).',
   },
   // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
   ausweis: {
     title: 'Pass oder Identitätskarte erneuern',
-    intro: { sie: 'Pass und Identitätskarte laufen ab — und manchmal gehen sie verloren. Beides ist gut geregelt. Hier der ruhige Überblick: wann erneuern, wo beantragen, was es kostet und was bei Verlust zu tun ist. Er gilt für Schweizer Staatsangehörige (AwG Art. 1 Abs. 1); einen Ausländerausweis verlängern Sie über den Ablauf «Bewilligung».', du: 'Pass und Identitätskarte laufen ab — und manchmal gehen sie verloren. Beides ist gut geregelt. Hier der ruhige Überblick: wann erneuern, wo beantragen, was es kostet und was bei Verlust zu tun ist. Er gilt für Schweizer Staatsangehörige (AwG Art. 1 Abs. 1); einen Ausländerausweis verlängerst du über den Ablauf «Bewilligung».' },
+    intro: { sie: 'Pass und Identitätskarte laufen ab — und manchmal gehen sie verloren. Beides ist gut geregelt. Hier der Überblick: wann erneuern, wo beantragen, was es kostet und was bei Verlust zu tun ist. Er gilt für Schweizer Staatsangehörige (AwG Art. 1 Abs. 1); einen Ausländerausweis verlängern Sie über den Ablauf «Bewilligung».', du: 'Pass und Identitätskarte laufen ab — und manchmal gehen sie verloren. Beides ist gut geregelt. Hier der Überblick: wann erneuern, wo beantragen, was es kostet und was bei Verlust zu tun ist. Er gilt für Schweizer Staatsangehörige (AwG Art. 1 Abs. 1); einen Ausländerausweis verlängerst du über den Ablauf «Bewilligung».' },
     introLinkBewilligung: 'Ausländerausweis: Bewilligung verlängern',
     step1Title: '2 · Wie lange gilt mein Ausweis?',
     step1Text: { sie: 'Das Ablaufdatum steht auf dem Ausweis (AwG Art. 2 Abs. 1 Bst. l). Pass und Identitätskarte gelten 10 Jahre, wenn Sie beim Antrag 18 oder älter sind, sonst 5 Jahre (VAwG Art. 5 Abs. 1). Verlängern lässt sich ein Ausweis in der Regel nicht — es braucht einen neuen (VAwG Art. 5 Abs. 4). Manche Länder verlangen, dass ein Ausweis über das Reiseende hinaus gilt; das sagt das Zielland.', du: 'Das Ablaufdatum steht auf dem Ausweis (AwG Art. 2 Abs. 1 Bst. l). Pass und Identitätskarte gelten 10 Jahre, wenn du beim Antrag 18 oder älter bist, sonst 5 Jahre (VAwG Art. 5 Abs. 1). Verlängern lässt sich ein Ausweis in der Regel nicht — es braucht einen neuen (VAwG Art. 5 Abs. 4). Manche Länder verlangen, dass ein Ausweis über das Reiseende hinaus gilt; das sagt das Zielland.' },
     step1LinkTresor: 'Ausweis im Dokumenten-Tresor ablegen',
     step2Title: '3 · Wo und wie beantragen',
-    step2Text: { sie: 'Den Antrag stellen Sie persönlich bei der Stelle, die Ihr Wohnsitzkanton bezeichnet — im Ausland bei der Schweizer Vertretung, bei der Sie angemeldet sind (AwG Art. 5 Abs. 1; VAwG Art. 6). Ihre Daten können Sie vorher online oder per Telefon übermitteln (VAwG Art. 9 Abs. 1). Eine Identitätskarte nehmen je nach Kanton auch die Wohngemeinden entgegen (VAwG Art. 14d Abs. 1). Den alten Ausweis geben Sie dort ab; er wird ungültig gemacht und kann Ihnen auf Wunsch bleiben (VAwG Art. 25 Abs. 1 und 3).', du: 'Den Antrag stellst du persönlich bei der Stelle, die dein Wohnsitzkanton bezeichnet — im Ausland bei der Schweizer Vertretung, bei der du angemeldet bist (AwG Art. 5 Abs. 1; VAwG Art. 6). Deine Daten kannst du vorher online oder per Telefon übermitteln (VAwG Art. 9 Abs. 1). Eine Identitätskarte nehmen je nach Kanton auch die Wohngemeinden entgegen (VAwG Art. 14d Abs. 1). Den alten Ausweis gibst du dort ab; er wird ungültig gemacht und kann dir auf Wunsch bleiben (VAwG Art. 25 Abs. 1 und 3).' },
+    step2Text: { sie: 'Den Antrag stellen Sie persönlich bei der Stelle, die Ihr Wohnsitzkanton bezeichnet — im Ausland bei der Schweizer Vertretung, bei der Sie angemeldet sind (AwG Art. 5 Abs. 1; VAwG Art. 6). Ihre Daten können Sie vorher online oder per Telefon übermitteln (VAwG Art. 9 Abs. 1). Eine Identitätskarte ohne Chip nehmen je nach Kanton auch die Wohngemeinden entgegen (VAwG Art. 14d Abs. 1). Den alten Ausweis geben Sie dort ab; er wird ungültig gemacht und kann Ihnen auf Wunsch bleiben (VAwG Art. 25 Abs. 1 und 3).', du: 'Den Antrag stellst du persönlich bei der Stelle, die dein Wohnsitzkanton bezeichnet — im Ausland bei der Schweizer Vertretung, bei der du angemeldet bist (AwG Art. 5 Abs. 1; VAwG Art. 6). Deine Daten kannst du vorher online oder per Telefon übermitteln (VAwG Art. 9 Abs. 1). Eine Identitätskarte ohne Chip nehmen je nach Kanton auch die Wohngemeinden entgegen (VAwG Art. 14d Abs. 1). Den alten Ausweis gibst du dort ab; er wird ungültig gemacht und kann dir auf Wunsch bleiben (VAwG Art. 25 Abs. 1 und 3).' },
     step3Title: '4 · Vor Ort: Fingerabdrücke, Kinder',
-    step3Text: 'Für den Pass werden zwei Fingerabdrücke erfasst, bei Kindern unter 12 Jahren nicht; bei der Identitätskarte werden heute keine erfasst (VAwG Art. 13 Abs. 2 und 3). Für Kinder und Jugendliche unter 18 braucht es die schriftliche Einwilligung der gesetzlichen Vertretung (AwG Art. 5 Abs. 1). Haben beide Eltern die elterliche Sorge, genügt die Unterschrift eines Elternteils — ausser die Zustimmung des anderen ist nicht ohne weiteres anzunehmen (VAwG Art. 11).',
+    step3Text: 'Für den Pass und die Identitätskarte mit Chip werden zwei Fingerabdrücke erfasst, bei Kindern unter 12 Jahren nicht; für die Identitätskarte ohne Chip keine (VAwG Art. 13 Abs. 2 und 3). Für Kinder und Jugendliche unter 18 und für Personen unter umfassender Beistandschaft braucht es die schriftliche Einwilligung der gesetzlichen Vertretung (AwG Art. 5 Abs. 1). Haben beide Eltern die elterliche Sorge, genügt die Unterschrift eines Elternteils — ausser die Zustimmung des anderen ist nicht ohne weiteres anzunehmen (VAwG Art. 11).',
     step4Title: '5 · Was es kostet und wann er kommt',
-    step4Text: { sie: 'Die Gebühren (VAwG Anhang 2, Stand 2026): ab 18 Jahren Identitätskarte 65, Pass 140, beide zusammen 148 Franken; unter 18 Jahren 30, 60 und 68 Franken; provisorischer Pass 100 Franken. Dazu kommen Auslagen wie Porto (VAwG Art. 49). Bezahlt wird bei der Vorsprache (VAwG Art. 50 Abs. 1). Nach der Genehmigung kommt der Ausweis im Inland innert 10, im Ausland innert 30 Arbeitstagen (VAwG Art. 52 Abs. 2). Prüfen Sie ihn sofort auf Fehler (VAwG Art. 27a Abs. 1): Ein fehlerhafter oder beschädigter Ausweis wird kostenlos ersetzt, wenn Sie den Mangel innert 30 Arbeitstagen nach Empfang melden (VAwG Art. 52 Abs. 1).', du: 'Die Gebühren (VAwG Anhang 2, Stand 2026): ab 18 Jahren Identitätskarte 65, Pass 140, beide zusammen 148 Franken; unter 18 Jahren 30, 60 und 68 Franken; provisorischer Pass 100 Franken. Dazu kommen Auslagen wie Porto (VAwG Art. 49). Bezahlt wird bei der Vorsprache (VAwG Art. 50 Abs. 1). Nach der Genehmigung kommt der Ausweis im Inland innert 10, im Ausland innert 30 Arbeitstagen (VAwG Art. 52 Abs. 2). Prüf ihn sofort auf Fehler (VAwG Art. 27a Abs. 1): Ein fehlerhafter oder beschädigter Ausweis wird kostenlos ersetzt, wenn du den Mangel innert 30 Arbeitstagen nach Empfang meldest (VAwG Art. 52 Abs. 1).' },
-    step4Dringend: { sie: 'Eilt es, stellt die kantonale Passstelle in dringenden Fällen einen provisorischen Pass aus, höchstens für 12 Monate (VAwG Art. 3, Art. 5 Abs. 2). Nicht alle Staaten anerkennen ihn — fragen Sie beim Zielland nach.', du: 'Eilt es, stellt die kantonale Passstelle in dringenden Fällen einen provisorischen Pass aus, höchstens für 12 Monate (VAwG Art. 3, Art. 5 Abs. 2). Nicht alle Staaten anerkennen ihn — frag beim Zielland nach.' },
+    step4Text: { sie: 'Die Gebühren (VAwG Anhang 2, Stand November 2026): ab 18 Jahren Identitätskarte 65, Pass 140, beide zusammen 148 Franken; unter 18 Jahren 30, 60 und 68 Franken; Notpass 100 Franken. Dazu kommen Auslagen wie Porto (VAwG Art. 49). Bezahlt wird bei der Vorsprache (VAwG Art. 50 Abs. 1). Nach der Genehmigung kommt der Ausweis im Inland innert 10, im Ausland innert 30 Arbeitstagen (VAwG Art. 52 Abs. 2). Prüfen Sie ihn sofort auf Fehler (VAwG Art. 27a Abs. 1): Ein fehlerhafter oder beschädigter Ausweis wird kostenlos ersetzt, wenn Sie den Mangel innert 30 Arbeitstagen nach Empfang melden (VAwG Art. 52 Abs. 1).', du: 'Die Gebühren (VAwG Anhang 2, Stand November 2026): ab 18 Jahren Identitätskarte 65, Pass 140, beide zusammen 148 Franken; unter 18 Jahren 30, 60 und 68 Franken; Notpass 100 Franken. Dazu kommen Auslagen wie Porto (VAwG Art. 49). Bezahlt wird bei der Vorsprache (VAwG Art. 50 Abs. 1). Nach der Genehmigung kommt der Ausweis im Inland innert 10, im Ausland innert 30 Arbeitstagen (VAwG Art. 52 Abs. 2). Prüf ihn sofort auf Fehler (VAwG Art. 27a Abs. 1): Ein fehlerhafter oder beschädigter Ausweis wird kostenlos ersetzt, wenn du den Mangel innert 30 Arbeitstagen nach Empfang meldest (VAwG Art. 52 Abs. 1).' },
+    step4Dringend: { sie: 'Eilt es, stellt die kantonale Passstelle in dringenden Fällen einen Notpass aus, höchstens für 12 Monate (VAwG Art. 3, 5 Abs. 2, 7). Nicht alle Staaten anerkennen ihn — fragen Sie beim Zielland nach.', du: 'Eilt es, stellt die kantonale Passstelle in dringenden Fällen einen Notpass aus, höchstens für 12 Monate (VAwG Art. 3, 5 Abs. 2, 7). Nicht alle Staaten anerkennen ihn — frag beim Zielland nach.' },
     fristLabel: 'Ausweis erhalten am',
     fristHinweis: { sie: 'Melden Sie Mängel spätestens am {date}, dann ist die Frist sicher gewahrt. Das Gesetz gibt 30 Arbeitstage (VAwG Art. 52 Abs. 1) — wir rechnen vorsichtig mit Kalendertagen, die echte Frist ist länger.', du: 'Melde Mängel spätestens am {date}, dann ist die Frist sicher gewahrt. Das Gesetz gibt 30 Arbeitstage (VAwG Art. 52 Abs. 1) — wir rechnen vorsichtig mit Kalendertagen, die echte Frist ist länger.' },
     fristVorbei: { sie: 'Die vorsichtig gerechneten 30 Tage waren am {date} vorbei. Die gesetzlichen 30 Arbeitstage können noch laufen — melden Sie den Mangel sofort der ausstellenden Stelle.', du: 'Die vorsichtig gerechneten 30 Tage waren am {date} vorbei. Die gesetzlichen 30 Arbeitstage können noch laufen — melde den Mangel sofort der ausstellenden Stelle.' },
@@ -1121,18 +1332,21 @@ export default {
     step4CalendarLink: 'Im Kalender ansehen',
     reminderTitle: 'Neuer Ausweis — auf Fehler prüfen und Mängel melden',
     step5Title: '1 · Verloren oder gestohlen',
-    step5Text: { sie: 'Melden Sie den Verlust sofort der örtlichen Polizei (AwG Art. 8; VAwG Art. 23 Abs. 1). Für einen Ersatz brauchen Sie die Verlustanzeige der Polizei (VAwG Art. 23 Abs. 4). Ein verlorener Ausweis ist ungültig — auch wenn er wieder auftaucht, dürfen Sie ihn nicht mehr benutzen; geben Sie ihn einer ausstellenden Behörde ab (VAwG Art. 24). Im Ausland melden Sie den Verlust der lokalen Polizei; wer dort wohnt, zusätzlich der Schweizer Vertretung; wer nur reist und keinen Ersatz beantragt, nach der Rückkehr auch einer Schweizer Polizeistelle (VAwG Art. 23 Abs. 2 und 3). Gehen drei oder mehr Ausweise derselben Art innert 5 Jahren verloren, gilt der neue nur 2 Jahre (VAwG Art. 5 Abs. 3).', du: 'Melde den Verlust sofort der örtlichen Polizei (AwG Art. 8; VAwG Art. 23 Abs. 1). Für einen Ersatz brauchst du die Verlustanzeige der Polizei (VAwG Art. 23 Abs. 4). Ein verlorener Ausweis ist ungültig — auch wenn er wieder auftaucht, darfst du ihn nicht mehr benutzen; gib ihn einer ausstellenden Behörde ab (VAwG Art. 24). Im Ausland meldest du den Verlust der lokalen Polizei; wer dort wohnt, zusätzlich der Schweizer Vertretung; wer nur reist und keinen Ersatz beantragt, nach der Rückkehr auch einer Schweizer Polizeistelle (VAwG Art. 23 Abs. 2 und 3). Gehen drei oder mehr Ausweise derselben Art innert 5 Jahren verloren, gilt der neue nur 2 Jahre (VAwG Art. 5 Abs. 3).' },
-    step5Tipp: { sie: 'Eine Kopie der Personalienseite im Tresor hilft, der Polizei die Ausweisnummer zu nennen.', du: 'Eine Kopie der Personalienseite im Tresor hilft dir, der Polizei die Ausweisnummer zu nennen.' },
+    step5Text: { sie: 'Melden Sie den Verlust sofort der örtlichen Polizei (AwG Art. 8; VAwG Art. 23 Abs. 1). Für einen Ersatz brauchen Sie die Verlustanzeige der Polizei (VAwG Art. 23 Abs. 4). Ein verlorener Ausweis ist ungültig — auch wenn er wieder auftaucht, dürfen Sie ihn nicht mehr benutzen; geben Sie ihn einer ausstellenden Behörde ab (VAwG Art. 24). Im Ausland melden Sie den Verlust der lokalen Polizei; wer dort wohnt, zusätzlich der Schweizer Vertretung; wer nur reist und keinen Ersatz beantragt, nach der Rückkehr auch einer Schweizer Polizeistelle (VAwG Art. 23 Abs. 2 und 3). Gehen drei oder mehr Ausweise derselben Art innert 5 Jahren verloren, gilt der neue nur 2 Jahre — ausser, es wird glaubhaft gemacht, dass die Ausweise sorgfältig behandelt wurden (VAwG Art. 5 Abs. 3).', du: 'Melde den Verlust sofort der örtlichen Polizei (AwG Art. 8; VAwG Art. 23 Abs. 1). Für einen Ersatz brauchst du die Verlustanzeige der Polizei (VAwG Art. 23 Abs. 4). Ein verlorener Ausweis ist ungültig — auch wenn er wieder auftaucht, darfst du ihn nicht mehr benutzen; gib ihn einer ausstellenden Behörde ab (VAwG Art. 24). Im Ausland meldest du den Verlust der lokalen Polizei; wer dort wohnt, zusätzlich der Schweizer Vertretung; wer nur reist und keinen Ersatz beantragt, nach der Rückkehr auch einer Schweizer Polizeistelle (VAwG Art. 23 Abs. 2 und 3). Gehen drei oder mehr Ausweise derselben Art innert 5 Jahren verloren, gilt der neue nur 2 Jahre — ausser, es wird glaubhaft gemacht, dass die Ausweise sorgfältig behandelt wurden (VAwG Art. 5 Abs. 3).' },
+    // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
+    step5Tipp: { sie: "Eine Kopie der Personalienseite in der Dokumentenablage hilft, der Polizei die Ausweisnummer zu nennen.", du: "Eine Kopie der Personalienseite in der Dokumentenablage hilft dir, der Polizei die Ausweisnummer zu nennen." },
     step5LinkTresor: 'Kopie im Tresor ablegen',
     step5LinkFuehrerausweis: 'Führerausweis verloren?',
     step5LinkWegzug: 'Ins Ausland ziehen',
-    footerNote: 'Quai è orientaziun, betg cussegl giuridic. Abläufe, Termine und Fotoregeln unterscheiden sich je nach Kanton; verbindlich ist die kantonale Passstelle bzw. die Schweizer Vertretung. Dies ist Orientierung, keine Rechtsberatung.',
-    quelle: 'Quellen: [[AwG Art. 5|https://www.fedlex.admin.ch/eli/cc/2002/441/de#art_5]], [[AwG Art. 8|https://www.fedlex.admin.ch/eli/cc/2002/441/de#art_8]], [[VAwG Art. 5|https://www.fedlex.admin.ch/eli/cc/2002/468/de#art_5]], [[VAwG Art. 6|https://www.fedlex.admin.ch/eli/cc/2002/468/de#art_6]], [[VAwG Art. 13|https://www.fedlex.admin.ch/eli/cc/2002/468/de#art_13]], [[VAwG Art. 23|https://www.fedlex.admin.ch/eli/cc/2002/468/de#art_23]], [[VAwG Art. 24|https://www.fedlex.admin.ch/eli/cc/2002/468/de#art_24]], [[VAwG Art. 52|https://www.fedlex.admin.ch/eli/cc/2002/468/de#art_52]] (geprüft im September 2026).',
+    // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
+    footerNote: "Quai è orientaziun, betg cussegl giuridic. Abläufe, Termine und Fotoregeln unterscheiden sich je nach Kanton; verbindlich ist die kantonale Passstelle bzw. die Schweizer Vertretung. Dies ist Orientierung, keine Rechtsberatung.",
+    quelle: 'Quellen: [[AwG Art. 5|https://www.fedlex.admin.ch/eli/cc/2002/441/de#art_5]], [[AwG Art. 8|https://www.fedlex.admin.ch/eli/cc/2002/441/de#art_8]], [[VAwG Art. 5|https://www.fedlex.admin.ch/eli/cc/2002/468/de#art_5]], [[VAwG Art. 6|https://www.fedlex.admin.ch/eli/cc/2002/468/de#art_6]], [[VAwG Art. 13|https://www.fedlex.admin.ch/eli/cc/2002/468/de#art_13]], [[VAwG Art. 23|https://www.fedlex.admin.ch/eli/cc/2002/468/de#art_23]], [[VAwG Art. 24|https://www.fedlex.admin.ch/eli/cc/2002/468/de#art_24]], [[VAwG Art. 52|https://www.fedlex.admin.ch/eli/cc/2002/468/de#art_52]] (geprüft im November 2026).',
   },
   // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
   betreibungsAuszug: {
     title: 'Betreibungsauszug bestellen',
-    intro: 'Für eine Wohnung, manchmal auch für eine Stelle, wird ein Betreibungsauszug verlangt. Ihn zu bestellen ist einfach — und steht ein Eintrag darin, der nicht stimmt, gibt es Wege. Hier der ruhige Überblick.',
+    // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
+    intro: "Für eine Wohnung, manchmal auch für eine Stelle, wird ein Betreibungsauszug verlangt. Ihn zu bestellen ist einfach — und steht ein Eintrag darin, der nicht stimmt, gibt es Wege.",
     step1Title: '1 · Wozu der Auszug dient',
     step1Text: 'Wer ein Interesse glaubhaft macht, kann die Register der Betreibungsämter einsehen und sich Auszüge geben lassen (SchKG Art. 8a Abs. 1) — insbesondere im Zusammenhang mit dem Abschluss eines Vertrags, etwa eines Mietvertrags (SchKG Art. 8a Abs. 2). Darum fragen Vermieterschaften häufig danach. Wie aktuell er sein soll, bestimmt, wer ihn verlangt. Ein Betreibungsauszug ist kein Strafregisterauszug.',
     step1LinkWohnung: 'Wohnung gekündigt?',
@@ -1144,40 +1358,43 @@ export default {
     step3Title: '3 · Was er kostet',
     step3Text: { sie: 'Ein schriftlicher Auszug kostet pauschal 17 Franken, unabhängig von der Seitenzahl. Wird er Ihnen per Post, Fax oder elektronisch zugestellt, sind es 18 Franken, eingeschrieben 22 Franken (GebV SchKG Art. 12a, Stand 2026).', du: 'Ein schriftlicher Auszug kostet pauschal 17 Franken, unabhängig von der Seitenzahl. Wird er dir per Post, Fax oder elektronisch zugestellt, sind es 18 Franken, eingeschrieben 22 Franken (GebV SchKG Art. 12a, Stand 2026).' },
     step4Title: '4 · Steht etwas darin, das nicht stimmt?',
-    step4Text: { sie: 'Die Ämter zeigen Dritten eine Betreibung nicht, wenn sie nichtig ist oder aufgehoben wurde, wenn Sie eine Rückforderungsklage gewonnen haben oder wenn der Gläubiger sie zurückgezogen hat (SchKG Art. 8a Abs. 3 Bst. a–c). Haben Sie Rechtsvorschlag erhoben, können Sie frühestens nach Ablauf von drei Monaten seit Zustellung des Zahlungsbefehls ein Gesuch stellen: Weist der Gläubiger nicht innert einer vom Amt gesetzten Frist von 20 Tagen nach, dass er rechtzeitig ein Verfahren zur Beseitigung des Rechtsvorschlags eingeleitet hat, wird die Betreibung Dritten nicht mehr gezeigt. Bringt er den Nachweis später oder geht die Betreibung weiter, wird sie wieder sichtbar (SchKG Art. 8a Abs. 3 Bst. d). Nach fünf Jahren ab Abschluss des Verfahrens sehen Dritte sie ohnehin nicht mehr (SchKG Art. 8a Abs. 4).', du: 'Die Ämter zeigen Dritten eine Betreibung nicht, wenn sie nichtig ist oder aufgehoben wurde, wenn du eine Rückforderungsklage gewonnen hast oder wenn der Gläubiger sie zurückgezogen hat (SchKG Art. 8a Abs. 3 Bst. a–c). Hast du Rechtsvorschlag erhoben, kannst du frühestens nach Ablauf von drei Monaten seit Zustellung des Zahlungsbefehls ein Gesuch stellen: Weist der Gläubiger nicht innert einer vom Amt gesetzten Frist von 20 Tagen nach, dass er rechtzeitig ein Verfahren zur Beseitigung des Rechtsvorschlags eingeleitet hat, wird die Betreibung Dritten nicht mehr gezeigt. Bringt er den Nachweis später oder geht die Betreibung weiter, wird sie wieder sichtbar (SchKG Art. 8a Abs. 3 Bst. d). Nach fünf Jahren ab Abschluss des Verfahrens sehen Dritte sie ohnehin nicht mehr (SchKG Art. 8a Abs. 4).' },
+    // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
+    step4Text: { sie: "Die Ämter zeigen Dritten eine Betreibung nicht, wenn sie nichtig ist oder aufgehoben wurde, wenn Sie eine Rückforderungsklage gewonnen haben oder wenn die Gläubigerseite sie zurückgezogen hat (SchKG Art. 8a Abs. 3 Bst. a–c). Haben Sie Rechtsvorschlag erhoben, können Sie frühestens nach Ablauf von drei Monaten seit Zustellung des Zahlungsbefehls ein Gesuch stellen: Weist die Gläubigerseite nicht innert einer vom Amt gesetzten Frist von 20 Tagen nach, dass sie rechtzeitig ein Verfahren zur Beseitigung des Rechtsvorschlags eingeleitet hat, wird die Betreibung Dritten nicht mehr gezeigt. Bringt sie den Nachweis später oder geht die Betreibung weiter, wird sie wieder sichtbar (SchKG Art. 8a Abs. 3 Bst. d). Nach fünf Jahren ab Abschluss des Verfahrens sehen Dritte sie ohnehin nicht mehr (SchKG Art. 8a Abs. 4).", du: "Die Ämter zeigen Dritten eine Betreibung nicht, wenn sie nichtig ist oder aufgehoben wurde, wenn du eine Rückforderungsklage gewonnen hast oder wenn die Gläubigerseite sie zurückgezogen hat (SchKG Art. 8a Abs. 3 Bst. a–c). Hast du Rechtsvorschlag erhoben, kannst du frühestens nach Ablauf von drei Monaten seit Zustellung des Zahlungsbefehls ein Gesuch stellen: Weist die Gläubigerseite nicht innert einer vom Amt gesetzten Frist von 20 Tagen nach, dass sie rechtzeitig ein Verfahren zur Beseitigung des Rechtsvorschlags eingeleitet hat, wird die Betreibung Dritten nicht mehr gezeigt. Bringt sie den Nachweis später oder geht die Betreibung weiter, wird sie wieder sichtbar (SchKG Art. 8a Abs. 3 Bst. d). Nach fünf Jahren ab Abschluss des Verfahrens sehen Dritte sie ohnehin nicht mehr (SchKG Art. 8a Abs. 4)." },
     step4Zeitpunkt: { sie: 'Das Datum der Zustellung steht auf dem Zahlungsbefehl. Vorher ist das Gesuch noch nicht möglich (SchKG Art. 8a Abs. 3 Bst. d).', du: 'Das Datum der Zustellung steht auf dem Zahlungsbefehl. Vorher ist das Gesuch noch nicht möglich (SchKG Art. 8a Abs. 3 Bst. d).' },
     step4LinkBetreibung: 'Betreibung erhalten — was tun?',
     step4LinkSchulden: 'Schulden ordnen',
     step4LinkTresor: 'Auszug im Tresor ablegen',
-    footerNote: 'Quai è orientaziun, betg cussegl giuridic. Ein Eintrag im Betreibungsregister ist kein Urteil und kein Strafregistereintrag. Dies ist Orientierung, keine Rechtsberatung; verbindlich ist das zuständige Betreibungsamt. Bei Schulden hilft eine Schuldenberatung.',
+    // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
+    footerNote: "Quai è orientaziun, betg cussegl giuridic. Ein Eintrag im Betreibungsregister ist kein Urteil und kein Strafregistereintrag. Dies ist Orientierung, keine Rechtsberatung; verbindlich ist das zuständige Betreibungsamt. Bei Schulden hilft eine Schuldenberatung.",
     quelle: 'Quellen: [[SchKG Art. 1|https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de#art_1]], [[SchKG Art. 2|https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de#art_2]], [[SchKG Art. 8a|https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de#art_8_a]], [[SchKG Art. 46|https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de#art_46]], [[GebV SchKG Art. 12a|https://www.fedlex.admin.ch/eli/cc/1996/2937_2937_2937/de#art_12_a]] (geprüft im September 2026).',
   },
   // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
   lehre: {
     title: 'Lehre beginnen — was dazugehört',
-    intro: 'Eine Lehre ist mehr als eine erste Stelle: Sie hat einen eigenen Vertrag, eigene Ferienregeln und eine Probezeit, die anders läuft als bei einem Job. Hier der ruhige Überblick — vom Lehrvertrag bis zum Geld für die Ausbildung.',
-    abgrenzung: 'Keine Lehre, sondern eine Anstellung? Dann passt der Ablauf «Neuer Job».',
+    intro: "Eine Lehre ist mehr als eine erste Stelle: Sie hat einen eigenen Vertrag, eigene Ferienregeln und eine eigene Probezeit. Hier steht alles vom Lehrvertrag bis zum Geld für die Ausbildung.",
+    abgrenzung: 'Keine Lehre, sondern eine Anstellung? Dann passt der Ablauf «Neue Stelle».',
     step1Title: '1 · Lehrvertrag: schriftlich und vom Kanton genehmigt',
-    step1Text: 'Ein Lehrvertrag gilt nur schriftlich; er regelt Art und Dauer der Ausbildung, den Lohn, die Probezeit, die Arbeitszeit und die Ferien (OR Art. 344a Abs. 1 und 2). Der Lehrbetrieb reicht den unterschriebenen Vertrag vor Lehrbeginn der kantonalen Behörde zur Genehmigung ein; die Genehmigung ist gebührenfrei (BBG Art. 14 Abs. 3, BBV Art. 8 Abs. 5). Verwendet wird das Vertragsformular des Kantons (BBV Art. 8 Abs. 6). Fehlt der Vertrag oder die Genehmigung, gelten die Regeln des Berufsbildungsgesetzes trotzdem (BBG Art. 14 Abs. 6).',
+    step1Text: 'Ein Lehrvertrag gilt nur schriftlich und regelt Art und Dauer der Ausbildung, den Lohn, die Probezeit, die Arbeitszeit und die Ferien (OR Art. 344a Abs. 1 und 2). Der Lehrbetrieb reicht den unterschriebenen Vertrag vor Lehrbeginn der kantonalen Behörde zur Genehmigung ein, die Genehmigung ist gebührenfrei (BBG Art. 14 Abs. 3, BBV Art. 8 Abs. 5). Verwendet wird das Vertragsformular des Kantons (BBV Art. 8 Abs. 6). Fehlt der Vertrag oder die Genehmigung, gelten die Regeln des Berufsbildungsgesetzes trotzdem (BBG Art. 14 Abs. 6).',
     step1Minderjaehrig: { sie: 'Sind Sie noch nicht 18, braucht der Vertrag die Zustimmung Ihrer gesetzlichen Vertretung — in der Regel der Eltern (ZGB Art. 19 Abs. 1).', du: 'Bist du noch nicht 18, braucht der Vertrag die Zustimmung deiner gesetzlichen Vertretung — in der Regel der Eltern (ZGB Art. 19 Abs. 1).' },
     step1Link: 'Lehrvertrag im Lebensordner ablegen',
-    step1LinkNeuerJob: 'Zum Ablauf Neuer Job',
+    step1LinkNeuerJob: 'Zum Ablauf Neue Stelle',
     step2Title: '2 · Probezeit: ein bis drei Monate',
-    step2Text: { sie: 'Die Probezeit einer Lehre dauert mindestens einen und höchstens drei Monate; steht im Lehrvertrag keine, gelten drei Monate (OR Art. 344a Abs. 3). Sie beginnt mit dem ersten Tag der Lehre (BBV Art. 8 Abs. 3). Wie lange sie bei Ihnen dauert, steht in Ihrem Lehrvertrag. Während der Probezeit können beide Seiten mit sieben Tagen Frist kündigen; danach nennt das Gesetz nur die Auflösung aus wichtigen Gründen (OR Art. 346 Abs. 1 und 2). Ausnahmsweise kann die Probezeit vor ihrem Ablauf mit Zustimmung des Kantons auf höchstens sechs Monate verlängert werden (OR Art. 344a Abs. 4).', du: 'Die Probezeit einer Lehre dauert mindestens einen und höchstens drei Monate; steht im Lehrvertrag keine, gelten drei Monate (OR Art. 344a Abs. 3). Sie beginnt mit dem ersten Tag der Lehre (BBV Art. 8 Abs. 3). Wie lange sie bei dir dauert, steht in deinem Lehrvertrag. Während der Probezeit können beide Seiten mit sieben Tagen Frist kündigen; danach nennt das Gesetz nur die Auflösung aus wichtigen Gründen (OR Art. 346 Abs. 1 und 2). Ausnahmsweise kann die Probezeit vor ihrem Ablauf mit Zustimmung des Kantons auf höchstens sechs Monate verlängert werden (OR Art. 344a Abs. 4).' },
+    step2Text: { sie: 'Die Probezeit einer Lehre dauert mindestens einen und höchstens drei Monate. Steht im Lehrvertrag keine, gelten drei Monate (OR Art. 344a Abs. 3). Sie beginnt mit dem ersten Tag der Lehre (BBV Art. 8 Abs. 3). Wie lange sie bei Ihnen dauert, steht in Ihrem Lehrvertrag. Während der Probezeit können beide Seiten mit sieben Tagen Frist kündigen, danach nennt das Gesetz nur die Auflösung aus wichtigen Gründen (OR Art. 346 Abs. 1 und 2). Ausnahmsweise kann die Probezeit vor ihrem Ablauf mit Zustimmung des Kantons auf höchstens sechs Monate verlängert werden (OR Art. 344a Abs. 4).', du: 'Die Probezeit einer Lehre dauert mindestens einen und höchstens drei Monate. Steht im Lehrvertrag keine, gelten drei Monate (OR Art. 344a Abs. 3). Sie beginnt mit dem ersten Tag der Lehre (BBV Art. 8 Abs. 3). Wie lange sie bei dir dauert, steht in deinem Lehrvertrag. Während der Probezeit können beide Seiten mit sieben Tagen Frist kündigen, danach nennt das Gesetz nur die Auflösung aus wichtigen Gründen (OR Art. 346 Abs. 1 und 2). Ausnahmsweise kann die Probezeit vor ihrem Ablauf mit Zustimmung des Kantons auf höchstens sechs Monate verlängert werden (OR Art. 344a Abs. 4).' },
     step2Aufloesung: { sie: 'Wird der Lehrvertrag aufgelöst, muss der Lehrbetrieb sofort die kantonale Behörde und gegebenenfalls die Berufsfachschule benachrichtigen (BBG Art. 14 Abs. 4). Schliesst der Betrieb oder bildet er nicht mehr richtig aus, sorgt der Kanton nach Möglichkeit dafür, dass Sie die Lehre beenden können (BBG Art. 14 Abs. 5).', du: 'Wird der Lehrvertrag aufgelöst, muss der Lehrbetrieb sofort die kantonale Behörde und gegebenenfalls die Berufsfachschule benachrichtigen (BBG Art. 14 Abs. 4). Schliesst der Betrieb oder bildet er nicht mehr richtig aus, sorgt der Kanton nach Möglichkeit dafür, dass du die Lehre beenden kannst (BBG Art. 14 Abs. 5).' },
     step3Title: '3 · Fünf Wochen Ferien und Schule ohne Lohnabzug',
-    step3Text: { sie: 'Bis zum 20. Geburtstag haben Sie in jedem Lehrjahr mindestens fünf Wochen Ferien (OR Art. 345a Abs. 3; für alle Arbeitnehmenden bis 20 ebenso, OR Art. 329a Abs. 1). Für Berufsfachschule, überbetriebliche Kurse und Abschlussprüfungen gibt der Betrieb Ihnen frei, ohne Lohnabzug (OR Art. 345a Abs. 2); der obligatorische Unterricht ist unentgeltlich (BBG Art. 22 Abs. 2). Bis 18 gelten Sie als jugendliche Arbeitnehmerin oder jugendlicher Arbeitnehmer: höchstens neun Stunden am Tag, die Schule eingerechnet, und in der Regel bis 16 höchstens bis 20 Uhr, danach bis 22 Uhr (ArG Art. 29 Abs. 1, Art. 31 Abs. 1 und 2). Für einzelne Berufe gibt es Ausnahmen (ArG Art. 31 Abs. 4).', du: 'Bis zum 20. Geburtstag hast du in jedem Lehrjahr mindestens fünf Wochen Ferien (OR Art. 345a Abs. 3; für alle Arbeitnehmenden bis 20 ebenso, OR Art. 329a Abs. 1). Für Berufsfachschule, überbetriebliche Kurse und Abschlussprüfungen gibt dir der Betrieb frei, ohne Lohnabzug (OR Art. 345a Abs. 2); der obligatorische Unterricht ist unentgeltlich (BBG Art. 22 Abs. 2). Bis 18 giltst du als jugendliche Arbeitnehmerin oder jugendlicher Arbeitnehmer: höchstens neun Stunden am Tag, die Schule eingerechnet, und in der Regel bis 16 höchstens bis 20 Uhr, danach bis 22 Uhr (ArG Art. 29 Abs. 1, Art. 31 Abs. 1 und 2). Für einzelne Berufe gibt es Ausnahmen (ArG Art. 31 Abs. 4).' },
-    step4Title: '4 · Lehrlingslohn: was abgezogen wird',
-    step4Text: { sie: 'Den Lohn legt der Lehrvertrag fest (OR Art. 344a Abs. 2); einen gesetzlichen Mindestbetrag für Lernende nennt das Bundesrecht nicht. Was Sie verdienen, verwalten Sie selbst; leben Sie bei den Eltern, können diese einen angemessenen Beitrag an den Unterhalt verlangen (ZGB Art. 323 Abs. 1 und 2). AHV-Beiträge werden ab dem 1. Januar nach Ihrem 17. Geburtstag abgezogen (AHVG Art. 3 Abs. 1 und Abs. 2 Bst. a). Die Pensionskasse ist ab demselben Zeitpunkt für Tod und Invalidität obligatorisch — aber nur, wenn Ihr Jahreslohn beim Betrieb mehr als {schwelle} Franken beträgt (BVG Art. 7 Abs. 1; Betrag nach BVV 2 Art. 5, Stand {jahr}).', du: 'Den Lohn legt der Lehrvertrag fest (OR Art. 344a Abs. 2); einen gesetzlichen Mindestbetrag für Lernende nennt das Bundesrecht nicht. Was du verdienst, verwaltest du selbst; lebst du bei den Eltern, können diese einen angemessenen Beitrag an den Unterhalt verlangen (ZGB Art. 323 Abs. 1 und 2). AHV-Beiträge werden ab dem 1. Januar nach deinem 17. Geburtstag abgezogen (AHVG Art. 3 Abs. 1 und Abs. 2 Bst. a). Die Pensionskasse ist ab demselben Zeitpunkt für Tod und Invalidität obligatorisch — aber nur, wenn dein Jahreslohn beim Betrieb mehr als {schwelle} Franken beträgt (BVG Art. 7 Abs. 1; Betrag nach BVV 2 Art. 5, Stand {jahr}).' },
-    step4Unfall: 'Gegen Unfall sind Lernende über den Betrieb obligatorisch versichert (UVG Art. 1a Abs. 1 Bst. a); ab acht Wochenstunden auch in der Freizeit (UVV Art. 13 Abs. 1). Die Prämie für Freizeitunfälle darf vom Lohn abgezogen werden, die für Berufsunfälle trägt der Betrieb (UVG Art. 91 Abs. 1–3).',
+    step3Text: { sie: 'Bis zum 20. Geburtstag haben Sie in jedem Lehrjahr mindestens fünf Wochen Ferien (OR Art. 345a Abs. 3). Das gilt für alle Arbeitnehmenden bis 20 (OR Art. 329a Abs. 1). Für Berufsfachschule, überbetriebliche Kurse und Abschlussprüfungen gibt der Betrieb Ihnen frei, ohne Lohnabzug (OR Art. 345a Abs. 2). Der obligatorische Unterricht ist unentgeltlich (BBG Art. 22 Abs. 2). Bis 18 gelten Sie als jugendliche Arbeitnehmerin oder jugendlicher Arbeitnehmer: höchstens neun Stunden am Tag, die Schule eingerechnet, und in der Regel bis 16 höchstens bis 20 Uhr, danach bis 22 Uhr (ArG Art. 29 Abs. 1, Art. 31 Abs. 1 und 2). Für einzelne Berufe gibt es Ausnahmen (ArG Art. 31 Abs. 4).', du: 'Bis zum 20. Geburtstag hast du in jedem Lehrjahr mindestens fünf Wochen Ferien (OR Art. 345a Abs. 3). Das gilt für alle Arbeitnehmenden bis 20 (OR Art. 329a Abs. 1). Für Berufsfachschule, überbetriebliche Kurse und Abschlussprüfungen gibt dir der Betrieb frei, ohne Lohnabzug (OR Art. 345a Abs. 2). Der obligatorische Unterricht ist unentgeltlich (BBG Art. 22 Abs. 2). Bis 18 giltst du als jugendliche Arbeitnehmerin oder jugendlicher Arbeitnehmer: höchstens neun Stunden am Tag, die Schule eingerechnet, und in der Regel bis 16 höchstens bis 20 Uhr, danach bis 22 Uhr (ArG Art. 29 Abs. 1, Art. 31 Abs. 1 und 2). Für einzelne Berufe gibt es Ausnahmen (ArG Art. 31 Abs. 4).' },
+    step4Title: "4 · Lernendenlohn: was abgezogen wird",
+    step4Text: { sie: 'Den Lohn legt der Lehrvertrag fest (OR Art. 344a Abs. 2). Einen gesetzlichen Mindestbetrag für Lernende nennt das Bundesrecht nicht. Was Sie verdienen, verwalten Sie selbst. Leben Sie bei den Eltern, können diese einen angemessenen Beitrag an den Unterhalt verlangen (ZGB Art. 323 Abs. 1 und 2). AHV-Beiträge werden ab dem 1. Januar nach Ihrem 17. Geburtstag abgezogen (AHVG Art. 3 Abs. 1 und Abs. 2 Bst. a). Die Pensionskasse ist ab demselben Zeitpunkt für Tod und Invalidität obligatorisch — aber nur, wenn Ihr Jahreslohn beim Betrieb mehr als {schwelle} Franken beträgt (BVG Art. 7 Abs. 1; Betrag nach BVV 2 Art. 5, Stand {jahr}).', du: 'Den Lohn legt der Lehrvertrag fest (OR Art. 344a Abs. 2). Einen gesetzlichen Mindestbetrag für Lernende nennt das Bundesrecht nicht. Was du verdienst, verwaltest du selbst. Lebst du bei den Eltern, können diese einen angemessenen Beitrag an den Unterhalt verlangen (ZGB Art. 323 Abs. 1 und 2). AHV-Beiträge werden ab dem 1. Januar nach deinem 17. Geburtstag abgezogen (AHVG Art. 3 Abs. 1 und Abs. 2 Bst. a). Die Pensionskasse ist ab demselben Zeitpunkt für Tod und Invalidität obligatorisch — aber nur, wenn dein Jahreslohn beim Betrieb mehr als {schwelle} Franken beträgt (BVG Art. 7 Abs. 1; Betrag nach BVV 2 Art. 5, Stand {jahr}).' },
+    step4Unfall: 'Gegen Unfall sind Lernende über den Betrieb obligatorisch versichert (UVG Art. 1a Abs. 1 Bst. a). Ab acht Wochenstunden gilt das auch in der Freizeit (UVV Art. 13 Abs. 1). Die Prämie für Freizeitunfälle darf vom Lohn abgezogen werden, die für Berufsunfälle trägt der Betrieb (UVG Art. 91 Abs. 1–3).',
     step4Steuern: { sie: 'Auch unter 18 wird ein Lohn bei Ihnen selbst besteuert, nicht bei den Eltern (DBG Art. 9 Abs. 2; für Kanton und Gemeinde StHG Art. 3 Abs. 3). Ob und ab welchem Betrag Sie dafür eine Steuererklärung ausfüllen, sagt die Steuerverwaltung Ihres Kantons.', du: 'Auch unter 18 wird ein Lohn bei dir selbst besteuert, nicht bei den Eltern (DBG Art. 9 Abs. 2; für Kanton und Gemeinde StHG Art. 3 Abs. 3). Ob und ab welchem Betrag du dafür eine Steuererklärung ausfüllst, sagt die Steuerverwaltung deines Kantons.' },
     step4Link: 'Steuern abschätzen',
     step4LinkUk: 'Unfall oder Krankheit — was tun?',
     step5Title: '5 · Ausbildungszulage, Stipendien, Prämienverbilligung',
-    step5Text: { sie: 'Während der Lehre erhalten Ihre Eltern (bzw. der erwerbstätige Elternteil) statt der Kinderzulage eine Ausbildungszulage, bis zum Abschluss, längstens bis Ende des Monats Ihres 25. Geburtstags (FamZG Art. 3 Abs. 1 Bst. b); sie beträgt mindestens 268 Franken im Monat (FamZG Art. 5 Abs. 2, Betrag seit 1. Januar 2025), und Kantone dürfen mehr vorsehen (FamZG Art. 3 Abs. 2). Verdienen Sie im Durchschnitt mehr als die maximale volle AHV-Altersrente — {maxRente} Franken im Monat, Stand {jahr} —, gelten Sie nicht mehr als in Ausbildung und die Zulage entfällt (AHVV Art. 49bis Abs. 3; AHVG Art. 34 Abs. 3 und 5). Reicht das Geld nicht, gibt es kantonale Stipendien, und für junge Erwachsene in Ausbildung verbilligt der Kanton die Krankenkassenprämie bei unteren und mittleren Einkommen um mindestens die Hälfte (KVG Art. 65 Abs. 1bis).', du: 'Während der Lehre erhalten deine Eltern (bzw. der erwerbstätige Elternteil) statt der Kinderzulage eine Ausbildungszulage, bis zum Abschluss, längstens bis Ende des Monats deines 25. Geburtstags (FamZG Art. 3 Abs. 1 Bst. b); sie beträgt mindestens 268 Franken im Monat (FamZG Art. 5 Abs. 2, Betrag seit 1. Januar 2025), und Kantone dürfen mehr vorsehen (FamZG Art. 3 Abs. 2). Verdienst du im Durchschnitt mehr als die maximale volle AHV-Altersrente — {maxRente} Franken im Monat, Stand {jahr} —, giltst du nicht mehr als in Ausbildung und die Zulage entfällt (AHVV Art. 49bis Abs. 3; AHVG Art. 34 Abs. 3 und 5). Reicht das Geld nicht, gibt es kantonale Stipendien, und für junge Erwachsene in Ausbildung verbilligt der Kanton die Krankenkassenprämie bei unteren und mittleren Einkommen um mindestens die Hälfte (KVG Art. 65 Abs. 1bis).' },
+    step5Text: { sie: 'Während der Lehre erhalten Ihre Eltern (bzw. der erwerbstätige Elternteil) statt der Kinderzulage eine Ausbildungszulage, bis zum Abschluss, längstens bis Ende des Monats Ihres 25. Geburtstags (FamZG Art. 3 Abs. 1 Bst. b). Sie beträgt mindestens 268 Franken im Monat, seit 1. Januar 2025 (FamZG Art. 5 Abs. 2). Die Kantone dürfen mehr vorsehen (FamZG Art. 3 Abs. 2). Verdienen Sie im Durchschnitt mehr als die maximale volle AHV-Altersrente — {maxRente} Franken im Monat, Stand {jahr} —, gelten Sie nicht mehr als in Ausbildung und die Zulage entfällt (AHVV Art. 49bis Abs. 3; AHVG Art. 34 Abs. 3 und 5). Reicht das Geld nicht, gibt es kantonale Stipendien, und für junge Erwachsene in Ausbildung verbilligt der Kanton die Krankenkassenprämie bei unteren und mittleren Einkommen um mindestens die Hälfte (KVG Art. 65 Abs. 1bis).', du: 'Während der Lehre erhalten deine Eltern (bzw. der erwerbstätige Elternteil) statt der Kinderzulage eine Ausbildungszulage, bis zum Abschluss, längstens bis Ende des Monats deines 25. Geburtstags (FamZG Art. 3 Abs. 1 Bst. b). Sie beträgt mindestens 268 Franken im Monat, seit 1. Januar 2025 (FamZG Art. 5 Abs. 2). Die Kantone dürfen mehr vorsehen (FamZG Art. 3 Abs. 2). Verdienst du im Durchschnitt mehr als die maximale volle AHV-Altersrente — {maxRente} Franken im Monat, Stand {jahr} —, giltst du nicht mehr als in Ausbildung und die Zulage entfällt (AHVV Art. 49bis Abs. 3; AHVG Art. 34 Abs. 3 und 5). Reicht das Geld nicht, gibt es kantonale Stipendien, und für junge Erwachsene in Ausbildung verbilligt der Kanton die Krankenkassenprämie bei unteren und mittleren Einkommen um mindestens die Hälfte (KVG Art. 65 Abs. 1bis).' },
     step5LinkStip: 'Stipendien prüfen',
     step5LinkIpv: 'Prämienverbilligung prüfen',
-    footerNote: { sie: 'Quai è orientaziun, betg cussegl giuridic. Lehrverträge, Formulare und Zuständigkeiten sind kantonal; bei Fragen hilft das Amt für Berufsbildung Ihres Kantons. Dies ist Orientierung, keine Rechtsberatung.', du: 'Quai è orientaziun, betg cussegl giuridic. Lehrverträge, Formulare und Zuständigkeiten sind kantonal; bei Fragen hilft das Amt für Berufsbildung deines Kantons. Dies ist Orientierung, keine Rechtsberatung.' },
+    // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
+    footerNote: { sie: "Quai è orientaziun, betg cussegl giuridic. Lehrverträge, Formulare und Zuständigkeiten sind kantonal; bei Fragen hilft das Amt für Berufsbildung Ihres Kantons. Dies ist Orientierung, keine Rechtsberatung.", du: "Quai è orientaziun, betg cussegl giuridic. Lehrverträge, Formulare und Zuständigkeiten sind kantonal; bei Fragen hilft das Amt für Berufsbildung deines Kantons. Dies ist Orientierung, keine Rechtsberatung." },
     quelle: 'Quellen: [[OR Art. 344a|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_344_a]], [[OR Art. 345a|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_345_a]], [[OR Art. 346|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_346]], [[BBG Art. 14|https://www.fedlex.admin.ch/eli/cc/2003/674/de#art_14]], [[BBV Art. 8|https://www.fedlex.admin.ch/eli/cc/2003/748/de#art_8]], [[ArG Art. 31|https://www.fedlex.admin.ch/eli/cc/1966/57_57_57/de#art_31]], [[AHVG Art. 3|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de#art_3]], [[FamZG Art. 3|https://www.fedlex.admin.ch/eli/cc/2008/51/de#art_3]], [[KVG Art. 65|https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de#art_65]] (geprüft im September 2026).',
   },
   // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
@@ -1185,7 +1402,8 @@ export default {
     title: '18 werden — was sich ändert',
     intro: { sie: 'Mit 18 entscheiden Sie rechtlich selbst: Verträge, Geld, Stimme. Vieles läuft einfach weiter — ein paar Dinge wechseln still auf Ihren Namen. Hier der ruhige Überblick, was sich ändert und was nicht.', du: 'Mit 18 entscheidest du rechtlich selbst: Verträge, Geld, Stimme. Vieles läuft einfach weiter — ein paar Dinge wechseln still auf deinen Namen. Hier der ruhige Überblick, was sich ändert und was nicht.' },
     step1Title: { sie: '1 · Verträge unterschreiben Sie jetzt allein', du: '1 · Verträge unterschreibst du jetzt allein' },
-    step1Text: { sie: 'Volljährig ist, wer 18 Jahre alt ist; wer volljährig und urteilsfähig ist, ist handlungsfähig (ZGB Art. 13 und 14). Vorher brauchten Verträge die Zustimmung der gesetzlichen Vertretung, ausser bei Kleinigkeiten des Alltags (ZGB Art. 19 Abs. 1 und 2). Ab jetzt binden Handy-Abo, Mietvertrag oder Leasing Sie selbst — auch wenn niemand mehr mitliest. Ein Konsumkredit brauchte vor 18 die schriftliche Zustimmung der Eltern (KKG Art. 13 Abs. 1); ab 18 prüft nur noch die Kreditgeberin, ob Sie die Raten tragen können (KKG Art. 22, beim Leasing Art. 29).', du: 'Volljährig ist, wer 18 Jahre alt ist; wer volljährig und urteilsfähig ist, ist handlungsfähig (ZGB Art. 13 und 14). Vorher brauchten Verträge die Zustimmung der gesetzlichen Vertretung, ausser bei Kleinigkeiten des Alltags (ZGB Art. 19 Abs. 1 und 2). Ab jetzt binden Handy-Abo, Mietvertrag oder Leasing dich selbst — auch wenn niemand mehr mitliest. Ein Konsumkredit brauchte vor 18 die schriftliche Zustimmung der Eltern (KKG Art. 13 Abs. 1); ab 18 prüft nur noch die Kreditgeberin, ob du die Raten tragen kannst (KKG Art. 22, beim Leasing Art. 29).' },
+    // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
+    step1Text: { sie: "Mit 18 sind Sie volljährig und können, wenn Sie urteilsfähig sind, rechtlich selbst handeln. Bisher brauchten Verträge die Zustimmung der gesetzlichen Vertretung, ausser bei Kleinigkeiten des Alltags. Ab jetzt binden Handy-Abo, Mietvertrag oder Leasing Sie selbst — auch wenn niemand mehr mitliest. Für einen Konsumkredit brauchte es vor 18 die schriftliche Zustimmung der Eltern; ab 18 prüft nur noch die Kreditgeberin, ob Sie die Raten tragen können, beim Kredit wie beim Leasing.", du: "Mit 18 bist du volljährig und kannst, wenn du urteilsfähig bist, rechtlich selbst handeln. Bisher brauchten Verträge die Zustimmung der gesetzlichen Vertretung, ausser bei Kleinigkeiten des Alltags. Ab jetzt binden Handy-Abo, Mietvertrag oder Leasing dich selbst — auch wenn niemand mehr mitliest. Für einen Konsumkredit brauchte es vor 18 die schriftliche Zustimmung der Eltern; ab 18 prüft nur noch die Kreditgeberin, ob du die Raten tragen kannst, beim Kredit wie beim Leasing." },
     step1Widerruf: { sie: 'Bei einem Konsumkredit oder Leasing können Sie innert 14 Tagen schriftlich widerrufen; die Frist beginnt, sobald Sie Ihre Vertragskopie haben, und ist gewahrt, wenn der Brief am letzten Tag auf der Post ist (KKG Art. 16 Abs. 1 und 2). Das gilt nur, wo das Konsumkreditgesetz anwendbar ist — nicht zum Beispiel bei laufenden Dienstleistungen mit Teilzahlungen oder Krediten unter 500 Franken (KKG Art. 1, Art. 7 Abs. 1 Bst. e und g).', du: 'Bei einem Konsumkredit oder Leasing kannst du innert 14 Tagen schriftlich widerrufen; die Frist beginnt, sobald du deine Vertragskopie hast, und ist gewahrt, wenn der Brief am letzten Tag auf der Post ist (KKG Art. 16 Abs. 1 und 2). Das gilt nur, wo das Konsumkreditgesetz anwendbar ist — nicht zum Beispiel bei laufenden Dienstleistungen mit Teilzahlungen oder Krediten unter 500 Franken (KKG Art. 1, Art. 7 Abs. 1 Bst. e und g).' },
     fristLabel: 'Vertrag unterschrieben am',
     fristHinweis: { sie: 'Gerechnet ab der Unterschrift muss der schriftliche Widerruf spätestens am {date} der Post oder der Kreditgeberin übergeben sein (KKG Art. 16 Abs. 1 und 2). Haben Sie Ihre Vertragskopie erst später erhalten, beginnen die 14 Tage erst dann — dieses Datum ist also nie zu spät. Wochenenden und Feiertage rechnen wir nicht ein; früher ist nie falsch.', du: 'Gerechnet ab der Unterschrift muss der schriftliche Widerruf spätestens am {date} der Post oder der Kreditgeberin übergeben sein (KKG Art. 16 Abs. 1 und 2). Hast du deine Vertragskopie erst später erhalten, beginnen die 14 Tage erst dann — dieses Datum ist also nie zu spät. Wochenenden und Feiertage rechnen wir nicht ein; früher ist nie falsch.' },
@@ -1197,29 +1415,36 @@ export default {
     step1Link: 'Budget aufstellen',
     step1LinkSchulden: 'Schulden im Blick',
     step2Title: { sie: '2 · Krankenkasse: keine neue Frist, aber Ihr Name', du: '2 · Krankenkasse: keine neue Frist, aber dein Name' },
-    step2Text: { sie: 'Ihre Grundversicherung läuft einfach weiter. Die Prämien schulden bis Ende des Monats, in dem Sie 18 werden, allein die Eltern — für diese Zeit können Sie auch später nicht belangt werden, eine Betreibung dafür wäre nichtig (KVG Art. 61a Abs. 1; für Franchise und Selbstbehalt Art. 64 Abs. 1bis). Für Kinder gibt es keine Franchise; für Erwachsene beträgt sie mindestens 300 Franken, wählbar bis 2 500 Franken (KVG Art. 64 Abs. 4; KVV Art. 103 Abs. 1, Art. 93 Abs. 1; Stand 2026). Ab wann für Sie Prämie und Franchise für Erwachsene gelten, sagt Ihnen Ihre Krankenkasse.', du: 'Deine Grundversicherung läuft einfach weiter. Die Prämien schulden bis Ende des Monats, in dem du 18 wirst, allein die Eltern — für diese Zeit kannst du auch später nicht belangt werden, eine Betreibung dafür wäre nichtig (KVG Art. 61a Abs. 1; für Franchise und Selbstbehalt Art. 64 Abs. 1bis). Für Kinder gibt es keine Franchise; für Erwachsene beträgt sie mindestens 300 Franken, wählbar bis 2 500 Franken (KVG Art. 64 Abs. 4; KVV Art. 103 Abs. 1, Art. 93 Abs. 1; Stand 2026). Ab wann für dich Prämie und Franchise für Erwachsene gelten, sagt dir deine Krankenkasse.' },
+    // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
+    step2Text: { sie: "Ihre Grundversicherung läuft einfach weiter. Bis Ende des Monats, in dem Sie 18 werden, schulden allein die Eltern die Prämien, ebenso Franchise und Selbstbehalt aus dieser Zeit. Dafür kann man Sie auch später nicht belangen; eine Betreibung wäre nichtig. Für Kinder gibt es keine ordentliche Franchise (wählbar ist eine bis 600 Franken); für Erwachsene beträgt sie mindestens 300 Franken, wählbar bis 2 500 Franken (Stand 2026). Ab wann für Sie Prämie und Franchise für Erwachsene gelten, sagt Ihnen Ihre Krankenkasse.", du: "Deine Grundversicherung läuft einfach weiter. Bis Ende des Monats, in dem du 18 wirst, schulden allein die Eltern die Prämien, ebenso Franchise und Selbstbehalt aus dieser Zeit. Dafür kann man dich auch später nicht belangen; eine Betreibung wäre nichtig. Für Kinder gibt es keine ordentliche Franchise (wählbar ist eine bis 600 Franken); für Erwachsene beträgt sie mindestens 300 Franken, wählbar bis 2 500 Franken (Stand 2026). Ab wann für dich Prämie und Franchise für Erwachsene gelten, sagt dir deine Krankenkasse." },
     step2Hinweis: { sie: 'Wechseln oder die Franchise ändern geht nach den üblichen Regeln: eine höhere Franchise auf Jahresbeginn, eine tiefere oder eine andere Kasse mit den Kündigungsfristen (KVV Art. 94 Abs. 1 und 2; KVG Art. 7). Ihre Kasse muss Ihnen mit 18 mitteilen, dass Sie für Beträge von vorher nicht als säumig gelten (KVV Art. 105l Abs. 2bis).', du: 'Wechseln oder die Franchise ändern geht nach den üblichen Regeln: eine höhere Franchise auf Jahresbeginn, eine tiefere oder eine andere Kasse mit den Kündigungsfristen (KVV Art. 94 Abs. 1 und 2; KVG Art. 7). Deine Kasse muss dir mit 18 mitteilen, dass du für Beträge von vorher nicht als säumig giltst (KVV Art. 105l Abs. 2bis).' },
     step2Link: 'Krankenkasse wechseln — Fristen',
     step2LinkIpv: 'Prämienverbilligung prüfen',
     step3Title: { sie: '3 · Steuern: Ihr eigenes Dossier', du: '3 · Steuern: dein eigenes Dossier' },
-    step3Text: { sie: 'Solange Sie minderjährig sind, stehen Sie unter elterlicher Sorge (ZGB Art. 296 Abs. 2); Ihr Vermögen und Einkommen — ausser dem Lohn — zählen dann bei den Eltern (DBG Art. 9 Abs. 2; StHG Art. 3 Abs. 3). Mit 18 endet das: Sie werden für alles selbst steuerpflichtig. Ab welchem Steuerjahr Sie die erste eigene Steuererklärung erhalten, legt die Praxis Ihres Kantons fest — fragen Sie die kantonale Steuerverwaltung.', du: 'Solange du minderjährig bist, stehst du unter elterlicher Sorge (ZGB Art. 296 Abs. 2); dein Vermögen und Einkommen — ausser dem Lohn — zählen dann bei den Eltern (DBG Art. 9 Abs. 2; StHG Art. 3 Abs. 3). Mit 18 endet das: Du wirst für alles selbst steuerpflichtig. Ab welchem Steuerjahr du die erste eigene Steuererklärung erhältst, legt die Praxis deines Kantons fest — frag die kantonale Steuerverwaltung.' },
+    // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
+    step3Text: { sie: "Solange Sie minderjährig sind, stehen Sie unter elterlicher Sorge, und Ihr Vermögen und Einkommen — ausser dem Lohn — zählen bei den Steuern der Eltern. Mit 18 endet das: Sie werden für alles selbst steuerpflichtig. Ab welchem Steuerjahr Sie die erste eigene Steuererklärung erhalten, legt die Praxis Ihres Kantons fest — fragen Sie die kantonale Steuerverwaltung.", du: "Solange du minderjährig bist, stehst du unter elterlicher Sorge, und dein Vermögen und Einkommen — ausser dem Lohn — zählen bei den Steuern der Eltern. Mit 18 endet das: Du wirst für alles selbst steuerpflichtig. Ab welchem Steuerjahr du die erste eigene Steuererklärung erhältst, legt die Praxis deines Kantons fest — frag die kantonale Steuerverwaltung." },
     step3Link: 'Steuern abschätzen',
     step4Title: '4 · In Ausbildung? Die Eltern bleiben in der Pflicht',
-    step4Text: { sie: 'Die Unterhaltspflicht der Eltern dauert bis zur Volljährigkeit; sind Sie dann noch ohne angemessene Ausbildung, zahlen sie weiter, soweit es ihnen zumutbar ist, bis die Ausbildung ordentlicherweise abgeschlossen sein kann (ZGB Art. 277 Abs. 1 und 2). Die Ausbildungszulage läuft bis zum Abschluss, längstens bis Ende des Monats Ihres 25. Geburtstags (FamZG Art. 3 Abs. 1 Bst. b). Sind Sie nicht erwerbstätig, beginnt Ihre AHV-Beitragspflicht am 1. Januar nach Ihrem 20. Geburtstag — auch im Studium; fehlende Beitragsjahre führen später zu einer Teilrente (AHVG Art. 3 Abs. 1bis, Art. 29 Abs. 2, Art. 38 Abs. 1 und 2).', du: 'Die Unterhaltspflicht der Eltern dauert bis zur Volljährigkeit; bist du dann noch ohne angemessene Ausbildung, zahlen sie weiter, soweit es ihnen zumutbar ist, bis die Ausbildung ordentlicherweise abgeschlossen sein kann (ZGB Art. 277 Abs. 1 und 2). Die Ausbildungszulage läuft bis zum Abschluss, längstens bis Ende des Monats deines 25. Geburtstags (FamZG Art. 3 Abs. 1 Bst. b). Bist du nicht erwerbstätig, beginnt deine AHV-Beitragspflicht am 1. Januar nach deinem 20. Geburtstag — auch im Studium; fehlende Beitragsjahre führen später zu einer Teilrente (AHVG Art. 3 Abs. 1bis, Art. 29 Abs. 2, Art. 38 Abs. 1 und 2).' },
+    // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
+    step4Text: { sie: "Die Eltern müssen grundsätzlich bis zu Ihrem 18. Geburtstag für Ihren Unterhalt sorgen. Haben Sie dann noch keine angemessene Ausbildung, zahlen sie weiter, soweit es ihnen zumutbar ist, bis die Ausbildung normalerweise abgeschlossen sein kann. Die Ausbildungszulage läuft bis zum Abschluss, längstens bis Ende des Monats Ihres 25. Geburtstags. Sind Sie nicht erwerbstätig, zahlen Sie ab dem 1. Januar nach Ihrem 20. Geburtstag AHV-Beiträge — auch im Studium; fehlende Beitragsjahre führen später zu einer gekürzten Rente (Teilrente).", du: "Die Eltern müssen grundsätzlich bis zu deinem 18. Geburtstag für deinen Unterhalt sorgen. Hast du dann noch keine angemessene Ausbildung, zahlen sie weiter, soweit es ihnen zumutbar ist, bis die Ausbildung normalerweise abgeschlossen sein kann. Die Ausbildungszulage läuft bis zum Abschluss, längstens bis Ende des Monats deines 25. Geburtstags. Bist du nicht erwerbstätig, zahlst du ab dem 1. Januar nach deinem 20. Geburtstag AHV-Beiträge — auch im Studium; fehlende Beitragsjahre führen später zu einer gekürzten Rente (Teilrente)." },
     step4LinkStip: 'Stipendien prüfen',
     step4LinkAhv: 'AHV und Vorsorge',
-    step5Title: { sie: '5 · Ihre Stimme zählt — und für Schweizer: der Dienst', du: '5 · Deine Stimme zählt — und für Schweizer: der Dienst' },
-    step5Text: { sie: 'Mit 18 dürfen Schweizerinnen und Schweizer eidgenössisch wählen und abstimmen, Initiativen und Referenden unterschreiben (BV Art. 136 Abs. 1 und 2). Die Gemeinde trägt Sie von Amtes wegen ins Stimmregister ein (BPR Art. 4 Abs. 1). Für kantonale und kommunale Abstimmungen gilt das Recht Ihres Kantons (BV Art. 39 Abs. 1). Schweizer Männer sind ab Beginn des Jahres, in dem sie 18 werden, stellungspflichtig — der Ablauf «Militär- oder Zivildienst» ordnet das (MG Art. 7 Abs. 1).', du: 'Mit 18 dürfen Schweizerinnen und Schweizer eidgenössisch wählen und abstimmen, Initiativen und Referenden unterschreiben (BV Art. 136 Abs. 1 und 2). Die Gemeinde trägt dich von Amtes wegen ins Stimmregister ein (BPR Art. 4 Abs. 1). Für kantonale und kommunale Abstimmungen gilt das Recht deines Kantons (BV Art. 39 Abs. 1). Schweizer Männer sind ab Beginn des Jahres, in dem sie 18 werden, stellungspflichtig — der Ablauf «Militär- oder Zivildienst» ordnet das (MG Art. 7 Abs. 1).' },
+    // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
+    step5Title: { sie: "5 · Ihre Stimme zählt — und für Schweizer Männer: die Stellungspflicht", du: "5 · Deine Stimme zählt — und für Schweizer Männer: die Stellungspflicht" },
+    // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
+    step5Text: { sie: "Mit 18 dürfen Schweizerinnen und Schweizer auf Bundesebene wählen und abstimmen und Initiativen und Referenden unterschreiben. Die Gemeinde trägt Sie von sich aus ins Stimmregister ein. Für Abstimmungen im Kanton und in der Gemeinde gilt das Recht Ihres Kantons. Schweizer Männer sind ab Beginn des Jahres, in dem sie 18 werden, stellungspflichtig — der Ablauf «Militär- oder Zivildienst» ordnet das.", du: "Mit 18 dürfen Schweizerinnen und Schweizer auf Bundesebene wählen und abstimmen und Initiativen und Referenden unterschreiben. Die Gemeinde trägt dich von sich aus ins Stimmregister ein. Für Abstimmungen im Kanton und in der Gemeinde gilt das Recht deines Kantons. Schweizer Männer sind ab Beginn des Jahres, in dem sie 18 werden, stellungspflichtig — der Ablauf «Militär- oder Zivildienst» ordnet das." },
     step5Link: 'Zum Ablauf Militär- oder Zivildienst',
-    footerNote: 'Quai è orientaziun, betg cussegl giuridic. Mit 18 ändert sich vieles auf dem Papier, wenig über Nacht. Kantone regeln Steuern, Stipendien und Prämienverbilligung je eigen. Dies ist Orientierung, keine Rechtsberatung.',
-    quelle: 'Quellen: [[ZGB Art. 13|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_13]], [[ZGB Art. 19|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_19]], [[KKG Art. 16|https://www.fedlex.admin.ch/eli/cc/2002/593/de#art_16]], [[KVG Art. 61a|https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de#art_61_a]], [[KVG Art. 64|https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de#art_64]], [[DBG Art. 9|https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de#art_9]], [[ZGB Art. 277|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_277]], [[AHVG Art. 3|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de#art_3]], [[BV Art. 136|https://www.fedlex.admin.ch/eli/cc/1999/404/de#art_136]] (geprüft im September 2026).',
+    // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
+    footerNote: "Quai è orientaziun, betg cussegl giuridic. Mit 18 ändert sich vieles auf dem Papier, wenig über Nacht. Kantone regeln Steuern, Stipendien und Prämienverbilligung je eigen. Dies ist Orientierung, keine Rechtsberatung.",
+    // TODO(rm): provisorisch — Quellenzeile deutsch wie de (fedlex ohne rm), Lücke gegenüber de geschlossen (16.11.2026)
+    quelle: 'Quellen: [[ZGB Art. 13|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_13]], [[ZGB Art. 14|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_14]], [[ZGB Art. 19|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_19]], [[KKG Art. 13|https://www.fedlex.admin.ch/eli/cc/2002/593/de#art_13]], [[KKG Art. 16|https://www.fedlex.admin.ch/eli/cc/2002/593/de#art_16]], [[KKG Art. 22|https://www.fedlex.admin.ch/eli/cc/2002/593/de#art_22]], [[KKG Art. 29|https://www.fedlex.admin.ch/eli/cc/2002/593/de#art_29]], [[KVG Art. 61a|https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de#art_61_a]], [[KVG Art. 64|https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de#art_64]], [[KVV Art. 93|https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de#art_93]], [[KVV Art. 103|https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de#art_103]], [[ZGB Art. 296|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_296]], [[DBG Art. 9|https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de#art_9]], [[StHG Art. 3|https://www.fedlex.admin.ch/eli/cc/1991/1256_1256_1256/de#art_3]], [[ZGB Art. 277|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_277]], [[FamZG Art. 3|https://www.fedlex.admin.ch/eli/cc/2008/51/de#art_3]], [[AHVG Art. 3|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de#art_3]], [[AHVG Art. 29|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de#art_29]], [[AHVG Art. 38|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de#art_38]], [[BV Art. 136|https://www.fedlex.admin.ch/eli/cc/1999/404/de#art_136]], [[BPR Art. 4|https://www.fedlex.admin.ch/eli/cc/1978/688_688_688/de#art_4]], [[BV Art. 39|https://www.fedlex.admin.ch/eli/cc/1999/404/de#art_39]], [[MG Art. 7|https://www.fedlex.admin.ch/eli/cc/1995/4093_4093_4093/de#art_7]] (geprüft im September 2026).',
   },
   // TODO(rm): provisorisch — deutscher Text, Gegenlese offen (Digitale Ordnung, 01.11.2026)
   digitaleOrdnung: {
     title: 'Digitale Ordnung', // TODO(rm): Übersetzung
     intro: { sie: 'Konten, Geräte und persönliche Daten in Ordnung bringen, Schritt für Schritt. Jeder Schritt ist etwas, das Sie selbst ausserhalb von Maloja tun. Maloja fragt nie nach den Passwörtern oder Codes Ihrer Konten und verbindet sich mit keinem Konto. Was nicht passt, lassen Sie einfach aus.', du: 'Konten, Geräte und persönliche Daten in Ordnung bringen, Schritt für Schritt. Jeder Schritt ist etwas, das du selbst ausserhalb von Maloja tust. Maloja fragt nie nach den Passwörtern oder Codes deiner Konten und verbindet sich mit keinem Konto. Was nicht passt, lässt du einfach aus.' }, // TODO(rm): Übersetzung
     step1Title: '1 · Schlüssel', // TODO(rm): Übersetzung
-    step1Text: { sie: 'Beginnen Sie bei Ihrer wichtigsten E-Mail-Adresse: Über sie lassen sich oft andere Konten zurücksetzen. Das BACS empfiehlt für jeden Online-Dienst ein eigenes Passwort mit mindestens 12 Zeichen, einen Passwortmanager und, wo möglich, die Zwei-Faktor-Authentisierung.', du: 'Beginne bei deiner wichtigsten E-Mail-Adresse: Über sie lassen sich oft andere Konten zurücksetzen. Das BACS empfiehlt für jeden Online-Dienst ein eigenes Passwort mit mindestens 12 Zeichen, einen Passwortmanager und, wo möglich, die Zwei-Faktor-Authentisierung.' }, // TODO(rm): Übersetzung
+    step1Text: { sie: "Beginnen Sie bei Ihrer wichtigsten E-Mail-Adresse: Über sie lassen sich oft andere Konten zurücksetzen. Das BACS (Bundesamt für Cybersicherheit) empfiehlt für jeden Online-Dienst ein eigenes Passwort mit mindestens 12 Zeichen, einen Passwortmanager und, wo möglich, die Zwei-Faktor-Authentisierung.", du: "Beginne bei deiner wichtigsten E-Mail-Adresse: Über sie lassen sich oft andere Konten zurücksetzen. Das BACS (Bundesamt für Cybersicherheit) empfiehlt für jeden Online-Dienst ein eigenes Passwort mit mindestens 12 Zeichen, einen Passwortmanager und, wo möglich, die Zwei-Faktor-Authentisierung." }, // TODO(rm): Übersetzung
     step1Text2: { sie: 'Einen anderen E-Mail-Anbieter brauchen Sie dafür nicht. Wenn Sie wechseln möchten, achten Sie auf Standort, Verschlüsselung und Geschäftsmodell. «Schweizer Anbieter» heisst nicht automatisch, dass die Daten in der Schweiz liegen. Beispiele stehen im Bücherregal.', du: 'Einen anderen E-Mail-Anbieter brauchst du dafür nicht. Wenn du wechseln möchtest, achte auf Standort, Verschlüsselung und Geschäftsmodell. «Schweizer Anbieter» heisst nicht automatisch, dass die Daten in der Schweiz liegen. Beispiele stehen im Bücherregal.' }, // TODO(rm): Übersetzung
     step1Link: 'Empfehlungen des BACS', // TODO(rm): Übersetzung
     linkRegal: 'Zum Bücherregal', // TODO(rm): Übersetzung
@@ -1234,8 +1459,8 @@ export default {
     step4Text3: { sie: 'Soziale Medien: Sichern Sie Konten mit starkem Passwort und Zwei-Faktor-Authentisierung und seien Sie bei Links in Direktnachrichten vorsichtig.', du: 'Soziale Medien: Sichere Konten mit starkem Passwort und Zwei-Faktor-Authentisierung und sei bei Links in Direktnachrichten vorsichtig.' }, // TODO(rm): Übersetzung
     step4Link: 'Robinsonliste des SDV', // TODO(rm): Übersetzung
     step5Title: '5 · Wer hat meine Daten', // TODO(rm): Übersetzung
-    step5Text: { sie: 'Sie können von Firmen schriftlich Auskunft verlangen, ob sie Daten über Sie bearbeiten, und wirken bei der Identifikation mit (DSG Art. 25, DSV Art. 16). Die Auskunft ist grundsätzlich kostenlos, ausnahmsweise ist eine Beteiligung bis CHF 300 möglich (DSV Art. 19). Sie wird in der Regel innerhalb von 30 Tagen erteilt, kann aber mit Begründung verweigert, eingeschränkt oder aufgeschoben werden (DSG Art. 26). Unrichtige Daten können Sie in der Regel berichtigen lassen (Art. 32 Abs. 1).', du: 'Du kannst von Firmen schriftlich Auskunft verlangen, ob sie Daten über dich bearbeiten, und wirkst bei der Identifikation mit (DSG Art. 25, DSV Art. 16). Die Auskunft ist grundsätzlich kostenlos, ausnahmsweise ist eine Beteiligung bis CHF 300 möglich (DSV Art. 19). Sie wird in der Regel innerhalb von 30 Tagen erteilt, kann aber mit Begründung verweigert, eingeschränkt oder aufgeschoben werden (DSG Art. 26). Unrichtige Daten kannst du in der Regel berichtigen lassen (Art. 32 Abs. 1).' }, // TODO(rm): Übersetzung
-    step5Text2: { sie: 'Die Löschung können Sie verlangen. Durchsetzbar ist sie vor allem, wenn die Bearbeitung widerrechtlich oder der Zweck weggefallen ist, am Ende vor dem Zivilgericht; eine Firma kann ablehnen (DSG Art. 6 Abs. 4, 30, 31, 32 Abs. 2). Für Bundesstellen gibt es eigene Vorlagen, für kantonale Stellen gilt kantonales Recht. Das Betreibungsregister folgt eigenen Regeln. Bei Fragen zu Forderung und Abzahlung verweist der EDÖB auf die Schuldenberatung.', du: 'Die Löschung kannst du verlangen. Durchsetzbar ist sie vor allem, wenn die Bearbeitung widerrechtlich oder der Zweck weggefallen ist, am Ende vor dem Zivilgericht; eine Firma kann ablehnen (DSG Art. 6 Abs. 4, 30, 31, 32 Abs. 2). Für Bundesstellen gibt es eigene Vorlagen, für kantonale Stellen gilt kantonales Recht. Das Betreibungsregister folgt eigenen Regeln. Bei Fragen zu Forderung und Abzahlung verweist der EDÖB auf die Schuldenberatung.' }, // TODO(rm): Übersetzung
+    step5Text: { sie: "Sie können von Firmen schriftlich Auskunft verlangen, ob sie Daten über Sie bearbeiten, und wirken bei der Identifikation mit (DSG Art. 25, DSV Art. 16). Die Auskunft ist grundsätzlich kostenlos, ausnahmsweise ist eine Beteiligung bis CHF 300 möglich (DSV Art. 19). Sie wird in der Regel innerhalb von 30 Tagen erteilt, kann aber mit Begründung verweigert, eingeschränkt oder aufgeschoben werden (DSG Art. 25 Abs. 7, Art. 26). Unrichtige Daten können Sie in der Regel berichtigen lassen (Art. 32 Abs. 1).", du: "Du kannst von Firmen schriftlich Auskunft verlangen, ob sie Daten über dich bearbeiten, und wirkst bei der Identifikation mit (DSG Art. 25, DSV Art. 16). Die Auskunft ist grundsätzlich kostenlos, ausnahmsweise ist eine Beteiligung bis CHF 300 möglich (DSV Art. 19). Sie wird in der Regel innerhalb von 30 Tagen erteilt, kann aber mit Begründung verweigert, eingeschränkt oder aufgeschoben werden (DSG Art. 25 Abs. 7, Art. 26). Unrichtige Daten kannst du in der Regel berichtigen lassen (Art. 32 Abs. 1)." }, // TODO(rm): Übersetzung
+    step5Text2: { sie: "Die Löschung können Sie verlangen. Durchsetzbar ist sie vor allem, wenn die Bearbeitung widerrechtlich oder der Zweck weggefallen ist, am Ende vor dem Zivilgericht; eine Firma kann ablehnen (DSG Art. 6 Abs. 4, 30, 31, 32 Abs. 2). Für Bundesstellen gibt es eigene Vorlagen, für kantonale Stellen gilt kantonales Recht. Das Betreibungsregister folgt eigenen Regeln. Bei Fragen zu Forderung und Abzahlung verweist der EDÖB (Eidgenössischer Datenschutz- und Öffentlichkeitsbeauftragter) auf die Schuldenberatung.", du: "Die Löschung kannst du verlangen. Durchsetzbar ist sie vor allem, wenn die Bearbeitung widerrechtlich oder der Zweck weggefallen ist, am Ende vor dem Zivilgericht; eine Firma kann ablehnen (DSG Art. 6 Abs. 4, 30, 31, 32 Abs. 2). Für Bundesstellen gibt es eigene Vorlagen, für kantonale Stellen gilt kantonales Recht. Das Betreibungsregister folgt eigenen Regeln. Bei Fragen zu Forderung und Abzahlung verweist der EDÖB (Eidgenössischer Datenschutz- und Öffentlichkeitsbeauftragter) auf die Schuldenberatung." }, // TODO(rm): Übersetzung
     step5Link: 'Musterbriefe des EDÖB', // TODO(rm): Übersetzung
     step5LinkBetreibung: 'Betreibungsauszug bestellen', // TODO(rm): Übersetzung
     step5LinkSchulden: 'Schulden: Hilfe und Beratung', // TODO(rm): Übersetzung
@@ -1256,7 +1481,7 @@ export default {
   // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
   dienst: {
     title: 'Militär- oder Zivildienst — der Weg ab 18',
-    intro: 'Mit 18 kommt Post vom Kanton: zuerst eine Orientierungsveranstaltung, dann die Rekrutierung. Danach folgen Militärdienst, auf Gesuch Zivildienst oder eine Ersatzabgabe. Hier der ruhige Überblick über Pflichten, Fristen und Geld.',
+    intro: 'Mit 18 kommt Post vom Kanton: zuerst eine Orientierungsveranstaltung, dann die Rekrutierung. Danach folgen Militärdienst, auf Gesuch Zivildienst oder eine Ersatzabgabe. Hier der Überblick über Pflichten, Fristen und Geld.',
     step1Title: '1 · Wer dienstpflichtig ist',
     step1Text: 'Jeder Schweizer ist militärdienstpflichtig; das Gesetz sieht einen zivilen Ersatzdienst vor (BV Art. 59 Abs. 1; MG Art. 2 Abs. 1). Für Schweizerinnen ist der Dienst freiwillig: Wer sich meldet und angenommen wird, hat danach grundsätzlich die gleichen Rechte und Pflichten (BV Art. 59 Abs. 2; MG Art. 3). Doppelbürger, die im anderen Staat ihre militärischen Pflichten erfüllt haben, sind hier nicht militärdienstpflichtig — melden müssen sie sich trotzdem, und die Ersatzpflicht bleibt vorbehalten (MG Art. 5 Abs. 1 und 2). Wer im Ausland lebt, ist in Friedenszeiten in der Regel befreit (MG Art. 4 Abs. 1).',
     step2Title: '2 · Orientierungstag, dann Rekrutierung',
@@ -1275,21 +1500,22 @@ export default {
     reminderTitle: 'Zivildienst — Gesuch 3 Monate vor dem nächsten Dienst',
     step4Title: '4 · Erwerbsersatz, Lohn und Kündigungsschutz',
     step4Text: { sie: 'Für jeden besoldeten Militär- und jeden anrechenbaren Zivildiensttag gibt es Erwerbsersatz (EOG Art. 1a Abs. 1 und 2). In der Rekrutenschule beträgt er 25 Prozent des Höchstbetrags der Gesamtentschädigung, in späteren Diensten 80 Prozent des Einkommens vor dem Dienst (EOG Art. 9 Abs. 1, Art. 10 Abs. 1, Art. 16a Abs. 1; Stand 2026). Sie melden den Anspruch bei der Ausgleichskasse an, elektronisch oder mit dem offiziellen Formular, das die Truppe und die Vollzugsstelle für den Zivildienst abgeben (EOG Art. 17 Abs. 1; EOV Art. 15 Abs. 1 und 2). Die Anmeldung erfolgt am Ende des Dienstes; dauert er länger als 30 Tage — etwa die Rekrutenschule —, nach zehn Tagen und dann Ende jedes Kalendermonats (EOV Art. 15 Abs. 3). Während des Dienstes darf der Arbeitgeber nach der Probezeit nicht kündigen, bei mehr als elf Tagen Dienst auch vier Wochen davor und danach nicht (OR Art. 336c Abs. 1 Bst. a).', du: 'Für jeden besoldeten Militär- und jeden anrechenbaren Zivildiensttag gibt es Erwerbsersatz (EOG Art. 1a Abs. 1 und 2). In der Rekrutenschule beträgt er 25 Prozent des Höchstbetrags der Gesamtentschädigung, in späteren Diensten 80 Prozent des Einkommens vor dem Dienst (EOG Art. 9 Abs. 1, Art. 10 Abs. 1, Art. 16a Abs. 1; Stand 2026). Du meldest den Anspruch bei der Ausgleichskasse an, elektronisch oder mit dem offiziellen Formular, das die Truppe und die Vollzugsstelle für den Zivildienst abgeben (EOG Art. 17 Abs. 1; EOV Art. 15 Abs. 1 und 2). Die Anmeldung erfolgt am Ende des Dienstes; dauert er länger als 30 Tage — etwa die Rekrutenschule —, nach zehn Tagen und dann Ende jedes Kalendermonats (EOV Art. 15 Abs. 3). Während des Dienstes darf der Arbeitgeber nach der Probezeit nicht kündigen, bei mehr als elf Tagen Dienst auch vier Wochen davor und danach nicht (OR Art. 336c Abs. 1 Bst. a).' },
-    step4Lohn: { sie: 'Ob der Arbeitgeber während des Dienstes den Lohn weiterzahlt, hängt vom Vertrag und vom Dienstjahr ab; deckt der Erwerbsersatz weniger als vier Fünftel des Lohns, zahlt er für eine beschränkte Zeit die Differenz (OR Art. 324a Abs. 1–4, Art. 324b Abs. 1 und 2). Sind Sie in Ausbildung, läuft die Ausbildungszulage der Eltern weiter, wenn der Dienst höchstens fünf Monate dauert und die Ausbildung direkt danach weitergeht (AHVV Art. 49ter Abs. 3 Bst. b).', du: 'Ob der Arbeitgeber während des Dienstes den Lohn weiterzahlt, hängt vom Vertrag und vom Dienstjahr ab; deckt der Erwerbsersatz weniger als vier Fünftel des Lohns, zahlt er für eine beschränkte Zeit die Differenz (OR Art. 324a Abs. 1–4, Art. 324b Abs. 1 und 2). Bist du in Ausbildung, läuft die Ausbildungszulage der Eltern weiter, wenn der Dienst höchstens fünf Monate dauert und die Ausbildung direkt danach weitergeht (AHVV Art. 49ter Abs. 3 Bst. b).' },
+    step4Lohn: { sie: 'Ob der Arbeitgeber während des Dienstes den Lohn weiterzahlt, hängt vom Vertrag und vom Dienstjahr ab; deckt der Erwerbsersatz weniger als vier Fünftel des Lohns, zahlt er für eine beschränkte Zeit die Differenz bis zu vier Fünfteln (OR Art. 324a Abs. 1–4, Art. 324b Abs. 1 und 2). Sind Sie in Ausbildung, läuft die Ausbildungszulage der Eltern weiter, wenn der Dienst höchstens fünf Monate dauert und die Ausbildung direkt danach weitergeht (FamZV Art. 1 Abs. 1; AHVV Art. 49ter Abs. 3 Bst. b).', du: 'Ob der Arbeitgeber während des Dienstes den Lohn weiterzahlt, hängt vom Vertrag und vom Dienstjahr ab; deckt der Erwerbsersatz weniger als vier Fünftel des Lohns, zahlt er für eine beschränkte Zeit die Differenz bis zu vier Fünfteln (OR Art. 324a Abs. 1–4, Art. 324b Abs. 1 und 2). Bist du in Ausbildung, läuft die Ausbildungszulage der Eltern weiter, wenn der Dienst höchstens fünf Monate dauert und die Ausbildung direkt danach weitergeht (FamZV Art. 1 Abs. 1; AHVV Art. 49ter Abs. 3 Bst. b).' },
     step4LinkJob: 'Arbeitsvertrag im Blick',
     step5Title: '5 · Kein Dienst geleistet? Die Ersatzabgabe',
-    step5Text: { sie: 'Wer seine Dienstpflicht nicht oder nur teilweise leistet — etwa weil er untauglich ist —, zahlt einen Ersatz in Geld (WPEG Art. 1, Art. 2 Abs. 1). Die Pflicht beginnt frühestens im Jahr, in dem Sie 19 werden, und endet spätestens im Jahr, in dem Sie 37 werden (WPEG Art. 3 Abs. 1). Die Abgabe beträgt 3 Franken je 100 Franken des taxpflichtigen Einkommens, mindestens 400 Franken im Jahr (WPEG Art. 13 Abs. 1; Stand 2026). Befreit ist unter anderem, wer wegen einer erheblichen Behinderung unter bestimmten Einkommensgrenzen bleibt oder durch den Dienst gesundheitlich geschädigt wurde (WPEG Art. 4 Abs. 1).', du: 'Wer seine Dienstpflicht nicht oder nur teilweise leistet — etwa weil er untauglich ist —, zahlt einen Ersatz in Geld (WPEG Art. 1, Art. 2 Abs. 1). Die Pflicht beginnt frühestens im Jahr, in dem du 19 wirst, und endet spätestens im Jahr, in dem du 37 wirst (WPEG Art. 3 Abs. 1). Die Abgabe beträgt 3 Franken je 100 Franken des taxpflichtigen Einkommens, mindestens 400 Franken im Jahr (WPEG Art. 13 Abs. 1; Stand 2026). Befreit ist unter anderem, wer wegen einer erheblichen Behinderung unter bestimmten Einkommensgrenzen bleibt oder durch den Dienst gesundheitlich geschädigt wurde (WPEG Art. 4 Abs. 1).' },
+    step5Text: { sie: 'Wer seine Dienstpflicht nicht oder nur teilweise leistet — etwa weil er untauglich ist —, zahlt einen Ersatz in Geld (WPEG Art. 1, Art. 2 Abs. 1). Die Pflicht beginnt frühestens im Jahr, in dem Sie 19 werden, und endet spätestens im Jahr, in dem Sie 37 werden (WPEG Art. 3 Abs. 1). Die Abgabe beträgt 3 Franken je 100 Franken des taxpflichtigen Einkommens, mindestens 400 Franken im Jahr (WPEG Art. 13 Abs. 1; Stand 2026). Für Personen mit einer Behinderung, die nicht befreit sind, halbiert sie sich (WPEG Art. 13 Abs. 2). Besoldete Schutzdiensttage im Zivilschutz werden bei der Berechnung der Ersatzabgabe angerechnet (BZG Art. 41). Befreit ist unter anderem, wer wegen einer erheblichen Behinderung unter bestimmten Einkommensgrenzen bleibt oder durch den Dienst gesundheitlich geschädigt wurde (WPEG Art. 4 Abs. 1).', du: 'Wer seine Dienstpflicht nicht oder nur teilweise leistet — etwa weil er untauglich ist —, zahlt einen Ersatz in Geld (WPEG Art. 1, Art. 2 Abs. 1). Die Pflicht beginnt frühestens im Jahr, in dem du 19 wirst, und endet spätestens im Jahr, in dem du 37 wirst (WPEG Art. 3 Abs. 1). Die Abgabe beträgt 3 Franken je 100 Franken des taxpflichtigen Einkommens, mindestens 400 Franken im Jahr (WPEG Art. 13 Abs. 1; Stand 2026). Für Personen mit einer Behinderung, die nicht befreit sind, halbiert sie sich (WPEG Art. 13 Abs. 2). Besoldete Schutzdiensttage im Zivilschutz werden bei der Berechnung der Ersatzabgabe angerechnet (BZG Art. 41). Befreit ist unter anderem, wer wegen einer erheblichen Behinderung unter bestimmten Einkommensgrenzen bleibt oder durch den Dienst gesundheitlich geschädigt wurde (WPEG Art. 4 Abs. 1).' },
     step5Rueckerstattung: { sie: 'Holen Sie den Dienst später nach und erfüllen die gesamte Dienstpflicht, erhalten Sie die bezahlten Abgaben zurück — auf Antrag mit dem Ausweis über die erfüllte Dienstpflicht oder von Amtes wegen, ohne Zins (WPEG Art. 39 Abs. 1–3 und 6). Der Anspruch verjährt am Ende des fünften Jahres nach der Entlassung aus der Dienstpflicht (WPEG Art. 39 Abs. 5).', du: 'Holst du den Dienst später nach und erfüllst die gesamte Dienstpflicht, erhältst du die bezahlten Abgaben zurück — auf Antrag mit dem Ausweis über die erfüllte Dienstpflicht oder von Amtes wegen, ohne Zins (WPEG Art. 39 Abs. 1–3 und 6). Der Anspruch verjährt am Ende des fünften Jahres nach der Entlassung aus der Dienstpflicht (WPEG Art. 39 Abs. 5).' },
     ersatzLabel: 'Veranlagungsverfügung erhalten am',
-    ersatzHinweis: 'Eine Einsprache muss bis am {date} schriftlich bei der kantonalen Veranlagungsbehörde sein, mit einem bestimmten Antrag und den Tatsachen, die ihn begründen (WPEG Art. 30 Abs. 1 und 2). Das Einspracheverfahren ist kostenfrei (WPEG Art. 30 Abs. 5). Wochenenden und Feiertage rechnen wir nicht ein — früher ist nie falsch.',
+    ersatzHinweis: 'Eine Einsprache muss bis am {date} schriftlich bei der kantonalen Veranlagungsbehörde sein, mit einem bestimmten Antrag und den Tatsachen, die ihn begründen (WPEG Art. 30 Abs. 1 und 2). Das Einspracheverfahren ist kostenfrei (WPEG Art. 30 Abs. 5). Es sind 30 Kalendertage; Wochenenden und Feiertage zählen mit.',
     ersatzVorbei: { sie: 'Die 30 Tage waren am {date} vorbei. Fragen Sie bei der kantonalen Behörde für den Wehrpflichtersatz nach, was noch möglich ist.', du: 'Die 30 Tage waren am {date} vorbei. Frag bei der kantonalen Behörde für den Wehrpflichtersatz nach, was noch möglich ist.' },
     step5Button: 'Termin «Einsprache Wehrpflichtersatz» en il chalender ({date})',
     step5Done: 'Frist im Kalender gespeichert.',
     step5CalendarLink: 'Im Kalender ansehen',
     ersatzReminderTitle: 'Wehrpflichtersatz — Einsprachefrist 30 Tage',
     step5Link: 'Steuern und Einkommen im Blick',
-    footerNote: 'Quai è orientaziun, betg cussegl giuridic. Aufgebote, Formulare und Zuständigkeiten liegen beim Kanton (Kreiskommando) und bei der Vollzugsstelle für den Zivildienst. Sätze und Beträge gelten mit Stand September 2026 und ändern sich — der Erwerbsersatz ab Juli 2027. Dies ist Orientierung, keine Rechtsberatung.',
-    quelle: 'Quellen: [[BV Art. 59|https://www.fedlex.admin.ch/eli/cc/1999/404/de#art_59]], [[MG Art. 7|https://www.fedlex.admin.ch/eli/cc/1995/4093_4093_4093/de#art_7]], [[MG Art. 9|https://www.fedlex.admin.ch/eli/cc/1995/4093_4093_4093/de#art_9]], [[ZDG Art. 1|https://www.fedlex.admin.ch/eli/cc/1996/1445_1445_1445/de#art_1]], [[ZDG Art. 17|https://www.fedlex.admin.ch/eli/cc/1996/1445_1445_1445/de#art_17]], [[EOG Art. 9|https://www.fedlex.admin.ch/eli/cc/1952/1021_1046_1050/de#art_9]], [[OR Art. 336c|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_336_c]], [[WPEG Art. 13|https://www.fedlex.admin.ch/eli/cc/1959/2035_2097_2125/de#art_13]], [[WPEG Art. 30|https://www.fedlex.admin.ch/eli/cc/1959/2035_2097_2125/de#art_30]] (geprüft im September 2026).',
+    // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
+    footerNote: "Quai è orientaziun, betg cussegl giuridic. Aufgebote, Formulare und Zuständigkeiten liegen beim Kanton (Kreiskommando) und bei der Vollzugsstelle für den Zivildienst. Sätze und Beträge gelten mit Stand September 2026 und ändern sich — der Erwerbsersatz ab Juli 2027. Dies ist Orientierung, keine Rechtsberatung.",
+    quelle: 'Quellen: [[BV Art. 59|https://www.fedlex.admin.ch/eli/cc/1999/404/de#art_59]], [[MG Art. 7|https://www.fedlex.admin.ch/eli/cc/1995/4093_4093_4093/de#art_7]], [[MG Art. 9|https://www.fedlex.admin.ch/eli/cc/1995/4093_4093_4093/de#art_9]], [[ZDG Art. 1|https://www.fedlex.admin.ch/eli/cc/1996/1445_1445_1445/de#art_1]], [[ZDG Art. 17|https://www.fedlex.admin.ch/eli/cc/1996/1445_1445_1445/de#art_17]], [[EOG Art. 9|https://www.fedlex.admin.ch/eli/cc/1952/1021_1046_1050/de#art_9]], [[OR Art. 336c|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_336_c]], [[WPEG Art. 13|https://www.fedlex.admin.ch/eli/cc/1959/2035_2097_2125/de#art_13]], [[WPEG Art. 30|https://www.fedlex.admin.ch/eli/cc/1959/2035_2097_2125/de#art_30]] (geprüft im November 2026).',
   },
   // Seiten bündeln, Gruppe E (24.10.2026): Mahnung und Betreibung auf einer Seite.
   rechnungOffen: {
@@ -1340,7 +1566,7 @@ export default {
     step5LinkBudget: 'Guardar il budget', // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
     step5LinkBeratung: 'Chattar ina cussegliaziun da debits', // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
     footerNote: 'Quai è orientaziun, betg cussegl giuridic. In’admoniziun n’è nagina sentenzia e nagina scussiun. Tar debits gida ina cussegliaziun da debits.', // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
-    quelle: 'Funtaunas: [[OR Art. 102|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_102]], [[OR Art. 104|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_104]], [[OR Art. 105|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_105]], [[OR Art. 106|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_106]], [[OR Art. 127|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_127]], [[OR Art. 128|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_128]], [[OR Art. 130|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_130]], [[OR Art. 135|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_135]], [[OR Art. 137|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_137]], [[OR Art. 142|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_142]], [[OR Art. 257d|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_257_d]], [[SchKG Art. 38|https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de#art_38]], [[SchKG Art. 149a|https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de#art_149_a]], [[KVG Art. 64a|https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de#art_64_a]], [[KVV Art. 105a|https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de#art_105_a]], [[KVV Art. 105b|https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de#art_105_b]], [[DBG Art. 2|https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de#art_2]], [[DBG Art. 163|https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de#art_163]], [[DBG Art. 164|https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de#art_164]], [[DBG Art. 166|https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de#art_166]], [[DBG Art. 167|https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de#art_167]], [[schuldeninfo.ch, «Weiterleben mit Schulden» (2011)|https://www.schuldeninfo.ch/files/_documents/stichwoerter/weiterleben_mit_schulden.pdf]], [[OR Art. 85|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_85]], [[SchKG Art. 68|https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de#art_68]], [[OR Art. 86|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_86]], [[SchKG Art. 149|https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de#art_149]], [[StGB Art. 35|https://www.fedlex.admin.ch/eli/cc/54/757_781_799/de#art_35]], [[StGB Art. 79a|https://www.fedlex.admin.ch/eli/cc/54/757_781_799/de#art_79_a]], [[StGB Art. 106|https://www.fedlex.admin.ch/eli/cc/54/757_781_799/de#art_106]], [[K-Tipp Rechtsschutz, «Muss ich die Mahngebühren zahlen?» (2022)|https://www.ktipprechtsschutz.ch/service/ihre-rechte/muss-ich-die-mahngebuehren/]], [[SRF Kassensturz, Inkassogebühren (2025)|https://www.srf.ch/sendungen/kassensturz-espresso/rechtsfragen/kaufrecht/inkassogebuehren-keine-rechnung-bekommen-muss-ich-inkassogebuehren-bezahlen]], [[schuldeninfo.ch (Berner Schuldenberatung), Stichwort «Inkassobüros» (04.2024)|https://www.schuldeninfo.ch/Schulden-ABC.html#inkassob]], [[SchKG Art. 27|https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de#art_27]] (controllà en settember 2026).', // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
+    quelle: "Quellen: [[OR Art. 102|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_102]], [[OR Art. 104|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_104]], [[OR Art. 105|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_105]], [[OR Art. 106|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_106]], [[OR Art. 127|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_127]], [[OR Art. 128|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_128]], [[OR Art. 130|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_130]], [[OR Art. 135|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_135]], [[OR Art. 137|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_137]], [[OR Art. 142|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_142]], [[OR Art. 257d|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_257_d]], [[SchKG Art. 38|https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de#art_38]], [[SchKG Art. 149a|https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de#art_149_a]], [[KVG Art. 64a|https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de#art_64_a]], [[KVV Art. 105a|https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de#art_105_a]], [[KVV Art. 105b|https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de#art_105_b]], [[DBG Art. 2|https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de#art_2]], [[DBG Art. 163|https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de#art_163]], [[DBG Art. 164|https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de#art_164]], [[DBG Art. 166|https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de#art_166]], [[DBG Art. 167|https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de#art_167]], [[schuldeninfo.ch, «Weiterleben mit Schulden» (2011)|https://www.schuldeninfo.ch/files/_documents/stichwoerter/weiterleben_mit_schulden.pdf]], [[OR Art. 85|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_85]], [[SchKG Art. 68|https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de#art_68]], [[OR Art. 86|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_86]], [[SchKG Art. 149|https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de#art_149]], [[StGB Art. 35|https://www.fedlex.admin.ch/eli/cc/54/757_781_799/de#art_35]], [[StGB Art. 79a|https://www.fedlex.admin.ch/eli/cc/54/757_781_799/de#art_79_a]], [[StGB Art. 106|https://www.fedlex.admin.ch/eli/cc/54/757_781_799/de#art_106]], [[K-Tipp Rechtsschutz, «Muss ich die Mahngebühren zahlen?» (2022)|https://www.ktipprechtsschutz.ch/service/ihre-rechte/muss-ich-die-mahngebuehren/]], [[SRF Kassensturz, Inkassogebühren (2025)|https://www.srf.ch/sendungen/kassensturz-espresso/rechtsfragen/kaufrecht/inkassogebuehren-keine-rechnung-bekommen-muss-ich-inkassogebuehren-bezahlen]], [[schuldeninfo.ch (Berner Schuldenberatung), Stichwort «Inkassobüros» (04.2024)|https://www.schuldeninfo.ch/Schulden-ABC.html#inkassob]], [[SchKG Art. 27|https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de#art_27]] (geprüft im September 2026).", // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
   },
   betreibung: {
     // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
@@ -1356,24 +1582,24 @@ export default {
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
     step1Title: { sie: '1 · Restar calm — Vus avais 10 dis', du: '1 · Restar calm — ti has 10 dis' },
     // TODO(rm): provisorisch — deutscher Rückfall nach Fachkorrektur, rm-Fassung fehlt (24.09.2026)
-    step1Text: { sie: 'Mit dem Zahlungsbefehl beginnt eine Frist von 10 Tagen. In dieser Zeit können Sie beim Betreibungsamt „Rechtsvorschlag“ erheben — mündlich am Schalter oder schriftlich, ohne Begründung. Das stoppt die Betreibung vorerst. Stimmt die Forderung am Ende, tragen Sie die Betreibungskosten und allenfalls die Kosten eines Gerichtsverfahrens (SchKG Art. 68).', du: 'Mit dem Zahlungsbefehl beginnt eine Frist von 10 Tagen. In dieser Zeit kannst du beim Betreibungsamt „Rechtsvorschlag“ erheben — mündlich am Schalter oder schriftlich, ohne Begründung. Das stoppt die Betreibung vorerst. Stimmt die Forderung am Ende, trägst du die Betreibungskosten und allenfalls die Kosten eines Gerichtsverfahrens (SchKG Art. 68).' },
+    step1Text: { sie: "Mit dem Zahlungsbefehl beginnt eine Frist von 10 Tagen. In dieser Zeit können Sie beim Betreibungsamt „Rechtsvorschlag“ erheben — mündlich am Schalter oder schriftlich, ohne Begründung. Das stoppt die Betreibung vorerst. Stimmt die Forderung am Ende, tragen Sie die Betreibungskosten (Bundesgesetz über Schuldbetreibung und Konkurs, SchKG Art. 68) und allenfalls die Prozesskosten, also Gerichtskosten und eine Entschädigung an die Gegenseite (Zivilprozessordnung, ZPO Art. 106).", du: "Mit dem Zahlungsbefehl beginnt eine Frist von 10 Tagen. In dieser Zeit kannst du beim Betreibungsamt „Rechtsvorschlag“ erheben — mündlich am Schalter oder schriftlich, ohne Begründung. Das stoppt die Betreibung vorerst. Stimmt die Forderung am Ende, trägst du die Betreibungskosten (Bundesgesetz über Schuldbetreibung und Konkurs, SchKG Art. 68) und allenfalls die Prozesskosten, also Gerichtskosten und eine Entschädigung an die Gegenseite (Zivilprozessordnung, ZPO Art. 106)." },
     step1Button: 'Termin «Far opposiziun» en il chalender ({date})',
     step1Done: 'Termin memorisà en il chalender.',
     step1CalendarLink: 'Guardar en il chalender',
     reminderTitle: 'Far opposiziun — termin da 10 dis',
     step2Title: '2 · È la pretensiun correcta?',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
-    step2Text: { sie: 'Sche la pretensiun è fundada, pudais Vus pajar u concordar ina pajaglia a tariffas cul crediturus — quai è savens pussaivel. Sch’ella è dal tut u per part nungiustifitgada, faschais Vus opposiziun; lura sto il crediturus cumprovar la pretensiun avant dretgira. Mantegnai la survista da las pretensiuns avertas.', du: 'Sche la pretensiun è fundada, pos ti pajar u concordar ina pajaglia a tariffas cul crediturus — quai è savens pussaivel. Sch’ella è dal tut u per part nungiustifitgada, fas ti opposiziun; lura sto il crediturus cumprovar la pretensiun avant dretgira. Mantegna la survista da las pretensiuns avertas.' },
+    step2Text: {"sie": "Ist die Forderung berechtigt, können Sie zahlen oder mit der Gläubigerseite eine Ratenzahlung vereinbaren — das ist oft möglich. Ist sie ganz oder teilweise unberechtigt, erheben Sie Rechtsvorschlag; bestreiten Sie nur einen Teil, nennen Sie den bestrittenen Betrag (SchKG Art. 74 Abs. 2). Danach muss die Gläubigerseite handeln, um die Betreibung fortzusetzen. Liegt eine unterschriebene Schuldanerkennung vor, kann sie beim Gericht die provisorische Rechtsöffnung verlangen (SchKG Art. 82); erteilt das Gericht sie, müssen Sie innert 20 Tagen nach dem Entscheid selbst klagen (Aberkennungsklage, SchKG Art. 83 Abs. 2), wenn Sie die Forderung weiter bestreiten. Bei Forderungen von Behörden und aus der Grundversicherung der Krankenkasse genügt oft eine Verfügung: Die Stelle hebt den Rechtsvorschlag damit selbst auf, oder das Gericht erteilt gestützt darauf die definitive Rechtsöffnung (SchKG Art. 79, 80). Wer die Verfügung bestreitet, muss rechtzeitig Einsprache oder Beschwerde erheben. Erheben Sie keinen Rechtsvorschlag, kann die Gläubigerseite frühestens 20 Tage nach der Zustellung des Zahlungsbefehls die Fortsetzung verlangen (SchKG Art. 88 Abs. 1); dann folgt in der Regel die Pfändung (wer im Handelsregister eingetragen ist, erhält meist eine Konkursandrohung). Wer zahlt, bittet die Gläubigerseite am besten, die Betreibung zurückzuziehen — sonst bleibt sie im Register sichtbar. Behalten Sie den Überblick über offene Forderungen.", "du": "Ist die Forderung berechtigt, kannst du zahlen oder mit der Gläubigerseite eine Ratenzahlung vereinbaren — das ist oft möglich. Ist sie ganz oder teilweise unberechtigt, erhebst du Rechtsvorschlag; bestreitest du nur einen Teil, nenn den bestrittenen Betrag (SchKG Art. 74 Abs. 2). Danach muss die Gläubigerseite handeln, um die Betreibung fortzusetzen. Liegt eine unterschriebene Schuldanerkennung vor, kann sie beim Gericht die provisorische Rechtsöffnung verlangen (SchKG Art. 82); erteilt das Gericht sie, musst du innert 20 Tagen nach dem Entscheid selbst klagen (Aberkennungsklage, SchKG Art. 83 Abs. 2), wenn du die Forderung weiter bestreitest. Bei Forderungen von Behörden und aus der Grundversicherung der Krankenkasse genügt oft eine Verfügung: Die Stelle hebt den Rechtsvorschlag damit selbst auf, oder das Gericht erteilt gestützt darauf die definitive Rechtsöffnung (SchKG Art. 79, 80). Wer die Verfügung bestreitet, muss rechtzeitig Einsprache oder Beschwerde erheben. Erhebst du keinen Rechtsvorschlag, kann die Gläubigerseite frühestens 20 Tage nach der Zustellung des Zahlungsbefehls die Fortsetzung verlangen (SchKG Art. 88 Abs. 1); dann folgt in der Regel die Pfändung (wer im Handelsregister eingetragen ist, erhält meist eine Konkursandrohung). Wer zahlt, bittet die Gläubigerseite am besten, die Betreibung zurückzuziehen — sonst bleibt sie im Register sichtbar. Behalte den Überblick über offene Forderungen."}, // TODO(rm): Sinnfehler in der rm-Fassung (Sprach-Prüfung 10.11.2026), deutsch bis zur Gegenlese
     step2Link: 'Ordinar las debitas',
     step2LinkMahnung: 'Anc nagin cumond da pajament, pir in’admoniziun? Admoniziun retschavida', // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
     step3Title: '3 · Proteger il budget & tschertgar cussegl',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
-    step3Text: { sie: 'Voss minimum existenzial è protegì e na po betg vegnir pegnerà. La cussegliaziun da debitas è gratuita e confidenziala — ella gida a chattar ina via avant che la scussiun vegn in attest da mancanza da bains. Pli baud, dapli spazi. Sche l’indebitament vegn ina situaziun persistenta, n’essas Vus betg sulet — il stadi da vita «indebità u en scussiun» rimna ulteriurs sustegns (agid social, relasch da taglia) cun calma en in lieu.', du: 'Tes minimum existenzial è protegì e na po betg vegnir pegnerà. La cussegliaziun da debitas è gratuita e confidenziala — ella gida a chattar ina via avant che la scussiun vegn in attest da mancanza da bains. Pli baud, dapli spazi. Sche l’indebitament vegn ina situaziun persistenta, n’es ti betg sulet — il stadi da vita «indebità u en scussiun» rimna ulteriurs sustegns (agid social, relasch da taglia) cun calma en in lieu.' },
+    step3Text: { sie: "Tar in pegnerament dal salari As resta il minimum existenzial tenor il dretg da scussiun (SchKG Art. 93). Spargns pon vegnir pegnerads; betg pegnerabels èn tranter auter objects indispensabels d’utilisaziun persunala, agid social, rentas AVS/AI e prestaziuns cumplementaras (SchKG Art. 92). Quest minimum existenzial fixescha l’uffizi da scussiun tenor directivas chantunalas — el n’è betg la medema cifra sco il basegn fundamental en il budget. La cussegliaziun da debitas è gratuita e confidenziala — ella gida a chattar ina via avant che la scussiun daventa in attest da perdita. Pli baud, dapli spazi. Sche l’indebitament daventa ina situaziun persistenta, n’essas Vus betg sulet — il stadi da vita «indebità u en scussiun» rimna ulteriurs sustegns (agid social, relasch da taglia) cun calma en in lieu.", du: "Tar in pegnerament dal salari ta resta il minimum existenzial tenor il dretg da scussiun (SchKG Art. 93). Spargns pon vegnir pegnerads; betg pegnerabels èn tranter auter objects indispensabels d’utilisaziun persunala, agid social, rentas AVS/AI e prestaziuns cumplementaras (SchKG Art. 92). Quest minimum existenzial fixescha l’uffizi da scussiun tenor directivas chantunalas — el n’è betg la medema cifra sco il basegn fundamental en il budget. La cussegliaziun da debitas è gratuita e confidenziala — ella gida a chattar ina via avant che la scussiun daventa in attest da perdita. Pli baud, dapli spazi. Sche l’indebitament daventa ina situaziun persistenta, n’es ti betg sulet — il stadi da vita «indebità u en scussiun» rimna ulteriurs sustegns (agid social, relasch da taglia) cun calma en in lieu." },
     step3Link: 'Guardar il budget',
     step3LinkSituation: 'Guardar la situaziun «indebità u en scussiun»',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
     // TODO(rm): provisorisch — deutscher Rückfall nach Fachkorrektur, rm-Fassung fehlt (24.09.2026)
-    footerNote: { sie: 'Eine Betreibung ist kein Strafregister-Eintrag. Dritte sehen sie im Auszug bis fünf Jahre nach Abschluss des Verfahrens (SchKG Art. 8a Abs. 4). Haben Sie Rechtsvorschlag erhoben, können Sie frühestens drei Monate nach Zustellung des Zahlungsbefehls verlangen, dass sie Dritten nicht mehr gezeigt wird — ausser der Gläubiger weist innert 20 Tagen nach, dass er ein Verfahren eingeleitet hat (Art. 8a Abs. 3). Quai è orientaziun, betg cussegl giuridic.', du: 'Eine Betreibung ist kein Strafregister-Eintrag. Dritte sehen sie im Auszug bis fünf Jahre nach Abschluss des Verfahrens (SchKG Art. 8a Abs. 4). Hast du Rechtsvorschlag erhoben, kannst du frühestens drei Monate nach Zustellung des Zahlungsbefehls verlangen, dass sie Dritten nicht mehr gezeigt wird — ausser der Gläubiger weist innert 20 Tagen nach, dass er ein Verfahren eingeleitet hat (Art. 8a Abs. 3). Quai è orientaziun, betg cussegl giuridic.' },
+    footerNote: { sie: "Ina scussiun n’è nagina inscripziun en il register penal. Terzas persunas la vesan en l’extract fin tschintg onns suenter la fin da la procedura (SchKG Art. 8a al. 4). Sche Vus avais fatg opposiziun, pudais Vus pretender il pli baud trais mais suenter la notificaziun dal cumond da pajament, ch’ella na vegnia betg pli mussada a terzas persunas — auter che sche la vart creditura cumprova entaifer 20 dis ch’ella ha inizià ina procedura (Art. 8a al. 3). Quai è orientaziun, betg cussegl giuridic.", du: "Ina scussiun n’è nagina inscripziun en il register penal. Terzas persunas la vesan en l’extract fin tschintg onns suenter la fin da la procedura (SchKG Art. 8a al. 4). Sche ti has fatg opposiziun, pos ti pretender il pli baud trais mais suenter la notificaziun dal cumond da pajament, ch’ella na vegnia betg pli mussada a terzas persunas — auter che sche la vart creditura cumprova entaifer 20 dis ch’ella ha inizià ina procedura (Art. 8a al. 3). Quai è orientaziun, betg cussegl giuridic." },
   },
   pensionierung: {
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
@@ -1384,18 +1610,18 @@ export default {
     step1Title: '1 · Dumandar la renta AVS',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
     // TODO(rm): provisorisch — deutscher Rückfall nach Fachkorrektur, rm-Fassung fehlt (24.09.2026)
-    step1Text: { sie: 'Die AHV-Rente kommt nicht automatisch — Sie müssen sie bei Ihrer Ausgleichskasse anmelden, etwa drei bis vier Monate vor der Pensionierung (Merkblatt 3.01). Das Referenzalter ist 65 Jahre; für Frauen der Jahrgänge 1961 bis 1963 liegt es wegen der Übergangsregelung etwas tiefer. Ein Vorbezug ist möglich, kürzt die Rente aber lebenslang.', du: 'Die AHV-Rente kommt nicht automatisch — du musst sie bei deiner Ausgleichskasse anmelden, etwa drei bis vier Monate vor der Pensionierung (Merkblatt 3.01). Das Referenzalter ist 65 Jahre; für Frauen der Jahrgänge 1961 bis 1963 liegt es wegen der Übergangsregelung etwas tiefer. Ein Vorbezug ist möglich, kürzt die Rente aber lebenslang.' },
+    step1Text: { sie: 'Die AHV-Rente kommt nicht automatisch — Sie müssen sie bei Ihrer Ausgleichskasse anmelden, etwa drei bis vier Monate vor der Pensionierung (Merkblatt 3.01). Das Referenzalter ist 65 Jahre; für Frauen der Jahrgänge 1961 bis 1963 liegt es wegen der Übergangsregelung etwas tiefer. Ein Vorbezug ist ab 63 möglich, für Frauen der Jahrgänge 1961 bis 1969 ab 62, und kürzt die Rente in der Regel lebenslang. Er gilt nur für die Zukunft: Melden Sie ihn spätestens im Monat vor dem gewünschten Beginn an, rückwirkend geht es nicht (AHVG Art. 40, Merkblatt 3.04). Einen Aufschub erklären Sie innert eines Jahres nach Erreichen des Referenzalters mit dem amtlichen Formular (AHVV Art. 55quater, Merkblatt 3.04).', du: 'Die AHV-Rente kommt nicht automatisch — du musst sie bei deiner Ausgleichskasse anmelden, etwa drei bis vier Monate vor der Pensionierung (Merkblatt 3.01). Das Referenzalter ist 65 Jahre; für Frauen der Jahrgänge 1961 bis 1963 liegt es wegen der Übergangsregelung etwas tiefer. Ein Vorbezug ist ab 63 möglich, für Frauen der Jahrgänge 1961 bis 1969 ab 62, und kürzt die Rente in der Regel lebenslang. Er gilt nur für die Zukunft: Melde ihn spätestens im Monat vor dem gewünschten Beginn an, rückwirkend geht es nicht (AHVG Art. 40, Merkblatt 3.04). Einen Aufschub erklärst du innert eines Jahres nach Erreichen des Referenzalters mit dem amtlichen Formular (AHVV Art. 55quater, Merkblatt 3.04).' },
     step1Button: 'Termin «S’annunziar a l’AVS» en il chalender ({date})',
     step1Done: 'Termin memorisà en il chalender.',
     step1CalendarLink: 'Guardar en il chalender',
     reminderTitle: 'Dumandar la renta AVS — a temp avant il pensiunament',
     step1Link: 'Guardar la prevenziun',
     step2Title: '2 · Cassa da pensiun: renta u chapital',
-    step2Text: 'Per tes avair da la cassa da pensiun tscherndas ti tranter ina renta per la vita, in retrair dal chapital u ina maschaida. La decisiun è definitiva ed impurtanta fiscalmain — e savens da dumandar mais ordavant. Lascha ta cussegliar baud.',
+    step2Text: { sie: 'Per Voss avair da la cassa da pensiun tschernais Vus tranter renta e chapital. Tenor lescha pudais Vus pretender in quart sco chapital; dapli u tut mo, sche il reglament da Vossa cassa prevesa quai. Il reglament po fixar in termin d’annunzia per mintga retratga da chapital; controllai el baud. Sche Vus essas maridà u vivais en in partenadi registrà, dovra il retrair dal chapital il consentiment en scrit (BVG Art. 37, 37a). La decisiun è definitiva ed impurtanta fiscalmain. Laschai As cussegliar baud.', du: 'Per tes avair da la cassa da pensiun tscherndas ti tranter renta e chapital. Tenor lescha pos ti pretender in quart sco chapital; dapli u tut mo, sche il reglament da tia cassa prevesa quai. Il reglament po fixar in termin d’annunzia per mintga retratga da chapital; controllescha el baud. Sche ti es maridà u vivas en in partenadi registrà, dovra il retrair dal chapital il consentiment en scrit (BVG Art. 37, 37a). La decisiun è definitiva ed impurtanta fiscalmain. Lascha ta cussegliar baud.' },
     step2Link: 'Guardar la prevenziun',
     step3Title: '3 · Retrair il 3. pilaster',
     // TODO(rm): provisorisch — deutscher Rückfall nach Fachkorrektur, rm-Fassung fehlt (24.09.2026)
-    step3Text: 'Das Guthaben der Säule 3a wird mit dem Referenzalter fällig; beziehen lässt es sich frühestens fünf Jahre vorher, bei weiterer Erwerbstätigkeit bis fünf Jahre später (BVV 3 Art. 3). Kapitalbezüge werden je Steuerjahr besteuert, bei Verheirateten zusammen (DBG Art. 9, 38) — mehrere Konten in verschiedenen Jahren zu beziehen kann darum Steuern sparen. Die kantonale Praxis vorher beim Steueramt prüfen.',
+    step3Text: 'Das Guthaben der Säule 3a wird mit dem Referenzalter fällig; beziehen lässt es sich frühestens fünf Jahre vorher, bei weiterer Erwerbstätigkeit bis fünf Jahre später (BVV 3 Art. 3). Kapitalbezüge werden je Steuerjahr besteuert, bei Verheirateten zusammen; mehrere Konten in verschiedenen Jahren zu beziehen kann darum Steuern sparen (DBG Art. 9, 38). Die kantonale Praxis vorher beim Steueramt prüfen.',
     step3Link: 'Guardar la prevenziun',
     step4Title: '4 · Verifitgar las prestaziuns cumplementaras',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
@@ -1416,7 +1642,7 @@ export default {
     // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
     fristVorbei: 'Die drei Monate sind am {date} abgelaufen. Trotzdem sofort versichern: Die Deckung beginnt dann mit dem Beitritt, und die Kasse kann einen Prämienzuschlag verlangen (KVG Art. 5).',
     // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
-    fristHinweis: 'Die drei Monate enden am {date} (KVG Art. 3). Bis dahin versichert, gilt die Deckung rückwirkend.',
+    fristHinweis: 'Die drei Monate enden am {date} (KVG Art. 3 und 5). Bis dahin versichert, gilt die Deckung rückwirkend.',
     // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
     fristLabel: 'Zuzug in die Schweiz (Wohnsitznahme)',
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
@@ -1424,10 +1650,10 @@ export default {
     title: 'Cassa da malsauns per l’emprima giada',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
     // TODO(rm): provisorisch — deutscher Rückfall nach Fachkorrektur, rm-Fassung fehlt (24.09.2026)
-    intro: { sie: 'Neu in der Schweiz? Die Grundversicherung ist Pflicht — Sie haben drei Monate Zeit und freie Wahl (KVG Art. 3). Waren Sie schon als Kind versichert, läuft Ihre Versicherung einfach weiter; eine neue Frist gibt es nicht, wechseln können Sie zu den üblichen Terminen. Hier der ruhige Überblick: zuerst die Frist, dann Kasse, Franchise und eine mögliche Verbilligung.', du: 'Neu in der Schweiz? Die Grundversicherung ist Pflicht — du hast drei Monate Zeit und freie Wahl (KVG Art. 3). Warst du schon als Kind versichert, läuft deine Versicherung einfach weiter; eine neue Frist gibt es nicht, wechseln kannst du zu den üblichen Terminen. Hier der ruhige Überblick: zuerst die Frist, dann Kasse, Franchise und eine mögliche Verbilligung.' },
+    intro: { sie: 'Neu in der Schweiz? Die Grundversicherung ist Pflicht — Sie haben drei Monate Zeit und freie Wahl (KVG Art. 3). Waren Sie schon als Kind versichert, läuft Ihre Versicherung einfach weiter; eine neue Frist gibt es nicht, wechseln können Sie zu den üblichen Terminen. Die Schritte: zuerst die Frist, dann Krankenkasse, Franchise und eine mögliche Prämienverbilligung.', du: 'Neu in der Schweiz? Die Grundversicherung ist Pflicht — du hast drei Monate Zeit und freie Wahl (KVG Art. 3). Warst du schon als Kind versichert, läuft deine Versicherung einfach weiter; eine neue Frist gibt es nicht, wechseln kannst du zu den üblichen Terminen. Die Schritte: zuerst die Frist, dann Krankenkasse, Franchise und eine mögliche Prämienverbilligung.' },
     step1Title: '1 · S’assicurar entaifer 3 mais',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
-    step1Text: { sie: 'Tgi che vegn en Svizra sto far ina assicuranza da malsauns entaifer trais mais. Sche Vus As annunziais a temp, vala la cuvretga retroactivamain dapi l’emprim di — naginas largias. Sche Vus emblidais il termin, vegn attribuida ina cassa, cun eventuals supplements.', du: 'Tgi che vegn en Svizra sto far ina assicuranza da malsauns entaifer trais mais. Sche ti t’annunzias a temp, vala la cuvretga retroactivamain dapi l’emprim di — naginas largias. Sche ti emblidas il termin, vegn attribuida ina cassa, cun eventuals supplements.' },
+    step1Text: { sie: 'Tgi che vegn en Svizra sto far ina assicuranza da malsauns entaifer trais mais. Sche Vus faschais l’assicuranza a temp, vala la cuvretga retroactivamain: dapi l’arrivada; per persunas estras cun ina permissiun dapi l’annunzia tar la vischnanca, ed ils trais mais quintan a partir da questa annunzia. Cun ina permissiun da curta durada sut trais mais ed ina plazza da lavur vala l’obligaziun dapi l’entrada en Svizra, auter che cun ina protecziun equivalenta per tractaments en Svizra. Tgi che fa l’assicuranza memia tard, è assicurà pir a partir da quel mument. Sch’il retard n’è betg perstgisabel, vegn vitiers in supplement da premia da 30 fin 50 pertschient, per la dubla durada dal retard, maximalmain tschintg onns; damain en ina situaziun da basegn, e nagin sche l’agid social paja las premias (KVG Art. 3 und 5, KVV Art. 7 und 8).', du: 'Tgi che vegn en Svizra sto far ina assicuranza da malsauns entaifer trais mais. Sche ti fas l’assicuranza a temp, vala la cuvretga retroactivamain: dapi l’arrivada; per persunas estras cun ina permissiun dapi l’annunzia tar la vischnanca, ed ils trais mais quintan a partir da questa annunzia. Cun ina permissiun da curta durada sut trais mais ed ina plazza da lavur vala l’obligaziun dapi l’entrada en Svizra, auter che cun ina protecziun equivalenta per tractaments en Svizra. Tgi che fa l’assicuranza memia tard, è assicurà pir a partir da quel mument. Sch’il retard n’è betg perstgisabel, vegn vitiers in supplement da premia da 30 fin 50 pertschient, per la dubla durada dal retard, maximalmain tschintg onns; damain en ina situaziun da basegn, e nagin sche l’agid social paja las premias (KVG Art. 3 und 5, KVV Art. 7 und 8).' },
     step1Button: 'Termin «Far l’assicuranza» en il chalender ({date})',
     step1Done: 'Termin memorisà en il chalender.',
     step1CalendarLink: 'Guardar en il chalender',
@@ -1437,7 +1663,7 @@ export default {
     step2Text: { sie: 'L’assicuranza da basa è tenor lescha la medema dapertut — las prestaziuns èn identicas, mo la premia ed il servetsch sa differenzieschan. Vus avais libra tscherna, e nagina cassa dastga As refusar per l’assicuranza da basa (obligaziun d’admissiun).', du: 'L’assicuranza da basa è tenor lescha la medema dapertut — las prestaziuns èn identicas, mo la premia ed il servetsch sa differenzieschan. Ti has libra tscherna, e nagina cassa dastga ta refusar per l’assicuranza da basa (obligaziun d’admissiun).' },
     step2Link: 'Cumparar las premias',
     step3Title: '3 · Franchisa e cuvretga d’accidents',
-    step3Text: 'Tscherna tia franchisa (pli auta = premia pli bassa, ma dapli a tia donda en cas da malsogna). Sche ti lavuras main che 8 uras l’emna tar il medem patrun, u na lavuras betg, stos ti includer l’accident en tia assicuranza da malsauns.',
+    step3Text: { sie: 'Tschernai Vus Vossa franchisa (pli auta = premia pli bassa, ma dapli custs agens en cas da malsogna). Sche Vus lavurais main che 8 uras l’emna tar la medema patruna u il medem patrun, u essas Vus independent·a u senza plazza e senza daners da di da l’assicuranza da dischoccupaziun, stuais Vus includer l’accident en Vossa assicuranza da malsauns (UVV Art. 13, KVG Art. 8).', du: 'Tscherna tia franchisa (pli auta = premia pli bassa, ma dapli custs agens en cas da malsogna). Sche ti lavuras main che 8 uras l’emna tar la medema patruna u il medem patrun, u es ti independent·a u senza plazza e senza daners da di da l’assicuranza da dischoccupaziun, stos ti includer l’accident en tia assicuranza da malsauns (UVV Art. 13, KVG Art. 8).' },
     step3LinkFranchise: 'Cumparar las franchisas',
     step3LinkUk: 'Accident u malsogna — tge che conta',
     step4Title: '4 · Verifitgar la reducziun da premias',
@@ -1455,7 +1681,7 @@ export default {
     // TODO(rm): DE-Fallback — Sie-Fassung aus de übernommen (K124, 24.09.2026)
     title: { sie: 'Ihr Tresor ist gesperrt', du: 'Dein Tresor ist gesperrt' },
     // TODO(rm): DE-Fallback — Sie-Fassung aus de übernommen (K124, 24.09.2026)
-    intro: { sie: 'Geben Sie Ihre Passphrase ein, um Ihre Unterlagen zu entsperren. Die Unterlagen werden nur auf diesem Gerät entschlüsselt.', du: 'Gib deine Passphrase ein, um deine Unterlagen zu entsperren. Sie werden nur auf diesem Gerät entschlüsselt.' },
+    intro: { sie: 'Geben Sie Ihre Passphrase ein, um Ihre Unterlagen zu entsperren. Die Unterlagen werden nur auf diesem Gerät entschlüsselt.', du: "Gib deine Passphrase ein, um deine Unterlagen zu entsperren. Die Unterlagen werden nur auf diesem Gerät entschlüsselt." },
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
     passphraseLabel: 'Passphrase',
     // TODO(rm): DE-Fallback — Sie-Fassung aus de übernommen (K124, 24.09.2026)
@@ -1485,19 +1711,19 @@ export default {
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
     quelle: 'Quellen: [[KVG Art. 7|https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de#art_7]] (geprüft im September 2026).',
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-    checkIntro: 'Ein tieferer Preis allein ist noch kein Wechselgrund. Kurz innehalten — passt der Wechsel wirklich?',
+    checkIntro: 'Ein tieferer Preis allein ist noch kein Wechselgrund. Passt der Wechsel wirklich?',
     // TODO(rm): DE-Fallback — Sie-Fassung aus de übernommen (K124, 24.09.2026)
     checkPoint1: { sie: 'Die Grundversicherung deckt bei allen Kassen gesetzlich dieselben Leistungen. Ein Wechsel ändert Ihre Deckung nicht und unterbricht keine laufende Behandlung.', du: 'Die Grundversicherung deckt bei allen Kassen gesetzlich dieselben Leistungen. Ein Wechsel ändert deine Deckung nicht und unterbricht keine laufende Behandlung.' },
     // TODO(rm): DE-Fallback — Sie-Fassung aus de übernommen (K124, 24.09.2026)
     checkPoint2: { sie: 'Ein tieferer Preis hängt oft an einem Sparmodell (Hausarzt, Telmedizin, HMO) oder einer höheren Franchise. Passt das zu Ihrem Alltag?', du: 'Ein tieferer Preis hängt oft an einem Sparmodell (Hausarzt, Telmedizin, HMO) oder einer höheren Franchise. Passt das zu deinem Alltag?' },
     // TODO(rm): DE-Fallback — Sie-Fassung aus de übernommen (K124, 24.09.2026)
-    checkPoint3: { sie: 'Die Zusatzversicherung ist getrennt und nicht garantiert. Kündigen Sie sie nie vorschnell mit — prüfen Sie sie zuerst.', du: 'Die Zusatzversicherung ist getrennt und nicht garantiert. Kündige sie nie vorschnell mit — prüfe sie zuerst.' },
+    checkPoint3: { sie: 'Die Zusatzversicherung ist getrennt und nicht garantiert. Kündigen Sie die Zusatzversicherung nicht mit — prüfen Sie sie zuerst.', du: 'Die Zusatzversicherung ist getrennt und nicht garantiert. Kündige die Zusatzversicherung nicht mit — prüfe sie zuerst.' },
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
     checkZusatzLink: 'Zusatzversicherung zuerst prüfen',
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
     title: 'Krankenkasse wechseln',
     // TODO(rm): DE-Fallback — Sie-Fassung aus de übernommen (K124, 24.09.2026)
-    intro: { sie: 'Ein ruhiger Weg in vier Schritten — vergleichen, neue Kasse wählen, kündigen, Frist sichern. Sie müssen nichts auf einmal entscheiden.', du: 'Ein ruhiger Weg in vier Schritten — vergleichen, neue Kasse wählen, kündigen, Frist sichern. Du musst nichts auf einmal entscheiden.' },
+    intro: { sie: 'Vier Schritte: vergleichen, neue Kasse wählen, kündigen, Frist notieren. Sie müssen nichts auf einmal entscheiden.', du: 'Vier Schritte: vergleichen, neue Kasse wählen, kündigen, Frist notieren. Du musst nichts auf einmal entscheiden.' },
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
     step1Title: '1 · Lohnt sich der Wechsel?',
     // TODO(rm): DE-Fallback — Sie-Fassung aus de übernommen (K124, 24.09.2026)
@@ -1534,7 +1760,7 @@ export default {
     step4Title: '4 · Frist sichern',
     // TODO(rm): DE-Fallback — Sie-Fassung aus de übernommen (K124, 24.09.2026)
     // TODO(rm): provisorisch — deutscher Rückfall nach Fachkorrektur, rm-Fassung fehlt (24.09.2026)
-    step4Text: { sie: 'Nach der Mitteilung der neuen Prämie muss die Kündigung bis 30. November {year} bei der alten Kasse eingegangen sein (KVG Art. 7 Abs. 2); fällt der Tag auf einen Samstag, Sonntag oder Feiertag, am letzten Arbeitstag davor (BAG). Legen Sie sich die Frist in den Kalender.', du: 'Nach der Mitteilung der neuen Prämie muss die Kündigung bis 30. November {year} bei der alten Kasse eingegangen sein (KVG Art. 7 Abs. 2); fällt der Tag auf einen Samstag, Sonntag oder Feiertag, am letzten Arbeitstag davor (BAG). Leg dir die Frist in den Kalender.' },
+    step4Text: { sie: 'Nach der Mitteilung der neuen Prämie muss die Kündigung bis 30. November {year} bei der alten Kasse eingegangen sein; fällt der Tag auf einen Samstag, Sonntag oder Feiertag, am letzten Arbeitstag davor. Ein Einschreiben, das bei der Post zur Abholung liegt, gilt erst beim Abholen als eingegangen: Schicken Sie die Kündigung darum früh genug ab und legen Sie sich die Frist in den Kalender (KVG Art. 7 Abs. 2; BAG, priminfo.admin.ch).', du: 'Nach der Mitteilung der neuen Prämie muss die Kündigung bis 30. November {year} bei der alten Kasse eingegangen sein; fällt der Tag auf einen Samstag, Sonntag oder Feiertag, am letzten Arbeitstag davor. Ein Einschreiben, das bei der Post zur Abholung liegt, gilt erst beim Abholen als eingegangen: Schick die Kündigung darum früh genug ab und leg dir die Frist in den Kalender (KVG Art. 7 Abs. 2; BAG, priminfo.admin.ch).' },
     step4Button: 'Termin «Desdir la cassa da malsauns» en il chalender ({date})',
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
     step4Done: 'Im Kalender notiert.',
@@ -1548,7 +1774,7 @@ export default {
     reminderNotes: 'Kündigung der Grundversicherung nach der Prämienmitteilung: Eingang bis 30.11. (KVG Art. 7 Abs. 2). Erst kündigen, wenn die neue Kasse die Aufnahme bestätigt hat (ausser die neue Kasse übernimmt den Wechsel).',
     // TODO(rm): DE-Fallback — Sie-Fassung aus de übernommen (K124, 24.09.2026)
     // TODO(rm): provisorisch — deutscher Rückfall nach Fachkorrektur, rm-Fassung fehlt (24.09.2026)
-    specialRight: { sie: 'Sonderkündigungsrecht: Nach der Mitteilung der neuen Prämie können Sie mit einer Frist von einem Monat auf das Ende des Monats wechseln, bevor die neue Prämie gilt (KVG Art. 7 Abs. 2) — auch bei Sparmodellen oder höherer Franchise.', du: 'Sonderkündigungsrecht: Nach der Mitteilung der neuen Prämie kannst du mit einer Frist von einem Monat auf das Ende des Monats wechseln, bevor die neue Prämie gilt (KVG Art. 7 Abs. 2) — auch bei Sparmodellen oder höherer Franchise.' },
+    specialRight: { sie: 'Sonderkündigungsrecht: Nach der Mitteilung der neuen Prämie können Sie mit einer Frist von einem Monat auf das Ende des Monats wechseln, bevor die neue Prämie gilt, auch bei Sparmodellen oder höherer Franchise (KVG Art. 7 Abs. 2).', du: 'Sonderkündigungsrecht: Nach der Mitteilung der neuen Prämie kannst du mit einer Frist von einem Monat auf das Ende des Monats wechseln, bevor die neue Prämie gilt, auch bei Sparmodellen oder höherer Franchise (KVG Art. 7 Abs. 2).' },
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
     chosen: 'Gewählt',
     // TODO(rm): DE-Fallback — Sie-Fassung aus de übernommen (K124, 24.09.2026)
@@ -1564,7 +1790,7 @@ export default {
     // TODO(rm): DE-Fallback — Sie-Fassung aus de übernommen (K124, 24.09.2026)
     path3bCaveat: { sie: 'Nicht jede Kasse übernimmt das zuverlässig — lassen Sie sich die Kündigung der alten Kasse schriftlich bestätigen. Selbst kündigen ist immer der sichere Weg.', du: 'Nicht jede Kasse übernimmt das zuverlässig — lass dir die Kündigung der alten Kasse schriftlich bestätigen. Selbst kündigen ist immer der sichere Weg.' },
     // TODO(rm): DE-Fallback — Sie-Fassung aus de übernommen (K124, 24.09.2026)
-    debtNote: { sie: 'Wechseln können Sie nur, wenn Sie bei Ihrer aktuellen Kasse keine offenen Prämien oder Ausstände haben — sonst kann sie den Wechsel blockieren. Offene Beträge zuerst begleichen.', du: 'Wechseln kannst du nur, wenn du bei deiner aktuellen Kasse keine offenen Prämien oder Ausstände hast — sonst kann sie den Wechsel blockieren. Offene Beträge zuerst begleichen.' },
+    debtNote: { sie: 'Offene Prämien verhindern die Kündigung nicht: Kündigen Sie trotzdem fristgerecht. Wirksam wird sie aber nur, wenn alles, was Ihnen bis einen Monat vor Ablauf der Kündigungsfrist gemahnt wurde, bis zum Ablauf der Frist bei der Kasse eingetroffen ist; bei einem Wechsel auf den 1. Januar also bis 31. Dezember. Säumig sind Sie erst ab der Mahnung; Beträge aus der Zeit vor dem 18. Geburtstag zählen nicht (KVG Art. 64a, KVV Art. 105l).', du: 'Offene Prämien verhindern die Kündigung nicht: Kündige trotzdem fristgerecht. Wirksam wird sie aber nur, wenn alles, was dir bis einen Monat vor Ablauf der Kündigungsfrist gemahnt wurde, bis zum Ablauf der Frist bei der Kasse eingetroffen ist; bei einem Wechsel auf den 1. Januar also bis 31. Dezember. Säumig bist du erst ab der Mahnung; Beträge aus der Zeit vor dem 18. Geburtstag zählen nicht (KVG Art. 64a, KVV Art. 105l).' },
   },
   sections: {
     basis: { person: 'Persuna', contact: 'Contact', family: 'Famiglia' },
@@ -1572,7 +1798,7 @@ export default {
     finanzen: { income: 'Entrada', budgetLight: 'Expensas mensialas', obligations: 'Obligaziuns', savings: 'Spargn', assets: 'Facultad e investiziuns', credit: 'Credit', provision: 'Prevenziun', expenses: 'Expensas', budget: 'Budget' },
     versicherungen: { basic: 'Assicuranza da basa', occupational: 'Prevenziun professiunala', additional: 'Ulteriuras assicuranzas', property: 'Assicuranzas da chaussas & da viadi', mobility: 'Mobilitad', social: 'Assicuranza sociala', health: 'Assicuranza da malsognas', pension: 'Prevenziun', other: 'Autras assicuranzas' },
     ausbildung: { education: 'Furmaziun', work: 'Lavur', languages: 'Linguas', job: 'Professiun', employer: 'Patrun' },
-    behoerden: { taxes: 'Taglia', legal: 'Dretgira', representation: 'Represchentanza', tax: 'Taglia', debt: 'Debits' },
+    behoerden: { taxes: 'Taglia', legal: 'Dretgira', representation: 'Represchentanza', tax: 'Taglia', debt: 'Debits', gemeinde: "Vischnanca" },
     notfall: { contact: "Contact d'urgenza", medical: 'Medical', care: 'Tractament medical', provision: 'Prevenziun', contacts: "Contacts d'urgenza", documents: 'Documents' },
   },
 
@@ -1609,7 +1835,7 @@ export default {
     versicherungen: {
       basic: { sie: 'Mintga persuna en Svizra ha ina cassa da malsauns. Qua rimnais Vus las indicaziuns las pli impurtantas.', du: 'Mintga persuna en Svizra ha ina cassa da malsauns. Qua rimnas Ti las indicaziuns las pli impurtantas.' },
       occupational: { sie: 'Vossa cassa da pensiun — ella vegn finanziada ensemen cun Voss patrun e segirescha Vossa vegliadetgna.', du: 'Tia cassa da pensiun — ella vegn finanziada ensemen cun Tes patrun e segirescha Tia vegliadetgna.' },
-      additional: { sie: "LAINF (assicuranza d'accidents): Sco emploià/ada essas Vus assicurà/ada obligatoricamain via il patrun — accidents professiunals e betg professiunals da 8h/emna. ICM (indemnità per cas da malsogna): Betg obligatoric, ma blers patrun han ina. Quant ch’ella paja en cas da malsogna stat en la polizza.", du: "LAINF (assicuranza d'accidents): Sco emploià/ada es Ti assicurà/ada obligatoricamain via il patrun — accidents professiunals e betg professiunals da 8h/emna. ICM (indemnità per cas da malsogna): Betg obligatoric, ma blers patrun han ina. Quant ch’ella paja en cas da malsogna stat en la polizza." },
+      additional: { sie: 'LAINF (assicuranza d\'accidents): Sco emploià/ada essas Vus assicurà/ada obligatoricamain via il patrun cunter accidents professiunals, e da 8 uras l’emna tar il medem patrun er cunter accidents betg professiunals (OAINF art. 13). ICM (indemnità per cas da malsogna): Betg obligatoric, ma blers patrun han ina. Quant ch’ella paja en cas da malsogna stat en la polizza.', du: 'LAINF (assicuranza d\'accidents): Sco emploià/ada es Ti assicurà/ada obligatoricamain via il patrun cunter accidents professiunals, e da 8 uras l’emna tar il medem patrun er cunter accidents betg professiunals (OAINF art. 13). ICM (indemnità per cas da malsogna): Betg obligatoric, ma blers patrun han ina. Quant ch’ella paja en cas da malsogna stat en la polizza.' }, // TODO(rm): Gegenlese Muttersprache (UVV Art. 13, 10.11.)
       // TODO(rm): provisorisch — Gegenlese (F7, 01.11.2026)
       property: 'Ménaschi, viadi, cyber — per il pli facultativas. Il ménaschi po esser obligatoric tenor il chantun.',
       mobility: { sie: "Sche Vus avais in auto: l'assicuranza da vehichel a motor appartegna qua.", du: "Sche Ti has in auto: l'assicuranza da vehichel a motor appartegna qua." },
@@ -1637,7 +1863,7 @@ export default {
       medical: { sie: "Tge medis e forzas da salvament duain savair da Vus en cas d'urgenza.", du: "Tge medis e forzas da salvament duain savair da Tai en cas d'urgenza." },
       care: { sie: "Voss medi da famiglia e Vossa clinica preferida — per che questa infurmaziun saja chattabla cura ch'ella vegn dovrada.", du: "Tes medi da famiglia e Tia clinica preferida — per che questa infurmaziun saja chattabla cura ch'ella vegn dovrada." },
       // TODO(rm): provisorisch — deutscher Rückfall nach Fachkorrektur, rm-Fassung fehlt (25.09.2026)
-      provision: { sie: 'Diese zwei Dokumente schützen Sie und Ihre Angehörigen: Die Patientenverfügung regelt medizinische Entscheide (ZGB Art. 370). Der Vorsorgeauftrag bestimmt, wer für Sie handelt bei Urteilsunfähigkeit (ZGB Art. 360). Der Vorsorgeauftrag muss ganz von Hand geschrieben oder öffentlich beurkundet sein (ZGB Art. 361); für die Patientenverfügung genügt schriftlich, datiert und unterzeichnet — eine Vorlage reicht (ZGB Art. 371). Einmal erledigt — dauerhaft abgelegt.', du: 'Diese zwei Dokumente schützen Dich und Deine Angehörigen: Die Patientenverfügung regelt medizinische Entscheide (ZGB Art. 370). Der Vorsorgeauftrag bestimmt, wer für Dich handelt bei Urteilsunfähigkeit (ZGB Art. 360). Der Vorsorgeauftrag muss ganz von Hand geschrieben oder öffentlich beurkundet sein (ZGB Art. 361); für die Patientenverfügung genügt schriftlich, datiert und unterzeichnet — eine Vorlage reicht (ZGB Art. 371). Einmal erledigt — dauerhaft abgelegt.' },
+      provision: { sie: 'Diese zwei Dokumente schützen Sie und Ihre Angehörigen: Die Patientenverfügung regelt medizinische Entscheide (ZGB Art. 370). Der Vorsorgeauftrag bestimmt, wer für Sie handelt bei Urteilsunfähigkeit (ZGB Art. 360). Der Vorsorgeauftrag muss ganz von Hand geschrieben oder öffentlich beurkundet sein (ZGB Art. 361); für die Patientenverfügung genügt schriftlich, datiert und unterzeichnet — eine Vorlage reicht (ZGB Art. 371). Einmal erledigt — dauerhaft abgelegt.', du: "Diese zwei Dokumente schützen dich und deine Angehörigen: Die Patientenverfügung regelt medizinische Entscheide (ZGB Art. 370). Der Vorsorgeauftrag bestimmt, wer für dich handelt bei Urteilsunfähigkeit (ZGB Art. 360). Der Vorsorgeauftrag muss ganz von Hand geschrieben oder öffentlich beurkundet sein (ZGB Art. 361); für die Patientenverfügung genügt schriftlich, datiert und unterzeichnet — eine Vorlage reicht (ZGB Art. 371). Einmal erledigt — dauerhaft abgelegt." },
       contacts: "Contact d'urgenza e relaziun.",
       documents: "Carta d'organs e certificat da vaccinaziun.",
     },
@@ -1675,7 +1901,12 @@ export default {
     open: 'Avrir',
     edit: 'Modifitgar',
     delete: 'Allontanar',
+    entfernt: 'Allontanà',
+    rueckgaengig: 'Revocar',
+    zurueckgeholt: 'Zurückgeholt', // TODO(rm): übersetzen
     pickDate: 'Tscherner ina data',
+    betraegeVerbergen: 'Zuppar ils imports',
+    betragVerborgen: 'Import zuppà',
     simpleView: 'Vista simpla',
     grayscale: 'Stgala da grisch',
     colorBlind: 'Modus daltonic',
@@ -1733,6 +1964,14 @@ export default {
     settingsDisplay: 'Visualisaziun e lingua',
     settingsTheme: 'Apparientscha',
     settingsAnrede: 'Furma da curtaschia',
+  // TODO(rm): provisorisch — deutsch, Gruppe C (11.11.2026), Übersetzung offen
+    schalterAn: 'An',
+  // TODO(rm): provisorisch — deutsch, Gruppe C (11.11.2026), Übersetzung offen
+    schalterAus: 'Aus',
+  // TODO(rm): provisorisch — deutsch, Gruppe C (11.11.2026), Übersetzung offen
+    settingsDunkel: 'Dunkle Darstellung',
+  // TODO(rm): provisorisch — deutsch, Gruppe C (11.11.2026), Übersetzung offen
+    sicherungAnlegen: 'Sicherung anlegen',
     editPersonalData: 'Modifitgar las datas persunalas',
   },
 
@@ -1837,6 +2076,7 @@ export default {
     quellensteuer: 'Quellensteuer',
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
     wohnunggekuendigt: 'Wohnung gekündigt',
+    mietesteigt: 'Die Miete steigt', // TODO(rm): provisorisch — deutscher Rückfall (21.11.2026)
     selbstaendigkeit: 'Daventar independent',
     heirat: 'Maridaglia u partenariat',
     kind: 'Avair in uffant',
@@ -1892,6 +2132,7 @@ export default {
       quellensteuer: 'Tarifcode, 31. März, Wechsel',
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
       wohnunggekuendigt: 'Anfechten, Erstreckung, 30 Tage',
+      mietesteigt: 'Erhöhung prüfen, Referenzzins, Nebenkosten', // TODO(rm): provisorisch — deutscher Rückfall (21.11.2026)
       selbstaendigkeit: 'AVS, assicuranza, prevenziun, taglias',
       heirat: 'Stadi civil, taglias, prevenziun',
       kind: 'Naschientscha, cassa, supplements, IPG',
@@ -2068,6 +2309,35 @@ export default {
   // TODO(rm): provisorisch — Gegenlese (D1, 06.11.2026)
   erklaerseite: {
     link: 'Co che quai funcziuna, explitgà en detagl (en tudestg)',
+    // TODO(rm): provisorisch — Gegenlese (Ergänzung A, 07.11.2026)
+    karte: 'Co èsi en ils auters chantuns? Tar la charta (en tudestg)',
+    // TODO(rm): provisorisch — Gegenlese (C-A, D-A, 07.11.2026)
+    zumVerstehen: 'Per chapir (paginas en tudestg)',
+    aufDerKarte: 'Sin la charta (en tudestg)',
+    mehrDazu: 'Dapli davart quai (en tudestg):',
+    // TODO(rm): provisorisch — Gegenlese (C + D, 09.11.2026)
+    karteMitKanton: { sie: 'Voss chantun sin la charta (en tudestg)', du: 'Tes chantun sin la charta (en tudestg)' },
+    karteOhneKanton: 'Ils chantuns sin la charta (en tudestg)',
+    imBild: 'Explitgà en in maletg (en tudestg)',
+    laedt: 'Chargiar …',
+    ladeFehler: 'Il maletg n’ha betg pudì vegnir chargià. La pagina cumpletta è cuntanschibla sur la colliaziun sutvart.',
+    karteBeschreibungMit: 'Charta dals 26 chantuns: {titel}. Il chantun {kanton} è marcà cun in ur marcant.',
+    karteBeschreibungOhne: 'Charta dals 26 chantuns: {titel}.',
+    ohneKanton: { sie: 'Sche Vus inditgais Voss chantun en «{bereich}», è el marcà qua.', du: 'Sche ti inditgas tes chantun en «{bereich}», è el marcà qua.' },
+    ganzeSchweiz: 'Tut la Svizra',
+    stufenHinweis: 'Pli stgir munta in dumber pli aut, betg meglier u mender.',
+    stufenHinweisDunkel: 'Pli cler munta in dumber pli aut, betg meglier u mender.',
+    // TODO(rm): provisorisch — Gegenlese (Atlas in den Kapiteln, 16.11.2026)
+    nichtGesichert: 'betg cumprovà, sch\'i è vegnì adattà dapi lura',
+    standJahr: 'Stadi {jahr}',
+    // TODO(rm): provisorisch — Gegenlese (Atlas in den Kapiteln, 16.11.2026)
+    anderesJahr: 'La charta mussa il stadi {jahr}. Survart vegn quintà cun las valurs da l\'onn current, sche quellas èn cumprovadas.',
+    belegWort: 'Funtauna',
+    nochmals: 'Empruvar anc ina giada',
+    karteZeigtErwachsene: { sie: 'La charta mussa creschids a partir da 26 onns. Prima media en Vossa classa da vegliadetgna, medema funtauna:', du: 'La charta mussa creschids a partir da 26 onns. Prima media en tia classa da vegliadetgna, medema funtauna:' },
+    klasseKind: 'Uffants fin 18 onns',
+    klasseJung: 'Giuvenils creschids da 19 fin 25 onns',
+    bewegt: 'Empruvar il maletg animà (en tudestg)',
   },
   dashboard: {
     welcome: 'Chapir ils dretgs. Ordinar quai che spetga.',
@@ -2088,21 +2358,17 @@ export default {
     tierSupporting: { sie: 'Vossa segirezza', du: 'Tia segirezza' },
     tierProtective: { sie: 'Vossa protecziun', du: 'Tia protecziun' },
     toolsAndFeatures: 'Utensils',
-    detailProgress: 'Progress detaglià per chapitel',
     toolsSubtitle: { sie: 'Calculaturs ed agids — independents da Vossas datas da chapitels.', du: 'Calculaturs ed agids — independents da Tes datas da chapitels.' },
     // TODO(rm): provisorisch — Gegenlese (A2 Lebensbereiche, 06.11.2026)
     // A2 (06.11.2026): Zwischentitel der Lebensereignisse, je Lebensbereich (ABLAEUFE.bereich).
-    bereich: { versicherungen: 'Assicuranzas', arbeit: 'Lavur', gesundheit: 'Sanadad', wohnen: 'Abitar', vorsorge: 'Prevenziun', finanzen: 'Daners', familie: 'Famiglia', behoerden: 'Autoritads', person: 'Vita persunala' },
+    bereich: { versicherungen: 'Assicuranzas', arbeit: 'Lavur', gesundheit: 'Sanadad', wohnen: 'Abitar', vorsorge: 'Prevenziun', finanzen: 'Daners', familie: 'Famiglia', behoerden: 'Autoritads', person: 'Vita persunala', bildung: 'Furmaziun', notfall: 'Urgenza' },
     toolGroups: {
-      lebensereignisse: 'Eveniments da vita',
       // TODO(rm): provisorisch — Gegenlese (G1 Ankommen, 05.11.2026)
       ankommen: 'Arrivada en Svizra',
       // TODO(rm): provisorisch — Gegenlese (G2 Mit 18, 06.11.2026)
       mit18: 'Cun 18 onns',
-      money: 'Daners & taglias',
-      insurance: 'Assicuranza & sanadad',
-      documents: 'Documents & autoritads',
-      organize: 'Organisar & profil',
+      // TODO(rm): provisorisch — Gegenlese (Seiten-Architektur, 06.11.2026)
+      klammer: 'Chalender, glista & documents',
     },
     anspruchTitle: 'A tge hai jau dretg?',
     anspruchIntro: 'Savens han ins dretg a dapli. Ina survista calma — senza obligaziun u giudizi.',
@@ -2343,6 +2609,7 @@ export default {
         incomeType: { label: "Tip d'entrada", options: { netto: 'Net (quai che jau retschaiv)', brutto: 'Brut (avant deducziuns)' } },
         dreizehnter: { label: '13avel salari mensil?', options: { no: 'Na', yes: 'Gea' } },
         employer: 'Patrun',
+        workCanton: 'Arbeitsort (Kanton)', // TODO(rm): übersetzen
         employerAddress: 'Adressa dal patrun',
         employmentType: { label: "Tip d'engaschament", options: { employed: 'Emploià/ada', apprentice: 'En emprendissadi', selfEmployed: 'Independent/a', freelance: 'Freelancer', retired: 'Pensiunà/ada' } },
         startDate: 'Cumenzament dal lavur',
@@ -2385,6 +2652,7 @@ export default {
         sideEmployerAddress: 'Per il chau da brev — via, NPA e lieu, sco sin il certificat da salari.',
         sideHoursPerWeek: 'Necessari per la controlla dal salari minimal da l’activitad accessorica: senza uras na po nagin salari per ura vegnir calculà.',
         employerAddress: 'Per brevs al patrun — via, NPA e lieu.',
+        workCanton: { sie: 'Für den Mindestlohn zählt der Kanton, in dem Sie arbeiten. Leer bedeutet: Ihr Wohnkanton.', du: 'Für den Mindestlohn zählt der Kanton, in dem du arbeitest. Leer bedeutet: dein Wohnkanton.' }, // TODO(rm): übersetzen
         taxableIncome: 'Entrada taxabla da la decleraziun da taglia (per onn, suenter deducziuns). Mo per orientaziun — po alimentar il quintader da taglia.',
         familienzulagen: "Incl. supplements d'uffants e supplements da furmaziun. Sche las allocaziuns èn gia cuntegnidas en la paja endatada, betg endatar nagut qua, uschiglio dumbran ellas dubel.", // TODO(rm): provisorisch
         monthlyTax: 'Stimà u tenor quint da taglia.',
@@ -2446,10 +2714,10 @@ export default {
         bvgInsurer: 'Cassa da pensiun',
         bvgBalance: 'Avair LPP actual CHF',
         // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-        uvg: { label: 'Assicuranza LAINF', options: { yes: 'Gea', employer: 'Via il patrun', private: 'Privat', none: 'Nagina' } },
+        uvg: { label: 'Assicuranza LAINF', options: { yes: 'Gea', employer: 'Tras l’engaschament', private: 'Privat', none: 'Nagina' } },
         uvgZusatz: { label: 'Assicuranza supplementara d’accident', options: { yes: 'Gea', no: 'Na / nunenconuschent' } }, // TODO(rm): provisorisch
         uvgZusatzPremium: "Premia supplementara d’accident CHF/onn", // TODO(rm): provisorisch — Gegenlese (F7-K3-6, 31.10.2026)
-        ktg: { label: 'Indemnità per cas da malsogna (ICM)', options: { yes: 'Gea', employer: 'Via il patrun', none: 'Nagina / Nunenconuschent' } },
+        ktg: { label: 'Indemnità per cas da malsogna (ICM)', options: { yes: 'Gea', employer: 'Tras l’engaschament', none: 'Nagina / Nunenconuschent' } },
         liabilityInsurance: { label: 'Responsabladad civila', options: { no: 'Na', yes: 'Gea' } },
         liabilityAmount: 'Summa dad assicuranza CHF',
         liabilityPremium: "Premia responsabladad civila CHF/onn",
@@ -2515,6 +2783,8 @@ export default {
         // TODO(rm): provisorisch — Gegenlese (F7, 27.10.2026)
         branche: { label: 'Branscha', options: { it: 'IT', pharma: 'Farma', finanz: 'Finanzas', versicherung: 'Assicuranza', beratung: 'Cussegliaziun', telekom: 'Telekom', energie: 'Energia', oeffentlich: 'Admin. publica', bildung: 'Furmaziun', gesundheit: 'Sanadad', bau: 'Construcziun', industrie: 'Industria', handel: 'Commerzi', transport: 'Transport', gastro: 'Gastronomia', reinigung: 'Nettegiament', landwirtschaft: 'Agricultura', detailhandel: 'Commerzi al detail' } },
         workHoursPerWeek: "Uras da lavur per l'emna",
+        ferienTageJahr: 'Dis da vacanzas per onn',
+        ferienTageBezogen: 'Da quels prendids quest onn',
         languages: 'Linguas',
       },
       docs: {
@@ -2530,7 +2800,6 @@ export default {
       short: 'Autoritads',
       description: 'Taglia, affars legals',
       // Anredefrei (rm-Kurztext ohne Anrede) — wie in de als { sie, du } mit gleichem Text geführt (K124, 24.09.2026).
-      intro: { sie: 'Documents ed infurmaziuns per ils contacts cun autoritads.', du: 'Documents ed infurmaziuns per ils contacts cun autoritads.' },
       emptyState: { sie: 'Voss chantun da taglia activescha la calculaziun da taglia.', du: 'Tes chantun da taglia activescha la calculaziun da taglia.' },
       // Anredefrei (rm-Kurztext ohne Anrede) — wie in de als { sie, du } mit gleichem Text geführt (K124, 24.09.2026).
       emptyStateHint: { sie: 'Chantun da taglia e stadi dals debits — in bun cumenzament.', du: 'Chantun da taglia e stadi dals debits — in bun cumenzament.' },
@@ -2548,6 +2817,7 @@ export default {
         legalRepresentative: 'Assistenza giuridica',
         representativePhone: "Telefon da l'assistenza giuridica",
         willMade: { label: 'Testament scrit?', options: { yes: 'Gea', no: 'Na', planned: 'Planisà', handwritten: 'Gea olografic', public: 'Gea public', inProgress: 'En elavuraziun' } },
+        gemeindeWebsite: "Pagina d’internet da la vischnanca",
         vorsorgeauftrag: { label: 'Mandat da prevenziun scrit?', options: { yes: 'Gea', no: 'Na', planned: 'Planisà' } },
         patientenverfuegung: { label: 'Disposiziun dal pazient scritta?', options: { yes: 'Gea', no: 'Na', planned: 'Planisà' } },
       },
@@ -2562,11 +2832,11 @@ export default {
       },
     },
     notfall: {
-      title: 'Urgenza',
-      short: 'Urgenza',
-      description: "Contacts d'urgenza e datas medicalas",
+      // TODO(rm): provisorisch — Gegenlese (Kapitel Gesundheit, Seiten-Architektur 06.11.2026)
+      title: 'Sanadad',
+      short: 'Sanadad',
+      description: 'Sanadad, urgenza e disposiziuns',
       // Anredefrei (rm-Kurztext ohne Anrede) — wie in de als { sie, du } mit gleichem Text geführt (K124, 24.09.2026).
-      intro: { sie: "Per il cas d'urgenza: contacts, datas medicalas, allergias. Pront en 2 minutas.", du: "Per il cas d'urgenza: contacts, datas medicalas, allergias. Pront en 2 minutas." },
       // Anredefrei (Infinitiv) — wie in de als { sie, du } mit gleichem Text geführt (K124, 24.09.2026).
       emptyState: { sie: "Ina carta d'urgenza po salvar vitas. Endatar il contact d'urgenza e la gruppa da sang.", du: "Ina carta d'urgenza po salvar vitas. Endatar il contact d'urgenza e la gruppa da sang." },
       emptyStateHint: "Contact d'urgenza e gruppa da sang — las infurmaziuns las pli impurtantas.",
@@ -2638,10 +2908,11 @@ export default {
       intro1: 'Maloja Plana resta disponibla per tuts — er dal tut gratuit sche necessari. Sche l’argent è stret, stos ti pudair duvrar tut senza limitas.',
       intro2: 'Transparent ditg: per che quai restia uschia, dumandain nus quels che pon sa la lubir ina contribuziun voluntaria. Uschia resta Maloja gratuit per persunas cun pauc daners — senza sforz, senza controlla da las entradas, senza funcziuns bloccadas.',
       scaleTitle: 'Contribuir tenor las pussaivladads',
-      tierLow: 'Budget stret: 0 CHF — dal tut en urden, senza mala conscienza.',
+      // TODO(rm): provisorisch — deutsch, Gruppe C (11.11.2026), Übersetzung offen
+      tierLow: '0 CHF: Maloja bleibt für alle kostenlos, auch ohne Beitrag.',
       tierMid: 'I va uschè-uschè: ina pitschna contribuziun ina giada gida gia.',
       tierHigh: 'I ma va bain: ina contribuziun regulara tegna Maloja avert per auters.',
-      medianNote: 'Per orientaziun: il salari median svizzer è circa 6800 CHF brut al mais. Tgi che è sur quai e ha in pau spazi sustegna per il mument — e cun mintga partener vegn Maloja pli favuraivel.',
+      medianNote: 'Tgi che ha in pau spazi sustegna per il mument — e cun mintga partener vegn Maloja pli favuraivel.',
       // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
       howTitle: { sie: 'Uschia pudais Vus contribuir', du: 'Uschia pos ti contribuir' },
       contributeCta: 'Far ina contribuziun voluntaria',
@@ -2658,7 +2929,7 @@ export default {
       responsible4: { sie: "Quai che Vus endatais en l'app resta sin Voss apparat — questas indicaziuns na ans cuntanschan betg. La nLPD vala tuttina per nus sco gestura da la pagina web: cun la clomada da la pagina vegnan generadas datas tecnicas tar il purschider, e nus elavurain e-mails a info@malojaplana.ch per pudair respunder.", du: "Quai che Ti endateschas en l'app resta sin Tes apparat — questas indicaziuns na ans cuntanschan betg. La nLPD vala tuttina per nus sco gestura da la pagina web: cun la clomada da la pagina vegnan generadas datas tecnicas tar il purschider, e nus elavurain e-mails a info@malojaplana.ch per pudair respunder." }, // TODO(rm): Gegenlese Muttersprache
       responsible5: "Per l'applicaziun è lianta questa versiun qua en l'app; per malojaplana.ch e las paginas explicativas vala la pagina malojaplana.ch/rechtliches. Las versiuns da lavur en il code da funtauna public (docs/legal) èn sbozs e cumprova da l'origin, betg la versiun lianta.", // TODO(rm): provisorisch — Gegenlese (neu 28.09.2026)
       localTitle: 'Memorisaziun locala da datas',
-      local1: { sie: "Maloja Plana è ina applicaziun web Local-First. Tut las datas persunalas vegnan memorisadas exclusivamain sin Voss apparat — en il localStorage e l'IndexedDB da Voss navigatur.", du: "Maloja Plana è ina applicaziun web Local-First. Tut las datas persunalas vegnan memorisadas exclusivamain sin Tes apparat — en il localStorage e l'IndexedDB da Tes navigatur." },
+      local1: { sie: "Maloja Plana è ina applicaziun web Local-First. Tut las datas persunalas vegnan memorisadas exclusivamain sin Voss apparat — en il localStorage e l'IndexedDB da Voss navigatur; datotecas partidas anc betg ordinadas en il cache dal navigatur.", du: "Maloja Plana è ina applicaziun web Local-First. Tut las datas persunalas vegnan memorisadas exclusivamain sin Tes apparat — en il localStorage e l'IndexedDB da Tes navigatur; datotecas partidas anc betg ordinadas en il cache dal navigatur." }, // TODO(rm): Gegenlese Muttersprache (Cache-Zusatz 10.11.)
       local2: "Naginas datas vegnan transmessas ad in server, ina cloud u a terzs. I na dat nagin conto dad utilisader e nagina registraziun.",
       local3: "Suenter il prim chargiar funcziuna l'applicaziun er offline — per regla en ils secturs ch'èn gia vegnids averts almain ina giada.", // TODO(rm): Gegenlese Muttersprache
       dataTitle: 'Tge datas vegnan memorisadas localmain?',
@@ -2680,12 +2951,14 @@ export default {
       backupTitle: 'Segirezzas',
       // K39: backup1/rights2/faq a1/a5/a7 adattads ad E10 ed E18.
       // TODO(rm): provisoric — laschar controllar d'ina persuna da lingua materna.
-      backup1: { sie: "Cun aviar l'app fa Maloja automaticamain maletgs instantans da Vossas indicaziuns e documents en il navigatur (IndexedDB, maximalmain in mintga 12 uras, ils ultims 5 restan). Quests maletgs instantans n'èn betg criptads. Ina segirezza sco datoteca faschais Vus sut Utensils → Export: sco predefiniziun è ella criptada cun in pled-clav d'almain 12 caracters; senza criptaziun pudais Vus la tscherner conscientamain. Ultra da quai pudais Vus exportar Vossas indicaziuns senza criptaziun sco JSON u CSV. Questas datotecas bandunan Voss apparat mo sche Vus las dastgais vinavant activamain.", du: "Cun aviar l'app fa Maloja automaticamain maletgs instantans da Tias indicaziuns e documents en il navigatur (IndexedDB, maximalmain in mintga 12 uras, ils ultims 5 restan). Quests maletgs instantans n'èn betg criptads. Ina segirezza sco datoteca fas Ti sut Utensils → Export: sco predefiniziun è ella criptada cun in pled-clav d'almain 12 caracters; senza criptaziun pos Ti la tscherner conscientamain. Ultra da quai pos Ti exportar Tias indicaziuns senza criptaziun sco JSON u CSV. Questas datotecas bandunan Tes apparat mo sch'Ti las dastgas vinavant activamain." },
+      // TODO(rm): Cloud-Satz (iCloud/OneDrive) und Weg fehlen noch, Gruppe C L4 (11.11.2026)
+      backup1: { sie: "Cun aviar l'app fa Maloja automaticamain maletgs instantans da Vossas indicaziuns e documents en il navigatur (IndexedDB, maximalmain in mintga 12 uras, ils ultims 5 restan). Quests maletgs instantans n'èn betg criptads. Ina segirezza sco datoteca faschais Vus sut Configuraziuns → Datas & segirezza → Sicherung anlegen: sco predefiniziun è ella criptada cun in pled-clav d'almain 12 caracters; senza criptaziun pudais Vus la tscherner conscientamain. Ultra da quai pudais Vus exportar Vossas indicaziuns senza criptaziun sco JSON u CSV. Questas datotecas bandunan Voss apparat mo sche Vus las dastgais vinavant activamain.", du: "Cun aviar l'app fa Maloja automaticamain maletgs instantans da Tias indicaziuns e documents en il navigatur (IndexedDB, maximalmain in mintga 12 uras, ils ultims 5 restan). Quests maletgs instantans n'èn betg criptads. Ina segirezza sco datoteca fas Ti sut Configuraziuns → Datas & segirezza → Segirezza: sco predefiniziun è ella criptada cun in pled-clav d'almain 12 caracters; senza criptaziun pos Ti la tscherner conscientamain. Ultra da quai pos Ti exportar Tias indicaziuns senza criptaziun sco JSON u CSV. Questas datotecas bandunan Tes apparat mo sch'Ti las dastgas vinavant activamain." },
       rightsTitle: { sie: 'Voss dretgs (nLPD)', du: 'Tes dretgs (nLPD)' },
       rights1: { sie: "Cunquai che tut las datas èn memorisadas localmain, avais Vus da tut temp access direct a tut Vossas datas — senza dumonda d'infurmaziun.", du: "Cunquai che tut las datas èn memorisadas localmain, has Ti da tut temp access direct a tut Tes datas — senza dumonda d'infurmaziun." },
       rights2: { sie: "Vus pudais stizzar Vossas datas da tut temp: singulas en l'app, tut ensemen sut Configuraziuns → «Datas sin quest apparat» → «Stizzar tut las datas sin quest apparat», u via las datas dal navigatur. Datotecas da segirezza telechargiadas èn ordaifer l'app; quellas stizzais Vus sez. I na dat naginas copias sin servers.", du: "Ti pos stizzar Tes datas da tut temp: singulas en l'app, tut ensemen sut Configuraziuns → «Datas sin quest apparat» → «Stizzar tut las datas sin quest apparat», u via las datas dal navigatur. Datotecas da segirezza telechargiadas èn ordaifer l'app; quellas stizzas Ti sez. I na dat naginas copias sin servers." },
-      rights3: { sie: 'Vus pudais exportar Vossas datas en in format legibel da maschinas (JSON u CSV) (dretg da consegna da datas, art. 28 nLPD).', du: 'Ti pos exportar Tes datas en in format legibel da maschinas (JSON u CSV) (dretg da consegna da datas, art. 28 nLPD).' },
-      rights4: "Dumondas davart ils logs da hosting u davart e-mails a nus: info@malojaplana.ch", // TODO(rm): Gegenlese Muttersprache
+      rights3: { sie: 'Vus pudais exportar Vossas datas en in format legibel da maschinas (JSON u CSV).', du: 'Ti pos exportar Tes datas en in format legibel da maschinas (JSON u CSV).' },
+      // TODO(rm): provisorisch — deutsch, Gruppe C (11.11.2026), Übersetzung offen
+      rights4: { sie: 'Zu E-Mails, Warteliste und Feedback, die bei uns liegen, können Sie Auskunft (Art. 25 nDSG) und Löschung verlangen; ebenso Fragen zu den Hosting-Logs: info@malojaplana.ch', du: 'Zu E-Mails, Warteliste und Feedback, die bei uns liegen, kannst du Auskunft (Art. 25 nDSG) und Löschung verlangen; ebenso Fragen zu den Hosting-Logs: info@malojaplana.ch' },
       securityTitle: 'Segirezza da datas',
       security1: { sie: "Las datas d'utilisader na bandunan betg da sez Voss apparat. Tut las connexiuns a la pagina web èn criptadas cun HTTPS. Il code-source è accessibel publicamain.", du: "Las datas d'utilisader na bandunan betg da sez Tes apparat. Tut las connexiuns a la pagina web èn criptadas cun HTTPS. Il code-source è accessibel publicamain." },
       security2: { sie: 'Cunquai che tut las datas vegnan memorisadas localmain, è la segirezza en Vossa responsabladad: Segirai Voss apparat cun in pled-clav e fai regularmain segirezzas.', du: 'Cunquai che tut las datas vegnan memorisadas localmain, è la segirezza en Tia responsabladad: Segirescha Tes apparat cun in pled-clav e fai regularmain segirezzas.' },
@@ -2737,7 +3010,8 @@ export default {
       hostingTitle: 'Hosting & domena',
       hosting1: "Il hosting e la domena vegnan furnids da Infomaniak Network SA (Genevra, Svizra) — in purschider svizzer cun centers da datas en Svizra, manads tenor il purschider cun electricitad regenerabla.", // TODO(rm): Gegenlese Muttersprache
       disclaimerTitle: "Exclusiun da responsabladad",
-      disclaimer1: "Ils cuntegns da questa applicaziun èn vegnids creads cun la pli gronda premura. Per l'exactezza, cumplettezza ed actualitad na vegn surpigliada nagina garanzia.",
+      // TODO(rm): provisorisch — Gegenlese (Haftungsvorbehalt OR Art. 100 Abs. 1 wie de, 16.11.2026)
+      disclaimer1: "Ils cuntegns da questa applicaziun èn vegnids creads cun la pli gronda premura. Per l'exactezza, cumplettezza ed actualitad na vegn surpigliada nagina garanzia. La responsabladad per donns chaschunads intenziunadamain u per negligientscha greva resta resalvada.",
       jurisdictionTitle: 'Dretg applitgabel',
       jurisdiction1: "Il dretg svizzer è applitgabel. Il for giudizial è Basilea-Citad, Svizra.",
     },
@@ -2776,7 +3050,7 @@ export default {
       no3: 'Naginas decisiuns automatisadas davart persunas.',
       sustainTitle: 'Durabladad',
       sustain1: "Maloja Plana consuma uschè pauca energia sco pussaivel: Nagin backend, nagin server en modus permanent, naginas dumondas da banca da datas.",
-      sustain2: "Hosting tar Infomaniak Network SA (Genevra, Svizra): centers da datas en Svizra, manads cun electricitad regenerabla certifitgada (forza idraulica ed autras funtaunas regenerablas localas).", // TODO(rm): Gegenlese Muttersprache
+      sustain2: "Hosting tar Infomaniak Network SA (Genevra, Svizra): centers da datas en Svizra, tenor il purschider manads cun electricitad regenerabla certifitgada (forza idraulica ed autras funtaunas regenerablas localas).", // TODO(rm): Gegenlese Muttersprache
       sustain3: "Infomaniak è certifitgà ISO 14001 e cumpensescha tenor atgnas indicaziuns sias emissiuns da CO₂ cun projects da la fundaziun myclimate.", // TODO(rm): Gegenlese Muttersprache
       sustainSource: "Funtauna da las indicaziuns davart Infomaniak: https://www.infomaniak.com/en/about, https://www.infomaniak.com/en/ecology, https://www.infomaniak.com/en/ecology/certificates-rewards (indicaziuns dal purschider, consultadas ils 17.09.2026).", // TODO(rm): Gegenlese Muttersprache
       sustain4: "Offline-abel: Suenter il prim chargiar funcziuna l'app vinavant era senza rait — per regla en ils secturs ch'èn gia vegnids averts almain ina giada.", // TODO(rm): Gegenlese Muttersprache
@@ -2861,6 +3135,7 @@ export default {
       heartfelt27: 'il tracker d’usits (App Store e Google Play, Crewz) — Notar usits senza squitsch da seria e senza mala conscienza. Tenor il purschider utilisabel senza conto, tut las datas exportablas da tut temp sco datoteca.',
       heartfelt28: 'Englisches Gratis-Spiel zum Datenschutz: Konten sichern und Betrug erkennen, Mission für Mission. Die Seite nutzt Analyse- und Fehlerdienste. Für die Schweiz führt Maloja durch «Digitale Ordnung».', // TODO(rm): Übersetzung
       heartfelt29: 'Beispiel für einen E-Mail-Dienst: Proton AG, Plan-les-Ouates GE, laut Anbieter verschlüsselt und Schweizer Recht unterstellt. Standort der Daten vor dem Wechsel beim Anbieter prüfen.', // TODO(rm): Übersetzung
+      heartfelt30: 'Noah Müller da Basilea — informaticher e magister. El sviluppa websites, pitschens instruments e pipelines da datas ed instruescha informatica.', // TODO(rm): Übersetzung prüfen lassen
     },
     faq: {
       q1: 'Nua vegnan memorisadas mias datas?',
@@ -2901,6 +3176,10 @@ export default {
     gateMessage: { sie: "Questa app sa chatta en la beta serrada. Endatai per plaschair il code d'access.", du: "Questa app sa chatta en la beta serrada. Endatescha per plaschair il code d'access." },
     codePlaceholder: "Code d'access",
     codeWrong: 'Quest code na funcziunescha per lunsch betg.',
+  // TODO(rm): provisorisch — deutsch, Gruppe C (11.11.2026), Übersetzung offen
+    keinCode: { sie: 'Noch keinen Code? Auf der Warteliste erfahren Sie, wenn die Beta endet.', du: 'Noch keinen Code? Auf der Warteliste erfährst du, wenn die Beta endet.' },
+  // TODO(rm): provisorisch — deutsch, Gruppe C (11.11.2026), Übersetzung offen
+    wartelisteLink: 'Zur Warteliste',
     enter: 'Avrir',
     // TODO(rm): provisorisch, von Muttersprachler:in gegenlesen.
     demoEnter: 'Empruvar senza code',
@@ -2977,7 +3256,7 @@ export default {
     intro: 'Stizzà vegn tut quai che Maloja ha memorisà en quest navigatur:',
     wasAngaben: { sie: 'Vossas indicaziuns en tut ils chapitels, las promemorias, ils contacts e la glista da notizias', du: 'Tias indicaziuns en tut ils chapitels, las promemorias, ils contacts e la glista da notizias' },
     wasDokumente: 'tut ils documents deponids cun lur datotecas e las copias da segirezza automaticas en il navigatur',
-    wasEinstellungen: 'parameters sco lingua e preschentaziun, er in tresor installà',
+    wasEinstellungen: 'parameters sco lingua e preschentaziun',
     bleibt: { sie: "Betg pertutgadas èn las datotecas da segirezza che Vus avais telechargià, l'access beta ed ina refusa dal quint. Sin auters apparats na sa mida nagut.", du: "Betg pertutgadas èn las datotecas da segirezza che Ti has telechargià, l'access beta ed ina refusa dal quint. Sin auters apparats na sa mida nagut." },
     letzteSicherung: 'Ultima copia da segirezza telechargiada: {datum}',
     keineSicherung: "Sin quest apparat n'è anc registrada nagina copia da segirezza telechargiada.",
@@ -3057,24 +3336,24 @@ export default {
 
     schritte: {
       ios: [
-        'Avrir malojaplana.ch en Safari.',
+        'Avrir malojaplana.ch/app en Safari.',
         'Tutgar il simbol da cundivider en la lingia sutvart — il quadrat cun la frizza si.',
         'Sfulattar la glista giu enfin che «Zum Home-Bildschirm» cumpara.',
         'Tutgar «Hinzufügen» sisum a dretga.',
       ],
       android: [
-        'Avrir malojaplana.ch en Chrome.',
+        'Avrir malojaplana.ch/app en Chrome.',
         'Tutgar ils trais puncts sisum a dretga.',
         'Tscherner «App installieren». Tenor la versiun da Chrome numna l\'endataziun «Zum Startbildschirm hinzufügen».',
         'Confermar. Il simbol sa chatta lura tar las autras apps.',
       ],
       macSafari: [
-        'Avrir malojaplana.ch en Safari.',
+        'Avrir malojaplana.ch/app en Safari.',
         'En il menu «Ablage» cliccar sin «Zum Dock hinzufügen».',
         'Confermar il num. Maloja Plana sa chatta lura en il Dock e s\'avra en ina atgna fanestra.',
       ],
       chromium: [
-        'Avrir malojaplana.ch.',
+        'Avrir malojaplana.ch/app.',
         'Cliccar sin il simbol d\'installaziun a dretga en la lingia d\'adressa — in pitschen visur cun ina frizza.',
         'Sche il simbol manca, va il camin sur il menu sisum a dretga: tscherner là «Maloja Plana installieren». Tenor la versiun sa chatta l\'endataziun en in submenu per cundivider e memorisar.',
         'Confermar.',
@@ -3143,6 +3422,17 @@ export default {
 
     gueltig: 'valaivel',
     title: 'Deposita da documents',
+    geteilt: {
+      titel: 'Anc betg ordinà ({count})',
+      satz: { sie: "Questas datotecas restan mo sin quest apparat. Tscherni nua ch'ellas tutgan.", du: "Questas datotecas restan mo sin quest apparat. Tscherna nua ch'ellas tutgan." },
+      bereich: 'Sectur',
+      ablegen: 'Deponer',
+      verwerfen: 'Stizzar',
+      abgelegt: '«{name}» è deponì.',
+      verworfenMeldung: '«{name}» è stizzà.',
+      fehler: { sie: "Las datotecas che spetgan n'han betg pudì vegnir legidas. Agiuntai ellas per plaschair anc ina giada.", du: "Las datotecas che spetgan n'han betg pudì vegnir legidas. Agiunta ellas per plaschair anc ina giada." },
+      hinzufuegen: 'Agiuntar ina datoteca',
+    },
     active: 'Activ',
     expiringSoon: 'Bainprest scadent',
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
@@ -3249,8 +3539,8 @@ export default {
     tier1: 'Existenzial / prioritar',
     tier2: 'Uffizial',
     tier3: 'Auters',
-    tier1Reason: 'Laufende Rechnungen für Miete, Krankenkasse und Alimente gehen vor — so rät es die Schuldenberatung (schuldeninfo.ch). Bei Rückständen wiegen die Folgen hier am schwersten: bei der Miete droht nach einer schriftlichen Frist die Kündigung (OR Art. 257d), bei der Krankenkasse die Betreibung (KVG Art. 64a). Bussen und Geldstrafen gehören dazu, weil sie auch in einer Schuldensanierung ganz bezahlt werden müssen (Caritas).', // TODO(rm): provisorisch — deutscher Rückfall (27.09.2026)
-    tier2Reason: 'Bald angehen — ein Erlassgesuch für die Bundessteuer wird nur behandelt, wenn es vor dem Zahlungsbefehl für diese Steuer eingereicht ist (DBG Art. 167 Abs. 4). Für Kantons- und Gemeindesteuern gilt kantonales Recht.', // TODO(rm): provisorisch — deutscher Rückfall (27.09.2026)
+    tier1Reason: "Laufende Rechnungen für Miete, Krankenkasse und Alimente gehen vor — so rät es die Schuldenberatung (schuldeninfo.ch). Bei Rückständen wiegen die Folgen hier am schwersten: bei der Miete droht nach einer schriftlichen Frist die Kündigung, bei der Krankenkasse die Betreibung (Obligationenrecht, OR Art. 257d; KVG Art. 64a). Bussen und Geldstrafen gehören dazu, weil sie auch in einer Schuldensanierung ganz bezahlt werden müssen (Caritas).", // TODO(rm): provisorisch — deutscher Rückfall (27.09.2026)
+    tier2Reason: "Bald angehen — ein Erlassgesuch für die Bundessteuer wird nur behandelt, wenn es vor dem Zahlungsbefehl für diese Steuer eingereicht ist (Bundesgesetz über die direkte Bundessteuer, DBG Art. 167 Abs. 4). Für Kantons- und Gemeindesteuern gilt kantonales Recht.", // TODO(rm): provisorisch — deutscher Rückfall (27.09.2026)
     tier3Reason: 'En la successiun tschernida.',
     // TODO(rm): provisorisch — Gegenlese (Du-Fassung neu, K124, 24.09.2026)
     helpTitle: { sie: 'Vus na stuais betg far quai sulet/a', du: 'Ti na stos betg far quai sulet/a' },
@@ -3308,14 +3598,14 @@ export default {
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
       title: 'Und die Steuern?',
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-      text: { sie: 'Private Schuldzinsen — etwa für einen Kredit oder die Kreditkarte — lassen sich vom Einkommen abziehen, bis zur Höhe der steuerbaren Vermögenserträge plus 50’000 Franken (DBG Art. 33 Abs. 1 Bst. a; für die Kantons- und Gemeindesteuern StHG Art. 9 Abs. 2 Bst. a). Die Rückzahlung selbst ist nicht abziehbar (DBG Art. 34 Bst. c). Bei privaten Schulden sind auch Betreibungskosten und Mahngebühren nicht abziehbar (DBG Art. 34; StHG Art. 9 Abs. 4). Ob Verzugszinsen als Schuldzinsen gelten, sagt das Gesetz nicht ausdrücklich — fragen Sie beim Steueramt. Für die Vermögenssteuer der Kantone ist das Reinvermögen steuerbar, also das Vermögen abzüglich der Schulden (StHG Art. 13 Abs. 1).', du: 'Private Schuldzinsen — etwa für einen Kredit oder die Kreditkarte — lassen sich vom Einkommen abziehen, bis zur Höhe der steuerbaren Vermögenserträge plus 50’000 Franken (DBG Art. 33 Abs. 1 Bst. a; für die Kantons- und Gemeindesteuern StHG Art. 9 Abs. 2 Bst. a). Die Rückzahlung selbst ist nicht abziehbar (DBG Art. 34 Bst. c). Bei privaten Schulden sind auch Betreibungskosten und Mahngebühren nicht abziehbar (DBG Art. 34; StHG Art. 9 Abs. 4). Ob Verzugszinsen als Schuldzinsen gelten, sagt das Gesetz nicht ausdrücklich — frag beim Steueramt. Für die Vermögenssteuer der Kantone ist das Reinvermögen steuerbar, also das Vermögen abzüglich der Schulden (StHG Art. 13 Abs. 1).' },
+      text: { sie: "Private Schuldzinsen — etwa für einen Kredit oder die Kreditkarte — lassen sich vom Einkommen abziehen, bis zur Höhe der steuerbaren Vermögenserträge plus 50’000 Franken (Bundesgesetz über die direkte Bundessteuer, DBG Art. 33 Abs. 1 Bst. a; für die Kantons- und Gemeindesteuern StHG Art. 9 Abs. 2 Bst. a). Die Rückzahlung selbst ist nicht abziehbar (DBG Art. 34 Bst. c). Bei privaten Schulden sind auch Betreibungskosten und Mahngebühren nicht abziehbar (DBG Art. 34; StHG Art. 9 Abs. 4). Ob Verzugszinsen als Schuldzinsen gelten, sagt das Gesetz nicht ausdrücklich — fragen Sie beim Steueramt. Für die Vermögenssteuer der Kantone ist das Reinvermögen steuerbar, also das Vermögen abzüglich der Schulden (StHG Art. 13 Abs. 1).", du: "Private Schuldzinsen — etwa für einen Kredit oder die Kreditkarte — lassen sich vom Einkommen abziehen, bis zur Höhe der steuerbaren Vermögenserträge plus 50’000 Franken (Bundesgesetz über die direkte Bundessteuer, DBG Art. 33 Abs. 1 Bst. a; für die Kantons- und Gemeindesteuern StHG Art. 9 Abs. 2 Bst. a). Die Rückzahlung selbst ist nicht abziehbar (DBG Art. 34 Bst. c). Bei privaten Schulden sind auch Betreibungskosten und Mahngebühren nicht abziehbar (DBG Art. 34; StHG Art. 9 Abs. 4). Ob Verzugszinsen als Schuldzinsen gelten, sagt das Gesetz nicht ausdrücklich — frag beim Steueramt. Für die Vermögenssteuer der Kantone ist das Reinvermögen steuerbar, also das Vermögen abzüglich der Schulden (StHG Art. 13 Abs. 1)." },
     }, // TODO(rm): provisorisch — deutscher Rückfall (27.09.2026)
     planQuelle: 'Quellen: [[schuldeninfo.ch, «Weiterleben mit Schulden» (2011)|https://www.schuldeninfo.ch/files/_documents/stichwoerter/weiterleben_mit_schulden.pdf]], [[Caritas, Ratgeber Schuldensanierung|https://caritas-regio.ch/angebote/soziale-rechtliche-unterstuetzung/schuldenberatung/ratgeber-schuldensanierung]], [[DBG Art. 33|https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de#art_33]], [[DBG Art. 34|https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de#art_34]], [[DBG Art. 167|https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de#art_167]], [[StHG Art. 9|https://www.fedlex.admin.ch/eli/cc/1991/1256_1256_1256/de#art_9]], [[StHG Art. 13|https://www.fedlex.admin.ch/eli/cc/1991/1256_1256_1256/de#art_13]] (gelesen im September 2026).', // TODO(rm): provisorisch — deutscher Rückfall (27.09.2026)
     verlustschein: {
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
       title: 'Was ein Verlustschein bedeutet',
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-      text: { sie: 'Ein Verlustschein entsteht, wenn eine Pfändung die Forderung nicht deckt (SchKG Art. 149 Abs. 1). Er gilt als Schuldanerkennung (Abs. 2). Die Forderung verjährt 20 Jahre nach der Ausstellung (Art. 149a Abs. 1). Bezahlen können Sie jederzeit auch beim Betreibungsamt, das den Verlustschein ausgestellt hat (Abs. 2); nach der Tilgung wird der Eintrag im Register gelöscht (Abs. 3). Aus einem Verlustschein nach einem Konkurs ist eine neue Betreibung nur möglich, wenn Sie zu neuem Vermögen gekommen sind (Art. 265 Abs. 2) — das müssen Sie mit dem Rechtsvorschlag geltend machen (Art. 265a Abs. 1); der Brief «Rechtsvorschlag erheben» hat dafür ein eigenes Feld.', du: 'Ein Verlustschein entsteht, wenn eine Pfändung die Forderung nicht deckt (SchKG Art. 149 Abs. 1). Er gilt als Schuldanerkennung (Abs. 2). Die Forderung verjährt 20 Jahre nach der Ausstellung (Art. 149a Abs. 1). Bezahlen kannst du jederzeit auch beim Betreibungsamt, das den Verlustschein ausgestellt hat (Abs. 2); nach der Tilgung wird der Eintrag im Register gelöscht (Abs. 3). Aus einem Verlustschein nach einem Konkurs ist eine neue Betreibung nur möglich, wenn du zu neuem Vermögen gekommen bist (Art. 265 Abs. 2) — das musst du mit dem Rechtsvorschlag geltend machen (Art. 265a Abs. 1); der Brief «Rechtsvorschlag erheben» hat dafür ein eigenes Feld.' },
+      text: { sie: "Ein Verlustschein entsteht, wenn eine Pfändung die Forderung nicht deckt (Bundesgesetz über Schuldbetreibung und Konkurs, SchKG Art. 149 Abs. 1). Er gilt als Schuldanerkennung (Abs. 2). Die Forderung verjährt 20 Jahre nach der Ausstellung (Art. 149a Abs. 1). Bezahlen können Sie jederzeit auch beim Betreibungsamt, das den Verlustschein ausgestellt hat (Abs. 2). Nach der Tilgung wird der Eintrag im Register gelöscht (Abs. 3). Aus einem Verlustschein nach einem Konkurs ist eine neue Betreibung nur möglich, wenn Sie zu neuem Vermögen gekommen sind (Art. 265 Abs. 2). Das müssen Sie mit dem Rechtsvorschlag geltend machen (Art. 265a Abs. 1). Der Brief «Rechtsvorschlag erheben» hat dafür ein eigenes Feld.", du: "Ein Verlustschein entsteht, wenn eine Pfändung die Forderung nicht deckt (Bundesgesetz über Schuldbetreibung und Konkurs, SchKG Art. 149 Abs. 1). Er gilt als Schuldanerkennung (Abs. 2). Die Forderung verjährt 20 Jahre nach der Ausstellung (Art. 149a Abs. 1). Bezahlen kannst du jederzeit auch beim Betreibungsamt, das den Verlustschein ausgestellt hat (Abs. 2). Nach der Tilgung wird der Eintrag im Register gelöscht (Abs. 3). Aus einem Verlustschein nach einem Konkurs ist eine neue Betreibung nur möglich, wenn du zu neuem Vermögen gekommen bist (Art. 265 Abs. 2). Das musst du mit dem Rechtsvorschlag geltend machen (Art. 265a Abs. 1). Der Brief «Rechtsvorschlag erheben» hat dafür ein eigenes Feld." },
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
       quelle: 'Quellen: [[SchKG Art. 149|https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de#art_149]], [[SchKG Art. 149a|https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de#art_149_a]], [[SchKG Art. 265|https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de#art_265]], [[SchKG Art. 265a|https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de#art_265_a]] (geprüft im September 2026).',
       // TODO(rm): provisorisch — Gegenlese (Schulden R2, 05.10.2026)
@@ -3420,7 +3710,8 @@ export default {
     status: 'Decisiun',
     // TODO(rm): provisorisch — Gegenlese (Organspende-Entscheid neu, 27.09.2026)
     nichtFestgehalten: 'Anc betg fixà',
-    rechtsstand: "Stadi dals 27.09.2026: En Svizra vala la regulaziun da consentiment extendida. Sch'i n'è nagina decisiun fixada, vegnan dumandads ils proxims confamigliars. La regulaziun d'opposiziun ed in register naziunal èn decidids, ma anc betg en vigur; l'UFSP fa quint cun il register en il segund semester 2027 e cun la regulaziun d'opposiziun a partir dal emprim semester 2028. Controllai per plaschair il stadi actual tar l'UFSP.",
+    // TODO(rm): provisorisch — Gegenlese (Satz zu 16 Jahren / TxG Art. 8 Abs. 7 aus de ergänzt, 16.11.2026)
+    rechtsstand: "Stadi dals 27.09.2026: En Svizra vala la regulaziun da consentiment extendida. Tgi che ha 16 onns, po fixar ina decisiun (TxG Art. 8 al. 7). Sch'i n'è nagina decisiun fixada, vegnan dumandads ils proxims confamigliars. La regulaziun d'opposiziun extendida ed in register naziunal èn decidids, ma anc betg en vigur; l'UFSP fa quint cun il register en il segund semester 2027 e cun la regulaziun d'opposiziun a partir dal emprim semester 2028. Controllai per plaschair il stadi actual tar l'UFSP.",
     bagQuelle: "UFSP: consentiment u opposiziun",
     bagUrl: 'https://www.bag.admin.ch/de/organspende-zustimmungsregelung-oder-widerspruchsregelung',
     vertrauensperson: 'Persuna da confidenza (num e telefon)',
@@ -3552,7 +3843,7 @@ export default {
     soKeinAnspruch: 'Tenor las indicaziuns registradas n’exista nagin dretg: l’entrada decisiva è sur la valur limita da 74 000 francs, u gia la part atgna la pli bassa da 10 pertschient è almain uschè auta sco las premias da referenza da l’onn. La cassa da cumpensaziun quinta dentant cun l’entrada decisiva per la tariffa da la taxaziun fiscala, suenter deducziuns sco custs professiunals, premias d’assicuranza e contribuziuns da mantegniment — ella è per il solit pli bassa che l’entrada netta registrada qua. Tgi che ha grondas deducziuns, controllescha il dretg cun il quintader online da la cassa da cumpensaziun da Soloturn.',  // TODO(rm): Gegenlese
     jahrEineRegion: 'Quint per l’onn da dretg {jahr}. En quest chantun vala la medema premia da referenza en tut il chantun — l’assicuranza da malsauns n’enconuscha qua naginas regiuns da premias.',  // TODO(rm): Gegenlese
     vorbehaltSZ: 'En il chantun Sviz è la basa l’ultima taxaziun fiscala giuridicamain valaivla (l’entrada netta da la taglia federala directa), betg l’entrada dad oz. Tenor l’ordinaziun d’execuziun vegnan midadas considerablas dapi questa taxaziun (almain 10 pertschient) resguardadas sin dumonda, il pli tard fin ils 31 da mars da l’onn suandant; il fegl d’infurmaziun da la SVA Schwyz di dentant che midadas suenter il 1. da schaner quintian pir ils onns suandants. Tge che vala en il cas singul, di la SVA Schwyz. Imports pajads a tort vegnan pretendids enavos da la cassa da malsauns, a la quala els èn vegnids pajads.',  // TODO(rm): Gegenlese
-    szKeinAnspruch: 'Tenor questa quintada n’exista nagin dretg: la premia da referenza na surpassa betg 11 pertschient da l’entrada imputabla. La SVA Schwyz quinta dentant cun l’entrada netta da la taxaziun fiscala, suenter ils custs professiunals ed ulteriuras deducziuns — ella è per il solit pli bassa che l’entrada netta registrada qua. Sch’l’entrada imputabla (inclusiv ina part da la facultad) è sut 50 760 francs, po tuttina exister in dretg. En cas da dubi recumonda la SVA Schwyz d’inoltrar ina dumonda.',  // TODO(rm): Gegenlese
+    szKeinAnspruch: 'Tenor questa quintada n’exista nagin dretg: la premia da referenza na surpassa betg 11 pertschient da l’entrada imputabla. La SVA Schwyz quinta dentant cun l’entrada netta da la taxaziun fiscala, suenter ils custs professiunals ed ulteriuras deducziuns — ella è per il solit pli bassa che l’entrada netta registrada qua. Sch’l’entrada imputabla (inclusiv ina part da la facultad) è sut {nullpunkt} francs, po tuttina exister in dretg. En cas da dubi recumonda la SVA Schwyz d’inoltrar ina dumonda.',  // TODO(rm): Gegenlese
     szUnterMindestbetrag: 'Tenor questa quintada dess i in dretg, el na vegn dentant betg pajà ora: en il chantun Sviz scadan imports da totalmain main che 50 francs per onn.',  // TODO(rm): Gegenlese
     szFristLaeuft: 'En il chantun Sviz sa lascha dumandar la reducziun da las premias {jahr} fin ils 31 da december {jahr} tar la SVA Schwyz, er online; suenter è il dretg scadì. Tgi che ha gia survegnì ina reducziun da las premias il {vorjahr}, vala automaticamain sco annunzià. Tgi che survegn prestaziuns cumplementaras a l’AVS/AI, la survegn senza annunzia. A partir da tge mais ch’ina annunzia pli tardiva ha effect, di la SVA Schwyz.',  // TODO(rm): Gegenlese
     // K31 TG (28.09.2026) — rm provisorisch, Gegenlese offen.
@@ -3570,12 +3861,13 @@ export default {
     vorbehaltGL: 'En il chantun Glaruna è la basa la taxaziun fiscala definitiva {basisjahr} — pli exactamain il total da las entradas —, betg l’entrada dad oz. Sche la situaziun economica è sa pegiurada per dapli che 30 pertschient, po vegnir quintà sin dumonda cun la taxaziun da l’onn precedent; la dumonda sto vegnir fatga entaifer 30 dis suenter ch’ella è vegnida surdada. Alimentaziuns pajadas èn deducidas; alimentaziuns retschavidas e supplements da famiglia registrads èn quintads, perquai ch’els fan part da l’entrada taxabla — sch’il supplement per uffants è gia cuntegnì en la paga netta registrada, quinta el qua duas giadas e la reducziun è memia bassa. Debits n’èn betg deducids da la facultad — cun els è la reducziun pli auta. La part dals uffants n’è betg limitada a lur atgnas premias; tgi che ha prendì nov domicil en il chantun, survegn la reducziun pir a partir da l’onn suandant. Imports pajads a tort vegnan pretendids enavos.',
     glKeinAnspruch: 'Tenor questa quintada n’exista nagin dretg: la premia da referenza na surpassa betg la part atgna ch’il chantun Glaruna fixescha tenor l’entrada. Il chantun na publitgescha nagina limita d’entrada sco cifra — ella resulta pir da la quintada.',
     glUnterMindestbetrag: 'Tenor questa quintada exista in dretg, el na vegn dentant betg pajà: il chantun Glaruna na paja nagina reducziun da premias sut 12 francs per persuna e per onn.',
-    glFristLaeuft: 'En il chantun Glaruna sto la reducziun da premias vegnir dumandada mintga onn da nov — per {jahr} fin ils 31 da schaner {jahr}, tar l’administraziun chantunala da taglia (post IPV), sin palpiri u via my.gl.ch. Tgi che dumonda pli tard, survegn la reducziun mo per las premias a partir dal mais suenter la dumonda. Tgi che survegn prestaziuns cumplementaras u agid social na sto betg far dumonda.',
+    glFristLaeuft: 'En il chantun Glaruna sto la reducziun da premias vegnir dumandada da nov per {jahr} — fin ils 31 da schaner {jahr}, tar l’administraziun chantunala da taglia (post IPV), sin palpiri u via my.gl.ch. Tgi che dumonda pli tard, survegn la reducziun mo per las premias a partir dal mais suenter la dumonda. Tgi che survegn prestaziuns cumplementaras u agid social na sto betg far dumonda.',
     glFristVorbei: 'Il termin per {jahr} è scadì ils 31 da schaner {jahr}. Tgi che dumonda uss, survegn la reducziun mo per las premias a partir dal mais suenter la dumonda — betg retroactivamain. L’import qua mussa l’entir dretg annual. Per {folgejahr} vala puspè ils 31 da schaner; las valurs per il {folgejahr} n’èn anc betg integradas qua. Tgi che survegn prestaziuns cumplementaras u agid social na sto betg far dumonda.',
+    glFristVorbeiAuto: 'Il termin per {jahr} è scadì ils 31 da schaner {jahr}. Tgi che dumonda uss, survegn la reducziun mo per las premias a partir dal mais suenter la dumonda — betg retroactivamain. L’import qua mussa l’entir dretg annual. A partir dal {folgejahr} survegnan las persunas cun dretg la reducziun per regla automaticamain, senza dumonda (decisiun da la Landsgemeinde dals 3 da matg 2026); las valurs per il {folgejahr} n’èn anc betg integradas qua. Tgi che survegn prestaziuns cumplementaras u agid social na sto betg far dumonda.',
     glFristNichtAbgezogen: 'Reducziun da premias Glaruna: qua betg deducida. Il termin per {jahr} è scadì ils 31 da schaner {jahr}. Tgi che dumonda pli tard, survegn la reducziun mo per las premias a partir dal mais suenter la dumonda. Sche la decisiun è qua, sa lascha endatar ses import tar la reducziun da premias sut «Decisiun retschavida». Tgi che survegn prestaziuns cumplementaras u agid social na sto betg far dumonda.',
     // TODO(rm): provisorisch — Gegenlese (K31 BL, 28.09.2026)
     vorbehaltBL: 'En il chantun Basilea-Champagna è la basa la taxaziun fiscala definitiva {basisjahr} — pli exactamain il total intermediar da las entradas taxablas —, betg l’entrada dad oz. Alimentaziuns retschavidas e supplements da famiglia tutgan tier, alimentaziuns pajadas vegnan deducidas. Sche l’entrada è sa midada l’onn precedent per dapli che 20 pertschient u sche la chasada è sa midada, vegn la reducziun adattada sin dumonda; la dumonda sto arrivar fin ils 31 da december {jahr} tar la SVA Basel-Landschaft. Tgi ch’è taxabel en il chantun pir dapi curt, fa atgna dumonda. La part dals uffants n’è qua betg limitada a lur atgnas premias; sche la premia d’in uffant è pli bassa, è l’import pli bass. Imports pajads a tort ston vegnir restituids.',
-    blKeinAnspruch: 'Tenor questa quintada n’exista nagin dretg: l’entrada decisiva cuntanscha la limita superiura da CHF {grenze} per onn ch’il chantun Basilea-Champagna fixescha per questa chasada; a partir da questa limita croda la reducziun dal tuttafatg. Decisiv è dentant il total intermediar da la taxaziun {basisjahr}, betg l’entrada dad oz: sch’el era pli bass, exista tuttina in dretg — la SVA Basel-Landschaft tramet lura il formular d’uffizi.',
+    blKeinAnspruch: 'Tenor questa quintada n’exista nagin dretg: l’entrada decisiva surpassa la limita superiura da CHF {grenze} per onn ch’il chantun Basilea-Champagna fixescha per questa chasada; sur quella croda la reducziun dal tuttafatg. Decisiv è dentant il total intermediar da la taxaziun {basisjahr}, betg l’entrada dad oz: sch’el era pli bass, exista tuttina in dretg — la SVA Basel-Landschaft tramet lura il formular d’uffizi.',
     blAntrag: 'En il chantun Basilea-Champagna tramet la SVA Basel-Landschaft d’uffizi il formular da dumonda cun l’import quintà, uschespert che la taxaziun {basisjahr} è definitiva. El sto vegnir returnà suttascrit entaifer in onn, uschiglio croda il dretg. Tgi che na survegn nagin formular, fa sez ina dumonda en scrit fin ils 31 da december {jahr}.',
     vorbehaltVS: 'En il Vallais è la basa la taxaziun fiscala {basisjahr} — dus onns avant l’onn da dretg —, betg l’entrada dad oz. La Cassa da cumpensaziun dal chantun Vallais registrescha las persunas cun dretg automaticamain a basa da las datas fiscalas e communitgescha il dretg la fin da favrer; tgi ch’ha nov il dretg, la tramet ina copia da la polizza da la cassa da malsauns. Tgi ch’è taxà a la funtauna u ha survegnì l’onn precedent ina permissiun C, na vegn betg registrà automaticamain ed inoltrescha sez ina dumonda. Tgi che ademplescha las cundiziuns, ma na survegn nagina decisiun, inoltrescha ina dumonda motivada — il pli segir fin ils 31 da december {jahr}; fin lura er dumondas spezialas, per exempel sche l’entrada è sa sbassada l’onn precedent per 30 pertschient u dapli (betg per persunas independentas). Tgi che survegn prestaziuns cumplementaras u agid social, survegn 100 pertschient da la premia da referenza (agid social: mintga onn sin dumonda). Questa quintada na enconuscha betg tut: senza custs professiunals e debits è l’entrada qua plitost memia auta e l’import memia bass; contribuziuns d’alimentaziun e supplements da famiglia retschavids èn quintads — sch’il supplement per uffants è gia cuntegnì en la paga netta registrada, quinta el qua duas giadas e l’import è memia bass. La reducziun importa maximalmain la premia effectiva. Imports retschavids a tort ston vegnir restituids.', // TODO(rm): provisorisch — Gegenlese (K31 VS Nachtrag 28.09.2026)
     vsKeinAnspruch: 'Tenor questa quintada n’exista nagin dretg: l’entrada decisiva è sur la limita la pli auta da la scala d’entradas dal Vallais per quest chasadi.', // TODO(rm): provisorisch — Gegenlese (K31 VS 28.09.2026)
@@ -3608,7 +3900,7 @@ export default {
     // TODO(rm): provisorisch — Gegenlese (K31 NE, 28.09.2026)
     noteAutoOcab: 'Examinaziun automatica suenter la taxaziun fiscala (OCAB); tgi che ha nov in dretg al conferma cun il cupun da resposta entaifer 30 dis',
     jahrNE: 'Quintà per l’onn da dretg {jahr}. En il chantun Neuchâtel vala il medem import en l’entir chantun — i na dat naginas regiuns da premias.',
-    vorbehaltNE: 'En il chantun Neuchâtel è la taxaziun fiscala {basisjahr} la basa, betg l’entrada dad oz. Là vegnan deducids ils custs professiunals (fin 10 000 francs); l’applicaziun n’als enconuscha betg e quinta perquai per il solit l’import pli gugent memia bass — ina classa è mo 1 140 francs lada. Pauc sur 15 000 francs po quai esser il cuntrari: sche l’entrada croda suenter questas deducziuns sut la limita, na classifitgescha il chantun betg automaticamain. Supplements da famiglia e contribuziuns da mantegniment retschavidas registradas na vegnan anc betg resguardadas qua (l’import è lura memia aut); contribuziuns da mantegniment pajadas na vegnan anc betg deducidas (l’import è lura memia bass). Per uffants èn quintads 160 francs al mais; cun ina premia pli bassa u cun ina franchisa facultativa da l’uffant dat quai tant main. L’import cuntegna il supplement extraordinari 2026 dal Cussegl grond. Tgi che ha nov in dretg sto trametter enavos il cupun da resposta da l’OCAB entaifer 30 dis, uschiglio croda il dretg. Sche la taxaziun posteriura divergia per dapli che 20 pertschient, po il chantun pretender enavos quai che è vegnì retschavì memia bler.',
+    vorbehaltNE: 'En il chantun Neuchâtel è la taxaziun fiscala {basisjahr} la basa, betg l’entrada dad oz. Là vegnan deducids ils custs professiunals (fin 10 000 francs); l’applicaziun n’als enconuscha betg e quinta perquai per il solit l’import pli gugent memia bass — ina classa è mo 1 140 francs lada. Pauc sur 15 000 francs po quai esser il cuntrari: sche l’entrada croda suenter questas deducziuns sut la limita, na classifitgescha il chantun betg automaticamain. Supplements da famiglia e contribuziuns da mantegniment retschavidas registradas na vegnan anc betg resguardadas qua (l’import è lura memia aut); contribuziuns da mantegniment pajadas na vegnan anc betg deducidas (l’import è lura memia bass). Per uffants èn quintads 160 francs (2026) resp. 166 francs (2027) al mais; cun ina premia pli bassa u cun ina franchisa facultativa da l’uffant dat quai tant main. Per il 2026 cuntegna l’import il supplement extraordinari dal Cussegl grond; a partir dal 2027 è l’augment cuntegnì en ils imports sezs. Tgi che ha nov in dretg sto trametter enavos il cupun da resposta da l’OCAB entaifer 30 dis, uschiglio croda il dretg. Sche la taxaziun posteriura divergia per dapli che 20 pertschient, po il chantun pretender enavos quai che è vegnì retschavì memia bler.',
     neGesuchNichtAbgezogen: 'Reducziun da premias Neuchâtel: qua betg deducida. L’entrada è pauc sur la limita da 15 000 francs; sche ella croda suenter la deducziun dals custs professiunals sut la limita, na classifitgescha il chantun betg automaticamain — la reducziun dat i lura mo sin dumonda tar il guichet social régional (GSR).',
     neRevenuMinimumNahe: 'L’entrada registrada è pauc sur la limita neuchâteloise da 15 000 francs (plus 3 000 francs per uffant minorenn). Decisiva è l’entrada suenter la deducziun dals custs professiunals — sche quella croda sut la limita, na classifitgescha il chantun betg automaticamain e la reducziun dat i mo sin dumonda tar il guichet social régional (GSR).',
     neKeinAnspruch: 'Tenor questa quintada n’exista nagin dretg: l’entrada decisiva surpassa CHF {value}, la limita suprema dal chantun Neuchâtel per questa chasada.',
@@ -3684,7 +3976,7 @@ export default {
       soSkalaUnklar: 'En il chantun Soloturn crescha la part atgna linearmain cun l’entrada da 10 fin 16 pertschient. Tar tge entrada che vala tge tariffa, na numna il chantun betg en sias directivas — senza quai na sa lascha l’import betg quintar qua. Il quintader online da la cassa da cumpensaziun da Soloturn dumonda per quai l’entrada e la facultad decisivas per la tariffa da la taxaziun 2024 (cifras 690 e 990). Per uffants vala fin ad ina entrada decisiva da 74 000 francs ina reducziun minimala da 80 pertschient da lur premia da referenza. Tgi che ha survegnì in formular da dumonda, al returna entaifer 30 dis; tgi che n’ha survegnì nagin, po s’annunziar sez fin ils 31 da fanadur, persunas taxadas a la funtauna fin ils 31 da december.',  // TODO(rm): Gegenlese
       soSkalaUnklarFristVorbei: 'En il chantun Soloturn crescha la part atgna linearmain cun l’entrada da 10 fin 16 pertschient. Tar tge entrada che vala tge tariffa, na numna il chantun betg en sias directivas — senza quai na sa lascha l’import betg quintar qua. Per uffants vala fin ad ina entrada decisiva da 74 000 francs ina reducziun minimala da 80 pertschient da lur premia da referenza. Attenziun termin: tgi che n’ha survegnì per quest onn nagin formular da dumonda, pudeva s’annunziar sez mo fin ils 31 da fanadur; suenter scada il dretg — auter che la taxaziun fiscala n’era fin lura anc betg giuridicamain valaivla. Persunas taxadas a la funtauna pon inoltrar la dumonda fin ils 31 da december. Tgi che ha survegnì in formular, al returna entaifer 30 dis.',  // TODO(rm): Gegenlese
       szGrenzeMietzinsregion: 'En il chantun Sviz exista in dretg mo sut ina limita d’entrada che dependa da la regiun da fits da la vischnanca sco era dal dumber e da la vegliadetgna dals uffants. La SVA Schwyz publitgescha mo las pli bassas da questas limitas; sche l’entrada è sut quella, na sa lascha betg determinar qua — la limita da l’atgna vischnanca po esser pli auta. En cas da dubi recumonda la SVA Schwyz d’inoltrar ina dumonda.',  // TODO(rm): Gegenlese
-      saeule3aAbzugUnklar: 'Il pajament en la 3. pitga A registrà è sur l’import che dastgava en mintga cas vegnir deducì da l’entrada: 7 056 francs ils onns fiscals 2023 e 2024, senza cassa da pensiun il pli 20 pertschient da l’entrada da gudogn. Quant ch’è vegnì deducì, dependa da quai, sch’i dat ina cassa da pensiun — quai n’è betg registrà qua. Senza questa indicaziun fiss la cifra memia auta u memia bassa.',  // TODO(rm): Gegenlese
+      saeule3aAbzugUnklar: 'Il pajament en la 3. pitga A registrà è sur l’import che dastgava en mintga cas vegnir deducì da l’entrada: 7 056 francs (l’import maximal pli bass dals dus onns fiscals decisivs: per il 2026 ils onns 2023 e 2024, per il 2027 ils onns 2024 e 2025), senza cassa da pensiun il pli 20 pertschient da l’entrada da gudogn. Quant ch’è vegnì deducì, dependa da quai, sch’i dat ina cassa da pensiun — quai n’è betg registrà qua. Senza questa indicaziun fiss la cifra memia auta u memia bassa.',  // TODO(rm): Gegenlese
       szKinderMindestanspruch: 'Per ils uffants exista en il chantun Sviz cun questa entrada en mintga vischnanca in dretg: lur premia da referenza vegn reducida per almain 80 pertschient. L’import per l’entira chasada na sa lascha betg determinar qua cun segirezza. Ina dumonda tar la SVA Schwyz vala la paina.',  // TODO(rm): Gegenlese
       bsHypothetisch: 'En il chantun Basilea-Citad quinta l’Amt für Sozialbeiträge a persunas che vivan sulettas u educheschan sulettas ils uffants e lavuran main che 80 pertschient ina entrada ipotetica; ina plazza cumplaina quinta cun 36 000 francs netto per onn. Excepziuns valan per exempel per la tgira d’uffants sut 16 onns, en furmaziun, en cas da malsogna u rendita AI, cun daners da dischoccupaziun e sur 60 onns. Quant che vegn lavurà n’è betg registrà qua, e cun ina entrada da gudogn sut 28 800 francs per onn po quest supplement reducir fermamain l’import. Cun las uras da lavur per emna en il chapitel «Furmaziun & lavur» quinta l’app.',
       bsSaeule3a: 'En il chantun Basilea-Citad vegnan ils pajaments en la 3. pitga A deducids da l’entrada mo, sch’i na dat nagina cassa da pensiun. Sch’i dat ina, n’è betg registrà qua — ed en quest cas decida quai davart la gruppa da contribuziun. Tgi che fa part d’ina cassa da pensiun, po endatar la contribuziun en il chapitel «Assicuranzas & prevenziun»; tgi che na fa part d’nagina, tscherna tar «Cassa da pensiun» «Na concerna betg». Lura quinta l’app.', // TODO(rm): provisorisch — Gegenlese (Säule 2, 26.10.2026)
@@ -3695,7 +3987,7 @@ export default {
       neFranchise: 'En il chantun Neuchâtel vegn la reducziun reducida per il medem pertschient sco il rabat che la cassa da malsauns conceda per ina franchisa pli auta. Quest pertschient na enconuscha l’applicaziun betg; ella quinta mo cun la franchisa da 300 francs. La franchisa sa lascha endatar en il chapitel «Assicuranzas & prevenziun».',
       neIndependant: 'Persunas cun activitad independenta na retschaivan la reducziun en il chantun Neuchâtel betg automaticamain: ellas ston la dumandar mintg’onn tar il guichet social régional (GSR), entaifer 12 mais suenter la communicaziun da l’OCAB. Per questa via na quinta l’applicaziun nagin import.',
       neJeuneAdulte: 'Per persunas sut 26 onns ha il chantun Neuchâtel agens imports che l’applicaziun na quinta anc betg. Persunas nunmaridadas tranter 19 e 25 onns senza uffants retschaivan ultra da quai ina reducziun mo sin dumonda tar il guichet social régional (GSR).',
-      geJungeErwachsene: 'Giuvens creschids (per il 2026 ils annadis 2001 fin 2007) survegnan en il chantun Genevra ina contribuziun atgna — en cas da domicil cuminaivel cun ils geniturs u d’ina atgna entrada decisiva sut 15 000 francs quintada cun l’entrada dals geniturs plus l’atgna — e mo sin dumonda tar il Service de l’assurance-maladie (SAM), avant ils 30 da november da l’onn da dretg, uschiglio scada il dretg per l’onn. Questa quintada na fa l’applicaziun betg.', // TODO(rm): provisorisch — Gegenlese
+      geJungeErwachsene: 'Giuvens creschids (per il 2026 ils annadis 2001 fin 2007, per il 2027 ils annadis 2002 fin 2008) survegnan en il chantun Genevra ina contribuziun atgna — en cas da domicil cuminaivel cun ils geniturs u d’ina atgna entrada decisiva sut 15 000 francs quintada cun l’entrada dals geniturs plus l’atgna — e mo sin dumonda tar il Service de l’assurance-maladie (SAM), avant ils 30 da november da l’onn da dretg, uschiglio scada il dretg per l’onn. Questa quintada na fa l’applicaziun betg.', // TODO(rm): provisorisch — Gegenlese
       wohneigentumGE: 'Cun proprietad d’abitar quinta il chantun Genevra l’immobiglia tenor sia valur fiscala a la facultad bruta — senza deducir l’ipoteca. Sche la facultad bruta surpassa 250 000 francs, n’examinescha il chantun betg automaticamain: la reducziun da las premias sto lura vegnir dumandada tar il Service de l’assurance-maladie (SAM), avant ils 30 da november da l’onn da dretg. L’applicaziun na conuscha betg la valur fiscala, perquai nagina cifra qua.', // TODO(rm): provisorisch — Gegenlese
       vermoegenAntragGE: 'Sur ina facultad bruta da 250 000 francs presuma il chantun Genevra che las relaziuns na sajan betg modestas. Quai n’è nagina exclusiun: la reducziun da las premias è lura pussaivla mo sin dumonda motivada tar il Service de l’assurance-maladie (SAM), per brev, avant ils 30 da november da l’onn da dretg. Il chantun quinta lura cun 95 pertschient da l’entrada bruta plus in quindeschavel da la facultad bruta. Decisiva è la facultad bruta fiscala, che n’è betg registrada cumplettamain qua.', // TODO(rm): provisorisch — Gegenlese
       grKinder: 'Per chasadas cun uffants na quinta l’applicaziun en il chantun Grischun en quest sectur d’entradas anc betg: la lescha na fixescha betg, sche la reducziun speziala da las premias dals uffants vegn cumparegliada per l’entira chasada u per mintga uffant separadamain. La differenza po surpassar 2000 francs per onn; la dumonda è pendenta tar la SVA dal Grischun. S’annunziar fin ils 31 da december vala tuttina la paina.',
@@ -3712,6 +4004,7 @@ export default {
       eingabeUnlesbar: 'In import registrà — tar l’entrada, la facultad, las contribuziuns da mantegniment u las allocaziuns per famiglias — na sa lascha betg leger sco cifra. Uschia na sa lascha quintar nagina reducziun — per plaschair controllar las indicaziuns en il chapitel Finanzas.',
       // TODO(rm): provisorisch — Gegenlese (K31 BL, 28.09.2026)
       blKindNeu: 'In uffant è forsa naschì suenter l’onn, da la quala taxaziun fiscala dumbra en il chantun Basilea-Champagna. El vegn lura resguardà mo sin dumonda, a partir dal mais da naschientscha — la dumonda cun la polizza da la cassa da malsauns da l’uffant sto arrivar fin ils 31 da december da l’onn da dretg tar la SVA Basel-Landschaft. Perquai na quinta l’applicaziun betg qua; cun la data da naschientscha da l’uffant sa lascha quai sclerir.',
+      blGenauAufGrenze: 'Tenor questa quintada è l’entrada exactamain sin la limita superiura dal chantun Basilea-Champagna. Decisiv è dentant il total intermediar da la taxaziun, betg l’entrada dad oz. Davart in dretg exactamain sin la limita di la SVA Basel-Landschaft duas chaussas differentas: ses quintader online al snega, sias dumondas frequentas pretendan mo che la limita na vegnia betg surpassada. Perquai na quinta l’applicaziun betg qua; la SVA Basel-Landschaft po sclerir quai; i è pussaivel d’inoltrar ina dumonda.',  // TODO(rm): Gegenlese
       laden: 'Las basas vegnan anc chargiadas.',
     },
   },
@@ -3724,15 +4017,9 @@ export default {
     notSupported: 'Communicaziuns betg sustegnidas',
     enable: 'Activar las communicaziuns',
     blockedHint: 'Va a las configuraziuns dal navigatur per permetter communicaziuns per questa app.',
-    categories: 'Tips da communicaziuns',
     overdueReminders: 'Commemoraziuns scadidas',
-    overdueRemindersDesc: 'Retschaiva ina communicaziun cura che ina commemoraziun è scadida.',
-    documentExpiry: 'Scadenza da documents',
-    documentExpiryDesc: 'Retschaiva ina communicaziun 30 dis avant la scadenza dad in document.',
-    healthReminders: 'Commemoraziuns da sanadad',
-    healthRemindersDesc: 'Commemoraziuns per medi, dentist e vaccinaziuns.',
-    adminDeadlines: 'Termins administrativs',
-    adminDeadlinesDesc: 'Renovaziuns da permissiun, termins da taglia, termins RAV.',
+  // TODO(rm): provisorisch — deutsch, Gruppe C (11.11.2026), Übersetzung offen
+    nurBeimOeffnen: { sie: 'Maloja meldet sich, wenn Sie die App öffnen und eine Erinnerung überfällig ist. Bei geschlossener App kommt keine Meldung. Tragen Sie wichtige Fristen darum auch im eigenen Kalender ein.', du: 'Maloja meldet sich, wenn du die App öffnest und eine Erinnerung überfällig ist. Bei geschlossener App kommt keine Meldung. Trag wichtige Fristen darum auch im eigenen Kalender ein.' },
     privacyNote: { sie: 'Las communicaziuns vegnan elavuradas localmain sin Voss apparat. Naginas datas vegnan tramessas a servers.', du: 'Las communicaziuns vegnan elavuradas localmain sin Tes apparat. Naginas datas vegnan tramessas a servers.' },
   },
 
@@ -3799,7 +4086,7 @@ export default {
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
     step1Note: { sie: 'Betg segir tge? Telefonai 144 — els As collieschan vinavant.', du: 'Betg segir tge? Telefonescha 144 — els ta collieschan vinavant.' },
     step2Title: 'Tge che ti dis',
-    step2Text: 'Resta calm. Di el en questa successiun:',
+    step2Text: 'Di el en questa successiun:',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
     sayWhere: { sie: 'Nua essas Vus?', du: 'Nua es ti?' },
     sayWhereEmpty: 'di nua che ti es',
@@ -3816,7 +4103,7 @@ export default {
     locAccuracy: 'Precisiun ±{m} m',
     locMapLink: 'Avrir en l’app da cartas',
     locNotStored: 'Vegn tratg mo ussa e memorisà ennagliur.',
-    loc_denied: 'Access a la posiziun refusà — quai è ok. Di simplamain nua che ti es.',
+    loc_denied: 'Access a la posiziun refusà — quai è ok. Di nua che ti es.',
     loc_error: 'La posiziun na sa lascha betg determinar. Di simplamain nua che ti es.',
     loc_unsupported: 'Quest apparat na po betg determinar la posiziun qua. Di simplamain nua che ti es.',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
@@ -3982,6 +4269,7 @@ export default {
     sessionCount: 'Sessiun: {count} backup creà',
     sessionCountPlural: 'Sessiun: {count} backups creads',
     letterPreview: 'Prevista da la brev',
+    letterPreviewZeigen: 'Mussar la prevista',
     confirmRestore: { sie: 'Quai remplazza Vossas datas actualas. Cuntinuar?', du: 'Quai remplazza Tes datas actualas. Cuntinuar?' },
     restoreJa: 'Gea, restituir',
     encryptionInfo: { sie: 'Criptaziun AES-256, elavurada localmain. Voss pled-clav na banduna mai quest apparat.', du: 'Criptaziun AES-256, elavurada localmain. Tes pled-clav na banduna mai quest apparat.' },
@@ -3992,6 +4280,23 @@ export default {
     structureRejected: 'La segirezza n\'ha betg pudì vegnir legida, perquai che sia structura na correspunda betg al format spetgà. Nagut n\'è vegnì midà.',
     fileTooLarge: 'La datoteca è pli gronda che {max} ed è perquai betg vegnida legida. Nagut n\'è vegnì midà.',
     restored: 'Restituì',
+  // TODO(rm): provisorisch — deutsch, Gruppe C (11.11.2026), Übersetzung offen
+    ohneDokumente: { sie: 'Diese Datei ist ein Export für andere Programme. Eingespielt werden nur Ihre Angaben; Dokumente, Erinnerungen und Kontakte enthält sie nicht.', du: 'Diese Datei ist ein Export für andere Programme. Eingespielt werden nur deine Angaben; Dokumente, Erinnerungen und Kontakte enthält sie nicht.' },
+  },
+
+  // Return tar las segirezzas automaticas (Architektur-Durchsicht 29.11.2026), components/AutoSicherungen.jsx.
+  // TODO(rm): provisorisch, von Muttersprachler:in gegenlesen (29.11.2026).
+  autoSicherung: {
+    titel: 'Segirezzas automaticas',
+    erklaerung: { sie: 'Cura che Vus avris Maloja, vegn memorisada sin quest apparat ina copia da Vossas datas, inclus ils documents, maximalmain mintga 12 uras. Las tschintg las pli novas restan. Sche Vus stizzais las datas da la website en il navigatur, èn era questas copias davent.', du: 'Cura che ti avras Maloja, vegn memorisada sin quest apparat ina copia da Tes datas, inclus ils documents, maximalmain mintga 12 uras. Las tschintg las pli novas restan. Sche ti stizzas las datas da la website en il navigatur, èn era questas copias davent.' },
+    laedt: 'Las segirezzas vegnan legidas …',
+    leer: 'Anc nagina segirezza automatica. L\'emprima vegn creada la proxima giada che Maloja vegn avert, uschespert che datas èn registradas.',
+    fehlerLesen: { sie: 'Las segirezzas automaticas n\'han betg pudì vegnir legidas sin quest apparat. Vossas datas actualas na vegnan betg tangadas.', du: 'Las segirezzas automaticas n\'han betg pudì vegnir legidas sin quest apparat. Tes datas actualas na vegnan betg tangadas.' },
+    zurueckholen: 'Restituir',
+    rueckfrage: { sie: 'Questa segirezza remplazza Vossas datas actualas. Restituir?', du: 'Questa segirezza remplazza Tes datas actualas. Restituir?' },
+    ja: 'Gea, restituir',
+    erfolg: 'Segirezza restituida. La pagina vegn chargida da nov.',
+    fehlerZurueck: { sie: 'La restituziun n\'è betg reussida. Empruvai anc ina giada u importai ina datoteca da segirezza.', du: 'La restituziun n\'è betg reussida. Emprova anc ina giada u importa ina datoteca da segirezza.' },
   },
 
   // E10 (16.09.2026): segirezza criptada sco predefiniziun, pled-clav almain 12 segns.
@@ -4079,6 +4384,14 @@ export default {
       steuererklaerung: 'Decleraziun da taglia online',
       sozialdienst: 'Servetsch social',
       ipv: 'Dumandar la reducziun da premias',
+      // TODO(rm): provisorisch — Gegenlese (Brücke 5, 18.11.2026)
+      leistungsrechner: 'Sozialleistungen abschätzen (Leistungsrechner)',
+      // TODO(rm): provisorisch — Gegenlese (Brücke 5, 18.11.2026)
+      anlaufstelle: 'Regionale Anlaufstelle (GSR): ein Formular für mehrere Leistungen',
+      // TODO(rm): provisorisch — Gegenlese (Brücke 5, 18.11.2026)
+      orientierung: 'Kostenlose, vertrauliche Orientierung zu Sozialleistungen (JU-lien)',
+      // TODO(rm): provisorisch — Gegenlese (Brücke 6, 19.11.2026)
+      mehrsprachig: 'Erste Informationen in vielen Sprachen, auch zu Sozialhilfe und Versicherungen («Hallo»-Seite des Kantons)',
     },
   },
 
@@ -4128,7 +4441,7 @@ export default {
     monthlyIncome: 'Entrada mensiala',
     assets: 'Facultad',
     assetsDetail: 'Investiziuns, spargns ed autra facultad (valur fiscala)',
-    healthCosts: 'Custs da sanadad pajads (LAMal)',
+    healthCosts: 'Custs da sanadad pajads',
     healthCostsDetail: 'Quints dal medi pajads {year}',
     healthCostsOpen: 'anc avert: {amount}',
     taxMonthlyCompare: { sie: '≈ {estimate} per mais stimà · Vossa indicaziun en il budget: {angabe} per mais.', du: '≈ {estimate} per mais stimà · Tia indicaziun en il budget: {angabe} per mais.' },
@@ -4286,6 +4599,13 @@ export default {
       alleVersicherungenSub: "Premias, franschisa, regiun, RIP, termin da midada",
       ablageAusbildung: "Deponer ils diploms",
       ablageDokumente: "Deponer documents",
+      // TODO(rm): provisorisch — deutsch, Kapitel 7 (10.11.2026)
+      gruppeKrankenkasse: 'Krankenkasse & Leistungen',
+      // TODO(rm): provisorisch — deutsch, Kapitel 7 (10.11.2026)
+      gruppePassiert: 'Wenn es passiert',
+      // TODO(rm): provisorisch — Gegenlese (Behörden «Passend» in zwei Gruppen, 23.11.2026).
+      gruppeUnterwegs: "Documents d’identitad e viadis",
+      gruppeSchreiben: "Daners, brevs, dossier",
       steuerfrist: "Termin & decleraziun da taglia",
       steuerfristSub: "Chapitel Autoritads · termin, numer da taglia, decleraziuns avertas",
       // Muster M7 (Fassung 6, 25.10.2026): Namen und Untertitel wie im Entwurf — rm ungeprüft.
@@ -4295,6 +4615,7 @@ export default {
       ausweisSub: "Process · 5 pass · renovar, custs, perdita",
       mietzinsSub: "Mo en singuls chantuns e vischnancas · tenor entrada",
       gekuendigtSub: "Process · termins e contestaziun",
+      steigtSub: 'Ablauf · Erhöhung prüfen und anfechten', // TODO(rm): provisorisch — deutscher Rückfall (21.11.2026)
       ipvSub: "Dretg · tenor entrada e chantun",
       kvgwechselSub: "Process · la disditga sto esser tar la cassa fin ils 30.11.",
       vorsorgeSub: "AVS e cassa da pensiun · quai che vegn circa en la vegliadetgna",
@@ -4402,6 +4723,10 @@ export default {
     ergebnisEiner: 'Cun questas indicaziuns sa mussa ina via pussaivla: {weg}.',
     // TODO(rm): provisorisch — Gegenlese (F7, 27.10.2026)
     ergebnisMehrere: 'Cun questas indicaziuns sa mussan vias pussaivlas: {wege}.',
+    // TODO(rm): provisorisch — Gegenlese (Übersetzung aus de, 16.11.2026)
+    sozBewilligung: { sie: 'Senza pass svizzer po il retratg d’agid social avair consequenzas per la permissiun da dimora; consultai ordavant in post da cussegliaziun u il servetsch social.', du: 'Senza pass svizzer po il retratg d’agid social avair consequenzas per la permissiun da dimora; consultescha ordavant in post da cussegliaziun u il servetsch social.' },
+    // TODO(rm): provisorisch — Gegenlese (Übersetzung aus de, 16.11.2026)
+    sozBewilligungF: { sie: 'Cun la permissiun F po il retratg d’agid social render pli grev ina dumonda posteriura per la reunificaziun da la famiglia u per ina permissiun da dimora; in post da cussegliaziun po giuditgar Vossa situaziun.', du: 'Cun la permissiun F po il retratg d’agid social render pli grev ina dumonda posteriura per la reunificaziun da la famiglia u per ina permissiun da dimora; in post da cussegliaziun po giuditgar tia situaziun.' },
     // TODO(rm): provisorisch — Gegenlese (F7, 27.10.2026)
     markeNetto: 'Net {betrag} / mais',
     // TODO(rm): provisorisch — Gegenlese (F7, 27.10.2026)
@@ -4418,6 +4743,44 @@ export default {
     schrittSub: { sie: 'Controlla guidada — entrada, situaziun da vita, Vossa survista', du: 'Controlla guidada — entrada, situaziun da vita, tia survista' },
   },
 
+  // Nichtbezug von Bedarfsleistungen (Stebler Studios 18.11.2026, «Brücken 1–3»). Keine Quote im Text:
+  // die einzigen belegten Zahlen gelten nur für Basel-Stadt (Wächter: src/__tests__/nichtbezugBruecken.test.js).
+  // TODO(rm): noch deutsch, wie ergaenzungsleistungen.step1Nichtbezug; Gegenlese im Dezember.
+  nichtbezug: {
+    // Restprämienübernahme Kanton Zürich (§ 15 Abs. 1 EG KVG), Stebler Studios 18.11.2026.
+    // Fassung nach Copy- und Fachprüfung (19.11.2026): EG KVG § 15, VEG KVG §§ 48–52, SHG §§ 26–30, Merkblatt 28.4.2023, Gesundheitsdirektion August 2021.
+    // TODO(rm): provisorisch — Gegenlese (Restprämie ZH, 19.11.2026)
+    zhRestpraemie: { sie: 'Im Kanton Zürich kann die Gemeinde den Teil Ihrer Grundversicherungsprämie übernehmen, den die Prämienverbilligung nicht deckt (Restprämienübernahme). Dafür müssen Sie keine Sozialhilfe beziehen. Laut Merkblatt des Kantons wird das Migrationsamt nicht informiert, und die Übernahme hat keinen Einfluss auf den ausländerrechtlichen Status. Ob sie bei einer späteren Einbürgerung zählt, sagt das Merkblatt nicht; fragen Sie vorher nach.', du: 'Im Kanton Zürich kann die Gemeinde den Teil deiner Grundversicherungsprämie übernehmen, den die Prämienverbilligung nicht deckt (Restprämienübernahme). Dafür musst du keine Sozialhilfe beziehen. Laut Merkblatt des Kantons wird das Migrationsamt nicht informiert, und die Übernahme hat keinen Einfluss auf den ausländerrechtlichen Status. Ob sie bei einer späteren Einbürgerung zählt, sagt das Merkblatt nicht; frag vorher nach.' },
+    // TODO(rm): provisorisch — Gegenlese (Restprämie ZH, 19.11.2026)
+    zhRestpraemieMehr: 'Voraussetzungen, Antrag und Rückforderung',
+    // TODO(rm): provisorisch — Gegenlese (Restprämie ZH, 19.11.2026)
+    zhRestpraemieVoraussetzungen: { sie: 'Voraussetzungen: Sie wohnen im Kanton Zürich und haben eine Grundversicherung. Ihr Existenzminimum nach Sozialhilferecht ist nicht gedeckt. Sie haben für das Jahr Prämienverbilligung beantragt; fehlt der Antrag, holt die Gemeinde ihn mit Ihnen nach oder stellt ihn für Sie. Lehnt die Sozialversicherungsanstalt (SVA) die Prämienverbilligung ab, heisst das laut Gesundheitsdirektion nicht, dass auch die Übernahme abgelehnt wird.', du: 'Voraussetzungen: Du wohnst im Kanton Zürich und hast eine Grundversicherung. Dein Existenzminimum nach Sozialhilferecht ist nicht gedeckt. Du hast für das Jahr Prämienverbilligung beantragt; fehlt der Antrag, holt die Gemeinde ihn mit dir nach oder stellt ihn für dich. Lehnt die Sozialversicherungsanstalt (SVA) die Prämienverbilligung ab, heisst das laut Gesundheitsdirektion nicht, dass auch die Übernahme abgelehnt wird.' },
+    // TODO(rm): provisorisch — Gegenlese (Restprämie ZH, 19.11.2026)
+    zhRestpraemieAntrag: { sie: 'Den Antrag stellen Sie beim Sozialdienst Ihres Wohnorts. Laut Merkblatt gibt es keine Auflagen und keine Prüfung der Verwandtenunterstützung, und die Gemeinde zahlt direkt an Ihre Krankenkasse. Übernommen wird grundsätzlich nur eine günstige Prämie: Die Gemeinde kann Sie bitten, in eine günstigere Krankenkasse oder ein günstigeres Modell zu wechseln. Wechseln Sie nicht, kann sie nur einen Teil übernehmen. Franchise und Selbstbehalt zahlen Sie weiterhin selbst.', du: 'Den Antrag stellst du beim Sozialdienst deines Wohnorts. Laut Merkblatt gibt es keine Auflagen und keine Prüfung der Verwandtenunterstützung, und die Gemeinde zahlt direkt an deine Krankenkasse. Übernommen wird grundsätzlich nur eine günstige Prämie: Die Gemeinde kann dich bitten, in eine günstigere Krankenkasse oder ein günstigeres Modell zu wechseln. Wechselst du nicht, kann sie nur einen Teil übernehmen. Franchise und Selbstbehalt zahlst du weiterhin selbst.' },
+    // TODO(rm): provisorisch — Gegenlese (Restprämie ZH, 19.11.2026)
+    zhRestpraemieRueckforderung: { sie: 'Die Gemeinde kann den Betrag zurückfordern: bei falschen oder unvollständigen Angaben, wenn Sie für dieselbe Zeit Versicherungsleistungen nachbezahlt bekommen, oder wenn Sie später etwa durch eine Erbschaft oder einen Lotteriegewinn in günstige finanzielle Verhältnisse kommen. Nach dem Tod kann sie ihn vom Nachlass zurückfordern.', du: 'Die Gemeinde kann den Betrag zurückfordern: bei falschen oder unvollständigen Angaben, wenn du für dieselbe Zeit Versicherungsleistungen nachbezahlt bekommst, oder wenn du später etwa durch eine Erbschaft oder einen Lotteriegewinn in günstige finanzielle Verhältnisse kommst. Nach dem Tod kann sie ihn vom Nachlass zurückfordern.' },
+    // TODO(rm): provisorisch — Gegenlese (Restprämie ZH, 19.11.2026)
+    zhRestpraemieRueckwirkend: 'Auch rückwirkend: Die Gemeinde kann die Restprämie bis zu zwei Jahre zurück übernehmen. Dann dürfen bei der Krankenkasse keine Verlustscheine vorliegen und keine weiteren Forderungen offen sein, und das Existenzminimum nach Sozialhilferecht war in dieser Zeit nicht gedeckt.',
+    // TODO(rm): provisorisch — Gegenlese (Restprämie ZH, 19.11.2026)
+    zhRestpraemieF: { sie: 'Mit Ausweis F gelten im Kanton Zürich eigene Regeln (§ 52 VEG KVG): Vorläufig aufgenommene Flüchtlinge können die Prämie übernehmen lassen, andere vorläufig Aufgenommene erhalten nur Prämienverbilligung. Fragen Sie beim Sozialdienst nach, welcher Weg für Sie gilt.', du: 'Mit Ausweis F gelten im Kanton Zürich eigene Regeln (§ 52 VEG KVG): Vorläufig aufgenommene Flüchtlinge können die Prämie übernehmen lassen, andere vorläufig Aufgenommene erhalten nur Prämienverbilligung. Frag beim Sozialdienst nach, welcher Weg für dich gilt.' },
+    // TODO(rm): provisorisch — Gegenlese (Restprämienübernahme ZH, 18.11.2026)
+    zhRestpraemieQuelle: 'Quellen: [[Merkblatt Restprämienübernahme, Kanton Zürich, 28.4.2023|https://www.zh.ch/content/dam/zhweb/bilder-dokumente/themen/soziales/sozialhilfe/sozialhilfehandbuch/kapitel-11/kapitel-11-1-11/merkblatt_restpraemienuebernahme_fuer_klienten.pdf]], [[Information Restprämienübernahme ohne Sozialhilfebezug, Gesundheitsdirektion Zürich, August 2021|https://www.zh.ch/content/dam/zhweb/bilder-dokumente/themen/soziales/sozialhilfe/sozialhilfehandbuch/kapitel-11/kapitel-11-1-11/informationen_ueber_die_restpraemienuebernahme_ohne_sozialhilfebezug.pdf]], [[EG KVG § 15|https://www.zhlex.zh.ch/Erlass.html?Open&Ordnr=832.01]], [[VEG KVG §§ 48–52|https://www.zhlex.zh.ch/Erlass.html?Open&Ordnr=832.1]], [[SHG §§ 26–30|https://www.zhlex.zh.ch/Erlass.html?Open&Ordnr=851.1]], [[Sozialhilfehandbuch Kanton Zürich, Kapitel 11.1.11|https://www.zh.ch/de/soziales/sozialhilfe/sozialhilfehandbuch/flexdata-definition/11-weitere-leistungen-soziale-sicherheit/11-1-sozialversicherungsleistungen/11-1-11-krankenversicherung-auswirkungen-auf-die-sozialbehoerden.html]] (geprüft im November 2026).',
+    huerdenTitel: 'Was oft im Weg steht, und was hier hilft',
+    huerdenIntro: 'Eine Orientierungshilfe der Nationalen Plattform gegen Armut (2026) nennt vier Hürden, die Menschen davon abhalten, eine Leistung zu holen, die ihnen zusteht:',
+    wissenTitel: 'Nicht wissen, was zusteht',
+    wissenText: { sie: 'Diese Seite zeigt mit Ihren Angaben, welche Wege infrage kommen, und darunter, was zu Ihrer Lebenslage passt.', du: 'Diese Seite zeigt mit deinen Angaben, welche Wege infrage kommen, und darunter, was zu deiner Lebenslage passt.' },
+    aufwandTitel: 'Zeit, Kraft und Sprache',
+    aufwandText: { sie: 'Maloja gibt es in fünf Sprachen. Was ansteht, können Sie auf die Merkliste setzen, Fristen in den Kalender. Eines nach dem anderen.', du: 'Maloja gibt es in fünf Sprachen. Was ansteht, kannst du auf die Merkliste setzen, Fristen in den Kalender. Eines nach dem anderen.' },
+    vertrauenTitel: 'Scham und Misstrauen',
+    vertrauenText: { sie: 'Ihre Angaben bleiben auf diesem Gerät. Eine Fachstelle berät unverbindlich, bevor Sie etwas beantragen.', du: 'Deine Angaben bleiben auf diesem Gerät. Eine Fachstelle berät unverbindlich, bevor du etwas beantragst.' },
+    verfahrenTitel: 'Komplizierte Wege',
+    verfahrenText: { sie: 'Die Seiten zu Prämienverbilligung und Sozialhilfe führen zur zuständigen Stelle Ihres Kantons; bei anderen Leistungen steht dort, wer zuständig ist.', du: 'Die Seiten zu Prämienverbilligung und Sozialhilfe führen zur zuständigen Stelle deines Kantons; bei anderen Leistungen steht dort, wer zuständig ist.' },
+    imKanton: { sie: 'In Ihrem Kanton:', du: 'In deinem Kanton:' },
+    kleineBetraege: 'Auch ein kleiner Betrag zählt. Eine Studie für Basel-Stadt (2026) fand: Ob jemand auf eine Leistung verzichtet, hängt am stärksten von der Höhe des Fehlbetrags ab. Bei vielen, die nichts beziehen, ist dieser Betrag klein.',
+    ipv: { sie: 'Nicht alle, denen eine Prämienverbilligung zusteht, erhalten sie auch. Studien nennen als Gründe fehlendes Wissen, den Aufwand und Scham. In Basel-Stadt ist die Zahl derer, die verzichten, von 2015/2016 bis 2022 bei allen untersuchten Leistungen gesunken, ausser bei der Prämienverbilligung. Ob Sie sich selbst melden müssen, sagt die Stelle Ihres Kantons.', du: 'Nicht alle, denen eine Prämienverbilligung zusteht, erhalten sie auch. Studien nennen als Gründe fehlendes Wissen, den Aufwand und Scham. In Basel-Stadt ist die Zahl derer, die verzichten, von 2015/2016 bis 2022 bei allen untersuchten Leistungen gesunken, ausser bei der Prämienverbilligung. Ob du dich selbst melden musst, sagt die Stelle deines Kantons.' },
+    sozialhilfe: 'Nicht alle, denen Sozialhilfe zusteht, melden sich. Studien nennen als Gründe fehlendes Wissen, den Aufwand und Scham. Ob ein Anspruch besteht, klärt der Sozialdienst. Wer zuerst unverbindlich fragen möchte, kann sich an eine Fachstelle wenden, zum Beispiel eine kirchliche oder private Sozialberatung.',
+    quelle: 'Quellen: [[Medienmitteilung Basel-Stadt zur Studie BFH, 12.2.2026|https://www.bs.ch/medienmitteilungen/wsu/2026-neue-studie-zum-nichtbezug-von-sozialleistungen-zeigt-positive-entwicklungen]], [[Soziale Sicherheit CHSS, 11.9.2026|https://sozialesicherheit.ch/de/bedarfsleistungen-wie-laesst-sich-der-nichtbezug-verringern/]] (geprüft im November 2026).',
+  },
   anspruchCheck: {
     stepWord: 'Pass',
     stepIncome: 'Tenor l’entrada',
@@ -4476,20 +4839,219 @@ export default {
     accountNote: { sie: 'Tut resta local sin quest apparat — nagin conto, nagin login necessari. Vossas datas As appartegnan.', du: 'Tut resta local sin quest apparat — nagin conto, nagin login necessari. Tias datas ta appartegnan.' },
     backup: 'Backup & export',
   },
+  // Bauplan Notfall & Gesundheit (18.11.2026): Arztkoffer-Seite, Fragen Franchise und «Als Nächstes fällig».
+  // Fach Impfausweis (Stebler Studios 19.11.2026, «A · Liste + fällig»). Fachregel: Schweizerischer Impfplan 2026 (BAG/EKIF).
+  impfausweis: {
+    frage: "Tge vaccinaziun è scadenta?",
+    faelligSatz25: "Renovaziun cun 25 onns, ensemen cun la tuss chanina (dTpa)",
+    faelligSatz: "Renovaziun {jahre} onns suenter l’ultima vaccinaziun",
+    vorbei: "La data è passada. Dumandar en la pratica medicala u en l’apoteca.",
+    leer: "Anc nagina vaccinaziun registrada. Cun tetanus u FSME stat qua, cura che la proxima renovaziun è recumandada.",
+    keineRegel: "Per las vaccinaziuns registradas na stat qua nagin termin. Dumandar en la pratica medicala u en l’apoteca.",
+    ohneGeburtsdatum: "Per tetanus e difterie dovra il quint la data da naschientscha (chapitel Basa persunala).",
+    quelle: "Funtaunas: [[Plan da vaccinaziun svizzer 2026, UFSP e CFV|https://www.bag.admin.ch/de/schweizerischer-impfplan]], [[Document da referenza tar l’art. 12a OPAS dals 1. da fanadur 2026|https://www.bag.admin.ch/dam/de/sd-web/CZekGc9bJiz7/KLV_Art.%2012a_Referenzdokument%20Prophylaktische%20Impfungen%20vom%201.%20Juli%202026.pdf]], [[OPAS art. 12a|https://www.fedlex.admin.ch/eli/cc/1995/4964_4964_4964/de#art_12_a]], [[Uffizi federal da sanadad publica, vaccinaziuns profilacticas: surpigliar ils custs|https://www.bag.admin.ch/de/prophylaktische-impfungen]], [[Glista da specialitads da l’UFSP|https://www.sl.bag.admin.ch/sl]] (verifitgà en november 2026).",
+    eingetragen: "Vaccinaziuns registradas",
+    listeLeer: "Anc nagut registrà.",
+    entfernen: "Allontanar",
+    neu: "Registrar ina vaccinaziun",
+    welche: "Tge vaccinaziun",
+    name: "Num da la vaccinaziun",
+    datum: "Data da la vaccinaziun",
+    speichern: "Registrar",
+    check: {
+      frage: "Sun jau vaccinà tenor il plan?",
+      satz: "da las vaccinaziuns che il plan recumonda a tuts cun {alter} onns èn registradas",
+      ohneAlter: "Cun la data da naschientscha (chapitel Basa persunala) mussa il check, tge che vegn recumandà per l’atgna vegliadetgna.",
+      kind: "Sut 16 onns vala il plan per uffants e giuvenils: dumandar en la pratica pediatrica.",
+      ab: "recumandà a partir da {alter}",
+      bis: "recumandà fin {alter}",
+      jaehrlich: "mintga onn en l’atun u en l’enviern",
+      zuletzt: "l’ultima giada ils {datum}",
+      okBis: "proxima renovaziun {datum}",
+      faelligSeit: "scadent dapi {datum}",
+      vollstaendig: "registrà cumplettamain",
+      teilweise: "{n} da {total} dosas registradas",
+      offen: "betg registrà: verifitgar l’attest",
+      trifftNicht: "Na ma pertutga betg",
+      wiederZeigen: "Puspè mussar",
+      tessin: "En il Tessin è la vaccinaziun FSME mo recumandada a persunas che sa ferman en ina regiun da ristga.",
+      nichtDabei: "Betg en il check: gruppas da ristga, sistem immunitar debel (intervals pli curts), professiun, viadis e gravidanza. Per quai dumandar en la pratica medicala u en l’apoteca.",
+      regel: {
+        dt: "mintga 20 onns (25–64), uschiglio mintga 10",
+        fsme: "mintga 10 onns",
+        mmr: "2 dosas, sche naschì suenter il 1963",
+        varizellen: "2 dosas fin 39, sch’ins n’ha betg gì ellas",
+        hpv: "2 u 3 dosas fin 26, en il program chantunal",
+        grippe: "a partir da 65",
+        covid: "a partir da 65",
+        pneumo: "ina giada a partir da 65",
+        zoster: "2 dosas a partir da 65",
+      },
+      hinweis: "Il check cumpareglia mo las endataziuns cun il plan da vaccinaziun. Sch’e cura vaccinar, scleresch’la la pratica medicala.",
+    },
+    kosten: {
+      frage: "Tge ma custan las vaccinaziuns il {jahr}?",
+      satz: "maximalmain da pajar sez, da {gesamt} en total",
+      zusatzOffen: "Ultra da quai vaccinaziuns senza import documentà (assicuranza supplementara, HPV, avant il 2026 u pajader avert).",
+      leer: "Anc nagins pretschs registrads. Cun registrar ina vaccinaziun pon ins endatar vaccin e taxa.",
+      // TODO(rm): provisorisch — Gegenlese (Impf-Liste BAG, 28.11.2026)
+      wer: "Dapi il 2026 paja l’assicuranza da basa las vaccinaziuns sin la glista da l’UFSP (art. 12a OPAS) senza franchisa; la participaziun da 10 % resta. Betg tut las vaccinaziuns recumandadas èn sin questa glista. Quai vala per la vaccinaziun en la pratica medicala u en l’ospital. En l’apoteca na paja ella betg il vaccinar, cun recept medical mo il vaccin. Vaccinaziuns da viadi u professiunalas na paja ella betg; tschertas assicuranzas supplementaras gea: verifitgar la polizza.",
+      ausblenden: "Zuppentar ils custs",
+      zeigen: "Mussar ils custs",
+      eigen: "da pajar sez: maximalmain {betrag}",
+      werZahlt: "Tgi paja",
+      impfstoff: "Pretsch dal vaccin en CHF (facultativ)",
+      gebuehr: "Taxa da vaccinaziun en CHF (facultativ)",
+      richtpreis: "Pretsch d’orientaziun per dosa, {praeparat}: {betrag} (Glista da specialitads, stadi november 2026)",
+      richtpreisFehlt: "Nagin pretsch d’orientaziun documentà: prender il pretsch dal quint.",
+      gebuehrHinweis: "Differenta tenor pratica u apoteca: prender dal quint.",
+      selbstGanz: "da pajar sez: {betrag}",
+      vor2026: "{betrag}, avant il 2026: la part dependeva da la franchisa",
+      hpv: "pajà mo en il program chantunal: dumandar il chantun",
+      offenZahler: "Tgi paja: avert",
+      max: "Tgi ch’ha gia cuntanschì la participaziun annuala da {max} na paja nagut pli.",
+      schaetzung: "Stimaziun; decisiv è il quint da la cassa da malsauns.",
+    },
+    zahler: {
+      kasse: "Assicuranza da basa (vaccinaziun recumandada)",
+      zusatz: "Assicuranza supplementara",
+      selbst: "Pajà sez",
+      waehlen: "Per plaschair tscherner",
+    },
+    arten: {
+      dt: "Tetanus e difterie",
+      fsme: "FSME (zetgas)",
+      mmr: "Rugalia, glandas, rubella",
+      varizellen: "Variolas (varicella)",
+      grippe: "Grippa",
+      covid: "COVID-19",
+      // TODO(rm): provisorisch — Fachausdruck wie im Deutschen, Lia Rumantscha prüfen lassen.
+      hepb: "Hepatitis B",
+      // TODO(rm): provisorisch — Fachausdruck wie im Deutschen, Lia Rumantscha prüfen lassen.
+      hepa: "Hepatitis A",
+      hpv: "HPV",
+      pneumo: "Pneumococs",
+      zoster: "Zona (herpes zoster)",
+      andere: "Autra vaccinaziun",
+    },
+  },
+  // Fach Karteikarten im Arztkoffer (19.11.2026).
+  // TODO(rm): provisorisch — Gegenlese Karteikarten (Fachrichtungen, «constatà»).
+  karteikarten: {
+    frage: "Tgi ma tracta?",
+    anzahl: "{n} cartas",
+    eineKarte: "1 carta",
+    ohneHausarzt: "Anc nagin medi da famiglia endatà. Questa carta vala sco indicaziun d’urgenza.",
+    leer: "Anc nagina carta. Qua stattan medis, terapias e contacts sco l’apoteca u la Spitex, mintgamai cun numer da telefon.",
+    karten: "Cartotecas",
+    anrufen: "Telefonar",
+    aufNotfallkarte: "Vala sco indicaziun d’urgenza «medi da famiglia».",
+    frueher: "Endataziun precedenta dal chapitel Sanadad.",
+    eineListe: "La medema glista sco en il chapitel Sanadad: quai che stat qua, stat er là.",
+    bearbeiten: "Elavurar las cartas",
+    erste: "Crear l’emprima carta",
+    fertig: "Fatg",
+    laden: "Chargiar …",
+    diagnosen: {
+      frage: "Tge è vegnì constatà?",
+      leer: "Anc nagina diagnosa endatada.",
+      bearbeiten: "Elavurar las diagnosas",
+      hinweis: "La medema glista sco en il chapitel Sanadad. Resta sin quest apparat; la prevista da l’export la numna sco indicaziun da sanadad.",
+    },
+  },
+  // TODO(rm): provisorisch — Gegenlese Wochenblister (Tage, «ingula», Hinweis Packungsbeilage).
+  // Fach Wochenblister im Arztkoffer (20.11.2026).
+  blister: {
+    frage: "Tge prend jau cura?",
+    einnahmen: "{n} ingulas al di",
+    eineEinnahme: "1 ingula al di",
+    einnahmenSpanne: "{von} fin {bis} ingulas al di",
+    medikamente: "{n} medicaments",
+    einMedikament: "1 medicament",
+    beiBedarfAnzahl: "{n} tenor basegn",
+    nurBeiBedarf: "Mo medicaments tenor basegn endatads. Cun in temp d’ingula s’emplena il blister.",
+    leer: { sie: "Anc nagin medicament. Qua stat tge che Vus prendais cura: la damaun, a mezdi, la saira, la notg, sche giavischà mo tschertins dis.", du: "Anc nagin medicament. Qua stat tge che ti prendas cura: la damaun, a mezdi, la saira, la notg, sche giavischà mo tschertins dis." },
+    ohneZeit: "Senza temp d’ingula",
+    ohneZeitHinweis: "Per quests medicaments n’è nagin temp tschernì; perquai na stattan els betg en il blister.",
+    nurAn: "mo {tage}",
+    tageKurz: { 1: "gli", 2: "ma", 3: "me", 4: "gie", 5: "ve", 6: "so", 7: "du" },
+    tageLang: { 1: "glindesdi", 2: "mardi", 3: "mesemna", 4: "gievgia", 5: "venderdi", 6: "sonda", 7: "dumengia" },
+    zeitenKurz: { morgens: "Damaun", mittags: "Mezdi", abends: "Saira", nachts: "Notg" },
+    eineListe: "La medema glista sco en il chapitel Sanadad: quai che stat qua, stat er là. Resta sin quest apparat; la prevista d’export la numna sco indicaziun da sanadad.",
+    keineEmpfehlung: "Qua stat mo quai ch’è endatà. Co e cura prender in medicament din la media u il medi, l’apoteca e il fegl d’infurmaziun.",
+    bearbeiten: "Elavurar medicaments",
+    erstes: "Endatar l’emprim medicament",
+    fertig: "Fatg",
+    laden: "Vegn chargià …",
+  },
+  // TODO(rm): provisorisch — Gegenlese Fiebertagebuch (Symptome, «diari da fevra», Hinweis 144).
+  // Fach Fiebertagebuch im Arztkoffer (20.11.2026).
+  fieber: {
+    frage: "Co sun jau stà ils ultims dis?",
+    tag: "Di {n}",
+    tage: "{n} dis",
+    einTag: "1 di",
+    bis: "fin ils {datum}",
+    zuletzt: "ultima mesira {temp}",
+    grad: "{n} °C",
+    komma: ",",
+    ich: "Jau sez",
+    werAnzeigen: "Mussar il diari da",
+    leer: { sie: "Anc nagut notà. Qua vesais Vus co ch’i è ì ils ultims dis: temperatura, sintoms, medicaments prendids.", du: "Anc nagut notà. Qua vesas ti co ch’i è ì ils ultims dis: temperatura, sintoms, medicaments prendids." },
+    festhalten: "Notar ina inscripziun",
+    abbrechen: "Interrumper",
+    wann: "Cura",
+    temperatur: "Temperatura en °C (sche mesirada)",
+    tempBeispiel: "p. ex. 38,2",
+    tempHinweis: "Ina temperatura tranter 34 e 43 °C, cun comma u punct.",
+    symptomeTitel: "Sintoms",
+    symptome: { husten: "Tuss", halsweh: "Mal la gula", kopfweh: "Mal il chau", schnupfen: "Fraidaditsch", uebelkeit: "Mal il stomi", durchfall: "Diarrea", glieder: "Dolurs en ils members", muede: "Stanchel" },
+    anderes: "Auter",
+    medikament: "Medicament prendì",
+    notiz: "Notizia",
+    fuerWen: "Per tgi",
+    fuerWenHinweis: { sie: "Laschar vid, sch’i va per Vus sez. Cun in num, per exempel d’in uffant, survegn la persuna in agen diari.", du: "Laschar vid, sch’i va per tai sez. Cun in num, per exempel d’in uffant, survegn la persuna in agen diari." },
+    speichern: "Notar",
+    eintraege: "Inscripziuns",
+    eintraegeVon: "Inscripziuns · {wer}",
+    genommen: "prendì {name}",
+    entfernen: "Allontanar",
+    aufbewahren: "Las inscripziuns restan {n} dis sin quest apparat, lura vegnan ellas allontanadas. La prevista da l’export las numna sco indicaziun da sanadad.",
+    keineBeurteilung: "Il diari nota mo quai ch’è inscrit e na giuditgescha nagut. Per dumondas davart fevra, mals u medicaments: medi u apoteca. En cas d’urgenza: 144.",
+    alleLoeschen: "Stizzar tut las inscripziuns",
+    alleFrage: "Stizzar tut las inscripziuns? Quai na sa betg vegnir revocà.",
+    alleJa: "Gea, stizzar tut",
+    alleNein: "Tegnair",
+  },
+  gesundheitZuhause: {
+    franchiseLeer: "Franchisa anc betg registrada. Cun la franchisa stat qua, quant ch’è cuntanschì.",
+    zurFranchise: "Al calculader da la franchisa",
+    // TODO(rm): provisorisch — kurzer Weg in der Strasse (20.11.2026).
+    zumRechner: "Al calculader",
+    faelligTitel: "Proxim termin",
+    faelligVorsorge: "proxima controlla recumandada",
+    faelligBeleg: "termin da pajament d’in quint avert",
+    faelligVorbei: "La data è passada.",
+    faelligLeer: "Nagut registrà. En il catalog sa la davosa controlla da prevenziun vegnir registrada.",
+    zumKatalog: "Al catalog",
+    zuDenBelegen: "Als mussaments",
+    faelligImpfung: "proxima vaccinaziun da renovaziun recumandada",
+    zumImpfausweis: "Tar l’attest da vaccinaziun",
+  },
   arztkoffer: {
     title: 'Vossa valisch da sanadad',
     // TODO(rm): provisorisch — Gegenlese (Du-Fassung neu, K124, 24.09.2026)
     subtitle: { sie: 'Voss temas da sanadad en in lieu — assicuranza, prestaziuns, urgenza e dapli che vegn anc.', du: 'Tes temas da sanadad en in lieu — assicuranza, prestaziuns, urgenza e dapli che vegn anc.' },
-    back: 'Enavos a la survista',
     inVorbereitung: 'En preparaziun',
     inVorbereitungHint: 'Prest en la valisch',
     weitereWege: 'Auters vias:',
     faecher: {
       // TODO(rm): provisorisch — Gegenlese (Du-Fassung neu, K124, 24.09.2026) [gilt für desc]
-      kvg: { title: 'Prestaziuns & franchisa', desc: { sie: 'Tge che l’assicuranza da basa paja e co che vossa franchisa funcziuna.', du: 'Tge che l’assicuranza da basa paja e co che tia franchisa funcziuna.' } },
+      kvg: { title: 'Prestaziuns', desc: { sie: 'Tge che l’assicuranza da basa paja e co che vossa franchisa funcziuna.', du: 'Tge che l’assicuranza da basa paja e co che tia franchisa funcziuna.' } },
       kkbeleg: { title: 'Register da quittanzas', desc: 'Rimnar quintas da medi, tegnair egl’egl franchisa & participaziun.' },
       notfall: { title: 'Urgenza', desc: 'Carta d’urgenza e las infurmaziuns pli impurtantas per il cas serius.' },
-      thermometer: { title: 'Termometer', desc: 'Registrar simptoms e fevra durant ils dis.' },
+      // Fach heisst «Fiebertagebuch» (Entscheid 11.11.2026: das Thermometer bedeutet nur die Franchise).
+      thermometer: { title: 'Diari da fevra', desc: 'Registrar simptoms e fevra durant ils dis.' },
       blister: { title: 'Blister da mesemna', desc: 'Medicaments ed ingla d’in sguard.' },
       karteikarten: { title: 'Cartotecas', desc: 'Medis, diagnosas e contacts en in lieu.' },
       impfausweis: { title: 'Attest da vaccinaziun', desc: 'Vaccinaziuns sin palpiri e digital ensemen.' },
@@ -4502,6 +5064,12 @@ export default {
   },
   // Chapitel Urgenza · «in lieu» (runda 9, AE; construì acceptanza F6, 25.10.2026) — texts betg anc examinads
   notfallKapitel: {
+    // Seite Gesundheit in drei Teilen (19.11.2026).
+    // TODO(rm): provisorisch — Gegenlese Teil-Titel.
+    teilNotfall: "En cas d’urgenza",
+    teilVorsorge: "Prevenziun ed indicaziuns",
+    // TODO(rm): provisorisch — Gegenlese (Lebenslagen C1+C2, 07.11.2026)
+    krisenTitel: 'En ina crisa u en cas da violenza',
     vollstaendig: 'cumplet',
     fehlt: 'manca',
     zuklappen: 'serrar',
@@ -4529,13 +5097,18 @@ export default {
     portemonnaieSub: 'Per stampar, per prender cun sai',
     portemonnaieLeer: 'L’emprim endatar las indicaziuns sutvart',
     vorsorgeTitel: 'Prevenziun',
+    // TODO(rm): provisorisch — deutsch, Kapitel 7 (10.11.2026)
+    pvSchonFrage: 'Schon eine Patientenverfügung, zum Beispiel auf Papier?',
     // TODO(rm): provisorisch — Gegenlese (F7, 27.10.2026)
     zurueckVorsorge: 'Turnar a la prevenziun',
     vorsorgeSatz: { sie: 'Tge che vala, sche Vus na pudais betg pli decider sez.', du: 'Tge che vala, sche ti na pos betg pli decider sez.' },
     geregelt: '{n} da {total} reglads.',
-    vorsorge: { organDonor: 'Donaziun d’organs', patientenverfuegung: 'Disposiziun dal pazient', vorsorgeauftrag: 'Mandat da prevenziun', bestattungswuensche: 'Giavischs da sepultura' },
+    // TODO(rm): provisorisch — Gegenlese «Testament» (Lebenslagen C3, 07.11.2026)
+    vorsorge: { organDonor: 'Donaziun d’organs', patientenverfuegung: 'Disposiziun dal pazient', vorsorgeauftrag: 'Mandat da prevenziun', bestattungswuensche: 'Giavischs da sepultura', willMade: 'Testament' },
     erstellen: 'crear ›',
     festhalten: 'fixar ›',
+    // TODO(rm): provisorisch — Gegenlese (Lebenslagen C3, 07.11.2026)
+    nachlesen: 'leger ›',
     ergaenzen: 'cumplettar ›',
     nichtErfasst: 'betg registrà',
     zustimmung: 'Consentiment',
@@ -4597,10 +5170,66 @@ export default {
     fallSatz: { sie: "Voss testament tutga qua. Mandat da precauziun e disposiziun da pazient èn en il chapitel Urgenza.", du: "Tes testament tutga qua. Mandat da precauziun e disposiziun da pazient èn en il chapitel Urgenza." },
     nichtErfasst: "betg endatà",
     steuererklaerungJahr: "Decleraziun da taglia {jahr} inoltrada",
-    vorschlag: "Proposta da «Decleraziuns avertas: 0»",
+    // TODO(rm): provisorisch — Gegenlese (Satz neu 23.11.2026).
+    vorschlag: "Proponì, perquai che 0 decleraziuns avertas èn registradas. Confermar per plaschair.",
     vorsorgeWegSub: "Tgi che agescha, tge che vala medicalmain",
     // TODO(rm): provisorisch — Gegenlese (F7, 31.10.2026)
     vorsorgeImNotfall: "Prevenziun en il chapitel Urgenza",
+  },
+  // Chapitel Autoritads tenor plan (21.11.2026, scena «chasa communala»). rm ungeprüft.
+  // TODO(rm): provisorisch — Gegenlese behoerdenZuhause.* (Kapitel Behörden nach Bauplan, Runden 1–3 und Vergleich, 21.–23.11.2026).
+  behoerdenZuhause: {
+    leistungen: "Prestaziuns",
+    wegEins: { sie: "Ina via pussaivla tenor Vossas indicaziuns: {name}. Examinai per plaschair tar il post cumpetent.", du: "Ina via pussaivla tenor tias indicaziuns: {name}. Examinescha per plaschair tar il post cumpetent." },
+    wege: { sie: "{n} vias pussaivlas tenor Vossas indicaziuns: {liste}. Examinai per plaschair tar ils posts cumpetents.", du: "{n} vias pussaivlas tenor tias indicaziuns: {liste}. Examinescha per plaschair tar ils posts cumpetents." },
+    hinweis: "Ina orientaziun, betg ina decisiun davart in dretg.",
+    anspruchSub: "Tut las prestaziuns e co dumandar ellas",
+    kanton: "Chantun {kanton}",
+    kantonOffen: "Chantun da taxaziun anc vid",
+    // Dritte Runde (23.11.2026 abends): Detail unter dem Gemeindehaus, Rand, Kanton im Vergleich. TODO(rm): provisorisch — Gegenlese.
+    offenListe: "Avert: {liste}",
+    alleErledigt: "Tut las vias fatgas",
+    auszugBestellen: "Empustar l’extract",
+    vergleich: {
+      titel: "Taglias e sustegn en cumparegliaziun",
+      einstieg: "{kanton} en cumparegliaziun: las taglias d’ina persuna nubila sin ina paja bruta da 80’000 francs, quantas persunas retschaivan agid social e quantas persunas cun renta da vegliadetgna prestaziuns cumplementaras.",
+      einstiegOhne: "Ils chantuns en cumparegliaziun: taglias sin ina paja da 80’000 francs, agid social e prestaziuns supplementaras.",
+      fehler: "La cumparegliaziun na po betg vegnir chargiada ussa.",
+      aria: "{titel} tenor chantun, {kanton}: {wert}",
+      steuer: "Taglias sin 80’000 paja",
+      sozialhilfe: "Agid social",
+      el: "PC tar la renta da vegliadetgna",
+      steuerSatz: "da la paja bruta, en il chaumanoir",
+      steuerLegende: "Taglias a la Confederaziun, al chantun ed a la vischnanca en il chaumanoir per ina paja bruta da 80’000 francs, nubil, senza uffants e senza confessiun, onn fiscal 2026.",
+      sozialhilfeLegende: "Part da la populaziun che ha retschavì il 2025 agid social economic, q.v.d. daners dal servetsch social.",
+      elLegende: "Part da las persunas cun renta da vegliadetgna che han retschavì en december 2025 prestaziuns cumplementaras (PC).",
+      tiefer: "{n} da {von} chantuns èn pli bass.",
+      tieferEins: "In chantun da {von} è pli bass.",
+      tiefster: "Nagin chantun n’è pli bass.",
+      schweizWert: "Svizra {ch}",
+    },
+    offen: "Decleraziuns averts",
+    eingereicht: "Ultima inoltrada",
+    fristMehr: "Termin",
+    leistungenMehr: "Pertge",
+    hausAria: "Chasa communala, ina fanestra per mintga fatschenta administrativa",
+    erledigt: "fatg",
+    offenWort: "avert",
+    fensterTipp: { sie: "Tutgai ina fanestra da la chasa per vesair la fatschenta.", du: "Tutga ina fanestra da la chasa per vesair la fatschenta." },
+    gangWaehlen: "Tscherner ina fatschenta",
+    kurz: { steuererklaerung: "Taglias", betreibungsauszug: "Scussiun", ausweisRenewal: "Document", wohnsitzbestaetigung: "Domicil", strafregisterauszug: "Register penal" },
+    // TODO(rm): provisorisch — Gegenlese (Tür im Gemeindehaus, 23.11.2026).
+    gemeinde: {
+      titel: "Vischnanca {name}",
+      titelOhne: { sie: "Vossa vischnanca", du: "Tia vischnanca" },
+      satz: "L’attestaziun da domicil dat il post che maina il register d’abitants – per il solit la vischnanca. Tge auters fatgs che vegnan fatgs tar la vischnanca, è different tenor chantun e vischnanca.",
+      website: "Pagina d’internet da la vischnanca",
+      websiteErgaenzen: "Agiuntar la pagina d’internet",
+      plzFehlt: { sie: "Vossa vischnanca cumpara uschespert ch’il numer postal stat sut {wohnen}.", du: "Tia vischnanca cumpara uschespert ch’il numer postal stat sut {wohnen}." },
+      mehrdeutig: "Tar quest numer postal tutgan pliras vischnancas, perquai na stat qua nagin num.",
+      tuerAria: "Porta: vischnanca {name}",
+      tuerAriaOhne: "Porta: vischnanca",
+    },
   },
   // Kapitel Ausbildung · Vorschau des Lebenslaufs (Fassung 6, Runde 9 AC). rm ungeprüft.
   lebenslaufVorschau: {
@@ -4640,7 +5269,60 @@ export default {
     pk: "La cassa da pensiun (CHF {betrag}) è gia deducida da la paja.",
     alles: "Tut davart la franschisa ed il cumparegliar",
   },
+  // Kopf und Rand im Kapitel Wohnen (Stebler Studios 20.11.2026, «wie die Finanzen») — rm zur Gegenlese
+  // Dreier-Set «Mietbeiträge und Wohnungsmarkt» im Kapitel Wohnen (Stebler Studios 20.11.2026) — rm zur Gegenlese
+  wohnenKarten: {
+    einstieg: '{kanton} en cumparegliaziun: tge sustegn ch’i dat, tge che las abitaziuns custan, quantas ch’èn libras.',
+    einstiegOhne: 'En cumparegliaziun: tge sustegn ch’i dat, tge che las abitaziuns custan, quantas ch’èn libras.',
+    programmKurz: 'program registrà en l’app',
+    unklarKurz: 'nagin program registrà',
+    rangSatz: 'plaz {rang} da {von}',
+    quellenWort: 'Funtaunas',
+    titel: 'Contribuziuns al fit e martgà d’abitaziuns',
+    miete: 'Fit 3 stanzas',
+    leer: 'Abitaziuns vidas',
+    programm: 'Program enconuschent',
+    unklar: 'malcler',
+    mieteSatz: 'Svizra Ø {ch}',
+    leerSatz: 'Svizra {ch} · plaz {rang} da {von}',
+    schweiz: 'Svizra',
+    mieteAria: 'Fit net mesaun d’ina abitaziun da 3 stanzas per chantun, accentuà: {kanton}',
+    leerLegende: 'Part d’abitaziuns vidas per chantun, la pli auta a sanestra, la Svizra strivlada. Valur bassa: paucas abitaziuns libras.',
+  },
+  wohnenKopf: {
+    bezug: { netto: 'da l’entrada netta', eigen: 'da l’atgna entrada', haushalt: 'da las entradas nettas da la chasada', brutto: 'da l’entrada brutta', gemischt: 'da l’entrada registrada (per part brutta)' },
+    vonBetrag: '{teil} da {ganz}',
+    lage: { Above: 'sur il chantun {kanton}', Below: 'sut il chantun {kanton}', Equal: 'sco en il chantun {kanton}' },
+    stattSchnitt: '{ihre} empè Ø {schnitt}',
+    warumDrittel: 'Pertge in terz?',
+    wieVerglichen: 'Co cumparà?',
+    ablegen: 'deponer',
+    teil: { miete: 'Fit', hypothek: 'Ipoteca', nebenkosten: 'Custs accessoris', gebaeude: 'Assicuranza da l’edifizi', zimmer: 'Stanzas' },
+    adresse: 'Adressa',
+    aendern: 'midar',
+    ergaenzen: 'cumplettar',
+    adresseAendern: 'Midar l’adressa',
+    eigentum: 'Proprietad',
+    nochLeer: 'anc vid',
+    vermieterschaft: 'Locatur',
+    alleAngaben: 'Tut las indicaziuns',
+    anzeigen: 'mussar',
+    ausblenden: 'zuppentar',
+    versichert: 'assicurà',
+    zeitraum: 'Perioda',
+    monat: 'Mais',
+    jahr: 'Onn',
+    imJahr: 'per onn',
+    seitDatum: 'a questa adressa dapi ils {datum}',
+    umzug: 'Midada',
+    hausrat: 'Mobiliar',
+    haftpflicht: 'Responsabladad civila',
+    keine: 'nagina registrada',
+    anrufen: 'Telefonar',
+  },
   wohnenInstrument: {
+    fahneDrittel: '⅓ in terz',
+    fahneViertel: '¼ cussegliaziun',
     titel: "Custs d'abitar per mais",
     titelAusprobiert: "Custs d'abitar per mais · empruvà",
     // TODO(rm): provisorisch — Gegenlese (F7, 27.10.2026)
@@ -4651,6 +5333,8 @@ export default {
     mehrAlsDrittel: "Dapli ch'in terz da l'entrada va per abitar. Quai è ina reglacurta, nagin'obligaziun — il quint cun tut las expensas mussa, sch'i va si.",
     ohneEinkommen: "Uschespert ch'ina entrada è registrada en il chapitel Finanzas, sa mussi qua, tge part che l'abitar dovra.",
     ausprobieren: 'Empruvar: in auter tschains',
+    // Bauplan Wohnen (18.11.2026): Regler, Kantonskarte und Ausland unter einer Aufklapp-Zeile.
+    mehrDazu: 'Dapli davart quai', // TODO(rm): gegenlesen
     wohnungssuche: "Tschertga d'abitaziun",
     reglerLabel: "Tschains net d'ina nova abitaziun",
     nebenkostenWieHeute: 'Custs accessorics (sco oz)',
@@ -4659,8 +5343,14 @@ export default {
     zurueck: 'Enavos al tschains dad oz',
     ausprobierteMiete: 'Tschains empruvà: CHF {amount}',
     anteilEigen: { sie: "{pct} % da Vossa atgna entrada (CHF {einkommen})", du: "{pct} % da tia atgna entrada (CHF {einkommen})" },
+    anteilHaushalt: { sie: "{pct} % da las entradas nettas da Vossa economia da chasa (Vus e partenari/a, CHF {einkommen})", du: "{pct} % da las entradas nettas da tia economia da chasa (ti e partenari/a, CHF {einkommen})" },
+    viertel: 'in quart: recumandaziun da la Budgetberatung Schweiz',
+    hausRest: 'tut il rest',
+    hausSie: { sie: 'Vus', du: 'ti' },
+    hausPartner: 'partenari/a',
     anteilTeilsBrutto: "{pct} % da l'entrada registrada (CHF {einkommen}, per part brut)",
     mitPartner: "Ils custs d'abitar valan per l'economia da chasa, qua è quintada mo l'atgna entrada. Ensemen cun il partenari u la partenaria è la part pli pitschna.",
+    partnerOffen: { sie: "Ils custs d'abitar valan per l'economia da chasa. Inditgai en il chapitel «Basa persunala» la paja netta da la segunda persuna (0, sch'ella n'ha nagina), lura quinta la chasa cun l'entira economia da chasa.", du: "Ils custs d'abitar valan per l'economia da chasa. Inditgescha en il chapitel «Basa persunala» la paja netta da la segunda persuna (0, sch'ella n'ha nagina), lura quinta la chasa cun l'entira economia da chasa." },
     fehltDanach: 'I manca suenter',
   },
 
@@ -4730,7 +5420,8 @@ export default {
   lohnCheck: {
     // TODO(rm): Gegenlese Muttersprachler:in
     unterMindestlohn: { sie: "Indicaziun: Voss salari (CHF {lohnStunde}/ura) para dad esser sut il salari minimal legal en il chantun {kanton} (CHF {mindestStunde}/ura, stadi {jahr}). {ausnahmen} {stelleSatz}", du: "Indicaziun: Tes salari (CHF {lohnStunde}/ura) para dad esser sut il salari minimal legal en il chantun {kanton} (CHF {mindestStunde}/ura, stadi {jahr}). {ausnahmen} {stelleSatz}" },
-    ausnahmen: 'Il salari minimal na vala dentant betg per tuts: emprendissadi, pratica ed uffants sut 18 onns èn exclus, ed en tscherts chantuns era branschas cun in contract collectiv, l’agricultura e lavurs da vacanzas.',
+    // TODO(rm): provisorisch — deutscher Rückfall (Kapitel 5, 10.11.2026); die frühere rm-Fassung behauptete Ausnahmen, die nicht in allen Kantonen gelten.
+    ausnahmen: 'Der Mindestlohn gilt allerdings nicht für alle. Die Ausnahmen legt jeder Kanton selbst fest, etwa für Lernende, Praktika, Ferienjobs von Jugendlichen oder Branchen mit einem Gesamtarbeitsvertrag, und manche Kantone kennen tiefere Sätze, etwa in der Landwirtschaft.',
     stelleSatz: { sie: 'Sche nagut da quai na vala, pudais Vus contactar l’organ cumpetent: {stelle}.', du: 'Sche nagut da quai na vala, pos ti contactar l’organ cumpetent: {stelle}.' }, // TODO(rm): Gegenlese Muttersprachler:in
     stelleSatzNeutral: { sie: 'Sche nagut da quai na vala, pudais Vus contactar l’organ chantunal cumpetent.', du: 'Sche nagut da quai na vala, pos ti contactar l’organ chantunal cumpetent.' }, // TODO(rm): Gegenlese Muttersprachler:in
     keinMindestlohn: { sie: 'En Voss chantun na datti nagin salari minimal legal.', du: 'En Tes chantun na datti nagin salari minimal legal.' },
@@ -4744,6 +5435,7 @@ export default {
     dreizehnterUnklar: "Il salari sa chatta pauc sut il salari minimal cumplet. Cun in 13avel salari mensil po el tuttina esser conform — il 13avel quinta per il salari minimal. Enditgar en il chapitel Finanzas sch'i vegn pajà in 13avel, lura ordinain nus el cleramain.",
     nextStepLink: 'Preparar la dumonda da salari',
     jahrNichtBelegt: 'Ils salaris minimals en questa app èn verifitgads tenor las funtaunas uffizialas per {jahr}. Per {laufend} n’èn anc naginas valurs verifitgadas registradas — perquai qua nagina cumparegliaziun. L’import valaivel po vegnir consultà tar il chantun ({kanton}).', // TODO(rm): Gegenlese Muttersprachler:in
+    arbeitsortAnnahme: { sie: 'Geprüft für den Kanton {kanton}, in dem Sie wohnen. Massgebend ist der Arbeitsort — arbeiten Sie in einem anderen Kanton, tragen Sie ihn im Feld «Arbeitsort (Kanton)» ein.', du: 'Geprüft für den Kanton {kanton}, in dem du wohnst. Massgebend ist der Arbeitsort — arbeitest du in einem anderen Kanton, trag ihn im Feld «Arbeitsort (Kanton)» ein.' }, // TODO(rm): übersetzen
   },
 
 
@@ -4762,7 +5454,7 @@ export default {
     passport: 'Passaport: 10 onns valid (< 18: 5 onns)',
     diploma: 'Diploma: Illimitadamain',
     // TODO(rm): provisorisch — deutscher Rückfall nach Fachkorrektur, rm-Fassung fehlt (25.09.2026)
-    kkCard: 'KK-Karte: das Ablaufdatum steht auf der Karte',
+    kkCard: "Krankenkassenkarte: das Ablaufdatum steht auf der Karte",
     unknown: 'Durada da validitad nunenconuschenta',
   },
 
@@ -4806,8 +5498,17 @@ export default {
     ahvBeitrag: { sie: "L'AVS assicurescha Vossa renta. Sco persuna emploiada pajais Vus la mesadad da la contribuziun, deducida directamain dal salari — l'autra mesadad paja il patrun. Persunas independentas e persunas senza activitad da gudogn pajan per regla sezzas lur contribuziun.", du: "L'AVS assicurescha tia renta. Sco persuna emploiada pajas ti la mesadad da la contribuziun, deducida directamain dal salari — l'autra mesadad paja il patrun. Persunas independentas e persunas senza activitad da gudogn pajan per regla sezzas lur contribuziun." }, // Fachprüfung 25.10.2026 — rm ungeprüft
     bvg: { sie: 'Vossa cassa da pensiun vegn finanzada communablamain da Vus e da Voss patrun. Ella procura che Vus survegnis pli che mo la renta AVS.', du: 'Tia cassa da pensiun vegn finanzada communablamain da Tai e da Tes patrun. Ella procura che Ti survegns pli che mo la renta AVS.' },
     kvg: { sie: "En Svizra è ina assicuranza da basa tar ina cassa da malsauns obligatorica. Vus tschernais Vossa cassa da malsauns e Voss model sez.", du: "En Svizra è ina assicuranza da basa tar ina cassa da malsauns obligatorica. Ti tschernas Tia cassa da malsauns e Tes model sez." },
-    franchise: { sie: "La franschischa è l'import che Vus portais sez per onn, avant che Vossa cassa da malsauns surpiglia prestaziuns. Pli auta franschischa = premia pli bassa.", du: "La franschischa è l'import che Ti portas sez per onn, avant che Tia cassa da malsauns surpiglia prestaziuns. Pli auta franschischa = premia pli bassa." },
+    franchise: { sie: 'La franschischa è l’import che Vus portais sez per onn, avant che Vossa cassa da malsauns surpiglia prestaziuns. Per prestaziuns en cas da maternitad e per tscherts programs da scuvrida baud da la Confederaziun u dals chantuns na vala ella betg (KVG Art. 64). Pli auta franschischa = premia pli bassa.', du: 'La franschischa è l’import che Ti portas sez per onn, avant che Tia cassa da malsauns surpiglia prestaziuns. Per prestaziuns en cas da maternitad e per tscherts programs da scuvrida baud da la Confederaziun u dals chantuns na vala ella betg (KVG Art. 64). Pli auta franschischa = premia pli bassa.' },
+    // TODO(rm): Gegenlese — «8h» gilt pro Arbeitgeber (UVV Art. 13), Satz zu Selbständigen fehlt (07.11.2026)
     uvg: { sie: "Voss patrun As assicurescha cunter accidents da professiun (obligatoric). A partir da 8h/emna essas Vus era assicurà cunter accidents betg professiunals.", du: "Tes patrun T'assicurescha cunter accidents da professiun (obligatoric). A partir da 8h/emna es Ti era assicurà cunter accidents betg professiunals." },
+    // TODO(rm): provisorisch — deutscher Rückfall, Gegenlese (Versicherungen C5, 07.11.2026)
+    haftpflicht: { sie: "Die Privathaftpflicht bezahlt je nach Vertrag Schäden an anderen Menschen oder fremden Sachen, für die Sie haften. Allgemein vorgeschrieben ist sie nicht. Ob Ihr Mietvertrag sie verlangt, steht im Vertrag.", du: "Die Privathaftpflicht bezahlt je nach Vertrag Schäden an anderen Menschen oder fremden Sachen, für die du haftest. Allgemein vorgeschrieben ist sie nicht. Ob dein Mietvertrag sie verlangt, steht im Vertrag." },
+    // TODO(rm): deutscher Rückfall (Versicherungen C5, 07.11.2026)
+    hausrat: { sie: "Die Hausratversicherung ersetzt je nach Vertrag Ihre eigenen Sachen, etwa nach Feuer, Wasserschaden oder Diebstahl. In einigen Kantonen ist eine Versicherung des Hausrats gegen Feuer und Naturgefahren Pflicht. Fragen Sie im Wohnkanton nach.", du: "Die Hausratversicherung ersetzt je nach Vertrag deine eigenen Sachen, etwa nach Feuer, Wasserschaden oder Diebstahl. In einigen Kantonen ist eine Versicherung des Hausrats gegen Feuer und Naturgefahren Pflicht. Frage im Wohnkanton nach." },
+    // TODO(rm): deutscher Rückfall (Versicherungen C5, 07.11.2026)
+    rechtsschutz: { sie: "Eine Rechtsschutzversicherung übernimmt je nach Vertrag Anwalts- und Gerichtskosten. Die Versicherung ist freiwillig. Können Sie die Kosten eines Verfahrens nicht tragen, gibt es unter Umständen unentgeltliche Rechtspflege — sie muss später zurückgezahlt werden, wenn es finanziell wieder geht.", du: "Eine Rechtsschutzversicherung übernimmt je nach Vertrag Anwalts- und Gerichtskosten. Die Versicherung ist freiwillig. Kannst du die Kosten eines Verfahrens nicht tragen, gibt es unter Umständen unentgeltliche Rechtspflege — sie muss später zurückgezahlt werden, wenn es finanziell wieder geht." },
+    // TODO(rm): deutscher Rückfall (Versicherungen C5, 07.11.2026)
+    ktg: { sie: "Das Krankentaggeld ersetzt einen Teil des Lohns, wenn Sie länger krank sind. Gesetzlich vorgeschrieben ist es nicht, Ihr Arbeits- oder Gesamtarbeitsvertrag kann es aber vorsehen. Ohne Versicherung zahlen Arbeitgebende den Lohn nur für eine beschränkte Zeit weiter; Selbständige erhalten dann nichts.", du: "Das Krankentaggeld ersetzt einen Teil des Lohns, wenn du länger krank bist. Gesetzlich vorgeschrieben ist es nicht, dein Arbeits- oder Gesamtarbeitsvertrag kann es aber vorsehen. Ohne Versicherung zahlen Arbeitgebende den Lohn nur für eine beschränkte Zeit weiter; Selbständige erhalten dann nichts." },
     saeule3a: { sie: "Cun la pitga 3a spargnais Vus voluntarmain per pli tard — e spargnais en il medem mument taglientas.", du: "Cun la pitga 3a spargnas Ti voluntarmain per pli tard — e spargnas en il medem mument taglientas." },
     saeule3b: { sie: "La pitga 3b è ina prevenziun libra: betg privilegiada fiscalmain, ma disponibla da tut temp (conto da spargn, assicuranza da vita, titels) — en cuntrast a la pitga 3a liada.", du: "La pitga 3b è ina prevenziun libra: betg privilegiada fiscalmain, ma disponibla da tut temp (conto da spargn, assicuranza da vita, titels) — en cuntrast a la pitga 3a liada." },
     betreibung: "Il register da scussiun è en Svizra ina sort carta da visita finanziala. Possessurs, patruns e bancas dumandan savens suenter.",
@@ -4820,14 +5521,14 @@ export default {
     // TODO(rm): provisorisch — Gegenlese (übersetzt 01.11.2026, E-5; vorher deutscher Rückfall nach Fachkorrektur 25.09.2026)
     patientenverfuegung: { sie: "Ina disposiziun da pazient fixescha tge tractaments medicals che Vus giavischais, sche Vus na pudais betg pli exprimer Voss giavischs. Ella sto esser en scrit, datada e suttascritta — in model emplenì basta (CC art. 371). Models datti tar la FMH u tar la CRS — il meglier discutar quai cun Voss medi da famiglia.", du: "Ina disposiziun da pazient fixescha tge tractaments medicals che ti giavischas, sche ti na pos betg pli exprimer tes giavischs. Ella sto esser en scrit, datada e suttascritta — in model emplenì basta (CC art. 371). Models datti tar la FMH u tar la CRS — il meglier discutar quai cun tes medi da famiglia." },
     // TODO(rm): provisorisch — deutscher Rückfall nach Fachkorrektur, rm-Fassung fehlt (25.09.2026)
-    vorsorgeauftrag: { sie: 'Ein Vorsorgeauftrag bestimmt, wer für Sie entscheidet bei Urteilsunfähigkeit — Finanzen, Rechtsverkehr, Personensorge. Er muss ganz von Hand geschrieben, datiert und unterzeichnet oder öffentlich beurkundet sein (ZGB Art. 361). Die KESB prüft ihn im Ernstfall. Dass es ihn gibt und wo er liegt, können Sie beim Zivilstandsamt eintragen lassen (ZGB Art. 361 Abs. 3).', du: 'Ein Vorsorgeauftrag bestimmt, wer für Dich entscheidet bei Urteilsunfähigkeit — Finanzen, Rechtsverkehr, Personensorge. Er muss ganz von Hand geschrieben, datiert und unterzeichnet oder öffentlich beurkundet sein (ZGB Art. 361). Die KESB prüft ihn im Ernstfall. Dass es ihn gibt und wo er liegt, kannst Du beim Zivilstandsamt eintragen lassen (ZGB Art. 361 Abs. 3).' },
-    testament: "En Svizra vala senza testament la successiun legala (ZGB Art. 457 ss.). In testament a maun sto esser cumplettamain scrit a maun, datà e suttascrit.",
+    vorsorgeauftrag: { sie: 'Ein Vorsorgeauftrag bestimmt, wer für Sie entscheidet bei Urteilsunfähigkeit — Finanzen, Rechtsverkehr, Personensorge. Er muss ganz von Hand geschrieben, datiert und unterzeichnet oder öffentlich beurkundet sein (ZGB Art. 361). Die KESB prüft ihn im Ernstfall. Dass es ihn gibt und wo er liegt, können Sie beim Zivilstandsamt eintragen lassen (ZGB Art. 361 Abs. 3).', du: "Ein Vorsorgeauftrag bestimmt, wer für dich entscheidet bei Urteilsunfähigkeit — Finanzen, Rechtsverkehr, Personensorge. Er muss ganz von Hand geschrieben, datiert und unterzeichnet oder öffentlich beurkundet sein (ZGB Art. 361). Die KESB prüft ihn im Ernstfall. Dass es ihn gibt und wo er liegt, kannst du beim Zivilstandsamt eintragen lassen (ZGB Art. 361 Abs. 3)." },
+    testament: "En Svizra vala senza testament la successiun legala (ZGB Art. 457 ss.). In testament a maun sto esser scrit cumplettamain a maun, datà e suttascrit (Art. 505 al. 1). Tar la documentaziun publica coopereschan ina persuna da documentaziun e dus perditgas (Art. 499) — sbagls da furma èn lura main probabels. In testament a maun po vegnir deponì tar in post uffizial che il chantun designescha (Art. 505 al. 2).",
     contextFamilienzulagen: { sie: "Per Voss uffants As stattan a disposiziun allocaziuns per famiglia. La summa dependa dal chantun. Voss patrun po gidar enavant.", du: "Per Tes uffants Ta stattan a disposiziun allocaziuns per famiglia. La summa dependa dal chantun. Tes patrun po gidar enavant." },
     ipv: { sie: "Tenor l'entrada e il chantun pudess ina reducziun tar ils custs da cassa da malsauns esser pussaivla per Vus.", du: "Tenor l'entrada e il chantun pudess ina reducziun tar ils custs da cassa da malsauns esser pussaivla per Tai." },
-    familienzulagen: "Per uffants datti en Svizra allocaziuns per famiglia. La summa è differenta tenor il chantun — almain CHF 215 per uffant e mais.", // TODO(rm): Ausbildungszulage mind. CHF 268 (FamZG Art. 5) ergänzen, siehe de.js (25.09.2026)
+    familienzulagen: "Per uffants datti en Svizra allocaziuns per famiglia. La summa è differenta tenor il chantun — almain CHF 215 per uffant e mais, per uffants en furmaziun almain CHF 268 (FamZG Art. 5).", // TODO(rm): provisorisch — Gegenlese (CHF 268 / FamZG Art. 5 ergänzt, 16.11.2026)
     bewilligung_c: { sie: "La permissiun C è illimitada. Vus na stuais betg la prolungar e avais pratischamain ils medems dretgs sco burgais svizzers.", du: "La permissiun C è illimitada. Ti na stos betg la prolungar e has pratischamain ils medems dretgs sco burgais svizzers." },
     // TODO(rm): provisorisch — deutscher Rückfall nach Fachkorrektur, rm-Fassung fehlt (25.09.2026)
-    el: { sie: 'Ergänzungsleistungen helfen, wenn die AHV- oder IV-Rente nicht zum Leben reicht. Die EL-Stelle Ihres Kantons sagt Ihnen, ob Sie Anspruch haben (ELG Art. 21).', du: 'Ergänzungsleistungen helfen, wenn die AHV- oder IV-Rente nicht zum Leben reicht. Die EL-Stelle Deines Kantons sagt Dir, ob Du Anspruch hast (ELG Art. 21).' },
+    el: { sie: 'Ergänzungsleistungen helfen, wenn die AHV- oder IV-Rente nicht zum Leben reicht. Die EL-Stelle Ihres Kantons sagt Ihnen, ob Sie Anspruch haben (ELG Art. 21).', du: "Ergänzungsleistungen helfen, wenn die AHV- oder IV-Rente nicht zum Leben reicht. Die EL-Stelle deines Kantons sagt dir, ob du Anspruch hast (ELG Art. 21)." },
     alv: { sie: "L'assicuranza da dischoccupaziun As assicurescha en cas da perdita dal plaz da lavur. Las contribuziuns vegnan deducidas directamain dal salari.", du: "L'assicuranza da dischoccupaziun T'assicurescha en cas da perdita dal plaz da lavur. Las contribuziuns vegnan deducidas directamain dal salari." },
     rav: { sie: "Il RAV (Mediaziun regiunala da lavur) è Vossa post d'infurmaziun en cas da dischoccupaziun. Annunziai Vus là l'emprim di.", du: "Il RAV (Mediaziun regiunala da lavur) è Tia post d'infurmaziun en cas da dischoccupaziun. Annunzia Tai là l'emprim di." },
     skos: 'Las directivas SKOS recumondan quant auta che l’agid social duess esser. Ellas èn liantas mo uschè lunsch sco in chantun las surpiglia en ses dretg.',
@@ -4891,7 +5592,7 @@ export default {
   sozialhilfe: {
     // TODO(rm): provisorisch — Gegenlese (F7, 27.10.2026)
     title: 'Agid social',
-    intro: { sie: "Questa survista As gida d'ordinar meglier il sustegn pussaivel. La segirezza sociala fa part da la Svizra — ella stat a disposiziun a persunas en situaziuns difficultusas.", du: "Questa survista Ta gida d'ordinar meglier il sustegn pussaivel. La segirezza sociala fa part da la Svizra — ella stat a disposiziun a persunas en situaziuns difficultusas." },
+    intro: {"sie": "Diese Übersicht hilft Ihnen, mögliche Unterstützung besser einzuordnen. Soziale Sicherung gehört zur Schweiz — sie steht Menschen in schwierigen Situationen zu. Ohne Schweizer Pass kann der Bezug von Sozialhilfe Folgen für die Aufenthaltsbewilligung haben; lassen Sie sich vorher bei einer Beratungsstelle oder beim Sozialdienst beraten.", "du": "Diese Übersicht hilft dir, mögliche Unterstützung besser einzuordnen. Soziale Sicherung gehört zur Schweiz — sie steht Menschen in schwierigen Situationen zu. Ohne Schweizer Pass kann der Bezug von Sozialhilfe Folgen für die Aufenthaltsbewilligung haben; lass dich vorher bei einer Beratungsstelle oder beim Sozialdienst beraten."}, // TODO(rm): Sinnfehler in der rm-Fassung (Sprach-Prüfung 10.11.2026), deutsch bis zur Gegenlese
     householdSize: 'Grondezza dal ménaschi: {count} persuna(s)',
     enterCanton: 'Per plaschair endatar il chantun per la calculaziun chantunalas.',
     weeklyResidence: 'Dimora settimanala',
@@ -4922,7 +5623,8 @@ export default {
     step1: 'Contactar il servetsch social da la vischnanca da domicil',
     step2: "Purtar tut las cumprovas d'entrada",
     step3: 'Avair pront il contract da locaziun e la polizza CM',
-    step4: 'Contribuziuns AVS/LPP vegnan eventualmain surpigliadas',
+    // TODO(rm): provisorisch — deutsch, weil die rm-Fassung LPP-Beiträge nannte, die DE nicht nennt (Sprach-Prüfung 10.11.2026)
+    step4: 'Die Sozialhilfe übernimmt den AHV-Mindestbeitrag oft; bei grosser Härte kann er erlassen werden, dann zahlt der Wohnsitzkanton (AHVG Art. 10 Abs. 2, Art. 11 Abs. 2).',
     step5: 'Examinar la dumonda PC tar il post PC cumpetent', // TODO(rm)
     orientationNote: { sie: "Questa stima serva a l'orientaziun. Per ina evaluaziun vinculanta, contactai Vossa vischnanca u ina post spezialisada.", du: "Questa stima serva a l'orientaziun. Per ina evaluaziun vinculanta, contactescha Tia vischnanca u ina post spezialisada." },
     childrenNote: { sie: "Per uffants pon vegnir dumondadas prestaziuns supplementaras (tgira, material da scola, vestgadira). Clariai quai cun il servetsch social.", du: "Per uffants pon vegnir dumondadas prestaziuns supplementaras (tgira, material da scola, vestgadira). Clariescha quai cun il servetsch social." },
@@ -4952,7 +5654,7 @@ export default {
     erwerbsunkostenNichtEingerechnet: 'Custs supplementars per la lavur (sco mangiar ordaifer u il viadi a la lavur) n’èn betg quintads. Els augmentan il basegn.',
     repaymentTitle: "Rembursament d'agid social",
     repaymentText: { sie: "Agid social retschavì legitimamain po vegnir pretendì enavos en blers chantuns, sche Vus arrivais tar ina gronda facultad — surtut tras ina ierta u in gudogn. Da l'entrada da lavur normala na vegn per regla pretendì nagut enavos (la SKOS al scumonda).", du: "Agid social retschavì legitimamain po vegnir pretendì enavos en blers chantuns, sche ti arrivas tar ina gronda facultad — surtut tras ina ierta u in gudogn. Da l'entrada da lavur normala na vegn per regla pretendì nagut enavos (la SKOS al scumonda)." },
-    repaymentInheritance: "Mo l'augment effectiv da la facultad conta — tgi che refusa ina ierta na sto rembursar nagut.",
+    repaymentInheritance: "In der Regel zählt der tatsächliche Vermögenszuwachs. Wer eine Erbschaft ausschlägt, damit sie nicht an Gläubiger geht, riskiert Folgen: Ist man überschuldet, können Gläubiger die Ausschlagung innert sechs Monaten anfechten (ZGB Art. 578), und die Sozialhilfe kann einen Verzicht auf Vermögen anrechnen. Vorher beraten lassen.", // TODO(rm): Sinnfehler in der rm-Fassung (Sprach-Prüfung 10.11.2026), deutsch bis zur Gegenlese
     repaymentFreibetrag: "I vegn pretendì enavos mo quai che surpassa ina franchisa (chantun Turitg: 30'000 per ina persuna, 50'000 per pèrs, plus 15'000 per uffant minoren). Quai variescha tenor il chantun.",
     repaymentVaries: "Il termin e las cundiziuns varieschan tenor il chantun (per regla 10–15 onns). Tscherts chantuns renunzian al rembursament en cas da paupertad.",
     repaymentAdvice: { sie: "Infurmai Vus tar il servetsch social da Vossa vischnanca davart las reglas valentas en Voss chantun.", du: "Infurmescha Tai tar il servetsch social da Tia vischnanca davart las reglas valentas en Tes chantun." },
@@ -4962,6 +5664,8 @@ export default {
     repaymentRechnerOver: { sie: "Radund {ueber} fissan sur la franchisa ({freibetrag}). Questa part pudess vegnir pretendida enavos — al pli tant sco Vus avais retschavì da l'agid social, e tenor il chantun.", du: "Radund {ueber} fissan sur la franchisa ({freibetrag}). Questa part pudess vegnir pretendida enavos — al pli tant sco ti has retschavì da l'agid social, e tenor il chantun." },
     repaymentRechnerUnder: "Quai fiss sut la franchisa ({freibetrag}) — lura na fiss per regla nagut da rembursar.",
     repaymentRechnerHint: { sie: "Orientaziun cun las franchisas turitgaisas. Variescha tenor il chantun — en cas da dubi, infurmai Vus tar il servetsch social da Vossa vischnanca.", du: "Orientaziun cun las franchisas turitgaisas. Variescha tenor il chantun — en cas da dubi, infurmescha tai tar il servetsch social da tia vischnanca." },
+    repaymentNurZH: { sie: 'Eine Zahl rechnet Maloja nur mit den Zürcher Freibeträgen. Ob und wie viel {kanton} zurückfordert, regelt der Kanton — fragen Sie beim Sozialdienst Ihrer Gemeinde.', du: 'Eine Zahl rechnet Maloja nur mit den Zürcher Freibeträgen. Ob und wie viel {kanton} zurückfordert, regelt der Kanton — frag beim Sozialdienst deiner Gemeinde.' }, // TODO(rm): übersetzen
+    repaymentKantonOffen: { sie: 'Ihr Kanton', du: 'dein Kanton' }, // TODO(rm): übersetzen
   },
 
   tax: {
@@ -4988,6 +5692,11 @@ export default {
     maintenance: 'Prestaziuns alimentaras',
     education: 'Furmaziun supplementara',
     otherDeductions: 'Autras deducziuns',
+    grenze_pension3a: 'Gesetzlich höchstens {max} (Säule 3a, Steuerjahr {jahr})', // TODO(rm): übersetzen
+    hinweis3aOhnePk: 'Lohn bis zur BVG-Eintrittsschwelle: Ohne Pensionskasse lassen sich höchstens 20 % des Erwerbseinkommens einzahlen und abziehen (BVV 3 Art. 7 Abs. 1 Bst. b), aus dem Hauptlohn gerechnet rund {betrag} je Person. Mit Pensionskasse gilt der Betrag oben; die Kasse dann bei den Versicherungen eintragen.', // TODO(rm): übersetzen
+    hinweis3aPartner: 'Verheiratet oder eingetragen: Die Grenze gilt je erwerbstätige Person (BVV 3 Art. 7 Abs. 2). Für die Partnerin oder den Partner sind {betrag} eingerechnet. Ohne Pensionskasse sind bis 20 % des Erwerbseinkommens möglich (Abs. 1 Bst. b); mehr als hier angenommen lässt sich in der Steuererklärung abziehen. Hat die Partnerin oder der Partner gar kein eigenes Einkommen, beim Partnereinkommen 0 eintragen; dann zählt nur die eigene Grenze.', // TODO(rm): übersetzen
+    grenze_education: 'Bei der direkten Bundessteuer höchstens {max}, unter Voraussetzungen (erster Abschluss auf Sekundarstufe II oder ab 20 Jahren). Die Kantone haben eigene Höchstbeträge', // TODO(rm): übersetzen
+    gekappt: 'Für die Schätzung auf {max} begrenzt.', // TODO(rm): übersetzen
     calculation: 'Calculaziun',
     taxableIncome: 'Entrada imponibla',
     estimatedTax: 'Taglientas stimadas',
@@ -5042,7 +5751,7 @@ export default {
     // R4 (16.09.2026): Steuer-Annahmen — Rentner/Selbständige, Partnereinkommen offen, 13. Monatslohn
     // Anredefrei (rm-Text ohne Anrede) — wie in de als { sie, du } mit gleichem Text geführt (K124, 24.09.2026).
     // TODO(rm): provisorisch — Gegenlese (Quellensteuer-Sperre, 01.11.2026)
-    ohneZahlQuellensteuer: { sie: "Nagina stimaziun: senza permissiun C è la taglia a la funtauna pussaivla. Lura deducia il patrun la taglia directamain dal salari (DBG art. 83, 88). Ella na vala betg, sche Vus vivais en lètg betg separà u en partenadi registrà e Vus u l’autra persuna ha il dretg da burgais svizzer u la permissiun C (DBG art. 83 al. 2, art. 9 al. 1bis). Quai na po Maloja betg savair. A partir da 120 000 francs salari brut per onn suonda ina taxaziun ordinaria posteriura (DBG art. 89, QStV art. 9). Era ina dumonda è pussaivla, fin ils 31 da mars da l’onn suandant. Ella na po betg vegnir retratga (DBG art. 89a, QStV art. 10). Orientaziun, nagin cussegl fiscal. Decisiva è l’administraziun chantunala da taglia.", du: "Nagina stimaziun: senza permissiun C è la taglia a la funtauna pussaivla. Lura deducia il patrun la taglia directamain dal salari (DBG art. 83, 88). Ella na vala betg, sche ti vivas en lètg betg separà u en partenadi registrà e ti u l’autra persuna ha il dretg da burgais svizzer u la permissiun C (DBG art. 83 al. 2, art. 9 al. 1bis). Quai na po Maloja betg savair. A partir da 120 000 francs salari brut per onn suonda ina taxaziun ordinaria posteriura (DBG art. 89, QStV art. 9). Era ina dumonda è pussaivla, fin ils 31 da mars da l’onn suandant. Ella na po betg vegnir retratga (DBG art. 89a, QStV art. 10). Orientaziun, nagin cussegl fiscal. Decisiva è l’administraziun chantunala da taglia." },
+    ohneZahlQuellensteuer: {"sie": "Keine Schätzung: Ohne Bewilligung C ist Quellensteuer möglich. Dann zieht die Arbeitgeberin oder der Arbeitgeber die Steuer direkt vom Lohn ab (DBG Art. 83, 88). Sie gilt nicht, wenn Sie in ungetrennter Ehe oder eingetragener Partnerschaft leben und Sie oder die andere Person das Schweizer Bürgerrecht oder die Bewilligung C hat (DBG Art. 83 Abs. 2, Art. 9 Abs. 1bis). Das kann Maloja nicht erkennen. Ab 120 000 Franken Bruttoeinkommen im Jahr (einschliesslich Taggelder; bei Ehepaaren genügt es, wenn eine Person es erreicht) folgt eine nachträgliche ordentliche Veranlagung (DBG Art. 89, QStV Art. 9). Auch ein Antrag ist möglich, bis 31. März des Folgejahres. Er ist endgültig und lässt sich nicht zurückziehen (DBG Art. 89a, QStV Art. 10). Er gilt auch für Ihre Ehepartnerin oder Ihren Ehepartner (DBG Art. 89a Abs. 2). Orientierung, keine Steuerberatung. Verbindlich ist die kantonale Steuerverwaltung.", "du": "Keine Schätzung: Ohne Bewilligung C ist Quellensteuer möglich. Dann zieht die Arbeitgeberin oder der Arbeitgeber die Steuer direkt vom Lohn ab (DBG Art. 83, 88). Sie gilt nicht, wenn du in ungetrennter Ehe oder eingetragener Partnerschaft lebst und du oder die andere Person das Schweizer Bürgerrecht oder die Bewilligung C hat (DBG Art. 83 Abs. 2, Art. 9 Abs. 1bis). Das kann Maloja nicht erkennen. Ab 120 000 Franken Bruttoeinkommen im Jahr (einschliesslich Taggelder; bei Ehepaaren genügt es, wenn eine Person es erreicht) folgt eine nachträgliche ordentliche Veranlagung (DBG Art. 89, QStV Art. 9). Auch ein Antrag ist möglich, bis 31. März des Folgejahres. Er ist endgültig und lässt sich nicht zurückziehen (DBG Art. 89a, QStV Art. 10). Er gilt auch für deine Ehepartnerin oder deinen Ehepartner (DBG Art. 89a Abs. 2). Orientierung, keine Steuerberatung. Verbindlich ist die kantonale Steuerverwaltung."}, // TODO(rm): Sinnfehler in der rm-Fassung (Sprach-Prüfung 10.11.2026), deutsch bis zur Gegenlese
     ohneZahlQuellensteuerG: "Nagina stimaziun: cun la permissiun G è la taglia a la funtauna pussaivla (DBG art. 91). Tge che vala dependa era dal pajais da domicil (QStV art. 1). Orientaziun, nagin cussegl fiscal. Decisiva è l’administraziun chantunala da taglia.",
     ohneZahlErwerbsartDirekt: "Per chantun e vischnanca na mussa Maloja qua nagina stimaziun: la tabella è mesirada per persunas empluadas. La taglia federala quinta cun la valur endatada.",
     ohneZahlRente: { sie: "Per questa situaziun na mussa Maloja nagina stimaziun da taglia: il profil indica la pensiun. Las deducziuns da standard che Maloja dovra èn mesiradas per persunas empleadas e na valan betg uschia per rentas (per exempel naginas expensas professiunalas). Cun l'entrada taxabla da la taxaziun cumpara ina stimaziun. Il calculatur da taglia da l'AFT quinta l'import.", du: "Per questa situaziun na mussa Maloja nagina stimaziun da taglia: il profil indica la pensiun. Las deducziuns da standard che Maloja dovra èn mesiradas per persunas empleadas e na valan betg uschia per rentas (per exempel naginas expensas professiunalas). Cun l'entrada taxabla da la taxaziun cumpara ina stimaziun. Il calculatur da taglia da l'AFT quinta l'import." }, // TODO(rm): provisorisch
@@ -5116,6 +5825,10 @@ export default {
     pdfDrucken: "Stampar sco PDF",
     // TODO(rm): provisorisch — Gegenlese (F7, 31.10.2026)
     pdfHinweis: "En la fanestra da stampa pon ins memorisar il curriculum sco PDF.",
+    // TODO(rm): provisorisch — deutscher Rückfall, Übersetzung braucht eine Person, die Romanisch schreibt.
+    persoenlichTitel: "Persönliche Angaben im Lebenslauf",
+    // TODO(rm): provisorisch — deutscher Rückfall, Übersetzung braucht eine Person, die Romanisch schreibt.
+    persoenlichHinweis: "Freiwillig. Abgewählte Angaben stehen nicht im Ausdruck und nicht in der HTML-Datei.",
     // TODO(rm): provisorisch — Gegenlese (F7, 31.10.2026)
     weitereFormate: "Ulteriurs formats",
     // TODO(rm): provisorisch — Gegenlese (F7, 31.10.2026)
@@ -5149,6 +5862,8 @@ export default {
   },
 
   briefe: {
+    // TODO(rm): Gegenlese — Gruppe B Gestaltung A (11.11.2026)
+    formTitel: 'Brev: {name}',
     title: 'Models da brev',
     intro: { sie: 'Models svizzers da brevs, precumplenids cun Vossas datas. Avant il spediziun controllar e adattar per plaschair.', du: 'Models svizzers da brevs, precumplenids cun Tes datas. Avant il spediziun controllar e adattar per plaschair.' },
     backToUnterlagen: 'Enavos tar Mes documents',
@@ -5201,7 +5916,25 @@ export default {
       body2: "Object da locaziun: {address}",
       body3: 'Jau As rog da confermar la recepziun da questa disditga per scrit e da fixar in termin per la surdat da la abitaziun.',
       closing: 'Cun salids amicaivels',
-      legalNote: "Indicaziun: Disditgas da locaziun ston tenor OR art. 266l al. 1 succeder per scrit. Dient die Wohnung der Familie, braucht die Kündigung die ausdrückliche Zustimmung des Ehegatten bzw. der eingetragenen Partnerin oder des eingetragenen Partners (OR Art. 266m). Resguardai per plaschair ils termins da disditga fixads en il contract.", // TODO(rm): Gegenlese Muttersprache (letzter Satz ergänzt 15.09.2026, Parität mit de/en/fr/it; OR-266m-Satz deutscher Rückfall nach Fachkorrektur 25.09.2026)
+      legalNote: "Indicaziun: Disditgas da locaziun ston tenor OR art. 266l al. 1 succeder per scrit. Sche l’abitaziun serva a la famiglia, dovra la disditga il consentiment explicit da la conjugada u dal conjugà resp. da la partenaria registrada u dal partenari registrà (OR art. 266m). Resguardai per plaschair ils termins da disditga fixads en il contract.", // TODO(rm): Gegenlese Muttersprache (letzter Satz ergänzt 15.09.2026, Parität mit de/en/fr/it; OR-266m-Satz provisorisch übersetzt 16.11.2026)
+        // TODO(rm): provisorisch — Gegenlese (Übersetzung aus de, 16.11.2026)
+      zustimmungTitel: 'Consentiment a la disditga da l’abitaziun da la famiglia (OR art. 266m)',
+        // TODO(rm): provisorisch — Gegenlese (Übersetzung aus de, 16.11.2026)
+      zustimmungText: 'Jau dun explicitamain mes consentiment a questa disditga sco conjugada, conjugà, partenaria registrada u partenari registrà (OR art. 266m).',
+        // TODO(rm): provisorisch — Gegenlese (Übersetzung aus de, 16.11.2026)
+      zustimmungUnterschrift: 'Num, lieu, data e suttascripziun',
+      // TODO(rm): provisorisch — Gegenlese (Briefe-Prüfung 29.11.2026)
+      felder: {
+        mietobjekt: { label: 'Abitaziun disditga (via e numer)', hilfe: 'L’abitaziun che vegn disditga. Sch’il profil cuntegna gia la nova adressa, inscriva qua la veglia.' },
+        vermieter: { label: 'Locatur u administraziun', hilfe: 'Tgi che dat a fit l’abitaziun disditga, betg il nov locatur.' },
+      },
+        // TODO(rm): provisorisch — Gegenlese (Übersetzung aus de, 16.11.2026)
+      hinweis: {
+        title: 'Avant la spediziun',
+        // TODO(rm): provisorisch — Gegenlese (PartG Art. 14 Abs. 2 und OR 266m Abs. 3 ergänzt, Fachpunkte 17.11.2026)
+        zustimmung: { sie: 'Sche Vus vivais en matrimoni u en partenadi registrà e l’abitaziun serva a la famiglia, dovra la disditga il consentiment explicit da l’autra persuna; senza quel è ella nulla (OR art. 266m, 266o). La brev ha perquai ina segunda suttascripziun. Sch’il consentiment n’è betg da survegnir u vegn refusà senza motiv valaivel, po vegnir appellada la dretgira (OR art. 266m al. 2 e 3, ZGB art. 169 al. 2, PartG art. 14 al. 2).', du: 'Sche ti vivas en matrimoni u en partenadi registrà e l’abitaziun serva a la famiglia, dovra la disditga il consentiment explicit da l’autra persuna; senza quel è ella nulla (OR art. 266m, 266o). La brev ha perquai ina segunda suttascripziun. Sch’il consentiment n’è betg da survegnir u vegn refusà senza motiv valaivel, po vegnir appellada la dretgira (OR art. 266m al. 2 e 3, ZGB art. 169 al. 2, PartG art. 14 al. 2).' },
+        form: 'Suttascriver a maun (OR art. 266l al. 1, art. 14 al. 1) e trametter recumandà. La disditga sto esser tar il locatur u la locatura avant il cumenzament dal termin da disditga (termin: OR art. 266c, u pli lung tenor il contract).',
+      },
     },
     taxExtension: {
       title: 'Prolungaziun dal termin da taglia',
@@ -5211,17 +5944,31 @@ export default {
       body1: 'cun quai As rog jau amicaivlamain per ina prolungaziun dal termin per la consegna da mia decleraziun da taglia {year}.',
       body2: "Jau dovr il temp supplementar per metter ensemen tut ils documents necessaris. Jau As engraziel per Vossa chapientscha.",
       closing: 'Cun salids amicaivels',
+      // TODO(rm): provisorisch — Gegenlese (Übersetzung aus de, 16.11.2026)
+      hinweis: {
+        title: 'Avant la spediziun',
+        text: 'Dumandar la prolungaziun avant la scadenza dal termin. Blers chantuns porschan per quai in formular online; la prolungaziun po custar taxas — guardar tar l’uffizi chantunal da taglia.',
+      },
     },
     insuranceSwitch: {
       title: 'Midada da cassa da malsauns',
       description: "Disditga da l'assicuranza da basa obligatorica per midar a fin d'onn.",
       subject: "Disditga da l'assicuranza obligatorica da las tgiras da malsauns (OKP)",
       salutation: 'Stimadas dunnas e stimads signurs,',
-      body1: "cun quai disdi jau mia assicuranza obligatorica da las tgiras da malsauns tar {insurer} per ils 31 da december da l'onn current.",
+      body1: "cun quai disdi jau mia assicuranza obligatorica da las tgiras da malsauns tar {insurer} per ils 31 da december {jahr}.",
       policyRef: 'Numer da polizza: {number}',
       body2: 'Jau As rog da ma trametter ina conferma scritta da la disditga.',
       closing: 'Cun salids amicaivels',
       legalNote: "Indicaziun: La disditga da l'assicuranza da basa per la fin da l'onn sto tenor LAMal art. 7 al. 2 arrivar tar l'assicurader il pli tard ils 30 da november. Recumandà: trametter per posta recumandada.", // TODO(rm): Gegenlese Muttersprache (al. 2 + Einschreiben ergänzt 15.09.2026)
+        // TODO(rm): provisorisch — Gegenlese (Übersetzung aus de, 16.11.2026)
+      hinweis: {
+        title: 'Avant la disditga',
+        frist: 'La disditga sto arrivar fin ils {frist} tar la cassa (KVG art. 7 al. 2).',
+        nachFrist: 'Per ina midada per la fin da {verpasstJahr} è il termin scadì ils {verpasstFrist}. La brev disda perquai per la fin da {jahr}; ella sto arrivar fin ils {frist} tar la cassa. Vus pudais era spetgar fin la communicaziun da las premias en l’atun.',
+        semester: 'En il model da basa cun franschisa ordinaria (persunas creschidas 300 francs, uffants nagina) è era ina midada per la fin da zercladur pussaivla: arrivada fin ils 31 da mars (KVG art. 7 al. 1). Cun in model da medi da chasa, HMO u Telmed, cun ina assicuranza da bonus u cun ina franschisa elegibla mo per la fin da l’onn (KVV art. 94 al. 2, 100 al. 3).',
+        anmelden: 'L’emprim s’annunziar tar la nova cassa: L’assicuranza actuala finescha pir, cur che la nova cassa ha annunzià l’admissiun (KVG art. 7 al. 5).',
+        ausstaende: 'Sch’i restan premias, participaziuns als custs, tschains da retard u custs da scussiun avertas, è ina midada mo pussaivla, sche tut è pajà fin la fin dal termin da disditga (KVG art. 64a al. 6, KVV art. 105l).',
+      },
     },
     kkReklamation: {
       title: 'Cassa da malsauns: contestar in quint',
@@ -5243,7 +5990,8 @@ export default {
       },
       positionScaffold: '[supplir p.pl. — data, import e tge ch’è betg vegnì u fauss quintà]',
       body2request: 'Jau Vus prej da verifitgar e corriger il quint.',
-      body3: 'Infurmai mai p.pl. en scrit davart il resultat da Vossa verifica. Jau stun a disposiziun per dumondas.',
+      // TODO(rm): provisorisch — Gegenlese (aus aktuellem de neu übertragen, vorher veraltet, 16.11.2026)
+      body3: "Infurmai mai p.pl. en scrit davart il resultat da Vossa verificaziun. Sche Vus mantegnis il quint, As rog jau per ina disposiziun contestabla (art. 49 al. 1 e 51 al. 2 LPGA). Per dumondas stun jau gugent a disposiziun.",
       closing: 'Cordials salids',
       legalNote: 'Nota: en cas d’ina disposiziun formala da la cassa importa il termin d’objecziun 30 dis (LPGA art. 52). Questa templata è in agid d’orientaziun, betg ina cussegliaziun giuridica. Recumandaziun: posta recumandada.',
     },
@@ -5271,7 +6019,8 @@ export default {
       monthlyHint: '(Mes salari mensil brutt importa CHF {amount}.)', // TODO(rm): Gegenlese
       body1: 'mes salari per {months}, da l’import brutt da CHF {amount}, n’è betg entrà enfin oz. Jau Vus prej da versar l’import pendent fin ils {frist}. Jau Vus fiss engraztgaivel per ina curta resposta.',
       closing: 'Cordials salids',
-      legalNote: 'Basa: exigibladad dal salari (OR art. 323). Sch’il pajament na succeda betg, maina la via tras l’autoritad da conciliaziun en chaussas da dretg da lavur u il tribunal da lavur al lieu da lavur, eventualmain tras ina execuziun. Ina retenziun da la lavur (OR art. 82) u ina disditga immediata è mo cussegliabla suenter avair consultà in post spezialisà. Questa templata è in agid d’orientaziun, betg ina cussegliaziun giuridica. Recumandaziun: posta recumandada.',
+      // TODO(rm): provisorisch — Gegenlese (aus aktuellem de neu übertragen, vorher veraltet, 16.11.2026)
+      legalNote: "Basa: exigibladad dal salari (OR art. 323). Sch’il pajament na succeda betg, maina la via tras l’autoritad da conciliaziun en chaussas da dretg da lavur resp. il tribunal da lavur al lieu, nua che Vus lavurais per ordinari, u al domicil resp. a la sedia dal patrun (ZPO art. 34 al. 1), eventualmain tras ina scussiun. Ina retenziun da la lavur (OR art. 82) u ina disditga immediata è mo cussegliabla suenter avair consultà in post spezialisà. Questa templata è in agid d’orientaziun, betg ina cussegliaziun giuridica. Recumandaziun: posta recumandada.",
       reminderTitle: 'Resposta spetgada — salari nunpajà',
     },
     // ─── Brevs per eveniments da la vita (26.09.2026) — funtaunas en de.js.
@@ -5284,6 +6033,9 @@ export default {
       rmDeutsch: 'Quest brev n’è anc betg vegnì controllà per rumantsch. Il brev sez vegn perquai fatg per tudestg.',
     },
     ablaufLink: {
+      // TODO(rm): provisorisch — Gegenlese (Briefe-Prüfung 29.11.2026)
+      unpaidWage: 'Brev: pretender la paja nunpajada',
+      kkReklamation: 'Brev: contestar in quint da prestaziuns',
       workReference: 'Brev: dumandar in attestat da lavur', // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
       dismissalObjection: 'Brev: protesta cunter la disditga', // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
       debtObjection: 'Brev: far opposiziun cunter in cumond da pajament', // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
@@ -5363,6 +6115,7 @@ export default {
       title: 'Far opposiziun (Rechtsvorschlag)', // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
       description: 'Contestar in cumond da pajament — entaifer 10 dis suenter la consegna, senza motivaziun.', // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
       felder: {
+        betreibungsamt: { label: 'Uffizi da scussiun (stat sin il cumond da pajament)', hilfe: 'Preimplenì ord il chapitel Autoritads. Decisiv è l’uffizi che stat sin il cumond da pajament.' }, // TODO(rm): provisorisch — Gegenlese (Briefe-Prüfung 29.11.2026)
         betreibungsnummer: { label: 'Numer da la scussiun (stat sin il cumond da pajament)' }, // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
         zustelldatum: { label: 'Di da la consegna dal cumond da pajament' }, // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
         glaeubiger: { label: 'Partida che scuda (stat sin il cumond da pajament)' }, // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
@@ -5631,33 +6384,33 @@ export default {
       alter: 'Alter',
       kkErfasst: 'Krankenkasse: {name}',
       kkOffen: 'Keine Krankenkasse eingetragen — für alle mit Wohnsitz in der Schweiz Pflicht (KVG Art. 3).',
-      ktgArbeitgeber: 'Krankentaggeld über den Arbeitgeber eingetragen.',
+      ktgArbeitgeber: 'Krankentaggeld über die Anstellung eingetragen.',
       ktgErfasst: 'Krankentaggeld eingetragen.',
-      ktgNicht: 'Lohnausfall bei Krankheit (Krankentaggeld): nichts eingetragen. Das KVG verlangt keine Taggeldversicherung (Art. 1a Abs. 1: freiwillig), ein Arbeitsvertrag oder GAV kann eine vorsehen. Angestellte erhalten bei Krankheit ohne eigenes Verschulden für eine beschränkte Zeit Lohn, wenn die Anstellung mehr als drei Monate gedauert hat oder dafür eingegangen ist (OR Art. 324a).',
-      uvgArbeitgeber: 'Unfallversicherung über den Arbeitgeber.',
+      ktgNicht: 'Lohnausfall bei Krankheit (Krankentaggeld): nichts eingetragen. Das KVG verlangt keine Taggeldversicherung, ein Arbeitsvertrag oder GAV kann eine vorsehen (KVG Art. 1a Abs. 1: freiwillig). Angestellte erhalten bei Krankheit ohne eigenes Verschulden für eine beschränkte Zeit Lohn, wenn die Anstellung mehr als drei Monate gedauert hat oder dafür eingegangen ist (OR Art. 324a).',
+      uvgArbeitgeber: 'Unfallversicherung über die Anstellung.',
       uvgErfasst: 'Unfallversicherung eingetragen.',
       uvgOffen: 'Unfallversicherung noch nicht eingetragen — für Angestellte obligatorisch (UVG Art. 1a).',
-      unfallKk: 'Über die Krankenkasse, soweit keine Unfallversicherung aufkommt (KVG Art. 1a Abs. 2 lit. b): Behandlungskosten, kein Lohnersatz.',
+      unfallKk: 'Über die Krankenkasse, soweit keine Unfallversicherung aufkommt: Behandlungskosten, kein Lohnersatz (KVG Art. 1a Abs. 2 lit. b).',
       unfallOhneKk: 'Weder Krankenkasse noch Unfallversicherung eingetragen.',
       uvgFreiwillig: 'Selbständige können sich freiwillig gegen Unfall versichern (UVG Art. 4).',
-      iv: 'IV: Versichert ist, wer in der AHV versichert ist (IVG Art. 1b). Eine ordentliche Rente setzt mindestens drei Beitragsjahre voraus (IVG Art. 36); ausserordentliche Renten richten sich nach eigenen Regeln (IVG Art. 39).',
+      iv: 'IV: Versichert ist, wer in der AHV versichert ist (IVG Art. 1b). Eine ordentliche Rente setzt mindestens drei Beitragsjahre voraus; ausserordentliche Renten richten sich nach eigenen Regeln (IVG Art. 36, 39).',
       ivRente: 'Mit der Altersrente endet der Anspruch auf eine IV-Rente (IVG Art. 30).',
-      ahvHinterlassene: 'AHV: Witwen- oder Witwerrente, wenn bei der Verwitwung Kinder da sind (AHVG Art. 23); eine Witwe auch ohne Kinder, wenn sie dann mindestens 45 Jahre alt und mindestens fünf Jahre verheiratet war (AHVG Art. 24); Waisenrente für Kinder (AHVG Art. 25).',
-      ahvAlter: 'AHV: Altersrente ab dem Referenzalter (AHVG Art. 21); ob als Voll- oder Teilrente, hängt von den Beitragsjahren ab (AHVG Art. 29).',
+      ahvHinterlassene: 'AHV: Witwen- oder Witwerrente, wenn bei der Verwitwung Kinder da sind; eine Witwe auch ohne Kinder, wenn sie dann mindestens 45 Jahre alt und mindestens fünf Jahre verheiratet war; Waisenrente für Kinder (AHVG Art. 23, 24, 25).',
+      ahvAlter: 'AHV: Altersrente ab dem Referenzalter; ob als Voll- oder Teilrente, hängt von den Beitragsjahren ab (AHVG Art. 21, 29).',
       pkErfasst: 'Pensionskasse: {name}',
       pkErfasstOhneName: 'Pensionskasse eingetragen.',
       pkSelbst: 'Pensionskasse: für Selbständige freiwillig (BVG Art. 4).',
       pkMindestalter: 'Pensionskasse: obligatorisch erst ab dem 1. Januar nach dem 17. Geburtstag (BVG Art. 7).',
       pkAltersparen: 'Pensionskasse: Alterssparen erst ab dem 1. Januar nach dem 24. Geburtstag (BVG Art. 7).',
-      pkOffen: 'Pensionskasse noch nicht eingetragen — bei einem Arbeitgeber mit diesem Lohn in der Regel obligatorisch (BVG Art. 2, 7).',
+      pkOffen: 'Pensionskasse noch nicht eingetragen — bei einer Arbeitgeberin oder einem Arbeitgeber mit diesem Lohn in der Regel obligatorisch (BVG Art. 2, 7).',
       pkUnklar: 'Pensionskasse: Ob sie obligatorisch ist, hängt vom Bruttolohn ab (BVG Art. 7).',
       pkUnterSchwelle: 'Pensionskasse: beim eingetragenen Lohn nicht obligatorisch (BVG Art. 7).',
       pkJeNachArbeit: 'Pensionskasse: obligatorisch für Angestellte mit einem Jahreslohn über der Eintrittsschwelle (BVG Art. 2, 7).',
       leben: 'Lebensversicherung eingetragen.',
       saeule3a: 'Säule 3a eingetragen.',
       pkGuthaben: 'Eingetragen ist nur ein Guthaben, keine Pensionskasse mit laufenden Beiträgen.',
-      pkOhneGeburtsdatum: 'Pensionskasse: Alterssparen ab dem 1. Januar nach dem 24. Geburtstag (BVG Art. 7) — dafür fehlt das Geburtsdatum.',
-      nbuUnter8: 'Unter 8 Stunden pro Woche beim selben Arbeitgeber sind Freizeitunfälle nicht versichert; der Arbeitsweg gilt als Berufsunfall (UVG Art. 8 Abs. 2, UVV Art. 13).',
+      pkOhneGeburtsdatum: 'Pensionskasse: Alterssparen ab dem 1. Januar nach dem 24. Geburtstag — dafür fehlt das Geburtsdatum (BVG Art. 7).',
+      nbuUnter8: 'Unter 8 Stunden pro Woche bei derselben Arbeitgeberin oder demselben Arbeitgeber sind Freizeitunfälle nicht versichert; der Arbeitsweg gilt als Berufsunfall (UVG Art. 8 Abs. 2, UVV Art. 13).',
       unfallArbeitslos: 'Bei Arbeitslosigkeit gilt: Wer die Voraussetzungen nach AVIG Art. 8 erfüllt oder Entschädigungen nach AVIG Art. 29 bezieht, ist obligatorisch unfallversichert (UVG Art. 1a Abs. 1 lit. b).', // TODO(rm): provisorisch
     },
     satz: { sie: 'Vossas assicuranzas en ina survista — sin basa da Vossas indicaziuns.', du: 'Tias assicuranzas en ina survista — sin basa da tias indicaziuns.' },
@@ -5709,7 +6462,7 @@ export default {
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
     franchiseOptSaving: { sie: 'Cun ina franchisa da CHF {high} enstagl CHF {low} spargnais Vus var CHF {saving}/onn da premias.', du: 'Cun ina franchisa da CHF {high} enstagl CHF {low} spargnas ti var CHF {saving}/onn da premias.' },
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
-    franchiseOptReserve: { sie: 'En picada portais Vus en in onn nausch enfin CHF {reserve} sez (franchisa + quota-part max. CHF {sb}). Quest cussin stuessas Vus pudair metter da maun.', du: 'En picada portas ti en in onn nausch enfin CHF {reserve} sez (franchisa + quota-part max. CHF {sb}). Quest cussin stuessas ti pudair metter da maun.' },
+    franchiseOptReserve: { sie: 'En picada portais Vus en in onn nausch enfin CHF {reserve} sez (franchisa + quota-part max. CHF {sb}). Per ina dimora en l’ospital vegnan vitiers CHF 15 per di, senza limita; uffants, giuvens creschids en scolaziun e dunnas en cas da maternitad na pajan betg questa contribuziun (KVG Art. 64 Abs. 5, KVV Art. 104). Quest cussin stuessas Vus pudair metter da maun.', du: 'En picada portas ti en in onn nausch enfin CHF {reserve} sez (franchisa + quota-part max. CHF {sb}). Per ina dimora en l’ospital vegnan vitiers CHF 15 per di, senza limita; uffants, giuvens creschids en scolaziun e dunnas en cas da maternitad na pajan betg questa contribuziun (KVG Art. 64 Abs. 5, KVV Art. 104). Quest cussin stuessas ti pudair metter da maun.' },
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
     franchiseOptBreakeven: { sie: 'La franchisa pli auta vala la paina, uschelunga Voss cuosts da sanadad restan sut var CHF {breakeven}/onn.', du: 'La franchisa pli auta vala la paina, uschelunga tes cuosts da sanadad restan sut var CHF {breakeven}/onn.' },
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
@@ -5744,17 +6497,18 @@ export default {
     reserveCheck_ok: { sie: 'Vossa reserva (CHF {savings}) cuvra il cas il pli mal ina giada. In cussin per dus onns (CHF {ideal}) fiss anc pli serain.', du: 'Tia reserva (CHF {savings}) cuvra il cas il pli mal ina giada. In cussin per dus onns (CHF {ideal}) fiss anc pli serain.' },
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
     reserveCheck_low: { sie: "Vossa reserva (CHF {savings}) è sut il cas il pli mal (CHF {need}). Ina franchisa pli bassa As dat dapli segirezza fin ch'il cussin è là.", du: "Tia reserva (CHF {savings}) è sut il cas il pli mal (CHF {need}). Ina franchisa pli bassa ta dat dapli segirezza fin ch'il cussin è là." },
-    reserveCheck_none: 'Avant che tscherner la franchisa pli auta: metta sin vart var CHF {need} sco reserva — idealmain il dubel (CHF {ideal}), per pudair purtar il cas il pli mal era dus giadas.',
+    reserveCheck_none: { sie: 'Avant che tscherner la franchisa pli auta: mettai sin vart var CHF {need} sco reserva — idealmain il dubel (CHF {ideal}), per pudair purtar il cas il pli mal era dus giadas.', du: 'Avant che tscherner la franchisa pli auta: metta sin vart var CHF {need} sco reserva — idealmain il dubel (CHF {ideal}), per pudair purtar il cas il pli mal era dus giadas.' },
     reserveCheckLink: 'Reserva en il chapitel «Finanzas & daners»',
     franchiseOptSource: 'Funtauna: [[LAMal art. 64|https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de]] · quota-part 10% / max. CHF 700 (creschids), CHF 350 (uffants).',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
     pickFranchiseHint: { sie: 'Tutgai ina franchisa per cumparegliar las cassas a quel nivel.', du: 'Tutgia ina franchisa per cumparegliar las cassas a quel nivel.' },
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
+    wunschkasseWaehlen: '{kasse}, {variante}, CHF {betrag}: tscherner sco cassa giavischada',
     chooseByPrice: { sie: 'Tutgai in pretsch (cun/senza accident) per tscherner la cassa sco cassa giavischada.', du: 'Tutgia in pretsch (cun/senza accident) per tscherner la cassa sco cassa giavischada.' },
     unfallLabel: 'Cuvrida d’accident',
     mitUnfall: 'Cun accident',
     ohneUnfall: 'Senza accident',
-    unfallSaving: 'Senza cuvrida d’accident: CHF {diff}/mais damain — deselecziunabel sco emploià (cuvert tras il patrun).',
+    unfallSaving: 'Senza cuvrida d’accident: CHF {diff}/mais damain. Mo deselecziunar, sch’ina plazza d’almain 8 uras l’emna assicurescha er en il temp liber.',
     title: 'Survista da las assicuranzas',
     plzLabel: 'Numer postal',
     selectGemeinde: 'Pliras vischnancas — per plaschair tscherner:',
@@ -5778,7 +6532,8 @@ export default {
     thInsurer: 'Kasse',
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
     allInsurersTitle: 'Alle Kassen vergleichen',
-    compareFranchiseNote: 'Monatsprämien bei Franchise CHF {franchise} — günstigste zuerst. Tippe eine Kasse für Details.',
+    // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
+    compareFranchiseNote: "Monatsprämien bei Franchise CHF {franchise} — günstigste zuerst. Für Details eine Kasse antippen.",
     // TODO(rm): provisorisch deutsch — Wechselzeit-Hinweis (26.10.2026)
     wechselzeit: 'Prämien {jahr} — sie gelten ab 1. Januar {jahr}. Für einen Kassenwechsel muss die Kündigung spätestens am {datum} bei der Kasse eingehen.',
     // TODO(rm): provisorisch deutsch — Wechselzeit-Hinweis (26.10.2026)
@@ -5835,7 +6590,7 @@ export default {
         // TODO(rm): provisorisch — Gegenlese (F7, 27.10.2026)
         userEqual: { sie: 'Vossa fittanza è circa en la media da Vossa regiun.', du: 'Tia fittanza è circa en la media da tia regiun.' },
         structural: 'Quai è surtut structural — en citads e regiuns dumandadas èn terren ed abitaziuns pli rars e pli chars. La media svizra na sa chatta là savens betg.',
-        thresholdBreachedLine: { sie: 'Vossa pigiun surpassa in terz da Vossa entrada.', du: 'Tia pigiun surpassa in terz da tia entrada.' }, // TODO(rm): Gegenlese
+        thresholdBreachedLine: { sie: 'Voss custs d’abitar surpassan in terz da Vossa entrada.', du: 'Tes custs d’abitar surpassan in terz da tia entrada.' }, // TODO(rm): Gegenlese
         source: 'Funtauna: [[UST|www.bfs.admin.ch]], enquista structurala davart ils tschains {year} · tschains net, senza cuosts secundars',
         // rm ungeprüft F6
         vergleichZimmer: 'Cumparà cun abitaziuns da {n} stanzas.',
@@ -5850,6 +6605,10 @@ export default {
   },
 
   eo: {
+    // TODO(rm): provisorisch — Gegenlese (Arbeit-Rechner-Bilder, 11.11.2026)
+    bildErsatz: 'Indemnisaziun per di',
+    // TODO(rm): provisorisch — Gegenlese (Arbeit-Rechner-Bilder, 11.11.2026)
+    bildLohn: 'salari per di fin ussa',
     title: 'Cumpensaziun da gudogn (EO)',
     einkommen: 'Entrada annaira brut (CHF)',
     einkommenHint: "Ultima entrada annaira avant l'eveniment",
@@ -6005,7 +6764,8 @@ export default {
     zweitmeinung: 'Secunda opiniun',
     zweitmeinungNote: { sie: 'Vus avais il dretg ad ina secunda opiniun medicinala.', du: 'Ti has il dretg ad ina secunda opiniun medicinala.' },
     gynaeko: 'Prevenziun ginecologica',
-    gynaekoNote: 'PAP-frotis mintga 3 onns suenter 2 resultats normals (a partir da 21 o.).',
+    // TODO(rm): provisorisch — Gegenlese (aus aktuellem de neu übertragen, vorher veraltet, 16.11.2026)
+    gynaekoNote: "Las emprimas duas examinaziuns cun frotis da cancer cun in onn distanza, suenter mintga 3 onns, sch’ils resultats èn normals (KLV Art. 12e).",
     gynaeko3j: 'Mintga 3 onns',
     empfehlungShow: 'Mussar la recumandaziun {sources}',
     empfehlungHide: 'Zuppentar la recumandaziun',
@@ -6027,7 +6787,8 @@ export default {
     gynaekoSynthese: 'Omadus recumondan main savens che la pratica svizra — l’assicuranza da basa cuvra la prevenziun en il ritmus recumandà.',
     gynaekoQuelle: 'Funtaunas: directiva OMS 2021 · Codex europeic cunter il cancer, 5avla ediziun.',
     mammografie: 'Mammografia-screening',
-    mammografieNote: 'Dunnas 50–74 o. en chantuns cun program da screening.',
+    // TODO(rm): provisorisch — Gegenlese (aus aktuellem de neu übertragen, vorher veraltet, 16.11.2026)
+    mammografieNote: "Dunnas a partir da 50 onns, mintga 2 onns, en il program dal chantun, nua ch’i dat in (KLV Art. 12e).",
     mammografie2j: 'Mintga 2 onns',
     mammografieWho: 'Mintga 2 onns per dunnas da 50–74 onns.',
     mammografieEu: 'Mintga 2 onns (50–69); in pau main savens tar 45–49 e 70–74 onns.',
@@ -6043,7 +6804,8 @@ export default {
     mammoGeoCheck: 'Glista actuala per chantun tar',
     mammoGeoLinkLabel: 'Swiss Cancer Screening',
     darmkrebs: 'Screening dal cancer intestinal',
-    darmkrebsNote: 'Colonoscopia a partir da 50 o., mintga 10 onns.',
+    // TODO(rm): provisorisch — Gegenlese (aus aktuellem de neu übertragen, vorher veraltet, 16.11.2026)
+    darmkrebsNote: "Da 50 fin 74 onns: test da la feces mintga 2 onns u colonoscopia mintga 10 onns (KLV Art. 12e).",
     darmkrebs10j: 'Mintga 10 onns',
     darmkrebsEu: 'Test da la feces (FIT) mintga 2 onns u colonoscopia mintga 10 onns (50–74 onns).',
     darmkrebsSynthese: 'L’assicuranza da basa cuvra quest ritmus.',
@@ -6053,8 +6815,10 @@ export default {
     impfBag: "Tenor il plan da vaccinaziun da l'UFSP",
     impfungenDetail1: 'Vaccinaziuns da basa (uffants): difteria, tetanus, tuss chanina, poliomielitis, Hib, hepatitis B, pneumococs, ravglia-uraglias-rubeola, meningococs e varikellas.',
     impfungenDetail2: 'Giuvenils: HPV (11–14 onns, recuperaziun fin 26) e revaccinaziun dTpa. Creschids: revaccinaziuns regularas cunter difteria/tetanus (tuss chanina ina giada cun 25).',
-    impfungenDetail3: 'L’assicuranza da basa cuvra las vaccinaziuns recumandadas; la franschisa e la participaziun usitadas valan (excepziun: HPV en programs chantunals).',
-    impfungenDetailQuelle: 'Funtauna: plan da vaccinaziun svizzer 2025 (UFSP / CFV).',
+    // TODO(rm): provisorisch — Gegenlese (Impf-Liste BAG, 28.11.2026)
+    impfungenDetail3: "Dapi il 2026 surpiglia l’assicuranza da basa las vaccinaziuns sin la glista da l’UFSP (art. 12a OPAS) senza franchisa; la participaziun da 10 % resta. HPV mo en il program chantunal. Vaccinaziuns da viadi u professiunalas na surpiglia ella betg.",
+    // TODO(rm): provisorisch — Gegenlese (Quelle an de angeglichen, 16.11.2026)
+    impfungenDetailQuelle: 'Funtauna: document da referenza «Vaccinaziuns profilacticas» da l’UFSP, versiun dals 1. fanadur 2026 (KLV Art. 12a).',
     checkup: 'Check-up general',
     checkupNote: 'Controllas da sanadad da rutina senza sintoms na èn betg cupridas.',
     augenarzt: "Oculist (rutina)",
@@ -6068,7 +6832,8 @@ export default {
     schwangerschaftNote: 'Tut las controllas e la naschientscha èn libras da franschisa.',
     schwangerschaftFrei: 'Liber da franschisa',
     schwangerschaftDetail1: '7 controllas e 2 ultrasuns tar ina gravidanza normala — tar ina gravidanza da ristga uschè bleras sco medicinalmain necessari.',
-    schwangerschaftDetail2: 'Ni franschisa ni participaziun sin prestaziuns da maternitad — a partir da la 13avla emna da gravidanza fin 8 emnas suenter la naschientscha.',
+    // TODO(rm): provisorisch — Gegenlese (aus aktuellem de neu übertragen, vorher veraltet, 16.11.2026)
+    schwangerschaftDetail2: "Las prestaziuns da maternitad (controllas, naschientscha, cussegliaziun d’allattar) èn durant l’entira gravidanza senza franschisa e senza parteniment. Per auters tractaments, per exempel en cas da malsogna, vala quai a partir da la 13avla emna da gravidanza fin 8 emnas suenter la naschientscha (KVG Art. 64 al. 7).",
     schwangerschaftDetail3: 'Plus ina suandanta controlla tranter la 6avla e la 10avla emna suenter la naschientscha.',
     schwangerschaftDetailQuelle: 'Funtauna: LAMal / OPre art. 13–14.',
     genetik: 'Tests genetics',
@@ -6082,7 +6847,8 @@ export default {
     generikaNote: 'Cupids, savens cun parteniment pli bass (10% empè da 40%).',
     generikaBonus: 'Parteniment pli bass pussaivel',
     spitalAllg: 'Clinica (secziun generala)',
-    spitalAllgNote: 'Tractament staziunar en la secziun generala en il chantun da domicil.',
+    // TODO(rm): provisorisch — Gegenlese (aus aktuellem de neu übertragen, vorher veraltet, 16.11.2026)
+    spitalAllgNote: "Tractament staziunar en la partiziun generala d’in ospital da glista, era en in auter chantun. Pajà vegn il pli tenor la tariffa dal chantun da domicil (KVG Art. 41 al. 1bis).",
     spitalHalbpriv: 'Clinica (mez-privat/privat)',
     spitalHalbprivNote: 'Mo cun assicuranza supplementara. LAMal cuvra mo la secziun generala.',
     ambulant: 'Intervenziuns ambulantas',
@@ -6090,7 +6856,8 @@ export default {
     reha: 'Reabilitaziun',
     rehaNote: 'Cun ordinaziun medicinala e garanzia da custs da la CM.',
     zahnarzt: 'Dentist (rutina)',
-    zahnarztNote: 'Tractaments dentals NA èn BETG cupids da la LAMal. Mo assicuranza supplementara.',
+    // TODO(rm): provisorisch — Gegenlese (aus aktuellem de neu übertragen, vorher veraltet, 16.11.2026)
+    zahnarztNote: "Tractaments dentals na vegnan per regla betg cuvrids da l’assicuranza da basa, auter che en cas da malsognas grevas (KVG Art. 31). Uschiglio dovri ina assicuranza supplementara.",
     zahnUnfall: 'Tractament dental (accident)',
     zahnUnfallNote: "Tar accidents cupì da l'assicuranza d'accidents u da la LAMal.",
     kieferChirurgie: 'Chirurgia da la mandibla',
@@ -6101,14 +6868,17 @@ export default {
     ergo: 'Ergoterapia',
     ergoNote: 'Cupida cun ordinaziun medicinala.',
     psycho: 'Psicoterapia',
-    psychoNote: 'Dapi 2023 era tar psicoterapeuts psicologics (model da prescripziun).',
-    psychoModell: 'Model da prescripziun dapi 2023',
+    // TODO(rm): provisorisch — Gegenlese (aus aktuellem de neu übertragen, vorher veraltet, 16.11.2026)
+    psychoNote: "Dapi il fanadur 2022 era tar psicoterapeutas e psicoterapeuts psicologics, sin ordinaziun medicinala, il pli 15 sesidas per ordinaziun (KLV Art. 11b).",
+    psychoModell: 'Model da prescripziun dapi 2022',
     chiropraktik: 'Chiropratica',
     chiropraktikNote: 'Accessibla directamain senza transferiment.',
     akupunktur: 'Acupunctura',
-    akupunkturNote: "Mo sche exequida d'in medi FMH cun attest da qualificaziun.",
+    // TODO(rm): provisorisch — Gegenlese (aus aktuellem de neu übertragen, vorher veraltet, 16.11.2026)
+    akupunkturNote: "Mo tar ina medica u in medi cun furmaziun supplementara tenor il program da qualificaziun da l’Institut svizzer per la furmaziun medicinala supplementara e cuntinuanta (ISFM, KLV Art. 4b).",
     homoeoDurch: 'Omeopatia / antroposofia',
-    homoeoDurchNote: "Mo sche exequida d'in medi FMH cun attest da qualificaziun.",
+    // TODO(rm): provisorisch — Gegenlese (aus aktuellem de neu übertragen, vorher veraltet, 16.11.2026)
+    homoeoDurchNote: "Mo tar ina medica u in medi cun furmaziun supplementara tenor il program da qualificaziun da l’ISFM (KLV Art. 4b).",
     aerztlich: 'Mo tras medi FMH',
     brille: 'Egliers / lentillas da contact',
     brilleNote: 'Uffants fin 18 o.: CHF 180/onn. Creschids: betg cupì dapi 2011.',
@@ -6135,7 +6905,16 @@ export default {
     spitex: 'Spitex / tgira a chasa',
     spitexNote: 'Prestaziuns da tgira cun ordinaziun medicinala.',
     franchiseTitle: 'Franschisa & parteniment',
-    franchiseExplain: { sie: 'La franschisa è Voss parteniment annual. Suenter pajais Vus 10% dals custs (max. CHF 700/onn).', du: 'La franschisa è Tes parteniment annual. Suenter pajas Ti 10% dals custs (max. CHF 700/onn).' },
+    // TODO(rm): provisorisch — Gegenlese (aus aktuellem de neu übertragen, vorher veraltet, 16.11.2026)
+    franchiseExplain: { sie: "La franschisa pajais Vus per regla mintga onn l’emprim sez. Suenter pajais Vus 10 % dals custs sco parteniment, il pli CHF 700 per onn, per uffants CHF 350 (KVG Art. 64, KVV Art. 103); per tscherts medicaments èn quai 40 % (KLV Art. 38a). Nagin parteniment als custs na datti per exempel per las prestaziuns da maternitad (controllas, naschientscha, cussegliaziun per tettar) e, da la 13. emna da gravidanza fin otg emnas suenter la naschientscha, er betg per autras cuntinuaziuns (KVG Art. 64 al. 7).", du: "La franschisa pajas ti per regla mintga onn l’emprim sez. Suenter pajas ti 10 % dals custs sco parteniment, il pli CHF 700 per onn, per uffants CHF 350 (KVG Art. 64, KVV Art. 103); per tscherts medicaments èn quai 40 % (KLV Art. 38a). Nagin parteniment als custs na datti per exempel per las prestaziuns da maternitad (controllas, naschientscha, cussegliaziun per tettar) e, da la 13. emna da gravidanza fin otg emnas suenter la naschientscha, er betg per autras cuntinuaziuns (KVG Art. 64 al. 7)." },
+    // TODO(rm): provisorisch — deutsch, Kapitel 7 (10.11.2026)
+    personLabel: 'Versicherte Person',
+    // TODO(rm): provisorisch — deutsch, Kapitel 7 (10.11.2026)
+    personErwachsen: 'Erwachsen (ab dem Jahr, in dem man 19 wird)',
+    // TODO(rm): provisorisch — deutsch, Kapitel 7 (10.11.2026)
+    personKind: 'Kind (bis Ende des Jahres, in dem es 18 wird)',
+    // TODO(rm): provisorisch — deutsch, Kapitel 7 (10.11.2026)
+    franchiseUnbekannt: { sie: 'Die gespeicherte Franchise ({wert}) passt zu keiner Stufe. Bitte wählen Sie Ihre Franchise.', du: 'Die gespeicherte Franchise ({wert}) passt zu keiner Stufe. Bitte wähl deine Franchise.' },
     franchiseLabel: { sie: 'Vossa franschisa', du: 'Tia franschisa' },
     franchiseOptimizerLink: 'Vala ina autra franchisa la paina? Avrir l’optimader da franchisa',
     costsLabel: 'Custs da medi fin uss quest onn',
@@ -6145,9 +6924,10 @@ export default {
     selbstbehaltMax: 'Maximum dal parteniment',
     kasseZahlt: 'La cassa paja',
     eigenanteil: { sie: 'Vossa part', du: 'Tia part' },
-    selbstbehaltDone: 'Parteniment exhaustà — dapi ussa paja la cassa 100%.',
+    // TODO(rm): provisorisch — Gegenlese (aus aktuellem de neu übertragen, vorher veraltet, 16.11.2026)
+    selbstbehaltDone: "Parteniment exhaustà — da qua davent paja la cassa ils ulteriurs custs da l’assicuranza da basa, cun excepziun da CHF 15 per di d’ospital (betg per uffants e creschids giuvens en furmaziun, KVV Art. 104).",
     statusInFranchise: { sie: 'Anc en la franschisa: fin a CHF {offen} dapli pajais Vus tut sez — silsuenter cumenza il parteniment da 10%.', du: 'Anc en la franschisa: fin a CHF {offen} dapli pajas Ti tut sez — silsuenter cumenza il parteniment da 10%.' },
-    statusInSelbstbehalt: { sie: 'Franschisa cuntanschida. Dapi ussa pajais Vus 10% — anc CHF {sbOffen} fin al maximum dal parteniment, lura paja la cassa tut.', du: 'Franschisa cuntanschida. Dapi ussa pajas Ti 10% — anc CHF {sbOffen} fin al maximum dal parteniment, lura paja la cassa tut.' },
+    statusInSelbstbehalt: { sie: 'Franschisa cuntanschida. Dapi ussa pajais Vus 10% — anc CHF {sbOffen} fin al maximum dal parteniment.', du: 'Franschisa cuntanschida. Dapi ussa pajas Ti 10% — anc CHF {sbOffen} fin al maximum dal parteniment.' },
     verbrauchSaved: 'Memorisà per {year}.',
     belegSection: 'Registrar in quint',
     belegHint: { sie: 'Mintga quint pajà quinta l\'emprim a Vossa franschisa, lura a Voss parteniment.', du: 'Mintga quint pajà quinta l\'emprim a Tia franschisa, lura a Tes parteniment.' },
@@ -6414,7 +7194,7 @@ export default {
   },
 
   zipExport: {
-    title: 'Segirezza da datas & export',
+    title: 'Segirezza da datas & export', // TODO(rm): «Segirezza» heisst auch Sicherheit (Gruppe C S1/S3), Wort für die Datei von einer rm-Person wählen
     person: 'Persuna',
     documents: 'Documents',
     dataSize: 'Grondezza da datas',
@@ -6424,6 +7204,8 @@ export default {
     whatIsExported: 'Tge vegn exportà?',
     allChapterData: 'Tut las datas da chapitels',
     documentMetadata: 'Metadatas da documents',
+  // TODO(rm): provisorisch — deutsch, Gruppe C (11.11.2026), Übersetzung offen
+    andereHinweis: { sie: 'Für eine Tabelle oder eine Liste. Die Dateien enthalten Ihre Angaben, JSON und Liste auch die Namen Ihrer Dokumente, aber keine Dateien, Erinnerungen oder Kontakte, und sie sind nicht verschlüsselt. Zum Wiederherstellen eignet sich nur die Sicherung oben.', du: 'Für eine Tabelle oder eine Liste. Die Dateien enthalten deine Angaben, JSON und Liste auch die Namen deiner Dokumente, aber keine Dateien, Erinnerungen oder Kontakte, und sie sind nicht verschlüsselt. Zum Wiederherstellen eignet sich nur die Sicherung oben.' },
     settingsAndPreferences: 'Configuraziuns & preferenzas',
     security: 'Segirezza',
     securityNote: { sie: 'La datoteca exportada cuntegna datas persunalas. Conservai ella en segirezza.', du: 'La datoteca exportada cuntegna datas persunalas. Conservescha ella en segirezza.' },
@@ -6538,6 +7320,7 @@ export default {
   },
 
   search: {
+    tasteSchalter: 'Taste «/» öffnet die Suche', // TODO(rm): übersetzen
     title: 'Tschertgar',
     placeholder: 'Tschertgar utensils e chapitels…',
     emptyTitle: 'Nagins resultats',
@@ -6596,11 +7379,38 @@ export default {
     spiegelLink: 'Context en Assicuranzas',
   },
   uvgHint: {
-    title: 'Cuvrida d’accident: spargnar sco emploià',
-    // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
-    body: { sie: 'Sco emploià·da essas Vus assicurà·da cunter accidents tras Voss patrun — inclus accidents na professiunals a partir da 8 uras/emna. Vus pudais deselecziunar la cuvrida d’accident tar Vossa cassa da malsauns; quai diminuescha Vossa premia notablamain.', du: 'Sco emploià·da es ti assicurà·da cunter accidents tras tes patrun — inclus accidents na professiunals a partir da 8 uras/emna. Ti pos deselecziunar la cuvrida d’accident tar tia cassa da malsauns; quai diminuescha tia premia notablamain.' },
-    // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
-    fieldSuggest: { sie: 'Sco emploià·da essas Vus per regla cuvert·a tras Voss patrun — „Tras il patrun" sa adatta lura, e deselecziunar la cuvrida d’accident tar la cassa diminuescha la premia.', du: 'Sco emploià·da es ti per regla cuvert·a tras tes patrun — „Tras il patrun" sa adatta lura, e deselecziunar la cuvrida d’accident tar la cassa diminuescha la premia.' },
+    // TODO(rm): provisorisch — Gegenlese (Kapitel 4, V1, 10.11.2026)
+    title: 'Cuvrida d’accident: spargnar cun ina plazza',
+    titleUnter8: 'Tegnair la cuvrida d’accident tar la cassa',
+    // TODO(rm): provisorisch — Gegenlese (aus aktuellem de neu übertragen, vorher veraltet, 16.11.2026)
+    body: { sie: "Tgi che lavura almain 8 uras l’emna per ina patruna u in patrun, è assicurà·da tras la plazza era cunter accidents en il temp liber. Lura pudais Vus deselecziunar la cuvrida d’accident tar la cassa da malsauns; quai diminuescha la premia. Sche la plazza finescha, annunziai quai a la cassa da malsauns: la protecziun cunter accidents tras la plazza finescha il 31avel di suenter l’ultim di cun dretg sin almain la mesadad dal salari; cun ina assicuranza tenor cunvegna pudais Vus prolungar ella per fin 6 mais (UVV Art. 13, UVG Art. 3, KVG Art. 8 e 10).", du: "Tgi che lavura almain 8 uras l’emna per ina patruna u in patrun, è assicurà·da tras la plazza era cunter accidents en il temp liber. Lura pos ti deselecziunar la cuvrida d’accident tar la cassa da malsauns; quai diminuescha la premia. Sche la plazza finescha, annunzia quai a la cassa da malsauns: la protecziun cunter accidents tras la plazza finescha il 31avel di suenter l’ultim di cun dretg sin almain la mesadad dal salari; cun ina assicuranza tenor cunvegna pos ti prolungar ella per fin 6 mais (UVV Art. 13, UVG Art. 3, KVG Art. 8 e 10)." },
+    bodyOffen: { sie: 'Lavurais Vus almain 8 uras l’emna per in patrun? Lura essas Vus assicurà·da tras la plazza er en il temp liber e pudais deselecziunar la cuvrida d’accident da la cassa da malsauns. Cun damain uras tegnai ella (UVV Art. 13). Inditgai Voss pensum sut «Furmaziun & lavur», lura mussa l’app quai che correspunda.', du: 'Lavuras ti almain 8 uras l’emna per in patrun? Lura es ti assicurà·da tras la plazza er en il temp liber e pos deselecziunar la cuvrida d’accident da la cassa da malsauns. Cun damain uras tegna ella (UVV Art. 13). Inditgescha tes pensum sut «Furmaziun & lavur», lura mussa l’app quai che correspunda.' },
+    bodyUnter8: { sie: 'Cun damain che 8 uras l’emna tar in patrun essas Vus assicurà·da tras la plazza mo durant la lavur e sin la via a la lavur, betg en il temp liber (UVV Art. 13). Tegnai la cuvrida d’accident tar la cassa da malsauns.', du: 'Cun damain che 8 uras l’emna tar in patrun es ti assicurà·da tras la plazza mo durant la lavur e sin la via a la lavur, betg en il temp liber (UVV Art. 13). Tegna la cuvrida d’accident tar la cassa da malsauns.' },
+    fieldSuggest: { sie: 'Cun almain 8 uras l’emna tar in patrun cunvegn «Tras l’engaschament»; lura pudais Vus deselecziunar la cuvrida d’accident da la cassa.', du: 'Cun almain 8 uras l’emna tar in patrun cunvegn «Tras l’engaschament»; lura pos ti deselecziunar la cuvrida d’accident da la cassa.' },
+    fieldUnter8: { sie: 'Sut 8 uras l’emna na As assicurescha la plazza betg cunter accidents en il temp liber. Tegnai la cuvrida d’accident tar la cassa da malsauns.', du: 'Sut 8 uras l’emna na t’assicurescha la plazza betg cunter accidents en il temp liber. Tegna la cuvrida d’accident tar la cassa da malsauns.' },
+  },
+  // Mietzinsbeiträge als Szene im Kapitel Wohnen und im Werkzeug (11.11.2026).
+  // Häuserzeile gross: Namen unter den Häusern (11.11.2026).
+  strasse: { eigen: { sie: 'Vus', du: 'ti' }, ausprobiert: 'empruvà', region: 'regiun', regionKanton: 'regiun {kanton}', schweiz: 'Svizra' },
+  // Wohnen international: Schild neben dem Vergleichshaus (11.11.2026). Eurostat-Preisniveau, kein Mietvergleich.
+  wohnenInternational: {
+    titel: 'Abitar ed energia',
+    unter: 'Svizra cumparada cun …',
+    teurer: '{name}: en Svizra {pct} % pli char',
+    guenstiger: '{name}: en Svizra {pct} % pli bunmartg',
+    namen: { EU: 'media UE', DE: 'Germania', AT: 'Austria', FR: 'Frantscha', IT: 'Italia' },
+    satz: "L'auzada «UE» è derivada: la media svizra al nivel dals pretschs per abitar ed energia da la media UE (electricitad, gas ed aua cumpigliads). I n'èn nagins pretschs mesirads. Pajais vischins: Germania {DE} %, Austria {AT} %, Frantscha {FR} %, Italia {IT} %.",
+    quelle: 'Funtauna: [[Eurostat, nivel dals pretschs abitar ed energia 2025 (prc_ppp_ind_1)|https://ec.europa.eu/eurostat/databrowser/view/prc_ppp_ind_1/default/table]] (verifitgà en november 2026).',
+  },
+  mietzinsSzene: {
+    titel: 'Contribuziuns al fitg',
+    beitragLegende: "puntignà: quai che il chantun pudess surpigliar al maximum, fin CHF {betrag} il mais. L'import effectiv quinta il chantun.",
+    schild: 'pussaivel',
+    cta: 'pussaivel: verifitgar las contribuziuns al fitg',
+    ctaStelle: 'pussaivel: al servetsch chantunal',
+    ctaKurz: 'pussaivel',
+    karteAria: { sie: 'Chantuns cun in program enconuschent: {liste}. Voss chantun: {kanton}.', du: 'Chantuns cun in program enconuschent: {liste}. Tes chantun: {kanton}.' },
+    karteLegende: { sie: 'emplenì: program enconuschent · vid: nunclera, per plaschair verifitgar · ur gross: Voss chantun', du: 'emplenì: program enconuschent · vid: nunclera, per plaschair verifitgar · ur gross: tes chantun' },
   },
   mietzins: {
     title: 'Contribuziuns a la fittanza:',
@@ -6612,6 +7422,10 @@ export default {
     check: { sie: "Contribuziuns a la fittanza datti mo en singuls chantuns e vischnancas — blers chantuns n'han naginas, tschertas vischnancas gea. Controllai tar Vossa vischnanca u il chantun.", du: "Contribuziuns a la fittanza datti mo en singuls chantuns e vischnancas — blers chantuns n'han naginas, tschertas vischnancas gea. Controllescha tar tia vischnanca u il chantun." },
     linkCanton: 'Tar l\'uffizi chantunal',
     linkOverview: 'Survista chantunala (BWO)',
+    gespeicherteAdresse: 'Für die gespeicherte Adresse (Kanton {kanton}):', // TODO(rm): übersetzen
+    einschraenkung_BL: 'In Basel-Landschaft nur für Haushalte mit Kindern.', // TODO(rm): übersetzen
+    einschraenkung_ZG: 'In Zug nur für Wohnungen, die nach dem kantonalen Wohnraumförderungsgesetz gefördert sind.', // TODO(rm): übersetzen
+    einschraenkung_GE: 'In Genf nur für bestimmte, vom Kanton anerkannte Wohnungen.', // TODO(rm): übersetzen
   },
   // Patientenverfügung in Fragen (27.09.2026) — Fragen in Ich-Form, keine Sie/Du-Fassung nötig.
   // Geprüft: docs/design/patientenverfuegung-fragen-2026-09-27.md
@@ -6847,8 +7661,7 @@ export default {
       entschaedigung_angemessen: 'La persuna incumbensada survegn in’indemnisaziun adequata.',
       ersetzt: 'Questa incumbensa preventiva remplazza tut las pli veglias.',
       ergaenzt: 'Questa incumbensa preventiva cumplettescha mia incumbensa dals {datum}.',
-      ortDatum: 'Lieu, data',
-      unterschrift: 'Suttascripziun',
+      handschrift: { sie: 'Ort, Datum und Unterschrift setzen Sie von Hand auf Ihre Abschrift, nicht auf dieses Blatt.', du: 'Ort, Datum und Unterschrift setzt du von Hand auf deine Abschrift, nicht auf dieses Blatt.' },
       rolle_beauftragt: 'Persuna incumbensada',
       rolle_ersatz: 'Persuna substituta',
     },
@@ -6975,6 +7788,10 @@ export default {
   },
   // «Lohnt sich meine Karte?» — Kreditkarten-Rechner (27.09.2026). Neutral formuliert, keine Sie/Du-Fassung nötig.
   stundenlohnView: {
+    // TODO(rm): provisorisch — Gegenlese (Arbeit-Rechner-Bilder, 11.11.2026)
+    bildSie: 'Salari per ura',
+    // TODO(rm): provisorisch — Gegenlese (Arbeit-Rechner-Bilder, 11.11.2026)
+    bildMindest: 'Salari minimal',
     // TODO(rm): provisorisch — Gegenlese Muttersprachler:in (Stundenlohn-Rechner neu, 28.09.2026).
     // Gesetzes-Abkürzungen vorläufig nach deutscher Form (OR, BVG, UVV) mit «art.»/«al.».
     title: 'Salari per ura: tge ma tutga?',
@@ -7099,7 +7916,7 @@ export default {
     // TODO(rm): Gegenlese: Fix-Welle #492 (14.10.2026), neu/geändert
     frage_krankheit: 'Dura l’engaschament dapli che trais mais? Da quai dependa, sch’il salari vegn pajà vinavant en cas da malsogna senza atgna culpa (OR art. 324a al. 1) — nun ch’ina regulaziun almain equivalenta saja vegnida cunvegnida per scrit u en in contract normal u collectiv da lavur (OR art. 324a al. 4).',
     // TODO(rm): Gegenlese: Fix-Welle #492 (14.10.2026), neu/geändert
-    quellen: 'Funtaunas: OR art. 329a al. 1 (vacanzas) · OR art. 324a al. 1 e 4 (salari en cas da malsogna) · BGE 129 III 493 (inditgar la Ferienentschädigung) · BVG art. 2 al. 1 (chascha da pensiun, limita stadi 2026) · BVV 2 art. 1j al. 1 e art. 1k (excepziuns) · UVV art. 13 al. 1 e 2 (accidents) · Cst. art. 110 al. 3 (1. d’avust) · salaris minimals chantunals stadi 2026: GE LIRT art. 39K · NE LEmpl art. 32d al. 3 · JU RSJU 822.41 · TI LSM · BS MiLoG § 3 al. 1. A Genevra, a Neuchâtel, en il Tessin, en il Giura ed a Basilea-Citad vala il salari minimal senza supplement da vacanzas; a Neuchâtel expressivamain era senza supplement da dis da festa (LEmpl art. 32d al. 3).',
+    quellen: 'Funtaunas: OR art. 329a al. 1 (vacanzas) · OR art. 324a al. 1 e 4 (salari en cas da malsogna) · BGE 129 III 493 (inditgar la Ferienentschädigung) · BVG art. 2 al. 1 (chascha da pensiun, limita stadi 2026) · BVV 2 art. 1j al. 1 e art. 1k (excepziuns) · UVV art. 13 al. 1 e 2 (accidents) · Cst. art. 110 al. 3 (1. d’avust) · salaris minimals chantunals stadi 2026 (GE e BS a partir dal 1.1.2027 stadi 2027): GE LIRT art. 39K · NE LEmpl art. 32d al. 3 · JU RSJU 822.41 · TI LSM · BS MiLoG § 3 al. 1. A Genevra, a Neuchâtel, en il Tessin, en il Giura ed a Basilea-Citad vala il salari minimal senza supplement da vacanzas; a Neuchâtel expressivamain era senza supplement da dis da festa (LEmpl art. 32d al. 3).',
     // TODO(rm): Gegenlese: Fix-Welle #492 (14.10.2026), neu/geändert
     vorlaeufig: 'Stimaziun a basa da las indicaziuns endatadas, cun il medem dumber d’uras durant l’entir onn. Nagina cussegliaziun giuridica. Decisivs èn la lescha, il contract e il contract collectiv u normal da lavur. En cas da dispita decida il tribunal.',
   },
@@ -7196,8 +8013,8 @@ export default {
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
     cantonNote_BS: 'Per chasadas cun bassa entrada. Limit per chasada: entrada da basa plus CHF 36’000 — p. ex. 1 persuna fin var. CHF 51’750, pèr fin var. CHF 54’000, pèr cun in uffant fin var. CHF 76’000 (fegl d’infurmaziun 01.2026). Quintà vegn cun l’entrada decisiva inclusiv ina part da la facultad. Almain 2 onns domicil; nagin dretg pli a partir da la vegliadetgna da referenza AVS.', // TODO(rm): provisorisch
     cantonNote_BL: 'Mo per chasadas cun almain in uffant minoren u en emprima furmaziun. Nagin limit fix d’entradas: la vischnanca da domicil al quinta per chasada e paja or l’agid. Almain 2 onns domicil.', // TODO(rm): provisorisch
-    cantonNote_GE: 'Dretg via la grevezza da fittanza (taux d’effort), betg ina limita d’entrada fixa. Max. CHF 1’000 per stanza, il pli ferm la mesadad da la fittanza. 2 onns cuntinuads domicil en ils davos 5; nagina facultad taxabla; mo abitaziuns HBM/HLM u renconuschidas dal chantun.', // TODO(rm): provisorisch
-    cantonNote_ZG: 'Mo per abitaziuns suttamessas a la lescha chantunala da promoziun d’abitaziuns (dumandar l’administraziun). Entrada tenor la taglia federala directa fin CHF 60’000 (+2’500 per uffant minoren, +20’000 per persuna maiorenna a partir da la terza); tranter 50’000 e 60’000 mo sche la fittanza surpassa 25 % da l’entrada. Facultad netta fin CHF 144’000 (+16’900 per uffant). Almain 3 onns domicil u lieu da lavur en il chantun; la contribuziun va al locatur.', // TODO(rm): provisorisch
+    cantonNote_GE: 'Dretg via la grevezza da fittanza (taux d’effort), betg ina limita d’entrada fixa. Max. CHF 1’000 per stanza e per onn, il pli ferm la mesadad da la fittanza. 2 onns cuntinuads domicil en ils davos 5; nagina facultad taxabla; mo abitaziuns HBM/HLM u renconuschidas dal chantun.', // TODO(rm): provisorisch
+    cantonNote_ZG: 'Mo per abitaziuns suttamessas a la lescha chantunala da promoziun d’abitaziuns (dumandar l’administraziun). Entrada tenor la taglia federala directa fin CHF 60’000 (+2’500 per uffant minoren, +20’000 per persuna maiorenna a partir da la terza); tranter 50’000 e 60’000 mo sche la fittanza surpassa 25 % da l’entrada. Facultad netta da tut ils abitants ensemen fin CHF 144’000 (+16’900 per uffant minoren, +40’000 per persuna maiorenna a partir da la terza; pli auta cun renta AVS u almain mesa renta AI, basegn da tgira e contribuziun gia retschavida). Almain 3 onns domicil u lieu da lavur en il chantun; la contribuziun va al locatur.', // TODO(rm): provisorisch
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
     compareTitle: { sie: 'Nua sa chatta Vossa fittanza?', du: 'Nua sa chatta tia fittanza?' },
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
@@ -7210,8 +8027,19 @@ export default {
     doc3: 'Indicaziuns davart la chasada (persunas, uffants)',
     source: 'Funtauna: [[BWO «Agids chantunals»|https://www.bwo.admin.ch/de/kantonale-hilfen]].',
     linkBudget: 'Vesair en il budget',
+    vorausTitel: { sie: 'Weitere Voraussetzungen in Ihrem Kanton', du: 'Weitere Voraussetzungen in deinem Kanton' }, // TODO(rm): übersetzen
+    vorausWohnsitz: 'Wohnsitz im Kanton seit mindestens {jahre} Jahren.', // TODO(rm): übersetzen
+    vorausWohnsitzGE: 'Wohnsitz im Kanton während mindestens {jahre} Jahren ohne Unterbruch in den letzten fünf Jahren.', // TODO(rm): übersetzen
+    vorausVermoegen: 'Reinvermögen höchstens CHF {betrag}.', // TODO(rm): übersetzen
+    vorausWohnsitzOderArbeit: 'Wohnsitz oder Arbeitsplatz im Kanton seit mindestens {jahre} Jahren.', // TODO(rm): übersetzen
+    vorausVermoegenJeKind: 'Reinvermögen höchstens CHF {betrag} (CHF {basis}, dazu CHF {jeKind} je minderjähriges Kind und CHF {jeErwachsen} je volljährige Person ab der dritten). Zusammengezählt wird das Vermögen aller Bewohnerinnen und Bewohner; die Grenze ist um 25 % höher bei AHV- oder mindestens halber IV-Rente oder Pflegebedürftigkeit und um 10 % bei bestehendem Bezug.', // TODO(rm): übersetzen
+    vorausMindestmieteBS: 'Die Miete muss je nach Zimmerzahl eine Mindesthöhe erreichen; darunter gibt es keinen Beitrag. Die Werte stehen im Merkblatt des Kantons.', // TODO(rm): übersetzen
+    vorausZimmerZG: 'Die Wohnung hat höchstens zwei Zimmer mehr, als Personen darin wohnen.', // TODO(rm): übersetzen
+    vorausZimmerZGZuViel: { sie: 'Ihre Wohnung hat {zimmer} Zimmer bei {personen} Personen. Zug unterstützt nur Wohnungen mit höchstens zwei Zimmern mehr als Personen.', du: 'Deine Wohnung hat {zimmer} Zimmer bei {personen} Personen. Zug unterstützt nur Wohnungen mit höchstens zwei Zimmern mehr als Personen.' }, // TODO(rm): übersetzen
   },
   calendar: {
+    // TODO(rm): Gegenlese — Gruppe B Gestaltung C (11.11.2026)
+    reiterTermine: 'Termins',
     // TODO(rm) provisorisch, Gegenlese offen (26.10.2026)
     nicelyDone: 'Fatg',
     // rm ungeprüft F5
@@ -7229,7 +8057,7 @@ export default {
     ausAblauf: 'ord il decurs {name}',
     legende: { frist: 'Termin', termin: 'Inscunter', erledigt: 'fatg', heute: 'oz' },
     // rm ungeprüft (27.10.2026)
-    verpasst: 'passà',
+    verpasst: 'scadì',
     wasJetzt: 'E ussa?',
     loeschHinweis: { sie: 'Per allontanar, tutgai il di survart.', du: 'Per allontanar, tutga il di survart.' },
     // rm ungeprüft F5
@@ -7300,7 +8128,7 @@ export default {
       doctor: 'Visitas tar il medi èn cuvridas sch’ellas èn medicinalmain necessarias — suenter la franchisa e la part da quota. L’assicuranza da basa na cuvra betg automaticamain in check-up annual fix.',
       dentist: 'Tractaments dentals n’èn per regla betg part da l’assicuranza da basa — ils custs ston per ordinari vegnir purtads sez (cun excepziun da tschertas malsognas). In’assicuranza cumplementara po surpigliar ina part.',
       gyn: 'Assicuranza da basa: la prevenziun ginecologica dal chancer (Pap) vegn per regla pajada mintga 3 onns (suenter dus controls annuals senza disturbis). Pli savens è pussaivel — ils termins supplementars ston lura vegnir pajads sez. Tge ch’è raschunaivel dal puntg da vista medicinal sa decida cun il medi.',
-      vaccinations: 'Vaccinaziuns recumandadas da l’UFSP èn per regla cuvridas (suenter franchisa/part da quota). Vaccinaziuns da viadi per regla betg.',
+      vaccinations: "Vaccinaziuns recumandadas da l’UFSP èn per regla cuvridas, dapi il 2026 senza franchisa (participaziun da 10 %). Vaccinaziuns da viadi betg.",
       medication: 'Medicaments prescrits da la glista da spezialitads èn cuvrids — suenter la franchisa e la part da quota. Renovar la recepta a temp per evitar ina lacuna.',
     },
     coverageThisYear: {
@@ -7370,7 +8198,7 @@ export default {
     intro: { sie: "Mintga sectur da vita è in agen arbulet. El madirescha uschè dapli che Vus endatais — da la plantina fin a l'arbre plain. Tutgai per avrir il sectur.", du: "Mintga sectur da vita è in agen arbulet. El madirescha uschè dapli che ti endateschas — da la plantina fin a l'arbre plain. Tutga per avrir il sectur." },
     link: 'Mes iert da fritgs',
     ctaSub: 'Mintga sectur da vita sco in agen arbulet — sper l\'arbre survart.',
-    legend: 'Stgalim da crestga enstagl da procent: plantina → crescha → porta fritgs → cumplainamain madir. Ils quatter arbulets ils pli giuvens vegnan pli tard.',
+    legend: 'Stgalim da crestga enstagl da procent: plantina → crescha → porta fritgs → cumplainamain madir. Ils trais arbulets ils pli giuvens vegnan pli tard.',
     future: 'vegn pli tard',
     stage1: 'plantina',
     stage2: 'crescha',
@@ -7409,7 +8237,15 @@ export default {
     objSub: { wohnen: 'Arriver & habiter', arbeit: 'Travail & revenu', familie: 'Famille & relation', gesundheit: 'Santé & assurance', alter: 'Âge & prévoyance', abschied: 'Adieu', geld: 'Daners & taglias' },
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
     // TODO(rm): provisorisch — Gegenlese (F7, 27.10.2026) — nur w.selbstmahnen
-    w: { digitaleordnung: 'Digitale Ordnung', selbstmahnen: 'Insatgi ma debita daners', bestattung: 'Fixar ils giavischs da sepultura', mahnung: 'Admoniziun retschavida', dienst: 'Service militaire ou civil', volljaehrig: 'Avoir 18 ans', lehre: 'Commencer un apprentissage', betreibungsauszug: 'Commander un extrait des poursuites', ausweis: 'Passeport ou carte d’identité', wegzug: 'Départ à l’étranger', adoption: 'Adoption', zusammenziehen: 'Emménager ensemble sans être marié·e·s', ergaenzungsleistungen: 'Demander des prestations complémentaires', vorsorgeauftrag: 'Mandat pour cause d’inaptitude et directives anticipées', einbuergerung: 'Naturalisation', aussteuerung: 'Fin de droits', quellensteuer: 'Impôt à la source', wohnunggekuendigt: 'Logement résilié', umzug: 'Déménagement', neuch: 'Nouveau en Suisse', bewilligung: 'Séjour & permis', mietzins: 'Vérifier le loyer', fuehrerausweis: 'Permis de conduire', asyl: 'Asile & protection', job: 'Premier emploi', stelleweg: 'Perte d’emploi', selbst: 'Devenir indépendant', betreibung: 'Commandement de payer', stipendien: 'Formation & bourses', heirat: 'Mariage', geburt: 'Naissance', trennung: 'Séparation', unfall: 'Maladie ou accident', kkwechsel: 'Changer de caisse maladie', kkerst: 'Assurance-maladie pour la première fois', zusatz: 'Changer d’assurance complémentaire', iv: 'Invalidité (AI)', pension: 'Retraite', pflege: 'Quand des soins deviennent nécessaires', todesfall: 'Décès', organ: 'Don d’organes' },
+    w: { digitaleordnung: 'Digitale Ordnung', selbstmahnen: 'Insatgi ma debita daners', bestattung: 'Fixar ils giavischs da sepultura', mahnung: 'Admoniziun retschavida', dienst: 'Service militaire ou civil', volljaehrig: 'Avoir 18 ans', lehre: 'Commencer un apprentissage', betreibungsauszug: 'Commander un extrait des poursuites', ausweis: 'Passeport ou carte d’identité', wegzug: 'Départ à l’étranger', adoption: 'Adoption', zusammenziehen: 'Emménager ensemble sans être marié·e·s', ergaenzungsleistungen: 'Demander des prestations complémentaires', vorsorgeauftrag: 'Mandat pour cause d’inaptitude et directives anticipées', einbuergerung: 'Naturalisation', aussteuerung: 'Fin de droits', quellensteuer: 'Impôt à la source', wohnunggekuendigt: 'Logement résilié', mietesteigt: 'Die Miete steigt', umzug: 'Déménagement', neuch: 'Nouveau en Suisse', bewilligung: 'Séjour & permis', mietzins: 'Vérifier le loyer', fuehrerausweis: 'Permis de conduire', asyl: 'Asile & protection', job: 'Premier emploi', stelleweg: 'Perte d’emploi', selbst: 'Devenir indépendant', betreibung: 'Zahlungsbefehl erhalten', stipendien: 'Formation & bourses', heirat: 'Mariage', geburt: 'Naissance', trennung: 'Séparation', unfall: 'Maladie ou accident', kkwechsel: 'Changer de caisse maladie', kkerst: 'Assurance-maladie pour la première fois', zusatz: 'Changer d’assurance complémentaire', iv: 'Invalidité (AI)', pension: 'Retraite', pflege: 'Quand des soins deviennent nécessaires', todesfall: 'Décès', organ: 'Don d’organes' },
+  },
+  // Ablesewörter am Fieberthermometer, gross (11.11.2026). Wortlaut wie im KVG-Reiter.
+  thermometer: {
+    // Ablesung am Thermometer (18.11.2026)
+    offen: 'resta',
+    erreicht: 'cuntanschì',
+    franchise: 'Franschisa',
+    selbstbehalt: 'Quota da participaziun',
   },
   instrumente: {
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
@@ -7427,6 +8263,78 @@ export default {
     kompassFound: '{n} vias pussaivlas',
     kompassFoundOne: 'ina via pussaivla',
     kompassNone: 'autras vias',
+    tankSatz: { sie: 'Uschè ditg tanscha Vossa reserva', du: 'Uschè ditg tanscha tia reserva' },
+    tankMonat: 'mais',
+    tankMonate: 'mais',
+    steuerSatz: 'Taglia sin l’entrada per onn, stimaziun approximativa',
+    schildSatz: { sie: 'Quant da Vossa protecziun è registrà', du: 'Quant da tia protecziun è registrà' },
+    kreuzWechselKurz: 'Plitost questa franchisa (stimaziun, premias {jahr})',
+    kreuzWechselPolsterKurz: 'Plitost questa franchisa, sche la reserva tanscha (stimaziun)',
+    wohnkosten: 'Part da l’abitar',
+    wohnkostenSatz: { sie: 'Quant da Vossa entrada netta va per l’abitar', du: 'Quant da tia entrada netta va per l’abitar' },
+    wohnkostenSatzEigen: { sie: 'Quant da Vossa atgna entrada va per l’abitar', du: 'Quant da tia atgna entrada va per l’abitar' },
+    wohnkostenSatzHaushalt: { sie: 'Quant da las entradas nettas da Vossa economia da chasa va per l’abitar', du: 'Quant da las entradas nettas da tia economia da chasa va per l’abitar' },
+    wohnkostenSatzBrutto: 'Quant da l’entrada brutta va per l’abitar',
+    wohnkostenSatzTeilsBrutto: 'Quant da l’entrada registrada (per part brutta) va per l’abitar',
+    wohnkostenDrittel: 'Lingia: in terz — ina regla empirica, betg ina prescripziun.',
+    wohnkostenOhneEinkommen: 'La part sa mussa, uschespert ch’ina entrada è registrada.',
+    miete: 'Fitg en cumparegliaziun',
+    mieteSatz: { sie: 'Voss fitg net cumpareglià cun la media da Vossa regiun (UST {year})', du: 'Tes fitg net cumpareglià cun la media da tia regiun (UST {year})' },
+    mieteEigentum: 'Nagina cumparegliaziun da fitg per proprietad',
+    steuerfrist: 'Termin da taglia',
+    steuerfristSatz: 'Temp fin al termin da taglia',
+    steuerfristVorbeiSatz: 'Temp dapi ch’il termin da taglia è passà',
+    wechselfrist: 'Midar la cassa da malsauns',
+    wechselfristSatz: 'Temp fin al termin da disditga da la cassa da malsauns',
+    wechselfristKapitel: 'Suenter la communicaziun da la nova premia sto la disditga esser arrivada fin ils {date} tar la cassa veglia (LAMal art. 7 al. 2).',
+    tage: 'dis',
+    tageEins: 'di',
+    monate: 'mais',
+    monateEins: 'mais',
+    gaenge: 'Fatschentas uffizialas',
+    gaengeSatz: 'Fatschentas uffizialas fatgas',
+    bereit: 'Pront per l’urgenza',
+    bereitSatz: 'Indicaziuns d’urgenza prontas',
+    franchise: 'Stadi da la franchisa',
+    franchiseVon: 'da CHF {franchise}',
+    franchiseSatz: 'Part da la franchisa cuntanschida l’onn {jahr}, tenor ils mussaments registrads',
+    franchiseErreichtSatz: 'Franchisa {jahr} cuntanschida, tenor ils mussaments registrads',
+    lohn: { sie: 'Nua stat Voss salari?', du: 'Nua stat tes salari?' },
+    lohnSatz: { sie: 'Voss salari cumpareglià cun la mediana svizra (UST {jahr}, temp cumplain, brut)', du: 'Tes salari cumpareglià cun la mediana svizra (UST {jahr}, temp cumplain, brut)' },
+    lohnGeschaetzt: 'Brut stimà a basa dal net.',
+    lohnUnterMindestlohn: { sie: 'Voss salari para dad esser sut il salari minimal chantunal.', du: 'Tes salari para dad esser sut il salari minimal chantunal.' },
+    lohnKeinVergleich: 'Qua nagina cumparegliaziun cun la mediana',
+    dienst: 'Onns da servetsch',
+    jahre: 'onns',
+    jahrEins: 'onn',
+    dienstSatz: { sie: 'Uschè ditg essas Vus en Vossa plazza', du: 'Uschè ditg es ti en tia plazza' },
+    dienstSatzBei: { sie: 'Uschè ditg lavurais Vus tar {employer}', du: 'Uschè ditg lavuras ti tar {employer}' },
+    // TODO(rm): provisorisch — «DO», «CNL», «CCL» und Fachbegriffe ohne amtliche rm-Fassung, Gegenlese offen
+    dienstFrist: 'Termin da disdetga legal per in contract nunterminà: {n} mais sin la fin dal mais (DO art. 335c), sch’il contract, il CNL u il CCL na reglan betg auter.',
+    dienstFristEins: 'Termin da disdetga legal per in contract nunterminà: 1 mais sin la fin dal mais (DO art. 335c), sch’il contract, il CNL u il CCL na reglan betg auter.',
+    dienstProbezeit: 'Durant il temp d’emprova vala senza auter accord in termin da disdetga da 7 dis (DO art. 335b).',
+    // TODO(rm): provisorisch — «Pensum» wie im Deutschen, Gegenlese offen
+    pensum: 'Pensum',
+    stunden: 'uras',
+    pensumSatz: 'Temp da lavur per emna',
+    pensumAnteil: { sie: '≈ {pct} % mesirà a {basis} uras (basa da la cumparegliaziun da salari, UST). Decisiv è il pensum en Voss contract.', du: '≈ {pct} % mesirà a {basis} uras (basa da la cumparegliaziun da salari, UST). Decisiv è il pensum en tes contract.' },
+    dienstProbezeitLaenger: 'Sch’il contract prevesa in temp d’emprova pli lung (fin 3 mais), valan fin lura 7 dis (DO art. 335b).',
+    dienstLehre: 'Il contract da giarsunadi ha atgnas reglas: temp d’emprova da 3 mais senza auter accord (DO art. 344a), lura dissoluziun mo senza termin per motivs impurtants (DO art. 346).',
+    pensumVollzeit: 'Temp cumplain, mesirà a {basis} uras (basa da la cumparegliaziun da salari, UST).',
+    ferien: 'Vacanzas',
+    ferienOffenSatz: 'Dis da vacanzas anc averts quest onn',
+    ferienJahrSatz: 'Dis da vacanzas per onn',
+    ferienMinimum: 'Tenor lescha almain 4 emnas per onn da servetsch, fin ils 20 onns cumplenids 5 emnas (DO art. 329a).',
+    ausweis: 'Document d’identitad',
+    ausweisSatz: { sie: 'Uschè ditg è Voss document anc valaivel', du: 'Uschè ditg è tes document anc valaivel' },
+    ausweisAbgelaufenSatz: { sie: 'Uschè ditg è Voss document gia scadì', du: 'Uschè ditg è tes document gia scadì' },
+    referenz: 'Vegliadetgna da referenza',
+    referenzSatz: 'Temp fin a la vegliadetgna da referenza AVS ({alter})',
+    referenzAlterMonate: '{jahre} onns e {monate} mais',
+    referenzOhneGeschlecht: 'Senza indicaziun dal schlattaina quintà cun 65; per dunnas naschidas 1961–1963 è ella pli bassa (AVS 21).',
+    referenzErreicht: 'Vegliadetgna da referenza cuntanschida',
+    grundordnung: 'Urden da basa',
+    grundordnungSatz: { sie: 'Quant da Voss urden da basa stat', du: 'Quant da tes urden da basa stat' },
     tank: 'Indicatur da reserva',
     tankMonths: '{months} mais reserva',
     schild: 'Scud',
@@ -7652,7 +8560,7 @@ export default {
     altersKostenK5: 'Taglias — er la renta vegn tributada; sin il prelevament en chapital vegn applitgada ina taglia unica (guarda sutvart).',
     zukunftRente: 'Renta mensila spetgada',
     zukunftRenteAufteilung: 'Tut ils quatter pitgas sco entrada mensila — AVS e LPP sco rentas, 3a e 3b (chapital) convertids en in import mensil.',
-    zukunftRenteKapitalHinweis: 'Las pitgas 3a e 3b èn chapital — qua mussadas sco import mensil simplifitgà (repartì fin {le} onns). Ti sez decidas il pajament effectiv.',
+    zukunftRenteKapitalHinweis: { sie: 'Las pitgas 3a e 3b èn chapital — qua mussadas sco import mensil simplifitgà (repartì fin {le} onns). Vus sezs decidais il pajament effectiv.', du: 'Las pitgas 3a e 3b èn chapital — qua mussadas sco import mensil simplifitgà (repartì fin {le} onns). Ti sez decidas il pajament effectiv.' },
     lebenserwartung: 'Spetgativa da vita',
     lebenserwartungHint: 'Statistica, dals 65 (UST). Prefullida, adattabla.',
     zukunftRenteHinweis: 'La 2. pitga cunta u sco chapital (survart) u sco renta mensila (qua) — betg omadus.',
@@ -7673,6 +8581,10 @@ export default {
     zukunftSzenarioAhvAufschub: 'AVS spustada fin {alter} onns: {pct} durant l’entira vita.',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
     zukunftSzenarioBridge: { sie: 'Ils onns da {von} fin 63 surpassais Vus senza AVS — p.ex. cun la renta LPP u il chapital dal pitgin 3a.', du: 'Ils onns da {von} fin 63 surpassas ti senza AVS — p.ex. cun la renta LPP u il chapital dal pitgin 3a.' },
+    // TODO(rm): provisorisch — Gegenlese (Bugsuche-Texte 10.11.2026)
+    zukunftIkHochgerechnet: { sie: 'Calculà enfin a la vegliadetgna da referenza: {jahre} onns da contribuziun, medi CHF {eink} — ils onns futurs cun Vossas entradas actualas.', du: 'Calculà enfin a la vegliadetgna da referenza: {jahre} onns da contribuziun, medi CHF {eink} — ils onns futurs cun tias entradas actualas.' },
+    // TODO(rm): provisorisch — Gegenlese (Bugsuche-Texte 10.11.2026)
+    zukunftAhvAnnahme: { sie: 'Supposiziun: Vus retragais l’AVS uschè baud sco pussaivel e pajais fin a la vegliadetgna da referenza contribuziuns sco persuna senza activitad da gudogn. Questas contribuziuns dependan da la facultad e da las entradas da renta; l’estimaziun quinta simplifitgadamain vinavant cun las entradas da fin ussa.', du: 'Supposiziun: Ti retiras l’AVS uschè baud sco pussaivel e pajas fin a la vegliadetgna da referenza contribuziuns sco persuna senza activitad da gudogn. Questas contribuziuns dependan da la facultad e da las entradas da renta; l’estimaziun quinta simplifitgadamain vinavant cun las entradas da fin ussa.' },
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
     zukunftSzenarioSaeulen: { sie: 'Ina renta LPP è pussaivla a partir da 58 onns, il chapital dal pitgin 3a a partir da 60 onns — tenor il reglament da Vossa cassa da pensiun.', du: 'Ina renta LPP è pussaivla a partir da 58 onns, il chapital dal pitgin 3a a partir da 60 onns — tenor il reglament da tia cassa da pensiun.' },
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
@@ -7726,7 +8638,13 @@ export default {
     abAlterKurz: 'a partir da {alter}: CHF {betrag}',
     vorbezug: 'Reducziun (retschavida anticipada)',
     // rm ungeprüft F5
-    vorbezugFrauenUebergang: 'Per dunnas da las annadas 1961–1969 valan quotas da reducziun pli bassas che na vegnan betg mussadas qua (fegl d’infurmaziun AVS 3.04). Per plaschair verifitgar tar la cassa da cumpensaziun.',
+    vorbezugFrauenUebergang: 'Per dunnas da las annadas 1961–1969 valan quotas da reducziun pli bassas che na vegnan betg mussadas qua (fegl d’infurmaziun AVS 3.04). Tgi che retira anticipadamain perda ultra da quai il supplement da renta (art. 34bis LAVS). Per plaschair verifitgar tar la cassa da cumpensaziun.',
+    bezugAlterFrueh: { sie: 'L’app quinta l’AVS il pli baud a partir da {frueh}. Cun ina pensiun pli baud finanziais Vus ils onns fin lura cun auters meds.', du: 'L’app quinta l’AVS il pli baud a partir da {frueh}. Cun ina pensiun pli baud finanzieschas ti ils onns fin lura cun auters meds.' },
+    bezugAlterUebergang: 'Dunnas da las annadas 1961–1969 pon retrair l’AVS anticipadamain gia a partir da 62 onns. Cun tge quota che vegn reducì, na quinta l’app betg (fegl d’infurmaziun AVS 3.04).',
+    rentenzuschlag: 'Supplement da renta per la generaziun da transiziun: + CHF {betrag} / mais, mo senza retratga anticipada (art. 34bis LAVS). Stimaziun; las tabellas da l’UFAS èn decisivas.',
+    rentenzuschlagSplitting: 'Per persunas maridadas, divorziadas u vieuas quinta l’entrada partida dals dus conjugals (fegl d’infurmaziun 3.01); il stgalim po perquai esser pli bass.',
+    umwandlungssatzVorReferenzalter: { sie: 'Cun ina pensiun avant {referenzalter} po Vossa cassa da pensiun reducir la quota da conversiun: la lescha fixescha 6,8 % mo per la vegliadetgna da referenza (art. 14 al. 2 LPP). Inditgai la quota da Voss attest.', du: 'Cun ina pensiun avant {referenzalter} po tia cassa da pensiun reducir la quota da conversiun: la lescha fixescha 6,8 % mo per la vegliadetgna da referenza (art. 14 al. 2 LPP). Inditgescha la quota da tes attest.' },
+    saeule3aGekappt: 'Quintà cun il import maximal da CHF {max} per onn; dapli na po betg vegnir deducì en il pilaster 3a (art. 7 OPP 3).',
     aufschub: 'Supplement (prorogaziun)',
     erziehungsgutschrift: "Bonificaziun d'educaziun / da tgira",
     plafoniert: 'Plafonament pèr da maridads',
@@ -7744,6 +8662,7 @@ export default {
     umwandlungssatzEigenMarker: { sie: '(Vossa cassa)', du: '(Tia cassa)' },
     umwandlungssatzMindest: '(minim LPP)',
     mindestzins: 'Tschains minimal LPP',
+    mindestzinsAnnahme: 'Fin {bisJahr} vegn quintà cun las tariffas fixadas dal Cussegl federal, a partir da {abJahr} cun precauziun cun {annahme} %. Il Cussegl federal fixescha il tschains mintga onn da nov.',  // TODO(rm): Gegenlese
     bvgNichtVersichert: "Entrada sut la limita d'entrada LPP",
     bvgSchwelle: '≤ CHF {schwelle}, stadi {jahr}',
     geburtsdatumFehlt: 'Endatar la data da naschientscha sut «Basa» per la calculaziun LPP.',
@@ -7767,7 +8686,7 @@ export default {
     fzScenarioJob: 'Nova plazza entaifer 30 dis',
     fzScenarioJobText: { sie: "Voss avair vegn transferì automaticamain a la nova cassa da pensiun. Vus na stuais far nagut — la nova CP s'annunzia tar la veglia.", du: "Tes avair vegn transferì automaticamain a la nova cassa da pensiun. Ti na stos far nagut — la nova CP s'annunzia tar la veglia." },
     fzScenarioGap: 'Intermissiun tranter duas plazzas',
-    fzScenarioGapText: { sie: "Voss avair va sin in conto da liber passadi (banca u assicuranza). Vus tschernais il purschider. Suenter 6 mais senza communicaziun transferescha la CP a l'instituziun suppletiva.", du: "Tes avair va sin in conto da liber passadi (banca u assicuranza). Ti tschernas il purschider. Suenter 6 mais senza communicaziun transferescha la CP a l'instituziun suppletiva." },
+    fzScenarioGapText: { sie: 'Voss avair va sin in conto da liber passadi (banca u assicuranza). Vus tschernais il purschider. Sche Vus na communitgais nagut, transferescha la cassa da pensiun l’avair a l’instituziun suppletiva il pli baud suenter 6 mais, il pli tard suenter 2 onns (FZG Art. 4 Abs. 2).', du: 'Tes avair va sin in conto da liber passadi (banca u assicuranza). Ti tschernas il purschider. Sche ti na communitgeschas nagut, transferescha la cassa da pensiun l’avair a l’instituziun suppletiva il pli baud suenter 6 mais, il pli tard suenter 2 onns (FZG Art. 4 Abs. 2).' },
     fzScenarioSelf: 'Independenza',
     fzScenarioSelfText: { sie: "Vus pudais retschaiver Voss avair en barguotta entaifer 1 onn — ma mo cun cumprova da l'independenza (conferma SVA).", du: "Ti pos retschaiver Tes avair en barguotta entaifer 1 onn — ma mo cun cumprova da l'independenza (conferma SVA)." },
     fzScenarioAbroad: 'Emigraziun',
@@ -7823,11 +8742,12 @@ export default {
     kbStaffelResult: 'CHF {total} enstagl da CHF {einmal} — spargn da var CHF {ersparnis}.',
     kbStaffelNone: 'Per quest import gida la repartiziun bunamain nagut.',
     kbStaffelHint: 'Perquai che la tariffa è progressiva, reducescha la repartiziun dal prelevament sur plirs onns da taglia la taglia — p. ex. cun plirs contos 3a, u cun prelevar la 2. colonna e la 3a en onns differents. Limitas: per ordinari èn mo paucs contos senmisads, e singuls chantuns quintan ensemen ils prelevaments dal medem onn (er quels dal conjugal).',
+    kbEinkaufSperre: { sie: 'Sche Vus avais fatg ina cumpra en la cassa da pensiun, na dastgais Vus betg retrair las prestaziuns che resultan da quai durant ils proxims trais onns sco chapital (art. 79b al. 3 LPP).', du: 'Sche ti has fatg ina cumpra en la cassa da pensiun, na dastgas ti betg retrair las prestaziuns che resultan da quai durant ils proxims trais onns sco chapital (art. 79b al. 3 LPP).' },
     kbDisclaimer: 'Orientaziun grossa, nagin quint obligatoric. Decisiv è il quntader da taglias uffizial dal chantun.',
     kbOfficialLink: 'Quntader da taglias uffizial da l\'AFC',
     kbSource: 'Part federala exacta tenor [[LIFD art. 38|https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de]] (in tschintgavel da la tariffa). Valurs chantunalas: cumparegliaziun finpension da la taglia sin prelevaments da chapital 2026, chapoluog, approximativ. Stadi 2026.',
     intlTitle: "L'AVS cun referenza internaziunala",
-    intlIntro: "Has ti lavurà u vivì a l'exteriur, bandunas ti la Svizra, u has ti pajà l'AVS qua e ta n'es ì? Ils cas internaziunals da la 1. colonna vegnan tractads da la Centrala da cumpensaziun (ZAS) e da la Cassa svizra da cumpensaziun (SAK) a Genevra. Quai è ina orientaziun — la SAK clerescha tes cas concret.",
+    intlIntro: { sie: 'Avais Vus lavurà u vivì a l’exteriur, bandunais Vus la Svizra, u avais Vus pajà l’AVS qua ed essas ids davent? Ils cas internaziunals da la 1. colonna vegnan tractads da la Centrala da cumpensaziun (ZAS) e da la Cassa svizra da cumpensaziun (SAK) a Genevra. Quai è ina orientaziun — la SAK clerescha Voss cas concret.', du: 'Has ti lavurà u vivì a l’exteriur, bandunas ti la Svizra, u has ti pajà l’AVS qua e ta n’es ì? Ils cas internaziunals da la 1. colonna vegnan tractads da la Centrala da cumpensaziun (ZAS) e da la Cassa svizra da cumpensaziun (SAK) a Genevra. Quai è ina orientaziun — la SAK clerescha tes cas concret.' },
     intlLeavingTitle: "Bandunar la Svizra",
     intlLeavingText: "Ina renta AVS po vegnir pajada a l'exteriur. Burgais svizzers mantegnan lur dretg; per persunas estras dependa quai d'ina cunvegna da segirezza sociala tranter la Svizra e lur pajais.",
     intlVoluntaryTitle: "AVS/AI facultativa",
@@ -7887,6 +8807,11 @@ export default {
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
     hint: { sie: 'Cumenzai a tippar — medicaments frequents vegnan proponids.', du: 'Cumenza a tippar — medicaments frequents vegnan proponids.' },
     migrated: 'Anteriura endataziun en text liber:',
+    // TODO(rm): provisorisch — Gegenlese Wochentage im Medikament.
+    tage: "Mo quests dis",
+    tageJeden: "Nagina tscherna: mintga di.",
+    tageGewaehlt: "Mo ils dis tschernids.",
+    zumBlister: "Elavurar en il blister da mesemna",
   },
   jobs: {
     sectionTitle: 'Auters & lavurs precedentas',
@@ -7914,7 +8839,7 @@ export default {
   edu: {
     // Anredefrei (Infinitiv («Co al cuntanscher»)) — wie in de als { sie, du } mit gleichem Text geführt (K124, 24.09.2026).
     pathsTitle: { sie: 'Nagin diplom professiunal? Co al cuntanscher sco creschida/creschì', du: 'Nagin diplom professiunal? Co al cuntanscher sco creschida/creschì' },
-    pathsIntro: { sie: 'Era senza in emprendissadi classic pudais Vus cuntanscher in attestat federal da capacitad (AFC) u in certificat (CFP). Quatter vias mainan al diplom:', du: 'Era senza in emprendissadi classic pos ti cuntanscher in attestat federal da capacitad (AFC) u in certificat (CFP). Quatter vias mainan al diplom:' },
+    pathsIntro: { sie: 'Era senza in emprendissadi classic pudais Vus cuntanscher in attestat federal da capacitad (AFC) u in certificat (CFP). Trais vias mainan al diplom:', du: 'Era senza in emprendissadi classic pos ti cuntanscher in attestat federal da capacitad (AFC) u in certificat (CFP). Trais vias mainan al diplom:' },
     path1Title: 'Emprendissadi regular u accurzà',
     path1: 'Ina furmaziun cun contract d’emprendissadi — pussaivel era sco creschida/creschì. Furmaziun ed experientscha precedentas pon vegnir quintadas tperiu e l’emprendissadi accurzà.',
     path2Title: 'Admissiun directa a l’examen final — art. 32 OFPr',
@@ -7926,9 +8851,9 @@ export default {
   },
   asyl: {
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-    quelle: 'Quellen: [[AsylG Art. 108|https://www.fedlex.admin.ch/eli/cc/1999/358/de#art_108]], [[AIG Art. 85a|https://www.fedlex.admin.ch/eli/cc/2007/758/de#art_85_a]] (geprüft im September 2026).',
+    quelle: 'Quellen: [[AsylG Art. 108|https://www.fedlex.admin.ch/eli/cc/1999/358/de#art_108]], [[AIG Art. 85a|https://www.fedlex.admin.ch/eli/cc/2007/758/de#art_85_a]], [[AsylG Art. 24|https://www.fedlex.admin.ch/eli/cc/1999/358/de#art_24]], [[AsylG Art. 43|https://www.fedlex.admin.ch/eli/cc/1999/358/de#art_43]], [[AsylG Art. 71|https://www.fedlex.admin.ch/eli/cc/1999/358/de#art_71]], [[AsylG Art. 102h|https://www.fedlex.admin.ch/eli/cc/1999/358/de#art_102_h]], [[AIG Art. 59|https://www.fedlex.admin.ch/eli/cc/2007/758/de#art_59]], [[AIG Art. 85c|https://www.fedlex.admin.ch/eli/cc/2007/758/de#art_85_c]], [[RDV Art. 9|https://www.fedlex.admin.ch/eli/cc/2012/713/de#art_9]], [[VZAE Art. 53|https://www.fedlex.admin.ch/eli/cc/2007/759/de#art_53]] (geprüft im November 2026).',
     title: "Asil & protecziun en Svizra",
-    intro: { sie: "La procedura d'asil è cumplexa e savens pesanta. Questa pagina As dat ina emprima orientaziun calma: tge status ch'i dat, co la procedura va e nua ch'i dat cussegliaziun persunala.", du: "La procedura d'asil è cumplexa e savens pesanta. Questa pagina At dat ina emprima orientaziun calma: tge status ch'i dat, co la procedura va e nua ch'i dat cussegliaziun persunala." },
+    intro: { sie: "La procedura d'asil è cumplexa e savens pesanta. Questa pagina As dat ina emprima orientaziun: tge status ch'i dat, co la procedura va e nua ch'i dat cussegliaziun persunala.", du: "La procedura d'asil è cumplexa e savens pesanta. Questa pagina At dat ina emprima orientaziun: tge status ch'i dat, co la procedura va e nua ch'i dat cussegliaziun persunala." },
     disclaimer: { sie: "Quai è ina orientaziun, betg ina cussegliaziun giuridica. Per Vossa situaziun concreta As gidan gratuitamain e confidenzialmain las plazzas numnadas qua sut.", du: "Quai è ina orientaziun, betg ina cussegliaziun giuridica. Per Tia situaziun concreta At gidan gratuitamain e confidenzialmain las plazzas numnadas qua sut." },
     statusTitle: "Ils status principals",
     status: {
@@ -7960,7 +8885,8 @@ export default {
     rights: {
       rechtsvertretung: { sie: "Represchentanza giuridica gratuita: en il center federal d'asil As vegn attribuida ina represchentanza giuridica gratuita che As accumpogna tras la procedura. Acceptai la — quai è Voss dretg.", du: "Represchentanza giuridica gratuita: en il center federal d'asil At vegn attribuida ina represchentanza giuridica gratuita che T'accumpogna tras la procedura. Acceptescha la — quai è Tes dretg." },
       anhoerung: { sie: "Audiziun & interpret: Vus avais dretg ad ina audiziun davart Voss motivs da fugia, cun translaziun.", du: "Audiziun & interpret: Ti has dretg ad ina audiziun davart Tes motivs da fugia, cun translaziun." },
-      beschwerde: { sie: "Recurs: Vus pudais contestar ina decisiun negativa — Vossa represchentanza giuridica As sustegna.", du: "Recurs: Ti pos contestar ina decisiun negativa — Tia represchentanza giuridica At sustegna." },
+      // TODO(rm): provisorisch — Gegenlese (aus aktuellem de neu übertragen, vorher veraltet, 16.11.2026)
+      beschwerde: { sie: "Recurs: Vus pudais contestar ina decisiun negativa. Sche Vossa represchentanza giuridica tegna in recurs per senza speranza, po ella terminar il mandat (AsylG Art. 102h). Lura As drizzai immediat ad in post da cussegliaziun — il termin cuntinuescha a currer.", du: "Recurs: Ti pos contestar ina decisiun negativa. Sche tia represchentanza giuridica tegna in recurs per senza speranza, po ella terminar il mandat (AsylG Art. 102h). Lura ta drizza immediat ad in post da cussegliaziun — il termin cuntinuescha a currer." },
     },
     fristenTitle: "Impurtant: ils termins èn curts",
     // TODO(rm): provisorisch — deutscher Rückfall nach Fachkorrektur, rm-Fassung fehlt (24.09.2026)
@@ -7986,22 +8912,26 @@ export default {
         reisen: "Mo en cas excepziunals, cun permissiun dal SEM per motivs impurtants (p.ex. malsogna greva u mort d'in confamigliar).",
       },
       s: {
-        arbeit: "Permess, senza termin da spetga — il patrun annunzia simplamain la lavur.",
-        familie: "Il conjugal e las uffants minorens pon vegnir e survegnan er il status S.",
+        // TODO(rm): provisorisch — Gegenlese (aus aktuellem de neu übertragen, vorher veraltet, 16.11.2026)
+        arbeit: "Permess, senza termin da spetga — lavurar è permess, uschespert che la plazza è annunziada (VZAE Art. 53, 65).",
+        // TODO(rm): provisorisch — Gegenlese (aus aktuellem de neu übertragen, vorher veraltet, 16.11.2026)
+        familie: "La conjugala u il conjugal ed uffants minorens pon suandar, sche la famiglia è vegnida separada tras ils eveniments, e survegnan era il status S (AsylG Art. 71).",
         // Anredefrei (rm-Text ohne Anrede) — wie in de als { sie, du } mit gleichem Text geführt (K124, 24.09.2026).
         // TODO(rm): provisorisch — deutscher Rückfall nach Fachkorrektur, rm-Fassung fehlt (24.09.2026)
         reisen: { sie: 'Mit Status S wegen des Kriegs in der Ukraine dürfen Sie ohne Reisebewilligung ins Ausland reisen und zurückkehren, solange der Schutz besteht (RDV Art. 9 Abs. 8). Wer sich wiederholt oder länger im Heimatstaat aufhält, riskiert den Widerruf des Schutzes (AsylG Art. 78). Für andere Personen mit Status S gelten die Regeln für vorläufig Aufgenommene sinngemäss.', du: 'Mit Status S wegen des Kriegs in der Ukraine darfst du ohne Reisebewilligung ins Ausland reisen und zurückkehren, solange der Schutz besteht (RDV Art. 9 Abs. 8). Wer sich wiederholt oder länger im Heimatstaat aufhält, riskiert den Widerruf des Schutzes (AsylG Art. 78). Für andere Personen mit Status S gelten die Regeln für vorläufig Aufgenommene sinngemäss.' },
       },
       f: {
-        arbeit: "Permess en tut la Svizra, senza termin da spetga — il patrun annunzia simplamain la lavur.",
+        // TODO(rm): provisorisch — Gegenlese (aus aktuellem de neu übertragen, vorher veraltet, 16.11.2026)
+        arbeit: "Permess en tut la Svizra, nagin termin da spetga — la plazza sto vegnir annunziada avant il cumenzament (AIG Art. 85a; cun asil AsylG Art. 61).",
         // TODO(rm): provisorisch — deutscher Rückfall nach Fachkorrektur, rm-Fassung fehlt (24.09.2026)
         familie: 'Frühestens drei Jahre nach Anordnung der vorläufigen Aufnahme möglich (Ehepartner und ledige Kinder unter 18). Bedingungen: zusammenwohnen, eine passende Wohnung, keine Sozialhilfe und keine Ergänzungsleistungen, Verständigung in der Landessprache am Wohnort oder Anmeldung zu einem Sprachkurs — gilt nicht für Kinder (AIG Art. 85c).',
         // Anredefrei (rm-Text ohne Anrede) — wie in de als { sie, du } mit gleichem Text geführt (K124, 24.09.2026).
         // TODO(rm): provisorisch — deutscher Rückfall nach Fachkorrektur, rm-Fassung fehlt (24.09.2026)
-        reisen: { sie: 'Keine freie Reise — Ihr Pass wird beim SEM hinterlegt. In den ersten drei Jahren gibt es ein Reisedokument nur aus wichtigen Gründen, danach auch aus anderen Gründen für höchstens 30 Tage pro Jahr; in den Heimatstaat nur ausnahmsweise in begründeten Fällen (RDV Art. 9).', du: 'Keine freie Reise — dein Pass wird beim SEM hinterlegt. In den ersten drei Jahren gibt es ein Reisedokument nur aus wichtigen Gründen, danach auch aus anderen Gründen für höchstens 30 Tage pro Jahr; in den Heimatstaat nur ausnahmsweise in begründeten Fällen (RDV Art. 9).' },
+        reisen: { sie: 'Vorläufig aufgenommene Flüchtlinge erhalten den Reiseausweis für Flüchtlinge (AIG Art. 59); für sie gilt dasselbe wie beim Ausweis B. Für alle anderen gibt es keine freie Reise: In den ersten drei Jahren gibt es ein Reisedokument nur aus wichtigen Gründen, danach auch aus anderen Gründen für höchstens 30 Tage pro Jahr; in den Heimatstaat nur ausnahmsweise in begründeten Fällen (RDV Art. 9).', du: 'Vorläufig aufgenommene Flüchtlinge erhalten den Reiseausweis für Flüchtlinge (AIG Art. 59); für sie gilt dasselbe wie beim Ausweis B. Für alle anderen gibt es keine freie Reise: In den ersten drei Jahren gibt es ein Reisedokument nur aus wichtigen Gründen, danach auch aus anderen Gründen für höchstens 30 Tage pro Jahr; in den Heimatstaat nur ausnahmsweise in begründeten Fällen (RDV Art. 9).' },
       },
       b: {
-        arbeit: "Permess en tut la Svizra, senza termin da spetga — il patrun annunzia simplamain la lavur.",
+        // TODO(rm): provisorisch — Gegenlese (aus aktuellem de neu übertragen, vorher veraltet, 16.11.2026)
+        arbeit: "Permess en tut la Svizra, nagin termin da spetga — la plazza sto vegnir annunziada avant il cumenzament (AIG Art. 85a; cun asil AsylG Art. 61).",
         familie: "Privilegià: il conjugal e las uffants minorens separads tras la fugia pon vegnir e vegnan includids en il status da fugitiv.",
         reisen: "Viagiar è pussaivel cun in document da viagi per fugitivs — ma mai en il pajais d'origin.",
       },
@@ -8010,7 +8940,7 @@ export default {
   flyer: {
     title: "Flyer per derasar",
     intro: "In flyer per stampar cun in code QR a Maloja Plana — ideal per posts da cussegliaziun, vischnancas ed affissaziuns.",
-    claim: "Chapir tge che ta tutga. Ordinar tge che vegn.",
+    claim: "Chapir ils dretgs. Ordinar quai che spetga.",
     lead: "Tia survista calma da la vita en Svizra.",
     point1: "Vossas endataziuns restan sin Voss apparat", // TODO(rm): E43 umformuliert, Gegenlese
     point2: "Gratuit & offline-abel, senza conto", // TODO(rm): Gegenlese Muttersprache («offline-abel» wie legal.ethics.sustain4)
@@ -8035,10 +8965,17 @@ export default {
     disclaimer: "Ils cuntegns servan a l'orientaziun. Els na remplazzan nagin cussegliament giuridic u finanzial individual. Verifitgai las indicaziuns tar il post cumpetent.", // TODO(rm): Flyer A5 25.09., Gegenlese
   },
   alv: {
+    // TODO(rm): provisorisch — Gegenlese (Arbeit-Rechner-Bilder, 11.11.2026)
+    bildErsatz: 'Indemnisaziuns per mais',
+    // TODO(rm): provisorisch — Gegenlese (Arbeit-Rechner-Bilder, 11.11.2026)
+    bildLohn: 'salari fin ussa',
+    // TODO(rm): provisorisch — Gegenlese (Arbeit-Rechner-Bilder, 11.11.2026)
+    bildMonate: 'Fin {n} mais · in fegl per mais',
     title: "Indemnisaziun da dischoccupaziun",
     intro: { sie: "In'orientaziun che Vus pudessas survegnir sco indemnisaziun dal di en cas da perdita da lavur. Il quint obligatoric vegn fatg dal RAV e da Vossa cassa da dischoccupaziun.", du: "In'orientaziun che ti pudessas survegnir sco indemnisaziun dal di en cas da perdita da lavur. Il quint obligatoric vegn fatg dal RAV e da tia cassa da dischoccupaziun." },
     bruttolohn: "Salari brut mensil fin ussa (CHF)",
-    bruttolohnHint: { sie: "Voss salari brut suttamess a l'AVS dals ultims 6 mais. Maximum assicurà: CHF 12’350/mais.", du: "Tes salari brut suttamess a l'AVS dals ultims 6 mais. Maximum assicurà: CHF 12’350/mais." },
+    // TODO(rm): provisorisch — Gegenlese (Kapitel 5 nachgeführt, 16.11.2026)
+    bruttolohnHint: { sie: "Voss salari brut mensil suttamess a l’AVS: la media dals ultims 6 mais da contribuziun u, sch’ella è pli auta, dals ultims 12 (AVIV Art. 37). In 13avel salari mensil cunvegnì en il contract fa part dal gudogn assicurà (AVIG Art. 23 al. 1). Co ch’el vegn repartì sin ils mais, fixescha la cassa da dischoccupaziun. Per ina stima pudais Vus quintar in dudeschavel da quel tar il salari mensil. Assicurà è il pli CHF 12’350 per mais.", du: "Tes salari brut mensil suttamess a l’AVS: la media dals ultims 6 mais da contribuziun u, sch’ella è pli auta, dals ultims 12 (AVIV Art. 37). In 13avel salari mensil cunvegnì en il contract fa part dal gudogn assicurà (AVIG Art. 23 al. 1). Co ch’el vegn repartì sin ils mais, fixescha la cassa da dischoccupaziun. Per ina stima pos ti quintar in dudeschavel da quel tar il salari mensil. Assicurà è il pli CHF 12’350 per mais." },
     bruttoNettoHint: "L'entrada memorisada è marcada sco netto — endatar qua per plaschair il salari brut per l'AC.",
     keinLohnHint: "L’entrada en il profil n’è betg registrada sco salari d’ina occupaziun, perquai n’è il champ betg preimplenì. In salari pli baud po vegnir endatà qua. La cassa da dischoccupaziun scleresch, sch’i dat in dretg. Maximum assicurà: CHF 12’350/mais.", // TODO(rm): provisorisch
     // TODO(rm): provisorisch — Gegenlese (F7, 27.10.2026)
@@ -8047,6 +8984,8 @@ export default {
     beitragsmonateHint: { sie: "Quants mais avais Vus lavurà en ils ultims 2 onns? Per ordinari datti in dretg a partir da 12 mais.", du: "Quants mais has ti lavurà en ils ultims 2 onns? Per ordinari datti in dretg a partir da 12 mais." },
     kinder: "Obligaziun da mantegniment per uffants sut 25 onns?",
     kinderHint: "Influenzescha la tariffa e las dis d'spetga.",
+    // TODO(rm): provisorisch — Kapitel 5, deutscher Rückfall (10.11.2026)
+    kinderVolljaehrig: "Von 18 bis 24 Jahren nur, solange das Kind in Ausbildung ist (AVIV Art. 33, ZGB Art. 277).",
     ivGrad: "Renta AI cun grad d'invaliditad ≥ 40%?",
     enterBrutto: { sie: "Endatai Voss salari brut fin ussa per vesair l'orientaziun.", du: "Endatescha tes salari brut fin ussa per vesair l'orientaziun." },
     noAnspruch: "Sut CHF 500 da gudogn assicurà per mais n’datti per ordinari nagin dretg sin indemnisaziun da dischoccupaziun.",
@@ -8054,19 +8993,37 @@ export default {
     satzLabel: "Tariffa",
     satzValue: "{p}% dal gudogn assicurà",
     taggeldLabel: "Indemnisaziun dal di",
-    monatlichLabel: "Stimà per mais",
+    monatlichLabel: "Stimà per mais, brut (avant las deducziuns)",
     wartetageLabel: "Dis d'spetga",
     wartetageValue: "{n} dis",
     anspruchLabel: "Durada dal dretg",
     anspruchValue: "{n} indemnisaziuns dal di (≈ {m} mais)",
     // TODO(rm): provisorisch — Gegenlese (ALV-Befreiung AVIG 14 II, 24.09.2026)
-    anspruchUnklar: "Sut 12 mais da contribuziun ils ultims dus onns per ordinari nagin dretg. I dat excepziuns: tgi che sto tschertgar ina plazza pervia d’ina separaziun, d’in divorzi, da l’invaliditad u da la mort dal consort u da la consorta (era en partenadi registrà) ed abitava lura en Svizra po esser liberà dal temp da contribuziun — fin 90 daners dal di, sch’il eveniment è capità avant maximalmain in onn (LACI art. 14 al. 2, art. 27 al. 4). Ulteriuras liberaziuns valan p. ex. suenter ina scolaziun, ina malsogna u la fin d’ina renta AI. La cassa da dischoccupaziun scleriescha quai.",
+    anspruchUnklar: "Sut 12 mais da contribuziun ils ultims dus onns per ordinari nagin dretg.",
+    // Kapitel 5 (10.11.2026): befreiungText ist der bisherige rm-Text; die deutschen Zeilen braucht eine Person,
+    // die Romanisch schreibt.
+    alter: "Vegliadetgna",
+    // TODO(rm): provisorisch — Kapitel 5, deutscher Rückfall (10.11.2026)
+    alterHint: { sie: "Ihr Alter in Jahren. Davon hängt ab, wie viele Taggelder es höchstens gibt: unter 25 ohne Kinder 200, ab 55 mit 22 Beitragsmonaten 520 (AVIG Art. 27).", du: "Dein Alter in Jahren. Davon hängt ab, wie viele Taggelder es höchstens gibt: unter 25 ohne Kinder 200, ab 55 mit 22 Beitragsmonaten 520 (AVIG Art. 27)." },
+    // TODO(rm): provisorisch — Kapitel 5, deutscher Rückfall (10.11.2026)
+    anspruchOffenAlter: "{min} bis {max} Taggelder, je nach Alter",
+    // TODO(rm): provisorisch — Kapitel 5, deutscher Rückfall (10.11.2026)
+    vorRentenalter: "Wer in den letzten vier Jahren vor dem Rentenalter arbeitslos wird, bekommt 120 Taggelder mehr; das ist hier nicht eingerechnet (AVIV Art. 41b).",
+    // TODO(rm): provisorisch — Kapitel 5, deutscher Rückfall (10.11.2026)
+    unter12: "Mit weniger als 12 Beitragsmonaten in den letzten zwei Jahren besteht in der Regel kein Anspruch. Wer von der Beitragszeit befreit ist, bekommt ein Taggeld aus einem festen Pauschalansatz, nicht aus dem bisherigen Lohn. Darum steht hier kein Betrag (AVIG Art. 23 Abs. 2).",
+    // TODO(rm): provisorisch — Kapitel 5, deutscher Rückfall (10.11.2026)
+    befreiungTitel: "Weniger als 12 Monate gearbeitet?",
+    befreiungText: "I dat excepziuns: tgi che sto tschertgar ina plazza pervia d’ina separaziun, d’in divorzi, da l’invaliditad u da la mort dal consort u da la consorta (era en partenadi registrà) ed abitava lura en Svizra po esser liberà dal temp da contribuziun — fin 90 daners dal di, sch’il eveniment è capità avant maximalmain in onn (LACI art. 14 al. 2, art. 27 al. 4). Ulteriuras liberaziuns valan p. ex. suenter ina scolaziun, ina malsogna u la fin d’ina renta AI. La cassa da dischoccupaziun scleriescha quai.",
     gedeckeltHint: "Gudogns sur CHF {max}/mais vegnan limitads al maximum.",
     // TODO(rm) provisorisch, Gegenlese offen (26.10.2026)
     satz80NichtBelegt: "Il import limit per la tariffa da 80 % (CHF {betrag} per mais) è verifitgà en questa app tenor las funtaunas uffizialas per {jahr}. Sch’il DEFR al ha adattà per {laufend}, n’è anc betg registrà. Liant quinta la cassa da dischoccupaziun.",
     disclaimer: { sie: "Orientaziun senza garanzia. Il RAV / la cassa da dischoccupaziun quinta l'import obligatoric, tut tenor Vossa situaziun.", du: "Orientaziun senza garanzia. Il RAV / la cassa da dischoccupaziun quinta l'import obligatoric, tut tenor tia situaziun." },
     ravTitle: { sie: "Nua As annunziar", du: "Nua t'annunziar" },
     ravBody: { sie: "Annunziai Vus al RAV (center regiunal da plazzament) uschè baud sco pussaivel — il meglier l'emprim di da dischoccupaziun. Il dretg na cumenza betg retroactivamain.", du: "Annunzia tai al RAV (center regiunal da plazzament) uschè baud sco pussaivel — il meglier l'emprim di da dischoccupaziun. Il dretg na cumenza betg retroactivamain." },
+    // TODO(rm): provisorisch — deutscher Rückfall (Kapitel 5, 10.11.2026), Übersetzung braucht eine Person, die Romanisch schreibt.
+    zwischenverdienstTitel: "Arbeit annehmen, die weniger einbringt",
+    // TODO(rm): provisorisch — deutscher Rückfall (Kapitel 5, 10.11.2026), Übersetzung braucht eine Person, die Romanisch schreibt.
+    zwischenverdienst: { sie: "Verdienen Sie während der Arbeitslosigkeit etwas, gilt das als Zwischenverdienst (AVIG Art. 24 Abs. 1). Liegt er unter Ihrem versicherten Verdienst, ersetzt die Arbeitslosenkasse 70 oder 80 Prozent der Differenz, je nach Ihrem Taggeldsatz. Als Lohn zählt dabei mindestens, was für diese Arbeit am Ort üblich ist (AVIG Art. 24 Abs. 3). Meist erhalten Sie so zusammen mehr als das Taggeld allein. Das gilt nicht, wenn Ihr Lohn unter dem üblichen Ansatz liegt. Ohne Unterhaltspflicht für Kinder unter 25 und bis 45 Jahre gibt es den Ausgleich höchstens während der ersten zwölf Monate einer solchen Arbeit (AVIG Art. 24 Abs. 4).", du: "Verdienst du während der Arbeitslosigkeit etwas, gilt das als Zwischenverdienst (AVIG Art. 24 Abs. 1). Liegt er unter deinem versicherten Verdienst, ersetzt die Arbeitslosenkasse 70 oder 80 Prozent der Differenz, je nach deinem Taggeldsatz. Als Lohn zählt dabei mindestens, was für diese Arbeit am Ort üblich ist (AVIG Art. 24 Abs. 3). Meist erhältst du so zusammen mehr als das Taggeld allein. Das gilt nicht, wenn dein Lohn unter dem üblichen Ansatz liegt. Ohne Unterhaltspflicht für Kinder unter 25 und bis 45 Jahre gibt es den Ausgleich höchstens während der ersten zwölf Monate einer solchen Arbeit (AVIG Art. 24 Abs. 4)." },
     cantonLink: { sie: "Voss chantun: {canton} → chattar il RAV e ils posts da contact", du: "Tes chantun: {canton} → chattar il RAV e ils posts da contact" },
   },
   alimentInfo: {
@@ -8083,17 +9040,22 @@ export default {
     checkStatusQ: { sie: "Voss status da dimora", du: "Tes status da dimora" },
     checkScopeQ: { sie: "Vossa furmaziun", du: "Tia furmaziun" },
     checkStatusOnlyEducation: "En Svizra mo per la furmaziun",
+    // TODO(rm): provisorisch — Gegenlese (Gruppe D, 11.11.2026)
+    checkStatusOther: "Anderer Status (z. B. Ausweis F ausser anerkannte Flüchtlinge, Ausweis B seit weniger als 5 Jahren, ausser EU/EFTA)", // TODO(rm): provisorisch deutsch (13.11.2026) — Stipendien-Konkordat Art. 5 Abs. 1 Bst. c/e, rm-Fassung nannte noch «5 Jahre Wohnsitz»; Übersetzung offen
     checkScopeOther: "Auter / furmaziun cuntinuanta",
-    resultEligible: { sie: "Vus accompleschais las premissas da basa harmonisadas. Inoltrai la dumonda tar il chantun cumpetent, per regla il chantun da domicil da Voss geniturs — il chantun fixescha ils imports e las limitas exactas.", du: "Ti accompleschas las premissas da basa harmonisadas. Inoltrescha la dumonda tar il chantun cumpetent, per regla il chantun da domicil da tes geniturs — il chantun fixescha ils imports e las limitas exactas." },
+    // TODO(rm): provisorisch — Gegenlese (Gruppe D, 11.11.2026)
+    // TODO(rm): provisorisch deutsch (13.11.2026) — «ob der Kanton beigetreten ist, erfahren Sie bei der Stipendienstelle»; Übersetzung offen
+    resultEligible: { sie: "Nach den Mindestregeln des Stipendien-Konkordats sieht es so aus, als könnten Sie berechtigt sein. Ob Ihr Kanton dem Konkordat beigetreten ist, erfahren Sie bei der Stipendienstelle; sie entscheidet auch, welche Grenzen gelten und ob Sie Anspruch haben. Stellen Sie den Antrag beim zuständigen Kanton, in der Regel dem Wohnsitzkanton Ihrer Eltern.", du: "Nach den Mindestregeln des Stipendien-Konkordats sieht es so aus, als könntest du berechtigt sein. Ob dein Kanton dem Konkordat beigetreten ist, erfährst du bei der Stipendienstelle; sie entscheidet auch, welche Grenzen gelten und ob du Anspruch hast. Stelle den Antrag beim zuständigen Kanton, in der Regel dem Wohnsitzkanton deiner Eltern." },
     resultNotEligible: "Persunas che sa trategnan en Svizra mo per lur furmaziun n'han per ordinari nagin dretg sin stipendis chantunals. Il register privat sutvart po esser in'alternativa.",
     resultScopeOther: { sie: "Per segundas furmaziuns e furmaziun cuntinuanta valan reglas pli strictas. Clerai Voss cas directamain cun l'uffizi chantunal da stipendis.", du: "Per segundas furmaziuns e furmaziun cuntinuanta valan reglas pli strictas. Clerescha tes cas directamain cun l'uffizi chantunal da stipendis." },
-    resultUnclear: { sie: "Voss dretg n'è betg cler. Clerai el cun l'uffizi chantunal da stipendis — l'emprima examinaziun è gratuita.", du: "Tes dretg n'è betg cler. Clerescha el cun l'uffizi chantunal da stipendis — l'emprima examinaziun è gratuita." },
+    // TODO(rm): provisorisch — Gegenlese (Gruppe D, 11.11.2026)
+    resultUnclear: { sie: "Voss dretg n’è betg cler. Clerai el cun l’uffizi chantunal da stipendis.", du: "Tes dretg n’è betg cler. Clerescha el cun l’uffizi chantunal da stipendis." },
     title: 'Stipendis & contribuziuns da furmaziun',
     intro: 'Contribuziuns da furmaziun (stipendis e mutgs) gidan a finanziar ina furmaziun. Ellas èn regladas chantunalmain — questa survista dat orientaziun, betg ina garanzia.',
     eligibilityTitle: 'Tgi po far dumonda?',
     who: {
       swiss: 'Burgaisas e burgais svizzers',
-      foreigner5y: 'Esters cun domicil en Svizra dapi almain 5 onns',
+      foreigner5y: "Ausländerinnen und Ausländer mit Niederlassungsbewilligung (C) oder mit Aufenthaltsbewilligung (B), wenn sie seit 5 Jahren in der Schweiz aufenthaltsberechtigt sind", // TODO(rm): provisorisch deutsch (13.11.2026) — Stipendien-Konkordat Art. 5 Abs. 1 Bst. c/e, rm-Fassung nannte noch «5 Jahre Wohnsitz»; Übersetzung offen
       euefta: 'Burgais da stadis da la UE/AELS (sut tschertas cundiziuns)',
       refugee: 'Fugitivs renconuschids ed apatrids',
     },
@@ -8119,12 +9081,15 @@ export default {
     private: {
       eth: 'Register da fundaziuns da l’ETH — passa 150 fundaziuns (PDF)',
       culturalpromotion: 'Uffizi federal da cultura & Pertschient culturala Migros',
-      fundraiso: 'Banca da datas da fundaziuns (Pro CHF 290/onn)',
-      stipendiumch: 'Agid persunal da tschertgar (CHF 78 per dumonda)',
+      // TODO(rm): provisorisch — Gegenlese (Gruppe D, 11.11.2026)
+      fundraiso: "Banca da datas da fundaziuns",
+      // TODO(rm): provisorisch — Gegenlese (Gruppe D, 11.11.2026)
+      stipendiumch: "Agid persunal da tschertgar",
     },
     checklistTitle: 'Glista da controlla en cas d’ina refusa chantunala',
     checklist1: 'Chapir il motiv — limita d’entrada, gener da furmaziun u termin?',
-    checklist2: 'Controllar il termin d’opposiziun — per ordinari 30 dis suenter la decisiun',
+    // TODO(rm): provisorisch — Gegenlese (Gruppe D, 11.11.2026)
+    checklist2: "Controllar il termin da recurs — el stat a la fin da la decisiun e po esser curt",
     checklist3: 'Tschertgar fundaziuns privatas adattadas a la furmaziun e situaziun',
     checklist4: 'Postular baud — fundaziuns han lur agens termins',
     source: 'Funtaunas: [[CDEP|edk.ch]], concordat da stipendis, [[ch.ch|ch.ch]], [[SEFRI|sbfi.admin.ch]].',
@@ -8154,6 +9119,7 @@ export default {
     migrated: 'Endataziun precedenta:',
   },
   doctors: {
+    zurKartei: "Elavurar en las cartotecas",
     add: 'Agiuntar medi / media',
     label: 'Medi / Media {nr}',
     specialty: 'Spezialisaziun',
@@ -8165,6 +9131,13 @@ export default {
     notesPlaceholder: 'p.ex. mo cun termin',
     hint: 'Medi da famiglia, dentist ed auters — per che questas infos sajan disponiblas en cas da basegn.',
     migrated: 'Endataziun precedenta:',
+    gruppen: {
+      aerzte: "Medis",
+      therapien: "Terapias",
+      kontakte: "Ulteriurs contacts",
+    },
+    adresse: "Adressa",
+    adressePlaceholder: "p.ex. Via da la Staziun 1, 7000 Cuira",
     specialties: {
       hausarzt: 'Medi / Media da famiglia',
       zahnarzt: 'Dentist / Dentista',
@@ -8172,6 +9145,13 @@ export default {
       kinderarzt: 'Pediater / Pediatra',
       psychiater: 'Psichlater / Psichlatra',
       other: 'Autra spezialisaziun',
+      physio: "Fisioterapia",
+      psychotherapie: "Psicoterapia",
+      ergo: "Ergoterapia",
+      apotheke: "Apoteca",
+      spital: "Ospital",
+      // TODO(rm): provisorisch — «Spitex» ist der Eigenname der Organisation, gleich wie im Deutschen.
+      spitex: "Spitex",
     },
   },
   // O3 — Ergebnis-Art (src/data/ergebnisArt.js). Eigener Block am Dateiende.
@@ -8187,6 +9167,8 @@ export default {
     vollstaendig: '{satz}.',
     fehltEine: '{satz}. Noch eine Angabe nötig.',
     fehltMehrere: '{satz}. Noch {n} Angaben nötig.',
+    fehltNamen: "{satz}. Noch nötig: {liste}.",
+    angabe: { erreichbar: "cuntanschibladad", mind180Tage: "dis d’assistenza", erziehung: "bunificaziun per incumbensas d’educaziun", referenzalter: "vegliadetgna da referenza", bruttolohn: "Bruttolohn", beitragsmonate: "Beitragsmonate", geburtsdatum: "Alter", einkommen: "Einkommen", einkommensart: "Brutto oder netto", wochenstunden: "Wochenstunden", miete: "Miete", kvgPraemie: "Krankenkassenprämie", erwerbseinkommen: "Erwerbseinkommen", vermoegen: "Vermögen", kanton: "Kanton", stundenlohn: "Stundenlohn", ferienform: "Ferienregelung", erwerbsunkosten: "Erwerbsunkosten", grad: "Grad der Hilflosigkeit", status: "Aufenthaltsstatus", scope: "Art der Ausbildung" },
   },
   // Furma dal quintader X (F7-A2, 27.10.2026): components/RechnerForm.jsx.
   rechnerForm: {

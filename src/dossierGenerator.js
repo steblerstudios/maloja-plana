@@ -16,7 +16,7 @@ import { feldNameOhneEinheit } from './utils/feldName.js';
 import { keineKontaktperson, keineMedikamente } from './utils/naGruppen.js';
 import { annahmenTexte } from './utils/steuerTexte.js';
 import { escapeHtml as esc } from './utils/helpers.js';
-import { betrag } from './utils/geld.js';
+import { betragEcht as betrag } from './utils/geld.js'; // Export: immer der wahre Betrag, auch bei Sichtschutz
 import { vermoegensFelder, vermoegenSumme } from './utils/unterstuetzungseinheit.js';
 import { VFB_KANTON_GELESEN } from './data/vermoegensfreibetragKanton.js';
 
@@ -36,7 +36,10 @@ const saeule3aOhneGeburtsdatum = (data, sozialhilfe) => !vermoegensFelder(data.f
   && !!(sozialhilfe.eligible || sozialhilfe.efbEntscheidet || sozialhilfe.anspruchOffen);
 import { organListe } from './utils/organspende.js';
 import { rentenMonat } from './utils/unterstuetzungseinheit.js';
-import { hausarztName, hausarztTelefon, weitereAerzteAusListe } from './utils/hausarzt.js';
+import { hausarztName, hausarztTelefon } from './utils/hausarzt.js';
+import { weitereAerzteAusListe } from './utils/weitereAerzte.js';
+import { htmlSprache } from './utils/htmlSprache.js';
+import { mitEchtenBetraegen } from './utils/geld.js';
 
 
 // ─── Druckfarben (K53) ────────────────────────────────────
@@ -254,7 +257,7 @@ export function getLebensMappePreview(data, chapters, t, documents) {
 
 // ─── Standalone HTML Generator (for print) ────────────────
 
-export function generateLebensmappe(data, chapters, t, documents) {
+function generateLebensmappeRoh(data, chapters, t, documents) {
   const sections = getSections(data, chapters, t);
   const name = getFullName(data.basis) || t('lebensmappe.untitled');
   const now = new Date();
@@ -295,7 +298,7 @@ export function generateLebensmappe(data, chapters, t, documents) {
   ` : '';
 
   return `<!DOCTYPE html>
-<html lang="de">
+<html lang="${htmlSprache(t)}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -649,7 +652,7 @@ export function getNotfallDossierPreview(data, chapters, t) {
 
 // ─── Notfall Standalone HTML Generator (for print) ──────
 
-export function generateNotfallDossier(data, chapters, t) {
+function generateNotfallDossierRoh(data, chapters, t) {
   const sections = getNotfallSections(data, chapters, t);
   const name = getFullName(data.basis) || t('notfallDossier.untitled');
   const now = new Date();
@@ -676,7 +679,7 @@ export function generateNotfallDossier(data, chapters, t) {
     `).join('');
 
   return `<!DOCTYPE html>
-<html lang="de">
+<html lang="${htmlSprache(t)}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1080,7 +1083,7 @@ export const STEUER_KENNUNG = Object.freeze({
 });
 
 // t ist die Übersetzungsfunktion der App; ohne t (ältere Aufrufer) steht nur die Kennung in der Datei.
-export function generateBehoerdenJSON(data, calculations, t) {
+function generateBehoerdenJSONRoh(data, calculations, t) {
   const jt = (k, p) => (t ? t('behoerdenDossier.jsonTexte.' + k, p) : undefined);
   const erl = (k, p, extra) => {
     const text = jt(k, p);
@@ -1232,7 +1235,7 @@ export function getBehoerdenDossierPreview(data, chapters, t, calculations) {
 // Textblock neben dem Feldnamen. Ab dieser Länge stehen sie linksbündig unter dem Feldnamen.
 export const BD_LANGER_WERT = 60;
 
-export function generateBehoerdenDossier(data, chapters, t, calculations) {
+function generateBehoerdenDossierRoh(data, chapters, t, calculations) {
   const sections = getBehoerdenSections(data, chapters, t, calculations);
   const name = getFullName(data.basis) || t('lebensmappe.untitled');
   const now = new Date();
@@ -1265,7 +1268,7 @@ export function generateBehoerdenDossier(data, chapters, t, calculations) {
     `).join('');
 
   return `<!DOCTYPE html>
-<html lang="de">
+<html lang="${htmlSprache(t)}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1413,4 +1416,18 @@ export function generateBehoerdenDossier(data, chapters, t, calculations) {
   </div>
 </body>
 </html>`;
+}
+
+// Dokument verlässt die App: immer mit echten Beträgen (utils/geld.js, Sichtschutz).
+export function generateLebensmappe(...args) {
+  return mitEchtenBetraegen(() => generateLebensmappeRoh(...args));
+}
+export function generateNotfallDossier(...args) {
+  return mitEchtenBetraegen(() => generateNotfallDossierRoh(...args));
+}
+export function generateBehoerdenDossier(...args) {
+  return mitEchtenBetraegen(() => generateBehoerdenDossierRoh(...args));
+}
+export function generateBehoerdenJSON(...args) {
+  return mitEchtenBetraegen(() => generateBehoerdenJSONRoh(...args));
 }

@@ -201,6 +201,14 @@ export function ipvWallis(data, hh, ipvData, youngAdultsCount, orientierung, loo
   const jahr = IPV_VS.jahr;
   // Grenzen und Referenzprämien legt der Staatsrat jährlich fest (Art. 7 [1]); für 2027 war am
   // 28.09.2026 nichts publiziert.
+  // 2027 geprüft am 29.11.2026: weiter NICHT publiziert — keine Einkommenstabelle, keine Referenzprämien 2027,
+  // keine «Modalités … 2027». Geprüft: vs.ch/fr/web/ssp/subsides-assurance-maladie und vs.ch/de/web/ssp/subsides-
+  // assurance-maladie (verlinkt nur «Echelle RIP 2025», «Directives et BO - RIP 2026», Medienmitteilung RIP 2026);
+  // avsvalais.ch «RIP - Réduction individuelle des primes caisse-maladie» (nur «Échelle complète 2026» und
+  // Referenzprämien 2026); Medienmitteilung «Primes d'assurance-maladie 2027» vom 29.09.2026 (vs.ch, nennt nur das
+  // Budget 2027 von 288.7 Mio. für die RIP, keine Grenzen und Sätze). 2026 erschien die Tabelle am 19.12.2025
+  // ([2]) und die Mitteilung am 3.2.2026 ([4]) — 2027 also frühestens Mitte Dezember 2026 erwartet. Bis dahin
+  // ab 1.1.2027 keine Zahl (Jahres-Riegel), nichts geschätzt.
   if (jahrVorbei(jahr)) return orientierung('jahr');
   if (mehrereErwachsene(hh, b)) return orientierung('haushalt');
   // Ausweis G = Grenzgängerbewilligung, Wohnsitz im Ausland. Art. 3 Abs. 1 lit. b [1]: Anspruch nur,

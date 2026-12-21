@@ -1,13 +1,15 @@
 import React from 'react';
 import { einnahmenErfasst } from '../utils/unterstuetzungseinheit.js';
 import Icons from '../IconKern.jsx';
-import { hatAusweisFNS } from '../data/ausweis.js';
+import { hatAusweisFNS, sozHinweisSchluessel } from '../data/ausweis.js';
 import { text, weight, leading, space, radius, ease, duration } from '../config/tokens.js';
 import { PanelTitle } from './Heading.jsx';
 import { miniCompass } from './miniKompass.js';
-import { kompassBearing } from '../data/leistungsKompass.js';
-import { calculateIPV, calculateSozialhilfe, checkELEligibility, ipvJahreseinkommen, getGrundbedarf, ladeIPVModelle } from '../config/cantonalData.js';
+import { wegeAusProbe, leistungsKompass } from '../data/anspruchWege.js';
+import { sozialhilfePegelState } from '../data/pegel.js';
+import { calculateIPV, calculateSozialhilfe, ipvJahreseinkommen, getGrundbedarf, ladeIPVModelle } from '../config/cantonalData.js';
 import { zahl, betrag } from '../utils/geld.js';
+import { betragText } from './BetragText.jsx';
 import { useEinkommen, EinkommenFeld, istKnapp } from './EinkommenFeld.jsx';
 import { gblStand } from '../data/skosGrundbedarf.js';
 import { linkStil } from './PrimaryButton.jsx';
@@ -44,12 +46,18 @@ export const QuickCheck = ({ palette, t, onNavigate, data }) => {
   let sozPegel = null;
   let knappSoz = false;
   let ipvLage = null;
+  // Welche Wege es gibt, entscheidet EINE Rechnung für Übersicht, Schnellcheck und Lebenssituationen
+  // (data/anspruchWege.js, Behörden-Durchgang 11.11.2026, Matrix B-R2). Hier stehen nur noch die Sätze dazu.
+  // Bis dahin prüfte diese Liste die Gates selbst nach, und die Kompass-Nadel konnte hier anders zeigen als im
+  // Schnellcheck (EL bei offener Einkommensart).
+  const { wege } = wegeAusProbe(probe);
+  const weg = (key) => wege.some((w) => w.key === key);
   try {
     // IPV: kantonal, einkommensgetrieben. Ohne Kanton kein erfundener Betrag.
     const ipv = (erfasst && canton) ? calculateIPV(probe) : null;
     // E9: ohne amtlich belegten Kanton kein Betrag, nur die Orientierung.
     // B-1/E22: das hier eingetippte Einkommen geht an den IPV-Rechner mit (nicht ins Profil).
-    if (ipv && ipv.anspruchMoeglich) found.ipv = {
+    if (ipv && weg('ipv')) found.ipv = {
       // Übergabe nur mit einer eingetippten Netto-Zahl — eine aus brutto geschätzte gehört nicht
       // in den Rechner (und von dort womöglich ins Profil).
       uebergabe: e.geschaetzt ? undefined : { schnellcheck: { monthlyIncome: income } },
@@ -60,7 +68,7 @@ export const QuickCheck = ({ palette, t, onNavigate, data }) => {
         ? t('dashboard.quickCheckResult', { income: fmt(ipvJahreseinkommen(probe)), amount: fmt(ipv.annual) })
           + (ipv.annahmen?.ohneDreizehnten ? ' · ' + t('ipv.ohneDreizehntenKurz') : '')
           + (hatAusweisFNS(probe) ? ' ' + t('ipv.ruhtMitSozialhilfe') : '')
-        : t(ipv.noteKey),
+        : t(ipv.noteKey, ipv.noteParams),
     };
     // F7-K2-4 (Stebler Studios 27.10.2026): Ohne Anspruch stand hier «Hängt von Kanton und Einkommen ab — im
     // Rechner eingeben», während das Kapitel Finanzen aus denselben Daten «Einkommen über Grenze (CHF …)»
@@ -76,9 +84,12 @@ export const QuickCheck = ({ palette, t, onNavigate, data }) => {
       // Knapp: ist das Netto nur geschätzt und liegt es nahe am Bedarf, kann die Schätzung kippen.
       knappSoz = e.geschaetzt && istKnapp(sh, e.ohneAlter);
       // Rente oder Einkommen nicht erfasst: kein Betrag, nur der Grund (wie data/anspruchWege.js).
+      // Gruppe A L1: ohne Schweizer Pass Folgen für die Bewilligung (AIG Art. 62, 63), an jedem Sozialhilfe-Weg.
+      const bewilligung = sozHinweisSchluessel(probe) ? ' ' + t(sozHinweisSchluessel(probe)) : '';
       if (sh?.einkommenFehlt) {
-        if (sh.wegOhneBetrag) found.soz = { monthly: 0, detail: t(sh.renteFehlt ? 'sozialhilfe.renteNichtErfasst' : 'sozialhilfe.einkommenNichtErfasst') };
-      } else if (sh?.eligible && (sh?.vermoegenUeberFreibetrag || 0) === 0) found.soz = {
+        // Ob es den Weg gibt, entscheidet allein data/anspruchWege.js (dort auch sh.wegOhneBetrag).
+        if (weg('soz')) found.soz = { monthly: 0, detail: t(sh.renteFehlt ? 'sozialhilfe.renteNichtErfasst' : 'sozialhilfe.einkommenNichtErfasst') + bewilligung };
+      } else if (weg('soz')) found.soz = {
         monthly: sh.deficit,
         // R4: Freibetrag kantonal nicht bestätigt → leise mitsagen.
         detail: t('dashboard.anspruchMoeglich') + (sh.vfbUnbestaetigt ? ' · ' + t('sozialhilfe.assetLimitUnconfirmedShort') : '')
@@ -87,22 +98,26 @@ export const QuickCheck = ({ palette, t, onNavigate, data }) => {
           + (sh.ansatzTiefer ? ' · ' + t('pegel.ansatzTiefer') : '')
           + (sh.ohneFreibetrag ? ' · ' + t('pegel.ohneFreibetrag') : '')
           + (sh.hinweise?.length ? ' · ' + t('pegel.rechnungOffen') : '')
-          + (sh.vorBeitraegen ? ' · ' + t('pegel.vorBeitraegen') : ''),
+          + (sh.vorBeitraegen ? ' · ' + t('pegel.vorBeitraegen') : '')
+          + bewilligung,
       };
       // Sonst trotzdem eine Aussage (Wunsch 25.09.2026: «gleich dazuschreiben, ob einem
       // etwas zusteht»), sachlich statt als Urteil: Einkommen gegen SKOS-Bedarf, als Pegel.
       // Texte aus dem Pegel-Werkzeug (pegel.*), dieselbe Engine wie der Rechner.
-      else if (sh) sozPegel = {
-        bedarf: sh.totalBedarf, einkommen: sh.income,
+      // Strich und Linie lesen dieselben zwei Zahlen wie das Glas in Schnellcheck und Lebenssituationen
+      // (data/pegel.js, Matrix B-R6): bei einer Lücke das angerechnete Einkommen, sonst das ganze.
+      const glas = (sh && !sh.einkommenFehlt && !weg('soz')) ? sozialhilfePegelState(probe) : null;
+      if (glas) sozPegel = {
+        bedarf: glas.bedarf, einkommen: glas.income,
         // Freibetrag-Fall: offen statt «keine Aufstockung nötig» (wie pegel.js, Predeploy 25.09.2026).
         detail: (sh.eligible ? t('pegel.vermoegen') : sh.efbEntscheidet ? t('sozialhilfe.efbEntscheidet') : sh.anspruchOffen ? t(sh.offenText) + (sh.hinweise?.includes('pegel.vermoegen') ? ' ' + t('pegel.vermoegen') : '') : t('pegel.covered')) + (sh.ansatzTiefer ? ' ' + t('pegel.ansatzTiefer') : '') + (sh.ohneFreibetrag ? ' ' + t('pegel.ohneFreibetrag') : '') + (sh.vorBeitraegen ? ' ' + t('pegel.vorBeitraegen') : ''),
       };
     }
     // EL (Predeploy 25.09.2026): nur im AHV-/IV-Renten-Kontext, qualitativ ohne Betrag — wie im
-    // vollen Schnellcheck. Bis dahin fehlte sie hier, und der Kompass zählte anders als der Schnellcheck.
-    // Nicht, solange die Einkommensart offen ist (sonst zählte ein leeres Feld als 0 Einkommen).
-    // Seit 03.11.2026 ohne errechneten Anspruch: der Rentenbezug genügt, wie in data/anspruchWege.js.
-    if (!e.offen && checkELEligibility(probe)?.elPruefen) found.el = { monthly: 0, detail: t('schnellcheck.elNote') };
+    // vollen Schnellcheck. Seit 03.11.2026 genügt der Rentenbezug (checkELEligibility), das Einkommen spielt
+    // keine Rolle mehr. Die frühere Sperre «nicht, solange die Einkommensart offen ist» stammte aus der Zeit,
+    // als die EL am Einkommen hing; sie liess die Nadel hier nach Süden zeigen, im Schnellcheck nach Norden.
+    if (weg('el')) found.el = { monthly: 0, detail: t('schnellcheck.elNote') };
   } catch { /* Orientierung, nie blockierend */ }
 
   // Wie der volle Schnellcheck (Schnellcheck.jsx): bei Sozialhilfe steckt die IPV schon
@@ -113,9 +128,9 @@ export const QuickCheck = ({ palette, t, onNavigate, data }) => {
   const totalMonthly = counted.reduce((sum, k) => sum + found[k].monthly, 0);
   const maxMonthly = Math.max(0, ...counted.map(k => found[k].monthly));
 
-  // Kompass-Peilung aus derselben Liste: was hier gefunden wird, zählt.
-  const anzahlGefunden = Object.keys(found).length;
-  const kompass = kompassBearing({ hasIncome: erfasst, benefitCount: anzahlGefunden });
+  // Kompass-Peilung: dieselbe Funktion wie im Schnellcheck (data/anspruchWege.js leistungsKompass).
+  const kompass = leistungsKompass(probe, wege);
+  const anzahlGefunden = kompass.anzahl;
 
   const leistungen = [
     { key: 'ipv', label: t('dashboard.quickCheckIpv'), sub: t('dashboard.highlightIpvSub'), view: 'premium', icon: 'praemienverbilligung' },
@@ -150,7 +165,7 @@ export const QuickCheck = ({ palette, t, onNavigate, data }) => {
       React.createElement('div', { style: { width: '20px', height: '20px', flexShrink: 0, color: f ? (palette.sageDeep || palette.sage) : palette.mid } }, IconFn ? IconFn() : null),
       React.createElement('div', { style: { minWidth: 0, flex: 1 } },
         React.createElement('div', { style: { fontSize: text.sm, fontWeight: weight.medium, color: palette.text } }, l.label),
-        React.createElement('div', { style: { fontSize: text.xs - 1, color: f ? (palette.sageDeep || palette.sage) : palette.mid, marginTop: '2px', lineHeight: leading.normal } },
+        React.createElement('div', { style: { fontSize: text.xs, color: f ? (palette.sageDeep || palette.sage) : palette.mid, marginTop: '2px', lineHeight: leading.normal } },
           f ? (ipvSubsumed && l.key === 'ipv' ? t('schnellcheck.ipvSubsumed', { amount: fmt(f.monthly) }) : f.detail)
             : (l.key === 'soz' && sozPegel) ? sozPegel.detail : (l.key === 'ipv' && ipvLage) ? ipvLage : l.sub,
           l.key === 'soz' && knappSoz && React.createElement('span', { style: { display: 'block', color: palette.skyDeep, marginTop: '2px' } }, t('einkommensfeld.knapp')))
@@ -160,21 +175,21 @@ export const QuickCheck = ({ palette, t, onNavigate, data }) => {
       !f && l.key === 'soz' && sozPegel && (() => {
         const max = Math.max(sozPegel.bedarf, sozPegel.einkommen, 1);
         return React.createElement('div', { style: { flexShrink: 0, width: '116px', textAlign: 'right' } },
-          React.createElement('div', { style: { fontSize: text.xs - 1, color: palette.mid, fontVariantNumeric: 'tabular-nums' } },
+          React.createElement('div', { style: { fontSize: text.xs, color: palette.mid, fontVariantNumeric: 'tabular-nums' } },
             t('pegel.bedarf') + ' ≈ ' + betrag(Math.round(sozPegel.bedarf))),
-          React.createElement('div', { 'aria-hidden': true, style: { position: 'relative', height: '6px', marginTop: '5px', borderRadius: radius.full + 'px', background: palette.up } },
-            React.createElement('div', { style: { height: '100%', width: (sozPegel.einkommen / max * 100).toFixed(1) + '%', background: palette.mid, opacity: 0.55, borderRadius: radius.full + 'px' } }),
-            React.createElement('div', { style: { position: 'absolute', top: '-3px', bottom: '-3px', width: '2px', left: 'calc(' + (sozPegel.bedarf / max * 100).toFixed(1) + '% - 1px)', background: palette.text } })));
+          React.createElement('div', { 'aria-hidden': true, style: { position: 'relative', height: '6px', marginTop: '4px', borderRadius: radius.full + 'px', background: palette.up } },
+            React.createElement('div', { 'data-teil': 'soz-strich-einkommen', style: { height: '100%', width: (sozPegel.einkommen / max * 100).toFixed(1) + '%', background: palette.mid, opacity: 0.55, borderRadius: radius.full + 'px' } }),
+            React.createElement('div', { 'data-teil': 'soz-strich-bedarf', style: { position: 'absolute', top: '-3px', bottom: '-3px', width: '2px', left: 'calc(' + (sozPegel.bedarf / max * 100).toFixed(1) + '% - 1px)', background: palette.text } })));
       })(),
       zaehlt && React.createElement('div', { style: { flexShrink: 0, width: '116px', textAlign: 'right' } },
-        React.createElement('div', { style: { fontSize: text.sm, fontWeight: weight.semi, color: palette.text, fontVariantNumeric: 'tabular-nums' } }, '≈ CHF ' + fmt(f.monthly)),
+        React.createElement('div', { style: { fontSize: text.sm, fontWeight: weight.semi, color: palette.text, fontVariantNumeric: 'tabular-nums' } }, betragText(t, f.monthly, { hoechstens: 2 }, '≈ ')),
         React.createElement('div', { 'aria-hidden': true, style: { height: '6px', marginTop: '4px', borderRadius: radius.full + 'px', background: palette.up, overflow: 'hidden' } },
           React.createElement('div', { style: { height: '100%', width: (maxMonthly > 0 ? f.monthly / maxMonthly * 100 : 0).toFixed(1) + '%', background: palette.sage, borderRadius: radius.full + 'px' } }))
       )
     );
   };
 
-  return React.createElement('div', { style: { marginTop: space.xl + 'px' } },
+  return React.createElement('div', { style: { marginTop: space['2xl'] + 'px' } },
     // Kopf: Titel links, rechts der Leistungs-Kompass (bis 25.09.2026 ein Instrument).
     // Seine Nadel zählt, was die Liste darunter findet, und führt zum vollen Schnellcheck.
     React.createElement('div', {
@@ -192,7 +207,7 @@ export const QuickCheck = ({ palette, t, onNavigate, data }) => {
       },
         React.createElement('span', { style: { minWidth: 0 } },
           React.createElement('span', { style: { ...linkStil(palette), display: 'block', fontSize: text.sm, fontWeight: weight.medium } }, t('instrumente.kompass')),
-          React.createElement('span', { style: { display: 'block', fontSize: text.xs - 1, color: palette.mid } },
+          React.createElement('span', { style: { display: 'block', fontSize: text.xs, color: palette.mid } },
             kompass.state === 'found'
               ? (anzahlGefunden === 1 ? t('instrumente.kompassFoundOne') : t('instrumente.kompassFound', { n: anzahlGefunden }))
               : kompass.state === 'none' ? t('instrumente.kompassNone') : t('instrumente.setup'))),
@@ -211,12 +226,12 @@ export const QuickCheck = ({ palette, t, onNavigate, data }) => {
       totalMonthly > 0 && React.createElement('div', { style: { textAlign: 'right' } },
         React.createElement('div', { style: { fontSize: text.xs, color: palette.mid } }, t('dashboard.quickCheckWithIncome')),
         React.createElement('div', { style: { fontSize: text.lg, fontWeight: weight.semi, color: palette.text, fontVariantNumeric: 'tabular-nums' } },
-          '≈ CHF ' + fmt(totalMonthly) + ' / ' + t('schnellcheck.monat'))
+          betragText(t, totalMonthly, { hoechstens: 2 }, '≈ ', ' / ' + t('schnellcheck.monat')))
       )
     ),
     React.createElement('div', { style: { borderBottom: '1px solid ' + palette.border + '55' } }, leistungen.map(row)),
     React.createElement('div', {
-      style: { fontSize: text.xs - 1, color: palette.mid, marginTop: space.sm, lineHeight: leading.relaxed }
+      style: { fontSize: text.xs, color: palette.mid, marginTop: space.sm, lineHeight: leading.relaxed }
     }, erfasst ? (totalMonthly > 0 ? t('schnellcheck.barHint') : t('dashboard.quickCheckHint')) : t('schnellcheck.enterIncome')),
     React.createElement('button', {
       type: 'button', className: 'mp-link', 'data-teil': 'kompass-weg', onClick: () => onNavigate('situationen'),

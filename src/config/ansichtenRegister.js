@@ -13,6 +13,8 @@
 // + ein paar sprachneutrale Abkürzungs-Aliase, damit z.B. „ipv"/„ahv" greifen.
 
 import { SUCHBARE_WERKZEUGE } from '../data/werkzeugRegister.js';
+import { WERKZEUGE } from '../data/werkzeugRegister.js';
+import { astKapitel } from '../data/lebensbereiche.js';
 
 // ─── Die geführten Abläufe (Lebensereignisse) ────────────────────────────────
 // EINE Liste für das Dashboard (Gruppe «Lebensereignisse») UND die Suche.
@@ -46,18 +48,19 @@ export const ABLAEUFE = [
   { view: 'iv', bereich: 'gesundheit', nav: 'nav.iv', sub: 'nav.sub.iv', icon: 'ereignisIv', aliases: ['iv', 'invalidität', 'krankheit', 'ai', 'invalidité', 'invalidità'] },
   { view: 'pflege', bereich: 'gesundheit', nav: 'nav.pflege', sub: 'nav.sub.pflege', icon: 'ereignisPflege', aliases: ['pflege', 'angehörige', 'betreuung', 'betreuungsgutschrift', 'proches aidants', 'familiari curanti'] },
   { view: 'wohnunggekuendigt', bereich: 'wohnen', nav: 'nav.wohnunggekuendigt', sub: 'nav.sub.wohnunggekuendigt', icon: 'ereignisWohnunggekuendigt', aliases: ['kündigung', 'wohnung', 'miete', 'vermieter', 'anfechten', 'erstreckung', 'schlichtung', 'résiliation', 'bail', 'disdetta', 'eviction'] },
+  { view: 'mietesteigt', bereich: 'wohnen', nav: 'nav.mietesteigt', sub: 'nav.sub.mietesteigt', icon: 'ereignisMietesteigt', aliases: ['mietzinserhöhung', 'mieterhöhung', 'erhöhung', 'referenzzinssatz', 'referenzzins', 'nebenkosten', 'nebenkostenabrechnung', 'mietzinssenkung', 'hausse de loyer', 'taux de référence', 'frais accessoires', 'aumento della pigione', 'tasso di riferimento', 'spese accessorie', 'rent increase', 'reference rate', 'service charges'] },
   { view: 'quellensteuer', bereich: 'finanzen', nav: 'nav.quellensteuer', sub: 'nav.sub.quellensteuer', icon: 'ereignisQuellensteuer', aliases: ['quellensteuer', 'tarifcode', 'lohnabzug', 'nov', 'nachträgliche veranlagung', 'impôt à la source', 'imposta alla fonte', 'withholding tax'] },
   { view: 'aussteuerung', bereich: 'arbeit', nav: 'nav.aussteuerung', sub: 'nav.sub.aussteuerung', icon: 'lebenslauf', aliases: ['ausgesteuert', 'aussteuerung', 'arbeitslos', 'taggeld', 'überbrückungsleistung', 'fin de droits', 'esaurimento', 'benefits exhausted'] },
   { view: 'zuzug', bereich: 'behoerden', nav: 'nav.zuzug', sub: 'nav.sub.zuzug', icon: 'ereignisNeuch', aliases: ['zuzug', 'einreise', 'ausland', 'neu in der schweiz', 'anmeldung', 'expat', 'arrivée', 'arrivo', 'moving to switzerland'] },
   { view: 'einbuergerung', bereich: 'behoerden', nav: 'nav.einbuergerung', sub: 'nav.sub.einbuergerung', icon: 'ereignisEinbuergerung', aliases: ['einbürgerung', 'einbuergerung', 'schweizer pass', 'bürgerrecht', 'naturalisation', 'naturalizzazione', 'citizenship'] },
-  { view: 'vorsorgeauftrag', bereich: 'vorsorge', nav: 'nav.vorsorgeauftrag', sub: 'nav.sub.vorsorgeauftrag', icon: 'ereignisVorsorgeauftrag', aliases: ['vorsorgeauftrag', 'patientenverfügung', 'urteilsunfähigkeit', 'kesb', 'mandat pour cause d’inaptitude', 'directives anticipées', 'mandato precauzionale', 'direttive del paziente', 'patient decree', 'advance care directive', 'advance directive', 'living will', 'lasting power of attorney', 'power of attorney', 'testament', 'erbe'] },
+  { view: 'vorsorgeauftrag', bereich: 'notfall', nav: 'nav.vorsorgeauftrag', sub: 'nav.sub.vorsorgeauftrag', icon: 'ereignisVorsorgeauftrag', aliases: ['vorsorgeauftrag', 'patientenverfügung', 'urteilsunfähigkeit', 'kesb', 'mandat pour cause d’inaptitude', 'directives anticipées', 'mandato precauzionale', 'direttive del paziente', 'patient decree', 'advance care directive', 'advance directive', 'living will', 'lasting power of attorney', 'power of attorney', 'testament', 'erbe'] },
   { view: 'ergaenzungsleistungen', bereich: 'vorsorge', nav: 'nav.ergaenzungsleistungen', sub: 'nav.sub.ergaenzungsleistungen', icon: 'ereignisErgaenzungsleistungen', aliases: ['ergänzungsleistungen', 'el', 'el anmelden', 'prestations complémentaires', 'pc avs ai', 'prestazioni complementari', 'supplementary benefits', 'heimeintritt', 'vermögensschwelle'] },
   { view: 'zusammenziehen', bereich: 'wohnen', nav: 'nav.zusammenziehen', sub: 'nav.sub.zusammenziehen', icon: 'ereignisZusammenziehen', aliases: ['zusammenziehen', 'konkubinat', 'ohne trauschein', 'konkubinatsvertrag', 'concubinage', 'vivre ensemble', 'concubinato', 'convivenza', 'cohabitation', 'moving in together'] },
   { view: 'adoption', bereich: 'familie', nav: 'nav.adoption', sub: 'nav.sub.adoption', icon: 'ereignisAdoption', aliases: ['adoption', 'adoptieren', 'stiefkindadoption', 'adoptionsurlaub', 'adopter', 'congé d’adoption', 'adozione', 'congedo di adozione', 'adopt'] },
   { view: 'wegzug', bereich: 'behoerden', nav: 'nav.wegzug', sub: 'nav.sub.wegzug', icon: 'ereignisWegzug', aliases: ['wegzug', 'auswandern', 'ausland', 'abmelden', 'freizügigkeit', 'barauszahlung', 'départ à l’étranger', 'partenza all’estero', 'moving abroad', 'emigrate'] },
   { view: 'ausweis', bereich: 'behoerden', nav: 'nav.ausweis', sub: 'nav.sub.ausweis', icon: 'ereignisAusweis', aliases: ['pass', 'identitätskarte', 'ausweis', 'ausweis verloren', 'passeport', 'carte d’identité', 'passaporto', 'carta d’identità', 'passport', 'identity card'] },
-  { view: 'betreibungsauszug', bereich: 'finanzen', nav: 'nav.betreibungsauszug', sub: 'nav.sub.betreibungsauszug', icon: 'ereignisBetreibungsauszug', aliases: ['betreibungsauszug', 'betreibungsregister', 'auszug', 'wohnungssuche', 'extrait des poursuites', 'estratto esecuzioni', 'debt enforcement extract', 'debt collection extract'] },
-  { view: 'lehre', bereich: 'arbeit', nav: 'nav.lehre', sub: 'nav.sub.lehre', icon: 'ereignisLehre', aliases: ['lehre', 'lehrvertrag', 'lernende', 'erste stelle', 'apprentissage', 'contrat d’apprentissage', 'tirocinio', 'apprendistato', 'apprenticeship'] },
+  { view: 'betreibungsauszug', bereich: 'behoerden', nav: 'nav.betreibungsauszug', sub: 'nav.sub.betreibungsauszug', icon: 'ereignisBetreibungsauszug', aliases: ['betreibungsauszug', 'betreibungsregister', 'auszug', 'wohnungssuche', 'extrait des poursuites', 'estratto esecuzioni', 'debt enforcement extract', 'debt collection extract'] },
+  { view: 'lehre', bereich: 'bildung', nav: 'nav.lehre', sub: 'nav.sub.lehre', icon: 'ereignisLehre', aliases: ['lehre', 'lehrvertrag', 'lernende', 'erste stelle', 'apprentissage', 'contrat d’apprentissage', 'tirocinio', 'apprendistato', 'apprenticeship'] },
   { view: 'volljaehrig', bereich: 'person', nav: 'nav.volljaehrig', sub: 'nav.sub.volljaehrig', icon: 'ereignisVolljaehrig', aliases: ['18 werden', 'volljährig', 'volljaehrig', 'volljährigkeit', 'majorité', '18 ans', 'maggiore età', '18 anni', 'turning 18', 'coming of age'] },
   { view: 'dienst', bereich: 'behoerden', nav: 'nav.dienst', sub: 'nav.sub.dienst', icon: 'ereignisDienst', aliases: ['militär', 'zivildienst', 'rekrutierung', 'wehrpflichtersatz', 'service militaire', 'service civil', 'servizio militare', 'servizio civile', 'military service', 'civilian service'] },
   { view: 'digitaleordnung', bereich: 'person', nav: 'nav.digitaleordnung', sub: 'nav.sub.digitaleordnung', icon: 'ereignisDigitaleordnung', aliases: ['digitale ordnung', 'passwort', 'passwörter', 'passwortmanager', 'zwei-faktor', 'phishing', 'betrug', 'gehackt', 'datenschutz', 'auskunft', 'robinsonliste', 'mot de passe', 'password', 'privacy'] },
@@ -81,30 +84,32 @@ export const SEARCH_VIEWS = [
   ...SUCHBARE_WERKZEUGE,
   // Zwei Wege aus dem Gepäck, die kein geführter Ablauf sind — nur ihre Suchwörter
   // stehen hier; ihr Platz im Rucksack steht in data/gepaeck.js.
-  { view: 'stipendien', nav: 'nav.stipendien', sub: 'nav.sub.stipendien', icon: 'ereignisStipendien', aliases: ['stipendien', 'scholarship'] },
-  { view: 'organ', nav: 'nav.organDonation', icon: 'ereignisOrgan', aliases: ['organspende', 'spende', 'organ', 'donation'] },
-  { view: 'bestattung', nav: 'nav.bestattung', icon: 'ereignisBestattung', aliases: ['bestattung', 'beerdigung', 'kremation', 'abdankung', 'obsèques', 'funerale', 'funeral'] },
-  { view: 'mietzins', nav: 'nav.mietzins', sub: 'nav.sub.mietzins', icon: 'ereignisMietzins', aliases: ['mietzins', 'mietzinsbeitrag', 'mietzinsrechner', 'miete', 'mietzuschuss', 'wohnbeihilfe', 'aide au loyer', 'aides au loyer', 'sussidio affitto', 'rent subsidy'] },
+  { view: 'stipendien', bereich: 'bildung', nav: 'nav.stipendien', sub: 'nav.sub.stipendien', icon: 'ereignisStipendien', aliases: ['stipendien', 'scholarship'] },
+  { view: 'organ', bereich: 'notfall', nav: 'nav.organDonation', icon: 'ereignisOrgan', aliases: ['organspende', 'spende', 'organ', 'donation'] },
+  { view: 'bestattung', bereich: 'notfall', nav: 'nav.bestattung', icon: 'ereignisBestattung', aliases: ['bestattung', 'beerdigung', 'kremation', 'abdankung', 'obsèques', 'funerale', 'funeral'] },
+  { view: 'mietzins', bereich: 'wohnen', nav: 'nav.mietzins', sub: 'nav.sub.mietzins', icon: 'ereignisMietzins', aliases: ['mietzins', 'mietzinsbeitrag', 'mietzinsrechner', 'miete', 'mietzuschuss', 'wohnbeihilfe', 'aide au loyer', 'aides au loyer', 'sussidio affitto', 'rent subsidy'] },
   // Seiten, die das Dashboard und die Kapitel ansteuern, die aber weder Werkzeug noch
   // Ablauf sind. Befund 23.10.2026: wer «Notfallkarte» eintippte, bekam nichts — die
   // Karte auf dem Dashboard führt in `notfalleinstieg`, und keine dieser Seiten stand hier.
   // Der Name ist derselbe wie auf der Dashboard-Karte.
   // Runde 5 / «ein Ort»: «Notfallkarte» trifft nur noch die Notfallkarte (Q), nicht mehr das Kapitel.
-  { view: 'notfalleinstieg', nav: 'chapters.notfall.title', icon: 'notfall', aliases: ['notfall', 'notfallkontakt', 'blutgruppe', 'portemonnaie-karte', 'urgence', 'emergenza', 'emergency', 'wallet card'] },
-  { view: 'notfallkarte', nav: 'notfallkarte.title', icon: 'notfall', aliases: ['notfallkarte', 'carte d’urgence', 'scheda d’emergenza', 'emergency card', 'notruf', 'vorlesekarte', '144', '112', '117', '118', '1414', 'rega', 'appel d’urgence', 'chiamata d’emergenza', 'emergency call'] },
-  { view: 'notfallpass', nav: 'notfallpass.title', icon: 'notfall', aliases: ['notfallpass', 'notfall-id', 'medical id', 'fiche médicale', 'cartella clinica'] },
+  { view: 'notfalleinstieg', bereich: 'notfall', nav: 'arztkoffer.faecher.notfall.title', icon: 'herzPuls', aliases: ['notfall', 'notfallkontakt', 'blutgruppe', 'portemonnaie-karte', 'urgence', 'emergenza', 'emergency', 'wallet card',
+    // Lebenslagen C1+C2 (07.11.2026): Krise und Gewalt finden die Hilfe im Notfall-Block (legal.resources.help1–4).
+    'krise', 'gewalt', 'häusliche gewalt', 'suizid', 'dargebotene hand', 'opferhilfe', 'frauenhaus', 'crise', 'violence', 'crisi', 'violenza', 'crisis'] },
+  { view: 'notfallkarte', bereich: 'notfall', nav: 'notfallkarte.title', icon: 'herzPuls', aliases: ['notfallkarte', 'carte d’urgence', 'scheda d’emergenza', 'emergency card', 'notruf', 'vorlesekarte', '144', '112', '117', '118', '1414', 'rega', 'appel d’urgence', 'chiamata d’emergenza', 'emergency call'] },
+  { view: 'notfallpass', bereich: 'notfall', nav: 'notfallpass.title', icon: 'herzPuls', aliases: ['notfallpass', 'notfall-id', 'medical id', 'fiche médicale', 'cartella clinica'] },
   { view: 'briefe', nav: 'briefe.title', icon: 'document', aliases: ['briefe', 'brief', 'briefvorlage', 'vorlage', 'kündigungsschreiben', 'lettre', 'lettera', 'letter'] },
   // «Unterlagen drucken» (F7-S2, 27.10.2026): Lebensmappe, Behörden- und Notfall-Dossier auf einer Seite. Der
   // Eintrag «Lebensmappe» bleibt (Kapitel Basis zeigt ihn) und öffnet dort die Auswahl «Alles»; «dossier» führt
   // jetzt auf die ganze Seite.
-  { view: 'drucken', nav: 'unterlagen.drucken.title', icon: 'documents', aliases: ['drucken', 'dossier', 'behördendossier', 'notfalldossier', 'imprimer', 'stampare', 'print'] },
-  { view: 'lebensmappe', nav: 'lebensmappe.title', icon: 'documents', aliases: ['lebensmappe', 'mappe', 'cartella', 'life folder'] },
+  { view: 'drucken', nav: 'unterlagen.drucken.title', icon: 'drucker', aliases: ['drucken', 'dossier', 'behördendossier', 'notfalldossier', 'imprimer', 'stampare', 'print'] },
+  { view: 'lebensmappe', nav: 'lebensmappe.title', icon: 'lebensmappe', aliases: ['lebensmappe', 'mappe', 'cartella', 'life folder'] },
   // Der Weg auf den Startbildschirm. Muss auffindbar sein, weil ihn ausserhalb
   // von Chromium kein Banner von selbst anbietet — wer auf dem iPhone danach
   // sucht, sucht mit genau diesen Wörtern.
   // Die geführten Abläufe — aus der einen Liste oben, nicht von Hand wiederholt.
   ...ABLAEUFE,
-  { view: 'installApp', nav: 'nav.installApp', sub: 'nav.sub.installApp', icon: 'download', aliases: ['install', 'installieren', 'app', 'pwa', 'homescreen', 'startbildschirm', 'herunterladen', 'download'] },
+  { view: 'installApp', nav: 'nav.installApp', sub: 'nav.sub.installApp', icon: 'handy', aliases: ['install', 'installieren', 'app', 'pwa', 'homescreen', 'startbildschirm', 'herunterladen', 'download'] },
 ];
 
 // Name einer Ansicht für «Zurück zu …» (main.jsx) — der i18n-Schlüssel, nicht der Text.
@@ -119,7 +124,7 @@ const WEITERE_NAMEN = {
   ansprueche: 'dashboard.anspruchTitle',
   situationen: 'dashboard.anspruchTitle',
   schnellcheck: 'dashboard.anspruchTitle',
-  notfalleinstieg: 'chapters.notfall.title',
+  notfalleinstieg: 'arztkoffer.faecher.notfall.title',
   notfallkarte: 'notfallkarte.title',
   gesundheit: 'arztkoffer.title',
   briefe: 'briefe.title',
@@ -154,13 +159,25 @@ export const ansichtName = (view) => {
 // («verlässt Maloja»). Die Seite trägt den Titel des Notfall-Kapitels, also auch
 // dessen Zeichen. Wächter: zeichenEineQuelle.test.js («Kein Zeichen aus dem Rückfall»).
 const WEITERE_ZEICHEN = {
-  notfalleinstieg: 'notfall',
+  notfalleinstieg: 'herzPuls',
 };
 
 // Piktogramm einer Ansicht — mit Rückfall, damit ein unbekannter Schlüssel
 // nichts umwirft. Der Rückfall verdeckt eine Lücke, statt sie zu zeigen; darum
 // prüft der Wächter oben, dass jedes bekannte Ziel ohne ihn auskommt.
+// ─── Seiten-Zeichen (Icon-Plan November 2026, Bauplan B4) ─────────────────
+// Leitform + Abzeichen je Seite aus config/seitenZeichen.js, gezeichnet von IconAbzeichen.jsx
+// (nachgeladen wie die Münzen). Die Namen `seite:<view>` hängt IconSystem.jsx ins Register, wie die
+// Ereignis-Zeichen. Kapitel für Kapitel freigeschaltet — ein PR je ein bis zwei Kapitel.
+export const SEITEN_ZEICHEN_KAPITEL = new Set(['basis', 'wohnen', 'finanzen', 'versicherungen', 'ausbildung', 'behoerden', 'notfall']);
+export const seitenZeichenName = (view) => 'seite:' + view;
+export const SEITEN_BEREICH = new Map();
+for (const e of [...ABLAEUFE, ...SEARCH_VIEWS, ...WERKZEUGE]) {
+  if (e.view && e.view !== 'chapter' && e.bereich && SEITEN_ZEICHEN_KAPITEL.has(astKapitel(e.bereich))) SEITEN_BEREICH.set(e.view, e.bereich);
+}
+
 export const ansichtIkon = (view, rueckfall = 'document') => {
+  if (SEITEN_BEREICH.has(view)) return seitenZeichenName(view);
   const e = SEARCH_VIEWS.find((v) => v.view === view);
   return (e && e.icon) || WEITERE_ZEICHEN[view] || rueckfall;
 };

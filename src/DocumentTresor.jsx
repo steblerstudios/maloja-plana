@@ -6,6 +6,8 @@ import { text, weight, space, radius, shadow } from './config/tokens.js';
 import { ansichtIkon } from './config/ansichtenRegister.js';
 import { UnterlagenWege } from './components/UnterlagenWege.jsx';
 import { knopfStil, auswahlStil, KNOPF_RADIUS } from './components/PrimaryButton.jsx';
+import { Kalenderblatt, blattDatum } from './components/Kalenderblatt.jsx';
+import { GeteiltEingang } from './components/GeteiltEingang.jsx';
 
 // Fassung 5 (Entscheid 23.10.2026, VERGLEICH.md «Dokumentenablage · entschieden»):
 // leer = ruhiges Bild + «Was oft zuerst hineingehört»; mit Inhalt = «{n} Dokumente»,
@@ -36,8 +38,9 @@ export const ablageZaehler = (documents) => ({
 const getExpiryStatus = (expiryDate, palette, t) => {
   const days = getDaysUntilExpiry(expiryDate);
   // Lesbarer Text auf der Fläche (13px) — Deep-Varianten für AA. Fassung 5: «Bald fällig» als
-  // Hinweis (Fassung 9: Fristen blau, skyDeep), «Abgelaufen» ruhig in Grau statt in Rot (Notiz unter dem Mockup).
-  if (days < 0) return { status: 'expired', color: palette.mid, label: t('tresor.expired') };
+  // Hinweis (Fassung 9: Fristen blau, skyDeep). «Abgelaufen» seit F9-A14 Schritt 2 (06.11.2026, «Ja, als Frist»)
+  // in Rot wie jede abgelaufene Frist (F9-A2); vorher ruhig in Grau (Notiz unter dem Fassung-5-Mockup).
+  if (days < 0) return { status: 'expired', color: palette.roseDeep || palette.mid, label: t('tresor.expired') };
   if (days < 90) return { status: 'warning', color: palette.skyDeep, label: days + 'd' };
   return { status: 'ok', color: palette.sageDeep, label: t('tresor.gueltig') };
 };
@@ -108,7 +111,8 @@ export const DocumentTresor = ({
   onOpenChapter,
   initialTab,
   isDarkMode,
-  onNavigate
+  onNavigate,
+  onAddShared,
 }) => {
   const [activeTab, setActiveTab] = useState(initialTab || 'all');
   // Ast-Farbe pro Kapitel — dieselbe Sprache wie der Lebensbaum.
@@ -164,7 +168,7 @@ export const DocumentTresor = ({
 
   const feld = {
     width: '100%', padding: '0 ' + space.sm + 'px', minHeight: '44px', borderRadius: radius.md,
-    border: '1px solid ' + palette.border, background: palette.surface,
+    border: '1px solid ' + palette.feldrand, background: palette.surface,
     color: palette.text, boxSizing: 'border-box', fontSize: text.sm, font: 'inherit',
   };
 
@@ -182,6 +186,7 @@ export const DocumentTresor = ({
     },
   }, React.createElement(Icon, { name: icon, size: 18 }));
 
+  const blattOrt = (() => { const l = t('calendar.locale'); return typeof l === 'string' ? l : 'de-CH'; })();
   const renderDocRow = (doc) => {
     const status = getExpiryStatus(doc.expiryDate, palette, t);
     const chapter = chapterList.find(c => c.key === doc.chapter);
@@ -196,15 +201,22 @@ export const DocumentTresor = ({
         borderBottom: '1px solid ' + palette.border, minHeight: '64px', listStyle: 'none',
       },
     },
-      React.createElement('span', {
-        title: chapter?.title, style: { color: accent || palette.mid, display: 'inline-flex', marginTop: '2px', flexShrink: 0 },
-      }, React.createElement(Icon, { name: chapter?.key || 'document', size: 20 })),
+      // F9-A14 Schritt 2 (Entscheid 06.11.2026 «Ja, als Frist»): Das Ablaufdatum ist eine Frist mit Blatt;
+      // der Frucht-Stempel zeigt das Kapitel. Ohne gültiges Datum bleibt das Kapitel-Symbol.
+      blattDatum(doc.expiryDate)
+        ? React.createElement(Kalenderblatt, {
+            iso: doc.expiryDate, palette, locale: blattOrt, klein: true, vorbei: status.status === 'expired',
+            thema: { bereich: getBereichForChapter(doc.chapter)?.key, icon: chapter?.key || 'document' },
+          })
+        : React.createElement('span', {
+            title: chapter?.title, style: { color: accent || palette.mid, display: 'inline-flex', marginTop: '2px', flexShrink: 0 },
+          }, React.createElement(Icon, { name: chapter?.key || 'document', size: 20 })),
       React.createElement('div', { style: { flex: 1, minWidth: 0, fontSize: text.sm, color: palette.text } },
         React.createElement('div', { style: { fontWeight: weight.medium, color: palette.text } }, typLabel(doc)),
         React.createElement('span', { style: { ...klein, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } }, doc.fileName),
         React.createElement('span', { style: klein }, t('tresor.uploadedInfo', { date: doc.uploadDate, size: doc.fileSize })),
         isEditing
-          ? React.createElement('div', { style: { display: 'flex', gap: '6px', flexWrap: 'wrap', marginTop: '6px' } },
+          ? React.createElement('div', { style: { display: 'flex', gap: '8px', flexWrap: 'wrap', marginTop: '8px' } },
               React.createElement('input', {
                 type: 'date', value: editingExpiry,
                 onChange: (e) => setEditingExpiry(e.target.value),
@@ -213,18 +225,18 @@ export const DocumentTresor = ({
               }),
               React.createElement('button', {
                 type: 'button', onClick: () => handleUpdateExpiry(doc.id, editingExpiry),
-                style: { ...knopfStil(palette, 'haupt'), padding: '0 14px', fontSize: text.xs },
+                style: { ...knopfStil(palette, 'haupt'), padding: '0 16px', fontSize: text.xs },
               }, 'OK'),
               React.createElement('button', {
                 type: 'button', onClick: () => setEditingDocId(null),
-                style: { ...knopfStil(palette, 'neben'), padding: '0 14px', fontSize: text.xs },
+                style: { ...knopfStil(palette, 'neben'), padding: '0 16px', fontSize: text.xs },
               }, t('common.cancel')),
             )
           : React.createElement('span', {
               style: { ...klein, color: status.color, fontWeight: weight.medium },
             }, status.label + ' · ' + t('tresor.expiryDate', { date: ablaufAnzeige(doc.expiryDate) })),
       ),
-      React.createElement('div', { style: { display: 'flex', flexShrink: 0, marginRight: '-10px' } },
+      React.createElement('div', { style: { display: 'flex', flexShrink: 0, marginRight: '-12px' } },
         zeileKnopf(t('common.download'), 'download', () => onDownload(doc)),
         zeileKnopf(t('common.edit'), 'edit', () => { setEditingDocId(doc.id); setEditingExpiry(doc.expiryDate); }),
         zeileKnopf(t('common.delete'), 'kreuz', () => onDelete(doc.id)),
@@ -255,7 +267,7 @@ export const DocumentTresor = ({
           onOpenChapter && React.createElement('span', { key: 'p', 'aria-hidden': 'true', style: { marginLeft: 'auto', color: palette.sandDeep || palette.mid, fontSize: '20px' } }, '+'),
         ];
         const flaeche = {
-          display: 'flex', gap: '12px', alignItems: 'center', padding: '12px 14px', width: '100%',
+          display: 'flex', gap: '12px', alignItems: 'center', padding: '12px 16px', width: '100%',
           borderRadius: radius.lg, border: '1px solid ' + palette.border, background: palette.surface,
           color: palette.text, textAlign: 'left', minHeight: '60px', boxSizing: 'border-box', font: 'inherit', fontSize: text.sm,
         };
@@ -286,21 +298,25 @@ export const DocumentTresor = ({
     : t('tresor.activeEmpty');
 
   return React.createElement('div', {
-    style: { maxWidth: '720px', background: palette.surface, padding: '20px', borderRadius: radius.sm, border: '1px solid ' + palette.border, boxShadow: shadow.sm }
+    style: { maxWidth: '720px', background: palette.surface, padding: '24px', borderRadius: radius.lg, border: '1px solid ' + palette.border, boxShadow: shadow.sm }
   },
-    React.createElement(PageTitle, { palette, icon: React.createElement(Icon, { name: ansichtIkon('tresor'), size: 22 }), style: { marginBottom: space.xs + 'px' } }, t('tresor.title')),
+    // Gruppe B D (11.11.2026): manuelle Trennung — sonst trennt der Browser «Dokumen-tenablage» statt am weichen Strich.
+    React.createElement(PageTitle, { palette, icon: React.createElement(Icon, { name: ansichtIkon('tresor'), size: 22 }), style: { marginBottom: space.xs + 'px' } }, React.createElement('span', { style: { hyphens: 'manual', WebkitHyphens: 'manual' } }, t('tresor.title'))),
     satz && React.createElement('p', { style: { color: palette.mid, fontSize: text.sm, margin: '0 0 ' + space.lg + 'px' } }, satz),
+
+    // Über «Teilen …» angekommene Dateien warten hier, bis sie eingeordnet oder verworfen sind.
+    onAddShared && React.createElement(GeteiltEingang, { palette, t, chapters: chapterList, onAblegen: onAddShared }),
 
     !hatInhalt
       // Leer: ruhiges Bild, Titel und Satz der App.
       ? React.createElement('div', { style: { textAlign: 'center', padding: '8px 8px 0' } },
           React.createElement(LeerBild, { accent: bereichAccent('basis') || palette.sage, sand: palette.sand }),
-          React.createElement('h3', { style: { fontSize: text.xl, fontWeight: weight.semi, color: palette.text, margin: '0 0 6px' } }, t('tresor.noDocuments')),
+          React.createElement('h3', { style: { fontSize: text.xl, fontWeight: weight.semi, color: palette.text, margin: '0 0 8px' } }, t('tresor.noDocuments')),
           React.createElement('p', { style: { color: palette.mid, fontSize: text.sm, margin: '0 auto', maxWidth: '34ch' } }, t('tresor.noDocumentsHint')),
         )
       : React.createElement(React.Fragment, null,
           // Übersichtszeile
-          React.createElement('div', { style: { display: 'flex', alignItems: 'center', gap: '10px', fontSize: text.xs, color: palette.mid, margin: '0 0 ' + space.sm + 'px' } },
+          React.createElement('div', { style: { display: 'flex', alignItems: 'center', gap: '12px', fontSize: text.xs, color: palette.mid, margin: '0 0 ' + space.sm + 'px' } },
             React.createElement(OrdnerIcon, { palette, fillLevel: documents.length }),
             React.createElement('span', { style: { color: palette.text, fontWeight: weight.medium } }, t('tresor.docCount', { count: documents.length })),
           ),
@@ -315,7 +331,7 @@ export const DocumentTresor = ({
           ),
           // Kapitel-Filter (leise, nur wenn er etwas zu wählen hat)
           zeigeKapitelFilter && React.createElement('div', {
-            style: { display: 'flex', gap: '6px', overflowX: 'auto', marginBottom: space.sm + 'px' },
+            style: { display: 'flex', gap: '8px', overflowX: 'auto', marginBottom: space.sm + 'px' },
           },
             [{ key: 'all', title: t('tresor.allChapters'), n: imAktuellenFach.length }, ...chaptersWithDocs.map(c => ({ key: c.key, title: c.title, n: chapterCounts[c.key] || 0 }))].map(c => {
               const aktiv = activeTab === c.key;
@@ -326,7 +342,7 @@ export const DocumentTresor = ({
                 style: {
                   // Fassung 9: Auswahl-Chip über den Baustein (gewählt = Sand gefüllt, KNOPF_RADIUS statt Pille).
                   ...auswahlStil(palette, aktiv), color: aktiv ? palette.onSand : palette.mid,
-                  display: 'inline-flex', alignItems: 'center', gap: '5px', minHeight: '44px', padding: '0 12px',
+                  display: 'inline-flex', alignItems: 'center', gap: '4px', minHeight: '44px', padding: '0 12px',
                   fontSize: text.xs, whiteSpace: 'nowrap', font: 'inherit',
                 },
               },
@@ -341,10 +357,10 @@ export const DocumentTresor = ({
           React.createElement('input', {
             type: 'search', placeholder: t('common.search'), value: searchTerm,
             onChange: (e) => setSearchTerm(e.target.value), 'aria-label': t('common.search'),
-            style: { ...feld, padding: '0 14px', marginBottom: space.sm + 'px' },
+            style: { ...feld, padding: '0 16px', marginBottom: space.sm + 'px' },
           }),
           React.createElement('label', {
-            style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', fontSize: text.xs, color: palette.mid, marginBottom: space.sm + 'px' },
+            style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', fontSize: text.xs, color: palette.mid, marginBottom: space.sm + 'px' },
           },
             React.createElement('span', null, t('tresor.sortBy')),
             React.createElement('select', {
@@ -358,7 +374,7 @@ export const DocumentTresor = ({
           ),
           // Liste
           sortedDocs.length === 0
-            ? React.createElement('p', { role: 'status', style: { color: palette.mid, fontSize: text.sm, padding: '14px 0', margin: 0 } }, leerImFach)
+            ? React.createElement('p', { role: 'status', style: { color: palette.mid, fontSize: text.sm, padding: '16px 0', margin: 0 } }, leerImFach)
             : React.createElement('ul', { style: { margin: 0, padding: 0 } }, sortedDocs.map(renderDocRow)),
         ),
 
@@ -369,7 +385,7 @@ export const DocumentTresor = ({
 
     // Nur auf diesem Gerät
     React.createElement('div', {
-      style: { display: 'flex', gap: '8px', alignItems: 'center', justifyContent: 'center', fontSize: text.xs, color: palette.mid, marginTop: '22px', paddingTop: space.md + 'px', borderTop: '1px solid ' + palette.border },
+      style: { display: 'flex', gap: '8px', alignItems: 'center', justifyContent: 'center', fontSize: text.xs, color: palette.mid, marginTop: '24px', paddingTop: space.md + 'px', borderTop: '1px solid ' + palette.border },
     }, hinweisZeichen(), t('trust.localOnly')),
   );
 };

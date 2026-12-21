@@ -9,9 +9,10 @@ import { getRegionalComparison } from './data/praemienRegionen.js';
 import { getRentComparison } from './data/mietpreise.js';
 import { lookupPLZ } from './data/plzGemeinde.js';
 import { RegionalBarometer } from './components/RegionalBarometer.jsx';
+import { wohnkostenRechnung, DrittelHaus, Vergleichshaus, MieteSaetze, lageZurRegion } from './bereiche/wohnen/wohnen.js';
 import { bereichFillColor } from './data/lebensbereiche.js';
 import { MietzinsHinweis } from './components/MietzinsHinweis.jsx';
-import { text, weight, shadow, radius , leading , space } from './config/tokens.js';
+import { text, weight, shadow, radius , leading , space, INSTRUMENT_GROESSE } from './config/tokens.js';
 import { ExportVorschau } from './components/ExportVorschau.jsx';
 import { GlossarText } from './GlossarBegriff.jsx';
 import { inDays } from './utils/helpers.js';
@@ -23,9 +24,7 @@ import { knopfStil, auswahlStil } from './components/PrimaryButton.jsx';
 
 // Format CHF amount — Swiss style with apostrophe thousands separator
 const formatCHF = (amount) => {
-  if (amount === 0) return 'CHF 0';
-  const rounded = Math.round(amount);
-  return betrag(rounded); // utils/geld.js — eine Quelle
+  return betrag(Math.round(amount)); // utils/geld.js — eine Quelle
 };
 
 // `onImport`: der Teil «CSV importieren» unter der Karte (F7-L7, 27.10.2026) — früher die eigene Seite
@@ -40,10 +39,13 @@ export const BudgetSync = ({ palette, t, data, isDarkMode, _onUpdate, onImport }
   // Export-Vorschau (K20): erst zeigen, was im Budget-Bericht steht, dann herunterladen.
   const [berichtVorschau, setBerichtVorschau] = useState(false);
 
+  // Wohnkosten aus der einen Rechnung (data/wohnkosten.js): Drittel-Haus in der Gruppe «Wohnen» und der
+  // Wohn-Hinweis unten folgen derselben Regel wie Kapitel Wohnen und Mietzins (11.11.2026).
+  const wohn = useMemo(() => wohnkostenRechnung(data?.wohnen, data), [data]);
   useEffect(() => {
-    const synced = calculateMonthlyBudget(data, t);
+    const synced = calculateMonthlyBudget(data, t, { ueberDrittel: wohn.ueberDrittel && !wohn.mitPartner });
     setBudget(synced);
-  }, [data, t]);
+  }, [data, t, wohn]);
 
   // Regional-KK: Prämie der Wohngemeinde vs. Schweizer Schnitt (BAG) — neben dem
   // BFS-Ausgaben-Richtwert eine zweite, klar gekennzeichnete KK-Tatsache.
@@ -73,11 +75,11 @@ export const BudgetSync = ({ palette, t, data, isDarkMode, _onUpdate, onImport }
   // Shared styles
   const lineStyle = {
     display: 'flex', justifyContent: 'space-between', alignItems: 'baseline',
-    padding: '5px 0', fontSize: text.sm, lineHeight: leading.normal
+    padding: '4px 0', fontSize: text.sm, lineHeight: leading.normal
   };
   const itemLineStyle = {
     // shorthand-only padding (avoid mixing padding + paddingLeft → React rerender warning)
-    ...lineStyle, padding: '5px 0 5px 16px', color: palette.mid, fontSize: text.sm
+    ...lineStyle, padding: '4px 0 4px 16px', color: palette.mid, fontSize: text.sm
   };
   const emptyValueStyle = { color: palette.soft, fontStyle: 'italic', fontSize: text.sm };
   const separatorStyle = {
@@ -85,7 +87,7 @@ export const BudgetSync = ({ palette, t, data, isDarkMode, _onUpdate, onImport }
   };
   const groupHeaderStyle = {
     // shorthand-only padding (top 10 / bottom 5) — no padding + paddingTop mix
-    ...lineStyle, fontWeight: weight.semi, padding: '10px 0 5px'
+    ...lineStyle, fontWeight: weight.semi, padding: '12px 0 4px'
   };
 
   // Compute group totals
@@ -159,8 +161,9 @@ export const BudgetSync = ({ palette, t, data, isDarkMode, _onUpdate, onImport }
   const infoLabel = (key, label) => React.createElement('button', {
     type: 'button', onClick: () => toggleInfo(key), 'aria-expanded': openInfo.has(key),
     style: {
-      background: 'none', border: 'none', padding: 0, font: 'inherit', color: 'inherit',
-      cursor: 'pointer', textAlign: 'left', display: 'inline-flex', alignItems: 'baseline', gap: '5px'
+      // Kapitel 3 Gestaltung B (09.11.2026): Tippfläche 44 px, ohne die Zeile höher zu machen (Rand ±10 px).
+      background: 'none', border: 'none', padding: '10px 0', margin: '-10px 0', minHeight: '44px', font: 'inherit', color: 'inherit',
+      cursor: 'pointer', textAlign: 'left', display: 'inline-flex', alignItems: 'center', gap: '4px'
     }
   },
     React.createElement('span', { 'aria-hidden': true, style: { color: palette.soft, fontSize: text.xs } },
@@ -173,7 +176,7 @@ export const BudgetSync = ({ palette, t, data, isDarkMode, _onUpdate, onImport }
   const renderBenchmarkLine = (avg, key, groupLevel) => React.createElement('div', {
     key: 'bm-' + key,
     style: {
-      paddingLeft: groupLevel ? '0' : '16px', paddingBottom: '6px',
+      paddingLeft: groupLevel ? '0' : '16px', paddingBottom: '8px',
       fontSize: text.sm, color: palette.soft, lineHeight: leading.normal
     }
   }, t('budgetSync.benchmark', { amount: formatCHF(avg * mult) }));
@@ -185,7 +188,7 @@ export const BudgetSync = ({ palette, t, data, isDarkMode, _onUpdate, onImport }
   const renderTrendLine = (index, key, groupLevel) => React.createElement('div', {
     key: 'tr-' + key,
     style: {
-      paddingLeft: groupLevel ? '0' : '16px', paddingBottom: '6px',
+      paddingLeft: groupLevel ? '0' : '16px', paddingBottom: '8px',
       fontSize: text.sm, color: palette.soft, lineHeight: leading.normal
     }
   }, t('budgetSync.priceTrend', { pct: fmtTrend(index - 100), general: generalTrend }));
@@ -203,13 +206,13 @@ export const BudgetSync = ({ palette, t, data, isDarkMode, _onUpdate, onImport }
         info ? infoLabel(item.key, item.label) : React.createElement('span', null, item.label),
         isEmpty
           ? React.createElement('span', { style: emptyValueStyle }, '—')
-          : React.createElement('span', null, formatCHF(item.value * mult))
+          : React.createElement('span', { style: { whiteSpace: 'nowrap', flexShrink: 0 } }, formatCHF(item.value * mult))
       ),
       open && bm && renderBenchmarkLine(bm, item.key),
       open && trend && renderTrendLine(trend, item.key),
       // Regional-KK-Barometer (BAG-Prämie) — nur im KK-Feld, klar getrennt vom BFS-Ausgaben-Richtwert
       open && item.key === 'healthInsurance' && kkComparison && React.createElement('div',
-        { key: 'kk-baro', style: { paddingLeft: '16px', paddingBottom: '6px' } },
+        { key: 'kk-baro', style: { paddingLeft: '16px', paddingBottom: '8px' } },
         React.createElement(RegionalBarometer, { palette, t, comparison: kkComparison, userValue: budget.expenses.healthInsurance || null, kind: 'premium' })
       ),
       // Regional-Miete-Barometer (BFS, size-matched) — nur im Miet-Feld.
@@ -222,17 +225,17 @@ export const BudgetSync = ({ palette, t, data, isDarkMode, _onUpdate, onImport }
       // im Versicherungs-Instrument. Und ohne `thresholdValue` fehlte das Drittel-„!",
       // das die beiden anderen Orte zeigen.
       open && rentBaro && React.createElement('div',
-        { key: 'rent-baro', style: { paddingLeft: '16px', paddingBottom: '6px' } },
-        React.createElement(RegionalBarometer, {
-          palette, t, comparison: rentComparison,
-          userValue: budget.expenses.rent || null, kind: 'rent',
-          fillColor: bereichFillColor('wohnen', isDarkMode),
-          // Drittel-Faustregel als Betrag — nur mit Einkommen bestimmbar, nie geraten.
-          thresholdValue: budget.income > 0 ? Math.round(budget.income / 3) : 0,
-          // Das Budget hat keine Nachbarzeile → die Überschreitung braucht hier den
-          // sichtbaren Satz (in MietVergleich trägt ihn `rentShareGuide`).
-          showThresholdText: true,
-        }),
+        { key: 'rent-baro', style: { paddingLeft: '16px', paddingBottom: '8px' } },
+        // Bauplan Wohnen (18.11.2026): dasselbe Vergleichshaus wie im Kapitel, mittel, mit der Budget-Miete und dem
+        // Kanton der Wohngemeinde. Das Drittel trägt nur das Drittel-Haus der Gruppe «Wohnen» (jedes Bild einmal).
+        (() => {
+          const miete = budget.expenses.rent || 0;
+          const ml = { kanton: userCanton, netto: miete, vergleich: rentComparison, lage: lageZurRegion(miete, rentComparison.regional) };
+          return React.createElement('div', { 'data-teil': 'budget-vergleichshaus' },
+            React.createElement('div', { style: { width: INSTRUMENT_GROESSE.mittel + 'px' } },
+              React.createElement(Vergleichshaus, { palette, lage: ml, fuell: bereichFillColor('wohnen', isDarkMode), groesse: 'mittel' })),
+            React.createElement(MieteSaetze, { palette, t, ml }));
+        })(),
         // Mietzinsbeiträge-Hinweis (analog IPV) — kantonal/kommunal, würdevoll
         React.createElement(MietzinsHinweis, { palette, t, canton: userCanton })
       )
@@ -258,15 +261,30 @@ export const BudgetSync = ({ palette, t, data, isDarkMode, _onUpdate, onImport }
       // Group header with label, total, and quiet percentage
       React.createElement('div', { style: groupHeaderStyle },
         info ? infoLabel(group.key, groupLabel) : React.createElement('span', null, groupLabel),
-        React.createElement('span', { style: { display: 'flex', alignItems: 'baseline', gap: space.sm } },
+        React.createElement('span', { style: { display: 'flex', alignItems: 'baseline', gap: space.sm, flexShrink: 0 } },
           group.total > 0
-            ? React.createElement('span', null, formatCHF(group.total * mult))
+            // Gestaltung C: der Betrag bricht nie um («CHF / 609»), der Name darf zweizeilig werden.
+            ? React.createElement('span', { style: { whiteSpace: 'nowrap' } }, formatCHF(group.total * mult))
             : React.createElement('span', { style: emptyValueStyle }, '—'),
           pct && React.createElement('span', {
             style: { fontSize: text.sm, color: palette.soft, fontWeight: weight.normal, minWidth: '28px', textAlign: 'right' }
           }, pct)
         )
       ),
+      // Wohnen: das Drittel-Haus (Spiegel Werkzeug, mittel 128), aufgeklappt. Der Anteil ist derselbe wie die
+      // Prozentzahl daneben: allein (Haushalt = eigene Einnahmen) und seit dem Partner-Haus (11.11.2026) auch mit
+      // Partner/in, zwei Erwachsenen, netto (beide rechnen haushaltsEinnahmen). Wo das Haus ohne Urteil bleibt
+      // (`mitPartner`: weitere Erwachsene, brutto, Feld leer), kein Haus — sonst stünden zwei Zahlen da.
+      open && group.key === 'housing' && wohn.anteil != null && !wohn.mitPartner && React.createElement('div', {
+        'data-teil': 'budget-drittel-haus', style: { display: 'flex', gap: space.md + 'px', alignItems: 'flex-end', padding: '4px 0 ' + space.sm + 'px' },
+      },
+        React.createElement('div', { style: { width: INSTRUMENT_GROESSE.mittel + 'px', flexShrink: 0 } },
+          React.createElement(DrittelHaus, { palette, anteil: wohn.anteil, ueberDrittel: wohn.ueberDrittel, mitPartner: false, brutto: wohn.brutto, fuell: bereichFillColor('wohnen', isDarkMode), groesse: 'mittel' })),
+        React.createElement('div', { style: { fontSize: text.xs, color: palette.mid, lineHeight: leading.normal } },
+          t(wohn.ueberDrittel ? 'wohnenInstrument.mehrAlsDrittel' : 'wohnenInstrument.faustregel'))
+      ),
+      // Bauplan Wohnen (18.11.2026, drei Fragen): der BFS-Richtwert hat kein eigenes Bild mehr (bis dahin zwei Häuser);
+      // der Richtwert-Satz mit Quelle bleibt darunter.
       // BFS group-level benchmark (e.g. Housing, Mobility) — only when expanded
       open && groupBm && renderBenchmarkLine(groupBm, group.key, true),
       // BFS group-level price trend since the index base (e.g. Housing +14%)
@@ -282,7 +300,7 @@ export const BudgetSync = ({ palette, t, data, isDarkMode, _onUpdate, onImport }
 
   return React.createElement('div', null, React.createElement('div', {
     style: {
-      background: palette.surface, padding: '20px', borderRadius: radius.sm,
+      background: palette.surface, padding: '24px', borderRadius: radius.lg,
       border: '1px solid ' + palette.border, maxWidth: '520px',
       boxShadow: shadow.sm
     }
@@ -310,7 +328,7 @@ export const BudgetSync = ({ palette, t, data, isDarkMode, _onUpdate, onImport }
     // === Empty state guidance (only when no income) ===
     budget.income <= 0 && React.createElement('div', {
       style: {
-        padding: '12px 14px', background: palette.up, borderRadius: radius.sm,
+        padding: '12px 16px', background: palette.up, borderRadius: radius.md,
         fontSize: text.sm, lineHeight: '1.6', color: palette.mid, marginBottom: '12px'
       }
     }, t('budgetSync.emptyStateGuide')),
@@ -321,7 +339,7 @@ export const BudgetSync = ({ palette, t, data, isDarkMode, _onUpdate, onImport }
     },
       React.createElement('button', {
         type: 'button', onClick: toggleAllInfo, 'aria-expanded': anyInfoOpen,
-        style: { ...knopfStil(palette, 'leise'), fontSize: text.xs, gap: '5px' }
+        style: { ...knopfStil(palette, 'leise'), fontSize: text.xs, gap: '4px' }
       },
         React.createElement('span', { 'aria-hidden': true }, aufklappZeichen(anyInfoOpen)),
         t('budgetSync.infoToggle')
@@ -367,7 +385,7 @@ export const BudgetSync = ({ palette, t, data, isDarkMode, _onUpdate, onImport }
     // === Available line ===
     React.createElement('div', {
       style: {
-        ...lineStyle, fontWeight: weight.semi, fontSize: text.sm, padding: '8px 0 5px'
+        ...lineStyle, fontWeight: weight.semi, fontSize: text.sm, padding: '8px 0 4px'
       }
     },
       React.createElement('span', null,
@@ -381,14 +399,14 @@ export const BudgetSync = ({ palette, t, data, isDarkMode, _onUpdate, onImport }
         }, formatCHF(budget.remaining * mult))
     ),
     budget.bruttoDabei && React.createElement('div', {
-      style: { fontSize: text.sm, color: palette.mid, lineHeight: leading.normal, paddingBottom: '5px' }
+      style: { fontSize: text.sm, color: palette.mid, lineHeight: leading.normal, paddingBottom: '4px' }
     }, t('budgetSync.availableNeedsNetto')),
 
     // === SKOS household orientation (collapsible, default closed) ===
     skosShown && React.createElement('div', {
       style: {
-        marginTop: '12px', padding: '10px 14px', background: palette.up,
-        borderRadius: radius.sm, fontSize: text.sm, lineHeight: '1.6', color: palette.mid,
+        marginTop: '12px', padding: '12px 16px', background: palette.up,
+        borderRadius: radius.md, fontSize: text.sm, lineHeight: '1.6', color: palette.mid,
       }
     },
       React.createElement('button', {
@@ -396,7 +414,7 @@ export const BudgetSync = ({ palette, t, data, isDarkMode, _onUpdate, onImport }
         style: {
           background: 'none', border: 'none', padding: 0, cursor: 'pointer', color: palette.mid,
           fontSize: text.sm, font: 'inherit', display: 'inline-flex', alignItems: 'baseline',
-          gap: '5px', textAlign: 'left'
+          gap: '4px', textAlign: 'left'
         }
       },
         React.createElement('span', { 'aria-hidden': true, style: { color: palette.soft, fontSize: text.xs } },
@@ -447,7 +465,7 @@ export const BudgetSync = ({ palette, t, data, isDarkMode, _onUpdate, onImport }
       budget.recommendations.map((rec, idx) => React.createElement('div', {
         key: idx,
         style: {
-          padding: '10px 12px', background: palette.up, borderRadius: radius.sm,
+          padding: '12px 12px', background: palette.up, borderRadius: radius.md,
           fontSize: text.sm, lineHeight: '1.6', color: palette.mid,
           marginBottom: idx < budget.recommendations.length - 1 ? '6px' : 0
         }
@@ -461,7 +479,7 @@ export const BudgetSync = ({ palette, t, data, isDarkMode, _onUpdate, onImport }
     // === Empty fields note ===
     emptyCount > 0 && React.createElement('div', {
       style: {
-        marginTop: '14px', fontSize: text.sm, color: palette.soft, lineHeight: leading.normal
+        marginTop: '16px', fontSize: text.sm, color: palette.soft, lineHeight: leading.normal
       }
     }, emptyCount === 1
       ? t('budgetSync.emptyNoteSingle')
@@ -477,7 +495,7 @@ export const BudgetSync = ({ palette, t, data, isDarkMode, _onUpdate, onImport }
       React.createElement('button', {
         onClick: () => setShowAnnual(!showAnnual),
         style: {
-          ...auswahlStil(palette, showAnnual), flex: 1, padding: '9px', fontSize: text.sm,
+          ...auswahlStil(palette, showAnnual), flex: 1, padding: '8px', fontSize: text.sm,
           fontWeight: showAnnual ? '600' : '400'
         }
       }, hinweisZeichen(), showAnnual ? t('budgetSync.title') : t('budgetSync.annualView')),
@@ -498,7 +516,7 @@ export const BudgetSync = ({ palette, t, data, isDarkMode, _onUpdate, onImport }
     // === Auto-update note ===
     React.createElement('div', {
       style: {
-        marginTop: '10px', fontSize: text.xs, color: palette.soft, lineHeight: '1.4'
+        marginTop: '12px', fontSize: text.xs, color: palette.soft, lineHeight: '1.4'
       }
     }, hinweisZeichen(), React.createElement(GlossarText, { palette, t }, t('budgetSync.autoUpdateNote'))),
 
@@ -513,7 +531,7 @@ export const BudgetSync = ({ palette, t, data, isDarkMode, _onUpdate, onImport }
     // === Teil «CSV importieren» (F7-L7) — Sprungmarke für #/budget ===
     onImport && React.createElement('section', {
       id: BUDGET_IMPORT_ANKER, 'aria-labelledby': BUDGET_IMPORT_ANKER + '-titel',
-      style: { marginTop: space.xl + 'px', scrollMarginTop: 'var(--mp-sprungabstand)' },
+      style: { marginTop: space['2xl'] + 'px', scrollMarginTop: 'var(--mp-sprungabstand)' },
     }, React.createElement(BudgetImport, { palette, t, currentBudget: data.finanzen || {}, onImport }))
   );
 };

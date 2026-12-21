@@ -1,4 +1,4 @@
-// Prämienverbilligung (IPV) Kanton Freiburg — amtliches Stufenmodell, Jahr 2026 (K31).
+// Prämienverbilligung (IPV) Kanton Freiburg — amtliches Stufenmodell, Jahre 2026 und 2027 (K31).
 // Eigenes Modul im Register IPV_MODULE (config/cantonalData.js), auf dem gemeinsamen Rahmen
 // (config/kantonsModell.js).
 //
@@ -23,6 +23,22 @@
 //   [5] EDI-Verordnung über die Durchschnittsprämien 2026 (EL), Anhang Ziff. 2: FR Region 1
 //       7'332 / 5'352 / 1'752, Region 2 6'756 / 4'968 / 1'596 im Jahr. Nur Gegenprobe: 93 % davon
 //       durch 12, aufgerundet, ergibt genau die Monatsbeträge in [3] (ORP Art. 6 al. 3).
+//   [6] ECAS, «Mémento concernant la réduction des primes d'assurance-maladie 2027» (6 S., PDF erstellt
+//       20.11.2026, Fusszeile weiter «06.2023/ECAS»), verlinkt als «Mémento 2027» auf
+//       https://www.ecasfr.ch/fr/Assurances/Reduction-des-primes-d-assurance-maladie/Reduction-des-primes-d-assurance-maladie.html,
+//       Datei https://assets.caisseavsfr.ch/Htdocs/Files/v/4f6bfbf50f1010b816ac65b074846a93413131691801f20d6a7859c42570fc87.pdf/memento_rpi_f_2027.pdf
+//       (gelesen 29.11.2026, curl von diesem Rechner). Ziff. 8.1: «La prime moyenne 2027 est fixée comme il suit
+//       … région 1 (district de la Sarine) : CHF 596.-- par mois pour un adulte, CHF 436.-- … jeune adulte âgé
+//       de 19 à 25 ans et CHF 142.-- … enfant» · «région 2 (districts de la Broye, de la Glâne, de la Gruyère,
+//       du Lac, de la Singine et de la Veveyse) : CHF 547.-- … CHF 403.-- … CHF 130.--». Alles Übrige ist
+//       zeichengleich mit [3] (Textvergleich 29.11.2026): Grenzen-Tabelle Ziff. 1 (37'000 / 57'400 … / 65'000 …),
+//       x − 2 Jahre, 5 % der fortune imposable, Ausschluss 150'000 / 250'000, Frist «au plus tard le 31 août»,
+//       Kinder mindestens 80 %, Beispiel Ziff. 8 (33.33 % → 35.71 %), Stufentabelle Ziff. 12.1 (60 Stufen).
+//       ⚠️ Ziff. 8 beginnt 2027 mit «Pour 2025, la réduction est calculée …» (2026: «Pour 2026») — ein
+//       Übertragungsfehler im Satz über die Methode; die Prämien selbst stehen eindeutig unter «La prime moyenne
+//       2027». Die ORP [1] hat am 29.11.2026 keine künftige Version (BDLF-API: aktuell «en vigueur depuis le
+//       01.01.2024», keine future_versions), die LALAMal [2] ebenso nicht — Art. 2–7a und Annexe 1 gelten 2027.
+//       Gegenprobe gegen die EDI-Durchschnittsprämien 2027 (wie [5] für 2026): nicht gemacht.
 //
 // DAS MODELL IN EINEM SATZ
 // Wer mit dem massgebenden Einkommen unter der Grenze seines Haushalts liegt, erhält einen
@@ -97,6 +113,7 @@ import {
 import { getRegion } from '../data/praemienRegionen.js';
 
 // Werte 2026. Beträge in CHF.
+// Ab 2027 auch IPV_FR_2027 (unten); welches Jahr gilt, entscheidet frWerte() nach dem Kalenderjahr.
 export const IPV_FR = {
   jahr: 2026,
   // Art. 5 al. 1 [1]: «période fiscale qui précède de deux ans … (année x – 2 ans)».
@@ -143,6 +160,27 @@ export const IPV_FR = {
   frist: { monat: 8, tag: 31 },
 };
 
+// Werte 2027 aus [6]. Geändert haben nur die Durchschnittsprämien; Grenzen, Ausschluss, Vermögensanteil,
+// Kindersatz, Stufen und Frist nennt [6] für 2027 wortgleich (siehe Kopf).
+export const IPV_FR_2027 = {
+  ...IPV_FR,
+  jahr: 2027,
+  // [6] Ziff. 8.1 «La prime moyenne 2027»: Region 1 596 / 436 / 142, Region 2 547 / 403 / 130 im Monat
+  // (2026: 569 / 415 / 136 und 524 / 386 / 124).
+  durchschnittspraemie: {
+    1: { e: 596, j: 436, k: 142 },
+    2: { e: 547, j: 403, k: 130 },
+  },
+};
+
+// Werte je Anspruchsjahr, gewählt nach dem Kalenderjahr (Muster wie IPV_SZ_JAHRE). Fehlt ein Jahr, rechnet die
+// App nicht — der Jahres-Riegel. Für 2028 also wieder: erst eintragen, wenn die ECAS das Mémento publiziert hat.
+export const IPV_FR_JAHRE = { 2026: IPV_FR, 2027: IPV_FR_2027 };
+
+export function frWerte(jahr = new Date().getFullYear()) {
+  return IPV_FR_JAHRE[jahr] || null;
+}
+
 // Prämienregion. [3] Ziff. 8.1: Region 1 = «district de la Sarine», Region 2 = «districts de la
 // Broye, de la Glâne, de la Gruyère, du Lac, de la Singine et de la Veveyse». Abgeglichen am
 // 28.09.2026 gegen das Amtliche Gemeindeverzeichnis des BFS (Stand 01.01.2026): alle 25 Gemeinden
@@ -160,8 +198,8 @@ export function frRegion(bfsNr) {
 }
 
 // Die Einkommensgrenze des Haushalts, Art. 3 al. 1/2 [1].
-export function frGrenze({ kinderZahl = 0, paar = false }) {
-  const g = IPV_FR.grenze;
+export function frGrenze({ kinderZahl = 0, paar = false, werte = IPV_FR }) {
+  const g = werte.grenze;
   const basis = paar ? g.paar : (kinderZahl > 0 ? g.alleinMitKind : g.alleinOhneKind);
   return basis + g.jeKind * kinderZahl;
 }
@@ -174,26 +212,26 @@ export function frAbstand(me, grenze) {
 
 // Der Satz in Prozent aus der Tabelle, Annexe 1 [1]. `null` = kein Anspruch (Einkommen nicht
 // unter der Grenze).
-export function frSatz(me, grenze) {
+export function frSatz(me, grenze, werte = IPV_FR) {
   if (!(me < grenze)) return null;
   const abstand = frAbstand(me, grenze);
-  let satz = IPV_FR.stufen[0][1];
-  for (const [ab, s] of IPV_FR.stufen) if (abstand >= ab) satz = s;
+  let satz = werte.stufen[0][1];
+  for (const [ab, s] of werte.stufen) if (abstand >= ab) satz = s;
   return satz;
 }
 
 // Die Rechnung selbst — ohne App-Daten, damit die Tests sie gegen das amtliche Beispiel prüfen
 // können. `paar` ist nur für diesen Test da (das Beispiel ist ein Ehepaar); die App ruft die
 // Rechnung immer mit einer erwachsenen Person auf.
-// Liefert Jahresbeträge in CHF, ungerundet.
-export function ipvFreiburgRechnen({ region, kinderZahl = 0, me, paar = false }) {
-  const p = IPV_FR;
+// Liefert Jahresbeträge in CHF, ungerundet. `werte`: Datensatz des Anspruchsjahres (Vorgabe 2026).
+export function ipvFreiburgRechnen({ region, kinderZahl = 0, me, paar = false, werte = IPV_FR }) {
+  const p = werte;
   const dp = p.durchschnittspraemie[region];
   const erwachsene = paar ? 2 : 1;
-  const grenze = frGrenze({ kinderZahl, paar });
+  const grenze = frGrenze({ kinderZahl, paar, werte: p });
   // me nie negativ: ein negatives Einkommen liegt 100 % unter der Grenze — oberste Stufe.
   const me0 = Math.max(0, me);
-  const satz = frSatz(me0, grenze);
+  const satz = frSatz(me0, grenze, p);
   // Vergleichsgrösse «höchstens möglich»: die oberste Stufe (65 %) bzw. 80 % für Kinder —
   // nicht die ganze Durchschnittsprämie, die Freiburg nie ganz verbilligt.
   const hoechstsatz = p.stufen[p.stufen.length - 1][1];
@@ -227,9 +265,12 @@ const NICHT_GANZJAEHRIG_MINDERJAEHRIG = (alter) => alter.some((a) => a >= 18);
 export function ipvFreiburg(data, hh, ipvData, youngAdultsCount, orientierung, lookupPLZ) {
   const b = data.basis || {};
   const f = data.finanzen || {};
-  const jahr = IPV_FR.jahr;
-  // Die Durchschnittsprämien ändern jährlich ([3] Ziff. 8.1). Das Mémento 2027 war am 28.09.2026
-  // auf der Seite der ECAS noch nicht publiziert — ab dem 01.01. des Folgejahres keine Zahl.
+  // Die Durchschnittsprämien ändern jährlich ([3] Ziff. 8.1). Anspruchsjahr = laufendes Kalenderjahr
+  // (frWerte); 2027 seit 29.11.2026 eingetragen ([6]). Für ein Jahr ohne Eintrag keine Zahl.
+  const p = frWerte();
+  if (!p) return orientierung('jahr');
+  const jahr = p.jahr;
+  // Zweite Sicherung, falls je ein Datensatz eines vergangenen Jahres hereingereicht wird.
   if (jahrVorbei(jahr)) return orientierung('jahr');
   if (mehrereErwachsene(hh, b)) return orientierung('haushalt');
   // ORP Art. 3 al. 3 lit. b/c [1]: junge Erwachsene «jusqu'à l'année de ses 25 ans»; Mémento
@@ -250,7 +291,7 @@ export function ipvFreiburg(data, hh, ipvData, youngAdultsCount, orientierung, l
   const vermoegen = vermoegenSumme(f);
   // Art. 4 al. 1 lit. a [1]: über 250'000 steuerbarem Vermögen kein Anspruch. Die App kennt nur
   // die erfassten Posten, nicht das steuerbare Vermögen — darum Orientierung statt «kein Anspruch».
-  if (vermoegen > IPV_FR.ausschluss.vermoegen) return orientierung('vermoegen');
+  if (vermoegen > p.ausschluss.vermoegen) return orientierung('vermoegen');
   // Ein negatives Einkommen ist ein Vertipper und ergäbe sonst die oberste Stufe (wie BE).
   if (rohesEinkommenJahr(f) < 0) return orientierung('einkommenNegativ');
 
@@ -260,10 +301,10 @@ export function ipvFreiburg(data, hh, ipvData, youngAdultsCount, orientierung, l
   // prévoyance individuelle liée (3e pilier a)») — sie wird also unbedingt aufgerechnet und steckt
   // im Nettoeinkommen der App schon: Regel `voll`.
   const einkommen = einkommenJahr(f, SAEULE_3A.voll);
-  const me = einkommen + IPV_FR.vermoegenAnteil * vermoegen;
+  const me = einkommen + p.vermoegenAnteil * vermoegen;
 
-  const r = ipvFreiburgRechnen({ region, kinderZahl, me });
-  const basisjahr = jahr - IPV_FR.basisjahrAbstand;
+  const r = ipvFreiburgRechnen({ region, kinderZahl, me, werte: p });
+  const basisjahr = jahr - p.basisjahrAbstand;
   // Die Grenze ist amtlich als Zahl publiziert ([3] Ziff. 1) — darum zeigt die Anzeige sie.
   const cantonData = { ...ipvData, maxIncome: r.grenze };
   const gemeinsam = {
@@ -271,8 +312,8 @@ export function ipvFreiburg(data, hh, ipvData, youngAdultsCount, orientierung, l
   };
   // Art. 4 al. 1 lit. a [1]: über 150'000 Nettoeinkommen kein Anspruch. Greift nur, wo die
   // Haushaltsgrenze selbst darüber liegt (ab acht Kindern) — sonst ist die Grenze tiefer.
-  if (einkommen > IPV_FR.ausschluss.einkommen) {
-    return ergebnisOhneAnspruch({ ...gemeinsam, noteKey: 'ipv.incomeAboveLimit', noteParams: { value: IPV_FR.ausschluss.einkommen } });
+  if (einkommen > p.ausschluss.einkommen) {
+    return ergebnisOhneAnspruch({ ...gemeinsam, noteKey: 'ipv.incomeAboveLimit', noteParams: { value: p.ausschluss.einkommen } });
   }
   if (r.satz === null) {
     return ergebnisOhneAnspruch({ ...gemeinsam, noteKey: 'ipv.frKeinAnspruch', noteParams: { value: r.grenze } });

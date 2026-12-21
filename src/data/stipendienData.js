@@ -7,7 +7,11 @@
 
 import { ergebnis, fehlendeAngaben, ERGEBNIS_ART } from './ergebnisArt.js';
 
-export const STIPENDIEN_DATA_VERSION = '2026-06';
+// Links geprüft am 29.11.2026: 29 von 33 erreichbar (HTTP 200, Titel bzw. Überschrift passt zum Thema).
+// Die übrigen 4 antworten curl mit 403 und einer Cloudflare-Prüfseite («Just a moment…» bzw. «Security check»).
+// Sie sind nicht als tot gewertet, aber auch nicht inhaltlich geprüft: edkOverview, edkCantonalOffices,
+// BL (baselland.ch) und fundraiso. Keine Weiterleitung auf eine andere Seite. Kein Jahreswert, darum kein Stempel 2027.
+export const STIPENDIEN_DATA_VERSION = '2026-11';
 
 // Offizielle, stabile Top-Quellen (kantonsübergreifend)
 export const STIPENDIEN_OFFICIAL = {
@@ -71,12 +75,12 @@ export const STIPENDIEN_PRIVATE = [
   },
   {
     id: 'culturalpromotion',
-    url: 'https://www.culturalpromotion.ch',
+    url: 'https://www.kulturfoerderung.ch/de/', // Gruppe D (11.11.2026): culturalpromotion.ch leitet hierher um
     cost: 'free',     // Bundesamt für Kultur + Migros-Kulturprozent
   },
   {
     id: 'fundraiso',
-    url: 'https://www.fundraiso.ch',
+    url: 'https://www.fundraiso.ch/de', // Gruppe D: leitet auf /de um
     cost: 'freemium', // Basis gratis, Pro CHF 290/Jahr
   },
   {

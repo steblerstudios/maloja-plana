@@ -180,6 +180,12 @@ export function ipvUri(data, hh, ipvData, youngAdultsCount, orientierung) {
   // Der Regierungsrat legt die Steuerungsgrössen jährlich fest (Art. 4 Abs. 2, Art. 5 [1]);
   // für 2026 geschah das im Dezember 2025 [2]. Werte 2027 waren am 28.09.2026 weder auf der
   // SVS-Seite noch als Medienmitteilung publiziert. Ab dem 01.01. des Folgejahres keine Zahl.
+  // ⟨2027 geprüft am 29.11.2026: weiter nicht publiziert. RB 20.2213 ohne künftige Version
+  // (https://rechtsbuch.ur.ch/api/de/texts_of_law/20.2213/show_as_json); SVS-Seite
+  // https://www.svsuri.ch/dienstleistungen/pr%C3%A4mienverbilligung-ipv führt nur Antrag und
+  // Rechenblatt 2026, «…Berechnungsformular_2027.xlsx» → 404; keine Medienmitteilung 2027
+  // gefunden (die zu 2026 kam am 18.12.2025). Es fehlen alle Steuerungsgrössen 2027:
+  // Richtprämien, Selbstbehalt, Vermögensanteil, Obergrenze mittleres PV-Einkommen.⟩
   if (jahrVorbei(jahr)) return orientierung('jahr');
   if (mehrereErwachsene(hh, b)) return orientierung('haushalt');
   // Alter: Art. 5 [1] nennt «Erwachsene (26 Jahre und älter)», aber keinen Stichtag für das

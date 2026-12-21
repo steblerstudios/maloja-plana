@@ -17,8 +17,11 @@ import { getCantonName } from './config/cantonalData.js';
 import { pruefeStundenlohn, kantonHatMindestlohn, WAGECLAIM_BEREIT } from './data/lohnCheck.js';
 import { getLohnKontrollstelle, nennbareKontrollstelle } from './data/lohnRechtsstellen.js';
 import { escapeHtml as esc } from './utils/helpers.js';
+import { htmlSprache } from './utils/htmlSprache.js';
 import { zahl } from './utils/geld.js';
 import { plusTage, heuteIso } from './utils/fristen.js';
+import { kvgKuendigungsTermin } from './utils/festeFristen.js';
+import { mitEchtenBetraegen } from './utils/geld.js';
 
 // ─── Fristen (Tage) ───────────────────────────────────────
 // (a) wageClaim/Mindestlohn: 30 Tage — keine gesetzliche Antwortfrist, Lohnkorrektur
@@ -192,7 +195,8 @@ export function getLetterTemplates(t, data) {
       title: t('briefe.kkReklamation.title'),
       description: t('briefe.kkReklamation.description'),
       icon: 'health',
-      legalRef: 'ATSG Art. 52',
+      // Gruppe B L6 (11.11.2026): erst eine Verfügung (ATSG Art. 49, 51), dann die Einsprache (Art. 52).
+      legalRef: 'ATSG Art. 49, 51',
       chapter: 'versicherungen',
     },
     {
@@ -325,16 +329,28 @@ export function getLetterTemplates(t, data) {
 
 // ─── Field extraction helpers ─────────────────────────────
 
-function getLeaseTerminationFields(data, t) {
+// Briefe-Prüfung 29.11.2026: Wohnung und Vermieterschaft sind im Briefgenerator prüf- und
+// änderbar (BRIEF_ANGABEN.leaseTermination). Grund: die App kennt nur EINE Adresse — wer im
+// Umzug-Ablauf schon die neue erfasst hat, kündigte sonst die neue Wohnung. Steht der Schlüssel
+// in den Angaben, gilt er (leer → «[bitte ergänzen]»); fehlt er, gilt das Profil wie bisher.
+function angabeOderProfil(angaben, key, profil) {
+  if (angaben && typeof angaben === 'object' && Object.prototype.hasOwnProperty.call(angaben, key)) {
+    return String(angaben[key] == null ? '' : angaben[key]).trim();
+  }
+  return String(profil || '').trim();
+}
+
+function getLeaseTerminationFields(data, t, angaben) {
+  const mietobjekt = angabeOderProfil(angaben, 'mietobjekt', data.wohnen?.address);
   return {
     sender: senderBlock(data),
     recipient: recipientPlaceholder(t),
     // Vermieter/Verwaltung aus dem Kapitel «Wohnen» — nicht zweimal eingeben. Die Adresse der
     // Verwaltung ist dort nicht erfasst und bleibt als Lücke markiert, wie beim Versicherer.
-    landlord: String(data.wohnen?.landlord || '').trim(),
+    landlord: angabeOderProfil(angaben, 'vermieter', data.wohnen?.landlord),
     // Klartext, nicht esc(): der Wert wird in body2 über esc(t(…, { address })) genau einmal
     // escaped. Vorher doppelt → «Meier &amp; Co» stand als «&amp;amp;» im Brief (Voll-Review 15.09.2026).
-    objectAddress: data.wohnen?.address ? data.wohnen.address : t('briefe.fillIn'),
+    objectAddress: mietobjekt || t('briefe.fillIn'),
     city: data.wohnen?.city || '',
     filled: {
       name: !!getFullName(data.basis),
@@ -350,6 +366,7 @@ function getTaxExtensionFields(data, t) {
     recipient: recipientPlaceholder(t),
     taxYear: year - 1,
     canton: data.basis?.canton || data.wohnen?.canton || '',
+    city: data.wohnen?.city || '', // «Ort, Datum» (Bugsuche B-14)
     filled: {
       name: !!getFullName(data.basis),
       address: !!data.wohnen?.address,
@@ -365,6 +382,7 @@ function getInsuranceSwitchFields(data, t) {
     // Bewusst NICHT kkCardNumber (Versichertenkarten-Nr. ≠ Policennummer) — sonst stünde
     // im ausgehenden Kündigungsbrief eine falsche Referenz. Ohne echtes Policennummer-Feld leer.
     policyNumber: data.versicherungen?.policyNumber || '',
+    city: data.wohnen?.city || '', // «Ort, Datum» (Bugsuche B-14)
     filled: {
       name: !!getFullName(data.basis),
       insurer: !!data.versicherungen?.kkInsurer,
@@ -389,6 +407,8 @@ const LETTER_CSS = `
   .body-text { margin-bottom: 6mm; }
   .body-text p { margin-bottom: 4mm; }
   .signature { margin-top: 15mm; }
+  .zustimmung { margin-top: 12mm; font-size: 10pt; }
+  .zustimmung-linie { margin-top: 14mm; border-top: 1px solid #000; padding-top: 1mm; width: 80mm; font-size: 9pt; }
   .legal-note { margin-top: 10mm; font-size: 9pt; color: #666; border-top: 1px solid #ddd; padding-top: 4mm; }
   .fill-hint { background: #FFFDE7; padding: 2px 6px; border-radius: 3px; font-style: italic; }
   /* Die legal-note ist ein Wegweiser für die NUTZERIN, nicht für den Empfänger — sie
@@ -407,7 +427,7 @@ const LETTER_CSS = `
 
 function wrapLetter(content, t) {
   return `<!DOCTYPE html>
-<html lang="de">
+<html lang="${htmlSprache(t)}">
 <head><meta charset="utf-8"><title>${esc(t('briefe.title'))}</title>
 <style>${LETTER_CSS}</style></head>
 <body>${content}</body></html>`;
@@ -417,8 +437,14 @@ function fillHint(t) {
   return `<span class="fill-hint">${esc(t('briefe.fillIn'))}</span>`;
 }
 
-function generateLeaseTermination(data, t) {
-  const f = getLeaseTerminationFields(data, t);
+// Gruppe B L1 (11.11.2026): Familienwohnung — ohne Zustimmung der Ehegattin, des Ehegatten oder der eingetragenen Person
+// ist die Kündigung nichtig (OR Art. 266m, 266o). Die zweite Unterschrift fehlt nur, wenn der Zivilstand eine Ehe oder
+// eingetragene Partnerschaft ausschliesst; ohne Angabe steht sie im Brief.
+const OHNE_EHE = ['single', 'cohabiting', 'divorced', 'widowed', 'dissolvedPartnership'];
+export const brauchtZustimmungFamilienwohnung = (data) => !OHNE_EHE.includes(data?.basis?.maritalStatus);
+
+function generateLeaseTermination(data, t, options = {}) {
+  const f = getLeaseTerminationFields(data, t, options.angaben);
   const dateStr = today();
   const cityDate = f.city ? `${esc(f.city)}, ${dateStr}` : dateStr;
 
@@ -435,6 +461,7 @@ function generateLeaseTermination(data, t) {
       <p>${esc(t('briefe.leaseTermination.closing'))}</p>
     </div>
     <div class="signature">${getFullName(data.basis) ? esc(getFullName(data.basis)) : fillHint(t)}</div>
+    ${brauchtZustimmungFamilienwohnung(data) ? `<div class="zustimmung"><strong>${esc(t('briefe.leaseTermination.zustimmungTitel'))}</strong><p>${esc(t('briefe.leaseTermination.zustimmungText'))}</p><div class="zustimmung-linie">${esc(t('briefe.leaseTermination.zustimmungUnterschrift'))}</div></div>` : ''}
     <div class="legal-note">${esc(t('briefe.leaseTermination.legalNote'))}</div>
   `, t);
 }
@@ -498,8 +525,10 @@ function generateTaxExtension(data, t) {
   `, t);
 }
 
-function generateInsuranceSwitch(data, t) {
+function generateInsuranceSwitch(data, t, options = {}) {
   const f = getInsuranceSwitchFields(data, t);
+  // Gruppe B L2: das Jahr steht im Brief; nach der Frist das nächste (utils/festeFristen.js).
+  const termin = kvgKuendigungsTermin(options.heute || heuteIso());
   const dateStr = today();
   const cityDate = f.city ? `${esc(f.city)}, ${dateStr}` : dateStr;
   // Klartext für t()-Interpolation — die Werte landen in einem ${esc(t(...))} und
@@ -515,7 +544,7 @@ function generateInsuranceSwitch(data, t) {
     <div class="subject">${esc(t('briefe.insuranceSwitch.subject'))}</div>
     <div class="body-text">
       <p>${esc(t('briefe.insuranceSwitch.salutation'))}</p>
-      <p>${esc(t('briefe.insuranceSwitch.body1', { insurer: insurerLine }))}</p>
+      <p>${esc(t('briefe.insuranceSwitch.body1', { insurer: insurerLine, jahr: String(termin.jahr) }))}</p>
       ${policyLine ? `<p>${esc(t('briefe.insuranceSwitch.policyRef', { number: policyLine }))}</p>` : ''}
       <p>${esc(t('briefe.insuranceSwitch.body2'))}</p>
       <p>${esc(t('briefe.insuranceSwitch.closing'))}</p>
@@ -530,6 +559,7 @@ function getKkReklamationFields(data, t) {
     sender: senderBlock(data),
     recipient: recipientPlaceholder(t),
     insurer: data.versicherungen?.kkInsurer || '',
+    city: data.wohnen?.city || '', // «Ort, Datum» (Bugsuche B-14)
     filled: {
       name: !!getFullName(data.basis),
       insurer: !!data.versicherungen?.kkInsurer,
@@ -540,6 +570,7 @@ function getKkReklamationFields(data, t) {
 function generateKkReklamation(data, t, options = {}) {
   const f = getKkReklamationFields(data, t);
   const dateStr = today();
+  const cityDate = f.city ? `${esc(f.city)}, ${dateStr}` : dateStr;
   // Klartext für t()-Interpolation (wird im ${esc(t(...))} einmal escaped) — kein
   // fillHint-HTML, das sonst als Tag-Text im Brief erschiene.
   const insurerLine = f.insurer || t('briefe.fillIn');
@@ -577,7 +608,7 @@ function generateKkReklamation(data, t, options = {}) {
   return wrapLetter(`
     <div class="sender">${f.sender || fillHint(t)}</div>
     <div class="recipient">${f.insurer ? esc(f.insurer) + '<div class="placeholder">' + esc(t('briefe.fillIn')) + '</div>' : '<div class="placeholder">' + f.recipient + '</div>'}</div>
-    <div class="date-line">${dateStr}</div>
+    <div class="date-line">${cityDate}</div>
     <div class="subject">${esc(t('briefe.kkReklamation.subject'))}</div>
     <div class="body-text">
       <p>${esc(t('briefe.kkReklamation.salutation'))}</p>
@@ -702,6 +733,11 @@ function generateUnpaidWage(data, t, options = {}) {
 // Feldtypen: 'text' · 'date' (ISO aus <input type="date">) · 'betrag' · 'wahl' (optionen)
 // · 'ja' (Ankreuzfeld). `nurWenn` blendet ein Feld nur bei einer bestimmten Wahl ein.
 export const BRIEF_ANGABEN = {
+  // Briefe-Prüfung 29.11.2026: vorbelegt aus dem Profil (briefVorbelegung), aus dem Umzug leer.
+  leaseTermination: [
+    { key: 'mietobjekt', type: 'text' },
+    { key: 'vermieter', type: 'text' },
+  ],
   workReference: [
     { key: 'art', type: 'wahl', optionen: ['voll', 'bestaetigung'], vorgabe: 'voll' },
     { key: 'zeitpunkt', type: 'wahl', optionen: ['zwischen', 'schluss'], vorgabe: 'zwischen', nurWenn: { art: 'voll' } },
@@ -714,6 +750,8 @@ export const BRIEF_ANGABEN = {
     { key: 'einschaetzung', type: 'text' },
   ],
   debtObjection: [
+    // Briefe-Prüfung 29.11.2026: vorbelegt aus Behörden › Betreibungsamt (briefVorbelegung).
+    { key: 'betreibungsamt', type: 'text' },
     { key: 'betreibungsnummer', type: 'text' },
     { key: 'zustelldatum', type: 'date' },
     { key: 'glaeubiger', type: 'text' },
@@ -757,6 +795,22 @@ export const BRIEF_ANGABEN = {
     { key: 'ab', type: 'date' },
   ],
 };
+
+// Startwerte der Angaben, wenn die Person eine Vorlage selbst wählt: was das Profil schon weiss,
+// steht im Feld und lässt sich prüfen und ändern. Nur Vorlagen mit Profil-Bezug; sonst leer.
+export function briefVorbelegung(templateKey, data) {
+  if (templateKey === 'leaseTermination') {
+    return {
+      mietobjekt: String(data?.wohnen?.address || '').trim(),
+      vermieter: String(data?.wohnen?.landlord || '').trim(),
+    };
+  }
+  // Massgebend ist das Amt auf dem Zahlungsbefehl — das Profil ist nur der Vorschlag (Hilfetext).
+  if (templateKey === 'debtObjection') {
+    return { betreibungsamt: String(data?.behoerden?.registryOffice || '').trim() };
+  }
+  return {};
+}
 
 // Bestrittener Betrag aus einer Texteingabe — STRENG (Fach-Prüfer 26.09.2026, Blocker):
 // `parseFloat("1'234.50")` ergab 1, und «CHF 1» im Rechtsvorschlag hiesse «nur 1 Franken
@@ -907,8 +961,12 @@ function generateDebtObjection(data, t, options = {}) {
   const datum = formatDate(a.zustelldatum) || fill;
   const glaeubiger = a.glaeubiger || fill;
   const teil = a.umfang === 'teil';
+  // Amt bekannt → Name ins Sichtfenster, die Adresse bleibt Lücke (sie steht auf dem Zahlungsbefehl).
+  const recipientHtml = a.betreibungsamt
+    ? `${esc(a.betreibungsamt)}<div class="placeholder">${esc(fill)}</div>`
+    : `<div class="placeholder">${esc(t(k + 'recipient'))}</div>`;
   return briefGeruest(data, t, {
-    recipientHtml: `<div class="placeholder">${esc(t(k + 'recipient'))}</div>`,
+    recipientHtml,
     subject: t(k + 'subject', { number: nummer }),
     absaetze: [
       t(k + 'salutation'),
@@ -1077,7 +1135,7 @@ const GENERATORS = {
 // VORGESCHAUT werden (`getLetterTemplates` + `briefCanRender` in `BriefGenerator.jsx`), nicht
 // hier. So bleibt der Generator direkt testbar — die Korrektheit des Briefes bleibt für den
 // Tag des Wiedereinschaltens abgesichert, statt hinter dem Flag zu verrosten.
-export function generateLetter(templateKey, data, t, options = {}) {
+function generateLetterRoh(templateKey, data, t, options = {}) {
   const gen = GENERATORS[templateKey];
   if (!gen) return '';
   return gen(data, t, options);
@@ -1092,3 +1150,7 @@ export function briefCanRender(templateKey) {
   return true;
 }
 
+// Dokument verlässt die App: immer mit echten Beträgen (utils/geld.js, Sichtschutz).
+export function generateLetter(...args) {
+  return mitEchtenBetraegen(() => generateLetterRoh(...args));
+}

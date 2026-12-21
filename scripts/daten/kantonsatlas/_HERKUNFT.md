@@ -2,7 +2,8 @@
 
 Kopie aus dem **Maloja-Kantonsatlas** (Unterprojekt von Maloja Plana, liegt neben diesem Repo,
 eigene Karte mit 15 Ebenen). Hier liegt nur, was die öffentlichen Seiten brauchen. Gelesen beim
-Bauen von `scripts/seiten-figuren.mjs` und `scripts/seiten-vergleich.mjs`, nicht im App-Bündel.
+Bauen von `scripts/seiten-figuren.mjs`, `scripts/seiten-vergleich.mjs` und `scripts/seiten/kantonsatlas.mjs`, nicht im App-Bündel.
+**Seit 09.11.2026 (Variante C):** `scripts/app-verstehen.mjs` erzeugt daraus `src/data/kantonskarten.js` (Pfade, Stufen und Werte von zwei Karten). Die App lädt sie erst, wenn jemand im Werkzeug «auf der Karte» aufklappt, nie im Startbündel. Nach jeder Änderung hier: `node scripts/app-verstehen.mjs` (der Test `verstehenImWerkzeug.test.js` wird sonst rot).
 
 | Datei | Inhalt | Quelle |
 |---|---|---|
@@ -11,11 +12,12 @@ Bauen von `scripts/seiten-figuren.mjs` und `scripts/seiten-vergleich.mjs`, nicht
 | `steuern.json` | Steuerbelastung im Hauptort bei 50/80/120 Tausend Fr., ledig, ohne Kinder und Konfession; tiefste und höchste Gemeinde bei 80'000 | ESTV Steuerbelastungsstatistik, Steuerjahr 2026, abgerufen 24.10.2026 |
 | `lohn_miete.json` | Medianlohn 2024/2022 der Grossregion (Vollzeit, brutto); Nettomiete 2024 im Kanton, 3 Zimmer mit Vertrauensintervall; `anteil` = Miete 3 Zimmer in % des Medianlohns | BFS LSE (T1_gr), BFS Strukturerhebung (T 09.03.03.01) |
 | `leerwohnungsziffer.json` | Leerwohnungsziffer 1.6.2026 und Vorjahr, Anzahl leerer Wohnungen | BFS Leerwohnungszählung, T 09.03.04.04 |
-| `sozialhilfe.json` | Sozialhilfequote 2024, 2023, 2015 | BFS Sozialhilfestatistik |
+| `sozialhilfe.json` | Sozialhilfequote 2025 (`q25`), 2024, 2023, 2015 — 2023/2024 in der vom BFS revidierten Fassung (LU 2024, AI 2023/2024, TI 2024 geändert); ab 2025 neue Methode | BFS Sozialhilfestatistik, PxWeb px-x-1304030000_121, publiziert 27.10.2026, abgerufen 10.11.2026 |
 | `el_quote.json` | EL-Quote zur AHV und IV, Dezember 2025 und Vorjahr | BSV Statistik der EL 2025 |
 | `arbeitslosenquote.json` | Arbeitslosenquote September 2026, Vorjahr, Schnitt 2025 | SECO, Lage auf dem Arbeitsmarkt |
 | `familienzulagen.json` | Kinder-, Ausbildungs- und Geburtszulagen 2026 | BSV, Arten und Ansätze der Familienzulagen 2026 |
 | `kita_abzug.json` | Höchstabzug Kinderdrittbetreuung je Kanton und Bund (`CH_BUND`), Steuerjahr 2026, mit Link je Kanton | ESTV/SSK Kantonsblätter (Februar 2026), DBG Art. 33 Abs. 3 |
+| `paths.json` | SVG-Pfade der 26 Kantone und der grossen Seen (800 × 520), für die Karten auf `/kantonsatlas/` | BFS GEOSTAT «Generalisierte Gemeindegrenzen», Stand 2021, OPEN-BY; aufbereitet mit swiss-maps 4.5.0 (BSD-3-Clause), vereinfacht mit `kantonsatlas/werkzeuge/topaths.js`. **Nicht belegt:** welche Ausgabe 2021 genau (vermutlich 1.1.2021, Bestellnummer ag-b-00.03-875-gg21); der Pfad der Quelldatei ist nirgends festgehalten (Rechtsprüfung 06.11.2026) |
 | `alimente.json` | Alimentenbevorschussung je Kanton (Höchstbetrag, Grenze, Rechtsgrundlage) — noch auf keiner Seite verwendet | kantonale Erlasse, abgerufen 24.10.2026 |
 
 **Gleich halten:** `node scripts/kantonsatlas-abgleich.mjs` vergleicht mit dem Atlas,

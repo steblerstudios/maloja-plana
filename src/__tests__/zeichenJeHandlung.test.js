@@ -22,7 +22,6 @@ const knopfVor = (txt, schluessel) => {
   const start = Math.max(vorher.lastIndexOf("createElement(PrimaryButton"), vorher.lastIndexOf("createElement('button'"));
   return start < 0 ? null : vorher.slice(start);
 };
-const zeigt = (knopf, name) => knopf.includes(`name: '${name}'`) || knopf.includes(`hinweisZeichen('${name}'`);
 const zeichenIn = (knopf) => [...knopf.matchAll(/(?:name: |hinweisZeichen\()'([a-zA-Z]+)'/g)].map((m) => m[1]);
 
 const DRUCKEN = [
@@ -82,20 +81,25 @@ describe('Ein Thema, ein Zeichen', () => {
       expect(lesen(datei), datei).not.toMatch(/'emergency'/);
     }
   });
+  // Seit Bauplan B4d (08.11.2026): die Notfall-Seiten tragen ihr Seiten-Zeichen — Arztkoffer + rotes
+  // Abzeichen (Herz mit Puls, Hörer, Handy). Kopf der Seite und Register lesen dieselbe Quelle.
   it('Notfallpass steht bei seinen Geschwistern', () => {
-    expect(ansichtIkon('notfallpass')).toBe('notfall');
-    expect(ansichtIkon('notfallkarte')).toBe('notfall');
+    expect(ansichtIkon('notfallpass')).toBe('seite:notfallpass');
+    expect(ansichtIkon('notfallkarte')).toBe('seite:notfallkarte');
+    expect(lesen('NotfallpassBlatt.jsx')).toMatch(/icon: ansichtIkon\('notfallpass'/);
+    expect(lesen('NotfallVorlesekarte.jsx')).toMatch(/icon: ansichtIkon\('notfallkarte'/);
   });
-  // Seit Schritt 7b (06.11.2026) trägt Organspende als Lebensereignis überall das Zeichen aus dem
-  // Rucksack — nicht mehr das Gesundheits-Kreuz (vorher) und nicht zwei verschiedene Herzen.
-  it('Organspende zeigt ihr eigenes Herz — das Ereignis-Zeichen, wie im Rucksack', () => {
-    expect(ansichtIkon('organ')).toBe('ereignisOrgan');
-    expect(zeigt(lesen('OrganDonation.jsx'), 'ereignisOrgan')).toBe(true);
+  // Organspende: Arztkoffer + Herz im roten Abzeichen (Ast Notfall); die Seite selbst liest ihr
+  // Zeichen aus dem Register — nicht mehr das Gesundheits-Kreuz (vor Schritt 7b).
+  it('Organspende zeigt ihr eigenes Herz — dasselbe Zeichen wie in Suche und Rucksack', () => {
+    expect(ansichtIkon('organ')).toBe('seite:organ');
+    expect(lesen('OrganDonation.jsx')).toMatch(/name: ansichtIkon\('organ', 'ereignisOrgan'\)/);
     expect(lesen('OrganDonation.jsx')).not.toMatch(/name: 'health'/);
   });
   it('die Sicherung trägt das Sicherungs-Zeichen, nicht «herunterladen»', () => {
     expect(WERKZEUGE.find((w) => w.view === 'export').icon).toBe('sicherung');
-    const knopf = lesen('SettingsView.jsx').match(/nav\.export[\s\S]{0,40}|[\s\S]{0,400}nav\.export/)[0];
+    // Seit Gruppe C (11.11.2026) heisst der Knopf «Sicherung anlegen» (common.sicherungAnlegen), mit Datum darunter.
+    const knopf = lesen('SettingsView.jsx').match(/common\.sicherungAnlegen[\s\S]{0,40}|[\s\S]{0,400}common\.sicherungAnlegen/)[0];
     expect(knopf).not.toMatch(/name: 'download'/);
   });
   it('Budget-Übersicht ist das Portemonnaie, nicht das Blatt «rechner»', () => {

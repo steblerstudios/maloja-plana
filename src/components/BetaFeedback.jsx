@@ -1,19 +1,21 @@
+// Beta-Feedback als eigene Datei (23.11.2026): es steht ganz unten auf dem Dashboard und wird darum
+// nachgeladen (Dashboard: lazyMitTexten). Vorher lag es samt Mail-Baustein im Startbündel, das bei
+// 64,71 von 65 kB stand — die Grenze wird nicht angehoben (Regel 02.11.2026).
 import React, { useState } from 'react';
 import { text, weight, leading, space, radius } from '../config/tokens.js';
+import { knopfStil, linkStil, auswahlStil } from './PrimaryButton.jsx';
 import { useT } from '../i18n/index.js';
 import { betaFeedbackText, betaFeedbackHref } from '../utils/betaFeedbackMail.js';
 import { tageLoeschen } from '../utils/nutzungsTage.js';
 import { nutzungstageImMonat, feedbackRuht, feedbackMerken } from '../utils/nutzungsAnzeige.js';
-import { knopfStil, linkStil, auswahlStil } from './PrimaryButton.jsx';
 import { version as APP_VERSION } from '../../package.json';
 
-// Eigene Datei und per React.lazy geladen (02.11.2026): Dashboard.jsx liegt im Startbündel.
 // Beta-Feedback (26.10.2026, Entscheid Stebler Studios): der Knopf hiess «Feedback senden», schickte
 // aber nichts — die Antworten lagen nur im Gerätespeicher, wo sie niemand liest. Jetzt wird
 // daraus ein Mail-Entwurf, der vor dem Klick sichtbar dasteht. Gesendet wird erst mit dem
 // eigenen Klick im Mailprogramm; wer keins hat, kopiert den Text. Auf dem Gerät bleibt nur
 // der Merker «erledigt», die Antworten selbst nicht.
-export const BetaFeedback = ({ palette, t }) => {
+const BetaFeedback = ({ palette, t }) => {
   const { lang } = useT();
   // 'neu' = Formular · 'offen' = Entwurf eben geöffnet (diese Sitzung) · 'frueher' = beantwortet,
   // ruht · 'weg' = weggeklickt, ruht. Nach 90 Tagen ist wieder 'neu' (Stebler Studios, 02.11.2026).
@@ -53,15 +55,15 @@ export const BetaFeedback = ({ palette, t }) => {
 
   if (phase === 'frueher') {
     return React.createElement('div', {
-      style: { textAlign: 'center', margin: space.xl + 'px 0', fontSize: text.sm, color: palette.mid },
+      style: { textAlign: 'center', margin: space['2xl'] + 'px 0', fontSize: text.sm, color: palette.mid },
     }, t('beta.feedback.thanksLater'));
   }
 
   if (phase === 'offen') {
     return React.createElement('div', {
       style: {
-        textAlign: 'center', padding: space.lg + 'px', margin: space.xl + 'px 0',
-        background: palette.sageMist || palette.up, borderRadius: radius.md,
+        textAlign: 'center', padding: space.lg + 'px', margin: space['2xl'] + 'px 0',
+        background: palette.sageMist || palette.up, borderRadius: radius.lg,
       }
     },
       React.createElement('div', { style: { fontSize: text.body, fontWeight: weight.medium, color: palette.text } }, t('beta.feedback.thanks')),
@@ -77,7 +79,7 @@ export const BetaFeedback = ({ palette, t }) => {
   }
 
   if (!expanded) {
-    return React.createElement('div', { style: { textAlign: 'center', margin: space.xl + 'px 0' } },
+    return React.createElement('div', { style: { textAlign: 'center', margin: space['2xl'] + 'px 0' } },
       React.createElement('button', {
         onClick: () => setExpanded(true),
         style: knopfStil(palette, 'neben')
@@ -106,7 +108,7 @@ export const BetaFeedback = ({ palette, t }) => {
 
   return React.createElement('div', {
     style: {
-      margin: space.xl + 'px 0', padding: space.lg + 'px', borderRadius: radius.md,
+      margin: space['2xl'] + 'px 0', padding: space.lg + 'px', borderRadius: radius.lg,
       background: palette.sageMist || palette.up, border: '1px solid ' + palette.border + '44',
     }
   },
@@ -139,7 +141,7 @@ export const BetaFeedback = ({ palette, t }) => {
         rows: 3,
         style: {
           width: '100%', padding: space.sm + 'px', fontSize: text.sm, fontFamily: 'inherit',
-          border: '1px solid ' + palette.border, borderRadius: radius.sm,
+          border: '1px solid ' + palette.feldrand, borderRadius: radius.md,
           background: palette.surface, color: palette.text, resize: 'vertical',
           boxSizing: 'border-box',
         }
@@ -165,7 +167,7 @@ export const BetaFeedback = ({ palette, t }) => {
         style: {
           margin: 0, padding: space.sm + 'px ' + space.md + 'px', whiteSpace: 'pre-wrap', wordBreak: 'break-word',
           fontFamily: 'inherit', fontSize: text.sm, lineHeight: leading.relaxed,
-          border: '1px solid ' + palette.border, borderRadius: radius.sm,
+          border: '1px solid ' + palette.border, borderRadius: radius.md,
           background: palette.surface, color: palette.text,
         }
       }, t('beta.feedback.to') + ': info@malojaplana.ch\n\n' + entwurf)
@@ -184,3 +186,5 @@ export const BetaFeedback = ({ palette, t }) => {
     kopieHinweis
   );
 };
+
+export default BetaFeedback;

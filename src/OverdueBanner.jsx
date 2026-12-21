@@ -46,7 +46,7 @@ export const OverdueBanner = ({ palette, t, onNavigate }) => {
       background: palette.up,
       // Farbrollen (Fassung 9): Rot = warnen (verpasst), Blau = Fristen (heute) — Gold bleibt dem Handeln.
       border: '1px solid ' + (overdue.length > 0 ? palette.rose + '33' : palette.sky + '33'),
-      borderRadius: radius.sm,
+      borderRadius: radius.md,
       cursor: 'pointer',
       display: 'flex',
       alignItems: 'center',
@@ -59,10 +59,12 @@ export const OverdueBanner = ({ palette, t, onNavigate }) => {
   },
     React.createElement('div', {
       style: {
-        display: 'flex', alignItems: 'center', gap: '6px', flexShrink: 0,
+        display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0,
       }
     },
-      React.createElement(Icon, { name: 'cowbell', size: 18, color: overdue.length > 0 ? palette.rose : palette.sky }),
+      // Kalender mit Abzeichen (Icon-Besprechung Punkt 8 «C», Punkt 1): überfällig = rotes !, heute fällig =
+      // blaue Sanduhr. Die Glocke heisst nur noch Erinnerung/Benachrichtigung.
+      React.createElement(Icon, { name: overdue.length > 0 ? 'kalenderUeberfaellig' : 'kalenderFrist', size: 20, color: palette.text }),
       React.createElement('span', {
         style: { fontWeight: weight.semi, fontSize: text.body, color: palette.text }
       }, total)

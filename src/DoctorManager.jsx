@@ -3,9 +3,14 @@ import { text, weight, space, radius, fontFamily } from './config/tokens.js';
 import { Icon } from './IconSystem.jsx';
 import { knopfStil } from './components/PrimaryButton.jsx';
 
-const SPECIALTIES = [
-  'hausarzt', 'zahnarzt', 'gynaekologe', 'kinderarzt', 'psychiater', 'other'
-];
+// Fachrichtungen in drei Gruppen (Fach Karteikarten, Stebler Studios 19.11.2026: Therapien und Kontakte sind Karten derselben
+// Liste). Muss mit KARTEI_GRUPPEN in bereiche/notfall/rechnung.js übereinstimmen (Wächter bauplanNotfall.test.js);
+// hier eigens, damit die Eingabe die Rechnungen des Bereichs nicht mitlädt.
+export const SPECIALTY_GRUPPEN = {
+  aerzte: ['hausarzt', 'zahnarzt', 'gynaekologe', 'kinderarzt', 'psychiater', 'other'],
+  therapien: ['physio', 'psychotherapie', 'ergo'],
+  kontakte: ['apotheke', 'spital', 'spitex'],
+};
 
 export const DoctorManager = ({ palette, t, doctors, onChange }) => {
   const docs = Array.isArray(doctors) ? doctors : [];
@@ -23,8 +28,8 @@ export const DoctorManager = ({ palette, t, doctors, onChange }) => {
   };
 
   const inputStyle = {
-    width: '100%', padding: (space.sm + 2) + 'px ' + space.sm + 'px',
-    borderRadius: radius.sm, border: '1px solid ' + palette.border,
+    width: '100%', padding: (space.ms) + 'px ' + space.sm + 'px',
+    borderRadius: radius.sm, border: '1px solid ' + palette.feldrand,
     background: palette.up, color: palette.text, boxSizing: 'border-box',
     fontSize: text.sm, fontFamily, cursor: 'text'
   };
@@ -59,7 +64,7 @@ const DocCard = ({ palette, t, doc, idx, inputStyle, labelStyle, onUpdate, onRem
   return React.createElement('div', {
     style: {
       padding: space.md + 'px', background: palette.up,
-      borderRadius: radius.sm, border: '1px solid ' + palette.border,
+      borderRadius: radius.lg, border: '1px solid ' + palette.border,
     }
   },
     // Header
@@ -74,7 +79,7 @@ const DocCard = ({ palette, t, doc, idx, inputStyle, labelStyle, onUpdate, onRem
         'aria-label': t('common.delete'),
         style: {
           background: 'none', border: 'none', cursor: 'pointer',
-          color: palette.mid, fontSize: text.sm, fontFamily, padding: '6px 8px', minHeight: '24px',
+          color: palette.mid, fontSize: text.sm, fontFamily, padding: '8px 8px', minHeight: '24px',
         }
       }, React.createElement(Icon, { name: 'kreuz', size: 12 }))
     ),
@@ -88,8 +93,9 @@ const DocCard = ({ palette, t, doc, idx, inputStyle, labelStyle, onUpdate, onRem
         onChange: (e) => onUpdate({ specialty: e.target.value }),
         style: { ...inputStyle, cursor: 'pointer' },
       },
-        SPECIALTIES.map(s =>
-          React.createElement('option', { key: s, value: s }, t('doctors.specialties.' + s))
+        Object.entries(SPECIALTY_GRUPPEN).map(([g, liste]) =>
+          React.createElement('optgroup', { key: g, label: t('doctors.gruppen.' + g) },
+            liste.map(s => React.createElement('option', { key: s, value: s }, t('doctors.specialties.' + s))))
         )
       )
     ),
@@ -114,6 +120,18 @@ const DocCard = ({ palette, t, doc, idx, inputStyle, labelStyle, onUpdate, onRem
         type: 'tel', value: doc.phone || '',
         onChange: (e) => onUpdate({ phone: e.target.value }),
         placeholder: '+41 44 123 45 67',
+        style: inputStyle,
+      })
+    ),
+
+    // Adresse (Fach Karteikarten, 19.11.2026), eine Zeile
+    React.createElement('div', { style: { marginBottom: space.sm } },
+      React.createElement('label', { htmlFor: 'arzt-adresse-' + idx, style: labelStyle }, t('doctors.adresse')),
+      React.createElement('input', {
+        id: 'arzt-adresse-' + idx,
+        type: 'text', value: doc.adresse || '', autoComplete: 'off',
+        onChange: (e) => onUpdate({ adresse: e.target.value }),
+        placeholder: t('doctors.adressePlaceholder'),
         style: inputStyle,
       })
     ),

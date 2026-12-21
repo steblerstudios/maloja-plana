@@ -139,3 +139,14 @@ describe.each([['en', en], ['it', itLang], ['rm', rm]])('asyl i18n vollständig 
     expect(present(dict.nav.sub.asyl), `${lang}: nav.sub.asyl`).toBe(true);
   });
 });
+
+// Werte 2027 (29.11.2026): geprüft, keine Änderung der zugrunde liegenden Artikel per 1.1.2027.
+import { ASYL_GEPRUEFT_JE_JAHR } from '../asylData.js';
+import { werteFuerStichtag } from '../jahrestabelle.js';
+describe('asylData Prüfjahr', () => {
+  it('2027 ist mit Quelle nachgeführt und gilt erst ab 1.1.2027', () => {
+    expect(ASYL_GEPRUEFT_JE_JAHR[2027].quelle).toMatch(/AS 2026 393/);
+    expect(ASYL_DATA_VERSION).toBe('2026'); // feste Testuhr 22.10.2026
+    expect(werteFuerStichtag(ASYL_GEPRUEFT_JE_JAHR, '2027-01-01').jahr).toBe(2027);
+  });
+});

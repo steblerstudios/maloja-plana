@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeAll, afterEach, vi } from 'vitest';
-import { IPV_GE, ipvGenfRechnen, geGrenzen, geAntragUnter, geBerufskostenPauschale, geRdu, hatWohneigentum } from '../ipvGenf.js';
+import { IPV_GE, IPV_GE_2027, IPV_GE_JAHRE, geWerte, ipvGenfRechnen, geGrenzen, geAntragUnter, geBerufskostenPauschale, geRdu, hatWohneigentum } from '../ipvGenf.js';
 import { calculateIPV, preloadPLZ, CANTONAL_IPV } from '../cantonalData.js';
 
 // K31 — Prämienverbilligung Kanton Genf 2026 («subsides d'assurance-maladie»).
@@ -521,8 +521,45 @@ describe('K31 calculateIPV für GE (App-Angaben → Modell)', () => {
       expect(calculateIPV(person({ monthlyIncome: 2000 })).annual).toBe(4176);
     });
 
-    it('ab 2027 keine Zahl mehr, bis das Barème 2027 eingebaut ist', () => {
+    // ⟨29.11.2026: hier stand «ab 2027 keine Zahl mehr, bis das Barème 2027 eingebaut ist» — eingebaut [11]–[13].⟩
+    it('am 1.1.2027 schaltet sie auf das Barème 2027 um: Gruppe 1 = 363, Basisjahr 2025', () => {
       vi.useFakeTimers(); vi.setSystemTime(new Date('2027-01-01T12:00:00'));
+      expect(calculateIPV(person({ monthlyIncome: 2000 }))).toMatchObject({
+        belegt: true, eligible: true, jahr: 2027, basisjahr: 2025, amount: 363, annual: 4356,
+      });
+    });
+
+    it('2027 mit einem Kind: 363 + 137 = 500 im Monat; Gruppe 9 nur noch 69 je Kind', () => {
+      vi.useFakeTimers(); vi.setSystemTime(new Date('2027-03-01T12:00:00'));
+      const kind = [{ birthDate: '2020-04-01' }];
+      expect(calculateIPV(person({ monthlyIncome: 2000, children: kind }))).toMatchObject({ jahr: 2027, amount: 500, annual: 6000 });
+      // 11 000 × 12 = 132 000 − 1 700 Pauschale = 130 300: über Gruppe 8 (121 000), unter Gruppe 9 (151 000).
+      expect(calculateIPV(person({ monthlyIncome: 11000, children: kind, kkPremium: 600 }))).toMatchObject({
+        jahr: 2027, amount: 69, annual: 828, noteKey: 'ipv.geNurKinder', noteParams: { value: '151’000' },
+      });
+    });
+
+    it('2027: dieselben Grenzen wie 2026 — 50 000 ist noch Gruppe 8 (57), darüber kein Anspruch', () => {
+      vi.useFakeTimers(); vi.setSystemTime(new Date('2027-06-01T12:00:00'));
+      // 4 310 × 12 = 51 720 − 1 551.60 = 50 168.40 > 50 000
+      expect(calculateIPV(person({ monthlyIncome: 4310 }))).toMatchObject({ belegt: true, eligible: false, jahr: 2027 });
+      // 4 295 × 12 = 51 540 − 1 546.20 = 49 993.80 ≤ 50 000
+      expect(calculateIPV(person({ monthlyIncome: 4295 }))).toMatchObject({ jahr: 2027, amount: 57 });
+    });
+
+    it('2027: junge Erwachsene sind die Jahrgänge 2002–2008 [13], erwachsen ab Jahrgang 2001', () => {
+      vi.useFakeTimers(); vi.setSystemTime(new Date('2027-02-01T12:00:00'));
+      expect(calculateIPV(person({ monthlyIncome: 2000, dob: '2001-12-31' }))).toMatchObject({ belegt: true, jahr: 2027 });
+      expect(calculateIPV(person({ monthlyIncome: 2000, dob: '2002-01-01' }))).toMatchObject({ belegt: false, offen: 'geJungeErwachsene' });
+    });
+
+    it('2027: Antragsfrist «avant le 30 novembre 2027» [13]', () => {
+      vi.useFakeTimers(); vi.setSystemTime(new Date('2027-11-30T00:00:01'));
+      expect(calculateIPV(person())).toMatchObject({ jahr: 2027, noteKey: 'ipv.geAntragFristVorbei', anmeldefristVorbei: true });
+    });
+
+    it('ab 2028 keine Zahl mehr, bis das Barème 2028 eingebaut ist', () => {
+      vi.useFakeTimers(); vi.setSystemTime(new Date('2028-01-01T12:00:00'));
       expect(calculateIPV(person({ monthlyIncome: 2000 }))).toMatchObject({ belegt: false, amount: null, offen: 'jahr' });
     });
   });
@@ -537,5 +574,71 @@ describe('K31 calculateIPV für GE (App-Angaben → Modell)', () => {
         vorher = r.annual ?? 0;
       }
     }
+  });
+});
+
+// Anspruchsjahr 2027 — Quellen (gelesen 29.11.2026, Wortlaute im Kopf von ipvGenf.js):
+//   [11] «Barèmes et catégories 2027 pour les subsides d'assurance-maladie» (ge.ch, publiziert 26.10.2026),
+//        PDF https://www.ge.ch/document/45327/telecharger
+//   [12] Communiqué hebdomadaire du Conseil d'Etat du 18 novembre 2026 — Indexsätze 13,2 / 10,4 / 14,9 %
+//   [13] ge.ch «Demander un subside d'assurance-maladie 2027» und Unterseiten (26./27.10.2026)
+// [11] wörtlich: Zeilen «Une personne seule (sans charge légale)» und «Personne seule + n charge(s) légale(s)».
+const BAREME_2027 = [
+  { kinder: 0, grenzen: [30000, 35000, 37500, 40000, 42500, 45000, 47500, 50000] },
+  { kinder: 1, grenzen: [51000, 61000, 71000, 81000, 91000, 101000, 111000, 121000, 151000] },
+  { kinder: 2, grenzen: [57000, 67000, 77000, 87000, 97000, 107000, 117000, 127000, 157000] },
+  { kinder: 3, grenzen: [63000, 73000, 83000, 93000, 103000, 113000, 123000, 133000, 163000] },
+  { kinder: 4, grenzen: [69000, 79000, 89000, 99000, 109000, 119000, 129000, 139000, 169000] },
+];
+
+describe('K31 GE Werte 2027 [11]–[13]', () => {
+  // Absichtlich nicht aus IPV_GE_2027 abgeleitet, damit ein Zahlendreher auffällt.
+  it('[11] «Catégorie des subsides 2027»: Adulte 363 … 57, Enfant 137 / 69, Jeune Adulte 242 / 111', () => {
+    expect(IPV_GE_2027.erwachsene).toEqual([363, 306, 250, 204, 170, 125, 91, 57]);
+    expect(IPV_GE_2027.kind).toEqual({ gruppe1bis8: 137, gruppe9: 69 });
+    expect(IPV_GE_2027.jungeErwachsene).toEqual({ gruppe1bis8: 242, gruppe9: 111, jahrgaenge: [2002, 2008] });
+  });
+
+  it('[12]: Gesetzesbeträge Dezember 2024 × 1,132 / 1,104 / 1,149, aufgerundet = Barème [11]', () => {
+    expect(IPV_GE_2027.indexierung).toEqual({ erwachsene: 0.132, jungeErwachsene: 0.104, kinder: 0.149 });
+    const auf = (x, satz) => Math.ceil(Math.round(x * (1 + satz) * 1e6) / 1e6);
+    expect(IPV_GE_2027.gesetzErwachsene.map((x) => auf(x, 0.132))).toEqual(IPV_GE_2027.erwachsene);
+    expect(auf(IPV_GE_2027.gesetzGruppe9.kind, 0.149)).toBe(69);
+    expect(auf(IPV_GE_2027.gesetzGruppe9.jungeErwachsene, 0.104)).toBe(111);
+  });
+
+  it('[11]/[13]: Grenzen, Gruppe 9, Untergrenzen, Vermögensgrenze und Frist wie 2026', () => {
+    expect(IPV_GE_2027).toMatchObject({
+      jahr: 2027,
+      grenzen: { allein: [30000, 35000, 37500, 40000, 42500, 45000, 47500, 50000], paar: [45000, 55000, 65000, 75000, 85000, 95000, 105000, 115000] },
+      jeUnterhaltspflicht: 6000, gruppe9: { grenze: 151000, jeWeitere: 6000 },
+      antragUnter: { allein: 15000, paar: 20000, jeUnterhaltspflicht: 3000 },
+      vermoegenBruttoGrenze: 250000, antragsfrist: { monat: 11, tag: 30 }, basisjahrAbstand: 2,
+    });
+    expect(geAntragUnter(4, IPV_GE_2027)).toBe(27000); // [13] «Personne seule avec 4 enfants 27'000 francs»
+  });
+
+  for (const { kinder, grenzen } of BAREME_2027) {
+    it(`[11] ${kinder} Kind(er): jede Grenze, Grenze + 1 und der Betrag der Gruppe`, () => {
+      const g = geGrenzen(kinder, IPV_GE_2027);
+      expect([...g.gruppen, ...(g.gruppe9 ? [g.gruppe9] : [])]).toEqual(grenzen);
+      grenzen.forEach((grenze, i) => {
+        const gruppe = i + 1;
+        const erwartet = gruppe === 9 ? kinder * 69 : [363, 306, 250, 204, 170, 125, 91, 57][i] + kinder * 137;
+        expect(ipvGenfRechnen({ rdu: grenze, kinderZahl: kinder, werte: IPV_GE_2027 })).toMatchObject({ gruppe, monat: erwartet });
+        const darueber = ipvGenfRechnen({ rdu: grenze + 1, kinderZahl: kinder, werte: IPV_GE_2027 });
+        expect(darueber.gruppe).toBe(i + 2 <= grenzen.length ? i + 2 : null);
+      });
+    });
+  }
+
+  it('Auswahl nach Jahr: 2026 und 2027 belegt, 2028 nicht; 2026 unverändert', () => {
+    expect(geWerte(2026)).toBe(IPV_GE);
+    expect(geWerte(2027)).toBe(IPV_GE_2027);
+    expect(geWerte(2028)).toBe(null);
+    expect(Object.keys(IPV_GE_JAHRE)).toEqual(['2026', '2027']);
+    expect(IPV_GE.erwachsene).toEqual([348, 294, 240, 196, 164, 120, 87, 55]);
+    expect(IPV_GE.kind).toEqual({ gruppe1bis8: 132, gruppe9: 67 });
+    expect(ipvGenfRechnen({ rdu: 0, kinderZahl: 1 }).monat).toBe(480); // Vorgabe bleibt 2026
   });
 });

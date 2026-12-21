@@ -26,6 +26,26 @@ describe('Eine Suche', () => {
     expect(suchTreffer('ernstfall', t, KAPITEL).kapitel.map(({ ch }) => ch.key)).toEqual(['notfall']);
   });
 
+  // Schreibweisen (30.11.2026): Umlaute, ae/oe/ue, Akzente und Grossschreibung treffen dasselbe.
+  const STEUERN = [
+    { key: 'steuern', title: 'Steuererklärung Zürich', description: 'Prévoyance und Säule 3a' },
+  ];
+  for (const anfrage of ['zürich', 'Zuerich', 'zurich', 'ZÜRICH', 'erklarung', 'erklaerung', 'prevoyance', 'saeule', 'sau']) {
+    it(`«${anfrage}» findet die Steuererklärung Zürich`, () => {
+      expect(suchTreffer(anfrage, t, STEUERN).kapitel.map(({ ch }) => ch.key)).toEqual(['steuern']);
+    });
+  }
+
+  it('«gepack» und «Gepäck» finden den Rucksack', () => {
+    for (const anfrage of ['gepack', 'Gepäck']) {
+      expect(suchTreffer(anfrage, t, KAPITEL).werkzeuge.map((v) => v.view), anfrage).toContain('gepaeck');
+    }
+  });
+
+  it('eine Anfrage ohne Treffer bleibt leer', () => {
+    expect(suchTreffer('xyzqw', t, STEUERN).kapitel).toEqual([]);
+  });
+
   it('keine doppelten Einträge', () => {
     const keys = SUCHLISTE.map((v) => v.key || v.view);
     expect(new Set(keys).size).toBe(keys.length);

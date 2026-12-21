@@ -17,7 +17,10 @@ import { getMutterschaftsbeihilfe } from './data/mutterschaftsbeihilfe.js';
 import { lookupPLZ } from './data/plzGemeinde.js';
 import { GlossarText } from './GlossarBegriff.jsx';
 import { ExternerLink } from './components/ExternerLink.jsx';
+import { Belege } from './components/Belege.jsx';
+import { NichtbezugHuerden, ZhRestpraemie } from './components/Nichtbezug.jsx';
 import { linkStil, auswahlStil } from './components/PrimaryButton.jsx';
+import { hatAusweisFNS, sozHinweisSchluessel } from './data/ausweis.js';
 
 // ─── Lebenslagen (Auswahl) ─────────────────────────────────
 // Lebenszustände — andauernde Situationen, die versteckte Berechtigungen
@@ -80,9 +83,9 @@ export const LebenslagenAuswahl = ({ palette, t, data, onNavigate }) => {
       key, t, href: url,
       style: {
         display: 'block', width: '100%', textAlign: 'left', boxSizing: 'border-box',
-        padding: '10px 12px', marginBottom: space.xs + 'px',
+        padding: '12px 12px', marginBottom: space.xs + 'px',
         background: palette.surface, color: palette.text, textDecoration: 'none',
-        border: '1px solid ' + palette.border + '44', borderRadius: radius.sm,
+        border: '1px solid ' + palette.border + '44', borderRadius: radius.lg,
         cursor: 'pointer', fontFamily: 'inherit',
         transition: `border-color ${duration.normal}ms ${ease}`,
       },
@@ -132,7 +135,7 @@ export const LebenslagenAuswahl = ({ palette, t, data, onNavigate }) => {
           'aria-pressed': on,
           style: {
             ...auswahlStil(palette, on),
-            padding: '12px 14px',
+            padding: '12px 16px',
             fontSize: text.sm, fontWeight: on ? weight.medium : weight.normal,
             textAlign: 'left',
             transition: `background ${duration.normal}ms ${ease}, border-color ${duration.normal}ms ${ease}`,
@@ -152,8 +155,8 @@ export const LebenslagenAuswahl = ({ palette, t, data, onNavigate }) => {
         // Sprungziel: hält beim scrollIntoView Abstand zur klebenden Kopfzeile (tokens.css).
         className: 'mp-sprungziel',
         style: {
-          marginTop: space.sm, padding: '16px 18px',
-          background: palette.up, borderRadius: radius.md,
+          marginTop: space.sm, padding: '16px 16px',
+          background: palette.up, borderRadius: radius.lg,
           // Eine Quelle für den Sprungabstand (tokens.css), vorher 72 px inline.
           scrollMarginTop: 'var(--mp-sprungabstand)',
         }
@@ -171,6 +174,8 @@ export const LebenslagenAuswahl = ({ palette, t, data, onNavigate }) => {
           .filter((b) => !b.familienEL || familienELPasstZumKindesalter(userCanton, data?.basis?.household?.children))
           // Mutterschaftsbeihilfe: gleiches kanton-bewusste Muster.
           .filter((b) => !b.mutterschaftsbeihilfe || getMutterschaftsbeihilfe(userCanton).has)
+          // Kein Altersfilter (Entscheid Stebler Studios 16.11.2026): Das Profil kennt kein «Kind unterwegs»; mit
+          // älteren Kindern verschwand die Karte sonst gerade vor einer Geburt. Der Text nennt die Monate nach der Geburt.
           .map((b) => {
           // Familien-EL / Mutterschaftsbeihilfe tragen keine statische URL — sie kommt kanton-abhängig dazu.
           const felUrl = b.familienEL ? getFamilienEL(userCanton).url : null;
@@ -180,9 +185,9 @@ export const LebenslagenAuswahl = ({ palette, t, data, onNavigate }) => {
           const baseKey = 'lebenszustaende.' + z.key + '.berechtigungen.' + b.key;
           const cardStyle = {
             display: 'block', width: '100%', textAlign: 'left', boxSizing: 'border-box',
-            padding: '10px 12px', marginBottom: space.xs + 'px',
+            padding: '12px 12px', marginBottom: space.xs + 'px',
             background: palette.surface, color: palette.text, textDecoration: 'none',
-            border: '1px solid ' + palette.border + '44', borderRadius: radius.sm,
+            border: '1px solid ' + palette.border + '44', borderRadius: radius.lg,
             cursor: 'pointer', fontFamily: 'inherit',
             transition: `border-color ${duration.normal}ms ${ease}`,
           };
@@ -199,9 +204,14 @@ export const LebenslagenAuswahl = ({ palette, t, data, onNavigate }) => {
               key: 'text',
               style: { fontSize: text.xs, color: palette.mid, marginTop: '2px', lineHeight: leading.relaxed }
             }, t(baseKey + '.text')),
+            // Gruppe A L1: Sozialhilfe ohne Schweizer Pass — Folgen für die Bewilligung (AIG Art. 62, 63).
+            b.key === 'sozialhilfe' && sozHinweisSchluessel(data) && React.createElement('div', {
+              key: 'bewilligung', 'data-hinweis': 'soz-bewilligung',
+              style: { fontSize: text.xs, color: palette.mid, marginTop: space.xs + 'px', lineHeight: leading.relaxed }
+            }, t(sozHinweisSchluessel(data))),
             React.createElement('div', {
               key: 'quelle',
-              style: { fontSize: text.xs - 1, color: palette.soft, marginTop: space.xs + 'px' }
+              style: { fontSize: text.xs, color: palette.soft, marginTop: space.xs + 'px' }
             }, t('lebenszustaende.quelleLabel') + ': ' + b.quelle + ' · ' + t('lebenszustaende.standLabel') + ' ' + b.stand)
           ];
           return isExternal
@@ -279,11 +289,11 @@ const Lebenssituationen = ({ palette, t, data, onNavigate }) => {
   const uebergabe = uebergabeAusProbe(e.geschaetzt ? { ...probe, finanzen: { ...probe.finanzen, monthlyIncome: 0 } } : probe);
 
   const s = {
-    h2: { fontSize: text.lg, fontWeight: weight.semi, color: palette.text, margin: space.xl + 'px 0 ' + space.sm + 'px 0' },
-    marke: { display: 'inline-block', padding: '4px 10px', borderRadius: radius.full + 'px', background: palette.up, border: '1px solid ' + palette.border, color: palette.text, fontSize: text.xs, fontVariantNumeric: 'tabular-nums' },
-    summary: { cursor: 'pointer', minHeight: '44px', display: 'flex', alignItems: 'center', gap: '6px', color: palette.text, fontSize: text.sm, fontWeight: weight.medium, listStyle: 'none' },
+    h2: { fontSize: text.lg, fontWeight: weight.semi, color: palette.text, margin: space['2xl'] + 'px 0 ' + space.sm + 'px 0' },
+    marke: { display: 'inline-block', padding: '4px 12px', borderRadius: radius.full + 'px', background: palette.up, border: '1px solid ' + palette.border, color: palette.text, fontSize: text.xs, fontVariantNumeric: 'tabular-nums' },
+    summary: { cursor: 'pointer', minHeight: '44px', display: 'flex', alignItems: 'center', gap: '8px', color: palette.text, fontSize: text.sm, fontWeight: weight.medium, listStyle: 'none' },
     label: { fontSize: text.xs, color: palette.mid, display: 'block', marginBottom: space.xs + 'px' },
-    input: { width: '100%', padding: '10px 12px', fontSize: text.body, border: '1px solid ' + palette.border, borderRadius: radius.sm + 'px', background: palette.surface, color: palette.text, fontFamily: 'inherit', outline: 'none', boxSizing: 'border-box' },
+    input: { width: '100%', padding: '12px 12px', fontSize: text.body, border: '1px solid ' + palette.border, borderRadius: radius.md + 'px', background: palette.surface, color: palette.text, fontFamily: 'inherit', outline: 'none', boxSizing: 'border-box' },
     satz: { fontSize: text.sm, color: palette.text, lineHeight: leading.relaxed, margin: space.sm + 'px 0 0' },
     fuss: { fontSize: text.xs, color: palette.mid, lineHeight: leading.relaxed, margin: space.sm + 'px 0 0' },
     link: { ...linkStil(palette), display: 'flex', alignItems: 'center', minHeight: '44px', fontSize: text.sm, fontWeight: weight.medium, textAlign: 'left' },
@@ -304,7 +314,7 @@ const Lebenssituationen = ({ palette, t, data, onNavigate }) => {
   // Eine Ablesung ohne Glas — gleiche Form wie der Pegel (Kasten), für die Fälle, in denen ein
   // Wasserstand nicht ehrlich wäre (data/anspruchWege.js ipvAnzeige).
   const ablesung = (titel, zeilen) => h('div', {
-    style: { padding: space.md + 'px', marginTop: space.md + 'px', background: palette.up, borderRadius: radius.sm + 'px', border: '1px solid ' + palette.border },
+    style: { padding: space.md + 'px', marginTop: space.md + 'px', background: palette.up, borderRadius: radius.lg + 'px', border: '1px solid ' + palette.border },
   },
     h('div', { style: { fontSize: text.xs, color: palette.mid, fontWeight: weight.medium, marginBottom: '4px' } }, titel),
     ...zeilen.filter(Boolean).map((z, i) => h('div', { key: i, style: { fontSize: i === 0 ? text.sm : text.xs, color: i === 0 ? palette.text : palette.soft, lineHeight: leading.normal, marginTop: i ? '4px' : 0 } }, z)));
@@ -339,7 +349,7 @@ const Lebenssituationen = ({ palette, t, data, onNavigate }) => {
 
     // (1) Mit Ihren Angaben
     h('h2', { id: MIT_ANGABEN_ANKER, className: 'mp-sprungziel', style: { ...s.h2, marginTop: space.lg + 'px' } }, t('wasStehtMirZu.mitAngaben')),
-    marken.length > 0 && h('div', { style: { display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: space.xs + 'px' } },
+    marken.length > 0 && h('div', { style: { display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: space.xs + 'px' } },
       marken.map((m) => h('span', { key: m, style: s.marke }, m))),
     h('details', { open: anpassenOffen || undefined, onToggle: (ev) => { const auf = ev.currentTarget.open; if (auf !== anpassenOffen) setAnpassenOffen(auf); } },
       h('summary', { className: 'mp-summary', style: s.summary }, aufklappZeichen(anpassenOffen), t('wasStehtMirZu.anpassen')),
@@ -358,7 +368,13 @@ const Lebenssituationen = ({ palette, t, data, onNavigate }) => {
       ipvTeil,
       sozPegel && h(Pegel, { palette, t, state: sozPegel }),
       knappSoz && h('div', { style: { fontSize: text.xs, color: palette.skyDeep, marginTop: space.xs + 'px' } }, t('einkommensfeld.knapp')),
+      // Gruppe A L2: IPV ruht für F/N/S, solange Sozialhilfe bezogen wird (AsylG Art. 82a Abs. 7) — wie im Schnellcheck.
+      ipvTeil && hatAusweisFNS(data) && h('p', { style: s.fuss, 'data-hinweis': 'ipv-ruht' }, t('ipv.ruhtMitSozialhilfe')),
       h('p', { style: s.satz }, satz),
+      // Gruppe A L1: Sozialhilfe als Weg — ohne Schweizer Pass mit dem Hinweis auf die Bewilligung.
+      w.wege.some((x) => x.key === 'soz') && sozHinweisSchluessel(data) && h('p', { style: s.fuss, 'data-hinweis': 'soz-bewilligung' }, t(sozHinweisSchluessel(data))),
+      // Restprämienübernahme ZH (18.11.2026): der Weg ohne Sozialhilfe und ohne Meldung ans Migrationsamt.
+      w.wege.some((x) => x.key === 'soz') && h(ZhRestpraemie, { palette, t, canton, data }),
       w.ipvSubsumed && w.ipvAmount > 0 && h('p', { style: s.fuss }, t('schnellcheck.ipvSubsumed', { amount: fmt(w.ipvAmount) }))),
     // Wege zu den Rechnern — ausserhalb der Live-Region, damit sie nicht bei jeder Eingabe vorgelesen werden.
     w.wege.length > 0 && erfasst && canton && h('div', { style: { marginTop: space.xs + 'px' } },
@@ -366,15 +382,21 @@ const Lebenssituationen = ({ palette, t, data, onNavigate }) => {
         key: x.key, type: 'button', className: 'mp-link', style: s.link,
         onClick: () => onNavigate && (x.key === 'ipv' ? onNavigate(wegView.ipv, undefined, uebergabe) : onNavigate(wegView[x.key])),
       }, wegLabel[x.key] + ' ›'))),
+    // Nichtbezug (18.11.2026): der wichtigste Grund ist ein kleiner fehlender Betrag. Ausserhalb der Live-Region.
+    w.wege.length > 0 && erfasst && canton && h('div', { 'data-hinweis': 'nichtbezug' },
+      h('p', { style: s.fuss }, t('nichtbezug.kleineBetraege')),
+      h(Belege, { palette, t, zeile: t('nichtbezug.quelle') })),
+    // Brücken 4 und 5: die vier Hürden, was hier hilft, und das Angebot des Kantons, wo es eines gibt.
+    h(NichtbezugHuerden, { palette, t, canton }),
 
     // (2) Nach Ihrer Lebenslage
     h('h2', { style: s.h2 }, t('wasStehtMirZu.lebenslage')),
     h(LebenslagenAuswahl, { palette, t, data, onNavigate }),
 
     // (3) Weitere Wege — zugeklappt, die Landkarte ohne das, was oben als Pegel steht.
-    h('details', { open: wegeOffen || undefined, onToggle: (ev) => { const auf = ev.currentTarget.open; if (auf !== wegeOffen) setWegeOffen(auf); }, style: { marginTop: space.xl + 'px', borderTop: '1px solid ' + palette.border + '88' } },
+    h('details', { open: wegeOffen || undefined, onToggle: (ev) => { const auf = ev.currentTarget.open; if (auf !== wegeOffen) setWegeOffen(auf); }, style: { marginTop: space['2xl'] + 'px', borderTop: '1px solid ' + palette.border + '88' } },
       h('summary', { className: 'mp-summary', style: { ...s.summary, justifyContent: 'space-between', paddingTop: space.xs + 'px' } },
-        h('span', { style: { display: 'inline-flex', alignItems: 'center', gap: '6px', color: palette.text, fontWeight: weight.semi } }, aufklappZeichen(wegeOffen), t('schnellcheck.moreWays')),
+        h('span', { style: { display: 'inline-flex', alignItems: 'center', gap: '8px', color: palette.text, fontWeight: weight.semi } }, aufklappZeichen(wegeOffen), t('schnellcheck.moreWays')),
         h('span', { style: { fontSize: text.xs, color: palette.mid } }, String(zaehlbar))),
       h('div', { style: { paddingTop: space.sm + 'px' } },
         h(LandkarteGruppen, { palette, t, onNavigate, ohne: ['ipv', 'sozialhilfe'], mitFuss: false }))),

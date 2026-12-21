@@ -4,7 +4,13 @@
 
 export const DARK_PALETTE = {
   bg: '#22211F', surface: '#2B2A26', up: '#343330', top: '#3D3B35',
-  border: '#423F39', text: '#E6E3DC', mid: '#9CA0A6', soft: '#989CA4',
+  // mid #9CA0A6→#A3A7AD (a11y-Reste 16.11.2026, Farbwahl Polygrafin): alt nur 4,26:1 auf top (#3D3B35),
+  // neu 4,63 (top) / 5,23 (up) / 5,94 (surface) / 6,66 (bg). Gleicher kühler Ton, Abstand zu soft wächst.
+  border: '#423F39', text: '#E6E3DC', mid: '#A3A7AD', soft: '#989CA4',
+  // feldrand: Rand von Eingabefeldern (input/select/textarea). border ist Schmuck-Haarlinie
+  // (1,20:1) und reicht für Bedienelemente nicht (WCAG 1.4.11, 3:1). #80838A: 3,33 auf up,
+  // 3,78 auf surface, bleibt unter mid. Entscheid Querschnitt 1 C-A, 09.11.2026.
+  feldrand: '#80838A',
   // soft (Feintext-Tier) angehoben #8E929A→#989CA4: alt trug auf der häufigen
   // up-Karte (#343330, 184× als bg) nur 4.20:1 → unter AA. Neu 4.76 (up) / 5.22
   // (surface), bleibt aber unter mid (#9CA0A6) → mid/soft-Hierarchie erhalten.
@@ -34,6 +40,8 @@ export const LIGHT_PALETTE = {
   // AA: up 4.33 / sageMist 4.49 / top 4.03. Neue Werte halten ≥4.5:1 auf ALLEN Flächen
   // (surface/bg/up/sageMist/top) — mid #5E6167 ≥4.88, soft #5A5D63 ≥5.19. Bleibt ruhig-grau.
   border: '#DCDAD6', text: '#24262A', mid: '#5E6167', soft: '#5A5D63',
+  // feldrand: siehe DARK_PALETTE. #808286: 3,25 auf up, 3,68 auf surface, heller als mid.
+  feldrand: '#808286',
   gold: '#C4A870', sage: '#5A7868', rose: '#B87070', sky: '#6E90B0', sand: '#C4A06A',
   onSand: '#2A2620', // dunkler Granit-Text auf Sand-Buttons (WCAG-AA; Sand ist in hell+dunkel gleich)
   // Dunkle, modus-invariante Button-Flächen für weissen Text — sage/rose sind als
@@ -291,6 +299,8 @@ export function getChapters(t) {
         { k: 'dreizehnter', type: 'select', sel: 1 },
         { k: 'employer', type: 'text', recommended: true, naOk: true },
         { k: 'employerAddress', type: 'textarea', hint: 1, naOk: true },
+        // Arbeitsort für den Mindestlohn (Kapitel 3 F1): leer = Wohnkanton.
+        { k: 'workCanton', type: 'select', options: cantonOptions(t), hint: 1, naOk: true },
         { k: 'employmentType', type: 'select', sel: 1 },
         { k: 'startDate', type: 'date', naOk: true },
         // Ohne Kinder trifft es nicht zu (Fachprüfung Muster M2, 25.10.2026) — wie die Alimente.
@@ -353,15 +363,17 @@ export function getChapters(t) {
         // Freiwillige Zusatzversicherung zum UVG (VVG, meist über den Arbeitgeber) — zweite Stufe «Unfall» im Netz-Schild (F7-K3-6, 27.10.2026).
         { k: 'uvgZusatz', type: 'select', sel: 1 },
         { k: 'uvgZusatzPremium', type: 'currency', hint: 1, jahr: true },
-        { k: 'ktg', type: 'select', sel: 1, hint: 1 },
-        { k: 'liabilityInsurance', type: 'select', sel: 1 },
+        // Lebenslagen C5 (07.11.2026): Erklärsätze nach Fach-, Rechts- und Wordingprüfung
+        // (docs/entscheide/versicherungen-erklaersaetze-2026-11.md).
+        { k: 'ktg', type: 'select', sel: 1, hint: 1, orientation: or(t, 'ktg') },
+        { k: 'liabilityInsurance', type: 'select', sel: 1, orientation: or(t, 'haftpflicht') },
         { k: 'liabilityAmount', type: 'currency' },
         // Haftpflicht-Prämie (Jahr) — zählt im Budget ÷ 12 (utils/monatsrechnung.js, 25.10.2026).
         // liabilityAmount bleibt die Versicherungssumme; alte Einträge dort werden nicht verschoben.
         { k: 'liabilityPremium', type: 'currency', hint: 1, jahr: true },
-        { k: 'legalInsurance', type: 'select', sel: 1 },
+        { k: 'legalInsurance', type: 'select', sel: 1, orientation: or(t, 'rechtsschutz') },
         { k: 'childInsurance', type: 'select', sel: 1 },
-        { k: 'householdInsurance', type: 'select', sel: 1, sec: 'property', secondary: true },
+        { k: 'householdInsurance', type: 'select', sel: 1, sec: 'property', secondary: true, orientation: or(t, 'hausrat') },
         { k: 'householdInsuranceAmount', type: 'currency', hint: 1, secondary: true, jahr: true },
         { k: 'travelInsurance', type: 'select', sel: 1, secondary: true },
         { k: 'cyberInsurance', type: 'select', sel: 1, secondary: true },
@@ -395,6 +407,10 @@ export function getChapters(t) {
         { k: 'employmentStart', type: 'date', naOk: true },
         { k: 'workPermit', type: 'select', sel: 1, orientation: or(t, 'bewilligung_b') },
         { k: 'workHoursPerWeek', type: 'text', naOk: true },
+        // Ferien (10.11.2026, Stebler Studios «Ferien mit neuem Feld»): Anspruch und im laufenden Jahr bezogen —
+        // für die Instrument-Kachel «Ferien» (offene Tage). Bezogen gilt fürs laufende Jahr und wird im Januar neu erfasst.
+        { k: 'ferienTageJahr', type: 'text', naOk: true },
+        { k: 'ferienTageBezogen', type: 'text', naOk: true },
         { k: 'languages', type: 'textarea', sec: 'languages' },
       ],
       docs: [
@@ -410,12 +426,16 @@ export function getChapters(t) {
         { k: 'taxId', type: 'text' },
         { k: 'taxFilingDeadline', type: 'date' },
         { k: 'pendingTaxReturns', type: 'text' },
-        { k: 'registryOffice', type: 'text', sec: 'legal', orientation: or(t, 'sozialdienst') },
+        // Kapitel 6 · K (10.11.2026): hier stand der Orientierungstext zum Sozialdienst; das Feld ist das Betreibungsamt,
+        // die Orientierung dazu trägt das Feld darunter.
+        { k: 'registryOffice', type: 'text', sec: 'legal' },
         { k: 'betreibungsStatus', type: 'select', sel: 1, orientation: or(t, 'betreibung') },
         { k: 'courtCases', type: 'select', sel: 1 },
         { k: 'legalRepresentative', type: 'text', sec: 'representation' },
         { k: 'representativePhone', type: 'tel' },
         { k: 'willMade', type: 'select', sel: 1, orientation: or(t, 'testament'), link: lk(t, 'testament') },
+        // Tür im Gemeindehaus (23.11.2026): der Link zur eigenen Gemeinde, von der Person selbst eingetragen.
+        { k: 'gemeindeWebsite', type: 'text', sec: 'gemeinde', inputMode: 'url' },
       ],
       docs: [
         'betreibungsauszug',
@@ -475,10 +495,10 @@ export const CHAPTER_KEYS = ['basis', 'wohnen', 'finanzen', 'versicherungen', 'a
 export const FIELD_KEYS = {
   basis: ['firstName', 'middleName', 'lastName', 'academicTitle', 'dateOfBirth', 'gender', 'pronouns', 'nationality', 'canton', 'phone', 'email', 'ahv', 'maritalStatus'],
   wohnen: ['address', 'postalCode', 'city', 'moveInDate', 'residenceType', 'rentAmount', 'utilities', 'rooms', 'landlord', 'landlordPhone', 'mortgageStatus', 'mortgagePayment', 'propertyValue', 'buildingsInsurance', 'wfgWohnung'],
-  finanzen: ['monthlyIncome', 'incomeType', 'dreizehnter', 'employer', 'employmentType', 'startDate', 'familienzulagen', 'alimenteReceived', 'monthlyTax', 'groceries', 'communication', 'mobility', 'childcare', 'otherInsurance', 'debtPayments', 'alimentePaid', 'savingsGoal', 'savingsAccount', 'bankName', 'creditCard', 'creditCardLimit', 'creditCardBalance', 'loans', 'pension3a', 'pension3aBalance', 'pension3b', 'pension3bBalance', 'investmentFunds'],
+  finanzen: ['monthlyIncome', 'incomeType', 'dreizehnter', 'employer', 'workCanton', 'employmentType', 'startDate', 'familienzulagen', 'alimenteReceived', 'monthlyTax', 'groceries', 'communication', 'mobility', 'childcare', 'otherInsurance', 'debtPayments', 'alimentePaid', 'savingsGoal', 'savingsAccount', 'bankName', 'creditCard', 'creditCardLimit', 'creditCardBalance', 'loans', 'pension3a', 'pension3aBalance', 'pension3b', 'pension3bBalance', 'investmentFunds'],
   versicherungen: ['kkInsurer', 'kkModel', 'kkPremium', 'franchise', 'kkCardNumber', 'policyNumber', 'kkZusatz', 'kkZusatzPremium', 'bvgInsurer', 'bvgContribution', 'bvgBalance', 'lifeInsurance', 'lifeInsurancePremium', 'freizuegigkeit', 'uvg', 'uvgZusatz', 'uvgZusatzPremium', 'ktg', 'liabilityInsurance', 'liabilityAmount', 'liabilityPremium', 'legalInsurance', 'childInsurance', 'householdInsurance', 'householdInsuranceAmount', 'travelInsurance', 'cyberInsurance', 'autoInsurance', 'autoInsuranceAmount', 'ahvContribution'],
-  ausbildung: ['schoolName', 'educationLevel', 'efzNumber', 'certifications', 'employer', 'jobTitle', 'branche', 'employmentStart', 'workPermit', 'workHoursPerWeek', 'languages'],
-  behoerden: ['cantoneOfTaxation', 'taxId', 'taxFilingDeadline', 'pendingTaxReturns', 'registryOffice', 'betreibungsStatus', 'courtCases', 'legalRepresentative', 'representativePhone', 'willMade'],
+  ausbildung: ['schoolName', 'educationLevel', 'efzNumber', 'certifications', 'employer', 'jobTitle', 'branche', 'employmentStart', 'workPermit', 'workHoursPerWeek', 'ferienTageJahr', 'ferienTageBezogen', 'languages'],
+  behoerden: ['cantoneOfTaxation', 'taxId', 'taxFilingDeadline', 'pendingTaxReturns', 'registryOffice', 'betreibungsStatus', 'courtCases', 'legalRepresentative', 'representativePhone', 'willMade', 'gemeindeWebsite'],
   notfall: ['emergencyContact', 'emergencyPhone', 'bloodType', 'allergies', 'medications', 'chronicDiseases', 'doctor', 'doctorPhone', 'hospital', 'organDonor', 'patientenverfuegung', 'vorsorgeauftrag', 'bestattungswuensche'],
 };
 

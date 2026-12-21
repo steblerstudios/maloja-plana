@@ -1,10 +1,11 @@
 import React from 'react';
-import { RechnerForm, Einzelwahl } from './components/RechnerForm.jsx';
+import { RechnerForm, Einzelwahl, MuenzStapel } from './components/RechnerForm.jsx';
 import { hinweisZeichen } from './IconSystem.jsx';
 import { text, weight, radius, space, leading } from './config/tokens.js';
 import { CANTON_CODES, getCantonName } from './config/kantonPLZ.js';
 import { lohnStelleSatz } from './data/lohnRechtsstellen.js';
 import { betrag } from './utils/geld.js';
+import { ErklaerseiteLink, VerstehenImWerkzeug } from './components/ErklaerseiteLink.jsx';
 import { stundenlohnRechnen, stundenlohnErgebnis, lies, ARTEN, FERIEN_FORMEN, ANTWORTEN, TI_MINDESTLOHN_OBERGRENZE } from './utils/stundenlohn.js';
 
 // «Was steht mir im Stundenlohn zu?» — Wunsch Stebler Studios 25.09.2026.
@@ -35,7 +36,7 @@ export const Stundenlohn = ({ palette, t, data, onUpdateData, onNavigate }) => {
   const titelStil = { fontWeight: weight.semi, color: palette.text, margin: '0 0 ' + space.sm + 'px' };
   const labelStil = { display: 'block', fontSize: text.sm, color: palette.text, fontWeight: weight.medium, marginBottom: '4px' };
   const hinweisStil = { margin: space.xs + 'px 0 0', fontSize: text.xs, color: palette.mid, lineHeight: leading.normal };
-  const eingabeStil = { padding: '8px 10px', fontSize: text.sm, border: '1px solid ' + palette.border, borderRadius: radius.sm, background: palette.surface, color: palette.text, fontFamily: 'inherit', width: '100%', maxWidth: '220px', boxSizing: 'border-box' };
+  const eingabeStil = { minHeight: '44px', boxSizing: 'border-box', padding: '8px 12px', fontSize: text.sm, border: '1px solid ' + palette.feldrand, borderRadius: radius.md, background: palette.surface, color: palette.text, fontFamily: 'inherit', width: '100%', maxWidth: '220px' };
   const absatz = { margin: space.sm + 'px 0 0', color: palette.text, lineHeight: leading.normal };
   const raster = { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '0 ' + space.md + 'px' };
 
@@ -84,7 +85,7 @@ export const Stundenlohn = ({ palette, t, data, onUpdateData, onNavigate }) => {
       { k: 'feiertag', wert: l.feiertag },
       { k: 'dreizehnter', wert: l.dreizehnter },
     ].filter((z) => z.k === 'grund' || z.wert > 0);
-    const zeile = (label, wert, stark) => React.createElement('div', { key: label, style: { display: 'flex', justifyContent: 'space-between', gap: space.sm + 'px', padding: '3px 0', borderTop: stark ? '1px solid ' + palette.border : 'none', fontWeight: stark ? weight.semi : weight.normal, color: palette.text } },
+    const zeile = (label, wert, stark) => React.createElement('div', { key: label, style: { display: 'flex', justifyContent: 'space-between', gap: space.sm + 'px', padding: '4px 0', borderTop: stark ? '1px solid ' + palette.border : 'none', fontWeight: stark ? weight.semi : weight.normal, color: palette.text } },
       React.createElement('span', null, label),
       React.createElement('span', { style: { fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' } }, zahlText(wert)));
     return React.createElement('div', { key, style: { marginBottom: space.md + 'px' } },
@@ -129,7 +130,7 @@ export const Stundenlohn = ({ palette, t, data, onUpdateData, onNavigate }) => {
     ? (['keinGesetz', 'keinKanton', 'jahrNichtBelegt'].includes(Object.values(r.befunde)[0].status) ? [Object.keys(r.befunde)[0]] : Object.keys(r.befunde))
     : [];
 
-  const unterTitel = (id, inhalt) => React.createElement('h4', { id, style: { ...titelStil, fontSize: text.sm, margin: space.md + 'px 0 ' + space.sm + 'px' } }, inhalt);
+  const unterTitel = (id, inhalt) => React.createElement('h3', { id, style: { ...titelStil, fontSize: text.sm, margin: space.md + 'px 0 ' + space.sm + 'px' } }, inhalt);
   // «x von n»: die Angaben, die für jede Anstellung gelten (bedingte Rückfragen zählen nicht mit).
   const kernAngaben = ['art', 'kanton', 'betrag', 'wochenstunden', 'ferienForm', 'ferienWochen', 'feiertag', 'dreizehnter'];
   const erfasst = kernAngaben.filter((k) => String(e[k] ?? '').trim() !== '').length;
@@ -143,7 +144,10 @@ export const Stundenlohn = ({ palette, t, data, onUpdateData, onNavigate }) => {
     ),
     React.createElement('section', { 'aria-labelledby': 'sl-e', style: { marginTop: space.md + 'px', fontSize: text.sm, color: palette.text } },
       React.createElement('h3', { id: 'sl-e', style: { ...titelStil, fontSize: text.body } }, t('stundenlohnView.einordnungTitel')),
-      befundKeys.map((key) => React.createElement('p', { key, style: absatz }, befundSatz(key))),
+      befundKeys.map((key) => React.createElement(React.Fragment, { key },
+        // Bild (11.11.2026, «stundenlohn b»): Münzstapel Stundenlohn gegen Mindestlohn, nur mit belegtem Mindestlohn.
+        r.befunde[key].mindestStunde > 0 && React.createElement(MuenzStapel, { palette, sie: r.lesarten[key].grundRoh, mindest: r.befunde[key].mindestStunde, labelSie: t('stundenlohnView.bildSie'), labelMindest: t('stundenlohnView.bildMindest') }),
+        React.createElement('p', { style: absatz }, befundSatz(key)))),
       // GE/NE/TI/JU: Mindestlohn ohne Feiertagszuschlag — der wird nie herausgerechnet, also die Annahme offen sagen.
       ['GE', 'NE', 'TI', 'JU'].includes(e.kanton) && e.feiertag !== 'nein' && React.createElement('p', { style: absatz }, t('stundenlohnView.ml_feiertagAnnahme')),
       React.createElement('p', { style: absatz }, r.bvg === 'unbekannt'
@@ -211,12 +215,15 @@ export const Stundenlohn = ({ palette, t, data, onUpdateData, onNavigate }) => {
       titel: t('stundenlohnView.fragenTitel'),
       inhalt: React.createElement(React.Fragment, null,
         React.createElement('p', { style: { ...hinweisStil, marginTop: 0 } }, t('stundenlohnView.fragenIntro')),
-        React.createElement('ul', { style: { margin: space.sm + 'px 0 0', paddingLeft: '20px', fontSize: text.sm, color: palette.text, lineHeight: leading.normal } },
+        React.createElement('ul', { style: { margin: space.sm + 'px 0 0', paddingLeft: '24px', fontSize: text.sm, color: palette.text, lineHeight: leading.normal } },
           r.fragen.map((f) => React.createElement('li', { key: f, style: { marginBottom: space.xs + 'px' } }, t('stundenlohnView.frage_' + f))))
       ),
     } : null,
     quelle: t('stundenlohnView.quellen'),
-  });
+  },
+    // 14.11.2026: die Mindestlohn-Karte des Kantonsatlas (zwei Gruppen), der eigene Kanton markiert.
+    React.createElement(VerstehenImWerkzeug, { palette, t, view: 'stundenlohn', kanton: e.kanton }),
+    React.createElement(ErklaerseiteLink, { palette, t, view: 'stundenlohn' }));
 };
 
 export default Stundenlohn;

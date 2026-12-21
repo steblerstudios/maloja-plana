@@ -225,8 +225,8 @@ describe('K13 / E38 — Kennzeichnung und Datenstand', () => {
     expect(KANTONAL_DATA_ABGERUFEN).toBe('2026-09-16');
   });
 
-  it('nachgemessener Kanton trägt sein eigenes Abrufdatum (TI 23.09.2026), alle anderen das der Gesamtmessung', () => {
-    expect(kantonsdatenAbgerufen('TI')).toBe('2026-09-23');
+  it('nachgemessener Kanton trägt sein eigenes Abrufdatum (TI 28.11.2026, davor 23.09.2026), alle anderen das der Gesamtmessung', () => {
+    expect(kantonsdatenAbgerufen('TI')).toBe('2026-11-28');
     for (const kt of KANTONE.filter((k) => k !== 'TI')) expect(kantonsdatenAbgerufen(kt)).toBe('2026-09-16');
   });
 

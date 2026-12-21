@@ -1,21 +1,25 @@
 import React, { useState } from 'react';
+import { ansichtIkon } from './config/ansichtenRegister.js';
 import { GespeichertZeile } from './components/GespeichertZeile.jsx';
 import { useIsMobile } from './hooks/useIsMobile.js';
 import { PageTitle, PanelTitle } from './components/Heading.jsx';
 import { LabeledField } from './components/LabeledField.jsx';
 import { Icon, hinweisZeichen, aufklappZeichen } from './IconSystem.jsx';
 import { text, weight, radius , space } from './config/tokens.js';
-import { grenzsteuersatz, STEUER_DATA_VERSION, STEUER_PARAMS } from './data/steuerRechner.js';
+import { grenzsteuersatz, STEUER_DATA_VERSION, STEUER_PARAMS, WEITERBILDUNG_MAX } from './data/steuerRechner.js';
 import { steuernFuerProfil, steuerEingabenAusDaten, tarifvergleichFuerProfil, tarifvergleichGrund, KANTONAL_DATA_VERSION, kantonsdatenAbgerufen } from './data/kantonaleSteuerdaten.js';
-import { SAEULE3A_MAX, saeule3aMaximum } from './data/saeule3a.js';
+import { SAEULE3A_MAX, saeule3aGrenzePerson } from './data/saeule3a.js';
+import { istSelbstaendig } from './utils/anstellung.js';
+import { jahreslohnAusProfil } from './utils/jahreslohnAusProfil.js';
+import { bvgKoordinationsabzug } from './data/lohnAbzuege.js';
 import { getHouseholdInfo, getCantonName } from './config/cantonalData.js';
 import { OfficialLinkBox } from './OfficialLinkBox.jsx';
-import { ErklaerseiteLink } from './components/ErklaerseiteLink.jsx';
+import { ErklaerseiteLink, VerstehenImWerkzeug } from './components/ErklaerseiteLink.jsx';
 import { SteuerSaeulen } from './components/SteuerSaeulen.jsx';
 import { KantonssteuerOrientierung, bundOhneZahlText, ERKLAERT_IN_ORIENTIERUNG } from './components/KantonssteuerOrientierung.jsx';
 import { steuerkantonVorbelegung } from './utils/steuerkanton.js';
 import { giltAlsVerheiratet } from './utils/zivilstand.js';
-import { partnerErwartet } from './utils/partnereinkommen.js';
+import { partnerErwartet, partnerEinkommenRoh } from './utils/partnereinkommen.js';
 import { chf, annahmenTexte } from './utils/steuerTexte.js';
 import { visuallyHiddenStyle } from './components/ExternerLink.jsx';
 import { GlossarText } from './GlossarBegriff.jsx';
@@ -53,7 +57,7 @@ export const steuerkantonSpeichern = (data, canton, alsWohnkanton = false) => ({
 
 // Ruhige Rückfrage unter dem Kantonsfeld. Ohne Hooks, damit sie direkt prüfbar ist.
 export const WohnkantonFrage = ({ palette, t, canton, onJa, onNein }) => {
-  return React.createElement('div', { role: 'group', 'aria-live': 'polite', style: { marginBottom: space.md, padding: space.sm + 'px', background: palette.up, borderRadius: radius.sm, border: '1px solid ' + palette.border } },
+  return React.createElement('div', { role: 'group', 'aria-live': 'polite', style: { marginBottom: space.md, padding: space.sm + 'px', background: palette.up, borderRadius: radius.md, border: '1px solid ' + palette.border } },
     React.createElement('p', { style: { margin: 0, marginBottom: space.sm, fontSize: text.sm, color: palette.text, lineHeight: 1.5 } }, t('tax.wohnkantonFrage', { canton: getCantonName(canton, t) })),
     React.createElement('div', { style: { display: 'flex', flexWrap: 'wrap', gap: space.sm } },
       React.createElement('button', { type: 'button', onClick: onJa, style: knopfStil(palette, 'haupt') }, t('tax.wohnkantonJa')),
@@ -81,18 +85,66 @@ export const steuerAnsageText = (t, teile) => teile.length
   ? t('tax.ansageHinweis', { teile: teile.map((k) => t(TEIL_TEXT[k])).join(', ') })
   : t('tax.ansageZahlen');
 
+// Säule-3a-Grenze einer Person im Steuer-Rechner (BVV 3 Art. 7 Abs. 1) — als eigene Funktion, damit sie mit
+// echten Profilen getestet werden kann (saeule3aGrenzePerson.test.js). Angestellte: der kleine Betrag; selbständig
+// ohne eingetragene Kasse: der grosse als oberste Grenze. Bewusst nicht der Hauptlohn als Einkommen: bei
+// Selbständigen zählt das ganze Erwerbseinkommen (auch Nebenerwerb), und ×13 passt dort nicht (Fachprüfung 11.11.2026).
+export const steuer3aGrenzePerson = (data, steuerjahr) => {
+  const hatPensionskasse = !istSelbstaendig(data?.finanzen) || !!data?.versicherungen?.bvgInsurer;
+  return saeule3aGrenzePerson({ steuerjahr, hatPensionskasse }) ?? SAEULE3A_MAX;
+};
+
+// Angestellte mit bekanntem Bruttolohn bis zur BVG-Eintrittsschwelle (BVG Art. 2 Abs. 1) gehören ohne freiwillige
+// Versicherung keiner Pensionskasse an — für sie zählen höchstens 20 % des Erwerbseinkommens (BVV 3 Art. 7 Abs. 1
+// Bst. b). Darauf wird nur HINGEWIESEN, nicht gekappt (Entscheid Stebler Studios 11.11.2026, Entwurf #868): viele
+// Kassen versichern schon unter der gesetzlichen Schwelle, und eine Kappung auf 20 % wäre für sie zu tief.
+// Gibt den 20-%-Betrag zurück oder null (selbständig, Kasse eingetragen, Lohn unbekannt oder über der Schwelle).
+export const steuer3aHinweisOhnePk = (data, steuerjahr) => {
+  if (istSelbstaendig(data?.finanzen) || data?.versicherungen?.bvgInsurer) return null;
+  const lohn = Number(jahreslohnAusProfil(data?.finanzen)) || 0;
+  if (lohn <= 0 || bvgKoordinationsabzug(lohn, steuerjahr).versichert) return null;
+  return saeule3aGrenzePerson({ steuerjahr, hatPensionskasse: false, erwerbseinkommen: lohn });
+};
+
+// 3a bei Verheirateten (Fachpunkte 16.11.2026, Entscheid Stebler Studios «Eigene + kleine Grenze»): Die Grenze gilt je
+// Person, und nur wer erwerbstätig ist, kann einzahlen (BVV 3 Art. 7 Abs. 2, Fassung 1.1.2025). Das Profil kennt von der
+// Partnerperson nur das Einkommen, nicht Pensionskasse oder Selbständigkeit: Eingerechnet wird darum der Betrag mit
+// Pensionskasse (Abs. 1 Bst. a), ein Hinweis nennt den grösseren. Ist die Person selbst selbständig ohne Kasse, gilt für
+// die Partnerperson dieselbe Lage (swiss-precision 16.11.2026: gemeinsamer Betrieb) — so nie tiefer als vorher (× 2). Ist ihr Einkommen ausdrücklich 0, zählt nur die eigene
+// Grenze; ist es leer, lieber mitrechnen als still kappen. Vorher: eigene Grenze × 2.
+export const steuer3aGrenzePartner = (data, steuerjahr) => {
+  if (!giltAlsVerheiratet(data?.basis?.maritalStatus)) return null;
+  const roh = partnerEinkommenRoh(data?.basis);
+  if (roh !== undefined && roh !== null && roh !== '' && Number(roh) === 0) return 0;
+  const klein = saeule3aGrenzePerson({ steuerjahr, hatPensionskasse: true }) ?? SAEULE3A_MAX;
+  return Math.max(klein, steuer3aGrenzePerson(data, steuerjahr));
+};
+
 export const TaxCalculator = ({ palette, t, data, onSave, onImport, onNavigate, vorlaeufig }) => {
   const isMobile = useIsMobile();
   const hh = getHouseholdInfo(data);
+  // Kapitel 3 F3 (09.11.2026): `max` ist nur dort eine Grenze, wo das Gesetz eine setzt — Säule 3a
+  // (BVV 3 Art. 7 Abs. 1, pro Person; Selbständige ohne Pensionskasse bis 36 288; im Profil Verheiratete
+  // dürfen den Betrag beider eintragen) und Weiterbildung (DBG Art. 33 Abs. 1 Bst. j: 13 000). Sonst
+  // `hilfe`: ein Richtwert für die Eingabe, ausdrücklich keine Gesetzesgrenze (vorher «Max»).
+  // Vortor 10.11.2026: eine Regel mit dem Vorsorge-Rechner (`saeule3aGrenzePerson`);
+  // selbständig heisst «Selbstständig» oder «Freiberuflich», eine eingetragene Pensionskasse gibt den kleinen Betrag.
+  // Das Jahr hängt am Tarif dieses Rechners (STEUER_DATA_VERSION), nicht am Kalender: der Höchstabzug
+  // wechselt mit, wenn die Werte 2027 eingesetzt werden, und nicht schon am 1.1.
+  const max3aPerson = steuer3aGrenzePerson(data, Number(STEUER_DATA_VERSION));
+  const hinweis3aOhnePk = steuer3aHinweisOhnePk(data, Number(STEUER_DATA_VERSION));
+  const max3aPartner = steuer3aGrenzePartner(data, Number(STEUER_DATA_VERSION));
+  const max3a = max3aPerson + (max3aPartner || 0);
   const deductions = [
-    { label: t('tax.workCosts'), key: 'workCosts', default: 0, max: 5000 },
+    { label: t('tax.workCosts'), key: 'workCosts', default: 0 },
     // An den Tarif gebunden (Stand Steuerjahr 2026), nicht ans Kalenderjahr — sonst ab 1.1.2027 der 3a-Höchstabzug 2027.
-    { label: t('tax.pension3a'), key: 'pension3a', default: 0, max: saeule3aMaximum(2026) ?? SAEULE3A_MAX },
-    { label: t('tax.debtInterest'), key: 'debtInterest', default: 0, max: 50000 },
-    { label: t('tax.maintenance'), key: 'maintenance', default: 0, max: 50000 },
-    { label: t('tax.education'), key: 'education', default: 0, max: 10000 },
-    { label: t('tax.otherDeductions'), key: 'other', default: 0, max: 10000 }
+    { label: t('tax.pension3a'), key: 'pension3a', default: 0, max: max3a, gesetz: 'pension3a' },
+    { label: t('tax.debtInterest'), key: 'debtInterest', default: 0 },
+    { label: t('tax.maintenance'), key: 'maintenance', default: 0 },
+    { label: t('tax.education'), key: 'education', default: 0, max: WEITERBILDUNG_MAX, gesetz: 'education' },
+    { label: t('tax.otherDeductions'), key: 'other', default: 0 }
   ];
+  const grenzeVon = (key) => (deductions.find((d) => d.key === key) || {}).max;
 
   const [taxData, setTaxData] = useState(data.taxData || {});
   const [canton, setCanton] = useState(() => steuerkantonVorbelegung(data));
@@ -121,9 +173,11 @@ export const TaxCalculator = ({ palette, t, data, onSave, onImport, onNavigate, 
   // BehoerdenDossier (steuernFuerProfil). R4: Die Live-Eingaben dieser Seite gehen als Profil in
   // steuerEingabenAusDaten() — so gelten Häkchen, 13. Monatslohn, Anstellungstyp und Partnerangabe
   // genau wie auf den anderen zwei Seiten.
+  // Auch früher gespeicherte Beträge über der gesetzlichen Grenze zählen höchstens bis zur Grenze (F3).
+  const kappe = (key) => (grenzeVon(key) != null ? Math.min(Number(taxData[key]) || 0, grenzeVon(key)) : taxData[key]);
   const liveDaten = {
     ...data,
-    taxData: { ...taxData, useEnteredTaxable: useEntered },
+    taxData: { ...taxData, pension3a: kappe('pension3a'), education: kappe('education'), useEnteredTaxable: useEntered },
     finanzen: { ...data.finanzen, taxableIncome: enteredTaxable > 0 ? enteredTaxable : undefined },
   };
   const profilEingaben = steuerEingabenAusDaten(liveDaten);
@@ -166,12 +220,20 @@ export const TaxCalculator = ({ palette, t, data, onSave, onImport, onNavigate, 
     return React.createElement('button', {
       type: 'button', className: 'mp-link', 'data-teil': 'aus-3a-tracker',
       onClick: () => { handleInputChange('pension3a', wert); document.querySelector('[data-abzug="pension3a"]')?.focus(); }, // Der Knopf verschwindet danach: Fokus ins Feld.
-      style: { ...knopfStil(palette, 'neben'), padding: '6px 12px', fontSize: text.xs, textAlign: 'left' },
+      // Mobil 44 px Tippfläche (WCAG 2.5.5 / Kapitel 3) — vorher ~32 px hoch.
+      style: { ...knopfStil(palette, 'neben'), padding: '8px 12px', fontSize: text.xs, textAlign: 'left', ...(isMobile ? { minHeight: '44px' } : {}) },
     }, t('tax.aus3aUebernehmen', { betrag: betrag(wert, { hoechstens: 2 }) }));
   };
 
+  // Gesetzliche Grenzen (3a, Weiterbildung) gelten in der Schätzung: höher Eingetragenes wird gekappt und
+  // das sichtbar gesagt — vorher senkte ein zu hoher 3a-Betrag die geschätzte Steuer zu stark (F3).
+  const [gekappt, setGekappt] = useState({});
   const handleInputChange = (key, value) => {
-    setTaxData(prev => ({ ...prev, [key]: Number(value) || 0 }));
+    const roh = Number(value) || 0;
+    const grenze = grenzeVon(key);
+    const wert = grenze != null && roh > grenze ? grenze : roh;
+    setGekappt((g) => ({ ...g, [key]: wert !== roh }));
+    setTaxData(prev => ({ ...prev, [key]: wert }));
   };
 
   // «Gespeichert» gilt, solange die Eingaben dem gespeicherten Stand gleichen — wie bei der
@@ -186,13 +248,13 @@ export const TaxCalculator = ({ palette, t, data, onSave, onImport, onNavigate, 
 
   const inputStyle = {
     width: '100%',
+    minHeight: '44px', boxSizing: 'border-box', // Kapitel 3: Tippfläche 44 px (vorher 35)
     padding: space.sm,
     marginBottom: space.sm,
-    borderRadius: radius.sm,
-    border: '1px solid ' + palette.border,
+    borderRadius: radius.md,
+    border: '1px solid ' + palette.feldrand,
     background: palette.surface,
     color: palette.text,
-    boxSizing: 'border-box',
     fontSize: text.sm
   };
 
@@ -213,12 +275,12 @@ export const TaxCalculator = ({ palette, t, data, onSave, onImport, onNavigate, 
 
   const buttonStyle = knopfStil(palette, 'haupt');
 
-  return React.createElement('div', { style: { maxWidth: '720px', background: palette.surface, padding: '20px', borderRadius: radius.sm, border: '1px solid ' + palette.border } },
-    React.createElement(PageTitle, { palette, icon: React.createElement(Icon, { name: 'money', size: 22 }), style: { marginBottom: space.sm } }, t('tax.title')),
+  return React.createElement('div', { style: { maxWidth: '720px', background: palette.surface, padding: '24px', borderRadius: radius.lg, border: '1px solid ' + palette.border } },
+    React.createElement(PageTitle, { palette, icon: React.createElement(Icon, { name: ansichtIkon('tax', 'money'), size: 22 }), style: { marginBottom: space.sm } }, t('tax.title')),
 
-    React.createElement('p', { style: { fontSize: text.body, color: palette.text, lineHeight: '1.6', marginTop: 0, marginBottom: space.md, padding: space.md + 'px', background: palette.up, borderRadius: radius.sm, border: '1px solid ' + palette.border } }, t('tax.intro')),
+    React.createElement('p', { style: { fontSize: text.body, color: palette.text, lineHeight: '1.6', marginTop: 0, marginBottom: space.md, padding: space.md + 'px', background: palette.up, borderRadius: radius.lg, border: '1px solid ' + palette.border } }, t('tax.intro')),
 
-    React.createElement('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: space.md, marginBottom: '20px' } },
+    React.createElement('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: space.md, marginBottom: '24px' } },
       // Left side: Input
       React.createElement('div', null,
         // F7-L8 (31.10.2026): der Steuer-Import als ruhige Zeile. `springeZuAnker` klappt sie für den alten Link
@@ -280,7 +342,7 @@ export const TaxCalculator = ({ palette, t, data, onSave, onImport, onNavigate, 
         ),
 
         React.createElement('div', { style: { display: 'block', fontSize: text.sm, color: palette.mid, marginBottom: space.xs, fontWeight: weight.medium } }, t('tax.grossIncome')),
-        React.createElement('div', { style: { fontSize: text.body, fontWeight: weight.semi, color: palette.skyDeep, padding: space.sm, background: palette.up, borderRadius: radius.sm, marginBottom: space.xs } }, betrag(income)),
+        React.createElement('div', { style: { fontSize: text.body, fontWeight: weight.semi, color: palette.skyDeep, padding: space.sm, background: palette.up, borderRadius: radius.md, marginBottom: space.xs } }, betrag(income)),
         React.createElement('div', { style: { fontSize: text.xs, color: palette.mid, marginBottom: space.xs } }, hinweisZeichen(), React.createElement(GlossarText, { palette, t }, t(beitragsNotizKey(data.finanzen)))),
         React.createElement('div', { style: { fontSize: text.xs, color: palette.mid, marginBottom: space.md, fontStyle: 'italic' } }, hinweisZeichen(), t(eingaben.dreizehnter === 'ja' ? 'tax.netIncomeNote13' : 'tax.netIncomeNote')),
 
@@ -323,7 +385,14 @@ export const TaxCalculator = ({ palette, t, data, onSave, onImport, onNavigate, 
               style: inputStyle
             })
           ),
-          React.createElement('div', { style: { fontSize: text.xs, color: palette.mid } }, 'Max: ' + betrag(ded.max, { hoechstens: 2 })),
+          ded.max != null && React.createElement('div', { style: { fontSize: text.xs, color: palette.mid } },
+            t('tax.grenze_' + ded.gesetz, { max: betrag(ded.max, { hoechstens: 2 }), jahr: STEUER_DATA_VERSION })),
+          gekappt[ded.key] && React.createElement('div', { role: 'status', style: { fontSize: text.xs, color: palette.text, marginTop: '2px' } },
+            t('tax.gekappt', { max: betrag(ded.max, { hoechstens: 2 }) })),
+          ded.key === 'pension3a' && hinweis3aOhnePk != null && React.createElement('div', { 'data-hinweis-3a-ohne-pk': 'true', style: { fontSize: text.xs, color: palette.mid, marginTop: '2px' } },
+            t('tax.hinweis3aOhnePk', { betrag: betrag(hinweis3aOhnePk) })),
+          ded.key === 'pension3a' && max3aPartner > 0 && React.createElement('div', { 'data-hinweis-3a-partner': 'true', style: { fontSize: text.xs, color: palette.mid, marginTop: '2px' } },
+            t('tax.hinweis3aPartner', { betrag: betrag(max3aPartner) })),
           // F7-L8: Die Einzahlungen stehen im Kapitel Finanzen (Säule-3a-Tracker). Hier auf Klick, nicht still —
           // der Abzug ändert die Schätzung, und im Rechner darf man bewusst etwas anderes durchspielen.
           ded.key === 'pension3a' && aus3aKnopf(ded.max)
@@ -331,7 +400,7 @@ export const TaxCalculator = ({ palette, t, data, onSave, onImport, onNavigate, 
       ),
 
       // Right side: Result
-      React.createElement('div', { style: { background: palette.up, padding: space.md, borderRadius: radius.sm, border: '1px solid ' + palette.border } },
+      React.createElement('div', { style: { background: palette.up, padding: space.md, borderRadius: radius.lg, border: '1px solid ' + palette.border } },
         React.createElement(PanelTitle, { palette, style: { marginBottom: space.md } }, t('tax.calculation')),
         React.createElement('div', { 'data-testid': 'steuer-ansage', role: 'status', 'aria-live': 'polite', style: visuallyHiddenStyle }, ansage),
 
@@ -352,7 +421,7 @@ export const TaxCalculator = ({ palette, t, data, onSave, onImport, onNavigate, 
         steuern.quelle === 'estv' && React.createElement('div', { style: { height: '1px', background: palette.border, marginBottom: '12px' } }),
 
         // E39: das eine steuerbare Einkommen — für Bund und Kanton.
-        steuern.steuerbar != null && React.createElement('div', { 'data-testid': 'steuerbares-einkommen', style: { marginBottom: space.md, padding: '12px', background: palette.surface, borderRadius: radius.sm, border: '1px solid ' + palette.border } },
+        steuern.steuerbar != null && React.createElement('div', { 'data-testid': 'steuerbares-einkommen', style: { marginBottom: space.md, padding: '12px', background: palette.surface, borderRadius: radius.md, border: '1px solid ' + palette.border } },
           React.createElement('div', { style: { fontSize: text.sm, color: palette.mid, marginBottom: space.xs } }, steuern.quelle === 'estv' ? t('tax.taxableIncomeEstimated') : t('tax.taxableIncome')),
           React.createElement('div', { style: { fontSize: text.lg, fontWeight: weight.semi, color: palette.text } }, betrag(taxableIncome)),
           React.createElement('div', { style: { fontSize: text.xs, color: palette.mid, marginTop: space.xs } },
@@ -372,12 +441,12 @@ export const TaxCalculator = ({ palette, t, data, onSave, onImport, onNavigate, 
         React.createElement('div', { style: { height: '1px', background: palette.border, marginBottom: '12px' } }),
 
         // Bruttolohn: dieselbe Begründung steht gleich darunter bei der Kantonssteuer — hier nur kurz.
-        !taxResult && React.createElement('div', { 'data-testid': 'bundessteuer-ohne-zahl', style: { marginBottom: '12px', padding: '12px', background: palette.surface, borderRadius: radius.sm, border: '1px solid ' + palette.border } },
+        !taxResult && React.createElement('div', { 'data-testid': 'bundessteuer-ohne-zahl', style: { marginBottom: '12px', padding: '12px', background: palette.surface, borderRadius: radius.md, border: '1px solid ' + palette.border } },
           React.createElement('div', { style: { fontSize: text.sm, color: palette.mid, marginBottom: space.xs } }, t('tax.federalTax')),
           React.createElement('p', { style: { margin: 0, fontSize: text.sm, color: palette.text, lineHeight: 1.5 } }, (canton && ERKLAERT_IN_ORIENTIERUNG.includes(steuern.grund)) ? t('tax.noTaxFigure') : bundOhneZahlText(t, steuern.grund))
         ),
 
-        taxResult && React.createElement('div', { style: { marginBottom: '12px', padding: '12px', background: palette.surface, borderRadius: radius.sm, border: '1px solid ' + palette.border } },
+        taxResult && React.createElement('div', { style: { marginBottom: '12px', padding: '12px', background: palette.surface, borderRadius: radius.md, border: '1px solid ' + palette.border } },
           React.createElement('div', { style: { fontSize: text.sm, color: palette.mid, marginBottom: space.xs } },
             t('tax.federalTax'),
             // K86: kein Satz, wenn das steuerbare Einkommen der gemeinsame Wert ist (effektiverSatz null).
@@ -393,13 +462,13 @@ export const TaxCalculator = ({ palette, t, data, onSave, onImport, onNavigate, 
         ),
 
         (() => {
-          if (!canton) return React.createElement('div', { style: { marginBottom: '12px', padding: '12px', background: palette.surface, borderRadius: radius.sm, border: '1px dashed ' + palette.border } },
+          if (!canton) return React.createElement('div', { style: { marginBottom: '12px', padding: '12px', background: palette.surface, borderRadius: radius.md, border: '1px dashed ' + palette.border } },
             React.createElement('div', { style: { fontSize: text.sm, color: palette.soft, fontStyle: 'italic' } }, t('tax.selectCantonHint'))
           );
           // E38: wo die Tabelle nicht trägt, keine Zahl — ruhige Orientierung mit dem Weg zum amtlichen Rechner.
           if (!kantonal) return React.createElement(KantonssteuerOrientierung, { palette, t, canton, schaetzung, jahr: KANTONAL_DATA_VERSION });
           return React.createElement(React.Fragment, null,
-            React.createElement('div', { style: { marginBottom: '12px', padding: '12px', background: palette.surface, borderRadius: radius.sm, border: '1px solid ' + palette.border } },
+            React.createElement('div', { style: { marginBottom: '12px', padding: '12px', background: palette.surface, borderRadius: radius.md, border: '1px solid ' + palette.border } },
               React.createElement('div', { style: { display: 'flex', alignItems: 'center', gap: space.xs, marginBottom: space.xs, flexWrap: 'wrap' } },
                 React.createElement('span', { style: { fontSize: text.sm, color: palette.mid } },
                   t('tax.cantonalAndMunicipal') + ' (' + kantonal.hauptort + ')'
@@ -414,7 +483,7 @@ export const TaxCalculator = ({ palette, t, data, onSave, onImport, onNavigate, 
                 t('tax.basedOnHauptort', { year: KANTONAL_DATA_VERSION })
               )
             ),
-            React.createElement('div', { 'aria-live': 'polite', style: { marginBottom: space.md, padding: '12px', background: palette.sky + '18', borderRadius: radius.sm, border: '1px solid ' + palette.sky } },
+            React.createElement('div', { 'aria-live': 'polite', style: { marginBottom: space.md, padding: '12px', background: palette.sky + '18', borderRadius: radius.md, border: '1px solid ' + palette.sky } },
               React.createElement('div', { style: { fontSize: text.sm, color: palette.mid, marginBottom: space.xs } }, t('tax.totalEstimate')),
               React.createElement('div', { style: { fontSize: text.lg, fontWeight: weight.semi, color: palette.text } }, '~ ' + betrag(kantonal.total, { hoechstens: 2 })),
               React.createElement('div', { style: { fontSize: text.xs, color: palette.mid, marginTop: space.xs } },
@@ -425,7 +494,7 @@ export const TaxCalculator = ({ palette, t, data, onSave, onImport, onNavigate, 
         })(),
 
         // K86: eigener Nettolohn minus Steuer auf das gemeinsame Einkommen ergibt keine Aussage.
-        taxResult && !steuern.gemeinsamDirekt && React.createElement('div', { style: { padding: '12px', background: palette.up, borderRadius: radius.sm, border: '1px solid ' + palette.border } },
+        taxResult && !steuern.gemeinsamDirekt && React.createElement('div', { style: { padding: '12px', background: palette.up, borderRadius: radius.md, border: '1px solid ' + palette.border } },
           React.createElement('div', { style: { fontSize: text.sm, color: palette.mid, marginBottom: space.xs } }, t('tax.netIncome')),
           React.createElement('div', { style: { fontSize: text.lg, fontWeight: weight.semi, color: palette.text } },
             betrag(income - (kantonal ? kantonal.total : estimatedTax))
@@ -445,7 +514,7 @@ export const TaxCalculator = ({ palette, t, data, onSave, onImport, onNavigate, 
     taxResult && vergleich && React.createElement('div', { style: { fontSize: text.xs, color: palette.mid, marginTop: space.xs } },
       hinweisZeichen(), React.createElement(GlossarText, { palette, t }, t('tax.saeulen.abzuegeNote', { ledig: chf(vergleich.steuerBaresEinkommen), verheiratet: chf(vergleich.steuerBaresEinkommenVerheiratet) }))
     ),
-    taxResult && !vergleich && React.createElement('div', { style: { marginTop: space.lg, padding: space.md, background: palette.up, borderRadius: radius.sm, border: '1px solid ' + palette.border } },
+    taxResult && !vergleich && React.createElement('div', { style: { marginTop: space.lg, padding: space.md, background: palette.up, borderRadius: radius.lg, border: '1px solid ' + palette.border } },
       React.createElement(PanelTitle, { palette, style: { marginBottom: space.xs } }, t('tax.saeulen.title')),
       React.createElement('div', { 'data-testid': 'tarifvergleich-ohne-zahl', style: { fontSize: text.sm, color: palette.mid } }, t(VERGLEICH_OHNE_ZAHL_TEXT[ohneVergleich] || 'tax.saeulen.nurGeschaetzt'))
     ),
@@ -453,7 +522,7 @@ export const TaxCalculator = ({ palette, t, data, onSave, onImport, onNavigate, 
     React.createElement('button', { onClick: handleSave, style: { ...buttonStyle, width: '100%' } }, hinweisZeichen('check'), t('tax.saveData')),
     React.createElement(GespeichertZeile, { palette, t, sichtbar: gespeichertAls === stand, vorlaeufig }),
 
-    React.createElement('div', { style: { marginTop: space.md, padding: '12px', background: palette.up, borderRadius: radius.sm, fontSize: text.sm, color: palette.mid } },
+    React.createElement('div', { style: { marginTop: space.md, padding: '12px', background: palette.up, borderRadius: radius.md, fontSize: text.sm, color: palette.mid } },
       hinweisZeichen(), React.createElement(GlossarText, { palette, t }, t('tax.disclaimer'))
     ),
 
@@ -461,6 +530,8 @@ export const TaxCalculator = ({ palette, t, data, onSave, onImport, onNavigate, 
     canton && React.createElement('div', { style: { fontSize: text.sm, color: palette.mid, marginTop: space.xs } }, hinweisZeichen(), t('tax.cantonalAndMunicipal') + ': ' + t('tax.dataVersion') + ': ' + t('tax.bandChecked', { year: KANTONAL_DATA_VERSION, date: datumCH(kantonsdatenAbgerufen(canton)) })),
     React.createElement(OfficialLinkBox, { palette, t, data, ids: 'steuern', cantonalKey: 'steuererklaerung' }),
     // D1 (06.11.2026): zur öffentlichen Erklärseite «Steuern in der Schweiz».
+    // Karte (09.11.2026): markiert der Kanton, für den gerechnet wird, nicht zwingend der Wohnkanton.
+    React.createElement(VerstehenImWerkzeug, { palette, t, view: 'tax', kanton: canton }),
     React.createElement(ErklaerseiteLink, { palette, t, view: 'tax' }),
 
     React.createElement('div', { style: { fontSize: text.sm, color: palette.mid, marginTop: space.xs } }, hinweisZeichen(), t('trust.localOnly')),
@@ -472,7 +543,7 @@ export const TaxCalculator = ({ palette, t, data, onSave, onImport, onNavigate, 
 
     // Crosslink: Frist nicht zu schaffen? → Fristverlängerungs-Brief (Vorlage existiert)
     onNavigate && React.createElement('button', {
-      onClick: () => onNavigate('briefe'),
+      onClick: () => onNavigate('briefe', undefined, 'taxExtension'),
       style: { ...linkStil(palette), display: 'block', fontSize: text.sm, fontWeight: weight.medium, marginTop: space.sm }
     }, t('briefe.taxExtension.title'))
   );

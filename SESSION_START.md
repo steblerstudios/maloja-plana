@@ -17,6 +17,88 @@
 > statt den Release-Tag als Ersatz zu nehmen. Die Zeile darunter und die Nachträge bleiben
 > als **Beleg** stehen; sie beschreiben, was zu ihrer Uhrzeit galt.
 
+> 🧾 **Nachtrag 28.11.2026 — `ac6e0ff6` ist LIVE** (0.1.49-beta, gebaut 28.11. 19:43:44, Deploy Stebler Studios). Überholt alle Stände darunter.
+> - Neu live (140 Commits seit `81f4a6fe`): Wohnen nach Bauplan + Chalet (#915) · Gesundheit nach Bauplan mit Notfall-Fächern, Impfungen, Blister, Fiebertagebuch (#924, enthält #898 #905–#912) · Behörden nach Bauplan mit Kantonsvergleich (#916) · Gemeinde-Tür (#926) · Startbündel-Luft, Beta-Feedback nachgeladen (#922) · Ablauf «Die Miete steigt» + Schlichtung gemeinsam (#923) · Quellen vor dem Deploy: Impfkosten nach BAG-Liste KLV Art. 12a, Tessin-Steuer nachgemessen (#928).
+> - Vortor auf `a2c91f9d`, Nachprüfung auf `ac6e0ff6` (Baum = geprüfter Baum): 633 Testdateien / 10'632 Tests grün, Lint 0, Build, SEO 0/0, 62,9 / 65 kB, PII sauber, CSP unverändert, keine neuen Abhängigkeiten, SL 06.10., ESTV 156/156 gleich (nach TI-Nachmessung). Acht Prüfer 0 Blocker; an der Quelle nachgelesen: VMWG Art. 13 Abs. 1 und BGE 136 III 431 richtig, Impfkosten und TI korrigiert (#928).
+> - Live gegengeprüft 28.11. 19:52: `version.json` = `ac6e0ff6` (sauber, Gegenprobe 404), **alle 239 Dateien (JS + beide `index.html`) byte-gleich mit dem Build**, neue Texte im `de-rest-BrpVGNzJ.js`, `behoerden-Bs2MULRI.js` erreichbar, `/kantonsatlas/` zeigt TI 12,0 % und «Tessin nachgemessen 28.11.2026». Browser, Konsole, Handy nicht geprüft.
+> - Offen (geparkt): Aufklapper ohne Auf/Zu-Zeichen (jetzt auch Wohnen/Behörden) · Gold-Hexwerte nach `config/tokens.js` · «Die Miete steigt» Schritt 4 dicht · drei Kommentare auf gelöschtes `data/wohnkosten.js` · it «Lei/Suo» gross/klein · BS-Mietzinsbeitrag Faktor > 1 bei Einkommen 0 · rm-Gegenlese (TODO(rm)) · Gemeinde-Spanne TI nicht nachgemessen · Fedlex-Anker/BGE im Browser. Liste: `maloja plana/stand.md`, Nachträge 28.11.
+>
+> 🧾 **Nachtrag 23.11.2026 — `81f4a6fe` ist LIVE** (0.1.49-beta, gebaut 23.11. 17:25:15, Deploy Stebler Studios). Überholt alle Stände darunter.
+> - Neu live (61 Commits seit `e74348eb`): Nichtbezug-Brücken und «Hallo»-Plattformen BS/AG/BL/BE/GL (#893 #900) · Restprämie Zürich (#899) · Herzensempfehlung (#892) · Rechtsregeln-Wächter (#894) · Beta-Tor mit Icons (#897) · Brief-Vorschau im iframe mit leerem sandbox (#901) · Suchtaste-Fixes (#902) · Beispiel Maria aufgefüllt (#903) · Pflege-Übersicht «Was zusammenkommt» mit Betreuungsgutschrift (#904) · Kreditkarte im Kapitel Finanzen (#909) · Vortor-Korrekturen (#917 #918 #919).
+> - Vortor auf `81f4a6fe` (Baum = `a681b501`): 608 Testdateien grün (13 nach ENOSPC einzeln nachgefahren), Lint 0, Build, SEO 0/0, 64,71 / 65 kB, PII sauber, ESTV 156/156 (auf `50c59298`), SL 06.10., keine neuen Abhängigkeiten. Acht Prüfer 0 Blocker. Vor dem Deploy korrigiert: Drittel-Warnung bei hohen Nebenkosten (Rückschritt gegenüber live), Pflege-Übersicht «angerechnet, kein Geld», Hinweis gerechnete HE-Beträge, Beleg AHVG Art. 29septies Abs. 1, Vorname aus Code-Kommentaren.
+> - Live gegengeprüft 23.11. 17:30: `version.json` = `81f4a6fe` (sauber, Gegenprobe 404), **alle 232 JS-Dateien byte-gleich mit dem geprüften Build**, `index.html` byte-gleich, neue Texte im `de-rest-CR8lKND5.js`. Browser, Konsole, Handy nicht geprüft.
+> - Offen (geparkt): RM-Texte Nichtbezug noch deutsch · FR/IT-Randziffern ohne «ch./n. marg.» · «der andere Ehegatte» · Kreditkarten-Aufklapper ohne Auf/Zu-Zeichen · Dunkelmodus Pflege-Box auf `up` · BSV-Link 403 und zhlex-Fassungen im Browser · `kreditkarteOffen` beim Kapitelwechsel · #915 kollidiert in `src/ChapterView.jsx`. Liste: `maloja plana/stand.md`, Nachtrag 23.11.
+>
+> 🧾 **Nachtrag 18.11.2026 — `e74348eb` ist LIVE** (0.1.49-beta, gebaut 18.11. 14:56:44, Deploy Stebler Studios). Überholt alle Stände darunter.
+> - Neu live: Erklärseiten Ergänzungsleistungen, Arbeitslosigkeit, AHV/Pensionierung (#882–#884) · Kantonsatlas Werte 2027, drei Ebenen, Atlas in den Kapiteln (#877 #879 #886) · Quellenzeilen und OR-100-Vorbehalt in allen Sprachen (#881) · Sichtschutz-Nacharbeit (#885) · fachliche Warnpunkte (#887) · 3a je Person bei Verheirateten (#888) · Werte 2027: BVG-Mindestzins 2 %, Selbständige AHV, IPV Schwyz (#889) · Barrierefreiheit-Reste inkl. «/» im Tooltip (#880) · Vortor-Korrekturen (#890).
+> - Vortor auf `2ec77963`: 597 Testdateien, Lint 0, SEO 0/0, 64,69 / 65 kB, PII, ESTV 156/156, SL 06.10.; fünf Prüfer 0 Blocker. Sollte-Textstellen vor dem Deploy korrigiert (#890: Hilflosenentschädigung «ganze Altersrente», AHVG Art. 21 Abs. 2, AVIV Art. 45, Quelle Selbständige). BVG 2 % 2027 auf Entscheid Stebler Studios mit Medienmitteilung 4.11.2026; AS-Fundstelle im Dezember.
+> - Live gegengeprüft 18.11.: `version.json`, 7 Seiten 200, 404, 143 Assets, Bündel-Hash = Build (`index-tBvCv7Um.js`, `de-rest-DCT_UYgb.js`), Server-CSP/HSTS/nosniff, korrigierte Texte. Browser, Konsole, Handy nicht geprüft.
+> - Offen: Alimente 2027 (1 024) · «Betrag verborgen» an Text-Stellen · `palette.soft` dunkel 4,07:1 · Tests #885/#880 auf Verhalten · rm-Gegenlese. Liste: `stebler-studios/_handoffs/2026-11-10-maloja-deploy-tag.md`.
+>
+> 🧾 **Nachtrag 16.11.2026 — `ffe82b6d` ist LIVE** (0.1.49-beta, gebaut 14.11. 11:06:30, Deploy Stebler Studios, zweiter Anlauf). Überholt alle Stände darunter.
+> - Neu live: Startseiten-Stapel (#825 #833 #837 #843) · Beträge verbergen (#826) mit Fix «Dokumente immer mit echten Beträgen» (#875, `mitEchtenBetraegen()` in `utils/geld.js`) · Altlasten rm-Stipendien und Rechtsseite «Skripte vom selben Server» (#874) · OpenStreetMap-Namensnennung nach ODbL (#876) · Doku (#873).
+> - Vortor 13.11. auf `6590334e` fand einen Blocker (Sichtschutz verbarg Beträge auch in Briefen und Dossiers) → #875; Nachprüfung auf `ffe82b6d`: 593 Testdateien, Lint 0, SEO 0/0, 64 593 / 65 000 B, PII sauber.
+> - Erster Deploy-Anlauf scheiterte vor dem Upload (`node_modules` im Haupt-Checkout leer seit 12.11.) → `npm ci`. 🛑 `node_modules` im Haupt-Checkout nie leeren, `deploy.sh` baut dort.
+> - Live gegengeprüft 14.11.: `version.json`, 146 Dateien, Bündel = Build (`index-uHtMS-Pf.js`, `de-rest-DXYDLarD.js`). Erneut 16.11.: `version.json` = `ffe82b6d`, `/` und `/app/` 200 (404-Probe wegen Netz-Zeitüberschreitung nicht erneut). Browser, Konsole, Handy nicht geprüft.
+> - Offen (Arbeit läuft ab 16.11. in eigenen Sitzungen, je Entwurfs-PR): Sichtschutz-Nacharbeit · fachliche ⚠️ aus #845/#859/d439855d/7ba06d80 · Barrierefreiheit-Reste · Übersetzungs-Quellenzeilen + OR 100 · Werte 2027. Instrumente-PRs #827–#867 brauchen Rebase nach #826. Liste: `stebler-studios/_handoffs/2026-11-10-maloja-deploy-tag.md`.
+>
+> 🧾 **Nachtrag 12.11.2026, 01:50 — `7ba06d80` ist LIVE** (0.1.49-beta, gebaut 01:42:21, Deploy Stebler Studios). Überholt alle Stände darunter.
+> - Neu live: freiwillige AHV/IV-Mindestbeitrag 1 010 Fr. (2026) / 1 030 Fr. (2027) statt nur AHV-Anteil 870 (#869; VFV Art. 13b, IVG Art. 3 Abs. 1bis, 5 % nach VFV 18a + SR 831.143.41) · Gruppe D Restpunkte: Preisüberwacher-Quelle, Stipendien-Konkordat Art. 5 (#871) · Gruppe E Rahmen: 404 und Wartung im Rahmen der Erklärseiten (#872) · Doku (#870).
+> - Vortor auf `7ba06d80`, Merge-Pause vorher: 592 Testdateien, Lint 0 Fehler, SEO 0, 64 985 / 65 000 B, PII sauber, ESTV gleich; fünf Prüfer ohne Blocker.
+> - Live gegengeprüft: `version.json`, `/` und `/app/` 200, erfundene Adresse 404, 151 Dateien, `index-vEM3vKNT.js` und `de-rest-DSZbxbro.js` = geprüfter Build, AHV/IV-Satz im `de-rest`. Browser, Konsole, Handy nicht geprüft.
+> - Nach dem Deploy gemergt, **nicht live:** Startseiten-Stapel #825 #833 #837 #843 (main `a8ebc817`).
+> - Offen: rm-Stipendien noch «5 Jahre Wohnsitz» (`TODO(rm)`, Altbestand) · Rechtsseite «Erklärseiten laden keine Skripte» stimmt nicht für `/krankenkasse/bewegt/` · «Merkblatt 10.02, Stand {jahr}» ab 2027 · 404/Wartung ohne eigenes `:focus-visible`. Liste: `stebler-studios/_handoffs/2026-11-10-maloja-deploy-tag.md`.
+>
+> 🧾 **Nachtrag 12.11.2026, 00:40 — `d439855d` ist LIVE** (0.1.49-beta, gebaut 00:34:53, Deploy Stebler Studios). Überholt alle Stände darunter.
+> - Neu live: Kapitel 5 Ausbildung (#814) · Kapitel 6 Behörden (#828) · Kapitel 7 Gesundheit (#838) · Gruppe C Vertrauen (#846) · Gruppe D Fachseiten (#848) · Gruppe E Website (#847) · 3a-Hinweis unter der BVG-Schwelle im Steuer-Rechner (#868) · Doku (#866).
+> - Vortor auf `d439855d` in eigener Kopie, vorher Merge-Pause bei allen Maloja-Sitzungen → kein Merge während des Vortors, Marke beim ersten Anlauf gültig. 591 Testdateien, Lint 0 Fehler, SEO 0, 64 974 / 65 000 B, PII sauber, ESTV 156/156, SL-Preise 06.10.; swiss-precision, rechts, sicherheits, a11y, qualitaets ohne Blocker. Darmkrebs «50 bis 74» an KLV Art. 12e Bst. d belegt.
+> - Live gegengeprüft: `version.json`, `/` und `/app/` 200, erfundene Adresse 404, 143 Dateien, `index-BttkkrO9.js` und `de-rest-aMGLB41l.js` = geprüfter Build, neue Texte in `de-rest`. `"sauber": false` kommt von ungetrackten Ordnern anderer Sitzungen im Haupt-Checkout. Browser, Konsole, Handy nicht geprüft.
+> - Offen: freiwillige AHV nannte nur den AHV-Anteil (870) → Entwurf #869 (AHV + IV = 1 010 / 1 030) · Selbstbehalt ohne Medikamenten-Ausnahme (KLV 38a) · fr/it/en/rm-Quellenzeilen kürzer als de · rm-Rechtsseite und App-Disclaimer ohne OR-100-Vorbehalt · 3a-Übernahmeknopf unter 44 px · Version/Tag. Liste: `stebler-studios/_handoffs/2026-11-10-maloja-deploy-tag.md`.
+>
+> 🧾 **Nachtrag 11.11.2026, 22:50 — `e4017538` ist LIVE** (0.1.49-beta, gebaut 22:45:11, Deploy Stebler Studios 22:46). Überholt alle Stände darunter.
+> - Neu live: 3a-Grenze als eine Regel (#857: `saeule3aGrenzePerson`, `istSelbstaendig`, Jahr am Tarif), Nichtberufsunfall mit Nebenerwerb «offen», Weiterbildungsabzug mit Quelle (DBG Art. 33 Abs. 1 Bst. j), SchKG-Zitate im Zahlungsbefehl · a11y (#860): «/» abschaltbar, Rückgängig ohne Zeitgrenze, «Zurückgeholt» + Fokus · Unfall bei Arbeitslosigkeit (#862: UVG Art. 1a, 66 Abs. 3bis, 3 Abs. 2) · Gruppe A Einstieg (#845) · Gruppe B Unterlagen (#859).
+> - Vortor auf `86e30cd1`, Nachzug für #859 auf `e4017538` (Marke = main = Checkout). 🛑 Zweimal kam ein Merge einer parallelen Sitzung *während* des Vortors (#845, #859) — `deploy.sh` brach richtig ab. Vor dem nächsten Vortor alle Maloja-Sitzungen um Merge-Pause bitten.
+> - Live gegengeprüft: `version.json`, `/` und `/app/` 200, erfundene Adresse 404, 147 Dateien, neue Texte in `de-rest`. Browser, Konsole, Handy nicht geprüft.
+> - Offen: ⚠️ aus #845 (Mutterschaftsbeihilfe bei älteren Kindern + Baby unterwegs, Bewilligungs-Hinweis bei leerem Profil) und #859 («ausstaende» = gemahnte Beträge, «letzter Werktag im November» als Praxis kennzeichnen, `nachFrist` ohne Du-Fassung, Steuerfrist `yearly`, PartG Art. 14 Abs. 2) · Angestellte ohne BVG im Steuer-Rechner · `aria-keyshortcuts` nennt «/» auch abgeschaltet · rm: neue Texte deutsch · Startbündel 64 975 / 65 000 B · Version/Tag.
+>
+> 🧾 **Nachtrag 11.11.2026, 13:10 — `c865f518` ist LIVE** (0.1.49-beta, gebaut 12:58:43, Deploy Stebler Studios 13:00). Überholt alle Stände darunter.
+> - Neu live: Kapitel 3 Finanzen (#802), Kapitel 4 Versicherungen/Vorsorge (#806 #811 #812), Rückgängig beim Löschen (#818), Suche per «/» (#820), Wisch-Schliessen (#822), Beta-Codefeld (#824), rm-Fix (#829).
+> - Vortor 10.11. abends auf genau diesem Commit, Marke = main = Checkout, Lockfile seit `73caaf6e` unverändert.
+> - Live gegengeprüft: `version.json`, `/` und `/app/` 200, erfundene Adresse 404, 136 Dateien erreichbar, neue Texte in `de-kern` und `de-rest`. 🛑 `scripts/check-deploy.sh` listet nachgeladene Sprachteile wie `de-rest` nicht — eigens abrufen. Browser, Konsole, Handy nicht geprüft.
+> - Offen: ⚠️-Liste (3a-Grenze `VorsorgeRechner.jsx`/`TaxCalculator.jsx`, Nichtberufsunfall bei mehreren Stellen, Weiterbildung 13 000 ohne Quelle, SchKG-Zitate `betreibung.step2Text`, «/» abschaltbar + Rückgängig-Zeit, 3a-Jahr vor 1.1.2027) · Startbündel 65,00/65 kB voll · Version/Tag.
+>
+> 🧾 **Nachtrag 10.11.2026, 17:10 — `73caaf6e` ist LIVE: Website auf `/`, App unter `/app/`** (0.1.49-beta, gebaut 17:01:49, Deploy Stebler Studios). Überholt alle Stände darunter.
+> - Dazwischen live: `a1e0b59d` (14:48/14:53: UVG-Satz #817, Sozialhilfe 2025 #819, `.htaccess`-Abschrift #816). `deploy.sh` prüft die Freigabe-Marke seit #821 selbst.
+> - Stapel #776 #779 #790 #804 #809 als #823 zusammengeführt (Entscheid «heute ganz live» hob den 26.10.-Entscheid auf). Umzug belegt: lokal im Browser (alter SW weg, Angaben/IndexedDB/Teilen-Cache/Beta-Zugang bleiben), auf Stage mit iPhone, und live auf dem echten iPhone (Angaben da).
+> - Server-`.htaccess` von Hand: POST `^(app/)?teilen-empfang/?$` → 303 `/app/` (belegt). **Stage hat keine `.htaccess`** — dort immer `https://` öffnen, sonst lehnt die Code-Wand jeden Code ab (kein Web-Crypto ohne sichere Verbindung).
+> - Offen: a11y Plakettenkontrast + «KI-gemalt» · Video · Zugangscode in der FAQ · Postanschrift Impressum · Sozialberatung · Version/Tag.
+>
+> 🧾 **Nachtrag 10.11.2026, 13:25 — `346172d9` ist LIVE (0.1.49-beta, Version nicht erhöht), gebaut 13:22, Deploy Stebler Studios.** Überholt alle Stände darunter.
+> - Vorher Predeploy-Nachzug auf `ad40cd22` (21 Merges seit Marke `dff64ec7`): ein Blocker — «Alle Daten löschen» liess den
+>   Teilen-Cache `maloja-geteilt` (#782) stehen → behoben mit #813 (dazu DSE 5 Sprachen, Zug Wohnsitz/Arbeitsplatz + Vermögen je Kind).
+>   Marke auf `346172d9`. Stichprobe Sitze 2027 (26/26), ALQ Sept. 2026 (27/27), BAG-Prämien 2027 belegt.
+> - **Live-Gegenprobe 13:25:** `version.json` = `346172d9` · `index-DyYDPF9W.js` live = lokal (SHA-256 gleich) · `dist` gleich dem
+>   geprüften Build aus sauberer Kopie (ausser `.htaccess`, die `deploy.sh` absichtlich entfernt) · CSP/Header aktiv · neue Seiten
+>   (/kantonsatlas/, /politsystem/, /praemienverbilligung/<kanton>/, /fr/ /it/ /en/ /rm/) 200, Gegenprobe 404 · de-Bündel 4/4 neue Texte.
+> - ⚠️ `sauber: false` nur wegen einer nicht getrackten Datei unter `_handoffs/` im Haupt-Checkout (gehört nicht zum Build).
+> - **Nicht geprüft:** Konsole und Ansicht im Browser.
+> - Offen nach dem Deploy: UVG-Satz (`de.js` `additional`, UVV Art. 13) · Sozialhilfe 2025 (BFS 27.10.2026) · `.htaccess` POST
+>   `/teilen-empfang` · ⚠️-Liste in `stebler-studios/_handoffs/2026-11-09-predeploy-ampel.md` · Version/Tag klären (blieb 0.1.49).
+>
+> 🧾 **Nachtrag 09.11.2026, 11:50 — Predeploy auf `main` gelaufen, NICHT live.** Live weiter `4f37d580`.
+>
+> - **Auf main seit live (395 Commits, gemessen mit `scripts/stand-jetzt.sh` 11:10):** Fassung 9 vollständig
+>   (Titel/Knöpfe, Farbrollen, du klein, Hausbegriffe, Zitierform, eine Suche, Kalenderblatt), Ecken und Luft nach
+>   Regeln (#734, #761, #763, #766), Icon-System Leitform + Abzeichen (#751–#760, #762), Seiten-Architektur mit
+>   Kapitel Gesundheit (#735, #738, #739), Werte 2027 (ZH/AG/VD weiter verriegelt), dazu #687, #686, #655, #690.
+> - **Predeploy:** mechanisch grün (8625 Tests, Build, SEO 0, 64.36/65 kB, PII, ESTV 156/156, SL-Preise), 9 Prüfer
+>   ohne Blocker. Ampel und offene «sollte»: `stebler-studios/_handoffs/2026-11-09-predeploy-ampel.md`.
+> - ⚠️ **Startbündel 64.36 / 65 kB**, Polster 0.64 kB. Neues nachladen, Limit nie anheben.
+> - **Offen, Entscheid Stebler Studios:** Versicherungssätze fr/it/en ohne Gegenlese · UVG-Satz `additional`
+>   (schon live, eigenes PR) · Stichprobe Sitze 2027, Kantonsatlas-Werte, BAG-Prämien 2027.
+> - **Nach dem Deploy:** `scripts/stand-jetzt.sh`, Bundle-Hash gegen Build, neue Seiten /kantonsatlas/,
+>   /kantone-im-vergleich/, /politsystem/ (heute 404, weil nicht live), FEATURES-Zeile auf `deployed`.
+
 > 🧾 **Nachtrag 05.11.2026, 12:00 — `4f37d580` ist LIVE (0.1.49-beta, Version nicht erhöht), gebaut 11:48, Deploy Stebler Studios, vorher Stage 11:47.** Überholt alle Stände darunter.
 >
 > - **Drin:** #670 bis #682 (EL, 2. Säule, Dossier, Renten), #684 IPV brutto→netto, #676 EL-Hinweis Nichtbezug, #680, #660 Stipendien, #679 Hintergrundseite /krankenkasse/ (Figuren nur als Link), Doku #678 #685.

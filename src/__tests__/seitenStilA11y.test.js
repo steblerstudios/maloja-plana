@@ -26,9 +26,10 @@ function htmlDateien(ordner) {
     return e.name.endsWith('.html') ? [p] : [];
   });
 }
-// Nur Seiten aus scripts/build-seiten.mjs. Die App (index.html der Wurzel) und
-// die zwei handgeschriebenen Seiten 404.html und wartung.html haben eigenen Stil.
-const NICHT_GENERIERT = new Set(['index.html', '404.html', 'wartung.html']);
+// Nur Seiten aus scripts/build-seiten.mjs. Die App (index.html der Wurzel) hat eigenen Stil.
+// 404.html und wartung.html kommen seit 12.11.2026 aus dem Generator (Gruppe E, Gestaltung A) und
+// werden darum mitgeprüft.
+const NICHT_GENERIERT = new Set(['index.html']);
 const SEITEN = htmlDateien(PUBLIC)
   .filter((p) => !NICHT_GENERIERT.has(path.relative(PUBLIC, p)))
   .map((p) => ({ name: path.relative(PUBLIC, p), html: fs.readFileSync(p, 'utf8') }))
@@ -123,6 +124,10 @@ const OHNE_UNTERSTRICH_ERLAUBT = {
   // Hängt an der leisen Beschreibung (<span>) darunter: ohne sie wäre nur das Gewicht übrig.
   '.weiter a': 'Liste, in der jeder Eintrag ein Link ist, halbfett; Hover unterstreicht',
   'nav.inhalt a': 'Inhaltsverzeichnis in nav, jeder Eintrag ein Link; Hover unterstreicht',
+  // Drei-Schichten-Probe 09.11.2026 (/krankenkasse/): Weg-Knöpfe in nav.wege.
+  'a.weg': 'Knopfform mit Rand, Fläche und Pfeil, 44 px hoch, Form statt Farbe',
+  // Kantonsatlas, Brillen als Filter (Brückenstück 09.11.2026): Knopfreihe in nav.brillen-wahl.
+  '.brillen-wahl a': 'Knopfform (Pille mit Rand und Fläche), 44 px hoch, in nav; gewählt zusätzlich fett',
 };
 
 describe('Links im Text sind nicht nur an der Farbe erkennbar (WCAG 1.4.1)', () => {

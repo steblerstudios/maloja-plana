@@ -14,9 +14,9 @@ import { PageTitle, PanelTitle } from './components/Heading.jsx';
 import MirrorCards from './MirrorCards.jsx';
 import { blutgruppeLabel } from './utils/blutgruppe.js';
 import { kapitelBereichsfarbe } from './utils/lebensbereichFruechte.js';
-import { betrag } from './utils/geld.js';
+import { betrag, betraegeVerborgen, VERBORGEN, mitEchtenBetraegen } from './utils/geld.js';
 import { ExternerLink } from './components/ExternerLink.jsx';
-import { kantonHatMindestlohn, stundenAufMonat, stundenAufJahr, pruefeStundenlohn, wochenstundenUnplausibel, wochenstundenZuTiefFuerMonatslohn, LOHNCHECK_DATA_VERSION, WAGECLAIM_BEREIT } from './data/lohnCheck.js';
+import { arbeitsKanton, kantonHatMindestlohn, stundenAufMonat, stundenAufJahr, pruefeStundenlohn, wochenstundenUnplausibel, wochenstundenZuTiefFuerMonatslohn, LOHNCHECK_DATA_VERSION, WAGECLAIM_BEREIT } from './data/lohnCheck.js';
 import { lohnStelleSatz } from './data/lohnRechtsstellen.js';
 // Ein Blatt ohne eigene Importe — kostet hier nichts ausser sich selbst.
 import { einzahlungenImJahr } from './data/saeule3a.js';
@@ -25,7 +25,8 @@ import { VorlesenButton } from './components/VorlesenButton.jsx';
 import { TrustLockIcon } from './components/TrustLockIcon.jsx';
 import { ExportVorschau } from './components/ExportVorschau.jsx';
 // Nicht lazy: «oben» ist der Knopf für den Ernstfall — er soll ohne Nachladen dastehen.
-import { NotfallImKapitel, NotfallErnstfallKnopf, NOTFALL_ANGABEN } from './components/NotfallImKapitel.jsx';
+import { NotfallImKapitel, NotfallErnstfallKnopf } from './components/NotfallImKapitel.jsx';
+import { NOTFALL_ANGABEN } from './bereiche/notfall/notfall.js';
 import { useIsMobile } from './hooks/useIsMobile.js';
 import { useVorlesenContext } from './hooks/vorlesenContext.js';
 import { PLZAutocomplete } from './PLZAutocomplete.jsx';
@@ -39,10 +40,11 @@ import { zahl } from './utils/geld.js';
 import { kalenderdatum } from './utils/datumAnzeige.js';
 import { abschnittGruppen } from './utils/abschnitte.js';
 // Dasselbe Bild wie das Bergpanorama der Übersicht (BergLandschaft) — im Cache, kein zweiter Download.
-import landschaft from './assets/berge/landschaft.webp?url';
+import { Landschaftsband, pfadPilleStil } from './components/Landschaftsband.jsx';
 import { mindestlohnNichtAnwendbar, sumAllExpenses, eigeneEinnahmen } from './utils/monatsrechnung.js';
-import { istAngestellt } from './utils/anstellung.js';
+import { nichtberufsunfallStatus } from './utils/nichtberufsunfall.js';
 import { calculateMonthlyBudget } from './budgetSync.js';
+import { ZumVerstehen } from './components/ErklaerseiteLink.jsx';
 // Die zuständige Stelle für den Mindestlohn-Befund — aus derselben Registry, die auch der
 // Brief nutzt. Vorher stand im Kapitel fest „das kantonale Arbeitsinspektorat"; das gibt es
 // in JU (gar keine Kontrollstelle → Weg übers Arbeitsgericht), BS (AWA) und NE (ORCT) unter
@@ -74,9 +76,15 @@ const JobManager = React.lazy(() => import('./JobManager.jsx'));
 const Monatsring = React.lazy(() => import('./components/Monatsring.jsx').then((m) => ({ default: m.Monatsring })));
 const FinanzenImKapitel = React.lazy(() => import('./components/FinanzAuswertung.jsx').then((m) => ({ default: m.FinanzenImKapitel })));// Spinnennetz der Versicherungs-Abschnitte (24.10.2026) — nur im Kapitel Versicherungen gebraucht.
 // Der Mietvergleich (früher auf der Finanz-Übersicht unter dem Lohn) — nur im Kapitel Wohnen.
-const WohnkostenInstrument = React.lazy(() => import('./components/WohnkostenInstrument.jsx').then((m) => ({ default: m.WohnkostenInstrument })));
-const BehoerdenInstrument = React.lazy(() => import('./components/BehoerdenInstrument.jsx').then((m) => ({ default: m.BehoerdenInstrument })));
+const WohnkostenInstrument = React.lazy(() => import('./bereiche/wohnen/wohnen.js').then((m) => ({ default: m.WohnenZuhause })));
+// Behörden nach Bauplan (Stebler Studios 21.11.2026, Szene «Gemeindehaus»): ein Eingang wie Wohnen.
+const BehoerdenInstrument = React.lazy(() => import('./bereiche/behoerden/behoerden.js').then((m) => ({ default: m.BehoerdenZuhause })));
+// «Lohnt sich die Karte?» — seit 20.11.2026 ein aufklappbarer Teil im Kapitel Finanzen statt eigener Seite.
+const KreditkarteRechner = React.lazy(() => import('./Kreditkarte.jsx'));
 const LohnImKapitel = React.lazy(() => import('./components/FinanzAuswertung.jsx').then((m) => ({ default: m.LohnImKapitel })));
+// Arbeit im Kapitel (10.11.2026, Stebler Studios «… und auch wo wir sehen mit dem Lohn-Barometer»): Dienstjahre,
+// Ferien und Pensum direkt unter dem Barometer — dieselben Kacheln wie in der Übersicht.
+const ArbeitInstrumente = React.lazy(() => import('./components/InstrumentePanel.jsx').then((m) => ({ default: m.InstrumentePanel })));
 const LebenslaufVorschau = React.lazy(() => import('./components/LebenslaufVorschau.jsx').then((m) => ({ default: m.LebenslaufVorschau })));
 const VersicherungenInstrument = React.lazy(() => import('./components/VersicherungenInstrument.jsx').then((m) => ({ default: m.VersicherungenInstrument })));
 
@@ -135,6 +143,14 @@ export const haushaltsSaldo = (allData, kapitelBleibt) => {
   return b.bruttoDabei ? { brutto: true } : { brutto: false, rest };
 };
 
+// Ankunfts-Satz: nur beim ersten ausgefüllten Feld eines bisher leeren Kapitels, im selben
+// Kapitel (nicht beim blossen Wechsel) und nur einmal je Kapitel (or5_ankunft_<kapitel>).
+export const ankunftZeigen = (vorher, jetzt, schonGesehen) =>
+  !schonGesehen && vorher.key === jetzt.key && vorher.anzahl === 0 && jetzt.anzahl > 0;
+
+// «Weitere Bereiche»: offen, sobald einer Daten trägt; sonst wie zuletzt in diesem Kapitel.
+export const weitereBereicheAnfang = (hatDaten, gespeichert) => hatDaten || gespeichert === 'true';
+
 export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allData, onUpdate, onUpdateIn, onAddDocument, onNavigate, demoMode, simpleView, nextChapter, onNext, isDarkMode, anfangsOffen, chapters, onSelectChapter, lang, onEnterSandbox }) => {
   const vorlesen = useVorlesenContext();
   const isMobile = useIsMobile();
@@ -170,14 +186,43 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
     return offen;
   };
   const [offeneAbschnitte, setOffeneAbschnitte] = useState(abschnitteAnfang);
+  // Kapitel Wohnen (Stebler Studios 20.11.2026, «A, am Bild»): sind Wohnkosten erfasst, stehen Adresse, Kosten,
+  // Vermieterschaft und Eigentum oben bei ihren Bildern und öffnen dort ihr Formular. Unten bleibt «Alle Angaben».
+  const nWohn = (v) => Number(v) || 0;
+  // Behörden (Stebler Studios 23.11.2026, zweite Runde «Ja, so bauen»): Steuern, Recht und Vertretung öffnen ihr Formular
+  // ebenso am Bild (Kopf und Rand im Gemeindehaus-Kapitel), immer — das Kapitel hat keine Bedingung wie die Wohnkosten.
+  const wohnSzeneJetzt = (chapter.key === 'wohnen' && !!allData
+    && nWohn(data.rentAmount) + nWohn(data.utilities) + nWohn(data.buildingsInsurance) + (data.mortgageStatus === 'no' ? 0 : nWohn(data.mortgagePayment)) > 0)
+    || (chapter.key === 'behoerden' && !!allData);
+  const WOHN_SZENE_ABSCHNITTE = { wohnen: ['address', 'rentAmount', 'landlord', 'mortgageStatus'], behoerden: ['cantoneOfTaxation', 'registryOffice', 'legalRepresentative', 'gemeindeWebsite'] }[chapter.key] || [];
+  // Umschalten zwischen Liste und Szene erst, wenn keiner der vier Abschnitte offen ist: sonst spränge das Formular
+  // mitten im Tippen (erste Miete eingetragen → Szene) nach oben und der Cursor ginge verloren.
+  const wohnSzeneStand = useRef({ kapitel: null, wert: false });
+  if (wohnSzeneStand.current.kapitel !== chapter.key || !WOHN_SZENE_ABSCHNITTE.some((k) => offeneAbschnitte[k])) {
+    wohnSzeneStand.current = { kapitel: chapter.key, wert: wohnSzeneJetzt };
+  }
+  const wohnSzene = wohnSzeneStand.current.wert;
+  // `anfangsOffen: 'liste'` (Tests der Liste) oder 'alle' klappt «Alle Angaben» schon auf.
+  const [alleAngaben, setAlleAngaben] = useState(anfangsOffen === 'alle' || anfangsOffen === 'liste');
+  // Der Kreditkarten-Rechner lädt erst, wenn sein Teil aufgeht (auch über die Sprungmarke `mp-kreditkarte`).
+  const [kreditkarteOffen, setKreditkarteOffen] = useState(false);
   // Kapitelwechsel ohne Neuaufbau: die Regel gilt fürs neue Kapitel neu.
   useEffect(() => { setOffeneAbschnitte(abschnitteAnfang()); }, [chapter.key]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Ein angefangener Upload gehört zum Kapitel, in dem er begann — sonst landete er mit dem
+  // Typ des alten Kapitels im neuen (Bugsuche 09.11.2026).
+  useEffect(() => {
+    setUploadFile(null);
+    setUploadType('');
+    setUploadExpiry('');
+    setUploadError('');
+    setUploadSuccess('');
+  }, [chapter.key]);
   const secondaryHasData = chapter.fields.filter(f => f.secondary).some(f => feldHatWert(data, f.k));
   const storageKey = 'or5_disclosure_' + chapter.key;
-  const [showSecondary, setShowSecondary] = useState(() => {
-    if (secondaryHasData) return true;
-    try { return localStorage.getItem(storageKey) === 'true'; } catch { return false; }
-  });
+  const gespeicherteWahl = () => { try { return localStorage.getItem(storageKey); } catch { return null; } };
+  const [showSecondary, setShowSecondary] = useState(() => weitereBereicheAnfang(secondaryHasData, gespeicherteWahl()));
+  // Kapitelwechsel ohne Neuaufbau: der Startwert gilt fürs neue Kapitel neu (Bugsuche B-15).
+  useEffect(() => { setShowSecondary(weitereBereicheAnfang(secondaryHasData, gespeicherteWahl())); }, [chapter.key]); // eslint-disable-line react-hooks/exhaustive-deps
   const toggleSecondary = () => {
     const next = !showSecondary;
     setShowSecondary(next);
@@ -268,11 +313,11 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
 
     const hhLabel = {
       display: 'block', fontSize: text.sm, fontWeight: weight.medium,
-      color: palette.mid, marginBottom: space.sm - 2
+      color: palette.mid, marginBottom: space.sm
     };
     const hhSelect = {
-      width: '100%', padding: (space.sm + 2) + 'px ' + space.sm + 'px',
-      borderRadius: radius.sm, border: '1px solid ' + palette.border,
+      width: '100%', padding: (space.ms) + 'px ' + space.sm + 'px',
+      borderRadius: radius.sm, border: '1px solid ' + palette.feldrand,
       background: palette.up, color: palette.text, boxSizing: 'border-box',
       fontSize: text.body, fontFamily: fontFamily, cursor: 'pointer'
     };
@@ -297,14 +342,14 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
     const hhPills = (groupId, labelText, opts, current, onSelect) =>
       React.createElement('div', { style: { marginBottom: space.md } },
         React.createElement('div', { id: groupId, style: hhLabel }, labelText),
-        React.createElement('div', { role: 'radiogroup', 'aria-labelledby': groupId, style: { display: 'flex', flexWrap: 'wrap', gap: '6px' } },
+        React.createElement('div', { role: 'radiogroup', 'aria-labelledby': groupId, style: { display: 'flex', flexWrap: 'wrap', gap: '8px' } },
           opts.map((opt, idx) => {
             const selected = current === opt.value;
             return React.createElement('button', {
               key: idx, type: 'button', role: 'radio', 'aria-checked': selected,
               onClick: () => onSelect(opt.value),
               style: {
-                ...auswahlStil(palette, selected), padding: '7px 14px', minHeight: '44px', fontSize: text.sm,
+                ...auswahlStil(palette, selected), padding: '8px 16px', minHeight: '44px', fontSize: text.sm,
                 fontWeight: selected ? weight.semi : weight.normal, transition: 'all ' + duration.fast + 'ms ' + ease,
               }
             }, opt.label);
@@ -320,7 +365,7 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
 
         // Ich selbst — feste, nicht entfernbare erste Person
         React.createElement('div', {
-          style: { padding: space.sm + 'px ' + space.md + 'px', background: palette.up, borderRadius: radius.sm, border: '1px solid ' + palette.border, marginBottom: space.sm, fontSize: text.sm, color: palette.text, fontWeight: weight.medium }
+          style: { padding: space.sm + 'px ' + space.md + 'px', background: palette.up, borderRadius: radius.md, border: '1px solid ' + palette.border, marginBottom: space.sm, fontSize: text.sm, color: palette.text, fontWeight: weight.medium }
         }, tr('chapters.basis.fields.household.adultSelf') + (data.basis && data.basis.firstName ? ' · ' + data.basis.firstName : '')),
 
         // K62-Nachlauf E: Zivilstand verheiratet / eingetragene Partnerschaft / Konkubinat, erfasst ist
@@ -343,7 +388,7 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
             const updateAdult = (patch) => setAdultsList(adultsList.map((a, i) => i === idx ? { ...a, ...patch } : a));
             return React.createElement('div', {
               key: idx,
-              style: { padding: space.sm + 'px ' + space.md + 'px', background: palette.up, borderRadius: radius.sm, border: '1px solid ' + palette.border }
+              style: { padding: space.sm + 'px ' + space.md + 'px', background: palette.up, borderRadius: radius.md, border: '1px solid ' + palette.border }
             },
               React.createElement('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: space.sm } },
                 React.createElement('span', { style: { fontSize: text.sm, fontWeight: weight.semi, color: palette.text } },
@@ -352,7 +397,7 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
                 React.createElement('button', {
                   type: 'button',
                   onClick: () => setAdultsList(adultsList.filter((_, i) => i !== idx)),
-                  style: { ...knopfStil(palette, 'gefahr'), padding: '6px 10px' }
+                  style: { ...knopfStil(palette, 'gefahr'), padding: '8px 12px' }
                 }, tr('chapters.basis.fields.household.removeChild'))
               ),
               React.createElement('div', { style: { marginBottom: space.sm } },
@@ -427,7 +472,7 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
             const childInput = { ...hhSelect, cursor: 'text', width: '100%' };
             return React.createElement('div', {
               key: idx,
-              style: { padding: space.sm + 'px ' + space.md + 'px', background: palette.up, borderRadius: radius.sm, border: '1px solid ' + palette.border }
+              style: { padding: space.sm + 'px ' + space.md + 'px', background: palette.up, borderRadius: radius.md, border: '1px solid ' + palette.border }
             },
               React.createElement('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: space.sm } },
                 React.createElement('span', { style: { fontSize: text.sm, fontWeight: weight.semi, color: palette.text } },
@@ -436,7 +481,7 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
                 React.createElement('button', {
                   type: 'button',
                   onClick: () => updateHousehold({ children: children.filter((_, i) => i !== idx) }),
-                  style: { ...knopfStil(palette, 'gefahr'), padding: '6px 10px' }
+                  style: { ...knopfStil(palette, 'gefahr'), padding: '8px 12px' }
                 }, tr('chapters.basis.fields.household.removeChild'))
               ),
               React.createElement('div', { style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: space.sm } },
@@ -510,7 +555,7 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
     style: {
       gridColumn: '1 / -1',
       background: palette.sageMist || palette.up,
-      borderRadius: radius.sm,
+      borderRadius: radius.md,
       borderLeft: '3px solid ' + palette.sage + '40',
       padding: space.sm + 'px ' + space.md + 'px',
       marginBottom: space.sm + 'px',
@@ -554,7 +599,7 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
       'aria-label': field.label + ': ' + tr(na ? 'naZustand.zuruecknehmen' : 'naZustand.markieren'),
       style: {
         // Tippfläche mind. 44 px hoch (WCAG 2.5.5, Predeploy 16.09.), optisch weiter ein leiser Textlink.
-        background: 'none', border: 'none', padding: '10px 0', minHeight: '44px', cursor: 'pointer', fontFamily: 'inherit',
+        background: 'none', border: 'none', padding: '12px 0', minHeight: '44px', cursor: 'pointer', fontFamily: 'inherit',
         fontSize: text.xs, color: palette.mid, textDecoration: 'underline', textUnderlineOffset: '3px',
         textDecorationColor: palette.border,
       },
@@ -569,7 +614,7 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
       key: field.k,
       style: {
         marginBottom: space.lg + 'px', padding: space.sm + 'px ' + space.md + 'px',
-        background: palette.up, borderRadius: radius.sm, border: '1px dashed ' + palette.border,
+        background: palette.up, borderRadius: radius.md, border: '1px dashed ' + palette.border,
         display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: space.sm + 'px', flexWrap: 'wrap',
       },
     },
@@ -600,7 +645,7 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
       fontSize: simpleView ? text.body : text.sm,
       fontWeight: simpleView ? weight.semi : weight.medium,
       color: simpleView ? palette.text : palette.mid,
-      marginBottom: space.sm - 2
+      marginBottom: space.sm
     };
 
     // `alsGruppenTitel`: für Felder, die KEIN einzelnes Control rendern, sondern
@@ -610,18 +655,26 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
     // Leere. Der Bezug läuft in diesen Fällen über `aria-labelledby` auf die
     // `-label`-id, die hier in beiden Fällen gesetzt bleibt. Ohne Control ist
     // <label> ausserdem das falsche Element, deshalb <div>.
-    const renderLabel = (fieldId, labelText, hint, alsGruppenTitel) => React.createElement(alsGruppenTitel ? 'div' : 'label', { id: fieldId + '-label', htmlFor: alsGruppenTitel ? undefined : fieldId, style: labelStyle },
-      labelText,
-      // E17: empfohlen statt Pflicht — leise, ohne Stern.
-      field.recommended && React.createElement('span', { style: { fontSize: text.xs, color: palette.soft, fontWeight: weight.normal } }, '· ' + tr('naZustand.empfohlen')),
-      vorlesen?.enabled && React.createElement(VorlesenButton, { text: labelText + (hint ? '. ' + hint : ''), speak: vorlesen.speak, color: palette.mid, label: tr('vorlesen.label') })
-    );
+    // Querschnitt 2 (09.11.2026): der Vorlese-Knopf steht NEBEN dem Label, nicht darin. Ein Knopf im
+    // <label> ist ungültig, der Feldname hiess sonst «Vorname Vorlesen», und ein Klick aufs Label traf ihn.
+    const renderLabel = (fieldId, labelText, hint, alsGruppenTitel) => {
+      const label = React.createElement(alsGruppenTitel ? 'div' : 'label', { id: fieldId + '-label', htmlFor: alsGruppenTitel ? undefined : fieldId, style: vorlesen?.enabled ? { ...labelStyle, marginBottom: 0 } : labelStyle },
+        labelText,
+        // E17: empfohlen statt Pflicht — leise, ohne Stern.
+        field.recommended && React.createElement('span', { style: { fontSize: text.xs, color: palette.soft, fontWeight: weight.normal } }, '· ' + tr('naZustand.empfohlen'))
+      );
+      if (!vorlesen?.enabled) return label;
+      return React.createElement('div', { style: { display: 'flex', alignItems: 'center', gap: '4px', marginBottom: labelStyle.marginBottom } },
+        label,
+        React.createElement(VorlesenButton, { text: labelText + (hint ? '. ' + hint : ''), speak: vorlesen.speak, color: palette.mid, label: tr('vorlesen.label') })
+      );
+    };
 
     const inputStyle = {
       width: '100%',
-      padding: (space.sm + 2) + 'px ' + space.sm + 'px ' + (space.sm + 2) + 'px ' + (space.sm + 4) + 'px',
+      padding: (space.ms) + 'px ' + space.sm + 'px ' + (space.ms) + 'px ' + (space.ms) + 'px',
       borderRadius: radius.sm,
-      border: error ? '2px solid ' + palette.rose : '1px solid ' + palette.border,
+      border: error ? '2px solid ' + palette.rose : '1px solid ' + palette.feldrand,
       background: palette.up,
       color: palette.text,
       boxSizing: 'border-box',
@@ -689,14 +742,23 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
         React.createElement('div', { style: { fontSize: text.xs, color: palette.mid, marginBottom: space.sm, fontStyle: 'italic' } }, tr('doctors.hint')),
         React.createElement('div', { role: 'group', 'aria-labelledby': chapter.key + '-' + field.k + '-label' },
           React.createElement(React.Suspense, { fallback: null },
-          React.createElement(DoctorManager, {
-            palette, t: tr, doctors: docList,
-            onChange: (list) => onUpdate('doctorsList', list),
-          })
+          // Seite in drei Teilen (Stebler Studios 19.11.2026, «Doppeltes fällt weg»): die Ärzteliste wird im Fach Karteikarten
+          // bearbeitet; hier stehen nur die Namen und der Weg dorthin. Ohne onNavigate (Tests, Einbettung) bleibt die Eingabe.
+          onNavigate
+            ? React.createElement('div', { 'data-teil': 'aerzte-in-kartei' },
+                docList.filter((d) => d && d.name && String(d.name).trim()).map((d, i) => React.createElement('div', { key: i, style: { fontSize: text.sm, color: palette.text } },
+                  String(d.name).trim(), React.createElement('span', { style: { color: palette.mid } }, ' · ' + tr('doctors.specialties.' + (d.specialty || 'hausarzt'))))),
+                React.createElement('button', { type: 'button', className: 'mp-link',
+                  onClick: () => onNavigate('karteikarten'),
+                  style: { ...linkStil(palette), minHeight: '44px', fontSize: text.sm, padding: 0, color: palette.skyDeep || palette.text } }, tr('doctors.zurKartei') + ' ›'))
+            : React.createElement(DoctorManager, {
+                palette, t: tr, doctors: docList,
+                onChange: (list) => onUpdate('doctorsList', list),
+              })
         )
         ),
         oldDoctor && !docList.length && React.createElement('div', {
-          style: { marginTop: space.sm, padding: space.sm + 'px', background: palette.sky + '18', borderRadius: radius.sm, border: '1px solid ' + palette.border, fontSize: text.xs, color: palette.mid }
+          style: { marginTop: space.sm, padding: space.sm + 'px', background: palette.sky + '18', borderRadius: radius.md, border: '1px solid ' + palette.border, fontSize: text.xs, color: palette.mid }
         },
           React.createElement('div', { style: { fontWeight: weight.medium, marginBottom: space.xs } }, tr('doctors.migrated')),
           React.createElement('div', null, oldDoctor + (oldPhone ? ' · ' + oldPhone : ''))
@@ -739,6 +801,7 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
           onBlur: (e) => handleFieldBlur(field.k, e.target.value),
           placeholder: field.placeholder || '',
           autoComplete: field.autoComplete || 'off',
+          ...(field.inputMode ? { inputMode: field.inputMode } : {}),
           ...errAria(fieldId, field.hint ? fieldId + '-hint' : null),
           style: inputStyle
         }),
@@ -764,7 +827,7 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
       const fieldId = chapter.key + '-' + field.k;
       return React.createElement('div', { key: field.k, style: baseStyle },
         renderLabel(fieldId, field.label, field.hint),
-        React.createElement('div', { style: { display: 'flex', gap: '6px' } },
+        React.createElement('div', { style: { display: 'flex', gap: '8px' } },
           React.createElement('select', {
             value: activeCode,
             onChange: (e) => {
@@ -917,8 +980,8 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
       const fieldId = chapter.key + '-' + field.k;
       return React.createElement('div', { key: field.k, style: baseStyle },
         renderLabel(fieldId, field.label, field.hint),
-        React.createElement('div', { style: { display: 'flex', gap: '6px' } },
-          React.createElement('span', { style: { padding: '10px 12px', background: palette.up, borderRadius: radius.sm, borderLeft: '1px solid ' + palette.border } }, 'CHF'),
+        React.createElement('div', { style: { display: 'flex', gap: '8px' } },
+          React.createElement('span', { style: { padding: '12px 12px', background: palette.up, borderRadius: radius.md, borderLeft: '1px solid ' + palette.border } }, 'CHF'),
           React.createElement('input', {
             id: fieldId,
             type: 'number',
@@ -954,7 +1017,7 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
           ? React.createElement('div', {
               role: 'radiogroup',
               'aria-labelledby': fieldId + '-label',
-              style: { display: 'flex', flexWrap: 'wrap', gap: '6px' }
+              style: { display: 'flex', flexWrap: 'wrap', gap: '8px' }
             },
               options.map((opt, idx) => {
                 const selected = value === opt.value;
@@ -965,7 +1028,7 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
                   'aria-checked': selected,
                   onClick: () => handleFieldChange(field.k, selected ? '' : opt.value),
                   style: {
-                    ...auswahlStil(palette, selected), padding: '7px 14px', minHeight: '44px', fontSize: text.sm,
+                    ...auswahlStil(palette, selected), padding: '8px 16px', minHeight: '44px', fontSize: text.sm,
                     fontWeight: selected ? weight.semi : weight.normal, transition: 'all ' + duration.fast + 'ms ' + ease,
                   }
                 }, opt.label);
@@ -997,8 +1060,9 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
         field.hint && React.createElement('div', { style: { fontSize: text.sm, color: palette.mid, marginTop: space.xs + 'px' } }, hinweisZeichen(), field.hint),
         // UVG: bei Angestellten transparent vorschlagen, dass die Unfalldeckung über
         // den Arbeitgeber läuft (kein verstecktes Auto-Ausfüllen — nur ein Hinweis).
-        field.k === 'uvg' && chapter.key === 'versicherungen' && allData && allData.finanzen && istAngestellt(allData.finanzen) &&
-          React.createElement('div', { style: { fontSize: text.sm, color: palette.sageDeep, marginTop: space.xs + 'px', lineHeight: leading.relaxed } }, hinweisZeichen(), React.createElement(GlossarText, { palette, t: tr }, tr('uvgHint.fieldSuggest'))),
+        // Kapitel 4, V1: nur mit 8 Std./Woche bei einer Arbeitgeberin auch Freizeitunfälle (UVV Art. 13).
+        field.k === 'uvg' && chapter.key === 'versicherungen' && nichtberufsunfallStatus(allData) &&
+          React.createElement('div', { style: { fontSize: text.sm, color: palette.sageDeep, marginTop: space.xs + 'px', lineHeight: leading.relaxed } }, hinweisZeichen(), React.createElement(GlossarText, { palette, t: tr }, tr(nichtberufsunfallStatus(allData) === 'nein' ? 'uvgHint.fieldUnter8' : 'uvgHint.fieldSuggest'))),
         renderOrientation(field)
       );
     }
@@ -1009,17 +1073,25 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
       const oldText = typeof data.medications === 'string' ? data.medications : '';
       return React.createElement('div', { key: field.k, style: baseStyle },
         renderLabel(chapter.key + '-' + field.k, field.label, field.hint, true),
-        React.createElement('div', { style: { fontSize: text.xs, color: palette.mid, marginBottom: space.sm, fontStyle: 'italic' } }, tr('medications.hint')),
+        !onNavigate && React.createElement('div', { style: { fontSize: text.xs, color: palette.mid, marginBottom: space.sm, fontStyle: 'italic' } }, tr('medications.hint')),
         React.createElement('div', { role: 'group', 'aria-labelledby': chapter.key + '-' + field.k + '-label' },
-          React.createElement(React.Suspense, { fallback: null },
-          React.createElement(MedicationManager, {
-            palette, t: tr, lang, medications: medList,
-            onChange: (list) => onUpdate('medicationsList', list),
-          })
-        )
+          // Stebler Studios 20.11.2026 («Nur im Fach»): wie Ärzte und Diagnosen werden die Medikamente im Fach Wochenblister
+          // bearbeitet; hier stehen nur die Namen und der Weg dorthin. Ohne onNavigate (Tests, Einbettung) bleibt die Eingabe.
+          onNavigate
+            ? React.createElement('div', { 'data-teil': 'medikamente-im-blister' },
+                medList.filter((m) => m && m.name && String(m.name).trim()).map((m, i) => React.createElement('div', { key: i, style: { fontSize: text.sm, color: palette.text } },
+                  String(m.name).trim() + (m.dose ? ' ' + String(m.dose).trim() + (m.unit ? ' ' + m.unit : '') : ''))),
+                React.createElement('button', { type: 'button', className: 'mp-link',
+                  onClick: () => onNavigate('blister'),
+                  style: { ...linkStil(palette), minHeight: '44px', fontSize: text.sm, padding: 0, color: palette.skyDeep || palette.text } }, tr('medications.zumBlister') + ' ›'))
+            : React.createElement(React.Suspense, { fallback: null },
+                React.createElement(MedicationManager, {
+                  palette, t: tr, lang, medications: medList,
+                  onChange: (list) => onUpdate('medicationsList', list),
+                }))
         ),
         oldText && !medList.length && React.createElement('div', {
-          style: { marginTop: space.sm, padding: space.sm + 'px', background: palette.sky + '18', borderRadius: radius.sm, border: '1px solid ' + palette.border, fontSize: text.xs, color: palette.mid }
+          style: { marginTop: space.sm, padding: space.sm + 'px', background: palette.sky + '18', borderRadius: radius.md, border: '1px solid ' + palette.border, fontSize: text.xs, color: palette.mid }
         },
           React.createElement('div', { style: { fontWeight: weight.medium, marginBottom: space.xs } }, tr('medications.migrated')),
           React.createElement('div', null, oldText)
@@ -1051,7 +1123,7 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
           )
         ),
         oldText && !langList.length && React.createElement('div', {
-          style: { marginTop: space.sm, padding: space.sm + 'px', background: palette.sky + '18', borderRadius: radius.sm, border: '1px solid ' + palette.border, fontSize: text.xs, color: palette.mid }
+          style: { marginTop: space.sm, padding: space.sm + 'px', background: palette.sky + '18', borderRadius: radius.md, border: '1px solid ' + palette.border, fontSize: text.xs, color: palette.mid }
         },
           React.createElement('div', { style: { fontWeight: weight.medium, marginBottom: space.xs } }, tr('langSkill.migrated')),
           React.createElement('div', null, oldText)
@@ -1067,15 +1139,23 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
         renderLabel(chapter.key + '-' + field.k, field.label, field.hint, true),
         React.createElement('div', { style: { fontSize: text.xs, color: palette.mid, marginBottom: space.sm, fontStyle: 'italic' } }, tr('diseases.hint')),
         React.createElement('div', { role: 'group', 'aria-labelledby': chapter.key + '-' + field.k + '-label' },
-          React.createElement(React.Suspense, { fallback: null },
-          React.createElement(DiseaseManager, {
-            palette, t: tr, diseases: dList,
-            onChange: (list) => onUpdate('chronicDiseasesList', list),
-          })
-        )
+          // Stebler Studios 19.11.2026 («Ja, nur Verweis»): wie die Ärzte werden die Diagnosen im Fach Karteikarten bearbeitet;
+          // hier stehen nur die Namen und der Weg dorthin. Ohne onNavigate (Tests, Einbettung) bleibt die Eingabe.
+          onNavigate
+            ? React.createElement('div', { 'data-teil': 'diagnosen-in-kartei' },
+                dList.filter((d) => d && d.name && String(d.name).trim()).map((d, i) => React.createElement('div', { key: i, style: { fontSize: text.sm, color: palette.text } },
+                  String(d.name).trim() + (d.code ? ' (' + String(d.code).trim() + ')' : ''))),
+                React.createElement('button', { type: 'button', className: 'mp-link',
+                  onClick: () => onNavigate('karteikarten'),
+                  style: { ...linkStil(palette), minHeight: '44px', fontSize: text.sm, padding: 0, color: palette.skyDeep || palette.text } }, tr('doctors.zurKartei') + ' ›'))
+            : React.createElement(React.Suspense, { fallback: null },
+                React.createElement(DiseaseManager, {
+                  palette, t: tr, diseases: dList,
+                  onChange: (list) => onUpdate('chronicDiseasesList', list),
+                }))
         ),
         oldText && !dList.length && React.createElement('div', {
-          style: { marginTop: space.sm, padding: space.sm + 'px', background: palette.sky + '18', borderRadius: radius.sm, border: '1px solid ' + palette.border, fontSize: text.xs, color: palette.mid }
+          style: { marginTop: space.sm, padding: space.sm + 'px', background: palette.sky + '18', borderRadius: radius.md, border: '1px solid ' + palette.border, fontSize: text.xs, color: palette.mid }
         },
           React.createElement('div', { style: { fontWeight: weight.medium, marginBottom: space.xs } }, tr('diseases.migrated')),
           React.createElement('div', null, oldText)
@@ -1105,20 +1185,26 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
 
   const ankunftKey = 'or5_ankunft_' + chapter.key;
   const [showAnkunft, setShowAnkunft] = useState(false);
-  const prevFilledRef = useRef(filledCount);
+  const prevFilledRef = useRef({ key: chapter.key, anzahl: filledCount });
   useEffect(() => {
-    if (prevFilledRef.current === 0 && filledCount > 0) {
-      try {
-        if (!localStorage.getItem(ankunftKey)) {
-          localStorage.setItem(ankunftKey, Date.now().toString());
-          setShowAnkunft(true);
-          const timer = setTimeout(() => setShowAnkunft(false), 6000);
-          return () => clearTimeout(timer);
-        }
-      } catch {}
-    }
-    prevFilledRef.current = filledCount;
-  }, [filledCount, ankunftKey]);
+    const jetzt = { key: chapter.key, anzahl: filledCount };
+    try {
+      if (ankunftZeigen(prevFilledRef.current, jetzt, !!localStorage.getItem(ankunftKey))) {
+        localStorage.setItem(ankunftKey, Date.now().toString());
+        setShowAnkunft(true);
+      }
+    } catch {}
+    prevFilledRef.current = jetzt;
+  }, [filledCount, ankunftKey, chapter.key]);
+  // Der Timer hängt am Zeigen selbst: ein zweites Feld innerhalb von 6 s löscht ihn nicht mehr
+  // (vorher blieb der Satz dann stehen, Bugsuche B-13).
+  useEffect(() => {
+    if (!showAnkunft) return undefined;
+    const timer = setTimeout(() => setShowAnkunft(false), 6000);
+    return () => clearTimeout(timer);
+  }, [showAnkunft]);
+  // Der Satz gehört zum Kapitel, in dem er erschien.
+  useEffect(() => { setShowAnkunft(false); }, [chapter.key]);
 
   const CHECKLIST_STORAGE_KEY = 'or5_behoerden_checklist';
   const [checklistChecked, setChecklistChecked] = useState(() => {
@@ -1191,7 +1277,9 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
     return sections;
   };
 
-  const handleSaveCard = () => {
+  // Notfallkarte verlässt die App (Druck) → wahre Beträge, wie alle Dokument-Erzeuger (utils/geld.js).
+  // Heute steht darin kein Betrag; die Hülle hält das so, falls einer dazukommt (Nachzug #875).
+  const handleSaveCard = () => mitEchtenBetraegen(() => {
     const sections = notfallkarteAbschnitte();
     const sectionHtml = sections.map(s =>
       '<div style="margin-bottom:16px"><div style="font-size:11px;color:#888;margin-bottom:4px">' + s.title + '</div>' + s.html + '</div>'
@@ -1207,7 +1295,7 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
       sectionHtml +
       '<div class="footer">' + tr('notfallSummary.cardFooter') + '</div></div></body></html>';
     openPrintWindow(html);
-  };
+  });
 
   const chapterAccent = {
     basis: { bg: palette.sageMist, border: palette.sage, icon: palette.sageDeep },
@@ -1253,7 +1341,7 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
               style: {
                 gridColumn: '1 / -1',
                 background: palette.sageMist || palette.up,
-                borderRadius: radius.sm,
+                borderRadius: radius.md,
                 padding: space.sm + 'px ' + space.md + 'px',
                 marginBottom: space.sm + 'px',
               }
@@ -1302,7 +1390,7 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
             elements.push(
               React.createElement('details', {
                 key: 'edu-paths',
-                style: { gridColumn: '1 / -1', background: palette.sageMist || palette.up, borderRadius: radius.sm, padding: space.md + 'px', marginBottom: space.sm + 'px' }
+                style: { gridColumn: '1 / -1', background: palette.sageMist || palette.up, borderRadius: radius.lg, padding: space.md + 'px', marginBottom: space.sm + 'px' }
               },
                 React.createElement('summary', { style: { cursor: 'pointer', fontSize: text.sm, fontWeight: weight.semi, color: palette.sageDeep || palette.text } }, hinweisZeichen(), React.createElement(GlossarText, { palette, t: tr }, tr('edu.pathsTitle'))),
                 React.createElement('div', { style: { marginTop: space.md + 'px' } },
@@ -1324,13 +1412,13 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
               elements.push(
                 React.createElement('div', {
                   key: 'hours-implausible',
-                  style: { gridColumn: '1 / -1', background: palette.sageMist || palette.up, borderRadius: radius.sm, padding: space.sm + 'px ' + space.md + 'px', fontSize: text.sm, color: palette.text, lineHeight: leading.relaxed, marginBottom: space.sm + 'px' }
+                  style: { gridColumn: '1 / -1', background: palette.sageMist || palette.up, borderRadius: radius.md, padding: space.sm + 'px ' + space.md + 'px', fontSize: text.sm, color: palette.text, lineHeight: leading.relaxed, marginBottom: space.sm + 'px' }
                 }, tr(wochenstundenZuTiefFuerMonatslohn(hrs) ? 'lohnEinordnung.hoursTooLowNote' : 'lohnEinordnung.hoursImplausibleNote', { hours: String(hrs) }))
               );
             } else if (hrs > 0) {
               const perMonth = stundenAufMonat(hrs);
               const perYear = stundenAufJahr(hrs);
-              const kanton = allData && allData.basis && allData.basis.canton;
+              const { kanton } = arbeitsKanton(allData);
               const monthlyIncome = parseFloat(allData && allData.finanzen && allData.finanzen.monthlyIncome) || 0;
               // Einkommensart mitgeben (Mindestlohn = brutto) — sonst rechnet dieser zweite
               // Aufrufer einen Netto-Lohn gegen den Brutto-Boden, während das Finanzen-Kapitel
@@ -1342,7 +1430,7 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
               elements.push(
                 React.createElement('div', {
                   key: 'hours-calc',
-                  style: { gridColumn: '1 / -1', background: palette.sageMist || palette.up, borderRadius: radius.sm, padding: space.sm + 'px ' + space.md + 'px', fontSize: text.sm, color: palette.sageDeep || palette.mid, lineHeight: leading.relaxed, marginBottom: space.sm + 'px' }
+                  style: { gridColumn: '1 / -1', background: palette.sageMist || palette.up, borderRadius: radius.md, padding: space.sm + 'px ' + space.md + 'px', fontSize: text.sm, color: palette.sageDeep || palette.mid, lineHeight: leading.relaxed, marginBottom: space.sm + 'px' }
                 },
                   React.createElement('div', null, tr('lohnCheck.hoursEquiv', { month: String(perMonth), year: String(perYear) })),
                   // ⚠️ NUR bei brutto-Basis (Predeploy-Runde 8, dritte Prüfung): Die Umsortierung
@@ -1359,7 +1447,7 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
                 elements.push(
                   React.createElement('div', {
                     key: 'hours-minwage-jahr-nicht-belegt',
-                    style: { gridColumn: '1 / -1', background: palette.sageMist || palette.up, borderRadius: radius.sm, padding: space.sm + 'px ' + space.md + 'px', fontSize: text.sm, color: palette.sageDeep || palette.mid, lineHeight: leading.relaxed, marginBottom: space.sm + 'px' }
+                    style: { gridColumn: '1 / -1', background: palette.sageMist || palette.up, borderRadius: radius.md, padding: space.sm + 'px ' + space.md + 'px', fontSize: text.sm, color: palette.sageDeep || palette.mid, lineHeight: leading.relaxed, marginBottom: space.sm + 'px' }
                   }, tr('lohnCheck.jahrNichtBelegt', { jahr: check.jahr, laufend: check.laufendesJahr, kanton: check.kanton }))
                 );
               }
@@ -1367,7 +1455,7 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
                 elements.push(
                   React.createElement('div', {
                     key: 'hours-minwage-warn',
-                    style: { gridColumn: '1 / -1', background: palette.rose + '15', border: '1px solid ' + palette.rose + '40', borderLeft: '3px solid ' + palette.rose, borderRadius: radius.sm, padding: space.sm + 'px ' + space.md + 'px', fontSize: text.sm, color: palette.roseDeep, lineHeight: leading.relaxed, marginBottom: space.sm + 'px' }
+                    style: { gridColumn: '1 / -1', background: palette.rose + '15', border: '1px solid ' + palette.rose + '40', borderLeft: '3px solid ' + palette.rose, borderRadius: radius.md, padding: space.sm + 'px ' + space.md + 'px', fontSize: text.sm, color: palette.roseDeep, lineHeight: leading.relaxed, marginBottom: space.sm + 'px' }
                   },
                     // FIX D: pro-Kanton-Jahr (check.jahr), nicht das globale LOHNCHECK_DATA_VERSION —
                     // sonst zeigte ein TI-Nutzer im Kapitel ein anderes Jahr als im Brief.
@@ -1397,7 +1485,7 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
                 elements.push(
                   React.createElement('div', {
                     key: 'hours-dreizehnter-unklar',
-                    style: { gridColumn: '1 / -1', background: palette.sageMist || palette.up, borderRadius: radius.sm, padding: space.sm + 'px ' + space.md + 'px', fontSize: text.sm, color: palette.sageDeep || palette.mid, lineHeight: leading.relaxed, marginBottom: space.sm + 'px' }
+                    style: { gridColumn: '1 / -1', background: palette.sageMist || palette.up, borderRadius: radius.md, padding: space.sm + 'px ' + space.md + 'px', fontSize: text.sm, color: palette.sageDeep || palette.mid, lineHeight: leading.relaxed, marginBottom: space.sm + 'px' }
                   }, tr('lohnCheck.dreizehnterUnklar'))
                 );
               }
@@ -1429,7 +1517,7 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
                   style: {
                     gridColumn: '1 / -1',
                     background: palette.sageMist || palette.up,
-                    borderRadius: radius.sm,
+                    borderRadius: radius.md,
                     padding: space.sm + 'px ' + space.md + 'px',
                     fontSize: text.sm,
                     color: palette.sageDeep || palette.mid,
@@ -1481,7 +1569,7 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
                 style: {
                   gridColumn: '1 / -1',
                   background: notApplicable ? palette.up : (palette.sageMist || palette.up),
-                  borderRadius: radius.sm,
+                  borderRadius: radius.md,
                   padding: space.sm + 'px ' + space.md + 'px',
                   marginBottom: space.sm + 'px',
                   opacity: notApplicable ? 0.72 : 1,
@@ -1509,7 +1597,7 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
               ['ipvIncome', 'premium', 'nav.crosslink.ipvFromIncome'],
               ['sozialhilfe', 'sozialhilfe', 'nav.crosslink.sozialhilfeHint'],
             ], ['finanzuebersicht', 'finanzuebersicht', 'nav.crosslink.finanzuebersichtHint']);
-            const kanton = allData && allData.basis && allData.basis.canton;
+            const { kanton, angenommen: kantonAngenommen } = arbeitsKanton(allData);
             if (kanton && kantonHatMindestlohn(kanton) && !mindestlohnNichtAnwendbar(allData)) {
               const lohn = parseFloat(data[field.k]) || 0;
               if (lohn > 0) {
@@ -1542,7 +1630,7 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
                       style: {
                         gridColumn: '1 / -1',
                         background: palette.sageMist || palette.up,
-                        borderRadius: radius.sm,
+                        borderRadius: radius.md,
                         padding: space.sm + 'px ' + space.md + 'px',
                         fontSize: text.sm,
                         color: palette.sageDeep || palette.mid,
@@ -1560,7 +1648,7 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
                       style: {
                         gridColumn: '1 / -1',
                         background: palette.sageMist || palette.up,
-                        borderRadius: radius.sm,
+                        borderRadius: radius.md,
                         padding: space.sm + 'px ' + space.md + 'px',
                         fontSize: text.sm,
                         color: palette.sageDeep || palette.mid,
@@ -1579,7 +1667,7 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
                       style: {
                         gridColumn: '1 / -1',
                         background: palette.sageMist || palette.up,
-                        borderRadius: radius.sm,
+                        borderRadius: radius.md,
                         padding: space.sm + 'px ' + space.md + 'px',
                         fontSize: text.sm,
                         color: palette.sageDeep || palette.mid,
@@ -1598,7 +1686,7 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
                         background: palette.rose + '15',
                         border: '1px solid ' + palette.rose + '40',
                         borderLeft: '3px solid ' + palette.rose,
-                        borderRadius: radius.sm,
+                        borderRadius: radius.md,
                         padding: space.sm + 'px ' + space.md + 'px',
                         fontSize: text.sm,
                         color: palette.roseDeep,
@@ -1628,6 +1716,12 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
                         .replace('{ausnahmen}', () => tr('lohnCheck.ausnahmen'))
                     )
                   );
+                  // Kapitel 3 F1: ohne erfassten Arbeitsort gilt die Annahme Wohnkanton — sichtbar, weil der
+                  // Mindestlohn am Arbeitsort gilt (Fehlalarm, wenn jemand in einem anderen Kanton arbeitet).
+                  kantonAngenommen && elements.push(
+                    React.createElement('div', { key: 'mindestlohn-arbeitsort', style: { gridColumn: '1 / -1', fontSize: text.xs, color: palette.mid, lineHeight: leading.normal, marginBottom: space.sm + 'px' } },
+                      tr('lohnCheck.arbeitsortAnnahme', { kanton }))
+                  );
                   // ⚠️ Brief-Knopf ruht — siehe `WAGECLAIM_BEREIT` in data/lohnCheck.js.
                   if (WAGECLAIM_BEREIT && onNavigate) {
                     elements.push(
@@ -1650,7 +1744,7 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
                 style: {
                   gridColumn: '1 / -1',
                   background: palette.sageMist || palette.up,
-                  borderRadius: radius.sm,
+                  borderRadius: radius.md,
                   padding: space.sm + 'px ' + space.md + 'px',
                   fontSize: text.sm,
                   color: palette.sageDeep || palette.mid,
@@ -1809,7 +1903,7 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
     const w = abschnittWert(f);
     if (trifftNichtZu(data, f.k)) return w;
     if ((f.k === 'workHoursPerWeek' || f.k === 'sideHoursPerWeek') && /^\d+([.,]\d+)?$/.test(String(data[f.k]).trim())) return w + '\u00a0' + tr('chapterView.stdProWoche');
-    if (f.type === 'select' && /(\sCHF|\(CHF\))\s*$/.test(String(f.label || '')) && /^[\d’']+$/.test(String(w))) return 'CHF\u00a0' + w;
+    if (f.type === 'select' && /(\sCHF|\(CHF\))\s*$/.test(String(f.label || '')) && /^[\d’']+$/.test(String(w))) return betraegeVerborgen() ? VERBORGEN : 'CHF\u00a0' + w;
     return w;
   };
   // PLZ und Ort in einer Zeile («PLZ · Ort  8004 Zürich»), wenn beide erfasst sind.
@@ -1826,14 +1920,15 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
   };
   // Aufklapper «ändern ›» / «ergänzen ›»: leiser goldener Text ohne Rand (Fassung 9, M7).
   const linkKnopf = { ...knopfStil(palette, 'leise'), padding: '0 4px', whiteSpace: 'nowrap' };
-  const zeile = (z) => React.createElement('div', { key: 'z-' + z.k, style: { display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: space.md + 'px', padding: '3px 0 3px ' + space.sm + 'px' } },
+  const zeile = (z) => React.createElement('div', { key: 'z-' + z.k, style: { display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: space.md + 'px', padding: '4px 0 4px ' + space.sm + 'px' } },
     React.createElement('dt', { style: { color: palette.mid, margin: 0, flex: '1 1 0', minWidth: 0, hyphens: 'auto', WebkitHyphens: 'auto', overflowWrap: 'break-word' } }, z.name),
     React.createElement('dd', { style: { color: palette.text, margin: 0, flex: '0 1 auto', maxWidth: '62%', textAlign: 'right', fontWeight: weight.medium, overflowWrap: 'break-word', ...(z.amStueck ? { whiteSpace: 'nowrap' } : {}) } }, z.wert,
       // Publikumspreis aus der Spezialitätenliste, nachgeladen (F7-K6-2)
       z.k === 'medications' && chapter.key === 'notfall' && Array.isArray(data.medicationsList) && data.medicationsList.some((m) => m && m.name) &&
         React.createElement(React.Suspense, { fallback: null }, React.createElement(MedikamentPreisKurz, { palette, t: tr, lang, medications: data.medicationsList }))));
-  const abschnittsliste = () => {
-    const gruppen = abschnittGruppen(chapter.fields, chapter.title);
+  // `nur`: genau ein Abschnitt (für die Szene im Kapitel Wohnen); `ohne`: diese Abschnitte nicht in der Liste.
+  const abschnittsliste = ({ nur = null, ohne = [] } = {}) => {
+    const gruppen = abschnittGruppen(chapter.fields, chapter.title).filter((g) => nur || !ohne.includes(g.key));
     const abschnitt = (g) => {
       const felder = g.felder.filter(feldSichtbar);
       if (felder.length === 0) return null;
@@ -1841,7 +1936,13 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
       const fehlend = felder.filter((f) => !abschnittGefuellt(f) && feldZaehlt(f));
       const zaehlend = felder.filter(feldZaehlt);
       const offen = !!offeneAbschnitte[g.key];
-      const umschalten = () => setOffeneAbschnitte((o) => ({ ...o, [g.key]: !o[g.key] }));
+      const umschalten = () => {
+        setOffeneAbschnitte((o) => ({ ...o, [g.key]: !o[g.key] }));
+        // In der Wohnen-Szene öffnet das Formular oben am Bild: dorthin mitgehen.
+        if (wohnSzene && !offeneAbschnitte[g.key] && WOHN_SZENE_ABSCHNITTE.includes(g.key)) {
+          setTimeout(() => document.getElementById('mp-section-' + g.key)?.scrollIntoView({ block: 'start' }), 0);
+        }
+      };
       // Finanzen · Nebenerwerb (Entscheid 23.10.2026): die fünf Felder erst mit Nebenerwerb.
       // Es gibt kein eigenes Ja/Nein-Feld — angegeben ist ein Nebenerwerb, sobald eines der
       // fünf Felder einen Wert trägt (oder «trifft nicht zu»). Dann steht die Zeile offen;
@@ -1915,6 +2016,7 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
             )
       );
     };
+    if (nur) { const g = gruppen.find((x) => x.key === nur); return g ? abschnitt(g) : null; }
     // M3: Abschnitte ohne jede Angabe in EINER Zeile; «ergänzen ›» öffnet sie alle.
     const leereZeile = (liste) => {
       const zu = liste.filter((g) => !offeneAbschnitte[g.key] && g.felder.filter(feldSichtbar).length > 0);
@@ -1952,6 +2054,22 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
             style: knopfStil(palette, 'leise'),
           }, tr(showSecondary ? 'chapterView.showLess' : 'chapterView.showMore')),
           !showSecondary && secondaryHasData && React.createElement('small', { 'data-hinweis': 'ausgeblendet-mit-daten', style: { fontSize: text.xs, color: palette.mid } }, tr('chapterView.hasHiddenData'))
+        ),
+        // Kreditkarte (Seitenrunde Finanzen, Stebler Studios 20.11.2026): bis dahin die eigene Seite `#/kreditkarte`,
+        // jetzt hier unter den Angaben — `#/kreditkarte` springt her (UMLEITUNGEN). Zugeklappt, der Rechner lädt beim Öffnen.
+        React.createElement('details', {
+          key: 'kreditkarte', id: 'mp-kreditkarte', 'data-teil': 'kreditkarte',
+          onToggle: (e) => setKreditkarteOffen(e.currentTarget.open),
+          style: { scrollMarginTop: 'var(--mp-sprungabstand)', marginBottom: space.lg + 'px', borderTop: '1px solid ' + palette.border + '88', borderBottom: '1px solid ' + palette.border + '88' },
+        },
+          React.createElement('summary', {
+            style: { cursor: 'pointer', minHeight: '44px', display: 'flex', alignItems: 'center', gap: space.sm + 'px', fontSize: text.sm, fontWeight: weight.semi, color: palette.text },
+          }, hinweisZeichen(ansichtIkon('kreditkarte'), 14), tr('nav.crosslink.kreditkarteHint')),
+          kreditkarteOffen && React.createElement(React.Suspense, { fallback: null },
+            React.createElement(KreditkarteRechner, {
+              palette, t: tr, data: allData || { finanzen: data }, onUpdateData: onUpdateIn,
+              onNavigate: onNavigate || (() => {}), eingebettet: true,
+            }))
         )
       );
     }
@@ -2069,7 +2187,7 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
         { key: 'familie', ueberschrift: tr('sections.basis.family') },
         weg('heirat'), weg('zusammenziehen'), weg('kind'), weg('adoption'), weg('trennung'), weg('todesfall'),
       ];
-      case 'wohnen': return [weg('umzug', { sub: schritte(4) }), weg('mietzins', { sub: P('mietzinsSub') }), weg('wohnunggekuendigt', { sub: P('gekuendigtSub') }), ablage('chapterView.passend.ablageWohnen')];
+      case 'wohnen': return [weg('umzug', { sub: schritte(4) }), weg('mietzins', { sub: P('mietzinsSub') }), weg('wohnunggekuendigt', { sub: P('gekuendigtSub') }), weg('mietesteigt', { sub: P('steigtSub') }), ablage('chapterView.passend.ablageWohnen')];
       // Runde 9 AA nachgebessert: zuoberst «Alle Versicherungen auf einen Blick» → die Versicherungs-Übersicht
       // (Runde 9 AB, seiten-buendeln.md §11), im Untertitel mit ihrem Namen wie im Entwurf.
       case 'versicherungen': return [
@@ -2084,21 +2202,48 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
         weg('stelleverloren', { sub: P('stelleverlorenSub') }), weg('stundenlohn', { titel: P('stundenlohn'), sub: P('stundenlohnSub') }),
         ablage('chapterView.passend.ablageAusbildung'),
       ];
-      case 'behoerden': return [
+      case 'behoerden': {
+        // Kapitel 6 · A (Befund und Entscheid Stebler Studios 10.11.2026): die Abläufe dieses Kapitels stehen hier. Vorher
+        // zeigte «Passend» nur Seiten aus Finanzen; sieben der neun Abläufe waren von der Kapitelseite aus nicht erreichbar.
+        // Bewilligung, Einbürgerung, Neu in der Schweiz und Asyl nicht mit Schweizer Pass (wie Kapitel 1); Dienst nicht,
+        // wenn das Geburtsdatum ausserhalb der Jahre der Dienst- und Ersatzpflicht liegt (Jahr des 17. bis 37. Geburtstags).
+        const jahrgang = /^(\d{4})-/.exec(String(b.dateOfBirth || ''));
+        const alterImJahr = jahrgang ? new Date().getFullYear() - Number(jahrgang[1]) : null;
+        const dienstPasst = alterImJahr == null || (alterImJahr >= 17 && alterImJahr <= 37);
+        const auslaendisch = b.nationality !== 'swiss';
+        // Dritte Runde (Stebler Studios 23.11.2026 abends, wie Gesundheit 19.11.): was oben schon einen Weg hat, steht hier
+        // nicht noch einmal — Steuern (Erklärung unter dem Anschlagbrett), Betreibungsauszug (Rand), Ablage (Zeile
+        // «Dokumente» darüber). Der Rest in zwei Gruppen; kein Ablauf fällt weg (Entscheid 10.11.2026: alle erreichbar).
+        return [
         // Je nach Angaben (Runde 9, AD): Einträge im Betreibungsregister → Zahlungsbefehl und Schulden-Hilfe nach oben.
         ...(data?.betreibungsStatus === 'entries' ? [weg('betreibung'), weg('schulden')] : []),
-        weg('tax', { sub: P('steuernSub') }), weg('betreibungsauszug'),
+        ...(auslaendisch ? [weg('bewilligung'), weg('einbuergerung'), weg('zuzug'), weg('asyl')] : []),
+        { key: 'gruppe-unterwegs', ueberschrift: P('gruppeUnterwegs') },
+        weg('ausweis'), weg('fuehrerausweis'), weg('wegzug'),
+        ...(dienstPasst ? [weg('dienst')] : []),
+        { key: 'gruppe-schreiben', ueberschrift: P('gruppeSchreiben') },
         ...(data?.betreibungsStatus === 'entries' ? [] : [weg('betreibung')]),
         weg('selbstmahnen'),
         weg('briefe', { sub: P('briefeSub') }),
-        ablage('chapterView.passend.ablageDokumente'),
+        // Das Behörden-Dossier stand bis 23.11.2026 unter «Mehr dazu» im Kapitel; seit der zweiten Runde hier bei den Wegen.
+        { key: 'dossier', titel: tr('behoerdenDossier.title'), sub: tr('behoerdenDossier.subtitle'), gehe: () => onNavigate('behoerdendossier'), ikon: 'legal' },
       ];
+      }
       // Runde 9, AE (dritte Fassung): Patientenverfügung und Bestattungswünsche führen aus «Vorsorge» oben selbst zum
       // Werkzeug. F7-K5-2 und F7-L1 (31.10.2026): der Ablauf «Vorsorgeauftrag & Patientenverfügung» kommt aus Behörden
       // hierher, Organspende bekommt hier ihren Eingang aus einem Kapitel.
+      // Kapitel 7, Gestaltung A (10.11.2026): Gesundheit hatte zwei Orte — die Seiten zu Krankenkasse, Unfall, IV
+      // und Pflege hingen nur am Arztkoffer, der seinerseits nicht zum Kapitel führte. Jetzt stehen sie hier, in
+      // zwei Gruppen wie die Familie im Kapitel Basis. Die Erklärseite Krankenkasse bleibt bei Versicherungen
+      // (Organigramm 07.11.2026, ZUM_VERSTEHEN); hier stehen nur Ziele in der App.
+      // Seite in drei Teilen (Stebler Studios 19.11.2026): was oben schon einen Weg hat, steht hier nicht noch einmal —
+      // KVG-Leistungen und Beleg-Ordner (Fächer im Arztkoffer ②). Der Ablauf Vorsorgeauftrag bleibt: die Kachel in ③
+      // führt nur hin, solange er nicht geregelt ist.
       case 'notfall': return [
         weg('vorsorgeauftrag', { sub: tr('behoerdenInstrument.vorsorgeWegSub') }), weg('organ'),
         ablage('chapterView.passend.ablageDokumente'),
+        { key: 'gruppe-passiert', ueberschrift: P('gruppePassiert') },
+        weg('unfallkrankheit'), weg('iv'), weg('pflege'),
       ];
       default: return [
         // F7-L9 (01.11.2026): «Neue Stelle» und Stundenlohn hängen an Ausbildung & Arbeit, nicht mehr hier.
@@ -2117,7 +2262,7 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
   const renderPassend = () => {
     if (!onNavigate) return null;
     const ziele = passendZiele();
-    return React.createElement('section', { 'data-teil': 'passend', 'aria-labelledby': 'mp-passend-titel', style: { marginTop: space.xl + 'px' } },
+    return React.createElement('section', { 'data-teil': 'passend', 'aria-labelledby': 'mp-passend-titel', style: { marginTop: space['2xl'] + 'px' } },
       React.createElement('h3', { id: 'mp-passend-titel', style: { margin: '0 0 4px', fontSize: text.lg, fontWeight: weight.semi, color: palette.text } }, tr('chapters.finanzen.passend.titel')),
       ...ziele.map((z) => (z.ueberschrift ? React.createElement('h4', { key: z.key, 'data-teil': 'passend-' + z.key, style: { margin: space.md + 'px 0 0', fontSize: text.sm, fontWeight: weight.semi, color: palette.text } }, z.ueberschrift) : React.createElement('button', {
         key: z.key, type: 'button', className: 'mp-link', onClick: z.gehe,
@@ -2138,7 +2283,7 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
   // Rand in palette.mid: ein Bedienelement braucht 3:1 gegen den Grund (palette.border hat 1.3:1; A11y-Prüfung).
   // Kapitel-Ende «Weiter mit …» ist ein Nebenknopf (Fassung 9, M9).
   const ruhigerKnopf = { ...knopfStil(palette, 'neben'), gap: '8px' };
-  const ruhigesEnde = (etikett, titel, satz, knopf, onClick, fuss) => React.createElement('section', { 'data-teil': 'als-naechstes', style: { marginTop: space.xl + 'px', padding: space.lg + 'px 0 ' + space.xs + 'px', borderTop: '1px solid ' + palette.border, textAlign: 'center' } },
+  const ruhigesEnde = (etikett, titel, satz, knopf, onClick, fuss) => React.createElement('section', { 'data-teil': 'als-naechstes', style: { marginTop: space['2xl'] + 'px', padding: space.lg + 'px 0 ' + space.xs + 'px', borderTop: '1px solid ' + palette.border, textAlign: 'center' } },
     React.createElement('h3', { style: { margin: '0 0 4px', fontSize: text.xs, fontWeight: weight.normal, fontFamily: 'inherit', color: palette.mid } }, etikett),
     React.createElement('h4', { style: { margin: '0 0 4px', fontFamily: fontFamilyDisplay, fontSize: text.xl, fontWeight: weight.semi, color: palette.text } }, titel),
     satz && React.createElement('p', { style: { margin: '0 0 ' + space.md + 'px', fontSize: text.sm, color: palette.mid, lineHeight: leading.relaxed } }, satz),
@@ -2155,16 +2300,33 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
   // Muster M5 (Fassung 6, Stebler Studios 25.10.2026): Kopf wie im Entwurf — Landschaftsband in der
   // Bereichsfarbe, darauf die Brotkrume «Übersicht › Kapitel», darunter das Symbol in einer Kachel
   // und der Titel. Keine Karte mehr um das Kapitel (vorher Kopf und Inhalt in einer Karte, die Seite
-  // dahinter getönt; Entscheid 27.09.2026). Das Band reicht bis an den Rand (main: 20 px seitlich).
+  // dahinter getönt; Entscheid 27.09.2026). Das Band reicht bis an den Rand (main: 20 px seitlich) —
+  // genau 20, nicht die Voreinstellung −24 px: sonst ist die Seite 379 px breit (Quer Q1, 11.11.2026).
   const kachelGrund = bereichsfarbe ? bereichsfarbe.grund : palette.up;
+  // «Angaben am Bild» (Wohnen 20.11.2026, Behörden 23.11.2026): der Ort öffnet das Formular eines Abschnitts an seinem Bild.
+  const angabenAmBild = wohnSzene ? {
+    offen: (k) => !!offeneAbschnitte[k],
+    umschalten: (k) => {
+      const g = abschnittGruppen(chapter.fields, chapter.title).find((x) => x.key === k);
+      if (g && g.sek && !showSecondary && !offeneAbschnitte[k]) toggleSecondary();
+      setOffeneAbschnitte((o) => ({ ...o, [k]: !o[k] }));
+      // Der Link am Bild verschwindet beim Öffnen: der Fokus geht auf «fertig» des Formulars (sonst fiele er auf
+      // den Seitenanfang), das Formular rückt ins Bild.
+      setTimeout(() => {
+        const ab = document.getElementById('mp-section-' + k);
+        if (!ab) return;
+        ab.scrollIntoView({ block: 'nearest' });
+        ab.querySelector('button[aria-expanded]')?.focus({ preventScroll: true });
+      }, 50);
+    },
+    formular: (k) => abschnittsliste({ nur: k }),
+  } : null;
+
   return React.createElement('div', { 'data-kapitel': chapter.key },
     React.createElement('div', { 'data-kapitelkopf': 'band', style: { textAlign: 'left', marginBottom: space.lg + 'px' } },
-      React.createElement('div', { 'aria-hidden': 'true', style: { position: 'relative', height: '112px', margin: '0 -20px', overflow: 'hidden' } },
-        React.createElement('div', { style: { position: 'absolute', inset: 0, backgroundImage: 'url(' + landschaft + ')', backgroundSize: 'cover', backgroundPosition: 'center 72%', opacity: 0.5 } }),
-        React.createElement('div', { style: { position: 'absolute', inset: '0 0 -1px 0', background: 'linear-gradient(to bottom, ' + kachelGrund + ' 0%, transparent 45%, ' + palette.bg + ' 100%)' } })
-      ),
+      React.createElement(Landschaftsband, { palette, grund: kachelGrund, margin: '0 -20px' }),
       React.createElement('nav', { 'aria-label': tr('nav.pfad'), style: { position: 'relative', marginTop: '-46px', marginBottom: space.md + 'px' } },
-        React.createElement('ol', { style: { listStyle: 'none', margin: 0, padding: '0 10px', display: 'inline-flex', flexWrap: 'wrap', alignItems: 'center', gap: '0 6px', borderRadius: radius.full, background: palette.bg + 'E6', backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)', fontSize: text.sm } },
+        React.createElement('ol', { style: { listStyle: 'none', margin: 0, ...pfadPilleStil(palette), fontSize: text.sm } },
           React.createElement('li', null, React.createElement('button', {
             type: 'button', className: 'mp-link', onClick: () => onNavigate && onNavigate('dashboard'),
             style: { ...linkStil(palette), fontSize: text.sm, padding: '0 4px', margin: '0 -4px', minHeight: '44px' },
@@ -2173,7 +2335,7 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
           React.createElement('li', { 'aria-current': 'page', style: { color: palette.text, fontWeight: weight.medium } }, chapter.title)
         )
       ),
-      React.createElement('div', { style: { display: 'flex', alignItems: 'center', gap: '14px', marginBottom: space.sm + 'px' } },
+      React.createElement('div', { style: { display: 'flex', alignItems: 'center', gap: '16px', marginBottom: space.sm + 'px' } },
         React.createElement('span', { 'aria-hidden': 'true', style: { width: '52px', height: '52px', borderRadius: radius.lg, display: 'grid', placeItems: 'center', flexShrink: 0, background: kachelGrund, boxShadow: 'inset 0 0 0 1px ' + (bereichsfarbe ? bereichsfarbe.schrift + '4D' : palette.border), color: bereichsfarbe ? bereichsfarbe.schrift : accent.icon } },
           React.createElement(Icon, { name: chapter.key, size: 26 })
         ),
@@ -2202,7 +2364,7 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
         textAlign: 'center', padding: space.md + 'px ' + space.lg + 'px',
         marginBottom: space.md + 'px',
         background: palette.sageDew || palette.sage + '08',
-        borderRadius: radius.md,
+        borderRadius: radius.lg,
         border: '1px solid ' + palette.sage + '25',
         animation: 'fadeIn ' + duration.cinematic + 'ms ' + ease,
       }
@@ -2220,15 +2382,16 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
     // Regional-Barometer und «Ausprobieren: andere Miete». Einkommen und «Frei verfügbar» aus der
     // einen Monatsrechnung; der Regler verändert das Profil nie.
     chapter.key === 'wohnen' && allData && React.createElement(React.Suspense, { key: 'wohnkosten', fallback: null },
-      React.createElement(WohnkostenInstrument, { palette, t: tr, wohnen: data, allData, isDarkMode })
+      React.createElement(WohnkostenInstrument, { palette, t: tr, wohnen: data, allData, isDarkMode, onNavigate,
+        angaben: angabenAmBild })
     ),
 
-    // Fassung 6 · Kapitel Behörden (Runde 9, Entwurf AD): Steuerfrist als Kalenderblatt, Behördengänge offen,
-    // «Für den Fall der Fälle». Die Haken der Behördengänge bleiben im selben Speicher wie die frühere Checkliste.
+    // Kapitel Behörden nach Bauplan (21.11.2026): Gemeindehaus mit Anschlagbrett (Steuerfrist) und Wegweiser (Leistungen),
+    // darunter je Frage Satz und Weg, «Mehr dazu». Die Haken der Behördengänge bleiben im selben Speicher wie die frühere Checkliste.
     chapter.key === 'behoerden' && React.createElement(React.Suspense, { key: 'behoerden-instrument', fallback: null },
       React.createElement(BehoerdenInstrument, {
         allData,
-        palette, t: tr, behoerden: data, onNavigate, lang, checked: checklistChecked,
+        palette, t: tr, behoerden: data, onNavigate, lang, checked: checklistChecked, isDarkMode, angaben: angabenAmBild,
         onToggle: (id, wert) => {
           const next = { ...checklistChecked, [id]: wert };
           setChecklistChecked(next);
@@ -2243,6 +2406,20 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
     chapter.key === 'ausbildung' && allData && React.createElement(React.Suspense, { key: 'ausbildung-oben', fallback: null },
       React.createElement('div', { 'data-teil': 'ausbildung-lohn', style: { marginBottom: space.lg + 'px' } },
         React.createElement(LohnImKapitel, { palette, t: tr, data: { ...allData, ausbildung: data }, isDarkMode, onNavigate })
+      ),
+      React.createElement('div', { 'data-teil': 'ausbildung-instrumente', style: { marginBottom: space.lg + 'px' } },
+        React.createElement(ArbeitInstrumente, { palette, t: tr, data: { ...allData, ausbildung: data }, onNavigate: (ziel, idx) => {
+          // Im eigenen Kapitel führt die Kachel zum Bereich Arbeit im Formular (Stellenantritt, darunter Wochenstunden
+          // und Ferien) — kein Klick ins Leere. Alle drei Kacheln zeigen dorthin.
+          if (ziel === 'chapter') {
+            // Formular: das Eingabefeld; im schreibgeschützten Beispiel stehen die Angaben als Liste (angaben-liste).
+            const feld = document.getElementById('ausbildung-employmentStart');
+            if (feld) { feld.scrollIntoView({ block: 'center' }); feld.focus({ preventScroll: true }); return; }
+            document.querySelector('[data-teil="angaben-liste"]')?.scrollIntoView({ block: 'start' });
+            return;
+          }
+          onNavigate && onNavigate(ziel, idx);
+        }, nur: ['dienst', 'ferien', 'pensum'], zuhause: true })
       ),
       React.createElement(LebenslaufVorschau, { palette, t: tr, ausbildung: data, allData, onNavigate })
     ),
@@ -2260,6 +2437,7 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
     // Ernstfall, «Bereit für den Ernstfall», die vier Unterlagen und Vorsorge. Die Portemonnaie-Karte
     // (früher «Notfallkarte drucken») ist eine der vier Kacheln; ihre Vorschau (K20, Feldnamen, nie
     // Werte) steht zugeklappt darunter, bis die Kachel sie öffnet.
+    // Seite in drei Teilen (19.11.2026): der Titel von Teil ① steht vor dem stehenden Ernstfall-Knopf.
     isNotfall && React.createElement(NotfallErnstfallKnopf, { palette, t: tr, onNavigate }),
     isNotfall && React.createElement(NotfallImKapitel, {
       palette, t: tr, data: allData || { notfall: data }, chapters: chapters || [], onNavigate,
@@ -2279,11 +2457,11 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
 
     // Behörden: der Kasten «Folgende Stände und Fristen sind erfasst» und die zugeklappte «Behörden-Checkliste»
     // standen bis 25.10.2026 hier. Seit Fassung 6 (Runde 9, Entwurf AD) ersetzt sie das Behörden-Instrument oben
-    // (components/BehoerdenInstrument.jsx): Kalenderblatt, Behördengänge offen, «Für den Fall der Fälle».
+    // (heute bereiche/behoerden/): Kalenderblatt, Behördengänge offen, «Für den Fall der Fälle».
 
     // Wohnen: der Kasten «Wohnkosten / Einkommen / Anteil» und der MietVergleich standen bis
     // 24.10.2026 hier. Seit Fassung 6 (Runde 9, Entwurf Z) ersetzt sie das Wohnkosten-Instrument
-    // oben unter der Zusammenfassung (components/WohnkostenInstrument.jsx).
+    // oben unter der Zusammenfassung (bereiche/wohnen/zuhause.jsx).
 
     // Versicherungs-Schutzschild (Instrument #4): seit 25.10.2026 klein im Versicherungen-Instrument
     // oben (components/VersicherungenInstrument.jsx), nicht mehr gross an dieser Stelle.
@@ -2298,7 +2476,7 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
       React.createElement('div', {
         style: {
           marginBottom: space.md + 'px', padding: space.sm + 'px ' + space.md + 'px',
-          background: palette.sageMist || (palette.sage + '10'), borderRadius: radius.sm,
+          background: palette.sageMist || (palette.sage + '10'), borderRadius: radius.md,
           border: '1px solid ' + palette.sage + '25',
           borderLeft: '3px solid ' + palette.sage + '50',
           fontSize: text.sm, color: palette.sageDeep || palette.sage, lineHeight: leading.relaxed,
@@ -2310,10 +2488,32 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
     // (finanzen-fusion.md §3, Entscheid 2 «nach den Angaben»; damit überholt).
     istFinanzen && renderAuswertung('oben'),
 
+    // Wohnen mit Szene (Stebler Studios 21.11.2026, «wohnen-aufraeumen.html» Teil 6): statt der zwei Reiter zwei ruhige
+    // Zeilen mit Bild wie am Rand — «Alle Angaben» (die Abschnitte stehen oben am Bild) und «Dokumente».
+    wohnSzene && (() => {
+      const reihe = (teil, icon, titel, unter, label, an, onClick) => React.createElement('div', {
+        'data-teil': teil, style: { display: 'flex', alignItems: 'center', gap: space.sm + 'px', padding: space.sm + 'px 0', borderTop: '1px solid ' + palette.border + '88' },
+      },
+        React.createElement('span', { 'aria-hidden': 'true', style: { flex: '0 0 auto', display: 'flex', color: palette.text } }, React.createElement(Icon, { name: icon, size: 28 })),
+        React.createElement('div', { style: { flex: '1 1 auto', minWidth: 0 } },
+          React.createElement('h3', { style: { margin: 0, fontSize: text.body, fontWeight: weight.semi, color: palette.text } }, titel),
+          React.createElement('div', { style: { fontSize: text.xs, color: palette.mid, lineHeight: leading.normal } }, unter)),
+        React.createElement('button', { type: 'button', className: 'mp-link', 'aria-expanded': an, onClick, style: linkKnopf }, label + (an ? '' : ' ›')));
+      const angabenOffen = expandedSection === 'fields' && alleAngaben;
+      const dokumenteOffen = expandedSection === 'documents';
+      return React.createElement('div', { 'data-teil': 'wohnen-angaben-dokumente', style: { marginBottom: space.sm + 'px', borderBottom: '1px solid ' + palette.border + '88' } },
+        reihe('alle-angaben', 'document', tr('wohnenKopf.alleAngaben'), abschnittGruppen(chapter.fields, chapter.title).map((g) => g.titel).join(' · '),
+          tr(angabenOffen ? 'wohnenKopf.ausblenden' : 'wohnenKopf.anzeigen'), angabenOffen,
+          () => { if (angabenOffen) setAlleAngaben(false); else { setExpandedSection('fields'); setAlleAngaben(true); } }),
+        chapter.docs && reihe('dokumente', 'ordner', tr('chapterView.documents'), chapter.docs.map((d) => d.label).join(', '),
+          tr(dokumenteOffen ? 'wohnenKopf.ausblenden' : 'wohnenKopf.ablegen'), dokumenteOffen,
+          () => setExpandedSection(dokumenteOffen ? 'fields' : 'documents')));
+    })(),
+
     // Tabs
     // marginBottom klein halten: der Sektions-Reiter darunter soll als Unter-Ebene
     // von „Angaben" gelesen werden, nicht losgelöst tief darunter schweben.
-    React.createElement('div', { style: { display: 'flex', gap: space.sm + 'px', marginBottom: space.sm + 'px', borderBottom: '1px solid ' + palette.border, paddingBottom: space.md + 'px' } },
+    !wohnSzene && React.createElement('div', { style: { display: 'flex', gap: space.sm + 'px', marginBottom: space.sm + 'px', borderBottom: '1px solid ' + palette.border, paddingBottom: space.md + 'px' } },
       React.createElement('button', {
         onClick: () => setExpandedSection('fields'),
         'aria-pressed': expandedSection === 'fields',
@@ -2346,21 +2546,27 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
 
     // Fields Tab — seit 27.09.2026 die Abschnittsliste (abschnittsliste oben).
     expandedSection === 'fields' && React.createElement('div', null,
-      filledCount === 0 && React.createElement('div', { style: { padding: space.lg + 'px', background: palette.sageMist || palette.up, borderRadius: radius.md, border: '1px solid ' + palette.sage + '22', textAlign: 'center', marginBottom: space.lg + 'px' } },
-        React.createElement('p', { style: { fontSize: text.body, color: palette.text, margin: '0 0 6px 0' } },
+      filledCount === 0 && React.createElement('div', { style: { padding: space.lg + 'px', background: palette.sageMist || palette.up, borderRadius: radius.lg, border: '1px solid ' + palette.sage + '22', textAlign: 'center', marginBottom: space.lg + 'px' } },
+        React.createElement('p', { style: { fontSize: text.body, color: palette.text, margin: '0 0 8px 0' } },
           (() => { const k = 'chapters.' + chapter.key + '.emptyState'; const v = tr(k); return v !== k ? v : tr('chapterView.emptyState'); })()
         ),
-        React.createElement('p', { style: { fontSize: text.sm, color: palette.mid, margin: '0 0 10px 0' } },
+        React.createElement('p', { style: { fontSize: text.sm, color: palette.mid, margin: '0 0 12px 0' } },
           (() => { const k = 'chapters.' + chapter.key + '.emptyStateHint'; const v = tr(k); return v !== k ? v : tr('chapterView.emptyStateHint'); })()
         ),
-        React.createElement('div', { style: { display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5px', fontSize: text.xs, color: palette.sageDeep } },  // kein opacity: 0.8 ergab 3.85:1 hell
+        React.createElement('div', { style: { display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px', fontSize: text.xs, color: palette.sageDeep } },  // kein opacity: 0.8 ergab 3.85:1 hell
           React.createElement(TrustLockIcon, { size: 11, color: 'currentColor' }),
           tr('trust.chapterTrust')
         )
       ),
       // Versicherungen: das Spinnennetz stand hier bis 27.10.2026; seither zeigt das Netz-Schild oben
       // (components/NetzSchild.jsx, F7-K3-6), was gedeckt ist.
-      abschnittsliste()
+      // Wohnen mit Szene: die Abschnitte stehen oben am Bild; hier eine Zeile «Alle Angaben», die die Übersicht
+      // aufklappt (ohne die Abschnitte, die oben gerade offen sind — kein Formular doppelt).
+      // Wohnen mit Szene: die Zeile «Alle Angaben» steht oben bei «Dokumente»; hier nur die aufgeklappte Übersicht
+      // (ohne die Abschnitte, die oben gerade offen sind — kein Formular doppelt).
+      wohnSzene
+        ? alleAngaben && abschnittsliste({ ohne: WOHN_SZENE_ABSCHNITTE.filter((k) => offeneAbschnitte[k]) })
+        : abschnittsliste()
     ),
 
     // Documents Tab
@@ -2368,34 +2574,34 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
       React.createElement(PanelTitle, { palette, style: { marginBottom: space.md } }, hinweisZeichen('upload'), tr('chapterView.upload')),
 
       // Upload Form
-      React.createElement('div', { style: { padding: space.md, background: palette.up, borderRadius: radius.sm, marginBottom: space.md, border: '2px dashed ' + palette.border } },
+      React.createElement('div', { style: { padding: space.md, background: palette.up, borderRadius: radius.lg, marginBottom: space.md, border: '2px dashed ' + palette.border } },
         React.createElement('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '12px', marginBottom: '12px' } },
           React.createElement('div', null,
-            React.createElement('label', { htmlFor: 'doc-upload-type', style: { fontSize: text.sm, fontWeight: weight.medium, color: palette.mid, display: 'block', marginBottom: space.sm - 2 } }, tr('chapterView.docType') + ' *'),
+            React.createElement('label', { htmlFor: 'doc-upload-type', style: { fontSize: text.sm, fontWeight: weight.medium, color: palette.mid, display: 'block', marginBottom: space.sm } }, tr('chapterView.docType') + ' *'),
             React.createElement('select', {
               id: 'doc-upload-type',
               value: uploadType,
               onChange: (e) => setUploadType(e.target.value),
-              style: { width: '100%', padding: '10px', borderRadius: radius.sm, border: '1px solid ' + palette.border, background: palette.surface, color: palette.text, boxSizing: 'border-box' }
+              style: { width: '100%', padding: '12px', borderRadius: radius.md, border: '1px solid ' + palette.feldrand, background: palette.surface, color: palette.text, boxSizing: 'border-box' }
             },
               React.createElement('option', { value: '' }, tr('chapterView.selectOption')),
               chapter.docs.map((doc, idx) => React.createElement('option', { key: idx, value: doc.k }, doc.label))
             )
           ),
           React.createElement('div', null,
-            React.createElement('label', { htmlFor: 'doc-upload-expiry', style: { fontSize: text.sm, fontWeight: weight.medium, color: palette.mid, display: 'block', marginBottom: space.sm - 2 } }, tr('chapterView.expiryDate') + ' *'),
+            React.createElement('label', { htmlFor: 'doc-upload-expiry', style: { fontSize: text.sm, fontWeight: weight.medium, color: palette.mid, display: 'block', marginBottom: space.sm } }, tr('chapterView.expiryDate') + ' *'),
             React.createElement('input', {
               id: 'doc-upload-expiry',
               type: 'date',
               value: uploadExpiry,
               onChange: (e) => setUploadExpiry(e.target.value),
-              style: { width: '100%', padding: '10px', borderRadius: radius.sm, border: '1px solid ' + palette.border, background: palette.surface, color: palette.text, boxSizing: 'border-box' }
+              style: { width: '100%', padding: '12px', borderRadius: radius.md, border: '1px solid ' + palette.feldrand, background: palette.surface, color: palette.text, boxSizing: 'border-box' }
             }),
             uploadType && React.createElement('div', { style: { fontSize: text.sm, color: palette.mid, marginTop: space.xs + 'px' } }, hinweisZeichen(), getFileExpiryHint(uploadType, tr))
           )
         ),
 
-        React.createElement('label', { ...ablageProps, style: { display: 'block', padding: '20px', background: palette.surface, border: '2px dashed ' + (ablageAktiv ? palette.sageDeep : palette.border), borderRadius: radius.sm, textAlign: 'center', cursor: 'pointer', marginBottom: '12px' } },
+        React.createElement('label', { ...ablageProps, style: { display: 'block', padding: '24px', background: palette.surface, border: '2px dashed ' + (ablageAktiv ? palette.sageDeep : palette.border), borderRadius: radius.lg, textAlign: 'center', cursor: 'pointer', marginBottom: '12px' } },
           // Nach der Wahl steht der Dateiname da, wo vorher «Datei auswählen» stand —
           // sonst sieht niemand (und hört kein Screenreader), welche Datei hochgeht.
           hinweisZeichen(uploadFile ? 'document' : 'kaestchen'), uploadFile ? uploadFile.name : tr('chapterView.selectFile'),
@@ -2411,7 +2617,7 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
         // sonst die Dateiwahl. Wird die Kamera abgelehnt, bleibt «Datei auswählen» darüber.
         istFinanzen && React.createElement('label', {
           'data-weg': 'fotografieren',
-          style: { display: 'inline-flex', alignItems: 'center', gap: space.xs + 'px', minHeight: '44px', padding: '0 ' + space.md + 'px', marginBottom: '12px', border: '1px solid ' + palette.border, borderRadius: radius.sm, background: palette.surface, color: palette.text, fontSize: text.sm, fontWeight: weight.medium, cursor: 'pointer', boxSizing: 'border-box' },
+          style: { display: 'inline-flex', alignItems: 'center', gap: space.xs + 'px', minHeight: '44px', padding: '0 ' + space.md + 'px', marginBottom: '12px', border: '1px solid ' + palette.border, borderRadius: radius.md, background: palette.surface, color: palette.text, fontSize: text.sm, fontWeight: weight.medium, cursor: 'pointer', boxSizing: 'border-box' },
         },
           tr('chapterView.fotografieren'),
           React.createElement('input', {
@@ -2421,12 +2627,12 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
           })
         ),
 
-        uploadError && React.createElement('div', { role: 'alert', style: { padding: space.sm + 2, background: palette.rose + '22', border: '1px solid ' + palette.rose, borderRadius: radius.sm, color: palette.roseDeep, fontSize: text.sm, marginBottom: space.sm + 4 } }, uploadError),
+        uploadError && React.createElement('div', { role: 'alert', style: { padding: space.ms, background: palette.rose + '22', border: '1px solid ' + palette.rose, borderRadius: radius.md, color: palette.roseDeep, fontSize: text.sm, marginBottom: space.ms } }, uploadError),
 
         // Die Status-Region steht immer da und füllt sich erst — eine Region, die MIT
         // ihrem Text erscheint, wird von Screenreadern oft nicht angesagt.
         React.createElement('div', { role: 'status' },
-          uploadSuccess && React.createElement('div', { style: { padding: space.sm + 2, background: palette.sage + '22', border: '1px solid ' + palette.sage, borderRadius: radius.sm, color: palette.sageDeep, fontSize: text.sm, marginBottom: space.sm + 4 } }, hinweisZeichen('check'), uploadSuccess)),
+          uploadSuccess && React.createElement('div', { style: { padding: space.ms, background: palette.sage + '22', border: '1px solid ' + palette.sage, borderRadius: radius.md, color: palette.sageDeep, fontSize: text.sm, marginBottom: space.ms } }, hinweisZeichen('check'), uploadSuccess)),
 
         React.createElement('button', {
           onClick: () => {
@@ -2476,9 +2682,9 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
       ),
 
       // Required documents list
-      React.createElement('div', { style: { padding: space.sm + 4, background: palette.up, borderRadius: radius.sm } },
-        React.createElement('h4', { style: { fontSize: text.sm, fontWeight: weight.semi, marginBottom: space.sm + 2 } }, hinweisZeichen('kaestchen'), tr('chapterView.requiredDocs')),
-        React.createElement('ul', { style: { fontSize: text.sm, paddingLeft: '20px', margin: 0 } },
+      React.createElement('div', { style: { padding: space.ms, background: palette.up, borderRadius: radius.md } },
+        React.createElement('h4', { style: { fontSize: text.sm, fontWeight: weight.semi, marginBottom: space.ms } }, hinweisZeichen('kaestchen'), tr('chapterView.requiredDocs')),
+        React.createElement('ul', { style: { fontSize: text.sm, paddingLeft: '24px', margin: 0 } },
           chapter.docs.map((doc, idx) => React.createElement('li', { key: idx, style: { marginBottom: space.xs } }, doc.label))
         )
       ),
@@ -2497,6 +2703,8 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
     // stehen seit AE zugeklappt in «Bereit für den Ernstfall»; das letzte Kapitel endet mit «Alle
     // Kapitel durchgegangen».
     renderPassend(),
+    // C-A (Wege durch Maloja, 07.11.2026): Erklärseiten und Karten des Kapitels, unter «Passend» (dort nur App-Ziele).
+    React.createElement(ZumVerstehen, { palette, t: tr, kapitel: chapter.key }),
     istFinanzen && renderAuswertung('unten'),
     nextChapter && onNext ? renderAlsNaechstes() : (!nextChapter && onNavigate ? renderAlleDurch() : null),
 
@@ -2517,7 +2725,7 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
           textAlign: 'center',
           paddingTop: space['2xl'] + 'px',
           paddingBottom: space.lg + 'px',
-          marginTop: space.xl + 'px',
+          marginTop: space['2xl'] + 'px',
           borderTop: '1px solid ' + palette.border + '44',
         }
       },

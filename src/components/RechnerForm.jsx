@@ -3,13 +3,14 @@ import { PageTitle } from './Heading.jsx';
 import { ErgebnisArt } from './ErgebnisArt.jsx';
 import { Icon } from '../IconSystem.jsx';
 import { text, weight, space, radius, leading } from '../config/tokens.js';
-import { CHAPTER_KEYS } from '../config/constants.js';
+import { CHAPTER_KEYS, DARK_PALETTE } from '../config/constants.js';
 import { RECHNER_KAPITEL } from '../config/brotkrumePfade.js';
 import { ansichtIkon } from '../config/ansichtenRegister.js';
-import { chapterColor } from '../data/lebensbereiche.js';
-import { kontrast, lesbareFarbe } from '../utils/lebensbereichFruechte.js';
+import { chapterColor, bereichFillColor } from '../data/lebensbereiche.js';
+import { kontrast, kachelZeichenFarbe } from '../utils/lebensbereichFruechte.js';
 import { linkStil, auswahlStil } from './PrimaryButton.jsx';
 import { Belege } from './Belege.jsx';
+import { angabeZiele } from '../data/angabeZiele.js';
 
 // Rechner-Form X — die EINE Hülle für alle Rechner (Entscheid Stebler Studios 24.10.2026, «Entwurf X passt
 // für alle Rechner»; gebaut F7-A2, 27.10.2026). Wortlaut: docs/design/mockups-stardust-2026-10-23/VERGLEICH.md,
@@ -32,7 +33,7 @@ const zeichenFarbe = (palette, kapitel) => {
   try {
     const dunkel = kontrast(palette.bg, '#FFFFFF') > kontrast(palette.bg, '#000000');
     const farbe = chapterColor(kapitel, dunkel);
-    return farbe ? { flaeche: farbe, zeichen: lesbareFarbe(farbe, palette.bg, dunkel, 3) } : null;
+    return farbe ? { flaeche: farbe, zeichen: kachelZeichenFarbe(farbe, palette) } : null;
   } catch { return null; }
 };
 
@@ -43,7 +44,7 @@ const abschnittTitel = (palette, id, inhalt) => React.createElement('h3', {
 export const RechnerForm = ({
   palette, t, view, onNavigate, titel, satz,
   etikett, ergebnis, ohneErgebnis, art, vorbehalt, instrument,
-  angaben, tun, stelle, quelle, children, reiter,
+  angaben, tun, stelle, quelle, children, reiter, ohneKopf,
 }) => {
   const kapitel = RECHNER_KAPITEL[view] || null;
   const farbe = kapitel ? zeichenFarbe(palette, kapitel) : null;
@@ -60,7 +61,7 @@ export const RechnerForm = ({
         etikett && React.createElement('div', { id: id('ergebnis'), style: { fontSize: text.xs, fontWeight: weight.semi, color: palette.mid, marginBottom: space.xs + 'px' } }, etikett),
         ergebnis || (ohneErgebnis && React.createElement('p', { style: { fontSize: text.body, color: palette.text, lineHeight: leading.normal, margin: 0 } }, ohneErgebnis)),
         vorbehalt,
-        React.createElement(ErgebnisArt, { palette, t, ergebnis: art })
+        React.createElement(ErgebnisArt, { palette, t, ergebnis: art, ziele: angabeZiele(view) })
       ),
       // Ein Instrument (Grafik mit Regler) steht unter der Live-Region: sonst würde jede Bewegung angesagt.
       instrument || null
@@ -86,8 +87,9 @@ export const RechnerForm = ({
   ];
 
   return React.createElement('div', { 'data-rechner-form': view, style: { maxWidth: '720px', color: palette.text } },
-    // (1) Kopf links
-    React.createElement('div', { 'data-teil': 'kopf' },
+    // (1) Kopf links. `ohneKopf`: der Rechner steht als Teil in einer anderen Seite (Kreditkarte im Kapitel
+    // Finanzen, 20.11.2026) — dort tragen Seite und Aufklapp-Zeile Brotkrume und Titel; es bleibt nur der Satz.
+    ohneKopf ? (satz && React.createElement('p', { 'data-teil': 'kopf', style: { fontSize: text.sm, color: palette.mid, lineHeight: leading.relaxed, margin: '0 0 ' + space.sm + 'px', maxWidth: '560px' } }, satz)) : React.createElement('div', { 'data-teil': 'kopf' },
       React.createElement('nav', { 'aria-label': t('nav.pfad'), style: { marginBottom: space.xs + 'px' } },
         React.createElement('div', { style: { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0 8px' } },
           React.createElement('button', { type: 'button', className: 'mp-link', style: stufe, onClick: () => onNavigate && onNavigate('dashboard') }, t('nav.backToDashboard')),
@@ -97,7 +99,7 @@ export const RechnerForm = ({
           React.createElement('span', { 'aria-current': 'page', style: { fontSize: text.xs, color: palette.text } }, titel)
         )
       ),
-      React.createElement('div', { style: { display: 'flex', alignItems: 'center', gap: '14px', marginBottom: space.sm + 'px' } },
+      React.createElement('div', { style: { display: 'flex', alignItems: 'center', gap: '16px', marginBottom: space.sm + 'px' } },
         React.createElement('span', { 'aria-hidden': 'true', style: { width: '48px', height: '48px', borderRadius: radius.lg + 'px', flexShrink: 0, display: 'grid', placeItems: 'center', background: (farbe ? farbe.flaeche : palette.sage) + '2E', color: farbe ? farbe.zeichen : palette.text } },
           React.createElement(Icon, { name: ansichtIkon(view), size: 24 })),
         // Lange Titel («Arbeitslosenentschädigung») brechen mit Silbentrennung (Heading.jsx `umbruch`).
@@ -132,7 +134,7 @@ export const ErgebnisZahl = ({ palette, label, wert }) => React.createElement('d
 
 // Eine der wenigen Zeilen unter der grossen Zahl.
 export const ErgebnisZeile = ({ palette, label, wert }) => React.createElement('div', {
-  style: { display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: space.md + 'px', padding: '6px 0', borderBottom: '1px solid ' + palette.border + '66', fontSize: text.sm },
+  style: { display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: space.md + 'px', padding: '8px 0', borderBottom: '1px solid ' + palette.border + '66', fontSize: text.sm },
 },
   React.createElement('span', { style: { color: palette.mid } }, label),
   React.createElement('span', { style: { color: palette.text, textAlign: 'right', fontVariantNumeric: 'tabular-nums' } }, wert)
@@ -151,10 +153,11 @@ export const Einzelwahl = ({ palette, id, label, hinweis, optionen, wert, onWahl
     const knoepfe = e.currentTarget.parentNode && e.currentTarget.parentNode.children;
     if (knoepfe && knoepfe[n]) knoepfe[n].focus();
   };
-  return React.createElement('div', { style: { marginBottom: space.sm + 'px' } },
+  // Die id am Rahmen ist das Sprungziel für «Noch nötig: …» (Kapitel 5, C; data/angabeZiele.js).
+  return React.createElement('div', { id, style: { marginBottom: space.sm + 'px' } },
     React.createElement('div', { id: id + '-label', style: { fontSize: text.sm, fontWeight: weight.medium, color: palette.text, marginBottom: '2px' } }, label),
     hinweis && React.createElement('div', { id: id + '-hinweis', style: { fontSize: text.xs, color: palette.mid, lineHeight: leading.normal, marginBottom: '4px' } }, hinweis),
-    React.createElement('div', { role: 'radiogroup', 'aria-labelledby': id + '-label', 'aria-describedby': hinweis ? id + '-hinweis' : undefined, style: { display: 'flex', flexWrap: 'wrap', gap: '6px' } },
+    React.createElement('div', { role: 'radiogroup', 'aria-labelledby': id + '-label', 'aria-describedby': hinweis ? id + '-hinweis' : undefined, style: { display: 'flex', flexWrap: 'wrap', gap: '8px' } },
       optionen.map((o, i) => {
         const an = o.wert === wert;
         return React.createElement('button', {
@@ -192,7 +195,7 @@ export const Tabs = ({ palette, id, label, liste, aktiv, onWahl, children }) => 
     if (el) el.focus();
   };
   return React.createElement(React.Fragment, null,
-    React.createElement('div', { role: 'tablist', 'aria-label': label, style: { display: 'flex', gap: '6px', overflowX: 'auto', padding: '4px 4px ' + space.sm + 'px', margin: '0 -4px ' + space.xs + 'px' } },
+    React.createElement('div', { role: 'tablist', 'aria-label': label, style: { display: 'flex', gap: '8px', overflowX: 'auto', padding: '4px 4px ' + space.sm + 'px', margin: '0 -4px ' + space.xs + 'px' } },
       liste.map((r, i) => {
         const an = r.key === aktiv;
         return React.createElement('button', {
@@ -200,7 +203,7 @@ export const Tabs = ({ palette, id, label, liste, aktiv, onWahl, children }) => 
           'aria-selected': an, 'aria-controls': id + '-panel', tabIndex: an ? 0 : -1,
           onClick: () => onWahl(r.key), onKeyDown: (e) => taste(e, i),
           style: {
-            ...auswahlStil(palette, an), flexShrink: 0, minHeight: '44px', padding: '8px 14px', fontSize: text.sm, whiteSpace: 'nowrap',
+            ...auswahlStil(palette, an), flexShrink: 0, minHeight: '44px', padding: '8px 16px', fontSize: text.sm, whiteSpace: 'nowrap',
             fontWeight: an ? weight.semi : weight.medium,
           },
         }, r.label);
@@ -208,6 +211,77 @@ export const Tabs = ({ palette, id, label, liste, aktiv, onWahl, children }) => 
     ),
     React.createElement('div', { role: 'tabpanel', id: id + '-panel', 'aria-labelledby': id + '-tab-' + aktiv, tabIndex: 0 }, children)
   );
+};
+
+// ─── Bilder der Arbeit-Rechner (Stebler Studios 11.11.2026, Skizzen A–H) ─────────────────────────────────────────
+// Hier statt in einer eigenen Datei: alle drei Rechner (ALV, EO, Stundenlohn) laden RechnerForm schon, so entsteht
+// kein neuer Baustein. Farbe = Lebensbereich Arbeit (Haselnuss), wie das Lohn-Barometer. Nur Bild (aria-hidden);
+// die Zahlen stehen daneben im Ergebnis. Ohne Zahl kein Bild (kein erfundener Stand).
+const arbeitFarbe = (palette) => bereichFillColor('arbeit', palette.bg === DARK_PALETTE.bg) || palette.sand;
+const bildText = (palette) => ({ fontSize: text.xs, color: palette.mid, lineHeight: leading.normal });
+
+// G · Wie viel vom Lohn? Der Balken ist der bisherige Lohn; der Ersatz füllt ihn bis zu seiner Stelle, der Rest
+// «fällt weg» (hell). `anteil` aus alvErsatzAnteil / eoErsatzAnteil.
+export const ErsatzBalken = ({ palette, anteil, labelErsatz, labelLohn }) => {
+  if (anteil == null || !Number.isFinite(anteil)) return null;
+  const h = React.createElement;
+  const a = Math.max(0, Math.min(1, anteil));
+  const breite = Number((a * 100).toFixed(1));
+  const farbe = arbeitFarbe(palette);
+  return h('div', { 'data-bild': 'ersatz', style: { maxWidth: '256px', margin: space.sm + 'px 0' } },
+    h('svg', { viewBox: '0 0 100 14', width: '100%', 'aria-hidden': true, 'data-ersatz-anteil': String(Math.round(a * 100) / 100), style: { display: 'block', height: 'auto', overflow: 'visible' } },
+      h('rect', { x: 0, y: 2, width: 100, height: 10, rx: 5, fill: palette.border }),
+      h('rect', { 'data-teil': 'faellt-weg', x: breite, y: 2, width: Number((100 - breite).toFixed(1)), height: 10, fill: farbe, fillOpacity: 0.28 }),
+      h('rect', { 'data-teil': 'ersatz', x: 0, y: 2, width: breite, height: 10, rx: 5, fill: farbe }),
+      h('line', { x1: breite, y1: 0, x2: breite, y2: 14, stroke: palette.text, strokeWidth: 0.8 }),
+      h('line', { x1: 100, y1: 0, x2: 100, y2: 14, stroke: palette.text, strokeWidth: 0.6, strokeDasharray: '1.5 1' })),
+    (labelErsatz || labelLohn) && h('div', { style: { ...bildText(palette), display: 'flex', justifyContent: 'space-between', gap: space.xs + 'px' } },
+      h('span', null, labelErsatz), h('span', null, labelLohn)));
+};
+
+// Wie lange? Ein Kalenderblatt je Monat, das letzte nur so weit gefüllt, wie der Monat reicht. Höchstens 24 Blätter.
+export const Kalenderblaetter = ({ palette, monate, label }) => {
+  if (!(monate > 0)) return null;
+  const h = React.createElement;
+  const n = Math.min(24, Math.ceil(monate - 1e-9));
+  const voll = Math.min(n, Math.floor(monate + 1e-9));
+  const farbe = arbeitFarbe(palette);
+  const jeZeile = 12, w = 14, g = 4;
+  const zeilen = Math.ceil(n / jeZeile);
+  const blaetter = Array.from({ length: n }, (_, i) => {
+    const x = (i % jeZeile) * (w + g), y = Math.floor(i / jeZeile) * (w + g);
+    const teil = i < voll ? 1 : monate - voll;
+    return h('g', { key: i, 'data-blatt': i + 1, 'data-voll': i < voll ? 'ja' : 'teil' },
+      h('rect', { x, y, width: w, height: w, rx: 2, fill: palette.border }),
+      teil > 0 && h('rect', { x, y: y + w * (1 - teil), width: w, height: w * teil, rx: 2, fill: farbe }),
+      h('rect', { x, y, width: w, height: 3, rx: 1, fill: palette.text, fillOpacity: 0.55 }));
+  });
+  return h('div', { 'data-bild': 'kalenderblaetter', style: { maxWidth: '256px', margin: space.sm + 'px 0' } },
+    h('svg', { viewBox: '0 0 ' + (jeZeile * (w + g) - g) + ' ' + (zeilen * (w + g) - g), width: '100%', 'aria-hidden': true, style: { display: 'block', height: 'auto' } }, ...blaetter),
+    label && h('div', { style: { ...bildText(palette), marginTop: '4px' } }, label));
+};
+
+// Stundenlohn gegen Mindestlohn: zwei Münzstapel, so hoch wie die Beträge (stetig, nicht auf ganze Münzen gerundet —
+// knapp darunter muss sichtbar darunter sein), ein Strich auf der Höhe des Mindestlohns. Ohne Mindestlohn kein Bild.
+export const MuenzStapel = ({ palette, sie, mindest, labelSie, labelMindest }) => {
+  if (!(sie > 0) || !(mindest > 0)) return null;
+  const h = React.createElement;
+  const farbe = arbeitFarbe(palette);
+  const boden = 96, hoechst = 80;
+  const massstab = hoechst / Math.max(sie, mindest);
+  const hs = sie * massstab, hm = mindest * massstab;
+  const muenzen = (x, hoehe, voll) => {
+    const kinder = [h('rect', { key: 'k', x, y: boden - hoehe, width: 26, height: hoehe, rx: 3, fill: voll ? farbe : 'none', stroke: voll ? 'none' : palette.mid, strokeWidth: 1, strokeDasharray: voll ? undefined : '2 2' })];
+    for (let y = boden - 5; y > boden - hoehe + 1; y -= 5) kinder.push(h('line', { key: 'l' + y, x1: x, y1: y, x2: x + 26, y2: y, stroke: voll ? palette.surface : palette.border, strokeWidth: 0.8, strokeOpacity: 0.7 }));
+    return kinder;
+  };
+  return h('div', { 'data-bild': 'muenzen', style: { maxWidth: '128px', margin: space.sm + 'px 0' } },
+    h('svg', { viewBox: '0 0 80 100', width: '100%', 'aria-hidden': true, style: { display: 'block', height: 'auto', overflow: 'visible' } },
+      h('g', { 'data-stapel': 'sie', 'data-hoehe': String(Math.round(hs * 100) / 100) }, ...muenzen(8, hs, true)),
+      h('g', { 'data-stapel': 'mindest', 'data-hoehe': String(Math.round(hm * 100) / 100) }, ...muenzen(46, hm, false)),
+      h('line', { 'data-strich': 'mindestlohn', x1: 2, y1: boden - hm, x2: 78, y2: boden - hm, stroke: palette.text, strokeWidth: 1.4 })),
+    (labelSie || labelMindest) && h('div', { style: { ...bildText(palette), display: 'flex', justifyContent: 'space-between' } },
+      h('span', null, labelSie), h('span', null, labelMindest)));
 };
 
 export default RechnerForm;

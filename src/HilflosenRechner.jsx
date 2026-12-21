@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ErgebnisArt } from './components/ErgebnisArt.jsx';
 import { ExternerLink } from './components/ExternerLink.jsx';
 import { text, weight, space, radius, leading } from './config/tokens.js';
-import { zahl } from './utils/geld.js';
+import { betrag } from './utils/geld.js';
+import { betragText } from './components/BetragText.jsx';
 import { berechneHilflosenentschaedigung, heErgebnis, GRADE } from './data/hilflosenentschaedigung.js';
 import { auswahlStil, linkStil } from './components/PrimaryButton.jsx';
 
@@ -14,7 +15,9 @@ import { auswahlStil, linkStil } from './components/PrimaryButton.jsx';
 
 const PERSON = ['iv', 'ahv', 'kind'];
 
-export const HilflosenRechner = ({ palette, t }) => {
+// `onErgebnis` (optional): meldet das Ergebnis samt `person` nach oben — für die Übersicht im
+// Pflege-Ablauf. Ohne das Prop (z. B. in IvVerfahren) verhält sich der Rechner wie bisher.
+export const HilflosenRechner = ({ palette, t, onErgebnis }) => {
   const [person, setPerson] = useState('iv');
   const [wohnen, setWohnen] = useState('zuhause');
   const [grad, setGrad] = useState(null);
@@ -24,14 +27,18 @@ export const HilflosenRechner = ({ palette, t }) => {
   const minderjaehrig = person === 'kind';
   const traeger = person === 'ahv' ? 'ahv' : 'iv';
   const r = berechneHilflosenentschaedigung({ traeger, grad, wohnen, minderjaehrig, besitzstandIV, intensivStunden });
-  const chf = (v) => 'CHF ' + zahl(v);
+  // Abhängig von den Eingaben, nicht von `r` (das ist bei jedem Rendern ein neues Objekt).
+  useEffect(() => {
+    if (onErgebnis) onErgebnis({ ...berechneHilflosenentschaedigung({ traeger, grad, wohnen, minderjaehrig, besitzstandIV, intensivStunden }), person });
+  }, [onErgebnis, person, traeger, grad, wohnen, minderjaehrig, besitzstandIV, intensivStunden]);
+  const chf = (v) => betrag(v); // utils/geld.js: verbirgt mit dem Sichtschutz
 
   const s = {
     wrap: { marginTop: space.sm + 'px' },
     frage: { fontSize: text.sm, color: palette.text, fontWeight: weight.medium, margin: space.sm + 'px 0 ' + space.xs + 'px' },
     row: { display: 'flex', flexWrap: 'wrap', gap: space.xs + 'px' },
-    toggle: (active) => ({ ...auswahlStil(palette, active), padding: '8px 14px', fontSize: text.sm, fontWeight: active ? weight.semi : weight.normal, minHeight: '44px' }),
-    result: { marginTop: space.md + 'px', padding: space.md + 'px', background: palette.sage + '22', border: '1px solid ' + palette.sage, borderRadius: radius.sm + 'px' },
+    toggle: (active) => ({ ...auswahlStil(palette, active), padding: '8px 16px', fontSize: text.sm, fontWeight: active ? weight.semi : weight.normal, minHeight: '44px' }),
+    result: { marginTop: space.md + 'px', padding: space.md + 'px', background: palette.sage + '22', border: '1px solid ' + palette.sage, borderRadius: radius.lg + 'px' },
     resultLabel: { fontSize: text.xs, color: palette.mid, marginBottom: '2px' },
     big: { fontSize: text.lg, fontWeight: weight.bold, color: palette.text, fontVariantNumeric: 'tabular-nums' },
     sub: { fontSize: text.xs, color: palette.mid, marginTop: '2px', lineHeight: leading.relaxed },
@@ -61,13 +68,13 @@ export const HilflosenRechner = ({ palette, t }) => {
   } else if (r.grund === 'grad_offen') {
     ergebnisInhalt = [
       React.createElement('div', { key: 'l', style: s.resultLabel }, t('hilflos.spanneLabel')),
-      React.createElement('div', { key: 'b', style: s.big }, chf(r.spanne.min) + ' – ' + chf(r.spanne.max) + ' / ' + t('hilflos.monat')),
+      React.createElement('div', { key: 'b', style: s.big }, betragText(t, [r.spanne.min, r.spanne.max], {}, '', ' / ' + t('hilflos.monat'))),
       React.createElement('div', { key: 's', style: s.sub }, t('hilflos.gradWaehlen')),
     ];
   } else {
     ergebnisInhalt = [
       React.createElement('div', { key: 'l', style: s.resultLabel }, t('hilflos.resultLabel')),
-      React.createElement('div', { key: 'b', style: s.big }, chf(r.totalMonat) + ' / ' + t('hilflos.monat')),
+      React.createElement('div', { key: 'b', style: s.big }, betragText(t, r.totalMonat, {}, '', ' / ' + t('hilflos.monat'))),
       React.createElement('div', { key: 's', style: s.sub },
         '≈ ' + chf(r.totalJahr) + ' / ' + t('hilflos.jahr')
         + (r.intensivMonat ? ' · ' + t('hilflos.davonIntensiv', { betrag: chf(r.intensivMonat) }) : '')),

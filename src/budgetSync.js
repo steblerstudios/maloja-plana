@@ -6,6 +6,7 @@ import { ipvAbzug, IPV_ABZUG_GRUND, fristHinweisKey } from './data/ipvAbzug.js';
 import { grundbedarfFuerHaushalt } from './data/sozialhilfeRechner.js';
 import { haushaltsEinnahmen } from './data/haushaltsEinnahmen.js';
 import { monatsAusgaben, zahltBeitraegeSelbst } from './utils/monatsrechnung.js';
+import { mitEchtenBetraegen } from './utils/geld.js';
 
 // Budget Light V1 — Grouped expense structure
 // See docs/product/budget-light-v1.md for product definition
@@ -183,7 +184,9 @@ const syncBudgetFromChapters = (data) => {
   return budget;
 };
 
-export const calculateMonthlyBudget = (data, t) => {
+// `wohnen` (optional, 11.11.2026): `{ ueberDrittel }` aus der einen Wohnkosten-Rechnung (data/wohnkosten.js),
+// vom Budget-Bildschirm mitgegeben. Ohne Angabe kein Wohn-Hinweis — keine eigene Schwelle hier.
+export const calculateMonthlyBudget = (data, t, wohnen) => {
   const budget = syncBudgetFromChapters(data);
 
   return {
@@ -195,15 +198,17 @@ export const calculateMonthlyBudget = (data, t) => {
       insurance: budget.income > 0 ? (((budget.reference.bvg + budget.reference.ahv + (budget.expenses.uvg || 0)) / budget.income) * 100).toFixed(1) : 0,
       savings: budget.income > 0 ? ((budget.remaining / budget.income) * 100).toFixed(1) : 0
     },
-    recommendations: getBudgetRecommendations(budget, t)
+    recommendations: getBudgetRecommendations(budget, t, wohnen)
   };
 };
 
-const getBudgetRecommendations = (budget, t) => {
+const getBudgetRecommendations = (budget, t, wohnen) => {
   const recommendations = [];
 
-  const rentPercentage = budget.income > 0 ? (budget.expenses.rent / budget.income) * 100 : 0;
-  if (rentPercentage > 40) {
+  // Wohnkosten: dieselbe Regel wie Kapitel Wohnen, Mietzins und Drittel-Haus (data/wohnkosten.js) —
+  // mehr als ein Drittel der eigenen Einnahmen, mit Partner/in kein Urteil. Bis 11.11.2026 stand hier eine
+  // vierte Regel: nur die Miete ÷ Haushaltseinkommen, Schwelle 40 %.
+  if (wohnen?.ueberDrittel) {
     recommendations.push({
       level: 'info',
       text: t ? t('budget.rentInfo') : 'Your housing costs make up a large part of your budget. This is not uncommon in many Swiss cities.'
@@ -291,7 +296,7 @@ const getBudgetRecommendations = (budget, t) => {
   return recommendations;
 };
 
-export const createBudgetReport = (data, t) => {
+const createBudgetReportRoh = (data, t) => {
   const budget = calculateMonthlyBudget(data, t);
 
   return {
@@ -322,3 +327,6 @@ export const createBudgetReport = (data, t) => {
     }
   };
 };
+
+// Dokument verlässt die App: immer mit echten Beträgen (utils/geld.js, Sichtschutz).
+export const createBudgetReport = (...args) => mitEchtenBetraegen(() => createBudgetReportRoh(...args));

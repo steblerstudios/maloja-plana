@@ -1,4 +1,4 @@
-// Prämienverbilligung (IPV) Kanton Schaffhausen — amtliches Selbstbehalt-Modell, Jahr 2026 (K31).
+// Prämienverbilligung (IPV) Kanton Schaffhausen — amtliches Selbstbehalt-Modell, Jahre 2026 und 2027 (K31).
 //
 // Belege (an der Quelle gelesen 28.09.2026, jeweils über die API-Route mit Gegenprobe: eine
 // erfundene Nummer liefert HTTP 404), Wortlaute in docs/sources/ipv-kantone-2026.md, Abschnitt SH:
@@ -27,6 +27,20 @@
 //       nicht als PDF vor; der Gesetzestext ist für 2022–2029 derselbe ([3] Art. 240 Abs. 2).
 //   Die Seite «Berechnung» der SVA (svash.ch/ipv/berechnung) zeigt am 28.09.2026 noch die
 //   Richtprämien 2025 und die Steuerwerte 2023 — nicht verwendet.
+//   [6] Verordnung über den Vollzug des Krankenversicherungsgesetzes (SHR 832.111), Version 2153
+//       «Zukünftige Version in Kraft ab: 01.01.2027 (Beschlussdatum: 24.11.2026)», «Stand 1. Januar
+//       2027», gelesen 29.11.2026: https://rechtsbuch.sh.ch/api/de/versions/2153/pdf_file (Eintrag
+//       https://rechtsbuch.sh.ch/api/de/texts_of_law/832.111). Anhang 1 «Durchführung der
+//       Prämienverbilligung im Jahre 2027», Änderungstabelle «24.11.2026 01.01.2027 … 2026-31»:
+//       § A1-1 Richtprämien 2027 · § A1-1 Abs. 3 Steuerfaktoren «im Januar 2027» · § A1-2
+//       Versand-Grenzwerte 2027 · § A1-3 Fristen 2027.
+//   Für 2027 unverändert, je am 29.11.2026 nachgesehen: das Dekret [1] (SHR 832.110, aktuelle
+//   Version 1927 in Kraft seit 01.01.2025, ohne Enddatum, keine künftige Version) mit Selbstbehalt,
+//   Deckel, Mindestbetrag, Grundabzug und Vermögenszuschlag; das Steuergesetz [3]: Art. 37 Abs. 1
+//   lit. d und Art. 48 Abs. 1 stehen in Version 2078 (2026) und der künftigen Version 2079 (in Kraft
+//   ab 01.01.2027, Beschluss 15.12.2025) wortgleich, und Art. 240 Abs. 2 lässt lit. d «für die
+//   Steuerperioden 2022 bis 2029» gelten — für die Steuerwerte 2025 (zweites Vorjahr von 2027) also
+//   dieselben Ansätze. Das Merkblatt der SVA [4] ist am 29.11.2026 noch das für 2026 (nicht verwendet).
 //
 // DAS MODELL IN EINEM SATZ
 // Verbilligt wird die Summe der Richtprämien, soweit sie 15 % des anrechenbaren Einkommens
@@ -159,6 +173,30 @@ export const IPV_SH = {
   frist: { ordentlich: '2026-04-30', nachfrist: '2026-06-15' },
 };
 
+// Werte 2027, wörtlich aus [6] Anhang 1; alles Übrige unverändert aus [1] und [3] (siehe Kopf).
+export const IPV_SH_2027 = {
+  ...IPV_SH,
+  jahr: 2027,
+  // § A1-1 Abs. 1/2 [6]. e = «Personen der Jahrgänge 2001 und älter», j = «Personen der Jahrgänge
+  // 2002 – 2008», k = «Kinder (Jahrgänge 2009 und jünger)».
+  richtpraemie: {
+    1: { e: 6304, j: 4104, k: 1469 },
+    2: { e: 5885, j: 3789, k: 1357 },
+  },
+  // § A1-3 Abs. 1 [6]: «ordentliche Frist zur Einreichung der Anträge: 30. April 2027», «letzte
+  // Nachfrist bei wichtigen Gründen gemäss § 15 Abs. 2: 15. Juni 2027».
+  frist: { ordentlich: '2027-04-30', nachfrist: '2027-06-15' },
+};
+
+// Werte je Anspruchsjahr, gewählt nach dem Kalenderjahr (Muster wie IPV_SZ_JAHRE). Fehlt ein Jahr,
+// rechnet die App nicht — der Jahres-Riegel. Für 2028: erst eintragen, wenn der Anhang 1 für 2028
+// beschlossen ist.
+export const IPV_SH_JAHRE = { 2026: IPV_SH, 2027: IPV_SH_2027 };
+
+export function shWerte(jahr = new Date().getFullYear()) {
+  return IPV_SH_JAHRE[jahr] || null;
+}
+
 // § A1-1 [2]: «Prämienregion 1 (Stadt Schaffhausen und Neuhausen am Rheinfall)», Region 2 «übrige
 // Gemeinden»; [4] sagt dasselbe. Die BAG-Daten der App wurden am 28.09.2026 VOLLSTÄNDIG dagegen
 // abgeglichen: 26 Schaffhauser Gemeinden, Region 1 genau Schaffhausen (BFS 2939) und Neuhausen am
@@ -171,8 +209,8 @@ export function shRegion(bfsNr) {
 // «Für je Fr. 800.00 Reineinkommen mehr» heisst je ANGEFANGENE 800: so steht es in der Tabelle
 // der Steuerverwaltung [5] («Reineinkommen bis 16'800 → 7'050, bis 17'600 → 6'750, … bis 35'200
 // → 150»). Darüber 0 — für Alleinstehende ab 35'201, für Alleinerziehende ab 62'801.
-export function shEntlastungsabzug(reineinkommen, alleinerziehend = false) {
-  const e = IPV_SH.entlastung;
+export function shEntlastungsabzug(reineinkommen, alleinerziehend = false, werte = IPV_SH) {
+  const e = werte.entlastung;
   const a = alleinerziehend ? e.paar : e.alleinstehend;
   const r = Math.max(0, reineinkommen);
   if (r <= a.bis) return a.abzug;
@@ -186,11 +224,12 @@ export function shEntlastungsabzug(reineinkommen, alleinerziehend = false) {
 // Das steuerliche Reineinkommen ist `nettoMit3a − saeule3a`; lit. e rechnet den 3a-Abzug wieder
 // auf, also bleibt `nettoMit3a` stehen — die 3a wirkt NUR über den Entlastungsabzug, der am
 // steuerlichen Reineinkommen hängt.
-export function shAnrechenbaresEinkommen({ nettoMit3a, saeule3a = 0, vermoegen = 0, kinderZahl = 0 }) {
-  const p = IPV_SH;
+// `werte`: Datensatz des Anspruchsjahres (Vorgabe 2026).
+export function shAnrechenbaresEinkommen({ nettoMit3a, saeule3a = 0, vermoegen = 0, kinderZahl = 0, werte = IPV_SH }) {
+  const p = werte;
   const reineinkommen = Math.max(0, nettoMit3a - saeule3a);
   const grundabzug = kinderZahl > 0 ? p.grundabzug.mitKindern : p.grundabzug.uebrige;
-  const entlastung = shEntlastungsabzug(reineinkommen, kinderZahl > 0);
+  const entlastung = shEntlastungsabzug(reineinkommen, kinderZahl > 0, p);
   const steuerpflichtigesVermoegen = Math.max(0,
     vermoegen - p.vermoegenFreibetrag.alleinstehend - p.vermoegenFreibetrag.jeKind * kinderZahl);
   return Math.max(0, nettoMit3a - grundabzug - entlastung + p.vermoegenAnteil * steuerpflichtigesVermoegen);
@@ -199,8 +238,9 @@ export function shAnrechenbaresEinkommen({ nettoMit3a, saeule3a = 0, vermoegen =
 // Die Rechnung selbst — ohne App-Daten, damit die Tests sie gegen die amtlichen Werte prüfen
 // können. `erwachsene` ist nur für den Test der Versand-Grenzwerte da (Verheiratete); die App ruft
 // die Rechnung immer mit einer erwachsenen Person auf. Jahresbeträge in CHF, ungerundet.
-export function ipvSchaffhausenRechnen({ region, kinderZahl = 0, einkommen, erwachsene = 1 }) {
-  const p = IPV_SH;
+// `werte`: Datensatz des Anspruchsjahres (Vorgabe 2026).
+export function ipvSchaffhausenRechnen({ region, kinderZahl = 0, einkommen, erwachsene = 1, werte = IPV_SH }) {
+  const p = werte;
   const r = p.richtpraemie[region];
   const summe = erwachsene * r.e + kinderZahl * r.k;
   // § 13 Abs. 1 [1]: die Differenz. Einkommen nie negativ, sonst wüchse sie über die Summe hinaus.
@@ -239,12 +279,16 @@ export function ipvSchaffhausenRechnen({ region, kinderZahl = 0, einkommen, erwa
 export function ipvSchaffhausen(data, hh, ipvData, youngAdultsCount, orientierung, lookupPLZ) {
   const b = data.basis || {};
   const f = data.finanzen || {};
-  const jahr = IPV_SH.jahr;
-  // Der Anhang wird jährlich neu beschlossen (für 2026 am 18.11.2025). Ab dem 01.01. des
-  // Folgejahres lieber keine Zahl als eine aus veralteten Sätzen.
+  // Der Anhang wird jährlich neu beschlossen (für 2026 am 18.11.2025, für 2027 am 24.11.2026 [6]).
+  // Anspruchsjahr = laufendes Kalenderjahr (shWerte); für ein Jahr ohne Eintrag lieber keine Zahl
+  // als eine aus veralteten Sätzen.
+  const p = shWerte();
+  if (!p) return orientierung('jahr');
+  const jahr = p.jahr;
+  // Zweite Sicherung, falls je ein Datensatz eines vergangenen Jahres hereingereicht wird.
   if (jahrVorbei(jahr)) return orientierung('jahr');
   if (mehrereErwachsene(hh, b)) return orientierung('haushalt');
-  // § A1-1 [2]: «Personen der Jahrgänge 2000 und älter» sind 2026 Erwachsene — erwachsen ist,
+  // § A1-1 [2]: «Personen der Jahrgänge 2000 und älter» sind 2026 Erwachsene ([6]: 2027 «2001 und älter») — erwachsen ist,
   // wer im Anspruchsjahr 26 wird. Dieselbe Regel wie LU und AG, hier mit der amtlichen
   // Jahrgangstabelle für GENAU dieses Anspruchsjahr belegt.
   const geburt = geburtsjahr(b);
@@ -274,12 +318,12 @@ export function ipvSchaffhausen(data, hh, ipvData, youngAdultsCount, orientierun
   const saeule3a = Math.max(0, Number(f.pension3a) || 0);
   const kinderZahl = kinderJahre.length;
   const vermoegen = vermoegenSumme(f);
-  const einkommen = shAnrechenbaresEinkommen({ nettoMit3a, saeule3a, vermoegen, kinderZahl });
+  const einkommen = shAnrechenbaresEinkommen({ nettoMit3a, saeule3a, vermoegen, kinderZahl, werte: p });
   // Die 3a wirkt hier nur über den Entlastungsabzug. Wo sie ihn verändert, muss der erfasste
   // Betrag EIN Jahr sein und aus diesem Einkommen stammen können — sonst wäre das steuerliche
   // Reineinkommen zu tief und der Betrag zu hoch (dieselbe Prüfung wie in BE,
   // SAEULE_3A.bisBundesMaximum.widerlegt). Wo er den Abzug nicht verändert, bleibt die Zahl.
-  const ohne3a = shAnrechenbaresEinkommen({ nettoMit3a, saeule3a: 0, vermoegen, kinderZahl });
+  const ohne3a = shAnrechenbaresEinkommen({ nettoMit3a, saeule3a: 0, vermoegen, kinderZahl, werte: p });
   if (einkommen !== ohne3a) {
     const groesstesJahr = groessteJahresEinzahlung(f.pension3aDeposits, jahr);
     if (saeule3a > nettoMit3a || (groesstesJahr !== null && saeule3a > groesstesJahr)) {
@@ -287,7 +331,7 @@ export function ipvSchaffhausen(data, hh, ipvData, youngAdultsCount, orientierun
     }
   }
 
-  const r = ipvSchaffhausenRechnen({ region, kinderZahl, einkommen });
+  const r = ipvSchaffhausenRechnen({ region, kinderZahl, einkommen, werte: p });
   if (r.unklar) return orientierung('mindestanspruch');
 
   // § 17 Abs. 2 [1]: «Beiträge, welche die Höhe der Prämie übersteigen, sind der auszahlenden
@@ -306,7 +350,7 @@ export function ipvSchaffhausen(data, hh, ipvData, youngAdultsCount, orientierun
     return orientierung('mindestanspruch');
   }
   // Vergleichsgrösse «höchstens möglich»: dieselbe Rechnung bei anrechenbarem Einkommen 0.
-  const r0 = ipvSchaffhausenRechnen({ region, kinderZahl, einkommen: 0 });
+  const r0 = ipvSchaffhausenRechnen({ region, kinderZahl, einkommen: 0, werte: p });
   const maxAnnual = ohneKinder
     ? Math.round(Math.min(r0.total, praemie))
     : deckelnProPerson(r0.total, r0.anteilErwachsen.mitKindern, praemie);
@@ -314,7 +358,7 @@ export function ipvSchaffhausen(data, hh, ipvData, youngAdultsCount, orientierun
   // Die Versand-Grenzwerte (§ A1-2 [2]) sind KEINE Anspruchsgrenze, sondern die Schwelle, bis zu
   // der die SVA ein Formular verschickt — als «Einkommensgrenze» angezeigt wären sie falsch.
   const cantonData = { ...ipvData, maxIncome: null };
-  const basisjahr = jahr - IPV_SH.basisjahrAbstand;
+  const basisjahr = jahr - p.basisjahrAbstand;
   const gemeinsam = {
     canton: 'SH', cantonData, jahr, vorbehaltKey: 'ipv.vorbehaltSH',
     // Mit Kindern ein zweiter Vorbehalt: die zwei offenen Kinder-Lesarten und ihre Richtung
@@ -334,7 +378,7 @@ export function ipvSchaffhausen(data, hh, ipvData, youngAdultsCount, orientierun
   // `ipv.shFristNichtAbgezogen` (Leser wie FR: `fristNichtAbgezogenKey`).
   // ⟨Fachprüfung #471 B1: hier stand, `anmeldefristVorbei` werde bewusst NICHT gesetzt, weil die
   // Leser nur den Luzerner Text kannten. Das Budget zog dadurch einen verwirkten Betrag ab.⟩
-  const fristVorbei = new Date() > new Date(`${IPV_SH.frist.ordentlich}T23:59:59`);
+  const fristVorbei = new Date() > new Date(`${p.frist.ordentlich}T23:59:59`);
   return ergebnisMitAnspruch({
     ...gemeinsam, annual, maxAnnual, youngAdultsCount,
     extra: { ...gemeinsam.extra, anmeldefristVorbei: fristVorbei, fristNichtAbgezogenKey: 'ipv.shFristNichtAbgezogen' },

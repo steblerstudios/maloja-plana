@@ -1,5 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { ErklaerseiteLink } from './components/ErklaerseiteLink.jsx';
+import { ansichtIkon } from './config/ansichtenRegister.js';
+import { ErklaerseiteLink, VerstehenImWerkzeug } from './components/ErklaerseiteLink.jsx';
 import { PageTitle } from './components/Heading.jsx';
 import { lookupPLZ } from './data/plzGemeinde.js';
 import { getRegionInfo, getRegionalComparison } from './data/praemienRegionen.js';
@@ -9,12 +10,13 @@ import { Icon, hinweisZeichen, erledigtZeichen, aufklappZeichen } from './IconSy
 import { text, weight, space, radius, leading } from './config/tokens.js';
 import { renderSource } from './utils/renderSource.js';
 import { UvgHinweis } from './components/UvgHinweis.jsx';
-import { ageClassFromBirth, parseFranchise, franchiseOptimierer, gesundheitskostenBisher, kvgFristVorbei } from './data/franchiseTacho.js';
+import { ageClassFromBirth, parseFranchise, franchiseOptimierer, gesundheitskostenBisher, kvgFristVorbei, belegeImJahr } from './data/franchiseTacho.js';
 import { FranchiseKreuz } from './components/FranchiseKreuz.jsx';
 import { zahl, betrag } from './utils/geld.js';
 import { Brotkrume } from './components/Brotkrume.jsx';
 import { VersicherungenInstrument } from './components/VersicherungenInstrument.jsx';
-import { Schutzschild } from './components/Schutzschild.jsx';
+import { NetzSchild } from './components/NetzSchild.jsx';
+import { CHAPTER_KEYS } from './config/constants.js';
 import { schildOptionen } from './data/schutzschild.js';
 import { absicherungJeRisiko } from './data/absicherungRisiko.js';
 import { franchiseVorschlag } from './data/franchiseTacho.js';
@@ -153,22 +155,24 @@ export const PraemienOrientierung = ({ palette, t, data, onNavigate, onUpdateDat
   }, [regionInfo, ageClass, compFranchise, vergleichsTag]);
 
   const s = {
-    card: { maxWidth: '720px', background: palette.surface, padding: space.lg + 'px', borderRadius: radius.md + 'px', border: '1px solid ' + palette.border },
+    card: { maxWidth: '720px', background: palette.surface, padding: space.lg + 'px', borderRadius: radius.lg + 'px', border: '1px solid ' + palette.border },
     title: { fontSize: text.lg, fontWeight: weight.semi, marginBottom: space.md + 'px', display: 'flex', alignItems: 'center', gap: space.sm + 'px' },
-    section: { padding: space.md + 'px', background: palette.up, borderRadius: radius.sm + 'px', marginBottom: space.md + 'px', fontSize: text.sm },
+    section: { padding: space.md + 'px', background: palette.up, borderRadius: radius.lg + 'px', marginBottom: space.md + 'px', fontSize: text.sm },
     label: { fontWeight: weight.semi, marginBottom: space.xs + 'px' },
-    input: { width: '120px', padding: '8px 12px', fontSize: text.body, border: '1px solid ' + palette.border, borderRadius: radius.sm + 'px', background: palette.surface, color: palette.text, fontFamily: 'inherit', outline: 'none' },
-    gemeindeBtn: (active) => ({ ...auswahlStil(palette, active), padding: '6px 12px', minHeight: '44px', fontSize: text.sm }),
-    highlight: { padding: space.md + 'px', background: palette.sage + '22', borderRadius: radius.sm + 'px', border: '1px solid ' + palette.sage, marginBottom: space.md + 'px' },
-    warn: { padding: space.md + 'px', background: palette.sky + '18', borderRadius: radius.sm + 'px', border: '1px solid ' + palette.sky, marginBottom: space.md + 'px' },
+    input: { width: '120px', padding: '8px 12px', fontSize: text.body, border: '1px solid ' + palette.feldrand, borderRadius: radius.md + 'px', background: palette.surface, color: palette.text, fontFamily: 'inherit', outline: 'none' },
+    gemeindeBtn: (active) => ({ ...auswahlStil(palette, active), padding: '8px 12px', minHeight: '44px', fontSize: text.sm }),
+    highlight: { padding: space.md + 'px', background: palette.sage + '22', borderRadius: radius.lg + 'px', border: '1px solid ' + palette.sage, marginBottom: space.md + 'px' },
+    warn: { padding: space.md + 'px', background: palette.sky + '18', borderRadius: radius.lg + 'px', border: '1px solid ' + palette.sky, marginBottom: space.md + 'px' },
     // Feste Spaltenbreiten: bei 375 px schob die Kassen-Tabelle die Seite auf 385 px (25.09.2026).
     // Die Namensspalte bricht um, die Betragsspalten bleiben schmal, «CHF» steht einmal im Kopf.
     table: { width: '100%', borderCollapse: 'collapse', fontSize: text.sm, tableLayout: 'fixed' },
-    th: { textAlign: 'left', padding: '6px 8px', borderBottom: '1px solid ' + palette.border, color: palette.mid, fontWeight: weight.medium, verticalAlign: 'bottom' },
+    th: { textAlign: 'left', padding: '8px 8px', borderBottom: '1px solid ' + palette.border, color: palette.mid, fontWeight: weight.medium, verticalAlign: 'bottom' },
     einheit: { display: 'block', fontSize: text.xs, fontWeight: weight.normal, color: palette.mid },
-    td: { padding: '6px 8px', borderBottom: '1px solid ' + palette.border },
-    tdActive: { padding: '6px 8px', borderBottom: '1px solid ' + palette.border, fontWeight: weight.semi, color: palette.sageDeep },
-    nameBtn: { background: 'none', border: 'none', padding: 0, cursor: 'pointer', fontFamily: 'inherit', fontSize: text.sm, color: palette.text, textAlign: 'left', overflowWrap: 'anywhere' },
+    td: { padding: '8px 8px', borderBottom: '1px solid ' + palette.border },
+    tdActive: { padding: '8px 8px', borderBottom: '1px solid ' + palette.border, fontWeight: weight.semi, color: palette.sageDeep },
+    // Kapitel 4, Gestaltung B/C: Pfeil und Name bleiben zusammen, getrennt wird nur an Silben (hyphens),
+    // nie mitten im Wort («Gesundheitsv / ersicherung»); Tippfläche 44 px.
+    nameBtn: { background: 'none', border: 'none', padding: '4px 0', minHeight: '44px', display: 'inline-flex', alignItems: 'center', gap: '4px', cursor: 'pointer', fontFamily: 'inherit', fontSize: text.sm, color: palette.text, textAlign: 'left', overflowWrap: 'normal', wordBreak: 'normal', hyphens: 'auto' },
   };
   // Betragsspalte: Kopf mit «CHF» darunter, damit die Zellen nur die Zahl tragen.
   const kopfBetrag = (key, label) => React.createElement('th', { key, style: { ...s.th, textAlign: 'right' } },
@@ -224,9 +228,9 @@ export const PraemienOrientierung = ({ palette, t, data, onNavigate, onUpdateDat
   })();
   // Gesundheitskosten: dieselbe Zahl wie das Franchise-Kreuz (bezahlt und offen, an die Franchise anrechenbar),
   // darunter, was davon bezahlt und was offen ist (Fachprüfung 25.10.2026).
+  // Seit 11.11.2026 aus belegeImJahr (eine Rechnung für alle Orte, Instrumente-Matrix B-R3).
   const belege = (Array.isArray(v.kkBelege) ? v.kkBelege : []).filter((b) => !b.datum || Number(String(b.datum).slice(0, 4)) === heute.getFullYear());
-  const bezahlt = belege.filter((b) => b.status !== 'offen').reduce((x, b) => x + (Number(b.betrag) || 0), 0);
-  const offen = belege.filter((b) => b.status === 'offen').reduce((x, b) => x + (Number(b.betrag) || 0), 0);
+  const { bezahlt, offen } = belegeImJahr(data, heute.getFullYear(), heute).anDieFranchise;
   const pk = Number(v.bvgBalance) > 0 ? Number(v.bvgBalance) : 0;
   // Nach dem Sprung steht der Fokus auf dem geöffneten Teil (A11y-Prüfung).
   const zuTeil = (id) => { setOffenTeile((o) => ({ ...o, [id]: true })); setTimeout(() => { const el = document.getElementById(id); if (el) { el.scrollIntoView({ block: 'start' }); const sm = el.querySelector('summary'); if (sm) sm.focus({ preventScroll: true }); } }, 0); };
@@ -279,11 +283,11 @@ export const PraemienOrientierung = ({ palette, t, data, onNavigate, onUpdateDat
 
   return h('div', { style: s.card },
     onNavigate && React.createElement(Brotkrume, { palette, t, view: 'praemien', onNavigate }),
-    h(PageTitle, { palette, icon: h(Icon, { name: 'insurance', size: 22 }), style: { marginBottom: space.xs + 'px' } }, t('po.title')),
+    h(PageTitle, { palette, icon: h(Icon, { name: ansichtIkon('praemien', 'insurance'), size: 22 }), style: { marginBottom: space.xs + 'px' } }, t('po.title')),
     h('p', { style: { fontSize: text.sm, color: palette.mid, margin: '0 0 ' + space.md + 'px', lineHeight: leading.relaxed } }, t('vu.satz')),
 
     marken.length > 0 && h('div', { 'data-teil': 'vu-marken', style: { display: 'flex', flexWrap: 'wrap', gap: space.xs + 'px', marginBottom: space.md + 'px' } },
-      marken.map((m) => h('span', { key: m, style: { fontSize: text.xs, color: palette.text, padding: '4px 10px', borderRadius: radius.full + 'px', border: '1px solid ' + palette.border, background: palette.up } }, m))),
+      marken.map((m) => h('span', { key: m, style: { fontSize: text.xs, color: palette.text, padding: '4px 12px', borderRadius: radius.full + 'px', border: '1px solid ' + palette.border, background: palette.up } }, m))),
 
     // Daten älter als das Kalenderjahr (z. B. 2028 ohne Import): detailJahr nimmt still das letzte vorhandene Jahr —
     // das sagt die Seite hier offen, statt alte Prämien als aktuelle zu zeigen (Übergabe 26.10.2026, Punkt 5).
@@ -332,7 +336,10 @@ export const PraemienOrientierung = ({ palette, t, data, onNavigate, onUpdateDat
     h('section', { 'data-teil': 'vu-zeilen', 'aria-label': t('vu.zeilenAria') }, zeilen.map(zeileKnopf)),
 
     h('h3', { style: kapH }, t('instrumente.schild')),
-    h(Schutzschild, { palette, t, versicherungen: v, klein: true, ...schildOptionen(data) }),
+    // Spiegel Werkzeug (Stebler Studios 09.11.2026): das Netz-Schild mittel, wie im Kapitel gerechnet; vorher stand hier
+    // noch das alte Schild «Pflicht / Empfohlen» (58 px), das F7-K3-6 im Kapitel schon abgelöst hatte.
+    h(NetzSchild, { palette, t, versicherungen: v, finanzen: data?.finanzen, kanton: data?.basis?.canton, stunden: data?.ausbildung?.workHoursPerWeek,
+      ...schildOptionen(data), groesse: 'mittel', onZuhause: onNavigate ? () => onNavigate('chapter', CHAPTER_KEYS.indexOf('versicherungen')) : undefined }),
 
     h('div', { style: { marginTop: space.lg + 'px', borderTop: '1px solid ' + palette.border + '88' } },
       // Absicherung je Risiko (Stebler Studios 26.10.2026: Liste statt Netz) — was eingetragen ist und was das Gesetz vorsieht,
@@ -342,13 +349,13 @@ export const PraemienOrientierung = ({ palette, t, data, onNavigate, onUpdateDat
           h('dt', { style: { fontSize: text.sm, fontWeight: weight.semi, color: palette.text, marginTop: space.sm + 'px' } }, t('vu.risiko.' + r.key)),
           r.zeilen.map((z) => h('dd', { key: z.key, 'data-art': z.art, style: { margin: '2px 0 0', fontSize: text.sm, lineHeight: leading.normal, color: z.art === 'hinweis' ? palette.mid : palette.text } },
             z.art === 'erfasst' && erledigtZeichen(true, ''),
-            (z.art === 'offen' || z.art === 'zusatz') && h('span', { style: { fontSize: text.xs, fontWeight: weight.semi, color: z.art === 'offen' ? (palette.skyDeep || palette.text) : (palette.sageDeep || palette.text), marginRight: '6px' } }, t('vu.risiko.marke.' + z.art)),
+            (z.art === 'offen' || z.art === 'zusatz') && h('span', { style: { fontSize: text.xs, fontWeight: weight.semi, color: z.art === 'offen' ? (palette.skyDeep || palette.text) : (palette.sageDeep || palette.text), marginRight: '8px' } }, t('vu.risiko.marke.' + z.art)),
             t('vu.risiko.' + z.key, z.p)))))),
         h('p', { key: 'satz', style: { fontSize: text.xs, color: palette.mid, margin: space.sm + 'px 0 0', lineHeight: leading.normal } }, t('vu.risiko.satz')),
       ]),
       franchiseOpt && teil('mp-vu-kreuz', t('po.franchiseOptTitle'), franchiseOpt.breakEven != null ? t('vu.breakEven', { breakeven: zahl(franchiseOpt.breakEven, { hoechstens: 2 }) }) : '', [
     franchiseOpt && React.createElement('div', {
-      style: { padding: space.md + 'px', background: palette.up, borderRadius: radius.sm + 'px', border: '1px solid ' + palette.border, marginBottom: space.md + 'px' },
+      style: { padding: space.md + 'px', background: palette.up, borderRadius: radius.lg + 'px', border: '1px solid ' + palette.border, marginBottom: space.md + 'px' },
     },
       // Franchise-Kreuz (seit 25.09.2026 statt Tacho): die zwei Gesamtkosten-Linien des Optimierers
       React.createElement(FranchiseKreuz, { palette, t, franchiseOpt, costs: healthCostsYTD, onNavigate, eigeneFranchise: userFranchise }),
@@ -527,7 +534,7 @@ export const PraemienOrientierung = ({ palette, t, data, onNavigate, onUpdateDat
                         style: {
                           background: isActive ? palette.sand + '30' : 'none',
                           minHeight: '44px', border: '1px solid ' + (isActive ? palette.sand : 'transparent'),
-                          borderRadius: KNOPF_RADIUS, padding: '5px 6px', width: '100%', textAlign: 'right',
+                          borderRadius: KNOPF_RADIUS, padding: '4px 8px', width: '100%', textAlign: 'right',
                           cursor: 'pointer', fontFamily: 'inherit', fontSize: text.sm, fontVariantNumeric: 'tabular-nums',
                           color: isActive ? palette.text : (variant === 'ohne' ? palette.mid : palette.text),
                           fontWeight: isActive ? weight.semi : weight.normal,
@@ -539,7 +546,7 @@ export const PraemienOrientierung = ({ palette, t, data, onNavigate, onUpdateDat
                 React.createElement('td', { style: { ...cell, padding: 0 } },
                   React.createElement('button', {
                     type: 'button', onClick: () => setPickedFranchise(f.franchise),
-                    style: { ...s.nameBtn, padding: '5px 8px', minHeight: '44px', color: franchiseActive ? palette.sandDeep : palette.text, fontWeight: franchiseActive ? weight.semi : weight.normal },
+                    style: { ...s.nameBtn, padding: '4px 8px', minHeight: '44px', color: franchiseActive ? palette.sandDeep : palette.text, fontWeight: franchiseActive ? weight.semi : weight.normal },
                   }, zahl(f.franchise, { hoechstens: 2 }))
                 ),
                 hasOhne ? variantCell('mit', f.premium)
@@ -588,15 +595,18 @@ export const PraemienOrientierung = ({ palette, t, data, onNavigate, onUpdateDat
               amount == null ? '–'
                 : onUpdateData ? React.createElement('button', {
                     type: 'button', 'aria-pressed': chosenVariant === variant,
+                    // Kapitel 4, Gestaltung A: die Handlung ist ansagbar, nicht nur eine Zahl.
+                    'aria-label': t('po.wunschkasseWaehlen', { kasse: ins.name, variante: variant === 'ohne' ? t('po.ohneUnfall') : (ageClass !== 'kind' ? t('po.mitUnfall') : t('po.thPremium')), betrag: zahlBetrag(amount) }),
                     onClick: () => {
                       const sel = chosenVariant === variant;
                       onUpdateData('versicherungen', 'targetInsurer', sel ? '' : ins.name);
                       onUpdateData('versicherungen', 'targetUvg', sel ? '' : variant);
                     },
                     style: {
+                      // Kapitel 4, Gestaltung A/C: sichtbar ein Knopf (Rand auch ungewählt), Tippfläche 44 px.
                       background: chosenVariant === variant ? palette.sand + '30' : 'none',
-                      border: '1px solid ' + (chosenVariant === variant ? palette.sand : 'transparent'),
-                      borderRadius: KNOPF_RADIUS, padding: '5px 6px', width: '100%', textAlign: 'right',
+                      border: '1px solid ' + (chosenVariant === variant ? palette.sand : palette.border),
+                      borderRadius: KNOPF_RADIUS, padding: '4px 8px', minHeight: '44px', width: '100%', textAlign: 'right',
                       cursor: 'pointer', fontFamily: 'inherit', fontSize: text.sm, fontVariantNumeric: 'tabular-nums',
                       color: chosenVariant === variant ? palette.text : (variant === 'ohne' ? palette.mid : palette.text),
                       fontWeight: chosenVariant === variant ? weight.semi : weight.normal,
@@ -662,6 +672,8 @@ export const PraemienOrientierung = ({ palette, t, data, onNavigate, onUpdateDat
       zeileKnopf({ key: 'scanner', titel: t('vu.scanner'), sub: t('nav.kkScanner'), gehe: () => onNavigate('kk') })),
 
     // D1 (06.11.2026): zur öffentlichen Erklärseite «Warum die Krankenkasse so viel kostet».
+    // C + D (09.11.2026): Karte mit dem eigenen Kanton und Erklärfigur, erst beim Aufklappen geladen.
+    h(VerstehenImWerkzeug, { palette, t, view: 'praemien', kanton: data.basis?.canton || regionInfo?.kanton || '', altersklasse: ageClass }),
     h(ErklaerseiteLink, { palette, t, view: 'praemien' }),
     h('p', { style: { fontSize: text.xs, color: palette.mid, marginTop: space.lg + 'px', lineHeight: leading.normal } }, t('vu.schluss')),
     h('div', { style: { fontSize: text.xs, color: palette.mid, fontStyle: 'italic', marginTop: space.xs + 'px' } }, t('po.disclaimer')),

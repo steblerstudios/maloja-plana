@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeAll, afterEach, vi } from 'vitest';
-import { IPV_LU, ipvLuzernRechnen, luProzentsatz, luRegion, monatlichAufgerundet } from '../ipvLuzern.js';
+import { IPV_LU, IPV_LU_2027_WERTE, ipvLuzernRechnen, luProzentsatz, luRegion, monatlichAufgerundet } from '../ipvLuzern.js';
 import { calculateIPV, preloadPLZ, CANTONAL_IPV } from '../cantonalData.js';
 
 // K31 — Prämienverbilligung Kanton Luzern 2026.
@@ -286,5 +286,47 @@ describe('K31 calculateIPV für LU (App-Angaben → Modell)', () => {
       vi.useFakeTimers(); vi.setSystemTime(new Date('2027-01-01T12:00:00'));
       expect(calculateIPV(person({}))).toMatchObject({ belegt: false, amount: null, offen: 'jahr' });
     });
+  });
+});
+
+// Werte 2027 vorbereitet (29.11.2026), nicht scharf: Prüfstein ist das amtliche Beispiel 2027 [6] der WAS
+// (Ehepaar, 2 Kinder, Region 1, massgebend 53'500 → 13.74 % → Eigenanteil 7'350.90 → Jahresanspruch 7'121.10).
+describe('LU 2027 (vorbereitet): amtliches Beispiel [6] und Abschneiden des Prozentsatzes', () => {
+  const W = IPV_LU_2027_WERTE;
+
+  it('Richtprämien und Grenzen 2027 wörtlich aus [5]/[6]', () => {
+    expect(W.richtpraemie[1]).toEqual({ e: 5868, j: 4224, k: 1368 });
+    expect(W.richtpraemie[2]).toEqual({ e: 5532, j: 3960, k: 1272 });
+    expect(W.richtpraemie[3]).toEqual({ e: 5352, j: 3828, k: 1236 });
+    expect(W.satz.jeFranken).toBe(0.00007);
+    expect(W.kinderGrenze).toEqual({ eltern: 98867, elternteil: 79093 });
+  });
+
+  it('Prozentsatz 2027 wird abgeschnitten (3.745 → 3.74), 2026 nicht', () => {
+    expect(luProzentsatz(53500, W)).toBe(13.74);
+    expect(luProzentsatz(53500)).toBeCloseTo(13.21, 10); // 2026: 10 + 0.00006 × 53'500, ungerundet
+    expect(luProzentsatz(10000, W)).toBe(10.7); // WAS-Rechner zeigt hier 10.69 (Gleitkomma), siehe luProzentsatz
+    // Rappen-Beträge exakt abgeschnitten (Befund swiss-precision-pruefer: 714.28 → 10.04, 71 428.57 → 14.99)
+    expect(luProzentsatz(714.28, W)).toBe(10.04);
+    expect(luProzentsatz(71428.57, W)).toBe(14.99);
+    expect(luProzentsatz(0, W)).toBe(10);
+  });
+
+  it('das Beispiel 2027 trifft jede Zahl', () => {
+    const r = ipvLuzernRechnen({ region: 1, kinderZahl: 2, me: 53500, erwachsene: 2, werte: W });
+    expect(r.prozent).toBe(13.74);
+    expect(Math.round(r.eigenanteil * 100) / 100).toBe(7350.9);
+    expect(Math.round(r.anrechenbar * 100) / 100).toBe(12283.2); // 2 × 5'868 + 2 × 0.2 × 1'368
+    expect(Math.round(r.total * 100) / 100).toBe(7121.1);
+    // Seite 2 des Beispiels: Monatsbeträge auf 5 Rappen aufgerundet, Jahrestotal 7 123.20
+    expect(monatlichAufgerundet(r.anteilErwachsen)).toBe(196.4);
+    expect(monatlichAufgerundet(r.anteilKind)).toBe(100.4);
+    expect(Math.round((2 * 196.4 + 2 * 100.4) * 12 * 100) / 100).toBe(7123.2);
+  });
+
+  it('nicht scharf: ohne belegten Mindestbetrag kein Urteil, und die App rechnet 2027 nicht mit diesen Werten', () => {
+    expect(W.mindestbetrag).toBeNull();
+    expect(W).not.toHaveProperty('jahr'); // sonst zählte das Datenstand-Register LU als «2027 abgedeckt»
+    expect(ipvLuzernRechnen({ region: 1, kinderZahl: 0, me: 30000, werte: W }).grund).toBe('mindestbetragUnbelegt');
   });
 });

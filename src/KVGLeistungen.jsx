@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 import { RechnerForm, Einzelwahl } from './components/RechnerForm.jsx';
 import { hinweisZeichen, erledigtZeichen, aufklappZeichen } from './IconSystem.jsx';
 import { ExternerLink, visuallyHiddenStyle } from './components/ExternerLink.jsx';
-import { text, weight, space, radius, leading, duration, ease } from './config/tokens.js';
-import { KVG_KATALOG, KVG_CATEGORIES, VORSORGE_EMPFEHLUNGEN, KVG_DETAILS, VORSORGE_INTERVAL_MONATE, MAMMO_KANTONE_OHNE_PROGRAMM, MAMMO_GEO_STAND, MAMMO_GEO_URL, FRANCHISE_STUFEN, berechneFranchise, berechneArztrechnung, TAXPUNKTWERT, KVG_DATA_VERSION, TAXPUNKTWERT_DATA_VERSION, TAXPUNKTWERT_UNBELEGT_2026, TAXPUNKTWERT_QUELLEN, taxpunktwertFuer } from './data/kvgLeistungen.js';
+import { text, weight, space, radius, leading } from './config/tokens.js';
+import { KVG_KATALOG, KVG_CATEGORIES, VORSORGE_EMPFEHLUNGEN, KVG_DETAILS, VORSORGE_INTERVAL_MONATE, MAMMO_KANTONE_OHNE_PROGRAMM, MAMMO_GEO_STAND, MAMMO_GEO_URL, FRANCHISE_STUFEN, FRANCHISE_KINDER, SELBSTBEHALT_MAX, SELBSTBEHALT_MAX_KINDER, berechneFranchise, berechneArztrechnung, TAXPUNKTWERT, KVG_DATA_VERSION, TAXPUNKTWERT_DATA_VERSION, TAXPUNKTWERT_UNBELEGT_2026, TAXPUNKTWERT_QUELLEN, taxpunktwertFuer } from './data/kvgLeistungen.js';
 import { erinnerungSichern, loadReminders } from './utils/reminders.js';
 import { useVorlaeufig } from './hooks/vorlaeufigContext.js';
 import { loadVorsorgeDates, saveVorsorgeDate } from './utils/vorsorge.js';
@@ -16,8 +16,15 @@ import { betrag } from './utils/geld.js';
 import { AblaufLink } from './AblaufSchale.jsx';
 import { istBelegUebernehmbar } from './utils/offenePosten.js';
 import { heuteIso } from './utils/fristen.js';
+import { belegeImJahr } from './data/franchiseTacho.js';
+import { FranchiseAblesung, naechsteVorsorge } from './bereiche/notfall/notfall.js';
+import { bereichTextColor } from './data/bereichSchrift.js';
+import { DARK_PALETTE } from './config/constants.js';
 import { knopfStil, linkStil, auswahlStil } from './components/PrimaryButton.jsx';
+import { Kalenderblatt } from './components/Kalenderblatt.jsx';
 import { ansichtName } from './config/ansichtenRegister.js';
+import { useRueckgaengig, wiederEinsetzen, nochEntfernt } from './hooks/useRueckgaengig.js';
+import { RueckgaengigMeldung } from './components/RueckgaengigMeldung.jsx';
 
 // Status-Punkt-Farben (Granit-Palette). „excluded" (nicht gedeckt) ist bewusst
 // neutral-grau — es ist Information, kein Alarm (dignity-first, Faden 3-II/2).
@@ -43,7 +50,7 @@ const StatusBadge = ({ status, label, palette }) => {
         style: { width: '7px', height: '7px', borderRadius: '50%', background: dot, flexShrink: 0 }
       });
   return React.createElement('div', {
-    style: { display: 'flex', alignItems: 'center', gap: '6px', whiteSpace: 'nowrap' }
+    style: { display: 'flex', alignItems: 'center', gap: '8px', whiteSpace: 'nowrap' }
   },
     marker,
     React.createElement('span', {
@@ -73,7 +80,7 @@ const KatalogRow = ({ palette, t, item, isLast, canton }) => {
 
   return React.createElement('div', {
     style: {
-      padding: '14px 0',
+      padding: '16px 0',
       borderBottom: isLast ? 'none' : '1px solid ' + palette.border,
     }
   },
@@ -93,7 +100,7 @@ const KatalogRow = ({ palette, t, item, isLast, canton }) => {
         // Faden 3-II: einklappbarer Detail-Block — entweder die WHO/EU-Empfehlung
         // (Screenings) oder „Was genau gedeckt ist" (z. B. Schwangerschaft, Impfungen).
         expandable && React.createElement('div', {
-          style: { marginTop: '6px', paddingTop: '6px', borderTop: '1px solid ' + palette.border }
+          style: { marginTop: '8px', paddingTop: '8px', borderTop: '1px solid ' + palette.border }
         },
           React.createElement('button', {
             type: 'button',
@@ -105,7 +112,7 @@ const KatalogRow = ({ palette, t, item, isLast, canton }) => {
             : (open ? t('kvg.detailHide') : t('kvg.detailShow')))),
           // Screening-Empfehlung (WHO/EU)
           open && emp && React.createElement('div', {
-            style: { fontSize: text.xs, color: palette.mid, marginTop: '6px', lineHeight: leading.normal }
+            style: { fontSize: text.xs, color: palette.mid, marginTop: '8px', lineHeight: leading.normal }
           },
             emp.who && React.createElement('div', null,
               React.createElement('span', { style: { fontWeight: weight.semi } }, 'WHO: '),
@@ -115,16 +122,16 @@ const KatalogRow = ({ palette, t, item, isLast, canton }) => {
               React.createElement('span', { style: { fontWeight: weight.semi } }, 'EU: '),
               t('kvg.' + item.key + 'Eu')
             ),
-            React.createElement('div', { style: { marginTop: '3px' } }, t('kvg.' + item.key + 'Synthese')),
+            React.createElement('div', { style: { marginTop: '4px' } }, t('kvg.' + item.key + 'Synthese')),
             React.createElement('div', {
               style: { color: palette.soft, marginTop: '2px' }
             }, t('kvg.' + item.key + 'Quelle')),
             // Faden 3-II/4: dezentes Evidenz-Label — das empfohlene Intervall ist evidenzbasiert.
-            React.createElement('div', { style: { marginTop: '5px' } },
+            React.createElement('div', { style: { marginTop: '4px' } },
               React.createElement('span', {
                 style: {
                   fontSize: text.xs, color: palette.sageDeep,
-                  border: '1px solid ' + palette.border, borderRadius: radius.sm, padding: '1px 6px',
+                  border: '1px solid ' + palette.border, borderRadius: radius.full, padding: '1px 8px',
                 }
               }, t('kvg.evidenceBased'))
             ),
@@ -139,7 +146,7 @@ const KatalogRow = ({ palette, t, item, isLast, canton }) => {
               // einmal gerendert wird — eine feste id waere mehrfach da.
               React.createElement('label', {
                 htmlFor: 'kvg-lastvisit-' + item.key,
-                style: { display: 'block', color: palette.mid, marginBottom: '3px' }
+                style: { display: 'block', color: palette.mid, marginBottom: '4px' }
               }, t('kvg.lastVisitLabel')),
               React.createElement('input', {
                 id: 'kvg-lastvisit-' + item.key,
@@ -148,25 +155,26 @@ const KatalogRow = ({ palette, t, item, isLast, canton }) => {
                 max: inDays(0),
                 onChange: (e) => { const v = e.target.value; setLastVisit(v); saveVorsorgeDate(item.key, v); setReminderSaved(false); },
                 style: {
-                  fontSize: text.xs, padding: '4px 6px', border: '1px solid ' + palette.border,
-                  borderRadius: radius.sm, fontFamily: 'inherit', color: palette.text,
+                  fontSize: text.xs, padding: '4px 8px', border: '1px solid ' + palette.feldrand,
+                  borderRadius: radius.full, fontFamily: 'inherit', color: palette.text,
                   background: 'transparent',
                 }
               }),
               lastVisit && (() => {
-                const next = new Date(lastVisit);
-                next.setMonth(next.getMonth() + recMonths);
-                const nextStr = ('0' + (next.getMonth() + 1)).slice(-2) + '.' + next.getFullYear();
-                const overdue = next <= new Date();
-                return React.createElement('div', { style: { marginTop: '5px' } },
+                // Eine Rechnung mit der Arztkoffer-Seite (bereiche/notfall/rechnung.js, Bauplan 18.11.2026).
+                const nextIso = naechsteVorsorge(lastVisit, recMonths);
+                if (!nextIso) return null;
+                const nextStr = nextIso.slice(5, 7) + '.' + nextIso.slice(0, 4);
+                const overdue = nextIso <= inDays(0);
+                return React.createElement('div', { style: { marginTop: '4px' } },
                   React.createElement('div', { style: { color: palette.mid } }, t('kvg.nextRecommended', { date: nextStr })),
-                  overdue && React.createElement('div', { style: { color: palette.mid, marginTop: '3px' } }, t('kvg.overdueHint')),
+                  overdue && React.createElement('div', { style: { color: palette.mid, marginTop: '4px' } }, t('kvg.overdueHint')),
                   overdue && (reminderSaved
                     ? React.createElement('div', { style: { color: palette.sageDeep || '#4A6657', marginTop: '4px' } }, hinweisZeichen('check'), t(reminderSaved === 'vorlaeufig' ? 'common.savedTemporary' : 'kvg.reminderSaved'))
                     : React.createElement('button', {
                         type: 'button',
                         onClick: () => setReminderSaved(erinnerungSichern({ title: t('kvg.' + item.key), dueDate: inDays(0), category: 'health' }, vorlaeufig)),
-                        style: { ...knopfStil(palette, 'neben'), marginTop: '4px', padding: '4px 10px', fontSize: text.xs }
+                        style: { ...knopfStil(palette, 'neben'), marginTop: '4px', padding: '4px 12px', fontSize: text.xs }
                       }, t('kvg.addToCalendar'))
                   )
                 );
@@ -179,7 +187,7 @@ const KatalogRow = ({ palette, t, item, isLast, canton }) => {
               style: { marginTop: '8px', paddingTop: '8px', borderTop: '1px solid ' + palette.border }
             },
               React.createElement('div', {
-                style: { fontWeight: weight.semi, color: palette.text, marginBottom: '3px' }
+                style: { fontWeight: weight.semi, color: palette.text, marginBottom: '4px' }
               }, t('kvg.mammoGeoTitle')),
               React.createElement('div', { style: { color: palette.mid } }, t('kvg.mammoGeoNote')),
               MAMMO_KANTONE_OHNE_PROGRAMM.includes(canton) && React.createElement('div', {
@@ -200,10 +208,10 @@ const KatalogRow = ({ palette, t, item, isLast, canton }) => {
           ),
           // „Was genau gedeckt ist" — N belegbare Detail-Zeilen + Quelle
           open && !emp && detailCount && React.createElement('div', {
-            style: { fontSize: text.xs, color: palette.mid, marginTop: '6px', lineHeight: leading.normal }
+            style: { fontSize: text.xs, color: palette.mid, marginTop: '8px', lineHeight: leading.normal }
           },
             Array.from({ length: detailCount }, (_, i) =>
-              React.createElement('div', { key: i, style: i > 0 ? { marginTop: '3px' } : null },
+              React.createElement('div', { key: i, style: i > 0 ? { marginTop: '4px' } : null },
                 t('kvg.' + item.key + 'Detail' + (i + 1)))
             ),
             React.createElement('div', {
@@ -245,8 +253,8 @@ const KatalogTab = ({ palette, t, filterCat, canton }) => {
         style: { fontSize: text.xs, color: palette.mid, marginTop: '4px', lineHeight: leading.normal }
       },
         React.createElement('div', null, t('kvg.evidenceNote1')),
-        React.createElement('div', { style: { marginTop: '3px' } }, t('kvg.evidenceNote2')),
-        React.createElement('div', { style: { marginTop: '3px' } }, t('kvg.evidenceNote3')),
+        React.createElement('div', { style: { marginTop: '4px' } }, t('kvg.evidenceNote2')),
+        React.createElement('div', { style: { marginTop: '4px' } }, t('kvg.evidenceNote3')),
         React.createElement('div', { style: { color: palette.soft, marginTop: '4px' } }, t('kvg.evidenceNoteQuelle'))
       )
     ),
@@ -257,7 +265,7 @@ const KatalogTab = ({ palette, t, filterCat, canton }) => {
         filterCat === 'all' && React.createElement('div', {
           style: {
             fontSize: text.xs, fontWeight: weight.semi, color: palette.soft,
-            letterSpacing: '0.04em', margin: '20px 0 2px',
+            letterSpacing: '0.04em', margin: '24px 0 2px',
           }
         }, t('kvg.cat' + cat.charAt(0).toUpperCase() + cat.slice(1))),
         catItems.map((item, idx) =>
@@ -273,14 +281,26 @@ const KatalogTab = ({ palette, t, filterCat, canton }) => {
 // ─── Franchise Tab ─────────────────────────────────────────
 const FranchiseTab = ({ palette, t, data, onUpdateData, onNavigate, onUebernehmen, form }) => {
   const currentYear = new Date().getFullYear();
-  const storedFranchise = (() => {
+  // Kapitel 7, L10 (10.11.2026): Kinder haben eigene Stufen (0–600) und höchstens CHF 350 Selbstbehalt
+  // (KVG Art. 64 Abs. 4, KVV Art. 103). Eine gespeicherte Kinderfranchise wird erkannt; ein unbekannter Wert
+  // wird nicht mehr still zu 300, sondern genannt.
+  const gespeichert = (() => {
     const f = data.versicherungen?.franchise;
-    if (!f) return 300;
+    if (f === undefined || f === null || f === '') return { n: 300, kind: false, unbekannt: null };
     const n = Number(String(f).replace(/[^0-9]/g, ''));
-    return FRANCHISE_STUFEN.includes(n) ? n : 300;
+    if (FRANCHISE_STUFEN.includes(n)) return { n, kind: false, unbekannt: null };
+    if (FRANCHISE_KINDER.includes(n)) return { n, kind: true, unbekannt: null };
+    return { n: 300, kind: false, unbekannt: String(f) };
   })();
 
-  const [franchise, setFranchise] = useState(storedFranchise);
+  const [kind, setKind] = useState(gespeichert.kind);
+  const [franchise, setFranchise] = useState(gespeichert.n);
+  const stufen = kind ? FRANCHISE_KINDER : FRANCHISE_STUFEN;
+  const wechsleKind = (neu) => {
+    setKind(neu);
+    const liste = neu ? FRANCHISE_KINDER : FRANCHISE_STUFEN;
+    if (!liste.includes(franchise)) setFranchise(liste[0]);
+  };
   const [selectedYear, setSelectedYear] = useState(currentYear);
 
   // Belege werden einzeln erfasst und pro Jahr zur Summe zusammengerechnet.
@@ -291,7 +311,8 @@ const FranchiseTab = ({ palette, t, data, onUpdateData, onNavigate, onUebernehme
   // Jahre mit Belegen + laufendes Jahr, neueste zuerst — für den Jahr-Umschalter.
   const availableYears = [...new Set([currentYear, ...belege.map(belegYear)])].sort((a, b) => b - a);
   const yearBelege = belege.filter(b => belegYear(b) === selectedYear);
-  const kosten = yearBelege.reduce((sum, b) => sum + (Number(b.betrag) || 0), 0);
+  // Dieselbe Rechnung wie die Kachel Franchise-Stand (Instrumente-Matrix B-R3, 11.11.2026).
+  const kosten = belegeImJahr(data, selectedYear).anDieFranchise.gesamt;
 
   // Eingabe-Zustand für „Beleg hinzufügen"
   const [newDatum, setNewDatum] = useState('');
@@ -348,10 +369,19 @@ const FranchiseTab = ({ palette, t, data, onUpdateData, onNavigate, onUebernehme
     setNewNichtGedeckt(''); setNgOpen(false);
     setNewEingereicht(false);
   };
+  // Sofort weg, «Entfernt · Rückgängig» legt den Beleg an dieselbe Stelle zurück (10.11.2026).
+  // Zurückgelegt wird in die Liste von DANN (`belege` beim Tipp), nicht in die beim Löschen.
+  const { entfernt, merke, rueckgaengig: zurueck } = useRueckgaengig();
   const removeBeleg = (id) => {
     if (!onUpdateData) return;
+    const index = belege.findIndex(b => b.id === id);
+    if (index >= 0) {
+      const b = belege[index];
+      merke({ item: b, index, text: [fmtDatum(b.datum), betrag(Number(b.betrag) || 0, { hoechstens: 2 })].filter(Boolean).join(', ') });
+    }
     onUpdateData('versicherungen', 'kkBelege', belege.filter(b => b.id !== id));
   };
+  const belegZurueck = () => zurueck(({ item, index }) => onUpdateData && onUpdateData('versicherungen', 'kkBelege', wiederEinsetzen(belege, item, index)));
   // Zweite Dimension: bei der KK eingereicht? (ruhiger Haken, keine falsche Dringlichkeit)
   const toggleEingereicht = (id) => {
     if (!onUpdateData) return;
@@ -362,7 +392,7 @@ const FranchiseTab = ({ palette, t, data, onUpdateData, onNavigate, onUebernehme
   const zweitKnopf = { ...knopfStil(palette, 'neben'), fontSize: text.xs };
   const heute = heuteIso();
 
-  const result = berechneFranchise(franchise, kosten);
+  const result = berechneFranchise(franchise, kosten, kind ? SELBSTBEHALT_MAX_KINDER : SELBSTBEHALT_MAX);
   const hasInput = kosten > 0;
 
   // Ein ruhiger Standort-Satz: wo stehe ich dieses Jahr? (drei Zonen)
@@ -373,69 +403,33 @@ const FranchiseTab = ({ palette, t, data, onUpdateData, onNavigate, onUebernehme
       ? { text: t('kvg.statusInFranchise', { offen: result.franchiseOffen }), color: palette.skyDeep, icon: 'info' }
       : { text: t('kvg.statusInSelbstbehalt', { sbOffen: Math.round(result.selbstbehaltMax - result.selbstbehalt) }), color: palette.skyDeep, icon: 'info' };
 
-  const barStyle = (_value, _max, _color) => ({
-    height: '8px',
-    background: palette.border,
-    borderRadius: radius.xs,
-    overflow: 'hidden',
-    marginBottom: '4px',
-  });
-
-  const barFill = (value, max, color) => ({
-    height: '100%',
-    width: (max > 0 ? Math.min(100, (value / max) * 100) : 0) + '%',
-    background: color,
-    borderRadius: radius.xs,
-    transition: `width ${duration.slow}ms ${ease}`,
-  });
-
   // Form X: der Stand der Franchise zuerst (sobald etwas erfasst ist), dann Franchise und Belege als «Ihre Angaben»,
   // die Belege je Jahr darunter.
   return form({
     ergebnis: hasInput && React.createElement('div', {
-      style: { padding: '14px', background: palette.surface, borderRadius: radius.sm, border: '1px solid ' + palette.border }
+      style: { padding: '16px', background: palette.surface, borderRadius: radius.lg, border: '1px solid ' + palette.border }
     },
       statusMsg && React.createElement('div', {
         style: {
-          padding: '10px 12px', background: statusMsg.color + '15',
-          borderRadius: radius.sm, border: '1px solid ' + statusMsg.color + '30',
-          fontSize: text.sm, color: statusMsg.color, marginBottom: '14px',
+          padding: '12px 12px', background: statusMsg.color + '15',
+          borderRadius: radius.md, border: '1px solid ' + statusMsg.color + '30',
+          fontSize: text.sm, color: statusMsg.color, marginBottom: '16px',
           lineHeight: leading.normal,
         }
       }, hinweisZeichen(statusMsg.icon), statusMsg.text),
 
-      React.createElement('div', { style: { marginBottom: '14px' } },
-        React.createElement('div', {
-          style: { display: 'flex', justifyContent: 'space-between', fontSize: text.sm, marginBottom: '4px' }
-        },
-          React.createElement('span', { style: { color: palette.mid } }, t('kvg.franchiseUsed')),
-          React.createElement('span', { style: { fontWeight: weight.semi } }, betrag(result.franchiseVerbraucht, { hoechstens: 2 }))
-        ),
-        React.createElement('div', { style: barStyle() },
-          React.createElement('div', { style: barFill(result.franchiseVerbraucht, result.franchise, palette.sand) })
-        ),
-        React.createElement('div', {
-          style: { fontSize: text.xs, color: palette.soft }
-        }, t('kvg.franchiseOpen') + ': ' + betrag(result.franchiseOffen, { hoechstens: 2 }))
-      ),
-
-      React.createElement('div', { style: { marginBottom: '14px' } },
-        React.createElement('div', {
-          style: { display: 'flex', justifyContent: 'space-between', fontSize: text.sm, marginBottom: '4px' }
-        },
-          React.createElement('span', { style: { color: palette.mid } }, t('kvg.selbstbehalt')),
-          React.createElement('span', { style: { fontWeight: weight.semi } }, betrag(result.selbstbehalt))
-        ),
-        React.createElement('div', { style: barStyle() },
-          React.createElement('div', { style: barFill(result.selbstbehalt, result.selbstbehaltMax, palette.sage || '#5a7a5a') })
-        ),
-        React.createElement('div', {
-          style: { fontSize: text.xs, color: palette.soft }
-        }, t('kvg.selbstbehaltMax') + ': ' + betrag(result.selbstbehaltMax, { hoechstens: 2 }))
+      // Franchise-Stand als Fieberthermometer, mittel 128 (Stebler Studios 11.11.2026; Koffer-Logik Gesundheit).
+      // Regel «Zahl» (§10): das Bild, darunter EINE Hauptzahl gross (verbrauchte Franchise), Franken klein darunter.
+      // Ersetzt die zwei 8-px-Balken (Franchise sand, Selbstbehalt sage).
+      React.createElement('div', { 'data-teil': 'franchise-thermometer', style: { marginBottom: '16px' } },
+        // Ablesung am Thermometer (Stebler Studios 18.11.2026, «A»): Werte auf der Höhe, die sie meinen; ersetzt die Textzeilen.
+        React.createElement(FranchiseAblesung, { palette, t, stand: result, groesse: 'mittel' }),
+        React.createElement('div', { 'data-instrument-zahl': 'franchise', 'aria-live': 'polite', style: { fontSize: text['2xl'], fontWeight: weight.semi, lineHeight: 1.1, color: palette.text, fontVariantNumeric: 'tabular-nums', marginTop: space.xs } },
+          betrag(result.franchiseVerbraucht, { hoechstens: 2 }))
       ),
 
       React.createElement('div', {
-        style: { height: '1px', background: palette.border, marginBottom: '14px' }
+        style: { height: '1px', background: palette.border, marginBottom: '16px' }
       }),
 
       React.createElement('div', {
@@ -443,7 +437,9 @@ const FranchiseTab = ({ palette, t, data, onUpdateData, onNavigate, onUebernehme
       },
         React.createElement('span', { style: { color: palette.mid } }, t('kvg.eigenanteil')),
         React.createElement('span', {
-          style: { fontWeight: weight.semi, color: palette.skyDeep }
+          // Was Sie selbst zahlen = Farbe Gesundheit (Hagebutte), was die Kasse zahlt = Farbe Versicherungen
+          // (Stebler Studios 18.11.2026). Schrifttöne aus bereichTextColor (4.5:1).
+          'data-teil': 'eigenanteil', style: { fontWeight: weight.semi, color: bereichTextColor('gesundheit', palette.bg === DARK_PALETTE.bg) || palette.text }
         }, betrag(result.eigenanteil))
       ),
       React.createElement('div', {
@@ -451,17 +447,46 @@ const FranchiseTab = ({ palette, t, data, onUpdateData, onNavigate, onUebernehme
       },
         React.createElement('span', { style: { color: palette.mid } }, t('kvg.kasseZahlt')),
         React.createElement('span', {
-          style: { fontWeight: weight.semi, color: palette.sageDeep || '#5a7a5a' }
+          'data-teil': 'kasse-zahlt', style: { fontWeight: weight.semi, color: bereichTextColor('versicherungen', palette.bg === DARK_PALETTE.bg) || palette.text }
         }, betrag(result.kasseZahlt))
       )
     ) || null,
     ohneErgebnis: t('kvg.franchiseExplain'),
     angaben: { erfasst: 0, gesamt: 0, inhalt: React.createElement('div', {
-      style: { padding: '14px', background: palette.up, borderRadius: radius.sm, border: '1px solid ' + palette.border, marginBottom: '16px' }
+      style: { padding: '16px', background: palette.up, borderRadius: radius.lg, border: '1px solid ' + palette.border, marginBottom: '16px' }
     },
       React.createElement('div', {
         style: { fontSize: text.sm, color: palette.mid, lineHeight: leading.normal, marginBottom: '12px' }
       }, t('kvg.franchiseExplain')),
+
+      React.createElement('label', {
+        htmlFor: 'kvg-person',
+        style: { display: 'block', fontSize: text.sm, color: palette.mid, marginBottom: space.xs, fontWeight: weight.medium }
+      }, t('kvg.personLabel')),
+      React.createElement('div', { style: { position: 'relative', marginBottom: '12px' } },
+        React.createElement('select', {
+          id: 'kvg-person',
+          value: kind ? 'kind' : 'erwachsen',
+          onChange: (e) => wechsleKind(e.target.value === 'kind'),
+          style: {
+            width: '100%', padding: space.sm, borderRadius: radius.md,
+            border: '1px solid ' + palette.feldrand, background: palette.surface,
+            color: palette.text, fontSize: text.sm, fontFamily: 'inherit',
+            appearance: 'none', WebkitAppearance: 'none', paddingRight: '36px',
+            cursor: 'pointer', minHeight: '44px',
+          }
+        },
+          React.createElement('option', { value: 'erwachsen' }, t('kvg.personErwachsen')),
+          React.createElement('option', { value: 'kind' }, t('kvg.personKind'))
+        ),
+        React.createElement('div', {
+          'aria-hidden': 'true',
+          style: { position: 'absolute', right: '12px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none', color: palette.mid, fontSize: '10px' }
+        }, aufklappZeichen(true))
+      ),
+      gespeichert.unbekannt && React.createElement('p', {
+        style: { margin: '0 0 12px', fontSize: text.sm, color: palette.text, lineHeight: leading.normal }
+      }, t('kvg.franchiseUnbekannt', { wert: gespeichert.unbekannt })),
 
       React.createElement('label', {
         htmlFor: 'kvg-franchise',
@@ -473,14 +498,14 @@ const FranchiseTab = ({ palette, t, data, onUpdateData, onNavigate, onUebernehme
           value: franchise,
           onChange: (e) => setFranchise(Number(e.target.value)),
           style: {
-            width: '100%', padding: space.sm, borderRadius: radius.sm,
-            border: '1px solid ' + palette.border, background: palette.surface,
+            width: '100%', padding: space.sm, borderRadius: radius.md,
+            border: '1px solid ' + palette.feldrand, background: palette.surface,
             color: palette.text, fontSize: text.sm, fontFamily: 'inherit',
             appearance: 'none', WebkitAppearance: 'none', paddingRight: '36px',
             cursor: 'pointer',
           }
         },
-          FRANCHISE_STUFEN.map(f =>
+          stufen.map(f =>
             React.createElement('option', { key: f, value: f }, betrag(f, { hoechstens: 2 }))
           )
         ),
@@ -503,7 +528,7 @@ const FranchiseTab = ({ palette, t, data, onUpdateData, onNavigate, onUebernehme
       }, t(ansichtName('kvgwechsel'))),
 
       React.createElement('div', {
-        style: { height: '1px', background: palette.border, margin: '14px 0' }
+        style: { height: '1px', background: palette.border, margin: '16px 0' }
       }),
       // War ein <label> ohne Feld — das beschriftet nichts, ist nicht anklickbar
       // und wird von Screenreadern nicht als Bezug gelesen. Es ist eine
@@ -512,7 +537,7 @@ const FranchiseTab = ({ palette, t, data, onUpdateData, onNavigate, onUebernehme
         style: { display: 'block', fontSize: text.sm, color: palette.mid, marginBottom: space.xs, fontWeight: weight.medium }
       }, t('kvg.belegSection')),
       React.createElement('div', {
-        style: { fontSize: text.xs, color: palette.soft, lineHeight: leading.normal, marginBottom: '10px' }
+        style: { fontSize: text.xs, color: palette.soft, lineHeight: leading.normal, marginBottom: '12px' }
       }, t('kvg.belegHint')),
 
       React.createElement('div', { style: { display: 'flex', gap: '8px', marginBottom: '8px' } },
@@ -522,8 +547,8 @@ const FranchiseTab = ({ palette, t, data, onUpdateData, onNavigate, onUebernehme
           value: newDatum,
           onChange: (e) => setNewDatum(e.target.value),
           style: {
-            flex: '1 1 0', minWidth: 0, padding: space.sm, borderRadius: radius.sm,
-            border: '1px solid ' + palette.border, background: palette.surface,
+            flex: '1 1 0', minWidth: 0, padding: space.sm, borderRadius: radius.md,
+            border: '1px solid ' + palette.feldrand, background: palette.surface,
             color: palette.text, fontSize: text.sm, fontFamily: 'inherit', boxSizing: 'border-box',
           }
         }),
@@ -535,8 +560,8 @@ const FranchiseTab = ({ palette, t, data, onUpdateData, onNavigate, onUebernehme
           onChange: (e) => setNewBetrag(e.target.value),
           placeholder: t('kvg.belegBetrag'),
           style: {
-            flex: '1 1 0', minWidth: 0, padding: space.sm, borderRadius: radius.sm,
-            border: '1px solid ' + palette.border, background: palette.surface,
+            flex: '1 1 0', minWidth: 0, padding: space.sm, borderRadius: radius.md,
+            border: '1px solid ' + palette.feldrand, background: palette.surface,
             color: palette.text, fontSize: text.sm, boxSizing: 'border-box',
           }
         })
@@ -561,8 +586,8 @@ const FranchiseTab = ({ palette, t, data, onUpdateData, onNavigate, onUebernehme
         value: newFrist,
         onChange: (e) => setNewFrist(e.target.value),
         style: {
-          width: '100%', padding: space.sm, borderRadius: radius.sm,
-          border: '1px solid ' + palette.border, background: palette.surface,
+          width: '100%', padding: space.sm, borderRadius: radius.md,
+          border: '1px solid ' + palette.feldrand, background: palette.surface,
           color: palette.text, fontSize: text.sm, fontFamily: 'inherit',
           boxSizing: 'border-box', marginBottom: '8px',
         }
@@ -576,8 +601,8 @@ const FranchiseTab = ({ palette, t, data, onUpdateData, onNavigate, onUebernehme
 
       tpOpen && React.createElement('div', {
         style: {
-          display: 'flex', gap: '8px', alignItems: 'center', marginBottom: '10px',
-          padding: '8px 10px', background: palette.surface, borderRadius: radius.sm,
+          display: 'flex', gap: '8px', alignItems: 'center', marginBottom: '12px',
+          padding: '8px 12px', background: palette.surface, borderRadius: radius.md,
           border: '1px solid ' + palette.border,
         }
       },
@@ -589,8 +614,8 @@ const FranchiseTab = ({ palette, t, data, onUpdateData, onNavigate, onUebernehme
           onChange: (e) => setNewTp(e.target.value),
           placeholder: t('kvg.taxpunkte'),
           style: {
-            flex: '1 1 0', minWidth: 0, padding: '6px 8px', borderRadius: radius.sm,
-            border: '1px solid ' + palette.border, background: palette.up,
+            flex: '1 1 0', minWidth: 0, padding: '8px 8px', borderRadius: radius.md,
+            border: '1px solid ' + palette.feldrand, background: palette.up,
             color: palette.text, fontSize: text.sm, boxSizing: 'border-box',
           }
         }),
@@ -600,17 +625,17 @@ const FranchiseTab = ({ palette, t, data, onUpdateData, onNavigate, onUebernehme
         React.createElement('button', {
           onClick: () => { if (tpBetrag > 0) { setNewBetrag(String(tpBetrag)); setTpOpen(false); } },
           disabled: !(tpBetrag > 0),
-          style: { ...knopfStil(palette, 'neben', { disabled: !(tpBetrag > 0) }), padding: '6px 12px', fontSize: text.xs, whiteSpace: 'nowrap' }
+          style: { ...knopfStil(palette, 'neben', { disabled: !(tpBetrag > 0) }), padding: '8px 12px', fontSize: text.xs, whiteSpace: 'nowrap' }
         }, t('kvg.belegTpApply'))
       ),
       // Deploy-Gate 0.1.37 (1+2): Versicherergruppe bzw. «Stand 2025» sichtbar, bevor der Betrag
       // als Beleg übernommen wird.
-      tpOpen && tpw !== null && React.createElement('div', { style: { marginTop: '-6px', marginBottom: '10px' } },
+      tpOpen && tpw !== null && React.createElement('div', { style: { marginTop: '-8px', marginBottom: '12px' } },
         React.createElement(TpwErgebnisHinweise, { palette, t, canton })
       ),
       tpOpen && tpw === null && React.createElement('div', {
         'data-testid': 'tpw-ohne-kanton-profil',
-        style: { fontSize: text.xs, color: palette.soft, marginTop: '-4px', marginBottom: '10px', lineHeight: leading.normal }
+        style: { fontSize: text.xs, color: palette.soft, marginTop: '-4px', marginBottom: '12px', lineHeight: leading.normal }
       }, hinweisZeichen(), React.createElement(GlossarText, { palette, t }, t('kvg.tpwOhneKantonProfil'))),
 
       React.createElement('button', {
@@ -621,8 +646,8 @@ const FranchiseTab = ({ palette, t, data, onUpdateData, onNavigate, onUebernehme
 
       ngOpen && React.createElement('div', {
         style: {
-          marginBottom: '10px', padding: '8px 10px', background: palette.surface,
-          borderRadius: radius.sm, border: '1px solid ' + palette.border,
+          marginBottom: '12px', padding: '8px 12px', background: palette.surface,
+          borderRadius: radius.md, border: '1px solid ' + palette.border,
         }
       },
         React.createElement('input', {
@@ -633,9 +658,9 @@ const FranchiseTab = ({ palette, t, data, onUpdateData, onNavigate, onUebernehme
           onChange: (e) => setNewNichtGedeckt(e.target.value),
           placeholder: 'CHF',
           style: {
-            width: '100%', padding: '6px 8px', borderRadius: radius.sm,
-            border: '1px solid ' + palette.border, background: palette.up,
-            color: palette.text, fontSize: text.sm, boxSizing: 'border-box', marginBottom: '6px',
+            width: '100%', padding: '8px 8px', borderRadius: radius.md,
+            border: '1px solid ' + palette.feldrand, background: palette.up,
+            color: palette.text, fontSize: text.sm, boxSizing: 'border-box', marginBottom: '8px',
           }
         }),
         React.createElement('div', {
@@ -661,10 +686,10 @@ const FranchiseTab = ({ palette, t, data, onUpdateData, onNavigate, onUebernehme
       }, '+ ' + t('kvg.belegAdd'))
     ) },
     weiteres: React.createElement('div', {
-      style: { padding: '14px', background: palette.surface, borderRadius: radius.sm, border: '1px solid ' + palette.border, marginBottom: '16px' }
+      style: { padding: '16px', background: palette.surface, borderRadius: radius.lg, border: '1px solid ' + palette.border, marginBottom: '16px' }
     },
       availableYears.length > 1 && React.createElement('div', {
-        style: { display: 'flex', gap: '6px', flexWrap: 'wrap', marginBottom: '10px' }
+        style: { display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '12px' }
       },
         availableYears.map(y =>
           React.createElement('button', {
@@ -672,7 +697,7 @@ const FranchiseTab = ({ palette, t, data, onUpdateData, onNavigate, onUebernehme
             onClick: () => setSelectedYear(y),
             'aria-pressed': y === selectedYear ? 'true' : 'false',
             style: {
-              ...auswahlStil(palette, y === selectedYear), padding: '4px 10px', fontSize: text.xs,
+              ...auswahlStil(palette, y === selectedYear), padding: '4px 12px', fontSize: text.xs,
               fontWeight: y === selectedYear ? weight.medium : weight.normal,
             }
           }, String(y))
@@ -680,7 +705,7 @@ const FranchiseTab = ({ palette, t, data, onUpdateData, onNavigate, onUebernehme
       ),
 
       React.createElement('div', {
-        style: { fontSize: text.sm, fontWeight: weight.semi, marginBottom: '10px' }
+        style: { fontSize: text.sm, fontWeight: weight.semi, marginBottom: '12px' }
       }, t('kvg.belegYearTitle', { year: selectedYear })),
 
       yearBelege.length === 0
@@ -702,11 +727,11 @@ const FranchiseTab = ({ palette, t, data, onUpdateData, onNavigate, onUebernehme
                     offen && React.createElement('span', {
                       style: {
                         fontSize: text.xs, fontWeight: weight.medium, color: palette.skyDeep,
-                        background: palette.sky + '18', padding: '1px 7px', borderRadius: radius.full,
+                        background: palette.sky + '18', padding: '1px 8px', borderRadius: radius.full,
                       }
                     }, t('kvg.belegOpen'))
                   ),
-                  React.createElement('div', { style: { display: 'flex', alignItems: 'center', gap: '10px' } },
+                  React.createElement('div', { style: { display: 'flex', alignItems: 'center', gap: '12px' } },
                     React.createElement('span', { style: { fontSize: text.sm, fontWeight: weight.medium } }, betrag(Number(b.betrag) || 0, { hoechstens: 2 })),
                     b.forderungId
                       ? null
@@ -716,6 +741,8 @@ const FranchiseTab = ({ palette, t, data, onUpdateData, onNavigate, onUebernehme
                           style: {
                             background: 'none', border: 'none', color: palette.mid, cursor: 'pointer',
                             fontSize: '16px', lineHeight: 1, padding: '0 2px', fontFamily: 'inherit',
+                            // 44 × 44 Tippfläche (M4) — vorher so gross wie das Zeichen selbst.
+                            minWidth: '44px', minHeight: '44px', margin: '-12px -12px -12px 0',
                           }
                         }, '×')
                   )
@@ -725,15 +752,21 @@ const FranchiseTab = ({ palette, t, data, onUpdateData, onNavigate, onUebernehme
                   style: { fontSize: text.xs, color: palette.mid, marginTop: space.xs, lineHeight: leading.normal }
                 }, t('kvg.loeschenVerbunden')),
                 offen && b.frist && React.createElement('div', {
-                  style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginTop: '6px' }
+                  style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginTop: '8px' }
                 },
-                  React.createElement('span', { style: { fontSize: text.xs, color: palette.soft } },
+                  // F9-A14 Schritt 2: Zahlungsfrist des Belegs mit Kalenderblatt; überfällig rot.
+                  React.createElement('span', { style: { display: 'inline-flex', alignItems: 'center', gap: '8px', fontSize: text.xs, color: b.frist < heuteIso() ? (palette.roseDeep || palette.soft) : palette.soft } },
+                    React.createElement(Kalenderblatt, {
+                      iso: b.frist, palette, klein: true, vorbei: b.frist < heuteIso(),
+                      locale: (() => { const l = t('calendar.locale'); return typeof l === 'string' ? l : 'de-CH'; })(),
+                      thema: { bereich: 'versicherungen', icon: 'insurance' },
+                    }),
                     t('kvg.belegFrist') + ': ' + fmtDatum(b.frist)),
                   React.createElement('button', {
                     onClick: () => remindBeleg(b),
                     disabled: remindedIds.has(b.id),
                     style: {
-                      ...knopfStil(palette, 'neben'), padding: '4px 10px', fontSize: text.xs, fontWeight: weight.medium,
+                      ...knopfStil(palette, 'neben'), padding: '4px 12px', fontSize: text.xs, fontWeight: weight.medium,
                       ...(remindedIds.has(b.id) ? { color: palette.sageDeep || '#4A6657', border: '1px solid ' + palette.sage, cursor: 'default' } : null),
                     }
                   }, erledigtZeichen(remindedIds.has(b.id), remindedIds.has(b.id) ? t(remindedIds.get(b.id) === 'vorlaeufig' ? 'common.savedTemporary' : 'kvg.belegReminded') : t('kvg.belegRemind')))
@@ -765,14 +798,18 @@ const FranchiseTab = ({ palette, t, data, onUpdateData, onNavigate, onUebernehme
               );
             }),
             React.createElement('div', {
-              style: { display: 'flex', justifyContent: 'space-between', paddingTop: '10px', fontSize: text.sm }
+              style: { display: 'flex', justifyContent: 'space-between', paddingTop: '12px', fontSize: text.sm }
             },
               React.createElement('span', { style: { color: palette.mid, fontWeight: weight.medium } }, t('kvg.belegSum')),
               React.createElement('span', { style: { fontWeight: weight.semi } }, betrag(kosten, { hoechstens: 2 }))
             )
           ),
+      // Ausserhalb der Liste: nach dem letzten Beleg steht dort «keine Belege», die Meldung bleibt.
+      React.createElement(RueckgaengigMeldung, { palette, t, entfernt: nochEntfernt(entfernt, belege), onRueckgaengig: belegZurueck }),
+      // Briefe-Prüfung 29.11.2026: der Reklamationsbrief liest genau diese Belege — vorher führte kein Weg hin.
+      belege.length > 0 && onNavigate && React.createElement(AblaufLink, { palette, label: t('briefe.ablaufLink.kkReklamation'), onClick: () => onNavigate('briefe', undefined, 'kkReklamation') }),
       React.createElement('div', {
-        style: { fontSize: text.xs, color: palette.soft, lineHeight: leading.normal, marginTop: '12px', paddingTop: '10px', borderTop: '1px solid ' + palette.border }
+        style: { fontSize: text.xs, color: palette.soft, lineHeight: leading.normal, marginTop: '12px', paddingTop: '12px', borderTop: '1px solid ' + palette.border }
       }, hinweisZeichen(), React.createElement(GlossarText, { palette, t }, t('kvg.belegRueckwirkend')))
     ),
   });
@@ -791,7 +828,7 @@ const RechnungTab = ({ palette, t, data, form }) => {
   // Form X: der Betrag zuerst, die Eingabe als «Ihre Angaben», die Quellen je Kanton darunter.
   return form({
     ergebnis: result ? result && React.createElement('div', {
-      style: { padding: '14px', background: palette.sky + '18', borderRadius: radius.sm, border: '1px solid ' + palette.sky }
+      style: { padding: '16px', background: palette.sky + '18', borderRadius: radius.lg, border: '1px solid ' + palette.sky }
     },
       React.createElement('div', {
         style: { display: 'flex', justifyContent: 'space-between', fontSize: text.sm, marginBottom: '8px' }
@@ -815,7 +852,7 @@ const RechnungTab = ({ palette, t, data, form }) => {
         React.createElement('span', { style: { fontWeight: weight.semi, color: palette.skyDeep } }, betrag(result.betrag, { stellen: 2 }))
       ),
       React.createElement('div', {
-        style: { fontSize: text.xs, color: palette.soft, marginTop: '6px' }
+        style: { fontSize: text.xs, color: palette.soft, marginTop: '8px' }
       }, hinweisZeichen(), React.createElement(GlossarText, { palette, t }, t('kvg.tpwNote', { kantone: TAXPUNKTWERT_UNBELEGT_2026.join(', ') }))),
       // Versicherergruppe, Stand 2025 bzw. Datenstand — dieselben Zeilen wie im Franchise-Tab.
       React.createElement(TpwErgebnisHinweise, { palette, t, canton: selCanton, mitDatenstand: true })
@@ -826,7 +863,7 @@ const RechnungTab = ({ palette, t, data, form }) => {
       style: { fontSize: text.xs, color: palette.mid, lineHeight: leading.normal, marginBottom: '12px' }
     }, hinweisZeichen(), React.createElement(GlossarText, { palette, t }, t('kvg.tpwOhneKanton'))),
     angaben: { erfasst: (tp ? 1 : 0) + (selCanton ? 1 : 0), gesamt: 2, inhalt: React.createElement('div', {
-      style: { padding: '14px', background: palette.up, borderRadius: radius.sm, border: '1px solid ' + palette.border, marginBottom: '16px' }
+      style: { padding: '16px', background: palette.up, borderRadius: radius.lg, border: '1px solid ' + palette.border, marginBottom: '16px' }
     },
       React.createElement('div', {
         style: { fontSize: text.sm, color: palette.mid, lineHeight: leading.normal, marginBottom: '12px' }
@@ -844,8 +881,8 @@ const RechnungTab = ({ palette, t, data, form }) => {
         onChange: (e) => setTp(e.target.value),
         placeholder: '0',
         style: {
-          width: '100%', padding: space.sm, borderRadius: radius.sm,
-          border: '1px solid ' + palette.border, background: palette.surface,
+          width: '100%', padding: space.sm, borderRadius: radius.md,
+          border: '1px solid ' + palette.feldrand, background: palette.surface,
           color: palette.text, fontSize: text.sm, boxSizing: 'border-box',
           marginBottom: '12px',
         }
@@ -861,8 +898,8 @@ const RechnungTab = ({ palette, t, data, form }) => {
           value: selCanton,
           onChange: (e) => setSelCanton(e.target.value),
           style: {
-            width: '100%', padding: space.sm, borderRadius: radius.sm,
-            border: '1px solid ' + palette.border, background: palette.surface,
+            width: '100%', padding: space.sm, borderRadius: radius.md,
+            border: '1px solid ' + palette.feldrand, background: palette.surface,
             color: palette.text, fontSize: text.sm, fontFamily: 'inherit',
             appearance: 'none', WebkitAppearance: 'none', paddingRight: '36px',
             cursor: 'pointer',
@@ -921,13 +958,13 @@ export const TpwQuellen = ({ palette, t }) =>
     style: { fontSize: text.xs, color: palette.mid, marginTop: '12px', lineHeight: leading.normal }
   },
     React.createElement('div', { style: { marginBottom: '4px' } }, t('kvg.tpwQuellenTitel')),
-    React.createElement('ul', { style: { listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexWrap: 'wrap', gap: '0 6px' } },
+    React.createElement('ul', { style: { listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexWrap: 'wrap', gap: '0 8px' } },
       Object.keys(TAXPUNKTWERT_QUELLEN).sort().map((c) => {
         const q = TAXPUNKTWERT_QUELLEN[c];
         return React.createElement('li', { key: c },
           React.createElement(ExternerLink, {
             t, href: q.url,
-            style: { color: palette.sandDeep, textDecoration: 'underline', display: 'inline-flex', alignItems: 'center', minHeight: '44px', padding: '0 6px' }
+            style: { color: palette.sandDeep, textDecoration: 'underline', display: 'inline-flex', alignItems: 'center', minHeight: '44px', padding: '0 8px' }
           },
             React.createElement('span', { style: visuallyHiddenStyle }, t('kvg.tpwQuelleVor') + ' '),
             c + quelleZusatz(q, t)

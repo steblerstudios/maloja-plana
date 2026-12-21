@@ -16,12 +16,13 @@ Rechners. Der Faktor und das Band aus E37 sind entfernt.
 
 - **ESTV, Steuerrechner** — <https://swisstaxcalculator.estv.admin.ch/>, Rechner «Einkommens- und Vermögenssteuer», detaillierte
   Berechnung. Abgefragt über die Schnittstelle der Web-Oberfläche: `API_calculateDetailedTaxes` (https://swisstaxcalculator.estv.admin.ch/delegate/ost-integration/v1/lg-proxy/operation/c3b67379_ESTV/).
-- Abrufe (UTC): ohne Kinder 2026-09-16T17:12:04.772Z; mit Kindern 2026-09-16T17:50:43.576Z–2026-09-16T18:26:48.212Z (10608 Abrufe), 2026-09-23T21:53:26.770Z–2026-09-23T21:54:49.429Z (408 Abrufe).
+- Abrufe (UTC): ohne Kinder 2026-09-16T17:12:04.772Z; mit Kindern 2026-09-16T17:50:43.576Z–2026-09-16T18:26:48.212Z (10608 Abrufe), 2026-09-23T21:53:26.770Z–2026-09-23T21:54:49.429Z (408 Abrufe), 2026-11-28T17:51:02.230Z–2026-11-28T17:52:26.031Z (408 Abrufe).
 - Steuerjahr **2026**. Ort je Kanton: Kantonshauptort (TaxLocationID aus `API_searchLocation`); jede Antwort
   wurde gegen Kanton und BFS-Nummer geprüft.
-- Gegenprobe bei jedem Lauf: eine erfundene Operation muss scheitern — ohne Kinder: erfundene Operation → fehlgeschlagen wie erwartet; mit Kindern: erfundene Operation → fehlgeschlagen wie erwartet, erfundene Operation → fehlgeschlagen wie erwartet.
+- Gegenprobe bei jedem Lauf: eine erfundene Operation muss scheitern — ohne Kinder: erfundene Operation → fehlgeschlagen wie erwartet; mit Kindern: erfundene Operation → fehlgeschlagen wie erwartet, erfundene Operation → fehlgeschlagen wie erwartet, erfundene Operation → fehlgeschlagen wie erwartet.
 - Abgefragt gedrosselt: ein Abruf nach dem anderen, 150 ms Pause (Lauf mit Kindern; der Lauf ohne Kinder am 16.09. noch mit 4 parallelen Abrufen).
 - **Nachgemessen: TI** am 2026-09-23 (ohne Kinder 2026-09-23T21:52:59.924Z–2026-09-23T21:53:26.383Z, 136 Abrufe, seriell 150 ms; mit Kindern siehe Läufe oben; Gegenprobe: erfundene Operation → fehlgeschlagen wie erwartet). Die Punkte dieses Kantons ersetzen die vom 16.09. — siehe «Nachmessungen».
+- **Nachgemessen: TI** am 2026-11-28 (ohne Kinder 2026-11-28T17:50:32.659Z–2026-11-28T17:51:01.318Z, 136 Abrufe, seriell 150 ms; mit Kindern siehe Läufe oben; Gegenprobe: erfundene Operation → fehlgeschlagen wie erwartet). Die Punkte dieses Kantons ersetzen die vom 16.09. — siehe «Nachmessungen».
 
 ## Messanlage
 
@@ -62,11 +63,11 @@ Rechners. Der Faktor und das Band aus E37 sind entfernt.
 ### TI Bellinzona, 2026-09-23
 
 - Ersetzt: 544 Messpunkte vom 2026-09-16 (archiviert in `kantonssteuer-ersetzt-TI-2026-09-23.messpunkte.json`).
-- ESTV K+G neu − alt: **Maximum CHF 250**, Median CHF 97; tiefer an 434, höher an 0, gleich an 110 Punkten.
+- ESTV K+G neu − alt: **Maximum CHF 139**, Median CHF 97; tiefer an 428, höher an 6, gleich an 110 Punkten.
 - Steuerbares Einkommen Bund an allen Punkten **unverändert** — die x-Achse der Tabelle ist dieselbe.
 - Steuerbares Einkommen Kanton neu − alt (nur mit Kindern gespeichert): CHF 0 an 48 Punkten, CHF -500 an 360 Punkten.
 - Beispiele ESTV K+G bei Brutto 50 000 · 80 000 · 120 000 (alt → neu):
-  - ledig, ohne Kinder: 3'318 → 3'228 · 8'682 → 8'568 · 16'987 → 16'867
+  - ledig, ohne Kinder: 3'318 → 3'228 · 8'682 → 8'705 · 16'987 → 16'867
   - ledig, 1 Kind: 427 → 387 · 2'895 → 2'819 · 9'604 → 9'496
   - verheiratet, ohne Kinder: 972 → 943 · 4'142 → 4'066 · 11'504 → 11'381
   - verheiratet, 2 Kinder: 40 → 40 · 1'047 → 1'009 · 6'110 → 6'011
@@ -75,6 +76,20 @@ Rechners. Der Faktor und das Band aus E37 sind entfernt.
 - **Belegt — die kantonalen Abzüge sind gestiegen, der Tarif nicht:** An allen 360 Punkten mit Kindern und steuerbarem Einkommen liegt das steuerbare Einkommen Kanton (`TaxableIncomeCanton`) heute genau CHF 500 tiefer als am 16.09.; die 48 übrigen haben 0. Legt man die alten K+G-Werte auf die neue Kurve (K+G über steuerbarem Einkommen Kanton) an ihrem alten steuerbaren Einkommen, treffen sie sie auf höchstens CHF 27 (354 Punkte; die grösste Abweichung an einem Kopfsteuer-Punkt, 20 gegen 47) — der Tarif selbst ist also derselbe. Ohne Kinder speichert die Messdatei das steuerbare Einkommen Kanton nicht; rückgerechnet über dieselbe Kurve ergibt sich ebenfalls rund CHF 500 (ledig 55 von 66, verheiratet 53 von 61 Punkten auf CHF 50 genau).
 - **Gegenprobe des Messgeräts:** ZH am selben Abend an denselben Punkten in allen Feldern gleich wie am 16.09. (ledig, Brutto 50 000/80 000/120 000). Eine zweite TI-Abfrage aller 136 Punkte ohne Kinder lieferte dieselben Werte wie die Nachmessung. Das Messgerät unterscheidet also: für die Gegenthese «nichts hat sich geändert» hätte es die alten Werte geliefert.
 - **Vermutung, nicht belegt — welcher Abzug:** Heute weist der Rechner für TI «Abzug private Versicherungen / Sparzinsen» CHF 4 560 (ledig) bzw. 9 120 (verheiratet), ledig mit 1 Kind 5 760, und «Übrige Berufsauslagen» CHF 3 500 aus. Die Aufschlüsselung vom 16.09. wurde nicht gespeichert; welcher Posten sich um CHF 500 verschoben hat, lässt sich deshalb nicht belegen. Naheliegend ist der Versicherungsabzug (Art. 32 LT, Ticino). Ob die ESTV damit eine Gesetzesänderung für 2026 nachgetragen oder einen Datenfehler berichtigt hat, ist offen — bitte bei der ESTV oder der Divisione delle contribuzioni prüfen.
+
+## Nachmessungen
+
+### TI Bellinzona, 2026-11-28
+
+- Ersetzt: 544 Messpunkte vom 2026-09-16 (archiviert in `kantonssteuer-ersetzt-TI-2026-11-28.messpunkte.json`).
+- ESTV K+G neu − alt: **Maximum CHF 137**, Median CHF 0; tiefer an 0, höher an 7, gleich an 537 Punkten.
+- Steuerbares Einkommen Bund an allen Punkten **unverändert** — die x-Achse der Tabelle ist dieselbe.
+- Steuerbares Einkommen Kanton neu − alt (nur mit Kindern gespeichert): CHF 0 an 408 Punkten.
+- Beispiele ESTV K+G bei Brutto 50 000 · 80 000 · 120 000 (alt → neu):
+  - ledig, ohne Kinder: 3'228 → 3'228 · 8'568 → 8'705 · 16'867 → 16'867
+  - ledig, 1 Kind: 387 → 387 · 2'819 → 2'819 · 9'496 → 9'496
+  - verheiratet, ohne Kinder: 943 → 943 · 4'066 → 4'066 · 11'381 → 11'381
+  - verheiratet, 2 Kinder: 40 → 40 · 1'009 → 1'009 · 6'011 → 6'011
 
 ## Stichprobe
 
@@ -126,7 +141,7 @@ mit den **gespeicherten Messpunkten** — nicht mit der interpolierten Tabelle.
 ## Interpolationsfehler (an allen Messpunkten)
 
 - Grenze laut Auftrag: höchstens ±3 % der ESTV K+G oder ±CHF 50 (das Grössere).
-- Messpunkte in der Tabelle: **13780**, davon 11133 nicht Stützpunkt.
+- Messpunkte in der Tabelle: **13780**, davon 11136 nicht Stützpunkt.
 - Ausserhalb der Grenze: **0**.
 - Abweichung Tabelle − ESTV: **Maximum CHF 391**, Median CHF 5 (nur Nicht-Stützpunkte: Median CHF 8).
 - Grösste relative Abweichung bei ESTV K+G ab CHF 1 000: **1.7 %**; Median 0.1 %.
@@ -299,7 +314,7 @@ mit den **gespeicherten Messpunkten** — nicht mit der interpolierten Tabelle.
 | TG Frauenfeld | verheiratet | 1 | 790–253'339 | 13 | 91 | 0.4 % | 180 / 3'364 / 8'960 |
 | TG Frauenfeld | verheiratet | 2 | 1'940–245'839 | 11 | 91 | 0.7 % | 0 / 2'098 / 7'484 |
 | TG Frauenfeld | verheiratet | 3 | 1'193–238'339 | 11 | 74 | 0.5 % | 0 / 956 / 6'047 |
-| TI Bellinzona | ledig | 0 | 13'940–265'539 | 17 | 226 | 0.7 % | 3'228 / 8'568 / 16'867 |
+| TI Bellinzona | ledig | 0 | 13'940–265'539 | 14 | 226 | 0.7 % | 3'228 / 8'705 / 16'867 |
 | TI Bellinzona | ledig | 1 | 6'440–258'039 | 16 | 175 | 0.4 % | 387 / 2'819 / 9'496 |
 | TI Bellinzona | ledig | 2 | 1'269–250'539 | 18 | 150 | 0.7 % | 20 / 1'338 / 6'889 |
 | TI Bellinzona | ledig | 3 | 1'471–243'039 | 16 | 153 | 0.5 % | 20 / 478 / 4'410 |
@@ -614,7 +629,7 @@ Je Reihe: steuerbar Bund → ESTV K+G (CHF).
 
 <details><summary>TI — Bellinzona</summary>
 
-- **ledig, 0 Kinder:** 13'940 → 20 · 16'269 → 89 · 19'311 → 301 · 21'640 → 533 · 23'971 → 806 · 26'187 → 1'020 · 30'597 → 1'367 · 35'007 → 2'022 · 43'827 → 3'629 · 54'853 → 5'823 · 61'467 → 7'217 · 63'649 → 7'566 · 76'482 → 10'572 · 78'646 → 11'203 · 98'224 → 15'783 · 210'819 → 44'211 · 265'539 → 58'675
+- **ledig, 0 Kinder:** 13'940 → 20 · 16'269 → 89 · 19'311 → 301 · 21'640 → 533 · 23'971 → 806 · 26'187 → 1'020 · 30'597 → 1'367 · 35'007 → 2'022 · 43'827 → 3'629 · 54'853 → 5'823 · 61'467 → 7'217 · 98'224 → 15'783 · 210'819 → 44'211 · 265'539 → 58'675
 - **ledig, 1 Kind:** 6'440 → 20 · 29'713 → 20 · 31'917 → 221 · 38'533 → 732 · 42'943 → 958 · 51'763 → 1'633 · 56'149 → 2'183 · 58'287 → 2'486 · 68'982 → 4'152 · 71'146 → 4'546 · 86'374 → 7'612 · 97'249 → 9'967 · 119'001 → 15'412 · 148'599 → 22'419 · 185'079 → 31'510 · 258'039 → 51'028
 - **ledig, 2 Kinder:** 1'269 → 20 · 33'237 → 20 · 35'443 → 92 · 37'647 → 259 · 42'057 → 612 · 44'263 → 763 · 46'467 → 873 · 48'649 → 1'004 · 52'927 → 1'338 · 57'205 → 1'691 · 61'482 → 2'247 · 63'646 → 2'562 · 74'523 → 4'258 · 89'749 → 7'319 · 100'626 → 9'647 · 168'459 → 26'056 · 186'699 → 30'614 · 250'539 → 47'523
 - **ledig, 3 Kinder:** 1'471 → 20 · 38'967 → 20 · 41'149 → 138 · 47'565 → 663 · 51'843 → 898 · 53'982 → 1'043 · 60'497 → 1'549 · 62'673 → 1'780 · 67'023 → 2'334 · 77'899 → 4'031 · 80'074 → 4'410 · 95'301 → 7'475 · 106'239 → 9'817 · 151'839 → 20'747 · 188'319 → 29'717 · 243'039 → 44'045

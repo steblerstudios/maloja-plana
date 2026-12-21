@@ -1,4 +1,4 @@
-// Prämienverbilligung (IPV) Kanton Neuenburg — Klassen S1–S15, Jahr 2026 (K31).
+// Prämienverbilligung (IPV) Kanton Neuenburg — Klassen S1–S15, Jahre 2026 und 2027 (K31).
 // Auf dem gemeinsamen Rahmen (config/kantonsModell.js); Bauart einer Stufentabelle wie BE.
 //
 // Belege (an der Quelle gelesen 28.09.2026), Wortlaute in docs/sources/ipv-kantone-2026.md,
@@ -29,6 +29,31 @@
 //   [6] LAMal (SR 832.10), Fassung 01.07.2026 (Fedlex) — Art. 62 al. 2 lit. a: Wahlfranchise.
 //   [7] ne.ch, «Subsides assurance-maladie (LAMal) 2026 : Classifications et montants»
 //       (geändert 08.09.2026) — dieselben Beträge wie [3].
+//
+// Belege ANSPRUCHSJAHR 2027 (an der Quelle gelesen 29.11.2026, Downloads mit curl, PDFs mit pdftotext -layout):
+//   [8] Arrêté fixant les normes de classification et le montant des subsides en matière d'assurance-maladie
+//       obligatoire des soins pour l'année 2027, Conseil d'État, «Neuchâtel, le 11 novembre 2026», in Kraft
+//       1.1.2027 (Art. 26), hebt das Arrêté 2026 [1] auf (Art. 25). PDF https://www.ne.ch/sites/default/files/2026-11/ACE_Subsides_2027.pdf
+//       (erstellt 11.11.2026, 13 S., Textlayer). Art. 1 (Steuerveranlagung 2026) · Art. 3 («égal ou inférieur»)
+//       · Art. 5 (Kind 0–18) · Art. 7 (erwachsen ab Kalenderjahr der 26) · Art. 11 al. 1 («Subsides mensuels LAMal
+//       2027», Spalte «Adultes (dès 26 ans)» S1–S15: 639 / 607 / 542 / 478 / 413 / 349 / 291 / 233 / 182 / 125 /
+//       105 / 92 / 79 / 67 / 54; Spalte «Enfants (jusqu'à 18 ans)»: 166 in allen Klassen) · Art. 11 al. 2
+//       (Kürzung bei Wahlfranchise) · Art. 12 al. 1 lit. b (30 %, 4'000 / 2'000, höchstens 10'000) · Art. 16
+//       (15'000 + 3'000 je Kind) · Annexe «Pour un adulte seul avec et sans enfants» (Grenzen 0–10 Kinder,
+//       Zelle für Zelle dieselben wie 2026).
+//   [9] OCAB, «Règles et normes pour la fixation des subsides d'assurance-maladie 2027», Date de publication
+//       12 novembre 2026, Version 02, https://www.ne.ch/sites/default/files/2026-11/OCAB_R%C3%A8gles_et_normes_subsides_2027.pdf
+//       — dieselben Grenzen und Beträge wie [8]; Ziff. 2: «Les montants maximums des subsides pour l'année 2027
+//       incluent ceux définis dans l'Arrêté du Conseil d'État du 11 novembre 2026»; Rechenbeispiel Wahlfranchise
+//       mit «un subside mensuel de CHF 478.-» (= S4 Erwachsene).
+//   [10] ne.ch, «Subsides assurance-maladie (LAMal) 2027 : Classifications et montants selon le revenu
+//       déterminant» (gelesen 29.11.2026) — dieselben Beträge wie [8].
+//   [11] Rapport du Conseil d'État au Grand Conseil 26.016 vom 6. Juli 2026, Projet de décret «relatif à
+//       l'augmentation du financement des subsides … pour l'année 2027», Art. 2: «Lors de la fixation des subsides
+//       … pour l'année 2027, le Conseil d'État veille à maintenir l'intensité de l'aide» — 2027 gibt es also KEINEN
+//       eigenen ausserordentlichen Subside wie [2]; die Erhöhung steckt in den Beträgen des Arrêté [8] selbst
+//       (so auch [9] Ziff. 2). Darum 2027: `erwachseneZuschlag` überall 0. Der Décret 2026 [2] gilt nur «pour les
+//       mois de janvier à décembre 2026» (Art. 3 al. 1 [2]).
 //
 // 🛑 DER WIDERSPRUCH VOM 16.09.2026 IST AUFGELÖST — nicht durch eine Antwort, sondern durch eine
 // zweite Rechtsgrundlage (in der Fachprüfung vom 28.09.2026 bestätigt). Die Kantonsseite [7] nannte ab S3 höhere Beträge als [1] (Erwachsene S3
@@ -140,9 +165,43 @@ export const IPV_NE = {
   franchiseOrdentlich: 300,
 };
 
+// Werte 2027 aus [8]–[11]. Geändert haben die Beträge, das Basisjahr und der Zuschlag (2027 im Arrêté selbst);
+// Grenzen, Vermögensanteil und -abzüge, Mindesteinkommen und ordentliche Franchise nennt [8] unverändert.
+export const IPV_NE_2027 = {
+  ...IPV_NE,
+  jahr: 2027,
+  // [8] Art. 1: «sur la base des données disponibles résultant de leur taxation fiscale 2026».
+  basisjahr: 2026,
+  // [8] Art. 11 al. 1, Spalte «Adultes (dès 26 ans)», S1 … S15, CHF im Monat.
+  erwachsene: [639, 607, 542, 478, 413, 349, 291, 233, 182, 125, 105, 92, 79, 67, 54],
+  // Kein ausserordentlicher Subside 2027 neben dem Arrêté ([9] Ziff. 2, [11]).
+  erwachseneZuschlag: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+  // [8] Art. 11 al. 1, Spalte «Enfants (jusqu'à 18 ans)»: 166 in allen Klassen S1–S15 («104%» von 160).
+  kind: 166,
+  // Annexe [8] «Pour un adulte seul avec et sans enfants», 0–10 Kinder — dieselben Zahlen wie 2026.
+  grenzen: IPV_NE.grenzen,
+  // [8] Art. 12 al. 1 lit. b: «trente pour cent … après déduction de 4'000 francs pour une personne seule …
+  // et 2'000 francs par enfant mineur à charge, mais, par UER, au maximum 10'000 francs».
+  vermoegen: { anteil: 0.3, abzugAllein: 4000, abzugKind: 2000, abzugHoechstens: 10000 },
+  // [8] Art. 16 al. 1/3: «inférieur à 15'000 francs pour une personne seule», «augmentée de 3'000 francs par
+  // enfant mineur à charge».
+  revenuMinimum: { allein: 15000, jeKind: 3000 },
+  // [8] Art. 11 al. 1: «pour la franchise annuelle au sens de l'article 103, alinéa 1 de l'ordonnance sur
+  // l'assurance-maladie» — die ordentliche Franchise (300).
+  franchiseOrdentlich: 300,
+};
+
+// Werte je Anspruchsjahr, gewählt nach dem Kalenderjahr (Muster wie IPV_SZ_JAHRE). Fehlt ein Jahr, rechnet die
+// App nicht — der Jahres-Riegel. Für 2028 also wieder: erst eintragen, wenn das Arrêté 2028 publiziert ist.
+export const IPV_NE_JAHRE = { 2026: IPV_NE, 2027: IPV_NE_2027 };
+
+export function neWerte(jahr = new Date().getFullYear()) {
+  return IPV_NE_JAHRE[jahr] || null;
+}
+
 // Revenu déterminant [1] Art. 12 al. 1 aus einem revenu effectif und dem Vermögen.
-export function neRevenuDeterminant({ revenuEffectif, vermoegen, kinderZahl }) {
-  const v = IPV_NE.vermoegen;
+export function neRevenuDeterminant({ revenuEffectif, vermoegen, kinderZahl, werte = IPV_NE }) {
+  const v = werte.vermoegen;
   const abzug = Math.min(v.abzugHoechstens, v.abzugAllein + v.abzugKind * kinderZahl);
   return Math.max(0, revenuEffectif) + v.anteil * Math.max(0, Math.max(0, vermoegen) - abzug);
 }
@@ -151,8 +210,8 @@ export function neRevenuDeterminant({ revenuEffectif, vermoegen, kinderZahl }) {
 // EINSCHLIESSLICH: [1] Art. 3 al. 1 «égal ou inférieur aux revenus figurant dans l'annexe». Die
 // Seite [7] schreibt «jusqu'à 22'800» und dann «22'800 à 23'940» — die Nahtstelle selbst regelt
 // sie nicht anders; die App folgt dem Wortlaut des Erlasses.
-export function neKlasse(rd, kinderZahl) {
-  const g = IPV_NE.grenzen[kinderZahl];
+export function neKlasse(rd, kinderZahl, werte = IPV_NE) {
+  const g = werte.grenzen[kinderZahl];
   if (!g) return null;
   const i = g.findIndex((bis) => Math.max(0, rd) <= bis);
   return i === -1 ? null : i + 1;
@@ -161,10 +220,11 @@ export function neKlasse(rd, kinderZahl) {
 // Reine Rechnung. `kinderZahl` minderjährige Kinder, `rd` das revenu déterminant. Liefert
 // Monats- und Jahresbeträge, getrennt nach erwachsener Person und Kindern (der Deckel wirkt
 // nur auf die Prämie, die die App kennt), und die höchste Grenze des Haushalts.
-export function ipvNeuchatelRechnen({ kinderZahl, rd }) {
-  const p = IPV_NE;
+// `werte`: Datensatz des Anspruchsjahres (Vorgabe 2026).
+export function ipvNeuchatelRechnen({ kinderZahl, rd, werte = IPV_NE }) {
+  const p = werte;
   const grenze = p.grenzen[kinderZahl][p.grenzen[kinderZahl].length - 1];
-  const klasse = neKlasse(rd, kinderZahl);
+  const klasse = neKlasse(rd, kinderZahl, p);
   const betragErwachsen = (k) => p.erwachsene[k - 1] + p.erwachseneZuschlag[k - 1];
   const maximalMonat = betragErwachsen(1) + kinderZahl * p.kind;
   if (klasse === null) {
@@ -188,9 +248,13 @@ function franchiseBetrag(v) {
 export function ipvNeuchatel(data, hh, ipvData, youngAdultsCount, orientierung) {
   const b = data.basis || {};
   const f = data.finanzen || {};
-  const jahr = IPV_NE.jahr;
   // Die Klassen und Beträge setzt der Staatsrat jedes Jahr neu fest ([5] Art. 27), der Décret
-  // [2] gilt nur für 2026. Werte 2027 am 28.09.2026 nicht publiziert.
+  // [2] gilt nur für 2026. Anspruchsjahr = laufendes Kalenderjahr (neWerte); 2027 ist seit 29.11.2026
+  // eingetragen ([8]–[11]). Für ein Jahr ohne Eintrag lieber keine Zahl.
+  const p = neWerte();
+  if (!p) return orientierung('jahr');
+  const jahr = p.jahr;
+  // Zweite Sicherung, falls je ein Datensatz eines vergangenen Jahres hereingereicht wird.
   if (jahrVorbei(jahr)) return orientierung('jahr');
   // Paare und Konkubinat ([1] Art. 10 mit LHaCoPS art. 3 al. 1 lit. d) haben eigene Grenzen.
   if (mehrereErwachsene(hh, b)) return orientierung('haushalt');
@@ -213,7 +277,7 @@ export function ipvNeuchatel(data, hh, ipvData, youngAdultsCount, orientierung) 
   if (UEBER_18(kinderJahre)) return orientierung('haushalt');
   const kinderZahl = kinderJahre.length;
   // Die Annexe führt 0–10 Kinder.
-  if (!IPV_NE.grenzen[kinderZahl]) return orientierung('haushalt');
+  if (!p.grenzen[kinderZahl]) return orientierung('haushalt');
 
   if (rohesEinkommenJahr(f) < 0) return orientierung('einkommenNegativ');
   // revenu effectif [1] Art. 12 al. 1 lit. a: «sous seules déductions» von 6.4, 6.5, 6.7, 6.10 —
@@ -222,22 +286,22 @@ export function ipvNeuchatel(data, hh, ipvData, youngAdultsCount, orientierung) 
   const revenuEffectif = einkommenJahr(f, SAEULE_3A.voll);
   // [1] Art. 16: unter 15'000 (+3'000 je Kind) gilt man als nicht berechtigt — ausser auf Gesuch
   // beim GSR, das auch zu einer Einstufung führen kann. Keine Zahl, sondern der Weg.
-  if (revenuEffectif < IPV_NE.revenuMinimum.allein + IPV_NE.revenuMinimum.jeKind * kinderZahl) {
+  if (revenuEffectif < p.revenuMinimum.allein + p.revenuMinimum.jeKind * kinderZahl) {
     return orientierung('neRevenuMinimum');
   }
   // [1] Art. 11 al. 2 / [2] Art. 4 al. 2: Kürzung «dans la même mesure que les réductions
   // accordées par les assureurs» bei Wahlfranchise (LAMal Art. 62 al. 2 lit. a). Den Rabatt des
   // Versicherers kennt die App nicht; ohne erfasste Franchise weiss sie nicht einmal, ob er gilt.
-  if (franchiseBetrag(data.versicherungen?.franchise) !== IPV_NE.franchiseOrdentlich) return orientierung('neFranchise');
+  if (franchiseBetrag(data.versicherungen?.franchise) !== p.franchiseOrdentlich) return orientierung('neFranchise');
   // [4] Art. 14 al. 4 und [2] Art. 3 al. 2 / Art. 6 al. 1: höchstens die Prämie.
   const praemie = praemieJahr(data);
   if (praemieFehlt(praemie)) return orientierung('praemie');
 
   // Keine Vermögensgrenze — das Vermögen geht nur zu 30 % ins revenu déterminant ein.
-  const schwelle = IPV_NE.revenuMinimum.allein + IPV_NE.revenuMinimum.jeKind * kinderZahl;
-  const nahSchwelle = revenuEffectif < schwelle + IPV_NE.revenuMinimumBand;
-  const rd = neRevenuDeterminant({ revenuEffectif, vermoegen: vermoegenSumme(f), kinderZahl });
-  const r = ipvNeuchatelRechnen({ kinderZahl, rd });
+  const schwelle = p.revenuMinimum.allein + p.revenuMinimum.jeKind * kinderZahl;
+  const nahSchwelle = revenuEffectif < schwelle + p.revenuMinimumBand;
+  const rd = neRevenuDeterminant({ revenuEffectif, vermoegen: vermoegenSumme(f), kinderZahl, werte: p });
+  const r = ipvNeuchatelRechnen({ kinderZahl, rd, werte: p });
   const annual = deckelnProPerson(r.annual, r.erwachseneAnnual, praemie);
   const maxAnnual = deckelnProPerson(r.maximal, r.erwachseneMaximal, praemie);
   // Die oberste Grenze steht als Zahl in der Annexe [1] — sie darf angezeigt werden.
@@ -246,7 +310,7 @@ export function ipvNeuchatel(data, hh, ipvData, youngAdultsCount, orientierung) 
     canton: 'NE', cantonData, jahr, vorbehaltKey: 'ipv.vorbehaltNE',
     // Keine Prämienregion: eigener Satz statt des Aargauer `jahrOhneRegion`.
     extra: {
-      basisjahr: IPV_NE.basisjahr, jahrKey: 'ipv.jahrNE', klasse: r.klasse,
+      basisjahr: p.basisjahr, jahrKey: 'ipv.jahrNE', klasse: r.klasse,
       // Im Band kommt die Einstufung womöglich nicht automatisch ([1] Art. 16). Dann zieht
       // data/ipvAbzug.js nichts ab (Budget, KK-Last-Karte, Prämienbeleg), und die Leser nennen den
       // Grund — Muster wie die Anmeldefrist in LU/FR (Re-Review 28.09.2026).

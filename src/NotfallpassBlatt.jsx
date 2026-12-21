@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { ansichtIkon } from './config/ansichtenRegister.js';
 import { text, weight, space, radius, leading } from './config/tokens.js';
 import { AblaufContainer, AblaufStep, AblaufLink, AblaufFooter, ablaufStyles } from './AblaufSchale.jsx';
 import { getNotfallDossierPreview } from './dossierGenerator.js';
@@ -40,21 +41,21 @@ export const NotfallpassBlatt = ({ palette, t, data, chapters, onNavigate }) => 
   const s = {
     ...ablaufStyles(palette),
     hinweis: {
-      padding: '10px 14px', marginBottom: space.md + 'px', background: palette.up,
-      borderRadius: radius.sm, fontSize: text.sm, color: palette.mid, lineHeight: leading.relaxed,
+      padding: '12px 16px', marginBottom: space.md + 'px', background: palette.up,
+      borderRadius: radius.lg, fontSize: text.sm, color: palette.mid, lineHeight: leading.relaxed,
     },
     gruppe: { marginTop: space.md + 'px' },
     gruppeTitel: { fontSize: text.xs, color: palette.mid, margin: '0 0 ' + space.xs + 'px 0', fontWeight: weight.medium },
-    liste: { listStyle: 'none', margin: 0, padding: 0, border: '1px solid ' + palette.border, borderRadius: radius.sm, background: palette.surface },
-    zeile: { display: 'flex', alignItems: 'flex-start', gap: space.sm + 'px', padding: '10px 14px' },
+    liste: { listStyle: 'none', margin: 0, padding: 0, border: '1px solid ' + palette.border, borderRadius: radius.lg, background: palette.surface },
+    zeile: { display: 'flex', alignItems: 'flex-start', gap: space.sm + 'px', padding: '12px 16px' },
     zeileLinie: { borderTop: '1px solid ' + palette.border },
     feldText: { flex: 1, minWidth: 0 },
     label: { fontSize: text.xs, color: palette.mid, marginBottom: '2px' },
     wert: { fontSize: text.body, color: palette.text, fontWeight: weight.medium, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', userSelect: 'text' },
     offen: { fontSize: text.sm, color: palette.mid, fontStyle: 'italic' },
-    knopf: { ...knopfStil(palette, 'neben'), flexShrink: 0, minHeight: '44px', padding: '6px 12px' },
+    knopf: { ...knopfStil(palette, 'neben'), flexShrink: 0, minHeight: '44px', padding: '8px 12px' },
     knopfOk: { color: palette.sageDeep || palette.text },
-    schritte: { margin: space.sm + 'px 0 0 0', paddingLeft: '20px' },
+    schritte: { margin: space.sm + 'px 0 0 0', paddingLeft: '24px' },
     schritt: { marginBottom: space.sm + 'px', fontSize: text.sm, color: palette.text, lineHeight: leading.relaxed },
     link: { display: 'inline-block', marginTop: space.sm + 'px', fontSize: text.sm, color: palette.sandDeep, fontFamily: 'inherit' },
   };
@@ -86,7 +87,8 @@ export const NotfallpassBlatt = ({ palette, t, data, chapters, onNavigate }) => 
   return React.createElement(React.Fragment, null,
     onNavigate && React.createElement(Brotkrume, { palette, t, view: 'notfallpass', onNavigate }),
     React.createElement(AblaufContainer, {
-    palette, icon: 'notfall',
+    // Seiten-Zeichen aus dem Register (Icon-Plan, Bauplan B4): Arztkoffer + Notfall-Abzeichen.
+    palette, icon: ansichtIkon('notfallpass', 'herzPuls'),
     title: t('notfallpass.title'),
     intro: t('notfallpass.intro'),
   },

@@ -35,6 +35,17 @@
 //   Die RRB mit den Werten 2026 selbst sind nicht publiziert; die Zahlen stehen im Merkblatt der
 //   vollziehenden Kasse [3] und decken sich mit [4]. Ein Berechnungsbeispiel gibt es nicht.
 //
+// ⏳ 2027 geprüft am 29.11.2026: NICHT eingetragen, die Werte 2027 sind nicht publiziert.
+//    · SOVAR, Seite «Prämienverbilligung (IPV)» (https://www.sovar.ch/dienstleistungen/pr%C3%A4mienverbilligung-ipv),
+//      wörtlich: «Das Merkblatt mit weiteren Informationen zur Anspruchsberechtigung und zur Höhe der
+//      Prämienverbilligung 2027 wird voraussichtlich Anfang bis Mitte Dezember 2026 veröffentlicht.
+//      Dies erfolgt nach dem entsprechenden Beschluss des Regierungsrates.» Antragsfrist 2027 laut
+//      derselben Seite: 1. Dezember 2026 bis 31. März 2027.
+//    · …/Beitraege/Merkblatt-IPV-2027.pdf → HTTP 404 (Gegenprobe …-2099.pdf ebenfalls 404).
+//    · ar.clex.ch/api/de/texts_of_law/833.14 und 833.141: aktuelle Versionen 1156 / 1167 (2017), keine
+//      künftige Version.
+//    Wiedervorlage: Mitte Dezember 2026 (Merkblatt 2027 und Medienmitteilung des Regierungsrats).
+//
 // DAS MODELL IN EINEM SATZ
 // Die erwachsene Person erhält die Richtprämie 6'025.20 minus 46 % ihres Einkommens über dem
 // allgemeinen Lebensbedarf (20'670 allein, 31'005 + 2'000 je Kind mit Kindern); jedes Kind erhält

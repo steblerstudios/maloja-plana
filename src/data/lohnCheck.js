@@ -30,6 +30,24 @@ const MINDESTLOHN_JE_JAHR = {
     // 0.0 % betrug — richtiges Ergebnis, falsche Begründung. Also: jährlich prüfen.
     TI: { chfStunde: 20.00, indexiert: true },
   },
+  // Werte 2027, eingetragen 14.11.2026. Nur, was der Kanton selbst veröffentlicht hat:
+  //   GE 24.73 — ge.ch «Montant et calcul du salaire minimum»: «Il s'élèvera à 24.73 fr. en 2027»
+  //     (Conseil d'État, Communiqué hebdomadaire du 7 octobre 2026).
+  //   BS 22.50 — bs.ch Medienmitteilung WSU 26.10.2026: «Per 1. Januar 2027 beträgt der kantonale
+  //     Mindestlohn 22.50 Franken brutto pro Arbeitsstunde» (§ 3 Abs. 2 Mindestlohngesetz, Mischindex).
+  //   NE 21.52 — ne.ch, «Informations brèves de la séance du Conseil d'État du 25 novembre 2026»
+  //     (publiziert 26.11.2026, abgerufen 29.11.2026), «Salaire minimum 2027»: «Dès le 1er janvier 2027,
+  //     le salaire minimum de base s'élèvera à 21.52 francs/heure» (Landwirtschaft/Wein-/Gartenbau
+  //     18.30 nach RSalMin Art. 4 und 5 — hier nicht abgebildet, wie 2026).
+  //     https://www.ne.ch/communiques-de-presse/informations-breves-de-la-seance-du-conseil-detat-du-25-novembre-2026
+  // Noch nicht veröffentlicht (gemessen 29.11.2026): TI (neues Gesetz 2027, Decreto esecutivo mit den
+  // Beträgen nicht gefunden — Medien nennen nur eine Spanne 20.50–21.00), JU (keine Anpassung 2027
+  // gefunden). Für sie greift ab 1.1.2027 der Jahres-Riegel. LOHNCHECK_DATA_VERSION bleibt darum 2026.
+  2027: {
+    GE: { chfStunde: 24.73, indexiert: true },
+    NE: { chfStunde: 21.52, indexiert: true },
+    BS: { chfStunde: 22.50, indexiert: true },
+  },
 };
 
 const KANTONE_MIT_MINDESTLOHN = [...new Set(Object.values(MINDESTLOHN_JE_JAHR).flatMap((j) => Object.keys(j)))];
@@ -112,10 +130,31 @@ function nichtBelegt(kanton, ml, heute) {
 // er würde Leute beschuldigen, die korrekt zahlen. Der Befund selbst formuliert darum
 // vorsichtig und nennt die Ausnahmen (`lohnCheck.ausnahmen`).
 //
+// Nachtrag Kapitel 5 (10.11.2026), am Volltext gelesen: Die Ausnahmen sind NICHT in allen fünf Kantonen gleich.
+//  · BS MiLoG § 2 Abs. 2 (SG 812.200, Stand 1.7.2022): Praktika bis 6 (bzw. 12) Monate, unter 18 NUR Schülerinnen und
+//    Schüler im Ferienjob, Lernende, Familienmitglieder, Au-pairs, Abruf bis 70 Std./Jahr, Integrationsprogramme,
+//    allgemeinverbindlicher GAV/NAV mit Mindestlöhnen, Arbeit überwiegend im Ausland.
+//  · NE LEmpl (RSN 813.10, État au 1.1.2026): Art. 32cbis nimmt nur Kleinstlöhne ohne AHV-Pflicht aus; Art. 32c lässt
+//    den Staatsrat Ausnahmen «dans un contexte de formation ou d'intégration professionnelle» festlegen — dieser
+//    Erlass ist NICHT gelesen (in RSN 813.100–813.110 nicht gefunden).
+//    ⟨Nachtrag 29.11.2026⟩ Auch NE hat einen tieferen Satz: Landwirtschaft, Wein- und Gartenbau «conformément aux
+//    art. 4 et 5 du RSalMin» 18.30 Fr./Std. ab 1.1.2027 (ne.ch, Informations brèves du Conseil d'État du
+//    25.11.2026). Der Code kennt wie bei GE nur den allgemeinen Satz; `lohnCheck.ausnahmen` nennt «tiefere Sätze,
+//    etwa in der Landwirtschaft». Das RSalMin selbst ist nicht gelesen.
+// Darum sagt `lohnCheck.ausnahmen` seither nur noch: jeder Kanton legt die Ausnahmen selbst fest, mit Beispielen.
+//
 // Zum Wieder-Einschalten nötig: Sektor + Status erfassen (Lehre/Praktikum/unter 18/GAV/
 // Landwirtschaft/Ferienjob), GE-Sätze differenzieren, je Satz ein amtlicher Beleg.
 // Dann hier auf `true` — der Brief-Code selbst ist gebaut, geprüft und getestet.
 export const WAGECLAIM_BEREIT = false;
+
+// Kapitel 3 F1 (09.11.2026): Der kantonale Mindestlohn gilt am ARBEITSORT, nicht am Wohnort (bs.ch:
+// «gewöhnlicher Arbeitsort im Kanton»; ge.ch, ne.ch gleich). Erfasst ist er im Feld finanzen.workCanton;
+// leer = Annahme Wohnkanton, und die Ansicht sagt das.
+export function arbeitsKanton(allData) {
+  const w = allData?.finanzen?.workCanton;
+  return { kanton: w || allData?.basis?.canton || null, angenommen: !w };
+}
 
 export function kantonHatMindestlohn(kanton) {
   return KANTONE_MIT_MINDESTLOHN.includes(kanton);

@@ -21,7 +21,7 @@ import { NotfallDossier } from './NotfallDossier.jsx';
 export const DRUCK_WAHLEN = [
   { key: 'alles', label: 'unterlagen.drucken.alles', dossier: 'unterlagen.dossier.lebensmappe.title', icon: 'home' },
   { key: 'amt', label: 'unterlagen.drucken.amt', dossier: 'unterlagen.dossier.behoerden.title', icon: 'legal' },
-  { key: 'notfall', label: 'unterlagen.drucken.notfall', dossier: 'unterlagen.dossier.notfall.title', icon: 'notfall' },
+  { key: 'notfall', label: 'unterlagen.drucken.notfall', dossier: 'unterlagen.dossier.notfall.title', icon: 'herzPuls' },
 ];
 
 // Unbekannte oder fehlende Wahl → «Alles».
@@ -41,7 +41,7 @@ export const UnterlagenDrucken = ({ palette, t, data, chapters, documents, onNav
         display: 'flex', alignItems: 'center', gap: '12px', minHeight: '44px', boxSizing: 'border-box',
         ...auswahlRahmen(an, palette, 10, 14), marginBottom: space.sm + 'px', cursor: 'pointer',
         background: an ? palette.sage + '22' : palette.up, color: palette.text,
-        borderRadius: radius.sm,
+        borderRadius: radius.md,
       },
     },
       React.createElement('input', {
@@ -59,7 +59,7 @@ export const UnterlagenDrucken = ({ palette, t, data, chapters, documents, onNav
 
   return React.createElement('div', { style: { maxWidth: '520px' } },
     React.createElement(Brotkrume, { palette, t, view: 'drucken', onNavigate }),
-    React.createElement(PageTitle, { palette, icon: React.createElement(Icon, { name: 'documents', size: 22 }), style: { marginBottom: space.sm + 'px' } }, t('unterlagen.drucken.title')),
+    React.createElement(PageTitle, { palette, icon: React.createElement(Icon, { name: 'drucker', size: 22 }), style: { marginBottom: space.sm + 'px' } }, t('unterlagen.drucken.title')),
     React.createElement('p', { style: { fontSize: text.sm, color: palette.mid, lineHeight: leading.normal, margin: '0 0 ' + space.md + 'px' } }, t('unterlagen.drucken.beschreibung')),
 
     React.createElement('div', { role: 'radiogroup', 'aria-labelledby': 'mp-drucken-legende', style: { marginBottom: space.lg + 'px' } },

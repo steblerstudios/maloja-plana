@@ -8,7 +8,9 @@ import path from 'node:path';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { ChapterViewComplete } from '../ChapterView.jsx';
-import { NotfallImKapitel, NotfallErnstfallKnopf, NOTFALL_ANKER, knopfRot, NOTFALL_ANGABEN, SCENARIOS, bereitschaft, vorsorgeGeregelt } from '../components/NotfallImKapitel.jsx';
+import { NotfallImKapitel, NotfallErnstfallKnopf, NOTFALL_ANKER, knopfRot, HILFE_IN_DER_KRISE } from '../components/NotfallImKapitel.jsx';
+import { NOTFALL_ANGABEN, SCENARIOS, bereitschaft, vorsorgeGeregelt, VORSORGE } from '../bereiche/notfall/notfall.js';
+import { VALID_VIEWS, UMLEITUNGEN } from '../utils/hashRouter.js';
 import { getChapters, LIGHT_PALETTE } from '../config/constants.js';
 import { stufen } from '../config/brotkrumePfade.js';
 import { feldHatWert } from '../utils/vollstaendigkeit.js';
@@ -32,7 +34,8 @@ const ort = (allData = DEMO_DATA, extra = {}) => renderToStaticMarkup(React.crea
 }));
 // Maria ohne Medikament: so stand das Beispiel bis F7-K6-2 (27.10.2026). Bleibt für die Wege, die ein fehlendes
 // Medikament zeigen — das Beispiel selbst hat seither «Euthyrox 50 µg».
-const OHNE_MEDI = { ...DEMO_DATA, notfall: { ...DEMO_DATA.notfall, medicationsList: [] } };
+// chronicDiseases leer: Maria hat seit 19.11.2026 einen Eintrag, der Fall «nicht erfasst» wird hier gebaut.
+const OHNE_MEDI = { ...DEMO_DATA, notfall: { ...DEMO_DATA.notfall, medicationsList: [], chronicDiseases: '' } };
 const QUELLE = (datei) => fs.readFileSync(path.resolve(__dirname, '..', datei), 'utf8');
 
 describe('Bereit für den Ernstfall', () => {
@@ -121,7 +124,9 @@ describe('Im Ernstfall', () => {
     expect(ort()).toContain('href="tel:+41796543210"');
     expect(nurText(ort())).toContain('Peter Muster anrufen');
     const ohne = { ...DEMO_DATA, notfall: { ...DEMO_DATA.notfall, emergencyPhone: '' } };
-    expect(ort(ohne)).not.toContain('tel:');
+    // Seit Lebenslagen C1+C2 (07.11.2026) stehen 143 und 147 immer als tel:-Link da — geprüft wird der Kontakt-Link.
+    expect(ort(ohne)).not.toContain('data-teil="notfall-anrufen"');
+    expect(ort(ohne)).not.toContain('Peter Muster anrufen');
   });
 });
 
@@ -130,9 +135,11 @@ describe('Unterlagen und Vorsorge', () => {
     const text = nurText(ort());
     for (const s of ['Ihre Notfall-Unterlagen', 'Notfallkarte Am Telefon vorlesen', 'Notfallpass Auf den Sperrbildschirm', 'Notfall-Dossier Für Helfende', 'Portemonnaie-Karte Zum Drucken']) expect(text).toContain(s);
   });
-  it('Vorsorge: Maria hat 1 von 4 geregelt, offene führen zum Werkzeug', () => {
+  // Seit Lebenslagen C3 (07.11.2026) fünf Kacheln: das Testament (Feld im Kapitel Behörden, Maria: «Nein»).
+  it('Vorsorge: Maria hat 1 von 5 geregelt, offene führen zum Werkzeug', () => {
     const text = nurText(ort());
-    expect(text).toContain('1 von 4 geregelt.');
+    expect(text).toContain('1 von 5 geregelt.');
+    expect(text).toContain('Testament Nein nachlesen ›');
     expect(text).toContain('Organspende Zustimmung');
     expect(text).toContain('Patientenverfügung Noch nicht erstellen ›');
     expect(text).toContain('Bestattungswünsche Noch nicht festhalten ›');
@@ -142,6 +149,11 @@ describe('Unterlagen und Vorsorge', () => {
     expect(vorsorgeGeregelt({ organDonor: 'undecided' }, 'organDonor')).toBe(false);
     expect(vorsorgeGeregelt({ patientenverfuegung: 'no' }, 'patientenverfuegung')).toBe(false);
     expect(vorsorgeGeregelt({ patientenverfuegung: 'yes' }, 'patientenverfuegung')).toBe(true);
+    // Testament: errichtet (eigenhändig oder öffentlich), nicht «Nein» oder «In Bearbeitung».
+    expect(vorsorgeGeregelt({ willMade: 'handwritten' }, 'willMade')).toBe(true);
+    expect(vorsorgeGeregelt({ willMade: 'public' }, 'willMade')).toBe(true);
+    expect(vorsorgeGeregelt({ willMade: 'no' }, 'willMade')).toBe(false);
+    expect(vorsorgeGeregelt({ willMade: 'inProgress' }, 'willMade')).toBe(false);
   });
 });
 
@@ -163,7 +175,7 @@ describe('Barrierefreiheit (A11y-Prüfung 25.10.2026)', () => {
 describe('Im Kapitel', () => {
   it('Zusammenfassung mit Blutgruppe und Allergien, vor dem Ernstfall', () => {
     const text = nurText(kapitelHtml());
-    expect(text).toContain('Ein Hausarzt ist eingetragen. Blutgruppe A+. Allergien: Penicillin.');
+    expect(text).toContain('Die Hausarztpraxis ist eingetragen. Blutgruppe A+. Allergien: Penicillin.');
     expect(text.indexOf('Allergien: Penicillin.')).toBeLessThan(text.indexOf('Im Ernstfall: Notfallkarte öffnen'));
   });
   // Muster M2 (25.10.2026): «x von n» am Abschnitt, das Übrige in EINER leisen Zeile «Nicht erfasst: …».
@@ -242,6 +254,94 @@ describe('Namen, Wege, Suche', () => {
       for (const k of schluessel) expect(blatt(sprache.notfallKapitel, k), k).toBeTruthy();
       expect(blatt(sprache, 'mirror.notfall.blutgruppe')).toBeTruthy();
       expect(blatt(sprache, 'mirror.notfall.allergien')).toBeTruthy();
+    }
+  });
+});
+
+// Lebenslagen C1+C2 (Entscheid Stebler Studios 07.11.2026, «A, so bauen»): Hilfe bei seelischer Krise und Gewalt
+// im Teil «Im Ernstfall» — dieselben vier Einträge wie in «Offizielle Links» → Beratung, nichts Neues, nichts gespeichert.
+describe('Notfall: Hilfe in einer Krise oder bei Gewalt', () => {
+  const krise = (html) => (html.match(/<section data-teil="notfall-krise"[\s\S]*?<\/section>/) || [''])[0];
+
+  it('steht immer da, auch ohne Angaben, mit den vier Einträgen aus «Offizielle Links»', () => {
+    for (const daten of [DEMO_DATA, {}]) {
+      const teil = krise(ort(daten));
+      expect(teil, 'Abschnitt fehlt').not.toBe('');
+      expect(nurText(teil)).toContain(t('notfallKapitel.krisenTitel'));
+      for (const k of HILFE_IN_DER_KRISE) {
+        const e = t('legal.resources.' + k);
+        expect(teil, k).toContain(`href="${e.url}"`);
+        expect(nurText(teil), k).toContain(e.name);
+      }
+    }
+  });
+
+  it('143 und 147 rufen direkt an; Opferhilfe und Frauenhaus öffnen im neuen Tab', () => {
+    const teil = krise(ort());
+    expect(teil).toContain('href="tel:143"');
+    expect(teil).toContain('href="tel:147"');
+    expect((teil.match(/target="_blank"/g) || []).length).toBe(2);
+  });
+
+  it('steht im Teil «Im Ernstfall», vor «Bereit für den Ernstfall»', () => {
+    const html = ort();
+    expect(html.indexOf('data-teil="notfall-krise"')).toBeGreaterThan(html.indexOf('data-teil="notfall-ernstfall"'));
+    expect(html.indexOf('data-teil="notfall-krise"')).toBeLessThan(html.indexOf('data-teil="notfall-bereit"'));
+  });
+
+  it('speichert nichts: kein Knopf, kein Formular, kein onUpdate im Abschnitt', () => {
+    const teil = krise(ort());
+    expect(teil).not.toMatch(/<button|<input|<select|<form/);
+  });
+
+  it('die Suche findet den Notfall über Krise und Gewalt', () => {
+    const reg = fs.readFileSync(path.resolve(__dirname, '..', 'config', 'ansichtenRegister.js'), 'utf8');
+    const zeile = reg.split('\n').findIndex((z) => z.includes("view: 'notfalleinstieg'"));
+    const block = reg.split('\n').slice(zeile, zeile + 4).join('\n');
+    for (const w of ['krise', 'gewalt', 'opferhilfe', 'frauenhaus', 'dargebotene hand']) expect(block, w).toContain(`'${w}'`);
+  });
+
+  it('der Titel steht in allen fünf Sprachen', () => {
+    for (const l of [de, fr, it_, en, rm]) expect(typeof l.notfallKapitel.krisenTitel, 'krisenTitel').toBe('string');
+  });
+});
+
+// Lebenslagen C3 (Entscheid Stebler Studios 07.11.2026, «Ja, A bauen»): das Testament als fünfte Kachel im Block
+// Vorsorge. Das Feld bleibt im Kapitel Behörden gespeichert; die Kachel führt zu Schritt 6 im Ablauf VA & PV.
+describe('Vorsorge: Testament', () => {
+  const kachel = (html) => (html.match(/<button[^>]*data-vorsorge="willMade"[\s\S]*?<\/button>|<div[^>]*data-vorsorge="willMade"[\s\S]*?<\/div>/) || [''])[0];
+
+  it('liest das Feld im Kapitel Behörden, nicht im Notfall', () => {
+    const v = VORSORGE.find((x) => x.k === 'willMade');
+    expect(v).toMatchObject({ kapitel: 'behoerden', weg: 'testament', wegKey: 'notfallKapitel.nachlesen' });
+    const mit = { ...DEMO_DATA, behoerden: { ...DEMO_DATA.behoerden, willMade: 'handwritten' } };
+    expect(nurText(ort(mit))).toContain('2 von 5 geregelt.');
+    expect(nurText(ort(mit))).toContain('Testament Ja, eigenhändig');
+  });
+
+  it('offen: ein Knopf zum Testament-Schritt; geregelt: kein Knopf', () => {
+    expect(kachel(ort())).toMatch(/^<button/);
+    expect(nurText(kachel(ort()))).toContain('nachlesen ›');
+    const mit = { ...DEMO_DATA, behoerden: { ...DEMO_DATA.behoerden, willMade: 'public' } };
+    expect(kachel(ort(mit))).toMatch(/^<div/);
+  });
+
+  it('«testament» leitet zu Schritt 6 im Ablauf «Vorsorgeauftrag und Patientenverfügung», die Sprungmarke steht dort', () => {
+    expect(VALID_VIEWS.has('testament')).toBe(true);
+    expect(UMLEITUNGEN.testament).toEqual({ view: 'vorsorgeauftrag', chapterIndex: null, anker: 'mp-testament' });
+    const va = QUELLE('Vorsorgeauftrag.jsx');
+    const marke = va.indexOf("id: 'mp-testament'");
+    expect(marke).toBeGreaterThan(-1);
+    expect(va.indexOf("t('vorsorgeauftrag.step6Title')")).toBeGreaterThan(marke);
+  });
+
+  it('die Antworten sagen dasselbe wie der Ablauf: eigenhändig, öffentlich beurkundet', () => {
+    expect(t('chapters.behoerden.fields.willMade.options.handwritten')).toBe('Ja, eigenhändig');
+    expect(t('chapters.behoerden.fields.willMade.options.public')).toBe('Ja, öffentlich beurkundet');
+    expect(fr.chapters.behoerden.fields.willMade.options.public).toBe('Oui, par acte public');
+    for (const l of [de, fr, it_, en, rm]) {
+      expect(typeof l.notfallKapitel.vorsorge.willMade, 'Kachelname').toBe('string');
+      expect(typeof l.notfallKapitel.nachlesen, 'nachlesen').toBe('string');
     }
   });
 });

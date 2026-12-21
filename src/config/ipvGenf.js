@@ -1,4 +1,4 @@
-// Prämienverbilligung (IPV) Kanton Genf — «subsides d'assurance-maladie», Jahr 2026 (K31).
+// Prämienverbilligung (IPV) Kanton Genf — «subsides d'assurance-maladie», Jahre 2026 und 2027 (K31).
 // Sechster Kanton auf dem gemeinsamen Rahmen (config/kantonsModell.js), Bauart wie BE: eine
 // amtliche Gruppentabelle mit festen Monatsbeträgen, nicht eine Formel.
 //
@@ -56,6 +56,30 @@
 //       2024 /15)», Antrag per Brief vor dem 30. November 2026.
 //   (Nummerierung wie die Quellenliste im Quellenblatt docs/sources/ipv-kantone-2026.md, Abschnitt GE —
 //   angeglichen 28.09.2026: vorher hiess hier das Communiqué [6] und die Unterseiten hingen an [5].)
+//
+// Belege ANSPRUCHSJAHR 2027 (an der Quelle gelesen 29.11.2026, Downloads mit curl, PDFs mit pdftotext -layout):
+//   [11] «Barèmes et catégories 2027 pour les subsides d'assurance-maladie», Département de la cohésion sociale,
+//        Service de l'assurance maladie, Date de publication 26 octobre 2026,
+//        https://www.ge.ch/document/baremes-categories-2027-subsides-assurance-maladie — PDF
+//        https://www.ge.ch/document/45327/telecharger («BAREME_2027_INTERNET - Indexé.xlsx», erstellt 28.10.2026,
+//        eine Seite, Textlayer). «Catégorie des subsides 2027»: Adulte 363 / 306 / 250 / 204 / 170 / 125 / 91 / 57 ·
+//        Jeune Adulte 242 (Gruppen 1–8) / 111 (Gruppe 9) · Enfant 137 (Gruppen 1–8) / 69 (Gruppe 9). Die Grenzen
+//        («Barème 2027 pour personnes seules avec ou sans charges légales», «… pour un couple …») sind Zelle für Zelle
+//        dieselben wie 2026 [1] (maschinell verglichen); Gruppe 9 bis 151'000 / 157'000 / 163'000 / 169'000.
+//   [12] «Communiqué hebdomadaire du Conseil d'Etat du 18 novembre 2026», «Indexation des subsides d'assurance-
+//        maladie pour 2027», https://www.ge.ch/document/45433/telecharger: «pour les adultes: 13,2% · pour les jeunes
+//        adultes: 10,4% · pour les enfants mineurs: 14,9%», Basis «prime moyenne 2024», «arrondis au franc supérieur»,
+//        Tabelle 320 → 363 … 50 → 57, Gruppe 9 100 → 111 (jeunes adultes) und 60 → 69 (enfants mineurs). Der
+//        Kinderbetrag der Gruppen 1–8 (137) steht nur im Barème [11] (Art. 22 Abs. 2 lit. a [2], keine Indexierung).
+//   [13] ge.ch, «Demander un subside d'assurance-maladie 2027» (https://www.ge.ch/demander-subside-assurance-maladie-2027,
+//        Dernière mise à jour 26 octobre 2026) mit den Unterseiten «Jeunes adultes (naissance entre 2002 et 2008)»
+//        (27.10.2026), «Revenus 2025 (RDU 2027) particulièrement bas» (26.10.2026: «Personne seule 15'000 francs ·
+//        … avec 1 enfant 18'000 … 4 enfants 27'000 · Couple seul sans enfant 20'000 …», «avant le 30 novembre 2027»)
+//        und «Revenu brut sup. à 200'000 ou fortune brute sup. à 250'000» (26.10.2026: «Revenu déterminant 2027 =
+//        (revenu brut 2025 * 0.95) + (fortune brute 2025 /15)», «avant le 30 novembre 2027»). Grundlage 2027 ist
+//        also der RDU aus dem Jahr 2025 (Abstand 2, wie 2026).
+//   Unverändertes Dauerrecht (nicht jährlich festgesetzt): LaLAMal [2], RaLAMal [3], LRDU [4] (1/15 des Vermögens),
+//   LIPP Art. 29 Abs. 2 [7] (Berufskosten-Pauschale).
 //
 // DAS MODELL IN EINEM SATZ
 // Der Kanton ordnet den Haushalt nach seinem RDU (revenu déterminant unifié: Einkommen plus ein
@@ -215,10 +239,34 @@ export const IPV_GE = {
   basisjahrAbstand: 2,
 };
 
+// Werte 2027 aus [11]–[13]. Geändert haben nur die Beträge und die Jahrgänge der jungen Erwachsenen;
+// Grenzen, Gruppe 9, Untergrenzen, Vermögensgrenze und Frist nennen [11]/[13] für 2027 unverändert.
+export const IPV_GE_2027 = {
+  ...IPV_GE,
+  jahr: 2027,
+  // [11] «Catégorie des subsides 2027», Zeile «Adulte», Gruppen 1–8 (= [12], Gesetzesbetrag × 1,132, aufgerundet).
+  erwachsene: [363, 306, 250, 204, 170, 125, 91, 57],
+  // [12]: «pour les adultes: 13,2% · pour les jeunes adultes: 10,4% · pour les enfants mineurs: 14,9%».
+  indexierung: { erwachsene: 0.132, jungeErwachsene: 0.104, kinder: 0.149 },
+  // [11] Zeile «Enfant»: 137 in den Gruppen 1–8, 69 in Gruppe 9 (= [12]: 60 × 1,149 = 68.94 → 69).
+  kind: { gruppe1bis8: 137, gruppe9: 69 },
+  // [11] Zeile «Jeune Adulte»: 242 / 111; [13]: «personnes adultes nées entre 2002 et 2008». NICHT gebaut.
+  jungeErwachsene: { gruppe1bis8: 242, gruppe9: 111, jahrgaenge: [2002, 2008] },
+};
+
+// Werte je Anspruchsjahr, gewählt nach dem Kalenderjahr (Muster wie IPV_SZ_JAHRE). Fehlt ein Jahr, rechnet die
+// App nicht — der Jahres-Riegel. Für 2028 also wieder: erst eintragen, wenn Barème und Arrêté publiziert sind.
+export const IPV_GE_JAHRE = { 2026: IPV_GE, 2027: IPV_GE_2027 };
+
+export function geWerte(jahr = new Date().getFullYear()) {
+  return IPV_GE_JAHRE[jahr] || null;
+}
+
 // Die Grenzen des Haushalts. Ohne Kinder die Spalte «assuré seul»; mit Kindern die Spalte
 // «couple» (Art. 21 Abs. 4 [2]) plus 6'000 je Kind (Abs. 2). Gruppe 9 gibt es nur mit Kindern.
-export function geGrenzen(kinderZahl) {
-  const p = IPV_GE;
+// `werte`: Datensatz des Anspruchsjahres (Vorgabe 2026).
+export function geGrenzen(kinderZahl, werte = IPV_GE) {
+  const p = werte;
   if (kinderZahl <= 0) return { gruppen: p.grenzen.allein, gruppe9: null };
   const zuschlag = p.jeUnterhaltspflicht * kinderZahl;
   return {
@@ -231,11 +279,11 @@ export function geGrenzen(kinderZahl) {
 // `kinderZahl` = minderjährige Kinder. Liefert Monats- und Jahresbeträge, den Anteil der
 // erwachsenen Person getrennt (nur er wird auf ihre Prämie gedeckelt) und die letzte Grenze, bis
 // zu der überhaupt etwas gezahlt wird (die Anzeige nennt sie als Einkommensgrenze).
-export function ipvGenfRechnen({ rdu, kinderZahl = 0 }) {
-  const p = IPV_GE;
+export function ipvGenfRechnen({ rdu, kinderZahl = 0, werte = IPV_GE }) {
+  const p = werte;
   // RaLAMal Art. 9A [3]: ein negativer RDU «est considéré comme équivalent à zéro».
   const rdu0 = Math.max(0, rdu);
-  const { gruppen, gruppe9 } = geGrenzen(kinderZahl);
+  const { gruppen, gruppe9 } = geGrenzen(kinderZahl, p);
   const grenze = gruppe9 ?? gruppen[gruppen.length - 1];
   const idx = gruppen.findIndex((g) => rdu0 <= g);
   const gruppe = idx >= 0 ? idx + 1 : (gruppe9 !== null && rdu0 <= gruppe9 ? 9 : null);
@@ -261,8 +309,8 @@ export function ipvGenfRechnen({ rdu, kinderZahl = 0 }) {
 // ist damit beantwortet (FRAGEN-AN-DIE-AEMTER.md, damals Frage 8.2, heute § 15). Folge der alten Lesart: RDU
 // 18'000–22'999 bekam «nur auf Antrag» und nach dem 30.11. «tritt nicht ein» — falsch für genau
 // diese Gruppe. Die zwei Lesarten `vorsichtig`/`sicher` sind weg.⟩
-export function geAntragUnter(kinderZahl) {
-  const p = IPV_GE.antragUnter;
+export function geAntragUnter(kinderZahl, werte = IPV_GE) {
+  const p = werte.antragUnter;
   return p.allein + p.jeUnterhaltspflicht * kinderZahl;
 }
 
@@ -295,10 +343,13 @@ export function geRdu({ netto, erwerb, vermoegen = 0 }) {
 export function ipvGenf(data, hh, ipvData, youngAdultsCount, orientierung) {
   const b = data.basis || {};
   const f = data.finanzen || {};
-  const jahr = IPV_GE.jahr;
-  // Das Barème gilt je Anspruchsjahr (Indexierung per Arrêté, Art. 9B [3]). Ab dem 01.01. des
-  // Folgejahres lieber keine Zahl als eine aus den alten Beträgen; das Barème 2027 war am
-  // 28.09.2026 nicht publiziert.
+  // Das Barème gilt je Anspruchsjahr (Indexierung per Arrêté, Art. 9B [3]). Anspruchsjahr = laufendes
+  // Kalenderjahr (geWerte); 2027 ist seit 29.11.2026 eingetragen ([11]–[13]). Für ein Jahr ohne Eintrag lieber
+  // keine Zahl als eine aus den alten Beträgen.
+  const p = geWerte();
+  if (!p) return orientierung('jahr');
+  const jahr = p.jahr;
+  // Zweite Sicherung, falls je ein Datensatz eines vergangenen Jahres hereingereicht wird.
   if (jahrVorbei(jahr)) return orientierung('jahr');
   // Art. 9 [3]: die RDU von Ehegatten, eingetragenen Partnern und Konkubinatspaaren mit gemeinsamem
   // Kind werden addiert — das zweite Einkommen kennt die App nicht (siehe Kopf).
@@ -327,7 +378,7 @@ export function ipvGenf(data, hh, ipvData, youngAdultsCount, orientierung) {
   if (UEBER_18(kinderJahre)) return orientierung('geJungeErwachsene');
 
   const kinderZahl = kinderJahre.length;
-  const basisjahr = jahr - IPV_GE.basisjahrAbstand;
+  const basisjahr = jahr - p.basisjahrAbstand;
   // Art. 13C [3]: ein Kind, das nach dem Bemessungsjahr dazukam, kennt die Veranlagung nicht — der
   // Kanton berücksichtigt es nur auf schriftlichen Antrag. Datiert: Jahrgang nach dem Basisjahr;
   // undatiert: eingetipptes Alter 1 (0 heisst «nicht erfasst», siehe kinderAlter). Die Zahl wird
@@ -339,7 +390,7 @@ export function ipvGenf(data, hh, ipvData, youngAdultsCount, orientierung) {
   // Art. 10 Abs. 1 [3]: über 250'000 Bruttovermögen vermutet der Kanton «nicht bescheiden» — kein
   // Ausschluss, aber nur auf begründeten Antrag mit Nachweis (Art. 23 Abs. 5 [2]). Die App kennt
   // nur die erfassten Posten, nicht das steuerliche Bruttovermögen — darum ein eigener Grund.
-  if (vermoegen > IPV_GE.vermoegenBruttoGrenze) return orientierung('vermoegenAntragGE');
+  if (vermoegen > p.vermoegenBruttoGrenze) return orientierung('vermoegenAntragGE');
   // Wohneigentum zählt zum Bruttovermögen (Steuerwert, ohne Hypothek) — siehe Kopf. Keine Zahl.
   if (hatWohneigentum(data.wohnen)) return orientierung('wohneigentumGE');
   // Ein negatives Einkommen ist ein Vertipper, kein Einkommen (BE, Fachprüfung 23.09.2026). Art. 9A
@@ -362,16 +413,16 @@ export function ipvGenf(data, hh, ipvData, youngAdultsCount, orientierung) {
     erwerb: unselbstaendig ? Number(f.monthlyIncome || 0) * hauptlohnMonate(f.dreizehnter) : 0,
     vermoegen,
   });
-  const r = ipvGenfRechnen({ rdu, kinderZahl });
+  const r = ipvGenfRechnen({ rdu, kinderZahl, werte: p });
 
   // Art. 10 Abs. 4–6 [3]: unter der RDU-Untergrenze prüft der Kanton nicht automatisch — Antrag
   // mit Nachweis, vor dem 30. November (Art. 10A [3]), sonst kein Eintreten. Genau die ärmste
   // Gruppe; wer sich hier auf «automatisch» verlässt, verliert den ganzen Jahresanspruch.
-  const antragGrenze = geAntragUnter(kinderZahl);
+  const antragGrenze = geAntragUnter(kinderZahl, p);
   const antragWegenRdu = rdu < antragGrenze;
   // Antrag nötig: wegen des RDU oder wegen eines Kindes nach dem Bemessungsjahr (Art. 13C [3]).
   const antragNoetig = antragWegenRdu || kindNachBasisjahr;
-  const frist = new Date(`${jahr}-${String(IPV_GE.antragsfrist.monat).padStart(2, '0')}-${IPV_GE.antragsfrist.tag}T00:00:00`);
+  const frist = new Date(`${jahr}-${String(p.antragsfrist.monat).padStart(2, '0')}-${p.antragsfrist.tag}T00:00:00`);
   // «avant le 30 novembre»: am 30. selbst ist es zu spät.
   const fristVorbei = new Date() >= frist;
 
@@ -383,7 +434,7 @@ export function ipvGenf(data, hh, ipvData, youngAdultsCount, orientierung) {
   // Als «Max. Einkommen» steht die Grenze für die ERWACHSENE Person (Gruppe 8) — mit Kindern reicht
   // Gruppe 9 weiter, aber nur für den Kinderbeitrag; das sagt `geNurKinder` dazu. (Fachprüfung
   // 28.09.2026: vorher stand bei Alleinerziehenden 151'000, die Grenze nur des Kinderbeitrags.)
-  const { gruppen } = geGrenzen(kinderZahl);
+  const { gruppen } = geGrenzen(kinderZahl, p);
   const cantonData = { ...ipvData, maxIncome: gruppen[gruppen.length - 1], ...(antragNoetig ? { noteKey: 'ipv.geWegAntrag', noteParams: {} } : {}) };
   const gemeinsam = {
     canton: 'GE', cantonData, jahr, vorbehaltKey: 'ipv.vorbehaltGE',

@@ -17,8 +17,8 @@ const Weg = ({ palette, title, description, status, icon, onClick }) =>
     type: 'button', onClick,
     style: {
       display: 'flex', alignItems: 'flex-start', gap: '12px', width: '100%', textAlign: 'left',
-      padding: '16px', background: palette.up, borderRadius: radius.sm, fontFamily: 'inherit',
-      border: '1px solid ' + palette.border, marginBottom: '10px', cursor: 'pointer',
+      padding: '16px', background: palette.up, borderRadius: radius.md, fontFamily: 'inherit',
+      border: '1px solid ' + palette.border, marginBottom: '12px', cursor: 'pointer',
       transition: `border-color ${duration.fast}ms ${ease}`,
     },
   },
@@ -35,17 +35,17 @@ export const UnterlagenWege = ({ palette, t, onNavigate }) => {
   if (!onNavigate) return null;
   return React.createElement('section', {
     id: UNTERLAGEN_ANKER, 'aria-labelledby': 'mp-unterlagen-titel',
-    style: { marginTop: space.xl + 'px', paddingTop: space.md + 'px', borderTop: '1px solid ' + palette.border, scrollMarginTop: 'var(--mp-sprungabstand)' },
+    style: { marginTop: space['2xl'] + 'px', paddingTop: space.md + 'px', borderTop: '1px solid ' + palette.border, scrollMarginTop: 'var(--mp-sprungabstand)' },
   },
     React.createElement(PanelTitle, { palette, id: 'mp-unterlagen-titel', style: { margin: '0 0 4px 0' } }, t('unterlagen.title')),
     React.createElement('p', { style: { fontSize: text.sm, color: palette.mid, margin: '0 0 ' + space.md + 'px 0', lineHeight: leading.normal } }, t('unterlagen.subtitle')),
 
     // Eine Zeile statt drei (F7-S2, 27.10.2026): Lebensmappe, Notfall- und Behörden-Dossier sind die drei
     // Auswahlen der Seite «Unterlagen drucken». Die Unterzeile nennt sie, damit niemand sie sucht.
-    React.createElement(Weg, { palette, icon: 'documents', onClick: () => onNavigate('drucken'),
+    React.createElement(Weg, { palette, icon: 'drucker', onClick: () => onNavigate('drucken'),
       title: t('unterlagen.drucken.title'), description: t('unterlagen.drucken.beschreibung'),
       status: [t('unterlagen.dossier.lebensmappe.title'), t('unterlagen.dossier.behoerden.title'), t('unterlagen.dossier.notfall.title')].join(' · ') }),
-    React.createElement(Weg, { palette, icon: 'documents', onClick: () => onNavigate('briefe'),
+    React.createElement(Weg, { palette, icon: 'document', onClick: () => onNavigate('briefe'),
       title: t('unterlagen.dossier.briefe.title'), description: t('unterlagen.dossier.briefe.description') }),
     React.createElement(Weg, { palette, icon: 'sicherung', onClick: () => onNavigate('export'),
       title: t('unterlagen.backup.title'), description: t('unterlagen.backup.description'), status: t('unterlagen.backup.action') })

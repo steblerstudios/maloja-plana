@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeAll, afterEach, vi } from 'vitest';
-import { IPV_FR, ipvFreiburgRechnen, frGrenze, frAbstand, frSatz, frRegion } from '../ipvFreiburg.js';
+import { IPV_FR, IPV_FR_2027, IPV_FR_JAHRE, frWerte, ipvFreiburgRechnen, frGrenze, frAbstand, frSatz, frRegion } from '../ipvFreiburg.js';
 import { calculateIPV, preloadPLZ, CANTONAL_IPV } from '../cantonalData.js';
 
 // K31 — Prämienverbilligung Kanton Freiburg 2026.
@@ -8,6 +8,7 @@ import { calculateIPV, preloadPLZ, CANTONAL_IPV } from '../cantonalData.js';
 //   [1] ORP, RSF 842.1.13, in Kraft seit 01.01.2024 (Annahme 09.10.2023) — Art. 2, 3, 4, 5, 6, 7a, Annexe 1
 //   [2] LALAMal, RSF 842.1.1, in Kraft seit 01.01.2017 — Art. 15, 20
 //   [3] ECAS, Mémento RPI 2026 — Ziff. 1 (Grenzen), 8 (Beispiel), 8.1 (Durchschnittsprämien)
+//   [6] ECAS, Mémento RPI 2027 (PDF 20.11.2026, gelesen 29.11.2026; URL im Kopf von ipvFreiburg.js) — Ziff. 8.1
 
 describe('K31 FR: das amtliche Berechnungsbeispiel [3] Ziff. 8 — jede Zahl', () => {
   // «Limite de revenu CHF 93'000.-- (couple marié + 2 enfants) / Revenu déterminant CHF 62'000.--
@@ -353,9 +354,71 @@ describe('K31 calculateIPV für FR (App-Angaben → Modell)', () => {
       vi.useFakeTimers(); vi.setSystemTime(new Date('2026-09-01T08:00:00'));
       expect(calculateIPV(person({}))).toMatchObject({ noteKey: 'ipv.frFristVorbei', anmeldefristVorbei: true, fristNichtAbgezogenKey: 'ipv.frFristNichtAbgezogen' });
     });
-    it('ab 2027 keine Zahl mehr, bis die Werte nachgeführt sind', () => {
-      vi.useFakeTimers(); vi.setSystemTime(new Date('2027-01-01T12:00:00'));
+    it('⟨bis 29.11.2026: «ab 2027 keine Zahl mehr»⟩ — jetzt erst ab 2028, bis die Werte nachgeführt sind', () => {
+      vi.useFakeTimers(); vi.setSystemTime(new Date('2028-01-01T12:00:00'));
       expect(calculateIPV(person({}))).toMatchObject({ belegt: false, amount: null, offen: 'jahr' });
     });
+  });
+
+  // [6] ECAS, Mémento RPI 2027 (PDF 20.11.2026) — Ziff. 8.1 Durchschnittsprämien 2027.
+  describe('Jahr 2027 — Umschaltung nach Kalenderjahr', () => {
+    it('31.12.2026: noch 2026 (3 401); 01.01.2027: 49,81 % × 596 × 12 = 3 562.39 → 3 562, Basisjahr 2025', () => {
+      vi.useFakeTimers(); vi.setSystemTime(new Date('2026-12-31T23:59:00'));
+      expect(calculateIPV(person({ monthlyIncome: 20000 / 12 }))).toMatchObject({ annual: 3401, jahr: 2026, basisjahr: 2024 });
+      vi.setSystemTime(new Date('2027-01-01T00:00:01'));
+      const r = calculateIPV(person({ monthlyIncome: 20000 / 12 }));
+      expect(r).toMatchObject({ belegt: true, eligible: true, annual: 3562, region: 1, jahr: 2027, basisjahr: 2025 });
+      expect(r.cantonData.maxIncome).toBe(37000);
+    });
+    it('Einkommen 0: 65 % × 596 × 12 = 4 648.80 (Region 1), 65 % × 547 × 12 = 4 266.60 (Region 2, Bulle)', () => {
+      vi.useFakeTimers(); vi.setSystemTime(new Date('2027-03-01T12:00:00'));
+      expect(calculateIPV(person({ kkPremium: 600 }))).toMatchObject({ annual: 4649, maxAnnual: 4649 });
+      expect(calculateIPV(person({ plz: '1630', city: 'Bulle', kkPremium: 600 }))).toMatchObject({ annual: 4267, region: 2 });
+    });
+    it('ein Kind, 40 000: 32,46 % × 596 × 12 + 80 % × 142 × 12 = 3 684.74 → 3 685', () => {
+      vi.useFakeTimers(); vi.setSystemTime(new Date('2027-03-01T12:00:00'));
+      const r = calculateIPV(person({ monthlyIncome: 40000 / 12, children: [{ age: 5 }], kkPremium: 600 }));
+      expect(r).toMatchObject({ eligible: true, annual: 3685, jahr: 2027 });
+      expect(r.cantonData.maxIncome).toBe(57400);
+    });
+    it('Frist 31.08.2027; Jahrgang 2001 ist 2027 erwachsen, 2002 nicht; wer 2027 18 wird (Jg. 2009): keine Zahl', () => {
+      vi.useFakeTimers(); vi.setSystemTime(new Date('2027-08-31T12:00:00'));
+      expect(calculateIPV(person({}))).toMatchObject({ noteKey: 'ipv.frFristLaeuft', noteParams: { jahr: 2027, folgejahr: 2028 }, anmeldefristVorbei: false });
+      vi.setSystemTime(new Date('2027-09-01T08:00:00'));
+      expect(calculateIPV(person({}))).toMatchObject({ noteKey: 'ipv.frFristVorbei', anmeldefristVorbei: true });
+      expect(calculateIPV(person({ dob: '2001-12-31' })).belegt).toBe(true);
+      expect(calculateIPV(person({ dob: '2002-01-01' }))).toMatchObject({ offen: 'alter' });
+      expect(calculateIPV(person({ children: [{ birthDate: '2009-06-01' }] }))).toMatchObject({ offen: 'kindVolljaehrig' });
+    });
+  });
+});
+
+describe('K31 FR 2027: Mémento 2027 [6]', () => {
+  it('Durchschnittsprämien 2027 wörtlich: Region 1 596 / 436 / 142, Region 2 547 / 403 / 130', () => {
+    expect(IPV_FR_2027.jahr).toBe(2027);
+    expect(IPV_FR_2027.durchschnittspraemie).toEqual({ 1: { e: 596, j: 436, k: 142 }, 2: { e: 547, j: 403, k: 130 } });
+  });
+  it('was [6] für 2027 wortgleich nennt: Grenzen, Ausschluss, 5 %, 80 %, Stufen, Frist, x − 2', () => {
+    expect(IPV_FR_2027.grenze).toEqual({ alleinOhneKind: 37000, alleinMitKind: 43400, paar: 65000, jeKind: 14000 });
+    expect(IPV_FR_2027.ausschluss).toEqual({ einkommen: 150000, vermoegen: 250000 });
+    expect([IPV_FR_2027.vermoegenAnteil, IPV_FR_2027.kinderMindestsatz, IPV_FR_2027.basisjahrAbstand]).toEqual([0.05, 80, 2]);
+    expect(IPV_FR_2027.stufen).toEqual(IPV_FR.stufen);
+    expect(IPV_FR_2027.frist).toEqual({ monat: 8, tag: 31 });
+    // Mémento-Tabelle Ziff. 1 (2027 unverändert): allein 37 000 / 57 400 / … / 127 400, Paar 65 000 / … / 149 000.
+    [37000, 57400, 71400, 85400, 99400, 113400, 127400].forEach((g, k) => expect(frGrenze({ kinderZahl: k, werte: IPV_FR_2027 })).toBe(g));
+    [65000, 79000, 93000, 107000, 121000, 135000, 149000].forEach((g, k) => expect(frGrenze({ kinderZahl: k, paar: true, werte: IPV_FR_2027 })).toBe(g));
+  });
+  it('das Beispiel Ziff. 8 (93 000 / 62 000 → 33.33 % → 35.71 %, Kinder 80 %), in Franken 2027 Region 1', () => {
+    const r = ipvFreiburgRechnen({ region: 1, kinderZahl: 2, me: 62000, paar: true, werte: IPV_FR_2027 });
+    expect(r).toMatchObject({ grenze: 93000, abstand: 33.33, satz: 35.71, kinderSatz: 80 });
+    expect(r.total).toBeCloseTo(2 * 0.3571 * 596 * 12 + 2 * 0.8 * 142 * 12, 9);
+  });
+  it('2026 unverändert; Auswahl nach Kalenderjahr, 2028 ohne Eintrag', () => {
+    expect(IPV_FR.jahr).toBe(2026);
+    expect(IPV_FR.durchschnittspraemie).toEqual({ 1: { e: 569, j: 415, k: 136 }, 2: { e: 524, j: 386, k: 124 } });
+    expect(IPV_FR_JAHRE).toEqual({ 2026: IPV_FR, 2027: IPV_FR_2027 });
+    expect(frWerte(2027)).toBe(IPV_FR_2027);
+    expect(frWerte(2028)).toBe(null);
+    expect(frWerte()).toBe(IPV_FR); // feste Testuhr 22.10.2026
   });
 });

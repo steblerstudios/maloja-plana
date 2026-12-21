@@ -3,6 +3,7 @@ import { text, weight, space } from './config/tokens.js';
 import { AblaufContainer, AblaufStep, AblaufLink, EreignisFrist, AblaufFooter, ablaufStyles, ablaufTextFarbe, ohneNummer } from './AblaufSchale.jsx';
 import { plusTage, heuteIso, istVorbei } from './utils/fristen.js';
 import { MietzinsHinweis } from './components/MietzinsHinweis.jsx';
+import { MehrDazu } from './components/ErklaerseiteLink.jsx';
 import { lookupPLZ } from './data/plzGemeinde.js';
 import { merkpunktSichern } from './utils/merkliste.js';
 import { useVorlaeufig } from './hooks/vorlaeufigContext.js';
@@ -15,6 +16,12 @@ import { knopfStil, KNOPF_RADIUS } from './components/PrimaryButton.jsx';
 
 // Die Stellen, die die neue Adresse brauchen — stabile Schlüssel für Label + Merkliste.
 const CHECKLIST = ['Post', 'Kk', 'Employer', 'Ahv', 'Tax', 'Insurance', 'Bank', 'Subs'];
+
+// Mietkündigung aus dem Umzug (Briefe-Prüfung 29.11.2026): Schritt 1 bittet, die NEUE Adresse zu
+// erfassen — danach stünde im Kündigungsbrief die neue Wohnung und womöglich die neue Vermieterschaft.
+// Die App kennt nur eine Adresse. Darum kommen Wohnung und Vermieterschaft hier bewusst LEER an: der
+// Brief zeigt «[bitte ergänzen]», bis die Person die alte Wohnung selbst einträgt. Nie geraten.
+export const LEASE_AUS_UMZUG = { mietobjekt: '', vermieter: '' };
 
 // Seit Entwurf W (F7-A1, 27.10.2026) in der Ablauf-Schale; hier weiter exportiert für bestehende Aufrufe.
 export { ohneNummer };
@@ -102,7 +109,7 @@ export const UmzugAblauf = ({ palette, t, data, chapters, onNavigate, datenModus
     // Schritt 2 — An-/Abmelden bei der Gemeinde (14-Tage-Frist), je nach Umzugs-Typ
     { titel: 'umzug.step2Title', inhalt: () => [
       // Typ-Wähler: was sich ändert, hängt davon ab, wie weit der Umzug geht.
-      React.createElement('p', { key: 'typ', style: { ...s.stepText, marginBottom: '6px' } }, t('umzug.typeLabel')),
+      React.createElement('p', { key: 'typ', style: { ...s.stepText, marginBottom: '8px' } }, t('umzug.typeLabel')),
       React.createElement('div', { key: 'wahl', role: 'group', 'aria-label': t('umzug.typeLabel'), style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: space.sm + 'px', margin: space.sm + 'px 0' } },
         typeCard('gemeinde', t('umzug.typeGemeinde')),
         typeCard('kanton', t('umzug.typeKanton')),
@@ -126,6 +133,8 @@ export const UmzugAblauf = ({ palette, t, data, chapters, onNavigate, datenModus
       // Krankenkassen-Verweis ohne Unterzeile (Entscheid 23.10.2026), nur «Krankenkassen-Prämie prüfen ›».
       umzugType !== 'gemeinde' && onNavigate && React.createElement(AblaufLink, { key: 'praemie', palette, label: t('umzug.changesLinkPraemien'), onClick: () => onNavigate('praemien') }),
       umzugType === 'extra' && onNavigate && React.createElement(AblaufLink, { key: 'tax', palette, label: t('umzug.changesLinkTax'), onClick: () => onNavigate('tax') }),
+      // D-A (Wege durch Maloja, 07.11.2026): nur beim Wechsel in einen anderen Kanton, wie der Steuer-Verweis.
+      umzugType === 'extra' && React.createElement(MehrDazu, { key: 'kantone', palette, t, seite: 'kantone' }),
       // Neue Gemeinde/Kanton kann einen Mietzinsbeitrags-Anspruch bedeuten — Hinweis genau hier,
       // wo das Lebensereignis ihn auslöst (bestehende Komponente, kanton-bewusst).
       // Fassung 5: als Aufklapp-Zeile «Mietzinsbeiträge +», darin Hinweis und Schnellcheck.
@@ -135,7 +144,7 @@ export const UmzugAblauf = ({ palette, t, data, chapters, onNavigate, datenModus
           t('mietzins.title').replace(/\s*:\s*$/, ''),
           React.createElement('span', { 'aria-hidden': 'true', style: { color: palette.soft } }, '+')),
         React.createElement('div', { style: { paddingBottom: space.sm + 'px' } },
-          React.createElement(MietzinsHinweis, { palette, t, canton: userCanton, ohneTitel: true }),
+          React.createElement(MietzinsHinweis, { palette, t, canton: userCanton, ohneTitel: true, gespeicherteAdresse: true }),
           // Voller Mietzinsbeiträge-Schnellcheck (mit echten Beträgen), nicht nur der Hinweis.
           onNavigate && React.createElement(AblaufLink, { palette, label: t('umzug.linkMietzins'), onClick: () => onNavigate('mietzins') }))
       ),
@@ -149,7 +158,7 @@ export const UmzugAblauf = ({ palette, t, data, chapters, onNavigate, datenModus
     { titel: 'umzug.step3Title', inhalt: () => [
       React.createElement('p', { key: 'text', style: s.stepText }, t('umzug.step3Text')),
       // Jede Stelle als Zeile mit „merken"-Knopf → landet als offener Punkt in der Merkliste.
-      React.createElement('div', { key: 'liste', style: { display: 'flex', flexDirection: 'column', gap: '6px', margin: space.sm + 'px 0' } },
+      React.createElement('div', { key: 'liste', style: { display: 'flex', flexDirection: 'column', gap: '8px', margin: space.sm + 'px 0' } },
         CHECKLIST.map((k) => {
           const isAdded = !!added[k];
           return React.createElement('div', {
@@ -177,13 +186,13 @@ export const UmzugAblauf = ({ palette, t, data, chapters, onNavigate, datenModus
         style: knopfStil(palette, 'neben'),
       }, '+ ' + t('umzug.step3AddAll')),
       // Für jede Stelle der Liste den gleichen Adressänderungs-Brief (ein Dokument, wiederverwendbar).
-      onNavigate && React.createElement(AblaufLink, { key: 'brief', palette, label: t('umzug.linkAddressChange'), onClick: () => onNavigate('briefe') }),
+      onNavigate && React.createElement(AblaufLink, { key: 'brief', palette, label: t('umzug.linkAddressChange'), onClick: () => onNavigate('briefe', undefined, 'addressChange') }),
     ] },
 
     // Schritt 4 — Alte Wohnung kündigen (→ Briefvorlage)
     { titel: 'umzug.step4Title', inhalt: () => [
       React.createElement('p', { key: 'text', style: s.stepText }, t('umzug.step4Text')),
-      onNavigate && React.createElement(AblaufLink, { key: 'link', palette, label: t('umzug.step4Link'), onClick: () => onNavigate('briefe') }),
+      onNavigate && React.createElement(AblaufLink, { key: 'link', palette, label: t('umzug.step4Link'), onClick: () => onNavigate('briefe', undefined, { template: 'leaseTermination', angaben: LEASE_AUS_UMZUG }) }),
     ] },
   ];
 

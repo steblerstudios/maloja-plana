@@ -1,7 +1,12 @@
 import { describe, it, expect } from 'vitest';
+import { zugeklappteIds } from './_schichten.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import { HINTERGRUND, KRANKENKASSE } from '../../scripts/seiten/krankenkasse.mjs';
+// Die allgemeinen Riegel gelten für ALLE Hintergrundseiten (Liste aus hintergrund.mjs),
+// nicht nur für die zwei aus krankenkasse.mjs. Bis 06.11.2026 liefen /politsystem/ und
+// /kantonsatlas/ hier nicht mit — aufgefallen bei der Mutationsprobe zum Kantonsatlas.
+import { HINTERGRUND as ALLE_HINTERGRUND } from '../../scripts/seiten/hintergrund.mjs';
 import { KANTONE_IM_VERGLEICH } from '../../scripts/seiten/kantone-im-vergleich.mjs';
 import { KANTONE, EBENEN, PAARE, korrelation, rangkorrelation, staerke, KITA_NICHT_VERGLICHEN, KITA_BUND_2027 } from '../../scripts/seiten-vergleich.mjs';
 import de from '../i18n/de.js';
@@ -41,7 +46,7 @@ describe('Hintergrundseiten', () => {
     expect(HINTERGRUND.map((h) => h.pfad)).toContain('krankenkasse');
   });
 
-  describe.each(HINTERGRUND.map((h) => [h.pfad, h]))('/%s/', (pfad, seite) => {
+  describe.each(ALLE_HINTERGRUND.map((h) => [h.pfad, h]))('/%s/', (pfad, seite) => {
     const html = lies(pfad);
     const text = sichtbar(html);
 
@@ -57,7 +62,8 @@ describe('Hintergrundseiten', () => {
 
     it('zeigt sichtbar, welchen Stand die Zahlen haben', () => {
       expect(text).toContain('Stand der Zahlen:');
-      expect(text).toContain(`Prämien ${PRAEMIENJAHR}`);
+      // Nur Seiten mit Prämien-Zahlen nennen das Prämienjahr (/politsystem/ hat keine).
+      if (/Prämie/.test(seite.stand)) expect(text).toContain(`Prämien ${PRAEMIENJAHR}`);
     });
 
     it('lässt keinen Platzhalter und keinen Figur-Block stehen', () => {
@@ -67,7 +73,10 @@ describe('Hintergrundseiten', () => {
 
     it('sagt nicht «nennt bewusst keine Beträge» — das gilt hier nicht', () => {
       expect(text).not.toMatch(/nennt bewusst keine Beträge/);
-      expect(text).toContain('keine Rechts-, Versicherungs- oder Finanzberatung');
+      // Jede Seite sagt, dass sie keine Beratung ist; wo Prämien vorkommen, auch keine
+      // Versicherungs- oder Finanzberatung (/politsystem/: «keine Rechtsberatung»).
+      expect(text).toMatch(/keine Rechts(-, Versicherungs- oder Finanz)?beratung/);
+      if (/Prämie/.test(seite.stand)) expect(text).toContain('keine Rechts-, Versicherungs- oder Finanzberatung');
     });
 
     it('nennt im Quellen-Hinweis keine Stelle, die gar nicht verlinkt ist', () => {
@@ -81,6 +90,10 @@ describe('Hintergrundseiten', () => {
       expect(html).toContain('<meta name="robots" content="index, follow">');
       expect(html).toContain(`<link rel="canonical" href="${BASIS}/${pfad}/">`);
       expect((html.match(/<h1[\s>]/g) || []).length).toBe(1);
+    });
+
+    it('zeigt kein «undefined» und kein «NaN» (Fachprüfung Kantonsatlas 06.11.2026)', () => {
+      expect(text).not.toMatch(/\bundefined\b|\bNaN\b/);
     });
 
     it('kommt ohne JavaScript aus', () => {
@@ -98,7 +111,8 @@ describe('Hintergrundseiten', () => {
     });
 
     it('jede Figur ist ein beschriftetes Bild mit Titel und Beschreibung', () => {
-      const svgs = [...html.matchAll(/<svg [^>]*>([\s\S]*?)<\/svg>/g)];
+      // Ohne Schmuck (aria-hidden): seit Gruppe E, Gestaltung C (12.11.2026) trägt der Kopf die Bildmarke als SVG.
+    const svgs = [...html.matchAll(/<svg [^>]*>([\s\S]*?)<\/svg>/g)].filter(([g]) => !/^<svg [^>]*aria-hidden="true"/.test(g));
       if (pfad === 'krankenkasse') expect(svgs.length).toBe(5);
       for (const [ganz, innen] of svgs) {
         expect(ganz).toMatch(/role="img"/);
@@ -282,7 +296,8 @@ describe('Hintergrundseiten', () => {
     });
 
     it('nennt bei jeder Ebene, woher die Zahl kommt, und die Vorbehalte des Atlas', () => {
-      for (const key of Object.keys(EBENEN)) {
+      // nurAtlas: Ebene nur auf /kantonsatlas/, dort mit Quelle je Kanton (Alimente, 14.11.2026).
+      for (const key of Object.keys(EBENEN).filter((k) => !EBENEN[k].nurAtlas)) {
         expect(KANTONE_IM_VERGLEICH.quellen.map((q) => q.key), key).toContain(EBENEN[key].quelle);
       }
       expect(text).toContain('Median-Reineinkommen 2022');
@@ -302,9 +317,12 @@ describe('Hintergrundseiten', () => {
     it('jeder Beleg im Text führt zu einer Quelle, und jede Quelle führt zurück', () => {
       const belege = [...html.matchAll(/<sup class="beleg(?: folge)?"><a href="#quelle-([a-zA-Z0-9]+)" id="(beleg-[a-zA-Z0-9]+-\d+)"/g)];
       expect(belege.length).toBeGreaterThan(30);
+      // Drei Schichten (09.11.2026): Belege unter «Ausführlich lesen» führen auf
+      // die Überschrift ihres Abschnitts zurück (schichtenBelegSprung.test.js).
+      const zugeklappt = zugeklappteIds(html);
       for (const [, key, id] of belege) {
         expect(html, `Quelle ${key} fehlt`).toContain(`<li id="quelle-${key}">`);
-        expect(html, `Rücksprung ${id} fehlt`).toContain(`href="#${id}"`);
+        if (!zugeklappt.has(id)) expect(html, `Rücksprung ${id} fehlt`).toContain(`href="#${id}"`);
       }
       // Jede eingetragene Quelle wird im Text gebraucht.
       for (const q of KRANKENKASSE.quellen) expect(html).toContain(`href="#quelle-${q.key}"`);

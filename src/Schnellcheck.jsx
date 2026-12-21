@@ -2,12 +2,12 @@ import React, { useState, useEffect } from 'react';
 import { einnahmenErfasst } from './utils/unterstuetzungseinheit.js';
 import { PageTitle } from './components/Heading.jsx';
 import { calculateSozialhilfe, getCantonName, getHouseholdInfo, ladeIPVModelle } from './config/cantonalData.js';
-import { wegeAusProbe } from './data/anspruchWege.js';
+import { wegeAusProbe, leistungsKompass } from './data/anspruchWege.js';
 import { Icon } from './IconSystem.jsx';
 import { LeistungsKompass } from './components/LeistungsKompass.jsx';
 import { Pegel } from './components/Pegel.jsx';
 import { PraemienBeleg } from './components/PraemienBeleg.jsx';
-import { hatAusweisFNS } from './data/ausweis.js';
+import { hatAusweisFNS, sozHinweisSchluessel } from './data/ausweis.js';
 import { sozialhilfePegelState } from './data/pegel.js';
 import { useEinkommen, EinkommenFeld, istKnapp } from './components/EinkommenFeld.jsx';
 import { praemienBelegState } from './data/praemienBeleg.js';
@@ -70,21 +70,26 @@ export const Schnellcheck = ({ palette, t, data, onNavigate, onProbeChange }) =>
   // B-1/E22: die hier eingetippten Zahlen gehen beim Klick an den IPV-Rechner mit.
   // Eine aus brutto GESCHÄTZTE Zahl geht nicht mit — nur eingetippte (25.09.2026).
   const uebergabe = uebergabeAusProbe(e.geschaetzt ? { ...probe, finanzen: { ...probe.finanzen, monthlyIncome: 0 } } : probe);
-  const benefits = wegeAusProbe(probe).wege.map((w) => (
+  const { wege } = wegeAusProbe(probe);
+  // Peilung: dieselbe Funktion wie in der Übersicht (B-R2, 11.11.2026).
+  const kompass = leistungsKompass(probe, wege);
+  const benefits = wege.map((w) => (
     w.key === 'ipv' ? {
       key: 'ipv', view: 'premium', color: palette.sky, textColor: palette.skyDeep, uebergabe,
       label: t('schnellcheck.ipv'), monthly: w.monthly, qualitative: w.qualitative,
       note: t(w.qualitative ? 'schnellcheck.ipvOhneBetragNote' : 'schnellcheck.ipvNote'),
     } : w.key === 'soz' ? {
-      key: 'soz', view: 'sozialhilfe', color: palette.sage, textColor: palette.sageDeep,
+      key: 'soz', view: 'sozialhilfe', color: palette.gold, textColor: palette.goldDeep, // Ast Finanzen (Seiten-Architektur 06.11.2026)
       label: t('nav.sozialhilfe'), monthly: w.monthly, qualitative: w.qualitative,
       // R4: Betrag hängt am Freibetrag — ist er kantonal nicht bestätigt, leise dazusagen.
-      note: w.qualitative ? t(w.renteFehlt ? 'sozialhilfe.renteNichtErfasst' : 'sozialhilfe.einkommenNichtErfasst') : t('schnellcheck.sozNote') + (w.vfbUnbestaetigt ? ' ' + t('sozialhilfe.assetLimitUnconfirmedShort') : '')
+      note: (w.qualitative ? t(w.renteFehlt ? 'sozialhilfe.renteNichtErfasst' : 'sozialhilfe.einkommenNichtErfasst') : t('schnellcheck.sozNote') + (w.vfbUnbestaetigt ? ' ' + t('sozialhilfe.assetLimitUnconfirmedShort') : '')
         // Ganze Miete eingerechnet (keine Mietzins-Limite bekannt) — beim Betrag dazusagen.
         + (w.mitGanzerMiete ? ' · ' + t('sozialhilfe.mitGanzerMiete') : '')
         + (w.ansatzTiefer ? ' · ' + t('pegel.ansatzTiefer') : '')
         + (w.ohneFreibetrag ? ' · ' + t('pegel.ohneFreibetrag') : '')
-        + (w.hinweise?.length ? ' · ' + t('pegel.rechnungOffen') : ''),
+        + (w.hinweise?.length ? ' · ' + t('pegel.rechnungOffen') : ''))
+        // Gruppe A L1: ohne Schweizer Pass Folgen für die Bewilligung (AIG Art. 62, 63) — auch beim Weg ohne Betrag.
+        + (sozHinweisSchluessel(data) ? ' ' + t(sozHinweisSchluessel(data)) : ''),
     } : {
       // Eigene EL-Seite (bis 25.09.2026 führte die Zeile auf die Sozialhilfe-Seite).
       key: 'el', view: 'ergaenzungsleistungen', color: palette.mid, textColor: palette.mid,
@@ -121,12 +126,12 @@ export const Schnellcheck = ({ palette, t, data, onNavigate, onProbeChange }) =>
   const topLabel = topBenefit ? topBenefit.label : null;
 
   const s = {
-    card: { maxWidth: '720px', background: palette.surface, padding: space.lg + 'px', borderRadius: radius.md + 'px', border: '1px solid ' + palette.border, boxShadow: shadow.sm },
+    card: { maxWidth: '720px', background: palette.surface, padding: space.lg + 'px', borderRadius: radius.lg + 'px', border: '1px solid ' + palette.border, boxShadow: shadow.sm },
     h2: { fontSize: text.lg, fontWeight: weight.semi, marginBottom: space.sm + 'px', display: 'flex', alignItems: 'center', gap: space.sm + 'px' },
-    intro: { fontSize: text.body, color: palette.text, lineHeight: leading.relaxed, margin: space.sm + 'px 0 ' + space.lg + 'px', padding: space.md + 'px', background: palette.up, borderRadius: radius.sm + 'px', border: '1px solid ' + palette.border },
-    section: { padding: space.md + 'px', background: palette.up, borderRadius: radius.sm + 'px', marginBottom: space.lg + 'px' },
+    intro: { fontSize: text.body, color: palette.text, lineHeight: leading.relaxed, margin: space.sm + 'px 0 ' + space.lg + 'px', padding: space.md + 'px', background: palette.up, borderRadius: radius.lg + 'px', border: '1px solid ' + palette.border },
+    section: { padding: space.md + 'px', background: palette.up, borderRadius: radius.lg + 'px', marginBottom: space.lg + 'px' },
     label: { fontSize: text.xs, color: palette.mid, display: 'block', marginBottom: space.xs + 'px' },
-    input: { width: '100%', padding: '9px 12px', fontSize: text.body, border: '1px solid ' + palette.border, borderRadius: radius.sm + 'px', background: palette.surface, color: palette.text, fontFamily: 'inherit', outline: 'none', boxSizing: 'border-box' },
+    input: { width: '100%', padding: '8px 12px', fontSize: text.body, border: '1px solid ' + palette.feldrand, borderRadius: radius.md + 'px', background: palette.surface, color: palette.text, fontFamily: 'inherit', outline: 'none', boxSizing: 'border-box' },
     field: { flex: '1 1 150px', minWidth: '130px' },
     context: { fontSize: text.xs, color: palette.mid, marginTop: space.sm + 'px', lineHeight: leading.relaxed },
     disclaimer: { fontSize: text.xs, color: palette.mid, marginTop: space.md + 'px', lineHeight: leading.relaxed },
@@ -185,11 +190,11 @@ export const Schnellcheck = ({ palette, t, data, onNavigate, onProbeChange }) =>
     onClick: () => onNavigate && (b.uebergabe ? onNavigate(b.view, undefined, b.uebergabe) : onNavigate(b.view)),
     style: {
       display: 'flex', alignItems: 'center', gap: '12px', width: '100%', textAlign: 'left',
-      padding: '12px 14px', marginBottom: space.sm + 'px', cursor: 'pointer', fontFamily: 'inherit',
+      padding: '12px 16px', marginBottom: space.sm + 'px', cursor: 'pointer', fontFamily: 'inherit',
       // Fassung 9: die Zeilen sind neutral (keine Bedeutung über die Farbe); der Punkt bleibt
       // als Legende zum Balken oben, dort sind die Farben Diagramm (farb-und-daten-system.md).
       background: 'transparent', color: palette.text,
-      border: '1px solid ' + palette.border, borderRadius: radius.sm + 'px',
+      border: '1px solid ' + palette.border, borderRadius: radius.md + 'px',
     },
     onMouseEnter: (e) => { e.currentTarget.style.background = palette.up; },
     onMouseLeave: (e) => { e.currentTarget.style.background = 'transparent'; },
@@ -239,7 +244,7 @@ export const Schnellcheck = ({ palette, t, data, onNavigate, onProbeChange }) =>
 
     // Leistungs-Kompass: Peilung über dem Ergebnis (Instrument über derselben Logik)
     React.createElement(LeistungsKompass, {
-      palette, t, benefitCount: benefits.length, topLabel, hasIncome: erfasst,
+      palette, t, kompass, topLabel,
     }),
 
     // IPV-Instrument: Prämien-Beleg (Papier) — bewusst anderes Material als der

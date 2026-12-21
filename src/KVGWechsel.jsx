@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { text, weight, space, radius, leading } from './config/tokens.js';
 import { addTodo } from './utils/merkliste.js';
 import { werktagAmOderDavor } from './utils/fristen.js';
-import { AblaufContainer, AblaufStep, AblaufLink, FristButton, AblaufFooter, ablaufStyles, useAblaufStand, ablaufTextFarbe, AblaufWarnung } from './AblaufSchale.jsx';
+import { AblaufContainer, AblaufStep, AblaufLink, FristButton, AblaufFooter, ablaufStyles, useAblaufStand, AblaufWarnung } from './AblaufSchale.jsx';
 import { hinweisZeichen, erledigtZeichen } from './IconSystem.jsx';
 import { GlossarText } from './GlossarBegriff.jsx';
 import { useVorlaeufig } from './hooks/vorlaeufigContext.js';
@@ -10,6 +10,7 @@ import { ablaufStandKey } from './utils/ablaufStand.js';
 import { zusatzSchritte, zusatzFussNotizen } from './ZusatzWechsel.jsx';
 import { KNOPF_RADIUS } from './components/PrimaryButton.jsx';
 import { ansichtName } from './config/ansichtenRegister.js';
+import { Kalenderblatt } from './components/Kalenderblatt.jsx';
 
 // KVG-Wechsel — der erste geführte Ablauf ("Faden"), jetzt auf der wiederverwendbaren
 // Ablauf-Schale. Verkettet die vorhandenen Bausteine zu einem ruhigen Weg: Vergleich →
@@ -77,11 +78,11 @@ export const KVGWechsel = ({ palette, t, data, onNavigate, startWeg = null }) =>
     ...ablaufStyles(palette),
     pathWrap: { display: 'flex', flexWrap: 'wrap', gap: space.sm + 'px', marginTop: space.sm + 'px' },
     reassure: { fontSize: text.sm, color: palette.sageDeep, fontWeight: weight.medium, marginTop: space.xs + 'px' },
-    chosenBadge: { fontSize: text.xs, fontWeight: weight.semi, color: palette.sandDeep, marginTop: '6px' },
+    chosenBadge: { fontSize: text.xs, fontWeight: weight.semi, color: palette.sandDeep, marginTop: '8px' },
     inputLabel: { display: 'block', fontSize: text.sm, color: palette.mid, marginTop: space.sm + 'px' },
-    input: { display: 'block', width: '100%', maxWidth: '280px', marginTop: '4px', padding: '8px 10px', fontSize: text.sm, border: '1px solid ' + palette.border, borderRadius: radius.sm, background: palette.surface, color: palette.text, fontFamily: 'inherit' },
+    input: { display: 'block', width: '100%', maxWidth: '280px', marginTop: '4px', padding: '8px 12px', fontSize: text.sm, border: '1px solid ' + palette.feldrand, borderRadius: radius.md, background: palette.surface, color: palette.text, fontFamily: 'inherit' },
     // „Kurz innehalten"-Prüfliste (Anti-Dark-Pattern: nicht pushen, sondern prüfen).
-    checkList: { margin: space.xs + 'px 0 0', paddingLeft: '1.15em', display: 'flex', flexDirection: 'column', gap: '6px' },
+    checkList: { margin: space.xs + 'px 0 0', paddingLeft: '1.15em', display: 'flex', flexDirection: 'column', gap: '8px' },
     checkItem: { fontSize: text.sm, color: palette.mid, lineHeight: leading.normal },
   };
 
@@ -97,7 +98,7 @@ export const KVGWechsel = ({ palette, t, data, onNavigate, startWeg = null }) =>
         flex: '1 1 240px', textAlign: 'left', cursor: 'pointer', fontFamily: 'inherit',
         padding: space.md + 'px',
         background: isChosen ? palette.surface : palette.up,
-        borderRadius: radius.sm,
+        borderRadius: radius.md,
         border: '1.5px solid ' + (isChosen ? palette.sand : palette.border),
         opacity: isDimmed ? 0.55 : 1,
         transition: 'opacity 120ms, border-color 120ms',
@@ -125,7 +126,7 @@ export const KVGWechsel = ({ palette, t, data, onNavigate, startWeg = null }) =>
     }, erledigtZeichen(an, label));
   };
   const weiche = [
-    React.createElement('p', { key: 'frage', id: 'mp-kvg-weiche', style: { ...s.stepText, marginBottom: '6px' } }, t('kvgWechsel.weicheFrage')),
+    React.createElement('p', { key: 'frage', id: 'mp-kvg-weiche', style: { ...s.stepText, marginBottom: '8px' } }, t('kvgWechsel.weicheFrage')),
     React.createElement('div', { key: 'wahl', role: 'group', 'aria-labelledby': 'mp-kvg-weiche', style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: space.sm + 'px', margin: space.sm + 'px 0 ' + space.md + 'px' } },
       wahlKnopf('grund', t('kvgWechsel.weicheGrund')),
       // Sprungmarke: `#/zusatzwechsel` wählt diesen Knopf (springeZuAnker, data-anker-wahl).
@@ -183,11 +184,15 @@ export const KVGWechsel = ({ palette, t, data, onNavigate, startWeg = null }) =>
       chosenPath === '3b'
         ? React.createElement('p', { key: 'a', style: s.stepText }, t('kvgWechsel.step3Note3b'))
         : React.createElement('p', { key: 'a', style: s.stepText }, t('kvgWechsel.step3Text')),
-      onNavigate && React.createElement(AblaufLink, { key: 'b', palette, label: t('kvgWechsel.step3Link'), onClick: () => onNavigate('briefe') }),
+      onNavigate && React.createElement(AblaufLink, { key: 'b', palette, label: t('kvgWechsel.step3Link'), onClick: () => onNavigate('briefe', undefined, 'insuranceSwitch') }),
     ] },
 
     // ── Schritt 4 — Frist sichern ──
     { titel: t('kvgWechsel.step4Title'), inhalt: [
+      // Wechselfrist als Kalenderblatt (Stebler Studios 11.11.2026, Matrix §9) — dasselbe Datum wie Kachel und Kapitel
+      // (nextNov30 = kvgWechselfrist, Test kvgWechselfristBlatt).
+      React.createElement('div', { key: 'blatt', 'data-teil': 'kvg-wechselfrist-blatt', style: { margin: '0 0 ' + space.sm + 'px' } },
+        React.createElement(Kalenderblatt, { iso: deadline, palette, thema: { bereich: 'versicherungen', icon: 'insurance' } })),
       React.createElement('p', { key: 'a', style: s.stepText }, t('kvgWechsel.step4Text', { year: deadlineYear })),
       React.createElement(FristButton, {
         key: 'b', palette, t,

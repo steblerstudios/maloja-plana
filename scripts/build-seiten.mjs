@@ -29,6 +29,11 @@ import { SPRACHEN, RAHMEN, SPRACHNAME } from './seiten-sprachen.mjs';
 import { HINTERGRUND } from './seiten/hintergrund.mjs';
 import { zahlen, einsetzen, BLOECKE as BLOECKE_FIGUREN, BEWEGT, bewegtSkripte, bewegtGemeinsam, praemieBuehneSvg } from './seiten-figuren.mjs';
 import { vergleichZahlen, BLOECKE_VERGLEICH } from './seiten-vergleich.mjs';
+import { vorstellungBauen } from './seiten/vorstellung.mjs';
+import { karteBild } from './seiten/kantonsatlas.mjs';
+import { MARKE } from './seiten/marke.mjs';
+import { appBeispiel, appBeispielSprache } from './seiten-ziele.mjs';
+import { KANTONSSEITEN, WEGE, KANTON_HINWEIS } from './seiten/praemienverbilligung-kantone.mjs';
 
 // Tabellen und Bilder aller Hintergrundseiten, an <!--FIG:…--> / <!--TAB:…-->.
 const BLOECKE = { ...BLOECKE_FIGUREN, ...BLOECKE_VERGLEICH };
@@ -53,9 +58,20 @@ const WERKZEUG_IN_DER_APP = {
   sozialhilfe: 'sozialhilfe',
   steuern: 'tax',
   krankenkasse: 'praemien',
+  // E3 (14.11.2026): der Ablauf «Ergänzungsleistungen beantragen».
+  ergaenzungsleistungen: 'ergaenzungsleistungen',
+  // E3 (16.11.2026): der Taggeld-Rechner.
+  arbeitslosigkeit: 'alv',
+  // E3 (16.11.2026): der Ablauf «Pensionierung».
+  'ahv-pensionierung': 'pensionierung',
   'kantone-im-vergleich': 'praemien',
+  // E-A (Wege durch Maloja, 07.11.2026): dieselben Daten wie Kantone im Vergleich, erste Karte ist die Prämie.
+  // Politsystem bleibt bei der Startseite: kein Werkzeug rechnet Politik.
+  kantonsatlas: 'praemien',
 };
-const beispielZiel = (pfad) => (WERKZEUG_IN_DER_APP[pfad] ? `/#/${WERKZEUG_IN_DER_APP[pfad]}` : '/');
+// Seit dem Umzug nach /app/ (Plan PR 3) direkt ins Beispiel: /app/?beispiel öffnet es ohne Klick (BetaGate).
+// Die Adresse kommt aus einer Quelle (scripts/seiten-ziele.mjs).
+const beispielZiel = (pfad) => (WERKZEUG_IN_DER_APP[pfad] ? appBeispiel(WERKZEUG_IN_DER_APP[pfad]) : '/app/?beispiel');
 const pfadIntern = (pfad, sprache) => `/${sprache.praefix}${pfad}/`;
 
 // Der hreflang-Ring. Er nennt ausschliesslich freigegebene Sprachen: auf eine
@@ -78,8 +94,14 @@ function hreflangRing(pfad) {
 function sprachWaehler(pfad, aktiv) {
   const glieder = SPRACHEN.map((s) => (s.code === aktiv.code
     ? `<span aria-current="true">${SPRACHNAME[s.code]}</span>`
-    : `<a href="${pfadIntern(pfad, s)}" hreflang="${s.htmlLang}">${SPRACHNAME[s.code]}</a>`));
+    : sprachLink(pfadIntern(pfad, s), s)));
   return glieder.join(' · ');
+}
+
+// Ein Link im Sprachumschalter. `lang` gehört dazu (Gruppe E, U5): `hreflang` sagt nur, in welcher
+// Sprache das Ziel ist; vorgelesen wird der Name «Français» erst mit `lang="fr"` französisch.
+function sprachLink(href, s) {
+  return `<a href="${href}" hreflang="${s.htmlLang}" lang="${s.htmlLang}">${SPRACHNAME[s.code]}</a>`;
 }
 
 const WURZEL = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -102,60 +124,82 @@ const stil = `
       font-weight:400; font-display:swap }
     @font-face{ font-family:'Lexend'; src:url('/fonts/lexend-latin-600-normal.woff2') format('woff2');
       font-weight:600; font-display:swap }
-    :root{ --bg:#F2F2F0; --flaeche:#FBFBFA; --text:#24262A; --leise:#6A6E74;
-           --rand:#E0DDD8; --gold:#C4A870 }
+    /* Gruppe E, Gestaltung B (12.11.2026): Titel in Hanken Grotesk wie die Startseite (Brand Book §3),
+       die Datei liegt schon unter /fonts/. Alles andere bleibt Lexend. */
+    @font-face{ font-family:'Hanken Grotesk'; src:url('/fonts/hanken-grotesk-latin-600-normal.woff2') format('woff2');
+      font-weight:600; font-display:swap }
+    /* Gestaltung C: ein Gold, ein Leise-Ton — dieselben Werte wie website/index.html.
+       --sand ist die Fläche (Knopf), --sand-tief die Schrift (Links), hell 7A5F30, dunkel C4A06A. */
+    :root{ --bg:#F2F2F0; --flaeche:#FBFBFA; --text:#24262A; --leise:#575B61;
+           --rand:#E0DDD8; --sand:#C4A06A; --sand-tief:#7A5F30; --auf-sand:#2A2620 }
     @media (prefers-color-scheme: dark){
       :root{ --bg:#22211F; --flaeche:#2A2927; --text:#E8E6E1; --leise:#A8A5A0;
-             --rand:#3A3936; --gold:#C4A870 }
+             --rand:#3A3936; --sand:#C4A06A; --sand-tief:#C4A06A; --auf-sand:#2A2620 }
       html{ color-scheme:dark }
     }
     body{ background:var(--bg); color:var(--text); line-height:1.65;
       font-family:'Lexend',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
       -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; font-kerning:normal }
     .rahmen{ max-width:680px; margin:0 auto; padding:0 24px }
-    a{ color:inherit; text-decoration:underline; text-underline-offset:2px }
+    a{ color:var(--sand-tief); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:2px }
     /* Hover ohne Farbwechsel: Salbei #7E9F8C hatte auf #F2F2F0 nur 2.6:1 (WCAG 1.4.3 verlangt 4.5:1).
-       Die Rückmeldung kommt jetzt über die dickere Unterstreichung, die Schrift bleibt in --text. */
+       Die Rückmeldung kommt über die dickere Unterstreichung. */
     a:hover{ text-decoration-thickness:2px }
-    header{ padding:28px 0 0 }
-    .marke{ display:inline-block; font-weight:600; text-decoration:none; font-size:15px }
-    nav.krume{ font-size:13px; color:var(--leise); margin-top:20px }
+    header{ padding:24px 0 0 }
+    /* Gruppe D (11.11.2026): Trefferfläche ≥ 44 px. Gruppe E, C: Bildmarke 28 px wie auf der Startseite. */
+    .marke{ display:inline-flex; align-items:center; gap:10px; min-height:44px; font-weight:600; text-decoration:none;
+      font-size:16px; color:var(--text) }
+    .marke svg{ height:28px; width:auto; flex:none }
+    nav.krume{ font-size:13px; color:var(--leise); margin-top:16px }
     main{ padding:8px 0 16px }
-    h1{ font-size:32px; line-height:1.25; font-weight:600; margin:16px 0 12px; letter-spacing:-0.01em }
-    .vorspann{ font-size:18px; color:var(--text); margin-bottom:8px }
-    h2{ font-size:20px; font-weight:600; margin:40px 0 12px; letter-spacing:-0.005em }
-    h3{ font-size:16px; font-weight:600; margin:24px 0 6px }
-    p{ margin-bottom:14px }
-    ul{ margin:0 0 14px 22px } li{ margin-bottom:8px }
-    .karte{ background:var(--flaeche); border:1px solid var(--rand); border-radius:10px;
-      padding:20px 22px; margin:28px 0 }
+    /* Gestaltung B: Grössen nur von der Skala 13 · 15 · 16 · 19 · 23 · 28 · 36 (Brand Book §7a). */
+    h1, h2, h3{ font-family:'Hanken Grotesk','Lexend',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-weight:600 }
+    h1{ font-size:36px; line-height:1.2; margin:16px 0 12px; letter-spacing:-0.015em }
+    .vorspann{ font-size:19px; color:var(--text); margin-bottom:8px }
+    h2{ font-size:23px; line-height:1.3; margin:48px 0 12px; letter-spacing:-0.005em }
+    h3{ font-size:19px; line-height:1.35; margin:24px 0 8px }
+    p{ margin-bottom:16px }
+    ul{ margin:0 0 16px 24px } li{ margin-bottom:8px }
+    /* Gestaltung D: Karte 12 px Ecke, innen 32 (am Handy 24), Abstand 32. */
+    .karte{ background:var(--flaeche); border:1px solid var(--rand); border-radius:12px;
+      padding:32px; margin:32px 0 }
     .karte p:last-child{ margin-bottom:0 }
     .weiter{ list-style:none; margin:16px 0 0; padding:0 }
-    .weiter li{ margin-bottom:10px }
+    .weiter li{ margin-bottom:12px }
     .weiter a{ font-weight:600; text-decoration:none }
     .weiter a:hover{ text-decoration:underline }
-    .weiter span{ display:block; font-size:14px; color:var(--leise); font-weight:400 }
-    .knopf{ display:inline-block; background:var(--gold); color:#24262A; text-decoration:none;
-      padding:11px 20px; border-radius:6px; font-weight:600; font-size:15px; margin-top:4px }
-    .hinweis{ font-size:14px; color:var(--leise); margin:0 0 4px }
-    .leise{ font-size:14px; color:var(--leise) }
-    .vorbehalt{ font-size:14px; color:var(--leise); border-left:2px solid var(--rand);
-      padding-left:14px; margin:32px 0 }
-    footer{ border-top:1px solid var(--rand); margin-top:48px; padding:22px 0 56px;
+    .weiter span{ display:block; font-size:15px; color:var(--leise); font-weight:400 }
+    /* Knopf 10 px Ecke, 44 px hoch (Brand Book §7a, «6 px» überholt am 06.11.). */
+    .knopf{ display:inline-flex; align-items:center; min-height:44px; background:var(--sand); color:var(--auf-sand);
+      text-decoration:none; padding:12px 24px; border-radius:10px; font-weight:600; font-size:15px; margin-top:4px }
+    .knopf:hover{ filter:brightness(1.05) }
+    .hinweis{ font-size:13px; color:var(--leise); margin:0 0 4px }
+    .leise{ font-size:13px; color:var(--leise) }
+    .vorbehalt{ font-size:15px; color:var(--leise); border-left:2px solid var(--rand);
+      padding-left:16px; margin:32px 0 }
+    footer{ border-top:1px solid var(--rand); margin-top:48px; padding:24px 0 64px;
       font-size:13px; color:var(--leise) }
     footer a{ color:var(--leise) }
-    footer p{ margin-bottom:6px }
+    /* Tippziele 44 px ohne neue Zeilenhöhe (Gruppe E, U8): Polster an Inline-Links verändert die Zeile nicht,
+       vergrössert aber die Fläche. 13 px Schrift × 1.65 ≈ 21 px + 2 × 12 px = 45 px. Wie footer a der Startseite. */
+    footer a, nav.krume a{ padding:12px 2px }
+    .marke{ padding:12px 0; margin:-12px 0 }
+    footer p{ margin-bottom:8px }
     /* Sprachumschalter — leise, am Ende, nie als Hauptnavigation. */
-    footer .sprachen{ margin-top:14px }
+    footer .sprachen{ margin-top:16px }
     footer .sprachen a{ text-decoration:underline }
     footer .sprachen span[aria-current]{ color:var(--text); font-weight:600 }
     /* Nur sichtbar, solange eine Sprache nicht gegengelesen ist. Ruhig, aber
-       nicht übersehbar: wer hier liest, soll wissen, woran er ist. */
-    .entwurf{ border:1px solid var(--gold); border-radius:6px; padding:12px 14px;
-      margin-bottom:24px; font-size:14px; color:var(--leise); background:var(--flaeche) }
+       nicht übersehbar: wer hier liest, soll wissen, woran er ist. Hinweisstreifen: 6 px (kleinste Rolle). */
+    .entwurf{ border:1px solid var(--sand); border-radius:6px; padding:12px 16px;
+      margin-bottom:24px; font-size:15px; color:var(--leise); background:var(--flaeche) }
     /* Nach der Freigabe: nur noch die Angabe, welche Fassung gilt. Leise. */
-    .verbindlich{ margin-bottom:20px; font-size:14px; color:var(--leise) }
-    @media (max-width:600px){ h1{ font-size:26px } .vorspann{ font-size:17px } }`;
+    .verbindlich{ margin-bottom:24px; font-size:13px; color:var(--leise) }
+    /* Kantonsliste auf der Hauptseite: zweispaltig, solange Platz ist (24 Einträge). */
+    ul.kantone{ columns:2; column-gap:32px }
+    ul.kantone li{ break-inside:avoid }
+    @media (max-width:600px){ h1{ font-size:28px } .vorspann{ font-size:16px } h2{ font-size:19px; margin-top:32px }
+      .karte{ padding:24px } ul.kantone{ columns:1 } }`;
 
 // Der Hinweis über dem Titel hängt an der FREIGABE, nicht daran, ob ein Text
 // in RAHMEN steht (Befund Rechtsprüfung 05.11.2026):
@@ -174,14 +218,51 @@ function hinweisOben(sprache) {
   return '';
 }
 
+// Drei Schichten auf einer Erklärseite (Brand Book §8, 09.11.2026). Bisher
+// nur auf Deutsch: Die Übersetzungen warten auf die menschliche Lektüre und
+// bleiben im alten Aufbau. `kurzAbsatz` ist ein Index in `absaetze` — der
+// Absatz wandert nach vorne statt neu geschrieben zu werden, darum bleibt die
+// Zahl der Absätze in allen Sprachen gleich. `bild` entfällt, wo kein Bild
+// etwas zeigt. `wege` nennt Pfade; der Text ist die Brotkrume der Zielseite.
+function schichtAbschnitt(a, sprache) {
+  const inhalt = inhaltFuer(sprache.code);
+  const rest = a.absaetze.filter((_, i) => i !== a.kurzAbsatz).map((p) => `          <p>${p}</p>`).join('\n');
+  const wege = (a.wege || []).map((p) => {
+    const z = inhalt.seiten.find((s) => s.pfad === p) || HINTERGRUND.find((h) => h.pfad === p);
+    if (!z) throw new Error(`Weg zu unbekannter Seite ${p}`);
+    return `<a class="weg" href="${pfadIntern(z.pfad, sprache)}"><span aria-hidden="true">→</span> ${esc(z.brotkrume)}</a>`;
+  }).join('');
+  // Verweise (Karten zu den Themen) sind selbst das Bild, wenn kein eigenes da ist.
+  const karten = !a.bild && a.verweise ? `<ul class="weiter">\n${a.verweise.map((p) => {
+    const z = inhalt.seiten.find((s) => s.pfad === p);
+    return `          <li><a href="${pfadIntern(z.pfad, sprache)}">${esc(z.brotkrume)}</a><span>${esc(z.beschreibung)}</span></li>`;
+  }).join('\n')}\n        </ul>` : '';
+  const bild = a.bild || karten;
+  // Leitet der Satz die Karten ein («… lohnt sich der Blick:»), steht er davor.
+  const kurz = `\n        <p class="schicht-kurz">${a.absaetze[a.kurzAbsatz]}</p>`;
+  const bildHtml = bild ? `\n        <div class="schicht-bild">${bild}</div>` : '';
+  return `        <h2${a.id ? ` id="${a.id}"` : ''}>${esc(a.titel)}</h2>${karten ? kurz + bildHtml : bildHtml + kurz}${rest ? `
+        <details class="schicht-mehr">
+          <summary>Ausführlich lesen</summary>
+${rest}
+        </details>` : ''}${wege ? `
+        <nav class="wege" aria-label="Weiter von: ${esc(a.titel)}">${wege}</nav>` : ''}`;
+}
+
 function seiteBauen(seite, sprache) {
   const R = RAHMEN[sprache.code];
   const inhalt = inhaltFuer(sprache.code);
   const seitenUrl = url(seite.pfad, sprache);
   const istErklaerseite = inhalt.seiten.includes(seite);
+  // Seiten zu reinem Bundesrecht (EL, ALV, AHV) tragen einen eigenen Hinweis: dort gelten Fristen und
+  // Altersgrenzen überall gleich (Rechtsprüfung 16.11.2026). Das Merkmal steht nur im deutschen Original.
+  const bund = !!(SEITEN.find((s) => s.pfad === seite.pfad) || {}).bundesrecht;
+  const kurzhinweis = bund ? R.kurzhinweisBund : R.kurzhinweis;
+  const vorbehalt = bund ? R.vorbehaltBund : R.vorbehalt;
   const andere = inhalt.seiten.filter((s) => s.pfad !== seite.pfad);
 
   const abschnitte = seite.abschnitte.map((a) => {
+    if (seite.schichten) return schichtAbschnitt(a, sprache);
     const absaetze = a.absaetze.map((p) => `        <p>${p}</p>`).join('\n');
     let verweise = '';
     if (a.verweise) {
@@ -216,6 +297,21 @@ function seiteBauen(seite, sprache) {
     if (!z) throw new Error(`${seite.pfad}: unbekannte Hintergrundseite ${p}`);
     return `\n          <li><a href="${pfadIntern(z.pfad, sprache)}">${esc(z.titel)}</a></li>`;
   }).join('');
+
+  // Kantonsseiten (seit 09.11.2026): nur Deutsch, darum nur auf der deutschen
+  // Hauptseite verlinkt. Ohne diesen Link fände Google die Unterseiten nur über
+  // die Sitemap (vgl. /krankenkasse/: nicht verlinkt, «gefunden – nicht indexiert»).
+  const kantonsBlock = sprache.code === 'de' && seite.pfad === 'praemienverbilligung' && KANTONSSEITEN.length
+    ? `\n\n        <h2 id="kantone">In Ihrem Kanton</h2>\n        <p>Für diese Kantone gibt es eine eigene Seite: ob Sie einen Antrag stellen müssen, welche Stelle zuständig ist und was dort anders ist.</p>` +
+      // Nach Weg gegliedert (Bauplan §3), innerhalb in der Reihenfolge der Bundesverfassung.
+      Object.keys(WEGE).map((weg) => {
+        const liste = KANTONSSEITEN.filter((k) => k.weg === weg);
+        if (!liste.length) return '';
+        return `\n        <h3>${esc(WEGE[weg].label)}</h3>\n        <ul class="weiter kantone">\n` +
+          liste.map((k) => `          <li><a href="/${k.pfad}/">${esc(k.brotkrume)}</a></li>`).join('\n') +
+          `\n        </ul>`;
+      }).join('')
+    : '';
 
   // JSON-LD. FAQPage ist hier zulässig, WEIL die Fragen und Antworten auf der
   // Seite sichtbar stehen — Google verlangt genau das. Der Text im strukturierten
@@ -259,14 +355,20 @@ function seiteBauen(seite, sprache) {
     seite, sprache, seitenUrl, ld,
     quelle: sprache.code === 'de' ? 'scripts/seiten-inhalt.mjs' : `scripts/seiten/${sprache.code}.mjs`,
     hreflang: hreflangRing(seite.pfad),
+    // Bereichsfarbe Versicherungen (Heidelbeere) wie auf den Hintergrundseiten.
+    ...(seite.schichten ? { extraStil: `
+    :root{ --heidel:#6787A5; --heidel-text:#4A6A88; --heidel-hauch:#E9EEF3 }
+    @media (prefers-color-scheme: dark){ :root{ --heidel:#86A6C2; --heidel-text:#8CAAC6; --heidel-hauch:#2A3038 } }
+    .sr-only{ position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }` + STIL_SCHICHTEN } : {}),
   })}
 
     <main>
 ${hinweisOben(sprache)}      <h1>${esc(seite.titel)}</h1>
       <p class="vorspann">${seite.vorspann}</p>
-${istErklaerseite ? `      <p class="hinweis">${esc(R.kurzhinweis)}</p>` : ''}
+${istErklaerseite ? `      <p class="hinweis">${esc(kurzhinweis)}${sprache.geprueft
+        ? `<br>\n      <strong class="stand">${esc(R.geprueftLabel)}: ${esc(sprache.geprueft)}.</strong>` : ''}</p>` : ''}
 
-${abschnitte}
+${abschnitte}${kantonsBlock}
 
 ${seite.faq.length ? `      <h2>${esc(R.faqTitel)}</h2>
 ${faq}
@@ -283,9 +385,9 @@ ${istErklaerseite ? `      <div class="karte">
       <ul>
 ${quellen}
       </ul>
-      <p class="leise">${esc(R.quellenLeise)}</p>` : ''}
+      <p class="leise">${esc((!seite.quellen.some((s) => s.startsWith('skos')) && R.quellenLeiseOhneSkos) || R.quellenLeise)}</p>` : ''}
 
-${istErklaerseite ? `      <p class="vorbehalt">${R.vorbehalt}${sprache.geprueft
+${istErklaerseite ? `      <p class="vorbehalt">${vorbehalt}${sprache.geprueft
         ? `<br>\n      <strong>${esc(R.geprueftLabel)}: ${esc(sprache.geprueft)}.</strong>${R.originalGeprueft ? ` ${esc(R.originalGeprueft)}` : ''}` : ''}</p>` : ''}
 
       <h2>${esc(R.weiterlesenTitel)}</h2>
@@ -298,10 +400,62 @@ ${istErklaerseite ? `          <li><a href="${pfadIntern('rechtliches', sprache)
 ${fuss(sprache, `${esc(R.spracheLabel)}: ${sprachWaehler(seite.pfad, sprache)}`)}`;
 }
 
+// ─── Sprach-Startseiten /fr/ /it/ /en/ /rm/ (seit 09.11.2026) ───────────────
+// Bis dahin antworteten die Sprachwurzeln mit «403 Access forbidden» (kein index.html,
+// Gesamtbefund S6). Die Server-.htaccess geht nicht mit dem Deploy, darum hier eine Seite,
+// die mit den Erklärseiten ausgeliefert wird. Sie bringt KEINEN neuen Text: Titel, Liste und
+// Karte kommen aus RAHMEN und den Seiten der Sprache, die schon übersetzt sind. Der Knopf
+// führt ins Beispiel in derselben Sprache (/app/?lang=xx&beispiel, seit Gruppe E). Die Kartenzeile
+// «… rechnet das für Ihre Situation durch» steht hier nicht: ohne Erklärtext davor fehlt ihr der Bezug (S2). Freigabe wie jede Seite der Sprache:
+// gesperrt → noindex und nicht in der Sitemap.
+function sprachStartBauen(sprache) {
+  const R = RAHMEN[sprache.code];
+  const inhalt = inhaltFuer(sprache.code);
+  const seitenUrl = `${BASIS}/${sprache.praefix}`;
+  // Titel «Un classeur de vie suisse — Maloja Plana» (Gruppe E, E3; vorher «Accueil», sagt der Suche nichts),
+  // Brotkrume «Accueil › Français»: alles aus vorhandenen Wörtern, der Titel ist der Anfang von karteText.
+  const seite = { titel: R.karteText.split(' — ')[0], brotkrume: SPRACHNAME[sprache.code], beschreibung: R.karteText };
+  const liste = inhalt.seiten.map((s) =>
+    `          <li><a href="${pfadIntern(s.pfad, sprache)}">${esc(s.brotkrume)}</a>` +
+    `<span>${esc(s.beschreibung)}</span></li>`).join('\n');
+  const waehler = SPRACHEN.map((s) => (s.code === sprache.code
+    ? `<span aria-current="true">${SPRACHNAME[s.code]}</span>`
+    : sprachLink(`/${s.praefix}`, s))).join(' · ');
+  const ld = {
+    '@context': 'https://schema.org',
+    '@graph': [{
+      '@type': 'WebPage', '@id': `${seitenUrl}#webpage`, url: seitenUrl, name: seite.titel,
+      description: seite.beschreibung, inLanguage: sprache.ldLang,
+      isPartOf: { '@id': `${BASIS}/#website` }, publisher: { '@id': `${BASIS}/#org` }, about: { '@id': `${BASIS}/#app` },
+    }],
+  };
+  return `${kopf({ seite, sprache, seitenUrl, ld, quelle: `scripts/seiten/${sprache.code}.mjs (Rahmen + Seitenliste)`, hreflang: '' })}
+
+    <main>
+${hinweisOben(sprache)}      <h1>Maloja Plana</h1>
+      <p class="vorspann">${esc(R.karteText)}</p>
+
+      <ul class="weiter">
+${liste}
+      </ul>
+
+      <div class="karte">
+        <p>${R.karteBeta}</p>
+        <p><a class="knopf" href="${esc(appBeispielSprache(sprache.code))}">${esc(R.karteKnopf)}</a></p>
+      </div>
+
+      <ul>
+          <li><a href="${pfadIntern('rechtliches', sprache)}">${esc(R.rechtlichesLink)}</a></li>
+      </ul>
+    </main>
+
+${fuss(sprache, `${esc(R.spracheLabel)}: ${waehler}`)}`;
+}
+
 // ─── Kopf und Fuss — gemeinsam für Erklär- und Hintergrundseiten ─────────────
 const CSP = "default-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'none'";
 
-function kopf({ seite, sprache, seitenUrl, ld, quelle, hreflang, robots, robotsNotiz, extraStil = '', csp = CSP }) {
+function kopf({ seite, sprache, seitenUrl, ld, quelle, hreflang, robots, robotsNotiz, extraStil = '', csp = CSP, krumeMitte = null }) {
   const R = RAHMEN[sprache.code];
   const index = robots ?? (sprache.freigegeben ? 'index, follow' : 'noindex, follow');
   const notiz = robotsNotiz ?? (sprache.freigegeben
@@ -355,9 +509,9 @@ ${JSON.stringify(ld, null, 2).split('\n').map((l) => '  ' + l).join('\n')}
 <body>
   <div class="rahmen">
     <header>
-      <a class="marke" href="/">Maloja&nbsp;Plana</a>
+      <a class="marke" href="/">${MARKE}Maloja&nbsp;Plana</a>
       <nav class="krume" aria-label="${esc(R.krumeLabel)}">
-        <a href="/">${esc(R.start)}</a> › ${esc(seite.brotkrume)}
+        <a href="/">${esc(R.start)}</a> › ${krumeMitte ? `<a href="${krumeMitte.href}">${esc(krumeMitte.text)}</a> › ` : ''}${esc(seite.brotkrume)}
       </nav>
     </header>`;
 }
@@ -419,9 +573,10 @@ const stilHintergrund = `
     nav.inhalt{ background:var(--flaeche); border:1px solid var(--rand); border-radius:16px; padding:18px 20px; margin:24px 0 8px }
     nav.inhalt p{ margin:0 0 8px; font-size:13px; font-weight:600; color:var(--leise) }
     nav.inhalt ol{ list-style:none; margin:0; padding:0; counter-reset:frage; columns:2 260px; column-gap:24px }
-    nav.inhalt li{ counter-increment:frage; margin:0 0 6px; break-inside:avoid; display:flex; gap:10px; font-size:15px }
+    nav.inhalt li{ counter-increment:frage; margin:0; break-inside:avoid; display:flex; align-items:center; gap:10px; font-size:15px }
     nav.inhalt li::before{ content:counter(frage); color:var(--heidel-text); font-weight:600; min-width:1em }
-    nav.inhalt a{ text-decoration:none } nav.inhalt a:hover{ text-decoration:underline }
+    /* Gruppe D: Einträge ≥ 44 px Trefferfläche (vorher 25 px). */
+    nav.inhalt a{ text-decoration:none; display:inline-flex; align-items:center; min-height:44px } nav.inhalt a:hover{ text-decoration:underline }
 
     .merke{ background:var(--heidel-hauch); border-radius:10px; padding:14px 18px; margin:22px 0 }
 
@@ -565,12 +720,33 @@ function belegeSetzen(html, quellen) {
   return { text: text.replace(/<\/sup><sup class="beleg">/g, '</sup><sup class="beleg folge">'), nummer, stellen };
 }
 
-function quellenListe(quellen, nummer, stellen) {
+// Drei Schichten: Belege im zugeklappten Teil. Der «Zurück»-Link springt dann
+// auf die Überschrift des Abschnitts, die immer sichtbar ist — ob ein Browser
+// <details> beim Sprung aufklappt, ist nicht überall belegt (Safari ungeprüft).
+// Wächter: src/__tests__/schichtenBelegSprung.test.js.
+function zugeklappteBelege(text) {
+  const ziel = new Map();
+  for (const teil of text.split(/(?=<h2 id=")/)) {
+    const h = teil.match(/^<h2 id="([^"]+)"/);
+    if (!h) continue;
+    for (const d of teil.matchAll(/<details class="schicht-mehr">([\s\S]*?)<\/details>/g))
+      for (const m of d[1].matchAll(/id="(beleg-[^"]+)"/g)) ziel.set(m[1], h[1]);
+  }
+  return ziel;
+}
+
+function quellenListe(quellen, nummer, stellen, zugeklappt = new Map()) {
   return [...quellen].sort((a, b) => nummer.get(a.key) - nummer.get(b.key)).map((q) => {
     const n = nummer.get(q.key);
     const anzahl = stellen.get(q.key);
     const zurueck = 'Zurück zum Text: ' + Array.from({ length: anzahl }, (_, i) =>
-      `<a href="#beleg-${q.key}-${i + 1}" aria-label="Zurück zur Stelle ${i + 1} im Text">${anzahl > 1 ? i + 1 : '↩'}</a>`).join(' · ');
+      {
+        const id = `beleg-${q.key}-${i + 1}`;
+        const abschnitt = zugeklappt.get(id);
+        return abschnitt
+          ? `<a href="#${abschnitt}" aria-label="Zurück zum Abschnitt mit Stelle ${i + 1}; sie steht unter «Ausführlich lesen»">${anzahl > 1 ? i + 1 : '↩'}</a>`
+          : `<a href="#${id}" aria-label="Zurück zur Stelle ${i + 1} im Text">${anzahl > 1 ? i + 1 : '↩'}</a>`;
+      }).join(' · ');
     const auch = q.auch ? `\n            <p class="q-her">Dazu: <a href="${esc(q.auch.url)}" rel="noopener">${esc(q.auch.text)}</a></p>` : '';
     return `        <li id="quelle-${q.key}">
           <span class="q-nr">${n}</span>
@@ -583,6 +759,45 @@ function quellenListe(quellen, nummer, stellen) {
         </li>`;
   }).join('\n');
 }
+
+// Drei Schichten (Brand Book §8, seit 09.11.2026): A Bild, B Satz, C aufklappbar, D Wege.
+// Farben über --heidel*, damit jede Seite ihre Bereichsfarbe behält.
+const STIL_SCHICHTEN = `
+    .schicht-bild{ margin:14px 0 0 } .schicht-bild .abb{ margin:0 }
+    .schicht-kurz{ font-size:20px; line-height:1.45; margin:16px 0 10px; font-weight:500 }
+    details.schicht-mehr{ border-top:1px solid var(--rand); border-bottom:1px solid var(--rand); margin:14px 0 }
+    details.schicht-mehr > summary{ padding:12px 0; min-height:44px; box-sizing:border-box; color:var(--heidel-text); font-weight:600; cursor:pointer }
+    details.schicht-mehr[open] > summary{ border-bottom:1px solid var(--rand); margin-bottom:6px }
+    nav.wege{ display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 0 }
+    a.weg{ display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 16px; border:1px solid var(--rand);
+           border-radius:10px; background:var(--flaeche); text-decoration:none; font-size:15px; color:var(--text) }
+    a.weg:hover{ border-color:var(--heidel) } a.weg span{ color:var(--heidel-text) }
+    .kern{ background:var(--flaeche); border:1px solid var(--rand); border-radius:16px; padding:16px 18px }
+    .kern .paar{ display:flex; flex-wrap:wrap; gap:8px 40px } .kern .paar p{ margin:0; font-size:15px }
+    .kern .zahl{ display:block; font-family:'Hanken Grotesk','Lexend',sans-serif; font-size:44px; font-weight:700; line-height:1.1; color:var(--heidel-text); margin:0 }
+    .kern .unter{ font-size:14px; color:var(--leise); margin:6px 0 0 }
+    ul.stab{ list-style:none; margin:0; padding:0 }
+    ul.stab li{ display:grid; grid-template-columns:minmax(0,9em) minmax(0,1fr) 4.5em; gap:10px; align-items:center; padding:5px 0; font-size:15px }
+    ul.stab li i{ display:block; height:12px; border-radius:3px; background:var(--heidel); -webkit-print-color-adjust:exact; print-color-adjust:exact }
+    ul.stab li b{ font-weight:400; text-align:right; font-variant-numeric:tabular-nums }
+    .zeit{ list-style:none; margin:0; padding:16px 18px; display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px }
+    .kern .zeit{ padding:10px 0 0 }
+    ul.chips{ display:flex; flex-wrap:wrap; gap:8px; list-style:none; margin:0; padding:0 }
+    ul.chips li{ margin:0; border:1px solid var(--rand); background:var(--bg); border-radius:10px; padding:6px 12px; font-size:15px }
+    .kern .dann{ font-family:'Hanken Grotesk','Lexend',sans-serif; font-size:20px; font-weight:600; color:var(--heidel-text); margin:12px 0 0 }
+    .formel{ display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:8px 10px; margin:0 }
+    @media (max-width:600px){ .formel{ grid-template-columns:1fr } .formel .op{ text-align:center } }
+    .formel .glied{ border:1px solid var(--rand); background:var(--bg); border-radius:10px; padding:8px 12px; font-size:15px }
+    .formel .glied strong{ display:block; font-family:'Hanken Grotesk','Lexend',sans-serif; color:var(--heidel-text) }
+    .formel .op{ font-size:20px; color:var(--leise) }
+    .irrtum{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin:0; padding:0; list-style:none }
+    .irrtum li{ background:var(--flaeche); border:1px solid var(--rand); border-radius:16px; padding:14px 16px }
+    .irrtum .falsch{ display:block; color:var(--leise); text-decoration:line-through; text-decoration-thickness:1.5px }
+    .irrtum .richtig{ display:block; margin-top:6px; font-weight:600 }
+    .zeit li{ border-top:3px solid var(--heidel); padding:8px 0 0 }
+    .zeit .jahr{ display:block; hyphens:auto; overflow-wrap:break-word; font-family:'Hanken Grotesk','Lexend',sans-serif; font-size:24px; font-weight:700; color:var(--heidel-text) }
+    .zeit .was{ font-size:15px }
+    @media (forced-colors:active){ ul.stab li i{ background:CanvasText; forced-color-adjust:none } .zeit li{ border-top-color:CanvasText } }`;
 
 function hintergrundBauen(seite) {
   // Schalter für eine bewegte Fassung ohne Dateien dahinter: lieber abbrechen
@@ -637,7 +852,20 @@ ${seite.abschnitte.map((a) => `          <li><a href="#${a.id}">${esc(a.titel.re
     const kopfzeile = m ? `<span class="nr">${m[1]}</span> ${esc(m[2])}` : esc(a.titel);
     // tabindex="-1": nach dem Sprung aus dem Inhaltsverzeichnis steht der
     // Tastatur-Fokus an der Überschrift, nicht mehr oben im Verzeichnis.
-    return `      <h2 id="${a.id}" tabindex="-1">${kopfzeile}</h2>${einsetzen(a.html, werte, bloecke, ctx)}`;
+    const kopf = `      <h2 id="${a.id}" tabindex="-1">${kopfzeile}</h2>`;
+    if (!seite.schichten) return `${kopf}${einsetzen(a.html, werte, bloecke, ctx)}`;
+    // Drei Schichten (Probe 09.11.2026, Stebler Studios «Ja, Probe bauen»):
+    // A Bild zuerst, B ein Satz, C der ganze Text aufklappbar, D Wege.
+    // Der Text in C bleibt unverändert; nichts fällt weg, es ist nur zu.
+    const wege = (a.wege || []).map((w) =>
+      `<a class="weg" href="${w.href}"><span aria-hidden="true">→</span> ${esc(w.text)}</a>`).join('');
+    return `${kopf}
+      <div class="schicht-bild">${einsetzen(a.bild || '', werte, bloecke, ctx)}</div>
+      <p class="schicht-kurz">${einsetzen(a.kurz, werte, bloecke, ctx)}</p>
+      <details class="schicht-mehr">
+        <summary>Ausführlich lesen, mit Ausnahmen und Quellen</summary>${einsetzen(a.html, werte, bloecke, ctx)}
+      </details>${wege ? `
+      <nav class="wege" aria-label="Weiter von: ${esc(a.titel.replace(/^\d+\.\s*/, ''))}">${wege}</nav>` : ''}`;
   }).join('\n\n');
   const { text: abschnitte, nummer, stellen } = belegeSetzen(roh, seite.quellen);
 
@@ -650,7 +878,7 @@ ${seite.abschnitte.map((a) => `          <li><a href="#${a.id}">${esc(a.titel.re
     hreflang: '',
     robots: 'index, follow',
     robotsNotiz: 'Hintergrundseite, nur Deutsch. Gegengelesen und indexierbar; Übersetzungen gibt es noch keine.',
-    extraStil: stilHintergrund + (seite.stilZusatz || ''),
+    extraStil: stilHintergrund + (seite.schichten ? STIL_SCHICHTEN : '') + (seite.stilZusatz || ''),
     // Kein Skript auf dieser Seite. frame-src 'self' nur, wenn die bewegten
     // Fassungen aufklappen (eigene Seiten, eigene CSP, Skripte als Dateien).
     ...(seite.bewegtEinbetten ? { csp: CSP.replace("default-src 'none';", "default-src 'none'; frame-src 'self';") } : {}),
@@ -676,13 +904,13 @@ ${abschnitte}
       <h2 id="quellen">Quellen</h2>
       <p class="leise">Die hochgestellten Nummern im Text führen hierher, «Zurück zum Text» wieder an die Stelle.</p>
       <ol class="quellen">
-${quellenListe(seite.quellen, nummer, stellen)}
+${quellenListe(seite.quellen, nummer, stellen, zugeklappteBelege(abschnitte))}
       </ol>
       <p class="leise">${esc(seite.quellenHinweis)}</p>
 
-      <div class="anhang">
+      <div class="anhang">${seite.gesetze ? `
         <h3>Gesetzesstellen</h3>
-        <p>${esc(seite.gesetze)}</p>
+        <p>${esc(seite.gesetze)}</p>` : ''}
         <h3>Eigene Rechnungen</h3>
 ${seite.eigeneRechnungen.map((r) => `        <p>${z(r)}</p>`).join('\n')}
       </div>
@@ -697,6 +925,142 @@ ${weiter}
     </main>
 
 ${fuss(sprache, `${esc(R.spracheLabel)}: <span aria-current="true">${SPRACHNAME.de}</span> <span class="leise">(diese Seite gibt es bisher nur auf Deutsch)</span>`)}`;
+}
+
+
+// ─── Kantonsseiten (seit 09.11.2026) ─────────────────────────────────────────
+// /praemienverbilligung/<kanton>/. Nur Deutsch, wie die Hintergrundseiten.
+// Inhalt, Belege und Riegel: scripts/seiten/praemienverbilligung-kantone.mjs.
+// Bauplan: docs/roadmap/BAUPLAN-kantonsseiten-2026-11.md. Abschnitte A–G dort.
+const stilKanton = `
+    /* Weg (C): Gold heisst handeln, Heidelbeere heisst informieren (Farbrollen,
+       Entscheid E4). Die Farbe sitzt nur am Rand und im Zeichen, der Text bleibt
+       in --text: Gold als Schrift hätte auf hellem Grund zu wenig Kontrast. */
+    :root{ --heidel-text:#4A6A88 }
+    @media (prefers-color-scheme: dark){ :root{ --heidel-text:#8CAAC6 } }
+    .weg{ border:1px solid var(--rand); border-left:4px solid var(--sand); border-radius:10px;
+      background:var(--flaeche); padding:18px 20px; margin:20px 0 28px }
+    .weg.automatisch{ border-left-color:var(--heidel-text) }
+    .weg .marke-weg{ display:flex; align-items:center; gap:10px; font-weight:600; font-size:17px; margin-bottom:8px }
+    .weg svg{ flex:none; width:22px; height:22px }
+    .weg.antrag svg{ color:#8A6F35 }
+    @media (prefers-color-scheme: dark){ .weg.antrag svg{ color:var(--sand) } }
+    .weg.automatisch svg{ color:var(--heidel-text) }
+    .weg p:last-child{ margin-bottom:0 }
+    .stelle a{ font-weight:600 }`;
+
+// Zeichen je Weg (Form + Wort, nie nur Farbe): Stift = selbst ausfüllen,
+// Kreis mit Haken = geschieht von selbst. aria-hidden, weil das Wort daneben steht.
+const WEG_ZEICHEN = {
+  antrag: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>',
+  automatisch: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg>',
+};
+
+function kantonsseiteBauen(k) {
+  const sprache = SPRACHEN.find((s) => s.code === 'de');
+  const R = RAHMEN.de;
+  const seitenUrl = url(k.pfad, sprache);
+  const haupt = SEITEN.find((s) => s.pfad === 'praemienverbilligung');
+  const w = WEGE[k.weg];
+
+  const ld = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${seitenUrl}#webpage`,
+        url: seitenUrl,
+        name: k.titel,
+        description: k.beschreibung,
+        inLanguage: sprache.ldLang,
+        isPartOf: { '@id': `${BASIS}/#website` },
+        publisher: { '@id': `${BASIS}/#org` },
+        about: { '@id': `${BASIS}/#app` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${seitenUrl}#krume`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Maloja Plana', item: `${BASIS}/` },
+          { '@type': 'ListItem', position: 2, name: haupt.brotkrume, item: url(haupt.pfad, sprache) },
+          { '@type': 'ListItem', position: 3, name: k.brotkrume, item: seitenUrl },
+        ],
+      },
+    ],
+  };
+
+  const absaetze = (liste) => liste.map((p) => `        <p>${esc(p)}</p>`).join('\n');
+
+  return `${kopf({
+    seite: k, sprache, seitenUrl, ld,
+    quelle: 'scripts/seiten/praemienverbilligung-kantone.mjs (Texte) · src/config/cantonalData.js · src/data/direktLinks.js',
+    hreflang: '',
+    robots: 'index, follow',
+    robotsNotiz: 'Kantonsseite, nur Deutsch. Indexierbar wie die deutschen Erklärseiten.',
+    extraStil: stilKanton,
+    krumeMitte: { href: `/${haupt.pfad}/`, text: haupt.brotkrume },
+  })}
+
+    <main>
+      <h1>${esc(k.titel)}</h1>
+      <p class="vorspann">Die Prämienverbilligung ist ein Beitrag an die Krankenkassenprämie. Wie sie allgemein funktioniert, steht auf der Seite <a href="/${haupt.pfad}/">${esc(haupt.brotkrume)}</a>. Hier steht, was im Kanton ${esc(k.name)} gilt.</p>
+      <p class="hinweis">${esc(KANTON_HINWEIS.kurz)}</p>
+
+      <h2>Muss ich etwas tun?</h2>
+      <div class="weg ${k.weg}">
+        <p class="marke-weg">${WEG_ZEICHEN[k.weg]}<span>${esc(w.label)}</span></p>
+${absaetze(k.wegSaetze)}${k.selbst ? `
+        <p>${esc(k.selbst.einleitung)}</p>
+        <ul>
+${k.selbst.punkte.map((x) => `          <li>${esc(x)}</li>`).join('\n')}
+        </ul>
+        <p>${esc(k.selbst.schluss)}</p>` : ''}
+        <p>${esc(k.fristSatz)}</p>
+      </div>
+
+      <h2>Wer zuständig ist</h2>
+      <p class="stelle">${esc(k.stelle)}</p>
+      <p>${esc(k.stelleSatz)}</p>
+      <p>Amtsseite: <a href="${esc(k.link)}" rel="noopener">${esc(k.amtsseite)}</a></p>
+
+      <h2>Was im Kanton ${esc(k.name)} anders ist</h2>
+      <ul>
+${k.besonders.map((b) => `        <li>${esc(b)}</li>`).join('\n')}
+      </ul>
+
+      <h2>Wie viel?</h2>
+      <p>Wie hoch die Verbilligung ist, hängt unter anderem von Ihren Steuerdaten und Ihrem Haushalt ab, und die Werte ändern jedes Jahr. Darum steht hier kein Betrag.</p>
+      <div class="karte">
+        <p><strong>${k.appRechnet
+          // Nur wo die App für diesen Kanton ein Rechenmodul hat (appModul). Auch dort nicht
+          // für jeden Haushalt, darum «für viele». Rechtsprüfung 09.11.2026, Art. 3 Abs. 1 lit. b UWG.
+          ? 'Maloja Plana rechnet das für viele Haushalte durch.'
+          : `Maloja Plana erklärt, worauf es im Kanton ${esc(k.name)} ankommt.`}</strong></p>
+        <p>${esc(R.karteText)}</p>
+        <p>${R.karteBeta}</p>
+        <p><a class="knopf" href="${beispielZiel('praemienverbilligung')}">${esc(R.karteKnopf)}</a></p>
+      </div>
+
+      <h2>Quellen</h2>
+      <ul>
+${k.quellen.map((q) => (q.url
+    ? `        <li><a href="${esc(q.url)}" rel="noopener">${esc(q.text)}</a></li>`
+    : `        <li>${esc(q.text)}</li>`)).join('\n')}
+      </ul>
+      <p class="leise">Eine Auswahl, nicht abschliessend. Maloja Plana steht mit diesen Stellen in keiner Verbindung. Die Verlinkung bedeutet keine Zusammenarbeit und keine Billigung.</p>
+
+      <p class="vorbehalt">${KANTON_HINWEIS.vorbehalt}<br>
+      <strong>Mit den Unterlagen des Kantons abgeglichen: ${esc(k.geprueft)}.</strong> Keine amtliche Auskunft.</p>
+
+      <h2>${esc(R.weiterlesenTitel)}</h2>
+      <ul>
+          <li><a href="/${haupt.pfad}/">${esc(haupt.brotkrume)}: so funktioniert sie in der ganzen Schweiz</a></li>
+          <li><a href="/${haupt.pfad}/#kantone">Prämienverbilligung in den anderen Kantonen</a></li>
+          <li><a href="${pfadIntern('rechtliches', sprache)}">${esc(R.rechtlichesLink)}</a></li>
+      </ul>
+    </main>
+
+${fuss(sprache, `${esc(R.spracheLabel)}: ${SPRACHNAME.de}`)}`;
 }
 
 // ─── Bewegte Fassungen der Figuren (seit 04.11.2026) ─────────────────────────
@@ -724,7 +1088,11 @@ const stilBewegt = `
     .iso-stage{ outline-offset:4px } .iso-stage:focus-visible{ outline:2px solid var(--text); border-radius:10px }
     .iso-stage svg{ display:block; width:100%; height:auto }
     /* Im Rahmen der Hauptseite (rahmen.js): Hinweise stehen dort, hier nur Bild und Regler. */
-    .im-rahmen main{ padding:0 } .im-rahmen .nur-allein{ display:none }`;
+    .im-rahmen main{ padding:0 } .im-rahmen .nur-allein{ display:none }
+    /* Gruppe D, Gestaltung B (11.11.2026): allein geöffnet im selben Rahmen wie die Hauptseite
+       (Kopf, Brotkrume, Fusszeile mit Impressum); in der Hauptseite eingebettet ohne. */
+    .im-rahmen .rahmen{ max-width:none; padding:0 } .im-rahmen header, .im-rahmen footer{ display:none }
+    .hinweis-b a{ display:inline-block; padding:12px 0; margin:-12px 0 }`;
 
 function bewegtSeiteBauen(name) {
   const b = BEWEGT[name];
@@ -761,14 +1129,20 @@ function bewegtSeiteBauen(name) {
   </style>
 </head>
 <body>
+  <div class="rahmen">
+    <header>
+      <a class="marke" href="/">${MARKE}Maloja&nbsp;Plana</a>
+      <nav class="krume" aria-label="${esc(RAHMEN.de.krumeLabel)}">
+        <a href="/">${esc(RAHMEN.de.start)}</a> › <a href="/krankenkasse/">Krankenkasse erklärt</a> › ${esc(b.titel)}
+      </nav>
+    </header>
   <main>
     <p class="zurueck-b nur-allein"><a href="/krankenkasse/#abb-${name}">Zurück zu «Warum die Krankenkasse so viel kostet»</a></p>
     <h1 class="titel-b nur-allein">${esc(b.titel)}</h1>${buehne}
     <p class="hinweis-b nur-allein">Teil der Seite ${zurueck} · Maloja Plana</p>
   </main>
 ${pfade.map((pf) => `  <script src="/krankenkasse/bewegt/${pf}"></script>`).join('\n')}
-</body>
-</html>
+${fuss(SPRACHEN.find((s) => s.code === 'de'), esc(RAHMEN.de.nurDeutsch))}
 `;
 }
 
@@ -796,10 +1170,14 @@ function sitemapBauen() {
   const zeilen = [eintrag(`${BASIS}/`, '1.0', null)];
   for (const s of frei) {
     const i = inhaltFuer(s.code);
+    // Sprach-Startseite (nur freigegebene Sprachen ausser Deutsch, dessen Start «/» ist).
+    if (s.praefix) zeilen.push(eintrag(`${BASIS}/${s.praefix}`, '0.9', null));
     zeilen.push(...i.seiten.map((x) => eintrag(url(x.pfad, s), '0.8', x.pfad)));
     zeilen.push(...i.sonderseiten.map((x) => eintrag(url(x.pfad, s), '0.3', x.pfad)));
     // Hintergrundseiten: nur Deutsch, darum ohne Sprach-Alternativen.
     if (s.code === 'de') zeilen.push(...HINTERGRUND.map((x) => eintrag(url(x.pfad, s), '0.8', null)));
+    // Kantonsseiten: nur Deutsch, ohne Sprach-Alternativen.
+    if (s.code === 'de') zeilen.push(...KANTONSSEITEN.map((x) => eintrag(url(x.pfad, s), '0.6', null)));
   }
 
   const nichtFrei = SPRACHEN.filter((s) => !s.freigegeben).map((s) => s.code);
@@ -846,6 +1224,15 @@ for (const sprache of SPRACHEN) {
   }
 }
 
+// Sprach-Startseiten: alle Sprachen ausser Deutsch (Deutsch hat die App-Startseite «/»).
+for (const sprache of SPRACHEN.filter((x) => x.praefix)) {
+  seitenAusgaben.push({
+    ziel: resolve(WURZEL, 'public', ...sprache.praefix.split('/').filter(Boolean), 'index.html'),
+    inhalt: sprachStartBauen(sprache),
+    name: `${sprache.praefix}index.html`,
+  });
+}
+
 const bewegtDatei = (pfad, inhalt) => ({
   ziel: resolve(WURZEL, 'public', 'krankenkasse', 'bewegt', ...pfad.split('/')),
   inhalt,
@@ -863,6 +1250,14 @@ for (const h of HINTERGRUND) {
     ziel: resolve(WURZEL, 'public', h.pfad, 'index.html'),
     inhalt: hintergrundBauen(h),
     name: `${h.pfad}/index.html`,
+  });
+}
+
+for (const k of KANTONSSEITEN) {
+  seitenAusgaben.push({
+    ziel: resolve(WURZEL, 'public', ...k.pfad.split('/'), 'index.html'),
+    inhalt: kantonsseiteBauen(k),
+    name: `${k.pfad}/index.html`,
   });
 }
 
@@ -886,9 +1281,92 @@ function tabellenErreichbar(html) {
 }
 for (const a of seitenAusgaben) if (a.name.endsWith('.html')) a.inhalt = tabellenErreichbar(a.inhalt);
 
+// ─── 404 und Wartung aus dem Rahmen (Gruppe E, Gestaltung A, 12.11.2026) ───────────────
+// Bis 11.11. von Hand: weisse Karte, eigene Grau-Braun-Töne, kein Kopf, kein Dunkelmodus — wie ein fremdes
+// Produkt. Jetzt derselbe Stil, dieselbe Marke wie die Erklärseiten. Die Texte sind die aus Gruppe E, Zweig 1
+// (Sie-Form, keine Zeitzusage, fr/it/en mit lang; rm folgt mit der Muttersprachler-Gegenlese).
+// Alle Adressen absolut (/fonts, /): die 404 erscheint unter jeder Adresse, auch tief verschachtelt.
+// 🛑 wartung.html nach jedem Deploy von Hand ins Infomaniak-Panel kopieren (RELEASE.md, «Wartungsseite»).
+const RAHMEN_SEITEN = {
+  '404.html': {
+    titel: 'Seite nicht gefunden',
+    satz: 'Diese Adresse gibt es nicht.',
+    vorspann: 'Vielleicht wurde die Seite verschoben.',
+    weiter: { href: '/', text: 'Zur Startseite' },
+    sprachen: {
+      fr: 'Cette adresse n’existe pas. La page a peut-être été déplacée.',
+      it: 'Questo indirizzo non esiste. Forse la pagina è stata spostata.',
+      en: 'This address does not exist. The page may have moved.',
+    },
+  },
+  'wartung.html': {
+    titel: 'Wartung',
+    satz: 'Wir pflegen gerade die Seite.',
+    vorspann: 'Bitte versuchen Sie es etwas später erneut.',
+    notiz: 'Ihre Daten bleiben unberührt: Sie liegen auf Ihrem Gerät, nicht auf dieser Seite. Eine Wartung ändert daran nichts.',
+    // href="" lädt dieselbe Adresse neu, ohne Skript (die Seite hat keins).
+    weiter: { href: '', text: 'Seite neu laden' },
+    sprachen: {
+      fr: 'Nous effectuons une maintenance. Veuillez réessayer un peu plus tard. Vos données restent sur votre appareil, la maintenance n’y change rien.',
+      it: 'Stiamo eseguendo una manutenzione. La preghiamo di riprovare più tardi. I Suoi dati restano sul Suo dispositivo, la manutenzione non cambia nulla.',
+      en: 'We are carrying out maintenance. Please try again a little later. Your data stays on your device; maintenance does not change that.',
+    },
+  },
+};
+const stilRahmenSeite = `
+    .sprachzeilen{ font-size:13px; color:var(--leise); border-top:1px solid var(--rand); margin-top:48px; padding-top:24px }
+    .sprachzeilen span{ display:block; margin-bottom:8px }
+    /* WCAG 2.4.7 (a11y-Reste 16.11.2026): 404 und Wartung bekommen einen eigenen, sichtbaren Fokus — wie die
+       Erklärseiten (Textfarbe, 2 px), hell und dunkel ≥ 3:1 gegen den Grund. */
+    a:focus-visible, .knopf:focus-visible{ outline:2px solid var(--text); outline-offset:2px }`;
+function rahmenSeiteBauen(name) {
+  const s = RAHMEN_SEITEN[name];
+  return `<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="${CSP}">
+  <!-- ERZEUGT — nicht von Hand bearbeiten. Quelle und Generator: scripts/build-seiten.mjs (RAHMEN_SEITEN). -->
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#F2F2F0">
+  <title>${esc(s.titel)} — Maloja Plana</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <style>${stil}${stilRahmenSeite}
+  </style>
+</head>
+<body>
+  <div class="rahmen">
+    <header>
+      <a class="marke" href="/">${MARKE}Maloja&nbsp;Plana</a>
+    </header>
+    <main>
+      <h1>${esc(s.satz)}</h1>
+      <p class="vorspann">${esc(s.vorspann)}</p>${s.notiz ? `
+      <p>${esc(s.notiz)}</p>` : ''}
+      <p><a class="knopf" href="${s.weiter.href}">${esc(s.weiter.text)}</a></p>
+      <p class="sprachzeilen">
+${Object.entries(s.sprachen).map(([l, x]) => `        <span lang="${l}">${esc(x)}</span>`).join('\n')}
+      </p>
+    </main>
+    <footer>
+      <p><a href="/rechtliches/">${esc(RAHMEN.de.rechtlichesLink)}</a> · <a href="mailto:info@malojaplana.ch">info@malojaplana.ch</a></p>
+    </footer>
+  </div>
+</body>
+</html>
+`;
+}
+
 const ausgaben = [
   ...seitenAusgaben,
+  // Vorstellungsseite auf der Wurzel (Plan «App nach /app/», PR 3). Liegt in website/, nicht in
+  // public/: public/ wird auch in den App-Ordner kopiert, und dort hat index.html die App.
+  { ziel: resolve(WURZEL, 'website', 'index.html'), inhalt: vorstellungBauen(), name: '../website/index.html' },
   { ziel: resolve(WURZEL, 'public', 'sitemap.xml'), inhalt: sitemapBauen(), name: 'sitemap.xml' },
+  ...Object.keys(RAHMEN_SEITEN).map((n) => ({ ziel: resolve(WURZEL, 'public', n), inhalt: rahmenSeiteBauen(n), name: n })),
+  // Prämienkarte als eigenes Bild für den Atlas-Abschnitt der Vorstellungsseite (Entscheid 10.11.2026, C).
+  { ziel: resolve(WURZEL, 'public', 'kantonsatlas', 'karte-praemie.svg'), inhalt: karteBild('praemie'), name: 'kantonsatlas/karte-praemie.svg' },
 ];
 
 for (const { ziel, inhalt, name } of ausgaben) {

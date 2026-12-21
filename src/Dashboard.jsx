@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import Icons from './IconKern.jsx';
-import { text, weight, leading, space, radius, shadow, ease, duration } from './config/tokens.js';
+import { ansichtIkon } from './config/ansichtenRegister.js';
+import { text, weight, leading, space, radius, ease, duration } from './config/tokens.js';
 import { PanelTitle, Eyebrow } from './components/Heading.jsx';
 import { SecondaryButton, knopfStil, linkStil } from './components/PrimaryButton.jsx';
 import { getCantonName } from './config/kantonPLZ.js';
@@ -17,7 +18,7 @@ import { auswahlLabel } from './utils/auswahlLabel.js';
 import { lohnIstNetto } from './utils/jahreslohnAusProfil.js';
 import { sumAllExpenses, eigeneEinnahmen } from './utils/monatsrechnung.js';
 import { steuerfristVorbei } from './utils/steuerfrist.js';
-import { GAENGE, gangErledigt } from './utils/behoerdenGaenge.js';
+import { GAENGE, gangErledigt, gespeicherteHaken } from './utils/behoerdenGaenge.js';
 import { kalenderdatum, zeitpunktDatum } from './utils/datumAnzeige.js';
 
 // Der räumliche Lebensbaum wird nachgeladen, nicht mitgeliefert: wer auf die
@@ -33,14 +34,15 @@ const hyphenStyle = { hyphens: 'auto', WebkitHyphens: 'auto', overflowWrap: 'bre
 // eager Index-Bundle heraus — das Dashboard lädt sie erst beim Anzeigen nach.
 // Die Fortschritts-Karte (Kapitel + Grundordnung) — siehe BergDetail.jsx.
 const BergDetail = lazyMitTexten(() => import('./BergDetail.jsx'));
+// Beta-Feedback ganz unten: nachgeladen, nicht im Startbündel (23.11.2026).
+const BetaFeedback = lazyMitTexten(() => import('./components/BetaFeedback.jsx'));
 // Welches Instrument in welcher Kapitel-Zeile steht (F7-D10). Das Franchise-Kreuz bleibt, solange F7-K3-2 zurückgestellt ist.
-const INSTRUMENTE_JE_KAPITEL = { finanzen: ['steuer', 'tank'], versicherungen: ['schild', 'tacho'] };
+const INSTRUMENTE_JE_KAPITEL = { basis: ['ausweis', 'referenz', 'grundordnung'], wohnen: ['wohnkosten', 'miete'], ausbildung: ['lohn', 'dienst', 'ferien', 'pensum'], finanzen: ['steuer', 'tank'], versicherungen: ['schild', 'tacho', 'wechselfrist'], behoerden: ['steuerfrist', 'gaenge'], notfall: ['bereit', 'franchise'] };
 // Lazy: die Leistungsliste («Was steht mir zu?») mit IPV-/Sozialhilfe-Rechnung und Kompass
 // liegt in eigenem Chunk — das Hauptpaket stand am 25.09.2026 bei 65,17 / 65 kB.
 const QuickCheck = lazyMitTexten(() => import('./components/Leistungsliste.jsx').then(m => ({ default: m.QuickCheck })));
 const WerkzeugGruppen = lazyMitTexten(() => import('./components/WerkzeugGruppen.jsx'));
 const InstrumentePanel = lazyMitTexten(() => import('./components/InstrumentePanel.jsx').then(m => ({ default: m.InstrumentePanel })));
-const BetaFeedback = lazyMitTexten(() => import('./components/BetaFeedback.jsx').then(m => ({ default: m.BetaFeedback })));
 
 function fmtCHF(v) {
   const n = Number(v);
@@ -100,9 +102,7 @@ export function buildSnippet(chapterKey, chData, allData, t, lang) {
     if (chData.taxFilingDeadline) parts.push(t('synthesis.taxDeadline', { date: kalenderdatum(chData.taxFilingDeadline, lang) }));
     // Dieselben Gänge und dieselbe Erledigt-Regel wie im Kapitel (utils/behoerdenGaenge.js) — nicht alle Haken im
     // Speicher und nicht gegen eine feste Zahl.
-    let cl = {};
-    try { cl = JSON.parse(localStorage.getItem('or5_behoerden_checklist') || '{}') || {}; } catch { /* Storage blockiert */ }
-    const done = GAENGE.filter((g) => gangErledigt(g.id, cl, chData)).length;
+    const done = GAENGE.filter((g) => gangErledigt(g.id, gespeicherteHaken(), chData)).length;
     if (done > 0) parts.push(t('synthesis.checklistDone', { n: done, total: GAENGE.length }));
     return parts.join(' · ') + '.';
   }
@@ -120,13 +120,12 @@ const AlphaBanner = ({ palette, t, onDismiss }) =>
   React.createElement('div', {
     'data-alpha-banner': true,
     style: {
-      padding: '12px 16px', marginBottom: '20px', borderRadius: radius.sm,
-      background: palette.up, border: '1px solid ' + palette.border + '88',
-      boxShadow: shadow.sm,
+      // Gruppe A D (11.11.2026): eine ruhige Zeile, keine Karte über dem Bild.
+      padding: '4px 0', marginBottom: '24px',
     }
   },
     React.createElement('div', {
-      style: { display: 'flex', justifyContent: 'space-between', alignItems: 'start', gap: '10px' }
+      style: { display: 'flex', justifyContent: 'space-between', alignItems: 'start', gap: '12px' }
     },
       React.createElement('div', { role: 'status', style: { flex: 1 } },
         React.createElement('div', {
@@ -153,6 +152,7 @@ const AlphaBanner = ({ palette, t, onDismiss }) =>
     )
   );
 
+
 // Merged status surface: progress sentence + last backup + active "Daten wirken" chips
 // Wo der Berg klebt: direkt unter der Kopfzeile — ausser er ist höher als das Fenster, dann
 // so weit oben, dass seine Unterkante gerade am Fensterrand liegt. Neu gerechnet, wenn sich
@@ -169,7 +169,7 @@ const bergKleben = (el) => {
   return () => { ro.disconnect(); window.removeEventListener('resize', setzen); };
 };
 
-export const DashboardComplete = ({ palette, t, chapters, data, onSelectChapter, completion, onNavigate, demoMode, onEnterDemo, simpleView, isDarkMode, installKarte, hatDokumente = false }) => {
+export const DashboardComplete = ({ palette, t, chapters, data, onSelectChapter, completion, onNavigate, demoMode, onEnterDemo, simpleView, isDarkMode, installKarte, hatDokumente = false, dokumente }) => {
   const { lang } = useT(); // K18: für hyphens/lang an den Mini-Beschriftungen (Baum/Berg/Status).
 
   // E17: «trifft nicht zu» zählt als erledigt — eine Quelle (utils/vollstaendigkeit.js).
@@ -275,7 +275,7 @@ export const DashboardComplete = ({ palette, t, chapters, data, onSelectChapter,
       style: {
         marginBottom: space.lg + 'px', padding: space.md + 'px ' + space.lg + 'px',
         background: palette.surface, border: '1px solid ' + palette.border,
-        borderRadius: radius.md,
+        borderRadius: radius.lg,
       },
     },
       React.createElement(PanelTitle, {
@@ -295,11 +295,10 @@ export const DashboardComplete = ({ palette, t, chapters, data, onSelectChapter,
               display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: space.md + 'px',
               width: '100%', textAlign: 'left', fontFamily: 'inherit', cursor: 'pointer',
               padding: space.sm + 'px ' + space.xs + 'px', background: 'transparent',
-              border: 'none', borderRadius: radius.sm, color: palette.text,
+              border: 'none', borderRadius: radius.md, color: palette.text,
               transition: 'background ' + duration.fast + 'ms ' + ease,
             },
-            onMouseEnter: (e) => { e.currentTarget.style.background = palette.up; },
-            onMouseLeave: (e) => { e.currentTarget.style.background = 'transparent'; },
+            className: 'mp-hover-flaeche', // Hover in tokens.css (13.11.2026, Bundle-Budget)
           },
             React.createElement('span', { style: { display: 'flex', alignItems: 'center', gap: space.sm + 'px', minWidth: 0 } },
               // Das Icon des Kapitels statt des Punkts (25.09.2026) — dasselbe wie in der
@@ -424,7 +423,7 @@ export const DashboardComplete = ({ palette, t, chapters, data, onSelectChapter,
         ],
         zusammenfassung: (key) => buildSnippet(key, data[key] || {}, data, t, lang),
         instrumentFuer: (key) => INSTRUMENTE_JE_KAPITEL[key] && React.createElement(React.Suspense, { fallback: null },
-          React.createElement(InstrumentePanel, { palette, t, data, onNavigate, nur: INSTRUMENTE_JE_KAPITEL[key] })),
+          React.createElement(InstrumentePanel, { palette, t, data, onNavigate, nur: INSTRUMENTE_JE_KAPITEL[key], dokumente, grundordnungStand: mvo })),
       })
     ),
     // Zugang zum Lebens-Obstgarten — ruhige, sichtbare Einladung direkt unter dem
@@ -501,7 +500,7 @@ export const DashboardComplete = ({ palette, t, chapters, data, onSelectChapter,
       },
         React.createElement('span', { style: { minWidth: 0 } },
           React.createElement('span', { style: { display: 'block', fontSize: text.sm, fontWeight: weight.medium, color: palette.sageDeep || palette.sage } }, t('nav.rucksack')),
-          React.createElement('span', { style: { display: 'block', fontSize: text.xs - 1, color: palette.mid } }, t('gepaeck.unpack'))),
+          React.createElement('span', { style: { display: 'block', fontSize: text.xs, color: palette.mid } }, t('gepaeck.unpack'))),
         miniRucksack(palette));
       return React.createElement('div', {
       'data-tour': 'anspruch',
@@ -518,7 +517,7 @@ export const DashboardComplete = ({ palette, t, chapters, data, onSelectChapter,
           React.createElement(PanelTitle, { palette, style: { margin: 0, letterSpacing: '-0.2px' } }, t('dashboard.anspruchTitle')),
           React.createElement('div', {
             // kein opacity: 0.8 druckte sageDeep von 6.04 auf 3.85:1 (hell)
-            style: { fontSize: text.xs - 1, color: palette.sageDeep, marginTop: '2px' }
+            style: { fontSize: text.xs, color: palette.sageDeep, marginTop: '2px' }
           }, t('dashboard.highlightPrivacy'))),
         rucksackKnopf
       ),
@@ -530,14 +529,16 @@ export const DashboardComplete = ({ palette, t, chapters, data, onSelectChapter,
           { label: t('dashboard.highlightFinanz'), sub: t('dashboard.highlightFinanzSub'), view: 'finanzuebersicht', icon: 'budget', primary: true },
           // Zweite grosse Karte daneben (gewählt 27.09.2026): die Notfallkarte — vorher klein
           // unter der Linie. Die Ansprüche erreicht man über den Leistungs-Kompass.
-          { label: t('dashboard.highlightNotfall'), sub: t('dashboard.highlightNotfallSub'), view: 'notfalleinstieg', icon: 'notfall', primary: true },
+          { label: t('dashboard.highlightNotfall'), sub: t('dashboard.highlightNotfallSub'), view: 'notfalleinstieg', icon: 'herzPuls', primary: true },
           // Bundessteuer: seit 25.09.2026 als Instrument «Steuer-Säulen».
           // IPV und Sozialhilfe stehen seit 25.09.2026 nur noch unter «Was steht mir zu?» —
           // vorher je zweimal auf dem Dashboard, mit verschiedenen Untertiteln.
           !demoMode && { label: t('dashboard.demoTitle'), sub: t('dashboard.demoText'), view: '_demo', icon: 'basis', isDemo: true },
         ].filter(Boolean);
         const renderItem = (item) => {
-          const IconFn = Icons[item.icon];
+          // Dasselbe Zeichen wie in Menü und Suche (Seiten-Zeichen, Bauplan B4); bis das Register
+          // nachgeladen ist, das bisherige Kern-Zeichen.
+          const IconFn = Icons[ansichtIkon(item.view, item.icon)] || Icons[item.icon];
           return React.createElement('button', {
             key: item.view,
             onClick: () => item.isDemo ? onEnterDemo() : onNavigate(item.view),
@@ -553,8 +554,7 @@ export const DashboardComplete = ({ palette, t, chapters, data, onSelectChapter,
               color: palette.text,
               transition: `background ${duration.normal}ms ${ease}, border-color ${duration.normal}ms ${ease}`,
             },
-            onMouseEnter: (e) => { e.currentTarget.style.background = palette.up; },
-            onMouseLeave: (e) => { e.currentTarget.style.background = 'transparent'; },
+            className: 'mp-hover-flaeche',
           },
             // Akzentfarbe (Sand) nur auf der EINEN Primär-Aktion; Sekundär-Werkzeuge
             // neutral, damit Farbe Hierarchie schafft statt sich zu verteilen (Stebler Studios).
@@ -568,7 +568,7 @@ export const DashboardComplete = ({ palette, t, chapters, data, onSelectChapter,
             }, IconFn ? React.createElement('div', { style: { width: item.primary ? '24px' : '18px', height: item.primary ? '24px' : '18px' } }, IconFn()) : null),
             React.createElement('div', { style: { flex: 1, minWidth: 0 } },
               React.createElement('div', { style: { fontSize: item.primary ? text.body : text.sm, fontWeight: item.primary ? weight.semi : weight.medium } }, item.label),
-              React.createElement('div', { style: { fontSize: text.xs - 1, color: palette.mid, marginTop: item.primary ? '4px' : '2px', lineHeight: leading.relaxed } }, item.sub)
+              React.createElement('div', { style: { fontSize: text.xs, color: palette.mid, marginTop: item.primary ? '4px' : '2px', lineHeight: leading.relaxed } }, item.sub)
             )
           );
         };
@@ -594,7 +594,7 @@ export const DashboardComplete = ({ palette, t, chapters, data, onSelectChapter,
           // Seit die Notfallkarte oben steht, bleibt hier nur das Beispiel — im Demo-Modus
           // nichts, dann auch keine leere Linie.
           rest.length > 0 && React.createElement('div', {
-            style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: space.xs + 2 + 'px', marginTop: space.md + 'px', paddingTop: space.md + 'px', borderTop: '1px solid ' + palette.border + '44' }
+            style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: space.xs + 'px', marginTop: space.md + 'px', paddingTop: space.md + 'px', borderTop: '1px solid ' + palette.border + '44' }
           }, rest.map(renderItem))
         );
       })(),
@@ -613,8 +613,7 @@ export const DashboardComplete = ({ palette, t, chapters, data, onSelectChapter,
               key: item.label,
               onClick: item.action,
               style: { ...linkStil(palette), padding: '2px 0', fontSize: text.sm, textAlign: 'left', display: 'flex', alignItems: 'center', gap: space.xs + 'px' },
-              onMouseEnter: (e) => { e.currentTarget.style.opacity = '0.7'; },
-              onMouseLeave: (e) => { e.currentTarget.style.opacity = '1'; },
+              className: 'mp-hover-blass',
             },
               item.label
             )

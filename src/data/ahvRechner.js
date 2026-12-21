@@ -211,6 +211,31 @@ function monatsrenteAusEinkommen(durchschnittlichesJahreseinkommen, w) {
 }
 
 
+// Rentenzuschlag für Frauen der Übergangsgeneration (AHVG Art. 34bis, Fassung 1.1.2026, gelesen 10.11.2026;
+// AHVV Art. 53quater). Nur ohne Vorbezug («die ihre Altersrente nicht vorbeziehen», Abs. 1). Grundzuschlag
+// nach dem massgebenden durchschnittlichen Jahreseinkommen: bis zur vierfachen minimalen jährlichen
+// Altersrente 160 Franken, bis zur fünffachen 100, darüber 50 (Abs. 1 Bst. a–c). Abgestuft nach Jahrgang
+// (Abs. 2). Bei unvollständiger Beitragsdauer im Verhältnis der Beitragsjahre zu denen des Jahrgangs gekürzt
+// (AHVV Art. 53quater Abs. 3), aufgerundet auf ganze Franken (Abs. 4). Er kommt zur Rente dazu und wird nicht
+// plafoniert (Art. 34bis Abs. 4); beim Aufschub nicht erhöht (AHVV Art. 53quater Abs. 5).
+// Verbindlich sind die Tabellen des BSV (AHVV Art. 53quater Abs. 4) — hier eine Schätzung nach dem Gesetz.
+export const RENTENZUSCHLAG_PROZENT_JE_JAHRGANG = Object.freeze({
+  1961: 25, 1962: 50, 1963: 75, 1964: 100, 1965: 100, 1966: 81, 1967: 63, 1968: 44, 1969: 25,
+});
+
+export function berechneRentenzuschlag({ geschlecht, geburtsjahr, durchschnittlichesJahreseinkommen, beitragsjahre, volleDauer, vorbezug = false, stichtag }) {
+  const prozent = geschlecht === 'female' ? RENTENZUSCHLAG_PROZENT_JE_JAHRGANG[geburtsjahr] : undefined;
+  if (!prozent || vorbezug) return 0;
+  const w = ahvWerte(stichtag);
+  const minJahresrente = w.minRente * 12;
+  const eink = Number(durchschnittlichesJahreseinkommen) || 0;
+  const grund = eink <= 4 * minJahresrente ? 160 : eink <= 5 * minJahresrente ? 100 : 50;
+  // Ganzzahlig rechnen: 50 × 44 % × 25/25 ergäbe in Gleitkomma 22.000…01 und würde auf 23 aufgerundet.
+  const bj = volleDauer > 0 ? Math.min(Number(beitragsjahre) || 0, volleDauer) : 1;
+  const dauer = volleDauer > 0 ? volleDauer : 1;
+  return Math.ceil((grund * prozent * bj) / (100 * dauer) - 1e-9);
+}
+
 /**
  * Berechne die geschätzte AHV-Altersrente.
  *
@@ -328,6 +353,12 @@ export function berechneAltersrente({
   }
   pReferenzalter = pReferenzalter || p;
   const { rente, rentePartner, plafoniert } = p;
+  // Massgebend ist das Einkommen mit Gutschriften (wie für die Rente), bei Erreichen des Referenzalters.
+  const rentenzuschlag = berechneRentenzuschlag({
+    geschlecht, geburtsjahr,
+    durchschnittlichesJahreseinkommen: durchschnittlichesJahreseinkommen + gutschriftProJahr,
+    beitragsjahre: bjReferenzalter, volleDauer, vorbezug: vorbezugMonate > 0, stichtag,
+  });
 
   return {
     monatsrente: rente,
@@ -365,6 +396,8 @@ export function berechneAltersrente({
     rentePartner: verheiratet ? rentePartner : null,
     totalEhepaar: verheiratet ? Math.round((rente + rentePartner) * 100) / 100 : null,
     werteJahr: w.jahr, // Jahr der verwendeten Rentenwerte (für eine Anzeige «Stand …»)
+    // Zuschlag Übergangsgeneration (CHF/Monat), separat: nicht in `monatsrente`, nicht plafoniert.
+    rentenzuschlag,
   };
 }
 
@@ -396,11 +429,37 @@ export function vergleicheVorbezugAufschub(durchschnittlichesJahreseinkommen, be
 }
 
 
-// BVG-Mindestzins: BVV 2 Art. 12 Bst. k, Fedlex Stand 1.1.2027 (abgerufen 21.10.2026): «für den
-// Zeitraum ab dem 1. Januar 2024: mindestens mit 1,25 Prozent». Für 2027 hat der Bundesrat am
-// 22.10.2026 noch nicht entschieden (Empfehlung BVG-Kommission 1,75 %). Darum KEINE Jahreszeile:
-// Es gilt der Satz in Kraft, bis ein Entscheid publiziert ist. Dann hier nachtragen.
-const BVG_MINDESTZINS = 1.25;
+// BVG-Mindestzins je Kalenderjahr (Weg A wie die Grenzbeträge: im Dezember ausgeliefert, am 1.1. umgeschaltet).
+//   2026: BVV 2 Art. 12 Bst. k, Fedlex Stand 1.1.2027 (abgerufen 21.10.2026): «für den Zeitraum ab dem
+//         1. Januar 2024: mindestens mit 1,25 Prozent».
+//   2027: Medienmitteilung des Bundesrates vom 4.11.2026, «Der Bundesrat beschliesst eine Anhebung des
+//         Mindestzinssatzes auf 2%» (https://www.admin.ch/de/newnsb/8DF8zxcfvu7l, gelesen 16.11.2026):
+//         «Der Bundesrat hebt den Mindestzinssatz in der beruflichen Vorsorge ab Januar 2027 von bisher
+//         1,25% auf 2% an.» Die BVG-Kommission hatte 1,75 % empfohlen (laut derselben Mitteilung).
+//         Die Fedlex-Konsolidierung BVV 2 «Stand 1.1.2027» zeigt am 17.11.2026 noch Bst. k mit 1,25 %, die
+//         AS-Fundstelle fehlt noch. Entscheid Stebler Studios 17.11.2026: mit 2 % deployen (amtliche Mitteilung).
+//         Gegenprobe AS-Fundstelle im Dezember beim Werte-Nachzug 2027.
+// In der Projektion rechnet jedes Kalenderjahr mit seinem festgelegten Satz; für die Jahre NACH dem letzten
+// festgelegten gilt die Annahme BVG_MINDESTZINS_ANNAHME (Entscheid Stebler Studios 16.11.2026, «Ab 2028 1,25 %»).
+// Grund: 2 % ist nur für 2027 belegt; 2017–2023 galt 1 %, 2024–2026 1,25 %. Den Höchststand 40 Jahre
+// fortzuschreiben, hätte die Rente bis +14 % zu hoch gezeigt (Fachprüfung 16.11.2026). Künftige Sätze kennt
+// niemand — 1,25 % ist eine benannte, vorsichtige Annahme, kein Wert.
+export const BVG_MINDESTZINS_ANNAHME = 1.25;
+export const BVG_MINDESTZINS_JE_JAHR = Object.freeze({
+  2026: Object.freeze({ satz: 1.25, quelle: 'BVV 2 Art. 12 Bst. k (seit 1.1.2024)' }),
+  2027: Object.freeze({ satz: 2, quelle: 'Bundesrat, Medienmitteilung 4.11.2026 (Änderung BVV 2, AS-Fundstelle ausstehend)' }),
+});
+export function bvgMindestzins(stichtag) {
+  return werteFuerStichtag(BVG_MINDESTZINS_JE_JAHR, stichtag);
+}
+const BVG_MINDESTZINS = bvgMindestzins().satz; // Stand beim Laden der App
+const BVG_ZINS_JAHRE = Object.keys(BVG_MINDESTZINS_JE_JAHR).map(Number).sort((a, b) => a - b);
+export const BVG_MINDESTZINS_BELEGT_BIS = BVG_ZINS_JAHRE[BVG_ZINS_JAHRE.length - 1];
+// Satz für ein Kalenderjahr der Projektion: festgelegt → dieser; danach → die Annahme; davor → der erste.
+export function bvgZinsFuerJahr(jahr) {
+  if (BVG_MINDESTZINS_JE_JAHR[jahr]) return BVG_MINDESTZINS_JE_JAHR[jahr].satz;
+  return jahr > BVG_MINDESTZINS_BELEGT_BIS ? BVG_MINDESTZINS_ANNAHME : BVG_MINDESTZINS_JE_JAHR[BVG_ZINS_JAHRE[0]].satz;
+}
 
 /**
  * Berechne geschätztes BVG-Altersguthaben bei Pensionierung.
@@ -410,7 +469,7 @@ export function berechneBVGGuthaben({
   jahresbruttolohn,
   aktuellesGuthaben = 0,
   austrittsalter = 65,
-  zinssatz = BVG_MINDESTZINS,
+  zinssatz,
   // BVG-Mindestumwandlungssatz 2026. Die eigene Pensionskasse rechnet oft mit
   // einem abweichenden (im überobligatorischen Teil meist tieferen) Satz — darum
   // überschreibbar. Unter 1 oder über 10 wäre unplausibel → auf 6.8 zurückfallen.
@@ -427,8 +486,14 @@ export function berechneBVGGuthaben({
   geburtsmonat,
 }) {
   const koord = bvgKoordinationsabzug(jahresbruttolohn, stichtag);
+  // Ohne eigenen Satz: je Kalenderjahr der Mindestzins (bvgZinsFuerJahr) — festgelegte Jahre mit ihrem Satz,
+  // spätere mit der Annahme. `zinssatz`/`zinsJahr` in der Rückgabe: der Satz des Startjahres für die Anzeige;
+  // `zinsJeJahr` false bei einem eigenen Satz (dann gilt er für alle Jahre, wie bisher).
   const tag = stichtag || new Date();
   const startJahr = tag.getFullYear();
+  const zinsJeJahr = !Number.isFinite(zinssatz);
+  const zinsJahr = zinsJeJahr ? startJahr : null;
+  if (zinsJeJahr) zinssatz = bvgZinsFuerJahr(startJahr);
   if (!koord.versichert) return { versichert: false, guthaben: 0 };
 
   let guthaben = aktuellesGuthaben;
@@ -446,7 +511,8 @@ export function berechneBVGGuthaben({
     const stufenAlter = Number.isFinite(geburtsjahr) ? startJahr + i - geburtsjahr : a;
     const gutschrift = BVG_GUTSCHRIFTEN.find(g => stufenAlter >= g.von && stufenAlter <= g.bis);
     const beitrag = gutschrift ? koord.koordinierterLohn * gutschrift.satz / 100 * anteil : 0;
-    const zins = guthaben * zinssatz / 100 * anteil;
+    const satzJahr = zinsJeJahr ? bvgZinsFuerJahr(startJahr + i) : zinssatz;
+    const zins = guthaben * satzJahr / 100 * anteil;
     guthaben += beitrag + zins;
 
     jahresDetail.push({
@@ -455,6 +521,7 @@ export function berechneBVGGuthaben({
       anteil,
       beitrag: Math.round(beitrag),
       zins: Math.round(zins),
+      zinssatz: satzJahr,
       guthaben: Math.round(guthaben),
     });
   }
@@ -471,6 +538,10 @@ export function berechneBVGGuthaben({
     monatsrente: Math.round(jahresrente / 12),
     umwandlungssatz: uws,
     zinssatz,
+    zinsJahr,
+    // für den Hinweis in der Anzeige: bis wann festgelegt, ab wann die Annahme
+    zinsBelegtBis: zinsJeJahr ? BVG_MINDESTZINS_BELEGT_BIS : null,
+    zinsAnnahme: zinsJeJahr ? BVG_MINDESTZINS_ANNAHME : null,
     jahresDetail,
   };
 }

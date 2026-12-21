@@ -4,8 +4,9 @@ import { ExternerLink } from './ExternerLink.jsx';
 import { knopfStil, linkStil } from './PrimaryButton.jsx';
 import { Icon, hinweisZeichen, aufklappZeichen } from '../IconSystem.jsx';
 import { text, weight, leading, space, radius, visuallyHiddenStyle } from '../config/tokens.js';
-import { feldErledigt, NA_FELD, naUmschalten, trifftNichtZu } from '../utils/vollstaendigkeit.js';
+import { NA_FELD, naUmschalten, trifftNichtZu } from '../utils/vollstaendigkeit.js';
 import { CHAPTER_KEYS } from '../config/constants.js';
+import { SCENARIOS, bereitschaft, angabeBereit, VORSORGE, vorsorgeEintragGeregelt, GesundheitKoffer, GesundheitZuhause } from '../bereiche/notfall/notfall.js';
 
 // Kapitel Notfall · «ein Ort» (Fassung 6, Runde 9, Entwurf AE, Entscheid Stebler Studios 24.10.2026; gebaut Abnahme
 // 25.10.2026). Das Kapitel ist der eine Notfall-Ort; der frühere Einstieg (#/notfalleinstieg) leitet hierher.
@@ -20,86 +21,11 @@ import { CHAPTER_KEYS } from '../config/constants.js';
 // Sprungmarke NOTFALL_ANKER (UMLEITUNGEN.notfalleinstieg).
 
 export const NOTFALL_ANKER = 'mp-notfall-ernstfall';
+// Lebenslagen C1+C2 (07.11.2026): Hilfe bei seelischer Krise und Gewalt — dieselben Einträge wie in «Offizielle Links».
+export const HILFE_IN_DER_KRISE = ['help1', 'help2', 'help3', 'help4'];
 
-export const SCENARIOS = [
-  {
-    key: 'unfall',
-    fields: [
-      { chapter: 'notfall', k: 'emergencyContact' },
-      { chapter: 'notfall', k: 'emergencyPhone' },
-      { chapter: 'notfall', k: 'bloodType' },
-      { chapter: 'notfall', k: 'allergies' },
-      { chapter: 'notfall', k: 'medications' },
-      { chapter: 'notfall', k: 'doctor' },
-      { chapter: 'notfall', k: 'doctorPhone' },
-      { chapter: 'versicherungen', k: 'kkInsurer' },
-      { chapter: 'versicherungen', k: 'kkCardNumber' },
-    ],
-  },
-  {
-    key: 'spital',
-    fields: [
-      { chapter: 'basis', k: 'firstName' },
-      { chapter: 'basis', k: 'lastName' },
-      { chapter: 'basis', k: 'dateOfBirth' },
-      { chapter: 'basis', k: 'ahv' },
-      { chapter: 'versicherungen', k: 'kkInsurer' },
-      { chapter: 'versicherungen', k: 'kkCardNumber' },
-      { chapter: 'versicherungen', k: 'franchise' },
-      { chapter: 'notfall', k: 'emergencyContact' },
-      { chapter: 'notfall', k: 'emergencyPhone' },
-      { chapter: 'notfall', k: 'patientenverfuegung' },
-    ],
-  },
-  {
-    key: 'behoerde',
-    fields: [
-      { chapter: 'basis', k: 'firstName' },
-      { chapter: 'basis', k: 'lastName' },
-      { chapter: 'basis', k: 'dateOfBirth' },
-      { chapter: 'basis', k: 'canton' },
-      { chapter: 'wohnen', k: 'address' },
-      { chapter: 'wohnen', k: 'postalCode' },
-      { chapter: 'wohnen', k: 'city' },
-      { chapter: 'basis', k: 'ahv' },
-      { chapter: 'behoerden', k: 'cantoneOfTaxation' },
-    ],
-  },
-];
-
-// Die verschiedenen Angaben der drei Szenarien, ohne Doppelte (20), in der Reihenfolge des ersten Auftretens.
-export const NOTFALL_ANGABEN = SCENARIOS.flatMap((s) => s.fields)
-  .filter((f, i, alle) => alle.findIndex((x) => x.chapter === f.chapter && x.k === f.k) === i);
-
-// Eine Angabe ist bereit, wenn sie einen Wert hat oder «trifft nicht zu» trägt. Ausnahme Patientenverfügung: erst
-// bei «Ja» — «Noch nicht» ist zwar eine Antwort, im Spital fehlt aber die Verfügung (Stebler Studios 25.10.2026, nach der
-// Fachprüfung; sonst zählte «Bereit» sie als erledigt und «Vorsorge» darunter als nicht geregelt).
-export const angabeBereit = (data, f) => (f.chapter === 'notfall' && f.k === 'patientenverfuegung'
-  ? vorsorgeGeregelt((data || {}).notfall, 'patientenverfuegung')
-  : feldErledigt((data || {})[f.chapter], f.k));
-
-// Wie bereit: erledigt, gesamt, und das Fehlende mit den Szenarien, für die es fehlt.
-export const bereitschaft = (data) => {
-  const d = data || {};
-  const fehlend = NOTFALL_ANGABEN
-    .filter((f) => !angabeBereit(d, f))
-    .map((f) => ({ ...f, lagen: SCENARIOS.filter((s) => s.fields.some((x) => x.chapter === f.chapter && x.k === f.k)).map((s) => s.key) }));
-  return { erledigt: NOTFALL_ANGABEN.length - fehlend.length, gesamt: NOTFALL_ANGABEN.length, fehlend };
-};
-
-// Vorsorge: geregelt ist, was entschieden ist. Organspende: jede Wahl ausser «Noch nicht entschieden»;
-// die drei anderen: «Ja».
-export const VORSORGE = [
-  { k: 'organDonor', weg: null },
-  { k: 'patientenverfuegung', weg: 'patientenverfuegung', wegKey: 'notfallKapitel.erstellen' },
-  { k: 'vorsorgeauftrag', weg: 'vorsorgeauftrag', wegKey: 'notfallKapitel.erstellen' },
-  { k: 'bestattungswuensche', weg: 'bestattung', wegKey: 'notfallKapitel.festhalten' },
-];
-export const vorsorgeGeregelt = (nf, k) => {
-  const v = (nf || {})[k];
-  if (!v) return false;
-  return k === 'organDonor' ? v !== 'undecided' : v === 'yes';
-};
+// Rechnung (SCENARIOS, NOTFALL_ANGABEN, bereitschaft, VORSORGE …) und Bild «Bereit» (Herz mit Puls) liegen seit
+// 18.11.2026 in bereiche/notfall/ (Bauplan Lebensbereich). Dieses Bauteil ordnet nur das Kapitel.
 
 // Felder, die oben direkt ausgefüllt werden (Text, Telefon). Auswahlfelder führen zum Feld im Formular.
 const EINGABE = { emergencyContact: 'text', emergencyPhone: 'tel', allergies: 'text', medications: 'text', doctor: 'text', doctorPhone: 'tel' };
@@ -169,6 +95,9 @@ export const NotfallErnstfallKnopf = ({ palette, t, onNavigate }) => {
       h('span', { 'aria-hidden': 'true', style: { color: '#fff', fontSize: text.lg } }, '›')));
 };
 
+// Die Teile ① ② ③ (19.11.2026) sind seit 20.11.2026 weg (Stebler Studios, Probe «wie Wohnen» → «Ja, A fertig machen»): keine
+// Nummern mehr, der Koffer steht oben wie die Strasse bei Wohnen.
+
 export const NotfallImKapitel = ({ palette, t, data, chapters, onNavigate, onUpdate, demoMode, zumFeld, onKarteDrucken, karteMoeglich, karteVorschau }) => {
   const [eingaben, setEingaben] = useState({});
   const [szenOffen, setSzenOffen] = useState(false);
@@ -190,6 +119,25 @@ export const NotfallImKapitel = ({ palette, t, data, chapters, onNavigate, onUpd
 
   // 1. Im Ernstfall — der Knopf selbst steht als NotfallErnstfallKnopf direkt in der Kapitelkarte (stehen bleiben
   // kann er nur in einem Behälter, der so hoch ist wie das Kapitel); hier folgt «… anrufen».
+  // Lebenslagen C1+C2 (Entscheid Stebler Studios 07.11.2026, «A, so bauen»): bei seelischer Krise oder Gewalt.
+  // Die vier Einträge stehen unverändert so in «Offizielle Links» → Beratung (legal.resources.help1–4) — keine neuen
+  // Fakten. Immer sichtbar, unabhängig von den Angaben. Nur Links: nichts wird gespeichert, kein Merkpunkt, keine
+  // Erinnerung — das Gerät kann geteilt sein.
+  const hilfe = HILFE_IN_DER_KRISE.map((k) => [k, t('legal.resources.' + k)]).filter(([, e]) => e && typeof e === 'object' && e.name && e.url);
+  const hilfeInDerKrise = hilfe.length > 0 && h('section', { 'data-teil': 'notfall-krise', 'aria-labelledby': 'mp-notfall-krise', style: { marginTop: space.md + 'px' } },
+    h('h3', { id: 'mp-notfall-krise', style: { margin: '0 0 ' + space.xs + 'px', fontSize: text.sm, fontWeight: weight.semi, color: palette.text } }, t('notfallKapitel.krisenTitel')),
+    h('ul', { style: { listStyle: 'none', margin: 0, padding: 0 } },
+      hilfe.map(([k, e]) => {
+        const istTel = e.url.startsWith('tel:');
+        const inhalt = [
+          h('span', { key: 'n', style: { display: 'block', fontSize: text.sm, fontWeight: weight.medium, color: palette.text } }, e.name),
+          e.desc && h('small', { key: 'd', style: { display: 'block', ...klein } }, e.desc),
+        ];
+        const zeile = { display: 'block', minHeight: '44px', padding: space.xs + 'px 0', borderBottom: '1px solid ' + palette.border + '88', textDecoration: 'none', color: palette.text };
+        return h('li', { key: k, 'data-hilfe': k },
+          istTel ? h('a', { href: e.url, style: zeile }, ...inhalt) : h(ExternerLink, { t, href: e.url, style: zeile }, ...inhalt));
+      })));
+
   const telefon = String(nf.emergencyPhone || '').trim();
   const telHref = telefon ? 'tel:' + telefon.replace(/[^\d+]/g, '') : '';
   const ernstfall = h('div', { 'data-teil': 'notfall-ernstfall', style: { marginBottom: space.md + 'px' } },
@@ -200,12 +148,12 @@ export const NotfallImKapitel = ({ palette, t, data, chapters, onNavigate, onUpd
       h('span', { style: { minWidth: 0 } },
         h('span', { style: { display: 'block', fontSize: text.sm, fontWeight: weight.medium, color: palette.text } }, t('notfallKapitel.anrufen', { name: nf.emergencyContact })),
         h('small', { style: { display: 'block', ...klein } }, t('chapters.notfall.fields.emergencyContact') + ' · ', h('span', { style: { whiteSpace: 'nowrap' } }, telefon))),
-      h('span', { 'aria-hidden': 'true', style: { display: 'inline-flex', color: palette.sandDeep || palette.mid } }, h(Icon, { name: 'phone', size: 18 })))
+      h('span', { 'aria-hidden': 'true', style: { display: 'inline-flex', color: palette.sandDeep || palette.mid } }, h(Icon, { name: 'phone', size: 18 }))),
+    hilfeInDerKrise
   );
 
   // 2. Bereit für den Ernstfall
   const stand = bereitschaft(alle);
-  const pct = Math.round((stand.erledigt / stand.gesamt) * 100);
   const lagenName = (keys) => keys.map((k) => '«' + t('notfallEinstieg.' + k + '.title') + '»').join(', ');
   const speichern = (f) => {
     const wert = String(eingaben[f.k] || '').trim();
@@ -225,7 +173,7 @@ export const NotfallImKapitel = ({ palette, t, data, chapters, onNavigate, onUpd
     // Offen: das Kästchen-Zeichen wie in den Szenarien (Form, nicht nur Farbe); keine geklebten Glyphen.
     const titel = h('span', { style: { fontSize: text.sm, color: palette.text } }, hinweisZeichen('kaestchen', 12), feldName(f.chapter, f.k), ' ',
       h('small', { style: { fontSize: text.xs, color: palette.mid } }, '· ' + t('notfallKapitel.fehltFuer', { lagen: lagenName(f.lagen) })));
-    const rahmen = { border: '1px dashed ' + notfallRot, borderRadius: radius.md, padding: space.sm + 'px ' + space.md + 'px', marginBottom: space.sm + 'px' };
+    const rahmen = { border: '1px dashed ' + notfallRot, borderRadius: radius.lg, padding: space.sm + 'px ' + space.md + 'px', marginBottom: space.sm + 'px' };
     const wegZeile = (key, onClick, beschriftung) => h('div', { key, 'data-fehlt': f.k, style: { ...rahmen, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: space.sm + 'px', flexWrap: 'wrap' } },
       titel,
       h('button', { type: 'button', className: 'mp-link', onClick, style: wegLink }, beschriftung));
@@ -249,7 +197,7 @@ export const NotfallImKapitel = ({ palette, t, data, chapters, onNavigate, onUpd
         autoComplete: 'off',
         onChange: (e) => setEingaben((x) => ({ ...x, [f.k]: e.target.value })),
         onKeyDown: (e) => { if (e.key === 'Enter') speichern(f); },
-        style: { width: '100%', boxSizing: 'border-box', margin: space.xs + 'px 0', padding: '10px 12px', minHeight: '44px', borderRadius: radius.sm, border: '1px solid ' + palette.mid, background: palette.up, color: palette.text, fontFamily: 'inherit', fontSize: text.body },
+        style: { width: '100%', boxSizing: 'border-box', margin: space.xs + 'px 0', padding: '12px 12px', minHeight: '44px', borderRadius: radius.md, border: '1px solid ' + palette.mid, background: palette.up, color: palette.text, fontFamily: 'inherit', fontSize: text.body },
       }),
       demoMode
         ? h('p', { style: { ...klein, margin: 0 } }, t('demo.readOnlyHint'))
@@ -266,11 +214,7 @@ export const NotfallImKapitel = ({ palette, t, data, chapters, onNavigate, onUpd
   });
   const bereit = h('section', { 'data-teil': 'notfall-bereit', 'aria-labelledby': 'mp-notfall-bereit' },
     h('h3', { id: 'mp-notfall-bereit', style: kapH }, t('notfallKapitel.bereitTitel')),
-    h('div', { style: { display: 'flex', alignItems: 'baseline', gap: space.sm + 'px', flexWrap: 'wrap' } },
-      h('span', { style: { fontSize: '28px', fontWeight: weight.semi, color: palette.text, whiteSpace: 'nowrap' } }, t('notfallKapitel.vonN', { n: stand.erledigt, total: stand.gesamt })),
-      h('span', { style: klein }, t('notfallKapitel.bereitSatz'))),
-    h('div', { 'aria-hidden': 'true', style: { height: '6px', background: palette.up, borderRadius: radius.hair, overflow: 'hidden', margin: space.xs + 'px 0 ' + space.sm + 'px' } },
-      h('div', { style: { width: pct + '%', height: '100%', background: notfallRot } })),
+    // Probe «wie Wohnen» (20.11.2026): Herz und Zahl stehen im Koffer (Strasse); hier nur, was fehlt.
     stand.fehlend.length === 0
       ? h('p', { style: { fontSize: text.sm, color: palette.sageDeep || palette.text, margin: '0 0 ' + space.sm + 'px' } }, t('notfallEinstieg.allDone'))
       : stand.fehlend.map(fehlZeile),
@@ -292,43 +236,50 @@ export const NotfallImKapitel = ({ palette, t, data, chapters, onNavigate, onUpd
   const kachel = (key, titel, sub, ikon, onClick, aus) => h('button', {
     // Ohne Angaben: erreichbar, aber still (aria-disabled statt disabled — der Grund im Untertitel bleibt lesbar).
     key, type: 'button', onClick: aus ? undefined : onClick, 'aria-disabled': aus ? 'true' : undefined, 'data-kachel': key,
-    style: { display: 'block', textAlign: 'left', minHeight: '88px', padding: space.sm + 'px', border: '1px ' + (aus ? 'dashed ' : 'solid ') + palette.border, borderRadius: radius.md, background: aus ? 'none' : palette.surface, color: palette.text, fontFamily: 'inherit', cursor: aus ? 'default' : 'pointer', minWidth: 0 },
+    style: { display: 'block', textAlign: 'left', minHeight: '88px', padding: space.sm + 'px', border: '1px ' + (aus ? 'dashed ' : 'solid ') + palette.border, borderRadius: radius.lg, background: aus ? 'none' : palette.surface, color: palette.text, fontFamily: 'inherit', cursor: aus ? 'default' : 'pointer', minWidth: 0 },
   },
     h('span', { 'aria-hidden': 'true', style: { display: 'inline-flex', color: notfallRot } }, h(Icon, { name: ikon, size: 20 })),
-    h('span', { style: { display: 'block', marginTop: '6px', fontSize: text.sm, fontWeight: weight.semi, color: palette.text, overflowWrap: 'break-word', hyphens: 'manual', WebkitHyphens: 'manual' } }, titel),
+    h('span', { style: { display: 'block', marginTop: '8px', fontSize: text.sm, fontWeight: weight.semi, color: palette.text, overflowWrap: 'break-word', hyphens: 'manual', WebkitHyphens: 'manual' } }, titel),
     h('small', { style: { display: 'block', ...klein } }, sub));
   const unterlagen = h('section', { 'data-teil': 'notfall-unterlagen', 'aria-labelledby': 'mp-notfall-unterlagen' },
     h('h3', { id: 'mp-notfall-unterlagen', style: kapH }, t('notfallKapitel.unterlagenTitel')),
     h('p', { style: { ...klein, margin: '0 0 ' + space.sm + 'px' } }, t('notfallKapitel.unterlagenSatz')),
     h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: space.sm + 'px' } },
       kachel('notfallkarte', t('notfallkarte.title'), t('notfallKapitel.karteSub'), 'phone', () => onNavigate('notfallkarte')),
-      kachel('notfallpass', t('notfallpass.title'), t('notfallKapitel.passSub'), 'notfall', () => onNavigate('notfallpass')),
-      kachel('notfalldossier', t('notfallDossier.title'), t('notfallKapitel.dossierSub'), 'notfall', () => onNavigate('notfalldossier')),
+      kachel('notfallpass', t('notfallpass.title'), t('notfallKapitel.passSub'), 'handy', () => onNavigate('notfallpass')),
+      kachel('notfalldossier', t('notfallDossier.title'), t('notfallKapitel.dossierSub'), 'documents', () => onNavigate('notfalldossier')),
       kachel('portemonnaie', t('notfallKapitel.portemonnaie'), karteMoeglich ? t('notfallKapitel.portemonnaieSub') : t('notfallKapitel.portemonnaieLeer'), 'document', onKarteDrucken, !karteMoeglich)),
     karteVorschau || null
   );
 
   // 4. Vorsorge
-  const geregelt = VORSORGE.filter((v) => vorsorgeGeregelt(nf, v.k)).length;
+  const geregelt = VORSORGE.filter((v) => vorsorgeEintragGeregelt(alle, v)).length;
   const pvFeld = feld('notfall', 'patientenverfuegung');
-  const vorsorgeWert = (k) => {
-    const v = nf[k];
+  const vorsorgeWert = (k, kapitel = 'notfall') => {
+    const v = (alle[kapitel] || {})[k];
     if (!v) return t('notfallKapitel.nichtErfasst');
-    return t('chapters.notfall.fields.' + k + '.options.' + v) || v;
+    return t('chapters.' + kapitel + '.fields.' + k + '.options.' + v) || v;
   };
+  // Gestalt wie TeilTitel (bereiche/notfall/zuhause.jsx); hier ausgeschrieben, weil der Wächter vorsorgeRueckweg die
+  // Überschrift als h('h3', { id: 'mp-notfall-vorsorge' … }) im Quelltext verlangt.
+  const teil3Stil = { display: 'flex', alignItems: 'center', gap: space.sm + 'px', margin: space.xl + 'px 0 ' + space.sm + 'px', paddingTop: space.lg + 'px',
+    borderTop: '1px solid ' + palette.border, fontSize: text.lg, fontWeight: weight.semi, color: palette.text, scrollMarginTop: 'var(--mp-sprungabstand)' };
   const vorsorge = h('section', { 'data-teil': 'notfall-vorsorge', 'aria-labelledby': 'mp-notfall-vorsorge' },
-    h('h3', { id: 'mp-notfall-vorsorge', tabIndex: -1, style: kapH }, t('notfallKapitel.vorsorgeTitel')),
+    // Teil ③ «Vorsorge und Angaben»: die Überschrift der Vorsorge ist der Titel des Teils; die Angaben (Formular des
+    // Kapitels) folgen gleich darunter. Gleiche Gestalt wie TeilTitel, als h3 mit dieser id (Sprungmarke).
+    h('h3', { id: 'mp-notfall-vorsorge', tabIndex: -1, style: teil3Stil },
+      h('span', { style: { color: palette.text } }, t('notfallKapitel.teilVorsorge'))),
     h('p', { style: { ...klein, margin: '0 0 ' + space.sm + 'px' } }, t('notfallKapitel.vorsorgeSatz'), ' ',
       h('span', { style: { color: palette.text } }, t('notfallKapitel.geregelt', { n: geregelt, total: VORSORGE.length }))),
     h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: space.sm + 'px' } },
       VORSORGE.map((v) => {
-        const ok = vorsorgeGeregelt(nf, v.k);
+        const ok = vorsorgeEintragGeregelt(alle, v);
         const innen = [
           h('span', { key: 'n', style: { display: 'block', fontSize: text.sm, fontWeight: weight.semi, color: palette.text, hyphens: 'manual', WebkitHyphens: 'manual', overflowWrap: 'break-word' } }, t('notfallKapitel.vorsorge.' + v.k)),
           // Zeichen UND Wort — nicht nur Farbe (Haken / Kästchen).
-          h('span', { key: 'w', style: { display: 'block', fontSize: text.xs, color: ok ? palette.text : palette.mid, overflowWrap: 'break-word' } }, hinweisZeichen(ok ? 'check' : 'kaestchen', 12), (v.k === 'organDonor' && ok && nf.organDonor !== 'declined' && nf.organDonor !== 'delegated' ? t('notfallKapitel.zustimmung') : vorsorgeWert(v.k))),
+          h('span', { key: 'w', style: { display: 'block', fontSize: text.xs, color: ok ? palette.text : palette.mid, overflowWrap: 'break-word' } }, hinweisZeichen(ok ? 'check' : 'kaestchen', 12), (v.k === 'organDonor' && ok && nf.organDonor !== 'declined' && nf.organDonor !== 'delegated' ? t('notfallKapitel.zustimmung') : vorsorgeWert(v.k, v.kapitel))),
         ];
-        const stil = { display: 'block', textAlign: 'left', minHeight: '64px', padding: space.sm + 'px', borderRadius: radius.sm, border: '1px solid ' + (ok ? (palette.sage || palette.border) : palette.border), background: 'none', fontFamily: 'inherit', minWidth: 0 };
+        const stil = { display: 'block', textAlign: 'left', minHeight: '64px', padding: space.sm + 'px', borderRadius: radius.lg, border: '1px solid ' + (ok ? (palette.sage || palette.border) : palette.border), background: 'none', fontFamily: 'inherit', minWidth: 0 };
         if (ok || !v.weg) {
           // Offen ohne eigenes Werkzeug (Organspende): zum Feld im Formular.
           if (!ok && zumFeld) {
@@ -342,12 +293,17 @@ export const NotfallImKapitel = ({ palette, t, data, chapters, onNavigate, onUpd
       })),
     // F7-K6-1: Die Antwort «vorhanden?» steht hier statt in den Angaben. Das Formular setzt sie nicht selbst — wer
     // schon eine Verfügung hat, sagt es hier. Bei «Ja» bleibt der Weg zum Formular, die Kachel führt dann nicht hin.
-    h('div', { 'data-teil': 'notfall-pv-antwort', style: { marginTop: space.sm + 'px' } },
+    // Kapitel 7, Gestaltung C (10.11.2026): die Kachel fragt schon «Patientenverfügung · Noch nicht»; die Auswahl
+    // darunter stellte dieselbe Frage ein zweites Mal. Sie bleibt (für eine Verfügung auf Papier), aber aufgeklappt
+    // nur auf Wunsch, unter einer eigenen Frage.
+    h('details', { 'data-teil': 'notfall-pv-antwort', style: { marginTop: space.sm + 'px' } },
+      // Ohne display:flex — sonst blendet der Browser das Aufklapp-Dreieck aus.
+      h('summary', { style: { cursor: 'pointer', minHeight: '44px', boxSizing: 'border-box', padding: '12px 0', fontSize: text.sm, color: palette.text } }, t('notfallKapitel.pvSchonFrage')),
       h('label', { htmlFor: 'mp-notfall-pv', style: { display: 'block', fontSize: text.sm, color: palette.text } }, feldName('notfall', 'patientenverfuegung')),
       h('select', {
         id: 'mp-notfall-pv', 'aria-describedby': 'mp-notfall-pv-hinweis', value: nf.patientenverfuegung || '', disabled: !!demoMode,
         onChange: (e) => onUpdate && onUpdate('patientenverfuegung', e.target.value),
-        style: { width: '100%', boxSizing: 'border-box', margin: space.xs + 'px 0', padding: '0 12px', minHeight: '44px', borderRadius: radius.sm, border: '1px solid ' + palette.mid, background: palette.up, color: palette.text, fontFamily: 'inherit', fontSize: text.body },
+        style: { width: '100%', boxSizing: 'border-box', margin: space.xs + 'px 0', padding: '0 12px', minHeight: '44px', borderRadius: radius.md, border: '1px solid ' + palette.mid, background: palette.up, color: palette.text, fontFamily: 'inherit', fontSize: text.body },
       },
         h('option', { value: '' }, t('notfallKapitel.nichtErfasst')),
         (pvFeld?.options || []).map((o) => h('option', { key: o.value, value: o.value }, o.label))),
@@ -357,7 +313,21 @@ export const NotfallImKapitel = ({ palette, t, data, chapters, onNavigate, onUpd
       nf.patientenverfuegung === 'yes' && h('button', { type: 'button', className: 'mp-link', onClick: () => onNavigate('patientenverfuegung'), style: { ...wegLink, marginTop: space.xs + 'px' } }, t('nav.crosslink.pvHint') + ' ›'))
   );
 
-  return h('div', { 'data-teil': 'notfall-ort', style: { marginBottom: space.lg + 'px' } }, ernstfall, bereit, unterlagen, vorsorge);
+  // Kapitel Gesundheit und Arztkoffer sind seit 18.11.2026 eine Seite (Stebler Studios: «wollen wir die seiten vereinen?»).
+  // Seit 19.11.2026 in drei Teilen (Stebler Studios, «A · Drei Teile»): ① Im Notfall — Anrufen, Krise, Bereit, Unterlagen ·
+  // ② Arztkoffer — Fächer, Franchise, Als Nächstes fällig · ③ Vorsorge und Angaben — Vorsorge, darunter das Formular.
+  // Die Krise bleibt vor «Bereit» (Lebenslagen C1+C2): sie soll ohne Scrollen erreichbar sein.
+  // Stebler Studios 20.11.2026, «B · Zahlen oben, Fächer unten»: alles im Koffer — Franchise und Als Nächstes fällig im Deckel,
+  // die Fächer im Boden, darunter nichts mehr.
+  // Probe «wie Wohnen» (Stebler Studios 20.11.2026, «zeig mal A»): wie die Strasse bei Wohnen steht der Koffer ganz oben, mit allen
+  // drei Fragen im Deckel (Herz · Thermometer · Kalenderblatt), die Fächer im Boden. Danach Anrufen und Krise, was für
+  // «Bereit» fehlt, Unterlagen, Vorsorge. Keine Nummern. Der Ernstfall-Knopf bleibt oben angeheftet (ChapterView).
+  const koffer = h(GesundheitKoffer, { palette, t, onNavigate, nr: null,
+    stand: h(GesundheitZuhause, { palette, t, data: alle, onNavigate, imKoffer: true, mitBereit: true, zuBereit: () => springeZuAnker('mp-notfall-bereit') }) });
+  return h('div', { 'data-teil': 'notfall-ort', style: { marginBottom: space.lg + 'px' } },
+    h('section', { 'data-teil': 'teil-koffer', 'aria-labelledby': 'mp-gesundheit-koffer-titel' }, koffer),
+    h('section', { 'data-teil': 'teil-notfall', 'aria-labelledby': 'mp-notfall-bereit' }, ernstfall, bereit, unterlagen),
+    vorsorge);
 };
 
 export default NotfallImKapitel;

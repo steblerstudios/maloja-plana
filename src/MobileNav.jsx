@@ -1,12 +1,15 @@
 import React, { useState, useRef } from 'react';
 import Icons from './IconSystem.jsx';
 import { text, weight, space, radius, shadow, ease, duration, fontFamilyDisplay } from './config/tokens.js';
-import { CONTROL_LABELS, groupSettingsControls } from './settingsGroups.js';
+import { groupSettingsControls, alsSchalter, zeilenLabelKey } from './settingsGroups.js';
+import { Schalter } from './components/Schalter.jsx';
 import { useFocusTrap } from './hooks/useFocusTrap.js';
+import { useWischSchliessen } from './hooks/useWischSchliessen.js';
 import { MENUE_WERKZEUGE, werkzeugKey } from './data/werkzeugRegister.js';
 import { suchTreffer, oeffneTreffer, eintragKey } from './config/suche.js';
 import { laeuftAlsApp } from './utils/geraetErkennung.js';
 import { getBereichForChapter } from './data/lebensbereiche.js';
+import { kachelZeichenFarbe } from './utils/lebensbereichFruechte.js';
 import { knopfStil, linkStil } from './components/PrimaryButton.jsx';
 
 // ─── Menü und Einstellungs-Schublade ──────────────────────
@@ -24,11 +27,15 @@ export const MobileNav = ({ palette, t, isOpen, onClose, onNavigate, activeChapt
   const schublade = useRef(null);
   useFocusTrap(isOpen, { ref: schublade, onEscape: onClose });
 
-  if (!isOpen) return null;
-
   // Seite, von der die Schublade einfährt — folgt der gewählten Hand (Standard rechts,
   // Linkshänder-Modus links). Rand + Slide-Richtung passen sich mit an.
   const side = leftHand ? 'left' : 'right';
+  // Wischen zum Schliessen, zurück zu dieser Seite (10.11.2026) — nur die Einstellungs-Schublade,
+  // nicht das ganzseitige Menü (hooks/useWischSchliessen.js sagt, warum). Vor dem frühen return.
+  const wisch = useWischSchliessen({ seite: side, onClose });
+
+  if (!isOpen) return null;
+
   const panelSide = side === 'left'
     ? { left: 0, borderRight: '1px solid ' + palette.border, animation: 'slideIn 0.25s' }
     : { right: 0, borderLeft: '1px solid ' + palette.border, animation: 'slideInRight 0.25s' };
@@ -50,7 +57,10 @@ export const MobileNav = ({ palette, t, isOpen, onClose, onNavigate, activeChapt
       React.createElement('nav', {
         ref: schublade,
         role: 'navigation', 'aria-label': settingsLabel || t('nav.settings'),
+        'data-wisch-schublade': side,
+        ...wisch.griffe,
         style: {
+          ...wisch.stil,
           position: 'fixed', top: 0, bottom: 0, width: '288px', maxWidth: '86vw',
           background: palette.surface, boxShadow: shadow.lg,
           zIndex: 999, overflowY: 'auto', display: 'flex', flexDirection: 'column',
@@ -58,34 +68,42 @@ export const MobileNav = ({ palette, t, isOpen, onClose, onNavigate, activeChapt
         },
         onClick: (e) => e.stopPropagation(),
       },
-        React.createElement('div', { style: { padding: '20px 20px 16px 20px', borderBottom: '1px solid ' + palette.border, display: 'flex', justifyContent: 'space-between', alignItems: 'center' } },
+        React.createElement('div', { style: { padding: '24px 24px 16px 24px', borderBottom: '1px solid ' + palette.border, display: 'flex', justifyContent: 'space-between', alignItems: 'center' } },
           React.createElement('div', { style: { fontSize: text.body + 1, fontWeight: weight.semi, letterSpacing: '0.3px' } }, settingsLabel || t('nav.settings')),
-          React.createElement('button', { onClick: onClose, 'aria-label': t('common.close'), style: { background: 'none', border: 'none', cursor: 'pointer', color: palette.mid, fontSize: '18px', lineHeight: 1, padding: '2px 6px', minWidth: '44px', minHeight: '44px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' } }, '×')
+          React.createElement('button', { onClick: onClose, 'aria-label': t('common.close'), style: { background: 'none', border: 'none', cursor: 'pointer', color: palette.mid, fontSize: '18px', lineHeight: 1, padding: '2px 8px', minWidth: '44px', minHeight: '44px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' } }, '×')
         ),
         // Beschriftete, gruppierte Zeilen (Anzeige & Sprache / Barrierefreiheit) statt
         // flacher Icon-Reihe — dieselbe Hierarchie wie die ganze Einstellungs-Seite.
         ...groupSettingsControls(settingsControls).map(g => React.createElement('div', {
-          key: g.key, style: { padding: '14px 20px', borderBottom: '1px solid ' + palette.border },
+          key: g.key, style: { padding: '16px 24px', borderBottom: '1px solid ' + palette.border },
         },
           React.createElement('div', { style: { fontSize: text.xs, fontWeight: weight.semi, color: palette.soft, marginBottom: space.xs } }, t(g.labelKey)),
-          ...g.controls.map((ctrl, i) => React.createElement('div', {
-            key: ctrl.key || i,
-            style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: space.md, padding: space.xs + 'px 0' },
-          },
-            React.createElement('span', { style: { fontSize: text.sm, color: palette.text } }, CONTROL_LABELS[ctrl.key] ? t(CONTROL_LABELS[ctrl.key]) : ctrl.key),
-            ctrl
-          ))
+          ...g.controls.map((ctrl, i) => {
+            // Gruppe C, Gestaltung A: An/Aus als Schalter mit Zustandswort, wie auf der Einstellungsseite.
+            const schalter = alsSchalter(ctrl);
+            const labelKey = zeilenLabelKey(ctrl, !!schalter);
+            const label = labelKey ? t(labelKey) : ctrl.key;
+            return React.createElement('div', {
+              key: ctrl.key || i,
+              style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: space.md, padding: space.xs + 'px 0' },
+            },
+              React.createElement('span', { style: { fontSize: text.sm, color: palette.text } }, label),
+              schalter
+                ? React.createElement(Schalter, { palette, t, an: schalter.an, onChange: schalter.umschalten, label })
+                : ctrl
+            );
+          })
         )),
         onStartTour ? React.createElement('button', {
           type: 'button', onClick: () => { onClose(); onStartTour(); },
           // Startet den Rundgang: Nebenknopf (Fassung 9).
-          style: { ...knopfStil(palette, 'neben'), gap: space.sm, margin: '12px 20px', alignSelf: 'flex-start' },
+          style: { ...knopfStil(palette, 'neben'), gap: space.sm, margin: '12px 24px', alignSelf: 'flex-start' },
         },
           React.createElement('span', { 'aria-hidden': 'true', style: { flexShrink: 0, width: '16px', height: '16px', display: 'inline-flex' } }, renderIconEarly('info', '16px')),
           t('tour.reopen')
         ) : null,
         // Konto & Daten — ehrlich: lokal, kein Login; „Konto" = Datenhoheit (Backup/Export).
-        React.createElement('div', { style: { padding: '16px 20px', borderBottom: '1px solid ' + palette.border } },
+        React.createElement('div', { style: { padding: '16px 24px', borderBottom: '1px solid ' + palette.border } },
           React.createElement('div', { style: { fontSize: text.xs, fontWeight: weight.medium, color: palette.soft, marginBottom: space.xs, letterSpacing: '0.3px' } }, t('settingsDrawer.accountTitle')),
           React.createElement('div', { style: { fontSize: text.sm, color: palette.mid, lineHeight: 1.5, marginBottom: space.sm } }, t('settingsDrawer.accountNote')),
           onNavigate ? React.createElement('button', {
@@ -98,7 +116,7 @@ export const MobileNav = ({ palette, t, isOpen, onClose, onNavigate, activeChapt
           ) : null
         ),
         React.createElement('div', { style: { flex: 1 } }),
-        React.createElement('div', { style: { padding: '16px 20px', borderTop: '1px solid ' + palette.border, fontSize: text.xs, color: palette.soft } }, t('nav.privacyNote'))
+        React.createElement('div', { style: { padding: '16px 24px', borderTop: '1px solid ' + palette.border, fontSize: text.xs, color: palette.soft } }, t('nav.privacyNote'))
       )
     );
   }
@@ -157,10 +175,10 @@ export const MobileNav = ({ palette, t, isOpen, onClose, onNavigate, activeChapt
   // Ein Name je Seite (23.10.2026): Menü, Leiste, Seitentitel und «Zurück zu …» lesen
   // denselben Schlüssel — nav.wasAnsteht, nav.rucksack, dashboard.anspruchTitle.
   const ANKER = [
-    { key: 'dashboard', view: 'dashboard', label: t('nav.dashboard'), satz: t('nav.ankerSatz.dashboard'), icon: 'sackmesser' },
+    { key: 'dashboard', view: 'dashboard', label: t('nav.dashboard'), satz: t('nav.ankerSatz.dashboard'), icon: 'feldstecher' },
     { key: 'calendar', view: 'calendar', label: t('nav.wasAnsteht'), satz: t('nav.ankerSatz.wasAnsteht'), icon: 'calendar' },
     { key: 'gepaeck', view: 'gepaeck', label: t('nav.rucksack'), satz: t('nav.ankerSatz.rucksack'), icon: 'rucksack' },
-    { key: 'situationen', view: 'situationen', label: t('dashboard.anspruchTitle'), satz: t('nav.ankerSatz.anspruch'), icon: 'geschenk' },
+    { key: 'situationen', view: 'situationen', label: t('dashboard.anspruchTitle'), satz: t('nav.ankerSatz.anspruch'), icon: 'wegweiser' },
   ];
 
   // Bereichsfarbe für das Zeichen eines Kapitels — dieselbe Quelle wie Baum und Reiter.
@@ -179,7 +197,7 @@ export const MobileNav = ({ palette, t, isOpen, onClose, onNavigate, activeChapt
   const karte = ({ key, label, satz, icon, onClick, aktiv, farbe }) => React.createElement('button', {
     key, type: 'button', onClick, 'aria-current': aktiv ? 'page' : undefined,
     style: {
-      display: 'flex', gap: '14px', alignItems: 'center', width: '100%', minHeight: '72px',
+      display: 'flex', gap: '16px', alignItems: 'center', width: '100%', minHeight: '72px',
       padding: '12px', borderRadius: radius.lg, textAlign: 'left', cursor: 'pointer', fontFamily: 'inherit',
       background: palette.surface, color: palette.text,
       border: '1px solid ' + (aktiv ? palette.sand : palette.border),
@@ -191,7 +209,7 @@ export const MobileNav = ({ palette, t, isOpen, onClose, onNavigate, activeChapt
       style: {
         width: '48px', height: '48px', borderRadius: radius.lg, flexShrink: 0,
         display: 'flex', alignItems: 'center', justifyContent: 'center',
-        background: farbe ? farbe + '2E' : palette.up, color: farbe || palette.mid,
+        background: farbe ? farbe + '2E' : palette.up, color: farbe ? kachelZeichenFarbe(farbe, palette) : palette.mid,
         boxShadow: farbe ? 'inset 0 0 0 1px ' + farbe + '4D' : 'none',
       },
     }, renderIcon(icon, '24px')),
@@ -209,7 +227,7 @@ export const MobileNav = ({ palette, t, isOpen, onClose, onNavigate, activeChapt
         width: '100%', minHeight: '44px', padding: '12px 16px',
         background: isActive ? palette.up : 'transparent', border: 'none',
         borderLeft: isActive ? '3px solid ' + palette.sand : '3px solid transparent',
-        borderRadius: radius.sm, cursor: 'pointer', textAlign: 'left',
+        borderRadius: radius.md, cursor: 'pointer', textAlign: 'left',
         fontSize: text.sm, fontWeight: isActive ? weight.semi : weight.normal,
         color: palette.text, fontFamily: 'inherit', display: 'flex', alignItems: 'center', gap: '12px',
         transition: `background ${duration.fast}ms ${ease}`,
@@ -225,7 +243,7 @@ export const MobileNav = ({ palette, t, isOpen, onClose, onNavigate, activeChapt
   const suchErgebnisse = (q) => {
     const results = [];
     if (t('nav.dashboard').toLowerCase().includes(q)) {
-      results.push(navItem('dashboard', t('nav.dashboard'), 'sackmesser', geh('dashboard'), activeView === 'dashboard'));
+      results.push(navItem('dashboard', t('nav.dashboard'), 'feldstecher', geh('dashboard'), activeView === 'dashboard'));
     }
     (chapters || []).forEach((ch, idx) => {
       const match = ch.title.toLowerCase().includes(q) || (ch.description || '').toLowerCase().includes(q) || ch.key.toLowerCase().includes(q);
@@ -245,7 +263,7 @@ export const MobileNav = ({ palette, t, isOpen, onClose, onNavigate, activeChapt
     if (results.length === 0) {
       results.push(React.createElement('div', {
         key: 'no-results', role: 'status', 'aria-live': 'polite',
-        style: { padding: '20px', textAlign: 'center', fontSize: text.sm, color: palette.mid },
+        style: { padding: '24px', textAlign: 'center', fontSize: text.sm, color: palette.mid },
       }, t('common.noResults')));
     }
     return React.createElement('div', { key: 'treffer', style: { display: 'flex', flexDirection: 'column', gap: '2px' } }, ...results);
@@ -271,7 +289,7 @@ export const MobileNav = ({ palette, t, isOpen, onClose, onNavigate, activeChapt
       ref: schublade, role: 'navigation', 'aria-label': t('nav.menu'),
       style: {
         maxWidth: '880px', margin: '0 auto', boxSizing: 'border-box',
-        padding: '14px 16px calc(24px + env(safe-area-inset-bottom))',
+        padding: '16px 16px calc(24px + env(safe-area-inset-bottom))',
       },
     },
       // Kopf: Name + Schliessen. Die Überschrift nimmt beim Öffnen den Fokus
@@ -289,7 +307,7 @@ export const MobileNav = ({ palette, t, isOpen, onClose, onNavigate, activeChapt
 
       // Stand + «Auf den Startbildschirm legen» (Entscheid 25.09.2026: immer hier zu finden;
       // läuft die Seite schon als App, fehlt der Knopf).
-      React.createElement('div', { style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: space.sm, flexWrap: 'wrap', marginBottom: space.md - 4 + 'px' } },
+      React.createElement('div', { style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: space.sm, flexWrap: 'wrap', marginBottom: space.ms + 'px' } },
         React.createElement('span', { style: { fontSize: text.xs, color: palette.soft } }, t('nav.completion', { value: completion })),
         !laeuftAlsApp() ? React.createElement('button', {
           type: 'button', onClick: () => { onClose(); onNavigate('installApp'); },

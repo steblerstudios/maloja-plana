@@ -14,6 +14,7 @@ export const space = {
   '2xs': 2,
   xs:    4,
   sm:    8,
+  ms:    12, // Zwischenstufe (06.11.2026): Skala 4·8·12·16·24·32·48·64, Verhältnis ~1.5
   md:    16,
   lg:    24,
   xl:    32,
@@ -58,6 +59,11 @@ export const radius = {
   full: 9999, // Pillen und Kreise. Ersetzt seit 25.09.2026 die rohen '999px' und das nie
             // definierte `radius.pill` (fiel still auf 10 px zurück, IDEEN §15)
 };
+
+// ─── Instrumente: ein Zuhause, feste Spiegel (Stebler Studios 09.11.2026) ──
+// Breite der Bild-Instrumente (Netz-Schild, Tank, Säule …), Verhältnis 1 : 2 : 4 (Brand Book «Instrumente»).
+// gross = Zuhause im eigenen Kapitel · mittel = Spiegel auf Werkzeug-Seiten · klein = Spiegel Startseite.
+export const INSTRUMENT_GROESSE = { klein: 64, mittel: 128, gross: 256 };
 
 // ─── Shadows (subtle, premium) ──────────────────────────────
 export const shadow = {

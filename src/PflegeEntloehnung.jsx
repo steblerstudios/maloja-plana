@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ErgebnisArt } from './components/ErgebnisArt.jsx';
 import { ergebnis, ERGEBNIS_ART } from './data/ergebnisArt.js';
 import { text, weight, space, radius, leading } from './config/tokens.js';
 import { ExternerLink } from './components/ExternerLink.jsx';
-import { zahl } from './utils/geld.js';
+import { betragSpanne } from './utils/geld.js';
+import { betragText } from './components/BetragText.jsx';
 
 // Kleiner Orientierungs-Rechner: pflegende Angehörige können bei manchen
 // (Spitex-nahen) Organisationen angestellt und für ihre Pflege entlöhnt werden.
@@ -27,13 +28,15 @@ const WOCHEN_PRO_MONAT = 4.33;    // 52/12
 // nie eine Angabe (der Regler hat immer einen Wert).
 export const PFLEGE_ENTLOEHNUNG_ERGEBNIS = ergebnis(ERGEBNIS_ART.ORIENTIERUNG);
 
-export const PflegeEntloehnung = ({ palette, t }) => {
+// `onErgebnis` (optional): meldet die Monatsspanne nach oben — für die Übersicht im Pflege-Ablauf.
+// Ohne das Prop verhält sich der Rechner wie bisher.
+export const PflegeEntloehnung = ({ palette, t, onErgebnis }) => {
   const [stunden, setStunden] = useState(14);
   const monat = (satz) => Math.round(stunden * WOCHEN_PRO_MONAT * satz);
   const jahr = (satz) => Math.round(stunden * 52 * satz);
   const von = monat(LOHN_SPANNE.von);
   const bis = monat(LOHN_SPANNE.bis);
-  const fmt = (v) => zahl(v);
+  useEffect(() => { if (onErgebnis) onErgebnis({ stunden, monatVon: von, monatBis: bis }); }, [onErgebnis, stunden, von, bis]);
 
   const s = {
     wrap: { marginTop: space.sm + 'px' },
@@ -42,7 +45,7 @@ export const PflegeEntloehnung = ({ palette, t }) => {
     hours: { fontSize: text.body, color: palette.text, fontWeight: weight.semi, fontVariantNumeric: 'tabular-nums' },
     slider: { width: '100%', accentColor: palette.gold, cursor: 'pointer', margin: space.xs + 'px 0' },
     scale: { display: 'flex', justifyContent: 'space-between', fontSize: text.xs, color: palette.soft },
-    result: { marginTop: space.md + 'px', padding: space.md + 'px', background: palette.sage + '22', border: '1px solid ' + palette.sage, borderRadius: radius.sm + 'px' },
+    result: { marginTop: space.md + 'px', padding: space.md + 'px', background: palette.sage + '22', border: '1px solid ' + palette.sage, borderRadius: radius.lg + 'px' },
     resultLabel: { fontSize: text.xs, color: palette.mid, marginBottom: '2px' },
     big: { fontSize: text.lg, fontWeight: weight.bold, color: palette.text, fontVariantNumeric: 'tabular-nums' },
     sub: { fontSize: text.xs, color: palette.mid, marginTop: '2px' },
@@ -64,8 +67,8 @@ export const PflegeEntloehnung = ({ palette, t }) => {
       React.createElement('span', null, '1'), React.createElement('span', null, '40')),
     React.createElement('div', { style: s.result },
       React.createElement('div', { style: s.resultLabel }, t('pflege.entl.resultLabel')),
-      React.createElement('div', { style: s.big }, 'CHF ' + fmt(von) + ' – ' + fmt(bis) + ' / ' + t('pflege.entl.month')),
-      React.createElement('div', { style: s.sub }, '≈ CHF ' + fmt(jahr(LOHN_SPANNE.von)) + ' – ' + fmt(jahr(LOHN_SPANNE.bis)) + ' / ' + t('pflege.entl.year')),
+      React.createElement('div', { style: s.big }, betragText(t, [von, bis], {}, '', ' / ' + t('pflege.entl.month'))),
+      React.createElement('div', { style: s.sub }, '≈ ' + betragSpanne(jahr(LOHN_SPANNE.von), jahr(LOHN_SPANNE.bis)) + ' / ' + t('pflege.entl.year')),
       React.createElement('div', { style: s.sub }, t('pflege.entl.rateNote', { von: LOHN_SPANNE.von, bis: LOHN_SPANNE.bis }))
     ),
     React.createElement('div', { style: s.note }, t('pflege.entl.vergleich', { betrag: OKP_GRUNDPFLEGE_PRO_STUNDE }) /* Zahl → t() formatiert (S5) */),

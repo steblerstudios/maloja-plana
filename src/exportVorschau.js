@@ -24,7 +24,10 @@ export const KAPITEL = ['basis', 'wohnen', 'finanzen', 'versicherungen', 'ausbil
 // Felder mit Gesundheitsangaben — in der Vorschau eigens genannt, weil sie besonders
 // heikel sind. Nur Namen von Feldern, keine Werte.
 const GESUNDHEIT = {
-  notfall: ['bloodType', 'allergies', 'medications', 'chronicDiseases'],
+  // Listen der Karteikarten (19.11.2026) und des Wochenblisters (20.11.2026): Diagnosen, Behandelnde und Medikamente
+  // verraten Gesundheit wie die Felder daneben.
+  // Das Fiebertagebuch (20.11.2026) hält Temperaturen und Symptome fest: ebenso eine Gesundheitsangabe.
+  notfall: ['bloodType', 'allergies', 'medications', 'chronicDiseases', 'impfungen', 'chronicDiseasesList', 'doctorsList', 'medicationsList', 'fiebertagebuch'],
   // Ein IV-Rentenbetrag verrät den IV-Bezug wie das Feld daneben.
   finanzen: ['ivBezug', 'ivRente'],
   versicherungen: ['kkBelege'],
@@ -117,9 +120,8 @@ function briefKategorien(q) {
   if (hatWert(b.firstName) || hatWert(b.middleName) || hatWert(b.lastName) || hatWert(b.fullName)) out.push({ id: 'name' });
   if (hatWert(w.address) || hatWert(w.postalCode) || hatWert(w.city)) out.push({ id: 'adresse' });
   switch (q.templateKey) {
-    case 'taxExtension':
-      if (hatWert(b.canton) || hatWert(w.canton)) out.push({ id: 'kanton' });
-      break;
+    // taxExtension: der Brief nennt nur Name, Adresse und Steuerjahr — keinen Kanton. Die Zeile
+    // «Kanton» stand hier bis 29.11.2026 und nannte etwas, das gar nicht im Brief steht (Briefe-Prüfung).
     case 'insuranceSwitch':
       if (hatWert(v.kkInsurer) || hatWert(v.policyNumber)) out.push({ id: 'versicherung' });
       break;

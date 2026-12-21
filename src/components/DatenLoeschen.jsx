@@ -17,6 +17,19 @@ import { knopfStil } from './PrimaryButton.jsx';
 // Kein Wort-Eintippen: Umlaute und Tastaturen machen das zur Hürde; zwei bewusste
 // Handlungen tragen die Absicherung.
 
+// Datum der letzten heruntergeladenen Sicherung in der App-Sprache, sonst null. Geteilt mit der
+// Karte «Daten & Sicherung» der Einstellungen (Gruppe C, Gestaltung B, 11.11.2026).
+export function letzteSicherungDatum(t) {
+  try {
+    const roh = localStorage.getItem('or5_lastBackup');
+    if (!roh) return null;
+    // App-Sprache statt Gerätesprache (Seitenrundgang 26.10.2026, S3); unlesbar → kein Datum.
+    const d = new Date(roh);
+    if (isNaN(d.getTime())) return null;
+    return d.toLocaleDateString(/^[a-z]{2}-[A-Z]{2}$/.test(t('calendar.locale')) ? t('calendar.locale') : 'de-CH', { day: 'numeric', month: 'long', year: 'numeric' });
+  } catch { return null; /* Speicher gesperrt — dann eben ohne Datum */ }
+}
+
 export const DatenLoeschen = ({ palette, t, demoMode, onExport }) => {
   const [offen, setOffen] = useState(false);
   const [schritt, setSchritt] = useState(1);
@@ -44,15 +57,7 @@ export const DatenLoeschen = ({ palette, t, demoMode, onExport }) => {
   };
   const neuStarten = () => { try { location.replace(location.pathname + location.search); } catch { location.reload(); } };
 
-  let letzteSicherung = null;
-  try {
-    const roh = localStorage.getItem('or5_lastBackup');
-    if (roh) {
-      // App-Sprache statt Gerätesprache (Seitenrundgang 26.10.2026, S3); unlesbar → kein Datum.
-      const d = new Date(roh);
-      if (!isNaN(d.getTime())) letzteSicherung = d.toLocaleDateString(/^[a-z]{2}-[A-Z]{2}$/.test(t('calendar.locale')) ? t('calendar.locale') : 'de-CH', { day: 'numeric', month: 'long', year: 'numeric' });
-    }
-  } catch { /* Speicher gesperrt — dann eben ohne Datum */ }
+  const letzteSicherung = letzteSicherungDatum(t);
 
   // Knopfarten (Fassung 9): Neben = abbrechen/zurück, Haupt = zuerst sichern bzw. neu starten,
   // Gefahr = jeder Schritt zum Löschen, gefüllt nur im letzten («Jetzt alles löschen», M5).
@@ -74,13 +79,13 @@ export const DatenLoeschen = ({ palette, t, demoMode, onExport }) => {
     if (schritt === 1) {
       return React.createElement(React.Fragment, null,
         p(t('datenLoeschen.intro')),
-        React.createElement('ul', { style: { margin: '0 0 ' + space.sm + 'px 0', paddingInlineStart: '20px', fontSize: text.sm, color: palette.text, lineHeight: 1.6 } },
+        React.createElement('ul', { style: { margin: '0 0 ' + space.sm + 'px 0', paddingInlineStart: '24px', fontSize: text.sm, color: palette.text, lineHeight: 1.6 } },
           React.createElement('li', null, t('datenLoeschen.wasAngaben')),
           React.createElement('li', null, t('datenLoeschen.wasDokumente')),
           React.createElement('li', null, t('datenLoeschen.wasEinstellungen'))
         ),
         p(t('datenLoeschen.bleibt')),
-        React.createElement('div', { style: { marginTop: space.md + 'px', padding: space.sm + 'px ' + space.md + 'px', background: palette.up, borderRadius: radius.sm } },
+        React.createElement('div', { style: { marginTop: space.md + 'px', padding: space.sm + 'px ' + space.md + 'px', background: palette.up, borderRadius: radius.md } },
           p(letzteSicherung ? t('datenLoeschen.letzteSicherung', { datum: letzteSicherung }) : t('datenLoeschen.keineSicherung'), { color: palette.text }),
           onExport && React.createElement('button', {
             type: 'button', onClick: () => { setOffen(false); onExport(); },
@@ -98,7 +103,7 @@ export const DatenLoeschen = ({ palette, t, demoMode, onExport }) => {
       p(t('datenLoeschen.andereFenster')),
       // Die ganze Zeile ist Tippfläche, mind. 44 px hoch — vor dem unumkehrbaren Schritt (Predeploy 16.09.).
       React.createElement('label', { style: { display: 'flex', gap: space.sm + 'px', alignItems: 'flex-start', fontSize: text.sm, color: palette.text, cursor: 'pointer', marginTop: space.sm + 'px', minHeight: '44px', padding: '8px 0', boxSizing: 'border-box' } },
-        React.createElement('input', { type: 'checkbox', checked: verstanden, onChange: (e) => setVerstanden(e.target.checked), style: { marginTop: '3px', width: '18px', height: '18px', flexShrink: 0 } }),
+        React.createElement('input', { type: 'checkbox', checked: verstanden, onChange: (e) => setVerstanden(e.target.checked), style: { marginTop: '4px', width: '18px', height: '18px', flexShrink: 0 } }),
         t('datenLoeschen.verstanden')
       ),
       React.createElement('div', { style: zeile },
@@ -113,9 +118,11 @@ export const DatenLoeschen = ({ palette, t, demoMode, onExport }) => {
   };
 
   return React.createElement('section', {
-    style: { background: palette.surface, border: '1px solid ' + palette.border, borderRadius: radius.md, padding: space.lg + 'px', marginTop: space.md + 'px' },
+    'aria-labelledby': 'daten-loeschen-bereich',
+    style: { background: palette.surface, border: '1px solid ' + palette.border, borderRadius: radius.lg, padding: space.lg + 'px', marginTop: space.md + 'px' },
   },
-    React.createElement(Eyebrow, { palette, style: { color: palette.mid, margin: '0 0 ' + space.xs + 'px 0' } }, t('datenLoeschen.bereich')),
+    // Kartentitel als Überschrift wie die übrigen Karten der Einstellungen (Gruppe C, a11y C7).
+    React.createElement(Eyebrow, { palette, as: 'h3', id: 'daten-loeschen-bereich', style: { color: palette.mid, margin: '0 0 ' + space.xs + 'px 0' } }, t('datenLoeschen.bereich')),
     p(t(demoMode ? 'datenLoeschen.beispielAus' : 'datenLoeschen.kurz')),
     React.createElement('button', {
       type: 'button', disabled: demoMode, onClick: () => setOffen(true),
@@ -131,7 +138,7 @@ export const DatenLoeschen = ({ palette, t, demoMode, onExport }) => {
         ref: karte, role: 'dialog', 'aria-modal': 'true',
         'aria-labelledby': 'daten-loeschen-titel',
         onClick: (e) => e.stopPropagation(),
-        style: { background: palette.surface, color: palette.text, borderRadius: radius.md, boxShadow: shadow.lg, padding: space.lg + 'px', width: '100%', maxWidth: '480px', maxHeight: '90vh', overflowY: 'auto', boxSizing: 'border-box' },
+        style: { background: palette.surface, color: palette.text, borderRadius: radius.lg, boxShadow: shadow.lg, padding: space.lg + 'px', width: '100%', maxWidth: '480px', maxHeight: '90vh', overflowY: 'auto', boxSizing: 'border-box' },
       },
         React.createElement('h2', {
           id: 'daten-loeschen-titel', tabIndex: -1, 'data-dialog-titel': '',

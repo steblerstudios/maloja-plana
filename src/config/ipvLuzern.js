@@ -96,6 +96,45 @@ export const IPV_LU = {
   mindestbetrag: 100,
 };
 
+// Werte 2027 — VORBEREITET, NICHT SCHARF (29.11.2026). Bewusst ohne Feld `jahr`: das Datenstand-
+// Register (data/datenstand.js) zählt jedes exportierte Objekt mit `jahr` als abgedeckt, und der Selektor
+// unten rechnet nur mit IPV_LU. Es fehlt EIN Wert: § 7 der Prämienverbilligungsverordnung 2027 (Mindestbetrag,
+// 2026: «unter 100 Franken … nicht ausbezahlt»). Die Verordnungsänderung 2027 ist am 29.11.2026 weder in der
+// SRL (866a: keine künftige Version) noch in der Gesetzessammlung (letzte Lieferung 11 vom 31.10.2026)
+// publiziert. Sobald sie vorliegt: `mindestbetrag` aus § 7 eintragen, `jahr: 2027` setzen, die Werte gegen den
+// Verordnungstext 2027 (§§ 2, 2a, 3, 7) abgleichen und in `ipvLuzern` das Jahr an EINEM Ort wählen (Muster
+// IPV_SZ_JAHRE / szWerte). `ipvLuzern` liest IPV_LU heute an mehreren Stellen direkt (jahr, vermoegen,
+// vermoegenAnteil, pauschalbetragKind, Aufruf von ipvLuzernRechnen ohne `werte`, richtpraemie für maxAnnual) —
+// alle auf das gewählte Objekt umstellen, sonst mischt die App 2026 und 2027. Quelle bei jedem Wert:
+//   [5] WAS Ausgleichskasse Luzern, «Richtprämien 2027 für die Berechnung der Prämienverbilligung im Kanton LU»
+//       (PDF, «Luzern, November 2026», erstellt 04.11.2026), https://www.was-luzern.ch/sites/default/files/documents/2027_Richtpr%C3%A4mien_Pr%C3%A4mienregion.pdf
+//   [6] WAS, «Berechnungsbeispiel Prämienverbilligung / Anspruch Prämienverbilligung 2027» (PDF, erstellt
+//       04.11.2026), https://www.was-luzern.ch/sites/default/files/documents/IPV_Merkblatt_Berechnungsbeispiel_2027.pdf
+//       — Kindergrenzen im Text; Satz «0,00007 Prozentpunkte pro Franken», Freibetrag 9'000 je Kind und das
+//       Beispiel (Ehepaar, 2 Kinder, Region 1, massgebend 53'500 → «13.74» % → Eigenanteil 7'350.90 →
+//       Jahresanspruch 7'121.10) am Seitenbild gelesen (kein Textlayer).
+//   [7] WAS, https://www.was-luzern.ch/berechnung-ipv, «Berechnung der Prämienverbilligung 2027»: Vermögensgrenze
+//       200'000 / 100'000 + 50'000 je Kind; Rechner-JSON `eigener_praemienanteil: 7.0e-6`, `grenzwert_ehepaar: 98867`.
+// RUNDUNG (Entscheid Stebler Studios 29.11.2026, «nur für 2027»): Das amtliche Beispiel 2027 zeigt
+// 53'500 × 0,00007 = 3.745 als 3.74, der WAS-Rechner schneidet ab (`parseInt(… * 1e3) / 100`). Kein Erlass
+// sagt das; wir folgen dem Amt — nur 2027, damit 2026 genau bleibt, wie es geprüft ist.
+export const IPV_LU_2027_WERTE = {
+  // [5] R1/R2/R3: Erwachsene (ab Jahrgang 2001) · junge Erwachsene (2002–2008) · Kinder (2009–2027).
+  richtpraemie: {
+    1: { e: 5868, j: 4224, k: 1368 },
+    2: { e: 5532, j: 3960, k: 1272 },
+    3: { e: 5352, j: 3828, k: 1236 },
+  },
+  satz: { fix: 10, jeFranken: 0.00007 },         // [6], [7]
+  prozentAbschneiden: true,                       // [6], Entscheid 29.11.2026 (siehe oben)
+  kinderanteil: 0.8,                              // [6] Beispiel: 80 % der Kinder-Richtprämie
+  kinderGrenze: { eltern: 98867, elternteil: 79093 }, // [6] Text, [7]
+  pauschalbetragKind: 9000,                       // [6]
+  vermoegenAnteil: 0.10,                          // § 7 Abs. 2 lit. e [2] (Gesetz, keine künftige Version)
+  vermoegen: { alleinstehend: 100000, verheiratet: 200000, jeKind: 50000 }, // [7]
+  mindestbetrag: null,                            // § 7 VO 2027 — NICHT BELEGT (siehe oben)
+};
+
 // [3] listet die Gemeinden der Regionen 1 und 2 und «übrige Gemeinden» für Region 3. Die
 // BAG-Daten der App wurden am 23.09.2026 gegen diese Liste VOLLSTÄNDIG abgeglichen: 79
 // Luzerner Gemeinden, 0 Abweichungen, alle 24 namentlich genannten gefunden (Gegenprobe mit
@@ -105,8 +144,19 @@ export function luRegion(bfsNr) {
 }
 
 // Der Prozentsatz in PROZENTPUNKTEN. § 2 Abs. 1 [1].
-export function luProzentsatz(me) {
-  return IPV_LU.satz.fix + IPV_LU.satz.jeFranken * Math.max(0, me);
+// `werte.prozentAbschneiden` (nur 2027): der Zuwachs wird auf zwei Nachkommastellen abgeschnitten, wie im
+// amtlichen Beispiel 2027 [6]. Exakt in ganzen Zahlen (Rappen × Satz je 100 000 Franken), ohne Gleitkomma-
+// Kippen (Befund swiss-precision-pruefer 29.11.2026: ein Runden auf 1e-6 kippte bei 921 Rappen-Beträgen).
+// ⚠️ Der WAS-Online-Rechner rechnet `parseInt(7e-6 × Einkommen × 1e3) / 100` in Gleitkomma und zeigt darum bei
+// 90 runden Beträgen bis 1 Mio. einen Hundertstel weniger (10 000 → 10.69 statt 10.70; höchstens rund 10 Fr.
+// im Jahr, Maloja dann tiefer). Mathematisch ist das Abschneiden hier richtig; wie die Verfügungen rechnen,
+// ist eine Frage an die WAS (FRAGEN-AN-DIE-AEMTER).
+export function luProzentsatz(me, werte = IPV_LU) {
+  const me0 = Math.max(0, me);
+  if (!werte.prozentAbschneiden) return werte.satz.fix + werte.satz.jeFranken * me0;
+  const jeHunderttausend = Math.round(werte.satz.jeFranken * 1e5); // 0,00007 → 7
+  const rappen = Math.round(me0 * 100);
+  return werte.satz.fix + Math.floor((rappen * jeHunderttausend) / 1e5) / 100;
 }
 
 // Die Rechnung selbst — ohne App-Daten, damit die Tests sie gegen das amtliche Beispiel prüfen
@@ -115,13 +165,13 @@ export function luProzentsatz(me) {
 //
 // Liefert Jahresbeträge in CHF, ungerundet. `unklar` heisst: das Ergebnis hängt an einer Stelle,
 // die die Quellen nicht entscheiden (siehe unten) — dann rechnet die App bewusst nicht.
-export function ipvLuzernRechnen({ region, kinderZahl = 0, me, erwachsene = 1 }) {
-  const p = IPV_LU;
+export function ipvLuzernRechnen({ region, kinderZahl = 0, me, erwachsene = 1, werte = IPV_LU }) {
+  const p = werte;
   const r = p.richtpraemie[region];
   // me nie negativ: sonst wüchse der Anspruch über die Summe der Richtprämien hinaus, was
   // § 2 Abs. 1 [1] («soweit die anrechenbaren Prämien … übersteigen») nicht zulässt.
   const me0 = Math.max(0, me);
-  const prozent = luProzentsatz(me0);
+  const prozent = luProzentsatz(me0, p);
   const eigenanteil = (prozent / 100) * me0;
 
   // § 2a Abs. 1 [1]: der feste Kinderanteil, nur bis zur Einkommensgrenze.
@@ -157,7 +207,9 @@ export function ipvLuzernRechnen({ region, kinderZahl = 0, me, erwachsene = 1 })
     // Zwei verschiedene Gründe für «kein Betrag», wie in SG: über der Grenze rechnet die
     // Formel null; knapp darunter besteht ein Anspruch, er wird nach § 7 [1] nur nicht
     // ausbezahlt («gesamte Anspruch» — anders als SG also auf der Summe, nicht je Person).
-    grund: total >= p.mindestbetrag ? null : (total > 0 ? 'mindestbetrag' : 'ueberGrenze'),
+    // Ohne belegten Mindestbetrag (Werte 2027, vorbereitet) gibt es kein «ausbezahlt»-Urteil.
+    grund: p.mindestbetrag == null ? 'mindestbetragUnbelegt'
+      : total >= p.mindestbetrag ? null : (total > 0 ? 'mindestbetrag' : 'ueberGrenze'),
   };
 }
 
@@ -179,6 +231,31 @@ export function ipvLuzern(data, hh, ipvData, youngAdultsCount, orientierung, loo
   const jahr = IPV_LU.jahr;
   // Die Faktoren 2027 legt der Regierungsrat laut WAS erst Mitte November 2026 fest. Ab dem
   // 01.01. des Folgejahres lieber keine Zahl als eine aus veralteten Sätzen.
+  // ⟨2027 geprüft am 29.11.2026 — vorbereitet in IPV_LU_2027_WERTE (oben), NICHT scharf; die Rundung ist
+  //   seither entschieden (abschneiden, nur 2027), offen bleibt allein (1) der Mindestbetrag:⟩
+  //   Publiziert (WAS Ausgleichskasse Luzern, abgerufen 29.11.2026):
+  //   · «Richtprämien 2027 für die Berechnung der Prämienverbilligung im Kanton LU» (PDF,
+  //     «Luzern, November 2026», erstellt 04.11.2026),
+  //     https://www.was-luzern.ch/sites/default/files/documents/2027_Richtpr%C3%A4mien_Pr%C3%A4mienregion.pdf
+  //     — R1 5'868 / 4'224 / 1'368 · R2 5'532 / 3'960 / 1'272 · R3 5'352 / 3'828 / 1'236
+  //     (Erwachsene ab Jahrgang 2001 · junge Erwachsene 2002–2008 · Kinder 2009–2027);
+  //     Regionenliste wie 2026.
+  //   · «Berechnungsbeispiel Prämienverbilligung / Anspruch Prämienverbilligung 2027» (PDF,
+  //     erstellt 04.11.2026), https://www.was-luzern.ch/sites/default/files/documents/IPV_Merkblatt_Berechnungsbeispiel_2027.pdf
+  //     — Text: Kindergrenze «CHF 79‘093.00 bei einem Elternteil resp. CHF 98‘867.00 bei zwei
+  //     Elternteilen»; Seitenbild (kein Textlayer): «0,00007 Prozentpunkte pro Franken» (2026:
+  //     0,00006), Freibetrag «CHF 9’000.00 pro Kind», Beispiel 53'500 → 13.74 % → Jahresanspruch
+  //     7'121.10 (Ehepaar, 2 Kinder, Region 1).
+  //   · https://www.was-luzern.ch/berechnung-ipv, Abschnitt «Berechnung der Prämienverbilligung
+  //     2027»: Vermögensgrenze 200'000 / 100'000 + 50'000 je Kind; dieselben Faktoren im
+  //     Rechner-JSON (`eigener_praemienanteil: 7.0e-6`, `grenzwert_ehepaar: 98867`).
+  //   FEHLT: (1) § 7 Prämienverbilligungsverordnung (unter Fr. 100 keine Auszahlung) — die
+  //   Verordnungsänderung 2027 ist in der SRL nicht erfasst (SRL 866a: keine künftige Version,
+  //   letzte G-Lieferung 27.12.2025), keine Quelle nennt den Mindestbetrag 2027.
+  //   (2) RUNDUNG des Prozentsatzes: das Beispiel 2027 zeigt 53'500 × 0,00007 = 3.745 als
+  //   «3.74» (Eigenanteil 7'350.90 statt 7'353.58), der WAS-Rechner schneidet ab
+  //   (`parseInt(… * 1e3) / 100`). Das Modell rechnet ungerundet; ob abgeschnitten wird, steht
+  //   in keinem Erlass — vor dem Eintragen klären (WAS oder Verordnungstext 2027).
   if (jahrVorbei(jahr)) return orientierung('jahr');
   if (mehrereErwachsene(hh, b)) return orientierung('haushalt');
   // Alter nach Jahrgang: [3] führt 2026 «Erwachsene (ab Jahrgang 2000)», «junge Erwachsene
@@ -214,6 +291,8 @@ export function ipvLuzern(data, hh, ipvData, youngAdultsCount, orientierung, loo
 
   const r = ipvLuzernRechnen({ region, kinderZahl, me });
   if (r.unklar) return orientierung('mindestanspruch');
+  // Ohne belegten Mindestbetrag (§ 7) kein Urteil — nie «kein Anspruch» (Befund swiss-precision-pruefer 29.11.2026).
+  if (r.grund === 'mindestbetragUnbelegt') return orientierung('jahr');
 
   // § 7 Abs. 7 [2]: «Die Prämienverbilligung darf die im Kalenderjahr geschuldeten Prämien
   // … nicht übersteigen.» Die App kennt nur die Prämie der erwachsenen Person — also wird nur

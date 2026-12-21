@@ -15,9 +15,9 @@ import { calculateIPV, calculateSozialhilfe, getHouseholdInfo, ipvJahreseinkomme
 // „über der Grenze"-Zustand sichtbar wird (sonst wäre die Grenze der Rand).
 export const PEGEL_SCALE = 1.25;
 
-// Hinweis: Aktuell NICHT verdrahtet — das IPV-Instrument ist der Prämien-Beleg
-// (Nachbarschafts-Unterscheidung zum Sozialhilfe-Pegel). pegelState(variant 'luft')
-// bleibt bewusst erhalten für die Wiederverwendung in einem anderen Kontext.
+// IPV-Glas: verdrahtet über data/anspruchWege.js (ipvAnzeige) in den Lebenssituationen. Im Schnellcheck ist
+// das IPV-Bild noch der Prämien-Beleg (PraemienBeleg.jsx); die Matrix vom 10.11.2026 (B-F2) führt das als
+// offen. Hier stand bis 11.11.2026 «aktuell NICHT verdrahtet», das stimmte seit dem 27.10.2026 (f87780e3) nicht mehr.
 export function pegelState(data) {
   const canton = data?.basis?.canton || '';
   const hh = getHouseholdInfo(data);
@@ -117,4 +117,18 @@ function sozialhilfePegelRoh(data) {
     // Betrag mit der ganzen Miete gerechnet (keine Mietzins-Limite bekannt) — die Anzeige sagt es.
     mitGanzerMiete: mode === 'gap' && !!sh?.mitGanzerMiete,
   };
+}
+
+// Mietzinsbeiträge (Stebler Studios 11.11.2026): dieselbe Lesart «Luft» wie die IPV — Wasser = Jahreseinkommen,
+// Linie = Einkommensgrenze des Kantons. Rechnet nichts neu: Einkommen und Grenze kommen aus mietzinsEinschaetzung.
+// Ohne Grenze als Zahl (BL, GE, BS-Sonderfälle) kein Glas.
+export function mietzinsPegelState({ annualIncome, incomeLimit }) {
+  const limit = Number(incomeLimit) || 0;
+  if (!(limit > 0)) return null;
+  const income = Number(annualIncome) || 0;
+  if (income <= 0) return { show: true, variant: 'luft', mode: 'empty', fraction: 0, income: 0, maxIncome: limit };
+  const roh = income / limit;
+  const mode = roh >= 1 ? 'over' : roh >= 0.85 ? 'edge' : 'clear';
+  const fraction = Math.max(0, Math.min(PEGEL_SCALE, mode === 'over' ? Math.max(roh, 1) : roh));
+  return { show: true, variant: 'luft', mode, fraction, income, maxIncome: limit };
 }

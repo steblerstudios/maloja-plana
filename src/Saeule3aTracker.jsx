@@ -5,11 +5,13 @@ import {
   SAEULE3A_HOECHSTABZUG, SAEULE3A_HOECHSTABZUG_JE_STEUERJAHR, saeule3aMaximum,
   einzahlungenImJahr, jahreMitEinzahlungen,
 } from './data/saeule3a.js';
-import { zahl } from './utils/geld.js';
+import { betrag } from './utils/geld.js';
+import { betragText } from './components/BetragText.jsx';
 import { knopfStil } from './components/PrimaryButton.jsx';
+import { useRueckgaengig, wiederEinsetzen, nochEntfernt } from './hooks/useRueckgaengig.js';
+import { RueckgaengigMeldung } from './components/RueckgaengigMeldung.jsx';
 
-const fmt = (v) => zahl(v);
-const chf = (v) => 'CHF ' + fmt(v);
+const chf = (v) => betrag(v); // utils/geld.js: verbirgt mit dem Sichtschutz
 
 // Einzahlungs-Tracker der Säule 3a.
 //
@@ -49,11 +51,21 @@ export const Saeule3aTracker = ({ palette, t, deposits, jahr, max, onChange }) =
 
   const addDeposit = () => onChange([...list, { date: '', amount: '' }]);
   const updateDeposit = (idx, patch) => onChange(list.map((d, i) => i === idx ? { ...d, ...patch } : d));
-  const removeDeposit = (idx) => onChange(list.filter((_, i) => i !== idx));
+  // Sofort weg, «Entfernt · Rückgängig» legt die Einzahlung zurück (10.11.2026). Leere Zeilen
+  // (nichts eingetragen) gehen ohne Meldung — da gibt es nichts zurückzuholen.
+  const { entfernt, merke, rueckgaengig: zurueck } = useRueckgaengig();
+  const removeDeposit = (idx) => {
+    const dep = list[idx];
+    if (dep && (dep.date || dep.amount)) {
+      merke({ item: dep, index: idx, text: [dep.date ? dep.date.split('-').reverse().join('.') : '', dep.amount ? chf(dep.amount) : ''].filter(Boolean).join(', ') });
+    }
+    onChange(list.filter((_, i) => i !== idx));
+  };
+  const depositZurueck = () => zurueck(({ item, index }) => onChange(wiederEinsetzen(list, item, index)));
 
   const inputStyle = {
-    padding: (space.sm + 2) + 'px ' + space.sm + 'px',
-    borderRadius: radius.sm, border: '1px solid ' + palette.border,
+    padding: (space.ms) + 'px ' + space.sm + 'px',
+    borderRadius: radius.sm, border: '1px solid ' + palette.feldrand,
     background: palette.up, color: palette.text, boxSizing: 'border-box',
     fontSize: text.sm, fontFamily, cursor: 'text',
   };
@@ -62,10 +74,10 @@ export const Saeule3aTracker = ({ palette, t, deposits, jahr, max, onChange }) =
 
     // Progress summary
     React.createElement('div', {
-      style: { padding: space.md + 'px', background: palette.up, borderRadius: radius.sm, border: '1px solid ' + palette.border }
+      style: { padding: space.md + 'px', background: palette.up, borderRadius: radius.lg, border: '1px solid ' + palette.border }
     },
       React.createElement('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: space.sm } },
-        React.createElement('span', { style: { fontSize: text.lg, fontWeight: weight.bold, color: palette.text } }, chf(total)),
+        React.createElement('span', { style: { fontSize: text.lg, fontWeight: weight.bold, color: palette.text } }, betragText(t, total)),
         // Das Jahr steht am Betrag, nicht im Kleingedruckten: ohne es liest sich die Zahl wie
         // «alles, was ich je eingezahlt habe», und genau diese Lesart war der Fehler.
         React.createElement('span', { style: { fontSize: text.sm, color: palette.mid } },
@@ -102,7 +114,7 @@ export const Saeule3aTracker = ({ palette, t, deposits, jahr, max, onChange }) =
             style: { ...inputStyle, cursor: 'pointer' },
           }),
           // Betrag mit klarer CHF-Einheit (sonst unklar „250 was?" — Stebler Studios).
-          React.createElement('div', { style: { display: 'flex', alignItems: 'stretch', border: '1px solid ' + palette.border, borderRadius: radius.sm, background: palette.up, overflow: 'hidden' } },
+          React.createElement('div', { style: { display: 'flex', alignItems: 'stretch', border: '1px solid ' + palette.feldrand, borderRadius: radius.sm, background: palette.up, overflow: 'hidden' } },
             React.createElement('span', { style: { fontSize: text.xs, color: palette.mid, alignSelf: 'center', padding: '0 ' + space.xs + 'px 0 ' + space.sm + 'px', whiteSpace: 'nowrap' } }, 'CHF'),
             React.createElement('input', {
               type: 'number', inputMode: 'decimal', value: dep.amount || '',
@@ -115,11 +127,14 @@ export const Saeule3aTracker = ({ palette, t, deposits, jahr, max, onChange }) =
           React.createElement('button', {
             onClick: () => removeDeposit(idx),
             'aria-label': t('common.delete'),
-            style: { background: 'none', border: 'none', cursor: 'pointer', color: palette.mid, fontSize: text.sm, fontFamily, padding: '6px 8px', minHeight: '24px' }
+            // 44 × 44 Tippfläche wie bei den Sprachen (M4) — vorher 24 hoch.
+            style: { background: 'none', border: 'none', cursor: 'pointer', color: palette.mid, fontSize: text.sm, fontFamily, padding: '8px 8px', minWidth: '44px', minHeight: '44px' }
           }, React.createElement(Icon, { name: 'kreuz', size: 12 }))
         )
       )
     ),
+
+    React.createElement(RueckgaengigMeldung, { palette, t, entfernt: nochEntfernt(entfernt, list), onRueckgaengig: depositZurueck }),
 
     React.createElement('button', {
       onClick: addDeposit,

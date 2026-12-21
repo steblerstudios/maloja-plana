@@ -17,7 +17,9 @@ const LEER = {};
 
 // Rechner-Form X (F7-A2, 27.10.2026): das Ergebnis je Karte (E, mit den Balken D) zuerst, die Angaben A–C
 // darunter. Die Balken bleiben das Instrument dieses Rechners (F7-R3). Rechnung unverändert.
-export const Kreditkarte = ({ palette, t, data, onUpdateData, onNavigate }) => {
+// Seit 20.11.2026 keine eigene Seite: der Rechner steht aufklappbar im Kapitel Finanzen (`eingebettet`,
+// ChapterView.jsx `mp-kreditkarte`); `#/kreditkarte` ist eine Umleitung dorthin (utils/hashRouter.js).
+export const Kreditkarte = ({ palette, t, data, onUpdateData, onNavigate, eingebettet }) => {
   const gespeichert = Array.isArray(data?.finanzen?.kreditkarten) ? data.finanzen.kreditkarten : [];
   // Leerzustand: eine leere Karte zum Ausfüllen — gespeichert wird erst beim ersten Eintrag.
   const karten = gespeichert.length ? gespeichert : [LEER];
@@ -32,7 +34,7 @@ export const Kreditkarte = ({ palette, t, data, onUpdateData, onNavigate }) => {
   const titelStil = { fontWeight: weight.semi, color: palette.text, margin: space.md + 'px 0 ' + space.sm + 'px' };
   const labelStil = { display: 'block', fontSize: text.sm, color: palette.text, fontWeight: weight.medium, marginBottom: '4px' };
   const hinweisStil = { margin: space.xs + 'px 0 0', fontSize: text.xs, color: palette.mid, lineHeight: leading.normal };
-  const eingabeStil = { padding: '8px 10px', fontSize: text.sm, border: '1px solid ' + palette.border, borderRadius: radius.sm, background: palette.surface, color: palette.text, fontFamily: 'inherit', width: '100%', maxWidth: '220px', boxSizing: 'border-box' };
+  const eingabeStil = { minHeight: '44px', boxSizing: 'border-box', padding: '8px 12px', fontSize: text.sm, border: '1px solid ' + palette.feldrand, borderRadius: radius.md, background: palette.surface, color: palette.text, fontFamily: 'inherit', width: '100%', maxWidth: '220px' };
 
   const feld = (i, key, label, hinweis, extra = {}) => {
     const id = 'kk-' + i + '-' + key;
@@ -100,7 +102,7 @@ export const Kreditkarte = ({ palette, t, data, onUpdateData, onNavigate }) => {
           React.createElement('span', null, t('kreditkarteView.posten_' + p.key)),
           React.createElement('span', { style: { color: palette.text, fontVariantNumeric: 'tabular-nums' } }, (p.plus ? '+ ' : '− ') + betrag(p.wert, Number.isInteger(p.wert) ? {} : { stellen: 2 }))
         ),
-        React.createElement('div', { 'aria-hidden': true, style: { height: '6px', borderRadius: radius.hair + 'px', marginTop: '3px', width: Math.max(2, Math.round((p.wert / max) * 100)) + '%', background: p.plus ? palette.sage : palette.soft } })
+        React.createElement('div', { 'aria-hidden': true, style: { height: '6px', borderRadius: radius.hair + 'px', marginTop: '4px', width: Math.max(2, Math.round((p.wert / max) * 100)) + '%', background: p.plus ? palette.sage : palette.soft } })
       ))
     );
   };
@@ -131,7 +133,7 @@ export const Kreditkarte = ({ palette, t, data, onUpdateData, onNavigate }) => {
   const erfasst = karten.reduce((n, k) => n + pflicht.filter((f) => String(k[f] ?? '').trim() !== '').length, 0);
 
   return React.createElement(RechnerForm, {
-    palette, t, view: 'kreditkarte', onNavigate,
+    palette, t, view: 'kreditkarte', onNavigate, ohneKopf: eingebettet,
     titel: t('kreditkarteView.title'), satz: t('kreditkarteView.intro'),
     ergebnis, ohneErgebnis: t('kreditkarteView.ergebnis_brauchtAusgaben'),
     vorbehalt: saldo > 0 && React.createElement('p', { style: { ...hinweisStil, marginTop: space.sm + 'px' } },

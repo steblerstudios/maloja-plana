@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo, startTransition } from 'react';
 import { PFADE, RECHNER_KAPITEL } from './config/brotkrumePfade.js';
 import { herkunftName, ablaufBereich, SCHLUSS_ZIELE } from './config/ansichtenRegister.js';
+import { LEBENSBEREICHE } from './data/lebensbereiche.js';
 import ReactDOM from 'react-dom/client';
 import './tokens.css';
 import { TrustLockIcon } from './components/TrustLockIcon.jsx';
@@ -51,7 +52,8 @@ import { Icon, Icons, zurueckZeichen, aufklappZeichen } from './IconKern.jsx';
 import { ExternerLink } from './components/ExternerLink.jsx';
 import CalmLoader from './components/CalmLoader.jsx';
 import AutoSaveStatus from './AutoSaveStatus.jsx';
-import StorageWarning from './StorageWarning.jsx';
+// Nachgeladen wie OverdueBanner (13.11.2026, Bundle-Budget): zeigt sich nur bei knappem Speicher.
+const StorageWarning = lazyMitTexten(() => import('./StorageWarning.jsx'));
 import { MarkenLogo } from './components/MarkenLogo.jsx';
 const DocumentTresor = lazyMitTexten(() => import('./DocumentTresor.jsx'));
 const KKScanner = lazyMitTexten(() => import('./KKScanner.jsx'));
@@ -73,12 +75,12 @@ const SozialhilfeView = lazyMitTexten(() => import('./SozialhilfeView.jsx'));
 const CalendarReminders = lazyMitTexten(() => import('./CalendarReminders.jsx'));
 // NotificationSettings: seit 05.11.2026 keine eigene Seite — Abschnitt in SettingsView (UMLEITUNGEN, Seitenlandkarte Z2).
 // NotfallEinstieg: seit 24.10.2026 keine eigene Seite — im Kapitel Notfall (UMLEITUNGEN, components/NotfallImKapitel.jsx).
-const ArztkofferView = lazyMitTexten(() => import('./ArztkofferView.jsx'));
+// ArztkofferView entfiel am 18.11.2026: der Koffer steht im Kapitel Gesundheit (UMLEITUNGEN.gesundheit).
 const NotfallVorlesekarte = lazyMitTexten(() => import('./NotfallVorlesekarte.jsx'));
 const NotfallpassBlatt = lazyMitTexten(() => import('./NotfallpassBlatt.jsx'));
 const PraemienOrientierung = lazyMitTexten(() => import('./PraemienOrientierung.jsx'));
 const MietzinsOrientierung = lazyMitTexten(() => import('./MietzinsOrientierung.jsx'));
-const Kreditkarte = lazyMitTexten(() => import('./Kreditkarte.jsx'));
+// Kreditkarte: seit 20.11.2026 keine eigene Seite — Teil im Kapitel Finanzen (UMLEITUNGEN, ChapterView.jsx).
 const Stundenlohn = lazyMitTexten(() => import('./Stundenlohn.jsx'));
 const KVGWechsel = lazyMitTexten(() => import('./KVGWechsel.jsx'));
 // Nur Design-Vorschau (Phase 2b-UI, noch NICHT verdrahtet). Vollständig DEV-gated
@@ -113,6 +115,7 @@ const ZuzugAusland = lazyMitTexten(() => import('./ZuzugAusland.jsx'));
 // Aussteuerung: seit 24.10.2026 keine eigene Seite — letzter Teil von «Stelle verloren» (UMLEITUNGEN).
 const Quellensteuer = lazyMitTexten(() => import('./Quellensteuer.jsx'));
 const WohnungGekuendigt = lazyMitTexten(() => import('./WohnungGekuendigt.jsx'));
+const MieteSteigt = lazyMitTexten(() => import('./MieteSteigt.jsx'));
 const Selbstaendigkeit = lazyMitTexten(() => import('./Selbstaendigkeit.jsx'));
 const Heirat = lazyMitTexten(() => import('./Heirat.jsx'));
 const KindBekommen = lazyMitTexten(() => import('./KindBekommen.jsx'));
@@ -135,13 +138,18 @@ const EOrechner = lazyMitTexten(() => import('./EOrechner.jsx'));
 // FinanzUebersicht: seit 24.10.2026 keine eigene Seite — #/finanzuebersicht führt ins Kapitel Finanzen (UMLEITUNGEN).
 const DirektLinks = lazyMitTexten(() => import('./DirektLinks.jsx'));
 const KVGLeistungen = lazyMitTexten(() => import('./KVGLeistungen.jsx'));
+// Fach Impfausweis (19.11.2026): über den Eingang des Bereichs, eigener Baustein.
+// Die vier Fächer (Impfausweis, Karteikarten, Blister, Fiebertagebuch) als EIN nachgeladener Baustein (23.11.2026).
+const NotfallFach = lazyMitTexten(() => import('./bereiche/notfall/notfall.js').then((m) => ({ default: m.NotfallFach })));
 const FlyerView = lazyMitTexten(() => import('./FlyerView.jsx'));
 // MerklisteView: seit 27.10.2026 keine eigene Seite — Reiter in «Was ansteht» (UMLEITUNGEN, CalendarReminders.jsx).
 const SearchView = lazyMitTexten(() => import('./SearchView.jsx'));
 import { runtimeEventBus } from './runtime/singleton.ts';
 import { text, weight, leading, space, radius, shadow, fontFamily, duration, ease } from './config/tokens.js';
 import { knopfStil, linkStil, KNOPF_RADIUS } from './components/PrimaryButton.jsx';
-import { GlossarText } from './GlossarBegriff.jsx';
+// Glossar nachgeladen (23.11.2026, Startbündel-Deckel 65 kB): die Leistungs-Zeile unten ist sein
+// einziger Nutzer im Startbündel. Bis es da ist, steht derselbe Satz ohne Glossar-Unterstreichung.
+const GlossarText = lazyMitTexten(() => import('./GlossarBegriff.jsx').then((m) => ({ default: m.GlossarText })));
 import { inDays } from './utils/helpers.js';
 // heuteIso (utils/fristen.js) zog die ganze Fristen-Datei ins Startbündel; inDays(0) liefert dasselbe (lokal,
 // YYYY-MM-DD) und liegt ohnehin hier (Startbündel-Diät 26.10.2026).
@@ -214,8 +222,8 @@ const LanguageSwitcher = ({ palette }) => {
       style: {
         appearance: 'none', WebkitAppearance: 'none', MozAppearance: 'none',
         background: palette.up, color: 'transparent',
-        border: '1px solid ' + palette.border, borderRadius: radius.sm,
-        paddingBlock: '5px', paddingInlineStart: '30px', paddingInlineEnd: '26px',
+        border: '1px solid ' + palette.feldrand, borderRadius: radius.sm,
+        paddingBlock: '4px', paddingInlineStart: '32px', paddingInlineEnd: '26px',
         fontSize: text.xs, fontWeight: '600',
         cursor: 'pointer', fontFamily: 'inherit', lineHeight: 1,
         width: '72px',
@@ -245,14 +253,14 @@ const VorlesenToggle = ({ palette, t, vorlesen }) => {
     onClick: vorlesen.toggle,
     title: t('vorlesen.toggle'),
     style: {
-      padding: '6px 8px', minHeight: '44px', minWidth: '44px',
+      padding: '8px 8px', minHeight: '44px', minWidth: '44px',
       background: vorlesen.enabled ? palette.sand + '30' : 'transparent',
       color: vorlesen.enabled ? palette.text : palette.mid,
       // Sichtbarer Ruhe-Rand (44px-Tap-Ziel, WCAG 2.5.8) statt transparent.
       border: '1px solid ' + (vorlesen.enabled ? palette.sand : palette.border),
       borderRadius: KNOPF_RADIUS,
       cursor: 'pointer',
-      fontSize: '11px',
+      fontSize: text.xs,
       lineHeight: 1,
       display: 'flex',
       alignItems: 'center',
@@ -283,32 +291,34 @@ const zeichen = (name, px, strich, extra) => {
 
 const bottomIcon = (name, color, size) => zeichen(name, size || 20, 1.6, { stroke: color, style: { color } });
 
-// Sackmesser mit Zustand: die Werkzeuge fahren nur aus dem Griff, wenn man auf der
-// Übersicht ist (open) — sonst klappen sie ruhig ein. Der Griff bleibt immer, die
-// zwei Werkzeuge skalieren um den Drehpunkt (15|12) aus/ein (Stebler Studios: „offen nur bei
-// der Übersicht, sonst schliesst es sich").
+// Sackmesser mit Zustand (seit 07.11.2026 = Menü, Icon-Besprechung «B»): die Werkzeuge fahren aus
+// dem Griff, solange das Menü offen ist (open). Geschlossen bleibt eine Klinge halb draussen
+// (Stebler Studios 09.11.2026, «Ja, halb aufgeklappt»): auf dem Handy deckt das offene Menü die Leiste
+// ab, man sieht dort nur das geschlossene Zeichen — als blosser Griff war es kaum als Sackmesser lesbar.
+// Die Klinge dreht um ihren Drehpunkt (15|10) von halb (22.5°) auf ganz (45°); das zweite Werkzeug
+// skaliert um (15|14) aus/ein.
+const SACKMESSER_HALB = 'rotate(22.5deg)';
 const SackmesserIcon = ({ open, color, size = 20 }) => {
   const s = size;
-  const toolStyle = {
-    transformBox: 'view-box', transformOrigin: '15px 12px',
-    transform: open ? 'scale(1)' : 'scale(0.02)',
-    opacity: open ? 1 : 0,
-    transition: `transform ${duration.normal}ms ${ease}, opacity ${duration.normal}ms ${ease}`,
+  const bewegung = `transform ${duration.normal}ms ${ease}, opacity ${duration.normal}ms ${ease}`;
+  const klinge = { transformBox: 'view-box', transformOrigin: '15px 10px', transform: open ? 'rotate(0deg)' : SACKMESSER_HALB, transition: bewegung };
+  const zweites = {
+    transformBox: 'view-box', transformOrigin: '15px 14px',
+    transform: open ? 'scale(1)' : 'scale(0.02)', opacity: open ? 1 : 0, transition: bewegung,
   };
   return React.createElement('svg', {
     width: s, height: s, viewBox: '0 0 24 24', fill: 'none', stroke: color,
     strokeWidth: 1.6, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
   },
-    // Griff — immer da (geschlossenes Sackmesser)
+    // Griff — immer da
     React.createElement('path', { d: 'M8 9 H15 A3 3 0 0 1 15 15 H8 A3 3 0 0 1 8 9 Z' }),
-    // Werkzeuge — fahren aus/ein
-    React.createElement('g', { style: toolStyle },
-      React.createElement('path', { d: 'M15 10 L21 4' }),
-      React.createElement('path', { d: 'M15 14 L20 18.5' })
-    )
+    // Klinge — geschlossen halb draussen, offen ganz
+    React.createElement('path', { d: 'M15 10 L21 4', style: klinge }),
+    // zweites Werkzeug — nur offen
+    React.createElement('path', { d: 'M15 14 L20 18.5', style: zweites })
   );
 };
-const BottomAnchor = ({ palette, t, view, onNavigate, onMenu, leftHand }) => {
+const BottomAnchor = ({ palette, t, view, onNavigate, onMenu, menuOffen, leftHand }) => {
   const [fanOpen, setFanOpen] = useState(false);
   // Escape schliesst den Erfassen-Fächer (wie der Backdrop-Klick) — Tastatur-Parität.
   useEffect(() => {
@@ -323,22 +333,22 @@ const BottomAnchor = ({ palette, t, view, onNavigate, onMenu, leftHand }) => {
     style: {
       // alignSelf stretch + flex-start: die Zeichen stehen auf einer Linie, auch wenn ein
       // Name zweizeilig umbricht («Was steht mir zu?», 23.10.2026).
-      flex: 1, alignSelf: 'stretch', justifyContent: 'flex-start', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '3px',
-      padding: '9px 2px', background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'inherit',
+      flex: 1, alignSelf: 'stretch', justifyContent: 'flex-start', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px',
+      padding: '8px 2px', background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'inherit',
       color: it.active ? palette.text : palette.mid,
     },
   },
     it.icon === 'sackmesser'
-      ? React.createElement(SackmesserIcon, { open: it.active, color: it.active ? palette.sage : palette.mid })
+      ? React.createElement(SackmesserIcon, { open: !!it.offen, color: it.offen ? palette.sage : palette.mid })
       : bottomIcon(it.icon, it.active ? palette.sage : palette.mid),
-    React.createElement('span', { style: { fontSize: '10px', lineHeight: 1.2, textAlign: 'center', fontWeight: it.active ? weight.medium : weight.normal } }, it.label),
+    React.createElement('span', { style: { fontSize: text.xs, lineHeight: 1.2, textAlign: 'center', fontWeight: it.active ? weight.medium : weight.normal } }, it.label),
     React.createElement('span', { style: { width: '4px', height: '4px', borderRadius: '50%', background: it.active ? palette.sage : 'transparent' } })
   );
   const fan = [
     { key: 'tresor', label: t('nav.capDokument'), icon: 'ordner', left: 'calc(50% - 104px)', bottom: '84px' },
     { key: 'kk', label: t('nav.capBeleg'), icon: 'quittung', left: 'calc(50% - 40px)', bottom: '126px' },
-    { key: 'calendar', label: t('nav.capFrist'), icon: 'calendar', left: 'calc(50% + 40px)', bottom: '126px' },
-    { key: 'merkliste', label: t('nav.merkliste'), icon: 'check', left: 'calc(50% + 104px)', bottom: '84px' },
+    { key: 'calendar', label: t('nav.capFrist'), icon: 'kalenderPlus', left: 'calc(50% + 40px)', bottom: '126px' },
+    { key: 'merkliste', label: t('nav.merkliste'), icon: 'lesezeichen', left: 'calc(50% + 104px)', bottom: '84px' },
   ];
   return React.createElement(React.Fragment, null,
     React.createElement('div', {
@@ -353,31 +363,29 @@ const BottomAnchor = ({ palette, t, view, onNavigate, onMenu, leftHand }) => {
         opacity: fanOpen ? 1 : 0, pointerEvents: fanOpen ? 'auto' : 'none',
         transition: `opacity ${duration.normal}ms ${ease}, transform ${duration.normal}ms ${ease}`,
         transitionDelay: fanOpen ? (i * 0.03) + 's' : '0s',
-        display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '5px',
+        display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px',
         background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'inherit', zIndex: 42,
       },
     },
       React.createElement('span', { style: { width: '48px', height: '48px', borderRadius: '50%', background: palette.surface, border: '0.5px solid ' + palette.sage, display: 'flex', alignItems: 'center', justifyContent: 'center', color: palette.sage, boxShadow: shadow.sm } }, bottomIcon(a.icon, palette.sage)),
-      React.createElement('span', { style: { fontSize: '10px', color: palette.mid } }, a.label)
+      React.createElement('span', { style: { fontSize: text.xs, color: palette.mid } }, a.label)
     )),
     React.createElement('nav', {
       'aria-label': t('nav.menu'),
       style: {
-        display: 'flex', alignItems: 'flex-end', flexShrink: 0, borderTop: '1px solid ' + palette.border + '88',
-        background: palette.surface + 'F2', backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)',
+        // Papier mit Haarlinie, ohne Milchglas (Querschnitt 1 A-A, Stebler Studios 09.11.2026).
+        display: 'flex', alignItems: 'flex-end', flexShrink: 0, borderTop: '1px solid ' + palette.border,
+        background: palette.surface,
         // Immer sichtbar am unteren Rand; Safe-Area hält den iOS-Home-Indikator frei.
         position: 'fixed', left: 0, right: 0, bottom: 0, zIndex: 41,
         paddingBottom: 'env(safe-area-inset-bottom)',
-        // Eigene Ebene: sonst zeichnet iOS/Android die Leiste mit Weichzeichner beim Ein-/
-        // Ausfahren der Adressleiste neu und sie zittert hinterher.
-        transform: 'translateZ(0)',
       },
     },
       // Linkshänder-Modus spiegelt die Slot-Reihenfolge; die zentrale „+"-Insel bleibt
       // in der Mitte. Seit 23.10.2026 wieder zwei je Seite (Stebler Studios: sieben waren
       // am Handy zu viel): Kalender liegt im „+"-Fächer und im Menü, die Suche oben im Menü.
       ...(() => {
-        const left1 = slot({ key: 'dashboard', label: t('nav.dashboard'), icon: 'sackmesser', active: view === 'dashboard', onClick: () => onNavigate('dashboard') });
+        const left1 = slot({ key: 'dashboard', label: t('nav.dashboard'), icon: 'feldstecher', active: view === 'dashboard', onClick: () => onNavigate('dashboard') });
         const left2 = slot({ key: 'gepaeck', label: t('nav.rucksack'), icon: 'rucksack', active: view === 'gepaeck', onClick: () => onNavigate('gepaeck') });
         const center = React.createElement('div', { key: 'fab', style: { flex: 1, display: 'flex', justifyContent: 'center' } },
           React.createElement('button', {
@@ -386,13 +394,13 @@ const BottomAnchor = ({ palette, t, view, onNavigate, onMenu, leftHand }) => {
             // er bleibt sichtbar, der Fokus bleibt auf ihm, eine Fokus-Falle wäre hier
             // falsch. Was ihm fehlte, ist der Rückweg ohne Maus — Escape schliesst.
             onKeyDown: (e) => { if (e.key === 'Escape' && fanOpen) { e.preventDefault(); setFanOpen(false); } },
-            style: { width: '52px', height: '52px', borderRadius: '50%', background: palette.sand, color: palette.onSand, border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', marginTop: '-18px', boxShadow: '0 2px 9px rgba(0,0,0,0.16)' },
+            style: { width: '52px', height: '52px', borderRadius: '50%', background: palette.sand, color: palette.onSand, border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', marginTop: '-16px', boxShadow: '0 2px 9px rgba(0,0,0,0.16)' },
           },
             React.createElement('span', { style: { display: 'inline-flex', transition: `transform ${duration.normal}ms ${ease}`, transform: fanOpen ? 'rotate(45deg)' : 'none' } }, bottomIcon('plus', '#fff', 26))
           )
         );
-        const right1 = slot({ key: 'situationen', label: t('dashboard.anspruchTitle'), icon: 'geschenk', active: view === 'situationen', onClick: () => onNavigate('situationen') });
-        const right2 = slot({ key: 'menu', label: t('nav.menu'), icon: 'menue', active: false, onClick: onMenu });
+        const right1 = slot({ key: 'situationen', label: t('dashboard.anspruchTitle'), icon: 'wegweiser', active: view === 'situationen', onClick: () => onNavigate('situationen') });
+        const right2 = slot({ key: 'menu', label: t('nav.menu'), icon: 'sackmesser', active: false, offen: menuOffen, onClick: onMenu });
         return leftHand
           ? [right2, right1, center, left2, left1]
           : [left1, left2, center, right1, right2];
@@ -425,6 +433,15 @@ const AppInner = ({ demo }) => {
   const [simpleView, setSimpleView] = useState(() => { try { return localStorage.getItem('or5_simpleView') === '1'; } catch { return false; } });
   useEffect(() => { try { localStorage.setItem('or5_simpleView', simpleView ? '1' : '0'); } catch {} }, [simpleView]);
   // Schwarzweiss-/Ruhe-Modus: entsättigt die ganze App (weniger Reiz, dumbphone-nah)
+  // Sichtschutz «Beträge verbergen»: das Attribut wird im Klick gesetzt, VOR dem neuen Rendern —
+  // betrag() in utils/geld.js liest es beim Rendern. Erstwert aus public/theme-init.js.
+  const [betraegeAus, setBetraegeAus] = useState(() => document.documentElement.dataset.betraege === 'aus');
+  const umschaltenBetraege = () => {
+    const aus = !betraegeAus;
+    if (aus) document.documentElement.dataset.betraege = 'aus'; else delete document.documentElement.dataset.betraege;
+    try { localStorage.setItem('or5_betraege', aus ? '1' : '0'); } catch {}
+    setBetraegeAus(aus);
+  };
   const [grayscale, setGrayscale] = useState(() => { try { return localStorage.getItem('or5_grayscale') === '1'; } catch { return false; } });
   useEffect(() => { try { localStorage.setItem('or5_grayscale', grayscale ? '1' : '0'); } catch {} }, [grayscale]);
   // Der Filter sitzt auf <html>, nicht auf dem App-Rahmen: ein `filter` auf einem Vorfahren
@@ -589,7 +606,8 @@ const AppInner = ({ demo }) => {
   const [demoModeOn, setDemoMode] = useState(false);
   const [demoData, setDemoData] = useState(demo && demo.data);
   // K24: Dokumente im Beispiel — eigene Liste nur im Arbeitsspeicher.
-  const [demoDocs, setDemoDocs] = useState([]);
+  // Startet mit den Beispiel-Dokumenten (Kopie, damit Löschen im Beispiel die Vorlage nicht ändert).
+  const [demoDocs, setDemoDocs] = useState(() => (demo && Array.isArray(demo.docs) ? [...demo.docs] : []));
   // Demo von der Code-Wand bleibt Demo, bis onLeave zur Code-Wand zurückführt.
   const demoMode = !!demo || demoModeOn;
   const docs = demoMode ? demoDocs : documents;
@@ -622,7 +640,7 @@ const AppInner = ({ demo }) => {
   // Beispiel betreten (Fusszeile und Dashboard-Kachel): Demo-Datensatz erst beim Betreten laden;
   // demoMode wird erst gesetzt, wenn er da ist (kein Render-Fenster mit demoMode ohne demoData —
   // sonst zeigte das «Beispiel» die echten Daten). Das Beispiel beginnt ohne Dokumente (K24).
-  const beispielBetreten = () => import('./config/demoData.js').then((m) => { setDemoData(m.DEMO_DATA); setDemoDocs([]); setDemoMode(true); setSandboxMode(false); setSandboxData(null); setView('dashboard'); }).catch((e) => { console.warn('Beispiel konnte nicht geladen werden', e); });
+  const beispielBetreten = () => import('./config/demoData.js').then((m) => { setDemoData(m.DEMO_DATA); setDemoDocs([...(m.DEMO_DOCS || [])]); setDemoMode(true); setSandboxMode(false); setSandboxData(null); setView('dashboard'); }).catch((e) => { console.warn('Beispiel konnte nicht geladen werden', e); });
   const probeSchliessen = () => { setSandboxMode(false); setSandboxData(null); setSandboxLeer(false); setErsetzenFragen(false); };
   const enterSandbox = () => { setSandboxData(JSON.parse(JSON.stringify(data))); setSandboxMode(true); setSandboxLeer(false); setErsetzenFragen(false); beispielVerlassen(); };
   const discardSandbox = probeSchliessen;
@@ -797,7 +815,13 @@ const AppInner = ({ demo }) => {
     // data-theme markiert den Modus für tokens.css (Fokusring braucht im Hellmodus
     // eine dunklere Farbe für WCAG 1.4.11; der Rest der Farben kommt aus den JS-Paletten).
     try { document.documentElement.setAttribute('data-theme', isDarkMode ? 'dark' : 'light'); } catch {}
+    // Ast-Farben für die Seiten-Zeichen (Icon-Plan, Bauplan B4): eine Quelle, lebensbereiche.js.
+    try { for (const b of LEBENSBEREICHE) document.documentElement.style.setProperty('--mp-ast-' + b.key, isDarkMode ? b.dark : b.light); } catch {}
   }, [isDarkMode]);
+  // Rollenfarben für die Kalender-Abzeichen (Icon-Plan B5c): Blau = Fristen, Rot = warnen (Fassung 9).
+  useEffect(() => {
+    try { document.documentElement.style.setProperty('--mp-frist', palette.sky); document.documentElement.style.setProperty('--mp-warnen', palette.rose); document.documentElement.style.setProperty('--mp-up', palette.up); } catch {}
+  }, [palette.sky, palette.rose, palette.up]);
   useEffect(() => { try { localStorage.setItem('or5_readable', String(readable)); } catch {} document.documentElement.classList.toggle('mp-readable', readable); }, [readable]);
   useEffect(() => {
     const on = () => setIsOffline(false);
@@ -959,6 +983,19 @@ const AppInner = ({ demo }) => {
   const handleAddDocument = (doc) =>
     docAktionen.hinzufuegen({ ...doc, id: Date.now().toString(), chapter: chapters[activeChapter]?.key || 'basis' });
 
+  // Über «Teilen …» angekommene Datei, von der Person im Eingang der Ablage eingeordnet.
+  // Gleicher Weg wie der Upload im Kapitel, gleicher Eintrag im Ereignisprotokoll.
+  const handleAddSharedDocument = async (doc) => {
+    await docAktionen.hinzufuegen({ ...doc, id: Date.now().toString(), chapter: doc.chapter || 'basis' });
+    runtimeEventBus.publish({
+      id: crypto.randomUUID(),
+      eventType: 'DOCUMENT_UPLOADED',
+      timestamp: new Date().toISOString(),
+      actor: 'user',
+      workflowId: 'document-tresor',
+    });
+  };
+
   const handleDeleteDocument = (docId) => {
     // Verwaisten Blob aus IndexedDB entfernen (fire-and-forget).
     docAktionen.loeschen(docId).catch((e) => console.warn('[app] Blob-Löschen fehlgeschlagen:', e.message));
@@ -1036,6 +1073,23 @@ const AppInner = ({ demo }) => {
     });
   };
 
+  // ─── Suche per Taste (10.11.2026) ────────────────────────
+  // «/» und ⌘K bzw. Strg+K öffnen die Lupe. Zuhörer und Fokus stehen in utils/suchTaste.js, das
+  // NACHGELADEN wird (eingebaut lag das Startbündel über seiner Grenze). Hier nur das Öffnen —
+  // über eine Ref, damit der einmal angemeldete Zuhörer immer den aktuellen Stand sieht. Vor der
+  // Einführungs-Weiche, weil ein Hook nicht hinter einem frühen return stehen darf.
+  const zurSuche = React.useRef(null);
+  zurSuche.current = () => {
+    if (!onboardingDone) return false;
+    if (view !== 'search') handleNavigate('search');
+    return true;
+  };
+  useEffect(() => {
+    let abmelden = null, weg = false;
+    import('./utils/suchTaste.js').then((m) => { if (!weg) abmelden = m.suchTasteAnmelden(() => zurSuche.current()); }).catch(() => {});
+    return () => { weg = true; if (abmelden) abmelden(); };
+  }, []);
+
   // ─── Onboarding gate ─────────────────────────────────────
   if (!onboardingDone) {
     return React.createElement(React.Suspense, { fallback: React.createElement(CalmLoader, { palette, t }) },
@@ -1056,7 +1110,7 @@ const AppInner = ({ demo }) => {
   // schwersten zu treffen). Ausgerichtet zentriert, Icon/Text mittig im 44px-Feld.
   // Fassung 9 (M8): eingeschaltet = gold getönt wie alle Auswahlen, Rand Sand.
   const ctrlBtn = (active, opts = {}) => ({
-    padding: '6px 9px', minHeight: '44px', minWidth: '44px',
+    padding: '8px 8px', minHeight: '44px', minWidth: '44px',
     background: active ? palette.sand + '30' : 'transparent',
     // Aktiv trägt der Text den Kontrast, die Tönung liegt in Fläche und Rand.
     color: active ? palette.text : palette.mid,
@@ -1069,7 +1123,7 @@ const AppInner = ({ demo }) => {
   // «‹ Übersicht» und «‹ Zurück zu …» führen nur zurück: Link (M2), 44px-Zeile.
   // Fusszeilen-Links: gold und unterstrichen (M2), klein.
   const fussLink = { ...linkStil(palette), fontSize: text.xs, minHeight: '44px', letterSpacing: '0.3px' };
-  const zurueckLink = { ...linkStil(palette), padding: '0 0 ' + space.md + 'px 0', fontSize: text.sm, minHeight: '44px', display: 'flex', alignItems: 'center', gap: '6px' };
+  const zurueckLink = { ...linkStil(palette), padding: '0 0 ' + space.md + 'px 0', fontSize: text.sm, minHeight: '44px', display: 'flex', alignItems: 'center', gap: '8px' };
   const settingsControls = [
     React.createElement(VorlesenToggle, { key: 'voice', palette, t, vorlesen }),
     React.createElement('button', {
@@ -1091,11 +1145,19 @@ const AppInner = ({ demo }) => {
         'aria-label': t('common.anredeLabel', { form: current }),
         title: tooltip,
         onClick: () => setAnrede(anrede === 'du' ? 'sie' : 'du'),
-        style: { padding: '6px 9px', minHeight: '44px', minWidth: '44px', background: 'transparent', color: palette.mid, border: '1px solid ' + palette.border, borderRadius: KNOPF_RADIUS, cursor: 'pointer', fontSize: text.xs, fontWeight: 700, lineHeight: 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }
+        style: { padding: '8px 8px', minHeight: '44px', minWidth: '44px', background: 'transparent', color: palette.mid, border: '1px solid ' + palette.border, borderRadius: KNOPF_RADIUS, cursor: 'pointer', fontSize: text.xs, fontWeight: 700, lineHeight: 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }
       }, current);
     })() : null,
     React.createElement(LanguageSwitcher, { key: 'lang', palette }),
     React.createElement(ThemeToggle, { key: 'theme', palette, t, isDarkMode, onToggle: () => setIsDarkMode(!isDarkMode) }),
+    React.createElement('button', {
+      key: 'betraege',
+      'aria-label': t('common.betraegeVerbergen'), 'aria-pressed': betraegeAus, title: t('common.betraegeVerbergen'),
+      onClick: umschaltenBetraege,
+      style: ctrlBtn(betraegeAus)
+    },
+      zeichen(betraegeAus ? 'augeZu' : 'auge', 17)
+    ),
     React.createElement('button', {
       key: 'simpleview',
       'aria-label': t('common.simpleView'), 'aria-pressed': simpleView, title: t('common.simpleView'),
@@ -1166,7 +1228,8 @@ const AppInner = ({ demo }) => {
       width: '100%', maxWidth: contentMax, margin: space.lg + 'px auto 0',
       boxSizing: 'border-box', color: palette.mid, fontSize: text.xs, lineHeight: leading.relaxed,
     },
-  }, React.createElement(GlossarText, { t, palette }, t('dashboard.tagline') + ' ' + t('dashboard.taglineBenefit')));
+  }, React.createElement(React.Suspense, { fallback: t('dashboard.tagline') + ' ' + t('dashboard.taglineBenefit') },
+    React.createElement(GlossarText, { t, palette }, t('dashboard.tagline') + ' ' + t('dashboard.taglineBenefit'))));
 
   // Fusszeile — im Web pinned unten; auf Handy/Tablet als ruhige letzte Zeile im
   // Scroll-Inhalt (kein fixer zweiter Balken über dem Boden-Anker).
@@ -1181,7 +1244,7 @@ const AppInner = ({ demo }) => {
       fontSize: text.xs, color: palette.mid, letterSpacing: '0.3px',
       // Zeilenabstand 0: jeder Link trägt selbst 44 px Höhe (Tippfläche, Messung 23.10.2026).
       display: 'flex', flexWrap: 'wrap', gap: '0 ' + space.sm + 'px', alignItems: 'center',
-      padding: '16px 20px', width: '100%', maxWidth: contentMax,
+      padding: '16px 24px', width: '100%', maxWidth: contentMax,
       marginLeft: 'auto', marginRight: 'auto', boxSizing: 'border-box',
     }
   },
@@ -1288,7 +1351,7 @@ const AppInner = ({ demo }) => {
         onLater: () => setTourOpen(false),
       })
     ),
-    React.createElement('header', { role: 'banner', style: { background: palette.surface + 'F2', borderBottom: '1px solid ' + palette.border + '88', boxShadow: shadow.sm, padding: '14px 12px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: space.sm, flexWrap: 'wrap', position: 'sticky', top: 0, zIndex: 10, backdropFilter: 'blur(12px)', WebkitBackdropFilter: 'blur(12px)' } },
+    React.createElement('header', { role: 'banner', style: { background: palette.surface, borderBottom: '1px solid ' + palette.border, padding: '16px 12px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: space.sm, flexWrap: 'wrap', position: 'sticky', top: 0, zIndex: 10 } },
       // Das h1 bleibt eine ECHTE Überschrift. Vorher trug es `role="link"` — eine
       // ARIA-Rolle ersetzt die native Semantik, damit hatte die Seite für
       // Screenreader gar kein h1 mehr (WCAG 1.3.1). Das Anklickbare ist jetzt ein
@@ -1324,21 +1387,24 @@ const AppInner = ({ demo }) => {
         React.createElement('button', {
           key: 'search',
           'aria-label': t('nav.search'),
-          title: isMobile ? undefined : t('nav.search'),
+          // Am Desktop nennt der Hinweis die Taste (Suche per Taste, 10.11.2026); Vorleseprogramme
+          // erfahren alle drei über aria-keyshortcuts. Am Handy keine Taste, kein Hinweis.
+          title: isMobile ? undefined : t('nav.search') + ' (/)',
+          'aria-keyshortcuts': isMobile ? undefined : '/ Control+K Meta+K',
           'aria-current': view === 'search' ? 'page' : undefined,
           onClick: () => handleNavigate('search'),
-          style: { padding: '8px 10px', minWidth: '44px', minHeight: '44px', background: 'transparent', color: palette.text, border: '1px solid ' + palette.border, borderRadius: radius.sm, cursor: 'pointer', lineHeight: 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }
+          style: { padding: '8px 12px', minWidth: '44px', minHeight: '44px', background: 'transparent', color: palette.text, border: '1px solid ' + palette.border, borderRadius: radius.md, cursor: 'pointer', lineHeight: 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }
         },
           zeichen('search', 18, 1.5)
         ),
-        ...(isMobile ? [] : settingsControls.filter(c => c.key === 'lang' || c.key === 'theme')),
+        ...(isMobile ? [] : settingsControls.filter(c => c.key === 'lang' || c.key === 'theme' || c.key === 'betraege')),
         React.createElement('button', {
           key: 'settings',
           'aria-label': t('nav.settings'),
           title: isMobile ? undefined : t('common.settingsTitle') + ' · ' + t('common.settingsAccessibility'),
           'aria-haspopup': 'dialog', 'aria-expanded': settingsOpen,
           onClick: () => setSettingsOpen(true),
-          style: { padding: '8px 10px', minWidth: '44px', minHeight: '44px', background: 'transparent', color: palette.text, border: '1px solid ' + palette.border, borderRadius: radius.sm, cursor: 'pointer', lineHeight: 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }
+          style: { padding: '8px 12px', minWidth: '44px', minHeight: '44px', background: 'transparent', color: palette.text, border: '1px solid ' + palette.border, borderRadius: radius.md, cursor: 'pointer', lineHeight: 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }
         },
           zeichen('settings', 18, 1.5)
         ),
@@ -1346,9 +1412,9 @@ const AppInner = ({ demo }) => {
           key: 'menu',
           'aria-label': t('nav.menu'),
           onClick: () => setMobileNavOpen(!mobileNavOpen),
-          style: { padding: '8px 10px', minWidth: '44px', minHeight: '44px', background: 'transparent', color: palette.text, border: '1px solid ' + palette.border, borderRadius: radius.sm, cursor: 'pointer', fontSize: text.body, lineHeight: 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }
+          style: { padding: '8px 12px', minWidth: '44px', minHeight: '44px', background: 'transparent', color: palette.text, border: '1px solid ' + palette.border, borderRadius: radius.md, cursor: 'pointer', fontSize: text.body, lineHeight: 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }
         },
-          zeichen('menue', 16, 1.5)
+          zeichen('sackmesser', 16, 1.5)
         )
       )
     ),
@@ -1356,8 +1422,8 @@ const AppInner = ({ demo }) => {
       style: {
         background: palette.sage + '0A',
         borderBottom: '1px solid ' + palette.sage + '15',
-        padding: '6px 16px',
-        display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px',
+        padding: '8px 16px',
+        display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
       }
     },
       React.createElement(TrustLockIcon, { size: 12, color: palette.sage }),
@@ -1370,7 +1436,7 @@ const AppInner = ({ demo }) => {
     ),
     dbBlocked && React.createElement('div', {
       style: {
-        padding: '10px 16px',
+        padding: '12px 16px',
         background: palette.rose + '18',
         borderBottom: '1px solid ' + palette.rose,
         display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px',
@@ -1385,7 +1451,7 @@ const AppInner = ({ demo }) => {
     ),
     demoMode && React.createElement('div', {
       style: {
-        padding: '10px 16px',
+        padding: '12px 16px',
         background: palette.sky + '18',
         borderBottom: '1px solid ' + palette.sky,
         display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px',
@@ -1405,7 +1471,7 @@ const AppInner = ({ demo }) => {
     ),
     sandboxActive && React.createElement('div', {
       style: {
-        padding: '10px 16px',
+        padding: '12px 16px',
         background: palette.sage + '18',
         borderBottom: '1px solid ' + palette.sage + '30',
         display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px',
@@ -1497,7 +1563,8 @@ const AppInner = ({ demo }) => {
         style: { ...knopfStil(palette, 'neben'), marginBottom: space.md + 'px' },
       }, t('sandbox.footerLink')),
       view === 'dashboard' && React.createElement(React.Fragment, null,
-        React.createElement(StorageWarning, { palette, t }),
+        React.createElement(React.Suspense, { fallback: null },
+          React.createElement(StorageWarning, { palette, t })),
         // handleNavigate, nicht setView: nur so springt die Seite nach oben und der Fokus
         // auf <main> — seit das Dokument scrollt (#296), landete man sonst mitten im Kalender.
         React.createElement(React.Suspense, { fallback: null },
@@ -1508,11 +1575,13 @@ const AppInner = ({ demo }) => {
           // Hauptbundle hat kaum Luft. Begründung in InstallHinweis.jsx.
           // Als Funktion: die Landschaft sagt, ob sie im schmalen (Handy-)Ausschnitt steht.
           hatDokumente: (docs || []).length > 0,
-          installKarte: (klein) => React.createElement(React.Suspense, { fallback: null },
+          dokumente: docs,
+          // Gruppe A D (11.11.2026): erst der Rundgang, dann die Karte — nie beide zugleich auf dem Bild.
+          installKarte: !tourOpen && ((klein) => React.createElement(React.Suspense, { fallback: null },
             React.createElement(InstallHinweis, {
               palette, t, onNavigate: handleNavigate, installPrompt, klein,
               onPromptWeg: () => setInstallPrompt(null),
-            })),
+            }))),
           palette, t, chapters, data: activeData,
           onSelectChapter: (idx) => startTransition(() => { setActiveChapter(idx); setView('chapter'); }),
           completion: calculateCompletion(),
@@ -1567,6 +1636,8 @@ const AppInner = ({ demo }) => {
           isDarkMode,
           // «Meine Unterlagen» steht seit 24.10.2026 unten in der Ablage (UnterlagenWege).
           onNavigate: handleNavigate,
+          // Teilen-Empfang: der Bereich kommt aus der Wahl im Eingang, nicht aus activeChapter.
+          onAddShared: handleAddSharedDocument,
         }),
         view === 'kk' && React.createElement(KKScanner, {
           palette, t, data: activeData, vorlaeufig,
@@ -1616,7 +1687,6 @@ const AppInner = ({ demo }) => {
         view === 'premium' && React.createElement(PremiumSubsidy, { key: datenModus, palette, t, data: activeData, onNavigate: handleNavigate, onUpdateData: updateData, schnellcheckZahlen: ipvUebergabe }),
         view === 'praemien' && React.createElement(PraemienOrientierung, { palette, t, data: activeData, onNavigate: handleNavigate, onUpdateData: updateData }),
         view === 'mietzins' && React.createElement(MietzinsOrientierung, { palette, t, data: activeData, onNavigate: handleNavigate, onUpdateData: updateData, isDarkMode }),
-        view === 'kreditkarte' && React.createElement(Kreditkarte, { palette, t, data: activeData, onUpdateData: updateData, onNavigate: handleNavigate }),
         view === 'stundenlohn' && React.createElement(Stundenlohn, { palette, t, data: activeData, onUpdateData: updateData, onNavigate: handleNavigate }),
         view === 'kvgwechsel' && React.createElement(KVGWechsel, { palette, t, data: activeData, onNavigate: handleNavigate }),
         // Design-Vorschau des Tresor-LockScreens (nur DEV; onUnlock ist ein Stub —
@@ -1651,10 +1721,11 @@ const AppInner = ({ demo }) => {
         view === 'zuzug' && React.createElement(ZuzugAusland, { palette, t, data: activeData, onNavigate: handleNavigate }),
         view === 'quellensteuer' && React.createElement(Quellensteuer, { palette, t, data: activeData, onNavigate: handleNavigate }),
         view === 'wohnunggekuendigt' && React.createElement(WohnungGekuendigt, { palette, t, data: activeData, onNavigate: handleNavigate }),
+        view === 'mietesteigt' && React.createElement(MieteSteigt, { palette, t, onNavigate: handleNavigate }),
         view === 'selbstaendigkeit' && React.createElement(Selbstaendigkeit, { palette, t, onNavigate: handleNavigate }),
         view === 'heirat' && React.createElement(Heirat, { palette, t, onNavigate: handleNavigate }),
-        view === 'kind' && React.createElement(KindBekommen, { palette, t, onNavigate: handleNavigate }),
-        view === 'trennung' && React.createElement(Trennung, { palette, t, onNavigate: handleNavigate }),
+        view === 'kind' && React.createElement(KindBekommen, { palette, t, onNavigate: handleNavigate, kanton: activeData?.basis?.canton }),
+        view === 'trennung' && React.createElement(Trennung, { palette, t, onNavigate: handleNavigate, kanton: activeData?.basis?.canton }),
         view === 'bewilligung' && React.createElement(BewilligungFristen, { palette, t, onNavigate: handleNavigate }),
         view === 'fuehrerausweis' && React.createElement(Fuehrerausweis, { palette, t, onNavigate: handleNavigate }),
         view === 'todesfall' && React.createElement(Todesfall, { palette, t, onNavigate: handleNavigate }),
@@ -1680,13 +1751,13 @@ const AppInner = ({ demo }) => {
         view === 'sozialhilfe' && React.createElement(SozialhilfeView, { palette, t, data: activeData, onNavigate: handleNavigate }),
         view === 'direktlinks' && React.createElement(DirektLinks, { palette, t, data: activeData }),
         // ③ Übernehmen: im Beispiel schreibt nichts (wie updateData), in der Probe nur in den Probe-Stand.
+        ['impfausweis', 'karteikarten', 'blister', 'fieber'].includes(view) && React.createElement(NotfallFach, { fach: view, palette, t, lang, data: activeData, onUpdateData: updateData }),
         view === 'kvg' && React.createElement(KVGLeistungen, { palette, t, data: activeData, onUpdateData: updateData, initialTab: kvgInitialTab, onNavigate: handleNavigate, onUebernehmen: demoMode ? undefined : (id) => writeData(prev => uebernehmen(prev, id, inDays(0), Date.now())) }),
         view === 'drucken' && React.createElement(UnterlagenDrucken, { palette, t, data: activeData, chapters, documents: docs, onNavigate: handleNavigate, wahl, onWahl: waehle }),
         view === 'briefe' && React.createElement(BriefGenerator, { palette, t, data: activeData, onNavigate: handleNavigate, initialTemplate: briefInitialTemplate, initialAngaben: briefInitialAngaben }),
-        view === 'gesundheit' && React.createElement(ArztkofferView, { palette, t, onNavigate: handleNavigate, isDarkMode }),
         view === 'notfallkarte' && React.createElement(NotfallVorlesekarte, { palette, t, data: activeData, chapters, onNavigate: handleNavigate }),
         view === 'notfallpass' && React.createElement(NotfallpassBlatt, { palette, t, data: activeData, chapters, onNavigate: handleNavigate }),
-        view === 'export' && React.createElement(ZipExport, { palette, t, data: activeData, documents: docs, demoMode }),
+        view === 'export' && React.createElement(ZipExport, { palette, t, lang, data: activeData, documents: docs, demoMode }),
         // key: datenModus — sonst hielte der Kalender nach «Beispiel verlassen» die Beispiel-Liste
         // und schriebe sie über die echten Erinnerungen (wie der Schuldenmanager, 27.09.2026).
         view === 'calendar' && React.createElement(CalendarReminders, { key: datenModus, palette, t, data: activeData, onNavigate: handleNavigate, beispiel: datenModus === 'beispiel', reiter: wahl, onReiter: waehle }),
@@ -1710,7 +1781,7 @@ const AppInner = ({ demo }) => {
     React.createElement(AutoSaveStatus, { palette, t, lastSave, isSaving, saveError, fremdGeaendert }),
     // Web: Fusszeile pinned unter dem Inhalt.
     !isMobile && footerEl,
-    isMobile && React.createElement(BottomAnchor, { palette, t, view, onNavigate: handleNavigate, onMenu: () => setMobileNavOpen(true), leftHand })
+    isMobile && React.createElement(BottomAnchor, { palette, t, view, onNavigate: handleNavigate, onMenu: () => setMobileNavOpen(true), menuOffen: mobileNavOpen, leftHand })
   )));
 };
 

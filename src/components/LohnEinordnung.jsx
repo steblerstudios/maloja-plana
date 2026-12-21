@@ -1,5 +1,5 @@
 import React from 'react';
-import { text, weight, radius, space, leading } from '../config/tokens.js';
+import { text, weight, radius, space, leading, INSTRUMENT_GROESSE } from '../config/tokens.js';
 import { bereichFillColor } from '../data/lebensbereiche.js';
 import { lohnBandState, lohnEinordnungErgebnis, lohnKette, lohnVergleichSperre, LOHN_REFERENZ } from '../data/lohnEinordnung.js';
 import { alterUndRentenalter } from '../utils/nettoAusProfil.js';
@@ -7,7 +7,8 @@ import { ErgebnisArt } from './ErgebnisArt.jsx';
 import { CHAPTER_KEYS } from '../config/constants.js';
 import { renderSource } from '../utils/renderSource.js';
 import { LegendenMarke } from './LegendenMarke.jsx';
-import { zahl } from '../utils/geld.js';
+import { zahl, betrag } from '../utils/geld.js';
+import { arbeitsKanton } from '../data/lohnCheck.js';
 
 // „Wo steht Ihr Lohn?" — spiegelgleich zum Miet-Barometer (components/MietVergleich).
 // Encoding: docs/design/farb-und-daten-system.md
@@ -74,7 +75,7 @@ const Barometer = ({ palette, isDark, value, fillColor, marks, zones, ariaLabel 
         return React.createElement('div', {
           key: 'm' + i,
           style: {
-            position: 'absolute', top: '-1px', left: leftPos, marginLeft: '-6px',
+            position: 'absolute', top: '-1px', left: leftPos, marginLeft: '-8px',
             width: '12px', height: '12px', borderRadius: '50%', background: m.color,
             border: '1.5px solid ' + palette.surface,
           },
@@ -105,7 +106,9 @@ const Barometer = ({ palette, isDark, value, fillColor, marks, zones, ariaLabel 
 
 // `embedded`: ohne eigene Karte rendern — für Orte, die schon in einer `palette.up`-Karte
 // sitzen (Finanz-Übersicht). Sonst läge Karte auf Karte und die Kante verschwände.
-export const LohnEinordnung = ({ palette, t, data, isDarkMode, embedded, branchMark, onNavigate, aktuellesKapitel }) => {
+// Wo steht der Lohn — EINE Stelle für die Vorbedingungen (10.11.2026), genutzt vom Barometer unten und von der
+// Instrument-Kachel in der Kapitelzeile Arbeit. `vergleichbar` heisst: auch der grosse Balken zeigt eine Lage.
+export function lohnLage(data) {
   // Alter und Rentenalter aus dem Geburtsdatum — für die Netto→Brutto-Schätzung (PK-Anteil nach Alter,
   // im Rentenalter ohne ALV/PK). Eine Regel mit dem Netto-Richtwert (alterUndRentenalter).
   const { bvgAlter, rentenalter, beitragsfrei } = alterUndRentenalter(data?.basis);
@@ -113,7 +116,8 @@ export const LohnEinordnung = ({ palette, t, data, isDarkMode, embedded, branchM
     rentenalter,
     beitragsfrei,
     income: data?.finanzen?.monthlyIncome,
-    canton: data?.basis?.canton,
+    // Mindestlohn und Lohnregion am Arbeitsort (Kapitel 3 F1), leer = Wohnkanton.
+    canton: arbeitsKanton(data).kanton,
     hoursPerWeek: data?.ausbildung?.workHoursPerWeek,
     // Bei Brutto direkt; bei Netto schätzt lohnBandState das Brutto (AHV/ALV + PK nach Alter)
     // und markiert es als «geschätzt» — die Mindestlohn-Warnung bleibt echtem Brutto vorbehalten.
@@ -123,6 +127,41 @@ export const LohnEinordnung = ({ palette, t, data, isDarkMode, embedded, branchM
     // vergleichbar gemacht, und der Mindestlohn-Boden sinkt um 12/13 (Jahres-Boden).
     dreizehnter: data?.finanzen?.dreizehnter,
   });
+  // Rente, Geschäftsgewinn oder Netto mit möglicher Quellensteuer: kein Balken, kein Urteil.
+  const sperre = state.show ? lohnVergleichSperre(data, rentenalter) : null;
+  const vergleichbar = !!(state.show && !sperre && state.basisKnown && state.hoursKnown && state.rel);
+  return { state, sperre, vergleichbar, bvgAlter, rentenalter, beitragsfrei };
+}
+
+// Regel «Zahl» (Stebler Studios 11.11.2026, Matrix §10): die Hauptzahl des Lohns — Abstand zum Median in % —, EINE
+// Schreibweise für Kachel und Kapitel.
+export const lohnLageWert = (state) => {
+  const vorzeichen = state.delta > 0 ? '+' : state.delta < 0 ? '−' : '';
+  return (state.rel === 'near' ? '≈ ' : '') + (state.pct === 0 ? '' : vorzeichen) + state.pct + ' %';
+};
+
+// Lohn-Barometer klein (64 px, Brand Book §7b «Spiegel Startseite», 10.11.2026): dieselben vier Zonen wie gross
+// (unter p10 · bis Median · bis p90 · darüber, gleich breit), Füllung bis zum Vergleichslohn, Punkt = Median
+// in der Farbe der Lage. Nur das Bild; die Zahl steht daneben.
+export const LohnKlein = ({ palette, state, fillColor }) => {
+  const h = React.createElement;
+  const { scaleMin, scaleMax, median, incomeVergleich, rel } = state;
+  const grenzen = [scaleMin, LOHN_REFERENZ.p10, median, LOHN_REFERENZ.p90, scaleMax];
+  const n = 4, seg = 56 / n, luecke = 1.5;
+  const fuell = (i) => { const a = grenzen[i], b = grenzen[i + 1]; return incomeVergleich >= b ? 1 : incomeVergleich <= a ? 0 : (incomeVergleich - a) / (b - a); };
+  const punkt = rel === 'above' ? palette.sage : rel === 'below' ? palette.gold : palette.mid;
+  return h('svg', { viewBox: '0 0 60 40', width: '100%', 'aria-hidden': true, 'data-lohn': 'klein', style: { maxWidth: INSTRUMENT_GROESSE.klein + 'px', height: 'auto', display: 'block', overflow: 'visible' } },
+    Array.from({ length: n }, (_, i) => {
+      const x = 2 + i * seg + (i ? luecke / 2 : 0), w = seg - (i ? luecke / 2 : 0) - (i < n - 1 ? luecke / 2 : 0);
+      return h('g', { key: i },
+        h('rect', { x, y: 11, width: w, height: 18, rx: 5, fill: palette.border }),
+        fuell(i) > 0 && h('rect', { x, y: 11, width: Math.max(3, w * fuell(i)), height: 18, rx: 5, fill: fillColor || palette.sand }));
+    }),
+    h('circle', { cx: 2 + 2 * seg, cy: 20, r: 7, fill: punkt, stroke: palette.surface, strokeWidth: 2 }));
+};
+
+export const LohnEinordnung = ({ palette, t, data, isDarkMode, embedded, branchMark, onNavigate, aktuellesKapitel }) => {
+  const { state, sperre: lageSperre, bvgAlter, rentenalter, beitragsfrei } = lohnLage(data);
 
   // O3: die Art des Ergebnisses — Orientierung, dazu was dem Instrument noch fehlt. In allen drei
   // Zuständen (leer · nicht vergleichbar · Balken) dieselbe Zeile.
@@ -133,7 +172,7 @@ export const LohnEinordnung = ({ palette, t, data, isDarkMode, embedded, branchM
 
   const card = embedded
     ? { fontSize: text.sm }
-    : { padding: '12px', background: palette.up, borderRadius: radius.sm, fontSize: text.sm };
+    : { padding: '12px', background: palette.up, borderRadius: radius.md, fontSize: text.sm };
 
   if (!state.show) {
     return React.createElement('div', { style: card },
@@ -144,7 +183,7 @@ export const LohnEinordnung = ({ palette, t, data, isDarkMode, embedded, branchM
   }
 
   // Rente, Geschäftsgewinn oder Netto mit möglicher Quellensteuer: kein Balken, kein Urteil, keine Mindestlohn-Warnung.
-  const sperre = lohnVergleichSperre(data, rentenalter);
+  const sperre = lageSperre;
   if (sperre) {
     return React.createElement('div', { style: card, 'data-teil': 'lohn-gesperrt' },
       React.createElement('div', { style: { fontWeight: weight.semi, color: palette.text, marginBottom: '4px' } }, t('lohnEinordnung.title')),
@@ -182,7 +221,7 @@ export const LohnEinordnung = ({ palette, t, data, isDarkMode, embedded, branchM
             onClick: () => onNavigate('chapter', CHAPTER_KEYS.indexOf(zielKapitelKey)),
             style: {
               display: 'block', width: '100%', textAlign: 'left', fontFamily: 'inherit',
-              background: palette.up, border: 'none', borderRadius: radius.sm,
+              background: palette.up, border: 'none', borderRadius: radius.md,
               // minHeight: 44px-Touch-Ziel (WCAG 2.5.5) — das Token-Padding allein ergäbe ~38px.
               padding: space.sm + 'px ' + space.md + 'px', cursor: 'pointer', minHeight: '44px',
               color: palette.text, fontSize: text.sm, lineHeight: leading.normal,
@@ -236,10 +275,10 @@ export const LohnEinordnung = ({ palette, t, data, isDarkMode, embedded, branchM
 
     // Quantil-Grenzen über dem Balken (p10 / p90) als belegte Zahlen an ihren Bubble-Kanten.
     React.createElement('div', {
-      style: { position: 'relative', height: '15px', marginBottom: '3px', fontSize: '11px', color: palette.soft },
+      style: { position: 'relative', height: '15px', marginBottom: '4px', fontSize: '11px', color: palette.soft },
     },
-      React.createElement('span', { style: { position: 'absolute', left: '25%', transform: 'translateX(-50%)', whiteSpace: 'nowrap' } }, 'CHF ' + fmt(LOHN_REFERENZ.p10)),
-      React.createElement('span', { style: { position: 'absolute', left: '75%', transform: 'translateX(-50%)', whiteSpace: 'nowrap' } }, 'CHF ' + fmt(LOHN_REFERENZ.p90))
+      React.createElement('span', { style: { position: 'absolute', left: '25%', transform: 'translateX(-50%)', whiteSpace: 'nowrap' } }, betrag(LOHN_REFERENZ.p10)),
+      React.createElement('span', { style: { position: 'absolute', left: '75%', transform: 'translateX(-50%)', whiteSpace: 'nowrap' } }, betrag(LOHN_REFERENZ.p90))
     ),
 
     React.createElement(Barometer, {
@@ -250,14 +289,14 @@ export const LohnEinordnung = ({ palette, t, data, isDarkMode, embedded, branchM
         t('lohnEinordnung.readout' + rel.charAt(0).toUpperCase() + rel.slice(1)),
         t('lohnEinordnung.' + activeZone.key),
         mlBreached ? t('lohnEinordnung.mindestlohnBreachedLine') : null,
-        branchMark ? t('branche.' + branchMark.key) + ' CHF ' + fmt(branchMark.lohn) : null,
+        branchMark ? t('branche.' + branchMark.key) + ' ' + betrag(branchMark.lohn) : null,
       ].filter(Boolean).join(' '),
     }),
 
     // Zonen-Namen UNTER der jeweiligen Bubble (kategorial → gleich breit, kein Überlappen).
     // Rand-Zonen tragen zusätzlich das vertraute Klartext-Wort (Tieflohn / Spitzenlohn).
     React.createElement('div', {
-      style: { position: 'relative', height: '30px', marginTop: '5px', marginBottom: space.sm + 'px', fontSize: '10px' },
+      style: { position: 'relative', height: '30px', marginTop: '4px', marginBottom: space.sm + 'px', fontSize: '10px' },
     }, zones.map((z, i) => {
       const center = ((i + 0.5) / zones.length) * 100;
       const isActive = z.key === activeZone.key;
@@ -275,6 +314,13 @@ export const LohnEinordnung = ({ palette, t, data, isDarkMode, embedded, branchM
       );
     })),
 
+    // Regel «Zahl» (Matrix §10): unter dem Bild die Hauptzahl gross, wie auf der Kachel «Lohn». Bild-Beschriftung —
+    // der Satz darunter und das aria-Label sagen es.
+    React.createElement('div', {
+      'data-instrument-zahl': 'lohn', 'aria-hidden': 'true',
+      style: { fontSize: text['2xl'], fontWeight: weight.semi, lineHeight: 1.1, color: palette.text, fontVariantNumeric: 'tabular-nums', marginBottom: space.xs + 'px' },
+    }, lohnLageWert(state)),
+
     // Werte-Zeile — Ihr Lohn LINKS, Median RECHTS (Entscheid Stebler Studios 2026-07-18).
     // Die Legenden-Marken spiegeln die Marken auf dem Balken (Füllung in `arbeitColor`,
     // Punkt in `valenceColor`) — eine Marke, eine Farbe.
@@ -291,7 +337,7 @@ export const LohnEinordnung = ({ palette, t, data, isDarkMode, embedded, branchM
         t((partTime || overFullTime) ? 'lohnEinordnung.yourWage40' : 'lohnEinordnung.yourWage', { amount: fmt(incomeVergleich) })),
       React.createElement('span', { style: { color: readoutColor, whiteSpace: 'nowrap' } },
         React.createElement(LegendenMarke, { form: 'punkt', color: valenceColor, palette }),
-        t('lohnEinordnung.median') + ': CHF ' + fmt(median))
+        t('lohnEinordnung.median') + ': ' + betrag(median))
     ),
 
     React.createElement('div', {

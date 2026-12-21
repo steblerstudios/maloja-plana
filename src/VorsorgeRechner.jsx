@@ -13,11 +13,16 @@ import { useIsMobile } from './hooks/useIsMobile.js';
 import { GlossarText } from './GlossarBegriff.jsx';
 import { giltAlsVerheiratet, warVerheiratet } from './utils/zivilstand.js';
 import { partnerEinkommenRoh } from './utils/partnereinkommen.js';
-import { zahl } from './utils/geld.js';
+import { zahl, betrag, betragSpanne } from './utils/geld.js';
+import { betragText, betragsZahl } from './components/BetragText.jsx';
 import { angenommeneBeitragsjahre as angenommeneBeitragsjahreFuer } from './utils/beitragsjahreAnnahme.js';
 import { jahreslohnAusProfil, lohnIstNetto, lohnBasisOffen } from './utils/jahreslohnAusProfil.js';
 import { knopfStil, linkStil } from './components/PrimaryButton.jsx';
-import { nettoZuBruttoRichtwert } from './data/lohnAbzuege.js';
+import { nettoZuBruttoRichtwert, fruehesterVorbezugMonate } from './data/lohnAbzuege.js';
+import { SAEULE3A_HOECHSTABZUG, saeule3aGrenzePerson } from './data/saeule3a.js';
+import { istSelbstaendig } from './utils/anstellung.js';
+import { ahvBezugAlterFuer, ahvKapitalImBild, fruehesterAhvBezugImBildMonate } from './utils/ahvZukunftsbild.js';
+import { ikHochrechnen, kuenftigeIkJahre } from './utils/ikHochrechnung.js';
 import { lohnVergleichSperre } from './data/lohnEinordnung.js';
 import { alterUndRentenalter } from './utils/nettoAusProfil.js';
 import { hauptlohnMonate, dreizehnterStatus } from './utils/dreizehnter.js';
@@ -137,6 +142,12 @@ export const VorsorgeRechner = ({ palette, t, data, onNavigate, onUpdateData }) 
   const saeule3aAnnual = Number(saeule3aAnnualInput) || 0;
   const parsedEinkommen = Number(einkommen) || 0;
   const parsedBezugAlter = Number(bezugAlter) || refAlterJahre;
+  // Das Feld «Bezugsalter» teilt seinen Wert mit dem Regler im Zukunftsbild (Rücktritt ab 58, wegen
+  // BVG/3a). Die AHV kommt nie vor dem frühesten Vorbezug, und bis dahin bleibt man beitragspflichtig
+  // → für die AHV gilt max(Rücktritt, frühester Bezug) — im AHV-Block wie im Zukunftsbild
+  // (Bugsuche B-18/B-19, utils/ahvZukunftsbild.js). BVG und 3a rechnen weiter mit dem Rücktritt.
+  const fruehesterAhvBezugMonate = fruehesterAhvBezugImBildMonate(refAlterMonate);
+  const ahvBezugAlter = ahvBezugAlterFuer(parsedBezugAlter, fruehesterAhvBezugMonate);
   // Leere Beitragsjahre (Audit B9): die Rente ab Bezug braucht die Jahre BIS zum Bezug, nicht
   // die bis heute — sonst stünde neben der bis zum Bezug hochgerechneten BVG eine AHV, die
   // mitten in der Erwerbszeit abgeschnitten ist (40 J., Ø 80'000: 20/44 statt 44/44). Annahme:
@@ -165,8 +176,8 @@ export const VorsorgeRechner = ({ palette, t, data, onNavigate, onUpdateData }) 
     if (beitragsjahreAngenommen) return angenommeneBeitragsjahreFuer(bezug, refAlterJahre);
     return Math.max(0, Math.min(beitragsjahreReferenzalter, volleDauer) - fehlendeJahreBisReferenzalter(bezug));
   };
-  const angenommeneBeitragsjahre = angenommeneBeitragsjahreFuer(parsedBezugAlter, refAlterJahre);
-  const parsedBeitragsjahre = beitragsjahreBeiBezug(parsedBezugAlter);
+  const angenommeneBeitragsjahre = angenommeneBeitragsjahreFuer(ahvBezugAlter, refAlterJahre);
+  const parsedBeitragsjahre = beitragsjahreBeiBezug(ahvBezugAlter);
   // Statistische Lebenserwartung ab 65 (BFS, gerundet): Frauen ~88, Männer ~85,
   // sonst ~86. Vorbelegt aus dem hinterlegten Geschlecht, jederzeit anpassbar.
   // Bestimmt, über wie viele Jahre AHV/BVG-Rente und 3a/3b-Kapital gerechnet werden.
@@ -186,12 +197,36 @@ export const VorsorgeRechner = ({ palette, t, data, onNavigate, onUpdateData }) 
     [ikActive, ikEntries]
   );
 
+  // IK bis zum Referenzalter hochrechnen (Bugsuche B-17, Entscheid Stebler Studios 10.11.2026):
+  // die künftigen Jahre ab dem Jahr nach dem letzten IK-Jahr bis zum Referenzalter (dieselbe Annahme
+  // wie ohne IK), Einkommen gemischt (utils/ikHochrechnung.js). Ohne Geburtsjahr keine Hochrechnung.
+  const ikHoch = useMemo(() => {
+    if (!ikResult || !birthYear) return null;
+    // Bis zur vollen Beitragsdauer des Jahrgangs (Frauen der Übergangsgeneration 43, nicht 44 —
+    // Nachprüfung 10.11.2026).
+    const zukunftsJahre = kuenftigeIkJahre({ eintraege: ikEntries, geburtsjahr: birthYear, jahreBisReferenzalter: volleDauer });
+    return ikHochrechnen({ ik: ikResult, zukunftsJahre, einkommenHeute: parsedEinkommen, volleDauer });
+  }, [ikResult, ikEntries, birthYear, parsedEinkommen, volleDauer]);
+  // Erziehungsgutschriften mit IK: die grössere Zahl aus IK und Eingabefeld («Jahre mit Kindern unter
+  // 16» zählt auch künftige Jahre) — sonst fehlten jungen Eltern alle künftigen Gutschriften
+  // (Fachprüfung 10.11.2026, Art. 29sexies AHVG). Ebenso Betreuung.
+  const ikErziehung = ikResult ? Math.max(ikResult.erziehungsjahre, Number(erziehungsjahre) || 0) : 0;
+  const ikBetreuung = ikResult ? Math.max(ikResult.betreuungsjahre, Number(betreuungsjahre) || 0) : 0;
+  // Beitragsjahre bei Bezug aus den Jahren bis zum Referenzalter — dieselbe Zählung wie ohne IK.
+  const ikBeitragsjahreBei = (bezug) => (ikHoch
+    ? Math.max(0, Math.min(ikHoch.beitragsjahreReferenzalter, volleDauer) - fehlendeJahreBisReferenzalter(bezug))
+    : (ikResult ? ikResult.beitragsjahre : 0));
+  const ikBeitragsjahreBeiBezug = ikBeitragsjahreBei(ahvBezugAlter);
+  const ikEinkommen = ikHoch ? ikHoch.durchschnittlichesJahreseinkommen : (ikResult ? ikResult.durchschnittlichesJahreseinkommen : 0);
+  const ikReferenzalterJahre = ikHoch ? ikHoch.beitragsjahreReferenzalter : undefined;
+
   const ahvResult = useMemo(() => {
-    // Bei aktivem IK-Auszug ersetzt die echte Historie die Annahme (Einkommen/Beitragsjahre/Erziehung).
-    const eink = ikResult ? ikResult.durchschnittlichesJahreseinkommen : parsedEinkommen;
-    const bj = ikResult ? ikResult.beitragsjahre : parsedBeitragsjahre;
-    const erz = ikResult ? ikResult.erziehungsjahre : (Number(erziehungsjahre) || 0);
-    const betr = ikResult ? ikResult.betreuungsjahre : (Number(betreuungsjahre) || 0);
+    // Bei aktivem IK-Auszug ersetzt die echte Historie die Annahme (Einkommen/Beitragsjahre/Erziehung),
+    // hochgerechnet bis zum Referenzalter (B-17).
+    const eink = ikResult ? ikEinkommen : parsedEinkommen;
+    const bj = ikResult ? ikBeitragsjahreBeiBezug : parsedBeitragsjahre;
+    const erz = ikResult ? ikErziehung : (Number(erziehungsjahre) || 0);
+    const betr = ikResult ? ikBetreuung : (Number(betreuungsjahre) || 0);
     if (eink <= 0) return null;
     return berechneAltersrente({
       geburtsjahr: birthYear || 1970,
@@ -201,24 +236,28 @@ export const VorsorgeRechner = ({ palette, t, data, onNavigate, onUpdateData }) 
       beitragsjahre: bj,
       erziehungsjahre: erz,
       betreuungsjahre: betr,
-      bezugAlter: parsedBezugAlter,
+      bezugAlter: ahvBezugAlter,
       verheiratet,
       gutschriftTeilen,
       einkommenPartner: Number(einkommenPartner) || 0,
-      beitragsjahreReferenzalter: ikResult ? undefined : beitragsjahreReferenzalter,
+      beitragsjahreReferenzalter: ikResult ? ikReferenzalterJahre : beitragsjahreReferenzalter,
     });
-  }, [ikResult, parsedEinkommen, parsedBeitragsjahre, beitragsjahreReferenzalter, erziehungsjahre, betreuungsjahre, parsedBezugAlter, verheiratet, gutschriftTeilen, einkommenPartner, birthYear, birthMonth, data.basis?.gender]);
+  }, [ikResult, ikEinkommen, ikBeitragsjahreBeiBezug, ikReferenzalterJahre, ikErziehung, ikBetreuung, parsedEinkommen, parsedBeitragsjahre, beitragsjahreReferenzalter, erziehungsjahre, betreuungsjahre, ahvBezugAlter, verheiratet, gutschriftTeilen, einkommenPartner, birthYear, birthMonth, data.basis?.gender]);
 
   const vorbezugVergleich = useMemo(() => {
-    if (parsedEinkommen <= 0) return [];
-    const vergleich = (bj) => vergleicheVorbezugAufschub(parsedEinkommen, bj, data.basis?.gender, birthYear || 1970, birthMonth, beitragsjahreReferenzalter);
+    // Mit IK (hochgerechnet) dieselben Werte wie im AHV-Block (Fachprüfung B-17, 10.11.2026).
+    const eink = ikHoch ? ikEinkommen : parsedEinkommen;
+    const ref = ikHoch ? ikReferenzalterJahre : beitragsjahreReferenzalter;
+    const bjBei = ikHoch ? ikBeitragsjahreBei : beitragsjahreBeiBezug;
+    if (eink <= 0) return [];
+    const vergleich = (bj) => vergleicheVorbezugAufschub(eink, bj, data.basis?.gender, birthYear || 1970, birthMonth, ref);
     // Je Zeile dieselbe Zählung wie im AHV-Block für genau dieses Bezugsalter (Vorbezug → Teilrente
     // bis zum Referenzalter, dann alle Jahre bis zum Referenzalter) — nicht abhängig vom Regler, und
     // dieselbe Rente für dasselbe Alter auf beiden Stellen des Bildschirms.
-    return vergleich(beitragsjahreReferenzalter).map(zeile =>
-      vergleich(beitragsjahreBeiBezug(zeile.bezugAlter)).find(z => z.bezugAlter === zeile.bezugAlter));
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- beitragsjahreBeiBezug hängt nur an den gelisteten Werten.
-  }, [parsedEinkommen, beitragsjahre, beitragsjahreReferenzalter, volleDauer, refAlterJahre, refAlterMonate, data.basis?.gender, birthYear, birthMonth]);
+    return vergleich(ref).map(zeile =>
+      vergleich(bjBei(zeile.bezugAlter)).find(z => z.bezugAlter === zeile.bezugAlter));
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- beitragsjahreBeiBezug/ikBeitragsjahreBei hängen nur an den gelisteten Werten.
+  }, [parsedEinkommen, ikHoch, ikEinkommen, ikReferenzalterJahre, beitragsjahre, beitragsjahreReferenzalter, volleDauer, refAlterJahre, refAlterMonate, data.basis?.gender, birthYear, birthMonth]);
 
   const bvgResult = useMemo(() => {
     if (parsedEinkommen <= 0 || !alter) return null;
@@ -233,6 +272,15 @@ export const VorsorgeRechner = ({ palette, t, data, onNavigate, onUpdateData }) 
     });
   }, [parsedEinkommen, alter, bvgGuthaben, parsedBezugAlter, bvgUmwandlung, birthYear, birthMonth]);
 
+  // Säule 3a: höchstens der jährliche Höchstabzug (BVV 3 Art. 7 Abs. 1) — mit Pensionskasse der kleine,
+  // ohne der grosse, dort zudem höchstens 20 % des Erwerbseinkommens (Kapitel 4). Selbständige sind nicht
+  // obligatorisch BVG-versichert: dort zählt nur eine eingetragene Kasse oder ein Guthaben.
+  const selbstaendig = istSelbstaendig(data.finanzen);
+  const hatPensionskasse = (!selbstaendig && !!(bvgResult && bvgResult.versichert)) || !!data.versicherungen?.bvgInsurer || Number(bvgGuthaben) > 0;
+  const saeule3aGrenze = saeule3aGrenzePerson({ steuerjahr: SAEULE3A_HOECHSTABZUG.steuerjahr, hatPensionskasse, erwerbseinkommen: parsedEinkommen });
+  const saeule3aJahr = Math.min(saeule3aAnnual, saeule3aGrenze);
+  const saeule3aGekappt = saeule3aAnnual > saeule3aGrenze;
+
   const projektion = useMemo(() => {
     if (!alter) return null;
     const bvgSerie = (bvgResult && bvgResult.jahresDetail || []).map(d => d.guthaben);
@@ -242,35 +290,44 @@ export const VorsorgeRechner = ({ palette, t, data, onNavigate, onUpdateData }) 
       bvgHeute: Number(bvgGuthaben) || 0,
       bvgSerie,
       s3aBalance: saeule3aBalance,
-      s3aAnnual: saeule3aAnnual,
+      s3aAnnual: saeule3aJahr,
       s3aRendite: Number(rendite) || 0,
       s3bBalance: Number(saeule3bInput) || 0,
       s3bAnnual: 0,
       s3bRendite: Number(rendite) || 0,
     });
-  }, [alter, parsedBezugAlter, bvgGuthaben, bvgResult, saeule3aBalance, saeule3aAnnual, saeule3bInput, rendite]);
+  }, [alter, parsedBezugAlter, bvgGuthaben, bvgResult, saeule3aBalance, saeule3aJahr, saeule3bInput, rendite]);
 
   // AHV fürs Zukunftsbild: auf durchgehende Beiträge bis zum Rücktritt projiziert
   // (angenommeneBeitragsjahre, beim Vorbezug ab Referenzalter neu berechnet), sonst würde die
   // AHV mit den heutigen Beitragsjahren stark unterschätzt. Eingetragene Beitragsjahre gehen vor.
+  // Das Zukunftsbild setzt das RÜCKTRITTSalter (Regler ab 58). Die AHV kommt nie vor dem frühesten
+  // Vorbezug, und bis dahin bleibt man beitragspflichtig → AHV wie bei Bezug am frühesten Tag
+  // (Bugsuche B-18, utils/ahvZukunftsbild.js) — dieselbe Grenze wie im AHV-Block (ahvBezugAlter, B-19).
+  const ahvBezugImBild = ahvBezugAlter;
+  // Mit IK (hochgerechnet, B-17) dieselben Werte wie im AHV-Block — vorher las das Bild den IK
+  // gar nicht, obwohl vr.zukunftIkAktiv sagt, es nutze die IK-Historie.
+  const mitIkImBild = !!ikHoch;
+  const beitragsjahreImBild = mitIkImBild ? ikBeitragsjahreBei(ahvBezugImBild) : beitragsjahreBeiBezug(ahvBezugImBild);
+  const einkommenImBild = mitIkImBild ? ikEinkommen : parsedEinkommen;
   const projektionAhv = useMemo(() => {
-    if (parsedEinkommen <= 0) return null;
-    const bj = parsedBeitragsjahre;
+    if (einkommenImBild <= 0) return null;
+    const bj = beitragsjahreImBild;
     return berechneAltersrente({
       geburtsjahr: birthYear || 1970,
       geburtsmonat: birthMonth,
       geschlecht: data.basis?.gender,
-      durchschnittlichesJahreseinkommen: parsedEinkommen,
+      durchschnittlichesJahreseinkommen: einkommenImBild,
       beitragsjahre: bj,
-      erziehungsjahre: Number(erziehungsjahre) || 0,
-      betreuungsjahre: Number(betreuungsjahre) || 0,
-      bezugAlter: parsedBezugAlter,
+      erziehungsjahre: mitIkImBild ? ikErziehung : (Number(erziehungsjahre) || 0),
+      betreuungsjahre: mitIkImBild ? ikBetreuung : (Number(betreuungsjahre) || 0),
+      bezugAlter: ahvBezugImBild,
       verheiratet,
       gutschriftTeilen,
       einkommenPartner: Number(einkommenPartner) || 0,
-      beitragsjahreReferenzalter,
+      beitragsjahreReferenzalter: mitIkImBild ? ikReferenzalterJahre : beitragsjahreReferenzalter,
     });
-  }, [parsedEinkommen, parsedBeitragsjahre, beitragsjahreReferenzalter, parsedBezugAlter, erziehungsjahre, betreuungsjahre, verheiratet, gutschriftTeilen, einkommenPartner, birthYear, birthMonth, data.basis?.gender]);
+  }, [einkommenImBild, beitragsjahreImBild, mitIkImBild, ikErziehung, ikBetreuung, ikReferenzalterJahre, beitragsjahreReferenzalter, ahvBezugImBild, erziehungsjahre, betreuungsjahre, verheiratet, gutschriftTeilen, einkommenPartner, birthYear, birthMonth, data.basis?.gender]);
 
   // Heutige AHV-Anwartschaft für den Startpunkt der AHV-Fläche im Zukunftsbild: nur die Jahre
   // bis heute (IK-Historie oder höchstens Alter − 21), Bezug im Referenzalter. Seit leere
@@ -313,20 +370,21 @@ export const VorsorgeRechner = ({ palette, t, data, onNavigate, onUpdateData }) 
 
   const s = {
     title: { fontSize: text.lg, fontWeight: weight.semi, marginBottom: space.md + 'px', display: 'flex', alignItems: 'center', gap: space.sm + 'px' },
-    section: { padding: space.md + 'px', background: palette.up, borderRadius: radius.sm + 'px', marginBottom: space.md + 'px', fontSize: text.sm },
+    section: { padding: space.md + 'px', background: palette.up, borderRadius: radius.lg + 'px', marginBottom: space.md + 'px', fontSize: text.sm },
     label: { fontWeight: weight.semi, marginBottom: space.xs + 'px', fontSize: text.sm },
     sublabel: { color: palette.mid, fontSize: text.xs, marginTop: '2px' },
-    input: { width: '140px', padding: '8px 12px', fontSize: text.body, border: '1px solid ' + palette.border, borderRadius: radius.sm + 'px', background: palette.surface, color: palette.text, fontFamily: 'inherit', outline: 'none' },
+    // Kapitel 4, Gestaltung D: Tippfläche 44 px wie in den anderen Rechnern.
+    input: { width: '140px', minHeight: '44px', boxSizing: 'border-box', padding: '8px 12px', fontSize: text.body, border: '1px solid ' + palette.feldrand, borderRadius: radius.md + 'px', background: palette.surface, color: palette.text, fontFamily: 'inherit', outline: 'none' },
     row: { display: 'flex', gap: space.md + 'px', flexWrap: 'wrap', marginBottom: space.sm + 'px', alignItems: 'flex-end' },
-    highlight: { padding: space.md + 'px', background: palette.sage + '22', borderRadius: radius.sm + 'px', border: '1px solid ' + palette.sage, marginBottom: space.md + 'px' },
+    highlight: { padding: space.md + 'px', background: palette.sage + '22', borderRadius: radius.lg + 'px', border: '1px solid ' + palette.sage, marginBottom: space.md + 'px' },
     big: { fontSize: text.xl, fontWeight: weight.bold, color: palette.sageDeep },
     table: { width: '100%', borderCollapse: 'collapse', fontSize: text.sm },
-    th: { textAlign: 'left', padding: '6px 8px', borderBottom: '1px solid ' + palette.border, color: palette.mid, fontWeight: weight.medium },
-    td: { padding: '6px 8px', borderBottom: '1px solid ' + palette.border },
-    tdActive: { padding: '6px 8px', borderBottom: '1px solid ' + palette.border, fontWeight: weight.semi, color: palette.sageDeep },
+    th: { textAlign: 'left', padding: '8px 8px', borderBottom: '1px solid ' + palette.border, color: palette.mid, fontWeight: weight.medium },
+    td: { padding: '8px 8px', borderBottom: '1px solid ' + palette.border },
+    tdActive: { padding: '8px 8px', borderBottom: '1px solid ' + palette.border, fontWeight: weight.semi, color: palette.sageDeep },
     source: { marginTop: space.md + 'px', fontSize: text.xs, color: palette.skyDeep },
     checkbox: { display: 'flex', alignItems: 'center', gap: space.xs + 'px', cursor: 'pointer', ...(isMobile ? { minHeight: '44px' } : {}) },
-    intlDetails: { marginTop: space.md + 'px', background: palette.up, border: '1px solid ' + palette.border + '88', borderRadius: radius.sm + 'px', padding: space.sm + 'px ' + space.md + 'px' },
+    intlDetails: { marginTop: space.md + 'px', background: palette.up, border: '1px solid ' + palette.border + '88', borderRadius: radius.md + 'px', padding: space.sm + 'px ' + space.md + 'px' },
     intlSummary: { fontSize: text.sm, fontWeight: weight.semi, color: palette.text, cursor: 'pointer' },
     intlIntro: { fontSize: text.xs, color: palette.mid, lineHeight: 1.6, margin: space.sm + 'px 0' },
     intlSit: { paddingTop: space.sm + 'px', marginTop: space.sm + 'px', borderTop: '1px solid ' + palette.border + '66' },
@@ -360,11 +418,12 @@ export const VorsorgeRechner = ({ palette, t, data, onNavigate, onUpdateData }) 
   // Annahme-Zeile bei leeren Beitragsjahren; beim Vorbezug mit beiden Zählungen (bis zum Bezug
   // die Teilrente, ab dem Referenzalter die Neuberechnung, Merkblatt 3.04 Ziff. 4/5).
   const annahmeText = () => {
-    if (Math.round(parsedBezugAlter * 12) >= refAlterMonate) {
+    // AHV-Bezugsalter, nicht das Rücktrittsalter: «bis zum Bezug (60 Jahre)» gibt es nicht (B-19).
+    if (Math.round(ahvBezugAlter * 12) >= refAlterMonate) {
       return t('vr.beitragsjahreAngenommen', { alter: fmtAlterMonate(refAlterMonate), jahre: Math.min(beitragsjahreReferenzalter, volleDauer) });
     }
     return t('vr.beitragsjahreAngenommenVorbezug', {
-      alter: fmtAlterMonate(Math.round(parsedBezugAlter * 12)),
+      alter: fmtAlterMonate(Math.round(ahvBezugAlter * 12)),
       jahre: angenommeneBeitragsjahre,
       referenzalter: fmtAlterMonate(refAlterMonate),
       jahreRef: ahvResult ? ahvResult.beitragsjahreReferenzalter : beitragsjahreReferenzalter,
@@ -439,7 +498,7 @@ export const VorsorgeRechner = ({ palette, t, data, onNavigate, onUpdateData }) 
           const isOpen = ikExpanded === ph.von;
           const count = ph.jahre.length;
           const avg = Math.round(ph.jahre.reduce((sum, e) => sum + (Number(e.einkommen) || 0), 0) / count);
-          const meta = ph.von + (ph.bis > ph.von ? '–' + ph.bis : '') + ' · ' + count + ' ' + t('vr.jahre') + (ph.typ !== IK_TYP.LUECKE ? ' · Ø ' + fmt(avg) : '');
+          const meta = ph.von + (ph.bis > ph.von ? '–' + ph.bis : '') + ' · ' + count + ' ' + t('vr.jahre') + (ph.typ !== IK_TYP.LUECKE ? ' · Ø ' + betragsZahl(avg) : '');
           return React.createElement('div', { key: ph.typ + ph.von, style: { border: '1px solid ' + palette.border, borderRadius: radius.sm + 'px', marginBottom: space.xs + 'px', overflow: 'hidden' } },
             React.createElement('button', {
               onClick: () => setIkExpanded(isOpen ? null : ph.von),
@@ -472,7 +531,7 @@ export const VorsorgeRechner = ({ palette, t, data, onNavigate, onUpdateData }) 
         r && React.createElement('div', { 'aria-live': 'polite', style: { ...s.section, marginTop: space.sm + 'px', background: palette.sage + '11', border: '1px solid ' + palette.sage + '33' } },
           React.createElement('div', { style: s.label }, t('vr.ikSummary')),
           React.createElement('div', null, t('vr.ikBeitragsjahre') + ': ' + (ahvResult ? Math.min(r.beitragsjahre, ahvResult.volleBeitragsdauer) + '/' + ahvResult.volleBeitragsdauer : r.beitragsjahre + '/' + AHV_PARAMS.volleBeitragsjahre)),
-          React.createElement('div', null, t('vr.ikDurchschnitt') + ': CHF ' + fmt(r.durchschnittlichesJahreseinkommen)),
+          React.createElement('div', null, t('vr.ikDurchschnitt') + ': ' + betrag(r.durchschnittlichesJahreseinkommen)),
           r.jugendjahreGenutzt > 0 && React.createElement('div', { style: { color: palette.sageDeep } }, t('vr.ikJugendGenutzt') + ': ' + r.jugendjahreGenutzt),
           r.luecken > 0 && React.createElement('div', { style: { color: palette.skyDeep } }, t('vr.ikLuecken') + ': ' + r.luecken),
           r.alvJahre > 0 && React.createElement('div', { style: { color: palette.mid, fontSize: text.xs, marginTop: space.xs + 'px', lineHeight: 1.5 } }, t('vr.ikAlvHinweis', { n: r.alvJahre }))
@@ -507,7 +566,7 @@ export const VorsorgeRechner = ({ palette, t, data, onNavigate, onUpdateData }) 
   // Die Zukunftsgrafik ist das Instrument des Reiters (F7-R3) und steht unter der Live-Region. Rechnung unverändert.
   const angabenGemeinsam = React.createElement('div', { style: s.section },
       React.createElement('div', { style: s.row },
-        field(t('vr.einkommen'), einkommen, setEinkommen, { placeholder: '80000', sublabel: vorschlagUebernommen ? t('vr.bruttoUebernommen') : nettoHinterlegt ? t('vr.nettoHint') : basisOffen ? t('einkommensart.offenBrutto') : t('vr.einkommenHint'),
+        field(t('vr.einkommen'), einkommen, setEinkommen, { sublabel: vorschlagUebernommen ? t('vr.bruttoUebernommen') : nettoHinterlegt ? t('vr.nettoHint') : basisOffen ? t('einkommensart.offenBrutto') : t('vr.einkommenHint'),
           extra: bruttoVorschlag > 0 && !String(einkommen).trim() && React.createElement('div', { 'data-vr-vorschlag': '', style: { ...s.sublabel, maxWidth: '260px', marginTop: space.xs + 'px' } },
             t('vr.bruttoVorschlag', { betrag: zahl(bruttoVorschlag), netto: zahl(Number(data.finanzen.monthlyIncome)) }), ' ',
             vorschlagOhneDreizehnten ? t('vr.bruttoVorschlagOhneDreizehnten') + ' ' : '',
@@ -516,18 +575,24 @@ export const VorsorgeRechner = ({ palette, t, data, onNavigate, onUpdateData }) 
               style: { background: 'none', border: 'none', padding: '4px 0', minHeight: '44px', color: palette.sageDeep, textDecoration: 'underline', cursor: 'pointer', font: 'inherit' } },
               t('vr.bruttoUebernehmen'))) }),
         field(t('vr.beitragsjahre'), beitragsjahre, setBeitragsjahre, { placeholder: String(Math.min(beitragsjahreReferenzalter, volleDauer)), width: '80px', min: 1, max: 44, sublabel: t('vr.beitragsjahreHint', { referenzalter: fmtAlterMonate(refAlterMonate) }) }),
-        field(t('vr.bezugAlter'), bezugAlter, setBezugAlter, { width: '80px', min: 63, max: 70 })
+        field(t('vr.bezugAlter'), bezugAlter, setBezugAlter, { width: '80px', min: 58, max: 70,
+          sublabel: [
+            // Kapitel 4: Rücktritt vor dem frühesten Bezug → sagen, ab wann die AHV gerechnet ist.
+            ahvBezugAlter > parsedBezugAlter && t('vr.bezugAlterFrueh', { frueh: fmtAlterMonate(Math.round(ahvBezugAlter * 12)) }),
+            // Frauen 1961–1969: Vorbezug ab 62 möglich (AHVG Art. 40c), nicht gerechnet — immer dazu sagen.
+            fruehesterVorbezugMonate({ geschlecht: data.basis?.gender, geburtsjahr: birthYear }) < refAlterMonate - 24 && t('vr.bezugAlterUebergang'),
+          ].filter(Boolean).join(' ') || undefined })
       ),
       React.createElement('div', { style: s.row },
         field(t('vr.erziehungsjahre'), erziehungsjahre, setErziehungsjahre, { placeholder: '0', width: '80px', sublabel: t('vr.erziehungsjahreHint') }),
         field(t('vr.betreuungsjahre'), betreuungsjahre, setBetreuungsjahre, { placeholder: '0', width: '80px', sublabel: t('vr.betreuungsjahreHint') }),
         React.createElement(Einzelwahl, {
           palette, id: 'vr-verheiratet',
-          label: React.createElement(React.Fragment, null, t('vr.verheiratet'), verheiratet && React.createElement('span', { style: { marginLeft: '6px', verticalAlign: '-2px', display: 'inline-block' } }, React.createElement(TwoRingsIcon, { size: 15, color: palette.sage }))),
+          label: React.createElement(React.Fragment, null, t('vr.verheiratet'), verheiratet && React.createElement('span', { style: { marginLeft: '8px', verticalAlign: '-2px', display: 'inline-block' } }, React.createElement(TwoRingsIcon, { size: 15, color: palette.sage }))),
           optionen: [{ wert: false, label: t('common.no') }, { wert: true, label: t('common.yes') }],
           wert: verheiratet, onWahl: setVerheiratet,
         }),
-        verheiratet && field(t('vr.einkommenPartner'), einkommenPartner, setEinkommenPartner, { placeholder: '60000', sublabel: partnerNettoImProfil ? t('vr.partnerNettoHint') : undefined })
+        verheiratet && field(t('vr.einkommenPartner'), einkommenPartner, setEinkommenPartner, { sublabel: partnerNettoImProfil ? t('vr.partnerNettoHint') : undefined })
       )
     );
 
@@ -553,11 +618,16 @@ export const VorsorgeRechner = ({ palette, t, data, onNavigate, onUpdateData }) 
         // Monatsrente × Monate bis Alter 85). Wächst von heutiger Anwartschaft zur
         // projizierten bei Rücktritt, dann flach — die 1. Säule als sichtbares Fundament.
         // Beim Vorbezug: bis zum Referenzalter die Vorbezugsrente, danach die neu berechnete.
-        const ahvHorizonM = Math.max(12, (parsedLE - ret) * 12);
-        const ahvVorbezugM = Math.min(ahvHorizonM, Math.max(0, Math.round((refAlterJahre - parsedBezugAlter) * 12)));
-        const ahvCapRet = projektionAhv
-          ? projektionAhv.monatsrente * ahvVorbezugM + projektionAhv.monatsrenteReferenzalter * (ahvHorizonM - ahvVorbezugM)
-          : 0;
+        // Nie vor dem frühesten Vorbezug (Bugsuche B-18): vorher zählten bei Rücktritt 58 rund 84
+        // Monate Vorbezugsrente, und früher aufhören zeigte ein grösseres Fundament.
+        const ahvBild = ahvKapitalImBild({
+          ruecktrittJahre: parsedBezugAlter, fruehesterBezugMonate: fruehesterAhvBezugMonate, refAlterJahre,
+          lebenserwartung: parsedLE,
+          monatsrente: projektionAhv ? projektionAhv.monatsrente : 0,
+          monatsrenteReferenzalter: projektionAhv ? projektionAhv.monatsrenteReferenzalter : 0,
+        });
+        const ahvHorizonM = ahvBild.horizonM;
+        const ahvCapRet = projektionAhv ? ahvBild.kapital : 0;
         const ahvCapNow = (ahvHeute ? ahvHeute.monatsrente : 0) * ahvHorizonM;
         const ahvAt = (a) => a <= START ? ahvCapNow : (a >= ret ? ahvCapRet : ahvCapNow + (ahvCapRet - ahvCapNow) * (a - START) / Math.max(1, ret - START));
         // Stabile y-Skala (rundet auf, damit sie beim Ziehen nicht zappelt).
@@ -595,7 +665,7 @@ export const VorsorgeRechner = ({ palette, t, data, onNavigate, onUpdateData }) 
         };
         const xticks = []; for (let a = Math.ceil(START / 10) * 10; a <= AXIS_END; a += 10) xticks.push(a);
         const yticks = [0, 0.5, 1].map((f) => maxY * f);
-        const legendItem = (col, label) => React.createElement('span', { style: { display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: text.xs, color: palette.mid } },
+        const legendItem = (col, label) => React.createElement('span', { style: { display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: text.xs, color: palette.mid } },
           React.createElement('span', { style: { width: '10px', height: '10px', borderRadius: radius.hair, background: col, display: 'inline-block' } }), label);
         // Monatliche Rente ab Rücktritt — macht alle vier Säulen VERGLEICHBAR:
         // AHV/BVG sind lebenslange Renten; 3a/3b sind Kapital, hier transparent auf
@@ -608,9 +678,9 @@ export const VorsorgeRechner = ({ palette, t, data, onNavigate, onUpdateData }) 
         const colAhv = cbChart ? '#8A8D92' : palette.soft;  // AHV = ruhiger Granit-Ton (Fundament); CB: neutrales Grau, distinkt zu Blau/Orange/Türkis
         return { zahl: React.createElement('div', { style: s.highlight },
             React.createElement('div', { style: s.label }, t('vr.zukunftEnde') + ' (' + end.alter + ')'),
-            React.createElement('div', { style: s.big }, 'CHF ' + fmt(end.total)),
+            React.createElement('div', { style: s.big }, betragText(t, end.total)),
             React.createElement('div', { style: { fontSize: text.sm, color: palette.mid, marginTop: space.xs } },
-              'BVG ' + fmt(end.bvg) + ' · 3a ' + fmt(end.s3a) + ' · 3b ' + fmt(end.s3b))
+              'BVG ' + betragsZahl(end.bvg) + ' · 3a ' + betragsZahl(end.s3a) + ' · 3b ' + betragsZahl(end.s3b))
           ),
           grafik: React.createElement('div', null,
           (() => {
@@ -620,14 +690,14 @@ export const VorsorgeRechner = ({ palette, t, data, onNavigate, onUpdateData }) 
             const seg = (col, v, label) => v > 0 ? React.createElement('div', {
               key: label, style: { width: pctOf(v).toFixed(1) + '%', background: col, display: 'flex', alignItems: 'center', justifyContent: 'center', minWidth: 0 } },
               pctOf(v) >= 16 ? React.createElement('span', { style: { fontSize: text.xs, fontWeight: weight.semi, color: palette.surface, whiteSpace: 'nowrap' } }, label) : null) : null;
-            const legendDot = (col, label, amount) => amount > 0 ? React.createElement('span', { key: label, style: { display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: text.xs, color: palette.mid } },
+            const legendDot = (col, label, amount) => amount > 0 ? React.createElement('span', { key: label, style: { display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: text.xs, color: palette.mid } },
               React.createElement('span', { style: { width: '9px', height: '9px', borderRadius: radius.hair, background: col, display: 'inline-block' } }),
-              label + ' CHF ' + fmt(amount) + ' / ' + t('vr.monat')) : null;
+              label + ' ' + betrag(amount) + ' / ' + t('vr.monat')) : null;
             const kapitalRente = s3aMonat > 0 || s3bMonat > 0;
             return React.createElement('div', { style: { ...s.section, marginBottom: space.md + 'px' } },
               React.createElement('div', { style: s.label }, t('vr.zukunftRente')),
               React.createElement('div', { style: { fontSize: text.lg, fontWeight: weight.bold, color: palette.text, marginBottom: space.sm + 'px' } },
-                'CHF ' + fmt(totMonat) + ' / ' + t('vr.monat')),
+                betragText(t, totMonat, {}, '', ' / ' + t('vr.monat'))),
               // Flat-Design-Balken: monatliche Rente, alle vier Säulen vergleichbar
               // AHV (Granit) + BVG (Himmel) + 3a (Gold) + 3b (Salbei)
               React.createElement('div', { style: { display: 'flex', height: '30px', borderRadius: radius.sm + 'px', overflow: 'hidden', background: palette.up } },
@@ -676,7 +746,7 @@ export const VorsorgeRechner = ({ palette, t, data, onNavigate, onUpdateData }) 
               React.createElement('text', { x: Math.min(x1 - 78, (xret + x1) / 2), y: y0 + 43, fill: palette.text, fontSize: 11, fontWeight: weight.bold, fontFamily: 'inherit', textAnchor: 'middle' },
                 // Nur die tatsächlich vorhandenen Säulen benennen (wie die Legende) —
                 // sonst stünde „AHV 0", wenn kein Einkommen erfasst ist, aber BVG versichert.
-                [ahvMonat > 0 ? 'AHV ' + fmt(ahvMonat) : null, bvgMonat > 0 ? 'BVG ' + fmt(bvgMonat) : null].filter(Boolean).join(' + '))),
+                [ahvMonat > 0 ? 'AHV ' + betragsZahl(ahvMonat) : null, bvgMonat > 0 ? 'BVG ' + betragsZahl(bvgMonat) : null].filter(Boolean).join(' + '))),
             // Rücktritts-Linie + Marke
             React.createElement('line', { x1: xret, y1: y0 - 4, x2: xret, y2: yB, stroke: palette.text, strokeWidth: 1.5 }),
             React.createElement('text', { x: Math.min(x1 - 40, Math.max(x0 + 40, xret)), y: y0 - 10, fill: palette.text, fontSize: 11, fontWeight: weight.bold, fontFamily: 'inherit', textAnchor: 'middle' }, t('vr.bezugAlter') + ' ' + ret),
@@ -701,7 +771,7 @@ export const VorsorgeRechner = ({ palette, t, data, onNavigate, onUpdateData }) 
               return React.createElement('g', { key: 'dragTip', style: { pointerEvents: 'none' } },
                 React.createElement('rect', { x: tx - tw / 2, y: y0 + 4, width: tw, height: th, rx: 6, fill: palette.text, opacity: 0.94 }),
                 React.createElement('text', { x: tx, y: y0 + (hasRente ? 18 : 20), fill: palette.surface, fontSize: 12, fontWeight: weight.bold, fontFamily: 'inherit', textAnchor: 'middle' }, t('vr.bezugAlter') + ' ' + ret),
-                hasRente ? React.createElement('text', { x: tx, y: y0 + 33, fill: palette.surface, fontSize: 11, fontFamily: 'inherit', textAnchor: 'middle', opacity: 0.9 }, 'CHF ' + fmt(totMonatChart) + ' / ' + t('vr.monat')) : null);
+                hasRente ? React.createElement('text', { x: tx, y: y0 + 33, fill: palette.surface, fontSize: 11, fontFamily: 'inherit', textAnchor: 'middle', opacity: 0.9 }, betrag(totMonatChart) + ' / ' + t('vr.monat')) : null);
             })(),
             // Ziehbarer Handle mit Tastatur + Fokus (barrierefrei) — beim Ziehen grösser
             React.createElement('circle', { cx: xret, cy: y0 - 4, r: ruecktrittDragging ? 10 : 8, fill: palette.text, stroke: palette.surface, strokeWidth: 2,
@@ -721,10 +791,13 @@ export const VorsorgeRechner = ({ palette, t, data, onNavigate, onUpdateData }) 
             // sonst widerspräche der Szenariotext der (bereits korrekten) Prozentzahl aus
             // projektionAhv. Delta in Monaten, weil das Referenzalter der Übergangs-
             // generation krumm ist (z. B. 64 J 6 M) und „0,5 Jahre" unschön läse.
-            const ahvMin = 63;
-            // Delta gegen parsedBezugAlter (NICHT das gerundete ret) rechnen — projektionAhv,
-            // die Quelle der Prozentzahl unten, nutzt ebenfalls parsedBezugAlter; sonst
-            // driften Szenario-Text und pct im krummen Referenzalter-Default auseinander.
+            // Dieselbe Grenze wie projektionAhv und die AHV-Fläche (utils/ahvZukunftsbild.js): 63,
+            // so wie es auch die Texte nennen. Frauen der Übergangsgeneration (ab 62) noch nicht
+            // abgebildet (D10, BUGS.md B-18).
+            const ahvMin = fruehesterAhvBezugMonate / 12;
+            // Delta gegen parsedBezugAlter (NICHT das gerundete ret) rechnen: es beschreibt den
+            // Rücktritt. projektionAhv rechnet mit max(Rücktritt, ahvMin) — ab dort dasselbe, so
+            // driften Szenario-Text und pct im krummen Referenzalter-Default nicht auseinander.
             const deltaMonate = Math.round((parsedBezugAlter - refAlterJahre) * 12);
             const nAbsM = Math.abs(deltaMonate);
             const delta = deltaMonate;
@@ -735,12 +808,14 @@ export const VorsorgeRechner = ({ palette, t, data, onNavigate, onUpdateData }) 
             const pct = (pctVal > 0 ? '+' : '') + pctVal.toFixed(1) + '%';
             const ahvBezug = Math.max(ahvMin, Math.min(70, ret));
             const referenzalter = fmtAlterMonate(refAlterMonate);
-            const line = (txt, key) => React.createElement('div', { key, style: { fontSize: text.xs, color: palette.mid, lineHeight: 1.5, marginTop: '3px' } }, txt);
+            const line = (txt, key) => React.createElement('div', { key, style: { fontSize: text.xs, color: palette.mid, lineHeight: 1.5, marginTop: '4px' } }, txt);
             const rows = [];
             if (delta < 0) {
               rows.push(line(t('vr.zukunftSzenarioFrueh', { dauer, referenzalter }), 'a'));
               rows.push(line(t('vr.zukunftSzenarioAhvFrueh', { alter: ahvBezug, pct }), 'b'));
               if (ret < ahvMin) rows.push(line(t('vr.zukunftSzenarioBridge', { von: ret }), 'c'));
+              // Die Annahmen hinter der AHV bei Rücktritt vor dem frühesten Bezug (Fachprüfung B-18).
+              if (ret < ahvMin) rows.push(line(t('vr.zukunftAhvAnnahme'), 'c2'));
               rows.push(line(t('vr.zukunftSzenarioSaeulen'), 'd'));
             } else if (delta > 0) {
               rows.push(line(t('vr.zukunftSzenarioAufschub', { dauer, referenzalter }), 'a'));
@@ -767,9 +842,9 @@ export const VorsorgeRechner = ({ palette, t, data, onNavigate, onUpdateData }) 
     ahv: activeTab === 'ahv' && ahvResult && React.createElement(React.Fragment, null,
       React.createElement('div', { 'aria-live': 'polite', style: s.highlight },
         React.createElement('div', { style: s.label }, t('vr.ahvRente')),
-        React.createElement('div', { style: s.big }, 'CHF ' + fmt(ahvResult.monatsrente) + ' / ' + t('vr.monat')),
+        React.createElement('div', { style: s.big }, betragText(t, ahvResult.monatsrente, {}, '', ' / ' + t('vr.monat'))),
         React.createElement('div', { style: { fontSize: text.sm, color: palette.mid, marginTop: space.xs } },
-          'CHF ' + fmt(ahvResult.jahresrente) + ' / ' + t('vr.jahr')
+          betragText(t, ahvResult.jahresrente, {}, '', ' / ' + t('vr.jahr'))
         ),
         // Vorbezug: im Referenzalter neu berechnet, der Kürzungsbetrag bleibt (Merkblatt 3.04 Ziff. 5).
         ahvResult.kuerzungsbetrag > 0 && React.createElement('div', { style: { fontSize: text.sm, fontWeight: weight.semi, color: palette.text, marginTop: space.sm + 'px' } },
@@ -791,19 +866,22 @@ export const VorsorgeRechner = ({ palette, t, data, onNavigate, onUpdateData }) 
         ),
         ahvResult.vorbezugAufschub !== 0 && React.createElement('div', null,
           (ahvResult.vorbezugAufschub > 0 ? t('vr.aufschub') : t('vr.vorbezug')) + ': ' + Math.abs(ahvResult.vorbezugAufschub).toFixed(1) + '%'
-            + (ahvResult.kuerzungsbetrag > 0 ? ' = CHF ' + fmt(ahvResult.kuerzungsbetrag) + ' / ' + t('vr.monat') : '')
+            + (ahvResult.kuerzungsbetrag > 0 ? ' = ' + betrag(ahvResult.kuerzungsbetrag) + ' / ' + t('vr.monat') : '')
         ),
         // Frauen JG 1961–1969 haben tiefere, einkommensabhängige Kürzungssätze (Merkblatt 3.04 Ziff. 4),
         // die der Rechner nicht abbildet — die Franken-Kürzung oben ist für sie zu hoch.
         ahvResult.vorbezugAufschub < 0 && data.basis?.gender === 'female' && birthYear >= 1961 && birthYear <= 1969
           && React.createElement('div', { style: { fontSize: text.xs, color: palette.skyDeep, marginTop: '2px' } }, t('vr.vorbezugFrauenUebergang')),
+        ahvResult.rentenzuschlag > 0 && React.createElement('div', { 'data-teil': 'rentenzuschlag', style: { fontSize: text.sm, color: palette.text, marginTop: space.xs + 'px', lineHeight: 1.5 } },
+          t('vr.rentenzuschlag', { betrag: fmt(ahvResult.rentenzuschlag) })
+            + (gutschriftTeilen || verheiratet ? ' ' + t('vr.rentenzuschlagSplitting') : '')),
         // Referenzalter nur zeigen, wenn es von 65 abweicht (Frauen der AHV-21-Übergangs-
         // generation) — sonst kein Clutter. Quelle: berechneAltersrente → referenzalterMonate.
         ahvResult.referenzalterMonate !== 780 && React.createElement('div', { style: { fontSize: text.xs, color: palette.mid, marginTop: '2px' } },
           t('vr.referenzalter') + ': ' + fmtAlterMonate(ahvResult.referenzalterMonate)
         ),
         ahvResult.erziehungsgutschrift > 0 && React.createElement('div', null,
-          t('vr.erziehungsgutschrift') + ': CHF ' + fmt(ahvResult.erziehungsgutschrift) + ' / ' + t('vr.jahr')
+          t('vr.erziehungsgutschrift') + ': ' + betrag(ahvResult.erziehungsgutschrift) + ' / ' + t('vr.jahr')
         ),
         ahvResult.gutschriftGeteilt && React.createElement('div', { style: { fontSize: text.xs, color: palette.mid, marginTop: '2px', lineHeight: 1.5 } },
           t('vr.gutschriftGeteilt')
@@ -812,10 +890,10 @@ export const VorsorgeRechner = ({ palette, t, data, onNavigate, onUpdateData }) 
           t('vr.gutschriftHinweis')
         ),
         ahvResult.plafoniert && React.createElement('div', { style: { color: palette.skyDeep } },
-          t('vr.plafoniert') + ': CHF ' + fmt(ahvResult.totalEhepaar) + ' / ' + t('vr.monat') + ' (' + t('vr.ehepaar') + ')'
+          t('vr.plafoniert') + ': ' + betrag(ahvResult.totalEhepaar) + ' / ' + t('vr.monat') + ' (' + t('vr.ehepaar') + ')'
         ),
         React.createElement('div', { style: { marginTop: space.sm + 'px', color: palette.mid, fontSize: text.xs } },
-          t('vr.minMax') + ': CHF ' + fmt(ahvWerteHeute.minRente) + ' – ' + fmt(ahvWerteHeute.maxRente) + ' / ' + t('vr.monat') + ' (' + t('vr.stand', { jahr: ahvWerteHeute.jahr }) + ')'
+          t('vr.minMax') + ': ' + betragSpanne(ahvWerteHeute.minRente, ahvWerteHeute.maxRente) + ' / ' + t('vr.monat') + ' (' + t('vr.stand', { jahr: ahvWerteHeute.jahr }) + ')'
         )
       )
     ),
@@ -823,16 +901,25 @@ export const VorsorgeRechner = ({ palette, t, data, onNavigate, onUpdateData }) 
       bvgResult && bvgResult.versichert && React.createElement(React.Fragment, null,
         React.createElement('div', { style: s.highlight },
           React.createElement('div', { style: s.label }, t('vr.bvgRente')),
-          React.createElement('div', { style: s.big }, 'CHF ' + fmt(bvgResult.monatsrente) + ' / ' + t('vr.monat')),
+          React.createElement('div', { style: s.big }, betragText(t, bvgResult.monatsrente, {}, '', ' / ' + t('vr.monat'))),
           React.createElement('div', { style: { fontSize: text.sm, color: palette.mid, marginTop: space.xs } },
-            t('vr.bvgGuthabenBei') + ' ' + parsedBezugAlter + ': CHF ' + fmt(bvgResult.guthaben)
+            t('vr.bvgGuthabenBei') + ' ' + parsedBezugAlter + ': ' + betrag(bvgResult.guthaben)
           )
         ),
         React.createElement('div', { style: s.section },
-          React.createElement('div', null, t('vr.koordinierterLohn') + ': CHF ' + fmt(bvgResult.koordinierterLohn)),
+          React.createElement('div', null, t('vr.koordinierterLohn') + ': ' + betrag(bvgResult.koordinierterLohn)),
           React.createElement('div', null, t('vr.umwandlungssatz') + ': ' + bvgResult.umwandlungssatz + '% ' +
             ((Number(bvgUmwandlung) >= 1 && Number(bvgUmwandlung) <= 10) ? t('vr.umwandlungssatzEigenMarker') : t('vr.umwandlungssatzMindest'))),
-          React.createElement('div', null, t('vr.mindestzins') + ': ' + bvgResult.zinssatz + '%')
+          // 6,8 % gilt nur im Referenzalter (BVG Art. 14 Abs. 2); vor dem Referenzalter ohne eigenen Satz sagen.
+          parsedBezugAlter < refAlterJahre && !(Number(bvgUmwandlung) >= 1 && Number(bvgUmwandlung) <= 10)
+            && React.createElement('div', { 'data-teil': 'uws-vor-referenzalter', style: { fontSize: text.xs, color: palette.skyDeep, marginTop: '2px', lineHeight: 1.5 } },
+              t('vr.umwandlungssatzVorReferenzalter', { referenzalter: fmtAlterMonate(refAlterMonate) })),
+          // Jahr nur bei einem festgelegten Satz; danach ist der Satz die Annahme (ahvRechner.js, BVG_MINDESTZINS_ANNAHME).
+          React.createElement('div', null, t('vr.mindestzins')
+            + (bvgResult.zinsJahr && bvgResult.zinsJahr <= bvgResult.zinsBelegtBis ? ' ' + bvgResult.zinsJahr : '') + ': ' + bvgResult.zinssatz + '%'),
+          // Festgelegte Jahre mit ihrem Satz, danach vorsichtig die Annahme (Entscheid Stebler Studios 16.11.2026).
+          bvgResult.zinsBelegtBis && React.createElement('div', { 'data-teil': 'mindestzins-annahme', style: { fontSize: text.xs, color: palette.skyDeep, marginTop: '2px', lineHeight: 1.5 } },
+            t('vr.mindestzinsAnnahme', { bisJahr: bvgResult.zinsBelegtBis, abJahr: bvgResult.zinsBelegtBis + 1, annahme: bvgResult.zinsAnnahme }))
         )
       ),
       bvgResult && !bvgResult.versichert && React.createElement('div', { style: { ...s.section, color: palette.skyDeep } },
@@ -856,16 +943,16 @@ export const VorsorgeRechner = ({ palette, t, data, onNavigate, onUpdateData }) 
         React.createElement('tbody', null,
           vorbezugVergleich.map(row =>
             React.createElement('tr', { key: row.bezugAlter },
-              React.createElement('td', { style: row.bezugAlter === parsedBezugAlter ? s.tdActive : s.td }, row.bezugAlter),
+              React.createElement('td', { style: row.bezugAlter === ahvBezugAlter ? s.tdActive : s.td }, row.bezugAlter),
               // Vorbezugszeilen: darunter die Rente ab dem Referenzalter (Neuberechnung) — derselbe
               // Wert wie im AHV-Block, sonst widerspräche die Tabelle dem Ergebnis.
               ...[['monatsrente', 'monatsrenteReferenzalter'], ['jahresrente', 'jahresrenteReferenzalter']].map(([feld, feldRef]) =>
-                React.createElement('td', { key: feld, style: row.bezugAlter === parsedBezugAlter ? s.tdActive : s.td },
-                  'CHF ' + fmt(row[feld]),
+                React.createElement('td', { key: feld, style: row.bezugAlter === ahvBezugAlter ? s.tdActive : s.td },
+                  betragText(t, row[feld]),
                   row.anpassung < 0 && row[feldRef] !== row[feld] && React.createElement('div', { style: { fontSize: text.xs, color: palette.mid, fontWeight: weight.normal } },
                     t('vr.abAlterKurz', { alter: fmtAlterMonate(refAlterMonate), betrag: fmt(row[feldRef]) }))
                 )),
-              React.createElement('td', { style: row.bezugAlter === parsedBezugAlter ? s.tdActive : s.td },
+              React.createElement('td', { style: row.bezugAlter === ahvBezugAlter ? s.tdActive : s.td },
                 row.anpassung === 0 ? '–' : (row.anpassung > 0 ? '+' : '') + row.anpassung.toFixed(1) + '%'
               )
             )
@@ -876,9 +963,9 @@ export const VorsorgeRechner = ({ palette, t, data, onNavigate, onUpdateData }) 
       // Combined AHV + BVG total
       ahvResult && bvgResult && bvgResult.versichert && React.createElement('div', { style: { ...s.highlight, marginTop: space.md + 'px' } },
         React.createElement('div', { style: s.label }, t('vr.totalRente')),
-        React.createElement('div', { style: s.big }, 'CHF ' + fmt(ahvResult.monatsrente + bvgResult.monatsrente) + ' / ' + t('vr.monat')),
+        React.createElement('div', { style: s.big }, betragText(t, ahvResult.monatsrente + bvgResult.monatsrente, {}, '', ' / ' + t('vr.monat'))),
         React.createElement('div', { style: { fontSize: text.sm, color: palette.mid, marginTop: space.xs } },
-          t('vr.saeulen') + ': AHV CHF ' + fmt(ahvResult.monatsrente) + ' + BVG CHF ' + fmt(bvgResult.monatsrente)
+          t('vr.saeulen') + ': AHV ' + betrag(ahvResult.monatsrente) + ' + BVG ' + betrag(bvgResult.monatsrente)
         ),
         beitragsjahreAngenommen && !ikResult && React.createElement('div', { style: { fontSize: text.xs, color: palette.mid, marginTop: space.xs } },
           annahmeText()
@@ -889,18 +976,20 @@ export const VorsorgeRechner = ({ palette, t, data, onNavigate, onUpdateData }) 
       (() => {
         const has3a = saeule3aBalance > 0 || saeule3aAnnual > 0;
         const yearsLeft = alter ? Math.max(0, parsedBezugAlter - alter) : 0;
-        const projected3a = saeule3aBalance + (saeule3aAnnual * yearsLeft);
+        const projected3a = saeule3aBalance + (saeule3aJahr * yearsLeft);
         if (!has3a) return React.createElement('div', { style: { ...s.section, color: palette.mid, marginTop: space.md + 'px' } },
           hinweisZeichen(), React.createElement(GlossarText, { palette, t }, t('vr.saeule3aHint'))
         );
         return React.createElement('div', { style: { ...s.section, marginTop: space.md + 'px', background: palette.sky + '0A', border: '1px solid ' + palette.sky + '25' } },
           React.createElement('div', { style: s.label }, t('vr.saeule3a')),
-          React.createElement('div', { style: { fontSize: text.lg, fontWeight: weight.bold, color: palette.skyDeep } }, 'CHF ' + fmt(projected3a)),
+          React.createElement('div', { style: { fontSize: text.lg, fontWeight: weight.bold, color: palette.skyDeep } }, betragText(t, projected3a)),
           React.createElement('div', { style: { fontSize: text.xs, color: palette.mid, marginTop: space.xs } },
-            t('vr.saeule3aKapital', { alter: parsedBezugAlter }) + ' — ' + t('vr.saeule3aDetail', { balance: fmt(saeule3aBalance), years: yearsLeft, annual: fmt(saeule3aAnnual) })
+            t('vr.saeule3aKapital', { alter: parsedBezugAlter }) + ' — ' + t('vr.saeule3aDetail', { balance: fmt(saeule3aBalance), years: yearsLeft, annual: fmt(saeule3aJahr) })
           ),
+          saeule3aGekappt && React.createElement('div', { 'data-teil': 's3a-gekappt', style: { fontSize: text.xs, color: palette.skyDeep, marginTop: '2px', lineHeight: 1.5 } },
+            t('vr.saeule3aGekappt', { max: fmt(saeule3aGrenze) })),
           ahvResult && bvgResult && bvgResult.versichert && React.createElement('div', { style: { marginTop: space.sm + 'px', fontWeight: weight.semi, fontSize: text.sm } },
-            t('vr.totalMitSaeule3a') + ': CHF ' + fmt(ahvResult.monatsrente + bvgResult.monatsrente) + '/' + t('vr.monat') + ' + CHF ' + fmt(projected3a) + ' ' + t('vr.saeule3a')
+            t('vr.totalMitSaeule3a') + ': ' + betrag(ahvResult.monatsrente + bvgResult.monatsrente) + '/' + t('vr.monat') + ' + ' + betrag(projected3a) + ' ' + t('vr.saeule3a')
           )
         );
       })()
@@ -913,7 +1002,7 @@ export const VorsorgeRechner = ({ palette, t, data, onNavigate, onUpdateData }) 
   const angabenJeReiter = {
     bvg: React.createElement('div', { style: { ...s.section, display: 'flex', gap: space.md, flexWrap: 'wrap' } },
         field(t('vr.bvgGuthaben'), bvgGuthaben, setBvgGuthaben, { placeholder: '0', sublabel: t('vr.bvgGuthabenHint') }),
-        field(t('vr.umwandlungssatzEigen'), bvgUmwandlung, setBvgUmwandlung, { placeholder: '6.8', sublabel: t('vr.umwandlungssatzHint'), width: '110px', min: 1, max: 10 })
+        field(t('vr.umwandlungssatzEigen'), bvgUmwandlung, setBvgUmwandlung, { sublabel: t('vr.umwandlungssatzHint'), width: '110px', min: 1, max: 10 })
       ),
     zukunft: React.createElement('div', { style: s.section },
         React.createElement('div', { style: s.row },
@@ -953,7 +1042,9 @@ export const VorsorgeRechner = ({ palette, t, data, onNavigate, onUpdateData }) 
           ? React.createElement('div', { style: { display: 'flex', alignItems: 'baseline', gap: space.xs + 'px', flexWrap: 'wrap' } },
               React.createElement('span', { style: { color: palette.sage } }, hinweisZeichen('check', 10)),
               React.createElement('span', { style: { fontSize: text.sm, color: palette.text, lineHeight: 1.5 } },
-                t('vr.zukunftIkAktiv', { jahre: ikResult.beitragsjahre, eink: fmt(ikResult.durchschnittlichesJahreseinkommen) }))
+                t('vr.zukunftIkAktiv', { jahre: ikResult.beitragsjahre, eink: fmt(ikResult.durchschnittlichesJahreseinkommen) }),
+                // Mit Hochrechnung (B-17) zusätzlich die Werte, mit denen das Bild wirklich rechnet.
+                ikHoch && ikHoch.zukunftsJahre > 0 ? ' ' + t('vr.zukunftIkHochgerechnet', { jahre: ikHoch.beitragsjahreReferenzalter, eink: fmt(ikHoch.durchschnittlichesJahreseinkommen) }) : null)
             )
           : React.createElement('div', { style: { fontSize: text.sm, color: palette.mid, lineHeight: 1.5 } }, t('vr.zukunftIkInaktiv')),
         React.createElement('div', { style: { display: 'flex', gap: space.md + 'px', flexWrap: 'wrap', marginTop: space.sm + 'px' } },
@@ -1035,21 +1126,21 @@ export const VorsorgeRechner = ({ palette, t, data, onNavigate, onUpdateData }) 
             return React.createElement('div', { 'aria-live': 'polite', style: { ...s.section, marginTop: space.sm + 'px' } },
               React.createElement('div', { style: s.label }, t('vr.kbOnCapital', { betrag: fmt(kapital) })),
               React.createElement('div', { style: { fontSize: text.lg, fontWeight: weight.bold, color: palette.text, marginTop: space.xs + 'px' } },
-                'CHF ' + fmt(einzel.total) + ' (' + t('vr.kbEffective', { pct: einzel.effektiverSatz }) + ')'),
+                betragText(t, einzel.total, {}, '', ' (' + t('vr.kbEffective', { pct: einzel.effektiverSatz }) + ')')),
               React.createElement('div', { style: { fontSize: text.xs, color: palette.mid, marginTop: '2px' } },
-                t('vr.kbFederal') + ' CHF ' + fmt(einzel.bund) + ' · ' + t('vr.kbCantonal') + ' CHF ' + fmt(einzel.kantonGemeinde) + ' (' + einzel.hauptort + ')'),
+                t('vr.kbFederal') + ' ' + betrag(einzel.bund) + ' · ' + t('vr.kbCantonal') + ' ' + betrag(einzel.kantonGemeinde) + ' (' + einzel.hauptort + ')'),
               React.createElement('div', { style: { marginTop: space.xs + 'px', fontWeight: weight.semi, color: palette.sageDeep } },
-                t('vr.kbNet') + ': CHF ' + fmt(einzel.netto))
+                t('vr.kbNet') + ': ' + betrag(einzel.netto))
             );
           }
           return React.createElement('div', { 'aria-live': 'polite', style: { ...s.section, marginTop: space.sm + 'px' } },
             React.createElement('div', { style: s.label }, t('vr.kbOnCapital', { betrag: fmt(kapital) })),
             React.createElement('div', { style: { fontSize: text.lg, fontWeight: weight.bold, color: palette.text, marginTop: space.xs + 'px' } },
-              'CHF ' + fmt(bandbreite.minTotal) + ' – ' + fmt(bandbreite.maxTotal)),
+              betragText(t, [bandbreite.minTotal, bandbreite.maxTotal])),
             React.createElement('div', { style: { fontSize: text.xs, color: palette.mid, marginTop: '2px' } },
               t('vr.kbRange', { minK: bandbreite.minHauptort, maxK: bandbreite.maxHauptort })),
             React.createElement('div', { style: { fontSize: text.xs, color: palette.mid, marginTop: space.xs + 'px' } },
-              t('vr.kbFederal') + ' CHF ' + fmt(einzel.bund) + ' (' + t('vr.kbExact') + ')'),
+              t('vr.kbFederal') + ' ' + betrag(einzel.bund) + ' (' + t('vr.kbExact') + ')'),
             React.createElement('div', { style: { fontSize: text.xs, color: palette.skyDeep, marginTop: space.xs + 'px', lineHeight: 1.5 } }, t('vr.kbPickCanton'))
           );
         })(),
@@ -1068,6 +1159,8 @@ export const VorsorgeRechner = ({ palette, t, data, onNavigate, onUpdateData }) 
         ),
 
         // Disclaimer + amtlicher Rechner
+        // Kapitel 4, P9: Sperre nach einem Einkauf (BVG Art. 79b Abs. 3), gehört neben den Steuervergleich.
+        React.createElement('div', { 'data-teil': 'kb-einkauf', style: { fontSize: text.xs, color: palette.skyDeep, marginTop: space.sm + 'px', lineHeight: 1.5 } }, t('vr.kbEinkaufSperre')),
         React.createElement('div', { style: { fontSize: text.xs, color: palette.mid, marginTop: space.sm + 'px', lineHeight: 1.5 } }, t('vr.kbDisclaimer')),
         React.createElement(ExternerLink, { t, href: 'https://swisstaxcalculator.estv.admin.ch/', style: { ...s.intlLink, display: 'inline-block', marginTop: space.xs + 'px' } }, t('vr.kbOfficialLink')),
         React.createElement('div', { style: s.source }, renderSource(t('vr.kbSource'), null, t))
