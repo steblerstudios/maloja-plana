@@ -26,7 +26,7 @@ Browser der Nutzerin, nicht auf einem Server.
 | Laufzeit-Abhängigkeiten | **drei**: `react`, `react-dom`, `three` (3D-Baum) |
 | Entwicklungs-Abhängigkeiten | 12, darunter `vitest`, `eslint`, `size-limit`, **Capacitor** (iOS-Hülle) |
 | Sprachen | **fünf**: de · en · fr · it · rm (`src/i18n/`) |
-| Tests | **134 Testdateien** (`npm test`, vitest) |
+| Tests | **637 Testdateien** (`npm test`, vitest; nachgemessen 21.12.2026 mit `git ls-files \| grep -c "\.test\.[jt]sx\?$"`) |
 
 ```bash
 npm run dev      # Vite-Entwicklungsserver
@@ -160,7 +160,7 @@ Was aus jenem Dokument weiterhin trägt, steht hier:
 
 ### Vor dem Deploy
 
-- [ ] `npm test` grün (134 Testdateien)
+- [ ] `npm test` grün (alle Testdateien)
 - [ ] `npm run lint` ohne Befund
 - [ ] `npm run size` innerhalb der Grenze
 - [ ] **i18n-Parität**: neue Texte in allen fünf Sprachen, nicht nur in `de.js`

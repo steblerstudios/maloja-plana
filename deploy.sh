@@ -128,6 +128,15 @@ fi
 
 command -v lftp >/dev/null 2>&1 || { echo "✗ lftp fehlt — installieren mit:  brew install lftp"; exit 1; }
 
+# Host-Schlüssel nur bekannt annehmen, nie ungeprüft (sonst Man-in-the-Middle möglich).
+# lftp läuft unten mit sftp:auto-confirm no: unbekannter oder geänderter Schlüssel = Abbruch.
+if ! ssh-keygen -F "${SFTP_HOST}" >/dev/null 2>&1; then
+  echo "✗ Host-Schlüssel für ${SFTP_HOST} fehlt in ~/.ssh/known_hosts."
+  echo "  Einmalig:  ssh-keyscan ${SFTP_HOST} >> ~/.ssh/known_hosts"
+  echo "  Dann den Fingerabdruck (ssh-keygen -lF ${SFTP_HOST}) mit dem Infomaniak-Panel vergleichen."
+  exit 1
+fi
+
 if [ -z "${SFTP_PASSWORD:-}" ]; then
   read -r -s -p "SFTP-Passwort für ${SFTP_USER}@${SFTP_HOST}: " SFTP_PASSWORD
   echo
@@ -280,7 +289,7 @@ if [ "${SKIP_BACKUP:-0}" != "1" ] && [ "$STAGE" != "1" ]; then
   # zu Recht, und die Zeile unten sagt, wie viele Dateien schon da waren.
   BACKUP_FEHLER=""
   if ! LFTP_PASSWORD="${SFTP_PASSWORD}" lftp -u "${SFTP_USER}" --env-password "sftp://${SFTP_HOST}" \
-      -e "set sftp:auto-confirm yes; set net:timeout 15; set net:max-retries 2; set net:reconnect-interval-base 5; mirror --verbose --exclude-glob .ftpquota \"${REMOTE_DIR}\" \"${BACKUP_DIR}\"; bye"; then
+      -e "set sftp:auto-confirm no; set net:timeout 15; set net:max-retries 2; set net:reconnect-interval-base 5; mirror --verbose --exclude-glob .ftpquota \"${REMOTE_DIR}\" \"${BACKUP_DIR}\"; bye"; then
     BACKUP_FEHLER="lftp hat das Spiegeln mit Fehler beendet (Login? Netz? Timeout? REMOTE_DIR?)"
   elif [ -z "$(find "$BACKUP_DIR" -type f -print -quit 2>/dev/null)" ]; then
     # Exit 0 von lftp heisst nur „Befehl lief durch" — nicht „es kam etwas an".
@@ -340,7 +349,7 @@ fi
 echo "→ Upload via SFTP nach ${SFTP_HOST}  (${ENV_NAME})…"
 # Passwort via Umgebungsvariable (siehe Backup-Schritt) — sonderzeichensicher.
 LFTP_PASSWORD="${SFTP_PASSWORD}" lftp -u "${SFTP_USER}" --env-password "sftp://${SFTP_HOST}" \
-  -e "set sftp:auto-confirm yes; set net:max-retries 3; set net:timeout 20; set net:reconnect-interval-base 5; set mirror:parallel-transfer-count 4; mirror -R --verbose ./dist/ \"${TARGET_DIR}\"; bye"
+  -e "set sftp:auto-confirm no; set net:max-retries 3; set net:timeout 20; set net:reconnect-interval-base 5; set mirror:parallel-transfer-count 4; mirror -R --verbose ./dist/ \"${TARGET_DIR}\"; bye"
 
 # ─── Verwaiste Build-Dateien auf dem Server entfernen ────────────────────────
 # Vite vergibt inhaltsbasierte Namen (index-<hash>.js). Der Upload oben läuft
@@ -361,7 +370,7 @@ LFTP_PASSWORD="${SFTP_PASSWORD}" lftp -u "${SFTP_USER}" --env-password "sftp://$
 if [ "$STAGE" != "1" ]; then
   echo "→ Verwaiste Build-Dateien in app/assets/ entfernen…"
   LFTP_PASSWORD="${SFTP_PASSWORD}" lftp -u "${SFTP_USER}" --env-password "sftp://${SFTP_HOST}" \
-    -e "set sftp:auto-confirm yes; set net:max-retries 3; set net:timeout 20; mirror -R --delete --verbose ./dist/app/assets/ \"${TARGET_DIR%/}/app/assets\"; bye" \
+    -e "set sftp:auto-confirm no; set net:max-retries 3; set net:timeout 20; mirror -R --delete --verbose ./dist/app/assets/ \"${TARGET_DIR%/}/app/assets\"; bye" \
     || echo "  ⚠️ Aufräumen fehlgeschlagen — der Deploy selbst ist durch."
 fi
 

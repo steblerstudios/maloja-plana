@@ -1,8 +1,8 @@
 # SESSION START — zuerst lesen
 
-> Die **objektive, repo-interne Wahrheit** über den aktuellen Stand. Am Sitzungs-Ende
-> aktualisieren (via `/session-close`). Bei Widerspruch zu anderen Docs gilt
-> **diese** Datei. Persönliche Session-Historie/Ideen → Claude-Memory, nicht hierher.
+> Der repo-interne Übergabe-Stand. Am Sitzungs-Ende
+> aktualisieren (via `/session-close`). Bei Widerspruch gilt **der Code**, nicht ein
+> Dokument (wie in `PROMPT.md`); veraltete Angaben hier gehören korrigiert. Persönliche Session-Historie/Ideen → Claude-Memory, nicht hierher.
 >
 > Boot: `npm run dev` (Port 5174, via `.claude/launch.json`). Deploy: `bash deploy.sh`
 > von `main` (nur Stebler Studios). Verifizieren live: Footer-Version + Bundle-Hash greppen.
