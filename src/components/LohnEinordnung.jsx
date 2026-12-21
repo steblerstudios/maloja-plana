@@ -152,6 +152,9 @@ export const LohnMindestlohnZeilen = ({ palette, t, state }) => {
       style: { fontSize: text.xs, color: mlBreached ? palette.roseDeep : palette.mid, marginTop: space.xs + 'px', lineHeight: leading.normal },
     },
       t('lohnEinordnung.mindestlohnLine', { amount: zahl(mindestlohn.monatVollzeit), stunde: zahl(mindestlohn.chfStunde, { stellen: 2 }), jahr: mindestlohn.jahr }),
+      // Tessin: gestufter Satz — sonst stünde der tiefste Satz da, als wäre er der Mindestlohn aller Branchen
+      // (Befund swiss-precision-pruefer 17.12.2026).
+      mindestlohn.obergrenze ? ' ' + t('lohnEinordnung.mindestlohnBranche', { obergrenze: zahl(mindestlohn.obergrenze, { stellen: 2 }) }) : '',
       mlBreached ? ' ' + t('lohnEinordnung.mindestlohnBreachedLine') + ' ' + t('lohnCheck.ausnahmen') : '',
       // Qualifiziert konform: Basislohn unter dem vollen, aber über dem reduzierten Boden —
       // gesetzeskonform, SOFERN der 13. angerechnet wird (in BS nur anteilig-monatlich).
