@@ -66,6 +66,9 @@ const WERKZEUG_IN_DER_APP = {
   'ahv-pensionierung': 'pensionierung',
   // Vorsorge (07.12.2026): der Vorsorge-Rechner (AHV, Pensionskasse, Säule 3a, Kapitalsteuer).
   'drei-saeulen': 'vorsorge',
+  // Gesundheit (06.12.2026): der Ablauf «Unfall oder Krankheit». Knöpfe je Teil (kvg, iv) folgen mit
+  // der eigenen Aufgabe «Erklärseiten: Knöpfe je Teil in die App».
+  'krank-oder-verunfallt': 'unfallkrankheit',
   'kantone-im-vergleich': 'praemien',
   // E-A (Wege durch Maloja, 07.11.2026): dieselben Daten wie Kantone im Vergleich, erste Karte ist die Prämie.
   // Politsystem bleibt bei der Startseite: kein Werkzeug rechnet Politik.
@@ -259,8 +262,11 @@ function seiteBauen(seite, sprache) {
   // Seiten zu reinem Bundesrecht (EL, ALV, AHV) tragen einen eigenen Hinweis: dort gelten Fristen und
   // Altersgrenzen überall gleich (Rechtsprüfung 16.11.2026). Das Merkmal steht nur im deutschen Original.
   const bund = !!(SEITEN.find((s) => s.pfad === seite.pfad) || {}).bundesrecht;
-  const kurzhinweis = bund ? R.kurzhinweisBund : R.kurzhinweis;
-  const vorbehalt = bund ? R.vorbehaltBund : R.vorbehalt;
+  // Feste Sätze aus dem Gesetz (`saetze`, 06.12.2026): steht nur im deutschen Original, die Übersetzungen
+  // haben das Feld nicht und behalten den Bundesrecht-Hinweis.
+  const saetze = seite.saetze;
+  const kurzhinweis = saetze ? R.kurzhinweisSaetze : bund ? R.kurzhinweisBund : R.kurzhinweis;
+  const vorbehalt = saetze ? R.vorbehaltSaetze : bund ? R.vorbehaltBund : R.vorbehalt;
   // Seiten-Datum vor dem gemeinsamen; ohne Freigabe der Sprache gar keins.
   const geprueft = pruefdatum(seite, sprache);
   const andere = inhalt.seiten.filter((s) => s.pfad !== seite.pfad);
@@ -370,7 +376,8 @@ function seiteBauen(seite, sprache) {
 ${hinweisOben(sprache)}      <h1>${esc(seite.titel)}</h1>
       <p class="vorspann">${seite.vorspann}</p>
 ${istErklaerseite ? `      <p class="hinweis">${esc(kurzhinweis)}${geprueft
-        ? `<br>\n      <strong class="stand">${esc(R.geprueftLabel)}: ${esc(geprueft)}.</strong>` : ''}</p>` : ''}
+        ? `<br>\n      <strong class="stand">${esc(R.geprueftLabel)}: ${esc(geprueft)}.</strong>` : ''}${saetze
+        ? `<br>\n      <strong class="stand">${esc(R.saetzeStandLabel)}:</strong> ${esc(saetze.stand)}.` : ''}</p>` : ''}
 
 ${abschnitte}${kantonsBlock}
 
