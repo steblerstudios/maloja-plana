@@ -253,6 +253,25 @@ describe('ahvRechner', () => {
           expect(r.erziehungsgutschrift).toBe(515); // 3 × 45 360 ÷ 3 ÷ 44 ÷ 2 = 515.45
         });
 
+        it('verheiratet, Ehepartner betreut mit: beide Hälften kommen zurück, also 1 ÷ Anzahl', () => {
+          // zu zweit: je ½; jede Hälfte wird hälftig geteilt → ¼ + ¼ = ½ auf dem eigenen Konto
+          const r = berechneAltersrente({ ...basis, betreuungsjahre: 4, betreuendeAnzahl: 2, verheiratet: true, partnerBetreutMit: true });
+          expect(r.erziehungsgutschrift).toBe(2062); // 4 × 45 360 ÷ 2 ÷ 44 = 2061.8
+          expect(r.partnerBetreutMit).toBe(true);
+          const ohne = berechneAltersrente({ ...basis, betreuungsjahre: 4, betreuendeAnzahl: 2, verheiratet: true });
+          expect(ohne.erziehungsgutschrift).toBe(1031); // ½ ÷ 2 = ¼
+        });
+
+        it('Ehepartner betreut mit: Erziehungsjahre bleiben hälftig', () => {
+          const r = berechneAltersrente({ ...basis, erziehungsjahre: 10, betreuungsjahre: 4, betreuendeAnzahl: 2, verheiratet: true, partnerBetreutMit: true });
+          expect(r.erziehungsgutschrift).toBe(7216); // (10 + 4 ÷ 2 × 2) × 45 360 ÷ 44 ÷ 2 = 7216.4
+        });
+
+        it('Schalter wirkt nur bei Ehe-Teilung und mindestens zwei Betreuenden', () => {
+          expect(berechneAltersrente({ ...basis, betreuungsjahre: 4, betreuendeAnzahl: 2, partnerBetreutMit: true }).erziehungsgutschrift).toBe(2062);
+          expect(berechneAltersrente({ ...basis, betreuungsjahre: 4, verheiratet: true, partnerBetreutMit: true }).erziehungsgutschrift).toBe(2062);
+        });
+
         it('teilt nur die Betreuung, nicht die Erziehung', () => {
           const r = berechneAltersrente({ ...basis, erziehungsjahre: 10, betreuungsjahre: 4, betreuendeAnzahl: 2 });
           expect(r.erziehungsgutschrift).toBe(12371); // (10 + 4 ÷ 2) × 45 360 ÷ 44 = 12370.9

@@ -86,6 +86,8 @@ export const VorsorgeRechner = ({ palette, t, data, onNavigate, onUpdateData }) 
   const [betreuungsjahre, setBetreuungsjahre] = useState('');
   // Betreuen mehrere Personen dieselbe Person, teilen sie die Gutschrift zu gleichen Teilen (AHVV Art. 52i).
   const [betreuendeAnzahl, setBetreuendeAnzahl] = useState('');
+  // Betreut die Ehepartnerin oder der Ehepartner mit, wird der eigene Anteil nicht nochmals halbiert (ahvRechner.js).
+  const [partnerBetreutMit, setPartnerBetreutMit] = useState(false);
   const [bezugAlter, setBezugAlter] = useState(() => String(refAlterJahre));
   const [ruecktrittDragging, setRuecktrittDragging] = useState(false);  // Zukunft-Graph: Handle wird gerade gezogen → Live-Tooltip
   const [verheiratet, setVerheiratet] = useState(giltAlsVerheiratet(data.basis?.maritalStatus));
@@ -241,13 +243,14 @@ export const VorsorgeRechner = ({ palette, t, data, onNavigate, onUpdateData }) 
       erziehungsjahre: erz,
       betreuungsjahre: betr,
       betreuendeAnzahl: parsedBetreuendeAnzahl,
+      partnerBetreutMit,
       bezugAlter: ahvBezugAlter,
       verheiratet,
       gutschriftTeilen,
       einkommenPartner: Number(einkommenPartner) || 0,
       beitragsjahreReferenzalter: ikResult ? ikReferenzalterJahre : beitragsjahreReferenzalter,
     });
-  }, [ikResult, ikEinkommen, ikBeitragsjahreBeiBezug, ikReferenzalterJahre, ikErziehung, ikBetreuung, parsedEinkommen, parsedBeitragsjahre, beitragsjahreReferenzalter, erziehungsjahre, betreuungsjahre, parsedBetreuendeAnzahl, ahvBezugAlter, verheiratet, gutschriftTeilen, einkommenPartner, birthYear, birthMonth, data.basis?.gender]);
+  }, [ikResult, ikEinkommen, ikBeitragsjahreBeiBezug, ikReferenzalterJahre, ikErziehung, ikBetreuung, parsedEinkommen, parsedBeitragsjahre, beitragsjahreReferenzalter, erziehungsjahre, betreuungsjahre, parsedBetreuendeAnzahl, partnerBetreutMit, ahvBezugAlter, verheiratet, gutschriftTeilen, einkommenPartner, birthYear, birthMonth, data.basis?.gender]);
 
   const vorbezugVergleich = useMemo(() => {
     // Mit IK (hochgerechnet) dieselben Werte wie im AHV-Block (Fachprüfung B-17, 10.11.2026).
@@ -327,13 +330,14 @@ export const VorsorgeRechner = ({ palette, t, data, onNavigate, onUpdateData }) 
       erziehungsjahre: mitIkImBild ? ikErziehung : (Number(erziehungsjahre) || 0),
       betreuungsjahre: mitIkImBild ? ikBetreuung : (Number(betreuungsjahre) || 0),
       betreuendeAnzahl: parsedBetreuendeAnzahl,
+      partnerBetreutMit,
       bezugAlter: ahvBezugImBild,
       verheiratet,
       gutschriftTeilen,
       einkommenPartner: Number(einkommenPartner) || 0,
       beitragsjahreReferenzalter: mitIkImBild ? ikReferenzalterJahre : beitragsjahreReferenzalter,
     });
-  }, [einkommenImBild, beitragsjahreImBild, mitIkImBild, ikErziehung, ikBetreuung, ikReferenzalterJahre, beitragsjahreReferenzalter, ahvBezugImBild, erziehungsjahre, betreuungsjahre, parsedBetreuendeAnzahl, verheiratet, gutschriftTeilen, einkommenPartner, birthYear, birthMonth, data.basis?.gender]);
+  }, [einkommenImBild, beitragsjahreImBild, mitIkImBild, ikErziehung, ikBetreuung, ikReferenzalterJahre, beitragsjahreReferenzalter, ahvBezugImBild, erziehungsjahre, betreuungsjahre, parsedBetreuendeAnzahl, partnerBetreutMit, verheiratet, gutschriftTeilen, einkommenPartner, birthYear, birthMonth, data.basis?.gender]);
 
   // Heutige AHV-Anwartschaft für den Startpunkt der AHV-Fläche im Zukunftsbild: nur die Jahre
   // bis heute (IK-Historie oder höchstens Alter − 21), Bezug im Referenzalter. Seit leere
@@ -354,6 +358,7 @@ export const VorsorgeRechner = ({ palette, t, data, onNavigate, onUpdateData }) 
       erziehungsjahre: ikResult ? ikResult.erziehungsjahre : (Number(erziehungsjahre) || 0),
       betreuungsjahre: ikResult ? ikResult.betreuungsjahre : (Number(betreuungsjahre) || 0),
       betreuendeAnzahl: parsedBetreuendeAnzahl,
+      partnerBetreutMit,
       verheiratet,
       gutschriftTeilen,
       einkommenPartner: Number(einkommenPartner) || 0,
@@ -595,6 +600,13 @@ export const VorsorgeRechner = ({ palette, t, data, onNavigate, onUpdateData }) 
         field(t('vr.betreuungsjahre'), betreuungsjahre, setBetreuungsjahre, { placeholder: '0', width: '80px', sublabel: t('vr.betreuungsjahreHint') }),
         (Number(betreuungsjahre) > 0 || (ikResult && ikResult.betreuungsjahre > 0)) &&
           field(t('vr.betreuendeAnzahl'), betreuendeAnzahl, setBetreuendeAnzahl, { placeholder: '1', width: '80px', min: 1, max: 9, sublabel: t('vr.betreuendeAnzahlHint') }),
+        (Number(betreuungsjahre) > 0 || (ikResult && ikResult.betreuungsjahre > 0)) && gutschriftTeilen && parsedBetreuendeAnzahl > 1 &&
+          React.createElement(Einzelwahl, {
+            palette, id: 'vr-partner-betreut-mit',
+            label: t('vr.partnerBetreutMit'), hinweis: t('vr.partnerBetreutMitHint'),
+            optionen: [{ wert: false, label: t('common.no') }, { wert: true, label: t('common.yes') }],
+            wert: partnerBetreutMit, onWahl: setPartnerBetreutMit,
+          }),
         React.createElement(Einzelwahl, {
           palette, id: 'vr-verheiratet',
           label: React.createElement(React.Fragment, null, t('vr.verheiratet'), verheiratet && React.createElement('span', { style: { marginLeft: '8px', verticalAlign: '-2px', display: 'inline-block' } }, React.createElement(TwoRingsIcon, { size: 15, color: palette.sage }))),
