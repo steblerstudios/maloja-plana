@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maloja · Füllung, Ecken, Bewegung — Varianten 21.12.2026</title>
+<style>
+  @font-face { font-family: 'Lexend'; font-weight: 400; src: url('../../public/fonts/lexend-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Lexend'; font-weight: 500; src: url('../../public/fonts/lexend-latin-500-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Hanken Grotesk'; font-weight: 700; src: url('../../public/fonts/hanken-grotesk-latin-700-normal.woff2') format('woff2'); }
+  :root { --ease-heute: cubic-bezier(0.4, 0, 0.2, 1); --ease-ruhig: cubic-bezier(0.2, 0.7, 0.3, 1);
+    /* kritisch gedämpfte Feder (kein Nachschwingen), als linear() angenähert */
+    --feder: linear(0, 0.13 6%, 0.42 16%, 0.69 28%, 0.85 40%, 0.94 53%, 0.98 66%, 1); }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Lexend', -apple-system, sans-serif; background: #E9E8E5; color: #24262A; line-height: 1.5; }
+  main { max-width: 1240px; margin: 0 auto; padding: 32px 24px 64px; }
+  h1, h2, h3 { font-family: 'Hanken Grotesk', -apple-system, sans-serif; margin: 0; }
+  h1 { font-size: 28px; } h2 { font-size: 23px; margin: 48px 0 8px; } h3 { font-size: 16px; }
+  .lead { max-width: 70ch; color: #5E6167; }
+  .reihe { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+  @media (max-width: 980px) { .reihe { grid-template-columns: 1fr; } }
+  .variante { background: #FAFAF8; border: 1px solid #DCDAD6; border-radius: 16px; padding: 16px; }
+  .variante.empf { outline: 2px solid #7A5F30; outline-offset: 2px; }
+  .marke { display: inline-block; font-size: 13px; padding: 2px 8px; border-radius: 9999px; background: #7A5F30; color: #fff; margin-left: 6px; vertical-align: 2px; }
+  .notiz { font-size: 13px; color: #5E6167; margin: 8px 0 0; }
+  .notiz b { color: #24262A; }
+  .bruch { font-size: 13px; color: #8A4A4A; margin: 6px 0 0; }
+  .ok { color: #3E5449; }
+  .bühnen { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .bühne { border-radius: 12px; padding: 12px; }
+  .hell { background: #F2F2F0; --surf: #FAFAF8; --rand: #DCDAD6; --text: #24262A; --mid: #5E6167; }
+  .dunkel { background: #22211F; --surf: #2B2A26; --rand: #423F39; --text: #E6E3DC; --mid: #A3A7AD; }
+  .modus { font-size: 13px; color: var(--mid); margin-bottom: 8px; }
+
+  /* Kachel (Instrument der Übersicht) */
+  .kachel { background: var(--surf); border: 1px solid var(--rand); border-radius: var(--r-karte, 16px);
+    padding: 16px 12px; text-align: center; margin-bottom: 8px; position: relative; overflow: hidden; }
+  .kachel .zahl { font-family: 'Hanken Grotesk', -apple-system, sans-serif; font-size: 23px; color: var(--text); line-height: 1.2; }
+  .kachel .zahl small { font-family: 'Lexend', -apple-system, sans-serif; font-size: 13px; font-weight: 400; }
+  .kachel .satz { font-size: 13px; color: var(--mid); }
+  .kachel svg { display: block; margin: 0 auto 6px; }
+  /* Kapitel-Abschnitt (Karte mit Oberkante, Stand 21.12.) */
+  .abschnitt { background: var(--surf); border: 1px solid var(--rand); border-top: 3px solid var(--k); border-radius: var(--r-karte, 16px); padding: 12px; }
+  .abschnitt h4 { margin: 0 0 4px; font-size: 15px; color: var(--text); font-weight: 500; }
+  .abschnitt p { margin: 0; font-size: 13px; color: var(--mid); }
+  .abschnitt .knopf { margin-top: 10px; display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px;
+    border: 1px solid var(--rand); border-radius: var(--r-knopf, 10px); font-size: 13px; color: var(--text); background: transparent; }
+
+  /* Füllung A · Hauch */
+  .fA .kachel { background: var(--hauch); border-color: transparent; }
+  /* Füllung B · Kopf in Farbe */
+  .fB .kachel { padding-top: 0; }
+  .fB .kachel .kopf { margin: 0 -12px 10px; padding: 10px 0 6px; background: var(--hauch2); border-bottom: 1px solid var(--rand); }
+  /* Füllung C · Voll */
+  .fC .kachel { background: var(--voll); border-color: transparent; }
+  .fC .kachel .zahl, .fC .kachel .satz { color: #FFFFFF; }
+
+  /* Ecken */
+  .eA { --r-karte: 16px; --r-knopf: 10px; --r-blatt: 24px; }
+  .eB { --r-karte: 20px; --r-knopf: 12px; --r-blatt: 28px; }
+  .eC { --r-karte: 12px; --r-knopf: 8px;  --r-blatt: 16px; }
+  .rund { corner-shape: round; }
+  @supports (corner-shape: squircle) { .eB .kachel, .eB .abschnitt, .eB .knopf, .eB .blatt { corner-shape: squircle; } }
+  .blatt { border-radius: var(--r-blatt); background: var(--surf); border: 1px solid var(--rand); padding: 10px; }
+  .masse { font-size: 13px; color: var(--mid); margin-top: 8px; font-variant-numeric: tabular-nums; }
+
+  /* Bewegung */
+  .spiel { margin-top: 12px; }
+  .spiel button { font: inherit; font-size: 13px; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #808286; background: #FAFAF8; color: #24262A; cursor: pointer; }
+  .feld { height: 190px; overflow: hidden; margin-top: 8px; border-radius: 12px; background: #F2F2F0; padding: 12px; position: relative; }
+  .feld .kachel { opacity: 0; transform: translateY(8px); }
+  .feld.laeuft .kachel { opacity: 1; transform: none; }
+  .mA .feld .kachel { transition: opacity 400ms var(--ease-heute), transform 400ms var(--ease-heute); }
+  .mB .feld .kachel, .mC .feld .kachel { transition: opacity 400ms var(--ease-ruhig), transform 500ms var(--feder); }
+  .mB .feld.laeuft .kachel:nth-child(2), .mC .feld.laeuft .kachel:nth-child(2) { transition-delay: 60ms; }
+  .mB .kachel:active, .mC .kachel:active { transform: scale(0.98); transition: transform 150ms var(--ease-ruhig); }
+  .korn { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #E3CB8E; opacity: 0; pointer-events: none; }
+  .feld.laeuft .korn { animation: korn 600ms var(--ease-ruhig) 300ms both; }
+  @keyframes korn { 0% { opacity: 0; transform: translateY(0); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(var(--fall, 24px)); } }
+  @media (prefers-reduced-motion: reduce) { .feld .kachel { transition: none !important; } .korn { display: none; } }
+
+  table { border-collapse: collapse; font-size: 13px; margin-top: 12px; width: 100%; background: #FAFAF8; border-radius: 12px; overflow: hidden; }
+  th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid #DCDAD6; font-variant-numeric: tabular-nums; }
+  th { font-weight: 500; background: #ECECEA; }
+  .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 6px; border: 1px solid rgba(0,0,0,.1); }
+  footer { margin-top: 48px; font-size: 13px; color: #5E6167; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Füllung, Ecken, Bewegung — drei Fragen, je drei Varianten</h1>
+  <p class="lead">Skizze vom 21.12.2026, aufbauend auf dem Feedback-Durchgang (getönter Kapitelkopf, Abschnitte als Karten mit Oberkante). Echte App-Farben: Granit hell <code>#F2F2F0</code>/<code>#FAFAF8</code>, dunkel <code>#22211F</code>/<code>#2B2A26</code>, Kapitelfarben aus <code>lebensbereiche.js</code>. Gezeigt an zwei Kacheln der Übersicht (Finanzen, Versicherungen) und einem Abschnitt im Kapitel. Die goldumrandete Variante ist meine Empfehlung. Kontraste nachgerechnet (WCAG 2.1, Tabelle unten).</p>
+
+  <!-- ───────────── 1 · Füllung ───────────── -->
+  <h2>1 · Wie sind die Kacheln gefüllt?</h2>
+  <p class="lead">Heute: alle Kacheln gleich, Papier mit Haarlinie. Die Kapitelfarbe steht nur im Bild und im Balken. Apple (Health, Fitness) gibt jeder Kategorie ihre Farbe als Fläche; die Frage ist, wie viel davon zu «ruhig» passt.</p>
+  <div class="reihe">
+    <section class="variante empf fA">
+      <h3>A · Hauch <span class="marke">Empfehlung</span></h3>
+      <div class="bühnen">
+        <div class="bühne hell"><div class="modus">Hell</div>
+          <div class="kachel" style="--hauch:#F6F3ED"><svg width="34" height="24"><rect x="2" y="4" width="28" height="16" rx="3" fill="none" stroke="#C4A870" stroke-width="2"/><rect x="4" y="12" width="16" height="6" fill="#C4A870"/></svg><div class="zahl">4.4 <small>Monate</small></div><div class="satz">So lange reicht Ihr Notgroschen</div></div>
+          <div class="kachel" style="--hauch:#EFF2F2"><svg width="28" height="26"><path d="M14 2 L26 7 V14 C26 20 20 24 14 25 C8 24 2 20 2 14 V7 Z" fill="#6E90B0"/></svg><div class="zahl">8/8</div><div class="satz">So viel Ihrer Absicherung ist eingetragen</div></div>
+        </div>
+        <div class="bühne dunkel"><div class="modus">Dunkel</div>
+          <div class="kachel" style="--hauch:#3F3B31"><svg width="34" height="24"><rect x="2" y="4" width="28" height="16" rx="3" fill="none" stroke="#D2B77E" stroke-width="2"/><rect x="4" y="12" width="16" height="6" fill="#D2B77E"/></svg><div class="zahl">4.4 <small>Monate</small></div><div class="satz">So lange reicht Ihr Notgroschen</div></div>
+          <div class="kachel" style="--hauch:#363939"><svg width="28" height="26"><path d="M14 2 L26 7 V14 C26 20 20 24 14 25 C8 24 2 20 2 14 V7 Z" fill="#86A6C2"/></svg><div class="zahl">8/8</div><div class="satz">So viel Ihrer Absicherung ist eingetragen</div></div>
+        </div>
+      </div>
+      <p class="notiz"><b>Was:</b> die Kachel ist deckend, aber in ihre Kapitelfarbe getaucht (hell 8 %, dunkel 12 % Mischung), ohne Rand. Gleiche Kapitel sehen auf der Übersicht zusammengehörig aus.</p>
+      <p class="notiz ok">Bleibt bei Regel G (Papier, deckend, kein Glas). Text hell ≥ 13.0:1, leise ≥ 5.3:1; dunkel ≥ 8.7:1 / ≥ 4.6:1.</p>
+      <p class="bruch">Gegen Regel G als Wortlaut («getrennt wird mit einer Haarlinie»): die Haarlinie fällt weg, die Kachel trennt sich über den Ton. Fläche gegen Grund nur 1.1:1 — das ist Schmuck, keine Bedienung (1.4.11 gilt hier nicht, die Kachel trägt Schrift und Bild).</p>
+    </section>
+
+    <section class="variante fB">
+      <h3>B · Kopf in Farbe</h3>
+      <div class="bühnen">
+        <div class="bühne hell"><div class="modus">Hell</div>
+          <div class="kachel" style="--hauch2:#F0E9DC"><div class="kopf"><svg width="34" height="24"><rect x="2" y="4" width="28" height="16" rx="3" fill="none" stroke="#C4A870" stroke-width="2"/><rect x="4" y="12" width="16" height="6" fill="#C4A870"/></svg></div><div class="zahl">4.4 <small>Monate</small></div><div class="satz">So lange reicht Ihr Notgroschen</div></div>
+          <div class="kachel" style="--hauch2:#E3EAF0"><div class="kopf"><svg width="28" height="26"><path d="M14 2 L26 7 V14 C26 20 20 24 14 25 C8 24 2 20 2 14 V7 Z" fill="#6E90B0"/></svg></div><div class="zahl">8/8</div><div class="satz">So viel Ihrer Absicherung ist eingetragen</div></div>
+        </div>
+        <div class="bühne dunkel"><div class="modus">Dunkel</div>
+          <div class="kachel" style="--hauch2:#4A4434"><div class="kopf"><svg width="34" height="24"><rect x="2" y="4" width="28" height="16" rx="3" fill="none" stroke="#D2B77E" stroke-width="2"/><rect x="4" y="12" width="16" height="6" fill="#D2B77E"/></svg></div><div class="zahl">4.4 <small>Monate</small></div><div class="satz">So lange reicht Ihr Notgroschen</div></div>
+          <div class="kachel" style="--hauch2:#3A4248"><div class="kopf"><svg width="28" height="26"><path d="M14 2 L26 7 V14 C26 20 20 24 14 25 C8 24 2 20 2 14 V7 Z" fill="#86A6C2"/></svg></div><div class="zahl">8/8</div><div class="satz">So viel Ihrer Absicherung ist eingetragen</div></div>
+        </div>
+      </div>
+      <p class="notiz"><b>Was:</b> die Kachel bleibt Papier mit Haarlinie; nur das Bildfeld oben ist getönt — wie das Landschaftsband im Kapitelkopf, im Kleinen.</p>
+      <p class="notiz ok">Text steht auf dem heutigen Papier: unverändert 14.5:1 / 5.9:1 (hell), 11.2:1 / 5.9:1 (dunkel). Bricht keine Regel.</p>
+      <p class="bruch">Zwei Flächen in einer Kachel: mehr Linien, etwas unruhiger als A. Kleine Kacheln wirken «gestapelt».</p>
+    </section>
+
+    <section class="variante fC">
+      <h3>C · Voll gefüllt</h3>
+      <div class="bühnen">
+        <div class="bühne hell"><div class="modus">Hell</div>
+          <div class="kachel" style="--voll:#85734A"><svg width="34" height="24"><rect x="2" y="4" width="28" height="16" rx="3" fill="none" stroke="#fff" stroke-width="2"/><rect x="4" y="12" width="16" height="6" fill="#fff"/></svg><div class="zahl">4.4 <small>Monate</small></div><div class="satz">So lange reicht Ihr Notgroschen</div></div>
+          <div class="kachel" style="--voll:#5E7997"><svg width="28" height="26"><path d="M14 2 L26 7 V14 C26 20 20 24 14 25 C8 24 2 20 2 14 V7 Z" fill="#fff"/></svg><div class="zahl">8/8</div><div class="satz">So viel Ihrer Absicherung ist eingetragen</div></div>
+        </div>
+        <div class="bühne dunkel"><div class="modus">Dunkel</div>
+          <div class="kachel" style="--voll:#85734A"><svg width="34" height="24"><rect x="2" y="4" width="28" height="16" rx="3" fill="none" stroke="#fff" stroke-width="2"/><rect x="4" y="12" width="16" height="6" fill="#fff"/></svg><div class="zahl">4.4 <small>Monate</small></div><div class="satz">So lange reicht Ihr Notgroschen</div></div>
+          <div class="kachel" style="--voll:#5E7997"><svg width="28" height="26"><path d="M14 2 L26 7 V14 C26 20 20 24 14 25 C8 24 2 20 2 14 V7 Z" fill="#fff"/></svg><div class="zahl">8/8</div><div class="satz">So viel Ihrer Absicherung ist eingetragen</div></div>
+        </div>
+      </div>
+      <p class="notiz"><b>Was:</b> die Kachel ist ganz in der Kapitelfarbe, Schrift und Bild weiss — wie Apple Fitness oder Wallet.</p>
+      <p class="notiz">Weiss auf Finanzen-Ocker <code>#C4A870</code> hat nur 2.3:1. Damit es 4.5:1 trägt, muss das Ocker auf <code>#85734A</code> abgedunkelt werden (Wohnen <code>#697C42</code>, Versicherungen <code>#5E7997</code>, Gesundheit <code>#A56841</code>).</p>
+      <p class="bruch">Bricht §8 «Ruhige Listen statt KPI-Kacheln» und den Markenkern («aktiviert» statt beruhigt). Die Kapitelfarben verlieren ihre Identität (Ocker wird Oliv-Braun), die mehrfarbigen Instrumente (Netz-Schild) müssten einfarbig werden.</p>
+    </section>
+  </div>
+
+  <!-- ───────────── 2 · Ecken ───────────── -->
+  <h2>2 · Ecken</h2>
+  <p class="lead">Heute: Knopf 10, Karte 16, Blatt 24 (Regel C: «Ecke wächst mit der Grösse»). Apple zeichnet Ecken «kontinuierlich» (Squircle): die Rundung setzt weicher an, die Ecke wirkt weniger wie ein Kreisviertel. Im Web geht das seit Kurzem mit <code>corner-shape: squircle</code> — <b>nur in Chromium-Browsern</b>; Safari und Firefox zeigen die normale Rundung (Stand meiner Kenntnis, vor dem Bauen im Simulator prüfen). Die anderen Projekte im Studio: Karten 16–20 px (<code>--rund: 1.25rem</code>), Knöpfe als Pille.</p>
+  <div class="reihe">
+    <section class="variante eA">
+      <h3>A · Wie heute</h3>
+      <div class="bühnen">
+        <div class="bühne hell"><div class="modus">Hell</div><div class="kachel" style="--hauch:#FAFAF8"><div class="zahl">8/8</div><div class="satz">Absicherung eingetragen</div></div><div class="abschnitt" style="--k:#6E90B0"><h4>Krankenkasse</h4><p>CSS, Franchise CHF 1'500</p><span class="knopf">Bearbeiten</span></div></div>
+        <div class="bühne dunkel"><div class="modus">Dunkel</div><div class="kachel"><div class="zahl">8/8</div><div class="satz">Absicherung eingetragen</div></div><div class="abschnitt" style="--k:#86A6C2"><h4>Krankenkasse</h4><p>CSS, Franchise CHF 1'500</p><span class="knopf">Bearbeiten</span></div></div>
+      </div>
+      <p class="masse">Knopf 10 · Karte 16 · Blatt 24</p>
+      <p class="notiz ok">Nichts zu ändern, keine Wächter betroffen.</p>
+    </section>
+    <section class="variante empf eB">
+      <h3>B · Weicher, kontinuierlich <span class="marke">Empfehlung</span></h3>
+      <div class="bühnen">
+        <div class="bühne hell"><div class="modus">Hell</div><div class="kachel"><div class="zahl">8/8</div><div class="satz">Absicherung eingetragen</div></div><div class="abschnitt" style="--k:#6E90B0"><h4>Krankenkasse</h4><p>CSS, Franchise CHF 1'500</p><span class="knopf">Bearbeiten</span></div></div>
+        <div class="bühne dunkel"><div class="modus">Dunkel</div><div class="kachel"><div class="zahl">8/8</div><div class="satz">Absicherung eingetragen</div></div><div class="abschnitt" style="--k:#86A6C2"><h4>Krankenkasse</h4><p>CSS, Franchise CHF 1'500</p><span class="knopf">Bearbeiten</span></div></div>
+      </div>
+      <p class="masse">Knopf 12 · Karte 20 · Blatt 28 · Squircle, wo der Browser kann</p>
+      <p class="notiz ok">Folgt Regel C weiter (Knopf 44 hoch → ¼ ≈ 11 → 12) und Regel D (Karte 20 mit Innenteil 12 bei 8 Rand). Nahe an iOS und an den Webkunden-Seiten.</p>
+      <p class="bruch">Ändert die Tokens <code>radius.md/lg/xl</code> — Wächter <code>knopfarten.test.js</code> (KNOPF_RADIUS = 10) braucht dein Ja. Die Erklärseiten (§7f D: Karte 12) liegen dann weiter weg.</p>
+    </section>
+    <section class="variante eC">
+      <h3>C · Sachlicher, kleiner</h3>
+      <div class="bühnen">
+        <div class="bühne hell"><div class="modus">Hell</div><div class="kachel"><div class="zahl">8/8</div><div class="satz">Absicherung eingetragen</div></div><div class="abschnitt" style="--k:#6E90B0"><h4>Krankenkasse</h4><p>CSS, Franchise CHF 1'500</p><span class="knopf">Bearbeiten</span></div></div>
+        <div class="bühne dunkel"><div class="modus">Dunkel</div><div class="kachel"><div class="zahl">8/8</div><div class="satz">Absicherung eingetragen</div></div><div class="abschnitt" style="--k:#86A6C2"><h4>Krankenkasse</h4><p>CSS, Franchise CHF 1'500</p><span class="knopf">Bearbeiten</span></div></div>
+      </div>
+      <p class="masse">Knopf 8 · Karte 12 · Blatt 16</p>
+      <p class="notiz ok">Gleich wie die Erklärseiten (§7f D: Karte 12) — App und Website hätten eine Ecke.</p>
+      <p class="bruch">Weg von Apple; wirkt amtlicher, mehr «Formular». Regel C (¼ der Höhe) wird für Knöpfe unterschritten. Wächter <code>knopfarten.test.js</code> betroffen.</p>
+    </section>
+  </div>
+
+  <!-- ───────────── 3 · Bewegung ───────────── -->
+  <h2>3 · Bewegung</h2>
+  <p class="lead">Heute: eine Kurve für alles (<code>cubic-bezier(0.4, 0, 0.2, 1)</code>, die Material-Standardkurve), Zeiten 150 / 250 / 400 / 600 ms nach Regel E. Apple nutzt Federn ohne Nachschwingen: schnell los, lange weich auslaufen. «Stardust» lebt heute nur auf der Startseite (Körner, wenn ein Aufkleber sich setzt). Bei «weniger Bewegung» steht in allen drei Varianten alles sofort da.</p>
+  <div class="reihe">
+    <section class="variante mA">
+      <h3>A · Wie heute</h3>
+      <div class="spiel"><button type="button" data-spiel>Abspielen</button>
+        <div class="feld"><div class="kachel hell" style="background:#FAFAF8"><div class="zahl">4.4 <small>Monate</small></div><div class="satz">Notgroschen</div></div><div class="kachel hell" style="background:#FAFAF8"><div class="zahl">8/8</div><div class="satz">Absicherung</div></div></div></div>
+      <p class="notiz">Erscheinen 400 ms, Standardkurve, alles gleichzeitig.</p>
+      <p class="notiz ok">Keine Änderung.</p>
+    </section>
+    <section class="variante empf mB">
+      <h3>B · Ruhige Feder <span class="marke">Empfehlung</span></h3>
+      <div class="spiel"><button type="button" data-spiel>Abspielen</button>
+        <div class="feld"><div class="kachel hell" style="background:#FAFAF8"><div class="zahl">4.4 <small>Monate</small></div><div class="satz">Notgroschen</div></div><div class="kachel hell" style="background:#FAFAF8"><div class="zahl">8/8</div><div class="satz">Absicherung</div></div></div></div>
+      <p class="notiz"><b>Was:</b> eine zweite Kurve «Feder» (kritisch gedämpft, als CSS <code>linear()</code>), für Erscheinen und Aufklappen; Kacheln 60 ms versetzt; beim Antippen gibt die Kachel leicht nach (0.98). Beim Öffnen eines Kapitels gleitet die Kachel in den Kapitelkopf (View Transitions, nur CSS, wo der Browser es kann).</p>
+      <p class="notiz ok">Nur CSS, keine Bibliothek, kein Byte JS im Startbündel. Bleibt unter 1.04 (§8). Zeiten weiter aus Regel E.</p>
+      <p class="bruch">Neue Kurve <code>ease.feder</code> in <code>tokens.js/css</code> — §8 sagt «Zeiten und Kurve nur aus duration/ease»: erweitert, nicht gebrochen, muss ins Markenbuch.</p>
+    </section>
+    <section class="variante mC">
+      <h3>C · Feder + leiser Stardust</h3>
+      <div class="spiel"><button type="button" data-spiel>Abspielen</button>
+        <div class="feld"><div class="kachel hell" style="background:#FAFAF8"><div class="zahl">4.4 <small>Monate</small></div><div class="satz">Notgroschen</div></div><div class="kachel hell" style="background:#FAFAF8"><div class="zahl">8/8</div><div class="satz">Absicherung</div></div>
+          <span class="korn" style="left:20%;top:40px;--fall:28px"></span><span class="korn" style="left:28%;top:30px;--fall:20px"></span><span class="korn" style="left:72%;top:36px;--fall:32px"></span><span class="korn" style="left:80%;top:44px;--fall:22px"></span></div></div>
+      <p class="notiz"><b>Was:</b> wie B, dazu: wenn etwas fertig wird (Abschnitt vollständig, Dokument abgelegt), lösen sich ein paar Körner in Lärchengold und fallen — das Motiv der Startseite, in der App.</p>
+      <p class="bruch">Grenzt an den Markenkern («gamifiziert nicht») — Belohnung für Erledigtes ist genau das. Braucht JS je Auslöser. Ich rate ab; höchstens an einer einzigen Stelle (Grundordnung 15/15).</p>
+    </section>
+  </div>
+
+  <!-- ───────────── Kontraste ───────────── -->
+  <h2>Kontraste, nachgerechnet</h2>
+  <p class="lead">Formel WCAG 2.1 (relative Leuchtdichte). Text <code>#24262A</code>/<code>#E6E3DC</code>, leise Schrift <code>#5E6167</code>/<code>#A3A7AD</code>. Hauch = Fläche gemischt mit der Kapitelfarbe (hell 8 %, dunkel 12 %). Skript: Arbeitsablage, nachrechenbar.</p>
+  <table>
+    <thead><tr><th>Kapitel</th><th>Hauch hell</th><th>Text / leise</th><th>Hauch dunkel</th><th>Text / leise</th><th>Weiss auf Kapitelfarbe</th><th>Voll-Ton für 4.5:1</th></tr></thead>
+    <tbody>
+      <tr><td>Basis</td><td><span class="swatch" style="background:#EDF0EC"></span>#EDF0EC</td><td>13.19 / 5.40</td><td><span class="swatch" style="background:#353832"></span>#353832</td><td>9.29 / 4.93</td><td>4.86</td><td>#5A7868 (gleich)</td></tr>
+      <tr><td>Wohnen</td><td><span class="swatch" style="background:#F0F2EA"></span>#F0F2EA</td><td>13.42 / 5.50</td><td><span class="swatch" style="background:#393B2E"></span>#393B2E</td><td>8.91 / 4.72</td><td>3.17 ✗</td><td>#697C42</td></tr>
+      <tr><td>Finanzen</td><td><span class="swatch" style="background:#F6F3ED"></span>#F6F3ED</td><td>13.68 / 5.61</td><td><span class="swatch" style="background:#3F3B31"></span>#3F3B31</td><td>8.71 / 4.62</td><td>2.29 ✗</td><td>#85734A</td></tr>
+      <tr><td>Versicherungen</td><td><span class="swatch" style="background:#EFF2F2"></span>#EFF2F2</td><td>13.46 / 5.52</td><td><span class="swatch" style="background:#363939"></span>#363939</td><td>9.10 / 4.82</td><td>3.34 ✗</td><td>#5E7997</td></tr>
+      <tr><td>Gesundheit</td><td><span class="swatch" style="background:#F6F0EA"></span>#F6F0EA</td><td>13.40 / 5.49</td><td><span class="swatch" style="background:#40362C"></span>#40362C</td><td>9.19 / 4.88</td><td>3.34 ✗</td><td>#A56841</td></tr>
+      <tr><td>Ausbildung</td><td><span class="swatch" style="background:#F1EFEA"></span>#F1EFEA</td><td>13.19 / 5.40</td><td><span class="swatch" style="background:#3A362D"></span>#3A362D</td><td>9.39 / 4.98</td><td>4.81</td><td>#8A6D4B (gleich)</td></tr>
+      <tr><td>Behörden</td><td><span class="swatch" style="background:#EDEEED"></span>#EDEEED</td><td>13.03 / 5.34</td><td><span class="swatch" style="background:#353534"></span>#353534</td><td>9.58 / 5.08</td><td>6.00</td><td>#5A6472 (gleich)</td></tr>
+    </tbody>
+  </table>
+  <p class="notiz">Zum Vergleich heute: Text auf Papier 14.50 / 5.94 (hell), 11.21 / 5.94 (dunkel). Der Hauch kostet 1–2.5 Punkte, bleibt aber weit über 4.5:1. AA-Grenze leise Schrift dunkel: knappster Wert 4.62 (Finanzen).</p>
+
+  <footer>Maloja Plana · Stebler Studios · Skizze, nicht gebaut. Gebaut wird erst nach Wahl, im Zweig <code>claude/gestaltung-farbe-motion-f91890</code>.</footer>
+</main>
+<script>
+  document.querySelectorAll('[data-spiel]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = b.parentElement.querySelector('.feld');
+      f.classList.remove('laeuft'); void f.offsetWidth;
+      requestAnimationFrame(function () { f.classList.add('laeuft'); });
+    });
+  });
+</script>
+</body>
+</html>
