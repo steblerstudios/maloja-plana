@@ -122,6 +122,8 @@ describe('/vorsorgeauftrag/', () => {
   it('die App führt zurück auf die Seite', () => {
     expect(ERKLAERSEITE.vorsorgeauftrag).toBe('/vorsorgeauftrag/');
     expect(ZUM_VERSTEHEN.notfall.seiten.map(([href]) => href)).toContain('/vorsorgeauftrag/');
-    expect(ZUM_VERSTEHEN.notfall.karten).toEqual([]);
+    // Keine Karte ZUM Vorsorgeauftrag (Entscheid G3). Das Kapitel Gesundheit zeigt seit 07.12.2026 die vier Karten aus
+    // dem Atlas-Teil «Gesundheit» (#954); keine davon gehört zum Vorsorgeauftrag.
+    expect(ZUM_VERSTEHEN.notfall.karten.map(([href]) => href).filter((h) => /vorsorge/i.test(h))).toEqual([]);
   });
 });

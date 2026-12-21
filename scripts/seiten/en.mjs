@@ -440,7 +440,7 @@ export const SEITEN = [
           'Yes, to a limited extent: you are entitled to control-free days, which you must report to the RAV in advance (Art. 27 AVIV). Your RAV will tell you how many you have.',
       },
     ],
-    quellen: ['arbeitSwiss'],
+    quellen: ['arbeitSwiss', 'fedlexAvig', 'fedlexAviv'],
   },
 
   // ─── AHV and retirement (16.11.2026) ──────────────────────────────────────
@@ -492,7 +492,7 @@ export const SEITEN = [
         absaetze: [
           'If pensions and assets are not enough for the bare necessities, <strong>supplementary benefits</strong> come into question. They are a legal entitlement, not social assistance.',
           'Anyone who draws the full old-age pension or receives supplementary benefits, lives in Switzerland and permanently depends on other people’s help in daily life, for example to dress, wash or eat, can receive a <strong>helplessness allowance</strong> from the AHV if the helplessness has lasted without interruption for at least six months and there is no entitlement to a helplessness allowance from accident or military insurance. It does not depend on income or assets (Art. 43bis AHVG, leaflet 3.01).',
-          'With the <strong>pension fund</strong>, you choose between a pension and a lump sum. By law you can take a quarter as a lump sum, more only if the fund’s regulations allow it; married people need written consent (Art. 37 and 37a BVG). The deadline for choosing is in the regulations; once the lump sum has been paid out, it cannot be undone. Seek advice early.',
+          'With the <strong>pension fund</strong>, you choose between a pension and a lump sum. By law you can take a quarter as a lump sum, more only if the fund’s regulations allow it; married people need written consent (Art. 37 and 37a BVG). The deadline for choosing is in the regulations; once the lump sum has been paid out, it cannot be undone. Ask your pension fund early; for tax questions, your canton’s tax administration can help.',
         ],
       },
     ],
@@ -524,6 +524,327 @@ export const SEITEN = [
       },
     ],
     quellen: ['ahvMerkblatt', 'ahvMerkblattFlex'],
+  },
+
+  // ─── Pension provision: the three pillars (07.12.2026) ────────────────────
+  // 🛑 Mit Sorgfalt gebaut, nicht geprüft. German abbreviations as on the other English pages
+  // (BV, BVG, FZG, FZV, BVV 2, BVV 3, WEFV, DBG, StHG); ZGB as “Civil Code” like elsewhere here.
+  {
+    pfad: 'drei-saeulen',
+    titel: 'Pension provision: the three pillars',
+    beschreibung:
+      'How the AHV, the pension fund and pillar 3a fit together, what happens to the money when you change jobs and what you have to do yourself. No amounts.',
+    brotkrume: 'The three pillars',
+    vorspann:
+      'Besides the AHV, the first pillar, there are two more: the pension fund as the second pillar and the voluntary pillar 3a as the third. In both, money you are entitled to builds up over the years. But it can be left lying or forgotten, for example after a change of job. This page shows how the three pillars fit together and at which points you need to act yourself.',
+    abschnitte: [
+      {
+        titel: 'Three pillars, three tasks',
+        absaetze: [
+          'Old-age, survivors’ and disability provision rests on three pillars (Art. 111 para. 1 BV). The <strong>AHV</strong> is meant to cover basic living needs appropriately, that is, the bare necessities (Art. 112 para. 2 let. b BV). Together with the AHV, the <strong>pension fund</strong> is meant to allow you to maintain your previous standard of living in an appropriate way (Art. 113 para. 2 let. a BV). The <strong>third pillar</strong> is voluntary; the Confederation and the cantons encourage this personal saving through taxes (Art. 111 para. 4 BV). It is pillar 3a that receives tax advantages.',
+          'How the AHV pension comes about, why contribution gaps matter and how to apply for the pension is explained on the page AHV and retirement. It also explains what the <strong>reference age</strong> is: the age from which the AHV pension starts without reduction. This page goes on to the pension fund and pillar 3a.',
+        ],
+      },
+      {
+        titel: 'Who is in a pension fund, and what the pension certificate tells you',
+        absaetze: [
+          'Employees whose salary with one employer is above the <strong>entry threshold</strong> are compulsorily insured in a pension fund (Art. 2 para. 1 BVG). Death and disability are insured from 1 January after the seventeenth birthday, old age from 1 January after the twenty-fourth birthday (Art. 7 para. 1 BVG). Exceptions include short fixed-term jobs and a side job alongside an insured main occupation (Art. 1j BVV 2).',
+          'It is not your whole salary that is insured, but the <strong>coordinated salary</strong>: the part of the salary that the law requires to be insured as a minimum (Art. 8 BVG). Many pension funds insure more; what applies to you is set out in your fund’s regulations.',
+          'If you have several jobs and earn below the threshold in each, you may be able to insure yourself voluntarily (Art. 46 BVG). Self-employed people are not compulsorily insured but can insure themselves voluntarily (Art. 4 and 44 BVG).',
+          'The fund must inform you every year, among other things about your benefit entitlements, the coordinated salary, the contribution rate and your retirement assets (Art. 86b para. 1 let. a BVG). This document is usually called the <strong>pension certificate</strong>. It shows you, for example, how much your retirement assets are and often also whether a buy-in is possible.',
+        ],
+      },
+      {
+        titel: 'Changing or losing your job: what happens to the money',
+        absaetze: [
+          'If you leave a pension fund, you receive a <strong>vested benefit</strong>, that is, the assets you have saved (Art. 2 para. 1 FZG). If you join a new pension fund, it is transferred there (Art. 3 para. 1 FZG).',
+          'If there is no new fund, you must tell the old one where the money should go (Art. 4 para. 1 FZG): to a <strong>vested benefits account</strong>, a savings account only for this money, or into a vested benefits policy (Art. 10 para. 1 FZV). Without your notice, the fund transfers the money no earlier than six months and no later than two years after you leave to the <strong>Substitute Pension Fund</strong>, the Stiftung Auffangeinrichtung BVG (Art. 4 para. 2 FZG). If you later join a pension fund again, you must report this so that your vested benefits are transferred there (Art. 4 para. 2bis FZG).',
+          'If you are unemployed and receive daily allowances, you are insured against death and disability through the Substitute Pension Fund, provided the insured daily wage is above a statutory threshold (Art. 2 para. 3 and Art. 60 para. 2 let. e BVG; Ordinance on Compulsory Occupational Pension Provision for Unemployed Persons, Art. 1 para. 1). Nothing is credited for old age during this time; your existing assets stay in the vested benefits account and earn interest. Retirement provision can be continued voluntarily (Art. 47 para. 1 BVG).',
+          'If you leave the pension fund after your fifty-eighth birthday because your employer terminated your employment, you can ask to remain insured with your previous fund. The regulations may allow this from your fifty-fifth birthday (Art. 47a paras. 1 and 7 BVG).',
+          'If you have lost track of old accounts, the <strong>Central Office 2nd Pillar</strong> can help. It collects reports from pension funds and vested benefits institutions and gives you information on request (Art. 24a and 24d para. 4 FZG).',
+        ],
+      },
+      {
+        titel: 'Buying into the pension fund, and home ownership',
+        absaetze: [
+          'If you are short of the full benefits under the regulations, you can make a <strong>buy-in</strong> to the pension fund (Art. 9 para. 2 FZG, Art. 79b para. 1 BVG). Buy-ins can be deducted from taxable income (Art. 33 para. 1 let. d DBG, Art. 9 para. 2 let. d StHG). What you have bought in may not be withdrawn as a lump sum for the following three years (Art. 79b para. 3 BVG).',
+          'For an <strong>owner-occupied home</strong>, you can withdraw money from the pension fund early or pledge it (Art. 30b and 30c BVG). An early withdrawal is possible up to three years before entitlement to retirement benefits (Art. 30c para. 1 BVG) and at most every five years (Art. 5 para. 3 WEFV). If you are married or in a registered partnership, your spouse’s or partner’s written consent is required (Art. 30c para. 5 BVG).',
+          'An early withdrawal reduces later benefits and is taxed; the fund must point this out to you (Art. 11 WEFV). It offers or arranges supplementary insurance for disability and death (Art. 30c para. 4 BVG); you bear the costs (Art. 17 WEFV).',
+          'If you have withdrawn money for home ownership, you can only make voluntary buy-ins again once you have repaid the early withdrawal (Art. 79b para. 3 BVG). Exceptions: if repayment is no longer permitted and the regulations allow the buy-in (Art. 60d BVV 2), and if you buy back what was transferred in a divorce (Art. 79b para. 4 BVG).',
+        ],
+      },
+      {
+        titel: 'Pillar 3a: who can pay in, and when you can access the money',
+        absaetze: [
+          'Employees and self-employed people with earned income can pay into pillar 3a (Art. 7 para. 1 BVV 3). If you have a pension fund, you can pay in up to a fixed maximum amount each year. If you do not, you can usually pay in more, but at most a share of your earned income; with a small income this can be less (Art. 7 para. 1 let. a and b BVV 3). The maximum amounts are adjusted from time to time; the Federal Social Insurance Office publishes the current ones. Payments can be deducted from taxable income (Art. 33 para. 1 let. e DBG, Art. 9 para. 2 let. e StHG).',
+          'If you keep working after reference age, you can continue paying in for at most five more years (Art. 7 para. 3 BVV 3).',
+          'If you did not pay in the full amount in a given year, you can make up for it under certain conditions. This goes back up to ten years, but only for years in which you had earned income and could have paid in. You must pay the full amount in the current year and submit a written application. If you have already drawn the pillar 3a retirement benefit, it is no longer possible (Art. 7a and 7b BVV 3). Only gaps from the year two thousand and twenty-five onwards can be made up (transitional provision of the BVV 3 for this amendment).',
+          'The money is paid out no earlier than five years before reference age. It becomes due at reference age, or up to five years later if you are still in gainful employment (Art. 3 para. 1 BVV 3).',
+          'Earlier withdrawal is only possible for one of these reasons. First: you receive a full disability pension from the IV and have not insured the disability risk. Second: you leave Switzerland for good. Third: you become self-employed and are no longer compulsorily insured. Fourth: your assets are very small. Fifth: you switch to a different self-employed activity. Sixth: you need the money for an owner-occupied home, including to repay a mortgage; this is possible at most every five years (Art. 3 paras. 2–4 BVV 3). For married people, an early withdrawal requires written consent (Art. 3 para. 6 BVV 3). For a buy-in to the pension fund, you can transfer the money there (Art. 3a para. 1 let. a BVV 3).',
+        ],
+      },
+      {
+        titel: 'Pension or lump sum, earlier or later, and what tax makes of it',
+        absaetze: [
+          'Pensions from the pension fund and pillar 3a are income. They are taxed together with your other income (Art. 22 para. 1 DBG, Art. 7 para. 1 StHG).',
+          'A lump sum is taxed separately from other income, for the year of payment; at federal level at one fifth of the ordinary rate (Art. 38 DBG). The cantons also tax it on its own (Art. 11 para. 3 StHG); each canton decides how much (Art. 1 para. 3 StHG).',
+          'With the pension fund, you can ask for a quarter of your retirement assets as a lump sum; more only if the regulations provide for it (Art. 37 para. 2 and para. 4 let. a BVG). The regulations may set a deadline by which you must give notice of a lump-sum withdrawal (Art. 37 para. 4 let. b BVG). If you are married or in a registered partnership, your spouse’s or partner’s written consent is required (Art. 37a para. 1 BVG). A lump sum can be drawn in at most three steps (Art. 13a para. 2 BVG).',
+          'By law, you can draw the pension fund’s retirement benefit early from your sixty-third birthday and defer it until your seventieth (Art. 13 para. 2 BVG); the regulations can usually allow it from your fifty-eighth birthday (Art. 1i BVV 2). Money in a vested benefits account is paid out no earlier than five years before reference age (Art. 16 para. 1 FZV). Once a lump sum has been paid out, it cannot be undone. Ask your pension fund early by when you have to decide; for tax questions, your canton’s tax administration can help.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        frage: 'How do I find forgotten money from a former pension fund?',
+        antwort:
+          'Ask the Central Office 2nd Pillar. It is part of the BVG Guarantee Fund and tells you with which pension funds or vested benefits institutions assets are registered in your name (Art. 24d para. 4 FZG). You then claim the money from that institution; the Central Office itself does not manage any money. The link is below under sources.',
+      },
+      {
+        frage: 'I am self-employed. Do I have a pension fund?',
+        antwort:
+          'No, not compulsorily. But you can insure yourself voluntarily: with the pension institution of your profession or of your employees, and if that is not possible, with the Substitute Pension Fund (Art. 4 para. 1 and 44 BVG). If you have no pension fund, a separate limit applies for pillar 3a: a share of your earned income, up to a higher maximum amount. With a small income this can be less than for employees with a pension fund (Art. 7 para. 1 let. b BVV 3).',
+      },
+      {
+        frage: 'What happens to the pension fund in a divorce?',
+        antwort:
+          'What both spouses saved in occupational pension provision during the marriage up to the start of divorce proceedings is in principle split in half, including assets in vested benefits accounts and early withdrawals for home ownership (Art. 122 and 123 para. 1 Civil Code). There are exceptions, and under certain conditions the spouses or the court may depart from this (Art. 123 para. 2 and 124b Civil Code). If someone is already receiving an old-age or disability pension, other rules apply (Art. 124 and 124a Civil Code). Pillar 3a is not split this way; depending on the marital property regime it is taken into account when the assets are divided, and the court can transfer assets (Art. 4 para. 3 BVV 3).',
+      },
+      {
+        frage: 'I am moving abroad. Can I take the money with me?',
+        antwort:
+          'If you leave Switzerland for good, you can have the vested benefit paid out in cash; married people need written consent (Art. 5 para. 1 let. a and para. 2 FZG). If you move to an EU or EFTA state and remain compulsorily insured there, you cannot withdraw the statutory minimum part of your retirement assets in cash; it stays in a vested benefits account in Switzerland. For Liechtenstein, living there is already enough (Art. 25f FZG). You can withdraw pillar 3a when you leave for good, with written consent if you are married (Art. 3 para. 2 let. d and para. 6 BVV 3).',
+      },
+      {
+        frage: 'What happens to the money when I die?',
+        antwort:
+          'The pension fund pays benefits to survivors, such as a spouse and children (Art. 18–22 BVG). Unmarried partners only receive something if the regulations provide for it (Art. 20a BVG). For pillar 3a, the law sets out who receives the money and in what order. You can adjust this within limits (Art. 2 BVV 3).',
+      },
+    ],
+    quellen: ['bsvBvg', 'bsvSaeule3a', 'zentralstelle2Saeule', 'auffangeinrichtung'],
+  },
+
+  // ─── Ill or injured (06.12.2026) ──────────────────────────────────────────
+  // German abbreviations as on the other English pages; no rates or amounts, as for unemployment.
+  {
+    pfad: 'krank-oder-verunfallt',
+    titel: 'Ill or injured: who pays for what',
+    beschreibung:
+      'When accident insurance pays and when health insurance pays, what happens to your salary, and what disability insurance (IV) does if it takes longer.',
+    brotkrume: 'Ill or injured',
+    vorspann:
+      'Whether something is an accident or an illness sounds like a formality. In Switzerland it decides which insurance pays, whether you bear part of the costs yourself and what happens to your salary. Accident insurance is governed by the Accident Insurance Act (UVG), health insurance by the Health Insurance Act (KVG), and disability insurance (Invalidenversicherung, IV) by the IVG. Shared terms are defined in the General Part of Social Insurance Law (ATSG). These federal acts apply in the same way throughout Switzerland.',
+    abschnitte: [
+      {
+        titel: 'Accident or illness: the difference matters',
+        absaetze: [
+          'For an accident, accident insurance usually pays; for an illness, your health insurer. That is why it helps to know what counts as an accident.',
+          'An <strong>accident</strong> is a sudden, unintended harmful effect of an unusual external factor on the body that impairs health or leads to death (Art. 4 ATSG). Whether something was “unusual” is often exactly the point that is disputed.',
+          'An <strong>illness</strong> is any impairment of physical, mental or psychological health that is not the result of an accident and that requires examination or treatment or makes you unable to work (Art. 3 para. 1 ATSG). One exception is an <strong>occupational disease</strong>: anyone who becomes ill through their work, for example through substances they work with, is often protected by accident insurance as for an accident. The proof required is strict: if the substances or types of work are on the Federal Council’s list, the illness must have been caused mainly by them; for other illnesses it must have been caused overwhelmingly by the work (Art. 9 para. 1 to 3 UVG).',
+          'In between there is a list that surprises many people: accident insurance pays for bone fractures, dislocated joints, meniscus tears, muscle tears, pulled muscles, tendon tears, ligament injuries and eardrum injuries even without an accident in the narrow sense, provided they are not mainly due to wear and tear or illness (Art. 6 para. 2 UVG).',
+          'Health insurance pays for illness, for maternity and for an accident if no accident insurance covers it (Art. 1a para. 2 KVG).',
+        ],
+      },
+      {
+        titel: 'After an accident: who is insured',
+        absaetze: [
+          'If you are employed, you are insured against accidents through your job. If you are not employed, or only for a few hours, you are insured through your health insurer.',
+          'Employees are compulsorily insured against accidents (Art. 1a para. 1 let. a UVG). If you work for the same employer for at least 8 hours a week, this also applies in your free time (Art. 13 para. 1 UVV). Below that, accidents in your free time are not insured through your job, but the commute to work then counts as an occupational accident (Art. 7 para. 2 and 8 para. 2 UVG; Art. 13 para. 2 UVV).',
+          'Anyone who receives unemployment benefits or meets the conditions for them is insured against accidents, usually with Suva, the public accident insurer (Art. 1a para. 1 let. b and 66 para. 3bis UVG). Anyone doing military service, civil protection service or civilian service is insured through military insurance, for illness and accident (Art. 1a para. 1 let. a and n MVG); accident insurance through the job is suspended during this time (Art. 3 para. 4 UVG).',
+          'Anyone who is not employed, for example as a child, at school, as a student without a job, as a self-employed person or after retirement, is insured against accidents through their health insurer (Art. 1a para. 2 let. b KVG). You then bear part of the costs yourself, as for illness (Art. 64 para. 1 and 2 KVG); for children this share is smaller (Art. 64 para. 4 KVG). Self-employed people can take out voluntary insurance under the UVG (Art. 4 para. 1 UVG).',
+          'If an accident needs medical treatment or makes you unable to work, report it immediately to your employer or directly to the insurer; your employer passes the report on (Art. 45 para. 1 and 2 UVG). If you are unemployed, report it to the unemployment insurance fund or to the insurer (Art. 45 para. 2bis UVG). For an accident recognised under the UVG there is no deductible and no co-payment as with health insurance: you are entitled to appropriate treatment of the consequences of the accident, in hospital in the general ward (Art. 10 para. 1 UVG). So a single room is not covered by compulsory accident insurance; supplementary insurance can cover it.',
+          'If an injury comes back later or shows late effects, accident insurance pays in that case too, provided the link to the accident is established; stricter rules apply to anyone who already receives a disability pension (Art. 11 UVV). Our advice: keep the accident report and the medical reports even after you have recovered.',
+        ],
+      },
+      {
+        titel: 'For an illness: what health insurance pays',
+        absaetze: [
+          'Basic insurance pays for what is effective, appropriate and cost-effective, and the benefits are the same at every health insurer. You bear part of the costs yourself; how the deductible and co-payment work is explained on the page about health insurance.',
+          'Basic insurance covers the services used to diagnose or treat an illness and its consequences (Art. 25 para. 1 KVG), if they are effective, appropriate and cost-effective (Art. 32 para. 1 KVG). It may not cover other services (Art. 34 para. 1 KVG). Which services these are exactly is set out in the federal Health Care Benefits Ordinance (Krankenpflege-Leistungsverordnung).',
+          'Basic insurance pays for dental treatment only in narrow cases, for example for a serious, unavoidable disease of the masticatory system, because of a serious general illness, or after an accident for which no accident insurance pays (Art. 31 KVG).',
+          'Anything beyond that, such as a single room in hospital, is covered at most by a voluntary supplementary insurance. There you must answer the health questions honestly and completely before signing up, and the insurer then decides whether and on what terms it accepts you (Art. 4 para. 1 and 2 VVG).',
+          'Unless agreed otherwise, you owe the doctor’s bill yourself and claim the money back from your health insurer. If the insurer and the practice have agreed that the insurer pays directly, you receive a copy of the bill without having to ask, so that you can check it (Art. 42 para. 1 to 3 KVG). For a hospital stay, the insurer always pays its share directly (Art. 42 para. 2 KVG). That is why bills look different.',
+        ],
+      },
+      {
+        titel: 'If you cannot work: your salary',
+        absaetze: [
+          'For a while your employer keeps paying your salary, and after that a daily allowance, if there is one.',
+          '<strong>For an illness:</strong> If the employment has lasted more than three months or was entered into for more than three months, your employer keeps paying your salary for a limited time: three weeks in the first year of service, and an appropriately longer time after that (Art. 324a para. 1 and 2 OR). How long that is is not set by law; it depends on court practice, the employment contract or a collective labour agreement. By written agreement or collective labour agreement, a daily sickness allowance insurance can apply instead, if it is at least equivalent (Art. 324a para. 4 OR). The law does not require such insurance (Art. 1a para. 1 and 67 para. 1 KVG). Whether you have one is stated in your employment contract or the collective labour agreement.',
+          '<strong>After an accident:</strong> Accident insurance pays a daily allowance from the third day after the day of the accident (Art. 16 para. 2 UVG): if you are fully unable to work, a percentage of your insured earnings set by law; if you are partly unable to work, correspondingly less (Art. 17 para. 1 UVG). What counts is your last salary before the accident, up to a legal ceiling (Art. 15 para. 2 and 3 UVG). If you are unemployed, you receive as much as from the unemployment insurance fund (Art. 17 para. 2 UVG). For the waiting period until the daily allowance starts, your employer pays at least four fifths of your salary (Art. 324b para. 3 OR). If the daily allowance is less than four fifths of your salary, for example because of the ceiling, your employer pays the difference for the same limited time as for illness (Art. 324b para. 1 and 2 OR).',
+          'If your child, your partner or another family member is ill, you may stay away from work on full pay to provide the necessary care: up to three days per case and at most ten days a year (Art. 329h OR).',
+          'If you are fully or partly unable to work because of illness or accident through no fault of your own, your employer may not give you notice for a certain time after the probation period: 30 days in the first year of service, 90 days from the second to the fifth year, 180 days from the sixth year. Notice given during this time is not valid; if it was given before, the notice period is suspended and continues afterwards (Art. 336c para. 1 let. b and 2 OR). In this case, seek advice.',
+          'You count as unable to work if you can no longer, fully or partly, do work that can reasonably be expected of you in your previous occupation. If it lasts a long time, what could reasonably be expected in another occupation also counts (Art. 6 ATSG). When you need a medical certificate is set by your employment contract, staff regulations or collective labour agreement.',
+        ],
+      },
+      {
+        titel: 'If it takes longer: disability insurance (IV)',
+        absaetze: [
+          'Register with the IV early. It first tries to keep you in working life and only then examines a pension.',
+          'Anyone who is unable to work, or at risk of becoming so for a longer time, can report to the IV or be reported to it (Art. 3abis para. 2 IVG), including by relatives in the same household, the employer, the doctor, or the daily sickness allowance or accident insurer (Art. 3b para. 2 IVG). Whoever reports you must inform you beforehand (Art. 3b para. 3 IVG). <strong>This report does not replace registration:</strong> IV benefits, including a pension, are only paid once you register with the IV office using the form, and a pension starts six months after this registration at the earliest (Art. 29 para. 1 ATSG; Art. 29 para. 1 IVG). If the IV office asks you to register and you do not do so immediately, benefits can also be reduced or refused (Art. 3c para. 6 and 7b para. 2 let. a IVG).',
+          'First come measures to help you restore, maintain or improve your ability to earn a living (Art. 8 para. 1 IVG). There is a pension only if that is not enough, if you were unable to work for one year without significant interruption, on average to at least a minimum degree set by law, and are afterwards disabled to at least a minimum degree set by law (Art. 28 para. 1 IVG), and at the earliest six months after registering, not after being reported (Art. 29 para. 1 IVG).',
+          'The amount follows the degree of disability: above a certain degree the pension is full, below it a fraction is paid (Art. 28 para. 1 let. c and 28b para. 2 to 4 IVG).',
+          'Before the IV decides, it sends you a preliminary decision. If you disagree, put forward your objections within 30 days (Art. 57a para. 3 IVG). There is no objection procedure against the ruling: you appeal directly to the cantonal insurance court within 30 days (Art. 69 para. 1 let. a IVG; Art. 60 para. 1 ATSG). Court proceedings cost a fee; if you have little money, you can apply for free legal representation (Art. 69 para. 1bis IVG; Art. 61 ATSG).',
+          'Other benefits can run alongside. After an accident, accident insurance can pay its own disability pension, from a certain degree of disability, if the accident happened before reference age (Art. 18 para. 1 UVG). If you were insured with a pension fund, it pays disability benefits if you are disabled within the meaning of the IV to at least a minimum degree set by law and were insured with it when your inability to work began (Art. 23 let. a BVG). If your income is not enough, supplementary benefits to the IV, premium reduction and social assistance may come into question. These are entitlements, not favours.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        frage: 'I twisted my knee while jogging, without falling. Does accident insurance pay?',
+        antwort:
+          'Possibly, yes. Meniscus, ligament and tendon tears are on the list in Art. 6 para. 2 UVG that accident insurance covers even without a fall, provided the injury is not mainly due to wear and tear or illness. Report it as an accident; the insurer will decide.',
+      },
+      {
+        frage: 'My health insurer and the accident insurer are passing the bill back and forth. Who pays in the meantime?',
+        antwort:
+          'If it is disputed whether health, accident, military or disability insurance has to pay, you can ask your health insurer to pay provisionally for the treatment, and for a daily allowance if you have daily allowance insurance under the KVG with that insurer (Art. 70 para. 1 and 2 let. a ATSG). To do so, register with all the insurers that may be responsible (Art. 70 para. 3 ATSG).',
+      },
+      {
+        frage: 'I work less than 8 hours a week. Am I insured in my free time?',
+        antwort:
+          'Not through your job (Art. 13 para. 1 UVV), but through your health insurer (Art. 1a para. 2 let. b KVG). Only someone who can show they are fully insured under the UVG can suspend accident cover with the health insurer (Art. 8 para. 1 KVG). So keep it included.',
+      },
+      {
+        frage: 'What happens to my accident insurance if I lose my job?',
+        antwort:
+          'It does not end on your last working day, but at the end of the 31st day after the day on which your entitlement to at least half your salary ends (Art. 3 para. 2 UVG). With a special agreement it can be extended by up to six months (Art. 3 para. 3 UVG). If you then receive unemployment benefits, you are insured with Suva. Otherwise, your health insurer automatically covers accidents again (Art. 8 para. 2 KVG). You still have to tell it; if you do not, it can claim the premium share afterwards, plus default interest (Art. 10 para. 1 and 2 KVG).',
+      },
+      {
+        frage: 'What does basic insurance pay if I fall ill abroad?',
+        antwort:
+          'If treatment becomes necessary during a temporary stay abroad and returning home is not reasonable, basic insurance covers it, but at most up to twice what it would pay in Switzerland (Art. 34 para. 2 KVG; Art. 36 para. 2 and 4 KVV). For EU and EFTA countries, special rules between countries also apply (Art. 36 para. 5 KVV). The deductible and co-payment also apply abroad. In countries with high medical prices in particular, that may not be enough; travel insurance can cover the rest. If you travel abroad in order to be treated, that is not an emergency.',
+      },
+      {
+        frage: 'Someone else caused the accident. Do I have to deal with the other side myself?',
+        antwort:
+          'Not for what your insurance pays. It pays anyway and then claims the money back itself from the person responsible or their insurer; up to the amount of its benefits, your claims pass to it (Art. 72 para. 1 ATSG). Anything beyond that, such as your own share of the costs, damage to property or compensation for pain and suffering, you must claim yourself; seek advice on this.',
+      },
+      {
+        frage: 'I injured myself recklessly in my free time. Does accident insurance still pay?',
+        antwort:
+          'It pays for the treatment. If you caused an accident in your free time through gross negligence, it reduces the daily allowances for the first two years; anyone who supports relatives loses at most half (Art. 37 para. 2 UVG). For a risky venture, meaning that you expose yourself to a particularly great danger without reasonable precautions, it reduces cash benefits such as the daily allowance and the pension by half and refuses them in particularly serious cases (Art. 39 UVG; Art. 50 UVV). Rescuing people is exempt from this. If in doubt, ask your insurer.',
+      },
+      {
+        frage: 'Who can help me with the IV procedure?',
+        antwort:
+          'The IV office of your canton of residence can give you information. Advice centres for people with disabilities, such as Pro Infirmis, can also advise you; ask them about costs and whether they help with writing objections.',
+      },
+    ],
+    quellen: ['ahvMerkblattUvg', 'ahvMerkblattIvRente', 'bsvIV'],
+  },
+
+  // ─── Debt, reminders and debt collection (06.12.2026) ─────────────────────
+  // German abbreviations as on the other English pages (SchKG, OR, KVG, DBG, StGB, ZPO); the German
+  // term stands in brackets where someone will meet it at the debt collection office.
+  {
+    pfad: 'schulden',
+    titel: 'Debt, reminders, debt collection: what the stages mean',
+    beschreibung:
+      'What a reminder means, what a payment order is, which deadline counts, what remains after a seizure and where to find help. A calm orientation without amounts.',
+    brotkrume: 'Debt and debt collection',
+    vorspann:
+      'In Switzerland, an unpaid bill does not end up in court overnight. There are stages: usually the bill and a reminder first, and only after that, perhaps, debt collection proceedings (Betreibung) at the debt collection office (Betreibungsamt). At every stage there are ways forward, and most of them stay open if you respond. This is governed by the Code of Obligations (OR) and the Federal Act on Debt Enforcement and Bankruptcy (SchKG); both apply throughout Switzerland.',
+    quellenHinweis:
+      'Maloja Plana has no connection with these bodies. The links do not imply any cooperation or endorsement. Not all of them are authorities: K-Tipp and SRF are media, Schuldenberatung Schweiz is an association of specialist counselling services. Their assessments are not official information.',
+    abschnitte: [
+      {
+        titel: 'The reminder: a prompt, not yet debt collection',
+        absaetze: [
+          'A reminder is a prompt and puts you in default, but it is not yet debt collection proceedings. Debt collection proceedings only begin with the payment order (Zahlungsbefehl) from the debt collection office (Art. 38 para. 2 SchKG).',
+          'If a bill is due, the reminder puts you in default (Verzug); if a fixed payment date was agreed, you are in default as soon as that day has passed (Art. 102 OR). From then on, the creditor may charge default interest (Art. 104 OR). The payment deadline on the reminder is set by the creditor, not by the law. If you get in touch within that deadline, you keep most options open.',
+          'Check the amount, the invoice number and the service. If you have already paid, send the receipt; if something is wrong, dispute the claim in writing. Incidentally, a reminder is not required before debt collection proceedings: the request for debt collection only needs the information set out in the law (Art. 67 SchKG). The health insurer, however, must send a reminder first (Art. 64a para. 1 and 2 KVG).',
+        ],
+      },
+      {
+        titel: 'What may be added and what may not',
+        absaetze: [
+          'Default interest is allowed, but no default interest on default interest (Art. 104, 105 para. 3 OR). The Code of Obligations does not provide for a reminder fee; as a rule it is only owed if it was agreed in advance.',
+          'According to K-Tipp and SRF Kassensturz, reminder and collection fees are as a rule only owed if they were agreed in advance. The creditor would have to prove any further damage (Art. 106 OR); in a dispute, a court decides. If a collection agency contacts you, it is worth asking for its power of attorney or the assignment of the claim. The costs of its representation before the debt collection office may not be passed on to you (Art. 27 para. 2 SchKG).',
+          'Private claims usually become time-barred after ten years, rent as well as tradespeople’s and doctors’ bills after five (Art. 127, 128 OR). You must invoke the limitation period yourself (Art. 142 OR). A part payment, an acknowledgement or debt collection proceedings make it start again (Art. 135 OR); after a written acknowledgement of debt, the new period is always ten years (Art. 137 para. 2 OR). Taxes and arrears with the health insurer follow their own rules.',
+        ],
+      },
+      {
+        titel: 'Rent, health insurance, taxes, fines: fixed rules apply here',
+        absaetze: [
+          'For rent, health insurance, taxes and fines, the law sets its own deadlines and consequences. It is therefore worth looking at these bills first.',
+          'Rent: if rent is in arrears, the landlord can set a payment deadline in writing and threaten termination; for residential and business premises, the deadline is at least thirty days (Art. 257d OR). Health insurance: after a reminder and a demand for payment with a grace period, the insurer must initiate debt collection proceedings. As long as arrears are outstanding, you can as a rule not change insurer (Art. 64a KVG).',
+          'Taxes: for the direct federal tax, the collection authority can grant more time or instalments in cases of considerable hardship. A request for remission is only considered if it is submitted before a payment order is served (Art. 166, 167 DBG). Cantonal law applies to cantonal and municipal taxes. Fines: the authority can order instalments and grant more time on request; community service is also possible on request. If a fine is culpably not paid, a custodial sentence in lieu of payment takes its place (Art. 35, 79a, 106 StGB). Separate rules apply to fixed penalty fines (Ordnungsbussen).',
+        ],
+      },
+      {
+        titel: 'The payment order: ten days for the objection',
+        absaetze: [
+          'A payment order is not yet a judgment and not an entry in the criminal record. But without an objection (Rechtsvorschlag) within ten days, the creditor can request continuation of the proceedings at the earliest twenty days after service, usually seizure (Pfändung) (Art. 74, 88 SchKG). If you are unsure, ask a debt counselling service (Schuldenberatung) within the ten days.',
+          'You lodge the objection with the debt collection office, orally or in writing, within ten days of service (Art. 74 para. 1 SchKG). It needs no grounds (Art. 75 para. 1). You can also lodge it immediately with the person who delivers the payment order. If you dispute only part, state the disputed amount (Art. 74 para. 2). The debt collection holidays (Betreibungsferien) do not stop the deadline; if it ends during them, it is extended to the third day afterwards, not counting Saturdays, Sundays and public holidays (Art. 56, 63). Separate, shorter rules apply to bill of exchange debts. Earlier is never wrong.',
+          'After an objection, the creditor must go to court or, in the case of authorities and the health insurer, issue a ruling in order to continue (Art. 79 to 82). If the claim turns out to be valid, you bear the debt collection costs and possibly court costs in addition (Art. 68, Art. 106 ZPO).',
+        ],
+      },
+      {
+        titel: 'In the register: who sees the debt collection and for how long',
+        absaetze: [
+          'Debt collection proceedings are recorded in the debt collection register (Betreibungsregister), not in the criminal record. Only someone who credibly shows an interest can inspect it, for example before concluding a tenancy agreement (Art. 8a para. 1 and 2 SchKG).',
+          'Third parties can see debt collection proceedings until five years after the proceedings have ended (Art. 8a para. 4). They are not shown if they are null and void or have been set aside, if you have won an action for recovery, or if the creditor has withdrawn them (Art. 8a para. 3 let. a to c). Anyone who pays can ask for a withdrawal; whether to withdraw is up to the creditor.',
+          'If you have lodged an objection, you can request at the earliest three months after service that third parties no longer see the debt collection proceedings. The office then gives the creditor twenty days to prove that it has initiated proceedings to set aside the objection; if it does, the debt collection proceedings remain visible, and they become visible again if the proof comes later or the debt collection continues (Art. 8a para. 3 let. d). Parliament has adopted a Switzerland-wide debt collection information service; it is not yet in force.',
+        ],
+      },
+      {
+        titel: 'Seizure and the subsistence minimum: what you keep',
+        absaetze: [
+          'In a garnishment of wages, you keep what you and your family absolutely need: the subsistence minimum under debt enforcement law (betreibungsrechtliches Existenzminimum) (Art. 93 para. 1 SchKG). Savings, however, can be seized.',
+          'Exempt from seizure are, among other things, indispensable items for personal use, social assistance benefits, AHV and IV pensions and supplementary benefits (Art. 92 SchKG). The subsistence minimum is set by the debt collection office; it is not the same figure as the basic needs allowance of social assistance.',
+          'Wages are garnished for one year at most (Art. 93 para. 2). At your request, during the seizure the office additionally has the amount for the current premiums and cost-sharing of basic health insurance transferred from your wages and pays the health insurer directly, insofar as they form part of the subsistence minimum (Art. 93 para. 4).',
+        ],
+      },
+      {
+        titel: 'The certificate of loss, and what happens next',
+        absaetze: [
+          'If what was seized is not enough, the creditor receives a certificate of loss (Verlustschein). The claim based on it becomes time-barred twenty years after it is issued, and no interest is owed on it (Art. 149 para. 4, 149a para. 1 SchKG). Personal bankruptcy does not erase the debts either (Art. 265 para. 2). Seek advice from a debt counselling service before any step.',
+          'If nothing at all could be seized, the record of seizure itself counts as a certificate of loss; if it was merely not enough, it counts as a provisional one (Art. 115). If the claim is paid at the debt collection office that issued the certificate of loss, the entry is deleted (Art. 149a para. 2 and 3).',
+          'Besides counselling, there are two routes through the court: the amicable private debt settlement at the composition court (Nachlassgericht) (Art. 333) and the declaration of insolvency (Insolvenzerklärung), personal bankruptcy. The court only opens it if there is no prospect of a debt settlement, and it can require an advance on costs (Art. 191, 194 para. 1, 169). Personal bankruptcy does not erase the debts: debt collection can be started again on the certificates of loss as soon as new assets are available (Art. 265 para. 2). Parliament has adopted a debt restructuring procedure for private individuals; it is not yet in force. Seek advice from a debt counselling service before any of these steps.',
+        ],
+      },
+      {
+        titel: 'If someone owes you money',
+        absaetze: [
+          'If someone owes you money, a reminder puts that person in default, provided the claim is due (Art. 102 para. 1 OR). Start in a friendly way, set a clear deadline and send the reminder in a way that lets you prove it was sent.',
+          'You request debt collection proceedings with a request for debt collection at the debt collection office at the debtor’s place of residence, in writing or orally (Art. 46 para. 1, 67 SchKG). You pay the costs in advance; if the claim is valid, the debtor bears them in the end (Art. 68 para. 1). You can find the responsible office via the debt collection portal (Betreibungsschalter) of the Federal Office of Justice.',
+          'If the other side lodges an objection, continuing requires the setting aside of the objection (Rechtsöffnung) by the court or a lawsuit (Art. 79 to 82). Debt collection proceedings are also a burden for the other person; a conversation beforehand is often worthwhile.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        frage: 'Does debt collection appear in the criminal record?',
+        antwort:
+          'No. It is recorded in the debt collection register. Third parties only see it if they credibly show an interest, and at most until five years after the proceedings have ended; courts and administrative authorities can still request extracts after that (Art. 8a SchKG).',
+      },
+      {
+        frage: 'Do I have to pay reminder fees?',
+        antwort:
+          'The Code of Obligations does not provide for a reminder fee. According to K-Tipp and SRF Kassensturz, fees are as a rule only owed if they were agreed in advance. The creditor would have to prove any further damage (Art. 106 OR). In a dispute, a court decides.',
+      },
+      {
+        frage: 'I missed the ten days. Is everything lost?',
+        antwort:
+          'Not necessarily, but now time counts: the creditor can request continuation. The deadline can only be restored if you were prevented through no fault of your own, with a reasoned request to the supervisory authority (Aufsichtsbehörde) or the court, within the same period after the obstacle has ceased (Art. 33 para. 4 SchKG). Other routes remain: cancellation or suspension by the court if you prove with documents that the debt, including interest and costs, has been paid or deferred (Art. 85), an action for a declaratory judgment (Art. 85a) and recovery of a payment that was not owed within one year (Art. 86). Contact a debt counselling service quickly.',
+      },
+      {
+        frage: 'Can my entire wages be garnished?',
+        antwort:
+          'No. Only what exceeds the subsistence minimum set by the debt collection office is garnished, and each garnishment of wages lasts one year at most (Art. 93 para. 1 and 2 SchKG). New debt collection proceedings can lead to a new seizure.',
+      },
+      {
+        frage: 'Can someone start debt collection proceedings against me even though I owe nothing?',
+        antwort:
+          'Anyone can request debt collection proceedings. They must state the document of claim or the basis of the claim to the debt collection office (Art. 67 para. 1 no. 4 SchKG). Whether the claim exists is only decided by a court or, in the case of authorities and the health insurer, by a ruling, if you lodge an objection (Art. 79 to 84). That is why the objection within ten days is important. Afterwards, you may under certain circumstances request that third parties no longer see the debt collection proceedings (Art. 8a para. 3 let. d). Against rulings of the debt collection office, you can lodge a complaint with the supervisory authority within ten days (Art. 17 para. 2). The supervisory authority determines that debt collection proceedings are null and void even without a complaint (Art. 22 para. 1).',
+      },
+      {
+        frage: 'Where can I find debt counselling, and what does it cost?',
+        antwort:
+          'Schuldenberatung Schweiz, the association of specialist services, lists the services in your region. The service itself will tell you what counselling costs. Parliament has decided that in future the cantons will ensure that insolvent persons can obtain counselling free of charge when it concerns a debt restructuring or debt settlement procedure; this rule in the new Art. 25 SchKG is not yet in force.',
+      },
+    ],
+    quellen: ['fedlexSchkg', 'fedlexOr', 'betreibungsschalter', 'schuldenFachstellen', 'ktippMahngebuehren', 'srfInkasso'],
   },
 ];
 
