@@ -9,7 +9,7 @@ import { HilflosenRechner } from './HilflosenRechner.jsx';
 // Rente), Existenz sichern (EL/IPV/Sozialhilfe = Anspruch, kein Almosen), Entlastung.
 // Kein Rat — Orientierung, keine Rechts- oder Medizinberatung.
 
-export const IvVerfahren = ({ palette, t, onNavigate }) => {
+export const IvVerfahren = ({ palette, t, lang, data, onNavigate }) => {
   const s = ablaufStyles(palette);
   const deadline = inDays(30); // IV-Anmeldung früh prüfen (Orientierung, kein fixes Datum)
 
@@ -41,7 +41,7 @@ export const IvVerfahren = ({ palette, t, onNavigate }) => {
     // Lebenssituationen; bis 26.10.2026 stand hier nichts dazu, die Links führten ins Leere).
     React.createElement(AblaufStep, { palette, title: t('iv.stepHeTitle'), icon: 'ergaenzungsleistungen' },
       React.createElement('p', { style: s.stepText }, t('iv.stepHeText')),
-      React.createElement(HilflosenRechner, { palette, t })
+      React.createElement(HilflosenRechner, { palette, t, lang, data, fuerStandard: 'ich' })
     ),
     // Kapitel 7, L6 (10.11.2026): der Rechtsweg. Einwände zum Vorbescheid innert 30 Tagen (IVG Art. 57a Abs. 3),
     // gegen die Verfügung direkt Beschwerde ans kantonale Versicherungsgericht, keine Einsprache (IVG Art. 69 Abs. 1
