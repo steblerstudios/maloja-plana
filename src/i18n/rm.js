@@ -530,27 +530,26 @@ export default {
   // rm ungeprüft F5 (ganzer Block vertretung)
   vertretung: {
     title: 'Tgi surpiglia, sche jau na poss betg pli?',
-    intro: { sie: 'Per persunas che tgiran insatgi. Sche Vus na pudais tuttenina betg pli, stat qua, tgi che Vus tgirais, tge ch’è necessari mintga di e tgi ch’ins po clamar. Stampar e metter là, nua ch’ins al chatta.', du: 'Per persunas che tgiran insatgi. Sche ti na pos tuttenina betg pli, stat qua, tgi che ti tgiras, tge ch’è necessari mintga di e tgi ch’ins po clamar. Stampar e metter là, nua ch’ins al chatta.' },
+    intro: { sie: 'Per persunas che tgiran insatgi. Sche Vus na pudessas ina giada betg pli, stat qua, tgi che Vus tgirais, tge ch’è necessari mintga di e tgi ch’ins po clamar. Stampar e metter là, nua che persunas da confidenza al chattan.', du: 'Per persunas che tgiran insatgi. Sche ti na pudessas ina giada betg pli, stat qua, tgi che ti tgiras, tge ch’è necessari mintga di e tgi ch’ins po clamar. Stampar e metter là, nua che persunas da confidenza al chattan.' },
     vorlaeufig: 'En l’exempel e cun empruvar na vegn nagut memorisà.',
     betreute: { titel: 'Tgi che jau tgir', satz: 'Num, relaziun e nua che la persuna abita.', dazu: 'Ulteriura persuna', zeile: 'Persuna tgirada {n}' },
-    taeglich: { titel: 'Tge ch’è necessari mintga di', satz: 'Medicaments ed uras, mangiar, termins, disas, tge che quietescha. Cun agens pleds.', label: 'Tge ch’insatgi sto savair' },
+    taeglich: { titel: 'Tge ch’è necessari mintga di', satz: 'Medicaments ed uras, mangiar, termins, disas, tge che fa bain a la persuna. Cun agens pleds.', label: 'Tge ch’insatgi sto savair' },
     einspringen: { titel: 'Tgi che surpiglia', satz: 'Confamigliars, vischinanza, Spitex, pratica dal medi. Cun numer da telefon e per tge.', dazu: 'Ulteriura persuna u ulteriur post', zeile: 'Tgi che surpiglia, endataziun {n}' },
     unterlagen: { titel: 'Nua che las documentaziuns èn', satz: 'Plan da medicaments, clavs, carta d’assicuranza, disposiziuns.', label: 'Lieu e remartgas' },
     feld: { name: 'Num', beziehung: 'Relaziun', ort: 'Domicil', telefon: 'Numer da telefon', wofuer: 'Per tge' },
     entfernen: 'Allontanar {name}',
-    ohneName: 'endataziun',
     drucken: 'Stampar il fegl',
-    druckSatz: 'Nagut na banduna l’apparat. Parts vidas cumparan sco lingias per emplenir a maun.',
+    druckSatz: 'Nagut na banduna l’apparat. Parts vidas cumparan sco lingias per emplenir a maun. Il fegl cuntegna indicaziuns davart la persuna tgirada e davart auters; il meglier discurrer cun els.',
     druckLeer: 'Anc vid. Cun stampar resulta in fegl cun lingias per emplenir a maun.',
-    druckFehler: 'La fanestra da stampa n’ha betg pudì vegnir averta. Empruvai anc ina giada.',
+    druckFehler: 'La fanestra da stampa n’ha betg pudì vegnir averta. Empruvai anc ina giada u permettai fanestras pop-up.',
     druckVon: 'Emplenì da {name}',
     druckStand: 'Stadi {datum}',
-    druckFuss: 'Fatg cun Maloja Plana. Las indicaziuns derivan da la persuna che tgira e n’èn betg controlladas.',
+    druckFuss: 'Fatg cun Maloja Plana. Las indicaziuns derivan da la persuna che tgira e n’èn betg controlladas. En cas d’urgenza: ambulanza 144.',
     zumPflegeAblauf: 'Dapli davart «Tgirar confamigliars»',
   },
   pflege: {
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-    quelle: 'Quellen: [[AHVG Art. 29septies|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de#art_29_septies]], [[EOG Art. 16n|https://www.fedlex.admin.ch/eli/cc/1952/1021_1046_1050/de#art_16_n]], [[OR Art. 329h|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_329_h]], [[OR Art. 329i|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_329_i]], [[OR Art. 336c|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_336_c]], [[IVG Art. 42ter|https://www.fedlex.admin.ch/eli/cc/1959/827_857_845/de#art_42_ter]], [[AHVG Art. 43bis|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de#art_43_bis]] (geprüft im September 2026 · Art. 42ter/43bis geprüft im Oktober 2026 · OR Art. 329i/336c geprüft im Dezember 2026).',
+    quelle: 'Quellen: [[AHVG Art. 29septies|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de#art_29_septies]], [[EOG Art. 16n|https://www.fedlex.admin.ch/eli/cc/1952/1021_1046_1050/de#art_16_n]], [[OR Art. 329h|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_329_h]], [[OR Art. 329i|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_329_i]], [[OR Art. 336c|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_336_c]], [[AHVV Art. 52i und 52l|https://www.fedlex.admin.ch/eli/cc/63/1185_1183_1185/de#art_52_l]], [[IVG Art. 42ter|https://www.fedlex.admin.ch/eli/cc/1959/827_857_845/de#art_42_ter]], [[AHVG Art. 43bis|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de#art_43_bis]] (geprüft im September 2026 · Art. 42ter/43bis geprüft im Oktober 2026 · OR Art. 329i/336c, AHVV Art. 52i/52l geprüft im Dezember 2026).',
     title: 'Tgirar confamigliars',
     intro: 'Tgira che vegn prestada en silenzi resta savens senza attenziun — malgrà che quai dat dretgs che blers na dumondan mai. Ina survista: bonificaziun da renta, indemnisaziun, sgravi.',
     step1Title: '1 · Bonificaziun d’assistenza da l’AVS',
@@ -559,12 +558,12 @@ export default {
     step1Link: 'Endatar en il calculatur da prevenziun',
     // rm ungeprüft F5
     erinnerung: {
-      text: { sie: 'I na dat nagin termin fix en l’onn. Maloja propona ils 15 da schaner: Lura annunzias Vus l’onn passà (KSBGS cifra 2003). In onn ch’na vegn betg annunzià entaifer tschintg onns na dat nagina bunificaziun pli (AHVG Art. 29septies al. 5).', du: 'I na dat nagin termin fix en l’onn. Maloja propona ils 15 da schaner: Lura annunzias ti l’onn passà (KSBGS cifra 2003). In onn ch’na vegn betg annunzià entaifer tschintg onns na dat nagina bunificaziun pli (AHVG Art. 29septies al. 5).' },
+      text: 'Annunzià vegn mintga giada l’onn passà (KSBGS cifra 2003). I na dat nagin termin fix: Ils 15 da schaner èn ina proposta da Maloja per la regurdientscha, nagin termin. Sch’in onn na vegn betg annunzià fin la fin dal tschintgavel onn chalendar suandant, na vegn la bunificaziun betg pli inscritta en il conto individual; per il 2026 pia fin ils 31.12.2031 (AHVG Art. 29septies al. 5).',
       button: 'Termin «Annunziar la bunificaziun d’assistenza» en il chalender',
       done: 'Notà en il chalender, mintg’onn ils 15 da schaner.',
       kalender: 'Al chalender',
       titel: 'Annunziar la bunificaziun d’assistenza per l’onn passà',
-      notiz: 'Tar la cassa da cumpensaziun chantunala al domicil da la persuna tgirada. Suttascrivan la persuna che tgira e la persuna tgirada u sia represchentanza (AHVV Art. 52l). Proposta da Maloja, nagin termin legal.',
+      notiz: 'Tar la cassa da cumpensaziun chantunala al domicil da la persuna tgirada. Suttascrivan la persuna che tgira e la persuna tgirada u sia represchentanza legala; sche pliras persunas tgiran, annunzian ellas ensemen (AHVV Art. 52l). Proposta da Maloja, nagin termin legal.',
     },
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
     stepLohnTitle: { sie: '2 · Laschar indemnisar Voss stgaffiment', du: '2 · Laschar indemnisar tes stgaffiment' },

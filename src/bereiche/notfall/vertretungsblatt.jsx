@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import { text, weight, space, radius, leading } from '../../config/tokens.js';
+import { text, weight, space, radius, leading, visuallyHiddenStyle } from '../../config/tokens.js';
 import { knopfStil, PrimaryButton } from '../../components/PrimaryButton.jsx';
 import { PageTitle } from '../../components/Heading.jsx';
 import { Brotkrume } from '../../components/Brotkrume.jsx';
-import { Icon } from '../../IconSystem.jsx';
+import { Icon, hinweisZeichen } from '../../IconSystem.jsx';
 import { getFullName } from '../../config/constants.js';
 import { openPrintWindow, formatDE, inDays } from '../../utils/helpers.js';
 import { useVorlaeufig } from '../../hooks/vorlaeufigContext.js';
@@ -39,6 +39,8 @@ export const Vertretungsblatt = ({ palette, t, data, onUpdateData, onNavigate })
   const zeileWeg = (liste, i, leer) => {
     const rest = v[liste].filter((_, j) => j !== i);
     setze({ ...v, [liste]: rest.length ? rest : [leer()] });
+    // Der Knopf verschwindet: Fokus auf «Weitere …» derselben Liste, sonst fiele er an den Seitenanfang.
+    setTimeout(() => { const k = typeof document !== 'undefined' && document.getElementById('mp-vertretung-' + liste + '-dazu'); if (k) k.focus(); }, 0);
   };
 
   const drucken = () => {
@@ -61,12 +63,12 @@ export const Vertretungsblatt = ({ palette, t, data, onUpdateData, onNavigate })
       ...(art === 'textarea' ? { rows: 4, style: { ...feldStil, resize: 'vertical', lineHeight: leading.normal } } : { type: art, style: feldStil }), ...extra }));
 
   const listenTeil = (liste, felder, leer, dazuKey, wegKey) => h('div', null,
-    v[liste].map((z, i) => h('fieldset', { key: liste + i, 'data-zeile': liste, style: { border: 'none', borderTop: i > 0 ? '1px solid ' + palette.border : 'none', margin: 0, padding: (i > 0 ? space.sm : 0) + 'px 0 ' + space.xs + 'px' } },
-      h('legend', { style: { position: 'absolute', width: '1px', height: '1px', overflow: 'hidden', clip: 'rect(0 0 0 0)' } }, t('vertretung.' + liste + '.zeile', { n: i + 1 })),
-      felder.map(([feld, art, auto]) => eingabe('mp-vertretung-' + liste + '-' + i + '-' + feld, t('vertretung.feld.' + feld), z[feld], (w) => zeileSetzen(liste, i, feld, w), art, auto ? { autoComplete: auto } : {})),
+    v[liste].map((z, i) => h('fieldset', { key: liste + i, 'data-zeile': liste, style: { minWidth: 0, border: 'none', borderTop: i > 0 ? '1px solid ' + palette.border : 'none', margin: 0, padding: (i > 0 ? space.sm : 0) + 'px 0 ' + space.xs + 'px' } },
+      h('legend', { style: visuallyHiddenStyle }, t('vertretung.' + liste + '.zeile', { n: i + 1 })),
+      felder.map(([feld, art, auto, modus]) => eingabe('mp-vertretung-' + liste + '-' + i + '-' + feld, t('vertretung.feld.' + feld), z[feld], (w) => zeileSetzen(liste, i, feld, w), art, { ...(auto ? { autoComplete: auto } : {}), ...(modus ? { inputMode: modus } : {}) })),
       (v[liste].length > 1 || Object.values(z).some((w) => w.trim())) && h('button', { type: 'button', onClick: () => zeileWeg(liste, i, leer), style: { ...nebenKnopf, marginTop: space.xs + 'px' } },
-        t(wegKey, { name: z.name.trim() || t('vertretung.ohneName') })))),
-    v[liste].length < VERTRETUNG_MAX && h('button', { type: 'button', onClick: () => zeileDazu(liste, leer), style: { ...nebenKnopf, marginTop: space.sm + 'px' } }, '+ ' + t(dazuKey)));
+        t(wegKey, { name: z.name.trim() || t('vertretung.' + liste + '.zeile', { n: i + 1 }) })))),
+    v[liste].length < VERTRETUNG_MAX && h('button', { type: 'button', id: 'mp-vertretung-' + liste + '-dazu', onClick: () => zeileDazu(liste, leer), style: { ...nebenKnopf, marginTop: space.sm + 'px' } }, h('span', { 'aria-hidden': 'true' }, '+ '), t(dazuKey)));
 
   return h('div', { 'data-ansicht': 'vertretung', style: { maxWidth: '560px' } },
     onNavigate && React.createElement(Brotkrume, { palette, t, view: 'vertretung', onNavigate }),
@@ -79,14 +81,14 @@ export const Vertretungsblatt = ({ palette, t, data, onUpdateData, onNavigate })
     frage('taeglich', 'vertretung.taeglich.titel', 'vertretung.taeglich.satz',
       eingabe('mp-vertretung-taeglich', t('vertretung.taeglich.label'), v.taeglich, (w) => setze({ ...v, taeglich: w }), 'textarea')),
     frage('einspringen', 'vertretung.einspringen.titel', 'vertretung.einspringen.satz',
-      listenTeil('einspringen', [['name', 'text', 'off'], ['telefon', 'tel', 'off'], ['wofuer', 'text']], leereEinspringen, 'vertretung.einspringen.dazu', 'vertretung.entfernen')),
+      listenTeil('einspringen', [['name', 'text', 'off'], ['telefon', 'tel', 'off', 'tel'], ['wofuer', 'text']], leereEinspringen, 'vertretung.einspringen.dazu', 'vertretung.entfernen')),
     frage('unterlagen', 'vertretung.unterlagen.titel', 'vertretung.unterlagen.satz',
       eingabe('mp-vertretung-unterlagen', t('vertretung.unterlagen.label'), v.unterlagen, (w) => setze({ ...v, unterlagen: w }), 'textarea')),
 
     h('div', { 'data-teil': 'vertretung-druck', style: { margin: space.md + 'px 0' } },
       h(PrimaryButton, { palette, onClick: drucken, icon: h(Icon, { name: 'drucker', size: 16 }), style: { width: '100%', padding: '12px' } }, t('vertretung.drucken')),
       h('p', { style: { ...leise, marginTop: space.sm + 'px' } }, t(vertretungHatInhalt(v) ? 'vertretung.druckSatz' : 'vertretung.druckLeer')),
-      druckFehler && h('p', { role: 'alert', style: { ...leise, color: palette.text } }, t('vertretung.druckFehler'))),
+      druckFehler && h('p', { role: 'alert', style: { ...leise, color: palette.text, fontWeight: weight.semi } }, hinweisZeichen('warning'), ' ', t('vertretung.druckFehler'))),
     h('p', { style: { ...leise, fontSize: text.xs } }, t('trust.localOnly')),
     onNavigate && h('button', { type: 'button', onClick: () => onNavigate('pflege'), style: { ...nebenKnopf, marginBottom: space.lg + 'px' } }, t('vertretung.zumPflegeAblauf') + ' ›')
   );
