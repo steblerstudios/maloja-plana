@@ -51,6 +51,10 @@ still mit leeren Daten weiterlaufen und beim nächsten Speichern **Klartext neu 
 **3. Oberfläche:** Wand produktiv laden (lazy, Startbündel 65 kB), Einschalt-Ablauf mit
 erzwungener Sicherung, Ausschalten, Fehlerzustände, Texte in 5 Sprachen × Sie/Du.
 
+> ✅ **Entschieden, Sophie 21.12.2026** («ja bauen»): **alle sechs Empfehlungen E0–E5
+> angenommen**, Bau-Freigabe für die Abschnitte 1–5. Der Entscheid vom 18.07.2026 ist damit
+> für Level 1 aufgehoben; Logins-Themen bleiben vertagt.
+
 ## Entscheide für Sophie (vor dem Bau)
 
 | # | Frage | Empfehlung | Warum |
