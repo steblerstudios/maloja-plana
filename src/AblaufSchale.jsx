@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect, createContext, useContext } from 'r
 import { PageTitle, PanelTitle } from './components/Heading.jsx';
 import { Icon, HinweisZeichen, hinweisZeichen } from './IconSystem.jsx';
 import { text, weight, space, radius, leading, fontFamilyDisplay, visuallyHiddenStyle } from './config/tokens.js';
-import { Landschaftsband, pfadPilleStil, BAND_HOEHE } from './components/Landschaftsband.jsx';
+import { Landschaftsband, pfadPilleStil } from './components/Landschaftsband.jsx';
 import { useIsMobile } from './hooks/useIsMobile.js';
 import { erinnerungSichern, loadReminders, saveReminders } from './utils/reminders.js';
 import { useVorlaeufig } from './hooks/vorlaeufigContext.js';
