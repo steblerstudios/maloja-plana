@@ -229,3 +229,14 @@ Art. 179, Betreibungsferien Art. 63); amtlicher Titel der STATPOP-Tabelle; Kopf 
 `KANTONSKARTE`/`VERSTEHEN`/`ZUM_VERSTEHEN.finanzen.karten` in `src/components/ErklaerseiteLink.jsx` und der Link auf
 /schulden/ im Atlas-Abschnitt. Nach dem Merge von #952: `ZUM_VERSTEHEN.finanzen.karten` um `betreibungen` ergänzen
 (Anker `/kantonsatlas/#karte-betreibungen`) und im Abschnitt «9. Betreibungen» auf `/schulden/` verweisen.
+
+## Nachtrag · 21.12.2026 · auf #952 gestapelt, Links nachgetragen
+
+Der Zweig steht jetzt auf `claude/erklaerseite-schulden` (#952), PR-Basis entsprechend. Damit sind die zwei
+offenen Verweise drin:
+- `ZUM_VERSTEHEN.finanzen.karten` um `[ATLAS + 'betreibungen', 'Zahlungsbefehle']` ergänzt (Name = Titel über
+  der Karte, vom Wächter `appZurErklaerseite.test.js` geprüft; Kartenzahl dort 8 → 9).
+- Abschnitt «9. Betreibungen» endet mit dem Verweis auf `/schulden/`.
+
+Merge-Reihenfolge: zuerst #952, dann #958 (GitHub setzt die Basis danach selbst auf `main`).
+Weiter offen: wo das BFS Schuldner ohne Wohnsitz in der Schweiz zählt (steht im Vorbehalt).

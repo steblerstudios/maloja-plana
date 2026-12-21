@@ -554,13 +554,13 @@ export const KANTONSATLAS = {
         <p class="leise"><strong>Vorbehalt:</strong> Die Quoten zeigen, wer bezieht, nicht, wer Anspruch hätte. Wer eine Leistung nicht beantragt, fehlt. Eine hohe Quote kann auf mehr Bedarf hindeuten, aber auch darauf, dass die Leistung bekannter ist oder leichter beantragt wird. Was Ihnen zustehen könnte, zeigt die Seite <a href="/was-steht-mir-zu/">Was steht mir zu?</a></p>`,
     },
     {
-      // 08.12.2026, docs/entscheide/atlas-betreibungen-2026-12.md. Link auf /schulden/ erst, wenn PR #952 gemergt ist.
+      // 08.12.2026, docs/entscheide/atlas-betreibungen-2026-12.md. Link auf /schulden/ seit 21.12.2026 (Zweig auf #952 gestapelt).
       id: 'betreibungen',
       titel: '9. Betreibungen',
       html: `
         <p>Wer Geld fordert, kann beim Betreibungsamt die Betreibung verlangen. Das Amt stellt dann einen Zahlungsbefehl zu. 2025 waren es zwischen {{v.betreibungen.tief}} je 1000 Einwohnerinnen und Einwohner {{v.betreibungen.tiefName}} und {{v.betreibungen.hoch}} {{v.betreibungen.hochName}}, in der ganzen Schweiz {{v.betreibungen.ch}}. Das sind Zahlungsbefehle, nicht Personen: Wer mehrere bekommt, zählt mehrfach. [[q:bfsBetreibung]] [[q:bfsStatpop]]</p>
 <!--FIG:betreibungen-->
-        <p class="leise"><strong>Vorbehalt:</strong> Gezählt werden Zahlungsbefehle, nicht Menschen, und die Werte gelten je Kanton, nicht je Gemeinde. Woran die Unterschiede zwischen den Kantonen liegen, ist nicht untersucht; ebenso wenig, ob es einen Zusammenhang mit der Sozialhilfe gibt. Wo Schuldnerinnen und Schuldner ohne Wohnsitz in der Schweiz gezählt werden, ist nicht geklärt. Ein Zahlungsbefehl ist noch kein Urteil: Wer einen bekommt, kann in der Regel innert 10 Tagen nach der Zustellung beim Betreibungsamt Rechtsvorschlag erheben, also widersprechen, ohne Begründung (SchKG Art. 74 Abs. 1 und Art. 75 Abs. 1). [[q:schkg]]</p>`,
+        <p class="leise"><strong>Vorbehalt:</strong> Gezählt werden Zahlungsbefehle, nicht Menschen, und die Werte gelten je Kanton, nicht je Gemeinde. Woran die Unterschiede zwischen den Kantonen liegen, ist nicht untersucht; ebenso wenig, ob es einen Zusammenhang mit der Sozialhilfe gibt. Wo Schuldnerinnen und Schuldner ohne Wohnsitz in der Schweiz gezählt werden, ist nicht geklärt. Ein Zahlungsbefehl ist noch kein Urteil: Wer einen bekommt, kann in der Regel innert 10 Tagen nach der Zustellung beim Betreibungsamt Rechtsvorschlag erheben, also widersprechen, ohne Begründung (SchKG Art. 74 Abs. 1 und Art. 75 Abs. 1). [[q:schkg]] Was die einzelnen Stufen bedeuten und wo es Hilfe gibt, zeigt die Seite <a href="/schulden/">Schulden und Betreibung</a>.</p>`,
     },
     BEFUNDE_ABSCHNITT,
   ],
