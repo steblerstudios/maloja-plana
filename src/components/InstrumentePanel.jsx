@@ -3,13 +3,14 @@ import { I18nContext } from '../i18n/index.js';
 import { schildOptionen } from '../data/schutzschild.js';
 import { netzSchildTeile } from '../data/netzSchild.js';
 import { NetzSchild } from './NetzSchild.jsx';
-import { ReserveTank } from './ReserveTank.jsx';
+import { SteuerMuenzen, Sparschwein } from '../bereiche/finanzen/bilder.jsx';
 import { wohnkostenRechnung, DrittelHaus, wohnkostenSatzKey, Vergleichshaus, lageZurRegion, mietVorbehalte } from '../bereiche/wohnen/wohnen.js';
 import { Gemeindehaus } from '../bereiche/behoerden/behoerden.js';
 import { Kalenderblatt } from './Kalenderblatt.jsx';
 import { GAENGE, gangErledigt, gespeicherteHaken } from '../utils/behoerdenGaenge.js';
 import { bereitschaft, lagenStand, franchiseStand, FranchiseThermometer, HerzPuls } from '../bereiche/notfall/notfall.js';
-import { lohnLage, LohnKlein, lohnLageWert } from './LohnEinordnung.jsx';
+import { lohnLage, lohnLageWert } from './LohnEinordnung.jsx';
+import { Meterstab, Treppe, treppeLage } from '../bereiche/ausbildung/ausbildung.js';
 import { LOHN_REFERENZ } from '../data/lohnEinordnung.js';
 import { dienstLage, ferienLage, pensumLage } from '../utils/arbeitsverhaeltnis.js';
 import { bisReferenzalter } from '../utils/referenzalterAbstand.js';
@@ -50,24 +51,7 @@ const arbeitSvg = (key, groesse, kinder, extra = {}) => React.createElement('svg
   style: { maxWidth: INSTRUMENT_GROESSE[groesse] + 'px', height: 'auto', display: 'block', overflow: 'visible' },
 }, ...kinder);
 
-// Dienstjahre: ein Ring je volles Dienstjahr um einen Kern, höchstens 10 (die Zahl daneben trägt mehr). Dick die zwei
-// Ringe, nach denen die gesetzliche Kündigungsfrist wechselt (OR 335c: nach dem 1. und dem 9. Dienstjahr). Noch nicht
-// erreicht: nur gestrichelt als Hinweis, wo der Wechsel kommt.
-const ARBEIT_GROSS = ['dienst', 'ferien', 'pensum'];
-const DIENST_RINGE_HOECHSTENS = 10;
-const DIENST_FRISTWECHSEL = [1, 9];
-const miniJahresringe = (palette, jahre, groesse = 'klein', fill = palette.sand) => {
-  const h = React.createElement;
-  const n = Math.max(0, Math.min(DIENST_RINGE_HOECHSTENS, jahre));
-  const r = (i) => 1.8 + i * 1.65;
-  const ringe = Array.from({ length: n }, (_, k) => {
-    const i = k + 1, wechsel = DIENST_FRISTWECHSEL.includes(i);
-    return h('circle', { key: 'r' + i, 'data-ring': i, ...(wechsel ? { 'data-fristwechsel': i, 'data-erreicht': 'ja' } : {}), cx: 30, cy: 20, r: r(i), fill: 'none', stroke: fill, strokeWidth: wechsel ? 2.2 : 0.9 });
-  });
-  const hinweise = DIENST_FRISTWECHSEL.filter((i) => i > n).map((i) =>
-    h('circle', { key: 'h' + i, 'data-fristwechsel': i, 'data-erreicht': 'nein', cx: 30, cy: 20, r: r(i), fill: 'none', stroke: palette.border, strokeWidth: 1.2, strokeDasharray: '1.6 1.6' }));
-  return arbeitSvg('dienst', groesse, [...hinweise, h('circle', { key: 'kern', cx: 30, cy: 20, r: 1.8, fill: fill }), ...ringe]);
-};
+// Dienstjahre: seit 29.11.2026 die Treppe (bereiche/ausbildung/bilder.jsx), dasselbe Bild wie im Kapitel.
 
 // Pensum: Uhr mit vier Stundenstrichen, gefüllt im Verhältnis zur Vollzeit-Basis des Lohnvergleichs (pensumLage).
 const miniPensum = (palette, anteil, groesse = 'klein', fill = palette.sand) => {
@@ -124,32 +108,9 @@ const miniGrundmauer = (palette, gesetzt, gesamt) => {
     }));
 };
 
-// Der kleine Tank stand bis 10.11.2026 hier als eigene Zeichnung (miniGauge) — jetzt ReserveTank groesse 'klein'.
-
-// Steuer-Säule im Kleinen — Spiegel der EINEN Säule aus SteuerSaeulen.jsx, die die Person
-// betrifft (Wunsch 25.09.2026): ihr Zivilstand, in Sand wie «aktuell gewählt» im Rechner,
-// oben gerundet, auf der Grundlinie stehend. Eine einzelne Säule hat nichts, woran ihre Höhe
-// sich messen könnte — darum feste Höhe; die Zahl darunter trägt die Aussage. Ohne Betrag
-// gestrichelt, wie die Platzhalter-Säule im Rechner. <title> mit Name und Betrag (Hover).
-// F7-K5-1 (01.11.2026): Mit Gesamtzahl zwei Teile: unten satt die Bundessteuer, oben heller Kanton und Gemeinde (Schätzung).
-const S_BASIS = 40, S_BREIT = 16, S_HOCH = 30;
-const oben = (x, y, w, h, r) => 'M ' + x + ' ' + (y + h) + ' V ' + (y + r) + ' Q ' + x + ' ' + y + ' ' + (x + r) + ' ' + y
-  + ' H ' + (x + w - r) + ' Q ' + (x + w) + ' ' + y + ' ' + (x + w) + ' ' + (y + r) + ' V ' + (y + h);
-const miniSaeule = (palette, t, { betragJahr, verheiratet, bundAnteil, titelText }) => {
-  const h = React.createElement;
-  const x = 20;
-  const titel = titelText || t('tax.saeulen.' + (verheiratet ? 'gemeinsam' : 'ledig')) + (betragJahr != null ? ': ' + chfBetrag(betragJahr) : '');
-  // Mindesthöhe, damit der Bund-Teil auch bei kleinem Anteil sichtbar bleibt; die Zahl steht im Text.
-  const bundHoch = bundAnteil != null ? Math.max(5, Math.round(S_HOCH * bundAnteil)) : null;
-  return h('svg', { viewBox: '0 0 56 44', width: '100%', style: { height: 'auto', display: 'block' }, role: 'img', 'aria-label': titel },
-    bundHoch != null && h('path', { d: oben(x, S_BASIS - S_HOCH, S_BREIT, S_HOCH, 3) + ' Z', fill: palette.sand, opacity: 0.4 }, h('title', null, titel)),
-    bundHoch != null && h('rect', { x, y: S_BASIS - bundHoch, width: S_BREIT, height: bundHoch, fill: palette.sand }),
-    bundHoch != null ? null : betragJahr != null
-      ? h('path', { d: oben(x, S_BASIS - S_HOCH, S_BREIT, S_HOCH, 3) + ' Z', fill: palette.sand }, h('title', null, titel))
-      : h('path', { d: oben(x + 0.5, S_BASIS - S_HOCH, S_BREIT - 1, S_HOCH, 2), fill: 'none', stroke: palette.mid, strokeWidth: 1, strokeDasharray: '2 2' }, h('title', null, titel)),
-    h('line', { x1: 12, x2: 44, y1: S_BASIS + 0.5, y2: S_BASIS + 0.5, stroke: palette.border, strokeWidth: 1 })
-  );
-};
+// Bis 20.11.2026 standen hier der kleine Tank (ReserveTank klein) und die Steuer-Säule (miniSaeule, F7-K5-1). Seither
+// zeigen die Kacheln dieselben Bilder wie das Kapitel Finanzen (Stebler Studios 20.11.2026: «Yes, switch tiles»):
+// Steuer als Münzstapel (eine Münze = 1 % vom Einkommen, Bund grau unten), Notgroschen als Sparschwein klein.
 
 // Franchise-Kreuz klein (B-F5, Stebler Studios 11.11.2026: «kreuz sollte kachel mit daten sein»): dieselbe Rechnung
 // wie das Kreuz im Werkzeug (kreuzState) — tiefe Franchise sand, hohe sky, wie dort; der Strich «bisher» steht bei
@@ -175,9 +136,9 @@ export const KreuzKlein = ({ palette, st }) => {
 // eingebettet: steht im Dashboard-Block «Was steht mir zu?» (seit 25.09.2026) —
 // Titel dann in der Grösse der übrigen Zwischentitel dort, kein eigener Abstand nach unten.
 // `jetzt`: nur für Tests (Wechselzeit); sonst heute.
-export const InstrumentePanel = ({ palette, t, data, onNavigate, eingebettet = false, nur = null, zuhause = false, dokumente = [], grundordnungStand = null, jetzt = null }) => {
-  // Zuhause (Kapitel Arbeit, 11.11.2026): die Arbeit-Bilder gross 256, je eine ganze Zeile. Nur diese drei kennen die Grösse.
-  const arbeitGroesse = zuhause ? 'gross' : 'klein';
+export const InstrumentePanel = ({ palette, t, data, onNavigate, eingebettet = false, nur = null, dokumente = [], grundordnungStand = null, jetzt = null }) => {
+  // Bis 29.11.2026 zeigte das Kapitel Arbeit diese Kacheln gross («zuhause»); jetzt hat es das Treppenhaus (bereiche/ausbildung).
+  const arbeitGroesse = 'klein';
   // Farbe = Lebensbereich Arbeit (Haselnuss), wie das Lohn-Barometer; vorher Sand (Stebler Studios 11.11.: «andere farb»).
   const arbeitFarbe = bereichFillColor('arbeit', palette.bg === DARK_PALETTE.bg) || palette.sand;
   const h = React.createElement;
@@ -194,6 +155,7 @@ export const InstrumentePanel = ({ palette, t, data, onNavigate, eingebettet = f
   // Mögliche Quellensteuer sperrt die Rechnung selbst (quellensteuerMoeglich), hier nur der kurze Satz.
   // Sonst bleibt die Bundessteuer allein.
   let bundessteuer = null;
+  const steuerJahrBasis = (Number(data?.finanzen?.monthlyIncome) || 0) * 12;
   let steuerGanz = null;
   let quellensteuer = false;
   try {
@@ -376,7 +338,8 @@ export const InstrumentePanel = ({ palette, t, data, onNavigate, eingebettet = f
         mehr: lohnHinweise,
       } : {}),
       sub: lohn.sperre ? t('instrumente.lohnKeinVergleich') : setup,
-      glyph: lohn.vergleichbar ? h(LohnKlein, { palette, state: ls, fillColor: bereichFillColor('arbeit', palette.bg === DARK_PALETTE.bg) || palette.sand }) : null,
+      // Bauplan Ausbildung & Arbeit (29.11.2026): dasselbe Bild wie im Kapitel, der Meterstab klein.
+      glyph: lohn.vergleichbar ? h(Meterstab, { palette, state: ls, groesse: 'klein', fillColor: bereichFillColor('arbeit', palette.bg === DARK_PALETTE.bg) || palette.sand }) : null,
       onClick: () => onNavigate('chapter', CHAPTER_KEYS.indexOf('ausbildung')),
     },
     {
@@ -394,7 +357,8 @@ export const InstrumentePanel = ({ palette, t, data, onNavigate, eingebettet = f
             ...(dienst.monate < 3 ? [t('instrumente.dienstProbezeitLaenger')] : [])],
       } : {}),
       sub: setup,
-      glyph: dienst ? miniJahresringe(palette, dienst.jahre, arbeitGroesse, arbeitFarbe) : null,
+      // Bauplan Ausbildung & Arbeit (29.11.2026, «D1 bitte»): die Treppe wie im Kapitel, klein.
+      glyph: dienst ? h(Treppe, { palette, lage: treppeLage(arbeit.employmentStart), groesse: 'klein', fillColor: arbeitFarbe }) : null,
       onClick: () => onNavigate('chapter', CHAPTER_KEYS.indexOf('ausbildung')),
     },
     {
@@ -469,9 +433,12 @@ export const InstrumentePanel = ({ palette, t, data, onNavigate, eingebettet = f
       sub: quellensteuer ? t('instrumente.steuerQuelle')
         : steuerGanz ? steuerSaetze.map((z, i) => h('span', { key: i, style: { display: 'block', marginTop: i ? '2px' : 0, color: i ? palette.soft : palette.mid } }, z))
           : bundessteuer != null ? t('instrumente.steuerBetrag', { value: zahl(bundessteuer) }) : setup,
-      glyph: miniSaeule(palette, t, {
-        betragJahr: quellensteuer ? null : bundessteuer, verheiratet: giltAlsVerheiratet(data?.basis?.maritalStatus),
-        bundAnteil: steuerGanz ? steuerGanz.bund / steuerGanz.total : null, titelText: steuerGanz ? steuerSaetze.join(' ') : null,
+      // Münzstapel wie im Kapitel: gemessen am erfassten Monatslohn × 12. Ohne Gesamtzahl nur die Bundessteuer (grau),
+      // mit Quellensteuer oder ohne Lohn leere Münzen — keine erfundene Höhe.
+      glyph: h(SteuerMuenzen, {
+        palette, isDarkMode: palette.bg === DARK_PALETTE.bg, px: 24, fuellt: true,
+        anteil: steuerJahrBasis > 0 && !quellensteuer ? (steuerGanz ? steuerGanz.total : bundessteuer || 0) / steuerJahrBasis : 0,
+        bundAnteil: steuerJahrBasis > 0 && !quellensteuer ? (steuerGanz ? steuerGanz.bund : bundessteuer || 0) / steuerJahrBasis : 0,
       }),
       onClick: () => (steuerGanz ? onNavigate('chapter', CHAPTER_KEYS.indexOf('finanzen')) : onNavigate('tax')),
     },
@@ -482,7 +449,7 @@ export const InstrumentePanel = ({ palette, t, data, onNavigate, eingebettet = f
         ? { wert: zahl(tank.months, { hoechstens: 1 }), einheit: t(tank.months === 1 ? 'instrumente.tankMonat' : 'instrumente.tankMonate') } : null,
       satz: t('instrumente.tankSatz'),
       sub: tank.mode === 'months' ? t('instrumente.tankMonths', { months: tank.months }) : setup,
-      glyph: h(ReserveTank, { palette, t, savings: tank.savings, monthlyExpenses: tank.monthlyExpenses || 0, groesse: 'klein' }),
+      glyph: h(Sparschwein, { palette, isDarkMode: palette.bg === DARK_PALETTE.bg, monate: tank.mode === 'months' ? tank.months : 0, empfohlen: tank.recommendMonths || 3, voll: tank.fullMonths || 6, groesse: 'klein', fuellt: true }),
       onClick: () => onNavigate('finanzuebersicht'),
     },
     {
@@ -541,7 +508,7 @@ export const InstrumentePanel = ({ palette, t, data, onNavigate, eingebettet = f
         ...(tile.zahl ? { 'aria-label': tile.name + ': ' + tile.zahl.wert + (tile.zahl.einheit ? ' ' + tile.zahl.einheit : '') + '. ' + tile.satz + (tile.mehr && tile.mehr.length ? '. ' + tile.mehr.join(' ') : ''), title: tile.name } : {}),
         style: {
           // Die Säule trägt mehrere Sätze: In der Finanzen-Zeile hat jede Kachel die ganze Breite, sonst brechen sie auf dem Handy in viele kurze Zeilen.
-          ...(nur?.includes('steuer') || (zuhause && ARBEIT_GROSS.includes(tile.key)) ? { gridColumn: '1 / -1' } : {}),
+          ...(nur?.includes('steuer') ? { gridColumn: '1 / -1' } : {}),
           display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px',
           padding: space.md + 'px', background: 'transparent', color: palette.text,
           border: '1px solid ' + palette.border + '44', borderRadius: radius.md,
@@ -552,9 +519,7 @@ export const InstrumentePanel = ({ palette, t, data, onNavigate, eingebettet = f
         onMouseLeave: (e) => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.borderColor = palette.border + '44'; },
       },
         // Spiegel Startseite: ein Behälter, eine Breite für alle Instrumente (INSTRUMENT_GROESSE.klein, Brand Book «Instrumente»).
-        h('div', { 'data-instrument-glyph': tile.key, style: zuhause && ARBEIT_GROSS.includes(tile.key)
-          ? { width: '100%', maxWidth: INSTRUMENT_GROESSE.gross + 'px', display: 'flex', alignItems: 'center', justifyContent: 'center' }
-          : { width: INSTRUMENT_GROESSE.klein + 'px', minHeight: INSTRUMENT_GROESSE.klein + 'px', display: 'flex', alignItems: 'center', justifyContent: 'center' } }, tile.glyph),
+        h('div', { 'data-instrument-glyph': tile.key, style: { width: INSTRUMENT_GROESSE.klein + 'px', minHeight: INSTRUMENT_GROESSE.klein + 'px', display: 'flex', alignItems: 'center', justifyContent: 'center' } }, tile.glyph),
         // Grosse Zahl (10.11.2026, zuerst beim Tank): eine Stufe unter der Karte zuoberst (2xl statt 3xl),
         // damit dort die lauteste Stelle bleibt. Mit Zahl entfällt der kleine Satz — er sagte dasselbe.
         tile.zahl && h('div', { 'data-instrument-zahl': tile.key, style: { display: 'flex', alignItems: 'baseline', justifyContent: 'center', gap: space.xs + 'px', flexWrap: 'wrap' } },

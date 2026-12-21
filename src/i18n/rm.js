@@ -939,6 +939,22 @@ export default {
     // TODO(rm): provisorisch — Quellenzeile deutsch wie de (fedlex ohne rm), Lücke gegenüber de geschlossen (16.11.2026)
     quelle: 'Quellen: [[OR Art. 266l|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_266_l]], [[OR Art. 266n|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_266_n]], [[OR Art. 266o|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_266_o]], [[OR Art. 271|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_271]], [[OR Art. 271a|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_271_a]], [[OR Art. 272|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_272]], [[OR Art. 272a|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_272_a]], [[OR Art. 272b|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_272_b]], [[OR Art. 273|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_273]], [[ZPO Art. 95|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_95]], [[ZPO Art. 106|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_106]], [[ZPO Art. 113|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_113]], [[ZPO Art. 114|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_114]], [[ZPO Art. 130|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_130]], [[ZPO Art. 200|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_200]], [[ZPO Art. 201|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_201]], [[ZPO Art. 202|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_202]], [[ZPO Art. 206|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_206]], [[ZPO Art. 209|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_209]], [[ZPO Art. 210|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_210]], [[ZPO Art. 211|https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_211]], [[VMWG Art. 9|https://www.fedlex.admin.ch/eli/cc/1990/835_835_835/de#art_9]]; Empfang: [[BGE 143 III 15|https://relevancy.bger.ch/php/clir/http/index.php?highlight_docid=atf%3A%2F%2F143-III-15%3Ade&lang=de&type=show_document]] (geprüft im November 2026).',
   },
+  // Behörden-Fäden (28.11.2026): Wege zwischen Wohnen und Behörden, je mit kleinem Zeichen der anderen Seite
+  // (components/Faden.jsx). Schlichtung: OR Art. 270b Abs. 1 (Mietzinserhöhung), Art. 273 Abs. 1 (Kündigung).
+  faeden: {
+    gemeinde: 'Gemeinde {name}', // TODO(rm): provisorisch — deutscher Rückfall (Behörden-Fäden, 28.11.2026)
+    wohnsitzOffen: 'Wohnsitzbestätigung: offen', // TODO(rm): provisorisch — deutscher Rückfall (Behörden-Fäden, 28.11.2026)
+    wohnsitzGeholt: 'Wohnsitzbestätigung: geholt', // TODO(rm): provisorisch — deutscher Rückfall (Behörden-Fäden, 28.11.2026)
+    schlichtung: 'Eine Mietzinserhöhung oder eine Kündigung anfechten: Das geht zuerst an die Schlichtungsbehörde, innert 30 Tagen nach Empfang (OR Art. 270b Abs. 1, Art. 273 Abs. 1).', // TODO(rm): provisorisch — deutscher Rückfall (Behörden-Fäden, 28.11.2026)
+    mietbeitraege: 'Mietbeiträge', // TODO(rm): provisorisch — deutscher Rückfall (Behörden-Fäden, 28.11.2026)
+    mietbeitraegeSatz: 'Ein Gesuch bei einer Stelle, darum auch unter Behörden.', // TODO(rm): provisorisch — deutscher Rückfall (Behörden-Fäden, 28.11.2026)
+    mietbeitraegeWohnen: 'Mietbeiträge bei Wohnen', // TODO(rm): provisorisch — deutscher Rückfall (Behörden-Fäden, 28.11.2026)
+    wohnadresse: 'Wohnadresse: {adresse}', // TODO(rm): provisorisch — deutscher Rückfall (Behörden-Fäden, 28.11.2026)
+    fuerAdresse: 'Für die Adresse bei Wohnen: {adresse}', // TODO(rm): provisorisch — deutscher Rückfall (Behörden-Fäden, 28.11.2026)
+    adresseBeiWohnen: 'Adresse bei Wohnen', // TODO(rm): provisorisch — deutscher Rückfall (Behörden-Fäden, 28.11.2026)
+    adresseErgaenzen: 'Adresse bei Wohnen ergänzen', // TODO(rm): provisorisch — deutscher Rückfall (Behörden-Fäden, 28.11.2026)
+    umzugMelden: 'Umzug melden', // TODO(rm): provisorisch — deutscher Rückfall (Behörden-Fäden, 28.11.2026)
+  },
   // TODO(rm): provisorisch — deutscher Rückfall (gemeinsame Schlichtungs-Sätze 23.11.2026), Gegenlese offen
   // Schlichtung in Mietsachen — Sätze, die für «Wohnung gekündigt» UND «Die Miete steigt» gleich gelten
   // (Fachprüfung 23.11.2026). Nur hier ändern, damit die beiden Abläufe nicht auseinanderlaufen.
@@ -5169,6 +5185,122 @@ export default {
   },
   // Chapitel Autoritads tenor plan (21.11.2026, scena «chasa communala»). rm ungeprüft.
   // TODO(rm): provisorisch — Gegenlese behoerdenZuhause.* (Kapitel Behörden nach Bauplan, Runden 1–3 und Vergleich, 21.–23.11.2026).
+  // Finanzen · «Kanton im Vergleich» (Stebler Studios 29.11.2026, BAUPLAN-FINANZEN.md) — rm: Gegenlese offen
+  finanzenVergleich: {
+    titel: "Taglias en cumparegliaziun",
+    einstieg: "{kanton} en cumparegliaziun: quantas taglias che ina persuna betg maridada paja cun in salari brut da 80 000 francs.",
+    einstiegOhne: "Ils chantuns en cumparegliaziun: taglias per in salari da 80 000 francs.",
+    steuerAria: "Taglias per in salari da 80 000 francs, tut ils chantuns tenor l’autezza, {kanton}: {wert}",
+    steuerRangLegende: "Mintga stiva è in chantun, tenor l’autezza. Qua na datti nagina valur per l’entira Svizra.",
+    hoeher: "{n} da {von} chantuns èn pli auts.",
+    hoeherEins: "In chantun da {von} è pli aut.",
+    hoechster: "Nagin chantun n’è pli aut.",
+  },
+  // Kapitel Ausbildung & Arbeit nach Bauplan (29.11.2026): Szene Treppenhaus — Meterstab, Treppe, Fenster mit Sonne. rm: Entwurf, Gegenlesung offen.
+  // Namen der Feiertage (Schlüssel aus src/data/feiertage.js, Kantonsatlas/SECO). rm: Entwurf, Gegenlesung offen.
+  // TODO(rm): provisorisch — Gegenlese feiertage.* (Kapitel Ausbildung & Arbeit nach Bauplan, 29.11.2026)
+  feiertage: {
+    neujahr: "Di da bun onn",
+    berchtold: "Di da Sontg Berchtold",
+    dreikoenig: "Di dals Trais Retgs",
+    josef: "Di da Sontg Giusep",
+    karfreitag: "Venderdi sontg",
+    ostermontag: "Glindesdi da Pasca",
+    tagDerArbeit: "Di da la lavur",
+    tagDerArbeitNachmittag: "Di da la lavur (suentermezdi)",
+    auffahrt: "Ascensiun",
+    pfingstmontag: "Glindesdi da Tschuncaisma",
+    fronleichnam: "Sontgilcrest",
+    bundesfeier: "Festa naziunala",
+    mariaHimmelfahrt: "Assumziun da Maria",
+    bettagsmontag: "Glindesdi suenter il Di federal da ringraziament",
+    jeuneGenevois: "Di da pentenza da Genevra",
+    allerheiligen: "Numnasontga",
+    mariaEmpfaengnis: "Concepziun da Maria",
+    weihnacht: "Nadal",
+    stephan: "Di da Sontg Steffan",
+    restauration: "Restauraziun da la Republica",
+    instauration: "Instauraziun da la Republica",
+    naefelserFahrt: "Näfelser Fahrt",
+  },
+  ausbildungZuhause: {
+    // Faden F3 (29.11.2026).
+    fadenLohn: "Net per mais en Finanzas",
+    arbeitsortAnnahme: { sie: "Lieu da lavur betg registrà: mussà per il chantun da domicil ({kanton}). Il lieu da lavur pudais Vus registrar qua:", du: "Lieu da lavur betg registrà: mussà per il chantun da domicil ({kanton}). Il lieu da lavur pos ti registrar qua:" },
+    arbeitgeberOffen: "Anc nagina plazza registrada",
+    fristSatz: "Termin da disdetga legal, sche il contract u il CCL na reglan betg auter",
+    fristProbezeit: "Termin da disdetga durant il temp d’emprova, senza autra cunvegna",
+    treppeErstes: "En l’emprim onn da servetsch",
+    treppeJahrEins: "1 onn da servetsch cumplain, ussa en il 2.",
+    treppeJahre: "{n} onns da servetsch cumplains, ussa en il {dienstjahr}.",
+    naechsterWechsel: "disdetga retschavida a partir dals {datum}: {n} mais sin la fin d’in mais",
+    treppeLeer: { sie: "Cun l’entrada en servetsch mussa la stgala Voss onns da servetsch.", du: "Cun l’entrada en servetsch mussa la stgala tes onns da servetsch." },
+    ferienLeer: { sie: "Cun Voss dis da vacanzas mussa il sulegl, quants che restan.", du: "Cun tes dis da vacanzas mussa il sulegl, quants che restan." },
+    ferienDetail: "da {jahr} dis · {bezogen} prendids",
+    lohnMehr: "Co vegn cumparegià?",
+    treppeMehr: "Pertge quest termin?",
+    ferienMehr: "Quants dis da vacanzas?",
+    treppeBild: "In stgalim per onn da servetsch. Il stgalim da l’emprim e dal 9. onn da servetsch è pli lartg: suenter vegn il termin legal pli lung.",
+    ferienBild: { sie: "In radi per di da vacanzas. Grischs èn ils dis che Vus avais gia prendì quest onn.", du: "In radi per di da vacanzas. Grischs èn ils dis che ti has gia prendì quest onn." },
+    // TODO(rm): provisorisch — Quellenangabe deutsch wie die übrigen OR-/SECO-Zeilen, Gegenlesung offen.
+    quellen: "Quellen: [[BFS, Lohnstrukturerhebung 2024 (Branchen 2022/2024)|www.bfs.admin.ch]], [[OR Art. 335c|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_335_c]], [[OR Art. 329a|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_329_a]] (Gesetzestext Stand November 2026).",
+    zumStundenlohn: "Examinar la paja per ura e la paja minimala",
+    // Runde 4/5 (29.11.2026): Meterstab beschriftet, Kanton im Vergleich, Rand mit Zeichen.
+    meterSie: { sie: "Vus", du: "Ti" },
+    meterAuf100: "quintà sin 100\u202f%",
+    stundeBrutto: "Paja mensila ÷ uras",
+    stundeGeschaetzt: "Ord la paja bruttà stimada. Per cumparegliar cun la paja minimala, registrar la paja bruttà.",
+    meterBis: "fin {b}",
+    meterAb: "a partir da {b}",
+    vergleich: {
+      proStundeAb: "a partir da CHF\u00a0{wert} per ura, tenor la branscha",
+      titel: "Paja minimala e martgà da lavur en cumparegliaziun",
+      einstieg: "{kanton} en cumparegliaziun: sch’il chantun ha ina paja minimala legala e quantas persunas activas èn annunziadas sco dischoccupadas tar il RAV.",
+      einstiegOhne: "Ils chantuns en cumparegliaziun: paja minimala legala e quota da dischoccupaziun.",
+      mindestlohn: "Paja minimala chantunala",
+      alq: "Quota da dischoccupaziun",
+      mindestlohnSatz: "{n} chantuns han ina",
+      keinMindestlohn: "nagina",
+      proStunde: "CHF\u00a0{wert} per ura",
+      mitMindestlohn: "cun paja minimala chantunala ({n})",
+      ohneMindestlohn: "senza ({n})",
+      bis: "fin",
+      mindestlohnLegende: "Chantuns cun ina paja minimala legala, stadi 2026. Ella vala al lieu da lavur, betg al domicil. La colur mussa mo, sch’i dat ina, betg quant auta ch’ella è. Excepziuns, per exempel per emprendists, regla mintga chantun sez.",
+      alqLegende: "Part da las persunas activas ch’eran annunziadas sco dischoccupadas tar il RAV il settember 2026.",
+    },
+    rand: {
+      versichertTitel: "Cuntegn tras la plazza",
+      versichert: { uvg: "Accidents (LAA)", ktg: "Indemnisaziun per di en cas da malsogna", bvg: "Cassa da pensiun" },
+      lebenslaufWeg: "Crear il CV",
+    },
+    // Feiertage am Arbeitsort (29.11.2026, «Ja, Feiertage bauen»).
+    feiertage: {
+      naechsterSr: "proxim di da festa",
+      vorbeiSr: "passà",
+      titel: "Dis da festa: {kanton}",
+      titelOhne: "Dis da festa al lieu da lavur",
+      anzahl: "{n} dis da festa l’onn {jahr}",
+      anzahlNoch: "{n} dis da festa {jahr}, anc {m}",
+      listeAufklappen: "Tut ils dis da festa cun data",
+      ohneDatum: "Examinar la data tar il chantun",
+      andereJahre: "En la gronda part dals auters onns èn quai {n}. Il 2026 crodan singuls davent, perquai ch’els crodan sin tschertins dis da l’emna.",
+      uneinheitlich: "{kanton}: ils dis da festa n’èn betg dapertut ils medems, tenor la vischnanca u il district auters. Per plaschair examinar tar la vischnanca.",
+      unsicher: "Questa glista n’è betg confermada d’ina funtauna dal chantun. Per plaschair examinar tar il chantun.",
+      erklaerung: "Quintads èn ils dis da festa ch’èn equiparads a la dumengia, betg tut ils dis libers. Sch’els vegnan pajads, reglan il contract u il CCL; il 1. avust vegn pajà (Cst. art. 110 al. 3).",
+      ohneKanton: { sie: "Cun Voss lieu da lavur u Voss chantun da domicil stat qua la glista da Voss dis da festa.", du: "Cun tes lieu da lavur u tes chantun da domicil stat qua la glista da tes dis da festa." },
+      // TODO(rm): provisorisch — Quellenangabe deutsch wie die übrigen OR-/SECO-Zeilen, Gegenlesung offen.
+      quelleSeco: "Funtauna: [[SECO, Anhang Feiertage (Stand 2024)|{url}]].",
+      // TODO(rm): provisorisch — Quellenangabe deutsch wie die übrigen OR-/SECO-Zeilen, Gegenlesung offen.
+      quelleKanton: "Funtauna: [[Kanton {kanton}|{url}]].",
+    },
+    // Ausprobieren (Runde 6, 29.11.2026).
+    probe: {
+      titel: "Empruvar: in’autra paja",
+      label: "Paja bruttà per mais",
+      zurueck: { sie: "enavos tar Vossa paja", du: "enavos tar tia paja" },
+      hinweis: "Per empruvar — nagut na vegn memorisà. Il meter sura s’adatta.",
+    },
+  },
   behoerdenZuhause: {
     leistungen: "Prestaziuns",
     wegEins: { sie: "Ina via pussaivla tenor Vossas indicaziuns: {name}. Examinai per plaschair tar il post cumpetent.", du: "Ina via pussaivla tenor tias indicaziuns: {name}. Examinescha per plaschair tar il post cumpetent." },
@@ -5183,7 +5315,7 @@ export default {
     auszugBestellen: "Empustar l’extract",
     vergleich: {
       titel: "Taglias e sustegn en cumparegliaziun",
-      einstieg: "{kanton} en cumparegliaziun: las taglias d’ina persuna nubila sin ina paja bruta da 80’000 francs, quantas persunas retschaivan agid social e quantas persunas cun renta da vegliadetgna prestaziuns cumplementaras.",
+      einstieg: "{kanton} en cumparegliaziun: las taglias d’ina persuna betg maridada sin ina paja bruta da 80’000 francs, quantas persunas retschaivan agid social e quantas persunas cun renta da vegliadetgna prestaziuns cumplementaras.",
       einstiegOhne: "Ils chantuns en cumparegliaziun: taglias sin ina paja da 80’000 francs, agid social e prestaziuns supplementaras.",
       fehler: "La cumparegliaziun na po betg vegnir chargiada ussa.",
       aria: "{titel} tenor chantun, {kanton}: {wert}",
@@ -5372,6 +5504,8 @@ export default {
     readoutAbove: { sie: 'Voss salari è sur il median svizzer.', du: 'Tes salari è sur il median svizzer.' },
     readoutBelow: { sie: 'Voss salari è sut il median svizzer.', du: 'Tes salari è sut il median svizzer.' },
     mindestlohnLine: 'Salari minimal chantunal: CHF\u00a0{stunde}/ura — a temp cumplain circa CHF\u00a0{amount} al mais (stadi {jahr}).',
+    // TODO(rm): provisorisch — Gegenlese (TI-Branchensatz, 17.12.2026)
+    mindestlohnBranche: 'Quai è la tariffa la pli bassa dal Tessin; tenor la branca va ella fin a CHF\u00a0{obergrenze} per ura.',
     mindestlohnJahrNichtBelegt: 'Salari minimal chantunal: verifitgà tenor las funtaunas uffizialas per {jahr}, per {laufend} anc naginas valurs verifitgadas — perquai qua senza import e senza cumparegliaziun cun il salari minimal.', // TODO(rm): Gegenlese Muttersprachler:in
     // TODO(rm): Gegenlese Muttersprachler:in — Bau-Qualität wie die übrigen neuen rm-Strings
     mindestlohnBreachedLine: { sie: 'Voss salari para dad esser sutvart.', du: 'Tes salari para dad esser sutvart.' },
@@ -7830,6 +7964,8 @@ export default {
     ferienAbgeltungFest: 'Tar lavur regulara ston las vacanzas per princip vegnir tratgas; uschè ditg che l’engaschament dura, na dastgan ellas betg vegnir indemnisadas cun daners (OR art. 329d al. 2). In supplement da vacanzas pajà cun il salari current ha il Tribunal federal admess mo excepziunalmain: tar lavur irregulara, e mo sche la part da vacanzas è inditgada cler en il contract e sin mintga quint da salari (BGE 129 III 493 cons. 3.2). In servetsch da cussegliaziun per dretg da lavur po classifitgar, tge che vala en il cas singul.',
     // TODO(rm): provisorisch — Gegenlese (neu 18.10.2026, Folge-PR #492)
     ml_feiertagAnnahme: 'Il quint suppona ch’in eventual supplement per dis da festa vegnia tar l’import. Sch’el è gia cuntegnì, è il salari da basa pli bass — il quint da salari mussa quai.',
+    // TODO(rm): provisorisch — Gegenlese (TI-Feiertag, 17.12.2026)
+    ml_feiertagPflichtTI: 'En il Tessin vegn dapi il 2027 tar il salari minimal, sch’il salari vegn pajà per ura, ina indemnisaziun per dis da festa da 3,60\u202f% (per 9 dis da festa), supplementarmain a l’indemnisaziun da vacanzas (Decreto esecutivo dals 7 d’october 2026, agiunta). Sch’i n’è vegnì fixà nagina, vala la pena da dumandar l’interpresa u l’Ufficio dell’ispettorato del lavoro.',
     // TODO(rm): provisorisch — Gegenlese (neu 19.10.2026, vor Deploy 0.1.46)
     stundenAusProfil: 'Las uras derivan dal profil. Las limitas per la chascha da pensiun e l’assicuranza d’accidents durant il temp liber valan per interpresa: cun pliras plazzas endatar qua mo las uras da questa plazza.',
     nichtAusgewiesen: 'Tenor il Tribunal federal sto la Ferienentschädigung vegnir inditgada sco import u pertschient en il contract e sin mintga quint da salari; uschiglio po il salari da vacanzas stuair vegnir pajà anc ina giada (BGE 129 III 493). Sche quai vala en il agen cas, po in servetsch da cussegliaziun per dretg da lavur classifitgar.',
@@ -7907,7 +8043,7 @@ export default {
     // TODO(rm): Gegenlese: Fix-Welle #492 (14.10.2026), neu/geändert
     frage_krankheit: 'Dura l’engaschament dapli che trais mais? Da quai dependa, sch’il salari vegn pajà vinavant en cas da malsogna senza atgna culpa (OR art. 324a al. 1) — nun ch’ina regulaziun almain equivalenta saja vegnida cunvegnida per scrit u en in contract normal u collectiv da lavur (OR art. 324a al. 4).',
     // TODO(rm): Gegenlese: Fix-Welle #492 (14.10.2026), neu/geändert
-    quellen: 'Funtaunas: OR art. 329a al. 1 (vacanzas) · OR art. 324a al. 1 e 4 (salari en cas da malsogna) · BGE 129 III 493 (inditgar la Ferienentschädigung) · BVG art. 2 al. 1 (chascha da pensiun, limita stadi 2026) · BVV 2 art. 1j al. 1 e art. 1k (excepziuns) · UVV art. 13 al. 1 e 2 (accidents) · Cst. art. 110 al. 3 (1. d’avust) · salaris minimals chantunals stadi 2026 (GE e BS a partir dal 1.1.2027 stadi 2027): GE LIRT art. 39K · NE LEmpl art. 32d al. 3 · JU RSJU 822.41 · TI LSM · BS MiLoG § 3 al. 1. A Genevra, a Neuchâtel, en il Tessin, en il Giura ed a Basilea-Citad vala il salari minimal senza supplement da vacanzas; a Neuchâtel expressivamain era senza supplement da dis da festa (LEmpl art. 32d al. 3).',
+    quellen: 'Funtaunas: OR art. 329a al. 1 (vacanzas) · OR art. 324a al. 1 e 4 (salari en cas da malsogna) · BGE 129 III 493 (inditgar la Ferienentschädigung) · BVG art. 2 al. 1 (chascha da pensiun, limita stadi 2026) · BVV 2 art. 1j al. 1 e art. 1k (excepziuns) · UVV art. 13 al. 1 e 2 (accidents) · Cst. art. 110 al. 3 (1. d’avust) · salaris minimals chantunals stadi 2026 (GE, NE, TI e BS a partir dal 1.1.2027 stadi 2027): GE LIRT art. 39K · NE LEmpl art. 32d al. 3 · JU RSJU 822.41 · TI LSM · BS MiLoG § 3 al. 1. A Genevra, a Neuchâtel, en il Tessin, en il Giura ed a Basilea-Citad vala il salari minimal senza supplement da vacanzas; a Neuchâtel expressivamain era senza supplement da dis da festa (LEmpl art. 32d al. 3), en il Tessin medemamain a partir dal 2027 (indemnisaziun per dis da festa 3,60\u202f%, Decreto esecutivo dals 7.10.2026, agiunta).', // TODO(rm): provisorisch — Gegenlese (TI-Feiertag, 17.12.2026)
     // TODO(rm): Gegenlese: Fix-Welle #492 (14.10.2026), neu/geändert
     vorlaeufig: 'Stimaziun a basa da las indicaziuns endatadas, cun il medem dumber d’uras durant l’entir onn. Nagina cussegliaziun giuridica. Decisivs èn la lescha, il contract e il contract collectiv u normal da lavur. En cas da dispita decida il tribunal.',
   },
@@ -8239,6 +8375,15 @@ export default {
     selbstbehalt: 'Quota da participaziun',
   },
   instrumente: {
+    // Bauplan Finanzen (Entwurf 20.11.2026): Steuer als Münzbalken, gemessen am Nettoeinkommen.
+    steuerMuenzZeile: '≈ {betrag} per onn · ≈ {pct}\u202f% da las entradas nettas',
+    steuerMuenzLegende: 'Ina munaida = 1\u202f% · grisch: Confederaziun',
+    vermoegenMuenzZeile: '≈ {pct}\u202f% da las entradas annualas', // rm: Gegenlese offen (20.11.2026)
+    muenzRegel: 'Ina munaida = 1\u202f% da las entradas annualas', // rm: Gegenlese offen (20.11.2026)
+    lohnAusprobieren: 'Empruvar: in auter salari', // rm: Gegenlese offen (21.11.2026)
+    lohnReglerLabel: 'Salari net per mais', // rm: Gegenlese offen (21.11.2026)
+    lohnZurueck: 'Enavos al salari actual', // rm: Gegenlese offen (21.11.2026)
+    steuerKarteSatz: { sie: 'Quintà per 80\'000 francs brut, nunmaridà, en la chapitala — perquai betg la medema cifra sco Vossa pigna survart.', du: 'Quintà per 80\'000 francs brut, nunmaridà, en la chapitala — perquai betg la medema cifra sco tia pigna survart.' }, // rm: Gegenlese offen (20.11.2026)
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
     title: { sie: 'Voss instruments', du: 'Tes instruments' },
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
