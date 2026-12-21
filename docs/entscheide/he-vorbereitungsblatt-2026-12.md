@@ -94,3 +94,26 @@ sie in «Zahlungsverbindung», das bleibt dem Formular).
 - Kein Text und keine Gestaltung von We+.
 - Beispiel-Modus: Das Blatt liest nur, es schreibt nie (auch nicht im echten Speicher).
 - Downloads: Die Merkblätter 4.13 und 3.01 wurden zum Lesen in den Scratchpad geladen (nicht ins Repo).
+
+## 4. Entscheide
+
+- [x] **Gestaltung «Hilfe im Alltag»:** Sophie 21.12.2026, Auswahl-Dialog mit drei Varianten (im echten Maloja,
+  Beispiel Maria, 375 px gezeigt) → **C · Karten** (Empfehlung): je Verrichtung eine nummerierte Karte mit ja/nein,
+  «Welche Hilfe» (2 Linien), «Seit» und «Wie oft». Verworfen: A Liste (ja/nein bricht bei langen Titeln um),
+  B Tabelle (läuft am Handy über den Rand, wenig Schreibplatz).
+- **Selbst entschieden (technisch, begründet):** Für wen das Blatt ist («Für mich» / «Für eine Person, die ich
+  begleite»): im Pflege-Ablauf vorgewählt «andere», in «Krankheit & IV» «für mich». Bei «andere» bleiben Name,
+  Adresse und Ärztinnen leer, damit nicht die eigenen Angaben auf dem Blatt einer anderen Person stehen. Beim Kind
+  stehen die eigenen Angaben unter «Eltern». Grad und Schätzung nur auf dem Begleitblatt «nur für Sie», nicht auf
+  der Beilage, die an die IV-Stelle geht.
+
+## 5. Nachgelesen nach der Rechtsprüfung (21.12.2026)
+
+- **ATSG Art. 29 Abs. 3** (SR 830.1, Fedlex Stand 1.1.2024, selbst gelesen): Wird eine Anmeldung «bei einer
+  unzuständigen Stelle eingereicht», ist für Fristen und Rechtswirkungen trotzdem der Zeitpunkt der Einreichung
+  massgebend. **Art. 30:** Alle Durchführungsstellen nehmen versehentlich eingereichte Anmeldungen entgegen und
+  leiten sie weiter. → Der offene Punkt AHV (Formular: IV-Stelle, AHVV Art. 67: Ausgleichskasse) verliert sein
+  Risiko: das Blatt folgt dem Formular und sagt, dass auch die andere Stelle annimmt und weiterleitet.
+- **Ausnahme Nachzahlung:** IVG Art. 48 Abs. 2 und AHVG Art. 46 Abs. 2 zweiter Satz (länger, wer den Sachverhalt
+  nicht kennen konnte und sich innert zwölf Monaten nach Kenntnis meldet) → im Fristsatz «in der Regel» plus
+  Ausnahme.
