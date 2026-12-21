@@ -17,14 +17,15 @@ const MoonIcon = () => React.createElement('svg', {
   React.createElement('path', { d: 'M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z' })
 );
 
-export const ThemeToggle = ({ palette, t, isDarkMode, onToggle }) => {
+// ohneRahmen: in der Kopfzeile ohne Kästchen (Feedback-Durchgang 21.12.2026), Tippfläche bleibt 44 px.
+export const ThemeToggle = ({ palette, t, isDarkMode, onToggle, ohneRahmen = false }) => {
   return React.createElement('button', {
     onClick: onToggle,
     'aria-label': isDarkMode ? (t ? t('theme.light') : 'Light mode') : (t ? t('theme.dark') : 'Dark mode'),
     // Ruhige Ghost-Fläche wie die übrigen Kopfzeilen-Schalter (a11y/Menü): der
     // Erscheinungsbild-Umschalter soll nicht das lauteste Element im Header sein.
     // Gold bleibt den echten Primär-Aktionen vorbehalten.
-    style: { display: 'inline-flex', alignItems: 'center', gap: '4px', padding: space.sm + 'px ' + (space.ms) + 'px', minHeight: '44px', background: 'transparent', color: palette.text, border: '1px solid ' + palette.border, borderRadius: radius.md, cursor: 'pointer', fontSize: text.xs, fontWeight: weight.semi, whiteSpace: 'nowrap' }
+    style: { display: 'inline-flex', alignItems: 'center', gap: '4px', padding: space.sm + 'px ' + (space.ms) + 'px', minHeight: '44px', background: 'transparent', color: palette.text, border: '1px solid ' + (ohneRahmen ? 'transparent' : palette.border), borderRadius: radius.md, cursor: 'pointer', fontSize: text.xs, fontWeight: weight.semi, whiteSpace: 'nowrap' }
   },
     isDarkMode ? React.createElement(SunIcon, { key: 'icon' }) : React.createElement(MoonIcon, { key: 'icon' }),
     React.createElement('span', { key: 'label' }, isDarkMode ? (t ? t('theme.light') : 'Light') : (t ? t('theme.dark') : 'Dark'))

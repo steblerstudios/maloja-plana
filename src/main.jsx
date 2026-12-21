@@ -1394,7 +1394,12 @@ const AppInner = ({ demo }) => {
         },
           zeichen('search', 18, 1.5)
         ),
-        ...(isMobile ? [] : settingsControls.filter(c => c.key === 'lang' || c.key === 'theme' || c.key === 'betraege')),
+        ...(isMobile ? [] : settingsControls.filter(c => c.key === 'lang' || c.key === 'theme' || c.key === 'betraege')
+          // In der Kopfzeile ohne Kästchen wie Lupe und Zahnrad (21.12.2026). Das Auge behält Fläche und Rand
+          // in Sand, solange es an ist — sonst sähe man nicht, dass die Beträge verborgen sind.
+          .map(c => c.key === 'theme' ? React.cloneElement(c, { ohneRahmen: true })
+            : c.key === 'betraege' && !betraegeAus ? React.cloneElement(c, { style: { ...c.props.style, border: '1px solid transparent' } })
+            : c)),
         React.createElement('button', {
           key: 'settings',
           'aria-label': t('nav.settings'),
