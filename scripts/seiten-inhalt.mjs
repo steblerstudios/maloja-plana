@@ -228,6 +228,37 @@ export const QUELLEN = {
   // Titel («Arbeitslosenversicherung und öffentliche Arbeitsvermittlung in der Schweiz» usw.);
   // Gegenprobe /de/xxyyzz-erfunden 404, /rm 404. Die alten Adressen /secoalv/<sprache>/home.html
   // leiten um oder laufen ins Leere — nicht mehr verwenden.
+  // AVIG und AVIV als Fedlex-Quelle der Sätze auf /arbeitslosigkeit/ (Rechtsprüfung 07.12.2026: die Stand-Zeile
+  // beruft sich auf Fedlex, also gehört Fedlex in die Quellenliste). ELI-Pfade wie im Filestore, aus dem der
+  // Volltext am 06./07.12.2026 gelesen wurde (src/data/alvRechner.js, Kopf).
+  fedlexAvig: {
+    url: 'https://www.fedlex.admin.ch/eli/cc/1982/2184_2184_2184/de',
+    text: 'Arbeitslosenversicherungsgesetz, AVIG (SR 837.0, Systematische Sammlung)',
+    sprachen: {
+      fr: 'https://www.fedlex.admin.ch/eli/cc/1982/2184_2184_2184/fr',
+      it: 'https://www.fedlex.admin.ch/eli/cc/1982/2184_2184_2184/it',
+    },
+    texte: {
+      fr: 'Loi sur l’assurance-chômage, LACI (RS 837.0, recueil systématique)',
+      it: 'Legge sull’assicurazione contro la disoccupazione, LADI (RS 837.0, raccolta sistematica)',
+      en: 'Swiss Unemployment Insurance Act (AVIG), SR 837.0',
+      rm: 'AVIG, Arbeitslosenversicherungsgesetz (CS 837.0)',
+    },
+  },
+  fedlexAviv: {
+    url: 'https://www.fedlex.admin.ch/eli/cc/1983/1205_1205_1205/de',
+    text: 'Arbeitslosenversicherungsverordnung, AVIV (SR 837.02, Systematische Sammlung)',
+    sprachen: {
+      fr: 'https://www.fedlex.admin.ch/eli/cc/1983/1205_1205_1205/fr',
+      it: 'https://www.fedlex.admin.ch/eli/cc/1983/1205_1205_1205/it',
+    },
+    texte: {
+      fr: 'Ordonnance sur l’assurance-chômage, OACI (RS 837.02, recueil systématique)',
+      it: 'Ordinanza sull’assicurazione contro la disoccupazione, OADI (RS 837.02, raccolta sistematica)',
+      en: 'Swiss Unemployment Insurance Ordinance (AVIV), SR 837.02',
+      rm: 'AVIV, Arbeitslosenversicherungsverordnung (CS 837.02)',
+    },
+  },
   arbeitSwiss: {
     url: 'https://www.arbeit.swiss/de',
     text: 'arbeit.swiss, Arbeitslosenversicherung und öffentliche Arbeitsvermittlung',
@@ -259,6 +290,51 @@ export const QUELLEN = {
       it: 'Promemoria 3.04 «Riscossione flessibile della rendita»',
       en: 'Leaflet 3.04 “Flexible retirement”',
       rm: 'Fegl d’infurmaziun 3.04 «Retratg flexibel da la renta»',
+    },
+  },
+  // Krank oder verunfallt (06.12.2026). Titel und Stand am PDF gelesen (pdftotext); englische
+  // Fassungen gibt es von 4.04 und 6.05 nicht (die .e-Adresse liefert eine HTML-Seite statt PDF).
+  ahvMerkblattUvg: {
+    url: 'https://www.ahv-iv.ch/p/6.05.d',
+    text: 'Merkblatt 6.05 «Obligatorische Unfallversicherung UVG»',
+    sprachen: {
+      fr: 'https://www.ahv-iv.ch/p/6.05.f',
+      it: 'https://www.ahv-iv.ch/p/6.05.i',
+    },
+    texte: {
+      fr: 'Mémento 6.05 « Assurance-accidents obligatoire LAA »',
+      it: 'Promemoria 6.05 «Assicurazione obbligatoria contro gli infortuni LAINF»',
+      en: 'Leaflet 6.05 “Compulsory accident insurance (UVG)”',
+      rm: 'Fegl d’infurmaziun 6.05 «Assicuranza obligatorica cunter accidents LAA»',
+    },
+  },
+  ahvMerkblattIvRente: {
+    url: 'https://www.ahv-iv.ch/p/4.04.d',
+    text: 'Merkblatt 4.04 «Invalidenrenten der IV»',
+    sprachen: {
+      fr: 'https://www.ahv-iv.ch/p/4.04.f',
+      it: 'https://www.ahv-iv.ch/p/4.04.i',
+    },
+    texte: {
+      fr: 'Mémento 4.04 « Rentes d’invalidité de l’AI »',
+      it: 'Promemoria 4.04 «Rendite d’invalidità dell’AI»',
+      en: 'Leaflet 4.04 “Invalidity pensions of the IV”',
+      rm: 'Fegl d’infurmaziun 4.04 «Rentas d’invaliditad da l’AI»',
+    },
+  },
+  bsvIV: {
+    url: 'https://www.bsv.admin.ch/de/invalidenversicherung',
+    text: 'Bundesamt für Sozialversicherungen: Invalidenversicherung (IV)',
+    sprachen: {
+      fr: 'https://www.bsv.admin.ch/fr/assurance-invalidite',
+      it: 'https://www.bsv.admin.ch/it/assicurazione-invalidita',
+      en: 'https://www.bsv.admin.ch/en/invalidity-insurance',
+    },
+    texte: {
+      fr: 'Office fédéral des assurances sociales : assurance-invalidité (AI)',
+      it: 'Ufficio federale delle assicurazioni sociali: assicurazione invalidità (AI)',
+      en: 'Federal Social Insurance Office: invalidity insurance (IV)',
+      rm: 'Uffizi federal per las assicuranzas socialas: assicuranza d’invaliditad (AI)',
     },
   },
   ahvMerkblatt: {
@@ -875,12 +951,41 @@ export const SEITEN = [
   // darum besonders zu prüfen: AVIG Art. 8 (Anspruchsvoraussetzungen), Art. 16 (Zumutbarkeit),
   // Art. 18 (Wartetage), Art. 22 (Satz höher mit Kindern, tiefem Lohn, IV-Rente), AVIV Art. 27
   // (kontrollfreie Tage), BVG Art. 2 Abs. 3 (Risikoversicherung Arbeitsloser), DBG Art. 23 Bst. a.
+  //
+  // Sätze seit 06.12.2026 (Entscheid Stebler Studios 06.12.2026 «Prozente, auch bei Arbeitslosigkeit»,
+  // docs/entscheide/arbeitslosigkeit-saetze-2026-12.md, Hergang in erklaerseite-krank-unfall-2026-12.md):
+  // feste Sätze und Anzahlen aus dem Gesetz ja, Frankenbeträge nein. Am Fedlex-Volltext gelesen am
+  // 06.12.2026, AVIG Fassung 1.1.2026 (eine Fassung 1.1.2027 führt Fedlex nicht), AVIV Fassung 1.8.2026;
+  // am 07.12.2026 die AVIV Fassung 1.1.2027 gegengelesen: Art. 6, 6a, 27a, 41b wortgleich (geändert nur Art. 46 Abs. 2):
+  //   AVIG Art. 9 Abs. 1     «zweijährige Rahmenfristen»
+  //   AVIG Art. 18 Abs. 1    Wartezeit «fünf Tagen»; ohne Kinder unter 25: 10 / 15 / 20 Tage (Grenzen in Franken → nicht genannt)
+  //   AVIG Art. 18 Abs. 2    besondere Wartezeit für Befreite, «zusätzlich zur allgemeinen»
+  //   AVIV Art. 6 Abs. 1, 2  besondere Wartezeit 120 Tage (Befreiung wegen Ausbildung, AVIG Art. 14 Abs. 1 Bst. a), übrige Befreite 5 Tage
+  //   AVIV Art. 6a Abs. 1–3  allgemeine Wartezeit nur einmal je Rahmenfrist; keine bei tiefem Verdienst, mit Kindern auch bei mittlerem
+  //   AVIG Art. 22 Abs. 1    «80 Prozent des versicherten Verdienstes» + Zuschlag in der Höhe der Familienzulagen
+  //   AVIG Art. 22 Abs. 2    70 Prozent, wenn alle drei: keine Kinder unter 25, volles Taggeld über dem Mindestansatz, keine IV-Rente ab 40 Prozent
+  //   AVIG Art. 27 Abs. 2    260 (12 Monate) / 400 (18 Monate) / 520 (22 Monate und ab 55 oder IV-Rente ab 40 Prozent)
+  //   AVIG Art. 27 Abs. 3, AVIV Art. 41b  120 zusätzliche Taggelder in den letzten vier Jahren vor dem Referenzalter
+  //   AVIG Art. 27 Abs. 4, 5, 5bis  90 für Befreite, 180 nach Wegfall einer IV-Rente; 200 bis 25 ohne Unterhaltspflicht gegenüber Kindern
+//   AVIV Art. 6 Abs. 4, 27a  Saison-Wartezeit ein Tag je Kontrollperiode («jeder Kalendermonat»)
+// Nachprüfung swiss-precision-pruefer und Rechtsprüfung rechts-pruefer 07.12.2026: keine Blocker; 180 als
+// Untergruppe der Befreiten, Bild-Kurzformen, «mindestens 55», Quelle Art. 27 Abs. 2, Vorbehalt «auch Sätze
+// ändern», Fedlex als Quelle, AVIV-Fassung 1.1.2027 eingearbeitet.
+// Fachprüfung swiss-precision-pruefer 06.12.2026: vier Korrekturen (180 Taggelder, Wartetage im Bild,
+// 520-Satz, 120 Taggelder als Anspruch ab Eröffnung der Rahmenfrist) und fünf Verbesserungen eingearbeitet.
+  // Nicht genannt (Frankenbeträge): Höchstbetrag des versicherten Verdienstes (UVV Art. 22), Mindestansatz
+  // nach AVIG Art. 22 Abs. 2 Bst. b, Einkommensgrenzen der Wartetage. `saetze.pruefenBis`: danach wird
+  // src/__tests__/oeffentlicheSeiten.test.js rot, bis jemand die Fassungen auf Fedlex wieder gelesen hat.
   {
     pfad: 'arbeitslosigkeit',
     bundesrecht: true,
+    saetze: {
+      stand: 'AVIG in der Fassung vom 1. Januar 2026, AVIV in der Fassung vom 1. Januar 2027, am Gesetzestext auf fedlex.admin.ch gelesen am 6. und 7. Dezember 2026',
+      pruefenBis: '2027-12-15',
+    },
     titel: 'Arbeitslosigkeit: was die Versicherung leistet',
     beschreibung:
-      'Wer Anspruch auf Arbeitslosenentschädigung hat, warum die Anmeldung beim RAV früh zählt und was nach der Aussteuerung kommt. Eine Einordnung ohne Zahlen.',
+      'Wer Anspruch auf Arbeitslosenentschädigung hat, warum die Anmeldung beim RAV früh zählt, welche Sätze das Gesetz nennt und was nach der Aussteuerung kommt.',
     brotkrume: 'Arbeitslosigkeit',
     vorspann:
       'Die Arbeitslosenversicherung (ALV) ist für Angestellte obligatorisch: Wer arbeitet, zahlt mit dem Lohn Beiträge, und wer die Stelle verliert, erhält unter bestimmten Voraussetzungen ein Taggeld, das einen Teil des Lohns ersetzt. Sie ist im Arbeitslosenversicherungsgesetz (AVIG) geregelt und gilt in der ganzen Schweiz gleich. Die Kantone führen die Regionalen Arbeitsvermittlungszentren (RAV).',
@@ -908,29 +1013,29 @@ export const SEITEN = [
         bild: `<ol class="zeit kern" role="list" aria-label="Der Weg zum Taggeld">
           <li><span class="jahr">Kündigung</span><span class="was">schon jetzt Stellen suchen und die Bemühungen festhalten</span></li>
           <li><span class="jahr">Anmeldung</span><span class="was">beim RAV, spätestens am ersten Tag, für den Sie Taggeld wollen</span></li>
-          <li><span class="jahr">Taggeld</span><span class="was">ab der Anmeldung, nicht rückwirkend, nach einigen Wartetagen</span></li>
+          <li><span class="jahr">Taggeld</span><span class="was">ab der Anmeldung, nicht rückwirkend, meist nach 0 bis 20 Wartetagen, länger ohne Beitragszeit nach einer Ausbildung</span></li>
         </ol>`,
         kurzAbsatz: 0,
         titel: 'Beim RAV anmelden, und zwar früh',
         absaetze: [
           'Taggeld gibt es frühestens ab dem Tag der Anmeldung, nicht rückwirkend. Melden Sie sich darum spätestens am ersten Tag, für den Sie Taggeld beanspruchen, beim zuständigen Regionalen Arbeitsvermittlungszentrum (RAV) an, online über arbeit.swiss oder persönlich (AVIG Art. 10, 17).',
           'Schon während der Kündigungsfrist müssen Sie sich um eine neue Stelle bemühen und die Bemühungen festhalten. Fehlen sie oder reichen sie nicht, gibt es Einstelltage, also Tage ohne Taggeld (AVIG Art. 17, 30).',
-          'Nach der Anmeldung beginnt das Taggeld in der Regel erst nach einigen Wartetagen; wie viele, hängt vom bisherigen Einkommen und von Unterhaltspflichten gegenüber Kindern ab. Für Personen, die von der Beitragszeit befreit sind, kann eine besondere Wartezeit gelten (AVIG Art. 18).',
+          'Nach der Anmeldung beginnt das Taggeld in der Regel erst nach einer Wartezeit von 5 Tagen, an denen Sie arbeitslos gemeldet sind und die Voraussetzungen erfüllen. Wer gegenüber keinem Kind unter 25 Jahren unterhaltspflichtig ist, wartet bei einem höheren versicherten Verdienst länger: 10, 15 oder 20 Tage (AVIG Art. 18 Abs. 1). Bei einem tiefen versicherten Verdienst entfällt diese allgemeine Wartezeit, mit Unterhaltspflicht gegenüber Kindern unter 25 Jahren auch bei einem mittleren (AVIV Art. 6a Abs. 2, 3). Sie fällt in der Rahmenfrist nur einmal an (AVIV Art. 6a Abs. 1). Wer von der Beitragszeit befreit ist, hat vor dem ersten Taggeld zusätzlich eine besondere Wartezeit: 120 Tage, wenn die Befreiung auch auf einer Ausbildung beruht, sonst 5 Tage (AVIG Art. 18 Abs. 2, AVIV Art. 6 Abs. 1, 2). Nach Saisonarbeit und in Berufen mit häufig befristeten Stellen kann ein Wartetag je Kontrollperiode, also je Kalendermonat, dazukommen (AVIV Art. 6 Abs. 4, Art. 27a).',
         ],
       },
       {
         id: 'taggeld',
         bild: `<ol class="zeit kern" role="list" aria-label="Wovon das Taggeld abhängt">
           <li><span class="jahr">Versicherter Verdienst</span><span class="was">der bisherige Lohn, bis zu einer Höchstgrenze</span></li>
-          <li><span class="jahr">Taggeldsatz</span><span class="was">ein Teil davon, höher mit Unterhaltspflichten für Kinder, tiefem Lohn oder einer IV-Rente</span></li>
-          <li><span class="jahr">Höchstzahl</span><span class="was">der Taggelder, je nach Beitragszeit und Alter</span></li>
+          <li><span class="jahr">Taggeldsatz</span><span class="was">80 Prozent davon; 70 Prozent ohne Unterhaltspflicht für Kinder unter 25, ohne tiefen Verdienst und ohne IV-Rente ab 40 Prozent</span></li>
+          <li><span class="jahr">Höchstzahl</span><span class="was">in der Regel 200 bis 520 Taggelder, je nach Beitragszeit und Alter</span></li>
         </ol>`,
         kurzAbsatz: 0,
         wege: ['steuern', 'kantonsatlas'],
         titel: 'Das Taggeld ersetzt einen Teil des Lohns',
         absaetze: [
-          'Das Taggeld richtet sich nach dem <strong>versicherten Verdienst</strong>, also dem bisherigen Lohn bis zu einer gesetzlichen Höchstgrenze (AVIG Art. 23). Ausbezahlt wird ein Teil davon; der Anteil ist höher, wenn Sie gegenüber Kindern unterhaltspflichtig sind, einen tiefen Lohn hatten oder eine Rente der IV ab einem bestimmten Invaliditätsgrad beziehen (AVIG Art. 22).',
-          'Wie viele Taggelder es höchstens gibt, hängt von der Beitragszeit und vom Alter ab; sie werden innerhalb einer Rahmenfrist ausgerichtet (AVIG Art. 9, 27). Sätze und Höchstzahlen nennen wir hier bewusst nicht. Ihre Arbeitslosenkasse rechnet sie verbindlich aus.',
+          'Das Taggeld richtet sich nach dem <strong>versicherten Verdienst</strong>, also dem bisherigen Lohn bis zu einer gesetzlichen Höchstgrenze (AVIG Art. 23). Ein volles Taggeld beträgt <strong>80 Prozent</strong> davon. Nur <strong>70 Prozent</strong> erhalten Sie, wenn alle drei Bedingungen zusammen erfüllt sind: Sie sind gegenüber keinem Kind unter 25 Jahren unterhaltspflichtig, Ihr volles Taggeld liegt über einem gesetzlichen Mindestbetrag (Sie hatten also keinen tiefen versicherten Verdienst), und Sie beziehen keine Rente der IV ab einem Invaliditätsgrad von 40 Prozent. Wer im Arbeitsverhältnis Familienzulagen bekäme, erhält dazu einen Zuschlag in gleicher Höhe, ausser die Zulagen werden weiter ausbezahlt oder eine erwerbstätige Person hat für dasselbe Kind Anspruch darauf (AVIG Art. 22).',
+          'Wie viele Taggelder es höchstens gibt, hängt von der Beitragszeit und vom Alter ab; sie werden innerhalb einer Rahmenfrist von in der Regel zwei Jahren ausgerichtet (AVIG Art. 9). Mit 12 Monaten Beitragszeit sind es höchstens 260 Taggelder, mit 18 Monaten höchstens 400. Höchstens 520 sind es mit mindestens 22 Monaten Beitragszeit, wenn Sie zudem mindestens 55 Jahre alt sind oder eine Rente der IV ab einem Invaliditätsgrad von 40 Prozent beziehen (AVIG Art. 27 Abs. 2). Unter 25 Jahren ohne Unterhaltspflicht gegenüber Kindern sind es höchstens 200 (AVIG Art. 27 Abs. 5bis). Wer von der Beitragszeit befreit ist, erhält höchstens 90; beruht die Befreiung darauf, dass eine IV-Rente weggefallen ist, höchstens 180 (AVIG Art. 27 Abs. 4, 5). Wird Ihre Rahmenfrist in den letzten vier Jahren vor dem Referenzalter der AHV eröffnet und haben Sie die Beitragszeit erfüllt, haben Sie nach der Verordnung Anspruch auf 120 zusätzliche Taggelder; die Rahmenfrist verlängert sich dann bis Ende des Monats vor Beginn der AHV-Rente (AVIG Art. 27 Abs. 3, AVIV Art. 41b). Wie viele es in Ihrem Fall sind, rechnet Ihre Arbeitslosenkasse verbindlich aus.',
           'Vom Taggeld werden wie vom Lohn Beiträge abgezogen, etwa für die AHV (AVIG Art. 22a). Es ist Ersatzeinkommen und wird wie Lohn versteuert (DBG Art. 23 Bst. a).',
         ],
       },
@@ -992,7 +1097,7 @@ export const SEITEN = [
           'Ja, in beschränktem Umfang: Sie haben Anspruch auf kontrollfreie Tage, die Sie vorher beim RAV melden müssen (AVIV Art. 27). Wie viele Ihnen zustehen, sagt Ihr RAV.',
       },
     ],
-    quellen: ['arbeitSwiss'],
+    quellen: ['arbeitSwiss', 'fedlexAvig', 'fedlexAviv'],
     hintergrund: ['kantonsatlas', 'kantone-im-vergleich'],
   },
 
@@ -1291,6 +1396,167 @@ export const SEITEN = [
     ],
     quellen: ['bsvBvg', 'bsvSaeule3a', 'zentralstelle2Saeule', 'auffangeinrichtung'],
     hintergrund: ['kantonsatlas'],
+  },
+
+  // ─── Krank oder verunfallt ────────────────────────────────────────────────
+  // Gesundheit, die erste Erklärseite des Bereichs (Kapitelschlüssel `notfall`). Konzept und Entscheide
+  // Stebler Studios vom 06.12.2026: docs/entscheide/erklaerseite-krank-unfall-2026-12.md. Spiegelt die
+  // App-Seiten `unfallkrankheit`, `iv`, `kvg` und baut auf ihren fachgeprüften Texten auf
+  // (src/i18n/de.js: unfallKrankheit.*, iv.*). Franchise und Selbstbehalt erklärt /krankenkasse/, hier
+  // nur der Verweis.
+  //
+  // Sätze nach dem Entscheid «Prozente, auch bei Arbeitslosigkeit»: feste Sätze, Anzahlen und Fristen aus
+  // dem Bundesrecht ja, Frankenbeträge nein. Alle Stellen am Fedlex-Volltext gelesen (swiss-precision-
+  // pruefer 30.11.2026 für Teil 1–5, 06.12.2026 für die Ergänzungen); Fassungen siehe `saetze.stand`.
+  // Belegliste je Aussage: Abschnitt «Prüfungen» im Konzept.
+  {
+    pfad: 'krank-oder-verunfallt',
+    bundesrecht: true,
+    saetze: {
+      stand: 'ATSG, UVG, UVV, KVG, KVV, IVG, OR, BVG, MVG und VVG in den am 6. Dezember 2026 geltenden Fassungen, am Gesetzestext auf fedlex.admin.ch gelesen am 6. Dezember 2026',
+      pruefenBis: '2027-12-15',
+    },
+    titel: 'Krank oder verunfallt: wer zahlt was',
+    beschreibung:
+      'Wann die Unfallversicherung zahlt und wann die Krankenkasse, wie es mit dem Lohn weitergeht und was die IV tut, wenn es länger dauert.',
+    brotkrume: 'Krank oder verunfallt',
+    vorspann:
+      'Ob etwas ein Unfall oder eine Krankheit ist, klingt nach einer Formsache. In der Schweiz entscheidet es, welche Versicherung zahlt, ob Sie etwas selbst tragen und wie es mit dem Lohn weitergeht. Für Unfälle gilt das Unfallversicherungsgesetz (UVG), für Krankheit das Krankenversicherungsgesetz (KVG), für die Invalidenversicherung das IVG. Gemeinsame Begriffe stehen im Allgemeinen Teil des Sozialversicherungsrechts (ATSG). Diese Bundesgesetze gelten in der ganzen Schweiz gleich.',
+    schichten: true,
+    abschnitte: [
+      {
+        id: 'unterschied',
+        bild: `<ul class="irrtum" role="list">
+          <li><span class="falsch"><span class="sr-only">Irrtum: </span>Ohne Sturz oder Schlag ist es nie ein Unfall.</span><span class="richtig"><span class="sr-only">Richtig: </span>Gewisse Verletzungen wie ein Meniskusriss zahlt die Unfallversicherung auch so, ausser sie kommen vorwiegend von Abnützung oder Krankheit.</span></li>
+          <li><span class="falsch"><span class="sr-only">Irrtum: </span>Krank durch die Arbeit ist Sache der Krankenkasse.</span><span class="richtig"><span class="sr-only">Richtig: </span>Bei einer Berufskrankheit zahlt oft die Unfallversicherung, wie bei einem Unfall.</span></li>
+        </ul>`,
+        kurzAbsatz: 0,
+        titel: 'Unfall oder Krankheit: der Unterschied zählt',
+        absaetze: [
+          'Bei einem Unfall zahlt in der Regel die Unfallversicherung, bei Krankheit die Krankenkasse. Darum lohnt es sich zu wissen, was als Unfall gilt.',
+          'Ein <strong>Unfall</strong> ist eine plötzliche, nicht beabsichtigte schädigende Einwirkung eines ungewöhnlichen äusseren Faktors auf den Körper, die die Gesundheit beeinträchtigt oder zum Tod führt (ATSG Art. 4). Ob etwas «ungewöhnlich» war, ist oft genau die Frage, über die gestritten wird.',
+          'Eine <strong>Krankheit</strong> ist jede Beeinträchtigung der körperlichen, geistigen oder psychischen Gesundheit, die nicht Folge eines Unfalls ist und die eine Untersuchung oder Behandlung braucht oder arbeitsunfähig macht (ATSG Art. 3 Abs. 1). Eine Ausnahme ist die <strong>Berufskrankheit</strong>: Wer durch die Arbeit krank wird, etwa durch Stoffe, mit denen er oder sie arbeitet, ist oft über die Unfallversicherung geschützt wie bei einem Unfall. Der Nachweis ist streng. Steht ein Stoff oder eine Arbeit auf der Liste des Bundesrats, muss die Krankheit vorwiegend dadurch entstanden sein. Bei anderen Krankheiten muss die Arbeit sie stark überwiegend verursacht haben (UVG Art. 9 Abs. 1 bis 3).',
+          'Dazwischen gibt es eine Liste, die viele überrascht: Knochenbrüche, Verrenkungen von Gelenken, Meniskusrisse, Muskelrisse, Muskelzerrungen, Sehnenrisse, Bandverletzungen und Verletzungen des Trommelfells zahlt die Unfallversicherung auch ohne Unfall im engen Sinn, sofern sie nicht vorwiegend auf Abnützung oder Erkrankung zurückgehen (UVG Art. 6 Abs. 2).',
+          'Die Krankenkasse zahlt bei Krankheit, bei Mutterschaft und bei einem Unfall, soweit dafür keine Unfallversicherung aufkommt (KVG Art. 1a Abs. 2).',
+        ],
+      },
+      {
+        id: 'unfall',
+        bild: `<ul class="zeit kern" role="list" aria-label="Wer bei einem Unfall zahlt">
+          <li><span class="jahr">Angestellt, mindestens 8 Stunden pro Woche</span><span class="was">bei derselben Arbeitgeberin oder demselben Arbeitgeber: Beruf und Freizeit über deren Unfallversicherung</span></li>
+          <li><span class="jahr">Angestellt, weniger als 8 Stunden pro Woche</span><span class="was">Beruf und Arbeitsweg über die Unfallversicherung der Arbeitgeberseite, Freizeit über die Krankenkasse</span></li>
+          <li><span class="jahr">Mit Arbeitslosenentschädigung</span><span class="was">in der Regel über die Suva</span></li>
+          <li><span class="jahr">Ohne Anstellung</span><span class="was">zum Beispiel Kinder, in der Schule oder im Studium, selbständig, pensioniert: über die Krankenkasse</span></li>
+        </ul>`,
+        kurzAbsatz: 0,
+        wege: ['krankenkasse', 'arbeitslosigkeit'],
+        titel: 'Bei einem Unfall: wer versichert ist',
+        absaetze: [
+          'Wer angestellt ist, ist über die Stelle gegen Unfall versichert. Wer nicht oder nur wenig angestellt ist, über die Krankenkasse.',
+          'Angestellte sind obligatorisch gegen Unfall versichert (UVG Art. 1a Abs. 1 Bst. a). Arbeiten Sie bei derselben Arbeitgeberin oder demselben Arbeitgeber mindestens 8 Stunden pro Woche, gilt das auch in der Freizeit (UVV Art. 13 Abs. 1). Darunter sind Unfälle in der Freizeit nicht über die Stelle versichert, der Arbeitsweg zählt dann aber als Berufsunfall (UVG Art. 7 Abs. 2, 8 Abs. 2; UVV Art. 13 Abs. 2).',
+          'Wer Arbeitslosenentschädigung bezieht oder die Voraussetzungen dafür erfüllt, ist gegen Unfall versichert, in der Regel bei der Suva (UVG Art. 1a Abs. 1 Bst. b, 66 Abs. 3bis). Wer Militär-, Zivilschutz- oder Zivildienst leistet, ist über die Militärversicherung versichert, Krankheit und Unfall (MVG Art. 1a Abs. 1 Bst. a und n); die Unfallversicherung über die Stelle ruht in dieser Zeit (UVG Art. 3 Abs. 4).',
+          'Wer nicht angestellt ist, zum Beispiel als Kind, in der Schule, im Studium ohne Stelle, als Selbständige oder Selbständiger oder nach der Pensionierung, ist über die Krankenkasse gegen Unfall versichert (KVG Art. 1a Abs. 2 Bst. b). Dann tragen Sie wie bei Krankheit einen Teil der Kosten selbst (KVG Art. 64 Abs. 1 und 2); für Kinder ist dieser Anteil kleiner (KVG Art. 64 Abs. 4). Selbständige können sich freiwillig nach dem UVG versichern (UVG Art. 4 Abs. 1).',
+          'Muss ein Unfall ärztlich behandelt werden oder macht er arbeitsunfähig, melden Sie ihn sofort. Sie melden ihn der Arbeitgeberin oder dem Arbeitgeber oder direkt dem Versicherer; die Arbeitgeberseite meldet ihn weiter (UVG Art. 45 Abs. 1 und 2). Wer arbeitslos ist, meldet ihn der Arbeitslosenkasse oder dem Versicherer (UVG Art. 45 Abs. 2bis). Bei einem anerkannten Unfall über das UVG zahlen Sie keine Franchise und keinen Selbstbehalt. Sie haben Anspruch auf die zweckmässige Behandlung der Unfallfolgen, im Spital in der allgemeinen Abteilung (UVG Art. 10 Abs. 1). Ein Einzelzimmer ist über die obligatorische Unfallversicherung also nicht gedeckt; eine Zusatzversicherung kann es decken.',
+          'Kehren die Folgen eines Unfalls später zurück oder zeigen sich Spätfolgen, zahlt die Unfallversicherung auch dann, sofern der Zusammenhang mit dem Unfall feststeht. Für Personen, die schon eine Invalidenrente beziehen, gelten engere Regeln (UVV Art. 11). Bewahren Sie darum die Unfallmeldung und die Arztberichte auch nach der Heilung auf.',
+        ],
+      },
+      {
+        id: 'krankheit',
+        kurzAbsatz: 0,
+        wege: ['krankenkasse', 'praemienverbilligung'],
+        titel: 'Bei Krankheit: was die Krankenkasse zahlt',
+        absaetze: [
+          'Die Grundversicherung zahlt, was wirksam, zweckmässig und wirtschaftlich ist, und die Leistungen sind bei allen Kassen gleich. Einen Teil tragen Sie selbst; wie das mit Franchise und Selbstbehalt funktioniert, steht auf der Seite zur Krankenkasse.',
+          'Die Grundversicherung übernimmt die Leistungen, die der Diagnose oder Behandlung einer Krankheit und ihrer Folgen dienen (KVG Art. 25 Abs. 1), wenn sie wirksam, zweckmässig und wirtschaftlich sind (KVG Art. 32 Abs. 1). Andere Leistungen darf sie nicht übernehmen (KVG Art. 34 Abs. 1). Welche es genau sind, steht in der Krankenpflege-Leistungsverordnung des Bundes.',
+          'Zahnbehandlungen zahlt die Grundversicherung nur in engen Fällen, etwa bei einer schweren, nicht vermeidbaren Erkrankung des Kausystems, wegen einer schweren Allgemeinerkrankung oder nach einem Unfall, für den keine Unfallversicherung zahlt (KVG Art. 31).',
+          'Was darüber hinausgeht, etwa ein Einzelzimmer im Spital, deckt höchstens eine freiwillige Zusatzversicherung. Dort müssen Sie die Gesundheitsfragen vor dem Abschluss ehrlich und vollständig beantworten, und die Versicherung entscheidet danach, ob und zu welchen Bedingungen sie Sie aufnimmt (VVG Art. 4 Abs. 1 und 2).',
+          'Ohne andere Abmachung schulden Sie die Arztrechnung selbst und holen das Geld bei der Kasse zurück. Haben Kasse und Praxis vereinbart, dass die Kasse direkt zahlt, erhalten Sie unaufgefordert eine Kopie der Rechnung, die Sie prüfen können (KVG Art. 42 Abs. 1 bis 3). Bei einem Spitalaufenthalt zahlt die Kasse ihren Anteil immer direkt (KVG Art. 42 Abs. 2). Darum sehen Rechnungen verschieden aus.',
+        ],
+      },
+      {
+        id: 'lohn',
+        bild: `<ul class="zeit kern" role="list" aria-label="Wovon Sie leben, wenn Sie nicht arbeiten können">
+          <li><span class="jahr">Zuerst</span><span class="was">Lohnfortzahlung durch die Arbeitgeberseite, eine beschränkte Zeit</span></li>
+          <li><span class="jahr">Bei Unfall</span><span class="was">Taggeld der Unfallversicherung ab dem dritten Tag nach dem Unfalltag, bei voller Arbeitsunfähigkeit 80 Prozent des letzten Lohns bis zu einer Obergrenze</span></li>
+          <li><span class="jahr">Bei Krankheit</span><span class="was">Taggeld nur, wenn es eine Krankentaggeldversicherung gibt</span></li>
+          <li><span class="jahr">Wenn es länger dauert</span><span class="was">die IV</span></li>
+        </ul>`,
+        kurzAbsatz: 0,
+        wege: ['arbeitslosigkeit'],
+        titel: 'Wenn Sie nicht arbeiten können: der Lohn',
+        absaetze: [
+          'Eine Zeit lang zahlt die Arbeitgeberin oder der Arbeitgeber den Lohn weiter, danach ein Taggeld, wenn es eines gibt.',
+          '<strong>Bei Krankheit:</strong> Dauerte das Arbeitsverhältnis länger als drei Monate oder war es auf mehr als drei Monate angelegt, zahlt die Arbeitgeberseite den Lohn eine beschränkte Zeit weiter (OR Art. 324a Abs. 1 und 2). Im ersten Dienstjahr sind es drei Wochen, danach eine angemessen längere Zeit. Wie lange das ist, sagt nicht das Gesetz; es kommt auf die Praxis der Gerichte, den Arbeitsvertrag oder einen Gesamtarbeitsvertrag an. Durch schriftliche Abrede oder Gesamtarbeitsvertrag kann stattdessen eine Krankentaggeldversicherung gelten, wenn sie mindestens gleichwertig ist (OR Art. 324a Abs. 4). Vorgeschrieben ist eine solche Versicherung im Gesetz nicht (KVG Art. 1a Abs. 1, 67 Abs. 1). Ob Sie eine haben, steht im Arbeitsvertrag oder im Gesamtarbeitsvertrag.',
+          '<strong>Bei einem Unfall:</strong> Die Unfallversicherung zahlt ein Taggeld ab dem dritten Tag nach dem Unfalltag (UVG Art. 16 Abs. 2), bei voller Arbeitsunfähigkeit 80 Prozent des versicherten Verdienstes, bei teilweiser entsprechend weniger (UVG Art. 17 Abs. 1). Massgebend ist der letzte Lohn vor dem Unfall, bis zu einer gesetzlichen Obergrenze (UVG Art. 15 Abs. 2 und 3). Wer arbeitslos ist, bekommt so viel wie von der Arbeitslosenkasse (UVG Art. 17 Abs. 2). Für die Wartezeit bis zum Taggeld zahlt die Arbeitgeberseite mindestens vier Fünftel des Lohns (OR Art. 324b Abs. 3). Liegt das Taggeld unter vier Fünfteln des Lohns, etwa wegen der Obergrenze, zahlt sie für die beschränkte Zeit wie bei Krankheit die Differenz (OR Art. 324b Abs. 1 und 2).',
+          'Ist Ihr Kind, Ihre Partnerin, Ihr Partner oder ein anderes Familienmitglied krank, dürfen Sie für die nötige Betreuung bei vollem Lohn fehlen: bis drei Tage pro Fall und höchstens zehn Tage im Jahr (OR Art. 329h).',
+          'Können Sie wegen Krankheit oder Unfall ohne eigenes Verschulden ganz oder teilweise nicht arbeiten, darf Ihnen die Arbeitgeberseite nach der Probezeit eine gewisse Zeit nicht kündigen: im ersten Dienstjahr 30 Tage, vom zweiten bis zum fünften 90 Tage, ab dem sechsten 180 Tage. Eine Kündigung in dieser Zeit gilt nicht; kam sie vorher, steht die Kündigungsfrist still und läuft danach weiter (OR Art. 336c Abs. 1 Bst. b und 2). Lassen Sie sich in diesem Fall beraten.',
+          'Als arbeitsunfähig gilt, wer im bisherigen Beruf ganz oder teilweise keine zumutbare Arbeit mehr leisten kann. Dauert es lange, zählt auch, was in einem anderen Beruf zumutbar wäre (ATSG Art. 6). Ab wann Sie ein Arztzeugnis brauchen, regeln Arbeitsvertrag, Personalreglement oder Gesamtarbeitsvertrag.',
+        ],
+      },
+      {
+        id: 'iv',
+        bild: `<ol class="zeit kern" role="list" aria-label="Eingliederung vor Rente">
+          <li><span class="jahr">Früh anmelden</span><span class="was">mit dem Formular bei der IV-Stelle des Wohnkantons; eine Rente beginnt frühestens sechs Monate danach</span></li>
+          <li><span class="jahr">Eingliederung</span><span class="was">Massnahmen, damit Sie im Arbeitsleben bleiben oder zurückkehren</span></li>
+          <li><span class="jahr">Erst dann Rente</span><span class="was">wenn die Eingliederung nicht reicht</span></li>
+        </ol>`,
+        kurzAbsatz: 0,
+        wege: ['ergaenzungsleistungen', 'sozialhilfe', 'was-steht-mir-zu'],
+        titel: 'Wenn es länger dauert: die IV',
+        absaetze: [
+          'Melden Sie sich früh bei der IV an. Sie versucht zuerst, Sie im Arbeitsleben zu halten, und prüft eine Rente erst danach.',
+          'Wer arbeitsunfähig ist oder es länger zu werden droht, kann sich bei der IV melden oder gemeldet werden (IVG Art. 3abis Abs. 2), auch von Angehörigen im gleichen Haushalt, der Arbeitgeberseite, der Ärztin oder dem Arzt, der Krankentaggeld- oder Unfallversicherung (IVG Art. 3b Abs. 2). Wer Sie meldet, muss Sie vorher informieren (IVG Art. 3b Abs. 3). <strong>Eine Meldung ersetzt Ihre eigene Anmeldung nicht.</strong> Leistungen der IV, auch eine Rente, gibt es erst, wenn Sie sich mit dem Formular bei der IV-Stelle anmelden. Eine Rente beginnt frühestens sechs Monate nach dieser Anmeldung (ATSG Art. 29 Abs. 1; IVG Art. 29 Abs. 1). Fordert die IV-Stelle Sie zur Anmeldung auf, melden Sie sich darum bald an; sonst können Leistungen gekürzt oder verweigert werden (IVG Art. 3c Abs. 6, 7b Abs. 2 Bst. a).',
+          'Zuerst kommen Massnahmen, damit Sie Ihre Erwerbsfähigkeit wiederherstellen, erhalten oder verbessern können (IVG Art. 8 Abs. 1). Eine Rente gibt es erst, wenn das nicht reicht. Dazu müssen Sie ein Jahr lang ohne wesentlichen Unterbruch durchschnittlich zu mindestens 40 Prozent arbeitsunfähig gewesen sein und danach zu mindestens 40 Prozent invalid sein (IVG Art. 28 Abs. 1). Die Rente beginnt frühestens sechs Monate nach der Anmeldung, nicht nach der Meldung (IVG Art. 29 Abs. 1).',
+          'Wie hoch die Rente ist, hängt vom Invaliditätsgrad ab (IVG Art. 28 Abs. 1 Bst. c, 28b Abs. 2 bis 4):<br>unter 40 Prozent: keine Rente;<br>40 bis 49 Prozent: eine Teilrente von 25 bis 47,5 Prozent einer ganzen Rente;<br>50 bis 69 Prozent: so viele Prozent einer ganzen Rente, wie der Invaliditätsgrad beträgt;<br>ab 70 Prozent: eine ganze Rente.',
+          'Bevor die IV entscheidet, schickt sie einen Vorbescheid. Sind Sie nicht einverstanden, bringen Sie innert 30 Tagen Ihre Einwände vor (IVG Art. 57a Abs. 3). Gegen den Entscheid gibt es keine Einsprache: Sie erheben innert 30 Tagen direkt Beschwerde beim kantonalen Versicherungsgericht (IVG Art. 69 Abs. 1 Bst. a; ATSG Art. 60 Abs. 1). Das Verfahren vor dem Gericht kostet eine Gebühr; wer wenig Geld hat, kann eine unentgeltliche Vertretung beantragen (IVG Art. 69 Abs. 1bis; ATSG Art. 61).',
+          'Daneben kann einiges mitlaufen. Nach einem Unfall kann die Unfallversicherung eine eigene Invalidenrente zahlen, ab einer Invalidität von 10 Prozent, wenn der Unfall vor dem Referenzalter geschah (UVG Art. 18 Abs. 1). Waren Sie in einer Pensionskasse versichert, zahlt diese Invalidenleistungen, wenn Sie im Sinn der IV zu mindestens 40 Prozent invalid sind und bei Beginn der Arbeitsunfähigkeit dort versichert waren (BVG Art. 23 Bst. a). Reicht das Einkommen nicht, kommen Ergänzungsleistungen zur IV, Prämienverbilligung und Sozialhilfe in Frage. Das sind Ansprüche, kein Entgegenkommen.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        frage: 'Ich habe mir beim Joggen das Knie verdreht, ohne zu stürzen. Zahlt die Unfallversicherung?',
+        antwort:
+          'Möglicherweise ja. Meniskus-, Band- und Sehnenrisse stehen auf der Liste in UVG Art. 6 Abs. 2, die die Unfallversicherung auch ohne Sturz übernimmt, sofern die Verletzung nicht vorwiegend auf Abnützung oder Erkrankung zurückgeht. Melden Sie es wie einen Unfall; entscheiden wird die Versicherung.',
+      },
+      {
+        frage: 'Krankenkasse und Unfallversicherung schieben sich die Rechnung zu. Wer zahlt in der Zwischenzeit?',
+        antwort:
+          'Ist umstritten, ob die Kranken-, Unfall-, Militär- oder Invalidenversicherung zahlt, können Sie verlangen, dass die Krankenkasse die Behandlung vorläufig bezahlt, und ein Taggeld, falls Sie bei der Kasse eine Taggeldversicherung nach dem KVG haben (ATSG Art. 70 Abs. 1 und 2 Bst. a). Melden Sie sich dafür bei allen Versicherungen an, die in Frage kommen (ATSG Art. 70 Abs. 3).',
+      },
+      {
+        frage: 'Ich arbeite weniger als 8 Stunden pro Woche. Bin ich in der Freizeit versichert?',
+        antwort:
+          'Nicht über die Stelle (UVV Art. 13 Abs. 1), sondern über die Krankenkasse (KVG Art. 1a Abs. 2 Bst. b). Die Unfalldeckung bei der Kasse ruhen lassen kann nur, wer nachweist, voll nach dem UVG versichert zu sein (KVG Art. 8 Abs. 1). Lassen Sie sie darum eingeschlossen.',
+      },
+      {
+        frage: 'Was passiert mit der Unfallversicherung, wenn ich meine Stelle verliere?',
+        antwort:
+          'Sie endet nicht am letzten Arbeitstag, sondern mit dem 31. Tag nach dem Tag, an dem der Anspruch auf mindestens den halben Lohn aufhört (UVG Art. 3 Abs. 2). Mit einer besonderen Abrede lässt sie sich um bis zu sechs Monate verlängern (UVG Art. 3 Abs. 3). Beziehen Sie danach Arbeitslosenentschädigung, sind Sie bei der Suva versichert. Sonst deckt die Krankenkasse Unfälle von selbst wieder (KVG Art. 8 Abs. 2). Melden müssen Sie es ihr trotzdem; wer das nicht tut, von dem kann sie den Prämienanteil samt Verzugszins nachfordern (KVG Art. 10 Abs. 1 und 2).',
+      },
+      {
+        frage: 'Was zahlt die Grundversicherung, wenn ich im Ausland krank werde?',
+        antwort:
+          'Wird bei einem vorübergehenden Aufenthalt im Ausland eine Behandlung nötig und ist die Rückreise nicht angemessen, übernimmt die Grundversicherung sie, aber höchstens bis zum Doppelten dessen, was sie in der Schweiz bezahlen würde (KVG Art. 34 Abs. 2; KVV Art. 36 Abs. 2 und 4). Für die EU- und EFTA-Staaten gelten zusätzlich besondere Regeln zwischen den Staaten (KVV Art. 36 Abs. 5). Franchise und Selbstbehalt gelten auch im Ausland. Gerade in Ländern mit hohen Arztpreisen kann das zu wenig sein; den Rest kann eine Reiseversicherung decken. Reisen Sie eigens für eine Behandlung ins Ausland, gilt das nicht als Notfall.',
+      },
+      {
+        frage: 'Jemand anderes hat den Unfall verursacht. Muss ich mich selbst mit der Gegenseite streiten?',
+        antwort:
+          'Für das, was Ihre Versicherung bezahlt, nicht. Sie zahlt trotzdem und fordert das Geld danach selbst bei der verantwortlichen Person oder deren Versicherung zurück; bis zur Höhe ihrer Leistungen gehen Ihre Ansprüche auf sie über (ATSG Art. 72 Abs. 1). Was darüber hinausgeht, etwa Ihre eigene Kostenbeteiligung, ein Sachschaden oder eine Genugtuung, müssen Sie selbst geltend machen; lassen Sie sich dazu beraten.',
+      },
+      {
+        frage: 'Ich habe mich in der Freizeit leichtsinnig verletzt. Zahlt die Unfallversicherung trotzdem?',
+        antwort:
+          'Die Behandlung zahlt sie. Haben Sie einen Unfall in der Freizeit grobfahrlässig verursacht, kürzt sie die Taggelder der ersten zwei Jahre; wer für Angehörige sorgt, verliert höchstens die Hälfte (UVG Art. 37 Abs. 2). Bei einem Wagnis, also wenn Sie sich ohne vernünftige Vorkehren einer besonders grossen Gefahr aussetzen, kürzt sie die Geldleistungen wie Taggeld und Rente um die Hälfte und verweigert sie in besonders schweren Fällen (UVG Art. 39; UVV Art. 50). Rettungen von Menschen sind davon ausgenommen. Im Zweifel fragen Sie die Versicherung.',
+      },
+      {
+        frage: 'Wer hilft mir beim IV-Verfahren?',
+        antwort:
+          'Die IV-Stelle Ihres Wohnkantons gibt Auskunft. Beratungsstellen für Menschen mit Behinderung, etwa Pro Infirmis, beraten ebenfalls; fragen Sie dort nach den Kosten und ob sie beim Schreiben von Einwänden helfen.',
+      },
+    ],
+    quellen: ['ahvMerkblattUvg', 'ahvMerkblattIvRente', 'bsvIV'],
+    hintergrund: ['krankenkasse', 'kantonsatlas'],
   },
 ];
 

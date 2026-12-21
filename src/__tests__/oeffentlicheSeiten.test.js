@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -96,7 +96,11 @@ describe('Öffentliche Erklärseiten', () => {
       const ausnahme = `Inhaltlich geprüft: ${GEPRUEFT}.`;
       expect(text, 'Prüfdatum fehlt — dann darf auch die Ausnahme nicht gelten')
         .toContain(ausnahme);
-      const zuPruefen = text.split(ausnahme).join(' ');
+      let zuPruefen = text.split(ausnahme).join(' ');
+      // Zweite benannte Ausnahme (06.12.2026): Seiten mit festen Sätzen aus dem Gesetz zeigen
+      // sichtbar, welche Fassung gelesen wurde. Auch hier der exakte String; die Sätze selbst
+      // stehen als «Prozent» im Text, nie als «%», und Franken bleiben verboten.
+      if (seite.saetze) zuPruefen = zuPruefen.split(`Stand der Sätze: ${seite.saetze.stand}.`).join(' ');
       const verboten = [
         /\bCHF\b/i,
         /\bFr\.\s*\d/,
@@ -109,6 +113,25 @@ describe('Öffentliche Erklärseiten', () => {
       for (const muster of verboten) {
         expect(zuPruefen, `Muster ${muster} im sichtbaren Text von /${pfad}/`).not.toMatch(muster);
       }
+    });
+
+    it('nennt Prozent-Sätze nur mit sichtbarem Stand und Prüfdatum (Entscheid 06.12.2026)', () => {
+      // «Prozente, auch bei Arbeitslosigkeit»: feste Sätze aus dem Gesetz dürfen stehen, aber wie
+      // bei /krankenkasse/ mit einem Datum, nach dem dieser Test rot wird. Wird es rot: die Fassungen
+      // auf Fedlex lesen (Liste im Kommentar über der Seite in seiten-inhalt.mjs), Text nachführen,
+      // dann `saetze.stand` und `saetze.pruefenBis` setzen.
+      if (!seite.saetze) return;
+      expect(seite.bundesrecht, 'feste Sätze nur auf Seiten zu reinem Bundesrecht').toBe(true);
+      expect(seite.saetze.pruefenBis).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      // Die echte Uhr, nicht die feste Test-Uhr (festeUhr.setup.js steht auf dem 22.10.2026):
+      // mit ihr würde dieser Riegel nie anschlagen. Das afterEach dort setzt die feste Uhr zurück.
+      vi.useRealTimers();
+      const heute = new Date().toISOString().slice(0, 10);
+      expect(heute <= seite.saetze.pruefenBis,
+        `${pfad}: Prüfdatum ${seite.saetze.pruefenBis} überschritten — Sätze am Fedlex-Volltext neu lesen`).toBe(true);
+      expect(text).toContain(`Stand der Sätze: ${seite.saetze.stand}.`);
+      expect(text).toMatch(/\d+ Prozent/);
+      expect(text).not.toMatch(/nennen wir hier bewusst nicht|Einordnung ohne Zahlen|nennt bewusst keine Beträge, Sätze/);
     });
 
     it('verlinkt Impressum und Datenschutz — echter Link, nicht nur ein Satz', () => {
