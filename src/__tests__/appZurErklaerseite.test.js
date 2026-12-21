@@ -21,11 +21,13 @@ const t = createT({ de }, 'de', 'sie');
 
 describe('Werkzeuge verlinken ihre Erklärseite', () => {
   // Seit 06.12.2026: vier App-Seiten (Schulden, Mahnung, Zahlungsbefehl, Selbst mahnen) teilen /schulden/, dazu der
-  // Betreibungsauszug; drei App-Seiten teilen «Krank oder verunfallt» (Gesundheit, 06.12.2026).
+  // Betreibungsauszug; drei App-Seiten teilen «Krank oder verunfallt» (Gesundheit, 06.12.2026); der Ablauf Todesfall führt auf
+  // die Hintergrundseite /todesfall/ (07.12.2026).
   it('Werkzeuge und Abläufe, je eine Erklärseite, die es gibt', () => {
     expect(ERKLAERSEITE).toEqual({ sozialhilfe: '/sozialhilfe/', tax: '/steuern/', premium: '/praemienverbilligung/', praemien: '/krankenkasse/', ergaenzungsleistungen: '/ergaenzungsleistungen/', alv: '/arbeitslosigkeit/', pensionierung: '/ahv-pensionierung/',
       vorsorge: '/drei-saeulen/', unfallkrankheit: '/krank-oder-verunfallt/', iv: '/krank-oder-verunfallt/', kvg: '/krank-oder-verunfallt/',
-      schulden: '/schulden/', mahnung: '/schulden/', betreibung: '/schulden/', selbstmahnen: '/schulden/#selbst-mahnen', betreibungsauszug: '/schulden/#register' });
+      schulden: '/schulden/', mahnung: '/schulden/', betreibung: '/schulden/', selbstmahnen: '/schulden/#selbst-mahnen', betreibungsauszug: '/schulden/#register',
+      todesfall: '/todesfall/' });
     for (const ziel of Object.values(ERKLAERSEITE)) {
       const [pfad, anker] = ziel.split('#');
       const datei = path.resolve(process.cwd(), 'public', pfad.slice(1), 'index.html');
@@ -36,7 +38,8 @@ describe('Werkzeuge verlinken ihre Erklärseite', () => {
 
   it.each([['SozialhilfeView.jsx', 'sozialhilfe'], ['TaxCalculator.jsx', 'tax'], ['PremiumSubsidy.jsx', 'premium'], ['PraemienOrientierung.jsx', 'praemien'], ['Ergaenzungsleistungen.jsx', 'ergaenzungsleistungen'], ['AlvRechner.jsx', 'alv'], ['Pensionierung.jsx', 'pensionierung'],
     ['UnfallKrankheit.jsx', 'unfallkrankheit'], ['IvVerfahren.jsx', 'iv'], ['KVGLeistungen.jsx', 'kvg'],
-    ['SchuldenManager.jsx', 'schulden'], ['MahnungErhalten.jsx', 'mahnung'], ['BetreibungErhalten.jsx', 'betreibung'], ['SelbstMahnen.jsx', 'selbstmahnen'], ['BetreibungsAuszug.jsx', 'betreibungsauszug']])(
+    ['SchuldenManager.jsx', 'schulden'], ['MahnungErhalten.jsx', 'mahnung'], ['BetreibungErhalten.jsx', 'betreibung'], ['SelbstMahnen.jsx', 'selbstmahnen'], ['BetreibungsAuszug.jsx', 'betreibungsauszug'],
+    ['Todesfall.jsx', 'todesfall']])(
     '%s zeigt den Link', (datei, view) => {
       expect(quelle(datei)).toContain(`ErklaerseiteLink, { palette, t, view: '${view}' }`);
     });

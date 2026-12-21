@@ -11,5 +11,7 @@ import { KRANKENKASSE } from './krankenkasse.mjs';
 import { KANTONE_IM_VERGLEICH } from './kantone-im-vergleich.mjs';
 import { POLITSYSTEM } from './politsystem.mjs';
 import { KANTONSATLAS } from './kantonsatlas.mjs';
+// 07.12.2026: Wenn jemand stirbt (Entscheid Stebler Studios 06.12.2026). Eigene Prüfungen: todesfallSeite.test.js.
+import { TODESFALL } from './todesfall.mjs';
 
-export const HINTERGRUND = [KRANKENKASSE, KANTONE_IM_VERGLEICH, POLITSYSTEM, KANTONSATLAS];
+export const HINTERGRUND = [KRANKENKASSE, KANTONE_IM_VERGLEICH, POLITSYSTEM, KANTONSATLAS, TODESFALL];
