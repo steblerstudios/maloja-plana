@@ -25,9 +25,9 @@ describe('Vorstellungsseite: Abschnitt Kantonsatlas', () => {
   });
 
   it('die Zahl der Karten kommt aus den Brillen, ausgeschrieben wie «sieben Kapitel»', () => {
-    expect(new Set(BRILLEN.flatMap((b) => b.karten)).size).toBe(17); // 13 seit Betreibungen 08.12.2026, dazu Gesundheit (07.12.2026)
-    expect(abschnitt).toContain('<a class="knopf zweit" href="/kantonsatlas/">Alle siebzehn Karten ansehen</a>');
-    expect(abschnitt).toContain('siebzehn Karten der 26 Kantone');
+    expect(new Set(BRILLEN.flatMap((b) => b.karten)).size).toBe(18); // Geburts-/Adoptionszulage, Betreibungen und Gesundheit seit Dezember 2026
+    expect(abschnitt).toContain('<a class="knopf zweit" href="/kantonsatlas/">Alle achtzehn Karten ansehen</a>');
+    expect(abschnitt).toContain('achtzehn Karten der 26 Kantone');
   });
 
   it('die Wege in den Atlas und «Zum Nachlesen» sind gross genug zum Tippen (44 px)', () => {

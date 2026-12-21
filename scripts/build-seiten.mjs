@@ -64,6 +64,8 @@ const WERKZEUG_IN_DER_APP = {
   arbeitslosigkeit: 'alv',
   // E3 (16.11.2026): der Ablauf «Pensionierung».
   'ahv-pensionierung': 'pensionierung',
+  // Kinder und Geld (07.12.2026): der EO-Rechner, das einzige Werkzeug der fünf Familien-Seiten der App.
+  familie: 'eo',
   // 06.12.2026: «Rechnung offen» — die Ansicht fragt zuerst, ob eine Mahnung oder ein Zahlungsbefehl kam.
   schulden: 'mahnung',
   // Vorsorge (07.12.2026): der Vorsorge-Rechner (AHV, Pensionskasse, Säule 3a, Kapitalsteuer).
@@ -268,11 +270,16 @@ function seiteBauen(seite, sprache) {
   // Seiten zu reinem Bundesrecht (EL, ALV, AHV) tragen einen eigenen Hinweis: dort gelten Fristen und
   // Altersgrenzen überall gleich (Rechtsprüfung 16.11.2026). Das Merkmal steht nur im deutschen Original.
   const bund = !!(SEITEN.find((s) => s.pfad === seite.pfad) || {}).bundesrecht;
+  // Seiten mit benannten Beträgen (`betraege`, Entscheid 07.12.2026, nur im deutschen Original): eigener
+  // Hinweis und eine sichtbare Stand-Zeile. Die Übersetzungen nennen die Beträge nicht, wohl aber die Fristen
+  // aus dem Bundesrecht; sie tragen darum den Hinweis der Bundesrechts-Seiten, nicht «keine Fristen».
+  const mitBetraegen = !!(SEITEN.find((s) => s.pfad === seite.pfad) || {}).betraege;
+  const betraege = sprache.code === 'de' && mitBetraegen ? seite.betraege : null;
   // Feste Sätze aus dem Gesetz (`saetze`, 06.12.2026): steht nur im deutschen Original, die Übersetzungen
   // haben das Feld nicht und behalten den Bundesrecht-Hinweis.
   const saetze = seite.saetze;
-  const kurzhinweis = saetze ? R.kurzhinweisSaetze : bund ? R.kurzhinweisBund : R.kurzhinweis;
-  const vorbehalt = saetze ? R.vorbehaltSaetze : bund ? R.vorbehaltBund : R.vorbehalt;
+  const kurzhinweis = betraege ? R.kurzhinweisBetraege : saetze ? R.kurzhinweisSaetze : (bund || mitBetraegen) ? R.kurzhinweisBund : R.kurzhinweis;
+  const vorbehalt = betraege ? R.vorbehaltBetraege : saetze ? R.vorbehaltSaetze : (bund || mitBetraegen) ? R.vorbehaltBund : R.vorbehalt;
   // Seiten-Datum vor dem gemeinsamen; ohne Freigabe der Sprache gar keins.
   const geprueft = pruefdatum(seite, sprache);
   const andere = inhalt.seiten.filter((s) => s.pfad !== seite.pfad);
@@ -383,7 +390,8 @@ ${hinweisOben(sprache)}      <h1>${esc(seite.titel)}</h1>
       <p class="vorspann">${seite.vorspann}</p>
 ${istErklaerseite ? `      <p class="hinweis">${esc(kurzhinweis)}${geprueft
         ? `<br>\n      <strong class="stand">${esc(R.geprueftLabel)}: ${esc(geprueft)}.</strong>` : ''}${saetze
-        ? `<br>\n      <strong class="stand">${esc(R.saetzeStandLabel)}:</strong> ${esc(saetze.stand)}.` : ''}</p>` : ''}
+        ? `<br>\n      <strong class="stand">${esc(R.saetzeStandLabel)}:</strong> ${esc(saetze.stand)}.` : ''}${betraege
+        ? `<br>\n      <strong class="stand">${esc(R.betraegeStandLabel)}: ${esc(betraege.stand)}.</strong>` : ''}</p>` : ''}
 
 ${abschnitte}${kantonsBlock}
 

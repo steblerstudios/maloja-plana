@@ -22,7 +22,7 @@ import { BRILLEN, KARTE_MASS } from './kantonsatlas.mjs';
 // Brillen aus kantonsatlas.mjs, damit Name und Frage hier und dort dieselben sind.
 const ATLAS_KARTEN = new Set(BRILLEN.flatMap((b) => b.karten)).size;
 // Zahlen im Fliesstext ausgeschrieben wie «sieben Kapitel» (Copy-Prüfung 09.11.2026). Ändert sich die Zahl, hier ergänzen.
-const ATLAS_KARTEN_WORT = { 10: 'zehn', 11: 'elf', 12: 'zwölf', 13: 'dreizehn', 14: 'vierzehn', 15: 'fünfzehn', 16: 'sechzehn', 17: 'siebzehn' }[ATLAS_KARTEN];
+const ATLAS_KARTEN_WORT = { 10: 'zehn', 11: 'elf', 12: 'zwölf', 13: 'dreizehn', 14: 'vierzehn', 15: 'fünfzehn', 16: 'sechzehn', 17: 'siebzehn', 18: 'achtzehn' }[ATLAS_KARTEN];
 if (!ATLAS_KARTEN_WORT) throw new Error(`vorstellung.mjs: ${ATLAS_KARTEN} Atlas-Karten, Wort fehlt`);
 
 // Warteliste (Entscheid Stebler Studios 09.11.2026, Plan «Sichtbarkeit», Weg 1): nur ein Mail-Entwurf.
@@ -1344,6 +1344,7 @@ ${GERAETE.map((g, i) => `            <label for="g${i + 1}" style="--x:${g.x}; -
             <li><a href="/ergaenzungsleistungen/">Ergänzungsleistungen</a></li>
             <li><a href="/arbeitslosigkeit/">Arbeitslosigkeit</a></li>
             <li><a href="/ahv-pensionierung/">AHV und Pensionierung</a></li>
+            <li><a href="/familie/">Kinder und Geld</a></li>
             <li><a href="/schulden/">Schulden und Betreibung</a></li>
             <li><a href="/drei-saeulen/">Die drei Säulen</a></li>
             <li><a href="/krank-oder-verunfallt/">Krank oder verunfallt</a></li>
