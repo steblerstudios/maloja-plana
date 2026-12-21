@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
-import { GEPRUEFT, inhaltFuer, QUELLEN, quelleFuer, BASIS } from '../../scripts/seiten-inhalt.mjs';
+import { GEPRUEFT, inhaltFuer, QUELLEN, quelleFuer, BASIS, pruefdatum } from '../../scripts/seiten-inhalt.mjs';
 import { SPRACHEN, RAHMEN, SPRACHNAME } from '../../scripts/seiten-sprachen.mjs';
 import { HINTERGRUND } from '../../scripts/seiten/hintergrund.mjs';
 import { KANTONSSEITEN } from '../../scripts/seiten/praemienverbilligung-kantone.mjs';
@@ -135,7 +135,7 @@ describe('Erklärseiten in fünf Sprachen', () => {
         const label = RAHMEN[sprache.code].geprueftLabel;
         if (sprache.freigegeben) {
           expect(sprache.geprueft).toBeTruthy();
-          expect(sichtbar(html)).toContain(`${label}: ${sprache.geprueft}.`);
+          expect(sichtbar(html)).toContain(`${label}: ${pruefdatum(seiten[0], sprache)}.`);
         } else {
           expect(sprache.geprueft).toBeNull();
           expect(sichtbar(html), 'behauptet eine Prüfung, die es nicht gab')
@@ -189,12 +189,18 @@ describe('Erklärseiten in fünf Sprachen', () => {
           let text = sichtbar(lies(seite.pfad, sprache));
           // Dieselbe eine benannte Ausnahme wie auf Deutsch: das sichtbare
           // Prüfdatum. Es steht nur auf freigegebenen Sprachen, siehe oben.
-          if (sprache.geprueft) {
-            text = text.split(`${RAHMEN[sprache.code].geprueftLabel}: ${sprache.geprueft}.`).join(' ');
+          // Trägt die Seite ein eigenes Datum (Entscheid 08.12.2026), ist es
+          // genau dieses — nicht das gemeinsame.
+          const datum = pruefdatum(seite, sprache);
+          if (datum) {
+            text = text.split(`${RAHMEN[sprache.code].geprueftLabel}: ${datum}.`).join(' ');
           }
           // «3.01» ist die amtliche Nummer eines AHV-Merkblatts, keine Zahl im
           // Sinn der Regel — und sie steht in der Quellenliste, nicht im Text.
           text = text.split('3.01').join(' ');
+          // Seiten mit festen Sätzen (nur im deutschen Original, 06.12.2026): die sichtbare
+          // Stand-Zeile ist eine benannte Ausnahme wie das Prüfdatum (oeffentlicheSeiten.test.js).
+          if (seite.saetze) text = text.split(`${RAHMEN[sprache.code].saetzeStandLabel}: ${seite.saetze.stand}.`).join(' ');
           for (const muster of verboten) {
             expect(text, `${muster} auf /${sprache.praefix}${seite.pfad}/`).not.toMatch(muster);
           }

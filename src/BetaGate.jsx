@@ -42,6 +42,12 @@ const ERKLAERSEITEN = [
   ['/ahv-pensionierung/', 'AHV und Pensionierung', 'seite:vorsorge'],
   // 07.12.2026: Hintergrundseite, nur Deutsch (scripts/seiten/todesfall.mjs).
   ['/todesfall/', 'Todesfall', 'seite:todesfall'],
+  // 06.12.2026: eine Seite für Schulden, Mahnung, Zahlungsbefehl und Selbst mahnen.
+  ['/schulden/', 'Schulden und Betreibung', 'seite:schulden'],
+  // Vorsorge (07.12.2026). Zeichen des Ablaufs Pensionierung: das Vorsorge-Zeichen trägt schon die AHV-Seite.
+  ['/drei-saeulen/', 'Die drei Säulen', 'seite:pensionierung'],
+  // Gesundheit (06.12.2026).
+  ['/krank-oder-verunfallt/', 'Krank oder verunfallt', 'seite:unfallkrankheit'],
 ];
 // Seiten über alle Themen, im Organigramm oben «Die Schweiz verstehen» (Entscheid 07.11.2026,
 // docs/design/seiten-architektur-2026-11.md). Kantonsatlas seit 07.11.2026 auf main (#741), Nachtrag zu #743.
