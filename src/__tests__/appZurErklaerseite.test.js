@@ -20,9 +20,9 @@ const quelle = (datei) => fs.readFileSync(path.resolve(__dirname, '..', datei), 
 const t = createT({ de }, 'de', 'sie');
 
 describe('Werkzeuge verlinken ihre Erklärseite', () => {
-  it('zehn Werkzeuge, je eine Erklärseite, die es gibt', () => {
+  it('elf Werkzeuge, je eine Erklärseite, die es gibt', () => {
     // Gesundheit (06.12.2026): drei App-Seiten teilen sich «Krank oder verunfallt».
-    expect(ERKLAERSEITE).toEqual({ sozialhilfe: '/sozialhilfe/', tax: '/steuern/', premium: '/praemienverbilligung/', praemien: '/krankenkasse/', ergaenzungsleistungen: '/ergaenzungsleistungen/', alv: '/arbeitslosigkeit/', pensionierung: '/ahv-pensionierung/', unfallkrankheit: '/krank-oder-verunfallt/', iv: '/krank-oder-verunfallt/', kvg: '/krank-oder-verunfallt/' });
+    expect(ERKLAERSEITE).toEqual({ sozialhilfe: '/sozialhilfe/', tax: '/steuern/', premium: '/praemienverbilligung/', praemien: '/krankenkasse/', ergaenzungsleistungen: '/ergaenzungsleistungen/', alv: '/arbeitslosigkeit/', pensionierung: '/ahv-pensionierung/', vorsorge: '/drei-saeulen/', unfallkrankheit: '/krank-oder-verunfallt/', iv: '/krank-oder-verunfallt/', kvg: '/krank-oder-verunfallt/' });
     for (const pfad of Object.values(ERKLAERSEITE)) {
       expect(fs.existsSync(path.resolve(process.cwd(), 'public', pfad.slice(1), 'index.html')), pfad).toBe(true);
     }
@@ -112,12 +112,13 @@ describe('Werkzeuge verlinken ihre Erklärseite', () => {
       expect(cv.indexOf('React.createElement(ZumVerstehen')).toBeGreaterThan(cv.indexOf('    renderPassend(),'));
     });
 
-    it('Versicherungen: vier Erklärseiten und drei Karten, mit Überschriften', () => {
+    it('Versicherungen: fünf Erklärseiten und drei Karten, mit Überschriften', () => {
       const html = renderToStaticMarkup(React.createElement(ZumVerstehen, { palette: LIGHT_PALETTE, t, kapitel: 'versicherungen' }));
       expect(html).toContain(t('erklaerseite.zumVerstehen'));
       expect(html).toContain(t('erklaerseite.aufDerKarte'));
-      expect((html.match(/<a /g) || []).length).toBe(7);
+      expect((html.match(/<a /g) || []).length).toBe(8);
       expect(html).toContain('href="/ahv-pensionierung/"');
+      expect(html).toContain('href="/drei-saeulen/"');
       expect(html).toContain('href="/krankenkasse/"');
       expect(html).toContain('href="/ergaenzungsleistungen/"');
       expect(html).toContain('href="/kantonsatlas/#karte-el"');
@@ -132,7 +133,7 @@ describe('Werkzeuge verlinken ihre Erklärseite', () => {
 
   // D-A (07.11.2026): «Mehr dazu: <Seite>» am passenden Schritt.
   describe('Abläufe: Mehr dazu', () => {
-    it.each([['Einbuergerung.jsx', 'politsystem'], ['ZuzugAusland.jsx', 'politsystem'], ['UmzugAblauf.jsx', 'kantone']])('%s → %s', (datei, seite) => {
+    it.each([['Einbuergerung.jsx', 'politsystem'], ['ZuzugAusland.jsx', 'politsystem'], ['UmzugAblauf.jsx', 'kantone'], ['Pensionierung.jsx', 'vorsorge']])('%s → %s', (datei, seite) => {
       expect(quelle(datei)).toContain(`MehrDazu, { `);
       expect(quelle(datei)).toContain(`seite: '${seite}'`);
       const html = renderToStaticMarkup(React.createElement(MehrDazu, { palette: LIGHT_PALETTE, t, seite }));
