@@ -36,6 +36,9 @@ const A = {
   alimente: lies('alimente'),
   feiertage: lies('feiertage'),
   betreibungen: lies('betreibungen'),
+  // Gesundheit (07.12.2026): nur auf /kantonsatlas/, nicht auf /kantone-im-vergleich/.
+  ivQuote: lies('iv_quote'),
+  okpKosten: lies('okp_kosten'),
 };
 export { A as ATLAS_DATEN };
 
@@ -89,6 +92,11 @@ export const EBENEN = {
     wert: (k) => je1000(A.betreibungen[k], 'zb'), ch: je1000(A.betreibungen.CH, 'zb'), fmt: fr, quelle: 'bfsBetreibung', nurAtlas: true },
   verlustscheine: { titel: 'Pfändungsverlustscheine', einheit: 'je 1000 Einwohnerinnen und Einwohner', kurz: 'Verlustscheine',
     wert: (k) => je1000(A.betreibungen[k], 'vs'), ch: je1000(A.betreibungen.CH, 'vs'), fmt: fr, quelle: 'bfsBetreibung', nurAtlas: true },
+  // Gesundheit (Entscheid Stebler Studios 06.12.2026, gebaut 07.12.2026). Nur im Atlas, Teil «Gesundheit».
+  ivQuote: { titel: 'IV-Rentenquote', einheit: '% der versicherten Bevölkerung', kurz: 'IV-Rentenquote',
+    wert: (k) => A.ivQuote[k].q, ch: A.ivQuote.CH.q, fmt: (n) => pz(n, 2), quelle: 'bsvIvStat', nurAtlas: true },
+  okpKosten: { titel: 'Kosten der Grundversicherung je Person', einheit: 'Fr. im Jahr, vor Abzug der Kostenbeteiligung', kurz: 'Kosten je Person',
+    wert: (k) => A.okpKosten[k].brutto, ch: A.okpKosten.CH.brutto, fmt: fr, quelle: 'efind', nurAtlas: true },
 };
 
 // Stand und wichtigster Vorbehalt je Zahl, für die Punktstreifen, die zuerst
@@ -303,6 +311,8 @@ export const BLOECKE_VERGLEICH = {
     zusatz: (k) => (k === null ? 'Hinweis' : KITA_NICHT_VERGLICHEN.includes(k) ? 'Wert 2025, auf Elternbeiträge begrenzt' : '') }),
   'TAB:valq': () => tabelle(['alq'], { caption: 'Arbeitslosenquote September 2026' }),
   'TAB:vbetreibung': () => tabelle(['betreibungen', 'verlustscheine'], { caption: 'Zahlungsbefehle und Pfändungsverlustscheine 2025 je 1000 Einwohnerinnen und Einwohner. Gezählt werden Fälle, nicht Personen. Einen Verlustschein stellt das Amt aus, wenn eine Pfändung die Forderung nicht deckt; Verlustscheine betreffen nicht dieselben Fälle wie die Zahlungsbefehle desselben Jahres', sortiere: 'betreibungen' }),
+  'TAB:vivquote': () => tabelle(['ivQuote'], { caption: 'Anteil der IV-Rentenbeziehenden an der versicherten Bevölkerung, Dezember 2025' }),
+  'TAB:vokpkosten': () => tabelle(['okpKosten'], { caption: 'Leistungen der Grundversicherung je versicherte Person 2024, in Franken im Jahr, vor Abzug der Kostenbeteiligung, ohne Kantonsanteil am Spital' }),
   'TAB:valimente': () => tabelle(['alimente'], { caption: 'Höchster Vorschuss für Kinderalimente je Kind und Monat, in Franken',
     zusatz: (k) => (k === null ? 'Stand und Hinweis'
       : `${A.alimente[k].jahr}${A.alimente[k].einheit ? ` · ${A.alimente[k].einheit}` : ''}${A.alimente[k].sicher === false ? ' · <strong>nicht gesichert</strong>' : ''} [[q:alimente${k}]]`) }),

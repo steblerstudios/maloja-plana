@@ -20,9 +20,11 @@ const quelle = (datei) => fs.readFileSync(path.resolve(__dirname, '..', datei), 
 const t = createT({ de }, 'de', 'sie');
 
 describe('Werkzeuge verlinken ihre Erklärseite', () => {
-  // Seit 06.12.2026 elf Einträge: vier App-Seiten (Schulden, Mahnung, Zahlungsbefehl, Selbst mahnen) teilen /schulden/.
-  it('elf Werkzeuge und Abläufe, je eine Erklärseite, die es gibt', () => {
+  // Seit 06.12.2026: vier App-Seiten (Schulden, Mahnung, Zahlungsbefehl, Selbst mahnen) teilen /schulden/, dazu der
+  // Betreibungsauszug; drei App-Seiten teilen «Krank oder verunfallt» (Gesundheit, 06.12.2026).
+  it('Werkzeuge und Abläufe, je eine Erklärseite, die es gibt', () => {
     expect(ERKLAERSEITE).toEqual({ sozialhilfe: '/sozialhilfe/', tax: '/steuern/', premium: '/praemienverbilligung/', praemien: '/krankenkasse/', ergaenzungsleistungen: '/ergaenzungsleistungen/', alv: '/arbeitslosigkeit/', pensionierung: '/ahv-pensionierung/',
+      vorsorge: '/drei-saeulen/', unfallkrankheit: '/krank-oder-verunfallt/', iv: '/krank-oder-verunfallt/', kvg: '/krank-oder-verunfallt/',
       schulden: '/schulden/', mahnung: '/schulden/', betreibung: '/schulden/', selbstmahnen: '/schulden/#selbst-mahnen', betreibungsauszug: '/schulden/#register' });
     for (const ziel of Object.values(ERKLAERSEITE)) {
       const [pfad, anker] = ziel.split('#');
@@ -33,6 +35,7 @@ describe('Werkzeuge verlinken ihre Erklärseite', () => {
   });
 
   it.each([['SozialhilfeView.jsx', 'sozialhilfe'], ['TaxCalculator.jsx', 'tax'], ['PremiumSubsidy.jsx', 'premium'], ['PraemienOrientierung.jsx', 'praemien'], ['Ergaenzungsleistungen.jsx', 'ergaenzungsleistungen'], ['AlvRechner.jsx', 'alv'], ['Pensionierung.jsx', 'pensionierung'],
+    ['UnfallKrankheit.jsx', 'unfallkrankheit'], ['IvVerfahren.jsx', 'iv'], ['KVGLeistungen.jsx', 'kvg'],
     ['SchuldenManager.jsx', 'schulden'], ['MahnungErhalten.jsx', 'mahnung'], ['BetreibungErhalten.jsx', 'betreibung'], ['SelbstMahnen.jsx', 'selbstmahnen'], ['BetreibungsAuszug.jsx', 'betreibungsauszug']])(
     '%s zeigt den Link', (datei, view) => {
       expect(quelle(datei)).toContain(`ErklaerseiteLink, { palette, t, view: '${view}' }`);
@@ -48,7 +51,8 @@ describe('Werkzeuge verlinken ihre Erklärseite', () => {
   });
 
   it('ohne Erklärseite: nichts', () => {
-    expect(renderToStaticMarkup(React.createElement(ErklaerseiteLink, { palette: LIGHT_PALETTE, t, view: 'kvg' }))).toBe('');
+    expect(renderToStaticMarkup(React.createElement(ErklaerseiteLink, { palette: LIGHT_PALETTE, t, view: 'pflege' }))).toBe('');
+    // Bis 06.12.2026 stand hier 'kvg'; seither führt KVG-Leistungen zu «Krank oder verunfallt».
   });
 
   // Ergänzung A (Wege durch Maloja, 07.11.2026): aus sieben Werkzeugen zur passenden Karte im Kantonsatlas.
@@ -56,9 +60,9 @@ describe('Werkzeuge verlinken ihre Erklärseite', () => {
     const atlas = fs.readFileSync(path.resolve(process.cwd(), 'public', 'kantonsatlas', 'index.html'), 'utf8');
     const WERKZEUGE = [['PraemienOrientierung.jsx', 'praemien'], ['PremiumSubsidy.jsx', 'premium'], ['TaxCalculator.jsx', 'tax'],
       ['MietzinsOrientierung.jsx', 'mietzins'], ['AlvRechner.jsx', 'alv'], ['SozialhilfeView.jsx', 'sozialhilfe'], ['Ergaenzungsleistungen.jsx', 'ergaenzungsleistungen'],
-      ['Stundenlohn.jsx', 'stundenlohn']]; // Stundenlohn seit 14.11.2026
+      ['Stundenlohn.jsx', 'stundenlohn'], ['KVGLeistungen.jsx', 'kvg']]; // Stundenlohn seit 14.11.2026, KVG (Taxpunktwert) seit 07.12.2026
 
-    it('acht Werkzeuge, jedes Ziel ist eine Karte, die auf der Seite steht', () => {
+    it('neun Werkzeuge, jedes Ziel ist eine Karte, die auf der Seite steht', () => {
       expect(Object.keys(KANTONSKARTE).sort()).toEqual(WERKZEUGE.map(([, v]) => v).sort());
       for (const ziel of Object.values(KANTONSKARTE)) {
         expect(ziel, ziel).toMatch(/^\/kantonsatlas\/#karte-[a-z]+$/);
@@ -95,9 +99,9 @@ describe('Werkzeuge verlinken ihre Erklärseite', () => {
     const atlas = fs.readFileSync(path.resolve(process.cwd(), 'public', 'kantonsatlas', 'index.html'), 'utf8');
     const kopf = (anker) => (atlas.match(new RegExp(`<figure class="abb atlas" id="${anker}"[^>]*>[\\s\\S]*?<p class="abb-kopf"[^>]*><span>[^<]*</span><span>([^<]*)</span>`)) || [])[1];
 
-    it('fünf Kapitel, Behörden und Gesundheit ohne Zeile', () => {
-      expect(Object.keys(ZUM_VERSTEHEN).sort()).toEqual(['ausbildung', 'basis', 'finanzen', 'versicherungen', 'wohnen']);
-      for (const k of ['behoerden', 'notfall']) expect(renderToStaticMarkup(React.createElement(ZumVerstehen, { palette: LIGHT_PALETTE, t, kapitel: k }))).toBe('');
+    it('sechs Kapitel, Behörden ohne Zeile (Gesundheit seit 06.12.2026 mit «Krank oder verunfallt»)', () => {
+      expect(Object.keys(ZUM_VERSTEHEN).sort()).toEqual(['ausbildung', 'basis', 'finanzen', 'notfall', 'versicherungen', 'wohnen']);
+      for (const k of ['behoerden']) expect(renderToStaticMarkup(React.createElement(ZumVerstehen, { palette: LIGHT_PALETTE, t, kapitel: k }))).toBe('');
     });
 
     it('jede Erklärseite existiert, jede Karte steht auf der Seite und trägt dort denselben Namen', () => {
@@ -105,7 +109,8 @@ describe('Werkzeuge verlinken ihre Erklärseite', () => {
       for (const [href] of alle.flatMap((z) => z.seiten)) expect(fs.existsSync(path.resolve(process.cwd(), 'public', href.slice(1), 'index.html')), href).toBe(true);
       const karten = alle.flatMap((z) => z.karten);
       // Wohnen seit 20.11.2026 ohne Atlas-Links: Miete und Leerwohnungen stehen als Bilder im Kapitel (Dreier-Set).
-      expect(karten.length).toBe(9);
+      // Gesundheit seit 07.12.2026 mit vier Karten, Finanzen seit 21.12.2026 mit den Zahlungsbefehlen.
+      expect(karten.length).toBe(13);
       for (const [href, name] of karten) expect(kopf(href.split('#')[1]), href).toBe(name);
     });
 
@@ -115,12 +120,13 @@ describe('Werkzeuge verlinken ihre Erklärseite', () => {
       expect(cv.indexOf('React.createElement(ZumVerstehen')).toBeGreaterThan(cv.indexOf('    renderPassend(),'));
     });
 
-    it('Versicherungen: vier Erklärseiten und drei Karten, mit Überschriften', () => {
+    it('Versicherungen: fünf Erklärseiten und drei Karten, mit Überschriften', () => {
       const html = renderToStaticMarkup(React.createElement(ZumVerstehen, { palette: LIGHT_PALETTE, t, kapitel: 'versicherungen' }));
       expect(html).toContain(t('erklaerseite.zumVerstehen'));
       expect(html).toContain(t('erklaerseite.aufDerKarte'));
-      expect((html.match(/<a /g) || []).length).toBe(7);
+      expect((html.match(/<a /g) || []).length).toBe(8);
       expect(html).toContain('href="/ahv-pensionierung/"');
+      expect(html).toContain('href="/drei-saeulen/"');
       expect(html).toContain('href="/krankenkasse/"');
       expect(html).toContain('href="/ergaenzungsleistungen/"');
       expect(html).toContain('href="/kantonsatlas/#karte-el"');
@@ -135,7 +141,7 @@ describe('Werkzeuge verlinken ihre Erklärseite', () => {
 
   // D-A (07.11.2026): «Mehr dazu: <Seite>» am passenden Schritt.
   describe('Abläufe: Mehr dazu', () => {
-    it.each([['Einbuergerung.jsx', 'politsystem'], ['ZuzugAusland.jsx', 'politsystem'], ['UmzugAblauf.jsx', 'kantone']])('%s → %s', (datei, seite) => {
+    it.each([['Einbuergerung.jsx', 'politsystem'], ['ZuzugAusland.jsx', 'politsystem'], ['UmzugAblauf.jsx', 'kantone'], ['Pensionierung.jsx', 'vorsorge']])('%s → %s', (datei, seite) => {
       expect(quelle(datei)).toContain(`MehrDazu, { `);
       expect(quelle(datei)).toContain(`seite: '${seite}'`);
       const html = renderToStaticMarkup(React.createElement(MehrDazu, { palette: LIGHT_PALETTE, t, seite }));

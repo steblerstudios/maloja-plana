@@ -438,7 +438,7 @@ export const SEITEN = [
           'Sì, in misura limitata: ha diritto a giorni esenti da controllo, che deve annunciare prima all’URC (art. 27 OADI). Quanti gliene spettano glielo dice il suo URC.',
       },
     ],
-    quellen: ['arbeitSwiss'],
+    quellen: ['arbeitSwiss', 'fedlexAvig', 'fedlexAviv'],
   },
 
   // ─── AVS e pensionamento (16.11.2026) ─────────────────────────────────────
@@ -490,7 +490,7 @@ export const SEITEN = [
         absaetze: [
           'Se rendite e sostanza non bastano per il minimo vitale, entrano in considerazione le <strong>prestazioni complementari</strong>. Sono un diritto legale e non aiuto sociale.',
           'Chi riceve l’intera rendita di vecchiaia o prestazioni complementari, vive in Svizzera e nella vita quotidiana dipende in modo permanente dall’aiuto di altri, ad esempio per vestirsi, per l’igiene personale o per mangiare, può ricevere un <strong>assegno per grandi invalidi</strong> dell’AVS se la grande invalidità dura ininterrottamente da almeno sei mesi e non esiste un diritto a un assegno per grandi invalidi dell’assicurazione contro gli infortuni o dell’assicurazione militare. Non dipende né dal reddito né dalla sostanza (art. 43bis LAVS, promemoria 3.01).',
-          'Per la <strong>cassa pensioni</strong> sceglie tra rendita e capitale. Per legge può chiedere un quarto sotto forma di capitale, di più solo se il regolamento lo prevede; per le persone coniugate serve il consenso scritto (art. 37 e 37a LPP). Entro quando scegliere lo stabilisce il regolamento; una volta versato il capitale non si torna indietro. Si faccia consigliare per tempo.',
+          'Per la <strong>cassa pensioni</strong> sceglie tra rendita e capitale. Per legge può chiedere un quarto sotto forma di capitale, di più solo se il regolamento lo prevede; per le persone coniugate serve il consenso scritto (art. 37 e 37a LPP). Entro quando scegliere lo stabilisce il regolamento; una volta versato il capitale non si torna indietro. Si rivolga per tempo alla Sua cassa pensioni; per le imposte La informa l’amministrazione delle contribuzioni del Suo Cantone.',
         ],
       },
     ],
@@ -522,6 +522,215 @@ export const SEITEN = [
       },
     ],
     quellen: ['ahvMerkblatt', 'ahvMerkblattFlex'],
+  },
+
+  // ─── Previdenza: i tre pilastri (07.12.2026) ──────────────────────────────
+  // 🛑 Mit Sorgfalt gebaut, nicht geprüft. Cost. = BV · LPP = BVG · LFLP = FZG · OLP = FZV ·
+  // OPP 2 = BVV 2 · OPP 3 = BVV 3 · OPPA = WEFV · LIFD = DBG · LAID = StHG · CC = ZGB ·
+  // Ufficio centrale del 2° pilastro = Zentralstelle 2. Säule · istituto collettore = Auffangeinrichtung.
+  {
+    pfad: 'drei-saeulen',
+    titel: 'Previdenza: i tre pilastri',
+    beschreibung:
+      'Come interagiscono AVS, cassa pensioni e pilastro 3a, che cosa succede al denaro quando si cambia lavoro e che cosa deve fare personalmente. Senza importi.',
+    brotkrume: 'I tre pilastri',
+    vorspann:
+      'Accanto all’AVS, il primo pilastro, ve ne sono altri due: la cassa pensioni come secondo pilastro e il pilastro 3a facoltativo come terzo. In entrambi si accumula nel corso degli anni denaro al quale ha diritto. Può però rimanere fermo o essere dimenticato, per esempio dopo un cambiamento di lavoro. Questa pagina mostra come interagiscono i tre pilastri e in quali momenti deve agire personalmente.',
+    abschnitte: [
+      {
+        titel: 'Tre pilastri, tre compiti',
+        absaetze: [
+          'La previdenza per la vecchiaia, i superstiti e l’invalidità si fonda su tre pilastri (art. 111 cpv. 1 Cost.). L’<strong>AVS</strong> deve coprire adeguatamente il fabbisogno vitale, cioè lo stretto necessario per vivere (art. 112 cpv. 2 lett. b Cost.). La <strong>cassa pensioni</strong> deve consentire, insieme all’AVS, di mantenere in modo adeguato il tenore di vita abituale (art. 113 cpv. 2 lett. a Cost.). Il <strong>terzo pilastro</strong> è facoltativo; la Confederazione e i Cantoni promuovono questo risparmio personale tramite le imposte (art. 111 cpv. 4 Cost.). A beneficiare di agevolazioni fiscali è il pilastro 3a.',
+          'Come nasce la rendita AVS, perché le lacune contributive contano e come si richiede la rendita, lo trova nella pagina AVS e pensionamento. Lì è spiegato anche che cos’è l’<strong>età di riferimento</strong>: l’età a partire dalla quale la rendita AVS inizia senza riduzione. Questa pagina prosegue con la cassa pensioni e il pilastro 3a.',
+        ],
+      },
+      {
+        titel: 'Chi è nella cassa pensioni, e che cosa dice il certificato di previdenza',
+        absaetze: [
+          'Nella cassa pensioni sono assicurate obbligatoriamente le persone salariate il cui salario presso uno stesso datore di lavoro supera la <strong>soglia d’entrata</strong> (art. 2 cpv. 1 LPP). I rischi di decesso e invalidità sono assicurati dal 1° gennaio successivo al diciassettesimo compleanno, la vecchiaia dal 1° gennaio successivo al ventiquattresimo compleanno (art. 7 cpv. 1 LPP). Sono esclusi tra l’altro gli impieghi di breve durata e un’attività accessoria accanto a un’attività principale assicurata (art. 1j OPP 2).',
+          'Non è assicurato l’intero salario, ma il <strong>salario coordinato</strong>: la parte del salario che la legge chiede di assicurare come minimo (art. 8 LPP). Molte casse pensioni assicurano di più; che cosa vale per Lei lo trova nel regolamento della Sua cassa.',
+          'Chi in più impieghi guadagna in ciascuno meno della soglia può, a determinate condizioni, assicurarsi facoltativamente (art. 46 LPP). Chi esercita un’attività indipendente non è assicurato obbligatoriamente, ma può assicurarsi facoltativamente (art. 4 e 44 LPP).',
+          'La cassa deve informarLa ogni anno, tra l’altro sulle Sue prestazioni, sul salario coordinato, sull’aliquota di contribuzione e sull’avere di vecchiaia (art. 86b cpv. 1 lett. a LPP). Questo documento si chiama di solito <strong>certificato di previdenza</strong>. Vi vede per esempio a quanto ammonta il Suo avere di vecchiaia e spesso anche se è possibile un riscatto.',
+        ],
+      },
+      {
+        titel: 'Cambiamento o perdita del lavoro: che cosa succede al denaro',
+        absaetze: [
+          'Se lascia una cassa pensioni, riceve una <strong>prestazione d’uscita</strong>, cioè l’avere che ha risparmiato (art. 2 cpv. 1 LFLP). Se entra in una nuova cassa pensioni, viene trasferita lì (art. 3 cpv. 1 LFLP).',
+          'Se non c’è una nuova cassa, deve comunicare alla vecchia dove deve andare il denaro (art. 4 cpv. 1 LFLP): su un <strong>conto di libero passaggio</strong>, un conto di risparmio solo per questo denaro, o in una polizza di libero passaggio (art. 10 cpv. 1 OLP). Senza una Sua comunicazione, la cassa versa il denaro al più presto sei mesi e al più tardi due anni dopo l’uscita all’<strong>istituto collettore</strong>, la Fondazione istituto collettore LPP (art. 4 cpv. 2 LFLP). Se più tardi entra di nuovo in una cassa pensioni, deve comunicarlo, affinché i Suoi averi di libero passaggio vi siano trasferiti (art. 4 cpv. 2bis LFLP).',
+          'Chi è disoccupato e riceve indennità giornaliere è assicurato tramite l’istituto collettore contro i rischi di decesso e invalidità, purché il salario giornaliero assicurato superi una soglia legale (art. 2 cpv. 3 e art. 60 cpv. 2 lett. e LPP; ordinanza sulla previdenza professionale obbligatoria dei disoccupati, art. 1 cpv. 1). Per la vecchiaia in questo periodo non viene accreditato nulla; l’avere accumulato finora resta sul conto di libero passaggio e frutta interessi. La previdenza per la vecchiaia può essere proseguita facoltativamente (art. 47 cpv. 1 LPP).',
+          'Chi esce dalla cassa pensioni dopo il cinquantottesimo compleanno perché il datore di lavoro ha disdetto il rapporto di lavoro può chiedere di restare assicurato presso la cassa attuale. Il regolamento può consentirlo già dal cinquantacinquesimo compleanno (art. 47a cpv. 1 e 7 LPP).',
+          'Se ha perso la visione d’insieme dei vecchi conti, La aiuta l’<strong>Ufficio centrale del 2° pilastro</strong>. Raccoglie le notifiche delle casse pensioni e degli istituti di libero passaggio e Le fornisce informazioni su richiesta (art. 24a e 24d cpv. 4 LFLP).',
+        ],
+      },
+      {
+        titel: 'Riscatto nella cassa pensioni e proprietà d’abitazioni',
+        absaetze: [
+          'Se Le manca qualcosa per le prestazioni complete secondo il regolamento, può effettuare un <strong>riscatto</strong> nella cassa pensioni (art. 9 cpv. 2 LFLP, art. 79b cpv. 1 LPP). I riscatti possono essere dedotti dal reddito imponibile (art. 33 cpv. 1 lett. d LIFD, art. 9 cpv. 2 lett. d LAID). Ciò che ha riscattato non può essere prelevato sotto forma di capitale nei tre anni successivi (art. 79b cpv. 3 LPP).',
+          'Per un’<strong>abitazione ad uso proprio</strong> può prelevare anticipatamente o costituire in pegno denaro della cassa pensioni (art. 30b e 30c LPP). Il prelievo anticipato è possibile fino a tre anni prima del diritto alle prestazioni di vecchiaia (art. 30c cpv. 1 LPP) e al massimo ogni cinque anni (art. 5 cpv. 3 OPPA). Per le persone coniugate o in unione domestica registrata occorre il consenso scritto dell’altra persona (art. 30c cpv. 5 LPP).',
+          'Un prelievo anticipato riduce le prestazioni future e viene tassato; la cassa deve informarLa al riguardo (art. 11 OPPA). Offre o procura un’assicurazione complementare per invalidità e decesso (art. 30c cpv. 4 LPP); i costi sono a Suo carico (art. 17 OPPA).',
+          'Se ha prelevato denaro per la proprietà d’abitazioni, può effettuare di nuovo riscatti facoltativi solo dopo aver rimborsato il prelievo anticipato (art. 79b cpv. 3 LPP). Eccezioni: se un rimborso non è più ammesso e il regolamento consente il riscatto (art. 60d OPP 2), e se riscatta ciò che è stato trasferito in caso di divorzio (art. 79b cpv. 4 LPP).',
+        ],
+      },
+      {
+        titel: 'Il pilastro 3a: chi può versare, e quando può disporre del denaro',
+        absaetze: [
+          'Nel pilastro 3a possono versare le persone salariate e indipendenti con un reddito da attività lucrativa (art. 7 cpv. 1 OPP 3). Chi ha una cassa pensioni può versare ogni anno fino a un importo massimo fisso. Chi non ce l’ha può di regola versare di più, ma al massimo una parte del reddito da attività lucrativa; con un reddito basso può essere meno (art. 7 cpv. 1 lett. a e b OPP 3). Gli importi massimi vengono adeguati di tanto in tanto; quelli attuali li indica l’Ufficio federale delle assicurazioni sociali. I versamenti possono essere dedotti dal reddito imponibile (art. 33 cpv. 1 lett. e LIFD, art. 9 cpv. 2 lett. e LAID).',
+          'Chi continua a lavorare dopo l’età di riferimento può versare ancora per al massimo cinque anni (art. 7 cpv. 3 OPP 3).',
+          'Se in un anno non ha versato l’intero importo, può recuperarlo a determinate condizioni. Si può risalire fino a dieci anni, ma solo per anni in cui aveva un reddito da attività lucrativa e avrebbe potuto versare. Deve versare l’intero importo nell’anno in corso e presentare una domanda scritta. Se ha già riscosso la prestazione di vecchiaia del pilastro 3a, non è più possibile (art. 7a e 7b OPP 3). Si possono recuperare solo le lacune a partire dall’anno duemilaventicinque (disposizione transitoria dell’OPP 3 relativa a questa modifica).',
+          'Il denaro viene versato al più presto cinque anni prima dell’età di riferimento. Diventa esigibile all’età di riferimento, oppure fino a cinque anni dopo se continua a esercitare un’attività lucrativa (art. 3 cpv. 1 OPP 3).',
+          'Prima è possibile solo per uno di questi motivi. Primo: riceve una rendita intera d’invalidità dell’AI e non ha assicurato il rischio d’invalidità. Secondo: lascia definitivamente la Svizzera. Terzo: avvia un’attività indipendente e l’assicurazione obbligatoria non si applica più. Quarto: il Suo avere è molto esiguo. Quinto: passa a un’altra attività indipendente. Sesto: ha bisogno del denaro per un’abitazione ad uso proprio, anche per rimborsare un’ipoteca; ciò è possibile al massimo ogni cinque anni (art. 3 cpv. 2–4 OPP 3). Per le persone coniugate un prelievo anticipato richiede il consenso scritto (art. 3 cpv. 6 OPP 3). Per un riscatto nella cassa pensioni può trasferirvi il denaro (art. 3a cpv. 1 lett. a OPP 3).',
+        ],
+      },
+      {
+        titel: 'Rendita o capitale, prima o dopo, e che cosa ne fa l’imposta',
+        absaetze: [
+          'Le rendite della cassa pensioni e del pilastro 3a sono reddito. Vengono tassate insieme al resto del reddito (art. 22 cpv. 1 LIFD, art. 7 cpv. 1 LAID).',
+          'Il capitale viene tassato separatamente dal resto del reddito, per l’anno del versamento; a livello federale a un quinto della tariffa ordinaria (art. 38 LIFD). Anche i Cantoni lo tassano separatamente (art. 11 cpv. 3 LAID); in quale misura lo stabilisce ogni Cantone (art. 1 cpv. 3 LAID).',
+          'Presso la cassa pensioni può chiedere un quarto dell’avere di vecchiaia sotto forma di capitale; di più solo se il regolamento lo prevede (art. 37 cpv. 2 e 4 lett. a LPP). Il regolamento può fissare un termine entro il quale deve annunciare il prelievo del capitale (art. 37 cpv. 4 lett. b LPP). Per le persone coniugate o in unione domestica registrata occorre il consenso scritto dell’altra persona (art. 37a cpv. 1 LPP). Il capitale può essere prelevato in tre fasi al massimo (art. 13a cpv. 2 LPP).',
+          'Secondo la legge può anticipare la prestazione di vecchiaia della cassa pensioni dal sessantatreesimo compleanno e rinviarla fino al settantesimo (art. 13 cpv. 2 LPP); il regolamento può prevedere una riscossione di regola dal cinquantottesimo compleanno (art. 1i OPP 2). Il denaro su un conto di libero passaggio viene versato al più presto cinque anni prima dell’età di riferimento (art. 16 cpv. 1 OLP). Una volta versato il capitale, non si può più tornare indietro. Chieda per tempo alla Sua cassa pensioni entro quando deve decidere; per le imposte La informa l’amministrazione delle contribuzioni del Suo Cantone.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        frage: 'Come trovo denaro dimenticato di una cassa pensioni precedente?',
+        antwort:
+          'Si informi presso l’Ufficio centrale del 2° pilastro. Fa parte del Fondo di garanzia LPP e Le dice presso quali casse pensioni o istituti di libero passaggio sono notificati averi a Suo nome (art. 24d cpv. 4 LFLP). Fa poi valere il Suo diritto presso questo istituto; l’Ufficio centrale stesso non amministra denaro. Il link si trova più in basso, tra le fonti.',
+      },
+      {
+        frage: 'Esercito un’attività indipendente. Ho una cassa pensioni?',
+        antwort:
+          'No, non obbligatoriamente. Può però assicurarsi facoltativamente: presso l’istituto di previdenza della Sua professione o del Suo personale, e se non è possibile, presso l’istituto collettore (art. 4 cpv. 1 e 44 LPP). Se non ha una cassa pensioni, per il pilastro 3a vale un limite proprio: una parte del Suo reddito da attività lucrativa, fino a un importo massimo più elevato. Con un reddito basso può essere meno che per le persone salariate con cassa pensioni (art. 7 cpv. 1 lett. b OPP 3).',
+      },
+      {
+        frage: 'Che cosa succede alla cassa pensioni in caso di divorzio?',
+        antwort:
+          'Ciò che entrambi hanno risparmiato nella previdenza professionale durante il matrimonio fino all’avvio della procedura di divorzio viene di principio diviso a metà, compresi gli averi su conti di libero passaggio e i prelievi anticipati per la proprietà d’abitazioni (art. 122 e 123 cpv. 1 CC). Vi sono eccezioni, e a determinate condizioni i coniugi o il tribunale possono derogarvi (art. 123 cpv. 2 e 124b CC). Se qualcuno riceve già una rendita di vecchiaia o d’invalidità, valgono altre regole (art. 124 e 124a CC). Il pilastro 3a non viene diviso in questo modo; viene considerato nella divisione dei beni secondo il regime dei beni, e il tribunale può trasferire averi (art. 4 cpv. 3 OPP 3).',
+      },
+      {
+        frage: 'Mi trasferisco all’estero. Posso portare con me il denaro?',
+        antwort:
+          'Chi lascia definitivamente la Svizzera può farsi versare la prestazione d’uscita in contanti; per le persone coniugate occorre il consenso scritto (art. 5 cpv. 1 lett. a e cpv. 2 LFLP). Se si trasferisce in uno Stato dell’UE o dell’AELS e lì l’assicurazione obbligatoria continua ad applicarsi a Lei, non può prelevare in contanti la parte minima legale del Suo avere di vecchiaia; resta su un conto di libero passaggio in Svizzera. Per il Liechtenstein basta già il domicilio lì (art. 25f LFLP). Il pilastro 3a può prelevarlo in caso di partenza definitiva, per le persone coniugate con il consenso scritto (art. 3 cpv. 2 lett. d e cpv. 6 OPP 3).',
+      },
+      {
+        frage: 'Che cosa succede al denaro se muoio?',
+        antwort:
+          'La cassa pensioni versa prestazioni ai superstiti, per esempio al coniuge e ai figli (art. 18–22 LPP). Le conviventi e i conviventi ricevono qualcosa solo se il regolamento lo prevede (art. 20a LPP). Per il pilastro 3a la legge stabilisce chi riceve il denaro e in quale ordine. Può modificarlo entro certi limiti (art. 2 OPP 3).',
+      },
+    ],
+    quellen: ['bsvBvg', 'bsvSaeule3a', 'zentralstelle2Saeule', 'auffangeinrichtung'],
+  },
+
+  // ─── Malattia o infortunio (06.12.2026) ───────────────────────────────────
+  // LAINF = UVG · OAINF = UVV · LAMal = KVG · OAMal = KVV · LAI = IVG · LPGA = ATSG ·
+  // CO = OR · LPP = BVG · LAM = MVG · LCA = VVG.
+  {
+    pfad: 'krank-oder-verunfallt',
+    titel: 'Malattia o infortunio: chi paga che cosa',
+    beschreibung:
+      'Quando paga l’assicurazione contro gli infortuni e quando la cassa malati, che cosa succede con il salario e che cosa fa l’AI quando la situazione si prolunga.',
+    brotkrume: 'Malattia o infortunio',
+    vorspann:
+      'Che qualcosa sia un infortunio o una malattia sembra una questione formale. In Svizzera decide quale assicurazione paga, se una parte resta a suo carico e che cosa succede con il salario. L’assicurazione contro gli infortuni è disciplinata nella legge sull’assicurazione contro gli infortuni (LAINF), la cassa malati nella legge sull’assicurazione malattie (LAMal), l’assicurazione per l’invalidità nella LAI. I concetti comuni si trovano nella parte generale del diritto delle assicurazioni sociali (LPGA). Queste leggi federali valgono allo stesso modo in tutta la Svizzera.',
+    abschnitte: [
+      {
+        titel: 'Infortunio o malattia: la differenza conta',
+        absaetze: [
+          'In caso di infortunio paga di regola l’assicurazione contro gli infortuni, in caso di malattia la cassa malati. Per questo vale la pena sapere che cosa conta come infortunio.',
+          'Un <strong>infortunio</strong> è un influsso dannoso, improvviso e involontario, apportato al corpo da un fattore esterno straordinario, che compromette la salute o provoca la morte (art. 4 LPGA). Se qualcosa fosse «straordinario» è spesso proprio la questione su cui si discute.',
+          'Una <strong>malattia</strong> è ogni danno alla salute fisica, mentale o psichica che non è la conseguenza di un infortunio e che richiede un esame o una cura medica oppure provoca un’incapacità al lavoro (art. 3 cpv. 1 LPGA). Un’eccezione è la <strong>malattia professionale</strong>: chi si ammala a causa del lavoro, ad esempio per sostanze con cui lavora, è spesso protetto dall’assicurazione contro gli infortuni come in caso di infortunio. La prova è rigorosa: se le sostanze o i lavori figurano nell’elenco del Consiglio federale, la malattia deve essere stata causata prevalentemente da essi; per altre malattie deve essere stata causata in misura nettamente preponderante dal lavoro (art. 9 cpv. 1, 2 e 3 LAINF).',
+          'In mezzo c’è un elenco che sorprende molti: fratture, lussazioni di articolazioni, lacerazioni del menisco, lacerazioni muscolari, stiramenti muscolari, lacerazioni dei tendini, lesioni dei legamenti e lesioni del timpano sono pagate dall’assicurazione contro gli infortuni anche senza un infortunio in senso stretto, purché non siano dovute prevalentemente all’usura o a una malattia (art. 6 cpv. 2 LAINF).',
+          'La cassa malati paga in caso di malattia, di maternità e di infortunio, nella misura in cui non se ne fa carico nessuna assicurazione contro gli infortuni (art. 1a cpv. 2 LAMal).',
+        ],
+      },
+      {
+        titel: 'In caso di infortunio: chi è assicurato',
+        absaetze: [
+          'Chi è impiegato è assicurato contro gli infortuni tramite il posto di lavoro. Chi non è impiegato o lo è solo per poche ore, tramite la cassa malati.',
+          'Le persone impiegate sono assicurate obbligatoriamente contro gli infortuni (art. 1a cpv. 1 lett. a LAINF). Se lavora presso lo stesso datore o la stessa datrice di lavoro almeno 8 ore alla settimana, questo vale anche nel tempo libero (art. 13 cpv. 1 OAINF). Al di sotto, gli infortuni nel tempo libero non sono assicurati tramite il posto di lavoro, ma il tragitto per recarsi al lavoro conta allora come infortunio professionale (art. 7 cpv. 2 e 8 cpv. 2 LAINF; art. 13 cpv. 2 OAINF).',
+          'Chi riceve l’indennità di disoccupazione o ne adempie le condizioni è assicurato contro gli infortuni, di regola presso la Suva (art. 1a cpv. 1 lett. b e 66 cpv. 3bis LAINF). Chi presta servizio militare, di protezione civile o civile è assicurato tramite l’assicurazione militare, per malattia e infortunio (art. 1a cpv. 1 lett. a e n LAM); l’assicurazione contro gli infortuni tramite il posto di lavoro è sospesa in questo periodo (art. 3 cpv. 4 LAINF).',
+          'Chi non ha un impiego, ad esempio durante l’infanzia, a scuola, durante gli studi senza impiego, lavorando in proprio o dopo il pensionamento, ha la copertura contro gli infortuni tramite la cassa malati (art. 1a cpv. 2 lett. b LAMal). In tal caso, come in caso di malattia, una parte dei costi la paga lei (art. 64 cpv. 1 e 2 LAMal); per i bambini questa parte è più piccola (art. 64 cpv. 4 LAMal). Chi lavora in proprio può assicurarsi facoltativamente secondo la LAINF (art. 4 cpv. 1 LAINF).',
+          'Se un infortunio richiede una cura medica o provoca un’incapacità al lavoro, lo annunci subito al datore o alla datrice di lavoro oppure direttamente all’assicuratore; la parte datoriale lo trasmette (art. 45 cpv. 1 e 2 LAINF). Le persone disoccupate lo annunciano alla cassa di disoccupazione o all’assicuratore (art. 45 cpv. 2bis LAINF). Per un infortunio riconosciuto secondo la LAINF non ci sono franchigia né aliquota percentuale come con la cassa malati: ha diritto alla cura appropriata delle conseguenze dell’infortunio, in ospedale nel reparto comune (art. 10 cpv. 1 LAINF). Una camera singola quindi non è coperta dall’assicurazione obbligatoria contro gli infortuni; un’assicurazione complementare può coprirla.',
+          'Se una lesione si ripresenta più tardi o mostra conseguenze tardive, l’assicurazione contro gli infortuni paga anche in questo caso, purché il nesso con l’infortunio sia accertato; per chi riceve già una rendita d’invalidità valgono regole più restrittive (art. 11 OAINF). Il nostro consiglio: conservi la notifica d’infortunio e i rapporti medici anche dopo la guarigione.',
+        ],
+      },
+      {
+        titel: 'In caso di malattia: che cosa paga la cassa malati',
+        absaetze: [
+          'L’assicurazione di base paga ciò che è efficace, appropriato ed economico, e le prestazioni sono le stesse presso tutte le casse. Una parte la paga lei; come funzionano franchigia e aliquota percentuale è spiegato nella pagina sulla cassa malati.',
+          'L’assicurazione di base assume le prestazioni che servono a diagnosticare o a curare una malattia e i suoi postumi (art. 25 cpv. 1 LAMal), se sono efficaci, appropriate ed economiche (art. 32 cpv. 1 LAMal). Altre prestazioni non può assumerle (art. 34 cpv. 1 LAMal). Quali siano esattamente è stabilito in un’ordinanza federale sulle prestazioni.',
+          'Le cure dentarie sono pagate dall’assicurazione di base solo in casi limitati, ad esempio in caso di malattia grave e non evitabile dell’apparato masticatorio, a causa di una grave malattia sistemica o dopo un infortunio per cui non paga nessuna assicurazione contro gli infortuni (art. 31 LAMal).',
+          'Ciò che va oltre, ad esempio una camera singola in ospedale, è coperto al massimo da un’assicurazione complementare facoltativa. Lì deve rispondere alle domande sulla salute in modo sincero e completo prima della conclusione del contratto, e l’assicurazione decide su questa base se e a quali condizioni la accetta (art. 4 cpv. 1 e 2 LCA).',
+          'Salvo diverso accordo, la fattura del medico la deve lei e si fa poi rimborsare dalla cassa. Se la cassa e lo studio medico hanno convenuto che la cassa paghi direttamente, riceve spontaneamente una copia della fattura, che può verificare (art. 42 cpv. 1, 2 e 3 LAMal). In caso di degenza in ospedale la cassa paga sempre direttamente la sua quota (art. 42 cpv. 2 LAMal). Per questo le fatture hanno un aspetto diverso.',
+        ],
+      },
+      {
+        titel: 'Se non può lavorare: il salario',
+        absaetze: [
+          'Per un certo periodo il datore o la datrice di lavoro continua a pagare il salario, in seguito un’indennità giornaliera, se ce n’è una.',
+          '<strong>In caso di malattia:</strong> se il rapporto di lavoro è durato più di tre mesi o è stato concluso per più di tre mesi, la parte datoriale continua a pagare il salario per un tempo limitato: nel primo anno di servizio tre settimane, in seguito per un periodo adeguatamente più lungo (art. 324a cpv. 1 e 2 CO). Quanto sia lungo non lo dice la legge; dipende dalla prassi dei tribunali, dal contratto di lavoro o da un contratto collettivo di lavoro. Mediante accordo scritto o contratto collettivo di lavoro può valere al suo posto un’assicurazione d’indennità giornaliera per malattia, se è almeno equivalente (art. 324a cpv. 4 CO). La legge non prescrive un’assicurazione di questo tipo (art. 1a cpv. 1 e 67 cpv. 1 LAMal). Se ne ha una lo trova nel contratto di lavoro o nel contratto collettivo di lavoro.',
+          '<strong>In caso di infortunio:</strong> l’assicurazione contro gli infortuni paga un’indennità giornaliera dal terzo giorno successivo a quello dell’infortunio (art. 16 cpv. 2 LAINF): in caso di incapacità al lavoro totale, una percentuale del guadagno assicurato fissata dalla legge; in caso di incapacità parziale, proporzionalmente meno (art. 17 cpv. 1 LAINF). Determinante è l’ultimo salario prima dell’infortunio, fino a un limite massimo fissato dalla legge (art. 15 cpv. 2 e 3 LAINF). Le persone disoccupate ricevono tanto quanto dalla cassa di disoccupazione (art. 17 cpv. 2 LAINF). Per il periodo di attesa fino all’indennità giornaliera la parte datoriale paga almeno quattro quinti del salario (art. 324b cpv. 3 CO). Se l’indennità giornaliera è inferiore a quattro quinti del salario, ad esempio a causa del limite massimo, paga la differenza per lo stesso tempo limitato che in caso di malattia (art. 324b cpv. 1 e 2 CO).',
+          'Se suo figlio o sua figlia, la sua o il suo partner o un altro familiare si ammala, può assentarsi dal lavoro per l’assistenza necessaria con il salario pieno: fino a tre giorni per caso e al massimo dieci giorni all’anno (art. 329h CO).',
+          'Se a causa di malattia o infortunio, senza propria colpa, non può lavorare in tutto o in parte, terminato il periodo di prova la parte datoriale non può disdire il rapporto di lavoro per un certo tempo: nel primo anno di servizio 30 giorni, dal secondo al quinto anno 90 giorni, dal sesto anno 180 giorni. Una disdetta data in questo periodo non è valida; se è stata data prima, il termine di disdetta è sospeso e riprende a decorrere dopo (art. 336c cpv. 1 lett. b e 2 CO). In questo caso si faccia consigliare.',
+          'È considerato incapace al lavoro chi nella professione svolta finora non può più fornire, in tutto o in parte, un lavoro ragionevolmente esigibile. Se l’incapacità dura a lungo, conta anche ciò che sarebbe esigibile in un’altra professione (art. 6 LPGA). Da quando le serve un certificato medico lo stabiliscono il contratto di lavoro, il regolamento del personale o il contratto collettivo di lavoro.',
+        ],
+      },
+      {
+        titel: 'Se la situazione si prolunga: l’AI',
+        absaetze: [
+          'Presenti presto una richiesta all’AI. Cerca prima di mantenerla nella vita lavorativa ed esamina una rendita solo in seguito.',
+          'Chi è incapace al lavoro o rischia di esserlo a lungo può segnalarsi all’AI o esservi segnalato (art. 3abis cpv. 2 LAI), anche da familiari che vivono nella stessa economia domestica, dalla parte datoriale, dal medico o dalla medica, dall’assicurazione d’indennità giornaliera per malattia o dall’assicurazione contro gli infortuni (art. 3b cpv. 2 LAI). Chi la segnala deve informarla prima (art. 3b cpv. 3 LAI). <strong>Questa segnalazione non sostituisce la richiesta:</strong> le prestazioni dell’AI, anche una rendita, ci sono solo se presenta una richiesta all’ufficio AI con il modulo, e una rendita inizia al più presto sei mesi dopo questa richiesta (art. 29 cpv. 1 LPGA; art. 29 cpv. 1 LAI). Se l’ufficio AI la invita a presentare la richiesta e lei non lo fa subito, le prestazioni possono inoltre essere ridotte o rifiutate (art. 3c cpv. 6 e 7b cpv. 2 lett. a LAI).',
+          'Prima vengono i provvedimenti che le permettono di ripristinare, mantenere o migliorare la sua capacità al guadagno (art. 8 cpv. 1 LAI). Una rendita c’è solo se questo non basta, se per un anno, senza interruzioni notevoli, c’è stata in media un’incapacità al lavoro in una misura minima fissata dalla legge e in seguito sussiste un’invalidità in una misura minima fissata dalla legge (art. 28 cpv. 1 LAI), e al più presto sei mesi dopo la richiesta, non dopo la segnalazione (art. 29 cpv. 1 LAI).',
+          'L’importo segue il grado d’invalidità: da un certo grado la rendita è intera, al di sotto è versata in frazione (art. 28 cpv. 1 lett. c e 28b cpv. 2, 3 e 4 LAI).',
+          'Prima di decidere, l’AI invia un preavviso. Se non è d’accordo, presenti le sue obiezioni entro 30 giorni (art. 57a cpv. 3 LAI). Contro la decisione non c’è opposizione: entro 30 giorni presenti direttamente ricorso al tribunale cantonale delle assicurazioni (art. 69 cpv. 1 lett. a LAI; art. 60 cpv. 1 LPGA). La procedura davanti al tribunale costa una tassa; chi dispone di pochi mezzi può chiedere il gratuito patrocinio (art. 69 cpv. 1bis LAI; art. 61 LPGA).',
+          'Accanto a questo possono entrare in gioco altre prestazioni. Dopo un infortunio l’assicurazione contro gli infortuni può versare una propria rendita d’invalidità, a partire da un grado d’invalidità fissato dalla legge, se l’infortunio è avvenuto prima dell’età di riferimento (art. 18 cpv. 1 LAINF). Se aveva la copertura di una cassa pensioni, questa versa prestazioni d’invalidità se ai sensi dell’AI sussiste un’invalidità in una misura minima fissata dalla legge e se all’inizio dell’incapacità al lavoro aveva già la copertura di quella cassa (art. 23 lett. a LPP). Se il reddito non basta, entrano in considerazione le prestazioni complementari all’AI, la riduzione dei premi e l’aiuto sociale. Sono diritti, non favori.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        frage: 'Facendo jogging ho preso una storta al ginocchio, senza cadere. Paga l’assicurazione contro gli infortuni?',
+        antwort:
+          'Forse sì. Le lacerazioni del menisco, dei legamenti e dei tendini figurano nell’elenco dell’art. 6 cpv. 2 LAINF, che l’assicurazione contro gli infortuni assume anche senza caduta, purché la lesione non sia dovuta prevalentemente all’usura o a una malattia. La annunci come un infortunio; deciderà l’assicurazione.',
+      },
+      {
+        frage: 'La cassa malati e l’assicurazione contro gli infortuni si rimpallano la fattura. Chi paga nel frattempo?',
+        antwort:
+          'Se è controverso se debba pagare l’assicurazione malattie, contro gli infortuni, militare o per l’invalidità, può chiedere che la cassa malati paghi provvisoriamente le cure, e un’indennità giornaliera se presso la cassa ha un’assicurazione d’indennità giornaliera secondo la LAMal (art. 70 cpv. 1 e 2 lett. a LPGA). Per questo si annunci a tutte le assicurazioni che entrano in considerazione (art. 70 cpv. 3 LPGA).',
+      },
+      {
+        frage: 'Lavoro meno di 8 ore alla settimana. Il tempo libero è coperto?',
+        antwort:
+          'Non tramite il posto di lavoro (art. 13 cpv. 1 OAINF), ma tramite la cassa malati (art. 1a cpv. 2 lett. b LAMal). Può sospendere la copertura infortuni presso la cassa solo chi dimostra di essere interamente assicurato secondo la LAINF (art. 8 cpv. 1 LAMal). La lasci quindi inclusa.',
+      },
+      {
+        frage: 'Che cosa succede con l’assicurazione contro gli infortuni se perdo il posto di lavoro?',
+        antwort:
+          'Non termina l’ultimo giorno di lavoro, ma con il 31° giorno dopo quello in cui cessa il diritto ad almeno metà del salario (art. 3 cpv. 2 LAINF). Con un accordo particolare può essere prolungata fino a sei mesi (art. 3 cpv. 3 LAINF). Se in seguito riceve l’indennità di disoccupazione, la assicura la Suva. Altrimenti la cassa malati copre di nuovo automaticamente gli infortuni (art. 8 cpv. 2 LAMal). Deve comunque comunicarglielo; a chi non lo fa, la cassa può chiedere a posteriori la parte di premio con gli interessi di mora (art. 10 cpv. 1 e 2 LAMal).',
+      },
+      {
+        frage: 'Che cosa paga l’assicurazione di base se mi ammalo all’estero?',
+        antwort:
+          'Se durante un soggiorno temporaneo all’estero diventa necessaria una cura e il rientro non è appropriato, l’assicurazione di base la assume, ma al massimo fino al doppio di ciò che pagherebbe in Svizzera (art. 34 cpv. 2 LAMal; art. 36 cpv. 2 e 4 OAMal). Per gli Stati dell’UE e dell’AELS valgono inoltre regole particolari tra gli Stati (art. 36 cpv. 5 OAMal). Franchigia e aliquota percentuale valgono anche all’estero. Proprio nei Paesi con tariffe mediche elevate può non bastare; il resto può coprirlo un’assicurazione di viaggio. Chi si reca all’estero per farsi curare non si trova in una situazione d’urgenza.',
+      },
+      {
+        frage: 'L’infortunio l’ha causato un’altra persona. Devo vedermela io con la controparte?',
+        antwort:
+          'Per ciò che paga la sua assicurazione, no. Paga comunque e poi si fa rimborsare essa stessa dalla persona responsabile o dalla sua assicurazione; fino a concorrenza delle sue prestazioni, i suoi diritti passano all’assicurazione (art. 72 cpv. 1 LPGA). Ciò che va oltre, ad esempio la sua partecipazione ai costi, un danno materiale o una riparazione morale, deve farlo valere lei; si faccia consigliare.',
+      },
+      {
+        frage: 'Nel tempo libero ho avuto un infortunio per imprudenza. L’assicurazione contro gli infortuni paga comunque?',
+        antwort:
+          'La cura la paga. Se ha causato un infortunio nel tempo libero per negligenza grave, riduce le indennità giornaliere dei primi due anni; chi ha familiari a carico perde al massimo la metà (art. 37 cpv. 2 LAINF). In caso di atto temerario, cioè se si espone a un pericolo particolarmente grande senza prendere precauzioni ragionevoli, riduce della metà le prestazioni in contanti come indennità giornaliera e rendita e, nei casi particolarmente gravi, le rifiuta (art. 39 LAINF; art. 50 OAINF). Il salvataggio di persone ne è escluso. In caso di dubbio chieda all’assicurazione.',
+      },
+      {
+        frage: 'Chi mi aiuta nella procedura AI?',
+        antwort:
+          'L’ufficio AI del suo Cantone di domicilio fornisce informazioni. Anche i servizi di consulenza per persone con disabilità, ad esempio Pro Infirmis, offrono consulenza; chieda lì quali sono i costi e se aiutano a scrivere le obiezioni.',
+      },
+    ],
+    quellen: ['ahvMerkblattUvg', 'ahvMerkblattIvRente', 'bsvIV'],
   },
 
   // ─── Debiti, diffida ed esecuzione (06.12.2026) ───────────────────────────

@@ -67,6 +67,18 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://malojaplana.ch/drei-saeulen/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://malojaplana.ch/krank-oder-verunfallt/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://malojaplana.ch/schulden/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
