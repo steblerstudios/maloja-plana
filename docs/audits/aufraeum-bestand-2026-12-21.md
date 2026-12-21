@@ -28,7 +28,7 @@ Ebenso geschlossene, ungemergte PR-Zweige (Ideen/Proben) und `geparkt/*`, `geret
 - Weg möglich: `.claude/worktrees/suche-umlaute` (fix/suche-umlaute, PR #945 gemergt, sauber, 67 MB);
   `_werkbank/bugs-nachfuehren` (PR #944 gemergt, sauber, 52 MB; liegt ausserhalb `.claude/worktrees`).
 - Zwei verwaiste Einträge (Ordner im Scratchpad existieren nicht mehr): `schulden-pr`, `vorschau` → `git worktree prune`.
-- `deps-entwicklung`: Zweig in main enthalten, aber `package-lock.json` geändert (10 Zeilen) → Sophie entscheidet.
+- `deps-entwicklung`: Zweig in main enthalten, aber `package-lock.json` geändert (10 Zeilen) → Stebler Studios entscheidet.
 - Alle anderen: offene PR oder aktive Arbeit ohne PR (elastic-noyce, jovial-mayer, erklaer-schulden-dd5931,
   erklaer-stipendien, matrix-befunde, erklaer-aufenthalt, erklaer-mieten) → bleiben.
 - `werte-2027-jahreswechsel` (PR #960): nicht angefasst.
@@ -48,11 +48,11 @@ Unsicher / bleibt: *_DATA_SOURCE-Konstanten, crypto/vault.js, iconInventar.js, r
 
 - Umgesetzt auf `aufraeumen/reste-2026-12` (b9fdb0a6): Kleinkram und zwei Notizen archiviert.
 - Gesichert: ungesicherte Lockfile-Änderung aus `deps-entwicklung` → Zweig `deps/entwicklung-nachzug-2026-12` (d10187bc), ungetestet.
-- 35 gemergte Zweige und 2 Worktrees: auf Sophies Ja entfernt, siehe unten.
+- 35 gemergte Zweige und 2 Worktrees: auf Ja von Stebler Studios entfernt, siehe unten.
 - **Notiert, nicht angefasst:** 121 rm-Altschlüssel, ~12 ungenutzte Exporte, `FinanzUebersicht.jsx` (14 Tests umziehen).
   Das sind Reste von bereits Ersetztem, keine fehlenden Funktionen.
 
-## Entfernt am 21.12.2026 (auf Sophies Ja)
+## Entfernt am 21.12.2026 (auf Ja von Stebler Studios)
 
 Vor dem Löschen einzeln gegen `origin/main` geprüft (`git cherry` = 0, kein Worktree).
 Wiederherstellen: `git branch <name> <hash>` oder aus `origin/<name>`, die Remote-Zweige auf GitHub sind unberührt.
