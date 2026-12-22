@@ -10,6 +10,7 @@
     "build": "node scripts/build-web.mjs",
     "build:ios": "vite build --outDir dist-ios",
     "seiten": "node scripts/build-seiten.mjs",
+    "handytest:kugelbahn": "node scripts/handytest-kugelbahn.mjs",
     "preview": "vite preview",
     "lint": "eslint src",
     "test": "vitest",

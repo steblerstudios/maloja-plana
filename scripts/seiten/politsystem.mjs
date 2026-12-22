@@ -32,6 +32,11 @@
 // echten Handy getestet. Entscheid Stebler Studios 05.11.2026: «Erst Handy-Test».
 // Bis dahin zeigt die Seite nur Standbilder, ohne Link und ohne Rahmen
 // (Schalter `bewegtVerlinken` unten). Danach: Kugelbahn in eigene Skripte zerlegen.
+// Nachtrag 30.11.2026: zerlegt ist sie jetzt (scripts/seiten/politsystem-bewegt.mjs,
+// Quelle figuren/bewegt/politsystem/). Für den Handy-Test: `npm run handytest:kugelbahn`,
+// liefert sie im WLAN mit dem Live-CSP-Kopf aus. Handy-Test bestanden 30.11.2026
+// (Stebler Studios: «Ja, lief gut») — seither ausgeliefert und unter Abb. «Der Weg
+// einer Vorlage» verlinkt (BEWEGT_VERLINKEN).
 // ─────────────────────────────────────────────────────────────────────────────
 
 import de from '../../src/i18n/de.js';
@@ -123,8 +128,17 @@ export function zahlenPolitsystem() {
 // ─── Bilder und Tabellen ─────────────────────────────────────────────────────
 // Standbilder der Kugelbahn (isometrisch, Anatomy). Im Bild steht kein Text,
 // die Zahlen stehen in Legende und Tabelle.
-const fig = (id, datei, kurz, titel, beschreibung, wert, legende, stil = 'iso') => (ctx) =>
-  abbildung(ctx, { id, datei, stil, kurz, titel, beschreibung, wert, legende });
+const fig = (id, datei, kurz, titel, beschreibung, wert, legende, stil = 'iso', nachher = '') => (ctx) =>
+  abbildung(ctx, { id, datei, stil, kurz, titel, beschreibung, wert, legende, nachher });
+
+// Die bewegte Kugelbahn verlinken? Entscheid Stebler Studios 05.11.2026: «Erst Handy-Test».
+// Handy-Test bestanden: Stebler Studios, 30.11.2026 («Ja, lief gut»). Seither true.
+// Ausgeliefert wird sie unter /politsystem/bewegt/ (scripts/seiten/politsystem-bewegt.mjs),
+// als eigene Seite mit eigener CSP; diese Seite selbst bleibt ohne Skript und ohne Rahmen.
+export const BEWEGT_VERLINKEN = true;
+const LINK_BAHN = BEWEGT_VERLINKEN ? `
+          <p class="bewegt"><a href="/politsystem/bewegt/weg/">Zum Ausprobieren: der Weg einer Vorlage, bewegt</a>
+          <span class="leise">eigene Seite, mit Finger, Maus oder Tastatur</span></p>` : '';
 
 // Strichfigur (Hairline-Stil), erzeugt von scripts/seiten/figuren/politsystem-ebenen.mjs.
 const figEbenen = fig('abb-ebenen', 'politsystem-ebenen.svg', 'Drei Ebenen',
@@ -137,7 +151,7 @@ const figBahn = fig('abb-bahn', 'politsystem-bahn.svg', 'Der Weg einer Vorlage',
   'Eine Kugelbahn: der Weg einer Vorlage durch Bundesrat, Parlament und Volk',
   `Eine Kugelbahn auf einer Grundplatte. Eine goldene Kugel, die Vorlage, rollt über fünf Türme bergab: Bundesrat mit ${REGELN.bundesrat} Knöpfen, Nationalrat mit ${REGELN.nationalrat} Stiften, Ständerat mit ${REGELN.staenderat} Stiften, eine Weiche mit Unterschriften-Uhr und ${REGELN.referendumTage}-Tage-Lineal, und die Urne mit 26 Fähnchen für die Stände. Unten liegen drei Schalen für die möglichen Ausgänge.`,
   'Bundesrat · Nationalrat · Ständerat · Referendum · Urne',
-  'Von links oben nach rechts unten: Bundesrat, Nationalrat, Ständerat, die Weiche für das Referendum und die Urne. Die Kugel kann an jeder Station hängen bleiben. Die Türme stehen für die Stellen, nicht für ihre Grösse. [[q:bv]]');
+  'Von links oben nach rechts unten: Bundesrat, Nationalrat, Ständerat, die Weiche für das Referendum und die Urne. Die Kugel kann an jeder Station hängen bleiben. Die Türme stehen für die Stellen, nicht für ihre Grösse. [[q:bv]]', 'iso', LINK_BAHN);
 
 const figMehr = fig('abb-mehr', 'politsystem-mehr.svg', 'Das doppelte Mehr',
   'Ein Prüfstand für das doppelte Mehr: Volk und Stände',
@@ -235,12 +249,9 @@ export const POLITSYSTEM = {
   stand: 'Bundesverfassung, Gesetze und Verordnungen in der geltenden Fassung, geprüft im November 2026; Sitze im Nationalrat seit den Wahlen 2023 und ab den Wahlen 2027; Bundesrat und Gemeinden wie im Text vermerkt.',
   pruefenBis: '2027-12-20',
   bewegtEinbetten: false,
-  // Die bewegte Kugelbahn verlinken? Entscheid Stebler Studios 05.11.2026:
-  // «Erst Handy-Test» — erst nach einem Test auf einem echten Handy. Solange false: kein
-  // Link, keine Dateien unter /politsystem/bewegt/. Auf true setzen erst, wenn
-  // die Kugelbahn als Skriptdateien (script-src 'self') im Repo liegt — bis
-  // dahin bricht der Bau ab (build-seiten.mjs).
-  bewegtVerlinken: false,
+  // Die bewegte Kugelbahn verlinken? Siehe BEWEGT_VERLINKEN oben (Handy-Test 30.11.2026).
+  // Solange false: kein Link, keine Dateien unter /politsystem/bewegt/.
+  bewegtVerlinken: BEWEGT_VERLINKEN,
   // Drei Schichten je Frage (Brand Book §8, 09.11.2026): `bild` zuerst, `kurz`
   // aus dem gegengelesenen Text, `html` aufklappbar, `wege` zu verwandten Fragen.
   schichten: true,
@@ -297,7 +308,7 @@ export const POLITSYSTEM = {
       titel: '1. Wer ist wofür zuständig?',
       bild: '<!--FIG:ebenen-->',
       kurz: 'Ob etwas in Ihrem Kanton anders ist als im Nachbarkanton, liegt oft genau daran: Die Aufgabe gehört dem Kanton. [[q:bv]]',
-      wege: [{ href: '#weg', text: 'Welchen Weg nimmt ein Gesetz?' }, { href: '/kantonsatlas/', text: 'Kantonsatlas' }],
+      wege: [{ href: '/politsystem/bewegt/ebenen/', text: 'Zum Ausprobieren: Bund, Kantone, Gemeinden' }, { href: '#weg', text: 'Welchen Weg nimmt ein Gesetz?' }, { href: '/kantonsatlas/', text: 'Kantonsatlas' }],
       html: `
         <p>Vieles wird nicht in Bern entschieden. Die Schweiz hat drei Ebenen: den Bund, die 26 Kantone und die Gemeinden. Der Bund erfüllt die Aufgaben, die ihm die Bundesverfassung zuweist. Alle übrigen Rechte üben die Kantone aus. [[q:bv]] Wie viel die Gemeinden selbst regeln dürfen, bestimmt das Recht des Kantons. [[q:bv]]</p>
         <div class="tabelle"><table>
@@ -337,7 +348,7 @@ export const POLITSYSTEM = {
       titel: '3. Wer regiert?',
       bild: '<!--TAB:bundesrat-->',
       kurz: 'Die Schweiz hat niemanden an der Spitze, der allein bestimmt. [[q:bundesrat]] Die grossen Parteien teilen sich die Sitze freiwillig, statt sich als Regierung und Opposition gegenüberzustehen; die Verfassung schreibt das nicht vor. [[q:hls]]',
-      wege: [{ href: '#staenderat', text: 'Wer wählt den Bundesrat?' }],
+      wege: [{ href: '/politsystem/bewegt/bundesrat/', text: 'Zum Ausprobieren: der Bundesrat' }, { href: '#staenderat', text: 'Wer wählt den Bundesrat?' }],
       html: `
         <p>Die Schweiz hat niemanden an der Spitze, der allein bestimmt. Die Regierung ist der Bundesrat mit {{r.bundesrat}} Mitgliedern, keines steht über den anderen. [[q:bundesrat]] Er entscheidet als Kollegium. [[q:bv]] Was beschlossen ist, vertreten alle Mitglieder. [[q:rvog]]</p>
         <p>Die Bundesversammlung wählt die Mitglieder nach jeder Wahl des Nationalrats für vier Jahre, die beiden Räte gemeinsam. [[q:bv]] Den Vorsitz führt die Bundespräsidentin oder der Bundespräsident, für ein Jahr. Für das folgende Jahr ist eine Wiederwahl nicht möglich. [[q:bv]]</p>
@@ -348,7 +359,7 @@ export const POLITSYSTEM = {
       titel: '4. Was ist das doppelte Mehr?',
       bild: '<!--FIG:mehr-->',
       kurz: 'Für eine Änderung der Bundesverfassung reicht die Mehrheit der Stimmenden nicht. Es braucht auch die Mehrheit der Stände, also der Kantone. [[q:bv]]',
-      wege: [{ href: '#staenderat', text: 'Warum ist der Ständerat gleich wichtig?' }, { href: '#weg', text: 'Welchen Weg nimmt ein Gesetz?' }],
+      wege: [{ href: '/politsystem/bewegt/mehr/', text: 'Zum Ausprobieren: das doppelte Mehr' }, { href: '#staenderat', text: 'Warum ist der Ständerat gleich wichtig?' }, { href: '#weg', text: 'Welchen Weg nimmt ein Gesetz?' }],
       html: `
         <p>Für eine Änderung der Bundesverfassung reicht die Mehrheit der Stimmenden nicht. Es braucht auch die Mehrheit der Stände, also der Kantone. Das Ergebnis im Kanton gilt als dessen Standesstimme. [[q:bv]]</p>
         <p>{{ganze.anzahl}} Kantone haben eine ganze Standesstimme, sechs eine halbe: {{halbe.namen}}. [[q:bv]] Zusammen sind das {{r.standesstimmen}} Stimmen (gerechnet). Eine Mehrheit braucht mehr als die Hälfte; ein Unentschieden von {{r.standesHalb}} zu {{r.standesHalb}} reicht also nicht.</p>
@@ -360,7 +371,7 @@ export const POLITSYSTEM = {
       titel: '5. Wie wird der Nationalrat gewählt?',
       bild: '<!--FIG:wahlbank-->',
       kurz: 'Jeder Kanton ist ein Wahlkreis. Die Sitze werden nach der Bevölkerungszahl verteilt, jeder Kanton hat aber mindestens einen. [[q:bv]] Weil die Kantone so verschieden viele Sitze haben, wirkt eine Stimme je nach Kanton anders.',
-      wege: [{ href: '#staenderat', text: 'Und der Ständerat?' }, { href: '#selbst', text: 'Was können Sie selbst tun?' }],
+      wege: [{ href: '/politsystem/bewegt/nationalrat/', text: 'Zum Ausprobieren: der Nationalrat' }, { href: '#staenderat', text: 'Und der Ständerat?' }, { href: '#selbst', text: 'Was können Sie selbst tun?' }],
       html: `
         <p>Der Nationalrat hat {{r.nationalrat}} Sitze und wird alle vier Jahre neu gewählt. Jeder Kanton ist ein Wahlkreis. Die Sitze werden nach der Bevölkerungszahl auf die Kantone verteilt; jeder Kanton hat mindestens einen. [[q:bv]]</p>
 <!--TAB:sitze-->
@@ -376,7 +387,7 @@ export const POLITSYSTEM = {
         <p class="unter">Ungleich gross, aber gleichgestellt: Ein Gesetz kommt nur zustande, wenn beide zustimmen. [[q:bv]]</p>
       </figure>`,
       kurz: 'Im Ständerat zählt die Grösse des Kantons nicht: {{ganze.anzahl}} Kantone haben je zwei Sitze, sechs je einen. Weil beide Räte zustimmen müssen, zählen die Menschen und die Kantone zugleich. [[q:bv]]',
-      wege: [{ href: '#weg', text: 'Welchen Weg nimmt ein Gesetz?' }, { href: '#mehr', text: 'Was ist das doppelte Mehr?' }],
+      wege: [{ href: '/politsystem/bewegt/staenderat/', text: 'Zum Ausprobieren: der Ständerat' }, { href: '#weg', text: 'Welchen Weg nimmt ein Gesetz?' }, { href: '#mehr', text: 'Was ist das doppelte Mehr?' }],
       html: `
         <p>Im Ständerat zählt die Grösse des Kantons nicht. {{ganze.anzahl}} Kantone haben je zwei Sitze, die sechs Kantone mit halber Standesstimme je einen. Das ergibt {{r.staenderat}} Sitze. Wie gewählt wird, bestimmt jeder Kanton selbst. [[q:bv]]</p>
         <p>Trotz {{r.nationalrat}} zu {{r.staenderat}} Sitzen sind die beiden Räte einander gleichgestellt. Ein Gesetz gilt nur, wenn beide zustimmen. So zählen die Menschen und die Kantone zugleich. [[q:bv]] Bei Wahlen wie der des Bundesrats tagen beide Räte gemeinsam als Vereinigte Bundesversammlung. Dort zählt jede Stimme einzeln, und der grössere Nationalrat hat mehr Gewicht. [[q:bv]]</p>`,
