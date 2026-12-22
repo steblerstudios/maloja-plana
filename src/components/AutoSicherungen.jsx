@@ -34,12 +34,14 @@ export const AutoSicherungen = ({ palette, t, lang }) => {
     setLaeuft(true);
     setStatus(null);
     const ergebnis = await restoreBackup(id);
-    setLaeuft(false);
     setWartend(null);
     if (ergebnis.success) {
+      // laeuft bleibt true bis zum Neuladen: ein zweites Zurückholen in diesem
+      // Fenster würde die Kopie vor dem Wiederherstellen überschreiben.
       setStatus({ type: 'success', msg: t('autoSicherung.erfolg') });
       setTimeout(() => window.location.reload(), 1500);
     } else {
+      setLaeuft(false);
       setStatus({ type: 'error', msg: t('autoSicherung.fehlerZurueck') });
     }
   };
