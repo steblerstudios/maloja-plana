@@ -1,7 +1,7 @@
 // Wächter (22.12.2026): Ist das Druckfenster blockiert, speichert openPrintWindow das Dokument als Datei und
 // meldet es der App (Band «als Datei gespeichert, enthält persönliche Angaben» in main.jsx). Vorher geschah das
 // still. Der Lebenslauf sagt es selbst und meldet darum nicht.
-import { describe, it, expect, vi, afterEach } from 'vitest';
+import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest';
 import fs from 'node:fs';
 import { openPrintWindow, DRUCK_ALS_DATEI } from '../utils/helpers.js';
 import de from '../i18n/de.js';
@@ -25,7 +25,8 @@ function umgebung({ fensterGeht }) {
 }
 
 describe('openPrintWindow: Druck als Datei', () => {
-  afterEach(() => vi.unstubAllGlobals());
+  afterEach(() => { vi.unstubAllGlobals(); vi.useRealTimers(); });
+  beforeEach(() => vi.useFakeTimers());
 
   it('Fenster blockiert: Datei gespeichert und gemeldet', () => {
     const { ereignisse, klicks } = umgebung({ fensterGeht: false });

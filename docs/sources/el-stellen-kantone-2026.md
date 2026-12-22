@@ -48,19 +48,24 @@ Vorbereitungsblatt EL (Punkt A, `docs/entscheide/weplus-luecken-2026-12.md`).
       (EL) beantragen.», Anschrift an die Stelle → `null`
   - **Zweiter Nachtrag 22.12.2026 (die letzten 6):**
     - AG, Seite «Ergänzungsleistungen (EL) anmelden» der SVA (jaehrliche-el-0): «Die Anmeldung per Post ist
-      weiterhin möglich. Diese reichen Sie bei der SVA-Gemeindezweigstelle Ihres Wohnortes ein.»; Formular
-      (Anmeldung Ergaenzungsleistungen_2.pdf): «Die Anmeldung ist bei der Gemeindezweigstelle SVA der
-      Wohnsitzgemeinde einzureichen» → `zweigstelle`. Die Seite ist seither als `seite` verlinkt (curl 200, Titel
+      weiterhin möglich. Diese reichen Sie bei der SVA-Gemeindezweigstelle Ihres Wohnortes ein.» (die Seite nennt
+      auch eine digitale Anmeldung); Formular FOR_4004_11/2025 (EL-Anmeldung.pdf): «Bitte reichen Sie Ihre Anmeldung
+      zusammen mit den benötigten Unterlagen auf Ihrer Gemeinde ein. Die Gemeinde wird die Anmeldung an SVA Aargau
+      weiterleiten.» → `zweigstelle`. Die Seite ist seither als `seite` verlinkt (curl 200, Titel
       «Ergänzungsleistungen (EL) anmelden | SVA Aargau»).
     - AR, Online-Formular der SOVAR (finfo, Orbeon, per POST abgerufen): «Die Anmeldung ist bei der AHV-Zweigstelle
       der Wohnsitzgemeinde einzureichen.» → `zweigstelle` (verlinkt bleibt die Seite der SOVAR, s. finfo oben).
-    - NW, «EL-Bericht 2023» der Ausgleichskasse Nidwalden: «Die Anmeldung ist direkt an die Ausgleichskasse
-      Nidwalden zu richten.» → `null`
-    - SZ, Formular an «Ausgleichskasse/IV-Stelle Schwyz, Postfach 53, 6431 Schwyz» adressiert; Vollzugsverordnung
-      SRSZ 362.211 § 26a Abs. 2 (Übergangsbestimmung zur Teilrevision vom 10.12.2025): die Zweigstellen «nehmen die
-      Anmeldungen zum Bezug von Ergänzungsleistungen entgegen» → `beides` (beide Wege). Übergangsbestimmung:
-      bei der nächsten Prüfung nachlesen.
-    - **Weiter offen, `einreichen: 'regel'`:** AI (Formular ohne Satz zum Einreichungsort, Seite ebenso) und GL
+    - NW: Widerspruch. «EL-Bericht 2023» der Ausgleichskasse (datiert April 2024): «Die Anmeldung ist direkt an die
+      Ausgleichskasse Nidwalden zu richten.» Das heute verlinkte Formular hat aber einen Teil 13 «Bericht der
+      Gemeindezweigstelle» (Zweigstelle prüft Personalien, stempelt). → `regel`, bis die Kasse es klärt
+      (Fachprüfung 22.12.2026).
+    - SZ, aktuelles verlinktes Formular (Anmeldung_Ergaenzungsleistungen_SVA.pdf) an «SVA Schwyz, Postfach,
+      6431 Schwyz» adressiert; den Satz zur Hilfe der AHV-Zweigstelle, den das ältere aksz.ch-Formular hatte, gibt
+      es dort nicht mehr. Vollzugsverordnung SRSZ 362.211 § 26a Abs. 2 (Übergangsbestimmung zur Teilrevision vom
+      10.12.2025, «in der Übergangszeit», ohne Enddatum): die Zweigstellen «nehmen die Anmeldungen zum Bezug von
+      Ergänzungsleistungen entgegen» → `beides`, Text «geht an die Stelle oben. Zurzeit nimmt es auch die
+      AHV-Zweigstelle … entgegen (Übergangsregel des Kantons)». Vor jedem Release nachlesen.
+    - **Weiter offen, `einreichen: 'regel'`:** NW (Widerspruch, s. o.), AI (Formular ohne Satz zum Einreichungsort, Seite ebenso) und GL
       (Online-Formular, Seite, EG ELG und KELV GS VIII D/13/1 und /13/2 ohne Satz dazu). Dort zeigt das Blatt die
       Regel aus Merkblatt 5.01 und sagt, dass das Formular den Ort nennt.
 - **VD:** Seite der Caisse cantonale vaudoise: «la demande … doit obligatoirement être déposée
@@ -183,3 +188,17 @@ GEGENPROBE
 - **Offen:** Die rätoromanischen Texte sind provisorisch (Marke in rm.js) und brauchen eine Gegenlese. Bei
   blockiertem Druckfenster legt `openPrintWindow` das Blatt als HTML-Datei in die Downloads (bestehendes
   Verhalten aller Druckblätter, nicht Teil dieses Auftrags).
+
+## Abschluss 22.12.2026 (Fachprüfung der Nachträge)
+
+- Hinweis `zweigstelle` sagt «so steht es in den Unterlagen der Stelle» (vorher «im Formular des Kantons»; bei ZG
+  stammt der Beleg von der Seite, nicht vom Formular).
+- Neuer Hinweis `direkt` für Kantone, bei denen das Formular an die Stelle selbst geht (BS, GE, Städte Zürich und
+  Winterthur, FR, OW, SG, SH, UR). Vorher stand dort nichts.
+- NE: Originalname «Agence régionale AVS» statt einer eigenen Übersetzung.
+- Band «Druck als Datei»: «wurde als Datei gespeichert, meist im Ordner Downloads» statt «liegt bei Ihren
+  Downloads»; die Blob-Adresse wird erst nach 30 s freigegeben. Nicht getestet: der Rückfall in Safari/iOS und in
+  der Capacitor-App.
+- Stand je Kanton jetzt: Stelle selbst 7 (BS, GE, FR, OW, SG, SH, UR) und die Städte Zürich und Winterthur · AHV-Zweigstelle 12
+  (AG, AR, BE, BL, GR, JU, LU, SO, TG, TI, VS, ZG) · VD Agence · NE Agence régionale · ZH Gemeinde oder SVA ·
+  SZ beides (Übergangsregel) · Regel aus Merkblatt 5.01: AI, GL, NW.

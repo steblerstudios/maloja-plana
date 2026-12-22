@@ -21,17 +21,19 @@
 //             Kantone «bei der Stelle selbst», das stimmte nicht). Merkblatt 5.01, Ziffer 20: «Das Gesuch um EL
 //             müssen Sie in der Regel bei der AHV-Zweigstelle am Wohnort einreichen.»
 //             null          bei der Stelle selbst: BS, GE (Merkblatt 5.02, Ausnahmen), die Städte Zürich und
-//                           Winterthur, dazu FR, NW, OW, SG, SH, UR (Formular, Seite oder Bericht der Stelle, 22.12.2026)
+//                           Winterthur, dazu FR, OW, SG, SH, UR (Formular oder Seite der Stelle, 22.12.2026). Das Blatt sagt dann «direkt»
 //             'zweigstelle' AHV-Zweigstelle der Wohngemeinde, ausdrücklich im Formular bzw. auf der Seite:
 //                           AG, AR, BE, BL, GR, JU, LU, SO, TG, TI, VS, ZG (Wortlaut in docs/sources/el-stellen-kantone-2026.md)
-//             'beides'      SZ: Formular an die Ausgleichskasse adressiert; Vollzugsverordnung SRSZ 362.211 § 26a Abs. 2
-//                           (Übergangsbestimmung, Teilrevision 10.12.2025): auch die Zweigstellen nehmen Anmeldungen entgegen
+//             'beides'      SZ: aktuelles Formular an «SVA Schwyz, Postfach, 6431 Schwyz» adressiert; Vollzugsverordnung
+//                           SRSZ 362.211 § 26a Abs. 2 (Übergangsbestimmung, Teilrevision 10.12.2025, ohne Enddatum): auch die
+//                           Zweigstellen nehmen Anmeldungen entgegen. Darum «zurzeit» im Text; vor jedem Release nachlesen
 //             'agence'      VD: Agence d'assurances sociales der Wohnregion (Seite und Formular der Caisse vaudoise)
 //             'agenceRegionale' NE: agence régionale AVS am Wohnort (Seite und Anleitung der Caisse AVS NE)
 //             'gemeinde'    ZH ohne Stadt Zürich/Winterthur: Stelle der Wohngemeinde oder SVA Zürich (zh.ch)
 //             'regel'       AI, GL: weder im Formular noch auf der Seite noch (GL) im kantonalen EL-Recht ausdrücklich
-//                           gefunden (22.12.2026), darum die Regel aus Merkblatt 5.01 mit dem Hinweis, dass das Formular
-//                           den Ort nennt
+//                           gefunden (22.12.2026). NW: Bericht 2023 «direkt an die Ausgleichskasse», das heutige Formular
+//                           hat aber einen Teil «Bericht der Gemeindezweigstelle» (Widerspruch, Fachprüfung 22.12.2026).
+//                           Darum die Regel aus Merkblatt 5.01 mit dem Hinweis, dass das Formular den Ort nennt
 //
 // Prüfdatum je Kanton in EL_STELLEN_GEPRUEFT (curl: Status 200, Titel bzw. PDF gelesen; Gegenprobe
 // mit erfundenem Pfad je Domain-Typ). Stand der Seiten ändert sich ohne Ankündigung: vor jedem
@@ -53,7 +55,7 @@ export const EL_STELLEN = {
   // NE: Die Seite führt eine Anleitung «Préparer votre demande, pas à pas», ein Anmeldeformular liess
   // sich ohne Skript nicht finden (21.12.2026). Darum nur die Seite.
   NE: { name: 'Ausgleichskasse des Kantons Neuenburg', telefon: '032 889 65 01', seite: 'https://www.caisseavsne.ch/fr/Assurances/PC/Prestations-complementaires/Prestations-complementaires.html', formular: null, sprache: 'fr', einreichen: 'agenceRegionale' },
-  NW: { name: 'Ausgleichskasse Nidwalden', telefon: '041 618 51 00', seite: 'https://www.aknw.ch/online-services/formulare/erg%C3%A4nzungsleistungen-el', formular: 'https://www.aknw.ch/uploads/PDF-Formulare-Merkbl%C3%A4tter/Leistungen/EL-Anmeldung.pdf', sprache: 'de', einreichen: null },
+  NW: { name: 'Ausgleichskasse Nidwalden', telefon: '041 618 51 00', seite: 'https://www.aknw.ch/online-services/formulare/erg%C3%A4nzungsleistungen-el', formular: 'https://www.aknw.ch/uploads/PDF-Formulare-Merkbl%C3%A4tter/Leistungen/EL-Anmeldung.pdf', sprache: 'de', einreichen: 'regel' },
   OW: { name: 'Ausgleichskasse IV-Stelle Obwalden', telefon: '041 666 27 50', seite: 'https://www.akow.ch/online-services/formulare/formulare-ergaenzungsleistungen', formular: 'https://www.akow.ch/uploads/PDF-Formulare-Merkblaetter/EL/Ergaenzungsleistungen_AHV_IV_Anmeldung_mitCheckliste-2.pdf', sprache: 'de', einreichen: null },
   SG: { name: 'SVA St.Gallen', telefon: '071 282 66 33', seite: 'https://www.svasg.ch/online-schalter/formulare/produkte/el.php', formular: 'https://www.svasg.ch/online-schalter/formulare/aforms/el-anmeldung.php', sprache: 'de', einreichen: null },
   SH: { name: 'SVA Schaffhausen', telefon: '052 632 61 11', seite: 'https://www.svash.ch/el/anmeldung/', formular: 'https://svash.ch/wp-content/uploads/el01.pdf', sprache: 'de', einreichen: null },

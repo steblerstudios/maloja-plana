@@ -32,7 +32,7 @@ export const ElAnmeldungVorbereiten = ({ palette, t, data }) => {
     stelle && React.createElement('p', { style: { margin: space.sm + 'px 0 0' } },
       React.createElement(ExternerLink, { t, href: stelle.formular || stelle.seite, style: linkStil },
         stelle.formular ? t('elBlatt.formular') : t('elBlatt.seite'))),
-    stelle && stelle.einreichen && React.createElement('p', { style: { ...klein, marginTop: space.xs + 'px' } }, t('elBlatt.einreichen.' + stelle.einreichen))
+    stelle && !stelle.gemeinde && React.createElement('p', { style: { ...klein, marginTop: space.xs + 'px' } }, t('elBlatt.einreichen.' + (stelle.einreichen || 'direkt')))
   );
 
   return React.createElement('div', { style: { marginTop: space.sm + 'px' } },

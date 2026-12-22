@@ -43,10 +43,10 @@ describe('EL-Stellen je Kanton', () => {
     for (const k of ['AG', 'AR', 'BE', 'BL', 'GR', 'JU', 'LU', 'SO', 'TG', 'TI', 'VS', 'ZG']) expect(elStelleFuer(k).einreichen, k).toBe('zweigstelle');
     expect(elStelleFuer('VD').einreichen).toBe('agence');
     expect(elStelleFuer('NE').einreichen).toBe('agenceRegionale');
-    for (const k of ['BS', 'GE', 'FR', 'NW', 'OW', 'SG', 'SH', 'UR']) expect(elStelleFuer(k).einreichen, k).toBe(null);
+    for (const k of ['BS', 'GE', 'FR', 'OW', 'SG', 'SH', 'UR']) expect(elStelleFuer(k).einreichen, k).toBe(null);
     expect(elStelleFuer('ZH', 'Zürich').einreichen).toBe(null);
     expect(elStelleFuer('SZ').einreichen).toBe('beides');
-    for (const k of ['AI', 'GL']) expect(elStelleFuer(k).einreichen, k).toBe('regel');
+    for (const k of ['AI', 'GL', 'NW']) expect(elStelleFuer(k).einreichen, k).toBe('regel');
     expect(elStelleFuer('XX')).toBe(null);
   });
 });
@@ -63,7 +63,9 @@ describe('Vorbereitungsblatt EL', () => {
     const uster = elVorbereitungsblatt({ basis: { canton: 'ZH' }, wohnen: { city: 'Uster' } }, t, { lang: 'de', heute });
     expect(uster).toContain(t('elBlatt.stelleGemeinde'));
     expect(uster).toContain('https://www.zh.ch/de/soziales/ergaenzungsleistungen-ahv-iv.html');
-    expect(elVorbereitungsblatt({ basis: { canton: 'BS' } }, t, { lang: 'de', heute })).not.toMatch(/AHV-Zweigstelle/);
+    const bs = elVorbereitungsblatt({ basis: { canton: 'BS' } }, t, { lang: 'de', heute });
+    expect(bs).not.toMatch(/AHV-Zweigstelle/);
+    expect(bs).toContain(t('elBlatt.einreichen.direkt'));
   });
 
   it('«nicht einreichen» steht oben, «ein allfälliger Anspruch», TI-Formular italienisch', () => {

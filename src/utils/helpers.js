@@ -94,7 +94,8 @@ export function openPrintWindow(html, { meldet = true } = {}) {
   a.href = url;
   a.download = 'maloja-plana-' + toLocalISO(new Date()) + '.html';
   a.click();
-  URL.revokeObjectURL(url);
+  // Nicht sofort freigeben: manche Browser brechen den Download sonst ab (Fachprüfung 22.12.2026).
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
   if (meldet && typeof window.dispatchEvent === 'function' && typeof CustomEvent === 'function') {
     window.dispatchEvent(new CustomEvent(DRUCK_ALS_DATEI));
   }

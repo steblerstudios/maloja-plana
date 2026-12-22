@@ -171,7 +171,7 @@ function stelleHtml(stelle, t, lang) {
   teile.push(stelle.formular
     ? `<p>${linkZeile(stelle.formular, t('elBlatt.formular'))}</p>`
     : `<p>${linkZeile(stelle.seite, t('elBlatt.seite'))}</p><p class="el-klein">${esc(t('elBlatt.formularNachfragen'))}</p>`);
-  if (stelle.einreichen && !stelle.gemeinde) teile.push(`<p class="el-klein">${esc(t('elBlatt.einreichen.' + stelle.einreichen))}</p>`);
+  if (!stelle.gemeinde) teile.push(`<p class="el-klein">${esc(t('elBlatt.einreichen.' + (stelle.einreichen || 'direkt')))}</p>`);
   if (stelle.sprache && stelle.sprache !== lang) teile.push(`<p class="el-klein">${esc(t('elBlatt.formularSprache', { sprache: t('elBlatt.sprache.' + stelle.sprache) }))}</p>`);
   return teile.join('\n');
 }
