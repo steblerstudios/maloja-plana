@@ -85,6 +85,23 @@
     footer .sprachen{ margin-top:16px }
     footer .sprachen a{ text-decoration:underline }
     footer .sprachen span[aria-current]{ color:var(--text); font-weight:600 }
+    /* Kopf und Fuss nach dem Studio-Standard (stebler-studios/marke/fuss-standard.md, 29.11.2026). */
+    /* Zum Inhalt springen (wie Vorstellungsseite und App, .mp-skip-link): erst beim Fokus sichtbar. */
+    .sprung{ position:absolute; z-index:20; left:16px; top:-80px; padding:10px 16px; border-radius:10px;
+      background:var(--flaeche); color:var(--text); font-weight:600; border:2px solid var(--sand-tief) }
+    .sprung:focus{ top:12px }
+    main:focus{ outline:none }
+    /* Sprache im Kopf: rechts neben der Marke, am Handy darunter. Leise, gleiche Tippfläche wie die Brotkrume. */
+    .kopfzeile{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0 16px }
+    nav.sprachwahl{ font-size:13px; color:var(--leise) }
+    nav.sprachwahl a{ color:var(--leise); padding:12px 2px }
+    nav.sprachwahl span[aria-current]{ color:var(--text); font-weight:600 }
+    /* Fuss: Hilfe am deutlichsten, Pflichtangaben als Liste, Absender zuletzt. */
+    footer .fuss-hilfe{ font-size:15px; color:var(--text) }
+    footer .fuss-hilfe a{ color:var(--text) }
+    footer ul.fuss-recht{ list-style:none; margin:8px 0 0; padding:0 }
+    footer ul.fuss-recht li{ margin-bottom:0 }
+    footer .absender{ margin-top:16px }
     /* Nur sichtbar, solange eine Sprache nicht gegengelesen ist. Ruhig, aber
        nicht übersehbar: wer hier liest, soll wissen, woran er ist. Hinweisstreifen: 6 px (kleinste Rolle). */
     .entwurf{ border:1px solid var(--sand); border-radius:6px; padding:12px 16px;
@@ -94,6 +111,8 @@
     /* Kantonsliste auf der Hauptseite: zweispaltig, solange Platz ist (24 Einträge). */
     ul.kantone{ columns:2; column-gap:32px }
     ul.kantone li{ break-inside:avoid }
+    /* Eigenständige Linkliste: 44 px Zielhöhe (a11y-Prüfung 29.11.2026, Hauptseite und Kantonsatlas). */
+    ul.kantone a{ display:inline-flex; align-items:center; min-height:44px }
     @media (max-width:600px){ h1{ font-size:28px } .vorspann{ font-size:16px } h2{ font-size:19px; margin-top:32px }
       .karte{ padding:24px } ul.kantone{ columns:1 } }
     /* ─── Hintergrundseite · Maloja-Stil ───────────────────────────────────
@@ -274,7 +293,7 @@
     .im-rahmen main{ padding:0 } .im-rahmen .nur-allein{ display:none }
     /* Gruppe D, Gestaltung B (11.11.2026): allein geöffnet im selben Rahmen wie die Hauptseite
        (Kopf, Brotkrume, Fusszeile mit Impressum); in der Hauptseite eingebettet ohne. */
-    .im-rahmen .rahmen{ max-width:none; padding:0 } .im-rahmen header, .im-rahmen footer{ display:none }
+    .im-rahmen .rahmen{ max-width:none; padding:0 } .im-rahmen header, .im-rahmen footer{ display:none } .im-rahmen .sprung{ display:none }
     .hinweis-b a{ display:inline-block; padding:12px 0; margin:-12px 0 }
     :root{ --heidel:#5A6472; --heidel-text:#5A6472; --heidel-hauch:#E9EBEE; --hl-hi:#5A7868 }
     @media (prefers-color-scheme: dark){ :root{ --heidel:#7C8798; --heidel-text:#9AA4B3; --heidel-hauch:#2C2E33; --hl-hi:#8FB0A0 } }
@@ -492,19 +511,19 @@ input[type=range]{width:100%;accent-color:var(--heidel);margin:4px 0 12px;height
 <div class="fenster" id="fenster" role="dialog" aria-modal="true" aria-labelledby="fenster-t"><button class="zu" aria-label="Schliessen">×</button><h3 id="fenster-t"></h3><div id="fenster-p"></div><p class="beleg" id="fenster-b"></p></div>
   <script type="module" src="/politsystem/bewegt/kugelbahn.js"></script>
     <footer>
-      <p>Maloja Plana ist ein Projekt von Stebler Studios, Basel ·
-      <a href="mailto:info@malojaplana.ch">info@malojaplana.ch</a></p>
-      <p>Quelloffen unter
-      <a href="https://www.gnu.org/licenses/agpl-3.0.html" rel="noopener">AGPL-3.0</a> ·
-      <a href="https://github.com/steblerstudios/maloja-plana" rel="noopener">Quellcode auf GitHub</a></p>
-      <p><a href="/rechtliches/">Impressum, Datenschutz und Haftungsausschluss</a> —
-      ohne Zugangscode lesbar.</p>
-      <!-- Melde-Weg VOR dem Beta-Gate. Die Adresse steht schon oben als Kontakt; hier
-           mit Betreff, damit eine Meldung im Postfach als solche erkennbar ist und nicht
-           zwischen allgemeinen Anfragen untergeht. Kein Formular: das waere ein
-           Datenabfluss und widerspricht local-first / CSP self-only. -->
-      <p><a href="mailto:info@malojaplana.ch?subject=Maloja%20Plana%3A%20Problem%20melden">Problem melden</a></p>
+      <!-- Melde-Weg VOR dem Beta-Gate: die Adresse sichtbar als Text, dazu der Link mit Betreff,
+           damit eine Meldung im Postfach als solche erkennbar ist und nicht zwischen allgemeinen
+           Anfragen untergeht. Kein Formular: das waere ein Datenabfluss und widerspricht
+           local-first / CSP self-only. -->
+      <p class="fuss-hilfe"><a href="mailto:info@malojaplana.ch">info@malojaplana.ch</a> ·
+      <a href="mailto:info@malojaplana.ch?subject=Maloja%20Plana%3A%20Problem%20melden">Problem melden</a></p>
+      <ul class="fuss-recht">
+        <li><a href="/rechtliches/">Impressum, Datenschutz und Haftungsausschluss</a> — ohne Zugangscode lesbar.</li>
+        <li>Quelloffen unter <a href="https://www.gnu.org/licenses/agpl-3.0.html" rel="noopener">AGPL-3.0</a></li>
+        <li><a href="https://github.com/steblerstudios/maloja-plana" rel="noopener">Quellcode auf GitHub</a></li>
+      </ul>
       <p class="sprachen">nur auf Deutsch verfügbar</p>
+      <p class="absender">Ein unabhängiges Angebot von Stebler Studios</p>
     </footer>
   </div>
 </body>

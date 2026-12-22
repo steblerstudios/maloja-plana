@@ -446,7 +446,7 @@ export const SEITEN = [
           'Oui, dans une mesure limitée : vous avez droit à des jours sans contrôle, que vous devez annoncer à l’avance à l’ORP (art. 27 OACI). Votre ORP vous dit combien vous en avez.',
       },
     ],
-    quellen: ['arbeitSwiss'],
+    quellen: ['arbeitSwiss', 'fedlexAvig', 'fedlexAviv'],
   },
 
   // ─── AVS et retraite (16.11.2026) ─────────────────────────────────────────
@@ -498,7 +498,7 @@ export const SEITEN = [
         absaetze: [
           'Si les rentes et la fortune ne suffisent pas pour le minimum vital, des <strong>prestations complémentaires</strong> entrent en ligne de compte. Elles sont un droit légal et non de l’aide sociale.',
           'Qui touche la totalité de sa rente de vieillesse ou des prestations complémentaires, vit en Suisse et dépend en permanence de l’aide d’autrui au quotidien, par exemple pour s’habiller, pour l’hygiène corporelle ou pour manger, peut recevoir une <strong>allocation pour impotent</strong> de l’AVS si l’impotence dure sans interruption depuis au moins six mois et qu’il n’existe pas de droit à une allocation pour impotent de l’assurance-accidents ou de l’assurance militaire. Elle ne dépend ni du revenu ni de la fortune (art. 43bis LAVS, mémento 3.01).',
-          'Pour la <strong>caisse de pension</strong>, vous choisissez entre rente et capital. Vous pouvez légalement exiger un quart sous forme de capital, davantage seulement si le règlement le prévoit ; pour les personnes mariées, le consentement écrit est nécessaire (art. 37 et 37a LPP). Le délai pour choisir figure dans le règlement ; une fois le capital versé, on ne peut plus revenir en arrière. Faites-vous conseiller tôt.',
+          'Pour la <strong>caisse de pension</strong>, vous choisissez entre rente et capital. Vous pouvez légalement exiger un quart sous forme de capital, davantage seulement si le règlement le prévoit ; pour les personnes mariées, le consentement écrit est nécessaire (art. 37 et 37a LPP). Le délai pour choisir figure dans le règlement ; une fois le capital versé, on ne peut plus revenir en arrière. Adressez-vous tôt à votre caisse de pension ; pour l’impôt, l’administration fiscale de votre canton vous renseigne.',
         ],
       },
     ],
@@ -530,6 +530,415 @@ export const SEITEN = [
       },
     ],
     quellen: ['ahvMerkblatt', 'ahvMerkblattFlex'],
+  },
+
+  // ─── Prévoyance : les trois piliers (07.12.2026) ──────────────────────────
+  // 🛑 Mit Sorgfalt gebaut, nicht geprüft. Cst. = BV · LPP = BVG · LFLP = FZG · OLP = FZV ·
+  // OPP 2 = BVV 2 · OPP 3 = BVV 3 · OEPL = WEFV · LIFD = DBG · LHID = StHG · CC = ZGB ·
+  // Centrale du 2e pilier = Zentralstelle 2. Säule · institution supplétive = Auffangeinrichtung.
+  {
+    pfad: 'drei-saeulen',
+    titel: 'Prévoyance : les trois piliers',
+    beschreibung:
+      'Comment l’AVS, la caisse de pension et le pilier 3a s’articulent, ce qu’il advient de l’argent lors d’un changement d’emploi et ce que vous devez faire vous-même. Sans montants.',
+    brotkrume: 'Les trois piliers',
+    vorspann:
+      'À côté de l’AVS, le premier pilier, il en existe deux autres : la caisse de pension comme deuxième pilier et le pilier 3a facultatif comme troisième. Dans les deux s’accumule au fil des années de l’argent auquel vous avez droit. Mais il peut rester en suspens ou être oublié, par exemple après un changement d’emploi. Cette page montre comment les trois piliers s’articulent et à quels moments vous devez agir vous-même.',
+    abschnitte: [
+      {
+        titel: 'Trois piliers, trois tâches',
+        absaetze: [
+          'La prévoyance vieillesse, survivants et invalidité repose sur trois piliers (art. 111, al. 1, Cst.). L’<strong>AVS</strong> doit couvrir les besoins vitaux de manière appropriée, c’est-à-dire le strict nécessaire pour vivre (art. 112, al. 2, let. b, Cst.). La <strong>caisse de pension</strong> doit permettre, avec l’AVS, de maintenir de manière appropriée le niveau de vie antérieur (art. 113, al. 2, let. a, Cst.). Le <strong>troisième pilier</strong> est facultatif ; la Confédération et les cantons encouragent cette épargne personnelle par la fiscalité (art. 111, al. 4, Cst.). C’est le pilier 3a qui bénéficie d’avantages fiscaux.',
+          'Comment naît la rente AVS, pourquoi les lacunes de cotisation comptent et comment demander la rente : tout cela figure sur la page AVS et retraite. Vous y trouverez aussi ce qu’est l’<strong>âge de référence</strong> : l’âge à partir duquel la rente AVS commence sans réduction. Cette page va plus loin, vers la caisse de pension et le pilier 3a.',
+        ],
+      },
+      {
+        titel: 'Qui est assuré à la caisse de pension, et ce que dit le certificat de prévoyance',
+        absaetze: [
+          'Sont obligatoirement assurées à la caisse de pension les personnes salariées dont le salaire auprès d’un même employeur dépasse le <strong>seuil d’entrée</strong> (art. 2, al. 1, LPP). Les risques de décès et d’invalidité sont assurés dès le 1er janvier qui suit le dix-septième anniversaire, la vieillesse dès le 1er janvier qui suit le vingt-quatrième anniversaire (art. 7, al. 1, LPP). Sont notamment exclus les emplois de courte durée et une activité accessoire exercée à côté d’une activité principale assurée (art. 1j OPP 2).',
+          'Ce n’est pas tout le salaire qui est assuré, mais le <strong>salaire coordonné</strong> : la part du salaire que la loi exige au minimum d’assurer (art. 8 LPP). Beaucoup de caisses de pension assurent davantage ; ce qui s’applique à vous figure dans le règlement de votre caisse.',
+          'Qui gagne moins que le seuil dans chacun de plusieurs emplois peut, selon les cas, s’assurer à titre facultatif (art. 46 LPP). Les personnes indépendantes ne sont pas assurées obligatoirement, mais peuvent s’assurer à titre facultatif (art. 4 et 44 LPP).',
+          'La caisse doit vous informer chaque année, entre autres sur vos droits aux prestations, le salaire coordonné, le taux de cotisation et l’avoir de vieillesse (art. 86b, al. 1, let. a, LPP). Ce document s’appelle le plus souvent <strong>certificat de prévoyance</strong>. Vous y voyez par exemple le montant de votre avoir de vieillesse et souvent aussi si un rachat est possible.',
+        ],
+      },
+      {
+        titel: 'Changement ou perte d’emploi : ce qu’il advient de l’argent',
+        absaetze: [
+          'Si vous quittez une caisse de pension, vous recevez une <strong>prestation de sortie</strong>, c’est-à-dire l’avoir que vous avez épargné (art. 2, al. 1, LFLP). Si vous entrez dans une nouvelle caisse de pension, elle y est transférée (art. 3, al. 1, LFLP).',
+          'S’il n’y a pas de nouvelle caisse, vous devez indiquer à l’ancienne où l’argent doit aller (art. 4, al. 1, LFLP) : sur un <strong>compte de libre passage</strong>, un compte d’épargne réservé à cet argent, ou dans une police de libre passage (art. 10, al. 1, OLP). Sans communication de votre part, la caisse verse l’argent au plus tôt six mois et au plus tard deux ans après la sortie à l’<strong>institution supplétive</strong>, la Fondation institution supplétive LPP (art. 4, al. 2, LFLP). Si vous entrez plus tard à nouveau dans une caisse de pension, vous devez le signaler afin que vos avoirs de libre passage y soient transférés (art. 4, al. 2bis, LFLP).',
+          'Qui est au chômage et touche des indemnités journalières est assuré contre les risques de décès et d’invalidité auprès de l’institution supplétive, pour autant que le salaire journalier assuré dépasse un seuil légal (art. 2, al. 3, et 60, al. 2, let. e, LPP ; ordonnance sur la prévoyance professionnelle obligatoire des chômeurs, art. 1, al. 1). Pour la vieillesse, rien n’est crédité pendant cette période ; l’avoir accumulé jusque-là reste sur le compte de libre passage et porte intérêt. La prévoyance vieillesse peut être maintenue à titre facultatif (art. 47, al. 1, LPP).',
+          'Qui quitte la caisse de pension après son cinquante-huitième anniversaire parce que l’employeur a résilié les rapports de travail peut demander à rester assuré auprès de la caisse actuelle. Le règlement peut le permettre dès le cinquante-cinquième anniversaire (art. 47a, al. 1 et 7, LPP).',
+          'Si vous avez perdu la vue d’ensemble de vos anciens comptes, la <strong>Centrale du 2e pilier</strong> vous aide. Elle rassemble les annonces des caisses de pension et des institutions de libre passage et vous renseigne sur demande (art. 24a et 24d, al. 4, LFLP).',
+        ],
+      },
+      {
+        titel: 'Rachat dans la caisse de pension et propriété du logement',
+        absaetze: [
+          'S’il vous manque quelque chose pour atteindre les prestations complètes selon le règlement, vous pouvez effectuer un <strong>rachat</strong> dans la caisse de pension (art. 9, al. 2, LFLP, art. 79b, al. 1, LPP). Les rachats peuvent être déduits du revenu imposable (art. 33, al. 1, let. d, LIFD, art. 9, al. 2, let. d, LHID). Ce que vous avez racheté ne peut pas être retiré sous forme de capital pendant les trois années suivantes (art. 79b, al. 3, LPP).',
+          'Pour un <strong>logement à usage propre</strong>, vous pouvez retirer de manière anticipée ou mettre en gage de l’argent de la caisse de pension (art. 30b et 30c LPP). Le versement anticipé est possible jusqu’à trois ans avant le droit aux prestations de vieillesse (art. 30c, al. 1, LPP) et au plus tous les cinq ans (art. 5, al. 3, OEPL). Pour les personnes mariées ou liées par un partenariat enregistré, le consentement écrit de l’autre personne est nécessaire (art. 30c, al. 5, LPP).',
+          'Un versement anticipé réduit les prestations futures et est imposé ; la caisse doit vous en informer (art. 11 OEPL). Elle propose ou procure une assurance complémentaire pour l’invalidité et le décès (art. 30c, al. 4, LPP) ; les coûts sont à votre charge (art. 17 OEPL).',
+          'Si vous avez retiré de l’argent pour la propriété du logement, vous ne pouvez à nouveau effectuer des rachats facultatifs qu’après avoir remboursé ce versement anticipé (art. 79b, al. 3, LPP). Exceptions : lorsqu’un remboursement n’est plus admis et que le règlement autorise le rachat (art. 60d OPP 2), et lorsque vous rachetez ce qui a été transféré lors d’un divorce (art. 79b, al. 4, LPP).',
+        ],
+      },
+      {
+        titel: 'Le pilier 3a : qui peut y verser, et quand vous pouvez disposer de l’argent',
+        absaetze: [
+          'Peuvent verser au pilier 3a les personnes salariées et indépendantes ayant un revenu d’activité lucrative (art. 7, al. 1, OPP 3). Qui a une caisse de pension peut verser chaque année jusqu’à un montant maximal fixe. Qui n’en a pas peut en règle générale verser davantage, mais au plus une part du revenu d’activité lucrative ; avec un petit revenu, cela peut être moins (art. 7, al. 1, let. a et b, OPP 3). Les montants maximaux sont adaptés de temps à autre ; l’Office fédéral des assurances sociales indique les montants actuels. Les versements peuvent être déduits du revenu imposable (art. 33, al. 1, let. e, LIFD, art. 9, al. 2, let. e, LHID).',
+          'Qui continue de travailler après l’âge de référence peut encore verser pendant cinq ans au plus (art. 7, al. 3, OPP 3).',
+          'Si vous n’avez pas versé le montant complet une année, vous pouvez le rattraper à certaines conditions. Le rattrapage remonte jusqu’à dix ans, mais seulement pour des années où vous aviez un revenu d’activité lucrative et auriez pu verser. Vous devez verser le montant complet l’année en cours et présenter une demande écrite. Si vous avez déjà perçu la prestation de vieillesse du pilier 3a, ce n’est plus possible (art. 7a et 7b OPP 3). Seules les lacunes à partir de l’année deux mille vingt-cinq peuvent être rattrapées (disposition transitoire de l’OPP 3 relative à cette modification).',
+          'L’argent est versé au plus tôt cinq ans avant l’âge de référence. Il devient exigible à l’âge de référence, ou jusqu’à cinq ans plus tard si vous continuez d’exercer une activité lucrative (art. 3, al. 1, OPP 3).',
+          'Plus tôt, ce n’est possible que pour l’un de ces motifs. Premièrement : vous touchez une rente entière d’invalidité de l’AI et n’avez pas assuré le risque d’invalidité. Deuxièmement : vous quittez définitivement la Suisse. Troisièmement : vous vous établissez à votre compte et n’êtes plus soumis à l’assurance obligatoire. Quatrièmement : votre avoir est très petit. Cinquièmement : vous passez à une autre activité indépendante. Sixièmement : vous avez besoin de l’argent pour un logement à usage propre, aussi pour rembourser une hypothèque ; c’est possible au plus tous les cinq ans (art. 3, al. 2 à 4, OPP 3). Pour les personnes mariées, un retrait anticipé nécessite le consentement écrit (art. 3, al. 6, OPP 3). Pour un rachat dans la caisse de pension, vous pouvez y transférer l’argent (art. 3a, al. 1, let. a, OPP 3).',
+        ],
+      },
+      {
+        titel: 'Rente ou capital, plus tôt ou plus tard, et ce que l’impôt en fait',
+        absaetze: [
+          'Les rentes de la caisse de pension et du pilier 3a sont un revenu. Elles sont imposées avec le reste du revenu (art. 22, al. 1, LIFD, art. 7, al. 1, LHID).',
+          'Le capital est imposé séparément du reste du revenu, pour l’année du versement ; pour la Confédération, au cinquième du barème ordinaire (art. 38 LIFD). Les cantons l’imposent aussi séparément (art. 11, al. 3, LHID) ; chaque canton fixe lui-même à quel niveau (art. 1, al. 3, LHID).',
+          'Auprès de la caisse de pension, vous pouvez demander un quart de l’avoir de vieillesse sous forme de capital ; davantage seulement si le règlement le prévoit (art. 37, al. 2 et 4, let. a, LPP). Le règlement peut fixer un délai pour annoncer le retrait en capital (art. 37, al. 4, let. b, LPP). Pour les personnes mariées ou liées par un partenariat enregistré, le consentement écrit de l’autre personne est nécessaire (art. 37a, al. 1, LPP). Le capital peut être retiré en trois étapes au plus (art. 13a, al. 2, LPP).',
+          'Selon la loi, vous pouvez anticiper la prestation de vieillesse de la caisse de pension dès le soixante-troisième anniversaire et l’ajourner jusqu’au soixante-dixième (art. 13, al. 2, LPP) ; le règlement peut prévoir une perception en règle générale dès le cinquante-huitième anniversaire (art. 1i OPP 2). L’argent d’un compte de libre passage est versé au plus tôt cinq ans avant l’âge de référence (art. 16, al. 1, OLP). Une fois le capital versé, on ne peut plus revenir en arrière. Demandez tôt à votre caisse de pension jusqu’à quand vous devez vous décider ; pour l’impôt, l’administration fiscale de votre canton vous renseigne.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        frage: 'Comment retrouver de l’argent oublié d’une ancienne caisse de pension ?',
+        antwort:
+          'Renseignez-vous auprès de la Centrale du 2e pilier. Elle fait partie du Fonds de garantie LPP et vous indique auprès de quelles caisses de pension ou institutions de libre passage des avoirs sont annoncés à votre nom (art. 24d, al. 4, LFLP). Vous faites ensuite valoir votre droit auprès de cette institution ; la Centrale elle-même ne gère pas d’argent. Le lien figure plus bas, dans les sources.',
+      },
+      {
+        frage: 'J’exerce une activité indépendante. Ai-je une caisse de pension ?',
+        antwort:
+          'Non, pas obligatoirement. Vous pouvez toutefois vous assurer à titre facultatif : auprès de l’institution de prévoyance de votre profession ou de celle de votre personnel, et si ce n’est pas possible, auprès de l’institution supplétive (art. 4, al. 1, et 44 LPP). Si vous n’avez pas de caisse de pension, une limite propre s’applique au pilier 3a : une part de votre revenu d’activité lucrative, jusqu’à un montant maximal plus élevé. Avec un petit revenu, cela peut être moins que pour les personnes salariées ayant une caisse de pension (art. 7, al. 1, let. b, OPP 3).',
+      },
+      {
+        frage: 'Qu’advient-il de la caisse de pension en cas de divorce ?',
+        antwort:
+          'Ce que les deux ont épargné dans la prévoyance professionnelle pendant le mariage jusqu’à l’introduction de la procédure de divorce est en principe partagé par moitié, y compris les avoirs sur des comptes de libre passage et les versements anticipés pour la propriété du logement (art. 122 et 123, al. 1, CC). Il existe des exceptions, et à certaines conditions les époux ou le tribunal peuvent s’en écarter (art. 123, al. 2, et 124b CC). Si une personne touche déjà une rente de vieillesse ou d’invalidité, d’autres règles s’appliquent (art. 124 et 124a CC). Le pilier 3a n’est pas partagé de cette manière ; il est pris en compte selon le régime matrimonial lors du partage des biens, et le tribunal peut transférer des avoirs (art. 4, al. 3, OPP 3).',
+      },
+      {
+        frage: 'Je pars à l’étranger. Puis-je emporter l’argent ?',
+        antwort:
+          'Qui quitte définitivement la Suisse peut se faire verser la prestation de sortie en espèces ; pour les personnes mariées, le consentement écrit est nécessaire (art. 5, al. 1, let. a, et al. 2, LFLP). Si vous partez dans un État de l’UE ou de l’AELE et y restez soumis à l’assurance obligatoire, vous ne pouvez pas retirer en espèces la part minimale légale de votre avoir de vieillesse ; elle reste sur un compte de libre passage en Suisse. Pour le Liechtenstein, le domicile là-bas suffit déjà (art. 25f LFLP). Vous pouvez retirer le pilier 3a en cas de départ définitif, pour les personnes mariées avec consentement écrit (art. 3, al. 2, let. d, et al. 6, OPP 3).',
+      },
+      {
+        frage: 'Qu’advient-il de l’argent à mon décès ?',
+        antwort:
+          'La caisse de pension verse des prestations aux survivants, par exemple à l’épouse ou l’époux et aux enfants (art. 18 à 22 LPP). Les partenaires non mariés ne reçoivent quelque chose que si le règlement le prévoit (art. 20a LPP). Pour le pilier 3a, la loi fixe qui reçoit l’argent et dans quel ordre. Vous pouvez l’adapter dans certaines limites (art. 2 OPP 3).',
+      },
+    ],
+    quellen: ['bsvBvg', 'bsvSaeule3a', 'zentralstelle2Saeule', 'auffangeinrichtung'],
+  },
+
+  // ─── Malade ou accidenté (06.12.2026) ─────────────────────────────────────
+  // LAA = UVG · OLAA = UVV · LAMal = KVG · OAMal = KVV · LAI = IVG · LPGA = ATSG ·
+  // CO = OR · LPP = BVG · LAM = MVG · LCA = VVG · indemnité journalière = Taggeld.
+  {
+    pfad: 'krank-oder-verunfallt',
+    titel: 'Malade ou accidenté : qui paie quoi',
+    beschreibung:
+      'Quand l’assurance-accidents paie et quand c’est la caisse-maladie, ce qu’il advient du salaire et ce que fait l’AI quand cela dure plus longtemps.',
+    brotkrume: 'Malade ou accidenté',
+    vorspann:
+      'Savoir si quelque chose est un accident ou une maladie ressemble à une simple formalité. En Suisse, cela décide quelle assurance paie, si vous prenez une part des frais à votre charge et ce qu’il advient de votre salaire. L’assurance-accidents est réglée dans la loi sur l’assurance-accidents (LAA), la caisse-maladie dans la loi sur l’assurance-maladie (LAMal), l’assurance-invalidité dans la LAI. Les notions communes figurent dans la loi sur la partie générale du droit des assurances sociales (LPGA). Ces lois fédérales s’appliquent de la même manière dans toute la Suisse.',
+    abschnitte: [
+      {
+        titel: 'Accident ou maladie : la différence compte',
+        absaetze: [
+          'En cas d’accident, c’est en règle générale l’assurance-accidents qui paie, en cas de maladie la caisse-maladie. Il vaut donc la peine de savoir ce qui compte comme accident.',
+          'Est réputée <strong>accident</strong> toute atteinte dommageable, soudaine et involontaire, portée au corps humain par une cause extérieure extraordinaire, qui compromet la santé ou entraîne la mort (art. 4 LPGA). Savoir si quelque chose était « extraordinaire » est souvent justement la question disputée.',
+          'Est réputée <strong>maladie</strong> toute atteinte à la santé physique, mentale ou psychique qui n’est pas due à un accident et qui exige un examen ou un traitement médical ou provoque une incapacité de travail (art. 3, al. 1, LPGA). Une exception est la <strong>maladie professionnelle</strong> : qui tombe malade à cause de son travail, par exemple à cause de substances avec lesquelles il ou elle travaille, est souvent protégé par l’assurance-accidents comme en cas d’accident. La preuve est stricte : si les substances ou les travaux figurent sur la liste du Conseil fédéral, la maladie doit être due de manière prépondérante à ceux-ci ; pour d’autres maladies, elle doit être due de manière nettement prépondérante au travail (art. 9, al. 1 à 3, LAA).',
+          'Entre les deux, il existe une liste qui en surprend beaucoup : les fractures, les déboîtements d’articulations, les déchirures du ménisque, les déchirures musculaires, les élongations musculaires, les déchirures de tendons, les lésions de ligaments et les lésions du tympan sont prises en charge par l’assurance-accidents même sans accident au sens strict, pour autant qu’elles ne soient pas dues de manière prépondérante à l’usure ou à une maladie (art. 6, al. 2, LAA).',
+          'La caisse-maladie paie en cas de maladie, de maternité et d’accident, dans la mesure où aucune assurance-accidents ne le prend en charge (art. 1a, al. 2, LAMal).',
+        ],
+      },
+      {
+        titel: 'En cas d’accident : qui est assuré',
+        absaetze: [
+          'Qui est salarié est assuré contre les accidents par son emploi. Qui ne l’est pas, ou seulement peu, l’est par la caisse-maladie.',
+          'Les salariés sont obligatoirement assurés contre les accidents (art. 1a, al. 1, let. a, LAA). Si vous travaillez au moins 8 heures par semaine chez la même employeuse ou le même employeur, cela vaut aussi pendant les loisirs (art. 13, al. 1, OLAA). En dessous, les accidents pendant les loisirs ne sont pas assurés par l’emploi, mais le trajet pour vous rendre au travail compte alors comme accident professionnel (art. 7, al. 2, et 8, al. 2, LAA ; art. 13, al. 2, OLAA).',
+          'Qui touche l’indemnité de chômage ou en remplit les conditions est assuré contre les accidents, en règle générale auprès de la Suva (art. 1a, al. 1, let. b, et 66, al. 3bis, LAA). Qui accomplit un service militaire, de protection civile ou civil est assuré par l’assurance militaire, en cas de maladie et d’accident (art. 1a, al. 1, let. a et n, LAM) ; l’assurance-accidents par l’emploi est suspendue pendant ce temps (art. 3, al. 4, LAA).',
+          'Qui n’a pas d’emploi salarié, par exemple pendant l’enfance, à l’école, pendant des études sans emploi, en tant qu’indépendante ou indépendant ou à la retraite, est assuré contre les accidents par la caisse-maladie (art. 1a, al. 2, let. b, LAMal). Vous prenez alors à votre charge, comme en cas de maladie, une partie des coûts (art. 64, al. 1 et 2, LAMal) ; pour les enfants, cette part est plus petite (art. 64, al. 4, LAMal). Les indépendants peuvent s’assurer à titre facultatif selon la LAA (art. 4, al. 1, LAA).',
+          'Si un accident doit être traité par un médecin ou entraîne une incapacité de travail, annoncez-le immédiatement à votre employeuse ou employeur ou directement à l’assureur ; l’employeur le transmet (art. 45, al. 1 et 2, LAA). Les personnes au chômage l’annoncent à la caisse de chômage ou à l’assureur (art. 45, al. 2bis, LAA). Pour un accident reconnu selon la LAA, il n’y a ni franchise ni quote-part comme auprès de la caisse-maladie : vous avez droit au traitement approprié des suites de l’accident, à l’hôpital en division commune (art. 10, al. 1, LAA). Une chambre individuelle n’est donc pas couverte par l’assurance-accidents obligatoire ; une assurance complémentaire peut la couvrir.',
+          'Si une blessure revient plus tard ou laisse des séquelles tardives, l’assurance-accidents paie dans ce cas aussi, pour autant que le lien avec l’accident soit établi ; pour les personnes qui touchent déjà une rente d’invalidité, des règles plus strictes s’appliquent (art. 11 OLAA). Notre conseil : conservez la déclaration d’accident et les rapports médicaux même après la guérison.',
+        ],
+      },
+      {
+        titel: 'En cas de maladie : ce que paie la caisse-maladie',
+        absaetze: [
+          'L’assurance de base paie ce qui est efficace, approprié et économique, et les prestations sont les mêmes dans toutes les caisses. Vous en prenez une partie à votre charge ; le fonctionnement de la franchise et de la quote-part est expliqué sur la page consacrée à la caisse-maladie.',
+          'L’assurance de base prend en charge les prestations qui servent à diagnostiquer ou à traiter une maladie et ses suites (art. 25, al. 1, LAMal), si elles sont efficaces, appropriées et économiques (art. 32, al. 1, LAMal). Elle ne peut pas prendre en charge d’autres prestations (art. 34, al. 1, LAMal). Lesquelles exactement, l’ordonnance fédérale sur les prestations de l’assurance des soins le précise.',
+          'L’assurance de base ne paie les soins dentaires que dans des cas restreints, par exemple en cas de maladie grave et non évitable du système de la mastication, en raison d’une maladie systémique grave ou après un accident pour lequel aucune assurance-accidents ne paie (art. 31 LAMal).',
+          'Ce qui va au-delà, par exemple une chambre individuelle à l’hôpital, n’est couvert tout au plus que par une assurance complémentaire facultative. Là, vous devez répondre honnêtement et de manière complète aux questions sur votre santé avant la conclusion du contrat, et l’assurance décide sur cette base si et à quelles conditions elle vous accepte (art. 4, al. 1 et 2, LCA).',
+          'Sauf autre convention, vous devez vous-même la facture du médecin et vous vous faites rembourser par la caisse. Si la caisse et le cabinet ont convenu que la caisse paie directement, vous recevez spontanément une copie de la facture, que vous pouvez vérifier (art. 42, al. 1 à 3, LAMal). En cas de séjour à l’hôpital, la caisse paie toujours directement sa part (art. 42, al. 2, LAMal). C’est pourquoi les factures se présentent différemment.',
+        ],
+      },
+      {
+        titel: 'Quand vous ne pouvez pas travailler : le salaire',
+        absaetze: [
+          'Pendant un certain temps, l’employeuse ou l’employeur continue de verser le salaire, ensuite une indemnité journalière, s’il y en a une.',
+          '<strong>En cas de maladie :</strong> si les rapports de travail ont duré plus de trois mois ou ont été conclus pour plus de trois mois, l’employeur continue de verser le salaire pour un temps limité : trois semaines pendant la première année de service, ensuite pour une période plus longue fixée équitablement (art. 324a, al. 1 et 2, CO). Combien de temps, la loi ne le dit pas ; cela dépend de la pratique des tribunaux, du contrat de travail ou d’une convention collective de travail. Par accord écrit ou par convention collective de travail, une assurance d’indemnités journalières en cas de maladie peut s’appliquer à la place, si elle est au moins équivalente (art. 324a, al. 4, CO). La loi ne prescrit pas une telle assurance (art. 1a, al. 1, et 67, al. 1, LAMal). Votre contrat de travail ou la convention collective de travail indique si vous en avez une.',
+          '<strong>En cas d’accident :</strong> l’assurance-accidents verse une indemnité journalière à partir du troisième jour qui suit celui de l’accident (art. 16, al. 2, LAA) : en cas d’incapacité de travail totale, un pourcentage du gain assuré fixé par la loi ; en cas d’incapacité partielle, un montant réduit en conséquence (art. 17, al. 1, LAA). Le salaire déterminant est le dernier salaire avant l’accident, jusqu’à un plafond légal (art. 15, al. 2 et 3, LAA). Les personnes au chômage reçoivent autant que de la caisse de chômage (art. 17, al. 2, LAA). Pour le délai d’attente jusqu’à l’indemnité journalière, l’employeur verse au moins quatre cinquièmes du salaire (art. 324b, al. 3, CO). Si l’indemnité journalière est inférieure à quatre cinquièmes du salaire, par exemple en raison du plafond, il verse la différence pour le même temps limité qu’en cas de maladie (art. 324b, al. 1 et 2, CO).',
+          'Si votre enfant, votre partenaire ou un autre membre de la famille est malade, vous pouvez vous absenter du travail pour la prise en charge nécessaire, avec plein salaire : jusqu’à trois jours par cas et au maximum dix jours par an (art. 329h CO).',
+          'Si vous ne pouvez pas travailler, totalement ou partiellement, pour cause de maladie ou d’accident sans faute de votre part, l’employeur ne peut pas résilier le contrat pendant un certain temps après la période d’essai : 30 jours pendant la première année de service, 90 jours de la deuxième à la cinquième année, 180 jours à partir de la sixième. Une résiliation donnée pendant cette période n’est pas valable ; si elle a été donnée avant, le délai de congé est suspendu et continue de courir ensuite (art. 336c, al. 1, let. b, et 2, CO). Dans ce cas, faites-vous conseiller.',
+          'Est en incapacité de travail qui ne peut plus accomplir, totalement ou partiellement, un travail raisonnablement exigible dans sa profession actuelle. Si cela dure longtemps, ce qui serait exigible dans une autre profession compte aussi (art. 6 LPGA). Le contrat de travail, le règlement du personnel ou la convention collective de travail règlent à partir de quand vous avez besoin d’un certificat médical.',
+        ],
+      },
+      {
+        titel: 'Quand cela dure plus longtemps : l’AI',
+        absaetze: [
+          'Déposez tôt une demande auprès de l’AI. Elle essaie d’abord de vous maintenir dans la vie active et n’examine une rente qu’ensuite.',
+          'Qui est en incapacité de travail ou risque de l’être durablement peut s’annoncer à l’AI ou y être annoncé (art. 3abis, al. 2, LAI), aussi par des proches faisant ménage commun, l’employeur, votre médecin, l’assurance d’indemnités journalières en cas de maladie ou l’assurance-accidents (art. 3b, al. 2, LAI). Qui vous annonce doit vous en informer au préalable (art. 3b, al. 3, LAI). <strong>Cette annonce ne remplace pas la demande :</strong> les prestations de l’AI, y compris une rente, ne sont versées que si vous déposez une demande auprès de l’office AI au moyen du formulaire, et une rente prend naissance au plus tôt six mois après cette demande (art. 29, al. 1, LPGA ; art. 29, al. 1, LAI). Si l’office AI vous invite à déposer une demande et que vous ne le faites pas immédiatement, les prestations peuvent en outre être réduites ou refusées (art. 3c, al. 6, et 7b, al. 2, let. a, LAI).',
+          'Viennent d’abord des mesures destinées à rétablir, maintenir ou améliorer votre capacité de gain (art. 8, al. 1, LAI). Une rente n’est versée que si cela ne suffit pas, si vous avez présenté pendant une année, sans interruption notable, une incapacité de travail moyenne dans une mesure minimale fixée par la loi et si, au terme de cette année, vous êtes invalide dans une mesure minimale fixée par la loi (art. 28, al. 1, LAI), et au plus tôt six mois après le dépôt de la demande, et non après l’annonce (art. 29, al. 1, LAI).',
+          'Le montant suit le taux d’invalidité : à partir d’un certain taux, la rente est entière ; en dessous, elle est versée en fraction (art. 28, al. 1, let. c, et 28b, al. 2 à 4, LAI).',
+          'Avant de décider, l’AI envoie un préavis. Si vous n’êtes pas d’accord, faites valoir vos objections dans les 30 jours (art. 57a, al. 3, LAI). Il n’y a pas d’opposition contre la décision : vous déposez directement un recours dans les 30 jours auprès du tribunal cantonal des assurances (art. 69, al. 1, let. a, LAI ; art. 60, al. 1, LPGA). La procédure devant le tribunal est soumise à un émolument ; les personnes qui ont peu de moyens peuvent demander une représentation gratuite (art. 69, al. 1bis, LAI ; art. 61 LPGA).',
+          'D’autres prestations peuvent s’y ajouter. Après un accident, l’assurance-accidents peut verser sa propre rente d’invalidité, à partir d’un certain taux d’invalidité, si l’accident est survenu avant l’âge de référence (art. 18, al. 1, LAA). Si vous étiez assuré dans une caisse de pension, celle-ci verse des prestations d’invalidité si vous êtes invalide au sens de l’AI dans une mesure minimale fixée par la loi et que vous y étiez assuré lors de la survenance de l’incapacité de travail (art. 23, let. a, LPP). Si le revenu ne suffit pas, les prestations complémentaires à l’AI, la réduction des primes et l’aide sociale entrent en ligne de compte. Ce sont des droits, pas des faveurs.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        frage: 'Je me suis tordu le genou en faisant du jogging, sans tomber. L’assurance-accidents paie-t-elle ?',
+        antwort:
+          'Peut-être que oui. Les déchirures du ménisque, de ligaments et de tendons figurent sur la liste de l’art. 6, al. 2, LAA, que l’assurance-accidents prend en charge même sans chute, pour autant que la lésion ne soit pas due de manière prépondérante à l’usure ou à une maladie. Annoncez-la comme un accident ; c’est l’assurance qui décidera.',
+      },
+      {
+        frage: 'La caisse-maladie et l’assurance-accidents se renvoient la facture. Qui paie en attendant ?',
+        antwort:
+          'S’il est contesté que ce soit l’assurance-maladie, l’assurance-accidents, l’assurance militaire ou l’assurance-invalidité qui doive payer, vous pouvez demander que la caisse-maladie prenne provisoirement en charge le traitement, ainsi qu’une indemnité journalière si vous avez auprès de la caisse une assurance d’indemnités journalières selon la LAMal (art. 70, al. 1 et 2, let. a, LPGA). Pour cela, annoncez-vous auprès de toutes les assurances qui entrent en ligne de compte (art. 70, al. 3, LPGA).',
+      },
+      {
+        frage: 'Je travaille moins de 8 heures par semaine. Suis-je assuré pendant mes loisirs ?',
+        antwort:
+          'Pas par votre emploi (art. 13, al. 1, OLAA), mais par la caisse-maladie (art. 1a, al. 2, let. b, LAMal). Seule une personne qui prouve être entièrement assurée selon la LAA peut faire suspendre la couverture accidents auprès de la caisse (art. 8, al. 1, LAMal). Laissez-la donc incluse.',
+      },
+      {
+        frage: 'Qu’advient-il de l’assurance-accidents si je perds mon emploi ?',
+        antwort:
+          'Elle ne prend pas fin le dernier jour de travail, mais à la fin du 31e jour qui suit celui où cesse le droit à au moins la moitié du salaire (art. 3, al. 2, LAA). Par une convention particulière, elle peut être prolongée de six mois au plus (art. 3, al. 3, LAA). Si vous touchez ensuite l’indemnité de chômage, vous êtes assuré auprès de la Suva. Sinon, la caisse-maladie couvre de nouveau automatiquement les accidents (art. 8, al. 2, LAMal). Vous devez tout de même le lui annoncer ; si vous ne le faites pas, elle peut vous réclamer après coup la part de prime avec des intérêts moratoires (art. 10, al. 1 et 2, LAMal).',
+      },
+      {
+        frage: 'Que paie l’assurance de base si je tombe malade à l’étranger ?',
+        antwort:
+          'Si un traitement devient nécessaire lors d’un séjour temporaire à l’étranger et que le retour n’est pas approprié, l’assurance de base le prend en charge, mais au plus jusqu’au double de ce qu’elle paierait en Suisse (art. 34, al. 2, LAMal ; art. 36, al. 2 et 4, OAMal). Pour les États de l’UE et de l’AELE, des règles particulières entre les États s’appliquent en plus (art. 36, al. 5, OAMal). La franchise et la quote-part s’appliquent aussi à l’étranger. Dans les pays où les frais médicaux sont élevés, cela peut ne pas suffire ; une assurance voyage peut couvrir le reste. Se rendre à l’étranger pour s’y faire soigner n’est pas une urgence.',
+      },
+      {
+        frage: 'Quelqu’un d’autre a causé l’accident. Dois-je me disputer moi-même avec la partie adverse ?',
+        antwort:
+          'Pas pour ce que votre assurance paie. Elle paie malgré tout et récupère ensuite elle-même l’argent auprès de la personne responsable ou de son assurance ; jusqu’à concurrence de ses prestations, vos droits lui sont transférés (art. 72, al. 1, LPGA). Ce qui va au-delà, par exemple votre propre participation aux coûts, un dommage matériel ou une indemnité pour tort moral, vous devez le faire valoir vous-même ; faites-vous conseiller.',
+      },
+      {
+        frage: 'Je me suis fait mal par imprudence pendant mes loisirs. L’assurance-accidents paie-t-elle quand même ?',
+        antwort:
+          'Elle paie le traitement. Si vous avez causé un accident non professionnel par une négligence grave, elle réduit les indemnités journalières des deux premières années ; les personnes qui ont des proches à charge perdent au plus la moitié (art. 37, al. 2, LAA). En cas d’entreprise téméraire, c’est-à-dire si vous vous exposez à un danger particulièrement grand sans prendre de précautions raisonnables, elle réduit de moitié les prestations en espèces comme l’indemnité journalière et la rente, et les refuse dans les cas particulièrement graves (art. 39 LAA ; art. 50 OLAA). Le sauvetage de personnes en est excepté. En cas de doute, demandez à l’assurance.',
+      },
+      {
+        frage: 'Qui m’aide dans la procédure AI ?',
+        antwort:
+          'L’office AI de votre canton de domicile vous renseigne. Des services de conseil pour les personnes en situation de handicap, par exemple Pro Infirmis, conseillent également ; renseignez-vous auprès d’eux sur les coûts et demandez s’ils aident à rédiger des objections.',
+      },
+    ],
+    quellen: ['ahvMerkblattUvg', 'ahvMerkblattIvRente', 'bsvIV'],
+  },
+
+  // ─── Dettes, rappel et poursuite (06.12.2026) ─────────────────────────────
+  // SchKG = LP · OR = CO · KVG = LAMal · DBG = LIFD · StGB = CP · ZPO = CPC ·
+  // Zahlungsbefehl = commandement de payer · Rechtsvorschlag = opposition ·
+  // Verlustschein = acte de défaut de biens · Rechtsöffnung = mainlevée ·
+  // Betreibungsferien = féries · Mahngebühr = frais de rappel (wie src/i18n/fr.js).
+  {
+    pfad: 'schulden',
+    titel: 'Dettes, rappel, poursuite : ce que signifient les étapes',
+    beschreibung:
+      'Ce que signifie un rappel, ce qu’est un commandement de payer, quel délai compte, ce qui vous reste en cas de saisie et où trouver de l’aide. Un cadrage calme, sans montants.',
+    brotkrume: 'Dettes et poursuite',
+    vorspann:
+      'En Suisse, une facture impayée ne se retrouve pas du jour au lendemain devant un tribunal. Il y a des étapes : le plus souvent d’abord la facture et un rappel, et seulement ensuite, peut-être, une poursuite auprès de l’office des poursuites. À chaque étape, il existe des voies, et la plupart restent ouvertes si l’on réagit. Cela est réglé dans le code des obligations (CO) et dans la loi fédérale sur la poursuite pour dettes et la faillite (LP) ; tous deux s’appliquent dans toute la Suisse.',
+    quellenHinweis:
+      'Maloja Plana n’a aucun lien avec ces organismes. Le lien ne signifie ni collaboration ni approbation. Tous ne sont pas des autorités : K-Tipp et SRF sont des médias, Dettes Conseils Suisse est une association de services spécialisés. Leurs appréciations ne sont pas des renseignements officiels.',
+    abschnitte: [
+      {
+        titel: 'Le rappel : une relance, pas encore une poursuite',
+        absaetze: [
+          'Un rappel est une relance et met en demeure, mais ce n’est pas encore une poursuite. Une poursuite ne commence qu’avec le commandement de payer de l’office des poursuites (art. 38, al. 2, LP).',
+          'Si une facture est exigible, le rappel vous met en demeure ; si un jour de paiement précis avait été convenu, vous êtes en demeure dès l’expiration de ce jour (art. 102 CO). Dès ce moment, la partie créancière peut exiger un intérêt moratoire (art. 104 CO). Le délai de paiement figurant sur le rappel est fixé par la partie créancière, non par la loi. Qui se manifeste dans ce délai garde ouvertes la plupart des voies.',
+          'Vérifiez le montant, le numéro de facture et la prestation. Si vous avez déjà payé, envoyez le justificatif ; si quelque chose est faux, contestez la créance par écrit. Un rappel n’est d’ailleurs pas obligatoire avant une poursuite : la réquisition de poursuite ne requiert que les indications prévues par la loi (art. 67 LP). La caisse-maladie doit toutefois d’abord envoyer un rappel (art. 64a, al. 1 et 2, LAMal).',
+        ],
+      },
+      {
+        titel: 'Ce qui peut s’ajouter, et ce qui ne le peut pas',
+        absaetze: [
+          'L’intérêt moratoire est autorisé, mais pas d’intérêts moratoires sur les intérêts moratoires (art. 104 et 105, al. 3, CO). Le code des obligations ne prévoit pas de frais de rappel ; ils ne sont en règle générale dus que s’ils ont été convenus au préalable.',
+          'Selon K-Tipp et SRF Kassensturz, les frais de rappel et d’encaissement ne sont en règle générale dus que s’ils ont été convenus au préalable. Un dommage supplémentaire devrait être prouvé par la partie créancière (art. 106 CO) ; en cas de litige, un tribunal tranche. Si une société de recouvrement se manifeste, il vaut la peine de demander la procuration ou la cession. Les frais de sa représentation devant l’office des poursuites ne peuvent pas être mis à votre charge (art. 27, al. 2, LP).',
+          'Les créances privées se prescrivent le plus souvent par dix ans, les loyers ainsi que les factures d’artisans et de médecins par cinq ans (art. 127 et 128 CO). Vous devez invoquer vous-même la prescription (art. 142 CO). Un acompte, une reconnaissance ou une poursuite la fait recommencer à courir (art. 135 CO) ; après une reconnaissance de dette écrite, le nouveau délai est toujours de dix ans (art. 137, al. 2, CO). Les impôts et les arriérés envers la caisse-maladie suivent leurs propres règles.',
+        ],
+      },
+      {
+        titel: 'Loyer, caisse-maladie, impôts, amendes : ici, des règles fixes s’appliquent',
+        absaetze: [
+          'Pour le loyer, la caisse-maladie, les impôts et les amendes, la loi fixe ses propres délais et conséquences. Il vaut donc la peine d’examiner ces factures en premier.',
+          'Loyer : si le loyer est en retard, la partie bailleresse peut fixer par écrit un délai de paiement et menacer de résilier le bail ; pour les habitations et les locaux commerciaux, ce délai est d’au moins trente jours (art. 257d CO). Caisse-maladie : après un rappel et une sommation avec délai supplémentaire, la caisse doit engager une poursuite. Tant que des arriérés sont ouverts, vous ne pouvez en règle générale pas changer de caisse (art. 64a LAMal).',
+          'Impôts : pour l’impôt fédéral direct, l’autorité de perception peut, en cas de rigueur considérable, accorder un délai supplémentaire ou des paiements échelonnés. Une demande de remise n’est examinée que si elle est déposée avant la notification d’un commandement de payer (art. 166 et 167 LIFD). Pour les impôts cantonaux et communaux, le droit cantonal s’applique. Amendes : l’autorité peut ordonner des paiements échelonnés et, sur demande, accorder un délai supplémentaire ; sur demande, un travail d’intérêt général est aussi possible. Si une amende n’est pas payée par la faute de la personne condamnée, une peine privative de liberté de substitution la remplace (art. 35, 79a et 106 CP). Les amendes d’ordre suivent leurs propres règles.',
+        ],
+      },
+      {
+        titel: 'Le commandement de payer : dix jours pour faire opposition',
+        absaetze: [
+          'Un commandement de payer n’est encore ni un jugement ni une inscription au casier judiciaire. Sans opposition dans les dix jours, la partie créancière peut toutefois, au plus tôt vingt jours après la notification, requérir la continuation de la poursuite, le plus souvent la saisie (art. 74 et 88 LP). En cas de doute, adressez-vous dans les dix jours à un service de conseil en matière de dettes.',
+          'Vous formez opposition auprès de l’office des poursuites, oralement ou par écrit, dans les dix jours à compter de la notification (art. 74, al. 1, LP). Elle n’a pas besoin d’être motivée (art. 75, al. 1). Elle peut aussi être formée immédiatement auprès de la personne qui remet le commandement de payer. Si vous ne contestez qu’une partie, indiquez le montant contesté (art. 74, al. 2). Les féries ne suspendent pas le délai ; si son échéance tombe pendant les féries, il est prolongé jusqu’au troisième jour qui suit leur fin, les samedis, dimanches et jours fériés n’étant pas comptés (art. 56 et 63). Pour les dettes de change, des règles propres et plus courtes s’appliquent. Agir plus tôt n’est jamais une erreur.',
+          'Après une opposition, la partie créancière doit, pour continuer, s’adresser à un tribunal ou, s’il s’agit d’autorités ou de la caisse-maladie, passer par une décision (art. 79 à 82). Si la créance s’avère finalement fondée, vous supportez les frais de poursuite et, en plus, le cas échéant, les frais de procès (art. 68, art. 106 CPC).',
+        ],
+      },
+      {
+        titel: 'Au registre : qui voit la poursuite, et pendant combien de temps',
+        absaetze: [
+          'Une poursuite figure au registre des poursuites, pas au casier judiciaire. Seule peut le consulter une personne qui rend vraisemblable un intérêt, par exemple avant la conclusion d’un bail (art. 8a, al. 1 et 2, LP).',
+          'Les tiers voient une poursuite jusqu’à cinq ans après la clôture de la procédure (art. 8a, al. 4). Elle ne leur est pas communiquée si elle est nulle ou a été annulée, si vous avez obtenu gain de cause dans une action en restitution ou si la partie créancière l’a retirée (art. 8a, al. 3, let. a à c). Qui paie peut demander le retrait ; c’est la partie créancière qui décide si elle retire la poursuite.',
+          'Si vous avez formé opposition, vous pouvez demander au plus tôt trois mois après la notification que les tiers ne voient plus la poursuite. L’office impartit alors à la partie créancière un délai de vingt jours pour prouver qu’elle a engagé une procédure d’annulation de l’opposition ; si elle apporte cette preuve, la poursuite reste visible, et elle redevient visible si la preuve est apportée plus tard ou si la poursuite continue (art. 8a, al. 3, let. d). Le Parlement a adopté un renseignement sur les poursuites à l’échelle de la Suisse ; il n’est pas encore en vigueur.',
+        ],
+      },
+      {
+        titel: 'Saisie et minimum vital : ce qui vous reste',
+        absaetze: [
+          'En cas de saisie de salaire, il vous reste ce dont vous et votre famille avez absolument besoin : le minimum vital au sens du droit des poursuites (art. 93, al. 1, LP). L’épargne peut en revanche être saisie.',
+          'Sont notamment insaisissables les objets d’usage personnel indispensables, les prestations d’assistance de l’aide sociale, les rentes de l’AVS et de l’AI ainsi que les prestations complémentaires (art. 92 LP). Le minimum vital est fixé par l’office des poursuites ; ce n’est pas le même chiffre que le forfait pour l’entretien de l’aide sociale.',
+          'Le salaire est saisi pendant un an au plus (art. 93, al. 2). Sur votre demande, l’office fait en outre verser, pendant la saisie, le montant des primes courantes et des participations aux coûts de l’assurance de base prélevé sur le salaire et paie directement la caisse-maladie, dans la mesure où ces montants font partie du minimum vital (art. 93, al. 4).',
+        ],
+      },
+      {
+        titel: 'L’acte de défaut de biens, et la suite',
+        absaetze: [
+          'Si les biens saisis ne suffisent pas, la partie créancière reçoit un acte de défaut de biens. La créance qui en découle se prescrit par vingt ans à compter de sa délivrance, et elle ne porte pas intérêt (art. 149, al. 4, et 149a, al. 1, LP). Une faillite personnelle n’efface pas non plus les dettes (art. 265, al. 2). Avant toute étape, faites-vous conseiller par un service de conseil en matière de dettes.',
+          'Si rien n’était saisissable, le procès-verbal de saisie vaut lui-même acte de défaut de biens ; si les biens ne suffisaient simplement pas, il vaut acte de défaut de biens provisoire (art. 115). Si la créance est payée à l’office des poursuites qui a délivré l’acte de défaut de biens, l’inscription est radiée (art. 149a, al. 2 et 3).',
+          'Outre le conseil, il existe deux voies passant par le tribunal : le règlement amiable des dettes devant le juge du concordat (art. 333) et la déclaration d’insolvabilité, la faillite personnelle. Le tribunal ne la prononce que s’il n’existe aucune perspective de règlement amiable des dettes, et il peut exiger une avance de frais (art. 191, 194, al. 1, et 169). Une faillite personnelle n’efface pas les dettes : sur la base des actes de défaut de biens, une nouvelle poursuite est possible dès qu’il y a de nouveaux biens (art. 265, al. 2). Le Parlement a adopté une procédure d’assainissement pour les particuliers ; elle n’est pas encore en vigueur. Avant chacune de ces étapes, faites-vous conseiller par un service de conseil en matière de dettes.',
+        ],
+      },
+      {
+        titel: 'Quand quelqu’un vous doit de l’argent',
+        absaetze: [
+          'Si quelqu’un vous doit de l’argent, un rappel met cette personne en demeure, pour autant que la créance soit exigible (art. 102, al. 1, CO). Commencez aimablement, fixez un délai clair et envoyez le rappel de manière à pouvoir prouver l’envoi.',
+          'Vous requérez une poursuite par une réquisition de poursuite auprès de l’office des poursuites du domicile de la personne débitrice, par écrit ou oralement (art. 46, al. 1, et 67 LP). Vous avancez les frais ; si la créance est fondée, ils sont finalement à la charge de la personne débitrice (art. 68, al. 1). Vous trouvez l’office compétent par le guichet des poursuites de l’Office fédéral de la justice.',
+          'Si l’autre partie fait opposition, la continuation de la poursuite nécessite une mainlevée devant le tribunal ou une action en justice (art. 79 à 82). Une poursuite pèse aussi sur l’autre personne ; un entretien préalable vaut souvent la peine.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        frage: 'Une poursuite figure-t-elle au casier judiciaire ?',
+        antwort:
+          'Non. Elle figure au registre des poursuites. Les tiers ne la voient que s’ils rendent vraisemblable un intérêt, et au plus jusqu’à cinq ans après la clôture de la procédure ; les tribunaux et les autorités administratives peuvent encore demander des extraits par la suite (art. 8a LP).',
+      },
+      {
+        frage: 'Dois-je payer des frais de rappel ?',
+        antwort:
+          'Le code des obligations ne prévoit pas de frais de rappel. Selon K-Tipp et SRF Kassensturz, les frais ne sont en règle générale dus que s’ils ont été convenus au préalable. Un dommage supplémentaire devrait être prouvé par la partie créancière (art. 106 CO). En cas de litige, un tribunal tranche.',
+      },
+      {
+        frage: 'J’ai manqué les dix jours. Tout est-il perdu ?',
+        antwort:
+          'Pas forcément, mais le temps compte désormais : la partie créancière peut requérir la continuation de la poursuite. Une restitution du délai n’est possible qu’en cas d’empêchement non fautif, sur requête motivée adressée à l’autorité de surveillance ou au tribunal, dans un délai égal au délai échu à compter de la fin de l’empêchement (art. 33, al. 4, LP). D’autres voies restent ouvertes : l’annulation ou la suspension par le tribunal, si vous prouvez par titre que la dette, intérêts et frais compris, a été payée ou qu’un sursis a été accordé (art. 85), l’action en constatation (art. 85a) et la répétition de l’indu dans un délai d’un an (art. 86). Adressez-vous rapidement à un service de conseil en matière de dettes.',
+      },
+      {
+        frage: 'Mon salaire peut-il être saisi en entier ?',
+        antwort:
+          'Non. Seul ce qui dépasse le minimum vital fixé par l’office des poursuites est saisi, et chaque saisie de salaire dure un an au plus (art. 93, al. 1 et 2, LP). Une nouvelle poursuite peut entraîner une nouvelle saisie.',
+      },
+      {
+        frage: 'Quelqu’un peut-il me poursuivre alors que je ne dois rien ?',
+        antwort:
+          'Toute personne peut requérir une poursuite. Elle doit indiquer à l’office des poursuites le titre de la créance ou la cause de l’obligation (art. 67, al. 1, ch. 4, LP). Ce n’est que si vous formez opposition qu’un tribunal ou, s’il s’agit d’autorités ou de la caisse-maladie, une décision tranche si la créance existe (art. 79 à 84). C’est pourquoi l’opposition dans les dix jours est importante. Ensuite, vous pouvez, selon les circonstances, demander que les tiers ne voient plus la poursuite (art. 8a, al. 3, let. d). Contre les mesures de l’office des poursuites, une plainte à l’autorité de surveillance est possible dans les dix jours (art. 17, al. 2). L’autorité de surveillance constate la nullité d’une poursuite même sans plainte (art. 22, al. 1).',
+      },
+      {
+        frage: 'Où trouver un service de conseil en matière de dettes, et combien cela coûte-t-il ?',
+        antwort:
+          'Dettes Conseils Suisse, l’association des services spécialisés, indique les services de votre région. Le coût d’un conseil vous est indiqué par le service lui-même. Le Parlement a décidé qu’à l’avenir, les cantons veilleront à ce que les personnes insolvables puissent se faire conseiller gratuitement lorsqu’il s’agit d’une procédure d’assainissement ou de règlement des dettes ; cette règle du nouvel art. 25 LP n’est pas encore en vigueur.',
+      },
+    ],
+    quellen: ['fedlexSchkg', 'fedlexOr', 'betreibungsschalter', 'schuldenFachstellen', 'ktippMahngebuehren', 'srfInkasso'],
+  },
+
+  // ─── Enfants et argent (07.12.2026) ───────────────────────────────────────
+  // APG = EO · LAPG = EOG · RAPG = EOV · LAFam = FamZG · CC = ZGB · CO = OR ·
+  // LAMal = KVG · LIFD = DBG · LPGA = ATSG · OAdo = AdoV · LPMA = FMedG.
+  // Ohne die Frankenbeträge des deutschen Originals (Ausnahme gilt nur für Deutsch).
+  {
+    pfad: 'familie',
+    titel: 'Enfants et argent : ce qui revient aux familles',
+    beschreibung:
+      'Quelles allocations et indemnités existent autour d’un enfant, qui les demande et ce qui s’applique si l’entretien n’est pas versé.',
+    brotkrume: 'Enfants et argent',
+    vorspann:
+      'Un enfant ouvre des droits qui ne viennent pas d’eux-mêmes. Certaines choses sont réglées par la Confédération de la même manière pour tous, par exemple l’allocation pour perte de gain après la naissance. D’autres sont fixées par les cantons, par exemple le montant des allocations familiales et la question de savoir s’ils avancent les contributions d’entretien. Cette page met en ordre ce qui existe et qui doit faire la démarche.',
+    abschnitte: [
+      {
+        titel: 'Après la naissance : congé et allocation pour perte de gain',
+        absaetze: [
+          'Après la naissance, les mères ont droit à 14 semaines de congé de maternité (art. 329f CO) et reçoivent pendant 98 jours une indemnité journalière des allocations pour perte de gain (APG). Elle s’élève à 80 pour cent du revenu moyen avant la naissance, jusqu’à un montant maximal (art. 16c, 16e et 16f LAPG). Il faut que la mère ait été obligatoirement assurée à l’AVS durant les neuf mois précédant la naissance, qu’elle ait exercé une activité lucrative pendant au moins cinq mois de cette période et qu’elle soit, à la naissance, salariée ou indépendante ou travaille contre salaire en espèces dans l’entreprise de son conjoint (art. 16b LAPG). Une mère qui est au chômage à la naissance peut aussi y avoir droit (art. 29 RAPG).',
+          'L’autre parent a droit à deux semaines de congé et à 14 indemnités journalières au plus, à prendre dans les six mois qui suivent la naissance (art. 329g CO, art. 16i, 16j et 16k LAPG). Cela vaut pour le père, même s’il ne reconnaît l’enfant que dans les six mois qui suivent la naissance, et pour l’épouse de la mère si elle est parent légal à la naissance ; elle l’est si l’enfant a été conçu par un don de sperme selon la loi sur la procréation médicalement assistée (LPMA ; art. 255a CC).',
+          'Pendant la grossesse et durant les 16 semaines qui suivent la naissance, l’employeur ne peut pas résilier le contrat, mais seulement après la fin du temps d’essai (art. 336c CO). Vous déposez la demande d’allocation pour perte de gain auprès de la caisse de compensation, en règle générale par l’intermédiaire de l’employeur.',
+        ],
+      },
+      {
+        titel: 'Allocations familiales : par enfant, via l’employeur',
+        absaetze: [
+          'Pour chaque enfant, il existe une allocation pour enfant, du mois de la naissance jusqu’à la fin du mois au cours duquel l’enfant atteint 16 ans. Ensuite vient l’allocation de formation, tant qu’il est en formation, mais au plus tard jusqu’à la fin du mois au cours duquel il atteint 25 ans (art. 3 LAFam). La Confédération fixe un montant minimal pour l’allocation pour enfant et pour l’allocation de formation ; les cantons peuvent verser davantage et prévoir en plus des allocations de naissance et d’adoption (art. 3 et 5 LAFam). L’atlas des cantons montre ce que verse votre canton.',
+          'Ont droit les personnes salariées et indépendantes ; pour les personnes salariées, c’est en règle générale l’employeur qui verse l’allocation avec le salaire (art. 13 et 15 LAFam). Qui gagne peu, par exemple avec un petit temps partiel, est alors considéré comme sans activité lucrative (art. 13, al. 3, et art. 19 LAFam). Les personnes sans activité lucrative ont aussi droit aux allocations si leur revenu imposable ne dépasse pas une limite et qu’elles ne touchent pas de prestations complémentaires (art. 19 LAFam).',
+          'Pour un même enfant, il n’existe qu’une seule allocation du même genre. Si les deux parents y ont droit, la loi fixe qui la reçoit, en premier lieu la personne qui exerce une activité lucrative (art. 6 et 7 LAFam). Les allocations non perçues peuvent être réclamées jusqu’à cinq ans en arrière (art. 24 LPGA).',
+        ],
+      },
+      {
+        titel: 'Assurer l’enfant, déduire les frais de garde',
+        absaetze: [
+          'Affiliez l’enfant à une caisse-maladie dans les trois mois qui suivent la naissance ; la couverture vaut alors dès la naissance. En cas d’affiliation plus tardive, l’enfant n’est assuré qu’à partir de l’affiliation, et si le retard n’a pas de motif excusable, les parents doivent un supplément de prime (art. 3 et 5 LAMal).',
+          'Pour les enfants, les cantons réduisent les primes de manière particulièrement forte lorsque les revenus sont bas ou moyens ; vous trouverez davantage d’informations sur la page consacrée à la réduction individuelle des primes.',
+          'Pour les impôts, il existe une déduction pour chaque enfant (art. 35 LIFD). En outre, les frais peuvent être déduits lorsque des tiers gardent un enfant de moins de 14 ans, par exemple une crèche ou une famille de jour, et que cette garde est nécessaire en raison du travail, de la formation ou d’une incapacité de gain ; l’enfant doit vivre dans le même ménage (art. 33, al. 3, LIFD). Les cantons ont leurs propres déductions ; l’atlas des cantons montre le montant de la déduction pour frais de garde.',
+        ],
+      },
+      {
+        titel: 'Adopter un enfant',
+        absaetze: [
+          'Qui accueille en vue d’adoption un enfant de moins de quatre ans et exerce une activité lucrative a droit à deux semaines de congé d’adoption et à 14 indemnités journalières des APG au plus, à 80 pour cent du revenu, comme après une naissance. Les conditions d’assurance et d’activité lucrative sont les mêmes ; le congé se prend dans l’année qui suit l’accueil. Si un couple adopte conjointement, il n’existe qu’un seul droit ; les deux peuvent se le partager, mais pas le prendre en même temps (art. 329j CO, art. 16t, 16u, 16v et 16w LAPG). L’adoption de l’enfant de sa ou son partenaire ne donne droit à aucune allocation (art. 16t, al. 5, LAPG).',
+          'Peuvent adopter conjointement les couples mariés qui font ménage commun depuis au moins trois ans et dont les deux membres ont au moins 28 ans ; peut adopter seule une personne âgée d’au moins 28 ans (art. 264a et 264b CC). Les couples non mariés ne peuvent adopter que l’enfant de leur partenaire (art. 264c CC).',
+          'Avant d’accueillir un enfant en vue d’adoption, il faut une autorisation de l’autorité cantonale, et avant l’adoption, vous devez avoir pris soin de l’enfant pendant au moins un an (art. 4 OAdo, art. 264 CC). Le premier point de contact est l’autorité centrale en matière d’adoption de votre canton.',
+        ],
+      },
+      {
+        titel: 'L’entretien lorsque les parents vivent séparés',
+        absaetze: [
+          'Les deux parents contribuent selon leurs facultés à l’entretien de l’enfant, avec de l’argent, mais aussi par les soins et la prise en charge (art. 276 CC). Le montant que paie un parent dépend des besoins de l’enfant et de ce que les parents peuvent fournir (art. 285 CC). La contribution d’entretien appartient à l’enfant (art. 289 CC).',
+          'Elle devient contraignante par une convention d’entretien approuvée par l’autorité de protection de l’enfant, ou par le tribunal, par exemple dans le cadre des mesures protectrices de l’union conjugale (art. 176 et 287 CC).',
+          'Si la contribution d’entretien n’est pas versée, un service spécialisé du canton aide gratuitement, sur demande, à la recouvrer (art. 290 CC). Chaque canton règle lui-même s’il verse des avances et à quelle hauteur (art. 293 CC) ; l’atlas des cantons montre le montant maximal de l’avance. Pour les impôts, le parent qui reçoit les contributions d’entretien pour un enfant mineur placé sous son autorité parentale les déclare comme revenu, et celui qui les verse les déduit (art. 23, let. f, et art. 33, al. 1, let. c, LIFD).',
+        ],
+      },
+    ],
+    faq: [
+      {
+        frage: 'Nous ne sommes pas mariés. Le père a-t-il quand même droit aux deux semaines ?',
+        antwort:
+          'Oui, s’il reconnaît l’enfant à la naissance ou dans les six mois qui suivent et remplit les autres conditions (art. 16i LAPG, art. 260 CC). Les six mois pour prendre le congé courent toutefois dès la naissance, et non dès la reconnaissance : qui reconnaît l’enfant tard a moins de temps (art. 16j LAPG).',
+      },
+      {
+        frage: 'Qui reçoit l’allocation pour enfant lorsque les deux parents travaillent ?',
+        antwort:
+          'Une seule personne ; l’ordre est fixé dans la loi (art. 6 et 7 LAFam). Si les parents travaillent dans des cantons différents et que le canton de la deuxième personne prescrit un montant minimal plus élevé, celle-ci reçoit la différence (art. 7, al. 2, LAFam).',
+      },
+      {
+        frage: 'L’allocation de maternité prend-elle fin si je reprends le travail plus tôt ?',
+        antwort:
+          'Oui. Si la mère reprend une activité lucrative avant la fin des 98 jours, le droit prend fin (art. 16d LAPG).',
+      },
+      {
+        frage: 'Qu’en est-il si le nouveau-né doit rester longtemps à l’hôpital ?',
+        antwort:
+          'Si l’enfant reste à l’hôpital sans interruption pendant au moins deux semaines immédiatement après la naissance, l’allocation est prolongée de la durée du séjour hospitalier, de 56 jours au plus. La mère doit prouver qu’au moment de la naissance déjà, elle avait décidé de reprendre ensuite une activité lucrative (art. 16c, al. 3, LAPG).',
+      },
+      {
+        frage: 'Recevons-nous des allocations familiales si aucun de nous ne travaille ?',
+        antwort:
+          'Dans certains cas, oui : si le revenu imposable ne dépasse pas une limite et que vous ne touchez pas de prestations complémentaires. La caisse de compensation compétente est celle du canton de domicile (art. 19 LAFam).',
+      },
+    ],
+    quellen: ['merkblattMutterschaft', 'merkblattAndererElternteil', 'merkblattAdoption', 'merkblattFamilienzulagen'],
   },
 ];
 

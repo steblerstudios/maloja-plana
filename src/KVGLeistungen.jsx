@@ -14,6 +14,7 @@ import { StatusForm } from './components/StatusForm.jsx';
 import { inDays } from './utils/helpers.js';
 import { betrag } from './utils/geld.js';
 import { AblaufLink } from './AblaufSchale.jsx';
+import { ErklaerseiteLink } from './components/ErklaerseiteLink.jsx';
 import { istBelegUebernehmbar } from './utils/offenePosten.js';
 import { heuteIso } from './utils/fristen.js';
 import { belegeImJahr } from './data/franchiseTacho.js';
@@ -1005,7 +1006,9 @@ export const KVGLeistungen = ({ palette, t, data, onUpdateData, initialTab, onNa
     quelle: React.createElement(React.Fragment, null,
       hinweisZeichen(), React.createElement(GlossarText, { palette, t }, t('kvg.disclaimer')),
       React.createElement('br'),
-      hinweisZeichen(), renderSource(t('kvg.source'), null, t), ' · v' + KVG_DATA_VERSION),
+      hinweisZeichen(), renderSource(t('kvg.source'), null, t), ' · v' + KVG_DATA_VERSION,
+      // Gesundheit (06.12.2026): zur Erklärseite «Krank oder verunfallt», in allen drei Reitern.
+      React.createElement(ErklaerseiteLink, { palette, t, view: 'kvg' })),
     ...teile,
   }, weiteres || null);
 

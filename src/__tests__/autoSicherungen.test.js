@@ -48,6 +48,16 @@ describe('AutoSicherungen', () => {
     expect(aufruf).toBeGreaterThan(ja);
   });
 
+  it('nach gelungenem Zurückholen bleiben die Knöpfe bis zum Neuladen gesperrt (Vortor 06.12.2026)', () => {
+    // Ein zweites Zurückholen würde die Kopie vor dem Wiederherstellen überschreiben.
+    const src = quelle('../components/AutoSicherungen.jsx');
+    const weg = src.slice(src.indexOf('const zurueckholen'), src.indexOf('const hinweis'));
+    const erfolg = weg.slice(weg.indexOf('if (ergebnis.success)'), weg.indexOf('} else {'));
+    expect(erfolg).toContain('window.location.reload()');
+    expect(erfolg).not.toContain('setLaeuft(false)');
+    expect(weg.slice(weg.indexOf('} else {'))).toContain('setLaeuft(false)');
+  });
+
   it('jeder neue Knopf und Titel setzt seine Farbe selbst (Dunkelmodus)', () => {
     const src = quelle('../components/AutoSicherungen.jsx');
     expect(src).toMatch(/'h3', \{ style: \{[^}]*color: palette\.text/);

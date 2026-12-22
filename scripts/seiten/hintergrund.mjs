@@ -11,5 +11,13 @@ import { KRANKENKASSE } from './krankenkasse.mjs';
 import { KANTONE_IM_VERGLEICH } from './kantone-im-vergleich.mjs';
 import { POLITSYSTEM } from './politsystem.mjs';
 import { KANTONSATLAS } from './kantonsatlas.mjs';
+// 08.12.2026: Umziehen in der Schweiz (Entscheide Stebler Studios 07./08.12.2026). Eigene Prüfungen: umziehenSeite.test.js.
+import { UMZIEHEN } from './umziehen.mjs';
 
-export const HINTERGRUND = [KRANKENKASSE, KANTONE_IM_VERGLEICH, POLITSYSTEM, KANTONSATLAS];
+// 07.12.2026: Wenn jemand stirbt (Entscheid Stebler Studios 06.12.2026). Eigene Prüfungen: todesfallSeite.test.js.
+import { TODESFALL } from './todesfall.mjs';
+
+// 07.12.2026: Vorsorgeauftrag und Patientenverfügung (Bau-Ja Stebler Studios 07.12.2026). Eigene Prüfungen: vorsorgeauftragSeite.test.js.
+import { VORSORGEAUFTRAG } from './vorsorgeauftrag.mjs';
+
+export const HINTERGRUND = [KRANKENKASSE, KANTONE_IM_VERGLEICH, POLITSYSTEM, KANTONSATLAS, TODESFALL, VORSORGEAUFTRAG, UMZIEHEN];
