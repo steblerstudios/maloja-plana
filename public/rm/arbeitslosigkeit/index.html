@@ -225,6 +225,8 @@
     /* Kantonsliste auf der Hauptseite: zweispaltig, solange Platz ist (24 Einträge). */
     ul.kantone{ columns:2; column-gap:32px }
     ul.kantone li{ break-inside:avoid }
+    /* Eigenständige Linkliste: 44 px Zielhöhe (a11y-Prüfung 29.11.2026, Hauptseite und Kantonsatlas). */
+    ul.kantone a{ display:inline-flex; align-items:center; min-height:44px }
     @media (max-width:600px){ h1{ font-size:28px } .vorspann{ font-size:16px } h2{ font-size:19px; margin-top:32px }
       .karte{ padding:24px } ul.kantone{ columns:1 } }
   </style>
@@ -300,6 +302,8 @@
       <h2>Funtaunas e calculaturs</h2>
       <ul>
           <li><a href="https://www.arbeit.swiss/de" rel="noopener">arbeit.swiss, assicuranza cunter la dischoccupaziun e intermediaziun publica da lavur</a> <span class="leise">(disponibel mo per tudestg)</span></li>
+          <li><a href="https://www.fedlex.admin.ch/eli/cc/1982/2184_2184_2184/de" rel="noopener">AVIG, Arbeitslosenversicherungsgesetz (CS 837.0)</a> <span class="leise">(disponibel mo per tudestg)</span></li>
+          <li><a href="https://www.fedlex.admin.ch/eli/cc/1983/1205_1205_1205/de" rel="noopener">AVIV, Arbeitslosenversicherungsverordnung (CS 837.02)</a> <span class="leise">(disponibel mo per tudestg)</span></li>
       </ul>
       <p class="leise">Maloja Plana n’ha nagina relaziun cun quests posts. Il link na munta ni collavuraziun ni approvaziun. Betg tuts èn autoritads — la SKOS per exempel è ina associaziun professiunala, sias directivas èn recumandaziuns.</p>
 
@@ -313,6 +317,10 @@
           <li><a href="/rm/steuern/">Taglias</a></li>
           <li><a href="/rm/ergaenzungsleistungen/">Prestaziuns cumplementaras</a></li>
           <li><a href="/rm/ahv-pensionierung/">AVS e pensiun</a></li>
+          <li><a href="/rm/drei-saeulen/">Las trais pitgas</a></li>
+          <li><a href="/rm/krank-oder-verunfallt/">Malsaun u accidentà</a></li>
+          <li><a href="/rm/schulden/">Debits e scussiun</a></li>
+          <li><a href="/rm/familie/">Uffants e daners</a></li>
           <li><a href="/rm/rechtliches/">Impressum, protecziun da datas e exclusiun da responsabladad</a></li>
       </ul>
     </main>

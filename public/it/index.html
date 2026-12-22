@@ -158,6 +158,8 @@
     /* Kantonsliste auf der Hauptseite: zweispaltig, solange Platz ist (24 Einträge). */
     ul.kantone{ columns:2; column-gap:32px }
     ul.kantone li{ break-inside:avoid }
+    /* Eigenständige Linkliste: 44 px Zielhöhe (a11y-Prüfung 29.11.2026, Hauptseite und Kantonsatlas). */
+    ul.kantone a{ display:inline-flex; align-items:center; min-height:44px }
     @media (max-width:600px){ h1{ font-size:28px } .vorspann{ font-size:16px } h2{ font-size:19px; margin-top:32px }
       .karte{ padding:24px } ul.kantone{ columns:1 } }
   </style>
@@ -188,6 +190,10 @@
           <li><a href="/it/ergaenzungsleistungen/">Prestazioni complementari</a><span>Quando entrano in considerazione le prestazioni complementari (PC), come vengono calcolate e perché non sono aiuto sociale. Un inquadramento senza cifre.</span></li>
           <li><a href="/it/arbeitslosigkeit/">Disoccupazione</a><span>Chi ha diritto all’indennità di disoccupazione, perché l’iscrizione all’URC conta fin dall’inizio e che cosa viene dopo l’esaurimento del diritto. Senza cifre.</span></li>
           <li><a href="/it/ahv-pensionierung/">AVS e pensionamento</a><span>Come interagiscono i tre pilastri, che cosa determina la rendita AVS, perché bisogna richiederla e che cosa significano anticipo e rinvio. Senza cifre.</span></li>
+          <li><a href="/it/drei-saeulen/">I tre pilastri</a><span>Come interagiscono AVS, cassa pensioni e pilastro 3a, che cosa succede al denaro quando si cambia lavoro e che cosa deve fare personalmente. Senza importi.</span></li>
+          <li><a href="/it/krank-oder-verunfallt/">Malattia o infortunio</a><span>Quando paga l’assicurazione contro gli infortuni e quando la cassa malati, che cosa succede con il salario e che cosa fa l’AI quando la situazione si prolunga.</span></li>
+          <li><a href="/it/schulden/">Debiti ed esecuzione</a><span>Che cosa significa un sollecito, che cos’è un precetto esecutivo, quale termine conta, che cosa resta in caso di pignoramento e dove trovare aiuto. Un inquadramento pacato senza importi.</span></li>
+          <li><a href="/it/familie/">Figli e denaro</a><span>Quali assegni e indennità esistono intorno a un figlio, chi li richiede e che cosa vale se il mantenimento non viene pagato.</span></li>
       </ul>
 
       <div class="karte">

@@ -233,6 +233,8 @@
     /* Kantonsliste auf der Hauptseite: zweispaltig, solange Platz ist (24 Einträge). */
     ul.kantone{ columns:2; column-gap:32px }
     ul.kantone li{ break-inside:avoid }
+    /* Eigenständige Linkliste: 44 px Zielhöhe (a11y-Prüfung 29.11.2026, Hauptseite und Kantonsatlas). */
+    ul.kantone a{ display:inline-flex; align-items:center; min-height:44px }
     @media (max-width:600px){ h1{ font-size:28px } .vorspann{ font-size:16px } h2{ font-size:19px; margin-top:32px }
       .karte{ padding:24px } ul.kantone{ columns:1 } }
   </style>
@@ -318,6 +320,10 @@
           <li><a href="/it/ergaenzungsleistungen/">Prestazioni complementari</a></li>
           <li><a href="/it/arbeitslosigkeit/">Disoccupazione</a></li>
           <li><a href="/it/ahv-pensionierung/">AVS e pensionamento</a></li>
+          <li><a href="/it/drei-saeulen/">I tre pilastri</a></li>
+          <li><a href="/it/krank-oder-verunfallt/">Malattia o infortunio</a></li>
+          <li><a href="/it/schulden/">Debiti ed esecuzione</a></li>
+          <li><a href="/it/familie/">Figli e denaro</a></li>
           <li><a href="/it/rechtliches/">Impressum, protezione dei dati ed esclusione di responsabilità</a></li>
       </ul>
     </main>
