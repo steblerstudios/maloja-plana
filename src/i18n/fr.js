@@ -966,6 +966,7 @@ export default {
     stelleOhneKanton: 'Le canton de domicile n’est pas encore saisi dans Maloja. L’organe compétent figure dans le répertoire de l’AVS/AI.',
     verzeichnis: 'Répertoire des organes PC cantonaux',
     einreichen: {
+      beides: 'Le formulaire rempli peut être remis à l’organe ci-dessus ou à l’agence AVS de la commune de domicile.',
       agenceRegionale: 'Le formulaire rempli est à déposer auprès de l’agence régionale AVS du lieu de domicile ; c’est ce qu’indique la page de l’organe.',
       agence: 'Dans le canton de Vaud, le formulaire est à déposer auprès de l’agence d’assurances sociales de la région de domicile.',
       zweigstelle: 'Le formulaire rempli est à remettre à l’agence AVS de la commune de domicile ; c’est ce qu’indique le formulaire du canton.', regel: 'En règle générale, le formulaire est à remettre à l’agence AVS du lieu de domicile (mémento AVS/AI 5.01). Le formulaire indique où exactement.',

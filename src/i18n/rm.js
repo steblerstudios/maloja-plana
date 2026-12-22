@@ -1229,6 +1229,7 @@ export default {
     stelleOhneKanton: 'Il chantun da domicil n’è anc betg endatà en Maloja. Il post cumpetent stat en il register da l’AVS/AI.',
     verzeichnis: 'Register dals posts chantunals da prestaziuns supplementaras',
     einreichen: {
+      beides: 'Il formular emplenì po ir al post survart u a l’agentura AVS da la vischnanca da domicil.',
       agenceRegionale: 'Il formular emplenì va a l’agentura regiunala AVS al lieu da domicil; uschia stat quai sin la pagina dal post.',
       agence: 'En il chantun Vad va il formular a l’Agence d’assurances sociales da la regiun da domicil.',
       zweigstelle: 'Il formular emplenì va a l’agentura AVS da la vischnanca da domicil; uschia stat quai en il formular dal chantun.', regel: 'Per regla va il formular a l’agentura AVS al lieu da domicil (fegl d’infurmaziun AVS/AI 5.01). Nua exactamain, stat en il formular.',

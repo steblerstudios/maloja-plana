@@ -966,6 +966,7 @@ export default {
     stelleOhneKanton: 'The canton of residence is not yet entered in Maloja. The responsible office is listed in the AHV/IV directory.',
     verzeichnis: 'Directory of cantonal supplementary benefits offices',
     einreichen: {
+      beides: 'The completed form can go to the office above or to the AHV branch office of the municipality of residence.',
       agenceRegionale: 'The completed form goes to the regional AHV agency at the place of residence; this is stated on the office’s page.',
       agence: 'In the canton of Vaud, the form goes to the Agence d’assurances sociales of the region of residence.',
       zweigstelle: 'The completed form goes to the AHV branch office of the municipality of residence; this is stated in the canton’s form.', regel: 'As a rule, the form goes to the AHV branch office at the place of residence (AHV/IV leaflet 5.01). The form states exactly where.',

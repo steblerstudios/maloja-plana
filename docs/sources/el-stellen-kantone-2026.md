@@ -46,11 +46,23 @@ Vorbereitungsblatt EL (Punkt A, `docs/entscheide/weplus-luecken-2026-12.md`).
       Formular an. Dieses kann auch bei der AHV-Zweigstelle der Wohngemeinde bezogen werden.» → `null`
     - UR, Formular (als Bild gelesen): «… können Sie bei der Sozialversicherungsstelle Uri Ergänzungsleistungen
       (EL) beantragen.», Anschrift an die Stelle → `null`
-    - **Weiter offen, `einreichen: 'regel'`:** AG (Seite nennt die «SVA-Gemeindezweigstelle Ihres Wohnortes»
-      nur für Beratung und Unterstützung; das Formular erscheint nur per Skript), AI (Formular ohne Satz zum
-      Einreichungsort), AR und GL (nur Online-Formular auf finfo), NW (Formular mit Teil «Bericht der
-      Gemeindezweigstelle», aber ohne Satz), SZ (Formular und «EL-Doku» ohne Satz). Dort zeigt das Blatt die Regel
-      aus Merkblatt 5.01 und sagt, dass das Formular den Ort nennt.
+  - **Zweiter Nachtrag 22.12.2026 (die letzten 6):**
+    - AG, Seite «Ergänzungsleistungen (EL) anmelden» der SVA (jaehrliche-el-0): «Die Anmeldung per Post ist
+      weiterhin möglich. Diese reichen Sie bei der SVA-Gemeindezweigstelle Ihres Wohnortes ein.»; Formular
+      (Anmeldung Ergaenzungsleistungen_2.pdf): «Die Anmeldung ist bei der Gemeindezweigstelle SVA der
+      Wohnsitzgemeinde einzureichen» → `zweigstelle`. Die Seite ist seither als `seite` verlinkt (curl 200, Titel
+      «Ergänzungsleistungen (EL) anmelden | SVA Aargau»).
+    - AR, Online-Formular der SOVAR (finfo, Orbeon, per POST abgerufen): «Die Anmeldung ist bei der AHV-Zweigstelle
+      der Wohnsitzgemeinde einzureichen.» → `zweigstelle` (verlinkt bleibt die Seite der SOVAR, s. finfo oben).
+    - NW, «EL-Bericht 2023» der Ausgleichskasse Nidwalden: «Die Anmeldung ist direkt an die Ausgleichskasse
+      Nidwalden zu richten.» → `null`
+    - SZ, Formular an «Ausgleichskasse/IV-Stelle Schwyz, Postfach 53, 6431 Schwyz» adressiert; Vollzugsverordnung
+      SRSZ 362.211 § 26a Abs. 2 (Übergangsbestimmung zur Teilrevision vom 10.12.2025): die Zweigstellen «nehmen die
+      Anmeldungen zum Bezug von Ergänzungsleistungen entgegen» → `beides` (beide Wege). Übergangsbestimmung:
+      bei der nächsten Prüfung nachlesen.
+    - **Weiter offen, `einreichen: 'regel'`:** AI (Formular ohne Satz zum Einreichungsort, Seite ebenso) und GL
+      (Online-Formular, Seite, EG ELG und KELV GS VIII D/13/1 und /13/2 ohne Satz dazu). Dort zeigt das Blatt die
+      Regel aus Merkblatt 5.01 und sagt, dass das Formular den Ort nennt.
 - **VD:** Seite der Caisse cantonale vaudoise: «la demande … doit obligatoirement être déposée
   auprès de l'agence d'assurances sociales de votre région de domicile».
 - **VS:** Formular der Caisse AVS du Valais, erste Seite: «Ce formulaire doit être présenté ou envoyé par

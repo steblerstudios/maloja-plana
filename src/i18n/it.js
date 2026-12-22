@@ -966,6 +966,7 @@ export default {
     stelleOhneKanton: 'Il Cantone di domicilio non è ancora inserito in Maloja. L’organo competente figura nell’elenco dell’AVS/AI.',
     verzeichnis: 'Elenco degli organi PC cantonali',
     einreichen: {
+      beides: 'Il modulo compilato può andare all’organo indicato sopra o all’agenzia AVS del Comune di domicilio.',
       agenceRegionale: 'Il modulo compilato va all’agenzia regionale AVS del luogo di domicilio; lo indica la pagina dell’organo.',
       agence: 'Nel Cantone di Vaud il modulo va all’Agence d’assurances sociales della regione di domicilio.',
       zweigstelle: 'Il modulo compilato va all’agenzia AVS del Comune di domicilio; lo indica il modulo del Cantone.', regel: 'Di regola il modulo va all’agenzia AVS del luogo di domicilio (promemoria AVS/AI 5.01). Il modulo indica dove esattamente.',

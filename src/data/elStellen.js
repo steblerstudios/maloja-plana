@@ -21,24 +21,26 @@
 //             Kantone «bei der Stelle selbst», das stimmte nicht). Merkblatt 5.01, Ziffer 20: «Das Gesuch um EL
 //             müssen Sie in der Regel bei der AHV-Zweigstelle am Wohnort einreichen.»
 //             null          bei der Stelle selbst: BS, GE (Merkblatt 5.02, Ausnahmen), die Städte Zürich und
-//                           Winterthur, dazu FR, OW, SG, SH, UR (Formular oder Seite der Stelle, Nachtrag 22.12.2026)
+//                           Winterthur, dazu FR, NW, OW, SG, SH, UR (Formular, Seite oder Bericht der Stelle, 22.12.2026)
 //             'zweigstelle' AHV-Zweigstelle der Wohngemeinde, ausdrücklich im Formular bzw. auf der Seite:
-//                           BE, BL, GR, JU, LU, SO, TG, TI, VS, ZG (Wortlaut in docs/sources/el-stellen-kantone-2026.md)
+//                           AG, AR, BE, BL, GR, JU, LU, SO, TG, TI, VS, ZG (Wortlaut in docs/sources/el-stellen-kantone-2026.md)
+//             'beides'      SZ: Formular an die Ausgleichskasse adressiert; Vollzugsverordnung SRSZ 362.211 § 26a Abs. 2
+//                           (Übergangsbestimmung, Teilrevision 10.12.2025): auch die Zweigstellen nehmen Anmeldungen entgegen
 //             'agence'      VD: Agence d'assurances sociales der Wohnregion (Seite und Formular der Caisse vaudoise)
 //             'agenceRegionale' NE: agence régionale AVS am Wohnort (Seite und Anleitung der Caisse AVS NE)
 //             'gemeinde'    ZH ohne Stadt Zürich/Winterthur: Stelle der Wohngemeinde oder SVA Zürich (zh.ch)
-//             'regel'       AG, AI, AR, GL, NW, SZ: weder im Formular noch auf der Seite ausdrücklich gefunden
-//                           (22.12.2026), darum die Regel aus Merkblatt 5.01 mit dem Hinweis, dass das Formular den
-//                           Ort nennt
+//             'regel'       AI, GL: weder im Formular noch auf der Seite noch (GL) im kantonalen EL-Recht ausdrücklich
+//                           gefunden (22.12.2026), darum die Regel aus Merkblatt 5.01 mit dem Hinweis, dass das Formular
+//                           den Ort nennt
 //
 // Prüfdatum je Kanton in EL_STELLEN_GEPRUEFT (curl: Status 200, Titel bzw. PDF gelesen; Gegenprobe
 // mit erfundenem Pfad je Domain-Typ). Stand der Seiten ändert sich ohne Ankündigung: vor jedem
 // Release mit `link-checker` prüfen.
 
 export const EL_STELLEN = {
-  AG: { name: 'SVA Aargau', telefon: '062 836 81 81', seite: 'https://www.sva-aargau.ch/anmeldung-el', formular: null, sprache: 'de', einreichen: 'regel' },
+  AG: { name: 'SVA Aargau', telefon: '062 836 81 81', seite: 'https://www.sva-aargau.ch/private/ihre-private-situation/finanzielle-unterstuetzung/ergaenzungsleistungen/jaehrliche-el-0', formular: null, sprache: 'de', einreichen: 'zweigstelle' },
   AI: { name: 'Ausgleichskasse Appenzell Innerrhoden', telefon: '071 788 18 30', seite: 'https://www.akai.ch/formulare/ergaenzungsleistungen', formular: null, sprache: 'de', einreichen: 'regel' },
-  AR: { name: 'Sozialversicherungen Appenzell Ausserrhoden', telefon: '071 354 51 51', seite: 'https://www.sovar.ch/online-services/formulare/erg%C3%A4nzungsleistungen-el', formular: null, sprache: 'de', einreichen: 'regel' },
+  AR: { name: 'Sozialversicherungen Appenzell Ausserrhoden', telefon: '071 354 51 51', seite: 'https://www.sovar.ch/online-services/formulare/erg%C3%A4nzungsleistungen-el', formular: null, sprache: 'de', einreichen: 'zweigstelle' },
   BE: { name: 'Ausgleichskasse des Kantons Bern', telefon: '031 379 79 79', seite: 'https://www.akbern.ch/de/Versicherungen/EL/Erganzungsleistungen/Ergaenzungsleistungen.html', formular: 'https://www.akbern.ch/Htdocs/Files/v/5984.pdf', sprache: 'de', einreichen: 'zweigstelle' },
   BL: { name: 'SVA Basel-Landschaft', telefon: '061 425 25 25', seite: 'https://www.sva-bl.ch/de/ausgleichskasse/ergaenzungsleistungen-zur-ahv/iv-el/jaehrliche-ergaenzungsleistungen-el', formular: 'https://www.sva-bl.ch/fileadmin/user_upload/formulare_merkblaetter/AK/EL/EL_Anmeldung_zum_Bezug_einer_Ergaenzungsleistung_zur_AHV-_oder_IV-Rente.pdf', sprache: 'de', einreichen: 'zweigstelle' },
   BS: { name: 'Amt für Sozialbeiträge Basel-Stadt', telefon: '061 267 86 66', seite: 'https://www.bs.ch/themen/finanzielle-hilfe/leistungen/ergaenzungsleistungen/ergaenzungsleistungen-beantragen', formular: 'https://ktbs.jaxforms.com/formservice/form/KTBS-WSU-GD/ASB_antrag_ergaenzungsleistung', sprache: 'de', einreichen: null },
@@ -51,12 +53,12 @@ export const EL_STELLEN = {
   // NE: Die Seite führt eine Anleitung «Préparer votre demande, pas à pas», ein Anmeldeformular liess
   // sich ohne Skript nicht finden (21.12.2026). Darum nur die Seite.
   NE: { name: 'Ausgleichskasse des Kantons Neuenburg', telefon: '032 889 65 01', seite: 'https://www.caisseavsne.ch/fr/Assurances/PC/Prestations-complementaires/Prestations-complementaires.html', formular: null, sprache: 'fr', einreichen: 'agenceRegionale' },
-  NW: { name: 'Ausgleichskasse Nidwalden', telefon: '041 618 51 00', seite: 'https://www.aknw.ch/online-services/formulare/erg%C3%A4nzungsleistungen-el', formular: 'https://www.aknw.ch/uploads/PDF-Formulare-Merkbl%C3%A4tter/Leistungen/EL-Anmeldung.pdf', sprache: 'de', einreichen: 'regel' },
+  NW: { name: 'Ausgleichskasse Nidwalden', telefon: '041 618 51 00', seite: 'https://www.aknw.ch/online-services/formulare/erg%C3%A4nzungsleistungen-el', formular: 'https://www.aknw.ch/uploads/PDF-Formulare-Merkbl%C3%A4tter/Leistungen/EL-Anmeldung.pdf', sprache: 'de', einreichen: null },
   OW: { name: 'Ausgleichskasse IV-Stelle Obwalden', telefon: '041 666 27 50', seite: 'https://www.akow.ch/online-services/formulare/formulare-ergaenzungsleistungen', formular: 'https://www.akow.ch/uploads/PDF-Formulare-Merkblaetter/EL/Ergaenzungsleistungen_AHV_IV_Anmeldung_mitCheckliste-2.pdf', sprache: 'de', einreichen: null },
   SG: { name: 'SVA St.Gallen', telefon: '071 282 66 33', seite: 'https://www.svasg.ch/online-schalter/formulare/produkte/el.php', formular: 'https://www.svasg.ch/online-schalter/formulare/aforms/el-anmeldung.php', sprache: 'de', einreichen: null },
   SH: { name: 'SVA Schaffhausen', telefon: '052 632 61 11', seite: 'https://www.svash.ch/el/anmeldung/', formular: 'https://svash.ch/wp-content/uploads/el01.pdf', sprache: 'de', einreichen: null },
   SO: { name: 'Ausgleichskasse des Kantons Solothurn', telefon: '032 686 22 00', seite: 'https://www.akso.ch/online-services/formulare/ergaenzungsleistungen-el', formular: 'https://www.akso.ch/uploads/PDF-Formulare-AKSO/EL/EL-Anmeldungs-und-Revisionsformular.pdf', sprache: 'de', einreichen: 'zweigstelle' },
-  SZ: { name: 'SVA Schwyz', telefon: '041 819 04 25', seite: 'https://www.sva-sz.ch/online-services/formulare/erg%C3%A4nzungsleistungen-el', formular: 'https://www.sva-sz.ch/uploads/Anmeldung_Ergaenzungsleistungen_SVA.pdf', sprache: 'de', einreichen: 'regel' },
+  SZ: { name: 'SVA Schwyz', telefon: '041 819 04 25', seite: 'https://www.sva-sz.ch/online-services/formulare/erg%C3%A4nzungsleistungen-el', formular: 'https://www.sva-sz.ch/uploads/Anmeldung_Ergaenzungsleistungen_SVA.pdf', sprache: 'de', einreichen: 'beides' },
   TG: { name: 'Sozialversicherungszentrum Thurgau', telefon: '058 225 75 75', seite: 'https://www.svztg.ch/dienstleistungen/ergaenzungsleistungen-el/ergaenzungsleistung-el', formular: 'https://www.svztg.ch/files/media/downloads/EL/Anmeldung%20f%C3%BCr%20Erg%C3%A4nzungsleistungen_V_06.2026.pdf', sprache: 'de', einreichen: 'zweigstelle' },
   TI: { name: 'Istituto delle assicurazioni sociali', telefon: '091 821 91 11', seite: 'https://www4.ti.ch/dss/ias/prestazioni-e-contributi/scheda/p/s/dettaglio/prestazioni-complementari-allavs-e-allai-1/prestazioni-complementari-come-fare-richiesta', formular: 'https://www4.ti.ch/fileadmin/DSS/IAS/pdf/formulari/Richiesta_PC/Formulario_domanda_di_PC_02.pdf', sprache: 'it', einreichen: 'zweigstelle' },
   UR: { name: 'Sozialversicherungsstelle Uri', telefon: '041 874 50 10', seite: 'https://www.svsuri.ch/online-services/formulare/erg%C3%A4nzungsleistungen-el', formular: 'https://www.svsuri.ch/uploads/PDF-Formulare-Merkbl%C3%A4tter/Leistungen/Sozialversicherungsstelle_Uri_EL_Anmeldung_v3.pdf', sprache: 'de', einreichen: null },
