@@ -2283,6 +2283,7 @@ export default {
   erklaerseite: {
     link: 'Comment cela fonctionne, expliqué en détail (en allemand)',
     karte: 'Et dans les autres cantons ? Voir la carte (en allemand)',
+    kantonsseite: 'Réduction des primes dans ce canton : {kanton}. Faut-il une demande ? (en allemand)',
     zumVerstehen: 'Pour comprendre (pages en allemand)',
     aufDerKarte: 'Sur la carte (en allemand)',
     mehrDazu: 'En savoir plus (en allemand) :',

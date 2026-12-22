@@ -2283,6 +2283,7 @@ export default {
   erklaerseite: {
     link: 'How this works, explained in full (in German)',
     karte: 'How is it in other cantons? See the map (in German)',
+    kantonsseite: 'Premium reduction in this canton: {kanton}. Is an application needed? (in German)',
     zumVerstehen: 'To understand (pages in German)',
     aufDerKarte: 'On the map (in German)',
     mehrDazu: 'More on this (in German):',
