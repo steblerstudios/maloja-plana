@@ -7,9 +7,9 @@ Plan: `docs/entscheide/weplus-luecken-2026-12.md` (Zweig `claude/weplus-luecken`
 | Teil | Stand | Ort |
 |---|---|---|
 | 4 Nebenbefund geteilte Betreuungsgutschrift | gebaut, Entwurfs-PR #968 | Zweig `claude/betreuungsgutschrift-geteilt` |
-| 3 OR 329i im Pflege-Ablauf | gebaut, geprüft | Zweig `claude/pflege-uebergang` |
-| 1 «Wer übernimmt, wenn ich ausfalle?» | Varianten vorgelegt, wartet auf «bauen» | – |
-| 2 Erinnerung Betreuungsgutschrift | Varianten vorgelegt, wartet auf «bauen» | – |
+| 3 OR 329i im Pflege-Ablauf | gebaut, geprüft, Entwurfs-PR #972 | Zweig `claude/pflege-uebergang` |
+| 1 «Wer übernimmt, wenn ich ausfalle?» | gebaut (A), geprüft, Entwurfs-PR #972 | Zweig `claude/pflege-uebergang` |
+| 2 Erinnerung Betreuungsgutschrift | gebaut (a), geprüft, Entwurfs-PR #972 | Zweig `claude/pflege-uebergang` |
 
 ## Quellen, auf Fedlex im Browser gelesen 21.12.2026
 
@@ -44,3 +44,10 @@ muss so heissen.
   **A**, fünfte Zeile unter «Ihre Notfall-Unterlagen» im Kapitel Gesundheit, eigene Seite mit Formular und Druck;
   Weg aus dem Pflege-Ablauf Schritt 6. «Ja, A und a bauen».
 - [x] **Erinnerung:** Sophie 21.12.2026: **a**, jährlich im Januar, als Vorschlag beschriftet, nicht als Frist.
+
+## Stand 22.12.2026, früh
+
+- #968 und #972 als Entwurf offen, CI grün. Merge und Deploy: Sophie.
+- Offen für später: «Was zusammenkommt» (pflegeUebersicht.js) teilt bei mitbetreuendem Ehepartner wie der
+  Vorsorge-Rechner vor #968; KSBGS-Nummer 318.104.01 und Rz 2003 am PDF prüfen; rm gegenlesen; Hellmodus der
+  neuen Seite im Browser ansehen.
