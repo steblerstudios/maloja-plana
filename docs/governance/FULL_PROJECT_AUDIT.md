@@ -1,5 +1,11 @@
 # Maloja Plana / Ordnung-Ruhe — Full Project Audit
 
+> ⚠️ **Überholt — Historie (vermerkt 22.12.2026, Portfolio-Prüfung).** Dieses Dokument stammt aus der Frühphase.
+> Die verlinkten Roadmap-Dateien (`OPEN_GAPS_USER_STORIES.md`, `SPRINT_PLAN.md`, `EXECUTIVE_DASHBOARD.md`,
+> `PHASE_1_MASTER.md`, `PHASE_2_BLUEPRINT.md`, `agents/AGENT_ARCHITECTURE.md`) gibt es im Repo nicht; die Links führen ins Leere.
+> Verbindlich für den heutigen Stand: `SESSION_START.md` und `maloja plana/stand.md`. Inhalt unten unverändert.
+
+
 > **IP Strategy, Security Review, Compliance Audit, Governance Assessment**  
 > **Stand:** 2026-05-17 | **Version:** 1.0.0  
 > **Autor:** Stebler Studios | **Status:** Audit-Ready Draft

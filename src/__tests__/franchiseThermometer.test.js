@@ -63,7 +63,8 @@ describe('FranchiseThermometer · ein Bauteil, drei Grössen', () => {
   it('in der Farbe des Lebensbereichs Gesundheit (Hagebutte), wie das Drittel-Haus in der Wohnen-Farbe', () => {
     const p = { sky: '#111111', border: '#222222', text: '#333333', mid: '#444444', bg: '#FAFAF8' };
     const html = renderToStaticMarkup(React.createElement(FranchiseThermometer, { palette: p, stand: berechneFranchise(1500, 420), groesse: 'klein' }));
-    expect(html).toContain('#C67A4A');
+    // Füllung im Hellmodus = Flächenton lightDeep der Hagebutte (WCAG 1.4.11, 22.12.2026), nicht die hellere Identitätsfarbe #C67A4A.
+    expect(html).toContain('#B46839');
     expect(html).not.toContain('#111111');
   });
 
