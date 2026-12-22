@@ -27,7 +27,8 @@ const GESUNDHEIT = {
   // Listen der Karteikarten (19.11.2026) und des Wochenblisters (20.11.2026): Diagnosen, Behandelnde und Medikamente
   // verraten Gesundheit wie die Felder daneben.
   // Das Fiebertagebuch (20.11.2026) hält Temperaturen und Symptome fest: ebenso eine Gesundheitsangabe.
-  notfall: ['bloodType', 'allergies', 'medications', 'chronicDiseases', 'impfungen', 'chronicDiseasesList', 'doctorsList', 'medicationsList', 'fiebertagebuch'],
+  // Das Vertretungsblatt (21.12.2026) beschreibt, was die betreute Person täglich braucht: ebenso.
+  notfall: ['vertretung', 'bloodType', 'allergies', 'medications', 'chronicDiseases', 'impfungen', 'chronicDiseasesList', 'doctorsList', 'medicationsList', 'fiebertagebuch'],
   // Ein IV-Rentenbetrag verrät den IV-Bezug wie das Feld daneben.
   finanzen: ['ivBezug', 'ivRente'],
   versicherungen: ['kkBelege'],

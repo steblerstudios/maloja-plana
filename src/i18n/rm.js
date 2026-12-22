@@ -527,15 +527,44 @@ export default {
     step4Link: 'Guardar la survista dals debits',
     footerNote: 'Il led dovra temp, e la gronda part dals pass pon spetgar. In post da cussegliaziun u l’interpresa da pompas funebras gida a mantegnair la survista. Quai è orientaziun, betg cussegl giuridic.',
   },
+  // rm ungeprüft F5 (ganzer Block vertretung)
+  vertretung: {
+    title: 'Tgi surpiglia, sche jau na poss betg pli?',
+    intro: { sie: 'Per persunas che tgiran insatgi. Sche Vus na pudessas ina giada betg pli, stat qua, tgi che Vus tgirais, tge ch’è necessari mintga di e tgi ch’ins po clamar. Stampar e metter là, nua che persunas da confidenza al chattan.', du: 'Per persunas che tgiran insatgi. Sche ti na pudessas ina giada betg pli, stat qua, tgi che ti tgiras, tge ch’è necessari mintga di e tgi ch’ins po clamar. Stampar e metter là, nua che persunas da confidenza al chattan.' },
+    vorlaeufig: 'En l’exempel e cun empruvar na vegn nagut memorisà.',
+    betreute: { titel: 'Tgi che jau tgir', satz: 'Num, relaziun e nua che la persuna abita.', dazu: 'Ulteriura persuna', zeile: 'Persuna tgirada {n}' },
+    taeglich: { titel: 'Tge ch’è necessari mintga di', satz: 'Medicaments ed uras, mangiar, termins, disas, tge che fa bain a la persuna. Cun agens pleds.', label: 'Tge ch’insatgi sto savair' },
+    einspringen: { titel: 'Tgi che surpiglia', satz: 'Confamigliars, vischinanza, Spitex, pratica dal medi. Cun numer da telefon e per tge.', dazu: 'Ulteriura persuna u ulteriur post', zeile: 'Tgi che surpiglia, endataziun {n}' },
+    unterlagen: { titel: 'Nua che las documentaziuns èn', satz: 'Plan da medicaments, clavs, carta d’assicuranza, disposiziuns.', label: 'Lieu e remartgas' },
+    feld: { name: 'Num', beziehung: 'Relaziun', ort: 'Domicil', telefon: 'Numer da telefon', wofuer: 'Per tge' },
+    entfernen: 'Allontanar {name}',
+    drucken: 'Stampar il fegl',
+    druckSatz: 'Nagut na banduna l’apparat. Parts vidas cumparan sco lingias per emplenir a maun. Il fegl cuntegna indicaziuns davart la persuna tgirada e davart auters; il meglier discurrer cun els.',
+    druckLeer: 'Anc vid. Cun stampar resulta in fegl cun lingias per emplenir a maun.',
+    druckFehler: 'La fanestra da stampa n’ha betg pudì vegnir averta. Empruvai anc ina giada u permettai fanestras pop-up.',
+    druckVon: 'Emplenì da {name}',
+    druckStand: 'Stadi {datum}',
+    druckFuss: 'Fatg cun Maloja Plana. Las indicaziuns derivan da la persuna che tgira e n’èn betg controlladas. En cas d’urgenza: ambulanza 144.',
+    zumPflegeAblauf: 'Dapli davart «Tgirar confamigliars»',
+  },
   pflege: {
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-    quelle: 'Quellen: [[AHVG Art. 29septies|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de#art_29_septies]], [[EOG Art. 16n|https://www.fedlex.admin.ch/eli/cc/1952/1021_1046_1050/de#art_16_n]], [[OR Art. 329h|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_329_h]], [[IVG Art. 42ter|https://www.fedlex.admin.ch/eli/cc/1959/827_857_845/de#art_42_ter]], [[AHVG Art. 43bis|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de#art_43_bis]] (geprüft im September 2026 · Art. 42ter/43bis geprüft im Oktober 2026).',
+    quelle: 'Quellen: [[AHVG Art. 29septies|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de#art_29_septies]], [[EOG Art. 16n|https://www.fedlex.admin.ch/eli/cc/1952/1021_1046_1050/de#art_16_n]], [[OR Art. 329h|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_329_h]], [[OR Art. 329i|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_329_i]], [[OR Art. 336c|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_336_c]], [[AHVV Art. 52i und 52l|https://www.fedlex.admin.ch/eli/cc/63/1185_1183_1185/de#art_52_l]], [[IVG Art. 42ter|https://www.fedlex.admin.ch/eli/cc/1959/827_857_845/de#art_42_ter]], [[AHVG Art. 43bis|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de#art_43_bis]] (geprüft im September 2026 · Art. 42ter/43bis geprüft im Oktober 2026 · OR Art. 329i/336c, AHVV Art. 52i/52l geprüft im Dezember 2026).',
     title: 'Tgirar confamigliars',
     intro: 'Tgira che vegn prestada en silenzi resta savens senza attenziun — malgrà che quai dat dretgs che blers na dumondan mai. Ina survista: bonificaziun da renta, indemnisaziun, sgravi.',
     step1Title: '1 · Bonificaziun d’assistenza da l’AVS',
     // TODO(rm): provisorisch — deutscher Rückfall nach Fachkorrektur, rm-Fassung fehlt (24.09.2026)
     step1Text: 'Eine Betreuungsgutschrift erhält, wer Verwandte betreut, die eine Hilflosenentschädigung (AHV, IV, Unfall- oder Militärversicherung) beziehen und leicht erreichbar sind — in der Regel höchstens 30 km oder eine Stunde entfernt. Verwandte sind die auf- und absteigende Linie, etwa Eltern, Grosseltern, Kinder und Enkel, sowie Geschwister; gleichgestellt sind Ehefrau oder Ehemann, eingetragene Partnerin oder eingetragener Partner, Schwiegereltern, Stiefkinder und eine Lebenspartnerin oder ein Lebenspartner nach fünf Jahren ununterbrochen im gemeinsamen Haushalt (AHVG Art. 29septies Abs. 1, ATSG Art. 13a). Die Gutschrift erhöht die spätere AHV-Rente, gleich hoch wie die Erziehungsgutschrift (AHVG Art. 29septies, AHVV Art. 52g). Jedes Jahr bei der Ausgleichskasse am Wohnsitz der betreuten Person anmelden; nach fünf Jahren verfällt der Anspruch für das betreffende Jahr.',
     step1Link: 'Endatar en il calculatur da prevenziun',
+    // rm ungeprüft F5
+    erinnerung: {
+      text: 'Annunzià vegn mintga giada l’onn passà (KSBGS cifra 2003). I na dat nagin termin fix: Ils 15 da schaner èn ina proposta da Maloja per la regurdientscha, nagin termin. Sch’in onn na vegn betg annunzià fin la fin dal tschintgavel onn chalendar suandant, na vegn la bunificaziun betg pli inscritta en il conto individual; per il 2026 pia fin ils 31.12.2031 (AHVG Art. 29septies al. 5).',
+      button: 'Termin «Annunziar la bunificaziun d’assistenza» en il chalender',
+      done: 'Notà en il chalender, mintg’onn ils 15 da schaner.',
+      kalender: 'Al chalender',
+      titel: 'Annunziar la bunificaziun d’assistenza per l’onn passà',
+      notiz: 'Tar la cassa da cumpensaziun chantunala al domicil da la persuna tgirada. Suttascrivan la persuna che tgira e la persuna tgirada u sia represchentanza legala; sche pliras persunas tgiran, annunzian ellas ensemen (AHVV Art. 52l). Proposta da Maloja, nagin termin legal.',
+    },
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
     stepLohnTitle: { sie: '2 · Laschar indemnisar Voss stgaffiment', du: '2 · Laschar indemnisar tes stgaffiment' },
     stepLohnText: 'Tgira è lavur — ed ella dastga vegnir indemnisada. Tschertas organisaziuns (datiers da la Spitex) engaschan confamigliars che tgiran e pajan in salari per ura. Qua ina stima grossa:',
@@ -556,6 +585,8 @@ export default {
     step2Title: '3 · Indemnisaziun d’assistenza (IPG)',
     // TODO(rm): provisorisch — Gegenlese (aus aktuellem de neu übertragen, vorher veraltet, 16.11.2026)
     step2Text: "Per tgirar in uffant grevamain malsaun u blessà datti in congedi d’assistenza pajà, indemnisà tras l’urden davart las indemnisaziuns per perdita da gudogn (IPG). Per in commember creschì da la famiglia u per la partenaria u il partenari da vita na datti nagina IPG, ma in congedi pajà da la patruna u dal patrun: il pli 3 dis per eveniment e 10 dis per onn (OR Art. 329h).",
+    // rm ungeprüft F5
+    step2Urlaub: "Congedi d’assistenza per in uffant: Tgi ch’ha dretg da questa indemnisaziun IPG ed è emploià po prender maximalmain 14 emnas congedi, entaifer 18 mais a partir da l’emprima indemnisaziun dal di. Sch’omadus geniturs èn emploiads, ha mintga genitur dretg da maximalmain set emnas; els pon repartir il congedi auter. El po vegnir prendì en ina giada u a dis; la patruna u il patrun sto vegnir infurmà immediatamain (DO art. 329i). Suenter il temp d’emprova na dastga la patruna u il patrun betg disdir il contract uschè ditg ch’il dretg da quest congedi exista, maximalmain durant sis mais a partir dal cumenzament dals 18 mais (DO art. 336c al. 1 lit. cquater).",
     step2Link: 'Vesair l’indemnisaziun per perdita da gudogn (IPG)',
     step3Title: '4 · Indemnisaziun d’impotenza da la persuna tgirada',
     step3Text: 'Sche la persuna tgirada dovra regularmain agid en il mintgadi, po ella avair dretg ad ina indemnisaziun d’impotenza — independentamain da l’entrada. Ella gida a finanziar la tgira necessaria.',
@@ -597,6 +628,10 @@ export default {
       frageReferenzalter: { sie: "Avais Vus cuntanschì la vegliadetgna da referenza da l’AVS?", du: "Has ti cuntanschì la vegliadetgna da referenza da l’AVS?" },
       frageVerheiratet: { sie: "Essas Vus maridà·da?", du: "Es ti maridà·da?" },
       frageAnzahl: { sie: "Quants parents, Vus inclus, adempleschan las premissas ed annunzian la bunificaziun?", du: "Quants parents, ti inclus, adempleschan las premissas ed annunzian la bunificaziun?" },
+      // rm ungeprüft F5
+      fragePartner: { sie: 'È la persuna, cun la quala Vus essas maridads, ina da quellas?', du: 'È la persuna, cun la quala ti es maridà, ina da quellas?' },
+      // rm ungeprüft F5
+      partnerSub: 'Mintgin da vus dus survegn ina part, ed omaduas parts vegnan per regla repartidas tranter vus: Sin mintga conto resta uschia ina part entira (art. 52i OAVS, art. 29septies al. 6 LAVS).',
       keinTotal: "Intenziunadamain senza summa totala: salari, indemnisaziun d’impotenza e bunificaziun van a differents posts e èn differentas prestaziuns.",
       lohnUndGutschrift: "Influenzescha in salari per la medema tgira la bunificaziun? En la lescha ed en las directivas davart la bunificaziun n’avain nus chattà nagina regla. Per plaschair sclerir cun la cassa da cumpensaziun.",
       eoHinweis: "Per geniturs cun activitad da gudogn d’in uffant grevamain malsaun u accidentà po vegnir vitiers l’indemnisaziun d’assistenza (IPG) (pass 3, art. 16n LIPG).",
@@ -607,6 +642,8 @@ export default {
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
     step4Text: { sie: 'Vus na stuais betg purtar quai sulet/a. Servetschs da sgravi, Pro Senectute, Pro Infirmis e la Spitex accumpognan e sgravan. La situaziun da vita correspundenta raduna ulteriurs dretgs en in sulet lieu.', du: 'Ti na stos betg purtar quai sulet/a. Servetschs da sgravi, Pro Senectute, Pro Infirmis e la Spitex accumpognan e sgravan. La situaziun da vita correspundenta raduna ulteriurs dretgs en in sulet lieu.' },
     step4Link: 'Vesair la situaziun «Tgirar confamigliars»',
+    // rm ungeprüft F5
+    vertretungLink: { sie: 'Tgi surpiglia, sche Vus na pudais betg pli? Emplenir il fegl', du: 'Tgi surpiglia, sche ti na pos betg pli? Emplenir il fegl' },
     footerNote: 'Orientaziun, betg cussegliaziun giuridica. Dretgs e termins vegnan sclerids da la cassa da cumpensaziun u dad in post da cussegliaziun.',
   },
   hilflos: {
@@ -5087,6 +5124,10 @@ export default {
     portemonnaie: 'Carta per la bursa',
     portemonnaieSub: 'Per stampar, per prender cun sai',
     portemonnaieLeer: 'L’emprim endatar las indicaziuns sutvart',
+    // rm ungeprüft F5
+    vertretungSub: 'Sche jau tgir insatgi e na poss betg pli',
+    // rm ungeprüft F5
+    vertretungSubDa: 'Emplenì · guardar, stampar',
     vorsorgeTitel: 'Prevenziun',
     // TODO(rm): provisorisch — deutsch, Kapitel 7 (10.11.2026)
     pvSchonFrage: 'Schon eine Patientenverfügung, zum Beispiel auf Papier?',

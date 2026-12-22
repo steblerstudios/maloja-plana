@@ -6,7 +6,7 @@ import { Icon, hinweisZeichen, aufklappZeichen } from '../IconSystem.jsx';
 import { text, weight, leading, space, radius, visuallyHiddenStyle } from '../config/tokens.js';
 import { NA_FELD, naUmschalten, trifftNichtZu } from '../utils/vollstaendigkeit.js';
 import { CHAPTER_KEYS } from '../config/constants.js';
-import { SCENARIOS, bereitschaft, angabeBereit, VORSORGE, vorsorgeEintragGeregelt, GesundheitKoffer, GesundheitZuhause } from '../bereiche/notfall/notfall.js';
+import { SCENARIOS, bereitschaft, angabeBereit, VORSORGE, vorsorgeEintragGeregelt, GesundheitKoffer, GesundheitZuhause, vertretungHatInhalt } from '../bereiche/notfall/notfall.js';
 
 // Kapitel Notfall · «ein Ort» (Fassung 6, Runde 9, Entwurf AE, Entscheid Stebler Studios 24.10.2026; gebaut Abnahme
 // 25.10.2026). Das Kapitel ist der eine Notfall-Ort; der frühere Einstieg (#/notfalleinstieg) leitet hierher.
@@ -233,10 +233,10 @@ export const NotfallImKapitel = ({ palette, t, data, chapters, onNavigate, onUpd
   );
 
   // 3. Ihre Notfall-Unterlagen
-  const kachel = (key, titel, sub, ikon, onClick, aus) => h('button', {
+  const kachel = (key, titel, sub, ikon, onClick, aus, breit) => h('button', {
     // Ohne Angaben: erreichbar, aber still (aria-disabled statt disabled — der Grund im Untertitel bleibt lesbar).
     key, type: 'button', onClick: aus ? undefined : onClick, 'aria-disabled': aus ? 'true' : undefined, 'data-kachel': key,
-    style: { display: 'block', textAlign: 'left', minHeight: '88px', padding: space.sm + 'px', border: '1px ' + (aus ? 'dashed ' : 'solid ') + palette.border, borderRadius: radius.lg, background: aus ? 'none' : palette.surface, color: palette.text, fontFamily: 'inherit', cursor: aus ? 'default' : 'pointer', minWidth: 0 },
+    style: { display: 'block', textAlign: 'left', minHeight: '88px', padding: space.sm + 'px', border: '1px ' + (aus ? 'dashed ' : 'solid ') + palette.border, borderRadius: radius.lg, background: aus ? 'none' : palette.surface, color: palette.text, fontFamily: 'inherit', cursor: aus ? 'default' : 'pointer', minWidth: 0, ...(breit ? { gridColumn: '1 / -1' } : {}) },
   },
     h('span', { 'aria-hidden': 'true', style: { display: 'inline-flex', color: notfallRot } }, h(Icon, { name: ikon, size: 20 })),
     h('span', { style: { display: 'block', marginTop: '8px', fontSize: text.sm, fontWeight: weight.semi, color: palette.text, overflowWrap: 'break-word', hyphens: 'manual', WebkitHyphens: 'manual' } }, titel),
@@ -248,7 +248,10 @@ export const NotfallImKapitel = ({ palette, t, data, chapters, onNavigate, onUpd
       kachel('notfallkarte', t('notfallkarte.title'), t('notfallKapitel.karteSub'), 'phone', () => onNavigate('notfallkarte')),
       kachel('notfallpass', t('notfallpass.title'), t('notfallKapitel.passSub'), 'handy', () => onNavigate('notfallpass')),
       kachel('notfalldossier', t('notfallDossier.title'), t('notfallKapitel.dossierSub'), 'documents', () => onNavigate('notfalldossier')),
-      kachel('portemonnaie', t('notfallKapitel.portemonnaie'), karteMoeglich ? t('notfallKapitel.portemonnaieSub') : t('notfallKapitel.portemonnaieLeer'), 'document', onKarteDrucken, !karteMoeglich)),
+      kachel('portemonnaie', t('notfallKapitel.portemonnaie'), karteMoeglich ? t('notfallKapitel.portemonnaieSub') : t('notfallKapitel.portemonnaieLeer'), 'document', onKarteDrucken, !karteMoeglich),
+      // «Wer übernimmt, wenn ich ausfalle?» (Entscheid Sophie 21.12.2026, Variante A): für Menschen, die jemanden
+      // betreuen. Zählt nicht zu «Bereit» — wer niemanden betreut, lässt die Kachel liegen.
+      kachel('vertretung', t('vertretung.title'), t(vertretungHatInhalt((alle.notfall || {}).vertretung) ? 'notfallKapitel.vertretungSubDa' : 'notfallKapitel.vertretungSub'), 'ereignisPflege', () => onNavigate('vertretung'), false, true)),
     karteVorschau || null
   );
 

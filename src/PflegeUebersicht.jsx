@@ -17,11 +17,12 @@ export const PflegeUebersicht = ({ palette, t, lohn, he }) => {
   const [mind180Tage, setMind180Tage] = useState(null);
   const [verheiratet, setVerheiratet] = useState(false);
   const [anzahl, setAnzahl] = useState(1);
+  const [partnerMit, setPartnerMit] = useState(false);
   const [erziehung, setErziehung] = useState(null);
   const [referenzalter, setReferenzalter] = useState(null);
   const idBasis = useId();
 
-  const r = berechnePflegeUebersicht({ lohn, he, erreichbar, mind180Tage, erziehung, referenzalter, anzahlBetreuende: anzahl, verheiratet });
+  const r = berechnePflegeUebersicht({ lohn, he, erreichbar, mind180Tage, erziehung, referenzalter, anzahlBetreuende: anzahl, verheiratet, partnerBetreutMit: partnerMit });
   const g = r.gutschrift;
 
   const s = {
@@ -85,6 +86,7 @@ export const PflegeUebersicht = ({ palette, t, lohn, he }) => {
     t('pflege.uebersicht.grund.' + (g.grund || 'ja')),
     g.status !== GUTSCHRIFT_STATUS.NEIN && (g.geteilt || g.anzahl > 1)
       && t('pflege.uebersicht.geteiltSub', { voll: betrag(g.vollerBetragJahr) }),
+    g.status !== GUTSCHRIFT_STATUS.NEIN && g.partnerBetreutMit && t('pflege.uebersicht.partnerSub'),
   ].filter(Boolean).join(' ');
   const zeileRente = zeile('rente', t('pflege.uebersicht.rente'), gWert, gSub);
 
@@ -95,6 +97,8 @@ export const PflegeUebersicht = ({ palette, t, lohn, he }) => {
     auswahl('referenzalter', t('pflege.uebersicht.frageReferenzalter'), jaNein, referenzalter, setReferenzalter),
     auswahl('ehe', t('pflege.uebersicht.frageVerheiratet'), jaNein, verheiratet, setVerheiratet),
     auswahl('anzahl', t('pflege.uebersicht.frageAnzahl'), [1, 2, 3, 4].map((n) => ({ v: n, l: String(n) })), anzahl, setAnzahl),
+    // Nur verheiratet und zu mehreren: gehört die Ehepartnerin oder der Ehepartner dazu? (Fachprüfung 21.12.2026)
+    verheiratet && anzahl > 1 && auswahl('partner', t('pflege.uebersicht.fragePartner'), jaNein, partnerMit, setPartnerMit),
     React.createElement('div', { style: s.result, 'aria-live': 'polite', 'aria-atomic': 'true' },
       zeileDich,
       React.createElement('div', { style: s.trenner }),
