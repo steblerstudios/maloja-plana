@@ -469,6 +469,8 @@ export default {
       frageReferenzalter: { sie: "Ha raggiunto l’età di riferimento AVS?", du: "Hai raggiunto l’età di riferimento AVS?" },
       frageVerheiratet: { sie: "È sposato/a?", du: "Sei sposato/a?" },
       frageAnzahl: { sie: "Quanti familiari, Lei compreso/a, adempiono le condizioni e annunciano l’accredito?", du: "Quanti familiari, te compreso/a, adempiono le condizioni e annunciano l’accredito?" },
+      fragePartner: { sie: 'La persona con cui è sposato/a o in unione domestica registrata è una di loro?', du: 'La persona con cui sei sposato/a o in unione domestica registrata è una di loro?' },
+      partnerSub: 'Ognuno dei due riceve una quota, e le due quote sono ripartite tra i coniugi: su ogni conto resta così una quota intera (art. 52i OAVS, art. 29septies cpv. 6 LAVS).',
       keinTotal: "Volutamente senza totale: salario, assegno per grandi invalidi e accredito vanno a destinatari diversi e sono prestazioni diverse.",
       lohnUndGutschrift: "Un salario per la stessa assistenza influisce sull’accredito? Nella legge e nelle direttive sull’accredito non abbiamo trovato alcuna regola. Da chiarire con la cassa di compensazione.",
       eoHinweis: "Per i genitori con attività lucrativa di un figlio gravemente malato o infortunato può aggiungersi l’indennità di assistenza IPG (passo 3, art. 16n LIPG).",

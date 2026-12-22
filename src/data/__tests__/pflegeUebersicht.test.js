@@ -19,6 +19,21 @@ describe('Pflege-Übersicht · Betreuungsgutschrift (AHVG 29septies)', () => {
     expect(r.gutschrift.betragJahr).toBe(46080);
     expect(r.jahr).toBe(2027);
   });
+  // Fachprüfung 21.12.2026 (gleicher Befund wie im Vorsorge-Rechner, PR #968): betreut die Ehepartnerin oder der
+  // Ehepartner mit, erhalten beide je 1 ÷ Anzahl; beide Anteile werden hälftig geteilt (Abs. 6) → auf dem eigenen
+  // Konto wieder 1 ÷ Anzahl, nicht 1 ÷ (2 × Anzahl).
+  it('verheiratet, zu zweit, Ehepartner betreut mit → ½, nicht ¼', () => {
+    const mit = uebersicht({ he: he({ traeger: 'iv', grad: 'mittel' }), verheiratet: true, anzahlBetreuende: 2, partnerBetreutMit: true, ...alleJa }).gutschrift;
+    expect(mit.betragJahr).toBe(22680);
+    expect(mit.partnerBetreutMit).toBe(true);
+    const ohne = uebersicht({ he: he({ traeger: 'iv', grad: 'mittel' }), verheiratet: true, anzahlBetreuende: 2, ...alleJa }).gutschrift;
+    expect(ohne.betragJahr).toBe(11340);
+    expect(ohne.partnerBetreutMit).toBe(false);
+  });
+  it('Ehepartner-Schalter wirkt nur verheiratet und ab zwei Betreuenden', () => {
+    expect(uebersicht({ he: he({ traeger: 'iv', grad: 'mittel' }), verheiratet: true, partnerBetreutMit: true, ...alleJa }).gutschrift.betragJahr).toBe(22680);
+    expect(uebersicht({ he: he({ traeger: 'iv', grad: 'mittel' }), anzahlBetreuende: 2, partnerBetreutMit: true, ...alleJa }).gutschrift.betragJahr).toBe(22680);
+  });
   it('verheiratet → hälftig (Abs. 6)', () => {
     const r = uebersicht({ he: he({ traeger: 'iv', grad: 'mittel' }), verheiratet: true, ...alleJa });
     expect(r.gutschrift.betragJahr).toBe(22680);

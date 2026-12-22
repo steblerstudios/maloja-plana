@@ -473,6 +473,8 @@ export default {
       frageReferenzalter: { sie: "Haben Sie das AHV-Referenzalter erreicht?", du: "Hast du das AHV-Referenzalter erreicht?" },
       frageVerheiratet: { sie: "Sind Sie verheiratet?", du: "Bist du verheiratet?" },
       frageAnzahl: { sie: "Wie viele Angehörige, Sie eingeschlossen, erfüllen die Bedingungen und melden die Gutschrift an?", du: "Wie viele Angehörige, du eingeschlossen, erfüllen die Bedingungen und melden die Gutschrift an?" },
+      fragePartner: { sie: 'Ist die Person, mit der Sie verheiratet sind oder in eingetragener Partnerschaft leben, eine davon?', du: 'Ist die Person, mit der du verheiratet bist oder in eingetragener Partnerschaft lebst, eine davon?' },
+      partnerSub: 'Beide in der Ehe erhalten je einen Anteil, und beide Anteile werden hälftig geteilt: Auf jedem Konto bleibt so ein ganzer Anteil (AHVV Art. 52i, AHVG Art. 29septies Abs. 6).',
       keinTotal: "Bewusst ohne Gesamtsumme: Lohn, Hilflosenentschädigung und Gutschrift gehen an verschiedene Stellen und sind verschiedene Leistungen.",
       lohnUndGutschrift: "Ob ein Lohn für dieselbe Pflege die Betreuungsgutschrift beeinflusst: In Gesetz und Weisungen zur Betreuungsgutschrift fanden wir dazu keine Regel. Bitte bei der Ausgleichskasse klären.",
       eoHinweis: "Für erwerbstätige Eltern eines schwer kranken oder verunfallten Kindes kann die Betreuungsentschädigung der EO dazukommen (Schritt 3, EOG Art. 16n).",

@@ -58,11 +58,12 @@ export const GUTSCHRIFT_STATUS = Object.freeze({ JA: 'ja', NEIN: 'nein', OFFEN: 
  * @param {boolean|null} [p.referenzalter] betreuende Person hat das Referenzalter erreicht (null = offen)
  * @param {number} [p.anzahlBetreuende]   Standard 1
  * @param {boolean} [p.verheiratet]
+ * @param {boolean} [p.partnerBetreutMit] die Ehepartnerin oder der Ehepartner gehört zu den Betreuenden
  * @param {*} [p.stichtag]
  */
 export function berechnePflegeUebersicht({
   lohn = null, he = null, erreichbar = null, mind180Tage = null, erziehung = null, referenzalter = null,
-  anzahlBetreuende = 1, verheiratet = false, stichtag,
+  anzahlBetreuende = 1, verheiratet = false, partnerBetreutMit = false, stichtag,
 } = {}) {
   const w = ahvWerte(stichtag);
   const anzahl = Number.isInteger(anzahlBetreuende) && anzahlBetreuende > 0 ? anzahlBetreuende : 1;
@@ -75,7 +76,7 @@ export function berechnePflegeUebersicht({
   if (he && he.anspruch === true) anGepflegte = { monat: he.totalMonat };
   else if (he && he.grund === 'grad_offen') anGepflegte = { spanne: he.spanne };
 
-  const gutschrift = gutschriftFuer({ he, erreichbar, mind180Tage, erziehung, referenzalter, anzahl, verheiratet, w });
+  const gutschrift = gutschriftFuer({ he, erreichbar, mind180Tage, erziehung, referenzalter, anzahl, verheiratet, partnerBetreutMit, w });
 
   const fehlend = [];
   if (!he || he.grund === 'grad_offen') fehlend.push('grad');
@@ -94,7 +95,7 @@ export function berechnePflegeUebersicht({
   };
 }
 
-function gutschriftFuer({ he, erreichbar, mind180Tage, erziehung, referenzalter, anzahl, verheiratet, w }) {
+function gutschriftFuer({ he, erreichbar, mind180Tage, erziehung, referenzalter, anzahl, verheiratet, partnerBetreutMit, w }) {
   const nein = (grund) => ({ status: GUTSCHRIFT_STATUS.NEIN, grund, betragJahr: 0 });
   // Reihenfolge: zuerst, was sicher ausschliesst; dann, was noch offen ist.
   if (he?.wohnen === 'heim') return nein('heim');
@@ -104,9 +105,13 @@ function gutschriftFuer({ he, erreichbar, mind180Tage, erziehung, referenzalter,
   if (mind180Tage === false) return nein('zu_wenig');
 
   // Der Betrag hängt nicht vom Grad ab — er lässt sich zeigen, auch solange einiges offen ist.
+  // Betreut die Ehepartnerin oder der Ehepartner mit, erhalten beide je 1 ÷ Anzahl (AHVV 52i); beide Anteile werden
+  // hälftig geteilt (AHVG 29septies Abs. 6), also bleibt auf dem eigenen Konto 1 ÷ Anzahl — nicht nochmals halbieren.
+  // Aus dem Wortlaut hergeleitet (Fachprüfung 21.12.2026), keine KSBGS-Rz dazu gelesen. Gleich im Vorsorge-Rechner.
   const geteilt = !!verheiratet;
-  const betragJahr = Math.round(w.erziehungsgutschriftJahr / anzahl / (geteilt ? 2 : 1));
-  const basis = { betragJahr, geteilt, anzahl, vollerBetragJahr: w.erziehungsgutschriftJahr };
+  const partnerMit = geteilt && !!partnerBetreutMit && anzahl > 1;
+  const betragJahr = Math.round(w.erziehungsgutschriftJahr / anzahl / (geteilt && !partnerMit ? 2 : 1));
+  const basis = { betragJahr, geteilt, anzahl, partnerBetreutMit: partnerMit, vollerBetragJahr: w.erziehungsgutschriftJahr };
 
   // Weiter als 30 km / 1 h: kein Ausschluss, die Ausgleichskasse entscheidet im Einzelfall (AHVV 52g «insbesondere»).
   if (erreichbar === false) return { status: GUTSCHRIFT_STATUS.OFFEN, grund: 'zu_weit_einzelfall', ...basis };

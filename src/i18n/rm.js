@@ -628,6 +628,10 @@ export default {
       frageReferenzalter: { sie: "Avais Vus cuntanschì la vegliadetgna da referenza da l’AVS?", du: "Has ti cuntanschì la vegliadetgna da referenza da l’AVS?" },
       frageVerheiratet: { sie: "Essas Vus maridà·da?", du: "Es ti maridà·da?" },
       frageAnzahl: { sie: "Quants parents, Vus inclus, adempleschan las premissas ed annunzian la bunificaziun?", du: "Quants parents, ti inclus, adempleschan las premissas ed annunzian la bunificaziun?" },
+      // rm ungeprüft F5
+      fragePartner: { sie: 'È la persuna, cun la quala Vus essas maridads u en partenadi registrà, ina da quellas?', du: 'È la persuna, cun la quala ti es maridà u en partenadi registrà, ina da quellas?' },
+      // rm ungeprüft F5
+      partnerSub: 'Mintgin da vus dus survegn ina part, ed omaduas parts vegnan repartidas tranter vus: Sin mintga conto resta uschia ina part entira (art. 52i OAVS, art. 29septies al. 6 LAVS).',
       keinTotal: "Intenziunadamain senza summa totala: salari, indemnisaziun d’impotenza e bunificaziun van a differents posts e èn differentas prestaziuns.",
       lohnUndGutschrift: "Influenzescha in salari per la medema tgira la bunificaziun? En la lescha ed en las directivas davart la bunificaziun n’avain nus chattà nagina regla. Per plaschair sclerir cun la cassa da cumpensaziun.",
       eoHinweis: "Per geniturs cun activitad da gudogn d’in uffant grevamain malsaun u accidentà po vegnir vitiers l’indemnisaziun d’assistenza (IPG) (pass 3, art. 16n LIPG).",
