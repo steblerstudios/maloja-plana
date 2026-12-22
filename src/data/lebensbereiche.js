@@ -46,7 +46,9 @@ export const LEBENSBEREICHE = [
   // lightDeep seit dem Muster M8 (25.10.2026): die Krankenkasse im Kuchen und Balken des Kapitels Finanzen ist
   // eine Fläche auf palette.up — #6E90B0 hatte dort 2.8:1, #6787A5 hat 3.2:1 (WCAG 1.4.11).
   { key: 'versicherungen', chapterKey: 'versicherungen', fruit: 'heidelbeere',light: '#6E90B0', lightDeep: '#6787A5', dark: '#86A6C2' },
-  { key: 'gesundheit',     chapterKey: 'notfall',             fruit: 'hagebutte',  light: '#C67A4A', dark: '#D98F5C' },
+  // lightDeep seit 22.12.2026: das Franchise-Thermometer füllt in der Gesundheitsfarbe. #C67A4A hatte gegen die
+  // Spur 2.39:1; #B46839 (gleicher Farbton 23°, nur dunkler, nach der Regel oben) hat 3.02:1 / Karte 3.56:1.
+  { key: 'gesundheit',     chapterKey: 'notfall',             fruit: 'hagebutte',  light: '#C67A4A', lightDeep: '#B46839', dark: '#D98F5C' },
   { key: 'arbeit',         chapterKey: null,             fruit: 'haselnuss',  light: '#A8895E', lightDeep: '#947750', dark: '#C0A277' },
   { key: 'familie',        chapterKey: null,             fruit: 'kirsche',    light: '#B96470', dark: '#CE8088' },
   { key: 'vorsorge',       chapterKey: null,             fruit: 'traube',     light: '#7E6E93', dark: '#9788AC' },

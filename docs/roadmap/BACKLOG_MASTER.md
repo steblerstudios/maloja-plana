@@ -1,5 +1,11 @@
 # Maloja Plana — Master Backlog
 
+> ⚠️ **Überholt — Historie (vermerkt 22.12.2026, Portfolio-Prüfung).** Dieses Dokument stammt aus der Frühphase.
+> Die verlinkten Roadmap-Dateien (`OPEN_GAPS_USER_STORIES.md`, `SPRINT_PLAN.md`, `EXECUTIVE_DASHBOARD.md`,
+> `PHASE_1_MASTER.md`, `PHASE_2_BLUEPRINT.md`, `agents/AGENT_ARCHITECTURE.md`) gibt es im Repo nicht; die Links führen ins Leere.
+> Verbindlich für den heutigen Stand: `SESSION_START.md` und `maloja plana/stand.md`. Inhalt unten unverändert.
+
+
 > **Vollständige, priorisierte Backlog-Liste — MVP + geplante Features — Audit-Ready**
 
 | Meta | Value |
