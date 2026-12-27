@@ -459,7 +459,7 @@ export const SEITEN = [
       {
         titel: 'Who can get a scholarship',
         absaetze: [
-          'Scholarships are granted when the means of the person in training, their parents and others legally required to contribute are not enough (concordat Art. 3). You can apply if you are a Swiss citizen living in Switzerland, a foreign national with a settlement permit (C), or with a residence permit (B) only if you have been entitled to stay in Switzerland for five years, a recognised refugee or stateless person living in Switzerland, or an EU or EFTA citizen insofar as you are treated like Swiss citizens under the free movement agreement (concordat Art. 5 para. 1).',
+          'Scholarships are granted when the means of the person in training, their parents and others legally required to contribute are not enough (concordat Art. 3). The following can apply: Swiss citizens living in Switzerland; foreign nationals with a settlement permit (C); recognised refugees and stateless persons living in Switzerland; and EU or EFTA citizens insofar as they are treated like Swiss citizens under the agreements with the EU and EFTA. With a residence permit (B), you can apply only once you have been entitled to stay in Switzerland for five years (concordat Art. 5 para. 1).',
           'If you are in Switzerland only for your education, you do not receive a cantonal scholarship (concordat Art. 5 para. 2).',
         ],
       },
@@ -490,7 +490,7 @@ export const SEITEN = [
       {
         titel: 'During an apprenticeship: wage, allowance, scholarship, premium',
         absaetze: [
-          'During the apprenticeship, your parents receive an <strong>education allowance</strong> instead of the child allowance, until the end of the training, at the latest until the end of the month in which you turn twenty-five (FamZG Art. 3 para. 1 lit. b). The Confederation sets the minimum, and many cantons pay more (FamZG Art. 3 para. 2); the cantonal atlas shows the amount in your canton. If you yourself earn on average more than the maximum full AHV old-age pension, you no longer count as being in education and the allowance stops (AHVV Art. 49bis para. 3).',
+          'During the apprenticeship, your parents receive an <strong>education allowance</strong> instead of the child allowance, until the end of the training, at the latest until the end of the month in which you turn twenty-five (FamZG Art. 3 para. 1 lit. b). The Confederation sets the minimum, and many cantons pay more (FamZG Art. 3 para. 2); the cantonal atlas shows the amount in your canton. If your own average monthly earnings are higher than the maximum full monthly AHV old-age pension, you no longer count as being in education and the allowance stops (AHVV Art. 49bis para. 3).',
           'If the money is still not enough, you can apply for a scholarship; the apprentice’s wage may be counted in the budget (concordat Art. 18 para. 1 lit. a).',
           'For young adults in education, the canton reduces the health insurance premium for lower and middle incomes by at least half (KVG Art. 65 para. 1bis).',
         ],

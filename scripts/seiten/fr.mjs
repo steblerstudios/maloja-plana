@@ -460,12 +460,12 @@ export const SEITEN = [
       'Qui peut obtenir une bourse d’études, quel canton est compétent et ce qui distingue bourse et prêt. Avec les règles minimales communes aux cantons.',
     brotkrume: 'Bourses d’études',
     vorspann:
-      'Si l’argent de la famille ne suffit pas pour une formation, les cantons aident avec des aides à la formation : des <strong>bourses</strong>, que l’on ne rembourse pas, et des <strong>prêts</strong>, que l’on rembourse. Chaque canton a sa propre loi. Vingt-deux cantons se sont mis d’accord sur des règles minimales communes dans un concordat de la Conférence des directeurs cantonaux de l’instruction publique (CDIP) ; <strong>Appenzell Rhodes-Intérieures, Nidwald, Soleure et Schwytz</strong> n’en font pas partie. Les règles de cette page valent donc pour les cantons concordataires ; selon la CDIP, les autres en appliquent aussi beaucoup.',
+      'Si l’argent de la famille ne suffit pas pour une formation, les cantons aident avec des aides à la formation : des <strong>bourses</strong>, que l’on ne rembourse pas, et des <strong>prêts</strong>, que l’on rembourse. Chaque canton a sa propre loi. Vingt-deux cantons se sont mis d’accord sur des règles minimales communes dans un concordat de la Conférence des directrices et directeurs cantonaux de l’instruction publique (CDIP) ; <strong>Appenzell Rhodes-Intérieures, Nidwald, Soleure et Schwytz</strong> n’en font pas partie. Les règles de cette page valent donc pour les cantons concordataires ; selon la CDIP, les autres en appliquent aussi beaucoup.',
     abschnitte: [
       {
         titel: 'Qui peut obtenir une bourse',
         absaetze: [
-          'Des bourses sont accordées lorsque les moyens de la personne en formation, de ses parents et des autres personnes tenues légalement de contribuer ne suffisent pas (art. 3 du concordat). Peuvent déposer une demande les Suissesses et les Suisses domiciliés en Suisse, les étrangères et les étrangers titulaires d’une autorisation d’établissement (C), et avec une autorisation de séjour (B) seulement s’ils ont le droit de séjourner en Suisse depuis cinq ans, les réfugiés et les apatrides reconnus domiciliés en Suisse, ainsi que les ressortissants de l’UE et de l’AELE dans la mesure où ils sont assimilés en vertu de l’accord sur la libre circulation (art. 5, al. 1, du concordat).',
+          'Des bourses sont accordées lorsque les moyens de la personne en formation, de ses parents et des autres personnes tenues légalement de contribuer ne suffisent pas (art. 3 du concordat). Peuvent déposer une demande les Suissesses et les Suisses domiciliés en Suisse, les étrangères et les étrangers titulaires d’une autorisation d’établissement (C), les réfugiés et les apatrides reconnus domiciliés en Suisse, ainsi que les ressortissants de l’UE et de l’AELE dans la mesure où ils sont assimilés aux Suisses en vertu des accords avec l’UE et l’AELE. Avec une autorisation de séjour (B), vous ne pouvez déposer une demande que si vous avez le droit de séjourner en Suisse depuis cinq ans (art. 5, al. 1, du concordat).',
           'Qui séjourne en Suisse uniquement pour sa formation n’obtient pas de bourse cantonale (art. 5, al. 2, du concordat).',
         ],
       },
@@ -488,15 +488,15 @@ export const SEITEN = [
       {
         titel: 'Bourse ou prêt, combien, combien de temps',
         absaetze: [
-          'Vous ne devez pas rembourser une <strong>bourse</strong>, mais un <strong>prêt</strong>, si (art. 12, al. 1, du concordat). Pour des études, une partie de la contribution peut être versée sous forme de prêt ; la bourse doit toutefois représenter au moins deux tiers (art. 15, al. 4, du concordat).',
-          'Le canton calcule le montant à l’aide d’un budget : frais de formation et d’entretien, moins ce que vous-même et vos parents pouvez raisonnablement apporter ; un salaire d’apprenti peut être pris en compte (art. 17 et 18, al. 1, du concordat). Le concordat fixe un montant maximal minimal que chaque canton concordataire doit pouvoir accorder, avec un supplément par enfant à charge (art. 15, al. 1 et 2, du concordat). Ce sont des règles minimales pour la loi cantonale, pas des montants que l’on reçoit automatiquement.',
+          'Vous ne devez pas rembourser une <strong>bourse</strong> ; un <strong>prêt</strong>, en revanche, oui (art. 12, al. 1, du concordat). Pour des études, une partie de la contribution peut être versée sous forme de prêt ; la bourse doit toutefois représenter au moins deux tiers (art. 15, al. 4, du concordat).',
+          'Le canton calcule le montant à l’aide d’un budget : frais de formation et d’entretien, moins ce que vous-même et vos parents pouvez raisonnablement apporter ; un salaire d’apprenti peut être pris en compte (art. 17 et 18, al. 1, du concordat). Le concordat fixe un seuil pour le plafond : chaque canton concordataire doit pouvoir accorder au moins jusqu’à un certain montant, avec un supplément par enfant à charge (art. 15, al. 1 et 2, du concordat). Ce sont des règles minimales pour la loi cantonale, pas des montants que l’on reçoit automatiquement.',
           'Les bourses sont versées pendant toute la durée de la formation, pour les formations de plusieurs années jusqu’à deux semestres au-delà de la durée prévue. Qui change une fois de formation ne perd pas son droit (art. 13 du concordat). Si vous devez étudier à temps partiel pour des raisons sociales, familiales ou de santé, la durée est prolongée (art. 16, al. 2, du concordat).',
         ],
       },
       {
         titel: 'En apprentissage : salaire, allocation, bourse, prime',
         absaetze: [
-          'Pendant l’apprentissage, les parents reçoivent à la place de l’allocation pour enfant une <strong>allocation de formation professionnelle</strong>, jusqu’à la fin de la formation, au plus tard jusqu’à la fin du mois de vos vingt-cinq ans (art. 3, al. 1, let. b, LAFam). La Confédération fixe le montant minimal, de nombreux cantons versent davantage (art. 3, al. 2, LAFam) ; l’atlas des cantons montre le montant de votre canton. Si vous gagnez vous-même en moyenne plus que la rente de vieillesse complète maximale de l’AVS, vous n’êtes plus considéré comme en formation et l’allocation tombe (art. 49bis, al. 3, RAVS).',
+          'Pendant l’apprentissage, les parents reçoivent à la place de l’allocation pour enfant une <strong>allocation de formation professionnelle</strong>, jusqu’à la fin de la formation, au plus tard jusqu’à la fin du mois de vos vingt-cinq ans (art. 3, al. 1, let. b, LAFam). La Confédération fixe le montant minimal, de nombreux cantons versent davantage (art. 3, al. 2, LAFam) ; l’atlas des cantons montre le montant de votre canton. Si le revenu mensuel moyen de votre activité lucrative dépasse la rente de vieillesse mensuelle complète maximale de l’AVS, votre situation n’est plus considérée comme une formation et l’allocation n’est plus versée (art. 49bis, al. 3, RAVS).',
           'Si l’argent ne suffit toujours pas, vous pouvez demander une bourse ; le salaire d’apprenti peut être pris en compte dans le budget (art. 18, al. 1, let. a, du concordat).',
           'Pour les jeunes adultes en formation, le canton réduit de moitié au moins la prime d’assurance-maladie des revenus bas et moyens (art. 65, al. 1bis, LAMal).',
         ],
@@ -517,7 +517,7 @@ export const SEITEN = [
           'Une bourse non, un prêt oui (art. 12, al. 1, du concordat). Si votre canton connaît des exceptions, c’est sa loi qui le dit ; le service des bourses vous renseigne.',
       },
       {
-        frage: 'J’ai plus de trente ans. Suis-je trop âgé ?',
+        frage: 'J’ai plus de trente ans. Est-ce trop tard ?',
         antwort:
           'Pas forcément. Dans les cantons concordataires, la limite d’âge pour les bourses ne peut pas être inférieure à 35 ans au début de la formation ; pour les prêts, les cantons la fixent librement (art. 12, al. 2 et 3, du concordat). À Appenzell Rhodes-Intérieures, Nidwald, Soleure et Schwytz, cette règle minimale ne s’applique pas ; renseignez-vous auprès du service des bourses.',
       },
@@ -527,7 +527,7 @@ export const SEITEN = [
           'En règle générale, oui. Le canton peut y renoncer en partie si vous avez vingt-cinq ans, avez achevé une première formation et avez vécu deux ans de votre propre travail avant la nouvelle formation (art. 19 du concordat).',
       },
       {
-        frage: 'Puis-je travailler à côté ?',
+        frage: 'Puis-je travailler à côté de mes études ?',
         antwort:
           'Oui. Un certain revenu est possible sans réduction. Une réduction en raison d’un gain accessoire est possible si la bourse et les autres revenus dépassent les frais reconnus ; le canton peut de toute façon prendre en compte une petite contribution personnelle (art. 18, al. 1, let. a, et al. 3, du concordat).',
       },

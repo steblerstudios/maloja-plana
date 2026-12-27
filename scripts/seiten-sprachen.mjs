@@ -137,7 +137,7 @@ export const RAHMEN = {
     // Studios 07.12. und 10.12.2026 für /stipendien/: «Zahlen und Franken, aber mit Wartungsterminen»). Nur
     // Deutsch: die Übersetzungen nennen die Beträge nicht und tragen den allgemeinen Hinweis.
     kurzhinweisZahlen:
-      'Orientierung, keine Rechts- oder Finanzberatung — massgebend ist die zuständige Stelle. Diese Seite nennt nur Mindestregeln, die mehrere Kantone gemeinsam festgelegt haben; Beträge nur dort, wo sie fest im Text dieser Regeln stehen, mit dem Datum der nächsten Prüfung.',
+      'Orientierung, keine Rechts- oder Finanzberatung — massgebend ist die zuständige Stelle. Diese Seite nennt Mindestregeln, die mehrere Kantone gemeinsam festgelegt haben, und einzelne Regeln des Bundes; Beträge nur dort, wo sie fest im Text der gemeinsamen Regeln stehen, mit dem Datum der nächsten Prüfung.',
     vorbehaltZahlen:
       'Diese Seite ist eine <strong>Orientierungshilfe auf Basis öffentlicher Informationen — keine Rechts- oder Finanzberatung</strong>. Sie nennt keine Einkommensgrenzen und keine Beträge, die jemand erhält: Die legt jeder Kanton selbst fest. Die Beträge auf dieser Seite sind Mindestregeln aus dem Stipendien-Konkordat und gelten nur in den Kantonen, die ihm beigetreten sind. Auch sie können sich ändern; welchen Stand sie haben und wann wir sie wieder prüfen, steht oben. Massgebend ist immer die Auskunft beziehungsweise die Verfügung der zuständigen Stelle, bei Stipendien der Stipendienstelle Ihres Kantons.',
     zahlenStandLabel: 'Stand der Zahlen',

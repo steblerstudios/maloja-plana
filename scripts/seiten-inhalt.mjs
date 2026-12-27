@@ -1062,7 +1062,7 @@ export const SEITEN = [
         wege: ['was-steht-mir-zu'],
         titel: 'Wer ein Stipendium bekommen kann',
         absaetze: [
-          'Stipendien gibt es, wenn das Geld der Person in Ausbildung, ihrer Eltern und anderer, die von Gesetzes wegen zahlen müssen, nicht reicht (Konkordat Art. 3). Ein Gesuch stellen können Schweizerinnen und Schweizer mit Wohnsitz in der Schweiz, Ausländerinnen und Ausländer mit Niederlassungsbewilligung (C), mit Aufenthaltsbewilligung (B) erst, wenn sie seit fünf Jahren in der Schweiz aufenthaltsberechtigt sind, anerkannte Flüchtlinge und Staatenlose mit Wohnsitz in der Schweiz sowie Bürgerinnen und Bürger der EU und der EFTA, soweit sie nach dem Freizügigkeitsabkommen gleichgestellt sind (Konkordat Art. 5 Abs. 1).',
+          'Stipendien gibt es, wenn das Geld der Person in Ausbildung, ihrer Eltern und anderer, die von Gesetzes wegen zahlen müssen, nicht reicht (Konkordat Art. 3). Ein Gesuch stellen können Schweizerinnen und Schweizer mit Wohnsitz in der Schweiz, Ausländerinnen und Ausländer mit Niederlassungsbewilligung (C), anerkannte Flüchtlinge und Staatenlose mit Wohnsitz in der Schweiz sowie Bürgerinnen und Bürger der EU und der EFTA, soweit sie nach den Abkommen mit EU und EFTA gleichgestellt sind. Mit Aufenthaltsbewilligung (B) können Sie erst ein Gesuch stellen, wenn Sie seit fünf Jahren in der Schweiz aufenthaltsberechtigt sind (Konkordat Art. 5 Abs. 1).',
           'Wer nur für die Ausbildung in die Schweiz gekommen ist, erhält kein kantonales Stipendium (Konkordat Art. 5 Abs. 2).',
         ],
       },
@@ -1100,7 +1100,7 @@ export const SEITEN = [
       {
         id: 'form',
         bild: `<ul class="irrtum" role="list">
-          <li><span class="falsch"><span class="sr-only">Irrtum: </span>Wer ein Stipendium bekommt, erhält ${franken(K.hoechstansatzTertiaer)} im Jahr.</span><span class="richtig"><span class="sr-only">Richtig: </span>Das ist der tiefste Höchstbetrag, den ein Konkordatskanton für ein Studium vorsehen muss. Wie viel Sie erhalten, rechnet der Kanton aus Ihrem Budget; meist ist es weniger.</span></li>
+          <li><span class="falsch"><span class="sr-only">Irrtum: </span>Wer ein Stipendium bekommt, erhält ${franken(K.hoechstansatzTertiaer)} im Jahr.</span><span class="richtig"><span class="sr-only">Richtig: </span>Bis mindestens zu diesem Betrag muss ein Konkordatskanton bei einem Studium gehen können. Wie viel Sie erhalten, rechnet der Kanton aus Ihrem Budget; meist ist es weniger.</span></li>
           <li><span class="falsch"><span class="sr-only">Irrtum: </span>Ein Stipendium muss man später zurückzahlen.</span><span class="richtig"><span class="sr-only">Richtig: </span>Ein Stipendium nicht, ein Darlehen schon.</span></li>
         </ul>`,
         kurzAbsatz: 0,
@@ -1108,7 +1108,7 @@ export const SEITEN = [
         titel: 'Stipendium oder Darlehen, wie viel, wie lange',
         absaetze: [
           'Ein <strong>Stipendium</strong> müssen Sie nicht zurückzahlen, ein <strong>Darlehen</strong> schon (Konkordat Art. 12 Abs. 1). Für ein Studium darf ein Teil des Beitrags als Darlehen kommen; das Stipendium soll aber mindestens zwei Drittel ausmachen (Konkordat Art. 15 Abs. 4).',
-          `Wie viel es gibt, rechnet der Kanton mit einem Budget: Kosten für Ausbildung und Lebensunterhalt, abzüglich dessen, was Sie selbst und Ihre Eltern zumutbar beitragen können; ein Lehrlingslohn kann angerechnet werden (Konkordat Art. 17, Art. 18 Abs. 1). Damit es nicht zu wenig wird, legt das Konkordat einen tiefsten erlaubten Höchstbetrag fest: Der Kanton muss im Jahr bis mindestens <strong>${franken(K.hoechstansatzSekII)}</strong> für eine Ausbildung auf der Sekundarstufe II und bis mindestens <strong>${franken(K.hoechstansatzTertiaer)}</strong> für eine Ausbildung auf der Tertiärstufe gewähren können, dazu <strong>${franken(K.zuschlagProKind)}</strong> mehr für jedes Kind, für das die Person in Ausbildung sorgen muss (Konkordat Art. 15 Abs. 1 und 2). Das sind Mindestregeln für das Gesetz des Kantons, keine Beträge, die jemand automatisch erhält.`,
+          `Wie viel es gibt, rechnet der Kanton mit einem Budget: Kosten für Ausbildung und Lebensunterhalt, abzüglich dessen, was Sie selbst und Ihre Eltern zumutbar beitragen können; ein Lehrlingslohn kann angerechnet werden (Konkordat Art. 17, Art. 18 Abs. 1). Für die Obergrenze gibt das Konkordat ein Minimum vor, den tiefsten erlaubten Höchstbetrag: Der Kanton muss im Jahr bis mindestens <strong>${franken(K.hoechstansatzSekII)}</strong> für eine Ausbildung auf der Sekundarstufe II und bis mindestens <strong>${franken(K.hoechstansatzTertiaer)}</strong> für eine Ausbildung auf der Tertiärstufe gewähren können, dazu <strong>${franken(K.zuschlagProKind)}</strong> mehr für jedes Kind, für das die Person in Ausbildung sorgen muss (Konkordat Art. 15 Abs. 1 und 2). Das sind Mindestregeln für das Gesetz des Kantons, keine Beträge, die jemand automatisch erhält.`,
           'Stipendien gibt es für die ganze Dauer der Ausbildung, bei mehrjährigen Ausbildungen bis zwei Semester über die vorgesehene Studienzeit hinaus. Wer die Ausbildung einmal wechselt, verliert den Anspruch nicht (Konkordat Art. 13). Müssen Sie aus sozialen, familiären oder gesundheitlichen Gründen in Teilzeit studieren, verlängert sich die Zeit (Konkordat Art. 16 Abs. 2).',
         ],
       },
@@ -1124,7 +1124,7 @@ export const SEITEN = [
         wege: ['praemienverbilligung', 'kantonsatlas'],
         titel: 'In der Lehre: Lohn, Zulage, Stipendium, Prämie',
         absaetze: [
-          'Während der Lehre erhalten die Eltern statt der Kinderzulage eine <strong>Ausbildungszulage</strong>, bis zum Abschluss, längstens bis zum Ende des Monats, in dem Sie fünfundzwanzig werden (FamZG Art. 3 Abs. 1 Bst. b). Den Mindestbetrag legt der Bund fest, viele Kantone zahlen mehr (FamZG Art. 3 Abs. 2); wie viel Ihr Kanton zahlt, zeigt die Karte im Kantonsatlas. Verdienen Sie selbst im Durchschnitt mehr als die höchste volle AHV-Altersrente, gelten Sie nicht mehr als in Ausbildung und die Zulage entfällt (AHVV Art. 49bis Abs. 3).',
+          'Während der Lehre erhalten die Eltern statt der Kinderzulage eine <strong>Ausbildungszulage</strong>, bis zum Abschluss, längstens bis zum Ende des Monats, in dem Sie fünfundzwanzig werden (FamZG Art. 3 Abs. 1 Bst. b). Den Mindestbetrag legt der Bund fest, viele Kantone zahlen mehr (FamZG Art. 3 Abs. 2); wie viel Ihr Kanton zahlt, zeigt die Karte im Kantonsatlas. Verdienen Sie selbst im Durchschnitt pro Monat mehr als die höchste volle AHV-Altersrente im Monat, gelten Sie nicht mehr als in Ausbildung und die Zulage entfällt (AHVV Art. 49bis Abs. 3).',
           'Reicht das Geld trotzdem nicht, können Sie ein Stipendium beantragen; der Lehrlingslohn kann dabei im Budget angerechnet werden (Konkordat Art. 18 Abs. 1 Bst. a).',
           'Für junge Erwachsene in Ausbildung verbilligt der Kanton bei unteren und mittleren Einkommen die Krankenkassenprämie um mindestens die Hälfte (KVG Art. 65 Abs. 1bis).',
         ],

@@ -7835,7 +7835,7 @@ export default {
     eligibilityTitle: 'Qui peut faire une demande ?',
     who: {
       swiss: 'Citoyennes et citoyens suisses',
-      foreigner5y: "Personnes étrangères titulaires d’une autorisation d’établissement (C) ; d’une autorisation de séjour (B), si elles ont un droit de séjour en Suisse depuis 5 ans",
+      foreigner5y: "Personnes étrangères titulaires d’une autorisation d’établissement (C) ; personnes titulaires d’une autorisation de séjour (B), si elles ont un droit de séjour en Suisse depuis 5 ans",
       euefta: "Ressortissantes et ressortissants de l’UE/AELE (sous certaines conditions)",
       refugee: 'Réfugiés reconnus et apatrides',
     },

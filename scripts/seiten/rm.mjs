@@ -474,7 +474,7 @@ export const SEITEN = [
       {
         titel: 'Tgi che po survegnir in stipendi',
         absaetze: [
-          'Stipendis vegnan concedids, sche ils meds da la persuna en scolaziun, da ses geniturs e d’autras persunas ch’èn obligadas da lescha da contribuir na tanschan betg (art. 3 dal concordat). Ina dumonda pon far Svizras e Svizzers cun domicil en Svizra, persunas estras cun permissiun da domicil (C), cun permissiun da dimora (B) pir, sch’ellas han dapi tschintg onns il dretg da star en Svizra, fugitivs e persunas senza naziunalitad renconuschids cun domicil en Svizra sco er burgais da la UE e da l’AECL, uschenavant ch’els èn parificads tenor la convenziun davart la libra circulaziun (art. 5 al. 1 dal concordat).',
+          'Stipendis vegnan concedids, sche ils meds da la persuna en scolaziun, da ses geniturs e d’autras persunas ch’èn obligadas da lescha da contribuir na tanschan betg (art. 3 dal concordat). Ina dumonda pon far Svizras e Svizzers cun domicil en Svizra, persunas estras cun permissiun da domicil (C), fugitivs e persunas senza naziunalitad renconuschids cun domicil en Svizra sco er burgais da la UE e da l’AELS, uschenavant ch’els èn parificads tenor las cunvegnas cun la UE e l’AELS. Cun ina permissiun da dimora (B) pudais Vus far ina dumonda pir, sche Vus avais dapi tschintg onns il dretg da star en Svizra (art. 5 al. 1 dal concordat).',
           'Tgi ch’è en Svizra mo per la scolaziun na survegn nagin stipendi chantunal (art. 5 al. 2 dal concordat).',
         ],
       },
@@ -490,7 +490,7 @@ export const SEITEN = [
         titel: 'Tge scolaziuns che quintan',
         absaetze: [
           'Sco regla minimala sustegnan ils chantuns dal concordat l’emprima scolaziun renconuschida dal stgalim secundar II, quai vul dir giarsunadi, gimnasi u scola media spezialisada, e dal stgalim terziar, quai vul dir scola auta u furmaziun professiunala superiura, ultra da quai passarellas e purschidas da punt (art. 8 al. 1, art. 9 ed art. 10 al. 1 dal concordat). Sin il stgalim terziar cuntinuescha il dretg almain fin al bachelor u ad in master che sa basa sin quel; er in studi suenter in diplom da la furmaziun professiunala superiura quinta (art. 8 al. 2 e 3 dal concordat).',
-          'Per ina segunda scolaziun u ina furmaziun supplementara <strong>pon</strong> ils chantuns dar stipendis, ma ston betg (art. 10 al. 2 dal concordat). In chantun po er sustegnair autras scolaziuns (art. 9 al. 3 dal concordat).',
+          'Per ina segunda scolaziun u ina furmaziun supplementara <strong>pon</strong> ils chantuns dar stipendis, ma na ston betg (art. 10 al. 2 dal concordat). In chantun po er sustegnair autras scolaziuns (art. 9 al. 3 dal concordat).',
           'Stipendis n’èn betg ina recumpensa per bunas notas: premissa è che Vus ademplias las disposiziuns d’admissiun e da promoziun da Vossa scolaziun (art. 11 dal concordat). La direcziun ed il lieu da studi tschernis Vus liberamain; sche la scolaziun tschernida n’è betg la pli bunmartgada, po il chantun reducir la contribuziun en moda adequata (art. 14 al. 1 e 3 dal concordat).',
         ],
       },
@@ -505,7 +505,7 @@ export const SEITEN = [
       {
         titel: 'Durant il giarsunadi: paja, supplement, stipendi, premi',
         absaetze: [
-          'Durant il giarsunadi survegnan ils geniturs empè dal supplement per uffants in <strong>supplement da scolaziun</strong>, fin a la fin da la scolaziun, il pli tard fin a la fin dal mais che Vus cumplenis ventgatschintg onns (art. 3 al. 1 lit. b FamZG). La Confederaziun fixescha l’import minimal, blers chantuns pajan dapli (art. 3 al. 2 FamZG); l’atlas dals chantuns mussa l’import da Voss chantun. Sche Vus gudagnais sez en media dapli che la renta da vegliadetgna cumpleta maximala da l’AVS, na valais Vus betg pli sco en scolaziun ed il supplement croda davent (art. 49bis al. 3 AHVV).',
+          'Durant il giarsunadi survegnan ils geniturs empè dal supplement per uffants in <strong>supplement da scolaziun</strong>, fin a la fin da la scolaziun, il pli tard fin a la fin dal mais che Vus cumplenis ventgatschintg onns (art. 3 al. 1 lit. b FamZG). La Confederaziun fixescha l’import minimal, blers chantuns pajan dapli (art. 3 al. 2 FamZG); l’atlas dals chantuns mussa l’import da Voss chantun. Sche Vus gudagnais en media per mais dapli che la renta da vegliadetgna mensila cumpleta maximala da l’AVS, na vala Vossa situaziun betg pli sco scolaziun ed il supplement croda davent (art. 49bis al. 3 AHVV).',
           'Sch’ils daners na tanschan tuttina betg, pudais Vus dumandar in stipendi; la paja da giarsun po vegnir messa en quint en il budget (art. 18 al. 1 lit. a dal concordat).',
           'Per giuvens creschids en scolaziun reducescha il chantun tar entradas bassas e mesaunas il premi da la cassa da malsauns almain per la mesadad (art. 65 al. 1bis LAMal).',
         ],
@@ -526,12 +526,12 @@ export const SEITEN = [
           'In stipendi na, in emprest gea (art. 12 al. 1 dal concordat). Sche Voss chantun enconuscha excepziuns, stat quai en sia lescha; il post da stipendis dat infurmaziun.',
       },
       {
-        frage: 'Jau hai dapli che trenta onns. Sun jau memia vegl?',
+        frage: 'Jau hai dapli che trenta onns. È quai memia tard?',
         antwort:
           'Betg necessariamain. En ils chantuns dal concordat na dastga il limit d’etad per stipendis betg esser sut 35 onns al cumenzament da la scolaziun; per emprests fixeschan ils chantuns quel liberamain (art. 12 al. 2 e 3 dal concordat). En Appenzell Dadens, Sutsilvania, Soloturn e Sviz na vala questa regla minimala betg; dumandai là il post da stipendis.',
       },
       {
-        frage: 'Quinta l’entrada da mes geniturs er, sche jau sun ì ord chasa?',
+        frage: 'Quinta l’entrada da mes geniturs er, sche jau n’abit betg pli tar els?',
         antwort:
           'Per regla gea. Il chantun po renunziar parzialmain a quai, sche Vus avais ventgatschintg onns, avais terminà ina emprima scolaziun ed avais vivì avant la nova scolaziun dus onns da Voss agen lavur (art. 19 dal concordat).',
       },
