@@ -41,6 +41,15 @@ describe('Tessin: Monatslohn nach der Formel des Kantons', () => {
     expect(r.lohnStunde).toBeLessThan(r.reduzierterBoden);
   });
 
+  it('kleine Pensen mit 13.: genau das Minimum der Jahresformel ist kein Alarm (keine gerundeten Monatsstunden)', () => {
+    im(2027);
+    // 13 × 656 / 52 / 8 = 20.50 · 13 × 1148 / 52 / 14 = 20.50
+    for (const [lohn, std] of [[656, 8], [1148, 14]]) {
+      expect(pruefeStundenlohn(lohn, std, 'TI', 'brutto', 'yes').status, std + ' Std.').toBe('konformMit13');
+      expect(pruefeStundenlohn(lohn, std, 'TI', 'brutto').status, std + ' Std.').toBe('dreizehnterUnklar');
+    }
+  });
+
   it('Barometer: am Minimum liegt der Balken nicht links der Marke, der Text nennt 3728', () => {
     im(2027);
     const s = lohnBandState({ income: 3728.13, canton: 'TI', hoursPerWeek: 42, incomeType: 'brutto', dreizehnter: 'no' });

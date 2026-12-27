@@ -25,7 +25,7 @@
 // Der Kommentar hier behauptete ausserdem „CHF 3000 bei 50% sind CHF 6800" — es sind 6000.
 
 import { LSE_VERTEILUNG, LSE_VOLLZEIT_STUNDEN_WOCHE } from './branchenLohn.js';
-// ⚠️ `VOLLZEIT_STUNDEN_WOCHE` (42 = 182 Std./Monat, Mindestlohn-Welt) wird HIER nur für den einen
+// ⚠️ `VOLLZEIT_STUNDEN_WOCHE` (42 = 182 Std./Monat, im Tessin 181.86; Mindestlohn-Welt) wird HIER nur für den einen
 // legitimen Zweck genutzt: den TEXT „bei Vollzeit im Monat" in `mindestlohnBoden.monatVollzeit`
 // (derselbe Wert wie Kapitel/Brief). Die SKALA/Marke rechnet durchgehend auf der LSE-Norm
 // (40 Std.). Wer die 42 für die Marke oder `incomeFTE` verwendet, holt die Zwei-Welten-

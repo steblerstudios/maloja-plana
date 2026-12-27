@@ -85,7 +85,7 @@ export function mindestlohnAusTabelle(tabelle, kanton, heute = new Date()) {
 const mindestlohnFuer = (kanton, heute = new Date()) => mindestlohnAusTabelle(MINDESTLOHN_JE_JAHR, kanton, heute);
 
 // 42 Std./Woche × 52 / 12 ≈ 182. Referenz für „Vollzeit" in der MINDESTLOHN-Welt:
-// die kantonalen Mindestlöhne sind Stundenlöhne, der Monatsboden ist Stundenlohn × 182.
+// die kantonalen Mindestlöhne sind Stundenlöhne, der Monatsboden ist Stundenlohn × 182 (Tessin: siehe WOCHEN_PRO_MONAT).
 //
 // ⚠️ NICHT als Nenner für den BFS-Median verwenden — das ist ein anderes Bezugssystem.
 // Dafür gibt es `LSE_VOLLZEIT_STUNDEN_WOCHE` in `branchenLohn.js` (40). Bis Runde 8
@@ -99,8 +99,12 @@ export const VOLLZEIT_STUNDEN_WOCHE = 42;
 // «salario mensile / 4.33 (numero medio di settimane in un mese) / ore di lavoro settimanali» (FAQ des USML vom
 // 12.10.2026, Frage 6, gelesen 27.12.2026, Link oben bei TI 2027). Mit 52/12 las, wer dort genau das amtliche
 // Minimum erhält (42 Std.: CHF 3728.13), fälschlich «scheint unter dem Mindestlohn». Alle anderen Kantone: 52/12.
-// Bei 13 Monatslöhnen gilt auch im Tessin die Jahresformel («salario annuo / 52 / ore di lavoro settimanali») —
-// 13 × Monatslohn / 52 ist dasselbe wie 52/12 gegen den Boden × 12/13, siehe `pruefeStundenlohn`.
+// Dieselbe Formel stand schon in der FAQ vom 22.11.2024 zum Satz 20.00, sie gilt also auch für 2026
+// (https://www4.ti.ch/fileadmin/DFE/DE-USML/salario_minimo/20211124_-_FAQ_salario_minimo.pdf, Frage 6).
+// ⚠️ Der Online-Rechner («Calcolatore») auf der USML-Seite nimmt dagegen 4.3333 und nennt bei 42 Std. rund 3731.
+// Bewusst die FAQ: Frage 6 regelt die Prüfung selbst, und im Zweifel klagt die App nicht an. Nicht «korrigieren».
+// Bei 13 Monatslöhnen gilt auch im Tessin die Jahresformel («salario annuo / 52 (numero di settimane in un anno) /
+// ore di lavoro settimanali»): 13 × Monatslohn / 52 ist dasselbe wie 52/12 gegen den Boden × 12/13.
 const WOCHEN_PRO_MONAT = { TI: 4.33 };
 export function mindestlohnMonat(chfStunde, stundenProWoche, kanton) {
   return chfStunde * stundenProWoche * (WOCHEN_PRO_MONAT[kanton] ?? 52 / 12);
@@ -340,13 +344,15 @@ export function pruefeStundenlohn(monatslohnChf, stundenProWoche, kanton, einkom
   const lohn = Number(monatslohnChf) || 0;
   // Vor jeder Rechnung: ein Pensum in Prozent im Stundenfeld ergäbe einen Falsch-Alarm.
   if (wochenstundenUnplausibel(stundenProWoche)) return { status: 'stundenUnplausibel' };
-  const stundenJahresformel = stundenAufMonat(stundenProWoche);
-  if (lohn <= 0 || stundenJahresformel <= 0) return { status: 'unvollstaendig' };
+  const stundenGerundet = stundenAufMonat(stundenProWoche);
+  if (lohn <= 0 || stundenGerundet <= 0) return { status: 'unvollstaendig' };
 
   // Zwei Teiler nur im Tessin (siehe WOCHEN_PRO_MONAT): der volle Boden gilt am Monatslohn, der um 12/13
-  // reduzierte an der Jahresformel. In allen anderen Kantonen sind beide gleich.
+  // reduzierte an der Jahresformel, beide mit ungerundeten Stunden (8 Std.: 34.67, nicht 34.7 — sonst Falsch-Alarm
+  // genau am Minimum). In allen anderen Kantonen sind beide gleich, mit den auf 0.1 gerundeten Stunden wie bisher.
   const eigeneFormel = !ausStundenlohn && WOCHEN_PRO_MONAT[kanton];
-  const stundenVoll = eigeneFormel ? mindestlohnMonat(1, Number(stundenProWoche), kanton) : stundenJahresformel;
+  const stundenVoll = eigeneFormel ? mindestlohnMonat(1, Number(stundenProWoche), kanton) : stundenGerundet;
+  const stundenJahresformel = eigeneFormel ? Number(stundenProWoche) * 52 / 12 : stundenGerundet;
   const jeStunde = (stunden) => Math.round((lohn / stunden) * 100) / 100;
   const lohnStunde13 = jeStunde(stundenJahresformel);
   const hat13 = hatDreizehnten(dreizehnter);
@@ -373,7 +379,7 @@ export function pruefeStundenlohn(monatslohnChf, stundenProWoche, kanton, einkom
   // kein Falsch-Alarm. Wie 'ok' unabhängig von der Basis beweisbar: liegt schon der erfasste
   // (evtl. Netto-)Lohn ≥ reduziertem Boden, liegt der echte Bruttolohn erst recht darüber.
   const reduziert = reduzierterBoden13(ml.chfStunde);
-  const base13 = { ...base, lohnStunde: lohnStunde13, stundenMonat: stundenJahresformel };
+  const base13 = { ...base, lohnStunde: lohnStunde13, stundenMonat: stundenGerundet };
   if (hat13 && lohnStunde13 >= reduziert) {
     return {
       ...base13,
