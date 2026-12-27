@@ -228,6 +228,7 @@ function hinweisOben(sprache) {
 // etwas zeigt. `wege` nennt Pfade; der Text ist die Brotkrume der Zielseite.
 function schichtAbschnitt(a, sprache) {
   const inhalt = inhaltFuer(sprache.code);
+  const R = RAHMEN[sprache.code];
   const rest = a.absaetze.filter((_, i) => i !== a.kurzAbsatz).map((p) => `          <p>${p}</p>`).join('\n');
   const wege = (a.wege || []).map((p) => {
     const z = inhalt.seiten.find((s) => s.pfad === p) || HINTERGRUND.find((h) => h.pfad === p);
@@ -249,10 +250,10 @@ function schichtAbschnitt(a, sprache) {
   const bildHtml = bild ? `\n        <div class="schicht-bild">${bild}</div>` : '';
   return `        <h2${a.id ? ` id="${a.id}"` : ''}>${esc(a.titel)}</h2>${karten ? kurz + bildHtml : bildHtml + kurz}${rest ? `
         <details class="schicht-mehr">
-          <summary>Ausführlich lesen</summary>
+          <summary>${esc(R.ausfuehrlich)}</summary>
 ${rest}
         </details>` : ''}${wege ? `
-        <nav class="wege" aria-label="Weiter von: ${esc(a.titel)}">${wege}</nav>` : ''}`;
+        <nav class="wege" aria-label="${esc(R.weiterVon)} ${esc(a.titel)}">${wege}</nav>` : ''}`;
 }
 
 function seiteBauen(seite, sprache) {

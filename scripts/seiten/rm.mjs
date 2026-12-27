@@ -540,6 +540,172 @@ export const SEITEN = [
     ],
     quellen: ['ahvMerkblatt', 'ahvMerkblattFlex'],
   },
+
+  // ─── Fittanza (27.12.2026) ────────────────────────────────────────────────
+  // 🛑 Mit Sorgfalt gebaut, nicht geprüft. Wortschatz aus `src/i18n/rm.js`: fittanza · tschains da
+  // fittanza · disditga · locatura · custs accessorics · autoritad da conciliaziun · contribuziuns a la fittanza.
+  // OR, VMWG, ZPO und BGE bleiben als deutsche Abkürzungen stehen (kein Vorbild in dieser Datei, so findet
+  // man sie auf Fedlex); ELG = LPC wie auf der PC-Seite. Der deutsche Fachbegriff steht bei der ersten
+  // Nennung in Klammern, wo die rm-Bezeichnung nicht belegt ist.
+  // TODO(rm): provisorisch — Gegenlese (Fittanza, 27.12.2026)
+  {
+    pfad: 'mieten',
+    titel: 'Fittanza: disditga, augment dal tschains e contribuziuns a la fittanza',
+    beschreibung:
+      'Tge che vala tar ina disditga u tar in augment dal tschains da fittanza, pertge ch’il termin da 30 dis quinta e nua ch’i dat agid per la fittanza. In inquadrament senza imports.',
+    brotkrume: 'Fittanza',
+    vorspann:
+      'Il dretg da fittanza stat en il Dretg d’obligaziuns (art. 253–273c OR). El è dretg federal e vala en tut la Svizra; ils formulars e singuls andaments fixescha il chantun. El protegia locatarias e locataris da tschains da fittanza abusivs e da disditgas abusivas. Tgi che vul laschar examinar ina disditga u in augment, sa drizza a l’autoritad da conciliaziun (Schlichtungsbehörde), e quai per regla entaifer 30 dis. Las contribuziuns a la fittanza percunter èn chaussa dals chantuns e da las vischnancas ed existan mo en singuls lieus.',
+    kurzhinweis:
+      'Orientaziun, betg cussegliaziun giuridica u finanziala — decisiv è il post cumpetent. Questa pagina na numna nagins imports. Ils termins en il dretg da fittanza èn rigurus: en cas da dubi dumandai l’autoritad da conciliaziun avant la scadenza dal termin.',
+    vorbehalt:
+      'Questa pagina è in <strong>agid d’orientaziun sin basa d’infurmaziuns publicas — betg ina cussegliaziun giuridica u finanziala</strong>; Maloja Plana n’examinescha nagin cas singul. Ella na numna intenziunadamain nagins imports e nagin tschains da referenza: quels midan regularmain. Termins numna ella là, nua che la lescha als fixescha. Quests termins èn rigurus, in termin manchentà na sa lascha per regla betg recuperar. En cas da dubi dumandai l’autoritad da conciliaziun avant la scadenza dal termin; ella cusseglia en chaussas da fittanza. Decisivs èn la lescha, l’autoritad da conciliaziun e la dretgira, tar las contribuziuns a la fittanza l’infurmaziun dal post cumpetent dal chantun u da la vischnanca.',
+    schichten: true,
+    abschnitte: [
+      {
+        id: 'frist',
+        bild: `<ol class="zeit kern" role="list" aria-label="La via suenter ina brev da la locatura">
+          <li><span class="jahr">Brev</span><span class="was">La disditga u l’augment arriva, savens sco brev recumandada</span></li>
+          <li><span class="jahr">30 dis</span><span class="was">Temp per contestar tar l’autoritad da conciliaziun</span></li>
+          <li><span class="jahr">Tractativa</span><span class="was">Cunvegna, proposta da l’autoritad u via a la dretgira</span></li>
+        </ol>`,
+        kurzAbsatz: 0,
+        app: [['wohnunggekuendigt', 'Calcular il termin: abitaziun desditga'], ['mietesteigt', 'Calcular il termin: la fittanza crescha']],
+        titel: 'L’in termin: per regla 30 dis a partir da la retschavida',
+        absaetze: [
+          'Tgi che vul contestar ina disditga u in augment dal tschains da fittanza, inoltrescha la dumonda per regla entaifer 30 dis suenter la retschavida tar l’autoritad da conciliaziun. Vus na stuais per quai anc betg savair, sche Vus avais raschun: observar il termin basta per l’entschatta. In termin manchentà na sa lascha per regla betg recuperar.',
+          'Tar ina disditga vala il termin per la contestaziun e per la dumonda da prolungaziun (Erstreckung), pia da dapli temp per bandunar l’abitaziun (art. 273 al. 1 ed al. 2 lit. a OR). Tar in contract limità pretenda ins la prolungaziun il pli tard 60 dis avant la scadenza da la durada dal contract (art. 273 al. 2 lit. b OR).',
+          'Tar in augment valan ils 30 dis per la contestaziun, medemamain sche la locatura introducescha novs custs accessorics u reducescha u stritga prestaziuns d’enfin ussa (art. 270b OR).',
+          'Cura ch’ina brev vala sco retschavida, n’è betg adina il medem di. Ina disditga per brev recumandada vala tenor il Tribunal federal per regla sco retschavida il di suenter l’avis da retratga (Abholungseinladung), era durant las vacanzas (BGE 143 III 15). Tar in augment po il termin tar ina brev recumandada finir intgins dis pli tard (BGE 137 III 208, 140 III 244). Prudent èsi da quintar a partir dal di, il qual la brev u l’avis da retratga era en la chascha da brevs.',
+        ],
+      },
+      {
+        id: 'form',
+        bild: `<div class="kern">
+          <p class="unter" id="form-chips">Tge che la locatura sto observar:</p>
+          <ul class="chips" role="list" aria-labelledby="form-chips">
+            <li>en scrit</li><li>formular dal chantun, auter che tar la fittanza graduada</li><li>tar l’abitaziun da la famiglia: ad omadus separadamain</li><li>tar l’augment: cun motivaziun</li>
+          </ul>
+        </div>`,
+        kurzAbsatz: 2,
+        titel: 'La furma è rigurusa — il termin vala tuttina',
+        absaetze: [
+          'Ina disditga tras la locatura sto vegnir en scrit e cun in formular approvà dal chantun. Sche l’abitaziun è l’abitaziun da la famiglia, sto ella vegnir consegnada separadamain ad omadus conjugals u ad omadus partenaris registrads. Sche in da quests elements manca, è la disditga nulla (art. 266l, 266n, 266o OR).',
+          'In augment sto vegnir sin il formular e cun motivaziun. Nulla è el, sch’il formular u la motivaziun manca u sche la locatura smanatscha en il medem mument cun la disditga u dat la disditga (art. 269d al. 2 OR). El sto vegnir communitgà almain diesch dis avant il cumenzament dal termin da disditga (art. 269d al. 1 OR); sch’el arriva memia tard, vala el pir per il proxim termin (BGE 107 II 189). Tar ina fittanza graduada (Staffelmiete) basta la furma en scrit (art. 269d al. 5 OR).',
+          'Sche ina disditga u in augment è nulla, sclerescha l’autoritad da conciliaziun. Ils 30 dis valan tuttina: tgi che sa fida d’in sbagl da furma e n’interprenda nagut, ristga da manchentar il termin.',
+          'Tgi che tegna in augment per fallà, po al contestar. Simplamain pajar damain po manar ad in retard, e tgi ch’è en retard cun tschains da fittanza u custs accessorics, po vegnir admonì e survegnir la disditga (art. 257d OR).',
+        ],
+      },
+      {
+        id: 'kuendigung',
+        bild: `<ul class="irrtum" role="list">
+          <li><span class="falsch"><span class="sr-only">Errur: </span>Ina disditga senza motivaziun na vala betg.</span><span class="richtig"><span class="sr-only">Correct: </span>Motivar sto la locatura sin dumonda. Contestabla è ina disditga che cuntrafa a la buna fai.</span></li>
+          <li><span class="falsch"><span class="sr-only">Errur: </span>Suenter ina disditga ston ins bandunar immediat l’abitaziun.</span><span class="richtig"><span class="sr-only">Correct: </span>I vala il termin da la disditga, ed ina prolungaziun po dar dapli temp.</span></li>
+        </ul>`,
+        kurzAbsatz: 0,
+        app: [['wohnunggekuendigt', 'A l’andament «Abitaziun desditga»']],
+        titel: 'Cura ch’ina disditga è contestabla — e dapli temp per bandunar l’abitaziun',
+        absaetze: [
+          'Ina disditga è contestabla, sch’ella cuntrafa a la buna fai (Treu und Glauben); sin dumonda sto ella vegnir motivada (art. 271 OR). La lescha numna exempels, per exempel ina disditga, perquai che Vus faschais valair tenor la buna fai pretensiuns che resultan da la relaziun da fittanza, u durant ina procedura da conciliaziun u ina procedura giudiziala davart la relaziun da fittanza (art. 271a OR).',
+          'Fin trais onns suenter ina tala procedura è ina disditga medemamain contestabla, sche la vart da la locatura ha perdì per ina part considerabla, ha retratg u limità considerablamain sia pretensiun, ha renunzià a la dretgira u è sa cunvegnida cun Vus. Questas bloccadas na valan tranter auter betg en cas d’agen basegn urgent u da retard da pajament (art. 271a al. 3 OR).',
+          'Sche la disditga munta per Vus u per Vossa famiglia ina direzza che na sa lascha betg giustifitgar tras ils interess da la locatura, pudais Vus pretender ina prolungaziun, pia dapli temp fin a la partenza or da l’abitaziun (art. 272, 272b OR). Exclusa è ella tranter auter suenter ina disditga pervia da retard da pajament, da violaziun greva da las obligaziuns u da concurs da la locataria u dal locatari (art. 272a OR).',
+        ],
+      },
+      {
+        id: 'erhoehung',
+        bild: `<ol class="zeit kern" role="list" aria-label="Tschains da referenza e fittanza">
+          <li><span class="jahr">Il tschains crescha</span><span class="was">in augment po esser motivà, cun limita superiura</span></li>
+          <li><span class="jahr">Il tschains sa sbassa</span><span class="was">Vus pudais pretender ina reducziun, en scrit</span></li>
+        </ol>`,
+        kurzAbsatz: 0,
+        app: [['mietesteigt', 'A l’andament «La fittanza crescha»']],
+        titel: 'Cura ch’in augment da la fittanza è abusiv — e cura ch’ins po pretender ina reducziun',
+        absaetze: [
+          'Abusiv è in tschains da fittanza che porta a la locatura in retgav exagerà u che sa basa sin in pretsch da cumpra evidentamain exagerà (art. 269 OR). Betg abusiv è el per regla, sch’el sa chatta per exempel en il rom da las fittanzas usitadas en il lieu u en il quartier, è motivà tras custs creschids u prestaziuns supplementaras u cumpensescha mo la chareschia (art. 269a OR).',
+          'Dus motivs frequents han limitas superiuras: la midada dal tschains da referenza (Referenzzinssatz) e la chareschia (art. 13, 16 VMWG). Il tschains da referenza actual communitgescha la Confederaziun mintga quartal (art. 12a VMWG); el stat tar l’Uffizi federal d’abitaziuns. Nus na al numnain betg qua, perquai ch’el sa mida.',
+          'Sch’ils custs sa sbassan considerablamain, per exempel perquai ch’il tschains da referenza sa sbassa, pudais Vus pretender ina reducziun per il proxim termin da disditga. La dumonda va l’emprim en scrit a la locatura; ella ha 30 dis per ina resposta. Sch’ella refusa, sch’ella reducescha mo per part u sch’ella na respunda betg, pudais Vus As drizzar entaifer 30 dis a l’autoritad da conciliaziun (art. 270a OR).',
+          'Tar ina fittanza graduada stat en il contract, per tge import che la fittanza crescha e cura; contestar sa lascha lura mo il tschains da fittanza tar l’entrada en l’abitaziun. Tar ina fittanza indexada (Indexmiete) suonda la fittanza l’index naziunal dals pretschs da consum (art. 269b, 269c, 270c, 270d OR). Era il tschains da fittanza tar l’entrada en l’abitaziun pon ins contestar entaifer 30 dis suenter la surpigliada, ma mo en dus cas: en cas d’ina situaziun d’urgenza persunala u famigliara u da mancanza d’abitaziuns en il lieu, u sch’el è creschì considerablamain en cumparegliaziun cun la fittanza precedenta (art. 270 al. 1 OR).',
+          'Custs accessorics debitais Vus mo, sch’els èn fixads spezialmain en il contract; quintadas vegnan las expensas effectivas, e Vus dastgais prender invista dals mussaments (art. 257a, 257b OR). Tar pajaments a quint datti almain ina giada l’onn in rendaquint (art. 4 VMWG). Tgi che contesta in rendaquint, fa quai il meglier en scrit e paja ils imports betg contestads.',
+          'Betg per mintga abitaziun valan las reglas davart l’autezza da la fittanza: exceptadas èn abitaziuns e chasas d’ina famiglia luxuriusas cun sis u dapli stanzas d’abitar, la cuschina betg quintada, sco er abitaziuns ch’èn promovidas da la maun publica e da las qualas ina autoritad controllescha ils tschains da fittanza (art. 253b OR, art. 2 VMWG). La protecziun cunter la disditga e la prolungaziun valan era là.',
+        ],
+      },
+      {
+        id: 'schlichtung',
+        bild: `<ol class="zeit kern" role="list" aria-label="La procedura tar l’autoritad da conciliaziun">
+          <li><span class="jahr">Dumonda</span><span class="was">suttascritta sin palpiri u a bucca, betg per e-mail ordinari</span></li>
+          <li><span class="jahr">Tractativa</span><span class="was">cumparair persunalmain</span></li>
+          <li><span class="jahr">Suenter</span><span class="was">Cunvegna, proposta da l’autoritad (20 dis) u permissiun da purtar plant (30 dis)</span></li>
+        </ol>`,
+        kurzAbsatz: 0,
+        titel: 'L’autoritad da conciliaziun: senza custs da dretgira, cun termins suenter',
+        absaetze: [
+          'Cumpetenta è l’autoritad da conciliaziun al lieu da l’abitaziun (art. 33 ZPO); ella stat sin il formular. Ella è cumponida da represchentanzas d’omaduas varts ed è en chaussas da fittanza era post da cussegliaziun giuridica (art. 200, 201 ZPO). En la procedura da conciliaziun na vegnan incassads nagins custs da dretgira tar fittanzas d’abitaziuns; in’atgna advocata u in agen advocat pajais Vus dentant sez (art. 113 ZPO).',
+          'Inoltrai la dumonda suttascritta sin palpiri, electronicamain mo cun ina signatura electronica qualifitgada, u la dai a bucca a protocol; in e-mail ordinari na basta betg (art. 130, 202 ZPO). Cumparai a la tractativa: tgi che ha fatg la dumonda e na vegn betg, da quel vala la dumonda sco retratga (art. 206 ZPO).',
+          'L’autoritad po far ina proposta da decisiun (Entscheidvorschlag). Ella vala, sche nagin na la refusa entaifer 20 dis. Tgi che la refusa, survegn la permissiun da purtar plant (Klagebewilligung) e sto ir entaifer 30 dis a la dretgira, uschiglio vala la proposta tuttina, era tar in augment (art. 210, 211 ZPO).',
+          'Sch’i na vegn betg ad ina cunvegna e sche l’autoritad na fa nagina proposta, survegn tar in augment la locatura la permissiun da purtar plant, uschiglio la partida che ha fatg la dumonda. Tgi che la survegn e vul tegnair vi da la chaussa, porta plant entaifer 30 dis tar la dretgira (art. 209 ZPO). Davant dretgira pon resultar custs; dumandai ordavant (art. 95, 106, 114 ZPO).',
+          'Durant la procedura vala il contract da fittanza d’enfin ussa vinavant senza midadas (art. 270e OR).',
+        ],
+      },
+      {
+        id: 'mietbeitraege',
+        bild: `<div class="kern">
+          <p class="unter" id="beitraege-chips">En Maloja èn registrads programs chantunals en:</p>
+          <ul class="chips" role="list" aria-labelledby="beitraege-chips">
+            <li>Basilea-Citad</li><li>Basilea-Champagna, mo cun uffants</li><li>Genevra, per tschertas abitaziuns</li><li>Zug, per abitaziuns promovidas</li>
+          </ul>
+          <p class="unter">Autrò dumandar tar la vischnanca u tar il chantun: vischnancas pon avair agens programs.</p>
+        </div>`,
+        kurzAbsatz: 0,
+        app: [['mietzins', 'Verifitgar las contribuziuns a la fittanza per Voss chantun']],
+        wege: ['sozialhilfe', 'ergaenzungsleistungen'],
+        titel: 'Sche la fittanza daventa memia greva: contribuziuns a la fittanza',
+        absaetze: [
+          'Las contribuziuns a la fittanza reglan ils chantuns e las vischnancas sezs. Auter che tar la reducziun da premi na las prescriva il dretg federal betg a tut ils chantuns; ellas existan mo en singuls chantuns e singulas vischnancas.',
+          'En Maloja Plana èn registrads quatter programs chantunals: Basilea-Citad, Basilea-Champagna (mo per chasadas cun uffants), Genevra (mo per tschertas abitaziuns renconuschidas dal chantun) e Zug (mo per abitaziuns ch’èn promovidas tenor la lescha chantunala davart la promoziun da la construcziun d’abitaziuns). Sche Voss chantun manca en questa glista, na vul quai betg dir ch’i na dettia nagut: dumandai tar la vischnanca u tar il chantun. Sche Vus survegnis insatge, decida adina il post cumpetent.',
+          'Sch’ils daners na tanschan tuttina betg, cusseglia il servetsch social da la vischnanca. A tgi che retschaiva ina renta da l’AVS u da l’AI e viva a chasa, quintan las prestaziuns cumplementaras la fittanza cun ils custs accessorics fin ad in import maximal (art. 10 LPC).',
+        ],
+      },
+    ],
+    faq: [
+      {
+        frage: 'Dastg jau pajar damain, sche jau tegn l’augment per fallà?',
+        antwort:
+          'Senza contestaziun vala l’augment a partir dal termin, e tgi che paja damain, vegn en retard (art. 257d OR). Tgi che contesta entaifer 30 dis, paja durant la procedura vinavant la fittanza d’enfin ussa (art. 270e OR). Metter d’ina vart la differenza è prudent, per il cas che l’augment vegn confermà.',
+      },
+      {
+        frage: 'Stoss jau bandunar immediat l’abitaziun suenter ina disditga?',
+        antwort:
+          'Per regla betg: la relaziun da fittanza finescha sin il termin, per il qual la disditga è vegnida dada; ina disditga cun in termin memia curt vala per il proxim termin (art. 266a al. 2 OR). Cun ina prolungaziun po quai durar pli ditg (art. 272 OR). Suenter ina disditga pervia da retard da pajament è il termin curt, ed ina prolungaziun è exclusa (art. 257d al. 2, 272a OR).',
+      },
+      {
+        frage: 'Tge custa la procedura tar l’autoritad da conciliaziun?',
+        antwort:
+          'Tar fittanzas d’abitaziuns na vegnan incassads nagins custs da dretgira en la procedura da conciliaziun. In’atgna advocata u in agen advocat pajais Vus sez (art. 113 ZPO). Davant dretgira pon resultar custs.',
+      },
+      {
+        frage: 'Nus stain en dus en il contract da fittanza. Tge vala?',
+        antwort:
+          'In augment contestais Vus cuminaivlamain, e tuts suttascrivan; sche mo ina persuna contesta, po l’augment tuttina daventar valaivel (BGE 136 III 431). Ina disditga dastga ina persuna era contestar suletta, sch’ella includa las autras conlocatarias ed ils auters conlocataris en la procedura (BGE 140 III 598).',
+      },
+      {
+        frage: 'Jau vi dar sez la disditga. Tge vala?',
+        antwort:
+          'Tar abitaziuns vala en scrit in termin da trais mais per in termin usità en il lieu, uschenavant ch’il contract na prevesa betg in termin pli lung u in auter termin; tar l’abitaziun da la famiglia dovri il consentiment explicit da la conjugala u dal conjugal u da la partenaria registrada u dal partenari registrà (art. 266a, 266c, 266l, 266m OR). La consegna da l’abitaziun e la cauziun tutgan tar la midada da chasa.',
+      },
+      {
+        frage: 'Vala quai era per mia chasa d’ina famiglia?',
+        antwort:
+          'L’excepziun per abitaziuns luxuriusas e grondas chasas d’ina famiglia pertutga mo l’autezza da la fittanza (art. 253b OR, art. 2 VMWG). La protecziun cunter la disditga e la prolungaziun valan era là. En cas da dubi observai ils 30 dis e dumandai tar l’autoritad da conciliaziun.',
+      },
+      {
+        frage: 'Tgi ma gida?',
+        antwort:
+          'L’autoritad da conciliaziun cusseglia en chaussas da fittanza (art. 201 ZPO). L’Associaziun da locatarias e locataris (Mieterinnen- und Mieterverband) è ina associaziun d’interess da las locatarias e dals locataris; ella cusseglia, per part mo commembers. En cas da quitads da daners cusseglia il servetsch social da la vischnanca.',
+      },
+    ],
+    quellen: ['fedlexOrMiete', 'fedlexVmwg', 'fedlexZpo', 'bwoReferenzzins', 'bwoSchlichtung', 'bwoKantone'],
+    hintergrund: ['kantonsatlas', 'kantone-im-vergleich'],
+  },
 ];
 
 export const SONDERSEITEN = [
