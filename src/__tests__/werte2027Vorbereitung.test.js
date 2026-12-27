@@ -101,6 +101,15 @@ describe('Mindestlöhne: Tabelle je Jahr', () => {
     expect(jan.pruefeStundenlohn(5000, 42, 'NE').status).toBe('ok');
   });
 
+  // TI 2027: Decreto esecutivo del 7 ottobre 2026, Spanne 20.50–21.00 je Branche; die App nimmt den unteren Wert.
+  it('die App selbst: TI hat den amtlichen Wert 2027 (20.50, unterer Wert), erst ab 1.1.', async () => {
+    const dez = await mitUhr('2026-12-20T10:00:00', '../data/lohnCheck.js');
+    expect(dez.getMindestlohn('TI')).toMatchObject({ chfStunde: 20.00, jahr: 2026 });
+    const jan = await mitUhr('2027-01-05T10:00:00', '../data/lohnCheck.js');
+    expect(jan.getMindestlohn('TI')).toMatchObject({ chfStunde: 20.50, jahr: 2027 });
+    expect(jan.pruefeStundenlohn(5000, 42, 'TI').status).toBe('ok');
+  });
+
   it('die App selbst: GE und BS haben amtliche Werte 2027 (24.73, 22.50), erst ab 1.1.', async () => {
     const dez = await mitUhr('2026-12-20T10:00:00', '../data/lohnCheck.js');
     expect(dez.getMindestlohn('GE')).toMatchObject({ chfStunde: 24.59, jahr: 2026 });

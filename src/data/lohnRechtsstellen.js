@@ -44,16 +44,20 @@ export const LOHN_KONTROLLSTELLEN = {
     // LSM Art. 4 „Fissazione del salario minimo differenziato" — Volltext-PDF geprüft.
     gesetz: 'Tessin — Legge sul salario minimo (LSM) vom 11.12.2019, Art. 4 (RL 843.600)',
     // ⚠️ Die Stelle steht NICHT in der LSM: Art. 6 cpv. 1 delegiert nur („Il Consiglio di
-    // Stato designa l'organo di controllo competente"). Benannt wird sie erst im RLSM
-    // vom 18.11.2020 (RL 843.610) Art. 6.
+    // Stato designa l'organo di controllo competente"). Benannt wurde sie bis 31.12.2026 im RLSM
+    // vom 18.11.2020 (RL 843.610) Art. 6, ab 1.1.2027 im Regolamento vom 8.7.2026 (siehe unten).
     stelle: 'Ufficio dell’ispettorato del lavoro',
     // ⚠️ MERKER 01.01.2027: Das RLSM wird auf diesen Termin AUFGEHOBEN (RL-Eintrag
     // „843.610 ABROGAZIONE (BU 2026, 241), 01.01.2027") — damit fällt die Rechtsgrundlage
-    // weg, die das UIL benennt; ein Nachfolger ist im RL nicht ausgewiesen. Vor jedem
-    // Deploy nach 2026 neu prüfen. Nebenbei: die kantonale Mindestlohn-Webpräsenz und die
+    // weg, die das UIL benennt; ein Nachfolger ist im RL nicht ausgewiesen.
+    // ✅ Geklärt 17.12.2026: Neues Regolamento della LSM vom 8.7.2026 (gilt ab 1.1.2027). FAQ des
+    // USML vom 12.10.2026, Frage 14: «Il Consiglio di Stato ha designato l'Ufficio dell'ispettorato
+    // del lavoro quale organo di controllo e di perseguimento delle infrazioni in questo ambito.»
+    // https://www4.ti.ch/fileadmin/DFE/DE-USML/salario_minimo/20261012_-_FAQ_salario_minimo.pdf
+    // Den Reglementstext selbst nicht gelesen (PDF ohne Textebene). Nebenbei: die kantonale Mindestlohn-Webpräsenz und die
     // Online-Meldung von „abusi salariali" laufen über das USML — ein ANDERES Amt als das
     // rechtlich bezeichnete UIL.
-    verify: false, // geprüft 2026-07-15: LSM RL 843.600 Art. 4 · RLSM RL 843.610 Art. 6
+    verify: false, // geprüft 2026-07-15: LSM RL 843.600 Art. 4 · RLSM RL 843.610 Art. 6 · 2026-12-17: FAQ USML 12.10.2026 Frage 14, Regolamento 8.7.2026 (Text nicht gelesen)
   },
   JU: {
     // Volltext geprüft (RSJU 822.41, 8 Artikel): „Loi sur le salaire minimum cantonal du
