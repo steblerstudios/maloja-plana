@@ -1,4 +1,8 @@
 import { describe, it, expect, vi } from 'vitest';
+import React from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { LohnEinordnung } from '../../components/LohnEinordnung.jsx';
+import { LIGHT_PALETTE } from '../../config/constants.js';
 import { pruefeStundenlohn, pruefeLohn, alleMindestlohnKantone } from '../lohnCheck.js';
 import { lohnBandState, mindestlohnBoden } from '../lohnEinordnung.js';
 import { stundenlohnRechnen } from '../../utils/stundenlohn.js';
@@ -63,5 +67,13 @@ describe('Tessin: Monatslohn nach der Formel des Kantons', () => {
       const r = pruefeStundenlohn(satz * 4.33 * 42, 42, k, 'brutto', 'no');
       expect(r).toMatchObject({ status: 'unterMindestlohn', stundenMonat: 182, mindestMonat: Math.round(satz * 182) });
     }
+  });
+
+  it('Barometer-Text: «liegt darunter» direkt nach dem Mindestlohn, der Branchensatz erst danach', () => {
+    im(2027);
+    const data = { basis: { canton: 'TI', birthDate: '1985-05-05' }, finanzen: { monthlyIncome: '3500', incomeType: 'brutto', dreizehnter: 'no' }, ausbildung: { workHoursPerWeek: '42' } };
+    const html = renderToStaticMarkup(React.createElement(LohnEinordnung, { palette: LIGHT_PALETTE, t: (k) => '[' + k + ']', data }));
+    const text = html.slice(html.indexOf('[lohnEinordnung.mindestlohnLine]'));
+    expect(text).toMatch(/^\[lohnEinordnung\.mindestlohnLine\] \[lohnEinordnung\.mindestlohnBreachedLine\] \[lohnEinordnung\.mindestlohnBranche\] \[lohnCheck\.ausnahmen\]/);
   });
 });
