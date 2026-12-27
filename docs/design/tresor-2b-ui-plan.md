@@ -1,9 +1,9 @@
 # Tresor einschalten (Phase 2b-UI) · Plan
 
 > Stand 21.12.2026. Auslöser: Davids Tiefenanalyse («Speicher unverschlüsselt, Tresor
-> schlafend») und Sophies Auftrag «Tresor einschalten → jetzt planen».
+> schlafend») und der Auftrag von Stebler Studios «Tresor einschalten → jetzt planen».
 > **Nur Plan. Gebaut wird erst auf «bauen».** Spec und Vorgeschichte: [tresor-lock.md](tresor-lock.md).
-> Der Entscheid vom 18.07.2026 («2b-UI zuletzt, mit der Logins-Phase») gilt, bis Sophie ihn
+> Der Entscheid vom 18.07.2026 («2b-UI zuletzt, mit der Logins-Phase») gilt, bis Stebler Studios ihn
 > hier ausdrücklich aufhebt (Entscheid E0 unten).
 
 ## Ziel
@@ -51,11 +51,11 @@ still mit leeren Daten weiterlaufen und beim nächsten Speichern **Klartext neu 
 **3. Oberfläche:** Wand produktiv laden (lazy, Startbündel 65 kB), Einschalt-Ablauf mit
 erzwungener Sicherung, Ausschalten, Fehlerzustände, Texte in 5 Sprachen × Sie/Du.
 
-> ✅ **Entschieden, Sophie 21.12.2026** («ja bauen»): **alle sechs Empfehlungen E0–E5
+> ✅ **Entschieden, Stebler Studios 21.12.2026** («ja bauen»): **alle sechs Empfehlungen E0–E5
 > angenommen**, Bau-Freigabe für die Abschnitte 1–5. Der Entscheid vom 18.07.2026 ist damit
 > für Level 1 aufgehoben; Logins-Themen bleiben vertagt.
 
-## Entscheide für Sophie (vor dem Bau)
+## Entscheide für Stebler Studios (vor dem Bau)
 
 | # | Frage | Empfehlung | Warum |
 |---|---|---|---|
