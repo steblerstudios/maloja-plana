@@ -73,7 +73,7 @@ export const ZUM_VERSTEHEN = {
   },
   ausbildung: { seiten: [['/arbeitslosigkeit/', 'Arbeitslosigkeit']], karten: [[ATLAS + 'alq', 'Arbeitslosenquote']] },
   behoerden: {
-    seiten: [['/aufenthalt/', 'Aufenthalt'], ['/politsystem/', 'Wie die Schweiz entscheidet']],
+    seiten: [['/aufenthalt/', 'Aufenthalt in der Schweiz'], ['/politsystem/', 'Wie die Schweiz entscheidet']],
     karten: [[ATLAS + 'auslaender', 'Ausländische Wohnbevölkerung'], [ATLAS + 'niederlassung', 'Niederlassung C'], [ATLAS + 'einbuergerung', 'Einbürgerungen'], [ATLAS + 'ausweisf', 'Ausweis F und Arbeit']],
   },
 };

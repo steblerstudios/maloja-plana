@@ -294,9 +294,9 @@ export const LEGENDE = {
   alimente: `Höchster Betrag, den der Kanton je Kind und Monat vorschiesst, wenn Kinderalimente nicht bezahlt werden. ${ALIMENTE_GEKOPPELT.length} Kantone koppeln den Betrag an die höchste AHV-Waisenrente und stehen darum gleich hoch (${EBENEN.alimente.fmt(1008)} Franken, Stand 2026); bei mehreren steht der Betrag nicht im Gesetz, sondern folgt aus dieser Kopplung. Ob und wie viel jemand erhält, hängt in den meisten Kantonen von Einkommen und Vermögen ab; die Regeln sind je Kanton verschieden. ${KANTONE.filter((x) => ATLAS_DATEN.alimente[x].einheit).map((x) => `${de.cantons[x]} rechnet ${ATLAS_DATEN.alimente[x].einheit.replace(/^pro /, 'je ').replace(/ und Monat$/, '')}, nicht je Kind. `).join('')}${KANTONE.filter((x) => ATLAS_DATEN.alimente[x].sicher === false).length ? `Nicht gesichert ist der Betrag für ${und(KANTONE.filter((x) => ATLAS_DATEN.alimente[x].sicher === false).map((x) => `den Kanton ${de.cantons[x]}`))}.` : ''}`.trim(),
   // Behörden (10.12.2026). Jede Legende sagt, was die Zahl nicht zeigt (Konzept Aufenthalt, e und G4b).
   auslaender: 'Anteil der ständigen Wohnbevölkerung ohne Schweizer Pass, Ende 2025. Mitgezählt sind auch Asylsuchende und vorläufig Aufgenommene, die seit mindestens zwölf Monaten hier leben. [[q:bfsStatpop]]',
-  niederlassung: 'Anteil der ständigen ausländischen Wohnbevölkerung mit Niederlassungsbewilligung C, am 31. Oktober 2026. Wie lange die Menschen schon hier leben und woher sie kommen, beeinflusst die Zahl mit. [[q:semAuslaender]]',
+  niederlassung: 'Anteil der ständigen ausländischen Wohnbevölkerung mit Niederlassungsbewilligung C, am 31. Oktober 2026. Die Zahl hängt auch davon ab, wie lange die Menschen schon hier leben und woher sie kommen. [[q:semAuslaender]]',
   einbuergerung: 'Einbürgerungen 2025 von Menschen mit Wohnsitz in der Schweiz, je 100 Personen der ständigen ausländischen Wohnbevölkerung Ende 2024. Die Karte zeigt nicht, wie leicht oder schwer die Einbürgerung in einem Kanton ist: Wie viele die Voraussetzungen erfüllen und ein Gesuch stellen, ist überall anders. [[q:semEinbuergerung]] [[q:bfsStatpop]]',
-  ausweisF: 'Anteil der 18- bis 64-Jährigen mit Ausweis F, die am 31. Oktober 2026 erwerbstätig waren, mit vorläufig aufgenommenen Flüchtlingen. In kleinen Kantonen leben nur wenige Menschen mit Ausweis F, die Zahl schwankt dort stark. Warum die Anteile verschieden sind, zeigt die Karte nicht. [[q:semAsyl]]',
+  ausweisF: 'Anteil der 18- bis 64-Jährigen mit Ausweis F, die am 31. Oktober 2026 erwerbstätig waren. Mitgezählt sind vorläufig aufgenommene Flüchtlinge. In kleinen Kantonen leben nur wenige Menschen mit Ausweis F, die Zahl schwankt dort stark. Warum die Anteile verschieden sind, zeigt die Karte nicht. [[q:semAsyl]]',
   mindestlohn: 'Kantone mit einem gesetzlichen Mindestlohn, Stand 2026. Die Farbe zeigt nur, ob es einen gibt, nicht, wie hoch er ist. Ausnahmen, etwa für Lernende, regelt jeder Kanton selbst.',
 };
 
@@ -406,7 +406,7 @@ export const BRILLEN = [
     text: 'Miete, Wohnungsmarkt, Arbeitslosenquote, Mindestlohn sowie Kinderzulage und Kita-Abzug. Es sind Werte je Kanton; einen Standortentscheid ersetzen sie nicht.',
     karten: ['miete', 'leer', 'alq', 'mindestlohn', 'kinderzulage', 'kita'] },
   { id: 'kanton', name: 'Kanton oder Gemeinde', frage: 'Wie schwer wiegt die Prämie, wie häufig ist Unterstützung?',
-    text: 'Prämienlast nach der Verbilligung, Sozialhilfe, Ergänzungsleistungen (EL), Arbeitslosigkeit und Leerwohnungen im Kanton, dazu Aufenthalt und Einbürgerung. Dazu die <a href="#befunde">Befunde</a>.',
+    text: 'Prämienlast nach der Verbilligung, Sozialhilfe, Ergänzungsleistungen (EL), Arbeitslosigkeit und Leerwohnungen im Kanton, ausserdem Aufenthalt und Einbürgerung. Dazu die <a href="#befunde">Befunde</a>.',
     karten: ['lastNachIpv', 'sozialhilfe', 'el', 'alq', 'leer', 'auslaender', 'niederlassung', 'einbuergerung', 'ausweisF'] },
   { id: 'stiftung', name: 'Stiftung oder Verein', frage: 'Wo beziehen viele Menschen Unterstützung?',
     text: 'Sozialhilfe, Ergänzungsleistungen, Arbeitslosenquote und Prämienlast nach der Verbilligung. Ein hoher Anteil zeigt, wo mehr Menschen Unterstützung beziehen, nicht, wo sie mehr nützt.',
@@ -570,7 +570,7 @@ export const KANTONSATLAS = {
 <!--FIG:niederlassung-->
 <!--FIG:einbuergerung-->
 <!--FIG:ausweisf-->
-        <p class="leise"><strong>Vorbehalt:</strong> Die Zahlen kommen von zwei Ämtern mit verschiedenen Stichtagen und Abgrenzungen (BFS und SEM); sie lassen sich darum nicht genau miteinander verrechnen. Eine hohe oder tiefe Zahl ist keine Bewertung des Kantons.</p>`,
+        <p class="leise"><strong>Vorbehalt:</strong> Die Zahlen kommen von zwei Ämtern (BFS und SEM). Diese zählen an verschiedenen Stichtagen und teilweise anders; darum lassen sich die Zahlen nicht genau miteinander verrechnen. Eine hohe oder tiefe Zahl ist keine Bewertung des Kantons.</p>`,
     },
     BEFUNDE_ABSCHNITT,
   ],
