@@ -1,8 +1,8 @@
 # Erklärseite «Aufenthalt, Bewilligung, Einbürgerung» · Konzept (06.12.2026)
 
 Auftrag: Kandidat 6 aus «Wo etwas fehlt» (`app-ueberblick-2026-11.md`, 21 Verweise, Bereich Behörden).
-**Nur Konzept. Gebaut wird erst nach dem ausdrücklichen Ja von Stebler Studios.**
-Zweig `claude/erklaer-aufenthalt-0b02e6`. Nichts gepusht.
+**Stand 27.12.2026:** gebaut (Freigabe «Aufenthalt + Stipendien», 10.12.2026), als Entwurfs-PR offen, nicht gemergt.
+Zweig `claude/erklaerseite-aufenthalt`.
 
 Grundlage: die fünf App-Abläufe `bewilligung` (`src/BewilligungFristen.jsx`), `zuzug` (`src/ZuzugAusland.jsx`),
 `einbuergerung` (`src/Einbuergerung.jsx`), `asyl` (`src/AsylView.jsx`, Daten `src/data/asylData.js`) und `wegzug`
@@ -304,6 +304,23 @@ AsylG Art. 102h wurde am 12.06.2026 geändert (AS 2026 230); die App-Texte zu As
 darauf abgleichen. Vor dem Bau läuft der volle Prüfdurchgang erneut über den fertigen Seitentext.
 
 ---
+
+## Prüfung der gebauten Seite · 27.12.2026
+
+Bundesrecht am Fedlex-Wortlaut gelesen und mit den Fassungen ab 1.1.2027 verglichen (AIG, VZAE, AsylG, ELG: zitierte
+Artikel inhaltlich gleich; für BüG, BüV, RHG, FZA führt Fedlex keine spätere Fassung). 25 Kantone am Gesetz nachgelesen,
+Waadt nicht: Die Sammlung meldete einen Fehler, es bleibt bei der Lesung vom 7.12. über LexFind. Vier Prüfer.
+
+Wichtigste Korrekturen:
+- Ohne Abmeldung erlischt L nach drei Monaten, B und C nach sechs (AIG Art. 61 Abs. 2). Vorher stand für alle sechs.
+- C verlangt auch nach zehn Jahren Integration und keinen Widerrufsgrund (Art. 34 Abs. 2); nach fünf Jahren zählt die
+  Landessprache am Wohnort (Art. 34 Abs. 4, VZAE Art. 60 und 62); Anspruch für Ehegatten (Art. 42 Abs. 3, 43 Abs. 5).
+- Kantonswechsel mit C braucht laut SEM-Weisungen (S. 44) ebenfalls vorher eine Bewilligung.
+- Ein EL-Gesuch kann eine an eigene Mittel geknüpfte Bewilligung gefährden (Weisungen Ziff. 6.13.1).
+- Sozialhilfe und Einbürgerung: AG, BE, GR zehn Jahre, BL und ZG fünf; Ausnahmen nach BüV Art. 9.
+
+Offen: Antwort des SEM zu Status S (G7). Ab März 2027 erreichen die ersten Personen mit S fünf Jahre
+(AsylG Art. 74 Abs. 2), also vor dem nächsten Prüfdatum der Seite.
 
 ## Anhang · Kantonale Wohnsitzfristen für die ordentliche Einbürgerung (G5)
 

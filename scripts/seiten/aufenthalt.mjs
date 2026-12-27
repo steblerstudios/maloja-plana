@@ -64,6 +64,13 @@ for (const f of FRISTEN) {
   if (!de.cantons[f.k]) throw new Error(`aufenthalt: unbekannter Kanton ${f.k}`);
 }
 
+// Kantone, die bei der Sozialhilfe weiter zurückschauen als der Bund (drei Jahre, BüV Art. 7 Abs. 3).
+// Am 27.12.2026 am Wortlaut gelesen; nicht abschliessend.
+const SOZIALHILFE = {
+  AG: '§ 9 Abs. 2: Sozialhilfe in den letzten zehn Jahren', BE: 'Art. 12: zehn Jahre ohne Sozialhilfe', GR: 'Art. 5 Abs. 2: Sozialhilfe der letzten zehn Jahre zurückbezahlt',
+  BL: '§ 14: Sozialhilfe in den letzten fünf Jahren', ZG: '§ 5 Abs. 3: Sozialhilfe in den letzten fünf Jahren',
+};
+
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const nachName = [...FRISTEN].sort((a, b) => de.cantons[a.k].localeCompare(de.cantons[b.k], 'de'));
 // Jede Zelle ist für sich lesbar: «Jahre» ausgeschrieben, ein leeres Feld als Satz für Vorlese-Software
@@ -81,6 +88,7 @@ export const AUFENTHALT = {
   pfad: 'aufenthalt',
   titel: 'Aufenthalt in der Schweiz: Bewilligung, Niederlassung, Einbürgerung',
   kicker: 'Aufenthalt erklärt',
+  karteTitel: 'Die App führt Sie Schritt für Schritt durch Bewilligung, Umzug, Einbürgerung und Wegzug.',
   brotkrume: 'Aufenthalt',
   beschreibung:
     'Welcher Ausweis was erlaubt, wie man die Bewilligung verlängert, wann die Niederlassung möglich ist und wie die Einbürgerung abläuft. Mit den Wohnsitzfristen aller 26 Kantone.',
@@ -98,7 +106,7 @@ export const AUFENTHALT = {
   vorbehalt:
     'Diese Seite ist eine <strong>Orientierungshilfe auf Basis öffentlicher Informationen — keine Rechtsberatung</strong>. Sie beschreibt die Regel; ob sie für Sie gilt, entscheiden die Behörden im Einzelfall. Massgebend sind der Gesetzestext, der schriftliche Entscheid der Behörde (die Verfügung) und die zuständige Stelle. Fragen Sie im Zweifel eine Beratungsstelle für Migration in Ihrem Kanton.',
   vorspann:
-    'Leben Sie ohne Schweizer Pass in der Schweiz, brauchen Sie in der Regel einen Ausländerausweis. Er sagt, wie lange Sie bleiben dürfen und was erlaubt ist. Eine befristete Bewilligung verlängert sich nicht von selbst, und der Weg zum Schweizer Pass führt über ein Gesuch. Diese Seite ordnet die Stufen: ankommen, Bewilligung, Niederlassung, Einbürgerung.',
+    'Leben Sie ohne Schweizer Pass in der Schweiz, brauchen Sie in der Regel einen Ausländerausweis. Er sagt, wie lange Sie bleiben dürfen und was erlaubt ist. Eine befristete Bewilligung verlängert sich nicht von selbst, und der Weg zum Schweizer Pass führt über ein Gesuch. Diese Seite ordnet die Stufen: ankommen, Bewilligung, Niederlassung, Einbürgerung. Leben Sie ohne Bewilligung hier, wenden Sie sich zuerst an eine Beratungsstelle.',
   abschnitte: [
     {
       id: 'zwei-wege',
@@ -138,10 +146,10 @@ export const AUFENTHALT = {
           <li><span class="jahr">14 Tage</span><span class="was">bei der Gemeinde anmelden</span></li>
           <li><span class="jahr">vor der Arbeit</span><span class="was">anmelden, wenn eine Bewilligung nötig ist</span></li>
         </ol>`,
-      kurz: 'Melden Sie sich innert 14 Tagen nach der Einreise bei der Gemeinde an. Brauchen Sie für die Arbeit eine Bewilligung, melden Sie sich schon vor dem ersten Arbeitstag an. [[q:rhg]] [[q:aig]]',
+      kurz: 'Ziehen Sie in die Schweiz, melden Sie sich innert 14 Tagen nach der Einreise bei der Gemeinde an. Brauchen Sie für die Arbeit eine Bewilligung, melden Sie sich schon vor dem ersten Arbeitstag an. [[q:rhg]] [[q:vzae]] [[q:aig]]',
       wege: [{ href: appBeispiel('zuzug'), text: 'In der App: Neu in der Schweiz, mit Frist im Kalender' }],
       html: `
-        <p>Melden Sie sich bei der Einwohnerkontrolle Ihrer Wohngemeinde an, spätestens 14 Tage nach der Einreise. In manchen Kantonen nimmt eine andere Stelle die Anmeldung entgegen; das bestimmt der Kanton. [[q:rhg]] [[q:vzae]]</p>
+        <p>Wenn Sie hier wohnen werden, melden Sie sich bei der Einwohnerkontrolle Ihrer Wohngemeinde an, spätestens 14 Tage nach der Einreise. In manchen Kantonen nimmt eine andere Stelle die Anmeldung entgegen; das bestimmt der Kanton. [[q:rhg]] [[q:vzae]] Wer nur zu Besuch kommt und nicht arbeitet, braucht für höchstens drei Monate innerhalb von sechs Monaten keine Anmeldung. [[q:vzae]]</p>
         <p>Brauchen Sie für Ihre Arbeit eine Bewilligung, melden Sie sich schon vor dem ersten Arbeitstag bei der zuständigen Stelle an Ihrem Wohnort an. [[q:aig]]</p>
         <p>Wer ohne EU- oder EFTA-Pass aus dem Ausland zum Arbeiten herkommt, braucht eine Bewilligung. Bei einer Anstellung stellt die Arbeitgeberin oder der Arbeitgeber das Gesuch. [[q:aig]]</p>
         <p>Welche Bewilligung und welche Unterlagen nötig sind, hängt von Staatsangehörigkeit und Zweck des Aufenthalts ab. Auskunft geben die Gemeinde und das kantonale Migrationsamt.</p>`,
@@ -152,34 +160,34 @@ export const AUFENTHALT = {
       bild: `<ol class="zeit kern" role="list" aria-label="Verlängern und melden">
           <li><span class="jahr">14 Tage vor Ablauf</span><span class="was">Verlängerung spätestens beantragen</span></li>
           <li><span class="jahr">innert 14 Tagen</span><span class="was">Umzug melden</span></li>
-          <li><span class="jahr">vor dem Kantonswechsel</span><span class="was">mit L oder B: Bewilligung des neuen Kantons</span></li>
+          <li><span class="jahr">vor dem Kantonswechsel</span><span class="was">Bewilligung des neuen Kantons</span></li>
         </ol>`,
       kurz: 'Eine befristete Bewilligung verlängert sich nicht von selbst: Das Gesuch muss spätestens 14 Tage vor Ablauf eingereicht sein. [[q:vzae]]',
       wege: [{ href: appBeispiel('bewilligung'), text: 'In der App: Frist zum Verlängern berechnen' }, { href: appBeispiel('umzug'), text: 'In der App: Umzug' }],
       html: `
-        <p><strong>Verlängern:</strong> Die Aufenthaltsbewilligung (B) wird nicht automatisch verlängert. Das Gesuch muss spätestens 14 Tage vor Ablauf eingereicht sein, frühestens drei Monate davor. Solange das Verfahren läuft, dürfen Sie in der Regel in der Schweiz bleiben. [[q:vzae]]</p>
+        <p><strong>Verlängern:</strong> Die Aufenthaltsbewilligung (B) wird nicht automatisch verlängert. Das Gesuch muss spätestens 14 Tage vor Ablauf eingereicht sein, frühestens drei Monate davor. Solange das Verfahren läuft, dürfen Sie in der Regel in der Schweiz bleiben. [[q:vzae]] Läuft die Bewilligung ab, erlischt sie. [[q:aig]] Haben Sie die Frist verpasst, reichen Sie das Gesuch sofort ein und lassen Sie sich beraten.</p>
         <p>Die Niederlassungsbewilligung (C) ist unbefristet, der Ausweis dazu aber nicht: Sie müssen ihn spätestens 14 Tage vor Ablauf zur Verlängerung vorlegen. [[q:vzae]]</p>
-        <p><strong>Umziehen:</strong> Einen Umzug innerhalb der Schweiz melden Sie innert 14 Tagen am alten und am neuen Wohnort. [[q:vzae]] Mit einer Kurzaufenthalts- oder Aufenthaltsbewilligung (L oder B) brauchen Sie für den Umzug in einen anderen Kanton vorher dessen Bewilligung. [[q:aig]] Mit EU- oder EFTA-Pass wechseln Sie den Kanton frei. [[q:fza]]</p>
+        <p><strong>Umziehen:</strong> Einen Umzug innerhalb der Schweiz melden Sie innert 14 Tagen am alten und am neuen Wohnort. [[q:vzae]] Für den Umzug in einen anderen Kanton brauchen Sie mit L oder B vorher dessen Bewilligung. [[q:aig]] Nach den Weisungen des SEM gilt das auch mit der Niederlassungsbewilligung (C); dort haben Sie Anspruch darauf, wenn es keinen Grund für einen Widerruf gibt. [[q:semWeisungen]] Mit EU- oder EFTA-Pass wechseln Sie den Kanton frei. [[q:fza]]</p>
         <p><strong>Stelle wechseln:</strong> Mit einer Aufenthaltsbewilligung (B) zur Erwerbstätigkeit können Sie die Stelle ohne weitere Bewilligung wechseln. Wollen Sie sich selbständig machen, braucht das eine Bewilligung. Mit einer Kurzaufenthaltsbewilligung (L) ist ein Stellenwechsel nur aus wichtigen Gründen und mit Bewilligung möglich. [[q:aig]] Mit EU- oder EFTA-Pass wechseln Sie auch die Stelle frei. [[q:fza]]</p>`,
     },
     {
       id: 'niederlassung',
       titel: '5. Der Weg zur Niederlassung (C)',
       bild: `<ol class="zeit kern" role="list" aria-label="Wann die Niederlassung möglich ist">
-          <li><span class="jahr">nach 10 Jahren</span><span class="was">in der Regel</span></li>
-          <li><span class="jahr">nach 5 Jahren</span><span class="was">bei guter Integration und mit der Sprache am Wohnort</span></li>
+          <li><span class="jahr">nach 10 Jahren</span><span class="was">in der Regel, wenn Sie integriert sind</span></li>
+          <li><span class="jahr">nach 5 Jahren</span><span class="was">wenn Sie zudem die Sprache am Wohnort gut sprechen</span></li>
         </ol>`,
-      kurz: 'Die Niederlassung (C) ist in der Regel nach zehn Jahren möglich. In den letzten fünf davon brauchen Sie ohne Unterbruch eine Aufenthaltsbewilligung (B). Bei guter Integration geht es schon nach fünf Jahren. [[q:aig]]',
+      kurz: 'Die Niederlassung (C) ist in der Regel nach zehn Jahren möglich. In den letzten fünf davon brauchen Sie ohne Unterbruch eine Aufenthaltsbewilligung (B). Integriert sein müssen Sie in jedem Fall; mit besseren Sprachkenntnissen geht es schon nach fünf Jahren. [[q:aig]]',
       wege: [{ href: '/praemienverbilligung/', text: 'Seite: Prämienverbilligung' }, { href: '/ergaenzungsleistungen/', text: 'Seite: Ergänzungsleistungen' }, { href: '/sozialhilfe/', text: 'Seite: Sozialhilfe' }, { href: KARTE + 'niederlassung', text: 'Auf der Karte: Niederlassung C' }],
       html: `
-        <p><strong>In der Regel nach zehn Jahren:</strong> Mitgezählt werden Jahre mit Kurzaufenthalts- oder Aufenthaltsbewilligung. In den letzten fünf Jahren müssen Sie ohne Unterbruch eine Aufenthaltsbewilligung (B) gehabt haben. Vorübergehende Aufenthalte, etwa für eine Ausbildung, zählen in diesen fünf Jahren nur unter Bedingungen. [[q:aig]]</p>
-        <p><strong>Schon nach fünf Jahren:</strong> möglich bei guter Integration, wenn Sie fünf Jahre ohne Unterbruch eine Aufenthaltsbewilligung hatten und sich gut in der Landessprache verständigen, die an Ihrem Wohnort gesprochen wird. [[q:aig]] Für Angehörige einiger Staaten genügen aufgrund einer Vereinbarung fünf Jahre, zum Beispiel für Menschen aus Deutschland, Frankreich, Italien, Österreich, Portugal und Spanien; integriert sein müssen auch sie. [[q:semWeisungen]]</p>
-        <p>Ein Recht auf die Niederlassung gibt es im Allgemeinen nicht: Das Amt entscheidet im Einzelfall. Ausnahmen sind zum Beispiel diese Vereinbarungen oder die Ehe mit einer Person, die selbst die Niederlassung (C) hat. [[q:aig]] [[q:semWeisungen]]</p>
+        <p><strong>In der Regel nach zehn Jahren:</strong> Mitgezählt werden Jahre mit Kurzaufenthalts- oder Aufenthaltsbewilligung. In den letzten fünf Jahren müssen Sie ohne Unterbruch eine Aufenthaltsbewilligung (B) gehabt haben. Vorübergehende Aufenthalte zählen in diesen fünf Jahren nicht, Aufenthalte für eine Ausbildung nur unter Bedingungen. Auch nach zehn Jahren müssen Sie integriert sein, und es darf keinen Grund für einen Widerruf geben, zum Beispiel Sozialhilfe. [[q:aig]]</p>
+        <p><strong>Schon nach fünf Jahren:</strong> möglich, wenn Sie die gleichen Voraussetzungen erfüllen, fünf Jahre ohne Unterbruch eine Aufenthaltsbewilligung hatten und sich gut in der Landessprache verständigen, die an Ihrem Wohnort gesprochen wird. [[q:aig]] Für Angehörige einiger Staaten genügen aufgrund einer Vereinbarung fünf Jahre, zum Beispiel für Menschen aus Deutschland, Frankreich, Italien, Österreich, Portugal und Spanien; integriert sein müssen auch sie. [[q:semWeisungen]]</p>
+        <p>Ein Recht auf die Niederlassung gibt es im Allgemeinen nicht: Das Amt entscheidet im Einzelfall. Ein Recht darauf haben zum Beispiel Angehörige dieser Staaten und Menschen, die mit einer Person mit Schweizer Pass oder mit Niederlassung (C) verheiratet sind: nach fünf Jahren ohne Unterbruch und wenn sie integriert sind. [[q:aig]] [[q:semWeisungen]]</p>
         <p><strong>Integration</strong> heisst im Gesetz: die öffentliche Sicherheit und Ordnung und die Werte der Bundesverfassung achten, die Sprache können und arbeiten oder eine Ausbildung machen. Behinderung, Krankheit und andere gewichtige persönliche Umstände werden berücksichtigt. [[q:aig]] Für die Sprache am Wohnort braucht es mündlich mindestens das Niveau A2 und schriftlich A1; wer die Niederlassung schon nach fünf Jahren will, braucht mündlich B1 und schriftlich A1. [[q:vzae]]</p>
         <h3>Prämienverbilligung, Ergänzungsleistungen, Sozialhilfe</h3>
-        <p><strong>Prämienverbilligung</strong> gilt im Ausländerrecht nicht als Sozialhilfe. Anders kann es sein, wenn Ihre Bewilligung an genügend eigene Mittel geknüpft ist: Fragen Sie dann beim Migrationsamt oder bei einer Beratungsstelle nach, bevor Sie die Verbilligung beantragen. [[q:semWeisungen]]</p>
-        <p><strong>Ergänzungsleistungen (EL)</strong> gelten ebenfalls nicht als Sozialhilfe. Trotzdem können sie Folgen haben. Ist Ihre Bewilligung an genügend eigene Mittel geknüpft, kann ein EL-Gesuch dazu führen, dass sie entzogen wird; lassen Sie sich vorher beraten. [[q:semWeisungen]] Die EL-Stelle meldet dem Migrationsamt, wenn jemand jährliche EL bezieht, also die regelmässig ausbezahlte Leistung. [[q:elg]] Und wer jährliche EL bezieht, kann in der Regel keine Familienangehörigen in die Schweiz nachholen. [[q:aig]]</p>
-        <p><strong>Sozialhilfe</strong> kann ein Grund sein, eine Bewilligung zu widerrufen. Bei der Niederlassung (C) gilt das nur, wenn jemand dauerhaft und in erheblichem Mass auf Sozialhilfe angewiesen ist. Auch wer die Integrationskriterien nicht mehr erfüllt, kann die Niederlassung (C) verlieren. An ihre Stelle tritt dann eine Aufenthaltsbewilligung (B); das heisst Rückstufung. Das Amt wägt den Einzelfall ab. [[q:aig]] Für Menschen mit EU- oder EFTA-Pass gelten zum Teil andere Regeln. Wer in Not ist, kann Hilfe beantragen und sich gleichzeitig beraten lassen.</p>`,
+        <p><strong>Prämienverbilligung</strong> gilt im Ausländerrecht nicht als Sozialhilfe. [[q:semWeisungen]] Sind Sie unsicher, etwa weil Ihre Bewilligung genügend eigene Mittel voraussetzt, fragen Sie eine Beratungsstelle.</p>
+        <p><strong>Ergänzungsleistungen (EL)</strong> gelten ebenfalls nicht als Sozialhilfe. Trotzdem können sie Folgen haben. Ist Ihre Bewilligung an genügend eigene Mittel geknüpft, kann ein EL-Gesuch dazu führen, dass sie entzogen wird; lassen Sie sich vorher beraten. [[q:semWeisungen]] Die EL-Stelle meldet dem Migrationsamt, wenn jemand jährliche EL bezieht, also die regelmässig ausbezahlte Leistung. [[q:elg]] Und wer mit B oder C hier lebt und jährliche EL bezieht oder wegen des Nachzugs beziehen könnte, kann in der Regel keine Familienangehörigen in die Schweiz nachholen. [[q:aig]] Mit EU- oder EFTA-Pass gelten zum Teil andere Regeln, auch für Menschen, die hier nicht arbeiten; lassen Sie sich vorher beraten.</p>
+        <p><strong>Sozialhilfe</strong> kann ein Grund sein, eine Bewilligung zu widerrufen, auch wenn eine Person sie bezieht, für die Sie sorgen müssen. Bei der Niederlassung (C) gilt das nur, wenn jemand dauerhaft und in erheblichem Mass auf Sozialhilfe angewiesen ist. Auch wer die Integrationskriterien nicht mehr erfüllt, kann die Niederlassung (C) verlieren. An ihre Stelle tritt dann eine Aufenthaltsbewilligung (B); das heisst Rückstufung. Das Amt wägt den Einzelfall ab. [[q:aig]] Für Menschen mit EU- oder EFTA-Pass gelten zum Teil andere Regeln. Wer in Not ist, kann Hilfe beantragen und sich gleichzeitig beraten lassen.</p>`,
     },
     {
       id: 'einbuergerung',
@@ -201,8 +209,8 @@ export const AUFENTHALT = {
           <li>Sie sprechen eine Landessprache mindestens auf dem Niveau B1 und schreiben sie mindestens auf dem Niveau A2. [[q:buev]]</li>
         </ul>
         <p><strong>Welche Jahre zählen:</strong> Jahre mit Aufenthalts- oder Niederlassungsbewilligung (B, C) und mit einer Legitimationskarte des Aussendepartements (EDA) zählen ganz, Jahre mit vorläufiger Aufnahme (F) zur Hälfte. Jahre mit Ausweis L, N oder S zählen nicht. [[q:bueg]] [[q:semHandbuch]]</p>
-        <p><strong>Sozialhilfe:</strong> Wer in den drei Jahren vor dem Gesuch oder während des Verfahrens Sozialhilfe bezieht, erfüllt eine Voraussetzung für die Einbürgerung nicht, ausser die Sozialhilfe wird vollständig zurückbezahlt. [[q:buev]] Kantone können strenger sein: Der Kanton Bern zum Beispiel verlangt zehn Jahre ohne Sozialhilfe. [[q:ktBE]]</p>
-        <p><strong>Persönliche Umstände:</strong> Bei Sprache, Arbeit und Ausbildung berücksichtigt die Behörde, wenn jemand die Anforderungen aus gewichtigen Gründen nicht oder nur schwer erfüllen kann: etwa wegen einer Behinderung, einer schweren oder langen Krankheit, einer Lern- oder Leseschwäche, Betreuungsaufgaben oder weil der Lohn trotz Arbeit nicht reicht. [[q:bueg]] [[q:buev]]</p>
+        <p><strong>Sozialhilfe:</strong> Wer in den drei Jahren vor dem Gesuch oder während des Verfahrens Sozialhilfe bezieht, erfüllt eine Voraussetzung für die Einbürgerung nicht, ausser die Sozialhilfe wird vollständig zurückbezahlt. [[q:buev]] Einige Kantone sind strenger: Aargau, Bern und Graubünden schauen auf zehn Jahre zurück [[q:ktAG]] [[q:ktBE]] [[q:ktGR]], Basel-Landschaft und Zug auf fünf [[q:ktBL]] [[q:ktZG]]. Auch dort zählt zurückbezahlte Sozialhilfe nicht. Die Liste ist nicht vollständig; fragen Sie in Ihrem Kanton nach.</p>
+        <p><strong>Persönliche Umstände:</strong> Bei Sprache, Arbeit, Ausbildung und Sozialhilfe berücksichtigt die Behörde, wenn jemand die Anforderungen aus gewichtigen Gründen nicht oder nur schwer erfüllen kann: etwa wegen einer Behinderung, einer schweren oder langen Krankheit, einer Lern- oder Leseschwäche, Betreuungsaufgaben, weil der Lohn trotz Arbeit nicht reicht oder weil jemand wegen einer ersten Ausbildung in der Schweiz Sozialhilfe brauchte. [[q:bueg]] [[q:buev]]</p>
         <h3>So läuft das Gesuch</h3>
         <ul>
           <li>Wo Sie das Gesuch einreichen, bestimmt der Kanton. [[q:bueg]] [[q:semKantone]]</li>
@@ -212,11 +220,11 @@ export const AUFENTHALT = {
           <li>Gemeinde, Kanton und Bund können Gebühren verlangen, höchstens so viel, wie das Verfahren kostet. [[q:bueg]]</li>
         </ul>
         <h3>Erleichterte Einbürgerung</h3>
-        <p><strong>Mit Schweizer Ehefrau oder Ehemann:</strong> Sie leben seit drei Jahren in ehelicher Gemeinschaft und haben insgesamt fünf Jahre in der Schweiz gewohnt, davon das letzte Jahr vor dem Gesuch. [[q:bueg]]</p>
+        <p><strong>Mit Schweizer Ehefrau oder Ehemann:</strong> Sie leben seit drei Jahren in ehelicher Gemeinschaft und haben insgesamt fünf Jahre in der Schweiz gewohnt, davon das letzte Jahr vor dem Gesuch. Wurde Ihre Partnerin oder Ihr Partner erst nach der Heirat eingebürgert, gilt das nur in bestimmten Fällen. [[q:bueg]]</p>
         <p><strong>Dritte Generation:</strong> Sie sind in der Schweiz geboren, und schon ein Grosselternteil hatte hier ein Aufenthaltsrecht oder ist hier geboren. Sie selbst haben die Niederlassung (C) und mindestens fünf Jahre die obligatorische Schule in der Schweiz besucht. Ein Elternteil hat die Niederlassung (C) erworben, mindestens zehn Jahre hier gelebt und mindestens fünf Jahre hier die obligatorische Schule besucht. Das Gesuch muss bis zum 25. Geburtstag eingereicht sein. [[q:bueg]]</p>
-        <p>Über die erleichterte Einbürgerung entscheidet das SEM, in der Regel innert zwölf Monaten, nachdem der Bericht des Kantons eingetroffen ist. [[q:bueg]] [[q:buev]]</p>
+        <p>Auch hier müssen Sie integriert sein. Über die erleichterte Einbürgerung entscheidet das SEM, in der Regel innert zwölf Monaten, nachdem der Bericht des Kantons eingetroffen ist. [[q:bueg]] [[q:buev]]</p>
         <h3>Wie lange in Ihrem Kanton?</h3>
-        <p>Jeder Kanton verlangt eine eigene Mindestwohndauer, im Rahmen von zwei bis fünf Jahren. [[q:bueg]] Manche Kantone nennen nur eine Frist für die Gemeinde; die Zeit in der Gemeinde ist dann zugleich die Zeit im Kanton. Ausnahmen, etwa für Jugendliche oder eingetragene Partnerschaften, stehen im Gesetz des Kantons. Die Links dazu stehen bei den Quellen.</p>
+        <p>Jeder Kanton verlangt eine eigene Mindestwohndauer, im Rahmen von zwei bis fünf Jahren. [[q:bueg]] Manche Kantone nennen nur eine Frist für die Gemeinde; die Zeit in der Gemeinde ist dann zugleich die Zeit im Kanton. Ausnahmen, etwa für Jugendliche, Ehepaare oder eingetragene Partnerschaften, stehen im Gesetz des Kantons. Die Links dazu stehen bei den Quellen.</p>
         ${fristenTabelle}`,
     },
     {
@@ -252,7 +260,7 @@ export const AUFENTHALT = {
       html: `
         <p>Mit Ausländerausweis melden Sie sich spätestens 14 Tage vor der Ausreise bei der Gemeinde ab. [[q:vzae]] Mit der Abmeldung ins Ausland erlischt Ihre Bewilligung. [[q:aig]]</p>
         <p>Wer ausreist, ohne sich abzumelden, verliert die Bewilligung ebenfalls: die Kurzaufenthaltsbewilligung (L) nach drei Monaten, die Aufenthalts- und die Niederlassungsbewilligung (B, C) nach sechs Monaten. [[q:aig]] Kurze Besuche in der Schweiz setzen diese Fristen nicht neu in Gang. [[q:vzae]]</p>
-        <p><strong>Nur bei der Niederlassung (C):</strong> Das Migrationsamt <strong>kann</strong> die Bewilligung auf begründetes Gesuch während vier Jahren gültig lassen, wenn Sie zurückkommen wollen. Es entscheidet im Einzelfall. Das Gesuch muss vor Ablauf der sechs Monate dort sein; stellen Sie es am besten vor der Ausreise und vor der Abmeldung. [[q:aig]] [[q:vzae]] [[q:semWeisungen]]</p>
+        <p><strong>Nur bei der Niederlassung (C):</strong> Das Migrationsamt <strong>kann</strong> die Bewilligung auf begründetes Gesuch während vier Jahren gültig lassen, wenn Sie zurückkommen wollen. Es entscheidet im Einzelfall. Das Gesuch muss vor Ablauf der sechs Monate dort sein; klären Sie mit dem Migrationsamt, wie Sie vorgehen, bevor Sie sich abmelden. [[q:aig]] [[q:vzae]] [[q:semWeisungen]]</p>
         <p>Was beim Wegzug sonst zu erledigen ist, etwa Krankenkasse, AHV und Pensionskasse, zeigt der Ablauf «Wegzug ins Ausland» in der App.</p>`,
     },
     {
@@ -264,50 +272,50 @@ export const AUFENTHALT = {
       wege: [{ href: '/was-steht-mir-zu/', text: 'Was steht mir zu?' }],
       html: `
         <h3>Schadet die Prämienverbilligung meiner Bewilligung?</h3>
-        <p>In der Regel nicht. Die Prämienverbilligung gilt im Ausländerrecht nicht als Sozialhilfe. Ist Ihre Bewilligung an genügend eigene Mittel geknüpft, fragen Sie beim Migrationsamt oder bei einer Beratungsstelle nach, bevor Sie sie beantragen. [[q:semWeisungen]]</p>
+        <p>In der Regel nicht. Die Prämienverbilligung gilt im Ausländerrecht nicht als Sozialhilfe. [[q:semWeisungen]] Sind Sie unsicher, etwa weil Ihre Bewilligung genügend eigene Mittel voraussetzt, fragen Sie eine Beratungsstelle.</p>
         <h3>Und Sozialhilfe?</h3>
-        <p>Sozialhilfe kann ein Grund sein, eine Bewilligung zu widerrufen, bei der Niederlassung (C) nur, wenn jemand dauerhaft und in erheblichem Mass darauf angewiesen ist. [[q:aig]] Auch für die Einbürgerung zählt sie: Wer in den drei Jahren vor dem Gesuch oder während des Verfahrens Sozialhilfe bezieht, erfüllt eine Voraussetzung nicht, ausser sie wird vollständig zurückbezahlt. [[q:buev]] Wer in Not ist, kann Hilfe beantragen und sich gleichzeitig beraten lassen.</p>
+        <p>Sozialhilfe kann ein Grund sein, eine Bewilligung zu widerrufen, bei der Niederlassung (C) nur, wenn jemand dauerhaft und in erheblichem Mass darauf angewiesen ist. Wer die Integrationskriterien nicht mehr erfüllt, kann aber statt der C wieder eine B erhalten. [[q:aig]] Auch für die Einbürgerung zählt sie: Wer in den drei Jahren vor dem Gesuch oder während des Verfahrens Sozialhilfe bezieht, erfüllt eine Voraussetzung nicht, ausser sie wird vollständig zurückbezahlt. Einige Kantone verlangen fünf oder zehn Jahre, und bei gewichtigen persönlichen Gründen sind Ausnahmen möglich (Teil 6). [[q:buev]] Wer in Not ist, kann Hilfe beantragen und sich gleichzeitig beraten lassen.</p>
         <h3>Darf ich mit B in einen anderen Kanton ziehen?</h3>
-        <p>Ja, aber erst mit einer Bewilligung des neuen Kantons. Wer nicht arbeitslos ist und keinen Grund für einen Widerruf gegeben hat, hat Anspruch darauf. [[q:aig]] Mit EU- oder EFTA-Pass wechseln Sie den Kanton frei. [[q:fza]]</p>
+        <p>Ja, aber erst mit einer Bewilligung des neuen Kantons. Wer eine Stelle hat und keine Sozialhilfe braucht, hat in der Regel Anspruch darauf. [[q:aig]] [[q:semWeisungen]] Mit EU- oder EFTA-Pass wechseln Sie den Kanton frei. [[q:fza]]</p>
         <h3>Zählen die Jahre mit Ausweis S für die Einbürgerung?</h3>
         <p>Nein. Jahre mit Ausweis S werden nicht an die Aufenthaltsdauer angerechnet. [[q:semHandbuch]]</p>
         <h3>Darf ich mit Ausweis F arbeiten?</h3>
         <p>Ja, in der ganzen Schweiz. Die Stelle muss vorher gemeldet werden, bei einer Anstellung vom Betrieb. [[q:aig]]</p>
         <h3>Verliere ich die Niederlassung (C), wenn ich länger ins Ausland gehe?</h3>
-        <p>Mit der Abmeldung erlischt sie sofort, ohne Abmeldung nach sechs Monaten im Ausland. Auf begründetes Gesuch kann das Migrationsamt sie während vier Jahren gültig lassen; stellen Sie das Gesuch vor der Ausreise. [[q:aig]] [[q:vzae]]</p>
+        <p>Mit der Abmeldung erlischt sie sofort, ohne Abmeldung nach sechs Monaten im Ausland. Auf begründetes Gesuch kann das Migrationsamt sie während vier Jahren gültig lassen; klären Sie das, bevor Sie sich abmelden. [[q:aig]] [[q:vzae]]</p>
         <h3>Mein Asylgesuch wurde abgelehnt. Was kann ich tun?</h3>
         <p>Wenden Sie sich noch heute an die Rechtsvertretung oder an eine Rechtsberatungsstelle. Die Frist ist kurz und steht im Entscheid. [[q:asylg]] [[q:sfh]]</p>`,
     },
   ],
   quellen: [
-    { key: 'aig', kurz: 'AIG', herausgeber: 'Systematische Sammlung des Bundesrechts, SR 142.20', titel: 'Bundesgesetz über die Ausländerinnen und Ausländer und über die Integration (AIG)', url: FED('2007/758'), belegt: 'Art. 2 (Geltung neben den Abkommen mit EU und EFTA), 11 und 12 (Bewilligung, Anmeldung vor Stellenantritt), 32 bis 34 (L, B, C), 37 und 38 (Kantons- und Stellenwechsel), 41 (Ausweise), 43 und 44 (Familiennachzug und EL, Niederlassung nach fünf Jahren für Ehegatten), 58a (Integrationskriterien), 61 (Erlöschen, Aufrechterhaltung der C), 62 und 63 (Widerruf, Rückstufung), 83 und 85a (vorläufige Aufnahme, Erwerbstätigkeit), 96 (Ermessen)', amtlich: true },
-    { key: 'vzae', kurz: 'VZAE', herausgeber: 'Systematische Sammlung des Bundesrechts, SR 142.201', titel: 'Verordnung über Zulassung, Aufenthalt und Erwerbstätigkeit (VZAE)', url: FED('2007/759'), belegt: 'Art. 10 (Anmeldung nach der Einreise), 15 (Umzug und Abmeldung), 59 und 63 (Verlängerung von B und Ausweis C), 60 und 62 (Sprache für die C), 79 (Aufrechterhaltung der C)', amtlich: true },
-    { key: 'fza', kurz: 'Freizügigkeitsabkommen', herausgeber: 'Systematische Sammlung des Bundesrechts, SR 0.142.112.681', titel: 'Abkommen zwischen der Schweiz und der EG und ihren Mitgliedstaaten über die Freizügigkeit (FZA)', url: FED('2002/243'), belegt: 'Freizügigkeit für Staatsangehörige der EU und EFTA und ihre Familienangehörigen', amtlich: true },
+    { key: 'aig', kurz: 'AIG', herausgeber: 'Systematische Sammlung des Bundesrechts, SR 142.20', titel: 'Bundesgesetz über die Ausländerinnen und Ausländer und über die Integration (AIG)', url: FED('2007/758'), belegt: 'Art. 2 (Geltung neben den Abkommen mit EU und EFTA), 11 und 12 (Bewilligung, Anmeldung vor Stellenantritt), 32 bis 34 (L, B, C), 37 und 38 (Kantons- und Stellenwechsel), 41 (Ausweise), 42 bis 44 (Familiennachzug und EL, Niederlassung nach fünf Jahren für Ehegatten), 58a (Integrationskriterien), 61 (Erlöschen, Aufrechterhaltung der C), 62 und 63 (Widerruf, Rückstufung), 83 und 85a (vorläufige Aufnahme, Erwerbstätigkeit), 96 (Ermessen)', amtlich: true },
+    { key: 'vzae', kurz: 'VZAE', herausgeber: 'Systematische Sammlung des Bundesrechts, SR 142.201', titel: 'Verordnung über Zulassung, Aufenthalt und Erwerbstätigkeit (VZAE)', url: FED('2007/759'), belegt: 'Art. 9 und 10 (Aufenthalt ohne und mit Anmeldung), 15 (Umzug und Abmeldung), 59 und 63 (Verlängerung von B und Ausweis C), 60 und 62 (Sprache für die C), 79 (Aufrechterhaltung der C)', amtlich: true },
+    { key: 'fza', kurz: 'Freizügigkeitsabkommen', herausgeber: 'Systematische Sammlung des Bundesrechts, SR 0.142.112.681', titel: 'Abkommen zwischen der Schweiz und der EG und ihren Mitgliedstaaten über die Freizügigkeit (FZA)', url: FED('2002/243'), belegt: 'Freizügigkeit für Staatsangehörige der EU und ihre Familienangehörigen; Anhang I Art. 8 und 14 (freier Wechsel von Stelle und Ort)', amtlich: true },
     { key: 'rhg', kurz: 'RHG', herausgeber: 'Systematische Sammlung des Bundesrechts, SR 431.02', titel: 'Registerharmonisierungsgesetz (RHG)', url: FED('2006/619'), belegt: 'Art. 11 Bst. a: Anmeldung innert 14 Tagen', amtlich: true },
-    { key: 'bueg', kurz: 'BüG', herausgeber: 'Systematische Sammlung des Bundesrechts, SR 141.0', titel: 'Bundesgesetz über das Schweizer Bürgerrecht (BüG)', url: FED('2016/404'), belegt: 'Art. 9 (C und zehn Jahre), 11 und 12 (Integration), 13 bis 16 (Verfahren), 18 (kantonale Wohnsitzfrist), 21, 24a und 25 (erleichterte Einbürgerung), 33 (Anrechnung), 35 (Gebühren)', amtlich: true },
+    { key: 'bueg', kurz: 'BüG', herausgeber: 'Systematische Sammlung des Bundesrechts, SR 141.0', titel: 'Bundesgesetz über das Schweizer Bürgerrecht (BüG)', url: FED('2016/404'), belegt: 'Art. 9 (C und zehn Jahre), 11 und 12 (Integration), 13 bis 16 (Verfahren), 18 (kantonale Wohnsitzfrist), 20 (Integration bei der erleichterten Einbürgerung), 21, 24a und 25 (erleichterte Einbürgerung), 33 (Anrechnung), 35 (Gebühren)', amtlich: true },
     { key: 'buev', kurz: 'BüV', herausgeber: 'Systematische Sammlung des Bundesrechts, SR 141.01', titel: 'Verordnung über das Schweizer Bürgerrecht (BüV)', url: FED('2016/405'), belegt: 'Art. 6 (Sprache B1/A2), 7 Abs. 3 (Sozialhilfe), 9 (persönliche Verhältnisse), 23 Abs. 1 und 2 (Fristen des SEM)', amtlich: true },
     { key: 'asylg', kurz: 'Asylgesetz', herausgeber: 'Systematische Sammlung des Bundesrechts, SR 142.31', titel: 'Asylgesetz (AsylG)', url: FED('1999/358'), belegt: 'Art. 60 (Aufenthaltsbewilligung nach dem Asylentscheid), 102f (unentgeltliche Beratung und Rechtsvertretung), 102h Abs. 4 (Ende des Mandats), 102l (Rechtsberatung nach Zuweisung an den Kanton), 108 (Beschwerdefristen)', amtlich: true },
     { key: 'elg', kurz: 'ELG', herausgeber: 'Systematische Sammlung des Bundesrechts, SR 831.30', titel: 'Bundesgesetz über Ergänzungsleistungen zur AHV und IV (ELG)', url: FED('2007/804'), belegt: 'Art. 26a: Die EL-Stelle meldet den Migrationsbehörden jährliche Ergänzungsleistungen und grössere Vergütungen', amtlich: true },
-    { key: 'semWeisungen', kurz: 'SEM-Weisungen', herausgeber: 'Staatssekretariat für Migration (SEM)', titel: 'Weisungen und Erläuterungen Ausländerbereich (Weisungen AIG)', datum: 'Stand 15. Dezember 2026', url: 'https://www.sem.admin.ch/dam/de/sd-web/ttbe59Oe39ie/weisungen-aig-d.pdf', belegt: 'Ziff. 6.13.1, S. 142–143: EL und Prämienverbilligung sind im Ausländerrecht keine Sozialhilfe, Vorbehalt «ausreichende finanzielle Mittel»; Ziff. 0.2.1.3.2, S. 4–5: Niederlassungsvereinbarungen; Ziff. 3.5.3.2.3, S. 73–74: Aufrechterhaltung der Niederlassungsbewilligung nach Ermessen', amtlich: true },
+    { key: 'semWeisungen', kurz: 'SEM-Weisungen', herausgeber: 'Staatssekretariat für Migration (SEM)', titel: 'Weisungen und Erläuterungen Ausländerbereich (Weisungen AIG)', datum: 'Stand 15. Dezember 2026', url: 'https://www.sem.admin.ch/dam/de/sd-web/ttbe59Oe39ie/weisungen-aig-d.pdf', belegt: 'Ziff. 6.13.1, S. 142–143: EL und Prämienverbilligung sind im Ausländerrecht keine Sozialhilfe, Vorbehalt «ausreichende finanzielle Mittel»; Ziff. 0.2.1.3.2, S. 4–5: Niederlassungsvereinbarungen; S. 44–45: Kantonswechsel, auch mit Niederlassungsbewilligung; Ziff. 3.5.3.2.3, S. 73–74: Aufrechterhaltung der Niederlassungsbewilligung nach Ermessen', amtlich: true },
     { key: 'semHandbuch', kurz: 'SEM-Handbuch Bürgerrecht', herausgeber: 'Staatssekretariat für Migration (SEM)', titel: 'Handbuch Bürgerrecht, Kapitel 3: Formelle Einbürgerungsvoraussetzungen', datum: 'PDF vom 21.02.2024, gelesen 27.12.2026', url: 'https://www.sem.admin.ch/dam/de/sd-web/SnQ10LzoHfe8/hb-bueg20-kap3.pdf', belegt: 'Aufenthalte mit Ausweis L, G, N (Asylsuchende) und S (Schutzbedürftige) werden nicht angerechnet', amtlich: true },
     { key: 'semKantone', kurz: 'kantonale Einbürgerungsbehörden', herausgeber: 'Staatssekretariat für Migration (SEM)', titel: 'Kantonale Einbürgerungsbehörden', url: 'https://www.sem.admin.ch/de/kantonale-einbuergerungsbehoerden', belegt: 'wohin das Gesuch geht', amtlich: true },
     { key: 'semAsylverfahren', kurz: 'SEM, Asylverfahren', herausgeber: 'Staatssekretariat für Migration (SEM)', titel: 'Das Asylverfahren', url: 'https://www.sem.admin.ch/de/asylverfahren', belegt: 'Ablauf des Asylverfahrens, Bundesasylzentren', amtlich: true },
-    { key: 'sfh', kurz: 'Flüchtlingshilfe', herausgeber: 'Schweizerische Flüchtlingshilfe (privater Verein)', titel: 'Rechtsberatungsstellen für Asylsuchende', url: 'https://www.fluechtlingshilfe.ch/', belegt: 'Verzeichnis der Rechtsberatungsstellen', amtlich: false },
+    { key: 'sfh', kurz: 'Flüchtlingshilfe', herausgeber: 'Schweizerische Flüchtlingshilfe (privater Verein)', titel: 'Rechtsberatungsstellen für Asylsuchende', url: 'https://www.fluechtlingshilfe.ch/hilfe-fuer-schutzsuchende/rechtsberatung', belegt: 'Verzeichnis der Rechtsberatungsstellen', amtlich: false },
     ...FRISTEN.map((f) => ({
       key: `kt${f.k}`,
       kurz: `Kanton ${de.cantons[f.k]}`,
       herausgeber: `Kanton ${de.cantons[f.k]}, amtliche Gesetzessammlung`,
       titel: f.erlass,
       // Waadt: am 27.12.2026 meldete die Sammlung einen Fehler, zuletzt gelesen am 7.12.2026.
-      datum: `${f.fassung}, gelesen am ${f.k === 'VD' ? '7.12.2026' : '27.12.2026'}`,
+      datum: `${f.fassung}, gelesen am ${f.k === 'VD' ? '7.12.2026 in der Kopie auf LexFind' : '27.12.2026'}`,
       url: f.url,
-      belegt: `Wohnsitzfrist für die ordentliche Einbürgerung: ${f.mind} Jahre (${f.bed})${f.k === 'BE' ? '; Art. 12: zehn Jahre ohne Sozialhilfe' : ''}`,
+      belegt: `Wohnsitzfrist für die ordentliche Einbürgerung: ${f.mind} Jahre (${f.bed})${SOZIALHILFE[f.k] ? `; ${SOZIALHILFE[f.k]}` : ''}`,
       amtlich: true,
     })),
   ],
   quellenHinweis:
-    'Maloja Plana steht mit diesen Stellen in keiner Verbindung; die Verlinkung bedeutet keine Zusammenarbeit und keine Billigung. Die Schweizerische Flüchtlingshilfe ist ein privater Verein, keine Behörde. Ihr Verzeichnis nennt Rechtsberatungsstellen; die Rechtsvertretung im Bundesasylzentrum wird vom SEM zugeteilt (AsylG Art. 102f, 102h). Einige kantonale Gesetzessammlungen zeigen den Text erst nach dem Laden der Seite an.',
-  gesetze: 'AIG Art. 2, 11, 12, 32, 33, 34, 37, 38, 41, 43, 44, 58a, 61, 62, 63, 83, 85a, 96, 97 Abs. 3 Bst. dter; VZAE Art. 10, 15, 59, 60, 62, 63, 79; RHG Art. 11 Bst. a; BüG Art. 9, 11 bis 16, 18, 21, 24a, 25, 33, 35; BüV Art. 6, 7, 9, 23; AsylG Art. 60, 102f, 102h, 102l, 108; ELG Art. 26a.',
+    'Maloja Plana steht mit diesen Stellen in keiner Verbindung; die Verlinkung bedeutet keine Zusammenarbeit und keine Billigung. Die Schweizerische Flüchtlingshilfe ist ein privater Verein, keine Behörde. Ihr Verzeichnis nennt Rechtsberatungsstellen; die Rechtsvertretung im Bundesasylzentrum stellen Organisationen, die das SEM damit beauftragt (AsylG Art. 102f). Einige kantonale Gesetzessammlungen zeigen den Text erst nach dem Laden der Seite an.',
+  gesetze: 'AIG Art. 2, 11, 12, 32, 33, 34, 37, 38, 41, 42, 43, 44, 58a, 61, 62, 63, 83, 85a, 96, 97 Abs. 3 Bst. dter; VZAE Art. 9, 10, 15, 59, 60, 62, 63, 79; RHG Art. 11 Bst. a; BüG Art. 9, 11 bis 16, 18, 20, 21, 24a, 25, 33, 35; BüV Art. 6, 7, 9, 23; AsylG Art. 60, 102f, 102h, 102l, 108; ELG Art. 26a.',
   eigeneRechnungen: [
     'Spalte «mindestens» der Kantonstabelle: die längere der beiden Fristen (Kanton, Gemeinde) aus dem jeweiligen Gesetz. Wo die Gemeinde die Frist festlegt (Freiburg, Basel-Landschaft, Waadt), zählt die Frist des Kantons.',
   ],

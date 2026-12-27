@@ -377,7 +377,7 @@ ${faq}
 ` : ''}
 
 ${istErklaerseite ? `      <div class="karte">
-        <p><strong>${esc(R.karteTitel)}</strong></p>
+        <p><strong>${esc(seite.karteTitel || R.karteTitel)}</strong></p>
         <p>${esc(R.karteText)}</p>
         <p>${R.karteBeta}</p>
         <p><a class="knopf" href="${beispielZiel(seite.pfad)}">${esc(R.karteKnopf)}</a></p>
@@ -902,7 +902,7 @@ ${inhaltsverzeichnis}
 ${abschnitte}
 
       <div class="karte">
-        <p><strong>${esc(R.karteTitel)}</strong></p>
+        <p><strong>${esc(seite.karteTitel || R.karteTitel)}</strong></p>
         <p>${esc(R.karteText)}</p>
         <p>${R.karteBeta}</p>
         <p><a class="knopf" href="${beispielZiel(seite.pfad)}">${esc(R.karteKnopf)}</a></p>
