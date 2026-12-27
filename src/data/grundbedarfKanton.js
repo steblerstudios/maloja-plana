@@ -1,7 +1,7 @@
 // Grundbedarf für den Lebensunterhalt (GBL) je Kanton, mit Datum «gültig ab» (27.12.2026).
 //
 // Warum: Die SKOS empfiehlt nur, die Kantone entscheiden Betrag und Zeitpunkt. Bis hierher rechnete die App
-// überall mit der SKOS-Tabelle 2025 und lag damit in BE (1006), SO, FR und GE (1031) zu hoch. 2027 stellen
+// überall mit der SKOS-Tabelle 2025 und lag damit in BE (1006), SO und FR (1031) zu hoch, in VD (1138) und GE (1031 + 175 Integration = 1206) zu tief. 2027 stellen
 // nur einzelne Kantone auf 1078 um, BS erst am 1. März. Darum ein Datum je Eintrag, kein Jahr.
 //
 // Belege mit Zitat, Fundstelle und Adresse: docs/sources/sozialhilfe-grundbedarf-kantone-2027.md.

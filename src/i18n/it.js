@@ -7479,7 +7479,7 @@ export default {
     gblKantonOffenKurz: 'forfait per il mantenimento non confermato qui ufficialmente',
     gblUebergangZH: 'Nel Canton Zurigo il forfait per il mantenimento di {betrag} franchi per una persona vale dal 1° gennaio 2027. I comuni hanno tempo fino a fine marzo 2027 per adeguarlo; fino ad allora può valere ancora l’importo precedente, più basso.',
     gblMitIntegration: 'Nel Canton Vaud il forfait comprende già l’integrazione sociale. Questo calcolo non aggiunge quindi un supplemento d’integrazione.',
-    gblIntegrationGE: 'Nel Canton Ginevra è compreso il forfait per l’integrazione di 175 franchi per persona adulta. Per i figli dagli 11 anni a scuola o in formazione ci sono altri importi. In questo calcolo mancano; il fabbisogno è quindi più alto.',
+    gblIntegrationGE: 'Nel Canton Ginevra è compreso il forfait per l’integrazione di 175 franchi per persona adulta. Per i figli dagli 11 anni a scuola o in formazione ci sono altri importi. In questo calcolo mancano; in tal caso il fabbisogno è più alto.',
     title: 'Calcolatore aiuto sociale',
     haushalt: 'Dimensione dell\'economia domestica',
     erwachsene: 'Adulti',

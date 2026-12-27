@@ -12,7 +12,7 @@ die Versionsnummer + Datum, und `package.json` wird im selben PR angehoben — s
 kommt der Changelog immer mit, nie doppelt.*
 
 ### Behoben
-- **Sozialhilfe: Grundbedarf je Kanton.** Die App rechnete überall mit der SKOS-Empfehlung und lag damit in BE, SO, FR und GE zu hoch.
+- **Sozialhilfe: Grundbedarf je Kanton.** Die App rechnete überall mit der SKOS-Empfehlung und lag damit in BE, SO und FR zu hoch, in VD und GE zu tief.
   Jetzt gilt der Betrag des Kantons mit Datum (z. B. BS ab 1.3.2027), Werte 2027 schalten von selbst um. Wo kein amtlicher Beleg vorliegt,
   steht es dabei. Belege: `docs/sources/sozialhilfe-grundbedarf-kantone-2027.md`.
 

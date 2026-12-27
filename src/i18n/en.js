@@ -7505,7 +7505,7 @@ export default {
     gblKantonOffenKurz: 'basic needs not officially confirmed here',
     gblUebergangZH: 'In the canton of Zurich, the basic needs amount of CHF {betrag} for one person has applied since 1 January 2027. Municipalities have until the end of March 2027 to switch; until then the previous, lower amount may still apply.',
     gblMitIntegration: 'In the canton of Vaud, the basic needs amount already includes social integration. This calculation therefore adds no integration supplement.',
-    gblIntegrationGE: 'In the canton of Geneva, the integration allowance of CHF 175 per adult is included. Further amounts exist for children aged 11 and over at school or in training. They are missing from this calculation, so the actual need is higher.',
+    gblIntegrationGE: 'In the canton of Geneva, the integration allowance of CHF 175 per adult is included. Further amounts exist for children aged 11 and over at school or in training. They are missing from this calculation; in that case the actual need is higher.',
     title: 'Social Assistance Calculator',
     haushalt: 'Household size',
     erwachsene: 'Adults',
