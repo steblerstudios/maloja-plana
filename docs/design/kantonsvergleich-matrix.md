@@ -491,3 +491,16 @@ Stebler Studios: «ich glaube wir müssen hier heute pause machen und morgen wei
 
 Die übrigen Seiten (`kantonsvergleich-matrix.html`, `kantonsvergleich-formen.html`, `behoerden-dritter-vergleich.html`) sind Zwischenstände.
 Für morgen nicht nötig.
+
+## 14 · Abgleich nach der Pause (27.12.2026)
+
+- **Gepusht:** Die Matrix liegt mit dem Branch auf GitHub, im Entwurf PR 914. Er steht in der Kette 2: #960 → #931 → #932 → #940 → #914 → #925.
+- **Tessin (9,9 / 12,4):** im Kantonsatlas-Ordner korrigiert, im App-Repo nur in den offenen PRs der Kette 1 (geprüft in #958).
+  Auf `main` und in diesem Branch stehen noch 9,8 / 12,2. Die Gemeinde-Spanne bei Finanzen erst bauen, wenn die Korrektur da ist.
+- **Neue Atlas-Karten in offenen PRs**, seit der Matrix dazugekommen. Keine steht bisher in einem Kapitel-Set, also keine Doppelung:
+  - #958: Zahlungsbefehle je 1000 (im PR «für Finanzen», Farbe Zwetschge)
+  - #956: Geburts- und Adoptionszulage (Familie)
+  - #954: IV-Rentenquote, Kosten je versicherte Person, Taxpunkt, Mammografie (Gesundheit)
+- **Noch wie vor der Pause:** Behörden zeigt im Code weiterhin Steuer, Sozialhilfe und EL. Arbeit zeigt Mindestlohn (Münzen) und
+  Arbeitslosenquote (Helm).
+- **Offen:** die drei Formen-Fragen aus Abschnitt 13. Sie werden einzeln gestellt, zuerst Behörden.
