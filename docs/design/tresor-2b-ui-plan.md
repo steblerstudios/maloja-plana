@@ -1,6 +1,6 @@
 # Tresor einschalten (Phase 2b-UI) · Plan
 
-> Stand 21.12.2026. Auslöser: Davids Tiefenanalyse («Speicher unverschlüsselt, Tresor
+> Stand 21.12.2026. Auslöser: die Tiefenanalyse eines Kollegen («Speicher unverschlüsselt, Tresor
 > schlafend») und der Auftrag von Stebler Studios «Tresor einschalten → jetzt planen».
 > **Nur Plan. Gebaut wird erst auf «bauen».** Spec und Vorgeschichte: [tresor-lock.md](tresor-lock.md).
 > Der Entscheid vom 18.07.2026 («2b-UI zuletzt, mit der Logins-Phase») gilt, bis Stebler Studios ihn
@@ -59,7 +59,7 @@ erzwungener Sicherung, Ausschalten, Fehlerzustände, Texte in 5 Sprachen × Sie/
 
 | # | Frage | Empfehlung | Warum |
 |---|---|---|---|
-| **E0** | Den Entscheid vom 18.07. («zuletzt, mit Logins») aufheben? | **Ja, aber nur Level 1** (Passphrase, opt-in). Biometrie, Passkey, Server bleiben in der Logins-Phase. | Davids wichtigster Befund. Level 1 ist unabhängig von Logins; die Sorge «bei jedem Feature wieder anfassen» löst E1. |
+| **E0** | Den Entscheid vom 18.07. («zuletzt, mit Logins») aufheben? | **Ja, aber nur Level 1** (Passphrase, opt-in). Biometrie, Passkey, Server bleiben in der Logins-Phase. | Der wichtigste Befund der Tiefenanalyse. Level 1 ist unabhängig von Logins; die Sorge «bei jedem Feature wieder anfassen» löst E1. |
 | **E1** | Datenmodell: **A** eine Speicher-Schicht, über die alle 15 Stellen lesen und schreiben (Daten nach dem Entsperren nur im Arbeitsspeicher) · **B** nach dem Entsperren Klartext in `sessionStorage` | **A** | B legt wieder Klartext in den Browser, solange der Tab offen ist, und verfehlt das Ziel. A ist mehr Arbeit, aber neue Features greifen danach automatisch über die Schicht. |
 | **E2** | Schnappschüsse bei aktivem Tresor | **Mit dem Tresor-Schlüssel verschlüsseln** (gleiches Format wie der Datensatz) | Ausschalten nähme den Rückfallpunkt weg; Klartext lassen hebelt den Tresor aus. |
 | **E3** | Wann sperrt der Tresor? | **Beim Start und auf Knopfdruck** («Jetzt sperren»). Auto-Sperre nach Zeit später. | Ruhige UX zuerst; Auto-Sperre braucht eigene Abwägung (Formulare mitten im Ausfüllen). |
