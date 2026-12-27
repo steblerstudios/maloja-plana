@@ -24,3 +24,7 @@ export const sichereLebenszustaende = (liste, vorlaeufig = false) => {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(liste)); return 'gespeichert'; }
   catch { return false; } // localStorage nicht verfügbar
 };
+
+// Beim Wechsel des Datenstands (echt · Beispiel · Probe) ruft main.jsx das auf: eine vorläufige Auswahl gehört
+// nur zu dem Besuch, in dem sie getroffen wurde. Sonst trüge das nächste Beispiel die Auswahl der letzten Probe.
+export const vergissVorlaeufigeLebenszustaende = () => { vorlaeufigeAuswahl = []; };

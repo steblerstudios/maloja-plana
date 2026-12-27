@@ -81,3 +81,29 @@ describe('die Stellen gehen nur noch über die vorläufig-bewussten Wege', () =>
     });
   }
 });
+
+// Befund 27.12.2026 (PR #978, im Probier-Modus im Browser gefunden): wer Beispiel oder Probe verliess und auf
+// derselben Seite blieb, sah weiter die vorläufige Auswahl. Der nächste Tipp schrieb sie in den echten Speicher
+// (aus ['tiefesEinkommen'] wurde ['frischZugezogen']). Darum bauen die Ansichten beim Moduswechsel neu auf,
+// wie der Kalender, und eine vorläufige Auswahl überlebt den Wechsel nicht.
+describe('Moduswechsel: kein vorläufiger Stand über dem echten', () => {
+  for (const ansicht of ['Lebenssituationen', 'AnspruchCheck', 'KVGLeistungen']) {
+    it(ansicht + ' hängt beim Moduswechsel neu ein (key: datenModus)', () => {
+      expect(lies('main.jsx')).toMatch(new RegExp('React\\.createElement\\(' + ansicht + ', \\{ key: datenModus,'));
+    });
+  }
+  it('eine vorläufige Auswahl wird beim Moduswechsel vergessen, der echte Stand bleibt', async () => {
+    const m = await import('../utils/lebenszustaendeSpeicher.js');
+    store.or5_lebenszustaende = JSON.stringify(['tiefesEinkommen']);
+    m.sichereLebenszustaende(['ausbildung'], true);
+    expect(m.ladeLebenszustaende(true)).toEqual(['ausbildung']);
+    m.vergissVorlaeufigeLebenszustaende(); // Probe verlassen, ohne «Was steht mir zu?» im echten Stand zu öffnen
+    expect(m.ladeLebenszustaende(true)).toEqual([]); // nächstes Beispiel beginnt leer
+    expect(JSON.parse(store.or5_lebenszustaende)).toEqual(['tiefesEinkommen']);
+  });
+  it('main.jsx vergisst die vorläufige Auswahl bei jedem Wechsel des Datenstands, vor dem Aufbau der Ansichten', () => {
+    const s = lies('main.jsx');
+    expect(s).toMatch(/import \{ vergissVorlaeufigeLebenszustaende \} from '\.\/utils\/lebenszustaendeSpeicher\.js'/);
+    expect(s).toMatch(/if \(letzterDatenModus\.current !== datenModus\) \{\s*letzterDatenModus\.current = datenModus;\s*vergissVorlaeufigeLebenszustaende\(\);/);
+  });
+});
