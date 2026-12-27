@@ -298,6 +298,14 @@ Antworten wörtlich wie ausgewählt:
 
 **Gebaut wird erst, wenn Stebler Studios ausdrücklich «bauen» sagt.** Nichts gepusht.
 
+## Prüfung der gebauten Seite · 27.12.2026
+
+Konkordat, FamZG Art. 3 und 5, FamZV Art. 1, AHVV Art. 49bis und KVG Art. 65 am Wortlaut gelesen; EDK-Themenseite im
+Browser: weiter 22 Kantone, 94,2 % der Wohnbevölkerung. Vier Prüfer. Korrigiert: fünf Jahre nur bei Ausweis B, Zulage
+mit Monatswert und Art. 5, Prämien der Kinder mindestens vier Fünftel, Auslandschweizer, Frist am Ende des Entscheids,
+Sozialhilfe nicht aufschieben. Offen bei der EDK: ob Art. 8 Abs. 2 Bst. b (höhere Berufsbildung) in Kraft ist und ob
+die Höchstansätze (Art. 15 Abs. 3) je angepasst wurden.
+
 ## Prüfungen
 
 ### Links · `link-checker`, 06.12.2026
