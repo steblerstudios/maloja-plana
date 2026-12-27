@@ -229,10 +229,12 @@ function hinweisOben(sprache) {
 function schichtAbschnitt(a, sprache) {
   const inhalt = inhaltFuer(sprache.code);
   const rest = a.absaetze.filter((_, i) => i !== a.kurzAbsatz).map((p) => `          <p>${p}</p>`).join('\n');
-  const wege = (a.wege || []).map((p) => {
+  // Ein Weg ist ein Pfad oder { pfad, anker, text }, wenn er zu einer bestimmten Karte führt.
+  const wege = (a.wege || []).map((w) => {
+    const p = w.pfad || w;
     const z = inhalt.seiten.find((s) => s.pfad === p) || HINTERGRUND.find((h) => h.pfad === p);
     if (!z) throw new Error(`Weg zu unbekannter Seite ${p}`);
-    return `<a class="weg" href="${pfadIntern(z.pfad, sprache)}"><span aria-hidden="true">→</span> ${esc(z.brotkrume)}</a>`;
+    return `<a class="weg" href="${pfadIntern(z.pfad, sprache)}${w.anker ? `#${w.anker}` : ''}"><span aria-hidden="true">→</span> ${esc(w.text || z.brotkrume)}</a>`;
   }).join('');
   // Verweise (Karten zu den Themen) sind selbst das Bild, wenn kein eigenes da ist.
   const karten = !a.bild && a.verweise ? `<ul class="weiter">\n${a.verweise.map((p) => {
@@ -608,7 +610,9 @@ const stilHintergrund = `
     .tabelle.zahlen:focus-visible, .tabelle.breit:focus-visible, .tabelle[role="region"]:focus-visible{ outline:2px solid var(--text); outline-offset:2px }
     /* Breite Tabelle: die Kantonsspalte bleibt beim Verschieben stehen. */
     .tabelle.breit th[scope="row"], .tabelle.breit tr > th:first-child{ position:sticky; left:0; background:var(--bg); z-index:1 }
-    @media (max-width:600px){ .zahlen th[scope="row"]{ white-space:normal } }
+    @media (max-width:600px){ .zahlen th[scope="row"], .zahlen th.n{ white-space:normal } }
+    /* Tabelle mit zweitem Wert (Median): auf dem Handy ohne Balken, sonst liegen die Zahlen ausserhalb. */
+    @media (max-width:600px){ .zahlen.zweiwerte tr > :nth-child(2){ display:none } .zahlen.zweiwerte th[scope="row"]{ white-space:normal } }
     /* Kontrastmodus und Druck: Balken nicht nur als Hintergrund. */
     @media (forced-colors:active){ .zahlen td.balken span.b0, .legende span.b0{ background:CanvasText; forced-color-adjust:none } }
     .zahlen td.balken span, .legende span{ -webkit-print-color-adjust:exact; print-color-adjust:exact }

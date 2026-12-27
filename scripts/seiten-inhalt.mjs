@@ -1104,7 +1104,7 @@ export const SEITEN = [
           <li><span class="falsch"><span class="sr-only">Irrtum: </span>Ein Stipendium muss man später zurückzahlen.</span><span class="richtig"><span class="sr-only">Richtig: </span>Ein Stipendium nicht, ein Darlehen schon.</span></li>
         </ul>`,
         kurzAbsatz: 0,
-        wege: ['kantonsatlas'],
+        wege: [{ pfad: 'kantonsatlas', anker: 'karte-stipendien', text: 'Karte: Stipendienquote' }],
         titel: 'Stipendium oder Darlehen, wie viel, wie lange',
         absaetze: [
           'Ein <strong>Stipendium</strong> müssen Sie nicht zurückzahlen, ein <strong>Darlehen</strong> schon (Konkordat Art. 12 Abs. 1). Für ein Studium darf ein Teil des Beitrags als Darlehen kommen; das Stipendium soll aber mindestens zwei Drittel ausmachen (Konkordat Art. 15 Abs. 4).',
@@ -1121,7 +1121,7 @@ export const SEITEN = [
           </ul>
         </div>`,
         kurzAbsatz: 0,
-        wege: ['praemienverbilligung', 'kantonsatlas'],
+        wege: ['praemienverbilligung', { pfad: 'kantonsatlas', anker: 'karte-ausbildungszulage', text: 'Karte: Ausbildungszulage' }],
         titel: 'In der Lehre: Lohn, Zulage, Stipendium, Prämie',
         absaetze: [
           'Während der Lehre erhalten die Eltern statt der Kinderzulage eine <strong>Ausbildungszulage</strong>, bis zum Abschluss, längstens bis zum Ende des Monats, in dem Sie fünfundzwanzig werden (FamZG Art. 3 Abs. 1 Bst. b). Den Mindestbetrag legt der Bund fest, viele Kantone zahlen mehr (FamZG Art. 3 Abs. 2); wie viel Ihr Kanton zahlt, zeigt die Karte im Kantonsatlas. Verdienen Sie selbst im Durchschnitt pro Monat mehr als die höchste volle AHV-Altersrente im Monat, gelten Sie nicht mehr als in Ausbildung und die Zulage entfällt (AHVV Art. 49bis Abs. 3).',

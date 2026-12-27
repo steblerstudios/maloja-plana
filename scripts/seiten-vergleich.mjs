@@ -142,7 +142,7 @@ function tabelle(keys, { caption, sortiere = keys[0], zusatz = null }) {
   const legende = keys.length > 1
     ? `<p class="leise legende" aria-hidden="true">${keys.map((key, i) => `<span class="b${i}"></span> ${EBENEN[key].titel}`).join(' · ')}</p>` : '';
   return `${legende}
-        <div class="tabelle zahlen" tabindex="0" role="region" aria-label="${caption.replace(/<[^>]+>/g, '')}"><table>
+        <div class="tabelle zahlen${zusatz ? ' zweiwerte' : ''}" tabindex="0" role="region" aria-label="${caption.replace(/<[^>]+>/g, '')}"><table>
           <caption>${caption}, sortiert nach ${EBENEN[sortiere].titel}</caption>
           <tr><th scope="col">Kanton</th><th scope="col"><span class="sr-only">Balken</span></th>${kopf}${zusatz ? `<th scope="col" class="n">${zusatz(null)}</th>` : ''}</tr>
 ${zeilen}${chZeile}

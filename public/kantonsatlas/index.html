@@ -219,7 +219,9 @@
     .tabelle.zahlen:focus-visible, .tabelle.breit:focus-visible, .tabelle[role="region"]:focus-visible{ outline:2px solid var(--text); outline-offset:2px }
     /* Breite Tabelle: die Kantonsspalte bleibt beim Verschieben stehen. */
     .tabelle.breit th[scope="row"], .tabelle.breit tr > th:first-child{ position:sticky; left:0; background:var(--bg); z-index:1 }
-    @media (max-width:600px){ .zahlen th[scope="row"]{ white-space:normal } }
+    @media (max-width:600px){ .zahlen th[scope="row"], .zahlen th.n{ white-space:normal } }
+    /* Tabelle mit zweitem Wert (Median): auf dem Handy ohne Balken, sonst liegen die Zahlen ausserhalb. */
+    @media (max-width:600px){ .zahlen.zweiwerte tr > :nth-child(2){ display:none } .zahlen.zweiwerte th[scope="row"]{ white-space:normal } }
     /* Kontrastmodus und Druck: Balken nicht nur als Hintergrund. */
     @media (forced-colors:active){ .zahlen td.balken span.b0, .legende span.b0{ background:CanvasText; forced-color-adjust:none } }
     .zahlen td.balken span, .legende span{ -webkit-print-color-adjust:exact; print-color-adjust:exact }
@@ -599,7 +601,7 @@
           <p class="atlas-weiter"><a href="/app/?beispiel#/tax">Mit Ihren Angaben rechnen: Steuern</a> <span>Ohne Zugangscode öffnet sich das Beispiel.</span></p>
         <details class="atlas-werte">
           <summary>Steuern je Kanton als Tabelle, mit der Spanne der Gemeinden</summary>
-        <div class="tabelle zahlen" tabindex="0" role="region" aria-label="Steuern im Kantonshauptort bei 80'000 Franken Bruttolohn, ledig, ohne Kinder, ohne Konfession, Steuerjahr 2026"><table>
+        <div class="tabelle zahlen zweiwerte" tabindex="0" role="region" aria-label="Steuern im Kantonshauptort bei 80'000 Franken Bruttolohn, ledig, ohne Kinder, ohne Konfession, Steuerjahr 2026"><table>
           <caption>Steuern im Kantonshauptort bei 80'000 Franken Bruttolohn, ledig, ohne Kinder, ohne Konfession, Steuerjahr 2026, sortiert nach Steuern bei 80'000 Fr. Lohn</caption>
           <tr><th scope="col">Kanton</th><th scope="col"><span class="sr-only">Balken</span></th><th scope="col" class="n">Steuern bei 80'000 Fr.<br><span class="leise">% des Bruttolohns</span></th><th scope="col" class="n">Gemeinden im Kanton<br><span class="leise">tiefste bis höchste Belastung</span></th></tr>
               <tr><th scope="row">Zug</th><td class="balken" aria-hidden="true"><span class="b0" style="width:26.1%"></span></td><td class="n">4,2 %</td><td class="n leise">4,1 % bis 4,3 %</td></tr>
@@ -834,7 +836,7 @@
           <figcaption><strong>Abb. 8.</strong> Höchster Steuerabzug für die Betreuung von Kindern durch Dritte, Steuerjahr 2026, je Kind. Für Neuenburg ist nur der Wert 2025 ausgewiesen; dort ist der Abzug auf die Elternbeiträge an die Betreuung begrenzt, die Zahl ist also kein fester Höchstbetrag.<sup class="beleg"><a href="#quelle-estvKantonsblaetter" id="beleg-estvKantonsblaetter-1" aria-label="Quelle 10">10</a></sup><sup class="beleg folge"><a href="#quelle-estvDrittbetreuung" id="beleg-estvDrittbetreuung-1" aria-label="Quelle 11">11</a></sup></figcaption>
         <details class="atlas-werte">
           <summary>Kita-Abzug je Kanton als Tabelle</summary>
-        <div class="tabelle zahlen" tabindex="0" role="region" aria-label="Höchster Abzug für Kinderbetreuung durch Dritte, Steuerjahr 2026, in Franken je Kind"><table>
+        <div class="tabelle zahlen zweiwerte" tabindex="0" role="region" aria-label="Höchster Abzug für Kinderbetreuung durch Dritte, Steuerjahr 2026, in Franken je Kind"><table>
           <caption>Höchster Abzug für Kinderbetreuung durch Dritte, Steuerjahr 2026, in Franken je Kind, sortiert nach Abzug für Kinderbetreuung</caption>
           <tr><th scope="col">Kanton</th><th scope="col"><span class="sr-only">Balken</span></th><th scope="col" class="n">Kita-Abzug<br><span class="leise">Fr. im Jahr je Kind</span></th><th scope="col" class="n">Hinweis</th></tr>
               <tr><th scope="row">Schwyz</th><td class="balken" aria-hidden="true"><span class="b0" style="width:29.3%"></span></td><td class="n">8'000</td><td class="n leise"></td></tr>
@@ -881,7 +883,7 @@
           <figcaption><strong>Abb. 9.</strong> Höchster Betrag, den der Kanton je Kind und Monat vorschiesst, wenn Kinderalimente nicht bezahlt werden. 17 Kantone koppeln den Betrag an die höchste AHV-Waisenrente und stehen darum gleich hoch (1'008 Franken, Stand 2026); bei mehreren steht der Betrag nicht im Gesetz, sondern folgt aus dieser Kopplung. Ob und wie viel jemand erhält, hängt in den meisten Kantonen von Einkommen und Vermögen ab; die Regeln sind je Kanton verschieden. Neuenburg rechnet je Unterhaltsbeitrag, nicht je Kind. Nicht gesichert ist der Betrag für den Kanton Freiburg und den Kanton Waadt.</figcaption>
         <details class="atlas-werte">
           <summary>Vorschuss je Kanton als Tabelle, mit Stand und Quelle</summary>
-        <div class="tabelle zahlen" tabindex="0" role="region" aria-label="Höchster Vorschuss für Kinderalimente je Kind und Monat, in Franken"><table>
+        <div class="tabelle zahlen zweiwerte" tabindex="0" role="region" aria-label="Höchster Vorschuss für Kinderalimente je Kind und Monat, in Franken"><table>
           <caption>Höchster Vorschuss für Kinderalimente je Kind und Monat, in Franken, sortiert nach Alimentenbevorschussung</caption>
           <tr><th scope="col">Kanton</th><th scope="col"><span class="sr-only">Balken</span></th><th scope="col" class="n">Höchster Vorschuss<br><span class="leise">Fr. im Monat je Kind, höchstens</span></th><th scope="col" class="n">Stand und Hinweis</th></tr>
               <tr><th scope="row">Genf</th><td class="balken" aria-hidden="true"><span class="b0" style="width:33.7%"></span></td><td class="n">673</td><td class="n leise">2026<sup class="beleg"><a href="#quelle-alimenteGE" id="beleg-alimenteGE-1" aria-label="Quelle 12">12</a></sup></td></tr>
@@ -1004,7 +1006,7 @@
           <p class="atlas-weiter"><a href="/app/?beispiel#/stipendien">Mit Ihren Angaben rechnen: Stipendien</a> <span>Ohne Zugangscode öffnet sich das Beispiel.</span></p>
         <details class="atlas-werte">
           <summary>Stipendienquote und Median je Kanton als Tabelle</summary>
-        <div class="tabelle zahlen" tabindex="0" role="region" aria-label="Stipendienquote 2025: Anteil der Personen in Ausbildung nach der obligatorischen Schule, die ein Stipendium beziehen, nach Wohnkanton. Daneben der Median des Stipendiums je Bezügerin und Bezüger"><table>
+        <div class="tabelle zahlen zweiwerte" tabindex="0" role="region" aria-label="Stipendienquote 2025: Anteil der Personen in Ausbildung nach der obligatorischen Schule, die ein Stipendium beziehen, nach Wohnkanton. Daneben der Median des Stipendiums je Bezügerin und Bezüger"><table>
           <caption>Stipendienquote 2025: Anteil der Personen in Ausbildung nach der obligatorischen Schule, die ein Stipendium beziehen, nach Wohnkanton. Daneben der Median des Stipendiums je Bezügerin und Bezüger, sortiert nach Stipendienquote</caption>
           <tr><th scope="col">Kanton</th><th scope="col"><span class="sr-only">Balken</span></th><th scope="col" class="n">Stipendienquote<br><span class="leise">% der Personen in Ausbildung</span></th><th scope="col" class="n">Median, Fr. im Jahr</th></tr>
               <tr><th scope="row">Obwalden</th><td class="balken" aria-hidden="true"><span class="b0" style="width:18.9%"></span></td><td class="n">2,7 %</td><td class="n leise">7'910</td></tr>
