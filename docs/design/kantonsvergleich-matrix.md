@@ -504,3 +504,9 @@ Für morgen nicht nötig.
 - **Noch wie vor der Pause:** Behörden zeigt im Code weiterhin Steuer, Sozialhilfe und EL. Arbeit zeigt Mindestlohn (Münzen) und
   Arbeitslosenquote (Helm).
 - **Offen:** die drei Formen-Fragen aus Abschnitt 13. Sie werden einzeln gestellt, zuerst Behörden.
+
+⟨27.12.2026, Stebler Studios auf «Behörden: EL als Rangfolge und SKOS als Gruppen, statt drei Karten?»⟩ **«Ja, so»**
+→ Behörden zeigt künftig: **Sozialhilfequote** als Kachelkarte Schirm · **EL zur AHV** als Rangfolge (die Puzzle-Karte entfällt) ·
+**SKOS-Verankerung** als Gruppen (Gesetz, Verordnung, Handbuch). Die Steuer-Münzkarte geht weg, sie steht nur noch bei Finanzen.
+Noch nicht gebaut. SKOS erst, wenn der Widerspruch bei den sechs Kantonen geklärt ist.
+Entschieden ist damit nur Behörden, noch keine allgemeine Regel für alle Kapitel.
