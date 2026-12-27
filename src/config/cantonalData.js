@@ -11,7 +11,8 @@ import { vermoegensfreibetragKanton } from '../data/vermoegensfreibetragKanton.j
 import { vermoegensfreibetragUnbestaetigt } from '../data/vermoegensfreibetragUnbestaetigt.js';
 import { renteOhneBetrag, rentenMonat, frankenSumme } from '../utils/unterstuetzungseinheit.js';
 import { sozialhilfeBilanz, istErwerbstaetig, freibetragGilt, KNAPP_OBEN } from '../data/sozialhilfeKern.js';
-import { grundbedarf as skosGrundbedarf, gblStand, grundbedarfNachWohnform } from '../data/skosGrundbedarf.js';
+import { grundbedarf as skosGrundbedarf, gblStand, gblHinweis, grundbedarfNachWohnform } from '../data/skosGrundbedarf.js';
+import { integrationsForfait } from '../data/grundbedarfKanton.js';
 import { nettoMonatAusProfil, alterUndRentenalter } from '../utils/nettoAusProfil.js';
 
 // PLZ → Kanton/Gemeinde, Kantonscodes und -namen liegen seit 28.09.2026 in kantonPLZ.js (klein, für
@@ -285,11 +286,14 @@ export const CANTONAL_IPV = {
 // Jahrestabelle data/skosGrundbedarf.js — vorher stand hier eine zweite Kopie ohne Jahr, die ein
 // Guard-Test gegen data/sozialhilfeRechner.js hielt. `SKOS_GRUNDBEDARF` (Tabelle in der Sozialhilfe-
 // Ansicht) ist der Stand von heute; Ab 8 Personen + proWeitere.
-export const SKOS_GRUNDBEDARF = Object.fromEntries(gblStand().tabelle.slice(1).map((v, i) => [i + 1, v]));
+export function grundbedarfTabelle(kanton) {
+  return Object.fromEntries([1, 2, 3, 4, 5, 6, 7].map((n) => [n, skosGrundbedarf(n, undefined, kanton)]));
+}
+export const SKOS_GRUNDBEDARF = grundbedarfTabelle();
 
-export function getGrundbedarf(householdSize) {
-  if (householdSize < 1) return skosGrundbedarf(1);
-  return skosGrundbedarf(householdSize);
+// Haushalt mit einer erwachsenen Person (GE: Pauschale je Erwachsene).
+export function getGrundbedarf(householdSize, kanton) {
+  return skosGrundbedarf(householdSize < 1 ? 1 : householdSize, undefined, kanton) + integrationsForfait(kanton, 1);
 }
 
 // Sozialhilfe-Schnellrechnung (SKOS-basiert, kantonal angepasst), Ergebnis-Art SCHÄTZUNG.
@@ -329,7 +333,8 @@ export function calculateSozialhilfe(data) {
   const kkPremium = Number(data.versicherungen?.kkPremium || 0);
 
   const einheit = unterstuetzungseinheit(data.basis);
-  const grundbedarf = grundbedarfNachWohnform(einheit.einheit, einheit.weiterePersonen, 'familienaehnlich');
+  const grundbedarf = grundbedarfNachWohnform(einheit.einheit, einheit.weiterePersonen, 'familienaehnlich', undefined, canton)
+    + integrationsForfait(canton, einheit.adults);
   // Die erfasste Miete (im geteilten Haushalt der Anteil), ohne Deckel: die Mietzins-Limite der Gemeinde kennt die App nicht
   // (siehe oben). Die Anzeige sagt das, statt eine Zahl zu erfinden.
   const effectiveRent = wohnkostenAnteil(rent + utilities, einheit);
@@ -376,18 +381,22 @@ export function calculateSozialhilfe(data) {
   const einkommenFehlt = renteFehlt || (feldLeer(data.finanzen?.monthlyIncome) && !(Number(data.finanzen?.sideIncome) > 0)
     && !(data.finanzen?.employmentType && !erwerbstaetig && andereEinkuenfte > 0));
 
-  // Jahr der GBL-Werte; `gblBelegt: false` ab einem Jahr, das data/skosGrundbedarf.js noch nicht führt.
+  // Jahr der SKOS-Tabelle; `gblBelegt: false`, wo der Betrag für Kanton und Tag nicht amtlich belegt ist.
   const gbl = gblStand();
+  const hinweisGbl = gblHinweis(canton);
   const offenText = konkubinatBetragOffen ? 'pegel.konkubinatBetragOffen' : vermoegenZuerst && !knapp ? 'pegel.vermoegen' : bvgZuerst && !knapp ? 'sh.bvgHerausloesen' : 'pegel.coveredOffen';
   return {
     grundbedarf,
+    // Ohne Kanton: Die Armutsgrenze des BFS ist schweizweit definiert (components/FinanzAuswertung.jsx).
+    grundbedarfSkos: grundbedarfNachWohnform(einheit.einheit, einheit.weiterePersonen, 'familienaehnlich'),
     // F, N, S (Stebler Studios 01.11.2026: Zahl mit Hinweis): Der Ansatz liegt unter dem für Einheimische und ist kantonal
     // (AsylG Art. 82 Abs. 3, AIG Art. 86 Abs. 1). Diese Rechnung bleibt SKOS, die Anzeigen sagen es (pegel.ansatzTiefer).
     ansatzTiefer: hatAusweisFNS(data),
     // Die SKOS-Regel zu den Beiträgen ist nicht gelesen: gerechnet wird wie eingetragen, die Anzeige sagt es (pegel.vorBeitraegen).
     vorBeitraegen: selbst && haupt.netto > 0,
     gblJahr: gbl.jahr,
-    gblBelegt: gbl.belegt,
+    gblBelegt: !hinweisGbl?.kurz,
+    gblHinweis: hinweisGbl,
     effectiveRent,
     effectiveKK,
     totalBedarf,

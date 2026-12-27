@@ -46,9 +46,9 @@ describe('SKOS-Grundbedarf: eine Jahrestabelle', () => {
     expect(r27).toMatchObject({ gbl: 1061, gblJahr: 2026, gblBelegt: false });
   });
 
-  it('die Schnellrechnung meldet ab 1.1.2027 «nicht belegt»', async () => {
+  it('die Schnellrechnung meldet ab 1.1.2027 ohne Kanton «nicht belegt»', async () => {
     const { calculateSozialhilfe } = await mitUhr('2027-01-15T10:00:00', '../config/cantonalData.js');
-    const r = calculateSozialhilfe({ basis: { canton: 'ZH' }, wohnen: { rentAmount: 1200 }, versicherungen: { kkPremium: 400 } });
+    const r = calculateSozialhilfe({ basis: {}, wohnen: { rentAmount: 1200 }, versicherungen: { kkPremium: 400 } });
     expect(r).toMatchObject({ gblJahr: 2026, gblBelegt: false });
   });
 
@@ -126,15 +126,15 @@ describe('ALV: nicht als 2027 ausweisen, solange der Grenzbetrag 80 % fehlt', ()
 });
 
 describe('Hinweis auch dort, wo der Grundbedarf weitergeht (Fachprüfung 26.10.2026)', () => {
-  it('Behörden-Dossier nennt den Grundbedarf eines Vorjahres in den Hinweisen', async () => {
+  it('Behörden-Dossier sagt, wo der Kantonsbetrag fürs neue Jahr nicht bestätigt ist', async () => {
     const { getBehoerdenDossierPreview } = await mitUhr('2027-01-15T10:00:00', '../dossierGenerator.js');
     const { getChapters } = await import('../config/constants.js');
     const t = (k, p) => (p ? k + JSON.stringify(p) : k);
-    const data = { basis: { canton: 'ZH', firstName: 'A' }, wohnen: { rentAmount: 1500 }, versicherungen: { kkPremium: 400 }, finanzen: { monthlyIncome: 500, incomeType: 'netto' } };
+    const data = { basis: { canton: 'JU', firstName: 'A' }, wohnen: { rentAmount: 1500 }, versicherungen: { kkPremium: 400 }, finanzen: { monthlyIncome: 500, incomeType: 'netto' } };
     const { calculateSozialhilfe } = await import('../config/cantonalData.js');
     const vorschau = getBehoerdenDossierPreview(data, getChapters(t), t, { sozialhilfe: calculateSozialhilfe(data) });
     const soz = (vorschau.sections || []).find((s) => s.key === 'sozialhilfe');
-    expect(soz.notes).toContain('sh.gblNichtBelegt{"jahr":2026,"laufend":2027}');
+    expect(soz.notes).toContain('sh.gblKantonOffen{"betrag":1061}');
   });
   it('Quellenzeile trägt das Jahr der Tabelle, nicht fest 2026', () => {
     for (const s of [de, en, fr, itSprache, rm]) expect(s.sh.source).toMatch(/1\.1\.\{jahr\}/);

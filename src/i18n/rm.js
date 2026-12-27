@@ -2182,7 +2182,7 @@ export default {
       ipvHint: { sie: 'Premias autas? Examinai Voss dretg IPV', du: 'Premias autas? Examinescha Tes dretg IPV' },
       taxHint: 'Stimar la taglia federala',
       ipvFromIncome: 'Examinar il dretg IPV',
-      sozialhilfeHint: { sie: "Orientaziun: Tge As stat a disposiziun tenor COSAS?", du: "Orientaziun: Tge Ta stat a disposiziun tenor COSAS?" },
+      sozialhilfeHint: { sie: "Orientaziun: Tge As stat a disposiziun?", du: "Orientaziun: Tge Ta stat a disposiziun?" },
       budgetHint: 'Budget en survista',
       vorsorgeHint: 'Calcular la renta',
       praemienHint: 'Cumparegliar la premia',
@@ -4410,7 +4410,7 @@ export default {
     disclaimer: { sie: "Quest dossier serva a l'orientaziun. Las calculaziuns sa basan sin Vossas indicaziuns e na remplazzan nagina examinaziun vinculanta da la post cumpetenta.", du: "Quest dossier serva a l'orientaziun. Las calculaziuns sa basan sin Tias indicaziuns e na remplazzan nagina examinaziun vinculanta da la post cumpetenta." },
     sectionPerson: 'Persuna',
     sectionFinanzen: 'Situaziun finanziala',
-    sectionSozialhilfe: "Orientaziun d'agid social (COSAS)",
+    sectionSozialhilfe: "Orientaziun d'agid social",
     sectionIPV: 'Reducziun da premias (IPV)',
     sectionEL: 'Prestaziuns cumplementaras (PC)',
     sectionSteuern: 'Orientaziun taglia federala',
@@ -4651,7 +4651,7 @@ export default {
     ipvHintOhneBetrag: 'Reducziun da premias (IPV): dretg ed import decida il chantun. Cunzunt cun in budget stretg vala la paina dad examinar.', // TODO(rm): provisorisch
     ipvHintLuFristVorbei: 'Reducziun da premias Lucerna: betg deducida en il budget. Il termin d’annunzia per {jahr} è scadì ils 31 d’october {vorjahr}. Tgi che s’annunzia pli tard, survegn la reducziun mo per las premias che scadan suenter l’annunzia. Il budget na sa betg, sche e cura che l’annunzia è succedida — cun ina annunzia a temp vala l’entir dretg annual.', // TODO(rm): provisorisch — Gegenlese (Gate 24.09.2026)
     ipvHintFristVorbei: 'Reducziun da premias: betg deducida en il budget. Il termin da dumonda u d’annunzia per {jahr} è scadì, ed il budget na sa betg sch’ina dumonda è vegnida inoltrada a temp. Cura che la decisiun è arrivada, po ses import vegnir inscrit tar la reducziun da premias.', // TODO(rm): provisorisch — Gegenlese (K31 FR Nachtrag 28.09.2026)
-    sozialhilfeHint: { sie: "Vossa entrada è sut il basegn da basa COSAS. L'agid social po esser ina pussaivladad — la cussegliaziun è confidenziala e gratuita.", du: "Tia entrada è sut il basegn da basa COSAS. L'agid social po esser ina pussaivladad — la cussegliaziun è confidenziala e gratuita." },
+    sozialhilfeHint: { sie: "Vossa entrada è sut il basegn da basa. L'agid social po esser ina pussaivladad — la cussegliaziun è confidenziala e gratuita.", du: "Tia entrada è sut il basegn da basa. L'agid social po esser ina pussaivladad — la cussegliaziun è confidenziala e gratuita." },
     elHint: { sie: "Tar ina entrada modesta en pensiun pon prestaziuns cumplementaras (PC) vegnir en dumonda. Vossa filiala AVS As cussegliescha gratuitamain.", du: "Tar ina entrada modesta en pensiun pon prestaziuns cumplementaras (PC) vegnir en dumonda. Tia filiala AVS Ta cussegliescha gratuitamain." },
   },
 
@@ -5590,7 +5590,7 @@ export default {
     nebenResidence: "Domicil secundar", // Fachprüfung 25.10.2026 — rm ungeprüft
     weeklyNote: { sie: "Cumpetent è per regla il servetsch social al domicil principal. En ina urgenza acuta gida er la vischnanca, nua che Vus As chattais.", du: "Cumpetent è per regla il servetsch social al domicil principal. En ina urgenza acuta gida er la vischnanca, nua che ti ta chattas." },
     weeklyMiete: "Il tschains endatà tutga forsa tar la dimora settimanala. Decisiva è l'abitaziun al domicil principal.",
-    basicNeeds: 'Basegn fundamental (COSAS)',
+    basicNeeds: 'Basegn fundamental',
     housingCosts: "Custs d'abitar (effectivs)",
     rentLimitUnbekannt: { sie: 'Qua èn quintads la fittanza ed ils custs accessorics, en in tegnairchasa spartì l’atgna part. Quant che l’agid social renconuscha, dependa da la limita da fittanza da Voss lieu da domicil — il servetsch social cumpetent la enconuscha.', du: 'Qua èn quintads la fittanza ed ils custs accessorics, en in tegnairchasa spartì l’atgna part. Quant che l’agid social renconuscha, dependa da la limita da fittanza da tes lieu da domicil — il servetsch social cumpetent la enconuscha.' },
     rentLimitDossier: 'Quintads èn la fittanza ed ils custs accessorics, en in tegnairchasa spartì l’atgna part. Quant che vegn renconuschì, dependa da la limita da fittanza al lieu da domicil; l’app na la enconuscha betg.',
@@ -5609,7 +5609,7 @@ export default {
     elPruefen: "Laschar examinar prestaziuns supplementaras", // TODO(rm)
     totalIncome: 'Entrada totala: CHF {value}',
     totalExpenses: 'Expensas: CHF {value}',
-    skosTable: 'Tabella basegn fundamental COSAS',
+    skosTable: 'Basegn fundamental tenor grondezza da la chasada',
     nextSteps: 'Proxims pass:',
     step1: 'Contactar il servetsch social da la vischnanca da domicil',
     step2: "Purtar tut las cumprovas d'entrada",
@@ -6661,6 +6661,12 @@ export default {
     // TODO(rm) provisorisch, Gegenlese offen (26.10.2026)
     gblNichtBelegt: 'Il basegn da basa è verifitgà en questa app tenor la recumandaziun SKOS per {jahr}. Sch’el è vegnì adattà per {laufend}, n’è anc betg registrà; il chantun po ultra da quai divergiar. Il quint dovra {jahr}. Infurmaziuns dat il servetsch social.',
     gblStandKurz: 'basegn da basa stadi {jahr}',
+    // TODO(rm): provisorisch, Gegenlese ausstehend (27.12.2026)
+    gblKantonOffen: 'Per quest chantun n’è il basegn da basa actual betg confermà qua d’ina funtauna uffiziala. Il quint dovra {betrag} francs per ina persuna; l’import al lieu po divergiar. Infurmaziuns dat il servetsch social.',
+    gblKantonOffenKurz: 'basegn da basa betg confermà qua uffizialmain',
+    gblUebergangZH: 'En il chantun Turitg vala il basegn da basa da {betrag} francs per ina persuna dapi il 1. da schaner 2027. Las vischnancas han temp fin la fin da mars 2027 per l’adattar; fin lura po anc valair l’import pli bass d’enfin ussa.',
+    gblMitIntegration: 'En il chantun Vad è l’integraziun sociala gia cumpigliada en il basegn da basa. Quest quint n’agiunscha perquai nagin supplement d’integraziun.',
+    gblIntegrationGE: 'En il chantun Genevra è cumpigliada la pauschala d’integraziun da 175 francs per persuna creschida. Per uffants a partir dad 11 onns en scola u en scolaziun datti ulteriurs imports. Els mancan en quest quint; il basegn è lura pli aut.',
     title: "Calculatur d'agid social",
     haushalt: 'Grondezza dal ménaschi',
     erwachsene: 'Creschids',
@@ -6725,7 +6731,7 @@ export default {
     nebenEingeben: { sie: "L’activitad accessorica n’è betg en il profil sco import net. Endatai sutvart tut l’entrada netta per calcular il dretg. Fin lura resta ina cifra dal profil ina stima.", du: "L’activitad accessorica n’è betg en il profil sco import net. Endatescha sutvart tut l’entrada netta per calcular il dretg. Fin lura resta ina cifra dal profil ina stima." }, // TODO(rm): provisorisch
     lohnEingeben: { sie: "En il profil stat ina paja, ma nagin import net. Endatai sutvart l’entrada netta per calcular il dretg.", du: "En il profil stat ina paja, ma nagin import net. Endatescha sutvart l’entrada netta per calcular il dretg." }, // TODO(rm): provisorisch
     // TODO(rm): DE-Fallback (O3, 24.09.2026) — Quellenzeile nach Fachprüfung neu gefasst; romanische Fassung von Muttersprachler:in.
-    source: 'Grundbedarf nach [[SKOS-Richtlinien|skos.ch]] (Stand 1.1.{jahr}), Vermögensfreibetrag je Kanton. Nicht berücksichtigt: Mietzins-Obergrenzen der Gemeinde, Prämienverbilligung, situationsbedingte Leistungen (ausser eingetragenen Mehrkosten für die Arbeit) und kantonale Abweichungen, auch beim Einkommensfreibetrag. Den Anspruch prüft der Sozialdienst. Keine rechtsverbindliche Auskunft.',
+    source: 'Grundbedarf nach dem zuletzt belegten Ansatz des Kantons, sonst nach [[SKOS-Richtlinien|skos.ch]] (Stand 1.1.{jahr}). Vermögensfreibetrag je Kanton. Nicht berücksichtigt: Mietzins-Obergrenzen der Gemeinde, Prämienverbilligung, Zuschläge für Kinder, situationsbedingte Leistungen (ausser eingetragenen Mehrkosten für die Arbeit) und kantonale Abweichungen, auch beim Einkommensfreibetrag. Den Anspruch prüft der Sozialdienst. Keine rechtsverbindliche Auskunft.',
   },
 
   kvg: {
@@ -7069,8 +7075,8 @@ export default {
     annualIncome: 'Entrada annaira',
     annualExpenses: 'Expensas anniaras',
     annualAvailable: "Disponibel per l'onn",
-    skosOrientation: 'Basegn da basa COSAS per menaschi da {size} persunas: {amount}/mais',
-    skosNote: "Valur indicativa da la Conferenza svizra per l'agid social. Serva sco orientaziun, betg sco evaluaziun.",
+    skosOrientation: 'Basegn da basa per menaschi da {size} persunas: {amount}/mais',
+    skosNote: "Valur indicativa da l'agid social. Serva sco orientaziun, betg sco evaluaziun.",
     autoUpdateNote: { sie: 'Vegn actualisà automaticamain, sche Vus midais datas en auters chapitels.', du: 'Vegn actualisà automaticamain, sche Ti midas datas en auters chapitels.' },
     bvgReferenceNote: "LPP e AVS èn gia deducids dal salari net — qua mo per la survista.",
     bvgSelbstNote: "AVS e cassa da pensiun pajadas sez dumbran qua. Endatar l’entrada avant questas contribuziuns.", // TODO(rm): provisorisch — Gegenlese (Selbständige, 01.11.2026)
@@ -7124,7 +7130,7 @@ export default {
     benchmark: { sie: 'Per orientaziun: ina chasada cumparabla dat qua var {amount} (UST 2020/21). La Vossa po fitg bain variar.', du: 'Per orientaziun: ina chasada cumparabla dat qua var {amount} (UST 2020/21). La tia po fitg bain variar.' },
     priceTrend: 'Qua èn ils pretschs sa midads per {pct} dapi 2020 — en general {general} (rincar UST).',
     infoToggle: 'Valurs d\'orientaziun & rincar',
-    skosTitle: 'Basegns da basa SKOS (orientaziun)',
+    skosTitle: 'Basegn da basa da l’agid social (orientaziun)',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
     skosOffen: "L’entrada è in pau sur il budget da sustegn (≈ {amount}/mais). Ils custs da lavur n’èn betg inclus, il servetsch social scleresch il dretg.", // TODO(rm): provisorisch
     skosClaim: { sie: "Vossa entrada è sut il budget da sustegn (≈ {amount}/mais) — l'agid social pudess esser relevant.", du: "Tia entrada è sut il budget da sustegn (≈ {amount}/mais) — l'agid social pudess esser relevant." },

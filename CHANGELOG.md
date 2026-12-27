@@ -11,6 +11,11 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 die Versionsnummer + Datum, und `package.json` wird im selben PR angehoben — so
 kommt der Changelog immer mit, nie doppelt.*
 
+### Behoben
+- **Sozialhilfe: Grundbedarf je Kanton.** Die App rechnete überall mit der SKOS-Empfehlung und lag damit in BE, SO, FR und GE zu hoch.
+  Jetzt gilt der Betrag des Kantons mit Datum (z. B. BS ab 1.3.2027), Werte 2027 schalten von selbst um. Wo kein amtlicher Beleg vorliegt,
+  steht es dabei. Belege: `docs/sources/sozialhilfe-grundbedarf-kantone-2027.md`.
+
 ---
 
 ## [0.1.49-beta] — 2026-11-02 (Deploy durch Stebler Studios)

@@ -11,7 +11,7 @@ import { renderSource } from './utils/renderSource.js';
 import { betrag } from './utils/geld.js';
 import { betragText, betragsZahl } from './components/BetragText.jsx';
 import { sozialhilfeVorbefuellung } from './utils/sozialhilfeVorbefuellung.js';
-import { gblStand } from './data/skosGrundbedarf.js';
+import { gblStand, gblHinweis } from './data/skosGrundbedarf.js';
 import { hatAusweisFNS } from './data/ausweis.js';
 import { verfuegbarUeberFreibetrag, vermoegenSumme } from './utils/unterstuetzungseinheit.js';
 
@@ -247,9 +247,9 @@ export const SozialhilfeRechner = ({ palette, t, data, onNavigate, titel, satz, 
   );
   // Wer erwerbstätig ist, hat fünf Angaben: Sonst stünde «4 von 4» neben «Noch eine Angabe nötig» (F8-S3).
   const angabenWerte = [miete, kvg, einkommen, vermoegen, ...(erwerbstaetig ? [erwerbsunkosten] : [])];
-  // Der Jahreshinweis gilt auch ohne Ergebnis: Darunter steht die SKOS-Tabelle.
-  const gbl = gblStand();
-  const vorbehalte = [!gbl.belegt && t('sh.gblNichtBelegt', { jahr: gbl.jahr, laufend: new Date().getFullYear() })].concat(zeige ? [
+  // Der Hinweis zum Grundbedarf gilt auch ohne Ergebnis: Darunter steht die Tabelle.
+  const gbl = gblHinweis(kanton);
+  const vorbehalte = [gbl && t(gbl.key, gbl.params)].concat(zeige ? [
     hatAusweisFNS(data) && t('pegel.ansatzTiefer'),
     vorbefuellt.ohneFreibetrag && t('pegel.ohneFreibetrag'),
     vorbefuellt.vorBeitraegen && t('pegel.vorBeitraegen'),

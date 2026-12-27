@@ -291,7 +291,7 @@ export const LohnStandort = ({ palette, t, data, isDarkMode, onNavigate, w, aktu
   const { bvgAlter, rentenalter, beitragsfrei } = alterUndRentenalter(data.basis);
   const personenAb16 = hh.adults + (hh.children || []).filter(c => (Number(c.age) || 0) >= 16).length;
   const armutsgrenze = berechneArmutsgrenze({
-    grundbedarf: sozialhilfe.grundbedarf,
+    grundbedarf: sozialhilfe.grundbedarfSkos,
     effektiveWohnkosten: sozialhilfe.effectiveRent,
     personenAb16,
   });
@@ -512,7 +512,7 @@ export const sozialhilfeKarte = ({ palette, t, onNavigate, w }) => {
     statusColor: sozialhilfe.einkommenFehlt ? palette.mid : sozialhilfe.eligible ? palette.skyDeep : (palette.sageDeep || palette.sage),
     detail: t('sozialhilfe.basicNeeds') + ': ' + formatCHF(sozialhilfe.grundbedarf)
       // Werte 2027 (Fachprüfung 26.10.2026): Grundbedarf eines Vorjahres → Jahr dazu.
-      + (sozialhilfe.gblBelegt === false ? ' (' + t('sh.gblStandKurz', { jahr: sozialhilfe.gblJahr }) + ')' : '')
+      + (sozialhilfe.gblHinweis?.kurz ? ' (' + t(sozialhilfe.gblHinweis.kurz, sozialhilfe.gblHinweis.params) + ')' : '')
       + ' | ' + t('sozialhilfe.totalNeeds') + ': ' + formatCHF(sozialhilfe.totalBedarf)
       + (sozialhilfe.ansatzTiefer ? ' | ' + t('pegel.ansatzTiefer') : '')
       + (sozialhilfe.vorBeitraegen ? ' | ' + t('pegel.vorBeitraegen') : '')
