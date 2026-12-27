@@ -1,7 +1,7 @@
 # Erklärseite «Stipendien» · Konzept · 06.12.2026
 
-**Stand:** Konzept, nicht gebaut. Offene Fragen am 07.12.2026 entschieden (Abschnitt «Entscheide» unten).
-Gebaut wird erst, wenn Stebler Studios ausdrücklich «bauen» sagt.
+**Stand 27.12.2026:** gebaut (Freigabe «Aufenthalt + Stipendien», 10.12.2026), als Entwurfs-PR offen, nicht gemergt.
+Offene Fragen am 07.12.2026 entschieden (Abschnitt «Entscheide» unten).
 **Herkunft:** Kandidat 9 von 10 aus der Landkarte, Teil «Wo etwas fehlt»
 ([`app-ueberblick-2026-11.md`](app-ueberblick-2026-11.md), 30.11.2026): Bereich Arbeit, 13 Verweise im Code,
 spiegelt die App-Seiten `stipendien` (Werkzeug, `src/StipendienView.jsx`) und `lehre` (Ablauf, `src/Lehre.jsx`).

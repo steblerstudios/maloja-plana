@@ -474,7 +474,7 @@ export const SEITEN = [
       {
         titel: 'Tgi che po survegnir in stipendi',
         absaetze: [
-          'Stipendis vegnan concedids, sche ils meds da la persuna en scolaziun, da ses geniturs e d’autras persunas ch’èn obligadas da lescha da contribuir na tanschan betg (art. 3 dal concordat). Ina dumonda pon far Svizras e Svizzers cun domicil en Svizra, persunas estras cun permissiun da domicil u cun permissiun da dimora, sch’ellas han dapi tschintg onns il dretg da star en Svizra, fugitivs e persunas senza naziunalitad renconuschids cun domicil en Svizra sco er burgais da la UE e da l’AECL, uschenavant ch’els èn parificads tenor la convenziun davart la libra circulaziun (art. 5 al. 1 dal concordat).',
+          'Stipendis vegnan concedids, sche ils meds da la persuna en scolaziun, da ses geniturs e d’autras persunas ch’èn obligadas da lescha da contribuir na tanschan betg (art. 3 dal concordat). Ina dumonda pon far Svizras e Svizzers cun domicil en Svizra, persunas estras cun permissiun da domicil (C), cun permissiun da dimora (B) pir, sch’ellas han dapi tschintg onns il dretg da star en Svizra, fugitivs e persunas senza naziunalitad renconuschids cun domicil en Svizra sco er burgais da la UE e da l’AECL, uschenavant ch’els èn parificads tenor la convenziun davart la libra circulaziun (art. 5 al. 1 dal concordat).',
           'Tgi ch’è en Svizra mo per la scolaziun na survegn nagin stipendi chantunal (art. 5 al. 2 dal concordat).',
         ],
       },

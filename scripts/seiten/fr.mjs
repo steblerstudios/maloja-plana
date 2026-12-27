@@ -465,7 +465,7 @@ export const SEITEN = [
       {
         titel: 'Qui peut obtenir une bourse',
         absaetze: [
-          'Des bourses sont accordées lorsque les moyens de la personne en formation, de ses parents et des autres personnes tenues légalement de contribuer ne suffisent pas (art. 3 du concordat). Peuvent déposer une demande les Suissesses et les Suisses domiciliés en Suisse, les étrangères et les étrangers titulaires d’une autorisation d’établissement ou d’une autorisation de séjour s’ils séjournent légalement en Suisse depuis cinq ans, les réfugiés et les apatrides reconnus domiciliés en Suisse, ainsi que les ressortissants de l’UE et de l’AELE dans la mesure où ils sont assimilés en vertu de l’accord sur la libre circulation (art. 5, al. 1, du concordat).',
+          'Des bourses sont accordées lorsque les moyens de la personne en formation, de ses parents et des autres personnes tenues légalement de contribuer ne suffisent pas (art. 3 du concordat). Peuvent déposer une demande les Suissesses et les Suisses domiciliés en Suisse, les étrangères et les étrangers titulaires d’une autorisation d’établissement (C), et avec une autorisation de séjour (B) seulement s’ils ont le droit de séjourner en Suisse depuis cinq ans, les réfugiés et les apatrides reconnus domiciliés en Suisse, ainsi que les ressortissants de l’UE et de l’AELE dans la mesure où ils sont assimilés en vertu de l’accord sur la libre circulation (art. 5, al. 1, du concordat).',
           'Qui séjourne en Suisse uniquement pour sa formation n’obtient pas de bourse cantonale (art. 5, al. 2, du concordat).',
         ],
       },

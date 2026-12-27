@@ -459,7 +459,7 @@ export const SEITEN = [
       {
         titel: 'Who can get a scholarship',
         absaetze: [
-          'Scholarships are granted when the means of the person in training, their parents and others legally required to contribute are not enough (concordat Art. 3). You can apply if you are a Swiss citizen living in Switzerland, a foreign national with a settlement permit, or with a residence permit if you have been entitled to stay in Switzerland for five years, a recognised refugee or stateless person living in Switzerland, or an EU or EFTA citizen insofar as you are treated like Swiss citizens under the free movement agreement (concordat Art. 5 para. 1).',
+          'Scholarships are granted when the means of the person in training, their parents and others legally required to contribute are not enough (concordat Art. 3). You can apply if you are a Swiss citizen living in Switzerland, a foreign national with a settlement permit (C), or with a residence permit (B) only if you have been entitled to stay in Switzerland for five years, a recognised refugee or stateless person living in Switzerland, or an EU or EFTA citizen insofar as you are treated like Swiss citizens under the free movement agreement (concordat Art. 5 para. 1).',
           'If you are in Switzerland only for your education, you do not receive a cantonal scholarship (concordat Art. 5 para. 2).',
         ],
       },

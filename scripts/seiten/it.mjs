@@ -457,7 +457,7 @@ export const SEITEN = [
       {
         titel: 'Chi può ottenere una borsa di studio',
         absaetze: [
-          'Le borse di studio sono concesse quando i mezzi della persona in formazione, dei suoi genitori e delle altre persone tenute per legge a contribuire non bastano (art. 3 del concordato). Possono presentare una domanda le cittadine e i cittadini svizzeri domiciliati in Svizzera, le straniere e gli stranieri con permesso di domicilio o con permesso di dimora se da cinque anni hanno il diritto di soggiornare in Svizzera, i rifugiati e gli apolidi riconosciuti domiciliati in Svizzera, nonché i cittadini dell’UE e dell’AELS nella misura in cui sono equiparati in virtù dell’accordo sulla libera circolazione (art. 5 cpv. 1 del concordato).',
+          'Le borse di studio sono concesse quando i mezzi della persona in formazione, dei suoi genitori e delle altre persone tenute per legge a contribuire non bastano (art. 3 del concordato). Possono presentare una domanda le cittadine e i cittadini svizzeri domiciliati in Svizzera, le straniere e gli stranieri con permesso di domicilio (C), e con permesso di dimora (B) solo se da cinque anni hanno il diritto di soggiornare in Svizzera, i rifugiati e gli apolidi riconosciuti domiciliati in Svizzera, nonché i cittadini dell’UE e dell’AELS nella misura in cui sono equiparati in virtù dell’accordo sulla libera circolazione (art. 5 cpv. 1 del concordato).',
           'Chi soggiorna in Svizzera solo per la formazione non ottiene una borsa di studio cantonale (art. 5 cpv. 2 del concordato).',
         ],
       },
