@@ -7319,6 +7319,8 @@ export default {
     emptyTitle: 'Nagins resultats',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
     empty: { sie: 'Nagut chattà per «{query}». Empruvai in auter term.', du: 'Nagut chattà per «{query}». Emprova in auter term.' },
+    trefferEins: '1 resultat', // TODO(rm): provisorisch — Gegenlese
+    trefferViele: '{n} resultats', // TODO(rm): provisorisch — Gegenlese
     toolsTitle: 'Utensils',
     chaptersTitle: 'Chapitels',
   },

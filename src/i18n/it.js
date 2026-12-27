@@ -7912,6 +7912,8 @@ export default {
     placeholder: 'Cerca strumenti e capitoli…',
     emptyTitle: 'Nessun risultato',
     empty: { sie: 'Nessun risultato per «{query}». Provi un altro termine.', du: 'Nessun risultato per «{query}». Prova un altro termine.' },
+    trefferEins: '1 risultato',
+    trefferViele: '{n} risultati',
     toolsTitle: 'Strumenti',
     chaptersTitle: 'Capitoli',
   },
