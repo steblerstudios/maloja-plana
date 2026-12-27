@@ -363,7 +363,7 @@ export const VorsorgeRechner = ({ palette, t, data, onNavigate, onUpdateData }) 
       gutschriftTeilen,
       einkommenPartner: Number(einkommenPartner) || 0,
     });
-  }, [alter, ikResult, parsedEinkommen, beitragsjahreReferenzalter, erziehungsjahre, betreuungsjahre, verheiratet, gutschriftTeilen, einkommenPartner, birthYear, birthMonth, data.basis?.gender]);
+  }, [alter, ikResult, parsedEinkommen, beitragsjahreReferenzalter, erziehungsjahre, betreuungsjahre, parsedBetreuendeAnzahl, partnerBetreutMit, verheiratet, gutschriftTeilen, einkommenPartner, birthYear, birthMonth, data.basis?.gender]);
 
   // Kapitalbezugssteuer auf das voraussichtliche Vorsorgekapital (BVG+3a+3b) bei
   // Rücktritt — falls als Kapital statt Rente bezogen. Bund exakt (Art. 38 DBG),

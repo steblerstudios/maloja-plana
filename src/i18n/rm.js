@@ -8608,7 +8608,7 @@ export default {
     // rm ungeprüft F5
     betreuendeAnzahlHint: { sie: 'Quantas persunas han sezzas dretg da la bunificaziun d’assistenza per la medema persuna, Vus inclus? I quintan mo confamigliars e persunas equiparadas ch’èn facilmain cuntanschiblas, betg la Spitex u enconuschents. La bunificaziun vegn repartida en parts eguals (art. 52i OAVS). Vid = nagina autra persuna. In dumber vala per tut ils onns endatads.', du: 'Quantas persunas han sezzas dretg da la bunificaziun d’assistenza per la medema persuna, ti inclus? I quintan mo confamigliars e persunas equiparadas ch’èn facilmain cuntanschiblas, betg la Spitex u enconuschents. La bunificaziun vegn repartida en parts eguals (art. 52i OAVS). Vid = nagina autra persuna. In dumber vala per tut ils onns endatads.' },
     // rm ungeprüft F5
-    partnerBetreutMit: { sie: 'È la persuna, cun la quala Vus essas maridads u en partenadi registrà, ina da quellas?', du: 'È la persuna, cun la quala ti es maridà u en partenadi registrà, ina da quellas?' },
+    partnerBetreutMit: { sie: 'È la persuna, cun la quala Vus eras maridads u en partenadi registrà en ils onns da tgira, ina da quellas?', du: 'È la persuna, cun la quala ti eras maridà u en partenadi registrà en ils onns da tgira, ina da quellas?' },
     // rm ungeprüft F5
     partnerBetreutMitHint: { sie: 'Lura na vegn Voss part betg mesada anc ina giada: Omaduas parts vegnan repartidas tranter Vus, Vus restais pia ina part entira (art. 52i OAVS, art. 29septies al. 6 LAVS).', du: 'Lura na vegn tia part betg mesada anc ina giada: Omaduas parts vegnan repartidas tranter vus, ti restas pia ina part entira (art. 52i OAVS, art. 29septies al. 6 LAVS).' },
     gutschriftHinweis: 'Per onn chalendar quinta mo ina bonificaziun (educaziun u tgira).',
