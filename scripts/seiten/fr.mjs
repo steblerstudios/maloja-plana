@@ -572,7 +572,7 @@ export const SEITEN = [
       {
         id: 'form',
         bild: `<div class="kern">
-          <p class="unter" id="form-chips">Ce que la partie bailleresse doit respecter :</p>
+          <p class="unter" id="form-chips">Ce que la partie bailleresse doit respecter&nbsp;:</p>
           <ul class="chips" role="list" aria-labelledby="form-chips">
             <li>par écrit</li><li>formule du canton, sauf pour le loyer échelonné</li><li>pour le logement de la famille : aux deux, séparément</li><li>pour la hausse : avec motivation</li>
           </ul>
@@ -639,7 +639,7 @@ export const SEITEN = [
       {
         id: 'mietbeitraege',
         bild: `<div class="kern">
-          <p class="unter" id="beitraege-chips">Maloja recense des programmes cantonaux dans les cantons suivants :</p>
+          <p class="unter" id="beitraege-chips">Maloja recense des programmes cantonaux dans les cantons suivants&nbsp;:</p>
           <ul class="chips" role="list" aria-labelledby="beitraege-chips">
             <li>Bâle-Ville</li><li>Bâle-Campagne, seulement avec des enfants</li><li>Genève, pour certains logements</li><li>Zoug, pour des logements encouragés</li>
           </ul>
