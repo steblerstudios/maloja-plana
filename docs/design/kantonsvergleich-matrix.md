@@ -510,3 +510,7 @@ Für morgen nicht nötig.
 **SKOS-Verankerung** als Gruppen (Gesetz, Verordnung, Handbuch). Die Steuer-Münzkarte geht weg, sie steht nur noch bei Finanzen.
 Noch nicht gebaut. SKOS erst, wenn der Widerspruch bei den sechs Kantonen geklärt ist.
 Entschieden ist damit nur Behörden, noch keine allgemeine Regel für alle Kapitel.
+
+⟨27.12.2026, Stebler Studios auf «Bleiben bei Arbeit Helm und gelbe Münzen?»⟩ **«besprechen wir am mittwoch»** → vertagt auf Mittwoch, 30.12.2026.
+Dann weiter mit: (1) Arbeit: Helm und gelbe Münzen behalten (Empfehlung) oder Arbeitslosenquote als Landkarte; (2) die sechs neuen
+Formen: Sanduhr, Schild, Pflegebett, Schulhut, Herz mit Puls, Pfeil. Seite: `kantonsvergleich-formen-detail.html`, Teile 2 und 3.
