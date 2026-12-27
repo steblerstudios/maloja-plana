@@ -21,7 +21,7 @@ const hol = (w, k) => k.split('.').reduce((o, s) => o?.[s], w);
 const t = (k) => { const v = hol(de, k); return v && typeof v === 'object' ? v.sie : (v ?? k); };
 
 // F7-S2 (27.10.2026): Lebensmappe, Behörden- und Notfall-Dossier sind eine Seite «Unterlagen drucken» (drucken).
-const ANSICHTEN = { drucken: 'UnterlagenDrucken.jsx', briefe: 'BriefGenerator.jsx', notfallpass: 'NotfallpassBlatt.jsx', notfallkarte: 'NotfallVorlesekarte.jsx', praemien: 'PraemienOrientierung.jsx',
+const ANSICHTEN = { drucken: 'UnterlagenDrucken.jsx', briefe: 'BriefGenerator.jsx', notfallpass: 'NotfallpassBlatt.jsx', vertretung: 'bereiche/notfall/vertretungsblatt.jsx', notfallkarte: 'NotfallVorlesekarte.jsx', praemien: 'PraemienOrientierung.jsx',
   // F7-S10 (27.10.2026): die drei Vorsorge-Formulare unter «Notfall» (Stufe → Block Vorsorge).
   patientenverfuegung: 'Patientenverfuegung.jsx', bestattung: 'Bestattung.jsx', organ: 'OrganDonation.jsx',
   // Der Arztkoffer stand vom 10.11. bis 18.11.2026 hier als eigene Seite unter «Gesundheit»; seither ist er Teil des

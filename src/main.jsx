@@ -141,6 +141,7 @@ const KVGLeistungen = lazyMitTexten(() => import('./KVGLeistungen.jsx'));
 // Fach Impfausweis (19.11.2026): über den Eingang des Bereichs, eigener Baustein.
 // Die vier Fächer (Impfausweis, Karteikarten, Blister, Fiebertagebuch) als EIN nachgeladener Baustein (23.11.2026).
 const NotfallFach = lazyMitTexten(() => import('./bereiche/notfall/notfall.js').then((m) => ({ default: m.NotfallFach })));
+const Vertretungsblatt = lazyMitTexten(() => import('./bereiche/notfall/notfall.js').then((m) => ({ default: m.Vertretungsblatt })));
 const FlyerView = lazyMitTexten(() => import('./FlyerView.jsx'));
 // MerklisteView: seit 27.10.2026 keine eigene Seite — Reiter in «Was ansteht» (UMLEITUNGEN, CalendarReminders.jsx).
 const SearchView = lazyMitTexten(() => import('./SearchView.jsx'));
@@ -1747,6 +1748,8 @@ const AppInner = ({ demo }) => {
         view === 'direktlinks' && React.createElement(DirektLinks, { palette, t, data: activeData }),
         // ③ Übernehmen: im Beispiel schreibt nichts (wie updateData), in der Probe nur in den Probe-Stand.
         ['impfausweis', 'karteikarten', 'blister', 'fieber'].includes(view) && React.createElement(NotfallFach, { fach: view, palette, t, lang, data: activeData, onUpdateData: updateData }),
+        // «Wer übernimmt, wenn ich ausfalle?» (Entscheid Sophie 21.12.2026, Variante A): fünfte Notfall-Unterlage, kein Fach.
+        view === 'vertretung' && React.createElement(Vertretungsblatt, { palette, t, data: activeData, onUpdateData: updateData, onNavigate: handleNavigate }),
         view === 'kvg' && React.createElement(KVGLeistungen, { palette, t, data: activeData, onUpdateData: updateData, initialTab: kvgInitialTab, onNavigate: handleNavigate, onUebernehmen: demoMode ? undefined : (id) => writeData(prev => uebernehmen(prev, id, inDays(0), Date.now())) }),
         view === 'drucken' && React.createElement(UnterlagenDrucken, { palette, t, data: activeData, chapters, documents: docs, onNavigate: handleNavigate, wahl, onWahl: waehle }),
         view === 'briefe' && React.createElement(BriefGenerator, { palette, t, data: activeData, onNavigate: handleNavigate, initialTemplate: briefInitialTemplate, initialAngaben: briefInitialAngaben }),
