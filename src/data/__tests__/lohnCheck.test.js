@@ -158,8 +158,8 @@ describe('lohnCheck', () => {
       const r = pruefeStundenlohn(3500, 40, 'GE', 'brutto', 'yes');
       expect(r.status).toBe('unterMindestlohn');
       // Fehlbetrag gegen den reduzierten Boden gerechnet (der maßgebliche Basis-Boden mit 13.).
-      expect(r.mindestMonat).toBe(Math.round(22.70 * r.stundenMonat));
-      expect(r.differenzMonat).toBe(Math.round(22.70 * r.stundenMonat - 3500));
+      expect(r.mindestMonat).toBe(Math.round(22.70 * 40 * 52 / 12)); // ungerundete Stunden (27.12.2026)
+      expect(r.differenzMonat).toBe(Math.round(22.70 * 40 * 52 / 12 - 3500));
     });
 
     it('mit 13. unter reduziertem Boden, netto → basisUnklar (keine Falschanschuldigung)', () => {

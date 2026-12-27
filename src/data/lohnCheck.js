@@ -340,6 +340,7 @@ function dreizehnterAngegeben(v) {
 
 // `ausStundenlohn`: der Monatsbetrag wurde vom Stundenlohn-Rechner selbst mit `stundenAufMonat` gebildet und
 // geht mit demselben Teiler zurück. Mit 4.33 läse sich im Tessin ein Stundenlohn von 20.49 als 20.51.
+// Auch die gerundeten Monatsstunden heben sich so auf; mit ungerundeten verschöbe sich der eingegebene Betrag.
 export function pruefeStundenlohn(monatslohnChf, stundenProWoche, kanton, einkommensart, dreizehnter, { ausStundenlohn = false } = {}) {
   const lohn = Number(monatslohnChf) || 0;
   // Vor jeder Rechnung: ein Pensum in Prozent im Stundenfeld ergäbe einen Falsch-Alarm.
@@ -347,12 +348,13 @@ export function pruefeStundenlohn(monatslohnChf, stundenProWoche, kanton, einkom
   const stundenGerundet = stundenAufMonat(stundenProWoche);
   if (lohn <= 0 || stundenGerundet <= 0) return { status: 'unvollstaendig' };
 
+  // Gerechnet wird mit ungerundeten Monatsstunden, gerundet nur die Anzeige: mit 34.7 statt 34.67 (8 Std./Woche)
+  // gäbe es genau am Minimum einen Falsch-Alarm. Ausnahme `ausStundenlohn`, siehe oben.
   // Zwei Teiler nur im Tessin (siehe WOCHEN_PRO_MONAT): der volle Boden gilt am Monatslohn, der um 12/13
-  // reduzierte an der Jahresformel, beide mit ungerundeten Stunden (8 Std.: 34.67, nicht 34.7 — sonst Falsch-Alarm
-  // genau am Minimum). In allen anderen Kantonen sind beide gleich, mit den auf 0.1 gerundeten Stunden wie bisher.
-  const eigeneFormel = !ausStundenlohn && WOCHEN_PRO_MONAT[kanton];
-  const stundenVoll = eigeneFormel ? mindestlohnMonat(1, Number(stundenProWoche), kanton) : stundenGerundet;
-  const stundenJahresformel = eigeneFormel ? Number(stundenProWoche) * 52 / 12 : stundenGerundet;
+  // reduzierte an der Jahresformel. In allen anderen Kantonen sind beide gleich.
+  const woche = Number(stundenProWoche);
+  const stundenVoll = ausStundenlohn ? stundenGerundet : mindestlohnMonat(1, woche, kanton);
+  const stundenJahresformel = ausStundenlohn ? stundenGerundet : woche * 52 / 12;
   const jeStunde = (stunden) => Math.round((lohn / stunden) * 100) / 100;
   const lohnStunde13 = jeStunde(stundenJahresformel);
   const hat13 = hatDreizehnten(dreizehnter);
