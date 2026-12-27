@@ -448,6 +448,7 @@ export const SEITEN = [
   {
     pfad: 'stipendien',
     titel: 'Borse di studio: soldi per la formazione',
+    karteTitel: 'Nell’app, due domande mostrano se una richiesta può valere la pena.',
     beschreibung:
       'Chi può ottenere una borsa di studio, quale Cantone è competente e cosa distingue borsa e prestito. Con le regole minime comuni ai Cantoni.',
     brotkrume: 'Borse di studio',
@@ -457,7 +458,7 @@ export const SEITEN = [
       {
         titel: 'Chi può ottenere una borsa di studio',
         absaetze: [
-          'Le borse di studio sono concesse quando i mezzi della persona in formazione, dei suoi genitori e delle altre persone tenute per legge a contribuire non bastano (art. 3 del concordato). Possono presentare una domanda le cittadine e i cittadini svizzeri domiciliati in Svizzera, le straniere e gli stranieri con permesso di domicilio (C), i rifugiati e gli apolidi riconosciuti domiciliati in Svizzera, nonché i cittadini dell’UE e dell’AELS nella misura in cui sono equiparati agli svizzeri in virtù degli accordi con l’UE e l’AELS. Con un permesso di dimora (B) può presentare una domanda solo se ha il diritto di soggiornare in Svizzera da cinque anni (art. 5 cpv. 1 del concordato).',
+          'Le borse di studio sono concesse quando i mezzi della persona in formazione, dei suoi genitori e delle altre persone tenute per legge a contribuire non bastano (art. 3 del concordato). Possono presentare una domanda le cittadine e i cittadini svizzeri domiciliati in Svizzera, le straniere e gli stranieri con permesso di domicilio (C), i rifugiati e gli apolidi riconosciuti domiciliati in Svizzera, nonché i cittadini dell’UE e dell’AELS nella misura in cui sono equiparati agli svizzeri in virtù degli accordi con l’UE e l’AELS. Anche le cittadine e i cittadini svizzeri i cui genitori vivono all’estero possono, a determinate condizioni, presentare una domanda per una formazione in Svizzera. Con un permesso di dimora (B) può presentare una domanda solo se ha il diritto di soggiornare in Svizzera da cinque anni (art. 5 cpv. 1 del concordato).',
           'Chi soggiorna in Svizzera solo per la formazione non ottiene una borsa di studio cantonale (art. 5 cpv. 2 del concordato).',
         ],
       },
@@ -488,17 +489,17 @@ export const SEITEN = [
       {
         titel: 'Durante il tirocinio: salario, assegno, borsa, premio',
         absaetze: [
-          'Durante il tirocinio i genitori ricevono al posto dell’assegno per i figli un <strong>assegno di formazione</strong>, fino alla fine della formazione, al più tardi fino alla fine del mese in cui si compiono venticinque anni (art. 3 cpv. 1 lett. b LAFam). La Confederazione fissa l’importo minimo, molti Cantoni versano di più (art. 3 cpv. 2 LAFam); l’atlante dei Cantoni mostra l’importo del suo Cantone. Se il suo reddito lavorativo mensile medio supera la rendita di vecchiaia mensile completa massima dell’AVS, non si è più considerati in formazione e l’assegno decade (art. 49bis cpv. 3 OAVS).',
+          'Durante il tirocinio i genitori ricevono al posto dell’assegno per i figli un <strong>assegno di formazione</strong>, fino alla fine della formazione, al più tardi fino alla fine del mese in cui si compiono venticinque anni (art. 3 cpv. 1 lett. b LAFam). La Confederazione fissa l’importo minimo (art. 5 cpv. 2 LAFam), i Cantoni possono prevedere di più (art. 3 cpv. 2 LAFam); l’atlante dei Cantoni mostra l’importo del suo Cantone. Se il suo reddito lavorativo mensile medio supera la rendita di vecchiaia mensile completa massima dell’AVS, non si è più considerati in formazione e l’assegno decade (art. 49bis cpv. 3 OAVS, art. 1 OAFami).',
           'Se i soldi non bastano comunque, può chiedere una borsa di studio; il salario di apprendista può essere computato nel budget (art. 18 cpv. 1 lett. a del concordato).',
-          'Per i giovani adulti in formazione, il Cantone riduce di almeno la metà il premio della cassa malati per i redditi bassi e medi (art. 65 cpv. 1bis LAMal).',
+          'Per i redditi bassi e medi il Cantone riduce il premio della cassa malati: per i figli di almeno quattro quinti, per i giovani adulti in formazione di almeno la metà (art. 65 cpv. 1bis LAMal).',
         ],
       },
       {
         titel: 'Se il Cantone rifiuta',
         absaetze: [
-          'Legga prima perché il Cantone ha rifiutato. Come ed entro quando opporsi alla decisione è regolato dal Cantone; lo chieda all’ufficio delle borse di studio se la decisione non lo indica, e non aspetti.',
+          'Legga prima perché il Cantone ha rifiutato ed entro quando può opporsi. Lo stabilisce il Cantone e il termine può essere breve. Guardi alla fine della decisione; se non c’è scritto nulla, chieda subito all’ufficio delle borse di studio.',
           'Fondazioni e fondi privati possono completare; molti uffici delle borse di studio conoscono tali indirizzi. Nell’app c’è un elenco di repertori, gratuiti e a pagamento separati.',
-          'L’aiuto sociale interviene solo quando altri diritti come le borse di studio sono stati esaminati. La pagina sull’aiuto sociale spiega come è strutturato.',
+          'L’aiuto sociale integra altri diritti come le borse di studio. Se adesso i soldi non bastano per vivere, non aspetti la decisione sulla borsa di studio e si rivolga subito al servizio sociale del suo Comune. La pagina sull’aiuto sociale spiega come è strutturato.',
         ],
       },
     ],
@@ -534,7 +535,7 @@ export const SEITEN = [
           'È possibile. Occorre che lei soddisfi in linea di principio anche le condizioni di ammissione per una formazione equivalente in Svizzera (art. 14 cpv. 2 del concordato).',
       },
     ],
-    quellen: ['edkKonkordat', 'edkStipendien', 'fedlexFamzg', 'fedlexAhvvArt49bis', 'fedlexKvgArt65'],
+    quellen: ['edkKonkordat', 'edkStipendien', 'edkKurzinfo', 'fedlexFamzg', 'fedlexFamzv', 'fedlexAhvvArt49bis', 'fedlexKvgArt65'],
   },
   // ─── AVS e pensionamento (16.11.2026) ─────────────────────────────────────
   // LAVS = AHVG · OAVS = AHVV · Cost. = BV · LPP = BVG · OPP 3 = BVV 3 · LADI = AVIG ·

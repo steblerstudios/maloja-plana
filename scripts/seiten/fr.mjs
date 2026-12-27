@@ -456,6 +456,7 @@ export const SEITEN = [
   {
     pfad: 'stipendien',
     titel: 'Bourses d’études : de l’argent pour la formation',
+    karteTitel: 'Dans l’app, deux questions indiquent si une demande peut valoir la peine.',
     beschreibung:
       'Qui peut obtenir une bourse d’études, quel canton est compétent et ce qui distingue bourse et prêt. Avec les règles minimales communes aux cantons.',
     brotkrume: 'Bourses d’études',
@@ -465,7 +466,7 @@ export const SEITEN = [
       {
         titel: 'Qui peut obtenir une bourse',
         absaetze: [
-          'Des bourses sont accordées lorsque les moyens de la personne en formation, de ses parents et des autres personnes tenues légalement de contribuer ne suffisent pas (art. 3 du concordat). Peuvent déposer une demande les Suissesses et les Suisses domiciliés en Suisse, les étrangères et les étrangers titulaires d’une autorisation d’établissement (C), les réfugiés et les apatrides reconnus domiciliés en Suisse, ainsi que les ressortissants de l’UE et de l’AELE dans la mesure où ils sont assimilés aux Suisses en vertu des accords avec l’UE et l’AELE. Avec une autorisation de séjour (B), vous ne pouvez déposer une demande que si vous avez le droit de séjourner en Suisse depuis cinq ans (art. 5, al. 1, du concordat).',
+          'Des bourses sont accordées lorsque les moyens de la personne en formation, de ses parents et des autres personnes tenues légalement de contribuer ne suffisent pas (art. 3 du concordat). Peuvent déposer une demande les Suissesses et les Suisses domiciliés en Suisse, les étrangères et les étrangers titulaires d’une autorisation d’établissement (C), les réfugiés et les apatrides reconnus domiciliés en Suisse, ainsi que les ressortissants de l’UE et de l’AELE dans la mesure où ils sont assimilés aux Suisses en vertu des accords avec l’UE et l’AELE. Les Suissesses et les Suisses dont les parents vivent à l’étranger peuvent aussi, à certaines conditions, déposer une demande pour une formation en Suisse. Avec une autorisation de séjour (B), vous ne pouvez déposer une demande que si vous avez le droit de séjourner en Suisse depuis cinq ans (art. 5, al. 1, du concordat).',
           'Qui séjourne en Suisse uniquement pour sa formation n’obtient pas de bourse cantonale (art. 5, al. 2, du concordat).',
         ],
       },
@@ -496,17 +497,17 @@ export const SEITEN = [
       {
         titel: 'En apprentissage : salaire, allocation, bourse, prime',
         absaetze: [
-          'Pendant l’apprentissage, les parents reçoivent à la place de l’allocation pour enfant une <strong>allocation de formation professionnelle</strong>, jusqu’à la fin de la formation, au plus tard jusqu’à la fin du mois de vos vingt-cinq ans (art. 3, al. 1, let. b, LAFam). La Confédération fixe le montant minimal, de nombreux cantons versent davantage (art. 3, al. 2, LAFam) ; l’atlas des cantons montre le montant de votre canton. Si le revenu mensuel moyen de votre activité lucrative dépasse la rente de vieillesse mensuelle complète maximale de l’AVS, votre situation n’est plus considérée comme une formation et l’allocation n’est plus versée (art. 49bis, al. 3, RAVS).',
+          'Pendant l’apprentissage, les parents reçoivent à la place de l’allocation pour enfant une <strong>allocation de formation professionnelle</strong>, jusqu’à la fin de la formation, au plus tard jusqu’à la fin du mois de vos vingt-cinq ans (art. 3, al. 1, let. b, LAFam). La Confédération fixe le montant minimal (art. 5, al. 2, LAFam), les cantons peuvent prévoir davantage (art. 3, al. 2, LAFam) ; l’atlas des cantons montre le montant de votre canton. Si le revenu mensuel moyen de votre activité lucrative dépasse la rente de vieillesse mensuelle complète maximale de l’AVS, votre situation n’est plus considérée comme une formation et l’allocation n’est plus versée (art. 49bis, al. 3, RAVS, art. 1 OAFam).',
           'Si l’argent ne suffit toujours pas, vous pouvez demander une bourse ; le salaire d’apprenti peut être pris en compte dans le budget (art. 18, al. 1, let. a, du concordat).',
-          'Pour les jeunes adultes en formation, le canton réduit de moitié au moins la prime d’assurance-maladie des revenus bas et moyens (art. 65, al. 1bis, LAMal).',
+          'Pour les revenus bas et moyens, le canton réduit la prime d’assurance-maladie : pour les enfants de quatre cinquièmes au moins, pour les jeunes adultes en formation de moitié au moins (art. 65, al. 1bis, LAMal).',
         ],
       },
       {
         titel: 'Si le canton refuse',
         absaetze: [
-          'Lisez d’abord pourquoi le canton a refusé. La manière et le délai pour contester la décision sont réglés par le canton ; demandez-les au service des bourses si la décision ne les mentionne pas, et n’attendez pas.',
+          'Lisez d’abord pourquoi le canton a refusé et jusqu’à quand vous pouvez contester la décision. C’est le canton qui le règle, et le délai peut être court. Regardez à la fin de la décision ; si rien n’y figure, demandez tout de suite au service des bourses.',
           'Des fondations et fonds privés peuvent compléter ; de nombreux services des bourses connaissent de telles adresses. L’application contient une liste de répertoires, gratuits et payants séparés.',
-          'L’aide sociale n’intervient que lorsque d’autres droits comme les bourses ont été examinés. La page sur l’aide sociale explique comment elle est conçue.',
+          'L’aide sociale complète d’autres droits comme les bourses. Si l’argent ne suffit pas pour vivre maintenant, n’attendez pas la décision sur la bourse et adressez-vous tout de suite au service social de votre commune. La page sur l’aide sociale explique comment elle est conçue.',
         ],
       },
     ],
@@ -542,7 +543,7 @@ export const SEITEN = [
           'C’est possible. Il faut que vous remplissiez en principe aussi les conditions d’admission pour une formation équivalente en Suisse (art. 14, al. 2, du concordat).',
       },
     ],
-    quellen: ['edkKonkordat', 'edkStipendien', 'fedlexFamzg', 'fedlexAhvvArt49bis', 'fedlexKvgArt65'],
+    quellen: ['edkKonkordat', 'edkStipendien', 'edkKurzinfo', 'fedlexFamzg', 'fedlexFamzv', 'fedlexAhvvArt49bis', 'fedlexKvgArt65'],
   },
   // ─── AVS et retraite (16.11.2026) ─────────────────────────────────────────
   // LAVS = AHVG · RAVS = AHVV · Cst. = BV · LPP = BVG · OPP 3 = BVV 3 · LACI = AVIG ·

@@ -465,6 +465,7 @@ export const SEITEN = [
   {
     pfad: 'stipendien',
     titel: 'Stipendis: daners per la scolaziun',
+    karteTitel: 'En l’app mussan duas dumondas, sch’ina dumonda po valair la paina.',
     beschreibung:
       'Tgi che po survegnir in stipendi, tge chantun ch’è cumpetent e tge che distingua stipendi ed emprest. Cun las reglas minimalas communablas dals chantuns.',
     brotkrume: 'Stipendis',
@@ -474,7 +475,7 @@ export const SEITEN = [
       {
         titel: 'Tgi che po survegnir in stipendi',
         absaetze: [
-          'Stipendis vegnan concedids, sche ils meds da la persuna en scolaziun, da ses geniturs e d’autras persunas ch’èn obligadas da lescha da contribuir na tanschan betg (art. 3 dal concordat). Ina dumonda pon far Svizras e Svizzers cun domicil en Svizra, persunas estras cun permissiun da domicil (C), fugitivs e persunas senza naziunalitad renconuschids cun domicil en Svizra sco er burgais da la UE e da l’AELS, uschenavant ch’els èn parificads tenor las cunvegnas cun la UE e l’AELS. Cun ina permissiun da dimora (B) pudais Vus far ina dumonda pir, sche Vus avais dapi tschintg onns il dretg da star en Svizra (art. 5 al. 1 dal concordat).',
+          'Stipendis vegnan concedids, sche ils meds da la persuna en scolaziun, da ses geniturs e d’autras persunas ch’èn obligadas da lescha da contribuir na tanschan betg (art. 3 dal concordat). Ina dumonda pon far Svizras e Svizzers cun domicil en Svizra, persunas estras cun permissiun da domicil (C), fugitivs e persunas senza naziunalitad renconuschids cun domicil en Svizra sco er burgais da la UE e da l’AELS, uschenavant ch’els èn parificads tenor las cunvegnas cun la UE e l’AELS. Er Svizras e Svizzers, dals quals ils geniturs vivan a l’exteriur, pon sut tschertas cundiziuns far ina dumonda per ina scolaziun en Svizra. Cun ina permissiun da dimora (B) pudais Vus far ina dumonda pir, sche Vus avais dapi tschintg onns il dretg da star en Svizra (art. 5 al. 1 dal concordat).',
           'Tgi ch’è en Svizra mo per la scolaziun na survegn nagin stipendi chantunal (art. 5 al. 2 dal concordat).',
         ],
       },
@@ -505,17 +506,17 @@ export const SEITEN = [
       {
         titel: 'Durant il giarsunadi: paja, supplement, stipendi, premi',
         absaetze: [
-          'Durant il giarsunadi survegnan ils geniturs empè dal supplement per uffants in <strong>supplement da scolaziun</strong>, fin a la fin da la scolaziun, il pli tard fin a la fin dal mais che Vus cumplenis ventgatschintg onns (art. 3 al. 1 lit. b FamZG). La Confederaziun fixescha l’import minimal, blers chantuns pajan dapli (art. 3 al. 2 FamZG); l’atlas dals chantuns mussa l’import da Voss chantun. Sche Vus gudagnais en media per mais dapli che la renta da vegliadetgna mensila cumpleta maximala da l’AVS, na vala Vossa situaziun betg pli sco scolaziun ed il supplement croda davent (art. 49bis al. 3 AHVV).',
+          'Durant il giarsunadi survegnan ils geniturs empè dal supplement per uffants in <strong>supplement da scolaziun</strong>, fin a la fin da la scolaziun, il pli tard fin a la fin dal mais che Vus cumplenis ventgatschintg onns (art. 3 al. 1 lit. b FamZG). La Confederaziun fixescha l’import minimal (art. 5 al. 2 FamZG), ils chantuns pon prevair dapli (art. 3 al. 2 FamZG); l’atlas dals chantuns mussa l’import da Voss chantun. Sche Vus gudagnais en media per mais dapli che la renta da vegliadetgna mensila cumpleta maximala da l’AVS, na vala Vossa situaziun betg pli sco scolaziun ed il supplement croda davent (art. 49bis al. 3 AHVV, art. 1 FamZV).',
           'Sch’ils daners na tanschan tuttina betg, pudais Vus dumandar in stipendi; la paja da giarsun po vegnir messa en quint en il budget (art. 18 al. 1 lit. a dal concordat).',
-          'Per giuvens creschids en scolaziun reducescha il chantun tar entradas bassas e mesaunas il premi da la cassa da malsauns almain per la mesadad (art. 65 al. 1bis LAMal).',
+          'Tar entradas bassas e mesaunas reducescha il chantun il premi da la cassa da malsauns: per uffants almain per quatter tschintgavels, per giuvens creschids en scolaziun almain per la mesadad (art. 65 al. 1bis LAMal).',
         ],
       },
       {
         titel: 'Sch’il chantun refusa',
         absaetze: [
-          'Legiai l’emprim pertge ch’il chantun ha refusà. Co e fin cura che Vus pudais As defender cunter la decisiun, regla il chantun; dumandai il post da stipendis, sche la decisiun na di betg quai, e n’aspectai betg.',
+          'Legiai l’emprim pertge ch’il chantun ha refusà e fin cura che Vus pudais As defender. Quai regla il chantun, ed il termin po esser curt. Guardai a la fin da la decisiun; sche là na stat nagut, dumandai immediat il post da stipendis.',
           'Fundaziuns e fonds privats pon cumplettar; blers posts da stipendis enconuschan talas adressas. En l’app stat ina glista da registers, gratuits e cun custs separads.',
-          'L’agid social vegn pir, cura ch’auters dretgs sco ils stipendis èn examinads. La pagina davart l’agid social declera co ch’el è construì.',
+          'L’agid social cumplettescha auters dretgs sco ils stipendis. Sche ils daners na tanschan ussa betg per viver, na spetgai betg la decisiun davart il stipendi e contactai immediat il servetsch social da Vossa vischnanca. La pagina davart l’agid social declera co ch’el è construì.',
         ],
       },
     ],
@@ -551,7 +552,7 @@ export const SEITEN = [
           'Quai è pussaivel. Premissa è che Vus ademplias per princip er las cundiziuns d’admissiun per ina scolaziun equivalenta en Svizra (art. 14 al. 2 dal concordat).',
       },
     ],
-    quellen: ['edkKonkordat', 'edkStipendien', 'fedlexFamzg', 'fedlexAhvvArt49bis', 'fedlexKvgArt65'],
+    quellen: ['edkKonkordat', 'edkStipendien', 'edkKurzinfo', 'fedlexFamzg', 'fedlexFamzv', 'fedlexAhvvArt49bis', 'fedlexKvgArt65'],
   },
   // ─── AVS e pensiun (16.11.2026) ───────────────────────────────────────────
   // 🛑 Mit Sorgfalt gebaut, nicht geprüft. Abkürzungen nach dem Französischen: LAVS = AHVG ·

@@ -254,12 +254,12 @@ export const QUELLEN = {
   // 10.12.2026 im Browser gelesen. Nur die deutsche Adresse: fr/it nicht einzeln geöffnet, also nicht eingetragen.
   fedlexFamzg: {
     url: 'https://www.fedlex.admin.ch/eli/cc/2008/51/de#art_3',
-    text: 'Familienzulagengesetz, FamZG, Art. 3 (SR 836.2, Systematische Sammlung)',
+    text: 'Familienzulagengesetz, FamZG, Art. 3 und 5 (SR 836.2, Systematische Sammlung)',
     texte: {
-      fr: 'Loi sur les allocations familiales, LAFam, art. 3 (RS 836.2)',
-      it: 'Legge sugli assegni familiari, LAFam, art. 3 (RS 836.2)',
-      en: 'Swiss Family Allowances Act (FamZG), Art. 3 (SR 836.2)',
-      rm: 'FamZG, Familienzulagengesetz, art. 3 (CS 836.2)',
+      fr: 'Loi sur les allocations familiales, LAFam, art. 3 et 5 (RS 836.2)',
+      it: 'Legge sugli assegni familiari, LAFam, art. 3 e 5 (RS 836.2)',
+      en: 'Swiss Family Allowances Act (FamZG), Art. 3 and 5 (SR 836.2)',
+      rm: 'FamZG, Familienzulagengesetz, art. 3 e 5 (CS 836.2)',
     },
   },
   fedlexAhvvArt49bis: {
@@ -270,6 +270,29 @@ export const QUELLEN = {
       it: 'Ordinanza sull’assicurazione per la vecchiaia e per i superstiti, OAVS, art. 49bis (RS 831.101)',
       en: 'Swiss Old-Age and Survivors’ Insurance Ordinance (AHVV), Art. 49bis (SR 831.101)',
       rm: 'AHVV, art. 49bis (CS 831.101)',
+    },
+  },
+  // Zwei Aussagen stehen nur hier: die übrigen Kantone setzen viele Bestimmungen ebenfalls um, und ein gewisses
+  // Einkommen ist ohne Kürzung möglich (Stand 27.10.2022, Wortlaut gelesen 27.12.2026). Nur die deutsche Adresse gelesen.
+  edkKurzinfo: {
+    url: 'https://edudoc.ch/record/213271/files/kurzinfo_stipendien_d.pdf',
+    text: 'EDK: Kurz-Information «Das Stipendienkonkordat der EDK»',
+    texte: {
+      fr: 'CDIP : brève information sur le concordat sur les bourses d’études',
+      it: 'CDPE: informazione breve sul concordato sulle borse di studio',
+      en: 'EDK: brief information on the scholarship concordat',
+      rm: 'EDK: curta infurmaziun davart il concordat da stipendis',
+    },
+  },
+  // FamZV Art. 1: für die Ausbildungszulage gelten Art. 49bis und 49ter AHVV (gelesen 27.12.2026).
+  fedlexFamzv: {
+    url: 'https://www.fedlex.admin.ch/eli/cc/2008/52/de#art_1',
+    text: 'Familienzulagenverordnung, FamZV, Art. 1 (SR 836.21, Systematische Sammlung)',
+    texte: {
+      fr: 'Ordonnance sur les allocations familiales, OAFam, art. 1 (RS 836.21)',
+      it: 'Ordinanza sugli assegni familiari, OAFami, art. 1 (RS 836.21)',
+      en: 'Swiss Family Allowances Ordinance (FamZV), Art. 1 (SR 836.21)',
+      rm: 'FamZV, Familienzulagenverordnung, art. 1 (CS 836.21)',
     },
   },
   // EDK-Themenseite: curl bekommt 403 (Bot-Sperre), im Browser am 06. und 10.12.2026 gelesen; fr/it aus ihrem
@@ -1037,6 +1060,8 @@ export const SEITEN = [
   // Beträge (Ausbildungszulage, Durchschnitte) stehen bewusst nicht hier, sondern auf dem Kantonsatlas.
   {
     pfad: 'stipendien',
+    // Das Werkzeug rechnet keinen Betrag, es prüft zwei Mindestkriterien (Rechtsprüfung 27.12.2026).
+    karteTitel: 'In der App prüfen Sie mit zwei Fragen, ob sich ein Gesuch lohnen kann.',
     titel: 'Stipendien: Geld für die Ausbildung',
     beschreibung:
       'Wer ein Stipendium bekommen kann, welcher Kanton zuständig ist und was Stipendium und Darlehen unterscheidet. Mit den Mindestregeln der Kantone.',
@@ -1062,7 +1087,7 @@ export const SEITEN = [
         wege: ['was-steht-mir-zu'],
         titel: 'Wer ein Stipendium bekommen kann',
         absaetze: [
-          'Stipendien gibt es, wenn das Geld der Person in Ausbildung, ihrer Eltern und anderer, die von Gesetzes wegen zahlen müssen, nicht reicht (Konkordat Art. 3). Ein Gesuch stellen können Schweizerinnen und Schweizer mit Wohnsitz in der Schweiz, Ausländerinnen und Ausländer mit Niederlassungsbewilligung (C), anerkannte Flüchtlinge und Staatenlose mit Wohnsitz in der Schweiz sowie Bürgerinnen und Bürger der EU und der EFTA, soweit sie nach den Abkommen mit EU und EFTA gleichgestellt sind. Mit Aufenthaltsbewilligung (B) können Sie erst ein Gesuch stellen, wenn Sie seit fünf Jahren in der Schweiz aufenthaltsberechtigt sind (Konkordat Art. 5 Abs. 1).',
+          'Stipendien gibt es, wenn das Geld der Person in Ausbildung, ihrer Eltern und anderer, die von Gesetzes wegen zahlen müssen, nicht reicht (Konkordat Art. 3). Ein Gesuch stellen können Schweizerinnen und Schweizer mit Wohnsitz in der Schweiz, Ausländerinnen und Ausländer mit Niederlassungsbewilligung (C), anerkannte Flüchtlinge und Staatenlose mit Wohnsitz in der Schweiz sowie Bürgerinnen und Bürger der EU und der EFTA, soweit sie nach den Abkommen mit EU und EFTA gleichgestellt sind. Schweizerinnen und Schweizer, deren Eltern im Ausland leben, können für eine Ausbildung in der Schweiz unter Bedingungen ebenfalls ein Gesuch stellen. Mit Aufenthaltsbewilligung (B) können Sie erst ein Gesuch stellen, wenn Sie seit fünf Jahren in der Schweiz aufenthaltsberechtigt sind (Konkordat Art. 5 Abs. 1).',
           'Wer nur für die Ausbildung in die Schweiz gekommen ist, erhält kein kantonales Stipendium (Konkordat Art. 5 Abs. 2).',
         ],
       },
@@ -1100,7 +1125,7 @@ export const SEITEN = [
       {
         id: 'form',
         bild: `<ul class="irrtum" role="list">
-          <li><span class="falsch"><span class="sr-only">Irrtum: </span>Wer ein Stipendium bekommt, erhält ${franken(K.hoechstansatzTertiaer)} im Jahr.</span><span class="richtig"><span class="sr-only">Richtig: </span>Bis mindestens zu diesem Betrag muss ein Konkordatskanton bei einem Studium gehen können. Wie viel Sie erhalten, rechnet der Kanton aus Ihrem Budget; meist ist es weniger.</span></li>
+          <li><span class="falsch"><span class="sr-only">Irrtum: </span>Wer ein Stipendium bekommt, erhält ${franken(K.hoechstansatzTertiaer)} im Jahr.</span><span class="richtig"><span class="sr-only">Richtig: </span>Bis mindestens zu diesem Betrag muss ein Konkordatskanton bei einem Studium gehen können. Wie viel Sie erhalten, rechnet der Kanton aus Ihrem Budget; es kann deutlich weniger sein.</span></li>
           <li><span class="falsch"><span class="sr-only">Irrtum: </span>Ein Stipendium muss man später zurückzahlen.</span><span class="richtig"><span class="sr-only">Richtig: </span>Ein Stipendium nicht, ein Darlehen schon.</span></li>
         </ul>`,
         kurzAbsatz: 0,
@@ -1124,25 +1149,25 @@ export const SEITEN = [
         wege: ['praemienverbilligung', { pfad: 'kantonsatlas', anker: 'karte-ausbildungszulage', text: 'Karte: Ausbildungszulage' }],
         titel: 'In der Lehre: Lohn, Zulage, Stipendium, Prämie',
         absaetze: [
-          'Während der Lehre erhalten die Eltern statt der Kinderzulage eine <strong>Ausbildungszulage</strong>, bis zum Abschluss, längstens bis zum Ende des Monats, in dem Sie fünfundzwanzig werden (FamZG Art. 3 Abs. 1 Bst. b). Den Mindestbetrag legt der Bund fest, viele Kantone zahlen mehr (FamZG Art. 3 Abs. 2); wie viel Ihr Kanton zahlt, zeigt die Karte im Kantonsatlas. Verdienen Sie selbst im Durchschnitt pro Monat mehr als die höchste volle AHV-Altersrente im Monat, gelten Sie nicht mehr als in Ausbildung und die Zulage entfällt (AHVV Art. 49bis Abs. 3).',
+          'Während der Lehre erhalten die Eltern statt der Kinderzulage eine <strong>Ausbildungszulage</strong>, bis zum Abschluss, längstens bis zum Ende des Monats, in dem Sie fünfundzwanzig werden (FamZG Art. 3 Abs. 1 Bst. b). Den Mindestbetrag legt der Bund fest (FamZG Art. 5 Abs. 2), die Kantone können mehr vorsehen (FamZG Art. 3 Abs. 2); wie viel Ihr Kanton zahlt, zeigt die Karte im Kantonsatlas. Verdienen Sie selbst im Durchschnitt pro Monat mehr als die höchste volle AHV-Altersrente im Monat, gelten Sie nicht mehr als in Ausbildung und die Zulage entfällt (AHVV Art. 49bis Abs. 3, FamZV Art. 1).',
           'Reicht das Geld trotzdem nicht, können Sie ein Stipendium beantragen; der Lehrlingslohn kann dabei im Budget angerechnet werden (Konkordat Art. 18 Abs. 1 Bst. a).',
-          'Für junge Erwachsene in Ausbildung verbilligt der Kanton bei unteren und mittleren Einkommen die Krankenkassenprämie um mindestens die Hälfte (KVG Art. 65 Abs. 1bis).',
+          'Bei unteren und mittleren Einkommen verbilligt der Kanton die Krankenkassenprämie: für Kinder um mindestens vier Fünftel, für junge Erwachsene in Ausbildung um mindestens die Hälfte (KVG Art. 65 Abs. 1bis).',
         ],
       },
       {
         id: 'ablehnung',
         bild: `<ol class="zeit kern" role="list" aria-label="Wenn der Kanton ablehnt">
           <li><span class="jahr">Entscheid lesen</span><span class="was">warum abgelehnt: Einkommen, Ausbildung, Frist?</span></li>
-          <li><span class="jahr">Frist erfragen</span><span class="was">bis wann Sie sich wehren können, sagt die Stipendienstelle</span></li>
+          <li><span class="jahr">Frist prüfen</span><span class="was">oft am Ende des Entscheids; steht dort nichts, sofort die Stipendienstelle fragen</span></li>
           <li><span class="jahr">Weitere Hilfe</span><span class="was">private Stiftungen und Fonds; zuletzt die Sozialhilfe</span></li>
         </ol>`,
         kurzAbsatz: 0,
         wege: ['sozialhilfe'],
         titel: 'Wenn der Kanton ablehnt',
         absaetze: [
-          'Lesen Sie zuerst, warum der Kanton abgelehnt hat. Wie und bis wann Sie sich gegen den Entscheid wehren können, ist kantonal geregelt; fragen Sie die Stipendienstelle, wenn es im Entscheid nicht steht, und warten Sie damit nicht.',
+          'Lesen Sie zuerst, warum der Kanton abgelehnt hat und bis wann Sie sich wehren können. Das ist kantonal geregelt, und die Frist kann kurz sein. Schauen Sie am Ende des Entscheids nach; steht dort nichts, fragen Sie sofort die Stipendienstelle.',
           'Private Stiftungen und Fonds können ergänzen; viele Stipendienstellen kennen solche Adressen. In der App steht eine Liste mit Verzeichnissen, gratis und kostenpflichtige getrennt.',
-          'Die Sozialhilfe kommt erst, wenn andere Ansprüche wie Stipendien geprüft sind. Wie sie aufgebaut ist, erklärt die Seite zur Sozialhilfe.',
+          'Sozialhilfe ergänzt andere Ansprüche wie Stipendien. Reicht das Geld jetzt nicht zum Leben, warten Sie nicht auf den Entscheid über das Stipendium, sondern fragen Sie sofort beim Sozialdienst Ihrer Gemeinde nach. Wie die Sozialhilfe aufgebaut ist, erklärt die Seite zur Sozialhilfe.',
         ],
       },
     ],
@@ -1178,7 +1203,7 @@ export const SEITEN = [
           'Das ist möglich. Vorausgesetzt ist, dass Sie die Aufnahmebedingungen für eine gleichwertige Ausbildung in der Schweiz grundsätzlich auch erfüllen würden (Konkordat Art. 14 Abs. 2).',
       },
     ],
-    quellen: ['edkKonkordat', 'edkStipendien', 'fedlexFamzg', 'fedlexAhvvArt49bis', 'fedlexKvgArt65'],
+    quellen: ['edkKonkordat', 'edkStipendien', 'edkKurzinfo', 'fedlexFamzg', 'fedlexFamzv', 'fedlexAhvvArt49bis', 'fedlexKvgArt65'],
     hintergrund: ['kantonsatlas', 'kantone-im-vergleich'],
   },
 

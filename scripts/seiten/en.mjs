@@ -450,6 +450,7 @@ export const SEITEN = [
   {
     pfad: 'stipendien',
     titel: 'Scholarships: money for education and training',
+    karteTitel: 'In the app, two questions show whether an application may be worthwhile.',
     beschreibung:
       'Who can get a scholarship, which canton is responsible and how a scholarship differs from a loan. With the minimum rules the cantons agreed on.',
     brotkrume: 'Scholarships',
@@ -459,7 +460,7 @@ export const SEITEN = [
       {
         titel: 'Who can get a scholarship',
         absaetze: [
-          'Scholarships are granted when the means of the person in training, their parents and others legally required to contribute are not enough (concordat Art. 3). The following can apply: Swiss citizens living in Switzerland; foreign nationals with a settlement permit (C); recognised refugees and stateless persons living in Switzerland; and EU or EFTA citizens insofar as they are treated like Swiss citizens under the agreements with the EU and EFTA. With a residence permit (B), you can apply only once you have been entitled to stay in Switzerland for five years (concordat Art. 5 para. 1).',
+          'Scholarships are granted when the means of the person in training, their parents and others legally required to contribute are not enough (concordat Art. 3). The following can apply: Swiss citizens living in Switzerland; foreign nationals with a settlement permit (C); recognised refugees and stateless persons living in Switzerland; and EU or EFTA citizens insofar as they are treated like Swiss citizens under the agreements with the EU and EFTA. Swiss citizens whose parents live abroad can also apply for a programme in Switzerland, subject to conditions. With a residence permit (B), you can apply only once you have been entitled to stay in Switzerland for five years (concordat Art. 5 para. 1).',
           'If you are in Switzerland only for your education, you do not receive a cantonal scholarship (concordat Art. 5 para. 2).',
         ],
       },
@@ -490,17 +491,17 @@ export const SEITEN = [
       {
         titel: 'During an apprenticeship: wage, allowance, scholarship, premium',
         absaetze: [
-          'During the apprenticeship, your parents receive an <strong>education allowance</strong> instead of the child allowance, until the end of the training, at the latest until the end of the month in which you turn twenty-five (FamZG Art. 3 para. 1 lit. b). The Confederation sets the minimum, and many cantons pay more (FamZG Art. 3 para. 2); the cantonal atlas shows the amount in your canton. If your own average monthly earnings are higher than the maximum full monthly AHV old-age pension, you no longer count as being in education and the allowance stops (AHVV Art. 49bis para. 3).',
+          'During the apprenticeship, your parents receive an <strong>education allowance</strong> instead of the child allowance, until the end of the training, at the latest until the end of the month in which you turn twenty-five (FamZG Art. 3 para. 1 lit. b). The Confederation sets the minimum (FamZG Art. 5 para. 2), and the cantons may provide for more (FamZG Art. 3 para. 2); the cantonal atlas shows the amount in your canton. If your own average monthly earnings are higher than the maximum full monthly AHV old-age pension, you no longer count as being in education and the allowance stops (AHVV Art. 49bis para. 3, FamZV Art. 1).',
           'If the money is still not enough, you can apply for a scholarship; the apprentice’s wage may be counted in the budget (concordat Art. 18 para. 1 lit. a).',
-          'For young adults in education, the canton reduces the health insurance premium for lower and middle incomes by at least half (KVG Art. 65 para. 1bis).',
+          'For lower and middle incomes, the canton reduces the health insurance premium: for children by at least four fifths, for young adults in education by at least half (KVG Art. 65 para. 1bis).',
         ],
       },
       {
         titel: 'If the canton says no',
         absaetze: [
-          'First read why the canton refused. How and by when you can challenge the decision is set by the canton; ask the scholarship office if the decision does not say, and do not wait.',
+          'First read why the canton refused and by when you can challenge the decision. This is set by the canton, and the deadline can be short. Look at the end of the decision; if it says nothing, ask the scholarship office straight away.',
           'Private foundations and funds can help further; many scholarship offices know such addresses. The app contains a list of directories, free and paid ones shown separately.',
-          'Social assistance only comes once other entitlements such as scholarships have been checked. The page on social assistance explains how it works.',
+          'Social assistance supplements other entitlements such as scholarships. If you do not have enough to live on now, do not wait for the scholarship decision; contact the social services of your commune straight away. The page on social assistance explains how it works.',
         ],
       },
     ],
@@ -536,7 +537,7 @@ export const SEITEN = [
           'That is possible. You must in principle also meet the admission requirements for an equivalent programme in Switzerland (concordat Art. 14 para. 2).',
       },
     ],
-    quellen: ['edkKonkordat', 'edkStipendien', 'fedlexFamzg', 'fedlexAhvvArt49bis', 'fedlexKvgArt65'],
+    quellen: ['edkKonkordat', 'edkStipendien', 'edkKurzinfo', 'fedlexFamzg', 'fedlexFamzv', 'fedlexAhvvArt49bis', 'fedlexKvgArt65'],
   },
   // ─── AHV and retirement (16.11.2026) ──────────────────────────────────────
   // German abbreviations as on the other English pages; terms follow leaflet 3.04 in English
