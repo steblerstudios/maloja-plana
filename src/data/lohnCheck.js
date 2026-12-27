@@ -95,6 +95,17 @@ const mindestlohnFuer = (kanton, heute = new Date()) => mindestlohnAusTabelle(MI
 export const STUNDEN_PRO_MONAT = 182;
 export const VOLLZEIT_STUNDEN_WOCHE = 42;
 
+// Wochen je Monat für die Umrechnung Monatslohn ↔ Mindestlohn. Das Tessin veröffentlicht die Formel selbst:
+// «salario mensile / 4.33 (numero medio di settimane in un mese) / ore di lavoro settimanali» (FAQ des USML vom
+// 12.10.2026, Frage 6, gelesen 27.12.2026, Link oben bei TI 2027). Mit 52/12 las, wer dort genau das amtliche
+// Minimum erhält (42 Std.: CHF 3728.13), fälschlich «scheint unter dem Mindestlohn». Alle anderen Kantone: 52/12.
+// Bei 13 Monatslöhnen gilt auch im Tessin die Jahresformel («salario annuo / 52 / ore di lavoro settimanali») —
+// 13 × Monatslohn / 52 ist dasselbe wie 52/12 gegen den Boden × 12/13, siehe `pruefeStundenlohn`.
+const WOCHEN_PRO_MONAT = { TI: 4.33 };
+export function mindestlohnMonat(chfStunde, stundenProWoche, kanton) {
+  return chfStunde * stundenProWoche * (WOCHEN_PRO_MONAT[kanton] ?? 52 / 12);
+}
+
 export const LOHNCHECK_DATA_VERSION = '2026';
 
 // ─── Jahres-Riegel ───────────────────────────────────────────────────────────
@@ -198,10 +209,11 @@ export function pruefeLohn(monatslohnChf, kanton) {
   if (!ml) return { status: 'keinGesetz', kanton };
   if (mindestlohnJahrNichtBelegt(ml.jahr, heute)) return nichtBelegt(kanton, ml, heute);
 
-  const stundenChf = monatslohnChf / STUNDEN_PRO_MONAT;
-  const mindestMonat = ml.chfStunde * STUNDEN_PRO_MONAT;
+  const stundenChf = monatslohnChf / mindestlohnMonat(1, VOLLZEIT_STUNDEN_WOCHE, kanton);
+  const mindestMonat = mindestlohnMonat(ml.chfStunde, VOLLZEIT_STUNDEN_WOCHE, kanton);
 
-  if (monatslohnChf < mindestMonat) {
+  // Auf Rappen verglichen: sonst entscheidet ein Gleitkomma-Rest am genauen Minimum.
+  if (Math.round(monatslohnChf * 100) < Math.round(mindestMonat * 100)) {
     return {
       status: 'unterMindestlohn',
       kanton,
@@ -225,7 +237,7 @@ export function pruefeLohn(monatslohnChf, kanton) {
 export function alleMindestlohnKantone(heute = new Date()) {
   return KANTONE_MIT_MINDESTLOHN.map((k) => {
     const v = mindestlohnFuer(k, heute);
-    return { kanton: k, ...v, monatBrutto: Math.round(v.chfStunde * STUNDEN_PRO_MONAT) };
+    return { kanton: k, ...v, monatBrutto: Math.round(mindestlohnMonat(v.chfStunde, VOLLZEIT_STUNDEN_WOCHE, k)) };
   });
 }
 
@@ -301,7 +313,8 @@ export function stundenAufJahr(stundenProWoche) {
 //   · BS — bs.ch FAQ: zählt NUR, wenn der 13. anteilig-monatlich ausbezahlt wird
 //     („damit er in der Kontrollperiode berücksichtigt werden kann"). Ein Jahresend-13.
 //     zählt in BS NICHT → darum ist ein hartes 'ok' hier unehrlich, siehe 'konformMit13'.
-//   · TI — LSM: Std.-Satz × Wochenstd. × 4.33 × 12/13 wenn 13. bezahlt.
+//   · TI — FAQ USML 12.10.2026, Frage 6: «Se lo stipendio è pagato per 13 mensilità utilizzare la formula del
+//     salario annuo» (Jahreslohn / 52 / Wochenstd.), also ohne 4.33. ⟨Hier stand bis 27.12.2026 «× 4.33 × 12/13».⟩
 // Konsequenz: den 13. NICHT anzurechnen erzeugt Falsch-Alarm (korrekt bezahlte 13.-Bezüger
 // als „unter Mindestlohn"). Der reduzierte Boden = voller Satz × 12/13, auf Rappen gerundet
 // (deckt sich mit den publizierten GE/NE-Sätzen). Beleg + Quellen: Referenz-Memory
@@ -321,14 +334,24 @@ function dreizehnterAngegeben(v) {
   return v === true || v === false || v === 'yes' || v === 'ja' || v === 'no' || v === 'nein';
 }
 
-export function pruefeStundenlohn(monatslohnChf, stundenProWoche, kanton, einkommensart, dreizehnter) {
+// `ausStundenlohn`: der Monatsbetrag wurde vom Stundenlohn-Rechner selbst mit `stundenAufMonat` gebildet und
+// geht mit demselben Teiler zurück. Mit 4.33 läse sich im Tessin ein Stundenlohn von 20.49 als 20.51.
+export function pruefeStundenlohn(monatslohnChf, stundenProWoche, kanton, einkommensart, dreizehnter, { ausStundenlohn = false } = {}) {
   const lohn = Number(monatslohnChf) || 0;
   // Vor jeder Rechnung: ein Pensum in Prozent im Stundenfeld ergäbe einen Falsch-Alarm.
   if (wochenstundenUnplausibel(stundenProWoche)) return { status: 'stundenUnplausibel' };
-  const stundenMonat = stundenAufMonat(stundenProWoche);
-  if (lohn <= 0 || stundenMonat <= 0) return { status: 'unvollstaendig' };
+  const stundenJahresformel = stundenAufMonat(stundenProWoche);
+  if (lohn <= 0 || stundenJahresformel <= 0) return { status: 'unvollstaendig' };
 
-  const lohnStunde = Math.round((lohn / stundenMonat) * 100) / 100;
+  // Zwei Teiler nur im Tessin (siehe WOCHEN_PRO_MONAT): der volle Boden gilt am Monatslohn, der um 12/13
+  // reduzierte an der Jahresformel. In allen anderen Kantonen sind beide gleich.
+  const eigeneFormel = !ausStundenlohn && WOCHEN_PRO_MONAT[kanton];
+  const stundenVoll = eigeneFormel ? mindestlohnMonat(1, Number(stundenProWoche), kanton) : stundenJahresformel;
+  const jeStunde = (stunden) => Math.round((lohn / stunden) * 100) / 100;
+  const lohnStunde13 = jeStunde(stundenJahresformel);
+  const hat13 = hatDreizehnten(dreizehnter);
+  const lohnStunde = jeStunde(stundenVoll);
+  const stundenMonat = Math.round(stundenVoll * 10) / 10;
   const heute = new Date();
   const ml = mindestlohnFuer(kanton, heute);
   const base = { lohnStunde, stundenMonat, kanton };
@@ -350,10 +373,10 @@ export function pruefeStundenlohn(monatslohnChf, stundenProWoche, kanton, einkom
   // kein Falsch-Alarm. Wie 'ok' unabhängig von der Basis beweisbar: liegt schon der erfasste
   // (evtl. Netto-)Lohn ≥ reduziertem Boden, liegt der echte Bruttolohn erst recht darüber.
   const reduziert = reduzierterBoden13(ml.chfStunde);
-  const hat13 = hatDreizehnten(dreizehnter);
-  if (hat13 && lohnStunde >= reduziert) {
+  const base13 = { ...base, lohnStunde: lohnStunde13, stundenMonat: stundenJahresformel };
+  if (hat13 && lohnStunde13 >= reduziert) {
     return {
-      ...base,
+      ...base13,
       status: 'konformMit13',
       mindestStunde: ml.chfStunde,
       reduzierterBoden: reduziert,
@@ -364,14 +387,14 @@ export function pruefeStundenlohn(monatslohnChf, stundenProWoche, kanton, einkom
   // Darunter: nur ein ausdrückliches 'brutto' belegt die Unterschreitung. Der maßgebliche
   // Boden ist mit 13. der reduzierte (der Basislohn muss nur diesen erreichen).
   if (einkommensart !== 'brutto') {
-    return { ...base, status: 'basisUnklar', einkommensart: einkommensart || null };
+    return { ...(hat13 ? base13 : base), status: 'basisUnklar', einkommensart: einkommensart || null };
   }
 
   // Im 12/13-Spalt [reduzierter Boden … voller Boden) hängt das Urteil AN der 13.-Frage:
   // mit 13. konform, ohne 13. Unterschreitung. Ist die Frage unbeantwortet, wäre beides
   // eine Behauptung — also NICHT anklagen, sondern (wie 'basisUnklar') zur Angabe einladen.
   // Unter dem reduzierten Boden ist es ohnehin eine Unterschreitung (13. ändert nichts).
-  if (!dreizehnterAngegeben(dreizehnter) && lohnStunde >= reduziert) {
+  if (!dreizehnterAngegeben(dreizehnter) && lohnStunde13 >= reduziert) {
     return {
       ...base,
       status: 'dreizehnterUnklar',
@@ -381,14 +404,14 @@ export function pruefeStundenlohn(monatslohnChf, stundenProWoche, kanton, einkom
     };
   }
 
-  const boden = hat13 ? reduziert : ml.chfStunde;
+  const mindestMonat = hat13 ? reduziert * stundenJahresformel : ml.chfStunde * stundenVoll;
   return {
-    ...base,
+    ...(hat13 ? base13 : base),
     status: 'unterMindestlohn',
     mindestStunde: ml.chfStunde,
     ...(hat13 ? { reduzierterBoden: reduziert } : {}),
-    mindestMonat: Math.round(boden * stundenMonat),
-    differenzMonat: Math.round(boden * stundenMonat - lohn),
+    mindestMonat: Math.round(mindestMonat),
+    differenzMonat: Math.round(mindestMonat - lohn),
     jahr: ml.jahr,
   };
 }
