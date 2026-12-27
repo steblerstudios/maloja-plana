@@ -13,7 +13,8 @@ How data moves through Maloja Plana. All flows are local — no data leaves the 
 | localStorage | string | `or5_theme` | Dark/light mode preference |
 | localStorage | string | `or5_lang` | Selected language code |
 | localStorage | string | `or5_onboarding_done` | Onboarding completion flag |
-| localStorage | string | `or5_last_backup` | Last auto-backup timestamp |
+| localStorage | string | `or5_last_backup` | Last auto-backup timestamp (`autoBackup.js`) |
+| localStorage | string | `or5_lastBackup` | Last downloaded backup file (`ZipExport.jsx`; shown on dashboard and in settings) |
 | localStorage | JSON | `or5_data_premigration` | Safety snapshot before data migration |
 | localStorage | JSON | `or5_data_prerestore` | Safety snapshot before backup restore |
 | IndexedDB | binary/JSON | `maloja-plana-documents` (formerly `ordnung-ruhe-documents`) | Uploaded document files |

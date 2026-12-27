@@ -75,6 +75,7 @@ export const ZipExport = ({ palette, t, lang, data, documents, demoMode }) => {
       downloadFile('maloja-plana-backup-' + date + '.json', json, 'application/json');
       setBackupStatus({ type: 'success', msg: t('backup.exportSuccess'), ort: 'export' });
       // K94: Die Datei ist schon heruntergeladen — ein voller Speicher darf daraus keinen Fehler machen.
+      // `or5_lastBackup` = letzte heruntergeladene Datei; `or5_last_backup` = letzte automatische (autoBackup.js).
       try { localStorage.setItem('or5_lastBackup', new Date().toISOString()); } catch { /* nur das Datum fehlt */ }
       runtimeEventBus.publish({
         id: crypto.randomUUID(),
