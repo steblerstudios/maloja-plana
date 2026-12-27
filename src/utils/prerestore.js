@@ -1,5 +1,6 @@
 // Schnappschuss vor dem Wiederherstellen (K61). Genutzt von backupCrypto.js
 // (Datei-Sicherung) und autoBackup.js (automatische Sicherung).
+import { lesen } from './persoenlicherSpeicher.js';
 
 /**
  * Create a pre-restore snapshot of current data.
@@ -12,8 +13,10 @@ export function createPreRestoreSnapshot() {
   // Fehler weitergeworfen — kein Schnappschuss aus zwei Ständen.
   const snapshot = {};
   const writes = [];
+  // Die Stores über die Speicher-Schicht lesen; die *_prerestore-Kopien sind eigene
+  // Schlüssel und bleiben (bis Tresor-Abschnitt 2) direkt in localStorage.
   for (const key of ['or5_data', 'or5_docs', 'or5_reminders', 'or5_contacts', 'or5_merkliste']) {
-    const val = localStorage.getItem(key);
+    const val = lesen(key);
     if (val) {
       writes.push([key + '_prerestore', val]);
       snapshot[key] = true;

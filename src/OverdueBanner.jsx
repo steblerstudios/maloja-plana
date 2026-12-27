@@ -3,16 +3,17 @@ import { text, weight, radius , space, fontFamily, ease, duration } from './conf
 import { Icon } from './IconKern.jsx';
 import { inDays } from './utils/helpers.js';
 import { useVorlaeufig } from './hooks/vorlaeufigContext.js';
+import { lesen } from './utils/persoenlicherSpeicher.js';
 
 // ─── Overdue Reminders Banner ──────────────────────────────
 // Shows on Dashboard when there are overdue or due-today reminders.
 // Bridges Calendar and Dashboard without duplicating state.
-// Reads directly from localStorage (same key as CalendarReminders).
+// Liest über die Speicher-Schicht (utils/persoenlicherSpeicher.js), derselbe Key wie CalendarReminders.
 
 const STORAGE_KEY = 'or5_reminders';
 
 const loadReminders = () => {
-  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+  try { return JSON.parse(lesen(STORAGE_KEY) || '[]'); }
   catch { return []; }
 };
 

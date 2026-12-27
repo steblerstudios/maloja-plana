@@ -10,12 +10,13 @@ import { ALGO, SALT_BYTES, IV_BYTES, isSecureContext, deriveKey } from './crypto
 import { isTresorActive } from './secureStore.js';
 import { validateBackupPayload } from './dataValidation.js';
 import { sperreBisNeuladen } from './schreibSperre.js';
+import { PERSOENLICHE_SCHLUESSEL, lesen, schreiben, entfernen } from './persoenlicherSpeicher.js';
 
 // Backup-spezifischer Datei-Kopf (kennzeichnet + versioniert das Backup-Format).
 const BACKUP_MAGIC = 'MALOJA_PLANA_BACKUP_V1';
 
 // Grössenlimit VOR dem Lesen der Datei (FileReader). Begründung:
-// - Was ins Backup kommt: or5_data/reminders/contacts/merkliste aus localStorage
+// - Was ins Backup kommt: or5_data/reminders/contacts/merkliste aus der Speicher-Schicht
 //   (quota-bedingt zusammen im einstelligen MB-Bereich) plus die Dokument-Blobs
 //   aus IndexedDB als base64-dataURL (Faktor ~1,37). Ein einzelnes Dokument ist
 //   beim Upload auf 20 MB begrenzt (ChapterView MAX_DOC_BYTES) → max. ~27 MB im
@@ -55,11 +56,11 @@ export function collectBackupData() {
     version: '5.1',
   };
 
-  try { backup.data = JSON.parse(localStorage.getItem('or5_data') || '{}'); } catch { backup.data = {}; }
-  try { backup.docs = JSON.parse(localStorage.getItem('or5_docs') || '[]'); } catch { backup.docs = []; }
-  try { backup.reminders = JSON.parse(localStorage.getItem('or5_reminders') || '[]'); } catch { backup.reminders = []; }
-  try { backup.contacts = JSON.parse(localStorage.getItem('or5_contacts') || '[]'); } catch { backup.contacts = []; }
-  try { backup.merkliste = JSON.parse(localStorage.getItem('or5_merkliste') || '[]'); } catch { backup.merkliste = []; }
+  try { backup.data = JSON.parse(lesen('or5_data') || '{}'); } catch { backup.data = {}; }
+  try { backup.docs = JSON.parse(lesen('or5_docs') || '[]'); } catch { backup.docs = []; }
+  try { backup.reminders = JSON.parse(lesen('or5_reminders') || '[]'); } catch { backup.reminders = []; }
+  try { backup.contacts = JSON.parse(lesen('or5_contacts') || '[]'); } catch { backup.contacts = []; }
+  try { backup.merkliste = JSON.parse(lesen('or5_merkliste') || '[]'); } catch { backup.merkliste = []; }
 
   // K94: wie die Zeilen darüber — gesperrter Speicher → Meta ohne Werte statt Absturz.
   const lies = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
@@ -254,19 +255,25 @@ export async function applyBackup(backup) {
     return { success: false, restored: [], error: (e && e.message) || String(e) };
   }
 
-  const before = writes.map(([k]) => [k, localStorage.getItem(k)]);
+  // Persönliche Stores über die Speicher-Schicht (Tresor 2b-UI §1), Thema und Sprache direkt.
+  const persoenlich = (k) => PERSOENLICHE_SCHLUESSEL.includes(k);
+  const liesWert = (k) => (persoenlich(k) ? lesen(k) : localStorage.getItem(k));
+  const schreibWert = (k, v) => (persoenlich(k) ? schreiben(k, v) : localStorage.setItem(k, v));
+  const entferneWert = (k) => (persoenlich(k) ? entfernen(k) : localStorage.removeItem(k));
+
+  const before = writes.map(([k]) => [k, liesWert(k)]);
   let done = 0;
   try {
     for (const [k, v] of writes) {
-      localStorage.setItem(k, v);
+      schreibWert(k, v);
       done++;
     }
   } catch (e) {
     // Auch der gescheiterte Schlüssel wird zurückgesetzt (Teil-Schreiben möglich).
     for (const [k, prev] of before.slice(0, done + 1)) {
       try {
-        if (prev === null) localStorage.removeItem(k);
-        else localStorage.setItem(k, prev);
+        if (prev === null) entferneWert(k);
+        else schreibWert(k, prev);
       } catch { /* bestmöglich */ }
     }
     return { success: false, restored: [], error: (e && e.message) || String(e) };

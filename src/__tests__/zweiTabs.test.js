@@ -6,32 +6,56 @@
 // Stand des eigenen Tabs, und der `storage`-Listener hörte nur aufs Lösch-Signal.
 //
 // Kein DOM-Test (vitest ohne jsdom, siehe fokusFalle.test.js). Belegt sind darum:
-//   1. die reine Entscheidung, welche Schlüssel als fremde Änderung zählen,
+//   1. welche Schlüssel als fremde Änderung zählen (seit Tresor 2b-UI §1 über die
+//      Speicher-Schicht abonniert, Ereignis hier von Hand nachgestellt),
 //   2. die Meldung, wie sie gerendert wird,
 //   3. ein Wächter an der AUFRUFSTELLE: das Auto-Save bricht ab, bevor es schreibt.
 // Das Zusammenspiel zweier echter Tabs ist im Browser nachgemessen, nicht hier.
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { istFremdeAenderung } from '../utils/fremdeAenderung.js';
+import { abonniereFremdeAenderung, FREMD_RELEVANT } from '../utils/fremdeAenderung.js';
 import { AutoSaveStatus } from '../AutoSaveStatus.jsx';
 import de from '../i18n/de.js';
 
 const lies = (p) => fs.readFileSync(path.resolve(__dirname, '..', p), 'utf8');
 
-describe('istFremdeAenderung — was das eigene Auto-Save überschriebe', () => {
+// Node hat kein window: ein EventTarget genügt, die Schicht hört dort aufs `storage`-Ereignis.
+globalThis.window = new EventTarget();
+const sende = (key) => {
+  const e = new Event('storage');
+  e.key = key;
+  window.dispatchEvent(e);
+};
+const zaehltAlsFremd = (key) => {
+  const fn = vi.fn();
+  const ab = abonniereFremdeAenderung(fn);
+  sende(key);
+  ab();
+  return fn.mock.calls.length > 0;
+};
+
+describe('abonniereFremdeAenderung — was das eigene Auto-Save überschriebe', () => {
   it('Angaben, Dokumentliste und clear() zählen', () => {
-    expect(istFremdeAenderung('or5_data')).toBe(true);
-    expect(istFremdeAenderung('or5_docs')).toBe(true);
-    expect(istFremdeAenderung(null)).toBe(true);
+    expect(FREMD_RELEVANT).toEqual(['or5_data', 'or5_docs']);
+    expect(zaehltAlsFremd('or5_data')).toBe(true);
+    expect(zaehltAlsFremd('or5_docs')).toBe(true);
+    expect(zaehltAlsFremd(null)).toBe(true);
   });
 
   it('Einstellungen und das Lösch-Signal zählen nicht', () => {
     for (const k of ['or5_lang', 'or5_theme', 'or5_loeschsignal', 'or5_last_backup', 'or5_data_premigration']) {
-      expect(istFremdeAenderung(k)).toBe(false);
+      expect(zaehltAlsFremd(k)).toBe(false);
     }
+  });
+
+  it('nach der Abmeldung kommt nichts mehr an', () => {
+    const fn = vi.fn();
+    abonniereFremdeAenderung(fn)();
+    sende('or5_data');
+    expect(fn).not.toHaveBeenCalled();
   });
 });
 
@@ -63,7 +87,7 @@ describe('main.jsx — das Auto-Save schreibt nach fremder Änderung nicht mehr'
   const main = lies('main.jsx');
 
   it('der Listener nutzt dieselbe Entscheidung', () => {
-    expect(main).toMatch(/if \(istFremdeAenderung\(e\.key\)\) setFremdGeaendert\(true\);/);
+    expect(main).toMatch(/return abonniereFremdeAenderung\(\(\) => setFremdGeaendert\(true\)\);/);
   });
 
   // Seit B4 (10/2026) schreibt main.jsx nicht mehr selbst, sondern über

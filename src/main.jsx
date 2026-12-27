@@ -37,7 +37,8 @@ const OverdueBanner = lazyMitTexten(() => import('./OverdueBanner.jsx'));
 import { isOnboardingDone, isTourDone } from './utils/einfuehrungStatus.js';
 const Onboarding = lazyMitTexten(() => import('./Onboarding.jsx').then(m => ({ default: m.Onboarding })));
 const Tour = lazyMitTexten(() => import('./Tour.jsx').then(m => ({ default: m.Tour })));
-import { istFremdeAenderung } from './utils/fremdeAenderung.js';
+import { abonniereFremdeAenderung } from './utils/fremdeAenderung.js';
+import { lesen, schreiben } from './utils/persoenlicherSpeicher.js';
 const LegalView = lazyMitTexten(() => import('./LegalView.jsx'));
 const InstallGuide = lazyMitTexten(() => import('./InstallGuide.jsx'));
 const InstallHinweis = lazyMitTexten(() => import('./InstallHinweis.jsx'));
@@ -500,10 +501,10 @@ const AppInner = ({ demo }) => {
   // ─── Data loading with migration ──────────────────────────
   const [data, setData] = useState(() => {
     try {
-      const raw = JSON.parse(localStorage.getItem('or5_data') || '{}');
+      const raw = JSON.parse(lesen('or5_data') || '{}');
       const result = migrateData(raw);
       if (result.migrated) {
-        localStorage.setItem('or5_data', JSON.stringify(result.data));
+        schreiben('or5_data', JSON.stringify(result.data));
         console.info('[app] Data migrated v' + result.fromVersion + ' → v' + result.toVersion);
       }
       if (result.error) {
@@ -519,7 +520,7 @@ const AppInner = ({ demo }) => {
 
   const [documents, setDocuments] = useState(() => {
     try {
-      const raw = JSON.parse(localStorage.getItem('or5_docs') || '[]');
+      const raw = JSON.parse(lesen('or5_docs') || '[]');
       const validation = validateDocs(raw);
       if (!validation.valid) {
         console.warn('[app] Docs validation warnings:', validation.errors);
@@ -869,9 +870,7 @@ const AppInner = ({ demo }) => {
   const [fremdGeaendert, setFremdGeaendert] = useState(false);
   useEffect(() => {
     if (demo) return;
-    const onStorage = (e) => { if (istFremdeAenderung(e.key)) setFremdGeaendert(true); };
-    window.addEventListener('storage', onStorage);
-    return () => window.removeEventListener('storage', onStorage);
+    return abonniereFremdeAenderung(() => setFremdGeaendert(true));
   }, [demo]);
   // B4: Ruhe-Takt, Höchstwartezeit und sofort beim Verlassen — dieselbe Speicherfunktion
   // (utils/autoSave.js). Die Sperre nach fremder Änderung gilt für alle drei.
@@ -880,7 +879,7 @@ const AppInner = ({ demo }) => {
     const zuletzt = { data: lastPersistedData.current, docs: lastPersistedDocs.current };
     const speichern = () => {
       setIsSaving(true);
-      const r = speichereFallsOffen({ storage: localStorage, data, documents, zuletzt, fremdGeaendert });
+      const r = speichereFallsOffen({ data, documents, zuletzt, fremdGeaendert });
       setIsSaving(false);
       if (r.status === 'gespeichert') {
         lastPersistedData.current = data;

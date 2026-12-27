@@ -14,6 +14,7 @@
 // Neue Punkte stehen oben (Entscheid Merkliste, 23.10.2026).
 
 import { inDays } from './helpers.js';
+import { lesen, schreiben } from './persoenlicherSpeicher.js';
 
 const STORAGE_KEY = 'or5_merkliste';
 
@@ -21,13 +22,13 @@ export const WIEDERHOLUNG_JAEHRLICH = 'jaehrlich';
 
 export const loadTodos = () => {
   try {
-    const items = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    const items = JSON.parse(lesen(STORAGE_KEY) || '[]');
     return Array.isArray(items) ? items : [];
   } catch { return []; }
 };
 
 export const saveTodos = (items) => {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); return true; }
+  try { schreiben(STORAGE_KEY, JSON.stringify(items)); return true; }
   catch { return false; /* Speicher voll — still scheitern */ }
 };
 
