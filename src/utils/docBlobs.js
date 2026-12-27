@@ -7,16 +7,59 @@
 // der Blobs und stellt reine Hilfsfunktionen für Migration/Backup bereit.
 // ============================================================================
 import { idb } from './storage.js';
+import { tresorAktiv, sitzung, VERSCHLUESSELT_PRAEFIX } from './tresorSitzung.js';
+
+// ── Tresor (2b-UI, Abschnitt 2) ───────────────────────────────────────────
+// Bei aktivem Tresor geht ein neuer Blob nur verschlüsselt nach IndexedDB:
+// VERSCHLUESSELT_PRAEFIX + Datensatz (gleiches Format wie or5_tresor). Gelesen wird er
+// mit dem Laufzeit-Schlüssel; ohne Sitzung (gesperrt) gilt er als nicht vorhanden.
+// Krypto nur nachladen, wenn wirklich verschlüsselt wird — Startbündel.
+const istVerschluesselt = (file) => typeof file === 'string' && file.startsWith(VERSCHLUESSELT_PRAEFIX);
+const tresorModul = () => import('./secureStore.js');
+
+const blobOeffnen = async (file) => {
+  if (!istVerschluesselt(file)) return file;
+  if (!sitzung()) return null;
+  const { entschluesseln } = await tresorModul();
+  try {
+    return await entschluesseln(file.slice(VERSCHLUESSELT_PRAEFIX.length));
+  } catch {
+    return null; // beschädigt oder fremder Schlüssel: lieber fehlend als Chiffrat anzeigen
+  }
+};
 
 // ── idb-gebundene Persistenz (Browser-only, async) ────────────────────────
 
-// Speichert einen Dokument-Blob (dataURL) unter der Dokument-id.
-export const saveDocBlob = (id, dataUrl) => idb.save(id, dataUrl);
+// Speichert einen Dokument-Blob (dataURL) unter der Dokument-id. Ohne Tresor wie
+// immer im Klartext; bei aktivem Tresor nur verschlüsselt, gesperrt gar nicht.
+export const saveDocBlob = async (id, dataUrl) => {
+  if (!tresorAktiv()) return idb.save(id, dataUrl);
+  if (!sitzung()) throw new Error('Der Tresor ist gesperrt — die Datei wurde nicht gespeichert.');
+  const { verschluesseln } = await tresorModul();
+  return idb.save(id, VERSCHLUESSELT_PRAEFIX + await verschluesseln(dataUrl));
+};
+
+// Nur für secureStore.deactivateTresor: schreibt ausdrücklich Klartext zurück.
+export const saveDocBlobKlartext = (id, dataUrl) => idb.save(id, dataUrl);
 
 // Liest den Blob (dataURL) zu einer Dokument-id; null wenn nicht vorhanden.
 export const getDocBlob = async (id) => {
   const record = await idb.get(id);
-  return record ? (record.file ?? null) : null;
+  return record ? blobOeffnen(record.file ?? null) : null;
+};
+
+// Geht alle gespeicherten Blobs durch: `fn(file)` gibt den neuen Wert zurück,
+// denselben (unverändert lassen) oder null (entfernen). Für secureStore beim Ein- und
+// Ausschalten; arbeitet auf den rohen Werten, ohne zu entschlüsseln.
+export const blobsUmschreiben = async (fn) => {
+  const keys = await idb.getAllKeys();
+  for (const key of keys) {
+    const record = await idb.get(key);
+    if (!record || record.file == null) continue;
+    const neu = await fn(record.file);
+    if (neu === null) await idb.delete(key);
+    else if (neu !== record.file) await idb.save(key, neu);
+  }
 };
 
 // Entfernt den Blob zu einer Dokument-id.
@@ -48,7 +91,9 @@ export const getAllDocBlobs = async () => {
   const out = {};
   for (const key of keys) {
     const record = await idb.get(key);
-    if (record && record.file != null) out[key] = record.file;
+    if (!record || record.file == null) continue;
+    const file = await blobOeffnen(record.file);
+    if (file != null) out[key] = file;
   }
   return out;
 };

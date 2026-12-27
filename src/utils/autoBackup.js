@@ -8,6 +8,7 @@
 import { hydrateDocs } from './docBlobs.js';
 import { openIDB, openIDBWithStore } from './idbUtils.js';
 import { lesen } from './persoenlicherSpeicher.js';
+import { tresorAktiv, sitzung } from './tresorSitzung.js';
 // Wiederherstellen läuft über backupCrypto.restoreBackup (nachgeladen in restoreBackup unten):
 // dort Prüfung, Schnappschuss vor dem Wiederherstellen (prerestore.js) und Schreibsperre.
 
@@ -112,6 +113,61 @@ function schreibeSnapshot(db, snapshot, fehlertext) {
     req.onerror = () => reject(req.error || new Error(fehlertext));  });
 }
 
+// ── Tresor (2b-UI, Abschnitt 2, Entscheid E2) ──────────────────
+// Bei aktivem Tresor trägt ein Schnappschuss seinen Inhalt nur verschlüsselt im Feld
+// `tresor` (gleiches Format wie or5_tresor, Schlüssel der Sitzung). Offen bleiben die
+// Verwaltungsfelder (id, createdAt, sizeBytes, manual), damit die Liste ohne Entsperren
+// lesbar ist. Gesperrt entsteht kein Schnappschuss. Krypto nur nachladen.
+const INHALT = ['data', 'docs', 'reminders', 'contacts', 'merkliste'];
+const GESPERRT = 'tresor_gesperrt';
+const tresorModul = () => import('./secureStore.js');
+const gesperrt = () => tresorAktiv() && !sitzung();
+
+export async function schnappschussVerpacken(snapshot, s = sitzung()) {
+  const { verschluesseln } = await tresorModul();
+  const inhalt = {};
+  const rest = { ...snapshot };
+  for (const k of INHALT) { inhalt[k] = snapshot[k] ?? null; delete rest[k]; }
+  return { ...rest, tresor: await verschluesseln(inhalt, s) };
+}
+
+// Gibt den Schnappschuss mit offenem Inhalt zurück (Klartext-Schnappschüsse unverändert).
+// Wirft 'tresor_gesperrt' ohne Sitzung.
+export async function schnappschussOeffnen(snapshot, s = sitzung()) {
+  if (!snapshot || snapshot.tresor == null) return snapshot;
+  if (!s) throw new Error(GESPERRT);
+  const { entschluesseln } = await tresorModul();
+  const inhalt = await entschluesseln(snapshot.tresor, s);
+  const { tresor, ...rest } = snapshot;
+  return { ...rest, ...inhalt };
+}
+
+// Geht alle Schnappschüsse durch: `fn(snap)` gibt den neuen zurück, denselben
+// (unverändert) oder null (entfernen). Für secureStore beim Ein- und Ausschalten.
+export async function schnappschuesseUmschreiben(fn) {
+  const db = await openBackupDB();
+  const alle = await new Promise((resolve, reject) => {
+    const req = db.transaction(BACKUP_STORE, 'readonly').objectStore(BACKUP_STORE).getAll();
+    req.onsuccess = () => resolve(req.result || []);
+    req.onerror = () => reject(new Error('Failed to read backups'));
+  });
+  for (const snap of alle) {
+    const neu = await fn(snap);
+    if (neu === snap) continue;
+    if (neu === null) {
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(BACKUP_STORE, 'readwrite');
+        tx.oncomplete = () => resolve();
+        tx.onabort = () => reject(tx.error || new Error('Backup delete failed'));
+        tx.onerror = () => reject(tx.error || new Error('Backup delete failed'));
+        tx.objectStore(BACKUP_STORE).delete(snap.id);
+      });
+    } else {
+      await schreibeSnapshot(db, neu, 'Backup rewrite failed');
+    }
+  }
+}
+
 /**
  * Check if enough time has passed since the last backup.
  */
@@ -134,6 +190,9 @@ function shouldBackup() {
 export async function createBackup() {
   if (!shouldBackup()) {
     return { success: false, id: null, error: 'too_soon' };
+  }
+  if (gesperrt()) {
+    return { success: false, id: null, error: GESPERRT };
   }
 
   try {
@@ -161,7 +220,9 @@ export async function createBackup() {
     };
 
     const db = await openBackupDB();
-    await schreibeSnapshot(db, snapshot, 'Backup write failed');
+    // Bei aktivem Tresor nur verschlüsselt ablegen (E2).
+    const abgelegt = tresorAktiv() ? await schnappschussVerpacken(snapshot) : snapshot;
+    await schreibeSnapshot(db, abgelegt, 'Backup write failed');
 
     // Record timestamp
     localStorage.setItem(BACKUP_TIMESTAMP_KEY, snapshot.createdAt);
@@ -265,9 +326,11 @@ export async function compareWithBackup(backupId) {
       req.onerror = () => reject(new Error('Backup not found'));
     });
 
-    if (!snapshot || !snapshot.data) return { added: [], removed: [], changed: [] };
+    // Verschlüsselt (Tresor): mit dem Laufzeit-Schlüssel öffnen; gesperrt → catch unten.
+    const offen = await schnappschussOeffnen(snapshot);
+    if (!offen || !offen.data) return { added: [], removed: [], changed: [] };
 
-    const oldData = JSON.parse(snapshot.data);
+    const oldData = JSON.parse(offen.data);
     const currentRaw = lesen('or5_data');
     const currentData = currentRaw ? JSON.parse(currentRaw) : {};
 
@@ -306,6 +369,9 @@ export async function compareWithBackup(backupId) {
  * Returns same shape as createBackup().
  */
 export async function createManualBackup() {
+  if (gesperrt()) {
+    return { success: false, id: null, error: GESPERRT };
+  }
   try {
     const data = lesen('or5_data');
     const reminders = lesen('or5_reminders');
@@ -331,7 +397,9 @@ export async function createManualBackup() {
     };
 
     const db = await openBackupDB();
-    await schreibeSnapshot(db, snapshot, 'Manual backup write failed');
+    // Bei aktivem Tresor nur verschlüsselt ablegen (E2).
+    const abgelegt = tresorAktiv() ? await schnappschussVerpacken(snapshot) : snapshot;
+    await schreibeSnapshot(db, abgelegt, 'Manual backup write failed');
 
     localStorage.setItem(BACKUP_TIMESTAMP_KEY, snapshot.createdAt);
     await pruneOldBackups(db);
@@ -393,10 +461,14 @@ export async function restoreBackup(backupId) {
     if (!snapshot) {
       return { success: false, blocked: false, errors: [], error: 'not_found' };
     }
+    // Verschlüsselter Schnappschuss (Tresor): ohne Sitzung nichts anfassen.
+    if (snapshot.tresor != null && !sitzung()) {
+      return { success: false, blocked: false, errors: [], error: GESPERRT };
+    }
 
     let sicherung;
     try {
-      sicherung = snapshotAlsSicherung(snapshot);
+      sicherung = snapshotAlsSicherung(await schnappschussOeffnen(snapshot));
     } catch {
       // Unlesbarer Schnappschuss: nichts anfassen.
       return { success: false, blocked: true, errors: ['Snapshot is not valid JSON'], error: null };
