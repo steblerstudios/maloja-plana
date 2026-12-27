@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { RechnerForm, Einzelwahl } from './components/RechnerForm.jsx';
 import { hinweisZeichen, erledigtZeichen, aufklappZeichen } from './IconSystem.jsx';
 import { ExternerLink, visuallyHiddenStyle } from './components/ExternerLink.jsx';
-import { text, weight, space, radius, leading, duration, ease } from './config/tokens.js';
+import { text, weight, space, radius, leading } from './config/tokens.js';
 import { KVG_KATALOG, KVG_CATEGORIES, VORSORGE_EMPFEHLUNGEN, KVG_DETAILS, VORSORGE_INTERVAL_MONATE, MAMMO_KANTONE_OHNE_PROGRAMM, MAMMO_GEO_STAND, MAMMO_GEO_URL, FRANCHISE_STUFEN, FRANCHISE_KINDER, SELBSTBEHALT_MAX, SELBSTBEHALT_MAX_KINDER, berechneFranchise, berechneArztrechnung, TAXPUNKTWERT, KVG_DATA_VERSION, TAXPUNKTWERT_DATA_VERSION, TAXPUNKTWERT_UNBELEGT_2026, TAXPUNKTWERT_QUELLEN, taxpunktwertFuer } from './data/kvgLeistungen.js';
 import { erinnerungSichern, loadReminders } from './utils/reminders.js';
 import { useVorlaeufig } from './hooks/vorlaeufigContext.js';

@@ -52,7 +52,8 @@ Das Archiv ist für den Menschen da, nicht für das Werkzeug.
 
 | Datei | Seit | Warum überholt | Was an ihre Stelle tritt |
 |---|---|---|---|
-| *(noch nichts)* | — | — | — |
+| `git-sync.sh` | 21.12.2026 | Merged `dev` → `main` und pusht main; `dev` gibt es nicht, der Ablauf ist Entwurfs-PR. Mit Sperre (`exit 1`) versehen | `DEV_WORKFLOW.md`, `RELEASE.md` |
+| `KUHGLOCKE_IMPLEMENTATION_NOTE.md` | 21.12.2026 | Planungsnotiz vom 14.06.; die Kuhglocke ist seither gebaut | `src/IconKern.jsx`, `docs/ICON_KONVENTION.md` |
 
 ---
 

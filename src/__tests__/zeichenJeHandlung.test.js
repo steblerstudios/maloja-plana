@@ -22,7 +22,6 @@ const knopfVor = (txt, schluessel) => {
   const start = Math.max(vorher.lastIndexOf("createElement(PrimaryButton"), vorher.lastIndexOf("createElement('button'"));
   return start < 0 ? null : vorher.slice(start);
 };
-const zeigt = (knopf, name) => knopf.includes(`name: '${name}'`) || knopf.includes(`hinweisZeichen('${name}'`);
 const zeichenIn = (knopf) => [...knopf.matchAll(/(?:name: |hinweisZeichen\()'([a-zA-Z]+)'/g)].map((m) => m[1]);
 
 const DRUCKEN = [
