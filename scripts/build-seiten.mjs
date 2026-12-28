@@ -64,6 +64,8 @@ const WERKZEUG_IN_DER_APP = {
   arbeitslosigkeit: 'alv',
   // E3 (16.11.2026): der Ablauf «Pensionierung».
   'ahv-pensionierung': 'pensionierung',
+  // Vorsorge (07.12.2026): der Vorsorge-Rechner (AHV, Pensionskasse, Säule 3a, Kapitalsteuer).
+  'drei-saeulen': 'vorsorge',
   // Gesundheit (06.12.2026): der Ablauf «Unfall oder Krankheit». Knöpfe je Teil (kvg, iv) folgen mit
   // der eigenen Aufgabe «Erklärseiten: Knöpfe je Teil in die App».
   'krank-oder-verunfallt': 'unfallkrankheit',

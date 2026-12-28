@@ -40,6 +40,8 @@ const ERKLAERSEITEN = [
   ['/ergaenzungsleistungen/', 'Ergänzungs­leistungen', 'seite:ergaenzungsleistungen'],
   ['/arbeitslosigkeit/', 'Arbeitslosigkeit', 'seite:alv'],
   ['/ahv-pensionierung/', 'AHV und Pensionierung', 'seite:vorsorge'],
+  // Vorsorge (07.12.2026). Zeichen des Ablaufs Pensionierung: das Vorsorge-Zeichen trägt schon die AHV-Seite.
+  ['/drei-saeulen/', 'Die drei Säulen', 'seite:pensionierung'],
   // Gesundheit (06.12.2026).
   ['/krank-oder-verunfallt/', 'Krank oder verunfallt', 'seite:unfallkrankheit'],
 ];
