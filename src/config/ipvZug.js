@@ -1,4 +1,4 @@
-// Prämienverbilligung (IPV) Kanton Zug — Richtprämien minus 8 % Selbstbehalt, Jahr 2026 (K31).
+// Prämienverbilligung (IPV) Kanton Zug — Richtprämien minus 8 % Selbstbehalt, Jahre 2026 und 2027 (K31).
 // Auf dem gemeinsamen Rahmen (config/kantonsModell.js).
 //
 // ⟨Neu gebaut 28.09.2026 abends nach der Fachprüfung #475. Die erste Fassung zeigte für niemanden
@@ -52,7 +52,26 @@
 //       S. 18 (Code 155): Kinder- und Familienzulagen, die nicht im Lohn stecken, sind Einkommen.
 //       Die Pauschalen legt die Steuerverwaltung fest (V StG BGS 632.11 § 10, Stand 01.01.2022).
 //
-// 2027 geprüft am 29.11.2026 (curl von diesem Rechner): die Werte 2027 sind NICHT publiziert — kein IPV_ZG_2027,
+//   Belege 2027 (an der Quelle gelesen 28.12.2026, Wortlaute im Nachtrag 28.12.2026 im Abschnitt ZG der Quellendatei):
+//   [9] Regierungsrat Zug, Beschluss vom 10. November 2026 «Prämienverbilligung 2027 in der Krankenpflegeversicherung»,
+//       https://cdn.zg.ch/dam/jcr:805b725f-3b9c-41b9-b353-51d39bc6f91f/RRB_IPV_2027.pdf, Ziff. 1.1–1.6. Ziff. 2: 1.1, 1.2
+//       und 1.5 «unter Vorbehalt des Ergebnisses der Budgetberatung im Kantonsrat» — der Vorbehalt ist erledigt, siehe [10].
+//   [10] Amtsblatt des Kantons Zug vom 3. Dezember 2026, Meldung RS-ZG15-0000000202 (amtsblattportal.ch/api/v1/
+//       publications/2d08bd9b-8171-43f4-bef9-fa7f261fbeea/xml): alle Parameter wörtlich wie [9], ohne Vorbehalt. Nach
+//       Ziff. 3 [9] wird erst «nach der Budgetberatung im Kantonsrat» veröffentlicht.
+//   [11] Ausgleichskasse Zug, Broschüre «Prämienverbilligung 2027 im Kanton Zug» (PDF 23.12.2026): Richtprämien,
+//       Jahrgänge (Erwachsene bis 2001, junge Erwachsene 2002–2008, Kinder 2009–2026), Steuerveranlagung 2025,
+//       Frist 30. April 2027, 8 %, 70'000 / 99'900, 1/3 % je 100 Franken, unter 50 Franken keine Auszahlung.
+//   [12] Steuerverwaltung Zug, Wegleitung zur Steuererklärung 2025 (Wegleitung_2025_StKtZug_A4_20251119.pdf, cdn.zg.ch):
+//       S. 32/33 Berufskosten, S. 37 Versicherungsabzug, S. 38 Drittbetreuung. § 45 Abs. 1 [6]: die Abzüge nach § 30
+//       lit. g, h und l werden jährlich an den Landesindex angepasst — die Beträge im Gesetzestext gelten darum nicht
+//       unverändert für 2025. ⚠️ Dasselbe trifft den Datensatz 2026 (Steuerperiode 2024): die Wegleitung 2024 S. 37 nennt
+//       3'400 / 5'100 / 1'100 statt 3'000 / 4'500 / 1'000. Nur die Untergrenze des Verdikts, nicht der Betrag; für die
+//       letzten Tage des Jahres 2026 bewusst nicht geändert (Quellendatei, Nachtrag 28.12.2026).
+//   IPVG [1] (Version 2661) und V IPVG [2] (Version 2185) sind am 28.12.2026 unverändert, ohne künftige Version;
+//   das Steuergesetz [6] in der Version bis 31.12.2025 gilt auch für die Steuerperiode 2025.
+//
+// ⟨Überholt 28.12.2026, bleibt als Beleg:⟩ 2027 geprüft am 29.11.2026 (curl von diesem Rechner): die Werte 2027 sind NICHT publiziert — kein IPV_ZG_2027,
 // ab 01.01.2027 bleibt es beim Jahres-Riegel (`jahrVorbei` → keine Zahl). Geprüft:
 //   · https://zg.ch/de/gesundheit/krankenversicherung/praemienverbilligung — führt nur «Informationsbroschüre
 //     Prämienverbilligung 2026», «Online-Berechnung Prämienverbilligung 2026» und «Regierungsratsbeschluss vom
@@ -66,7 +85,8 @@
 // DAS MODELL IN EINEM SATZ
 // Verbilligt wird die Summe der Richtprämien, soweit sie 8 % des massgebenden Einkommens
 // übersteigt; über 70'000 wird der Anspruch je angefangene 100 Franken um 0,5 % gekürzt, über 89'900
-// entfällt er. Kinder erhalten bei ungekürztem Anspruch mindestens 80 % ihrer Richtprämie — «Anspruch
+// entfällt er (Werte 2026). 2027: um 1/3 % je angefangene 100 Franken, der Faktor auf drei Nachkommastellen
+// gerundet, Ende bei 99'900 ([9] Ziff. 1.5). Kinder erhalten bei ungekürztem Anspruch mindestens 80 % ihrer Richtprämie — «Anspruch
 // (höherer Betrag)» [5] zwischen Gesamtanspruch und Summe der Mindestbeträge.
 //
 // DER SATZ ÜBER EINZELPERSONEN
@@ -75,6 +95,7 @@
 // [5] — im Jahr, dessen Beschluss [4] nur EINE Grenze kennt, und neben einem Beispiel für eine
 // Einzelperson, das ohne weitere Grenze rechnet. Der Satz beschreibt die Formel: für eine Einzelperson
 // endet der Anspruch schon bei 4'984.80 / 8 % = 62'310, unter 70'000; mit einem Kind bei 77'610.
+// 2027: 5'202 / 8 % = 65'025, mit einem Kind 81'105 (derselbe Satz steht in [11] S. 5).
 // ⟨Bis zur Fachprüfung stand hier, diese Grenzen seien nicht beziffert, und ZG zeigte keinen Betrag.⟩
 //
 // DAS EINKOMMEN IM BETRAG ⟨Fixrunde 2, Re-Review B3⟩
@@ -97,18 +118,19 @@
 // 4'000 [8]) plus Fahrkosten bis 6'000 und Verpflegung 3'200 [8], bezahlte Unterhaltsbeiträge ×12
 // (§ 30 lit. c) und erfasste Kinderbetreuung ×12 bis 25'000 je Kind unter 14 (§ 30 lit. l). Sonst
 // `zgNaeherung`. Für eine Einzelperson ohne Kinder heisst das: «kein Anspruch» erst ab rund
-// 76'200 Nettolohn im Jahr (≈ 6'350 im Monat), nicht schon ab 62'310.
+// 76'200 Nettolohn im Jahr (≈ 6'350 im Monat), nicht schon ab 62'310 (2027: ab rund 79'500, nicht ab 65'025).
 // ⟨Bis zur Fixrunde 2 zog die Untergrenze nur den Versicherungsabzug ab, und nur bis zur erfassten
 // Prämie — ohne Prämie gar nichts; und bei erfassten bezahlten Alimenten gab es nie ein Verdikt.⟩
 // Nicht in der Untergrenze (unbeschränkt oder der App unbekannt): nachgewiesene höhere Berufskosten,
 // Weiterbildung (§ 30 lit. n, bis 12'000), Krankheitskosten (§ 31), Spenden, Schuldzinsen,
 // Einkäufe. Wer solche Abzüge hat, liegt tiefer — die Verdikt-Texte raten darum zur Anmeldung.
 // Ein Verdikt «unter dem Mindestbetrag» ist damit praktisch nie erreichbar: die Untergrenze liegt
-// mindestens 3'000 tiefer, der Anspruch dort also mindestens 240 höher.
+// mindestens 3'000 tiefer, der Anspruch dort also mindestens 240 höher (über 70'000 wegen der Kürzung weniger,
+// aber weiterhin über 50).
 //
 // BEWUSST NICHT GEBAUT:
 //   · Paare, Konkubinat, mehrere Erwachsene (§ 4 Abs. 2 [1]).
-//   · junge Erwachsene (Jg. 2001–2007): mit den Eltern nur bei Kinderabzug (§ 7bis Abs. 1 [1]), ihr
+//   · junge Erwachsene (Jg. 2001–2007, für 2027 Jg. 2002–2008): mit den Eltern nur bei Kinderabzug (§ 7bis Abs. 1 [1]), ihr
 //     Einkommen zählt mit [3] — fehlt der App.
 //   · Quellenbesteuerte (§ 7 Abs. 1), EL (Abs. 2), Sozialhilfe (Abs. 3), Mutterschaftsbeiträge (Abs. 4).
 //   · freiwillige Einkäufe 2. Säule, Liegenschaftsunterhalt über 20 % (§ 1 lit. b1/c1 [2]).
@@ -119,6 +141,7 @@ import {
   ergebnisOhneAnspruch, ergebnisMitAnspruch,
 } from './kantonsModell.js';
 import { hauptlohnMonate } from '../utils/dreizehnter.js';
+import { zahl } from '../utils/geld.js';
 
 // Werte 2026, wörtlich aus [1]–[3] (Struktur [4]). Alle Beträge sind Jahresbeträge in CHF.
 export const IPV_ZG = {
@@ -135,7 +158,7 @@ export const IPV_ZG = {
   // 70 000 Franken übersteigt, wird der ordentliche Anspruch … um 0,5 Prozent reduziert … auf die
   // nächsten 100 Franken aufgerundet. Übersteigt das massgebende Einkommen 89 900 Franken, besteht
   // kein Anspruch». Eine Grenze für alle — nicht «für Haushalte» (⟨korrigiert, Fachprüfung W3⟩).
-  reduktion: { ab: 70000, obergrenze: 89900, jeHundert: 0.005 },
+  reduktion: { ab: 70000, obergrenze: 89900, jeHundert: 0.005, nachkommastellen: null },
   // [4] Ziff. 1.6, [3] S. 5: Kinder «mindestens 80 Prozent» bei nicht reduziertem Gesamtanspruch.
   mindestanteilKind: 0.8,
   // § 1 Abs. 1 lit. b [2]: «zuzüglich 10 % des Reinvermögens».
@@ -158,25 +181,69 @@ export const IPV_ZG = {
   frist: { monatTag: '04-30', verspaetetBis: '09-30' },
 };
 
-// Reduktionsfaktor nach [4] Ziff. 1.5.
-export function zgReduktionsfaktor(me) {
-  const r = IPV_ZG.reduktion;
+// Werte 2027, wörtlich aus [9]–[12]; alles Übrige unverändert aus [1] und [2] (siehe Kopf).
+export const IPV_ZG_2027 = {
+  ...IPV_ZG,
+  jahr: 2027,
+  // [9]/[10] Ziff. 1.1: «Fr. 5202.00 für Erwachsene, Fr. 3591.60 für junge Erwachsene von 19-25 Jahren und
+  // Fr. 1286.40 für Kinder bis zu 18 Jahren».
+  richtpraemie: { e: 5202.00, j: 3591.60, k: 1286.40 },
+  // [9]/[10] Ziff. 1.2: «soweit sie 8,0 Prozent des massgebenden Einkommens übersteigen».
+  selbstbehalt: 0.08,
+  // [9]/[10] Ziff. 1.5: «Pro 100 Franken, die das massgebende Einkommen die Grenze von 70 000 Franken übersteigt, wird
+  // der ordentliche Anspruch auf Prämienverbilligung um ⅓ Prozent reduziert. Der resultierende Reduktionsfaktor wird
+  // kaufmännisch auf drei Nachkommastellen gerundet und für dessen Berechnung das massgebende Einkommen auf die
+  // nächsten 100 Franken aufgerundet. Übersteigt das massgebende Einkommen 99 900 Franken, besteht kein Anspruch».
+  reduktion: { ab: 70000, obergrenze: 99900, jeHundert: 1 / 300, nachkommastellen: 3 },
+  // [9]/[10] Ziff. 1.3, 1.4 und 1.6: Kinderabzug 8500, unter 50 Franken keine Auszahlung, Kinder mindestens 80 Prozent.
+  kinderabzug: 8500,
+  mindestbetrag: 50,
+  mindestanteilKind: 0.8,
+  // [12] S. 37 (Steuerperiode 2025, Kantonssteuer): mit Zahlungen an 2. Säule/3a «Fr. 3 500», ohne «Fr. 5 300», «plus pro
+  // Kind … Kantonssteuer Fr. 1 100». Nur für die Untergrenze des Verdikts.
+  versicherungsabzug: { alleinstehend: 3500, ohneBeitraege: 5300, jeKind: 1100 },
+  // [12] S. 32/33, wie 2024: «3 % des Nettolohnes, mindestens Fr. 2 000.– und höchstens Fr. 4 000.–», Fahrkosten
+  // «Fr. 6 000.–», Verpflegung «Fr. 3 200.– im Jahr».
+  berufskosten: { satz: 0.03, min: 2000, max: 4000, fahrkostenMax: 6000, verpflegungMax: 3200 },
+  // [12] S. 34: bei Nebenerwerb «20 % der Nettoeinkünfte, mindestens Fr. 800.– und höchstens Fr. 2 400.– pro Jahr,
+  // ohne besonderen Nachweis». Nur für die Untergrenze; im Datensatz 2026 nicht enthalten (siehe Quellendatei).
+  nebenerwerb: { satz: 0.20, min: 800, max: 2400 },
+  // [12] S. 38: «bis maximal Fr. 25 400.– (Kantons- und Gemeindesteuern) … das 14. Altersjahr noch nicht vollendet».
+  drittbetreuung: { jeKind: 25400, unterAlter: 14 },
+};
+
+// Werte je Anspruchsjahr, gewählt nach dem Kalenderjahr (Muster wie IPV_SH_JAHRE). Fehlt ein Jahr, rechnet die App
+// nicht — der Jahres-Riegel. Für 2028: erst eintragen, wenn der Beschluss im Amtsblatt steht.
+export const IPV_ZG_JAHRE = { 2026: IPV_ZG, 2027: IPV_ZG_2027 };
+
+export function zgWerte(jahr = new Date().getFullYear()) {
+  return IPV_ZG_JAHRE[jahr] || null;
+}
+
+// Reduktionsfaktor nach Ziff. 1.5 ([4] für 2026, [9] für 2027). `werte`: Datensatz des Anspruchsjahres (Vorgabe 2026).
+// Ein Drittel ergibt nie genau eine halbe Tausendstelstelle; Math.round rundet hier darum kaufmännisch.
+export function zgReduktionsfaktor(me, werte = IPV_ZG) {
+  const r = werte.reduktion;
   if (me <= r.ab) return 1;
   if (me > r.obergrenze) return 0;
   const aufgerundet = Math.ceil(me / 100) * 100;
-  return Math.max(0, 1 - r.jeHundert * ((aufgerundet - r.ab) / 100));
+  const faktor = Math.max(0, 1 - r.jeHundert * ((aufgerundet - r.ab) / 100));
+  if (r.nachkommastellen === null) return faktor;
+  const stellen = 10 ** r.nachkommastellen;
+  return Math.round(faktor * stellen) / stellen;
 }
 
 // Reine Rechnung wie die Beispiele [5]. `personen`: 'e' | 'j' | 'k'; `me` = massgebendes Einkommen.
-// `richtpraemie` nur für die Beispiele 2025 [5] überschreibbar; die App rechnet mit den Werten 2026.
-export function ipvZugRechnen({ personen, me, richtpraemie = IPV_ZG.richtpraemie }) {
-  const p = IPV_ZG;
+// `werte`: Datensatz des Anspruchsjahres (Vorgabe 2026). `richtpraemie` nur für die Beispiele 2025 [5]
+// überschreibbar; die App rechnet mit den Werten des Jahres.
+export function ipvZugRechnen({ personen, me, werte = IPV_ZG, richtpraemie = werte.richtpraemie }) {
+  const p = werte;
   const summe = personen.reduce((s, c) => s + richtpraemie[c], 0);
   const me0 = Math.max(0, me);
   const selbstbehalt = p.selbstbehalt * me0;
   // Auf Rappen, wie die Beispiele; sonst bleibt am Nullpunkt ein Gleitkomma-Rest.
   const differenz = Math.max(0, Math.round((summe - selbstbehalt) * 100) / 100);
-  const faktor = zgReduktionsfaktor(me0);
+  const faktor = zgReduktionsfaktor(me0, p);
   const ordentlich = Math.round(differenz * faktor * 100) / 100;
   // [4] Ziff. 1.6 / § 7bis Abs. 2 [1]: nur bei nicht reduziertem Gesamtanspruch. Junge Erwachsene
   // 50 % nur für die Beispiele; die App erfasst sie nicht.
@@ -204,15 +271,21 @@ export function zgWeitereEinkuenfte(f) {
 // Höchste Abzüge bis zum Reineinkommen, die ohne Einzelnachweis vorstellbar sind — nur für die
 // Untergrenze des Verdikts (siehe Kopf «KEIN VERDIKT AUS DER NÄHERUNG»). `kinderJahre` = Alter im
 // Anspruchsjahr; die Drittbetreuung zählt für Kinder unter 14 im Basisjahr (2 Jahre früher).
-export function zgUntergrenzeAbzug(f, kinderJahre) {
-  const p = IPV_ZG;
+// `werte`: Datensatz des Anspruchsjahres (Vorgabe 2026).
+export function zgUntergrenzeAbzug(f, kinderJahre, werte = IPV_ZG) {
+  const p = werte;
   const b = p.berufskosten;
+  const haupt = Math.max(0, Number(f.monthlyIncome || 0) * hauptlohnMonate(f.dreizehnter));
+  const neben = Math.max(0, Number(f.sideIncome || 0) * 12);
   const lohn = Math.max(0, Number(f.monthlyIncome || 0) * hauptlohnMonate(f.dreizehnter) + Number(f.sideIncome || 0) * 12);
   // [8] S. 32: «Beträgt Ihr Einkommen weniger als Fr. 2 000.– pro Jahr, entspricht der zulässige
   // Abzug diesem geringeren Einkommen.»
-  const berufskosten = lohn > 0
-    ? Math.min(lohn, Math.min(b.max, Math.max(b.min, b.satz * lohn))) + b.fahrkostenMax + b.verpflegungMax
-    : 0;
+  const pauschale = (betrag, { satz, min, max }) => Math.min(betrag, Math.min(max, Math.max(min, satz * betrag)));
+  // Haupt- und Nebenerwerb: je eigene Pauschale [12]; es zählt der höhere der beiden Wege (Untergrenze).
+  const pauschalen = p.nebenerwerb && haupt > 0 && neben > 0
+    ? Math.max(pauschale(lohn, b), pauschale(haupt, b) + pauschale(neben, p.nebenerwerb))
+    : pauschale(lohn, b);
+  const berufskosten = lohn > 0 ? pauschalen + b.fahrkostenMax + b.verpflegungMax : 0;
   // § 30 lit. g [6]: ohne AHV-/Vorsorgebeiträge (ohne Erwerb) um die Hälfte höher — für die
   // Untergrenze der höhere Satz, sobald kein Lohn erfasst ist.
   const versicherung = (lohn > 0 ? p.versicherungsabzug.alleinstehend : p.versicherungsabzug.ohneBeitraege)
@@ -232,14 +305,17 @@ export function zgReinvermoegen(f) {
 export function ipvZug(data, hh, ipvData, youngAdultsCount, orientierung) {
   const b = data.basis || {};
   const f = data.finanzen || {};
-  const p = IPV_ZG;
+  // Anspruchsjahr = laufendes Kalenderjahr; für ein Jahr ohne Eintrag keine Zahl.
+  const p = zgWerte();
+  if (!p) return orientierung('jahr');
   const jahr = p.jahr;
+  // Zweite Sicherung, falls je ein Datensatz eines vergangenen Jahres hereingereicht wird.
   if (jahrVorbei(jahr)) return orientierung('jahr');
   if (mehrereErwachsene(hh, b)) return orientierung('haushalt');
-  // [3]: junge Erwachsene «2001 – 2007» — erwachsen ist, wer im Anspruchsjahr 26 wird.
+  // [3]: junge Erwachsene «2001 – 2007» ([11]: 2027 «2002 – 2008») — erwachsen ist, wer im Anspruchsjahr 26 wird.
   const geburt = geburtsjahr(b);
   if (!geburt || !ERWACHSEN.imAnspruchsjahr(jahr, geburt)) return orientierung('alter');
-  // [3]: Kinder «2008 – 2025»; § 4 Abs. 3 [1]: Verhältnisse am 1. Januar. Ein im Anspruchsjahr
+  // [3]: Kinder «2008 – 2025» ([11]: 2027 «2009 – 2026»); § 4 Abs. 3 [1]: Verhältnisse am 1. Januar. Ein im Anspruchsjahr
   // geborenes Kind zählt darum für dieses Jahr nicht (Fachprüfung #475 K2).
   const kinderListe = (hh.children || []).filter((c) => !(/^\d{4}-/.test(c.birthDate || '') && Number(c.birthDate.slice(0, 4)) >= jahr));
   const kinderJahre = kinderAlter(kinderListe, jahr, 1);
@@ -254,7 +330,7 @@ export function ipvZug(data, hh, ipvData, youngAdultsCount, orientierung) {
   const me = Math.max(0, einkommenJahr(f, SAEULE_3A.voll) + zgWeitereEinkuenfte(f)
     + p.vermoegenAnteil * zgReinvermoegen(f) - p.kinderabzug * kinderZahl);
   const personen = ['e', ...kinderJahre.map(() => 'k')];
-  const r = ipvZugRechnen({ personen, me });
+  const r = ipvZugRechnen({ personen, me, werte: p });
 
   // Keine Prämie im Modell und kein Deckel — begründet in KEIN_PRAEMIENDECKEL.ZG.
   void KEIN_PRAEMIENDECKEL.ZG;
@@ -275,15 +351,17 @@ export function ipvZug(data, hh, ipvData, youngAdultsCount, orientierung) {
   if (r.grund) {
     // Kein oder zu kleiner Anspruch — aber nur als Aussage, wenn auch die Untergrenze des
     // amtlichen Einkommens nicht reicht (siehe Kopf).
-    const unten = ipvZugRechnen({ personen, me: Math.max(0, me - zgUntergrenzeAbzug(f, kinderJahre)) });
+    const unten = ipvZugRechnen({ personen, me: Math.max(0, me - zgUntergrenzeAbzug(f, kinderJahre, p)), werte: p });
     if (unten.total >= p.mindestbetrag) return orientierung('zgNaeherung');
     return ergebnisOhneAnspruch({
       ...gemeinsam,
       noteKey: r.grund === 'mindestbetrag' ? 'ipv.zgUnterMindestbetrag' : 'ipv.zgKeinAnspruch',
+      // Die Obergrenze wechselt mit dem Jahr und steht darum nicht fest im Text.
+      noteParams: { obergrenze: zahl(p.reduktion.obergrenze) },
     });
   }
   const annual = Math.round(r.total);
-  const maxAnnual = Math.round(ipvZugRechnen({ personen, me: 0 }).total);
+  const maxAnnual = Math.round(ipvZugRechnen({ personen, me: 0, werte: p }).total);
   // Das Gesuch ist Pflicht (§ 11 [1]): statt des Häkchens «Berechtigt» die Überschrift «nur auf
   // Antrag» (`antragNoetig`, Mechanik von GE in PremiumSubsidy.jsx) — Fixrunde 2.
   return ergebnisMitAnspruch({

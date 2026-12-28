@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeAll, beforeEach, afterEach, vi } from 'vitest';
-import { IPV_ZG, ipvZugRechnen, zgReduktionsfaktor, zgReinvermoegen, zgUntergrenzeAbzug, zgWeitereEinkuenfte } from '../ipvZug.js';
+import { IPV_ZG, IPV_ZG_2027, IPV_ZG_JAHRE, zgWerte, ipvZugRechnen, zgReduktionsfaktor, zgReinvermoegen, zgUntergrenzeAbzug, zgWeitereEinkuenfte } from '../ipvZug.js';
 import { SAEULE_3A, KEIN_PRAEMIENDECKEL } from '../kantonsModell.js';
 import { calculateIPV, preloadPLZ, CANTONAL_IPV, IPV_MODULE } from '../cantonalData.js';
 import { ipvAbzug } from '../../data/ipvAbzug.js';
@@ -27,7 +27,7 @@ describe('K31 ZG: die Zahlen 2026, wörtlich aus den Quellen', () => {
   });
   it('[3]/[4]: Selbstbehalt 8 %, Kürzung ab 70 000 um 0,5 % je 100, Obergrenze 89 900 — für alle', () => {
     expect(IPV_ZG.selbstbehalt).toBe(0.08);
-    expect(IPV_ZG.reduktion).toEqual({ ab: 70000, obergrenze: 89900, jeHundert: 0.005 });
+    expect(IPV_ZG.reduktion).toEqual({ ab: 70000, obergrenze: 89900, jeHundert: 0.005, nachkommastellen: null });
   });
   it('[4] Ziff. 1.6: Kinder mind. 80 % · [2] § 1: 10 % Reinvermögen, Kinderabzug 8 500 · [3]: unter 50 keine Auszahlung', () => {
     expect(IPV_ZG.mindestanteilKind).toBe(0.8);
@@ -135,6 +135,83 @@ describe('K31 ZG: Rechnung 2026', () => {
   it('Reinvermögen = erfasste Posten − Kreditkarte − Darlehen', () => {
     expect(zgReinvermoegen({ savingsAccount: 50000, loans: 20000, creditCardBalance: 1000 })).toBe(29000);
     expect(zgReinvermoegen({ savingsAccount: 1000, loans: 5000 })).toBe(0);
+  });
+});
+
+// Werte 2027 (gelesen 28.12.2026): [9] RRB 10.11.2026 · [10] Amtsblatt 03.12.2026, RS-ZG15-0000000202 ·
+// [11] Broschüre 2027 (23.12.2026) · [12] Wegleitung zur Steuererklärung 2025, S. 32/33, 37, 38.
+describe('K31 ZG: Werte und Regel 2027', () => {
+  const w = { werte: IPV_ZG_2027 };
+  it('[10] Richtprämien, 8 %, Kinderabzug 8 500, Mindestbetrag 50, Kinder 80 %, Grenze 70 000 / 99 900', () => {
+    expect(IPV_ZG_2027).toMatchObject({
+      jahr: 2027, basisjahrAbstand: 2, richtpraemie: { e: 5202.00, j: 3591.60, k: 1286.40 },
+      selbstbehalt: 0.08, kinderabzug: 8500, mindestbetrag: 50, mindestanteilKind: 0.8, vermoegenAnteil: 0.10,
+      reduktion: { ab: 70000, obergrenze: 99900, jeHundert: 1 / 300, nachkommastellen: 3 },
+      frist: { monatTag: '04-30', verspaetetBis: '09-30' },
+    });
+  });
+  it('[12] Steuerperiode 2025: Versicherungsabzug 3 500 / 5 300 / 1 100, Drittbetreuung 25 400, Berufskosten unverändert', () => {
+    expect(IPV_ZG_2027.versicherungsabzug).toEqual({ alleinstehend: 3500, ohneBeitraege: 5300, jeKind: 1100 });
+    expect(IPV_ZG_2027.drittbetreuung).toEqual({ jeKind: 25400, unterAlter: 14 });
+    expect(IPV_ZG_2027.berufskosten).toEqual(IPV_ZG.berufskosten);
+    expect(zgUntergrenzeAbzug({ monthlyIncome: 5000 }, [], IPV_ZG_2027)).toBe(2000 + 9200 + 3500);
+    expect(zgUntergrenzeAbzug({ childcare: 3000 }, [5, 16], IPV_ZG_2027)).toBe(5300 + 2200 + 25400);
+  });
+  it('Jahrestabelle: 2026 und 2027, sonst nichts', () => {
+    expect(IPV_ZG_JAHRE).toEqual({ 2026: IPV_ZG, 2027: IPV_ZG_2027 });
+    expect(zgWerte(2025)).toBe(null);
+    expect(zgWerte(2028)).toBe(null);
+  });
+  it('[9] Ziff. 1.5: 1/3 % je angefangene 100, Faktor auf drei Stellen, Ende über 99 900', () => {
+    const f = (me) => zgReduktionsfaktor(me, IPV_ZG_2027);
+    expect(f(70000)).toBe(1);
+    expect(f(70001)).toBe(0.997); // 1 − 0.00333 = 0.99667
+    expect(f(70100)).toBe(0.997);
+    expect(f(70200)).toBe(0.993); // 0.99333
+    expect(f(70300)).toBe(0.99);
+    expect(f(85000)).toBe(0.5);
+    expect(f(89901)).toBe(0.333); // 90 000 → 1/3; 2026 schon null
+    expect(f(99900)).toBe(0.003); // 0.00333
+    expect(f(99901)).toBe(0);
+  });
+  it('2026 bleibt bei 0,5 % ohne diese Rundung und bei 89 900', () => {
+    expect(zgReduktionsfaktor(85000)).toBeCloseTo(0.25, 12);
+    expect(zgReduktionsfaktor(89901)).toBe(0);
+  });
+  it('Handrechnung: Einzelperson 30 000 → 2 802; Nullpunkt 65 025, mit einem Kind 81 105', () => {
+    expect(ipvZugRechnen({ personen: ['e'], me: 30000, ...w }).total).toBeCloseTo(2802, 9);
+    expect(ipvZugRechnen({ personen: ['e'], me: 65025, ...w })).toMatchObject({ total: 0, grund: 'ueberGrenze' });
+    expect(ipvZugRechnen({ personen: ['e', 'k'], me: 0, ...w }).nullpunkt).toBeCloseTo(81105, 6);
+  });
+  it('gekürzt: 1 Erw. + 2 Kinder, 85 000 → (7 774.80 − 6 800) × 0.5 = 487.40; ohne Mindestgarantie', () => {
+    const r = ipvZugRechnen({ personen: ['e', 'k', 'k'], me: 85000, ...w });
+    expect(r).toMatchObject({ faktor: 0.5, mindestgarantie: 0 });
+    expect(r.total).toBeCloseTo(487.40, 9);
+  });
+  it('neu über 89 900: 1 Erw. + 3 Kinder, 95 000 → (9 061.20 − 7 600) × 0.167 = 244.02; 2026 null', () => {
+    expect(ipvZugRechnen({ personen: ['e', 'k', 'k', 'k'], me: 95000, ...w }).total).toBeCloseTo(244.02, 9);
+    expect(ipvZugRechnen({ personen: ['e', 'k', 'k', 'k'], me: 95000 }).total).toBe(0);
+  });
+  it('[12] S. 34 Nebenerwerb: eigene Pauschale 20 % (800–2 400) neben dem Hauptlohn, nur Datensatz 2027', () => {
+    const f = { monthlyIncome: 5650, sideIncome: 1000 };
+    // 3 % von 67 800 = 2 034; 20 % von 12 000 = 2 400
+    expect(zgUntergrenzeAbzug(f, [], IPV_ZG_2027)).toBeCloseTo(2034 + 2400 + 9200 + 3500, 9);
+    expect(zgUntergrenzeAbzug(f, [])).toBeCloseTo(0.03 * 79800 + 9200 + 3000, 9);
+    // kleiner Nebenverdienst: höchstens der Nebenverdienst selbst (600); nur Nebenerwerb wie bisher
+    expect(zgUntergrenzeAbzug({ monthlyIncome: 5000, sideIncome: 50 }, [], IPV_ZG_2027)).toBe(2000 + 600 + 9200 + 3500);
+    expect(zgUntergrenzeAbzug({ sideIncome: 125 }, [], IPV_ZG_2027)).toBe(1500 + 9200 + 3500);
+  });
+  it('Mindestgarantie greift: 1 Erw. + 1 Kind, 70 000 → 888.40 ordentlich, 1 029.12 garantiert; ab 70 001 nicht mehr', () => {
+    const r = ipvZugRechnen({ personen: ['e', 'k'], me: 70000, ...w });
+    expect(r.ordentlich).toBeCloseTo(888.40, 9);
+    expect(r.total).toBeCloseTo(1029.12, 9);
+    expect(ipvZugRechnen({ personen: ['e', 'k'], me: 70001, ...w }).total).toBeCloseTo(885.66, 9);
+  });
+  it('Mindestgarantie 80 %: 1 Erw. + 2 Kinder, 70 000 → 2 174.80 ordentlich gegen 2 058.24', () => {
+    const r = ipvZugRechnen({ personen: ['e', 'k', 'k'], me: 70000, ...w });
+    expect(r.ordentlich).toBeCloseTo(2174.80, 9);
+    expect(r.mindestgarantie).toBeCloseTo(2058.24, 9);
+    expect(r.total).toBeCloseTo(2174.80, 9);
   });
 });
 
@@ -288,8 +365,49 @@ describe('K31 calculateIPV für ZG (App-Angaben → Modell)', () => {
     expect(calculateIPV(person({ monthlyIncome: -100 }))).toMatchObject({ offen: 'einkommenNegativ' });
   });
 
-  it('ab 2027 keine Zahl mehr', () => {
-    vi.setSystemTime(new Date('2027-01-01T12:00:00'));
+  it('🛑 31.12.2026 rechnet mit 2026, 01.01.2027 mit 2027', () => {
+    vi.setSystemTime(new Date('2026-12-31T23:59:00'));
+    expect(calculateIPV(person({ monthlyIncome: 2500 }))).toMatchObject({ jahr: 2026, basisjahr: 2024, annual: 2585, maxAnnual: 4985, noteKey: 'ipv.zgFristVorbei' });
+    vi.setSystemTime(new Date('2027-01-01T00:01:00'));
+    expect(calculateIPV(person({ monthlyIncome: 2500 }))).toMatchObject({ belegt: true, jahr: 2027, basisjahr: 2025, annual: 2802, maxAnnual: 5202, noteKey: 'ipv.zgFristLaeuft', noteParams: { jahr: 2027, folgejahr: 2028 } });
+  });
+
+  it('2027: Verdikt auf der Untergrenze mit den Steuerwerten 2025, Obergrenze des Jahres im Satz', () => {
+    // 6 700 × 12 = 80 400 − 2 412 − 9 200 − 3 500 = 65 288 → 8 % = 5 223.04 > 5 202
+    expect(calculateIPV(person({ monthlyIncome: 6700 }))).toMatchObject({ noteKey: 'ipv.zgKeinAnspruch', noteParams: { obergrenze: '89’900' } });
+    vi.setSystemTime(new Date('2027-02-01T12:00:00'));
+    expect(calculateIPV(person({ monthlyIncome: 6700 }))).toMatchObject({ eligible: false, noteKey: 'ipv.zgKeinAnspruch', noteParams: { obergrenze: '99’900' } });
+    // 6 500: 78 000 − 2 340 − 12 700 = 62 960 → 165.20 ≥ 50 → 2027 kein Verdikt mehr
+    expect(calculateIPV(person({ monthlyIncome: 6500 }))).toMatchObject({ offen: 'zgNaeherung' });
+  });
+
+  it('2027: Haupt- und Nebenerwerb knapp über der Grenze — kein vorschnelles «kein Anspruch»', () => {
+    vi.setSystemTime(new Date('2027-02-01T12:00:00'));
+    // 79 800 − 17 134 = 62 666 → 5 202 − 5 013.28 = 188.72 ≥ 50
+    expect(calculateIPV(person({ monthlyIncome: 5650, finanzen: { sideIncome: 1000 } }))).toMatchObject({ offen: 'zgNaeherung' });
+  });
+
+  it('2027: Jahrgänge [11] — 2001 ist erwachsen, 2002 nicht; Kinder 2009 bis 2026', () => {
+    vi.setSystemTime(new Date('2027-02-01T12:00:00'));
+    expect(calculateIPV(person({ monthlyIncome: 2500, dob: '2001-12-31' })).belegt).toBe(true);
+    expect(calculateIPV(person({ monthlyIncome: 2500, dob: '2002-01-01' }))).toMatchObject({ offen: 'alter' });
+    const kind = (birthDate) => calculateIPV(person({ monthlyIncome: 2500, children: [{ birthDate }] }));
+    expect(kind('2008-12-31')).toMatchObject({ offen: 'haushalt' });
+    // 30 000 − 8 500 = 21 500 → 6 488.40 − 1 720 = 4 768.40
+    expect(kind('2009-01-01').annual).toBe(4768);
+    expect(kind('2026-12-31').annual).toBe(4768);
+    expect(kind('2027-01-01').annual).toBe(2802);
+  });
+
+  it('2027: nach dem 30. April der Satz zur verpassten Frist', () => {
+    vi.setSystemTime(new Date('2027-04-30T18:00:00'));
+    expect(calculateIPV(person({ monthlyIncome: 2500 }))).toMatchObject({ noteKey: 'ipv.zgFristLaeuft' });
+    vi.setSystemTime(new Date('2027-05-01T08:00:00'));
+    expect(calculateIPV(person({ monthlyIncome: 2500 }))).toMatchObject({ noteKey: 'ipv.zgFristVorbei', noteParams: { jahr: 2027, folgejahr: 2028 } });
+  });
+
+  it('ab 2028 keine Zahl mehr', () => {
+    vi.setSystemTime(new Date('2028-01-01T12:00:00'));
     expect(calculateIPV(person({ monthlyIncome: 2500 }))).toMatchObject({ belegt: false, amount: null, offen: 'jahr' });
   });
 });

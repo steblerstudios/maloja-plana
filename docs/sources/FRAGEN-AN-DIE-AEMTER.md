@@ -759,6 +759,8 @@ Abs. 2 IPVG «mindestens die Hälfte der für sie massgebenden Prämie». Worauf
 **Frage 5 — Beschluss 2026:** Der Beschluss mit den Parametern 2026 liegt uns nicht vor (akzug.ch
 führt die Kurzfassungen 2023–2025, für 2026 nicht; zg.ch zeigt noch 2025). Gilt Ziff. 1.5 für 2026
 unverändert — eine Grenze für alle, ohne eigene Grenzen für Einzelpersonen? Wo ist er veröffentlicht?
+⟨beantwortet 28.12.2026: Amtsblatt 04.12.2025, RS-ZG15-0000000156, und für 2027 Amtsblatt 03.12.2026,
+RS-ZG15-0000000202 (amtsblattportal.ch) — je eine Grenze für alle⟩
 
 **Frage 6 — der Satz in der Broschüre:** «Die Grenzwerte … fallen bei Einzelpersonen und gewissen
 Haushalten mit nur einer erwachsenen Person tiefer aus.» Ist damit gemeint, dass die Formel bei ihnen
