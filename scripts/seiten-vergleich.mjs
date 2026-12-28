@@ -35,6 +35,12 @@ const A = {
   kita: lies('kita_abzug'),
   alimente: lies('alimente'),
   feiertage: lies('feiertage'),
+  // Behörden (10.12.2026, Konzept Aufenthalt G4): nicht aus dem Atlas-Ordner, sondern hier erhoben; Herkunft in
+  // scripts/daten/kantonsatlas/_HERKUNFT.md. Nur auf /kantonsatlas/ (nurAtlas), /kantone-im-vergleich/ bleibt gleich.
+  auslaender: lies('auslaenderanteil'),
+  niederlassung: lies('niederlassung_c'),
+  einbuergerung: lies('einbuergerungen'),
+  ausweisF: lies('ausweis_f_arbeit'),
 };
 export { A as ATLAS_DATEN };
 
@@ -79,6 +85,15 @@ export const EBENEN = {
   // verschieden (`jahr`), VD nicht gesichert (`sicher: false`, Befund B1) — beides steht in der Tabelle.
   alimente: { titel: 'Alimentenbevorschussung', einheit: 'Fr. im Monat je Kind, höchstens', kurz: 'Höchster Vorschuss',
     wert: (k) => A.alimente[k].chf, ch: null, fmt: fr, quelle: 'alimente', nurAtlas: true }, // Quellen je Kanton nur auf /kantonsatlas/
+  // Behörden (10.12.2026). Anteile ohne Wertung: eine hohe Zahl ist weder gut noch schlecht.
+  auslaender: { titel: 'Ausländische Wohnbevölkerung', einheit: '% der ständigen Wohnbevölkerung, Ende 2025', kurz: 'ohne Schweizer Pass',
+    wert: (k) => A.auslaender[k].q, ch: A.auslaender.CH.q, fmt: (n) => pz(n), quelle: 'bfsStatpop', nurAtlas: true },
+  niederlassung: { titel: 'Niederlassung C', einheit: '% der ständigen ausländischen Wohnbevölkerung', kurz: 'mit Niederlassung C',
+    wert: (k) => A.niederlassung[k].q, ch: A.niederlassung.CH.q, fmt: (n) => pz(n), quelle: 'semAuslaender', nurAtlas: true },
+  einbuergerung: { titel: 'Einbürgerungen', einheit: 'je 100 Personen ohne Schweizer Pass, 2025', kurz: 'Einbürgerungen',
+    wert: (k) => A.einbuergerung[k].q, ch: A.einbuergerung.CH.q, fmt: (n) => Number(n).toFixed(2).replace('.', ','), quelle: 'semEinbuergerung', nurAtlas: true },
+  ausweisF: { titel: 'Ausweis F und Arbeit', einheit: '% der 18- bis 64-Jährigen mit Ausweis F, erwerbstätig', kurz: 'erwerbstätig mit F',
+    wert: (k) => A.ausweisF[k].q, ch: A.ausweisF.CH.q, fmt: (n) => pz(n), quelle: 'semAsyl', nurAtlas: true },
 };
 
 // Stand und wichtigster Vorbehalt je Zahl, für die Punktstreifen, die zuerst
@@ -295,6 +310,11 @@ export const BLOECKE_VERGLEICH = {
   'TAB:valimente': () => tabelle(['alimente'], { caption: 'Höchster Vorschuss für Kinderalimente je Kind und Monat, in Franken',
     zusatz: (k) => (k === null ? 'Stand und Hinweis'
       : `${A.alimente[k].jahr}${A.alimente[k].einheit ? ` · ${A.alimente[k].einheit}` : ''}${A.alimente[k].sicher === false ? ' · <strong>nicht gesichert</strong>' : ''} [[q:alimente${k}]]`) }),
+  // Behörden (10.12.2026), nur auf /kantonsatlas/.
+  'TAB:vauslaender': () => tabelle(['auslaender'], { caption: 'Anteil der ständigen Wohnbevölkerung ohne Schweizer Pass, Ende 2025' }),
+  'TAB:vniederlassung': () => tabelle(['niederlassung'], { caption: 'Anteil mit Niederlassungsbewilligung C an der ständigen ausländischen Wohnbevölkerung, 31. Oktober 2026' }),
+  'TAB:veinbuergerung': () => tabelle(['einbuergerung'], { caption: 'Einbürgerungen 2025 von Personen mit Wohnsitz in der Schweiz, je 100 Personen der ständigen ausländischen Wohnbevölkerung Ende 2024' }),
+  'TAB:vausweisf': () => tabelle(['ausweisF'], { caption: 'Erwerbstätige 18- bis 64-Jährige mit Ausweis F, 31. Oktober 2026' }),
   'TAB:nebeneinander': nebeneinander,
   'FIG:spraemie': streifenKarte('praemie'),
   'FIG:ssteuer': streifenKarte('steuer'),

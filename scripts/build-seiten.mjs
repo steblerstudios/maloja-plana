@@ -64,6 +64,8 @@ const WERKZEUG_IN_DER_APP = {
   arbeitslosigkeit: 'alv',
   // E3 (16.11.2026): der Ablauf «Pensionierung».
   'ahv-pensionierung': 'pensionierung',
+  // Aufenthalt (10.12.2026): der Ablauf «Aufenthaltsbewilligung verlängern», von dem die übrigen vier abzweigen.
+  aufenthalt: 'bewilligung',
   'kantone-im-vergleich': 'praemien',
   // E-A (Wege durch Maloja, 07.11.2026): dieselben Daten wie Kantone im Vergleich, erste Karte ist die Prämie.
   // Politsystem bleibt bei der Startseite: kein Werkzeug rechnet Politik.
@@ -375,7 +377,7 @@ ${faq}
 ` : ''}
 
 ${istErklaerseite ? `      <div class="karte">
-        <p><strong>${esc(R.karteTitel)}</strong></p>
+        <p><strong>${esc(seite.karteTitel || R.karteTitel)}</strong></p>
         <p>${esc(R.karteText)}</p>
         <p>${R.karteBeta}</p>
         <p><a class="knopf" href="${beispielZiel(seite.pfad)}">${esc(R.karteKnopf)}</a></p>
@@ -602,7 +604,7 @@ const stilHintergrund = `
     .tabelle.zahlen:focus-visible, .tabelle.breit:focus-visible, .tabelle[role="region"]:focus-visible{ outline:2px solid var(--text); outline-offset:2px }
     /* Breite Tabelle: die Kantonsspalte bleibt beim Verschieben stehen. */
     .tabelle.breit th[scope="row"], .tabelle.breit tr > th:first-child{ position:sticky; left:0; background:var(--bg); z-index:1 }
-    @media (max-width:600px){ .zahlen th[scope="row"]{ white-space:normal } }
+    @media (max-width:600px){ .zahlen th[scope="row"], .zahlen th.n{ white-space:normal } }
     /* Kontrastmodus und Druck: Balken nicht nur als Hintergrund. */
     @media (forced-colors:active){ .zahlen td.balken span.b0, .legende span.b0{ background:CanvasText; forced-color-adjust:none } }
     .zahlen td.balken span, .legende span{ -webkit-print-color-adjust:exact; print-color-adjust:exact }
@@ -730,7 +732,8 @@ function zugeklappteBelege(text) {
     const h = teil.match(/^<h2 id="([^"]+)"/);
     if (!h) continue;
     for (const d of teil.matchAll(/<details class="schicht-mehr">([\s\S]*?)<\/details>/g))
-      for (const m of d[1].matchAll(/id="(beleg-[^"]+)"/g)) ziel.set(m[1], h[1]);
+      for (const m of d[1].matchAll(/id="(beleg-[^"]+)"/g))
+          ziel.set(m[1], { id: h[1], aufklapper: (d[1].match(/<summary>([^<,]+)/) || [])[1] || 'Ausführlich lesen' });
   }
   return ziel;
 }
@@ -739,13 +742,15 @@ function quellenListe(quellen, nummer, stellen, zugeklappt = new Map()) {
   return [...quellen].sort((a, b) => nummer.get(a.key) - nummer.get(b.key)).map((q) => {
     const n = nummer.get(q.key);
     const anzahl = stellen.get(q.key);
+    // `kurz` unterscheidet gleich lautende Links in der Linkliste («Stelle 1 zu Kanton Bern», WCAG 2.4.4).
+    const zu = q.kurz ? ` zu ${esc(q.kurz)}` : '';
     const zurueck = 'Zurück zum Text: ' + Array.from({ length: anzahl }, (_, i) =>
       {
         const id = `beleg-${q.key}-${i + 1}`;
         const abschnitt = zugeklappt.get(id);
         return abschnitt
-          ? `<a href="#${abschnitt}" aria-label="Zurück zum Abschnitt mit Stelle ${i + 1}; sie steht unter «Ausführlich lesen»">${anzahl > 1 ? i + 1 : '↩'}</a>`
-          : `<a href="#${id}" aria-label="Zurück zur Stelle ${i + 1} im Text">${anzahl > 1 ? i + 1 : '↩'}</a>`;
+          ? `<a href="#${abschnitt.id}" aria-label="Zurück zum Abschnitt mit Stelle ${i + 1}${zu}; sie steht unter «${abschnitt.aufklapper}»">${anzahl > 1 ? i + 1 : '↩'}</a>`
+          : `<a href="#${id}" aria-label="Zurück zur Stelle ${i + 1}${zu} im Text">${anzahl > 1 ? i + 1 : '↩'}</a>`;
       }).join(' · ');
     const auch = q.auch ? `\n            <p class="q-her">Dazu: <a href="${esc(q.auch.url)}" rel="noopener">${esc(q.auch.text)}</a></p>` : '';
     return `        <li id="quelle-${q.key}">
@@ -791,6 +796,8 @@ const STIL_SCHICHTEN = `
     .formel .glied strong{ display:block; font-family:'Hanken Grotesk','Lexend',sans-serif; color:var(--heidel-text) }
     .formel .op{ font-size:20px; color:var(--leise) }
     .irrtum{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin:0; padding:0; list-style:none }
+    .zwei{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin:0; padding:0; list-style:none }
+    .zwei li{ background:var(--flaeche); border:1px solid var(--rand); border-radius:16px; padding:14px 16px }
     .irrtum li{ background:var(--flaeche); border:1px solid var(--rand); border-radius:16px; padding:14px 16px }
     .irrtum .falsch{ display:block; color:var(--leise); text-decoration:line-through; text-decoration-thickness:1.5px }
     .irrtum .richtig{ display:block; margin-top:6px; font-weight:600 }
@@ -863,7 +870,7 @@ ${seite.abschnitte.map((a) => `          <li><a href="#${a.id}">${esc(a.titel.re
       <div class="schicht-bild">${einsetzen(a.bild || '', werte, bloecke, ctx)}</div>
       <p class="schicht-kurz">${einsetzen(a.kurz, werte, bloecke, ctx)}</p>
       <details class="schicht-mehr">
-        <summary>Ausführlich lesen, mit Ausnahmen und Quellen</summary>${einsetzen(a.html, werte, bloecke, ctx)}
+        <summary>${esc(a.mehr || 'Ausführlich lesen, mit Ausnahmen und Quellen')}</summary>${einsetzen(a.html, werte, bloecke, ctx)}
       </details>${wege ? `
       <nav class="wege" aria-label="Weiter von: ${esc(a.titel.replace(/^\d+\.\s*/, ''))}">${wege}</nav>` : ''}`;
   }).join('\n\n');
@@ -895,7 +902,7 @@ ${inhaltsverzeichnis}
 ${abschnitte}
 
       <div class="karte">
-        <p><strong>${esc(R.karteTitel)}</strong></p>
+        <p><strong>${esc(seite.karteTitel || R.karteTitel)}</strong></p>
         <p>${esc(R.karteText)}</p>
         <p>${R.karteBeta}</p>
         <p><a class="knopf" href="${beispielZiel(seite.pfad)}">${esc(R.karteKnopf)}</a></p>
