@@ -94,7 +94,7 @@ export default {
     // mehrheitlich in Ausbildung war. Die zuständige Amtsstelle informiert die jungen Erwachsenen
     // vorgängig über diese Obliegenheit.» Widerspruch FAQ ↔ StKB: Blocker der Prüfung 09.11.2026.
     // ⟨28.12.2026⟩ Aufgelöst: Art. 5a Abs. 5 ist auf den 01.01.2027 aufgehoben (Version 2479).
-    'Laut Gesundheitsamt wird die Ausbildung elektronisch abgefragt. Einen Nachweis verlangt der Beschluss ab 2027 nicht mehr. Fragen Sie beim Gesundheitsamt nach, wenn für Sie keine Ausbildungszulage bezahlt wird.',
+    'Laut Gesundheitsamt wird die Ausbildung elektronisch abgefragt. Einen eigenen Nachweis verlangt der Beschluss nicht mehr. Fragen Sie beim Gesundheitsamt nach, wenn für Sie keine Ausbildungszulage bezahlt wird.',
     // StKB Art. 6 Abs. 1: bei Quellensteuer das auf ein Jahr umgerechnete Einkommen abzüglich eines
     // Pauschalabzugs; bei nachträglicher ordentlicher Veranlagung gilt diese. Wie Quellenbesteuerte
     // erfasst werden (von Amtes wegen oder auf Antrag), sagen weder StKB noch Merkblatt noch Fragen und

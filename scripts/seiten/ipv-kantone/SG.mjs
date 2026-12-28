@@ -97,7 +97,7 @@ export default {
     // Kantonsregierung festgelegt wird.» [M] Ziff. 4.1: regionale Referenzprämien, Wohnsitz am
     // Jahresanfang massgebend. ⟨28.12.2026⟩ Ab 01.01.2027 [VO] Art. 18a Abs. 3: «günstigste Prämie der ordentlichen
     // obligatorischen Krankenpflegeversicherung mit Unfalleinschluss für diese Altersgruppe und Prämienregion».
-    'Verbilligt wird nicht Ihre tatsächliche Prämie, sondern eine Referenzprämie. Sie entspricht ab 2027 der günstigsten ordentlichen Prämie für Ihre Altersgruppe in der Prämienregion Ihres Wohnorts.',
+    'Verbilligt wird nicht Ihre tatsächliche Prämie, sondern eine Referenzprämie. Sie entspricht der günstigsten ordentlichen Prämie für Ihre Altersgruppe in der Prämienregion Ihres Wohnorts.',
     // [VO] Art. 12bis Abs. 1 und 3 (Brutto-Einkommen, «zu 75 Prozent angerechnet»); [M] Ziff. 3.3.
     'Bei Personen mit Quellensteuer zählt das Bruttoeinkommen, und zwar nur zu einem Teil.',
     // [S] Häufige Fragen «Änderung meiner familiären Verhältnisse»: «Bei Heirat oder Scheidung werden
