@@ -1,5 +1,6 @@
 import React from 'react';
-import { AblaufContainer, AblaufStep, AblaufLink, EreignisFrist, AblaufFooter, ablaufStyles } from './AblaufSchale.jsx';
+import { AblaufContainer, AblaufStep, AblaufLink, EreignisFrist, AblaufFooter, ablaufStyles, ablaufTexte } from './AblaufSchale.jsx';
+import { Beleg, Dauerbalken } from './components/AblaufBilder.jsx';
 import { plusTage } from './utils/fristen.js';
 
 // Pass oder Identitätskarte erneuern — geführter Ablauf, gebaut 25.09.2026 auf Wunsch von Stebler Studios.
@@ -9,6 +10,7 @@ import { plusTage } from './utils/fristen.js';
 
 export const Ausweis = ({ palette, t, onNavigate }) => {
   const s = ablaufStyles(palette);
+  const { absatz, warnung, mehr } = ablaufTexte(palette, t);
   return React.createElement(AblaufContainer, {
     palette, t, onNavigate, ablauf: 'ausweis', icon: 'ereignisAusweis',
     title: t('ausweis.title'),
@@ -23,7 +25,9 @@ export const Ausweis = ({ palette, t, onNavigate }) => {
       onNavigate && React.createElement(AblaufLink, { palette, label: t('ausweis.step5LinkWegzug'), onClick: () => onNavigate('wegzug') })
     ),
     React.createElement(AblaufStep, { palette, title: t('ausweis.step1Title') },
-      React.createElement('p', { style: s.stepText }, t('ausweis.step1Text')),
+      React.createElement(Dauerbalken, { palette, t, ns: 'ausweis', dauern: [10, 5, 2] }),
+      warnung('ausweis.bild.dauerAchtung'),
+      mehr('ausweis.step1Text'),
       onNavigate && React.createElement(AblaufLink, { palette, label: t('ausweis.introLinkBewilligung'), onClick: () => onNavigate('bewilligung') }),
       onNavigate && React.createElement(AblaufLink, { palette, label: t('ausweis.step1LinkTresor'), onClick: () => onNavigate('tresor') })
     ),
@@ -34,7 +38,10 @@ export const Ausweis = ({ palette, t, onNavigate }) => {
       React.createElement('p', { style: s.stepText }, t('ausweis.step3Text'))
     ),
     React.createElement(AblaufStep, { palette, title: t('ausweis.step4Title') },
-      React.createElement('p', { style: s.stepText }, t('ausweis.step4Text')),
+      React.createElement(Beleg, { palette, t, ns: 'ausweis', posten: [['idk', 'betrag'], ['reisepass', 'betrag'], ['beide', 'betrag'], ['notpass', 'betrag']] }),
+      absatz('ausweis.bild.lieferung'),
+      warnung('ausweis.bild.belegAchtung'),
+      mehr('ausweis.step4Text'),
       React.createElement('p', { style: { ...s.stepText, marginTop: '8px' } }, t('ausweis.step4Dringend')),
       React.createElement(EreignisFrist, {
         palette, t, onNavigate, id: 'ausweis-frist', frist: (d) => plusTage(d, 30),

@@ -26,7 +26,7 @@ const worte = (html) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 const finde = (bild, ns) => AUFRUFE.find((a) => a.bild === bild && a.props.ns === ns).props;
 
 describe('Bilder in den Abläufen', () => {
-  it('findet alle Aufrufe', () => { expect(AUFRUFE).toHaveLength(10); });
+  it('findet alle Aufrufe', () => { expect(AUFRUFE).toHaveLength(15); });
 
   for (const { datei, bild, props } of AUFRUFE) {
     it(datei + ' · ' + bild + ': alle Sprachen, hell und dunkel, ohne Rohschlüssel', () => {

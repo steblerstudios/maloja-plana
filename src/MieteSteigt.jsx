@@ -1,5 +1,6 @@
 import React from 'react';
 import { AblaufContainer, AblaufStep, AblaufLink, EreignisFrist, AblaufFooter, ablaufStyles, AblaufWarnung, RechtsText, Vertiefung } from './AblaufSchale.jsx';
+import { Fristenweg, Beleg } from './components/AblaufBilder.jsx';
 import { plusTage } from './utils/fristen.js';
 
 // Die Miete steigt — geführter Ablauf, gebaut 21.11.2026 auf Wunsch von Stebler Studios
@@ -59,15 +60,15 @@ export const MieteSteigt = ({ palette, t, onNavigate }) => {
       })
     ),
     React.createElement(AblaufStep, { palette, title: t('mieteSteigt.step2Title') },
-      kern('mieteSteigt.step2Text'),
+      React.createElement(Beleg, { palette, t, ns: 'mieteSteigt', neutral: true, posten: [['formular', 'ja'], ['grund', 'ja'], ['drohung', 'ja'], ['spaet', 'nein']] }),
       absatz('mieteSteigt.step2Staffel'),
       warnung('mieteSteigt.step2Zahlen'),
-      mehr('mieteSteigt.step2Formular', 'mieteSteigt.step2Zeit', 'mieteSteigt.step2Index'),
+      mehr('mieteSteigt.step2Text', 'mieteSteigt.step2Formular', 'mieteSteigt.step2Zeit', 'mieteSteigt.step2Index'),
       onNavigate && React.createElement(AblaufLink, { palette, label: t('mieteSteigt.step2Link'), onClick: () => onNavigate('tresor', undefined, 'wohnen') })
     ),
     React.createElement(AblaufStep, { palette, title: t('mieteSteigt.step3Title') },
-      kern('mieteSteigt.step3Text'),
-      mehr('mieteSteigt.step3Hinweis', 'mieteSteigt.step3Ausnahmen')
+      React.createElement(Beleg, { palette, t, ns: 'mieteSteigt', titel: 'grenzeTitel', notizKey: 'grenzeNotiz', neutral: true, posten: [['ortsueblich', 'ja'], ['kosten', 'ja'], ['zins', 'offen'], ['teuerung', 'offen'], ['ertrag', 'nein']] }),
+      mehr('mieteSteigt.step3Text', 'mieteSteigt.step3Hinweis', 'mieteSteigt.step3Ausnahmen')
     ),
     React.createElement(AblaufStep, { palette, title: t('mieteSteigt.step4Title') },
       kern('mieteSteigt.step4Text'),
@@ -83,7 +84,10 @@ export const MieteSteigt = ({ palette, t, onNavigate }) => {
       onNavigate && React.createElement(AblaufLink, { palette, label: t('nav.wohnunggekuendigt'), onClick: () => onNavigate('wohnunggekuendigt') })
     ),
     React.createElement(AblaufStep, { palette, title: t('mieteSteigt.step5Title') },
-      kern('mieteSteigt.step5Text')
+      kern('mieteSteigt.bild.kern'),
+      React.createElement(Fristenweg, { palette, t, ns: 'mieteSteigt' }),
+      warnung('mieteSteigt.bild.fristAchtung'),
+      mehr('mieteSteigt.step5Text')
     ),
     React.createElement(AblaufStep, { palette, title: t('mieteSteigt.step6Title') },
       kern('mieteSteigt.step6Text'),

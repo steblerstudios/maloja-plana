@@ -51,7 +51,8 @@ export const Fristenweg = ({ palette, t, ns, halte = 3 }) => {
 };
 
 // ── Beleg ───────────────────────────────────────────────────────────────────
-// `posten`: [[schlüssel, stand]], stand 'ja' (Haken) · 'nein' (Strich) · 'offen' (Welle, kommt darauf an).
+// `posten`: [[schlüssel, stand]], stand 'ja' (Haken) · 'nein' (Strich) · 'offen' (Welle, kommt darauf an)
+// · 'betrag' (Preisliste, ohne Zeichen).
 // `neutral`: Haken ohne Grün, wo «ja» nichts Gutes heisst (Pfändung).
 // Texte je Posten: <schlüssel>, <schlüssel>Wert (das Wort zum Zeichen), <schlüssel>Text.
 const ZEICHEN = {
@@ -67,7 +68,7 @@ export const Beleg = ({ palette, t, ns, posten, titel = 'belegTitel', notizKey =
       key, 'data-posten': key, 'data-stand': stand,
       style: { display: 'flex', alignItems: 'flex-start', gap: space.ms + 'px', padding: space.ms + 'px 0', borderTop: i ? '1px dashed ' + palette.border : 'none' },
     },
-      h('span', { 'aria-hidden': 'true', style: {
+      stand !== 'betrag' && h('span', { 'aria-hidden': 'true', style: {
         flexShrink: 0, width: '24px', height: '24px', boxSizing: 'border-box', borderRadius: radius.full + 'px', display: 'grid', placeItems: 'center',
         border: '1.5px ' + (stand === 'nein' ? 'dashed ' + palette.mid : 'solid ' + (stand === 'ja' ? jaFarbe : palette.mid)), color: stand === 'ja' ? jaFarbe : palette.mid,
       } }, ZEICHEN[stand]()),
