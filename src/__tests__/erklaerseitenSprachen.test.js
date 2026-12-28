@@ -195,6 +195,9 @@ describe('Erklärseiten in fünf Sprachen', () => {
           // «3.01» ist die amtliche Nummer eines AHV-Merkblatts, keine Zahl im
           // Sinn der Regel — und sie steht in der Quellenliste, nicht im Text.
           text = text.split('3.01').join(' ');
+          // Seiten mit festen Sätzen (nur im deutschen Original, 06.12.2026): die sichtbare
+          // Stand-Zeile ist eine benannte Ausnahme wie das Prüfdatum (oeffentlicheSeiten.test.js).
+          if (seite.saetze) text = text.split(`${RAHMEN[sprache.code].saetzeStandLabel}: ${seite.saetze.stand}.`).join(' ');
           for (const muster of verboten) {
             expect(text, `${muster} auf /${sprache.praefix}${seite.pfad}/`).not.toMatch(muster);
           }

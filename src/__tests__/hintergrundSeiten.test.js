@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { zugeklappteIds } from './_schichten.js';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -55,6 +55,9 @@ describe('Hintergrundseiten', () => {
       // Wird das rot, Text gegen die neuen BAG-Zahlen lesen, dann `pruefenBis`
       // und `stand` in scripts/seiten/<pfad>.mjs nachführen.
       expect(seite.pruefenBis).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      // Die echte Uhr: mit der festen Test-Uhr (festeUhr.setup.js, 22.10.2026) schlug dieser Riegel
+      // nie an (aufgefallen 06.12.2026). Das afterEach dort setzt die feste Uhr zurück.
+      vi.useRealTimers();
       const heute = new Date().toISOString().slice(0, 10);
       expect(heute <= seite.pruefenBis,
         `${pfad}: Prüfdatum ${seite.pruefenBis} überschritten — Zahlen und Text gegen das neue Prämienjahr lesen`).toBe(true);
