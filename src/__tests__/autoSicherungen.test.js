@@ -120,11 +120,17 @@ describe('Texte', () => {
     });
   }
 
-  it('die Erklärung sagt die Wahrheit über autoBackup.js: 12 Stunden, fünf Kopien', () => {
+  it('die Erklärung sagt die Wahrheit über autoBackup.js: 12 Stunden, höchstens fünf, Kopie vor dem Zurückholen', () => {
     const src = quelle('../utils/autoBackup.js');
     expect(src).toMatch(/const MAX_BACKUPS = 5;/);
     expect(src).toMatch(/const MIN_BACKUP_INTERVAL_MS = 12 \* 60 \* 60 \* 1000;/);
     expect(de.autoSicherung.erklaerung.sie).toContain('12 Stunden');
-    expect(de.autoSicherung.erklaerung.sie).toContain('fünf neuesten');
+    // Nach dem Zurückholen bleibt die gewählte Sicherung auch dann, wenn sie die älteste ist
+    // (pruneOldBackups): «die fünf neuesten» oder «die letzten 5» wäre falsch, «höchstens» stimmt immer.
+    for (const text of [...fassungen(de.autoSicherung.erklaerung), ...fassungen(de.legal.privacy.backup1)]) {
+      expect(text).toMatch(/[Hh]öchstens (fünf|5)/);
+      expect(text).toMatch(/vor jedem Zurückholen und jedem Import/i);
+      expect(text).not.toMatch(/neuesten|die letzten (5|fünf)/);
+    }
   });
 });
