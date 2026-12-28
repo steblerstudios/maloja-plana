@@ -342,8 +342,10 @@ export const WohnenZuhause = ({ palette, t, wohnen, allData, isDarkMode, onNavig
     type: 'button', className: 'mp-link', onClick: ziel,
     style: { ...linkStil(palette), minHeight: '44px', fontSize: text.sm, padding: 0, textAlign: 'left' },
   }, label + ' ›');
-  const randStueck = (teil, bild, ...inhalt) => h('div', { 'data-rand': teil, style: { display: 'flex', gap: space.sm + 'px', alignItems: 'center', flex: '1 1 220px', minWidth: 0 } },
-    h('div', { 'aria-hidden': 'true', style: { flex: '0 0 auto', display: 'flex' } }, bild), h('div', { style: { minWidth: 0 } }, ...inhalt));
+  // Oben ausgerichtet (Zeichendurchgang 28.11.2026): seit den Fäden sind die Stücke höher, mittig schwebte das Zeichen neben
+  // der Adresse statt neben der Überschrift.
+  const randStueck = (teil, bild, ...inhalt) => h('div', { 'data-rand': teil, style: { display: 'flex', gap: space.sm + 'px', alignItems: 'flex-start', flex: '1 1 220px', minWidth: 0 } },
+    h('div', { 'aria-hidden': 'true', style: { flex: '0 0 auto', display: 'flex', marginTop: '2px' } }, bild), h('div', { style: { minWidth: 0 } }, ...inhalt));
   const randZahl = (s) => h('div', { style: { fontSize: text.lg, fontWeight: weight.semi, color: palette.text } }, s);
   const dauer = calcDuration(w.moveInDate, t);
   const hausrat = v.householdInsurance === 'yes' || v.householdInsurance === 'no';
@@ -379,7 +381,8 @@ export const WohnenZuhause = ({ palette, t, wohnen, allData, isDarkMode, onNavig
       (v.householdInsurance === 'yes' || v.liabilityInsurance === 'yes') && h('div', { style: satz },
         [t('wohnenKopf.versichert'), praemien.length > 0 && praemien.join(' + ') + ' ' + t('wohnenKopf.imJahr')].filter(Boolean).join(' · ')),
       weg(t('chapters.versicherungen.title'), () => onNavigate('chapter', CHAPTER_KEYS.indexOf('versicherungen')))),
-    (w.landlord || angaben) && randStueck('vermieterschaft', h(Icon, { name: 'phone', size: 36, color: palette.text }),
+    // Zeichendurchgang 28.11.2026: die Vermieterschaft ist eine Person («contacts»); «Anrufen ›» trägt die Handlung (vorher «phone»).
+    (w.landlord || angaben) && randStueck('vermieterschaft', h(Icon, { name: 'contacts', size: 36, color: palette.text }),
       randZahl(w.landlord || t('wohnenKopf.vermieterschaft')),
       (telefon || !w.landlord) && h('div', { style: satz }, telefon || t('wohnenKopf.nochLeer')),
       h('div', { style: { display: 'flex', gap: space.md + 'px', flexWrap: 'wrap' } },
