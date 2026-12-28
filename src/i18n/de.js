@@ -8046,6 +8046,8 @@ export default {
     placeholder: 'Werkzeuge und Kapitel durchsuchen…',
     emptyTitle: 'Keine Treffer',
     empty: { sie: 'Nichts gefunden für «{query}». Versuchen Sie einen anderen Begriff.', du: 'Nichts gefunden für «{query}». Versuch einen anderen Begriff.' },
+    trefferEins: '1 Treffer',
+    trefferViele: '{n} Treffer',
     toolsTitle: 'Werkzeuge',
     chaptersTitle: 'Kapitel',
   },

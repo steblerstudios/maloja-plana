@@ -187,7 +187,7 @@ const syncBudgetFromChapters = (data) => {
   return budget;
 };
 
-// `wohnen` (optional, 11.11.2026): `{ ueberDrittel }` aus der einen Wohnkosten-Rechnung (data/wohnkosten.js),
+// `wohnen` (optional, 11.11.2026): `{ ueberDrittel }` aus der einen Wohnkosten-Rechnung (bereiche/wohnen/rechnung.js),
 // vom Budget-Bildschirm mitgegeben. Ohne Angabe kein Wohn-Hinweis — keine eigene Schwelle hier.
 export const calculateMonthlyBudget = (data, t, wohnen) => {
   const budget = syncBudgetFromChapters(data);
@@ -208,7 +208,7 @@ export const calculateMonthlyBudget = (data, t, wohnen) => {
 const getBudgetRecommendations = (budget, t, wohnen) => {
   const recommendations = [];
 
-  // Wohnkosten: dieselbe Regel wie Kapitel Wohnen, Mietzins und Drittel-Haus (data/wohnkosten.js) —
+  // Wohnkosten: dieselbe Regel wie Kapitel Wohnen, Mietzins und Drittel-Haus (bereiche/wohnen/rechnung.js) —
   // mehr als ein Drittel der eigenen Einnahmen, mit Partner/in kein Urteil. Bis 11.11.2026 stand hier eine
   // vierte Regel: nur die Miete ÷ Haushaltseinkommen, Schwelle 40 %.
   if (wohnen?.ueberDrittel) {

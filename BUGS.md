@@ -75,8 +75,8 @@ B-12 eigene Fehlermeldung am Merk-Knopf · B-17 `vr.zukunftIkAktiv` nennt IK-Roh
 Text nennen, (b) Vorbezug ab 62 für Frauen der Übergangsgeneration (D10). B-11: geschriebene Dateien bleiben bei Abbruch unsichtbar in
 IndexedDB liegen.
 
-Nicht als Bug geführt: die automatischen Sicherungen (`autoBackup.js`) werden angelegt, lassen
-sich in der App aber nicht zurückholen — fehlende Funktion, gehört in die Bau-Liste.
+~~Nicht als Bug geführt: die automatischen Sicherungen (`autoBackup.js`) lassen sich in der App nicht zurückholen.~~
+Seit PR #934 und #943 gebaut: «Automatische Sicherungen» auf der Seite «Sicherung» (`components/AutoSicherungen.jsx`).
 
 ## Geprüft — kein offener Bug (2026-07-08)
 

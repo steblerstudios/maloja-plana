@@ -20,6 +20,7 @@ export const AutoSicherungen = ({ palette, t, lang }) => {
   const [status, setStatus] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
   const abbrechenKnopf = useRef(null);
+  const ausloeser = useRef(null);
 
   useEffect(() => {
     let aktiv = true;
@@ -27,7 +28,14 @@ export const AutoSicherungen = ({ palette, t, lang }) => {
     return () => { aktiv = false; };
   }, []);
 
-  useEffect(() => { if (wartend) abbrechenKnopf.current?.focus(); }, [wartend]);
+  // Rückfrage offen: Fokus auf «Abbrechen». Rückfrage zu (abgebrochen oder gescheitert): zurück auf den Knopf,
+  // der sie geöffnet hat, sonst fiele der Fokus an den Seitenanfang. Nach Erfolg lädt die Seite neu.
+  useEffect(() => {
+    if (wartend) { abbrechenKnopf.current?.focus(); return; }
+    if (laeuft || !ausloeser.current) return;
+    ausloeser.current.focus();
+    ausloeser.current = null;
+  }, [wartend, laeuft]);
 
   const zurueckholen = async () => {
     const id = wartend;
@@ -68,7 +76,7 @@ export const AutoSicherungen = ({ palette, t, lang }) => {
           React.createElement('span', { style: { color: palette.mid } }, ' · ' + (s.sizeKB < 1 ? '< 1' : s.sizeKB) + ' KB')
         ),
         React.createElement('button', {
-          onClick: () => { setStatus(null); setWartend(s.id); },
+          onClick: (e) => { ausloeser.current = e.currentTarget; setStatus(null); setWartend(s.id); },
           disabled: laeuft,
           style: { ...knopfStil(palette, 'neben'), minHeight: '44px', flexShrink: 0 },
         }, t('autoSicherung.zurueckholen'))

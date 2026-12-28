@@ -38,7 +38,7 @@ export const BudgetSync = ({ palette, t, data, isDarkMode, _onUpdate, onImport }
   // Export-Vorschau (K20): erst zeigen, was im Budget-Bericht steht, dann herunterladen.
   const [berichtVorschau, setBerichtVorschau] = useState(false);
 
-  // Wohnkosten aus der einen Rechnung (data/wohnkosten.js): Drittel-Haus in der Gruppe «Wohnen» und der
+  // Wohnkosten aus der einen Rechnung (bereiche/wohnen/rechnung.js): Drittel-Haus in der Gruppe «Wohnen» und der
   // Wohn-Hinweis unten folgen derselben Regel wie Kapitel Wohnen und Mietzins (11.11.2026).
   const wohn = useMemo(() => wohnkostenRechnung(data?.wohnen, data), [data]);
   useEffect(() => {

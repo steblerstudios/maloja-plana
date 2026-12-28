@@ -5158,6 +5158,8 @@ export default {
     placeholder: 'Rechercher outils et chapitres…',
     emptyTitle: 'Aucun résultat',
     empty: { sie: 'Rien trouvé pour « {query} ». Essayez un autre terme.', du: 'Rien trouvé pour « {query} ». Essaie un autre terme.' },
+    trefferEins: '1 résultat',
+    trefferViele: '{n} résultats',
     toolsTitle: 'Outils',
     chaptersTitle: 'Chapitres',
   },

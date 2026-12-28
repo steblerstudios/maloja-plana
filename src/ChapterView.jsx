@@ -8,6 +8,7 @@ import {
 } from './validationUtils.js';
 import { Icon, hinweisZeichen, aufklappZeichen } from './IconSystem.jsx';
 import { runtimeEventBus } from './runtime/singleton.ts';
+import { sprungArt } from './utils/bewegung.js';
 import { text, weight, leading, space, radius, fontFamily, fontFamilyDisplay, duration, ease, visuallyHiddenStyle } from './config/tokens.js';
 import { knopfStil, linkStil, auswahlStil, KNOPF_RADIUS } from './components/PrimaryButton.jsx';
 import { PageTitle, PanelTitle } from './components/Heading.jsx';
@@ -101,7 +102,7 @@ export const ERWACHSENE_HINZUFUEGEN_ID = 'hh-add-adult';
 export function zurErwachsenenErfassung(doc = typeof document !== 'undefined' ? document : null) {
   const knopf = doc && doc.getElementById(ERWACHSENE_HINZUFUEGEN_ID);
   if (!knopf) return false;
-  if (typeof knopf.scrollIntoView === 'function') knopf.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  if (typeof knopf.scrollIntoView === 'function') knopf.scrollIntoView({ block: 'center', behavior: sprungArt() });
   if (typeof knopf.focus === 'function') knopf.focus({ preventScroll: true });
   return true;
 }

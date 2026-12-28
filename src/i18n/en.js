@@ -5224,6 +5224,8 @@ export default {
     placeholder: 'Search tools and chapters…',
     emptyTitle: 'No matches',
     empty: 'Nothing found for “{query}”. Try a different term.',
+    trefferEins: '1 match',
+    trefferViele: '{n} matches',
     toolsTitle: 'Tools',
     chaptersTitle: 'Chapters',
   },

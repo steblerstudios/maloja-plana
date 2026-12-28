@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { sprungArt } from './utils/bewegung.js';
 import { inDays } from './utils/helpers.js';
 import { PageTitle, PanelTitle } from './components/Heading.jsx';
 import { Icon, hinweisZeichen, aufklappZeichen } from './IconSystem.jsx';
@@ -509,7 +510,7 @@ export const CalendarReminders = ({ palette, t, data, onNavigate, beispiel, reit
           const [j, m] = naechst.datum.split('-').map(Number);
           setCalYear(j); setCalMonth(m - 1); setSelDate(naechst.datum);
           const el = leisteRef.current;
-          if (el && el.scrollIntoView) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          if (el && el.scrollIntoView) el.scrollIntoView({ block: 'center', behavior: sprungArt() });
         },
       }, t('calendar.wasJetzt') + ' ›')
     ),
@@ -892,7 +893,7 @@ export const CalendarReminders = ({ palette, t, data, onNavigate, beispiel, reit
           onClick: () => {
             const an = verteilen === m.id ? null : m.id;
             setVerteilen(an);
-            if (an && leisteRef.current && leisteRef.current.scrollIntoView) leisteRef.current.scrollIntoView({ block: 'center', behavior: 'smooth' });
+            if (an && leisteRef.current && leisteRef.current.scrollIntoView) leisteRef.current.scrollIntoView({ block: 'center', behavior: sprungArt() });
           },
         }, t('calendar.aufTagLegen'))
       ))
