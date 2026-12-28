@@ -264,6 +264,7 @@ function isAnredeObject(v) {
 // uneinheitlich oder unbelegt sind (tscherner, dir, leger, …), und gepaeck.intro
 // (steht in rm auf Französisch). Anredefreie rm-Texte stehen wie im Notfallpass-Block
 // als { sie, du } mit gleichem Text, nicht in ANREDEFREI.
+// 28.12.2026: auch die letzten 16 nachgezogen (provisorisch), die Liste ist leer.
 // en ist bewusst nicht dabei: «you» kennt keine Sie/Du-Unterscheidung.
 //
 // ANREDEFREI: Schlüssel, die in einer Sprache belegt KEINE Anrede tragen und deshalb

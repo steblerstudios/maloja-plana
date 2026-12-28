@@ -12,8 +12,8 @@ describe('C · Sprache', () => {
     expect(it_.schulden.verlustschein.rolle.schulde).toBe('Devo del denaro');
     expect(it_.schulden.verlustschein.rolle.geschuldet).toBe('Mi devono del denaro');
   });
-  it('de/rm Betreibung: «Schuld» statt «Forderung»', () => {
-    for (const l of [de, rm]) {
+  it('de Betreibung: «Schuld» statt «Forderung»', () => {
+    for (const l of [de]) {
       const b = l.schulden.betreibung;
       expect(b.verbindenKeine).toBe('Keine Schuld');
       expect(b.keineVerbindung).toBe('Die verbundene Schuld gibt es nicht mehr.');
@@ -21,6 +21,9 @@ describe('C · Sprache', () => {
       expect(b.verbinden).toBe('Verbunden mit');
       expect(JSON.stringify(b)).not.toContain('Forderung');
     }
+    // rm ist seit 28.12.2026 provisorisch übersetzt (vorher deutscher Rückfall).
+    expect(rm.schulden.betreibung.verbindenKeine).toBe('Nagin debit');
+    expect(rm.schulden.betreibung.verbundenMit).toContain('{name}');
   });
   it('it: Lei gross, ufficio d’esecuzione, chiusura del procedimento', () => {
     const v = it_.schulden.verlustschein, a = it_.schulden.betreibung.auszugRegel;

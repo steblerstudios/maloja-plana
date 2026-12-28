@@ -14,7 +14,7 @@ const schritt2 = (lang) => {
 
 const ERWARTET = {
   de: [/SchKG Art\. 74 Abs\. 2/g, /SchKG Art\. 82\)/g, /SchKG Art\. 83 Abs\. 2/g, /SchKG Art\. 88 Abs\. 1/g],
-  rm: [/SchKG Art\. 74 Abs\. 2/g, /SchKG Art\. 82\)/g, /SchKG Art\. 83 Abs\. 2/g, /SchKG Art\. 88 Abs\. 1/g],
+  rm: [/SchKG art\. 74 al\. 2/g, /SchKG art\. 82\)/g, /SchKG art\. 83 al\. 2/g, /SchKG art\. 88 al\. 1/g],
   fr: [/LP art\. 74 al\. 2/g, /LP art\. 82\)/g, /LP art\. 83 al\. 2/g, /LP art\. 88 al\. 1/g],
   it: [/LEF art\. 74 cpv\. 2/g, /LEF art\. 82\)/g, /LEF art\. 83 cpv\. 2/g, /LEF art\. 88 cpv\. 1/g],
   en: [/SchKG Art\. 74 para\. 2/g, /SchKG Art\. 82\)/g, /SchKG Art\. 83 para\. 2/g, /SchKG Art\. 88 para\. 1/g],

@@ -28,7 +28,7 @@ describe('Restprämienübernahme ZH: Texte belegt', () => {
     it(`${lang}: Text in allen Formen, Quellenzeile mit Merkblatt und Handbuch`, () => {
       for (const s of blaetter(d.nichtbezug.zhRestpraemie)) {
         expect(typeof s).toBe('string');
-        expect(s).toMatch(/Zürich|Zurich|Zurigo/);
+        expect(s).toMatch(/Zürich|Zurich|Zurigo|Turitg/);
       }
       const b = zerlegeBelege(d.nichtbezug.zhRestpraemieQuelle);
       expect(b, 'Quellenzeile in Belege-Form').not.toBeNull();
@@ -39,7 +39,7 @@ describe('Restprämienübernahme ZH: Texte belegt', () => {
       expect(ziele).toContain('Ordnr=832.1');
       for (const s of blaetter(d.nichtbezug.zhRestpraemieRueckwirkend)) {
         expect(typeof s).toBe('string');
-        expect(s).toMatch(/2|zwei|two|deux|due/);
+        expect(s).toMatch(/2|zwei|two|deux|due|dus/);
       }
       // Fachprüfung 19.11.2026: Rückforderung nach SHG §§ 26–30 belegt, alle Teile in jeder Sprache.
       expect(ziele).toContain('Ordnr=851.1');
