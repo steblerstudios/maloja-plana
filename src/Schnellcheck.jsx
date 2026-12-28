@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { einnahmenErfasst } from './utils/unterstuetzungseinheit.js';
 import { PageTitle } from './components/Heading.jsx';
 import { calculateSozialhilfe, getCantonName, getHouseholdInfo, ladeIPVModelle } from './config/cantonalData.js';
-import { wegeAusProbe, leistungsKompass } from './data/anspruchWege.js';
+import { wegeAusProbe, leistungsKompass, textOhneWeg } from './data/anspruchWege.js';
 import { Icon } from './IconSystem.jsx';
 import { LeistungsKompass } from './components/LeistungsKompass.jsx';
 import { Pegel } from './components/Pegel.jsx';
@@ -272,7 +272,7 @@ export const Schnellcheck = ({ palette, t, data, onNavigate, onProbeChange }) =>
               React.createElement('div', { style: { marginTop: space.md + 'px' } }, benefits.map(benefitRow))
             )
           : React.createElement('div', { style: { ...s.section, color: palette.mid, fontSize: text.sm, lineHeight: leading.relaxed } },
-              canton ? t('wasStehtMirZu.ergebnisKeiner') : t('schnellcheck.noResultNoCanton'))
+              canton ? textOhneWeg(probe, t) : t('schnellcheck.noResultNoCanton'))
         )
       : React.createElement('div', { style: { ...s.section, color: palette.mid, fontSize: text.sm } }, t('schnellcheck.enterIncome')),
 

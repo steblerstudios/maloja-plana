@@ -4712,6 +4712,12 @@ export default {
     lebenslage: { sie: 'Tenor Vossa situaziun da vita', du: 'Tenor tia situaziun da vita' },
     // TODO(rm): provisorisch — Gegenlese (F7, 27.10.2026)
     ergebnisKeiner: 'Cun questas indicaziuns na sa mussa nagin cler dretg sin daners — las vias sutvart cuvran dapli; il pli na dependa betg mo da l’entrada.',
+    // TODO(rm): provisorisch — Gegenlese (28.12.2026)
+    ergebnisAngabenFehlen: 'Per la reducziun da premias mancan anc indicaziuns: {angaben}. Senza ellas na pon ins betg dir, sch’i exista in dretg.',
+    // TODO(rm): provisorisch — Gegenlese (28.12.2026)
+    ergebnisOffen: 'Cun questas indicaziuns na pon ins betg dir, sch’i exista in dretg sin reducziun da premias. Las vias sutvart cuvran dapli.',
+    // TODO(rm): provisorisch — Gegenlese (28.12.2026)
+    angabe: { geburtsdatum: 'data da naschientscha', praemie: 'premia da la cassa da malsauns', plz: 'numer postal' },
     // TODO(rm): provisorisch — Gegenlese (F7, 27.10.2026)
     ergebnisEiner: 'Cun questas indicaziuns sa mussa ina via pussaivla: {weg}.',
     // TODO(rm): provisorisch — Gegenlese (F7, 27.10.2026)

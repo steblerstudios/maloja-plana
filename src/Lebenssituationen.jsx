@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { einnahmenErfasst } from './utils/unterstuetzungseinheit.js';
 import { text, weight, leading, space, radius, ease, duration } from './config/tokens.js';
 import { getCantonName, getHouseholdInfo, calculateSozialhilfe, ladeIPVModelle } from './config/cantonalData.js';
-import { wegeAusProbe, ipvAnzeige, sozialhilfeAnzeige } from './data/anspruchWege.js';
+import { wegeAusProbe, ipvAnzeige, sozialhilfeAnzeige, textOhneWeg } from './data/anspruchWege.js';
 import { uebergabeAusProbe } from './data/schnellcheckUebergabe.js';
 import { ANSPRUCH_GRUPPEN } from './data/anspruchLandkarte.js';
 import { useEinkommen, EinkommenFeld, istKnapp } from './components/EinkommenFeld.jsx';
@@ -338,7 +338,7 @@ const Lebenssituationen = ({ palette, t, data, onNavigate }) => {
   const labels = w.wege.map((x) => wegLabel[x.key] + (x.key === 'soz' && x.qualitative ? ' (' + t(x.renteFehlt ? 'sozialhilfe.renteNichtErfasst' : 'sozialhilfe.einkommenNichtErfasst') + ')' : ''));
   const satz = !erfasst ? t('schnellcheck.enterIncome')
     : !canton ? t('schnellcheck.noResultNoCanton')
-    : labels.length === 0 ? t('wasStehtMirZu.ergebnisKeiner')
+    : labels.length === 0 ? (ipvA.art === 'laden' ? null : textOhneWeg(probe, t)) // «Laden» steht schon in der Ablesung
     : labels.length === 1 ? t('wasStehtMirZu.ergebnisEiner', { weg: labels[0] })
     : t('wasStehtMirZu.ergebnisMehrere', { wege: labels.join(', ') });
 
@@ -372,7 +372,7 @@ const Lebenssituationen = ({ palette, t, data, onNavigate }) => {
       knappSoz && h('div', { style: { fontSize: text.xs, color: palette.skyDeep, marginTop: space.xs + 'px' } }, t('einkommensfeld.knapp')),
       // Gruppe A L2: IPV ruht für F/N/S, solange Sozialhilfe bezogen wird (AsylG Art. 82a Abs. 7) — wie im Schnellcheck.
       ipvTeil && hatAusweisFNS(data) && h('p', { style: s.fuss, 'data-hinweis': 'ipv-ruht' }, t('ipv.ruhtMitSozialhilfe')),
-      h('p', { style: s.satz }, satz),
+      satz && h('p', { style: s.satz }, satz),
       // Gruppe A L1: Sozialhilfe als Weg — ohne Schweizer Pass mit dem Hinweis auf die Bewilligung.
       w.wege.some((x) => x.key === 'soz') && sozHinweisSchluessel(data) && h('p', { style: s.fuss, 'data-hinweis': 'soz-bewilligung' }, t(sozHinweisSchluessel(data))),
       // Restprämienübernahme ZH (18.11.2026): der Weg ohne Sozialhilfe und ohne Meldung ans Migrationsamt.
