@@ -38,6 +38,7 @@ import { mietzinsEinschaetzung, beitragHoechstMonat } from '../../data/mietzinsb
 import { mietzinsPegelState } from '../../data/pegel.js';
 import { auslandStoecke } from '../../data/wohnenInternational.js';
 import { lageZurRegion, lageWert } from '../../utils/lage.js';
+import { wohntZurMiete } from './zurMiete.js';
 import { zahl } from '../../utils/geld.js';
 
 export { lageZurRegion, lageWert };
@@ -68,7 +69,7 @@ export function wohnkostenRechnung(wohnen, allData, miete) {
   const profil = { ...(allData || {}), wohnen: { ...(wohnen || {}), rentAmount: netto } };
   // «Frei verfügbar» bleibt beim eigenen Einkommen wie bisher (Monatsrechnung im Kapitel Finanzen).
   const frei = eigenes > 0 && !brutto ? eigenes - sumAllExpenses(allData?.finanzen, profil) : null;
-  return { heute, nk, netto, kosten, eigentum, einkommen, brutto, ganzBrutto, mitPartner, haushalt, partnerOffen, partnerEinkommen: haushalt ? partner : 0, anteil, ueberDrittel: anteil != null && anteil > 100 / 3, frei };
+  return { heute, nk, netto, kosten, eigentum, zurMiete: wohntZurMiete(wohnen), einkommen, brutto, ganzBrutto, mitPartner, haushalt, partnerOffen, partnerEinkommen: haushalt ? partner : 0, anteil, ueberDrittel: anteil != null && anteil > 100 / 3, frei };
 }
 
 // Die «!»-Grenze als Nettomiete (Budget, Drittel-Linie): die Nettomiete, ab der
