@@ -136,7 +136,7 @@ const himmelPfad = 'M0 ' + f1(himmel[0]) + himmel.map((y, k) => 'L' + k + ' ' + 
 const flaeche = himmelPfad + `L${BW} ${BH}L0 ${BH}Z`;
 
 const farben = stil === 'salbei'
-  ? { himmel: '#FCF0E4', land: '#7E8F7B', linie: '#F6F2E8', deck: '.5', grat: '#F6F2E8', strasse: '#ECE7D8', strasseRand: '#55685A' }
+  ? { himmel: '#F7F2E8', land: '#7E8F7B', linie: '#F6F2E8', deck: '.5', grat: '#F6F2E8', strasse: '#ECE7D8', strasseRand: '#55685A' }
   : { himmel: 'none', land: 'none', linie: '#2B2A26', deck: '.55', grat: '#2B2A26', strasse: '#55685A', strasseRand: null };
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 ${-PAD} ${BW} ${BH + PAD}" preserveAspectRatio="xMidYMid slice">
 <!-- Malojapass, Blick von der Passhöhe über die Kehren ins Bergell (wie das Kopfbild). Höhenlinien alle 20 m (100 m kräftig)

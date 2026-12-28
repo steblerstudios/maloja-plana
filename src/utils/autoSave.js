@@ -21,6 +21,8 @@ import { istSchreibGesperrt } from './schreibSperre.js';
 
 export const AUTOSAVE_RUHE_MS = 5000;
 export const AUTOSAVE_HOECHST_MS = 30000;
+// Ereignis am Fenster: offene Eingaben jetzt schreiben (vor dem Zurückholen, utils/autoBackup.js).
+export const JETZT_SPEICHERN = 'maloja:jetzt-speichern';
 
 // Schreibt, falls etwas offen ist. `zuletzt` hält den zuletzt geschriebenen Stand
 // ({ data, docs }) und rückt nur bei Erfolg vor — bei Fehler versucht es die nächste Runde.
@@ -47,9 +49,11 @@ export function beimVerlassenSpeichern(fenster, dokument, speichern) {
   const beiPagehide = () => speichern();
   const beiSichtwechsel = () => { if (dokument.visibilityState === 'hidden') speichern(); };
   fenster.addEventListener('pagehide', beiPagehide);
+  fenster.addEventListener(JETZT_SPEICHERN, beiPagehide);
   dokument.addEventListener('visibilitychange', beiSichtwechsel);
   return () => {
     fenster.removeEventListener('pagehide', beiPagehide);
+    fenster.removeEventListener(JETZT_SPEICHERN, beiPagehide);
     dokument.removeEventListener('visibilitychange', beiSichtwechsel);
   };
 }

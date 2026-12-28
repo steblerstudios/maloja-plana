@@ -16,7 +16,7 @@
   <meta name="robots" content="index, follow">
   <meta name="author" content="Stebler Studios">
   <!-- Browserleiste je Farbschema (hell: Creme des Passbilds, §7e A; dunkel: Granit) -->
-  <meta name="theme-color" content="#FCF0E4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#F7F2E8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#22211F" media="(prefers-color-scheme: dark)">
   <title>Maloja Plana — Schweizer Lebensordner</title>
   <meta name="description" content="Steuern, Prämienverbilligung, Vorsorge und Notfallkarte an einem Ort. Kostenlos, ohne Konto — was Sie eingeben, bleibt auf Ihrem Gerät.">
@@ -104,12 +104,13 @@
     :root{
       /* A · Eine Seitenfarbe (Design-Durchgang 10.11.2026): die Creme des Passbilds, «unser Stil». Vorher vier Töne
          (#F2F2F0 Seite, #FCF0E4 Ausklang, #F4F0E6 Hero-Schleier, #FBFBFA Leiste) — man sah die Naht nach der Reise.
-         Flächen darauf (Karten, Leiste, Knöpfe) ein warmes Papier #FFF8F0. Kontraste gemessen: Text 13,5:1, leise 6,1:1,
-         Gold 5,3:1. Die App bleibt Granit. */
-      --bg:#FCF0E4; --flaeche:#FFF8F0; --text:#24262A; --leise:#575B61;
+         Seit 28.12.2026 (Stebler Studios «Ja, rechts»): #F7F2E8, gemessen am Himmel von landschaft.webp; davor #FCF0E4, rosiger.
+         Flächen darauf (Karten, Leiste, Knöpfe) ein warmes Papier #FFF8F0. Kontraste gemessen: Text 13,6:1, leise 6,1:1,
+         Gold 5,4:1. Die App bleibt Granit. */
+      --bg:#F7F2E8; --flaeche:#FFF8F0; --text:#24262A; --leise:#575B61;
       --rand:#E6DACB;
-      --himmel:#FCF0E4;                 /* Himmel der Landschaft = Seitenfarbe — der Einstieg bleibt immer hell */
-      --schleier:252,240,228;           /* dieselbe Creme als RGB für die hellen Schichten über dem Bild */
+      --himmel:#F7F2E8;                 /* Himmel der Landschaft = Seitenfarbe — der Einstieg bleibt immer hell */
+      --schleier:247,242,232;           /* dieselbe Farbe als RGB für die hellen Schichten über dem Bild */
       --gehaeuse:#1B1A18; --gehaeuse-rand:#3A3936; --insel:#0E0E0D; --schirm:#22211F;
       --radius-m:12px;
       --abstand-m:32px; --abstand-l:96px;  /* 96 = 64 × 1.5, Kapitelstufe der Startseite (§7a B) */
@@ -121,7 +122,7 @@
       --k5:#5A6472;
       --k6:#C67A4A;
       /* Plakette (a11y-Reste 16.11.2026): die Plakette bleibt creme, also auch im Dunkeln die hellen Kapitelfarben —
-         die dunklen lagen bei 1,73–3,24:1. Gold und Gesundheit dunkler, damit alle ≥ 3:1 auf #FCF0E4 (Polygrafin). */
+         die dunklen lagen bei 1,73–3,24:1. Gold und Gesundheit dunkler, damit alle ≥ 3:1 auf #F7F2E8 (Polygrafin). */
       --p0:#5A7868;
       --p1:#6C8343;
       --p2:#9A7F4A;
@@ -311,7 +312,7 @@
     .reise-luft{ position:absolute; inset:0; z-index:3; pointer-events:none; overflow:hidden }
     .reise-luft > div{ position:absolute; inset:0; opacity:0 }
     .reise-luft i{ position:absolute; top:-4%; left:var(--x); width:var(--g); height:var(--g); border-radius:50%; background:currentColor; opacity:var(--o) }
-    .reise-luft .gold{ color:#E3CB8E } .reise-luft .hell{ color:#FCF0E4 } .reise-luft .schnee{ color:#FBFBFA }
+    .reise-luft .gold{ color:#E3CB8E } .reise-luft .hell{ color:#F7F2E8 } .reise-luft .schnee{ color:#FBFBFA }
     .js .reise-buehne:is([data-hier="0"], [data-hier="1"], [data-hier="2"]) .gold,
     .js .reise-buehne:is([data-hier="3"], [data-hier="4"], [data-hier="5"]) .hell,
     .js .reise-buehne[data-hier="6"] .schnee{ opacity:1 }
@@ -385,14 +386,14 @@
     .reise-stock .holz{ fill:#C9B48E } .reise-stock .schatten{ fill:#A8936E }
     .reise-stock .riemen{ fill:#486054 } .reise-stock .spitze{ fill:#546C60 }
     .nagel{ transform-box:fill-box; transform-origin:50% 50% }
-    .nagel .schild > *{ fill:#FCF0E4; stroke:inherit; stroke-width:3 }
+    .nagel .schild > *{ fill:#F7F2E8; stroke:inherit; stroke-width:3 }
     /* Auf jedem Stocknagel das Kapitel-Zeichen der App in der Kapitelfarbe, auf heller Plakette mit farbigem Rand
        (wie ein emailliertes Stockschild). Weiss auf Farbe ginge nicht: der Fünfliber hat weisse Details. */
     .js .nagel{ opacity:0 } .js .nagel.dran{ opacity:1 }
     /* A · Motion 11.11.2026 («Stardust»): setzt sich ein Aufkleber, rieseln ein paar Sandkörner von ihm ab und ein
        Lichtring in Creme scheint kurz auf (Vorbild Fuji: der Stempel leuchtet, ohne zu wachsen). Ruhend unsichtbar. */
-    .nagel .schein{ fill:none; stroke:#FCF0E4; stroke-width:2.5; opacity:0 }
-    .nagel .staub circle{ fill:#FCF0E4; opacity:0; transform-box:fill-box }
+    .nagel .schein{ fill:none; stroke:#F7F2E8; stroke-width:2.5; opacity:0 }
+    .nagel .staub circle{ fill:#F7F2E8; opacity:0; transform-box:fill-box }
     /* C · Motion 11.11.2026: der Titel jeder Kehre setzt sich Buchstabe für Buchstabe. Das Skript teilt ihn nur ohne
        «weniger Bewegung» auf; vorgelesen wird der ganze Titel (unsichtbare Kopie), die Buchstaben sind aria-hidden. */
     .reise-text h3 .wort{ display:inline-block; white-space:nowrap }
@@ -415,8 +416,8 @@
        Die gemalten Kehren und die wirklichen finden so zusammen. Erst danach geht es ins Papier der Seite. */
     /* Seit 10.11. abends vier Höhenlinien-Bilder: C (Blick, Salbei) + A (Karte, Salbei) nach Kehre 7, D (Blick, Papier)
        vor «App holen», B (Karte, Papier) vor dem Fuss. Der Ausklang verläuft darum ins Creme des Himmels von C. */
-    .reise-ausklang{ height:45vh; background:linear-gradient(rgba(252,240,228,0), #FCF0E4 85%) }
-    .pass-blick{ background:#FCF0E4 }
+    .reise-ausklang{ height:45vh; background:linear-gradient(rgba(247,242,232,0), #F7F2E8 85%) }
+    .pass-blick{ background:#F7F2E8 }
     .pass-blick img, .pass-band img{ display:block; width:100%; height:auto }
     .pass-band{ position:relative; margin:64px 0 }
     .pass-band .quelle{ font-size:13px; color:var(--leise); padding-top:8px }
@@ -563,8 +564,8 @@
        darunter nur die gewählte Tafel. Ohne Skript. Hell fest (Creme), darum Schrift fest dunkel, auch im dunklen Modus.
        D: heller Blick (Papier), Wahl mit Kapitel-Zeichen. E: Karte von oben (Salbei), Wahl ohne Zeichen (eigene Icon-Frage). */
     .js .reise-ablauf .nach-reise{ pointer-events:auto }
-    .nach-reise{ background:#FCF0E4 } .nach-reise > section{ padding:64px 0 0 }   /* deckend: sonst schimmert die Bühne durch */
-    .bildwahl{ color:#24262A; --bg:#FCF0E4; --flaeche:#FFF8F0; --text:#24262A; --leise:#575B61; --sand-tief:#7A5F30 }
+    .nach-reise{ background:#F7F2E8 } .nach-reise > section{ padding:64px 0 0 }   /* deckend: sonst schimmert die Bühne durch */
+    .bildwahl{ color:#24262A; --bg:#F7F2E8; --flaeche:#FFF8F0; --text:#24262A; --leise:#575B61; --sand-tief:#7A5F30 }
     .bildwahl fieldset{ border:0; min-width:0; margin:0 auto }
     /* Die unsichtbaren Auswahlfelder liegen in der Bildmitte: oben im Abschnitt zog der Fokus die Seite beim Tippen
        um rund 70 px hoch (im Browser gemessen). */
@@ -599,7 +600,7 @@
     .bildwahl-salbei .bildwahl-ebene .zeichen{ color:inherit }
     .bildwahl-salbei .bildwahl-ebene .zeichen svg{ fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round }
     .bildwahl-punkt{ position:absolute; left:var(--x); top:var(--y); width:12px; height:12px; margin:-6px 0 0 -6px; border-radius:50%;
-      background:#55685A; box-shadow:0 0 0 2px #FCF0E4 }
+      background:#55685A; box-shadow:0 0 0 2px #F7F2E8 }
     /* D · Die Berichte eines Themas ploppen im Bild auf: Karte oben rechts über den Bergkämmen (Papier, Ecke 16, Haarlinie).
        Über dem Thema selbst deckte sie den Titel zu (im Browser gesehen); welches Thema offen ist, zeigen Knopf und Sandring. */
     .bildwahl-pop{ display:none; position:absolute; z-index:2; right:0; top:4%;
@@ -618,52 +619,52 @@
     #n1:checked ~ .bildwahl-blick .bildwahl-pop.t1{ display:block }
     #n1:checked ~ .bildwahl-blick [for=n1]{ background:var(--sand); border-color:var(--sand); color:var(--auf-sand) }
     #n1:checked ~ .bildwahl-blick [for=n1] .zeichen{ color:var(--auf-sand) }
-    #n1:checked ~ .bildwahl-blick .p1{ box-shadow:0 0 0 2px #FCF0E4, 0 0 0 5px var(--sand) }
+    #n1:checked ~ .bildwahl-blick .p1{ box-shadow:0 0 0 2px #F7F2E8, 0 0 0 5px var(--sand) }
     #n1:focus-visible ~ .bildwahl-blick [for=n1]{ outline:2px solid #7A5F30; outline-offset:3px }
     #n2:checked ~ .bildwahl-blick .bildwahl-pop.t2{ display:block }
     #n2:checked ~ .bildwahl-blick [for=n2]{ background:var(--sand); border-color:var(--sand); color:var(--auf-sand) }
     #n2:checked ~ .bildwahl-blick [for=n2] .zeichen{ color:var(--auf-sand) }
-    #n2:checked ~ .bildwahl-blick .p2{ box-shadow:0 0 0 2px #FCF0E4, 0 0 0 5px var(--sand) }
+    #n2:checked ~ .bildwahl-blick .p2{ box-shadow:0 0 0 2px #F7F2E8, 0 0 0 5px var(--sand) }
     #n2:focus-visible ~ .bildwahl-blick [for=n2]{ outline:2px solid #7A5F30; outline-offset:3px }
     #n3:checked ~ .bildwahl-blick .bildwahl-pop.t3{ display:block }
     #n3:checked ~ .bildwahl-blick [for=n3]{ background:var(--sand); border-color:var(--sand); color:var(--auf-sand) }
     #n3:checked ~ .bildwahl-blick [for=n3] .zeichen{ color:var(--auf-sand) }
-    #n3:checked ~ .bildwahl-blick .p3{ box-shadow:0 0 0 2px #FCF0E4, 0 0 0 5px var(--sand) }
+    #n3:checked ~ .bildwahl-blick .p3{ box-shadow:0 0 0 2px #F7F2E8, 0 0 0 5px var(--sand) }
     #n3:focus-visible ~ .bildwahl-blick [for=n3]{ outline:2px solid #7A5F30; outline-offset:3px }
     #n4:checked ~ .bildwahl-blick .bildwahl-pop.t4{ display:block }
     #n4:checked ~ .bildwahl-blick [for=n4]{ background:var(--sand); border-color:var(--sand); color:var(--auf-sand) }
     #n4:checked ~ .bildwahl-blick [for=n4] .zeichen{ color:var(--auf-sand) }
-    #n4:checked ~ .bildwahl-blick .p4{ box-shadow:0 0 0 2px #FCF0E4, 0 0 0 5px var(--sand) }
+    #n4:checked ~ .bildwahl-blick .p4{ box-shadow:0 0 0 2px #F7F2E8, 0 0 0 5px var(--sand) }
     #n4:focus-visible ~ .bildwahl-blick [for=n4]{ outline:2px solid #7A5F30; outline-offset:3px }
     #n5:checked ~ .bildwahl-blick .bildwahl-pop.t5{ display:block }
     #n5:checked ~ .bildwahl-blick [for=n5]{ background:var(--sand); border-color:var(--sand); color:var(--auf-sand) }
     #n5:checked ~ .bildwahl-blick [for=n5] .zeichen{ color:var(--auf-sand) }
-    #n5:checked ~ .bildwahl-blick .p5{ box-shadow:0 0 0 2px #FCF0E4, 0 0 0 5px var(--sand) }
+    #n5:checked ~ .bildwahl-blick .p5{ box-shadow:0 0 0 2px #F7F2E8, 0 0 0 5px var(--sand) }
     #n5:focus-visible ~ .bildwahl-blick [for=n5]{ outline:2px solid #7A5F30; outline-offset:3px }
     #v1:checked ~ .bildwahl-blick .bildwahl-tafel.t1{ display:block }
     #v1:checked ~ .bildwahl-blick [for=v1]{ background:var(--sand); border-color:var(--sand); color:var(--auf-sand) }
     #v1:checked ~ .bildwahl-blick [for=v1] .zeichen{ color:var(--auf-sand) }
-    #v1:checked ~ .bildwahl-blick .p1{ box-shadow:0 0 0 2px #FCF0E4, 0 0 0 5px var(--sand) }
+    #v1:checked ~ .bildwahl-blick .p1{ box-shadow:0 0 0 2px #F7F2E8, 0 0 0 5px var(--sand) }
     #v1:focus-visible ~ .bildwahl-blick [for=v1]{ outline:2px solid #7A5F30; outline-offset:3px }
     #v2:checked ~ .bildwahl-blick .bildwahl-tafel.t2{ display:block }
     #v2:checked ~ .bildwahl-blick [for=v2]{ background:var(--sand); border-color:var(--sand); color:var(--auf-sand) }
     #v2:checked ~ .bildwahl-blick [for=v2] .zeichen{ color:var(--auf-sand) }
-    #v2:checked ~ .bildwahl-blick .p2{ box-shadow:0 0 0 2px #FCF0E4, 0 0 0 5px var(--sand) }
+    #v2:checked ~ .bildwahl-blick .p2{ box-shadow:0 0 0 2px #F7F2E8, 0 0 0 5px var(--sand) }
     #v2:focus-visible ~ .bildwahl-blick [for=v2]{ outline:2px solid #7A5F30; outline-offset:3px }
     #v3:checked ~ .bildwahl-blick .bildwahl-tafel.t3{ display:block }
     #v3:checked ~ .bildwahl-blick [for=v3]{ background:var(--sand); border-color:var(--sand); color:var(--auf-sand) }
     #v3:checked ~ .bildwahl-blick [for=v3] .zeichen{ color:var(--auf-sand) }
-    #v3:checked ~ .bildwahl-blick .p3{ box-shadow:0 0 0 2px #FCF0E4, 0 0 0 5px var(--sand) }
+    #v3:checked ~ .bildwahl-blick .p3{ box-shadow:0 0 0 2px #F7F2E8, 0 0 0 5px var(--sand) }
     #v3:focus-visible ~ .bildwahl-blick [for=v3]{ outline:2px solid #7A5F30; outline-offset:3px }
     #v4:checked ~ .bildwahl-blick .bildwahl-tafel.t4{ display:block }
     #v4:checked ~ .bildwahl-blick [for=v4]{ background:var(--sand); border-color:var(--sand); color:var(--auf-sand) }
     #v4:checked ~ .bildwahl-blick [for=v4] .zeichen{ color:var(--auf-sand) }
-    #v4:checked ~ .bildwahl-blick .p4{ box-shadow:0 0 0 2px #FCF0E4, 0 0 0 5px var(--sand) }
+    #v4:checked ~ .bildwahl-blick .p4{ box-shadow:0 0 0 2px #F7F2E8, 0 0 0 5px var(--sand) }
     #v4:focus-visible ~ .bildwahl-blick [for=v4]{ outline:2px solid #7A5F30; outline-offset:3px }
     #v5:checked ~ .bildwahl-blick .bildwahl-tafel.t5{ display:block }
     #v5:checked ~ .bildwahl-blick [for=v5]{ background:var(--sand); border-color:var(--sand); color:var(--auf-sand) }
     #v5:checked ~ .bildwahl-blick [for=v5] .zeichen{ color:var(--auf-sand) }
-    #v5:checked ~ .bildwahl-blick .p5{ box-shadow:0 0 0 2px #FCF0E4, 0 0 0 5px var(--sand) }
+    #v5:checked ~ .bildwahl-blick .p5{ box-shadow:0 0 0 2px #F7F2E8, 0 0 0 5px var(--sand) }
     #v5:focus-visible ~ .bildwahl-blick [for=v5]{ outline:2px solid #7A5F30; outline-offset:3px }
 
     /* Bis 900 px stehen die Wahlen als Zeile unter dem Bild (wie «App holen» am Handy): im Bild berührten sie sich sonst.

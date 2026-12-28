@@ -11,6 +11,16 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 die Versionsnummer + Datum, und `package.json` wird im selben PR angehoben — so
 kommt der Changelog immer mit, nie doppelt.*
 
+### Behoben
+- **Sozialhilfe: Grundbedarf je Kanton.** Die App rechnete überall mit der SKOS-Empfehlung und lag damit in BE, SO und FR zu hoch, in VD und GE zu tief.
+  Jetzt gilt der Betrag des Kantons mit Datum (z. B. BS ab 1.3.2027), Werte 2027 schalten von selbst um. Wo kein amtlicher Beleg vorliegt,
+  steht es dabei. Belege: `docs/sources/sozialhilfe-grundbedarf-kantone-2027.md`.
+- **Automatische Sicherung zurückholen ist umkehrbar.** Vorher kommt der jetzige Stand samt Dokumenten als eigener Eintrag in die Liste;
+  gelingt das nicht, wird nichts ersetzt. Die Rückfrage nennt Datum und Uhrzeit, jeder Knopf «Zurückholen» hat das Datum im Namen.
+- **Auch der Import einer Sicherungsdatei ist umkehrbar.** Der bisherige Stand liegt danach samt Dokumenten in der Liste «Automatische
+  Sicherungen»; gelingt die Kopie nicht, wird nichts ersetzt. Die Rückfrage sagt, wo er liegt.
+  Die versteckten Kopien `or5_*_prerestore` entfallen; alte Reste gehen beim Start weg, sobald sie 30 Tage alt sind.
+
 ---
 
 ## [0.1.49-beta] — 2026-11-02 (Deploy durch Stebler Studios)

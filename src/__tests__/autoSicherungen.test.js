@@ -43,7 +43,7 @@ describe('AutoSicherungen', () => {
     expect(src).toMatch(/abbrechenKnopf\.current\?\.focus\(\)/);
     // restoreBackup steht nur im Ja-Weg.
     const ja = src.indexOf('const zurueckholen');
-    const aufruf = src.indexOf('restoreBackup(id)');
+    const aufruf = src.indexOf('restoreBackup(wartend.id)');
     expect(ja).toBeGreaterThan(-1);
     expect(aufruf).toBeGreaterThan(ja);
   });
@@ -56,6 +56,14 @@ describe('AutoSicherungen', () => {
     expect(erfolg).toContain('window.location.reload()');
     expect(erfolg).not.toContain('setLaeuft(false)');
     expect(weg.slice(weg.indexOf('} else {'))).toContain('setLaeuft(false)');
+  });
+
+  it('Rückfrage und Knopfname bekommen Datum und Uhrzeit; ein nicht gesicherter Stand hat einen eigenen Satz', () => {
+    const src = quelle('../components/AutoSicherungen.jsx');
+    expect(src).toMatch(/hour: '2-digit', minute: '2-digit'/);
+    expect(src).toMatch(/'aria-label': t\('autoSicherung\.zurueckholenVom', \{ datum: zeitpunkt\(s\) \}\)/);
+    expect(src).toMatch(/t\('autoSicherung\.rueckfrage', \{ datum: zeitpunkt\(wartend\) \}\)/);
+    expect(src).toMatch(/STAND_NICHT_GESICHERT \? 'autoSicherung\.fehlerVorher' : 'autoSicherung\.fehlerZurueck'/);
   });
 
   it('jeder neue Knopf und Titel setzt seine Farbe selbst (Dunkelmodus)', () => {
@@ -76,7 +84,7 @@ describe('Einbindung', () => {
 
   it('listBackups und restoreBackup haben jetzt einen Aufrufer ausserhalb der Tests', () => {
     const src = quelle('../components/AutoSicherungen.jsx');
-    expect(src).toMatch(/import \{ listBackups, restoreBackup \} from '\.\.\/utils\/autoBackup\.js'/);
+    expect(src).toMatch(/import \{ listBackups, restoreBackup, STAND_NICHT_GESICHERT \} from '\.\.\/utils\/autoBackup\.js'/);
   });
 });
 
@@ -94,10 +102,21 @@ describe('listBackups', () => {
 });
 
 describe('Texte', () => {
-  const KEYS = ['titel', 'erklaerung', 'laedt', 'leer', 'fehlerLesen', 'zurueckholen', 'rueckfrage', 'ja', 'erfolg', 'fehlerZurueck'];
+  const KEYS = ['titel', 'erklaerung', 'laedt', 'leer', 'fehlerLesen', 'zurueckholen', 'zurueckholenVom', 'rueckfrage', 'ja', 'erfolg', 'fehlerZurueck', 'fehlerVorher'];
   for (const [name, sprache] of Object.entries({ de, en, fr, it: it_, rm })) {
     it(`${name}: alle Schlüssel vorhanden`, () => {
       for (const k of KEYS) expect(sprache.autoSicherung?.[k], `${name}.autoSicherung.${k}`).toBeTruthy();
+    });
+  }
+
+  // Ein Text ist ein String oder { sie, du } — die Prüfung gilt für jede Fassung.
+  const fassungen = (w) => (typeof w === 'string' ? [w] : Object.values(w));
+  for (const [name, sprache] of Object.entries({ de, en, fr, it: it_, rm })) {
+    it(`${name}: Rückfrage und Knopfname nennen den Zeitpunkt, der Knopfname beginnt mit dem sichtbaren Wort`, () => {
+      const a = sprache.autoSicherung;
+      for (const f of [...fassungen(a.rueckfrage), ...fassungen(a.zurueckholenVom)]) expect(f).toContain('{datum}');
+      // WCAG 2.5.3 «Beschriftung im Namen»: wer den Knopf per Sprache anspricht, sagt das sichtbare Wort.
+      for (const f of fassungen(a.zurueckholenVom)) expect(f.startsWith(a.zurueckholen)).toBe(true);
     });
   }
 

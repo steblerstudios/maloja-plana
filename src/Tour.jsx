@@ -2,6 +2,7 @@ import React, { useState, useLayoutEffect, useCallback, useRef } from 'react';
 import { text, weight, radius, leading, space, fontFamily, ease, duration } from './config/tokens.js';
 import { PrimaryButton, knopfStil } from './components/PrimaryButton.jsx';
 import { useFocusTrap } from './hooks/useFocusTrap.js';
+import { sprungArt } from './utils/bewegung.js';
 
 // ─── Tour ──────────────────────────────────────────────────
 // Kleine, ruhige Tour nach dem Onboarding. Zwei Stationstypen:
@@ -40,7 +41,7 @@ export const Tour = ({ palette, t, steps, onFinish, onLater, abschluss }) => {
   useLayoutEffect(() => {
     if (step && step.target) {
       const el = document.querySelector('[data-tour="' + step.target + '"]');
-      if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (el && el.scrollIntoView) el.scrollIntoView({ behavior: sprungArt(), block: 'center' });
     }
     // Nach dem (smooth) Scrollen erneut messen.
     const t1 = setTimeout(measure, 60);

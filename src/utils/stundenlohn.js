@@ -113,7 +113,7 @@ function lesart(betrag, satzFerien, satzFeiertag, dreizehnter, inklusive, mitZus
 function mindestlohn(grund, wochenstunden, kanton, dreizehnter) {
   const w = wochenstunden > 0 ? wochenstunden : 1;
   const monat = grund * stundenAufMonat(w);
-  const befund = pruefeStundenlohn(monat, w, kanton, 'brutto', dreizehnter === 'unklar' ? undefined : dreizehnter);
+  const befund = pruefeStundenlohn(monat, w, kanton, 'brutto', dreizehnter === 'unklar' ? undefined : dreizehnter, { ausStundenlohn: true });
   if (!(wochenstunden > 0) && befund.status === 'unterMindestlohn') {
     const { mindestMonat, differenzMonat, ...rest } = befund;
     return rest;

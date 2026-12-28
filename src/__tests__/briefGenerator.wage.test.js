@@ -169,10 +169,10 @@ describe('Lohn-Briefe', () => {
       expect(html).not.toContain('16.48'); // die Hauptjob-Zahl darf hier nie auftauchen
       expect(html).toContain('[bitte ergänzen]'); // über dem Mindestlohn → nichts zu belegen
     });
-    it('job=side, unterbezahlt (200 auf 4 Std./Woche = 11.56/Std.): rechnet MIT den Nebenjob-Zahlen', () => {
+    it('job=side, unterbezahlt (200 auf 4 Std./Woche = 11.54/Std.): rechnet MIT den Nebenjob-Zahlen', () => {
       const unterbezahlt = { ...mitNeben, finanzen: { ...mitNeben.finanzen, sideIncome: '200' } };
       const html = generateLetter('wageClaim', unterbezahlt, t, { job: 'side' });
-      expect(html).toContain('11.56'); // 200 / (4×52/12) — der echte Nebenjob-Stundenlohn
+      expect(html).toContain('11.54'); // 200 / (4×52/12) — der echte Nebenjob-Stundenlohn
       expect(html).toContain('24.59'); // GE-Mindestlohn
       expect(html).not.toContain('16.48'); // NICHT der Hauptjob
     });
@@ -279,7 +279,7 @@ describe('Lohn-Briefe', () => {
         finanzen: { ...dataGE.finanzen, incomeType: 'brutto', sideIncome: '200', sideEmployer: 'Café Nebenan', sideHoursPerWeek: '4', sideIncomeType: 'netto' },
       };
       const html = generateLetter('wageClaim', neben, t, { job: 'side' });
-      expect(html).not.toContain('11.56'); // 200/(4×52/12) — darf bei netto nicht erscheinen
+      expect(html).not.toContain('11.54'); // 200/(4×52/12) — darf bei netto nicht erscheinen
       expect(html).toContain('[bitte ergänzen]');
     });
   });

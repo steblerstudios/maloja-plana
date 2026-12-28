@@ -6,16 +6,33 @@
 // Storage: IndexedDB 'maloja-plana-backups' store.
 // No network. No cloud. Fully local.
 import { hydrateDocs } from './docBlobs.js';
+import { idb } from './storage.js';
+import { JETZT_SPEICHERN } from './autoSave.js';
 import { openIDB, openIDBWithStore } from './idbUtils.js';
-// Wiederherstellen läuft über backupCrypto.restoreBackup (nachgeladen in restoreBackup unten):
-// dort Prüfung, Schnappschuss vor dem Wiederherstellen (prerestore.js) und Schreibsperre.
+// Wiederherstellen läuft über backupCrypto.restoreBackup (nachgeladen in ersetzeMitRueckweg unten):
+// dort Prüfung, ganz-oder-gar-nicht-Schreiben und Schreibsperre.
+import { raeumeAlteKopienAuf } from './prerestore.js';
 
 const BACKUP_DB_NAME = 'maloja-plana-backups';
 const OLD_BACKUP_DB_NAME = 'ordnung-ruhe-backups';
 const BACKUP_STORE = 'snapshots';
 const MAX_BACKUPS = 5;
 const MIN_BACKUP_INTERVAL_MS = 12 * 60 * 60 * 1000; // 12 hours minimum between backups
+// Zeitpunkt der letzten AUTOMATISCHEN Sicherung im Browser. Nicht zu verwechseln mit `or5_lastBackup`: das ist die
+// letzte heruntergeladene Datei (ZipExport.jsx). Beide Namen bleiben, sie stehen so auf den Geräten.
 const BACKUP_TIMESTAMP_KEY = 'or5_last_backup';
+
+// Fehlerkennung: der jetzige Stand liess sich vor dem Zurückholen nicht sichern, ersetzt wurde nichts.
+export const STAND_NICHT_GESICHERT = 'stand_nicht_gesichert';
+
+// Was ein Schnappschuss enthält: Feld → [Schlüssel in localStorage, leerer Wert].
+const FELDER = {
+  data: ['or5_data', '{}'],
+  docs: ['or5_docs', '[]'],
+  reminders: ['or5_reminders', '[]'],
+  contacts: ['or5_contacts', '[]'],
+  merkliste: ['or5_merkliste', '[]'],
+};
 
 let backupDb = null;
 let backupDbPromise = null;
@@ -94,6 +111,16 @@ async function hydratedDocsString() {
   }
 }
 
+/** Aus den rohen JSON-Strings einen Schnappschuss mit Kennung, Zeitpunkt und Grösse machen. */
+function alsSnapshot(felder) {
+  return {
+    id: 'backup_' + Date.now(),
+    createdAt: new Date().toISOString(),
+    ...felder,
+    sizeBytes: Object.keys(FELDER).reduce((summe, f) => summe + (felder[f]?.length || 0), 0),
+  };
+}
+
 /**
  * Einen Schnappschuss schreiben — Erfolg erst bei `tx.oncomplete`.
  * `put()` merkt nur vor; `req.onsuccess` kommt vor dem Festschreiben. Bei vollem
@@ -109,6 +136,18 @@ function schreibeSnapshot(db, snapshot, fehlertext) {
     tx.onerror = () => reject(tx.error || new Error(fehlertext));
     const req = tx.objectStore(BACKUP_STORE).put(snapshot);
     req.onerror = () => reject(req.error || new Error(fehlertext));  });
+}
+
+/** Einträge löschen — fertig erst bei `tx.oncomplete`, wie beim Schreiben. */
+function loescheSnapshots(db, ids) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(BACKUP_STORE, 'readwrite');
+    tx.oncomplete = () => resolve();
+    tx.onabort = () => reject(tx.error || new Error('Backup delete failed'));
+    tx.onerror = () => reject(tx.error || new Error('Backup delete failed'));
+    const store = tx.objectStore(BACKUP_STORE);
+    for (const id of ids) store.delete(id);
+  });
 }
 
 /**
@@ -131,6 +170,7 @@ function shouldBackup() {
  * Returns { success, id, error }
  */
 export async function createBackup() {
+  raeumeAlteKopienAuf(); // läuft bei jedem Start, im Beispiel nicht (main.jsx)
   if (!shouldBackup()) {
     return { success: false, id: null, error: 'too_soon' };
   }
@@ -148,16 +188,8 @@ export async function createBackup() {
 
     const docs = await hydratedDocsString();
 
-    const snapshot = {
-      id: 'backup_' + Date.now(),
-      createdAt: new Date().toISOString(),
-      data,       // raw JSON string — avoids double-serialization
-      docs,       // raw JSON string
-      reminders,  // raw JSON string
-      contacts,   // raw JSON string (Notfall-Kontakte)
-      merkliste,  // raw JSON string (Merkliste / To-Dos)
-      sizeBytes: (data?.length || 0) + (docs?.length || 0) + (reminders?.length || 0) + (contacts?.length || 0) + (merkliste?.length || 0),
-    };
+    // Rohe JSON-Strings, kein doppeltes Serialisieren.
+    const snapshot = alsSnapshot({ data, docs, reminders, contacts, merkliste });
 
     const db = await openBackupDB();
     await schreibeSnapshot(db, snapshot, 'Backup write failed');
@@ -179,41 +211,30 @@ export async function createBackup() {
 
 /**
  * Remove excess backups, keeping only the MAX_BACKUPS most recent.
+ *
+ * Nach dem Zurückholen kommen zwei Angaben dazu: `gewaehlt` (id der zurückgeholten Sicherung) und
+ * `kopie` (der eben gesicherte Stand) werden nie gelöscht, auch wenn die gewählte die älteste ist.
+ * Zuerst gehen Einträge mit demselben Inhalt wie die Kopie, erst dann die ältesten: wer mehrere
+ * Sicherungen der Reihe nach ansieht, verdrängt so nicht den Stand, von dem er ausging.
  */
-async function pruneOldBackups(db) {
+async function pruneOldBackups(db, { gewaehlt = null, kopie = null } = {}) {
   try {
-    const tx = db.transaction(BACKUP_STORE, 'readwrite');
-    const store = tx.objectStore(BACKUP_STORE);
-    const index = store.index('createdAt');
-
-    const allKeys = await new Promise((resolve, reject) => {
-      const req = index.getAllKeys();
+    const tx = db.transaction(BACKUP_STORE, 'readonly');
+    const alle = await new Promise((resolve, reject) => {
+      const req = tx.objectStore(BACKUP_STORE).getAll();
       req.onsuccess = () => resolve(req.result || []);
-      req.onerror = () => reject(new Error('Failed to list backups'));
+      req.onerror = () => reject(new Error('Failed to read backups'));
     });
+    const zuViel = alle.length - MAX_BACKUPS;
+    if (zuViel <= 0) return;
 
-    if (allKeys.length > MAX_BACKUPS) {
-      // getAllKeys from the index returns keys sorted by createdAt.
-      // We need the actual snapshot IDs to delete. Re-query the store.
-      const tx2 = db.transaction(BACKUP_STORE, 'readwrite');
-      const store2 = tx2.objectStore(BACKUP_STORE);
-
-      const allSnapshots = await new Promise((resolve, reject) => {
-        const req = store2.getAll();
-        req.onsuccess = () => resolve(req.result || []);
-        req.onerror = () => reject(new Error('Failed to read backups'));
-      });
-
-      // Sort by createdAt descending, remove oldest
-      allSnapshots.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
-      const toDelete = allSnapshots.slice(MAX_BACKUPS);
-
-      const tx3 = db.transaction(BACKUP_STORE, 'readwrite');
-      const store3 = tx3.objectStore(BACKUP_STORE);
-      for (const old of toDelete) {
-        store3.delete(old.id);
-      }
-    }
+    const doppelt = (s) => !!kopie && Object.entries(FELDER).every(([f, [, leer]]) => (s[f] ?? leer) === (kopie[f] ?? leer));
+    const weg = alle
+      .filter((s) => s.id !== gewaehlt && s.id !== kopie?.id)
+      .map((s) => ({ id: s.id, createdAt: s.createdAt, doppelt: doppelt(s) }))
+      .sort((a, b) => (b.doppelt - a.doppelt) || a.createdAt.localeCompare(b.createdAt))
+      .slice(0, zuViel);
+    await loescheSnapshots(db, weg.map((s) => s.id));
   } catch (e) {
     console.error('[backup] Prune failed:', e.message);
   }
@@ -248,102 +269,6 @@ export async function listBackups() {
 }
 
 /**
- * Compare current data with a backup snapshot.
- * Returns { added: [...], removed: [...], changed: [...] }
- * where each entry is { chapter, field, oldValue, newValue }.
- */
-export async function compareWithBackup(backupId) {
-  try {
-    const db = await openBackupDB();
-    const tx = db.transaction(BACKUP_STORE, 'readonly');
-    const store = tx.objectStore(BACKUP_STORE);
-
-    const snapshot = await new Promise((resolve, reject) => {
-      const req = store.get(backupId);
-      req.onsuccess = () => resolve(req.result || null);
-      req.onerror = () => reject(new Error('Backup not found'));
-    });
-
-    if (!snapshot || !snapshot.data) return { added: [], removed: [], changed: [] };
-
-    const oldData = JSON.parse(snapshot.data);
-    const currentRaw = localStorage.getItem('or5_data');
-    const currentData = currentRaw ? JSON.parse(currentRaw) : {};
-
-    const added = [];
-    const removed = [];
-    const changed = [];
-
-    const allChapters = new Set([...Object.keys(oldData), ...Object.keys(currentData)]);
-    for (const chapter of allChapters) {
-      if (chapter === '_version' || chapter === '_meta') continue;
-      const oldChapter = oldData[chapter] || {};
-      const newChapter = currentData[chapter] || {};
-      const allFields = new Set([...Object.keys(oldChapter), ...Object.keys(newChapter)]);
-      for (const field of allFields) {
-        const oldVal = oldChapter[field];
-        const newVal = newChapter[field];
-        if (oldVal === undefined && newVal !== undefined && newVal !== '') {
-          added.push({ chapter, field, newValue: newVal });
-        } else if (newVal === undefined && oldVal !== undefined && oldVal !== '') {
-          removed.push({ chapter, field, oldValue: oldVal });
-        } else if (JSON.stringify(oldVal) !== JSON.stringify(newVal) && (oldVal || newVal)) {
-          changed.push({ chapter, field, oldValue: oldVal, newValue: newVal });
-        }
-      }
-    }
-
-    return { added, removed, changed };
-  } catch (e) {
-    console.error('[backup] Compare failed:', e.message);
-    return { added: [], removed: [], changed: [] };
-  }
-}
-
-/**
- * Force-create a backup regardless of time interval.
- * Returns same shape as createBackup().
- */
-export async function createManualBackup() {
-  try {
-    const data = localStorage.getItem('or5_data');
-    const reminders = localStorage.getItem('or5_reminders');
-    const contacts = localStorage.getItem('or5_contacts');
-    const merkliste = localStorage.getItem('or5_merkliste');
-
-    if (!data || data === '{}') {
-      return { success: false, id: null, error: 'empty_data' };
-    }
-
-    const docs = await hydratedDocsString();
-
-    const snapshot = {
-      id: 'manual_' + Date.now(),
-      createdAt: new Date().toISOString(),
-      data,
-      docs,
-      reminders,
-      contacts,
-      merkliste,
-      sizeBytes: (data?.length || 0) + (docs?.length || 0) + (reminders?.length || 0) + (contacts?.length || 0) + (merkliste?.length || 0),
-      manual: true,
-    };
-
-    const db = await openBackupDB();
-    await schreibeSnapshot(db, snapshot, 'Manual backup write failed');
-
-    localStorage.setItem(BACKUP_TIMESTAMP_KEY, snapshot.createdAt);
-    await pruneOldBackups(db);
-
-    console.info('[backup] Manual snapshot created:', snapshot.id);
-    return { success: true, id: snapshot.id, error: null };
-  } catch (e) {
-    console.error('[backup] Manual backup failed:', e.message);
-    return { success: false, id: null, error: e.message };
-  }
-}
-
-/**
  * Schnappschuss (rohe JSON-Strings) in die Form einer Sicherungsdatei bringen,
  * damit er durch denselben geprüften Weg geht wie ein Datei-Import.
  * Fehlende Felder (ältere Schnappschüsse ohne contacts/merkliste) bleiben
@@ -363,15 +288,94 @@ export function snapshotAlsSicherung(snapshot) {
   };
 }
 
+/** Die fünf Schlüssel, wie sie gerade in localStorage stehen (fehlt einer: null). */
+const roherStand = () =>
+  Object.fromEntries(Object.entries(FELDER).map(([f, [schluessel]]) => [f, localStorage.getItem(schluessel)]));
+
+/**
+ * Den jetzigen Stand vor dem Zurückholen als eigenen Eintrag sichern, samt Dokument-Dateien.
+ * Wirft, wenn das nicht gelingt. Gibt den Schnappschuss zurück, oder null, wenn gar nichts da ist.
+ *
+ * Anders als createBackup: kein 12-Stunden-Takt; Leeres steht als «leer» darin statt zu fehlen,
+ * sonst liesse der Rückweg Listen stehen, die es vorher nicht gab; und eine Datei, die sich nicht
+ * lesen lässt, ist ein Fehler statt eines stillen Lochs.
+ */
+async function sichereJetzigenStand(roh) {
+  const felder = Object.fromEntries(Object.entries(FELDER).map(([f, [, leer]]) => [f, roh[f] || leer]));
+  if (Object.entries(FELDER).every(([f, [, leer]]) => felder[f] === leer)) return null;
+
+  let docs = null;
+  try { docs = JSON.parse(felder.docs); } catch { /* unlesbar: der rohe Text kommt unverändert mit */ }
+  if (Array.isArray(docs) && docs.length > 0) {
+    docs = await hydrateDocs(docs);
+    // Fehlt danach eine Datei, war sie entweder nie da (dann ist nichts verloren) oder die Datenbank
+    // geht nicht auf: idb.getAllKeys meldet das nur als leere Liste, `oeffnen` wirft.
+    if (docs.some((d) => d && d.data == null)) await idb.oeffnen();
+    felder.docs = JSON.stringify(docs);
+  }
+
+  const snapshot = alsSnapshot(felder);
+  await schreibeSnapshot(await openBackupDB(), snapshot, 'Backup write failed');
+  return snapshot;
+}
+
+/**
+ * Der eine Weg, den Stand auf dem Gerät zu ersetzen, für die automatische Sicherung und für die Datei:
+ * jetzigen Stand sichern → geprüft ersetzen → aufräumen. `gewaehlt` = id der zurückgeholten Sicherung.
+ * Gelingt die Kopie nicht, wird nichts ersetzt (error: STAND_NICHT_GESICHERT). Aufgeräumt wird erst
+ * nach dem Gelingen; scheitert das Ersetzen, geht die eben angelegte Kopie wieder weg.
+ */
+async function ersetzeMitRueckweg(sicherung, gewaehlt = null) {
+  const { restoreBackup: geprueftWiederherstellen } = await import('./backupCrypto.js');
+
+  // Das Auto-Save wartet bis zu 5 s: eine eben getippte Eingabe zuerst in den Speicher holen.
+  if (typeof window !== 'undefined') window.dispatchEvent(new Event(JETZT_SPEICHERN));
+  const vorher = roherStand();
+  let kopie;
+  try {
+    kopie = await sichereJetzigenStand(vorher);
+  } catch (e) {
+    console.error('[backup] Current state not saved, nothing restored:', e.message);
+    return { success: false, blocked: false, errors: [], error: STAND_NICHT_GESICHERT };
+  }
+
+  const { success, blocked, errors, error } = await geprueftWiederherstellen(sicherung);
+  if (kopie && success) {
+    await pruneOldBackups(await openBackupDB(), { gewaehlt, kopie });
+  } else if (kopie) {
+    // Steht der Stand unverändert da, braucht es die Kopie nicht. Sonst bleibt sie als Rückweg.
+    const jetzt = roherStand();
+    if (Object.keys(FELDER).every((f) => jetzt[f] === vorher[f])) {
+      await loescheSnapshots(await openBackupDB(), [kopie.id]).catch((e) => console.error('[backup] Cleanup failed:', e.message));
+    }
+  }
+  return { success, blocked, errors, error };
+}
+
+/**
+ * Eine gelesene Sicherungsdatei einspielen (ZipExport.jsx), umkehrbar wie restoreBackup unten.
+ * Returns { success, blocked, errors, error }. Vorher nachfragen, nachher neu laden.
+ */
+export async function importiereSicherung(sicherung) {
+  try {
+    return await ersetzeMitRueckweg(sicherung);
+  } catch (e) {
+    console.error('[backup] Import failed:', e.message);
+    return { success: false, blocked: false, errors: [], error: e.message };
+  }
+}
+
 /**
  * Restore a backup by ID.
  * Returns { success, blocked, errors, error }
+ *
+ * Umkehrbar (28.12.2026): siehe ersetzeMitRueckweg.
  *
  * Ein Weg für alle Wiederherstellungen (Architektur-Durchsicht 29.11.2026): bis dahin
  * schrieb diese Funktion die Schlüssel einzeln, ohne validateBackupPayload, ohne
  * Rückrollen, und legte bei einem Fehler die Dokumente samt Inhalt in localStorage.
  * Jetzt: Schnappschuss lesen → in die Sicherungsform bringen → backupCrypto.restoreBackup
- * (Prüfung, Schnappschuss vor dem Wiederherstellen, ganz oder gar nicht, Schreibsperre).
+ * (Prüfung, ganz oder gar nicht, Schreibsperre).
  * Nachgeladen, damit der Krypto-Code nicht mit der Auto-Sicherung startet.
  *
  * IMPORTANT: This overwrites current or5_data and or5_docs.
@@ -401,10 +405,9 @@ export async function restoreBackup(backupId) {
       return { success: false, blocked: true, errors: ['Snapshot is not valid JSON'], error: null };
     }
 
-    const { restoreBackup: geprueftWiederherstellen } = await import('./backupCrypto.js');
-    const result = await geprueftWiederherstellen(sicherung);
-    if (result.success) console.info('[backup] Restored:', backupId);
-    return { success: result.success, blocked: result.blocked, errors: result.errors, error: result.error };
+    const ergebnis = await ersetzeMitRueckweg(sicherung, backupId);
+    if (ergebnis.success) console.info('[backup] Restored:', backupId);
+    return ergebnis;
 
   } catch (e) {
     console.error('[backup] Restore failed:', e.message);

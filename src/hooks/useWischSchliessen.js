@@ -1,4 +1,5 @@
 import { useState, useRef } from 'react';
+import { bewegungRuhig } from '../utils/bewegung.js';
 import { duration, ease } from '../config/tokens.js';
 
 // Wischen zum Schliessen (10.11.2026) — für die Einstellungs-Schublade, die von der Seite
@@ -37,13 +38,6 @@ export const wischSchliesst = ({ dx, dt, breite, seite }) => {
 
 // Bedienelemente, auf denen ein Wisch etwas anderes heisst (Regler ziehen, Text markieren).
 const NICHT_WISCHEN = 'input, select, textarea, [role="slider"], [contenteditable="true"]';
-
-const bewegungRuhig = () => {
-  try {
-    if (document.documentElement.dataset.reduceMotion === '1') return true;
-    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  } catch { return false; }
-};
 
 export const useWischSchliessen = ({ seite = 'right', onClose }) => {
   const [versatz, setVersatz] = useState(0);

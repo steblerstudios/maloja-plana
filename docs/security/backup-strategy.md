@@ -35,7 +35,7 @@ Bis zum 16.09.2026 stand hier: «Manuelles Backup · JSON (AES-256-verschlüssel
 
 - Algorithmus: AES-256-GCM (Web Crypto API)
 - Schlüssel: PBKDF2-SHA-256 mit 100 000 Iterationen, abgeleitet aus der Passphrase der nutzenden Person (`src/utils/cryptoCore.js` Z. 18 und 35–47)
-- Passphrase: mindestens 12 Zeichen für neue Sicherungen (`backupCrypto.js` Z. 107 und 316–320; `ZipExport.jsx` Z. 82). Bis zum 16.09.2026 waren es 4 Zeichen. Beim Entschlüsseln prüft die App keine Länge, damit ältere Sicherungen mit kürzerer Passphrase lesbar bleiben (`decryptBackup`, `backupCrypto.js` Z. 142–177; Test `src/utils/__tests__/backupPassphrase.test.js`)
+- Passphrase: mindestens 12 Zeichen für neue Sicherungen (`backupCrypto.js` Z. 107 und 313–317; `ZipExport.jsx` Z. 82). Bis zum 16.09.2026 waren es 4 Zeichen. Beim Entschlüsseln prüft die App keine Länge, damit ältere Sicherungen mit kürzerer Passphrase lesbar bleiben (`decryptBackup`, `backupCrypto.js` Z. 142–177; Test `src/utils/__tests__/backupPassphrase.test.js`)
 - Salt: 16 Byte, zufällig generiert pro Backup
 - IV: 12 Byte, zufällig generiert pro Verschlüsselung
 - Implementierung: `src/utils/backupCrypto.js`
@@ -46,13 +46,15 @@ Bis zum 16.09.2026 stand hier: «Manuelles Backup · JSON (AES-256-verschlüssel
 
 ## Wiederherstellung
 
-- Import unter Werkzeuge → Export, Bereich «Sicherung importieren»; angenommen werden `.json` und `.maloja`, höchstens 50 MB (`ZipExport.jsx` Z. 110–142, 377; `backupCrypto.js` Z. 30)
-- Die Passphrase wird nur für `.maloja`-Dateien benötigt; ältere Sicherungen mit kürzerer Passphrase (vor E10) lassen sich weiter öffnen, die Oberfläche sagt das (`ZipExport.jsx` Z. 429)
+- Import unter Werkzeuge → Export, Bereich «Sicherung importieren»; angenommen werden `.json` und `.maloja`, höchstens 50 MB (`ZipExport.jsx` Z. 133–165, 442; `backupCrypto.js` Z. 30)
+- Die Passphrase wird nur für `.maloja`-Dateien benötigt; ältere Sicherungen mit kürzerer Passphrase (vor E10) lassen sich weiter öffnen, die Oberfläche sagt das (`ZipExport.jsx` Z. 503)
 - Kein Passwort-Recovery möglich (kein Server)
-- Vor dem Schreiben prüft die App den Aufbau der Datei und fragt nach einer Bestätigung; passt der Aufbau nicht, wird nichts geschrieben (`ZipExport.jsx` Z. 169–200; `backupCrypto.js` Z. 286–294)
-- Die App legt vorher Sicherheitskopien `or5_*_prerestore` an (`backupCrypto.js` Z. 216–227); sie werden nicht automatisch gelöscht
-- Restore überschreibt die bestehenden lokalen Daten, soweit die Datei sie enthält (`backupCrypto.js` Z. 234–276)
-- Für die automatischen Schnappschüsse gibt es heute keine Wiederherstellung in der Oberfläche: `restoreBackup` in `src/utils/autoBackup.js` hat ausserhalb der Datei keinen Aufrufer
+- Vor dem Schreiben prüft die App den Aufbau der Datei und fragt nach einer Bestätigung; passt der Aufbau nicht, wird nichts geschrieben (`ZipExport.jsx` Z. 195–233; `backupCrypto.js` Z. 281–285)
+- Der Import ist umkehrbar (seit 28.12.2026): Zuerst kommt der jetzige Stand samt Dokumenten als eigener Eintrag in die Liste «Automatische Sicherungen» auf derselben Seite; die Rückfrage sagt das. Gelingt die Kopie nicht, etwa bei vollem Speicher, wird nichts ersetzt, und die Seite sagt es. Ist auf dem Gerät noch nichts erfasst, entsteht kein Eintrag (`importiereSicherung` und `ersetzeMitRueckweg` in `src/utils/autoBackup.js`; Tests `src/utils/__tests__/autoBackupUmkehrbar.test.js`, `src/__tests__/importUmkehrbar.test.js`). Darstellung und Sprache, die eine Datei mitbringt, gehören nicht zur Kopie und kommen beim Zurückholen nicht zurück
+- Bis zum 28.12.2026 legte die App vor jeder Wiederherstellung auch Kopien `or5_*_prerestore` im localStorage an, die keine Stelle zurücklas. Sie entstehen nicht mehr. Reste entfernt die App beim Start, sobald sie 30 Tage alt sind; jüngere bleiben so lange liegen, weil sie für einen Import von vor dem Update der einzige Rest des damaligen Stands sind (`src/utils/prerestore.js`; Test `src/utils/__tests__/prerestore.test.js`)
+- Restore überschreibt die bestehenden lokalen Daten, soweit die Datei sie enthält (`backupCrypto.js` Z. 220–272)
+- Automatische Schnappschüsse holt die nutzende Person auf der Seite «Sicherung» unter «Automatische Sicherungen» zurück (`src/components/AutoSicherungen.jsx`; die Rückfrage nennt Datum und Uhrzeit). Der Weg ist umkehrbar: Zuerst kommt der jetzige Stand samt Dokumenten als eigener Eintrag in dieselbe Liste; gelingt das nicht, etwa bei vollem Speicher, wird nichts ersetzt. Es bleiben höchstens 5 Einträge, die gewählte Sicherung und die neue Kopie werden beim Aufräumen nach dem Zurückholen nie gelöscht (`restoreBackup` in `src/utils/autoBackup.js`; Test `src/utils/__tests__/autoBackupUmkehrbar.test.js`).
+- Bis zum 28.12.2026 stand hier, für die automatischen Schnappschüsse gebe es keine Wiederherstellung in der Oberfläche
 
 ---
 

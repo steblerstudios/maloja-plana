@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { PanelTitle } from './components/Heading.jsx';
 import { prepareDownloadFiles, initiateBrowserDownload } from './zipExport.js';
-import { exportPlaintext, exportEncrypted, decryptBackup, parsePlaintextBackup, detectBackupType, restoreBackup, exceedsBackupFileLimit, downloadFile, MIN_PASSPHRASE_LENGTH, passphraseLangGenug } from './utils/backupCrypto.js';
+import { exportPlaintext, exportEncrypted, decryptBackup, parsePlaintextBackup, detectBackupType, exceedsBackupFileLimit, downloadFile, MIN_PASSPHRASE_LENGTH, passphraseLangGenug } from './utils/backupCrypto.js';
+import { importiereSicherung, STAND_NICHT_GESICHERT } from './utils/autoBackup.js';
 import { validateBackupPayload } from './utils/dataValidation.js';
 import { Icon, hinweisZeichen } from './IconSystem.jsx';
 import { ExportVorschau } from './components/ExportVorschau.jsx';
@@ -33,9 +34,18 @@ export const ZipExport = ({ palette, t, lang, data, documents, demoMode }) => {
   // Bis 24.09.2026 kam hier `window.confirm` — das einzige der App: grau, ohne Anrede-
   // Stil, im Dunkelmodus hell, und am Handy je nach Browser unterdrückbar.
   const [wartendeSicherung, setWartendeSicherung] = useState(null);
+  const [ersetzt, setErsetzt] = useState(false); // läuft gerade; nach Erfolg true bis zum Neuladen
   const bestaetigenKnopf = useRef(null);
+  const dateiFeld = useRef(null);
+  const rueckfrageOffen = useRef(false);
   // Gruppe C (a11y C12): der Fokus landet auf «Abbrechen», nicht auf dem Ersetzen selbst.
-  useEffect(() => { if (wartendeSicherung) bestaetigenKnopf.current?.focus(); }, [wartendeSicherung]);
+  // Rückfrage zu (abgebrochen oder gescheitert): zurück zur Dateiwahl statt an den Seitenanfang.
+  useEffect(() => {
+    if (wartendeSicherung) { rueckfrageOffen.current = true; bestaetigenKnopf.current?.focus(); return; }
+    if (ersetzt || !rueckfrageOffen.current) return;
+    rueckfrageOffen.current = false;
+    dateiFeld.current?.focus();
+  }, [wartendeSicherung, ersetzt]);
   // Export-Vorschau (K3): null | 'json' | 'csv' | 'manifest' | 'sicherung' | 'sicherungVerschluesselt'.
   // Jeder Export-Knopf öffnet zuerst die Vorschau; erst «Datei erstellen» schreibt.
   const [vorschau, setVorschau] = useState(null);
@@ -75,6 +85,7 @@ export const ZipExport = ({ palette, t, lang, data, documents, demoMode }) => {
       downloadFile('maloja-plana-backup-' + date + '.json', json, 'application/json');
       setBackupStatus({ type: 'success', msg: t('backup.exportSuccess'), ort: 'export' });
       // K94: Die Datei ist schon heruntergeladen — ein voller Speicher darf daraus keinen Fehler machen.
+      // `or5_lastBackup` = letzte heruntergeladene Datei; `or5_last_backup` = letzte automatische (autoBackup.js).
       try { localStorage.setItem('or5_lastBackup', new Date().toISOString()); } catch { /* nur das Datum fehlt */ }
       runtimeEventBus.publish({
         id: crypto.randomUUID(),
@@ -196,31 +207,26 @@ export const ZipExport = ({ palette, t, lang, data, documents, demoMode }) => {
   };
 
   const wiederherstellen = async () => {
-    const backup = wartendeSicherung;
+    if (!wartendeSicherung) return;
+    setErsetzt(true);
+    // Umkehrbar (28.12.2026): importiereSicherung legt zuerst den jetzigen Stand in die Liste
+    // «Automatische Sicherungen», prüft erneut (Barriere gilt unabhängig vom Aufrufer) und schreibt
+    // erst dann. Es wirft nicht: auch ein voller Speicher (R4) endet in einer ruhigen Meldung.
+    const result = await importiereSicherung(wartendeSicherung);
     setWartendeSicherung(null);
-    if (!backup) return;
 
-    // restoreBackup prüft erneut (Barriere gilt unabhängig vom Aufrufer),
-    // legt den Snapshot an und schreibt erst dann.
-    // R4: auch ein unerwarteter Wurf (Speicher voll) endet in einer ruhigen Meldung,
-    // nicht in einem unbehandelten Fehler. restoreBackup schreibt dann nichts.
-    let result;
-    try {
-      result = await restoreBackup(backup);
-    } catch (e) {
-      setBackupStatus({ type: 'error', msg: t('backup.importFailed', { error: (e && e.message) || String(e) }) });
+    if (result.success) {
+      // ersetzt bleibt true bis zum Neuladen: bis dahin hält die App noch den alten Stand.
+      setBackupStatus({ type: 'success', msg: t('backup.importSuccess') });
+      setTimeout(() => window.location.reload(), 1500);
       return;
     }
-
+    setErsetzt(false);
     if (result.blocked) {
       setValidationWarnings(result.errors);
       setBackupStatus({ type: 'error', msg: t('backup.structureRejected') });
-      return;
-    }
-
-    if (result.success) {
-      setBackupStatus({ type: 'success', msg: t('backup.importSuccess') });
-      setTimeout(() => window.location.reload(), 1500);
+    } else if (result.error === STAND_NICHT_GESICHERT) {
+      setBackupStatus({ type: 'error', msg: t('autoSicherung.fehlerVorher') });
     } else {
       setBackupStatus({ type: 'error', msg: t('backup.importFailed', { error: result.error }) });
     }
@@ -433,7 +439,7 @@ export const ZipExport = ({ palette, t, lang, data, documents, demoMode }) => {
         React.createElement(PanelTitle, { palette, icon: React.createElement(Icon, { name: 'upload', size: 22 }), style: { marginBottom: space.md } }, t('backup.importFile')),
 
         React.createElement('label', { style: { display: 'block', padding: '24px', background: palette.up, border: '2px dashed ' + palette.border, borderRadius: radius.lg, textAlign: 'center', cursor: 'pointer', marginBottom: '12px' } },
-          React.createElement('input', { type: 'file', accept: '.json,.maloja', onChange: handleFileSelect, className: 'mp-datei-eingang', style: visuallyHiddenStyle }),
+          React.createElement('input', { ref: dateiFeld, type: 'file', accept: '.json,.maloja', disabled: ersetzt, onChange: handleFileSelect, className: 'mp-datei-eingang', style: visuallyHiddenStyle }),
           React.createElement('div', { style: { marginBottom: space.xs } }, React.createElement(Icon, { name: 'upload', size: 24 })),
           React.createElement('div', { style: { fontWeight: weight.semi } }, t('backup.selectFile')),
           React.createElement('div', { style: { fontSize: text.sm, color: palette.mid, marginTop: space.xs } }, t('backup.fileTypes'))
@@ -464,16 +470,16 @@ export const ZipExport = ({ palette, t, lang, data, documents, demoMode }) => {
           role: 'group', 'aria-labelledby': 'sicherung-rueckfrage',
           style: { padding: space.md, background: palette.up, borderRadius: radius.lg, marginBottom: '12px', border: '1px solid ' + palette.border },
         },
-          React.createElement('p', { id: 'sicherung-rueckfrage', style: { margin: '0 0 ' + space.sm + 'px', fontSize: text.sm, color: palette.text, fontWeight: weight.semi } }, t('backup.confirmRestore')),
+          React.createElement('p', { id: 'sicherung-rueckfrage', style: { margin: '0 0 ' + space.sm + 'px', fontSize: text.sm, color: palette.text, fontWeight: weight.semi, lineHeight: 1.5 } }, t('backup.confirmRestore')),
           ohneDokumente && React.createElement('p', { style: { margin: '0 0 ' + space.sm + 'px', fontSize: text.sm, color: palette.text, lineHeight: 1.5 } }, hinweisZeichen(), ' ', t('backup.ohneDokumente')),
-          React.createElement('div', { style: { display: 'flex', gap: space.sm } },
+          React.createElement('div', { style: { display: 'flex', flexWrap: 'wrap', gap: space.sm } },
             React.createElement('button', {
-              onClick: wiederherstellen,
+              onClick: wiederherstellen, disabled: ersetzt,
               style: { ...knopfStil(palette, 'gefahr', { gefuellt: true }), flex: 1 },
             }, t('backup.restoreJa')),
             React.createElement('button', {
               ref: bestaetigenKnopf,
-              onClick: () => setWartendeSicherung(null),
+              onClick: () => setWartendeSicherung(null), disabled: ersetzt,
               style: { ...knopfStil(palette, 'neben'), flex: 1 },
             }, t('common.cancel'))
           )

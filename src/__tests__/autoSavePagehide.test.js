@@ -11,7 +11,7 @@ import { describe, it, expect, vi, afterEach } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import {
-  speichereFallsOffen, beimVerlassenSpeichern, hoechstWarteRest,
+  speichereFallsOffen, beimVerlassenSpeichern, hoechstWarteRest, JETZT_SPEICHERN,
   AUTOSAVE_RUHE_MS, AUTOSAVE_HOECHST_MS,
 } from '../utils/autoSave.js';
 
@@ -48,6 +48,14 @@ describe('B4 · sofort speichern beim Verlassen', () => {
     fenster.dispatchEvent(new Event('pagehide'));
     expect(JSON.parse(storage.getItem('or5_data'))).toEqual({ person: { firstName: 'Neu' } });
     expect(storage.getItem('or5_docs')).toBe('[]');
+    aufraeumen();
+  });
+
+  it('auf Zuruf (vor dem Zurückholen einer Sicherung) → der Stand liegt im Speicher', () => {
+    vi.useFakeTimers();
+    const { storage, fenster, aufraeumen } = aufbauen();
+    fenster.dispatchEvent(new Event(JETZT_SPEICHERN));
+    expect(JSON.parse(storage.getItem('or5_data'))).toEqual({ person: { firstName: 'Neu' } });
     aufraeumen();
   });
 

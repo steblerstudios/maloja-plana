@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, startTransition } from 'react';
+import React, { useState, useEffect, useMemo, useRef, startTransition } from 'react';
 import { PFADE, RECHNER_KAPITEL } from './config/brotkrumePfade.js';
 import { herkunftName, ablaufBereich, SCHLUSS_ZIELE } from './config/ansichtenRegister.js';
 import { LEBENSBEREICHE } from './data/lebensbereiche.js';
@@ -15,6 +15,7 @@ import { I18nProvider, useT, lazyMitTexten } from './i18n/index.js';
 import { useVorlesen } from './hooks/useVorlesen.js';
 import { VorlesenContext } from './hooks/vorlesenContext.js';
 import { VorlaeufigContext } from './hooks/vorlaeufigContext.js';
+import { vergissVorlaeufigeLebenszustaende } from './utils/lebenszustaendeSpeicher.js';
 import { migrateData } from './utils/dataMigration.js';
 import { speichereFallsOffen, beimVerlassenSpeichern, hoechstWarteRest, AUTOSAVE_RUHE_MS } from './utils/autoSave.js';
 import { gesamtVollstaendigkeit, naechsterSchritt } from './utils/vollstaendigkeit.js';
@@ -627,6 +628,14 @@ const AppInner = ({ demo }) => {
   // blieb der Schuldenmanager eingehängt, hielt die Beispiel-Listen und schrieb sie beim nächsten
   // Speichern über die ECHTEN Schulden, Betreibungen und Verlustscheine.
   const datenModus = demoMode && demoData ? 'beispiel' : sandboxActive ? 'probe' : 'echt';
+  // Wechsel des Datenstands: die vorläufige Auswahl der Lebenslagen gehört nur zu dem Besuch, in dem sie
+  // getroffen wurde. Hier im Render, nicht in einem Effekt: die Ansichten unten bauen im selben Durchgang
+  // neu auf (key: datenModus) und sollen schon den geräumten Stand lesen (speicherImBeispiel.test.js).
+  const letzterDatenModus = useRef(datenModus);
+  if (letzterDatenModus.current !== datenModus) {
+    letzterDatenModus.current = datenModus;
+    vergissVorlaeufigeLebenszustaende();
+  }
   // Für «Gespeichert»-Zeilen: in beiden Fällen bleibt nichts dauerhaft (GespeichertZeile).
   const vorlaeufig = demoMode || !!sandboxActive;
   // K24: Beim Verlassen des Beispiels fällt die Beispiel-Dokumentliste mit weg — sie lag
@@ -1736,10 +1745,12 @@ const AppInner = ({ demo }) => {
         view === 'stipendien' && React.createElement(StipendienView, { palette, t, data: activeData, onNavigate: handleNavigate }),
         // Seit 27.09.2026 eine Seite: Leistungs-Kompass und Anspruchs-Landkarte zusammen.
         // Beide alten Adressen bleiben gültig und zeigen dasselbe.
-        view === 'anspruchcheck' && React.createElement(AnspruchCheck, { palette, t, data: activeData, onNavigate: handleNavigate }),
+        // key: datenModus bei Anspruch-Check, «Was steht mir zu?» und KVG-Leistungen: wer Beispiel oder Probe auf der
+        // Seite verlässt, sähe sonst weiter den vorläufigen Stand, und der nächste Tipp schriebe ihn in den echten.
+        view === 'anspruchcheck' && React.createElement(AnspruchCheck, { key: datenModus, palette, t, data: activeData, onNavigate: handleNavigate }),
         view === 'obstgarten' && React.createElement(Obstgarten, { palette, t, data: activeData, onNavigate: handleNavigate, isDarkMode }),
         view === 'gepaeck' && React.createElement(Gepaeck, { palette, t, data: activeData, onNavigate: handleNavigate, isDarkMode, chapters }),
-        view === 'situationen' && React.createElement(Lebenssituationen, { palette, t, data: activeData, onNavigate: handleNavigate }),
+        view === 'situationen' && React.createElement(Lebenssituationen, { key: datenModus, palette, t, data: activeData, onNavigate: handleNavigate }),
         view === 'cv' && React.createElement(CVGenerator, { palette, t, data: activeData, onNavigate: handleNavigate }),
         // chapters/onSelectChapter/isMobile seit 21.09.: der Lebensbaum steht jetzt
         // hier statt auf dem Dashboard und braucht die Kapitel für seine Äste.
@@ -1747,7 +1758,7 @@ const AppInner = ({ demo }) => {
         view === 'direktlinks' && React.createElement(DirektLinks, { palette, t, data: activeData }),
         // ③ Übernehmen: im Beispiel schreibt nichts (wie updateData), in der Probe nur in den Probe-Stand.
         ['impfausweis', 'karteikarten', 'blister', 'fieber'].includes(view) && React.createElement(NotfallFach, { fach: view, palette, t, lang, data: activeData, onUpdateData: updateData }),
-        view === 'kvg' && React.createElement(KVGLeistungen, { palette, t, data: activeData, onUpdateData: updateData, initialTab: kvgInitialTab, onNavigate: handleNavigate, onUebernehmen: demoMode ? undefined : (id) => writeData(prev => uebernehmen(prev, id, inDays(0), Date.now())) }),
+        view === 'kvg' && React.createElement(KVGLeistungen, { key: datenModus, palette, t, data: activeData, onUpdateData: updateData, initialTab: kvgInitialTab, onNavigate: handleNavigate, onUebernehmen: demoMode ? undefined : (id) => writeData(prev => uebernehmen(prev, id, inDays(0), Date.now())) }),
         view === 'drucken' && React.createElement(UnterlagenDrucken, { palette, t, data: activeData, chapters, documents: docs, onNavigate: handleNavigate, wahl, onWahl: waehle }),
         view === 'briefe' && React.createElement(BriefGenerator, { palette, t, data: activeData, onNavigate: handleNavigate, initialTemplate: briefInitialTemplate, initialAngaben: briefInitialAngaben }),
         view === 'notfallkarte' && React.createElement(NotfallVorlesekarte, { palette, t, data: activeData, chapters, onNavigate: handleNavigate }),

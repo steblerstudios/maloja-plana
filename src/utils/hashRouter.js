@@ -13,7 +13,7 @@
 //   #/chapter/2        → view='chapter', activeChapter=2
 //   #/tresor           → view='tresor'
 //   #/kk               → view='kk'
-//   etc. for all 18 views
+//   etc. — vollständige Liste: VALID_VIEWS unten
 
 import { CHAPTER_KEYS } from '../config/constants.js';
 

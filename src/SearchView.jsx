@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { PageTitle } from './components/Heading.jsx';
 import { Icon } from './IconSystem.jsx';
-import { text, weight, space, radius } from './config/tokens.js';
+import { text, weight, space, radius, visuallyHiddenStyle } from './config/tokens.js';
 import { EmptyState } from './components/EmptyState.jsx';
 import { suchTreffer, oeffneTreffer, eintragKey } from './config/suche.js';
 
@@ -26,7 +26,7 @@ export const SearchView = ({ palette, t, chapters = [], onNavigate }) => {
     title: { fontSize: text.lg, fontWeight: weight.semi, marginBottom: space.sm + 'px', display: 'flex', alignItems: 'center', gap: space.sm + 'px' },
     input: { width: '100%', padding: space.sm + 'px ' + space.md + 'px', fontSize: text.body, border: '1px solid ' + palette.feldrand, borderRadius: radius.md + 'px', background: palette.up, color: palette.text, fontFamily: 'inherit', boxSizing: 'border-box', marginBottom: space.md + 'px' },
     sectionTitle: { fontSize: text.xs, fontWeight: weight.semi, color: palette.mid, margin: space.md + 'px 0 ' + space.xs + 'px' },
-    row: { display: 'flex', alignItems: 'center', gap: space.sm + 'px', width: '100%', textAlign: 'start', background: 'none', border: 'none', borderBottom: '1px solid ' + palette.border + '66', padding: space.sm + 'px 0', cursor: 'pointer', fontFamily: 'inherit', color: palette.text },
+    row: { display: 'flex', alignItems: 'center', gap: space.sm + 'px', width: '100%', minHeight: '44px', textAlign: 'start', background: 'none', border: 'none', borderBottom: '1px solid ' + palette.border + '66', padding: space.sm + 'px 0', cursor: 'pointer', fontFamily: 'inherit', color: palette.text },
     rowMain: { fontSize: text.sm, fontWeight: weight.semi, color: palette.text },
     rowSub: { fontSize: text.xs, color: palette.mid, marginTop: '1px' },
     empty: { fontSize: text.sm, color: palette.mid, fontStyle: 'italic', padding: space.md + 'px 0' },
@@ -41,7 +41,9 @@ export const SearchView = ({ palette, t, chapters = [], onNavigate }) => {
       )
     );
 
-  const nothing = q && toolResults.length === 0 && chapterResults.length === 0;
+  const anzahl = toolResults.length + chapterResults.length;
+  const nothing = q && anzahl === 0;
+  const ansage = !q ? '' : nothing ? t('search.emptyTitle') : anzahl === 1 ? t('search.trefferEins') : t('search.trefferViele', { n: anzahl });
 
   return React.createElement('div', { style: s.card },
     React.createElement(PageTitle, { palette, icon: React.createElement(Icon, { name: 'search', size: 22 }), style: { marginBottom: space.md + 'px' } }, t('search.title')),
@@ -53,6 +55,8 @@ export const SearchView = ({ palette, t, chapters = [], onNavigate }) => {
       placeholder: t('search.placeholder'),
       'aria-label': t('search.placeholder'),
     }),
+    // Immer im Baum, auch leer: eine erst mit dem Inhalt eingefügte Statuszeile wird oft nicht vorgelesen.
+    React.createElement('div', { role: 'status', style: visuallyHiddenStyle }, ansage),
 
     nothing && React.createElement(EmptyState, {
       palette,
