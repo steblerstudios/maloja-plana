@@ -92,7 +92,7 @@ export const Gemeindehaus = ({ palette, erledigt = 0, total = 5, farbe, groesse 
       h('rect', { x: k.x, y: k.y, width: k.w, height: k.h, rx: 3, fill: palette.surface, stroke: kf, strokeWidth: kalender.aktiv ? 3 : 1.5, ...linie }),
       h('rect', { x: k.x, y: k.y, width: k.w, height: 3, fill: kf }),
       h('rect', { x: k.x, y: k.y + 3, width: k.w, height: 7, fill: kf + BAND_ALPHA }),
-      h('text', { x: G.mitte, y: k.y + 24, textAnchor: 'middle', fill: palette.text, fontSize: 13, fontWeight: 700, style: { fontVariantNumeric: 'tabular-nums' } }, String(kd.getDate())));
+      h('text', { x: G.mitte, y: k.y + 24, textAnchor: 'middle', fill: palette.text, fontSize: 14, fontWeight: 700, style: { fontVariantNumeric: 'tabular-nums' } }, String(kd.getDate())));
   })();
   return h('svg', {
     viewBox: G.viewBox, width: '100%', focusable: 'false', 'data-teil': 'gemeindehaus', 'data-erledigt': fenster ? fenster.filter((f) => f.an).length : erledigt,

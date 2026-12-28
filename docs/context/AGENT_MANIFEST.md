@@ -1,7 +1,7 @@
 # Agent-Manifest — Maloja Plana
 
 > Stand: Juli 2026  
-> Ersetzt: docs/archive/concepts/agents/* (54-**Runtime**-Agenten-Vision fürs Produkt — bewusst verworfen, siehe unten)
+> Ersetzt: ../_maloja-archiv/docs-archive-2026-07-14/concepts/agents/* (ausserhalb des Repos) (54-**Runtime**-Agenten-Vision fürs Produkt — bewusst verworfen, siehe unten)
 > Umsetzung der Rollen: `.claude/agents/*.md` (Reviewer) + `.claude/commands/*.md` (Loops), Landkarte `docs/context/LOOPS.md`
 
 ---
@@ -150,7 +150,7 @@ Diese Agenten werden erst relevant, wenn Maloja ein Backend oder API-Integration
 | Sync-Agent | Wenn Multi-Gerät-Sync kommt |
 | Notification-Agent | Wenn Server-Push-Benachrichtigungen kommen |
 
-Die archivierten Konzepte unter `docs/archive/concepts/agents/` bleiben als Referenz erhalten. Sie sind überdimensioniert für den aktuellen Stand, enthalten aber gute Denkarbeit für spätere Phasen.
+Die archivierten Konzepte unter `../_maloja-archiv/docs-archive-2026-07-14/concepts/agents/` bleiben als Referenz erhalten. Sie sind überdimensioniert für den aktuellen Stand, enthalten aber gute Denkarbeit für spätere Phasen.
 
 ---
 

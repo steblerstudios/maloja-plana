@@ -1,3 +1,7 @@
+> **⟨Archiviert 21.12.2026⟩** Überholt: Die Kuhglocke ist gebaut (`src/IconKern.jsx`, in
+> `docs/TODO.md` als erledigt geführt). Der Satz «Noch nicht implementiert» unten beschreibt den
+> Stand vom 14.06.2026. Was an ihre Stelle tritt: der Code und `docs/ICON_KONVENTION.md`.
+
 # Kuhglocke — Implementierungsnotiz
 
 **Datum:** 2026-06-14  
