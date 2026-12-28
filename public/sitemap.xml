@@ -79,6 +79,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://malojaplana.ch/schulden/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://malojaplana.ch/rechtliches/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
