@@ -123,7 +123,7 @@ describe('Gruppe D · Stipendien', () => {
     expect(html).toContain(t('stip.checkStatusOther'));
     expect(t('stip.checkStatusOther')).toMatch(/Ausweis F/);
     expect(t('stip.resultEligible')).not.toMatch(/^Sie erfüllen/);
-    expect(t('stip.resultEligible')).toMatch(/Stipendienstelle; sie entscheidet auch/);
+    expect(t('stip.resultEligible')).toMatch(/Die Stipendienstelle entscheidet, welche Grenzen gelten und ob/);
     expect(t('stip.resultUnclear')).not.toMatch(/kostenlos/);
   });
 
@@ -158,14 +158,15 @@ describe('Gruppe D · Restpunkte', () => {
 });
 
 // D3 (Restrunde 12.11.2026): Stipendien-Konkordat vom 18.6.2009 am Volltext (sGS 211.531, Stand 1.8.2015).
-// Art. 5 Abs. 1 Bst. c: Niederlassungsbewilligung ODER Aufenthaltsbewilligung bei fünf Jahren Aufenthaltsrecht;
+// Art. 5 Abs. 1 Bst. c: Niederlassungsbewilligung ODER Aufenthaltsbewilligung bei fünf Jahren Aufenthaltsrecht
+// (die fünf Jahre hängen nur an B, darum seit 27.12.2026 ein Strichpunkt statt «oder»);
 // Bst. e: EU/EFTA gleichgestellt. Art. 6 Abs. 1 Bst. d mit Art. 7 Abs. 1: «Vier Jahre finanzielle Unabhängigkeit
 // durch eigene Erwerbstätigkeit entspricht einer abgeschlossenen ersten berufsbefähigenden Ausbildung» — die vier
 // Jahre gehören in den Satz (rechts-pruefer 12.11.: eine erste Fassung hatte sie gestrichen, Blocker).
 describe('Gruppe D · Stipendien-Konkordat am Volltext (D3)', () => {
   const sprachen = { de, fr: frD, it: itD, en: enD };
   it('Art. 5 Abs. 1 Bst. c: C oder B mit fünf Jahren Aufenthaltsrecht — nicht «fünf Jahre Wohnsitz»', () => {
-    expect(de.stip.who.foreigner5y).toMatch(/Niederlassungsbewilligung \(C\) oder mit Aufenthaltsbewilligung \(B\), wenn sie seit 5 Jahren in der Schweiz aufenthaltsberechtigt sind/);
+    expect(de.stip.who.foreigner5y).toMatch(/Niederlassungsbewilligung \(C\); mit Aufenthaltsbewilligung \(B\), wenn sie seit 5 Jahren in der Schweiz aufenthaltsberechtigt sind/);
     for (const [l, s] of Object.entries(sprachen)) expect(s.stip.who.foreigner5y, l).not.toMatch(/Wohnsitz|domicili[ée]e?s? en Suisse depuis|domiciliate in Svizzera|resident in Switzerland for/);
   });
   it('Art. 5 Abs. 1 Bst. e: «B unter fünf Jahren» nimmt EU/EFTA aus', () => {
@@ -174,7 +175,17 @@ describe('Gruppe D · Stipendien-Konkordat am Volltext (D3)', () => {
   it('Art. 7 Abs. 1: vier Jahre finanzielle Unabhängigkeit stehen der ersten Ausbildung gleich', () => {
     for (const [l, s] of Object.entries(sprachen)) expect(JSON.stringify(s.stip.whereAusnahmen), l).toMatch(/vier Jahren|quatre ans|quattro anni|four years/);
   });
-  it('Beitritt zum Konkordat ist eine Tatsache, die die Stelle nennt — nicht «entscheidet»', () => {
-    expect(JSON.stringify(de.stip.resultEligible)).toMatch(/beigetreten ist, erfahren Sie bei der Stipendienstelle/);
+  it('Beitritt zum Konkordat ist eine Tatsache, belegt mit der EDK-Liste — niemand «entscheidet» ihn', () => {
+    // 22 Kantone (EDK-Themenseite, im Browser gelesen 27.12.2026); die vier anderen beim Namen.
+    const vier = {
+      de: /22 Kantone beigetreten, nicht aber Appenzell Innerrhoden, Nidwalden, Solothurn und Schwyz\./,
+      fr: /Vingt-deux cantons.*Appenzell Rhodes-Intérieures, Nidwald, Soleure et Schwytz\./,
+      it: /22 Cantoni.*Appenzello Interno, Nidvaldo, Soletta e Svitto\./,
+      en: /22 cantons.*Appenzell Innerrhoden, Nidwalden, Solothurn and Schwyz have not\./,
+    };
+    for (const [l, s] of Object.entries(sprachen)) {
+      const e = s.stip.resultEligible;
+      for (const text of typeof e === 'string' ? [e] : [e.sie, e.du]) expect(text, l).toMatch(vier[l]);
+    }
   });
 });

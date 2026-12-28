@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -96,7 +96,14 @@ describe('Öffentliche Erklärseiten', () => {
       const ausnahme = `Inhaltlich geprüft: ${GEPRUEFT}.`;
       expect(text, 'Prüfdatum fehlt — dann darf auch die Ausnahme nicht gelten')
         .toContain(ausnahme);
-      const zuPruefen = text.split(ausnahme).join(' ');
+      let zuPruefen = text.split(ausnahme).join(' ');
+      // Zweite benannte Ausnahme (Stebler Studios 07.12. und 10.12.2026, /stipendien/): feste Beträge aus einem
+      // Konkordat, je als exakter String aus `zahlen.erlaubt`, dazu die Stand-Zeile mit dem Wartungstermin. Jeder
+      // andere Betrag auf der Seite bleibt verboten.
+      if (seite.zahlen) {
+        zuPruefen = zuPruefen.split(`Stand der Zahlen: ${seite.zahlen.stand}.`).join(' ');
+        for (const betrag of seite.zahlen.erlaubt) zuPruefen = zuPruefen.split(betrag).join(' ');
+      }
       const verboten = [
         /\bCHF\b/i,
         /\bFr\.\s*\d/,
@@ -109,6 +116,29 @@ describe('Öffentliche Erklärseiten', () => {
       for (const muster of verboten) {
         expect(zuPruefen, `Muster ${muster} im sichtbaren Text von /${pfad}/`).not.toMatch(muster);
       }
+    });
+
+    it('nennt Frankenbeträge nur aus `zahlen`, mit sichtbarem Stand und Wartungstermin (Entscheid 10.12.2026)', () => {
+      // «Zahlen und Franken, aber mit Wartungsterminen» (/stipendien/). Wird dieser Test rot: im amtlichen Text
+      // des Konkordats und bei der EDK nachsehen, ob die Beträge angepasst wurden, dann STIPENDIEN_KONKORDAT in
+      // src/data/stipendienData.js nachführen (stand, pruefenBis). Dasselbe Datum führt das Datenstand-Register.
+      if (!seite.zahlen) return;
+      expect(seite.bundesrecht, 'Konkordatszahlen sind kein Bundesrecht').toBeFalsy();
+      expect(seite.zahlen.pruefenBis).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      vi.useRealTimers();
+      const heute = new Date().toISOString().slice(0, 10);
+      expect(heute <= seite.zahlen.pruefenBis,
+        `${pfad}: Wartungstermin ${seite.zahlen.pruefenBis} überschritten — Beträge im Konkordat neu prüfen`).toBe(true);
+      expect(text).toContain(`Stand der Zahlen: ${seite.zahlen.stand}.`);
+      expect(seite.zahlen.stand).toContain('nächste Prüfung');
+      expect(seite.zahlen.erlaubt.length).toBeGreaterThan(0);
+      for (const betrag of seite.zahlen.erlaubt) {
+        expect(betrag).toMatch(/^\d{1,3}(?:'\d{3})* Franken$/);
+        expect(text, `${betrag} fehlt auf /${pfad}/`).toContain(betrag);
+      }
+      // Ein Betrag ist eine Mindestregel, nie eine Zusage: das muss auf der Seite stehen.
+      expect(text).toContain('tiefsten erlaubten Höchstbetrag');
+      expect(text).toContain('keine Beträge, die jemand automatisch erhält');
     });
 
     it('verlinkt Impressum und Datenschutz — echter Link, nicht nur ein Satz', () => {

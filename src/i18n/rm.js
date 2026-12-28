@@ -50,7 +50,7 @@ export default {
         ipv: { titel: 'Reducziun da las premias (RIP)', text: 'Il chantun gida a pajar las premias da la cassa da malsauns per bass e mez retgavs. Blers cun dretg na fan mai ina dumonda.' },
         mietzins: { titel: 'Contribuziun a la pigiun', text: 'Tscherts chantuns e vischnancas sa participeschan a la pigiun, sch’ella pesa memia ferm sin in bass retgav.' },
         sozialhilfe: { titel: 'Agid social cumplementar', text: 'Sch’il retgav na cuvra betg il necessari, po l’agid social cumplettar. Quai è in dretg, betg ina almosna.' },
-        stipendien: { titel: 'Stipendis', text: 'Per la furmaziun ed ils studis cun in bass retgav existan stipendis — restituibels u betg.' },
+        stipendien: { titel: 'Stipendis', text: 'Per la furmaziun ed ils studis cun in bass retgav existan stipendis, ch’ins na restituescha betg, ed emprests, ch’ins restituescha.' },
         franchise: { titel: 'Controllar la franchisa', text: 'Cun paucas visitas dal medi reducescha ina franchisa pli auta la premia mensila — da repetir mintga atun.' },
         // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026) [gilt für text]
         betreuungsgutscheine: { titel: 'Buns da chüra (structura da di)', text: { sie: 'Blers vischnancas e chantuns reduceschan ils custs da la chüra extrafamigliara tenor l’entrada. Dumandai tar Vossa vischnanca per buns da chüra u plazzas subvenziunadas.', du: 'Blers vischnancas e chantuns reduceschan ils custs da la chüra extrafamigliara tenor l’entrada. Dumonda tar tia vischnanca per buns da chüra u plazzas subvenziunadas.' } },
@@ -9057,8 +9057,8 @@ export default {
     checkStatusOther: "Anderer Status (z. B. Ausweis F ausser anerkannte Flüchtlinge, Ausweis B seit weniger als 5 Jahren, ausser EU/EFTA)", // TODO(rm): provisorisch deutsch (13.11.2026) — Stipendien-Konkordat Art. 5 Abs. 1 Bst. c/e, rm-Fassung nannte noch «5 Jahre Wohnsitz»; Übersetzung offen
     checkScopeOther: "Auter / furmaziun cuntinuanta",
     // TODO(rm): provisorisch — Gegenlese (Gruppe D, 11.11.2026)
-    // TODO(rm): provisorisch deutsch (13.11.2026) — «ob der Kanton beigetreten ist, erfahren Sie bei der Stipendienstelle»; Übersetzung offen
-    resultEligible: { sie: "Nach den Mindestregeln des Stipendien-Konkordats sieht es so aus, als könnten Sie berechtigt sein. Ob Ihr Kanton dem Konkordat beigetreten ist, erfahren Sie bei der Stipendienstelle; sie entscheidet auch, welche Grenzen gelten und ob Sie Anspruch haben. Stellen Sie den Antrag beim zuständigen Kanton, in der Regel dem Wohnsitzkanton Ihrer Eltern.", du: "Nach den Mindestregeln des Stipendien-Konkordats sieht es so aus, als könntest du berechtigt sein. Ob dein Kanton dem Konkordat beigetreten ist, erfährst du bei der Stipendienstelle; sie entscheidet auch, welche Grenzen gelten und ob du Anspruch hast. Stelle den Antrag beim zuständigen Kanton, in der Regel dem Wohnsitzkanton deiner Eltern." },
+    // TODO(rm): provisorisch deutsch (13.11.2026) — Kantone im Konkordat (27.12.2026 nachgeführt); Übersetzung offen
+    resultEligible: { sie: "Nach den Mindestregeln des Stipendien-Konkordats sieht es so aus, als könnten Sie berechtigt sein. Dem Konkordat sind 22 Kantone beigetreten, nicht aber Appenzell Innerrhoden, Nidwalden, Solothurn und Schwyz. Die Stipendienstelle entscheidet, welche Grenzen gelten und ob Sie Anspruch haben. Stellen Sie den Antrag beim zuständigen Kanton, in der Regel dem Wohnsitzkanton Ihrer Eltern.", du: "Nach den Mindestregeln des Stipendien-Konkordats sieht es so aus, als könntest du berechtigt sein. Dem Konkordat sind 22 Kantone beigetreten, nicht aber Appenzell Innerrhoden, Nidwalden, Solothurn und Schwyz. Die Stipendienstelle entscheidet, welche Grenzen gelten und ob du Anspruch hast. Stelle den Antrag beim zuständigen Kanton, in der Regel dem Wohnsitzkanton deiner Eltern." },
     resultNotEligible: "Persunas che sa trategnan en Svizra mo per lur furmaziun n'han per ordinari nagin dretg sin stipendis chantunals. Il register privat sutvart po esser in'alternativa.",
     resultScopeOther: { sie: "Per segundas furmaziuns e furmaziun cuntinuanta valan reglas pli strictas. Clerai Voss cas directamain cun l'uffizi chantunal da stipendis.", du: "Per segundas furmaziuns e furmaziun cuntinuanta valan reglas pli strictas. Clerescha tes cas directamain cun l'uffizi chantunal da stipendis." },
     // TODO(rm): provisorisch — Gegenlese (Gruppe D, 11.11.2026)
@@ -9068,7 +9068,7 @@ export default {
     eligibilityTitle: 'Tgi po far dumonda?',
     who: {
       swiss: 'Burgaisas e burgais svizzers',
-      foreigner5y: "Ausländerinnen und Ausländer mit Niederlassungsbewilligung (C) oder mit Aufenthaltsbewilligung (B), wenn sie seit 5 Jahren in der Schweiz aufenthaltsberechtigt sind", // TODO(rm): provisorisch deutsch (13.11.2026) — Stipendien-Konkordat Art. 5 Abs. 1 Bst. c/e, rm-Fassung nannte noch «5 Jahre Wohnsitz»; Übersetzung offen
+      foreigner5y: "Ausländerinnen und Ausländer mit Niederlassungsbewilligung (C); mit Aufenthaltsbewilligung (B), wenn sie seit 5 Jahren in der Schweiz aufenthaltsberechtigt sind", // TODO(rm): provisorisch deutsch (13.11.2026) — Stipendien-Konkordat Art. 5 Abs. 1 Bst. c/e, rm-Fassung nannte noch «5 Jahre Wohnsitz»; Übersetzung offen
       euefta: 'Burgais da stadis da la UE/AELS (sut tschertas cundiziuns)',
       refugee: 'Fugitivs renconuschids ed apatrids',
     },
@@ -9105,7 +9105,7 @@ export default {
     checklist2: "Controllar il termin da recurs — el stat a la fin da la decisiun e po esser curt",
     checklist3: 'Tschertgar fundaziuns privatas adattadas a la furmaziun e situaziun',
     checklist4: 'Postular baud — fundaziuns han lur agens termins',
-    source: 'Funtaunas: [[CDEP|edk.ch]], concordat da stipendis, [[ch.ch|ch.ch]], [[SEFRI|sbfi.admin.ch]].',
+    source: 'Funtaunas: [[CDEP|edk.ch]], [[concordat da stipendis|https://edudoc.ch/record/106358/files/Konkordat_Stip_d.pdf]] (per tudestg), art. 5, 6, 7, 12 e 15, [[ch.ch|ch.ch]], [[SEFRI|sbfi.admin.ch]].',
   },
   saeule3a: {
     add: 'Agiuntar pajament',
