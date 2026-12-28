@@ -9,13 +9,17 @@
 //   Seite des Kantons zg.ch/de/gesundheit/krankenversicherung/praemienverbilligung (200;
 //   …praemienverbilligungxyz → 404) und der Ausgleichskasse akzug.ch/dienstleistungen/
 //   praemienverbilligung (200; …xyz → 404).
+// Neu abgeglichen am 28.12.2026 mit der Broschüre «Prämienverbilligung 2027 im Kanton Zug» (PDF 23.12.2026;
+// Broschuere-2099_IPV.pdf → 404) und den beiden Seiten oben; IPVG (Version 2661) und V IPVG (Version 2185)
+// unverändert. Geändert: Sozialhilfe (Antrag über den Sozialdienst) und der Link auf die Broschüre. Die
+// Belegstellen unten nennen die Seiten der Broschüre 2026.
 import { KVG65 } from '../praemienverbilligung-kantone-gemeinsam.mjs';
 
 export default {
   name: 'Zug',
   slug: 'zug',
   weg: 'antrag',
-  abgeglichen: '2026-11-09',
+  abgeglichen: '2026-12-28',
   wegSaetze: [
     // IPVG § 10 Abs. 1 (Bescheinigung an mutmasslich Berechtigte «zu Beginn eines Jahres»),
     // § 11 Abs. 1 (Gesuch); Broschüre S. 2: «Sie erhalten bis Mitte Februar ein Schreiben der
@@ -32,8 +36,9 @@ export default {
     'Wer Ergänzungsleistungen zur AHV oder IV bezieht, muss kein Formular ausfüllen.',
     // Prüfbefund 09.11.: IPVG § 7 Abs. 3: Personen mit wirtschaftlicher Sozialhilfe «haben Anspruch
     // auf Prämienverbilligung, soweit die Einwohner- oder Bürgergemeinden ausstehende oder laufende
-    // Prämien im Durchführungsjahr bezahlen müssen». Ob dafür ein Antrag nötig ist, sagt keine Quelle.
-    'Wer wirtschaftliche Sozialhilfe bezieht, hat Anspruch, soweit die Gemeinde die Prämien bezahlen muss. Klären Sie das mit dem Sozialdienst.',
+    // Prämien im Durchführungsjahr bezahlen müssen». ⟨28.12.2026⟩ Broschüre 2027 S. 2: «Bei Sozialhilfe reicht der zuständige
+    // Sozialdienst den Antrag ein.»
+    'Wer wirtschaftliche Sozialhilfe bezieht, hat Anspruch, soweit die Gemeinde die Prämien bezahlen muss. Den Antrag reicht der zuständige Sozialdienst ein; fragen Sie dort nach.',
   ],
   // IPVG § 10 Abs. 3 («Versicherte, die keine Bescheinigung erhalten haben und Anspruch …
   // erheben, können bei der Gemeindestelle bis spätestens … ein Gesuch stellen.»); Broschüre S. 2
@@ -107,7 +112,7 @@ export default {
     'Eingetretene Änderungen müssen Sie der Ausgleichskasse mitteilen. Zu Unrecht bezogene Beiträge fordert sie zurück.',
   ],
   quellen: [
-    { text: 'Ausgleichskasse Zug: Broschüre Prämienverbilligung (PDF)', url: 'https://www.akzug.ch/uploads/PDF-sonstige/Broschuere_IPV_2026.pdf' },
+    { text: 'Ausgleichskasse Zug: Broschüre Prämienverbilligung (PDF)', url: 'https://www.akzug.ch/uploads/PDF-Formulare-Merkbl%C3%A4tter/Praemienverbilligung/Broschuere-2027_IPV.pdf' },
     // BGS Zug ist eine Web-App; Bestand über die API belegt, 842.69 → 404.
     { text: 'Gesetz betreffend individuelle Prämienverbilligung in der Krankenpflegeversicherung (IPVG, BGS 842.6)', url: 'https://bgs.zg.ch/app/de/texts_of_law/842.6' },
     { text: 'Verordnung zum Gesetz betreffend individuelle Prämienverbilligung (V IPVG, BGS 842.61)', url: 'https://bgs.zg.ch/app/de/texts_of_law/842.61' },

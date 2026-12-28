@@ -39,7 +39,7 @@ sind. Dieses Dokument ändert keinen Code.
 | OW | Obwalden | Richtprämie − Selbstbehalt (9,5 % des anrechenbaren Einkommens bis CHF 35'000, darüber +0,01 %-Punkt je CHF 100); Anspruch nur bei anrechenbarem Einkommen < CHF 50'000 (mit Kindern +25'000 = < 75'000); Mindestanspruch Kinder 80 %, junge Erwachsene in Ausbildung 50 % | gebaut (PR #476) | <https://gdb.ow.ch/app/de/texts_of_law/851.12> |
 | NW | Nidwalden | Selbstbehalt 10 % der «Summe der Steuerwerte» (Reineinkommen + Aufrechnungen + 20 % Reinvermögen); IPV = Richtprämie − Selbstbehalt; Kinder 80 % (Eltern ≤ CHF 100'000), junge Erwachsene in Ausbildung 50 % | gebaut (PR #486) — Familien im mehrdeutigen Band ohne Zahl | <https://gesetze.nw.ch/app/de/texts_of_law/742.111> |
 | GL | Glarus | Richtprämie − Selbstbehalt; Selbstbehalt in Stufen 9–14 % des ganzen anrechenbaren Einkommens (bis 40'000: 9 % … über 80'000: 14 %); Kinder mind. 80 %, junge Erwachsene in Ausbildung mind. 50 % bei Haushalts-AE ≤ CHF 85'000; Richtprämie = 85 % (Kinder 100 %) der EDI-Durchschnittsprämie | gebaut (PR #487) | <https://gesetze.gl.ch/app/de/texts_of_law/VIII%20D/21/3> |
-| ZG | Zug | Richtprämien − Selbstbehalt 8 % des massgebenden Einkommens; reduzierter Anspruch bei ME 70'000–89'900 (−0,5 % je CHF 100 über 70'000), darüber kein Anspruch; tiefere Grenzen für Einzelpersonen (Betrag nicht publiziert gefunden); Kinder/junge Erw. in Ausbildung mind. 80 % / 50 % | ~~teilweise — gebaut (PR #475), zeigt bewusst keinen Betrag~~ ⟨korrigiert 28.09.2026 abends⟩ **gebaut (PR #475), rechnet** — eine Grenze für alle (RRB 2025) | <https://www.akzug.ch/uploads/PDF-sonstige/Broschuere_IPV_2026.pdf> |
+| ZG | Zug | Richtprämien − Selbstbehalt 8 % des massgebenden Einkommens; reduzierter Anspruch bei ME 70'000–89'900 (−0,5 % je CHF 100 über 70'000), darüber kein Anspruch; ~~tiefere Grenzen für Einzelpersonen (Betrag nicht publiziert gefunden)~~; Kinder/junge Erw. in Ausbildung mind. 80 % / 50 % | ~~teilweise — gebaut (PR #475), zeigt bewusst keinen Betrag~~ ⟨korrigiert 28.09.2026 abends⟩ **gebaut (PR #475), rechnet** — eine Grenze für alle (RRB 2025); 2027 mit neuer Kürzungsregel, siehe Nachtrag 28.12.2026 | <https://www.akzug.ch/uploads/PDF-sonstige/Broschuere_IPV_2026.pdf> |
 | FR | Freiburg | Prozent der regionalen Durchschnittsprämie (1 %–65 %) nach Tabelle, abhängig davon, um wie viel Prozent das anrechenbare Einkommen unter der gesetzlichen Grenze liegt (Einzelperson 37'000; Paar 65'000; Alleinerziehende 43'400; +14'000 je Kind); Kinder mind. 80 %, junge Erw. in Ausbildung mind. 50 %; 2 Prämienregionen | gebaut (PR #472, nachgeprüft 28.09.2026) | <https://assets.caisseavsfr.ch/Htdocs/Files/v/c24c23cead959f6952ac7c90174e13792ee122b03d8191e785de70ac0df833dd.pdf/memento_rpi_f_2026.pdf?download=1> |
 | SO | Solothurn | Richtprämie (Durchschnittsprämie −30 %) minus Eigenanteil 10–16 % des massgebenden Einkommens (linear), Grenze MGE 74'000; Kinder ≥80 %, junge Erw. ≥50 % bis 74'000 | teilweise — **gebaut (PR #481), 28.09.2026; zeigt bewusst keinen Betrag**, weil die Eckpunkte der linearen Skala nicht publiziert sind (nur «kein Anspruch», wo sicher) | <https://www.akso.ch/uploads/PDF-Formulare-AKSO/IPV/2026-01-27-Verfuegung-Parameter-Individuelle-Praemie.pdf> |
 | BS | Basel-Stadt | Stufentabelle: 22 Beitragsgruppen nach massgeblichem Haushaltseinkommen und Haushaltsgrösse (1–8 Pers.), fester Monatsbeitrag je Person (Erwachsene / junge Erw. / Kinder), Zuschlag bei alternativem Versicherungsmodell (AVM) | gebaut (PR #473) | <https://www.gesetzessammlung.bs.ch/api/de/versions/6727/pdf_file> |
@@ -1992,6 +1992,69 @@ daraus macht» und die Fragen unten sind **überholt** und bleiben als Beleg ste
 ~~**Offen (FRAGEN-AN-DIE-AEMTER.md, Abschnitt 9):** Grenzen für Einzelpersonen und «gewisse» Haushalte
 mit einer erwachsenen Person · welche Haushalte das sind · Mindestgarantie 80 % (Broschüre) gegen
 «mindestens die Hälfte» (§ 7bis) · Parameter-Beschluss des Regierungsrats 2026.~~ ⟨neu: FRAGEN-AN-DIE-AEMTER.md § 20 — Beschluss 2026, Bedeutung des Broschüren-Satzes, verspätete Gesuche⟩
+
+### Nachtrag 28.12.2026 — Werte 2027 für ZG (`src/config/ipvZug.js`, `IPV_ZG_2027`)
+
+Alle Quellen am 28.12.2026 von diesem Rechner abgerufen (`curl`, PDF mit `pdftotext -layout`; Beschluss S. 1/2 zusätzlich
+am Seitenbild gelesen, weil die Texterkennung «⅓ Prozent» als «% Prozent» ausgibt). Am 31.12.2026 gilt der Datensatz
+2026, ab 01.01.2027 der Datensatz 2027, ab 2028 wieder der Jahres-Riegel (je ein Test).
+
+| Quelle | Adresse | Gegenprobe |
+|---|---|---|
+| Regierungsrat Zug, Beschluss vom 10.11.2026 «Prämienverbilligung 2027 in der Krankenpflegeversicherung», versandt 11.11.2026 | <https://cdn.zg.ch/dam/jcr:805b725f-3b9c-41b9-b353-51d39bc6f91f/RRB_IPV_2027.pdf>, verlinkt auf zg.ch/de/gesundheit/krankenversicherung/praemienverbilligung | – |
+| Amtsblatt Kanton Zug, 03.12.2026, Meldung **RS-ZG15-0000000202** | <https://www.amtsblattportal.ch/api/v1/publications/2d08bd9b-8171-43f4-bef9-fa7f261fbeea/xml> → 200 | andere Kennung → 404 |
+| Ausgleichskasse Zug, Broschüre «Prämienverbilligung 2027 im Kanton Zug», PDF 23.12.2026 | <https://www.akzug.ch/uploads/PDF-Formulare-Merkbl%C3%A4tter/Praemienverbilligung/Broschuere-2027_IPV.pdf> → 200 | `Broschuere-2099_IPV.pdf` → 404 |
+| Steuerverwaltung Zug, Wegleitung zur Steuererklärung 2025 | <https://cdn.zg.ch/dam/jcr:17c572af-908f-43a5-96b0-0fd25983f924/Wegleitung_2025_StKtZug_A4_20251119.pdf> → 200 | – |
+
+**Der Vorbehalt ist erledigt.** Beschluss Ziff. 2: «Ziff. 1.1 und 1.2 sowie 1.5 dieses Beschlusses gelten unter Vorbehalt
+des Ergebnisses der Budgetberatung im Kantonsrat.» Ziff. 3: Die Gesundheitsdirektion «veröffentlicht nach der
+Budgetberatung im Kantonsrat Ziff. 1 (inkl. Ziff. 1.1 bis 1.6) im Amtsblatt». Diese Veröffentlichung ist am 03.12.2026
+erschienen, mit allen Parametern wörtlich wie im Beschluss und ohne Vorbehalt; die Broschüre vom 23.12.2026 nennt dieselben
+Werte. Das Budget 2027 bewilligte der Kantonsrat am 25.11.2026 (nur Medienbericht radiocentral.ch, kein amtliches Protokoll gelesen).
+
+**Wortlaut (Amtsblatt 03.12.2026, gleich im Beschluss):**
+> «Die Richtprämie beträgt Fr. 5202.00 für Erwachsene, Fr. 3591.60 für junge Erwachsene von 19-25 Jahren und Fr. 1286.40 für Kinder bis zu 18 Jahren.»
+
+> «Die massgebenden Prämien werden verbilligt, soweit sie 8,0 Prozent des massgebenden Einkommens übersteigen.»
+
+> «Der Kinderabzug beträgt 8500 Franken pro Kind.» — «Ein Prämienbeitrag unter 50 Franken pro Jahr wird nicht ausbezahlt.»
+
+> «Pro 100 Franken, die das massgebende Einkommen die Grenze von 70 000 Franken übersteigt, wird der ordentliche Anspruch auf Prämienverbilligung um ⅓ Prozent reduziert. Der resultierende Reduktionsfaktor wird kaufmännisch auf drei Nachkommastellen gerundet und für dessen Berechnung das massgebende Einkommen auf die nächsten 100 Franken aufgerundet. Übersteigt das massgebende Einkommen 99 900 Franken, besteht kein Anspruch auf Prämienverbilligung mehr.»
+
+> «Steht mehreren Personen ein nicht reduzierter Gesamtanspruch zu, so wird für Kinder mindestens 80 Prozent und für junge Erwachsene in Ausbildung mindestens 50 Prozent der jeweils für sie massgebenden Prämie verbilligt. Beträgt der gemäss § 6 IPVG berechnete Gesamtanspruch weniger als dieser Mindestanspruch, so wird der Mindestanspruch vergütet.»
+
+Broschüre 2027: Frist «30. April 2027» · «Grundlage ist die definitive Steuerveranlagung 2025» · Kinder Jahrgang 2009–2026,
+junge Erwachsene 2002–2008 · «Bei Sozialhilfe reicht der zuständige Sozialdienst den Antrag ein.»
+
+**Die Regel ändert sich, nicht nur die Zahl:**
+
+| | 2026 | 2027 |
+|---|---|---|
+| Kürzung je angefangene 100 Franken über 70'000 | 0,5 % | 1/3 % |
+| Rundung des Faktors | keine Regel (0,5-%-Schritte haben ohnehin drei Stellen) | drei Nachkommastellen, kaufmännisch |
+| Obergrenze | 89'900 | 99'900 |
+
+Lesart (abgeleitet): «Reduktionsfaktor» ist hier der Anteil, der bleibt (1 − n/300), wie in der Formel 2026. Rundet man
+stattdessen den gekürzten Anteil (n/300), ergibt sich dasselbe: ein Drittel trifft nie genau eine halbe Tausendstelstelle.
+Ein amtliches Rechenbeispiel 2027 gibt es nicht; den Online-Rechner haben wir nicht mit Werten gefüttert.
+
+**Untergrenze für «kein Anspruch» (Steuerperiode 2025):** § 45 Abs. 1 StG Zug (BGS 632.1): «Die kantonale Steuerverwaltung
+passt … die Abzüge gemäss § 30 Bst. g, h und l … jährlich an den Landesindex der Konsumentenpreise an.» Die Wegleitung 2025
+nennt S. 37 für die Kantonssteuer 3'500 (mit 2. Säule/3a) und 5'300 (ohne), «plus pro Kind … Fr. 1 100», S. 38
+Drittbetreuung «bis maximal Fr. 25 400.–», S. 32/33 Berufskosten unverändert. S. 34 lässt bei Nebenerwerb «20 % der
+Nettoeinkünfte, mindestens Fr. 800.– und höchstens Fr. 2 400.–» ohne Nachweis zu; das rechnet der Datensatz 2027 mit. Eine Einzelperson ohne Kinder erhält 2027
+«kein Anspruch» erst ab rund 79'500 Nettolohn.
+
+⚠️ **Fund zum Datensatz 2026, nicht geändert:** Er rechnet mit den Beträgen im Gesetzestext (3'000 / 4'500 / 1'000). Die
+Wegleitung 2024 S. 37 nennt schon 3'400 / 5'100 / 1'100 (Drittbetreuung 25'000 stimmt). Folge: «kein Anspruch» beginnt 2026
+rund 400 Franken Jahreslohn zu früh (ohne Lohn 600, je Kind 100 mehr), und die Nebenerwerbspauschale fehlt; angezeigte Beträge sind nicht betroffen. Der Datensatz läuft am 31.12.2026 aus.
+
+**Unverändert, am 28.12.2026 nachgesehen:** IPVG (Version 2661, in Kraft seit 01.01.2025), V IPVG (Version 2185, in Kraft
+seit 01.01.2021), keine künftige Version. Steuergesetz in der Version 01.01.2024–31.12.2025 gilt für die Steuerperiode 2025.
+
+**Weiter offen (FRAGEN § 20, Frage 7):** Die Website der Ausgleichskasse schreibt, nach dem 30. April sei «keine Anmeldung
+… mehr möglich»; § 11 Abs. 2 IPVG lässt Gesuche aus wichtigen Gründen bis 30. September zu. Die App folgt dem Gesetz.
+Beantwortet ist Frage 5: Der Beschluss 2026 steht im Amtsblatt vom 04.12.2025, RS-ZG15-0000000156, mit einer Grenze für alle.
 
 ---
 

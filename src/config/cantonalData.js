@@ -180,11 +180,11 @@ export const CANTONAL_IPV = {
   GL: { maxIncome: null, subsidySingle: null, subsidyFamily: null, subsidyChild: null, modelKey: 'ipv.modelIncomeBased', noteKey: 'ipv.noteApplyGl',
     beleg: { quelle: 'EG KVG GL (GS VIII D/21/1) · PVV (VIII D/21/3) · VV PV (VIII D/21/2) · Kantonale Steuerverwaltung GL, Fachstelle IPV — Wortlaut: docs/sources/ipv-kantone-2026.md', stand: 'Jahre 2026 und 2027, geprüft 2026-09-28 und 2026-11-29' } },
   // ZG (K31): eigenes Modell in config/ipvZug.js (Richtprämien minus 8 % Selbstbehalt, Kürzung ab
-  // 70'000, kein Anspruch über 89'900 — eine Grenze für alle, RRB 2025 Ziff. 1.5). ZG rechnet einen
-  // Betrag; «kein Anspruch» nur auf einer Untergrenze des Reineinkommens. maxIncome null: die 89'900
-  // gelten für das massgebende Einkommen, nicht für den erfassten Lohn.
+  // 70'000, kein Anspruch über 89'900, 2027 über 99'900 — eine Grenze für alle, RRB Ziff. 1.5). ZG rechnet einen
+  // Betrag; «kein Anspruch» nur auf einer Untergrenze des Reineinkommens. maxIncome null: die Obergrenze
+  // gilt für das massgebende Einkommen, nicht für den erfassten Lohn.
   ZG: { maxIncome: null, subsidySingle: null, subsidyFamily: null, subsidyChild: null, modelKey: 'ipv.modelIncomeBased', noteKey: 'ipv.noteApplyCompensation',
-    beleg: { quelle: 'IPVG ZG (BGS 842.6) · V IPVG (BGS 842.61) · Ausgleichskasse Zug — Wortlaut: docs/sources/ipv-kantone-2026.md', stand: 'Jahr 2026, geprüft 2026-09-28' } },
+    beleg: { quelle: 'IPVG ZG (BGS 842.6) · V IPVG (BGS 842.61) · Regierungsrat Zug, Amtsblatt 03.12.2026 · Ausgleichskasse Zug — Wortlaut: docs/sources/ipv-kantone-2026.md', stand: 'Jahre 2026 und 2027, geprüft 2026-09-28 und 2026-12-28' } },
   // FR (K31): eigenes Modell in config/ipvFreiburg.js (Prozent der regionalen Durchschnittsprämie
   // nach dem Abstand zur Einkommensgrenze, 60 Stufen). Die Grenze hängt am Haushalt und wird im
   // Modul gesetzt (sie ist amtlich als Zahl publiziert); hier darum keine Einzelwerte.

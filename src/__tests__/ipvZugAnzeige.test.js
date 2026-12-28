@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeAll } from 'vitest';
+import { describe, it, expect, beforeAll, beforeEach, afterEach, vi } from 'vitest';
 import { zahl as geldZahl } from '../utils/geld.js';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -36,6 +36,24 @@ describe('K31 IPV-Rechner, Kanton Zug', () => {
     preloadPLZ();
     await import('../config/ipvZug.js');
     await new Promise((r) => setTimeout(r, 0));
+  });
+  // Festes Datum: die Beträge hängen am Kalenderjahr.
+  beforeEach(() => { vi.useFakeTimers({ toFake: ['Date'] }); vi.setSystemTime(new Date('2026-09-28T12:00:00')); });
+  afterEach(() => { vi.useRealTimers(); });
+
+  it('01.01.2027: Betrag 2 802/Jahr, Vorbehalt mit Basisjahr 2025', () => {
+    vi.setSystemTime(new Date('2027-01-01T12:00:00'));
+    const html = render(profil(2500));
+    expect(html).toContain('CHF 2’802');
+    expect(html).toContain('ipv.vorbehaltZG(2027|2025)');
+    expect(html).toContain('ipv.jahrEineRegion(2027)');
+    expect(html).toContain('ipv.zgFristLaeuft(2027|2028)');
+  });
+
+  it('«kein Anspruch» nennt die Obergrenze des Jahres', () => {
+    expect(render(profil(7000))).toContain('ipv.zgKeinAnspruch(89’900)');
+    vi.setSystemTime(new Date('2027-01-01T12:00:00'));
+    expect(render(profil(7000))).toContain('ipv.zgKeinAnspruch(99’900)');
   });
 
   it('Einzelperson, 30 000 im Jahr: Betrag 2 585/Jahr, 215/Monat, ohne Grenze und ohne Musterwerte', () => {
@@ -86,6 +104,10 @@ describe('K31 IPV-Rechner, Kanton Zug', () => {
       }
       expect(texte.ipv.vorbehaltZG).toContain('{basisjahr}');
       expect(texte.ipv.zgFristVorbei).toContain('{folgejahr}');
+      // Die Obergrenze wechselt mit dem Jahr (2026 89 900, 2027 99 900): nie fest im Text.
+      expect(texte.ipv.zgKeinAnspruch).toContain('{obergrenze}');
+      const alle = [...Object.keys(texte.ipv).filter((k) => k.startsWith('zg') || k === 'vorbehaltZG').map((k) => texte.ipv[k]), texte.ipv.offenGrund.zgNaeherung];
+      for (const x of alle) expect(x, sprache).not.toMatch(/[89]9\D?900|202\d/);
       expect(typeof texte.ipv.offenGrund.zgNaeherung, `${sprache}: offenGrund.zgNaeherung`).toBe('string');
       expect(texte.ipv.offenGrund.zgGrenzeEinzelperson).toBeUndefined();
       // W3: 89 900 gilt für alle, nicht «für Haushalte»
