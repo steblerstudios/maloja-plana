@@ -87,5 +87,6 @@ src/data/raw/
 # Generierte Werkstatt-Artefakte (z. B. /architecture-map) — lokal nützlich, nicht ins Repo
 architektur.html
 
-# Playwright-Ausgabe (lokal)
+# Playwright-Rundgang (npm run e2e) und lokale Playwright-Ausgabe: Laufergebnisse, nie committen
 test-results/
+/playwright-report/
