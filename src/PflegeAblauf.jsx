@@ -10,7 +10,7 @@ import { PflegeUebersicht } from './PflegeUebersicht.jsx';
 // und Beratung. Pflege, die still geleistet wird, bleibt sonst unbeachtet.
 // Kein Rat — Orientierung, keine Rechts- oder Medizinberatung.
 
-export const PflegeAblauf = ({ palette, t, onNavigate }) => {
+export const PflegeAblauf = ({ palette, t, lang, data, onNavigate }) => {
   const s = ablaufStyles(palette);
   // Ergebnisse der beiden Rechner für die Übersicht (Setter sind stabil → keine Render-Schleife).
   const [lohn, setLohn] = useState(null);
@@ -39,7 +39,7 @@ export const PflegeAblauf = ({ palette, t, onNavigate }) => {
     // Schritt 4 — Hilflosenentschädigung der gepflegten Person (finanziert Betreuung), mit Rechner
     React.createElement(AblaufStep, { palette, title: t('pflege.step3Title'), icon: 'ergaenzungsleistungen' },
       React.createElement('p', { style: s.stepText }, t('pflege.step3Text')),
-      React.createElement(HilflosenRechner, { palette, t, onErgebnis: setHe })
+      React.createElement(HilflosenRechner, { palette, t, lang, data, fuerStandard: 'andere', onErgebnis: setHe })
     ),
     // Schritt 5 — Was zusammenkommt: drei getrennte Zeilen, kein Gesamttotal (data/pflegeUebersicht.js)
     React.createElement(AblaufStep, { palette, title: t('pflege.uebersicht.title') },
