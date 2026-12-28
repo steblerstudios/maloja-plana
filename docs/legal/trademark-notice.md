@@ -40,7 +40,7 @@ Kontakt: info@malojaplana.ch
 
 Status: Noch nicht beim IGE (Eidgenössisches Institut für Geistiges Eigentum) eingetragen.
 
-**Empfehlung:** Vor kommerziellem Launch eine Schweizer Markenanmeldung beim IGE prüfen (Klasse 9: Software, Klasse 42: SaaS). Kosten: ca. CHF 550 für 3 Klassen, Schutzdauer 10 Jahre.
+**Empfehlung:** Vor kommerziellem Launch eine Schweizer Markenanmeldung beim IGE prüfen (Klasse 9: Software, Klasse 42: SaaS). Kosten laut Gebührentabelle des IGE (Stand 1. Juli 2024, nachgelesen am 27.12.2026): Hinterlegungsgebühr CHF 450, Schutzdauer 10 Jahre; Klassenzuschlag CHF 100 je Klasse ab der vierten Klasse; e-Rabatt CHF 100. Die Verlängerung um weitere 10 Jahre kostet CHF 550. Quelle: <https://www.ige.ch/de/etwas-schuetzen/marken/anmeldung-in-der-schweiz/kosten-und-gebuehren>. Vor der Anmeldung dort neu nachlesen.
 
 ### Registerrecherche vom 23.09.2026 (Swissreg, Suchwort «maloja»)
 
