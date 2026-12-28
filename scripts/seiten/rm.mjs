@@ -1079,7 +1079,7 @@ export const SEITEN = [
           <li><span class="jahr">Tractativa</span><span class="was">Cunvegna, proposta da l’autoritad u via a la dretgira</span></li>
         </ol>`,
         kurzAbsatz: 0,
-        app: [['wohnunggekuendigt', 'Calcular il termin: abitaziun desditga'], ['mietesteigt', 'Calcular il termin: la fittanza crescha']],
+        app: [{ ansicht: 'wohnunggekuendigt', text: 'Calcular il termin: abitaziun desditga' }, { ansicht: 'mietesteigt', text: 'Calcular il termin: la fittanza crescha' }],
         titel: 'L’in termin: per regla 30 dis a partir da la retschavida',
         absaetze: [
           'Tgi che vul contestar ina disditga u in augment dal tschains da fittanza, inoltrescha la dumonda per regla entaifer 30 dis suenter la retschavida tar l’autoritad da conciliaziun. Vus na stuais per quai anc betg savair, sche Vus avais raschun: observar il termin basta per l’entschatta. In termin manchentà na sa lascha per regla betg recuperar.',
@@ -1112,7 +1112,7 @@ export const SEITEN = [
           <li><span class="falsch"><span class="sr-only">Errur: </span>Suenter ina disditga ston ins bandunar immediat l’abitaziun.</span><span class="richtig"><span class="sr-only">Correct: </span>I vala il termin da la disditga, ed ina prolungaziun po dar dapli temp.</span></li>
         </ul>`,
         kurzAbsatz: 0,
-        app: [['wohnunggekuendigt', 'A l’andament «Abitaziun desditga»']],
+        app: { ansicht: 'wohnunggekuendigt', text: 'A l’andament «Abitaziun desditga»' },
         titel: 'Cura ch’ina disditga è contestabla — e dapli temp per bandunar l’abitaziun',
         absaetze: [
           'Ina disditga è contestabla, sch’ella cuntrafa a la buna fai (Treu und Glauben); sin dumonda sto ella vegnir motivada (art. 271 OR). La lescha numna exempels, per exempel ina disditga, perquai che Vus faschais valair tenor la buna fai pretensiuns che resultan da la relaziun da fittanza, u durant ina procedura da conciliaziun u ina procedura giudiziala davart la relaziun da fittanza (art. 271a OR).',
@@ -1127,7 +1127,7 @@ export const SEITEN = [
           <li><span class="jahr">Il tschains sa sbassa</span><span class="was">Vus pudais pretender ina reducziun, en scrit</span></li>
         </ol>`,
         kurzAbsatz: 0,
-        app: [['mietesteigt', 'A l’andament «La fittanza crescha»']],
+        app: { ansicht: 'mietesteigt', text: 'A l’andament «La fittanza crescha»' },
         titel: 'Cura ch’in augment da la fittanza è abusiv — e cura ch’ins po pretender ina reducziun',
         absaetze: [
           'Abusiv è in tschains da fittanza che porta a la locatura in retgav exagerà u che sa basa sin in pretsch da cumpra evidentamain exagerà (art. 269 OR). Betg abusiv è el per regla, sch’el sa chatta per exempel en il rom da las fittanzas usitadas en il lieu u en il quartier, è motivà tras custs creschids u prestaziuns supplementaras u cumpensescha mo la chareschia (art. 269a OR).',
@@ -1165,7 +1165,7 @@ export const SEITEN = [
           <p class="unter">Autrò dumandar tar la vischnanca u tar il chantun: vischnancas pon avair agens programs.</p>
         </div>`,
         kurzAbsatz: 0,
-        app: [['mietzins', 'Verifitgar las contribuziuns a la fittanza per Voss chantun']],
+        app: { ansicht: 'mietzins', text: 'Verifitgar las contribuziuns a la fittanza per Voss chantun' },
         wege: ['sozialhilfe', 'ergaenzungsleistungen'],
         titel: 'Sche la fittanza daventa memia greva: contribuziuns a la fittanza',
         absaetze: [

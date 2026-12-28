@@ -257,6 +257,10 @@
     a.weg{ display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 16px; border:1px solid var(--rand);
            border-radius:10px; background:var(--flaeche); text-decoration:none; font-size:15px; color:var(--text) }
     a.weg:hover{ border-color:var(--heidel) } a.weg span{ color:var(--heidel-text) }
+    /* Knopf je Teil in die App (06.12.2026): Rand in Sand wie «Beispiel ansehen», die Schrift bleibt ruhig.
+       Der Rand ist nur Zierde; was es ist, sagt «In der App» (leise #575B61 / #A8A5A0, je über 4.5:1). */
+    a.weg-app{ border-color:var(--sand) } a.weg-app:hover{ border-color:var(--sand-tief) }
+    a.weg-app .weg-wo{ color:var(--leise); font-size:13px }
     .kern{ background:var(--flaeche); border:1px solid var(--rand); border-radius:16px; padding:16px 18px }
     .kern .paar{ display:flex; flex-wrap:wrap; gap:8px 40px } .kern .paar p{ margin:0; font-size:15px }
     .kern .zahl{ display:block; font-family:'Hanken Grotesk','Lexend',sans-serif; font-size:44px; font-weight:700; line-height:1.1; color:var(--heidel-text); margin:0 }
@@ -319,7 +323,7 @@
           <p>En cas de hausse, les 30 jours valent pour la contestation, de même lorsque la partie bailleresse introduit de nouveaux frais accessoires ou réduit ou supprime des prestations fournies jusque-là (art. 270b CO).</p>
           <p>Le jour où une lettre est réputée reçue n’est pas toujours le même. Selon le Tribunal fédéral, une résiliation envoyée par recommandé est en règle générale réputée reçue le lendemain du dépôt de l’avis de retrait, même pendant les vacances (ATF 143 III 15). Pour une hausse, le délai peut, en cas de recommandé, se terminer quelques jours plus tard (ATF 137 III 208, 140 III 244). Il est prudent de compter à partir du jour où la lettre ou l’avis de retrait se trouvait dans la boîte aux lettres.</p>
         </details>
-        <nav class="wege" aria-label="Pour continuer depuis : Le délai qui compte : en règle générale 30 jours dès la réception"><a class="weg" href="/app/?beispiel#/wohnunggekuendigt"><span aria-hidden="true">→</span> Calculer le délai : logement résilié</a><a class="weg" href="/app/?beispiel#/mietesteigt"><span aria-hidden="true">→</span> Calculer le délai : le loyer augmente</a></nav>
+        <nav class="wege" aria-label="Pour continuer depuis : Le délai qui compte : en règle générale 30 jours dès la réception"><a class="weg weg-app" href="/app/?beispiel#/wohnunggekuendigt"><span aria-hidden="true">→</span> <span class="weg-wo">Dans l’app</span> Calculer le délai : logement résilié</a><a class="weg weg-app" href="/app/?beispiel#/mietesteigt"><span aria-hidden="true">→</span> <span class="weg-wo">Dans l’app</span> Calculer le délai : le loyer augmente</a></nav>
 
         <h2 id="form">La forme est stricte — le délai vaut quand même</h2>
         <div class="schicht-bild"><div class="kern">
@@ -347,7 +351,7 @@
           <p>Jusqu’à trois ans après une telle procédure, une résiliation est également annulable si la partie bailleresse y a succombé dans une large mesure, a retiré ou considérablement réduit sa prétention, a renoncé à saisir le juge ou a conclu un accord avec vous. Ces protections ne valent pas, entre autres, en cas de besoin propre urgent ou de retard de paiement (art. 271a, al. 3, CO).</p>
           <p>Si la résiliation a pour vous ou votre famille des conséquences pénibles que les intérêts de la partie bailleresse ne justifient pas, vous pouvez demander une prolongation du bail, c’est-à-dire plus de temps jusqu’au départ (art. 272 et 272b CO). Elle est exclue, entre autres, après une résiliation pour retard de paiement, violation grave des obligations ou faillite de la ou du locataire (art. 272a CO).</p>
         </details>
-        <nav class="wege" aria-label="Pour continuer depuis : Quand une résiliation est annulable — et plus de temps pour quitter le logement"><a class="weg" href="/app/?beispiel#/wohnunggekuendigt"><span aria-hidden="true">→</span> Vers le parcours « Logement résilié »</a></nav>
+        <nav class="wege" aria-label="Pour continuer depuis : Quand une résiliation est annulable — et plus de temps pour quitter le logement"><a class="weg weg-app" href="/app/?beispiel#/wohnunggekuendigt"><span aria-hidden="true">→</span> <span class="weg-wo">Dans l’app</span> Vers le parcours « Logement résilié »</a></nav>
 
         <h2 id="erhoehung">Quand une hausse de loyer est abusive — et quand on peut demander une baisse</h2>
         <div class="schicht-bild"><ol class="zeit kern" role="list" aria-label="Taux de référence et loyer">
@@ -363,7 +367,7 @@
           <p>Vous ne devez des frais accessoires que s’ils ont été spécialement convenus dans le bail ; ce sont les dépenses effectives qui sont décomptées, et vous pouvez consulter les pièces justificatives (art. 257a et 257b CO). En cas d’acomptes, un décompte est établi au moins une fois par an (art. 4 OBLF). Qui conteste un décompte le fait de préférence par écrit et paie les montants non contestés.</p>
           <p>Les règles sur le montant du loyer ne s’appliquent pas à tous les logements : en sont exclus les appartements et maisons familiales de luxe comptant six pièces ou plus, cuisine non comprise, ainsi que les logements encouragés par les pouvoirs publics dont les loyers sont contrôlés par une autorité (art. 253b CO, art. 2 OBLF). La protection contre les résiliations et la prolongation du bail s’appliquent là aussi.</p>
         </details>
-        <nav class="wege" aria-label="Pour continuer depuis : Quand une hausse de loyer est abusive — et quand on peut demander une baisse"><a class="weg" href="/app/?beispiel#/mietesteigt"><span aria-hidden="true">→</span> Vers le parcours « Le loyer augmente »</a></nav>
+        <nav class="wege" aria-label="Pour continuer depuis : Quand une hausse de loyer est abusive — et quand on peut demander une baisse"><a class="weg weg-app" href="/app/?beispiel#/mietesteigt"><span aria-hidden="true">→</span> <span class="weg-wo">Dans l’app</span> Vers le parcours « Le loyer augmente »</a></nav>
 
         <h2 id="schlichtung">L’autorité de conciliation : sans frais judiciaires, avec des délais ensuite</h2>
         <div class="schicht-bild"><ol class="zeit kern" role="list" aria-label="La procédure devant l’autorité de conciliation">
@@ -394,7 +398,7 @@
           <p>Maloja Plana recense quatre programmes cantonaux : Bâle-Ville, Bâle-Campagne (seulement pour les ménages avec enfants), Genève (seulement pour certains logements reconnus par le canton) et Zoug (seulement pour les logements encouragés en vertu de la loi cantonale sur l’encouragement du logement). Si votre canton manque dans cette liste, cela ne veut pas dire qu’il n’existe rien : renseignez-vous auprès de la commune ou du canton. C’est toujours l’organe compétent qui décide si vous recevez quelque chose.</p>
           <p>Si l’argent ne suffit toujours pas, le service social de la commune vous conseille. Pour qui touche une rente de l’AVS ou de l’AI et vit à domicile, les prestations complémentaires prennent en compte le loyer, frais accessoires compris, jusqu’à un montant maximal (art. 10 LPC).</p>
         </details>
-        <nav class="wege" aria-label="Pour continuer depuis : Quand le loyer devient trop lourd : les aides au loyer"><a class="weg" href="/fr/sozialhilfe/"><span aria-hidden="true">→</span> Aide sociale</a><a class="weg" href="/fr/ergaenzungsleistungen/"><span aria-hidden="true">→</span> Prestations complémentaires</a><a class="weg" href="/app/?beispiel#/mietzins"><span aria-hidden="true">→</span> Vérifier les aides au loyer pour votre canton</a></nav>
+        <nav class="wege" aria-label="Pour continuer depuis : Quand le loyer devient trop lourd : les aides au loyer"><a class="weg weg-app" href="/app/?beispiel#/mietzins"><span aria-hidden="true">→</span> <span class="weg-wo">Dans l’app</span> Vérifier les aides au loyer pour votre canton</a><a class="weg" href="/fr/sozialhilfe/"><span aria-hidden="true">→</span> Aide sociale</a><a class="weg" href="/fr/ergaenzungsleistungen/"><span aria-hidden="true">→</span> Prestations complémentaires</a></nav>
 
       <h2>Questions fréquentes</h2>
         <h3>Puis-je payer moins si j’estime que la hausse est injustifiée ?</h3>

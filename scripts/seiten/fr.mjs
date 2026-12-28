@@ -1065,7 +1065,7 @@ export const SEITEN = [
           <li><span class="jahr">Audience</span><span class="was">accord, proposition de l’autorité ou voie du tribunal</span></li>
         </ol>`,
         kurzAbsatz: 0,
-        app: [['wohnunggekuendigt', 'Calculer le délai : logement résilié'], ['mietesteigt', 'Calculer le délai : le loyer augmente']],
+        app: [{ ansicht: 'wohnunggekuendigt', text: 'Calculer le délai : logement résilié' }, { ansicht: 'mietesteigt', text: 'Calculer le délai : le loyer augmente' }],
         titel: 'Le délai qui compte : en règle générale 30 jours dès la réception',
         absaetze: [
           'Qui veut contester une résiliation ou une hausse de loyer dépose la requête auprès de l’autorité de conciliation, en règle générale dans les 30 jours qui suivent la réception. Vous n’avez pas besoin de savoir déjà si vous avez raison : respecter le délai suffit pour commencer. Un délai manqué ne peut en règle générale pas être rattrapé.',
@@ -1098,7 +1098,7 @@ export const SEITEN = [
           <li><span class="falsch"><span class="sr-only">Idée reçue : </span>Après une résiliation, il faut quitter le logement tout de suite.</span><span class="richtig"><span class="sr-only">En réalité : </span>C’est le terme de résiliation qui vaut, et une prolongation peut donner plus de temps.</span></li>
         </ul>`,
         kurzAbsatz: 0,
-        app: [['wohnunggekuendigt', 'Vers le parcours « Logement résilié »']],
+        app: { ansicht: 'wohnunggekuendigt', text: 'Vers le parcours « Logement résilié »' },
         titel: 'Quand une résiliation est annulable — et plus de temps pour quitter le logement',
         absaetze: [
           'Une résiliation est annulable si elle contrevient aux règles de la bonne foi ; elle doit être motivée sur demande (art. 271 CO). La loi cite des exemples, comme une résiliation donnée parce que vous faites valoir de bonne foi des prétentions découlant du bail, ou pendant une procédure de conciliation ou une procédure judiciaire relative au bail (art. 271a CO).',
@@ -1113,7 +1113,7 @@ export const SEITEN = [
           <li><span class="jahr">Le taux baisse</span><span class="was">vous pouvez demander une baisse, par écrit</span></li>
         </ol>`,
         kurzAbsatz: 0,
-        app: [['mietesteigt', 'Vers le parcours « Le loyer augmente »']],
+        app: { ansicht: 'mietesteigt', text: 'Vers le parcours « Le loyer augmente »' },
         titel: 'Quand une hausse de loyer est abusive — et quand on peut demander une baisse',
         absaetze: [
           'Est abusif un loyer qui procure à la partie bailleresse un rendement excessif ou qui résulte d’un prix d’achat manifestement exagéré (art. 269 CO). Il n’est en règle générale pas abusif, par exemple, s’il se situe dans les limites des loyers usuels dans la localité ou le quartier, s’il est justifié par des hausses de coûts ou des prestations supplémentaires, ou s’il compense seulement le renchérissement (art. 269a CO).',
@@ -1151,7 +1151,7 @@ export const SEITEN = [
           <p class="unter">Ailleurs, renseignez-vous auprès de la commune ou du canton : les communes peuvent avoir leurs propres programmes.</p>
         </div>`,
         kurzAbsatz: 0,
-        app: [['mietzins', 'Vérifier les aides au loyer pour votre canton']],
+        app: { ansicht: 'mietzins', text: 'Vérifier les aides au loyer pour votre canton' },
         wege: ['sozialhilfe', 'ergaenzungsleistungen'],
         titel: 'Quand le loyer devient trop lourd : les aides au loyer',
         absaetze: [

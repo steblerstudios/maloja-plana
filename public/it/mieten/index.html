@@ -257,6 +257,10 @@
     a.weg{ display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 16px; border:1px solid var(--rand);
            border-radius:10px; background:var(--flaeche); text-decoration:none; font-size:15px; color:var(--text) }
     a.weg:hover{ border-color:var(--heidel) } a.weg span{ color:var(--heidel-text) }
+    /* Knopf je Teil in die App (06.12.2026): Rand in Sand wie «Beispiel ansehen», die Schrift bleibt ruhig.
+       Der Rand ist nur Zierde; was es ist, sagt «In der App» (leise #575B61 / #A8A5A0, je über 4.5:1). */
+    a.weg-app{ border-color:var(--sand) } a.weg-app:hover{ border-color:var(--sand-tief) }
+    a.weg-app .weg-wo{ color:var(--leise); font-size:13px }
     .kern{ background:var(--flaeche); border:1px solid var(--rand); border-radius:16px; padding:16px 18px }
     .kern .paar{ display:flex; flex-wrap:wrap; gap:8px 40px } .kern .paar p{ margin:0; font-size:15px }
     .kern .zahl{ display:block; font-family:'Hanken Grotesk','Lexend',sans-serif; font-size:44px; font-weight:700; line-height:1.1; color:var(--heidel-text); margin:0 }
@@ -319,7 +323,7 @@
           <p>In caso di aumento i 30 giorni valgono per la contestazione, e così pure quando la parte locatrice introduce nuove spese accessorie oppure riduce o sopprime prestazioni finora fornite (art. 270b CO).</p>
           <p>Il giorno in cui una lettera è considerata ricevuta non è sempre lo stesso. Secondo il Tribunale federale una disdetta per raccomandata è considerata ricevuta di regola il giorno successivo all’avviso di ritiro, anche durante le vacanze (DTF 143 III 15). Per un aumento, in caso di raccomandata il termine può terminare qualche giorno più tardi (DTF 137 III 208, 140 III 244). È prudente contare dal giorno in cui la lettera o l’avviso di ritiro si trovava nella bucalettere.</p>
         </details>
-        <nav class="wege" aria-label="Per continuare da: L’unico termine: di regola 30 giorni dalla ricezione"><a class="weg" href="/app/?beispiel#/wohnunggekuendigt"><span aria-hidden="true">→</span> Calcolare il termine: disdetta dell’appartamento</a><a class="weg" href="/app/?beispiel#/mietesteigt"><span aria-hidden="true">→</span> Calcolare il termine: la pigione aumenta</a></nav>
+        <nav class="wege" aria-label="Per continuare da: L’unico termine: di regola 30 giorni dalla ricezione"><a class="weg weg-app" href="/app/?beispiel#/wohnunggekuendigt"><span aria-hidden="true">→</span> <span class="weg-wo">Nell’app</span> Calcolare il termine: disdetta dell’appartamento</a><a class="weg weg-app" href="/app/?beispiel#/mietesteigt"><span aria-hidden="true">→</span> <span class="weg-wo">Nell’app</span> Calcolare il termine: la pigione aumenta</a></nav>
 
         <h2 id="form">La forma è rigorosa — il termine vale comunque</h2>
         <div class="schicht-bild"><div class="kern">
@@ -347,7 +351,7 @@
           <p>Fino a tre anni dopo una tale procedura una disdetta è ugualmente contestabile se la parte locatrice è rimasta in ampia misura soccombente, ha ritirato o ridotto considerevolmente la sua pretesa, ha rinunciato ad adire il tribunale o ha raggiunto un accordo con lei. Queste protezioni non valgono, tra l’altro, in caso di urgente bisogno proprio o di mora nel pagamento (art. 271a cpv. 3 CO).</p>
           <p>Se la disdetta comporta per lei o per la sua famiglia effetti gravosi che gli interessi della parte locatrice non giustificano, può chiedere una protrazione, cioè più tempo fino alla partenza (art. 272, 272b CO). È esclusa, tra l’altro, dopo una disdetta per mora nel pagamento, grave violazione degli obblighi o fallimento della conduttrice o del conduttore (art. 272a CO).</p>
         </details>
-        <nav class="wege" aria-label="Per continuare da: Quando una disdetta è contestabile — e più tempo per lasciare l’abitazione"><a class="weg" href="/app/?beispiel#/wohnunggekuendigt"><span aria-hidden="true">→</span> Al percorso «Disdetta dell’appartamento»</a></nav>
+        <nav class="wege" aria-label="Per continuare da: Quando una disdetta è contestabile — e più tempo per lasciare l’abitazione"><a class="weg weg-app" href="/app/?beispiel#/wohnunggekuendigt"><span aria-hidden="true">→</span> <span class="weg-wo">Nell’app</span> Al percorso «Disdetta dell’appartamento»</a></nav>
 
         <h2 id="erhoehung">Quando un aumento della pigione è abusivo — e quando si può chiedere una riduzione</h2>
         <div class="schicht-bild"><ol class="zeit kern" role="list" aria-label="Tasso di riferimento e pigione">
@@ -363,7 +367,7 @@
           <p>Deve pagare spese accessorie soltanto se sono state specialmente pattuite nel contratto; sono conteggiate le spese effettive, e lei può consultare i giustificativi (art. 257a, 257b CO). Se paga acconti, riceve un conteggio almeno una volta all’anno (art. 4 OLAL). Chi contesta un conteggio fa bene a farlo per iscritto e a pagare gli importi non contestati.</p>
           <p>Le regole sull’ammontare della pigione non valgono per ogni abitazione: ne sono esclusi gli appartamenti e le case unifamiliari di lusso con sei o più locali, cucina non compresa, come pure le abitazioni promosse dall’ente pubblico le cui pigioni sono controllate da un’autorità (art. 253b CO, art. 2 OLAL). La protezione dalla disdetta e la protrazione valgono anche in questi casi.</p>
         </details>
-        <nav class="wege" aria-label="Per continuare da: Quando un aumento della pigione è abusivo — e quando si può chiedere una riduzione"><a class="weg" href="/app/?beispiel#/mietesteigt"><span aria-hidden="true">→</span> Al percorso «La pigione aumenta»</a></nav>
+        <nav class="wege" aria-label="Per continuare da: Quando un aumento della pigione è abusivo — e quando si può chiedere una riduzione"><a class="weg weg-app" href="/app/?beispiel#/mietesteigt"><span aria-hidden="true">→</span> <span class="weg-wo">Nell’app</span> Al percorso «La pigione aumenta»</a></nav>
 
         <h2 id="schlichtung">L’autorità di conciliazione: senza spese processuali, con termini dopo</h2>
         <div class="schicht-bild"><ol class="zeit kern" role="list" aria-label="La procedura presso l’autorità di conciliazione">
@@ -394,7 +398,7 @@
           <p>In Maloja Plana sono registrati quattro programmi cantonali: Basilea Città, Basilea Campagna (solo per le economie domestiche con figli), Ginevra (solo per determinate abitazioni riconosciute dal Cantone) e Zugo (solo per le abitazioni promosse secondo la legge cantonale sulla promozione dell’alloggio). Se il suo Cantone manca in questo elenco, non significa che non esista nulla: chieda al Comune o al Cantone. Se lei riceve qualcosa lo decide sempre il servizio competente.</p>
           <p>Se il denaro non basta comunque, il servizio sociale del Comune offre consulenza. A chi percepisce una rendita dell’AVS o dell’AI e vive a casa, le prestazioni complementari computano la pigione, spese accessorie comprese, fino a un importo massimo (art. 10 LPC).</p>
         </details>
-        <nav class="wege" aria-label="Per continuare da: Quando la pigione diventa troppo pesante: contributi alla pigione"><a class="weg" href="/it/sozialhilfe/"><span aria-hidden="true">→</span> Aiuto sociale</a><a class="weg" href="/it/ergaenzungsleistungen/"><span aria-hidden="true">→</span> Prestazioni complementari</a><a class="weg" href="/app/?beispiel#/mietzins"><span aria-hidden="true">→</span> Verificare i contributi alla pigione per il suo Cantone</a></nav>
+        <nav class="wege" aria-label="Per continuare da: Quando la pigione diventa troppo pesante: contributi alla pigione"><a class="weg weg-app" href="/app/?beispiel#/mietzins"><span aria-hidden="true">→</span> <span class="weg-wo">Nell’app</span> Verificare i contributi alla pigione per il suo Cantone</a><a class="weg" href="/it/sozialhilfe/"><span aria-hidden="true">→</span> Aiuto sociale</a><a class="weg" href="/it/ergaenzungsleistungen/"><span aria-hidden="true">→</span> Prestazioni complementari</a></nav>
 
       <h2>Domande frequenti</h2>
         <h3>Posso pagare di meno se ritengo sbagliato l’aumento?</h3>

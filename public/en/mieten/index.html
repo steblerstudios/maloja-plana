@@ -257,6 +257,10 @@
     a.weg{ display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 16px; border:1px solid var(--rand);
            border-radius:10px; background:var(--flaeche); text-decoration:none; font-size:15px; color:var(--text) }
     a.weg:hover{ border-color:var(--heidel) } a.weg span{ color:var(--heidel-text) }
+    /* Knopf je Teil in die App (06.12.2026): Rand in Sand wie «Beispiel ansehen», die Schrift bleibt ruhig.
+       Der Rand ist nur Zierde; was es ist, sagt «In der App» (leise #575B61 / #A8A5A0, je über 4.5:1). */
+    a.weg-app{ border-color:var(--sand) } a.weg-app:hover{ border-color:var(--sand-tief) }
+    a.weg-app .weg-wo{ color:var(--leise); font-size:13px }
     .kern{ background:var(--flaeche); border:1px solid var(--rand); border-radius:16px; padding:16px 18px }
     .kern .paar{ display:flex; flex-wrap:wrap; gap:8px 40px } .kern .paar p{ margin:0; font-size:15px }
     .kern .zahl{ display:block; font-family:'Hanken Grotesk','Lexend',sans-serif; font-size:44px; font-weight:700; line-height:1.1; color:var(--heidel-text); margin:0 }
@@ -319,7 +323,7 @@
           <p>For an increase, the 30 days apply to the challenge, and likewise when the landlord introduces new service charges or reduces or removes existing services (Art. 270b CO).</p>
           <p>The day on which a letter counts as received is not always the same. According to the Federal Supreme Court, a notice of termination sent by registered mail counts as received, as a rule, on the day after the collection notice, even during holidays (BGE 143 III 15). For an increase sent by registered mail, the deadline can end a few days later (BGE 137 III 208, 140 III 244). The cautious approach is to count from the day on which the letter or the collection notice was in the letterbox.</p>
         </details>
-        <nav class="wege" aria-label="Continue from: The one deadline: as a rule 30 days from receipt"><a class="weg" href="/app/?beispiel#/wohnunggekuendigt"><span aria-hidden="true">→</span> Work out the deadline: flat notice received</a><a class="weg" href="/app/?beispiel#/mietesteigt"><span aria-hidden="true">→</span> Work out the deadline: rent going up</a></nav>
+        <nav class="wege" aria-label="Continue from: The one deadline: as a rule 30 days from receipt"><a class="weg weg-app" href="/app/?beispiel#/wohnunggekuendigt"><span aria-hidden="true">→</span> <span class="weg-wo">In the app</span> Work out the deadline: flat notice received</a><a class="weg weg-app" href="/app/?beispiel#/mietesteigt"><span aria-hidden="true">→</span> <span class="weg-wo">In the app</span> Work out the deadline: rent going up</a></nav>
 
         <h2 id="form">The form is strict — the deadline applies all the same</h2>
         <div class="schicht-bild"><div class="kern">
@@ -347,7 +351,7 @@
           <p>Up to three years after such proceedings, a notice of termination can likewise be challenged if the landlord’s side lost to a significant extent, withdrew its claim or significantly reduced it, refrained from going to court or reached an agreement with you. These bars do not apply, among other cases, in the event of urgent own use or payment arrears (Art. 271a para. 3 CO).</p>
           <p>If the notice of termination means a hardship for you or your family that cannot be justified by the landlord’s interests, you can request an extension, that is, more time until you move out (Art. 272, 272b CO). It is excluded, among other cases, after a notice given because of payment arrears, a serious breach of duty or the bankruptcy of the tenant (Art. 272a CO).</p>
         </details>
-        <nav class="wege" aria-label="Continue from: When a notice of termination can be challenged — and more time to move out"><a class="weg" href="/app/?beispiel#/wohnunggekuendigt"><span aria-hidden="true">→</span> To the steps “Flat notice received”</a></nav>
+        <nav class="wege" aria-label="Continue from: When a notice of termination can be challenged — and more time to move out"><a class="weg weg-app" href="/app/?beispiel#/wohnunggekuendigt"><span aria-hidden="true">→</span> <span class="weg-wo">In the app</span> To the steps “Flat notice received”</a></nav>
 
         <h2 id="erhoehung">When a rent increase is abusive — and when you can request a reduction</h2>
         <div class="schicht-bild"><ol class="zeit kern" role="list" aria-label="Reference interest rate and rent">
@@ -363,7 +367,7 @@
           <p>You owe service charges only if they are specifically agreed in the lease; what is charged is the actual expenditure, and you may inspect the supporting documents (Art. 257a, 257b CO). If you pay on account, a statement comes at least once a year (Art. 4 VMWG). Anyone who disputes a statement is best advised to do so in writing and to pay the undisputed amounts.</p>
           <p>The rules on the level of the rent do not apply to every home: excluded are luxury flats and single-family houses with six or more living rooms, the kitchen not being counted, as well as flats that are subsidised by the public sector and whose rents are controlled by an authority (Art. 253b CO, Art. 2 VMWG). Protection against termination and the extension apply there too.</p>
         </details>
-        <nav class="wege" aria-label="Continue from: When a rent increase is abusive — and when you can request a reduction"><a class="weg" href="/app/?beispiel#/mietesteigt"><span aria-hidden="true">→</span> To the steps “Rent going up”</a></nav>
+        <nav class="wege" aria-label="Continue from: When a rent increase is abusive — and when you can request a reduction"><a class="weg weg-app" href="/app/?beispiel#/mietesteigt"><span aria-hidden="true">→</span> <span class="weg-wo">In the app</span> To the steps “Rent going up”</a></nav>
 
         <h2 id="schlichtung">The conciliation authority: no court costs, with deadlines afterwards</h2>
         <div class="schicht-bild"><ol class="zeit kern" role="list" aria-label="The proceedings before the conciliation authority">
@@ -394,7 +398,7 @@
           <p>Four cantonal programmes are recorded in Maloja Plana: Basel-Stadt, Basel-Landschaft (only for households with children), Geneva (only for certain flats recognised by the canton) and Zug (only for flats that are subsidised under the cantonal housing promotion act). If your canton is missing from this list, that does not mean there is nothing: ask the municipality or the canton. Whether you receive anything is always decided by the competent office.</p>
           <p>If the money is still not enough, the social services of your municipality give advice. For anyone who receives a pension from the AHV or IV and lives at home, supplementary benefits (Ergänzungsleistungen, EL) count the rent including service charges up to a maximum amount (Art. 10 ELG).</p>
         </details>
-        <nav class="wege" aria-label="Continue from: When the rent becomes too heavy: rent subsidies"><a class="weg" href="/en/sozialhilfe/"><span aria-hidden="true">→</span> Social assistance</a><a class="weg" href="/en/ergaenzungsleistungen/"><span aria-hidden="true">→</span> Supplementary benefits</a><a class="weg" href="/app/?beispiel#/mietzins"><span aria-hidden="true">→</span> Check rent subsidies for your canton</a></nav>
+        <nav class="wege" aria-label="Continue from: When the rent becomes too heavy: rent subsidies"><a class="weg weg-app" href="/app/?beispiel#/mietzins"><span aria-hidden="true">→</span> <span class="weg-wo">In the app</span> Check rent subsidies for your canton</a><a class="weg" href="/en/sozialhilfe/"><span aria-hidden="true">→</span> Social assistance</a><a class="weg" href="/en/ergaenzungsleistungen/"><span aria-hidden="true">→</span> Supplementary benefits</a></nav>
 
       <h2>Frequently asked questions</h2>
         <h3>May I pay less if I think the increase is wrong?</h3>

@@ -241,6 +241,10 @@
     a.weg{ display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 16px; border:1px solid var(--rand);
            border-radius:10px; background:var(--flaeche); text-decoration:none; font-size:15px; color:var(--text) }
     a.weg:hover{ border-color:var(--heidel) } a.weg span{ color:var(--heidel-text) }
+    /* Knopf je Teil in die App (06.12.2026): Rand in Sand wie «Beispiel ansehen», die Schrift bleibt ruhig.
+       Der Rand ist nur Zierde; was es ist, sagt «In der App» (leise #575B61 / #A8A5A0, je über 4.5:1). */
+    a.weg-app{ border-color:var(--sand) } a.weg-app:hover{ border-color:var(--sand-tief) }
+    a.weg-app .weg-wo{ color:var(--leise); font-size:13px }
     .kern{ background:var(--flaeche); border:1px solid var(--rand); border-radius:16px; padding:16px 18px }
     .kern .paar{ display:flex; flex-wrap:wrap; gap:8px 40px } .kern .paar p{ margin:0; font-size:15px }
     .kern .zahl{ display:block; font-family:'Hanken Grotesk','Lexend',sans-serif; font-size:44px; font-weight:700; line-height:1.1; color:var(--heidel-text); margin:0 }
@@ -318,6 +322,7 @@
           <p>Schon während der Kündigungsfrist müssen Sie sich um eine neue Stelle bemühen und die Bemühungen festhalten. Fehlen sie oder reichen sie nicht, gibt es Einstelltage, also Tage ohne Taggeld (AVIG Art. 17, 30).</p>
           <p>Nach der Anmeldung beginnt das Taggeld in der Regel erst nach einer Wartezeit von 5 Tagen, an denen Sie arbeitslos gemeldet sind und die Voraussetzungen erfüllen. Wer gegenüber keinem Kind unter 25 Jahren unterhaltspflichtig ist, wartet bei einem höheren versicherten Verdienst länger: 10, 15 oder 20 Tage (AVIG Art. 18 Abs. 1). Bei einem tiefen versicherten Verdienst entfällt diese allgemeine Wartezeit, mit Unterhaltspflicht gegenüber Kindern unter 25 Jahren auch bei einem mittleren (AVIV Art. 6a Abs. 2, 3). Sie fällt in der Rahmenfrist nur einmal an (AVIV Art. 6a Abs. 1). Wer von der Beitragszeit befreit ist, hat vor dem ersten Taggeld zusätzlich eine besondere Wartezeit: 120 Tage, wenn die Befreiung auch auf einer Ausbildung beruht, sonst 5 Tage (AVIG Art. 18 Abs. 2, AVIV Art. 6 Abs. 1, 2). Nach Saisonarbeit und in Berufen mit häufig befristeten Stellen kann ein Wartetag je Kontrollperiode, also je Kalendermonat, dazukommen (AVIV Art. 6 Abs. 4, Art. 27a).</p>
         </details>
+        <nav class="wege" aria-label="Weiter von: Beim RAV anmelden, und zwar früh"><a class="weg weg-app" href="/app/?beispiel#/stelleverloren"><span aria-hidden="true">→</span> <span class="weg-wo">In der App</span> Stelle verloren: RAV, Versicherungen, Vorsorge</a></nav>
 
         <h2 id="taggeld">Das Taggeld ersetzt einen Teil des Lohns</h2>
         <div class="schicht-bild"><ol class="zeit kern" role="list" aria-label="Wovon das Taggeld abhängt">

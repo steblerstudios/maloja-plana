@@ -1051,7 +1051,7 @@ export const SEITEN = [
           <li><span class="jahr">Hearing</span><span class="was">Agreement, proposal by the authority or the route to court</span></li>
         </ol>`,
         kurzAbsatz: 0,
-        app: [['wohnunggekuendigt', 'Work out the deadline: flat notice received'], ['mietesteigt', 'Work out the deadline: rent going up']],
+        app: [{ ansicht: 'wohnunggekuendigt', text: 'Work out the deadline: flat notice received' }, { ansicht: 'mietesteigt', text: 'Work out the deadline: rent going up' }],
         titel: 'The one deadline: as a rule 30 days from receipt',
         absaetze: [
           'Anyone who wants to challenge a notice of termination or a rent increase files the request with the conciliation authority, as a rule within 30 days of receipt. You do not need to know yet whether you are in the right: meeting the deadline is enough to start. A missed deadline can as a rule not be made up for.',
@@ -1084,7 +1084,7 @@ export const SEITEN = [
           <li><span class="falsch"><span class="sr-only">Misconception: </span>After a notice of termination you have to move out immediately.</span><span class="richtig"><span class="sr-only">Correct: </span>The termination date applies, and an extension can give more time.</span></li>
         </ul>`,
         kurzAbsatz: 0,
-        app: [['wohnunggekuendigt', 'To the steps “Flat notice received”']],
+        app: { ansicht: 'wohnunggekuendigt', text: 'To the steps “Flat notice received”' },
         titel: 'When a notice of termination can be challenged — and more time to move out',
         absaetze: [
           'A notice of termination can be challenged if it breaches good faith; on request, reasons must be given for it (Art. 271 CO). The law gives examples, such as a notice given because you assert claims under the tenancy in good faith, or during conciliation or court proceedings concerning the tenancy (Art. 271a CO).',
@@ -1099,7 +1099,7 @@ export const SEITEN = [
           <li><span class="jahr">Rate falls</span><span class="was">you can request a reduction, in writing</span></li>
         </ol>`,
         kurzAbsatz: 0,
-        app: [['mietesteigt', 'To the steps “Rent going up”']],
+        app: { ansicht: 'mietesteigt', text: 'To the steps “Rent going up”' },
         titel: 'When a rent increase is abusive — and when you can request a reduction',
         absaetze: [
           'A rent is abusive if it gives the landlord an excessive return or is based on a clearly excessive purchase price (Art. 269 CO). As a rule it is not abusive if, for example, it is within the range of the rents customary in the locality or neighbourhood, is justified by increased costs or additional services, or only compensates for inflation (Art. 269a CO).',
@@ -1137,7 +1137,7 @@ export const SEITEN = [
           <p class="unter">Elsewhere, ask the municipality or the canton: municipalities can have their own programmes.</p>
         </div>`,
         kurzAbsatz: 0,
-        app: [['mietzins', 'Check rent subsidies for your canton']],
+        app: { ansicht: 'mietzins', text: 'Check rent subsidies for your canton' },
         wege: ['sozialhilfe', 'ergaenzungsleistungen'],
         titel: 'When the rent becomes too heavy: rent subsidies',
         absaetze: [

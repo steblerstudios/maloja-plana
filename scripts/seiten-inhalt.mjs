@@ -1137,6 +1137,8 @@ export const SEITEN = [
     abschnitte: [
       {
         id: 'voraussetzungen',
+        // Knopf je Teil (06.12.2026, Stebler Studios im Durchgang der Vorschlagsliste): der Weg zur IV.
+        app: { ansicht: 'iv', text: 'Krankheit und IV' },
         bild: `<ol class="zeit kern" role="list" aria-label="Was vorausgesetzt ist">
           <li><span class="jahr">AHV oder IV</span><span class="was">eine Rente, eine Hilflosenentschädigung oder ein länger laufendes Taggeld der IV</span></li>
           <li><span class="jahr">Schweiz</span><span class="was">Wohnsitz und gewöhnlicher Aufenthalt hier</span></li>
@@ -1326,6 +1328,8 @@ export const SEITEN = [
       },
       {
         id: 'anmelden',
+        // Knopf je Teil (06.12.2026, Stebler Studios «Ja, die zwei klaren»): der Ablauf «Stelle verloren».
+        app: { ansicht: 'stelleverloren', text: 'Stelle verloren: RAV, Versicherungen, Vorsorge' },
         bild: `<ol class="zeit kern" role="list" aria-label="Der Weg zum Taggeld">
           <li><span class="jahr">Kündigung</span><span class="was">schon jetzt Stellen suchen und die Bemühungen festhalten</span></li>
           <li><span class="jahr">Anmeldung</span><span class="was">beim RAV, spätestens am ersten Tag, für den Sie Taggeld wollen</span></li>
@@ -1677,6 +1681,8 @@ export const SEITEN = [
       },
       {
         id: 'mehr',
+        // Knopf je Teil (06.12.2026, Stebler Studios im Durchgang der Vorschlagsliste): Angehörige pflegen.
+        app: { ansicht: 'pflege', text: 'Angehörige pflegen' },
         bild: `<div class="kern">
           <p class="unter" id="zusatz">Was im Alter dazukommen kann:</p>
           <ul class="chips" role="list" aria-labelledby="zusatz">
@@ -2417,7 +2423,7 @@ export const SEITEN = [
           <li><span class="jahr">Verhandlung</span><span class="was">Einigung, Vorschlag der Behörde oder Weg ans Gericht</span></li>
         </ol>`,
         kurzAbsatz: 0,
-        app: [['wohnunggekuendigt', 'Frist ausrechnen: Wohnung gekündigt'], ['mietesteigt', 'Frist ausrechnen: Die Miete steigt']],
+        app: [{ ansicht: 'wohnunggekuendigt', text: 'Frist ausrechnen: Wohnung gekündigt' }, { ansicht: 'mietesteigt', text: 'Frist ausrechnen: Die Miete steigt' }],
         titel: 'Die eine Frist: in der Regel 30 Tage ab Empfang',
         absaetze: [
           'Wer eine Kündigung oder eine Mieterhöhung anfechten will, reicht das Begehren in der Regel innert 30 Tagen nach Empfang bei der Schlichtungsbehörde ein. Sie müssen dafür noch nicht wissen, ob Sie im Recht sind: Die Frist zu wahren genügt für den Anfang. Eine verpasste Frist lässt sich in der Regel nicht nachholen.',
@@ -2450,7 +2456,7 @@ export const SEITEN = [
           <li><span class="falsch"><span class="sr-only">Irrtum: </span>Nach einer Kündigung muss man sofort ausziehen.</span><span class="richtig"><span class="sr-only">Richtig: </span>Es gilt der Kündigungstermin, und eine Erstreckung kann mehr Zeit geben.</span></li>
         </ul>`,
         kurzAbsatz: 0,
-        app: [['wohnunggekuendigt', 'Zum Ablauf «Wohnung gekündigt»']],
+        app: { ansicht: 'wohnunggekuendigt', text: 'Zum Ablauf «Wohnung gekündigt»' },
         titel: 'Wann eine Kündigung anfechtbar ist — und mehr Zeit zum Auszug',
         absaetze: [
           'Eine Kündigung ist anfechtbar, wenn sie gegen Treu und Glauben verstösst; auf Verlangen muss sie begründet werden (OR Art. 271). Das Gesetz nennt Beispiele, etwa eine Kündigung, weil Sie nach Treu und Glauben Ansprüche aus dem Mietverhältnis geltend machen, oder während eines Schlichtungs- oder Gerichtsverfahrens zum Mietverhältnis (OR Art. 271a).',
@@ -2465,7 +2471,7 @@ export const SEITEN = [
           <li><span class="jahr">Satz sinkt</span><span class="was">Sie können eine Senkung verlangen, schriftlich</span></li>
         </ol>`,
         kurzAbsatz: 0,
-        app: [['mietesteigt', 'Zum Ablauf «Die Miete steigt»']],
+        app: { ansicht: 'mietesteigt', text: 'Zum Ablauf «Die Miete steigt»' },
         titel: 'Wann eine Mieterhöhung missbräuchlich ist — und wann man eine Senkung verlangen kann',
         absaetze: [
           'Missbräuchlich ist ein Mietzins, der der Vermieterschaft einen übersetzten Ertrag bringt oder auf einem offensichtlich übersetzten Kaufpreis beruht (OR Art. 269). Nicht missbräuchlich ist er in der Regel, wenn er etwa im Rahmen der orts- oder quartierüblichen Mieten liegt, durch gestiegene Kosten oder Mehrleistungen begründet ist oder nur die Teuerung ausgleicht (OR Art. 269a).',
@@ -2503,7 +2509,7 @@ export const SEITEN = [
           <p class="unter">Anderswo bei der Gemeinde oder beim Kanton nachfragen: Gemeinden können eigene Programme haben.</p>
         </div>`,
         kurzAbsatz: 0,
-        app: [['mietzins', 'Mietbeiträge für Ihren Kanton prüfen']],
+        app: { ansicht: 'mietzins', text: 'Mietbeiträge für Ihren Kanton prüfen' },
         wege: ['sozialhilfe', 'ergaenzungsleistungen'],
         titel: 'Wenn die Miete zu schwer wird: Mietbeiträge',
         absaetze: [

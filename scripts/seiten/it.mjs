@@ -1057,7 +1057,7 @@ export const SEITEN = [
           <li><span class="jahr">Udienza</span><span class="was">Accordo, proposta dell’autorità o via al tribunale</span></li>
         </ol>`,
         kurzAbsatz: 0,
-        app: [['wohnunggekuendigt', 'Calcolare il termine: disdetta dell’appartamento'], ['mietesteigt', 'Calcolare il termine: la pigione aumenta']],
+        app: [{ ansicht: 'wohnunggekuendigt', text: 'Calcolare il termine: disdetta dell’appartamento' }, { ansicht: 'mietesteigt', text: 'Calcolare il termine: la pigione aumenta' }],
         titel: 'L’unico termine: di regola 30 giorni dalla ricezione',
         absaetze: [
           'Chi vuole contestare una disdetta o un aumento della pigione presenta la domanda all’autorità di conciliazione di regola entro 30 giorni dalla ricezione. Per farlo non deve ancora sapere se ha ragione: rispettare il termine basta per cominciare. Un termine mancato di regola non si può recuperare.',
@@ -1090,7 +1090,7 @@ export const SEITEN = [
           <li><span class="falsch"><span class="sr-only">Errore: </span>Dopo una disdetta bisogna lasciare subito l’abitazione.</span><span class="richtig"><span class="sr-only">Corretto: </span>Vale la scadenza di disdetta, e una protrazione può dare più tempo.</span></li>
         </ul>`,
         kurzAbsatz: 0,
-        app: [['wohnunggekuendigt', 'Al percorso «Disdetta dell’appartamento»']],
+        app: { ansicht: 'wohnunggekuendigt', text: 'Al percorso «Disdetta dell’appartamento»' },
         titel: 'Quando una disdetta è contestabile — e più tempo per lasciare l’abitazione',
         absaetze: [
           'Una disdetta è contestabile se è contraria alle regole della buona fede; su richiesta deve essere motivata (art. 271 CO). La legge cita esempi, come una disdetta data perché lei fa valere in buona fede pretese derivanti dalla locazione, o durante una procedura di conciliazione o giudiziaria relativa alla locazione (art. 271a CO).',
@@ -1105,7 +1105,7 @@ export const SEITEN = [
           <li><span class="jahr">Il tasso scende</span><span class="was">può chiedere una riduzione, per iscritto</span></li>
         </ol>`,
         kurzAbsatz: 0,
-        app: [['mietesteigt', 'Al percorso «La pigione aumenta»']],
+        app: { ansicht: 'mietesteigt', text: 'Al percorso «La pigione aumenta»' },
         titel: 'Quando un aumento della pigione è abusivo — e quando si può chiedere una riduzione',
         absaetze: [
           'È abusiva una pigione che procura alla parte locatrice un reddito sproporzionato o che si fonda su un prezzo d’acquisto manifestamente eccessivo (art. 269 CO). Di regola non è abusiva se, per esempio, rientra nei limiti delle pigioni in uso nella località o nel quartiere, è giustificata da un aumento dei costi o da prestazioni supplementari, oppure compensa soltanto il rincaro (art. 269a CO).',
@@ -1143,7 +1143,7 @@ export const SEITEN = [
           <p class="unter">Altrove chiedere al Comune o al Cantone: i Comuni possono avere programmi propri.</p>
         </div>`,
         kurzAbsatz: 0,
-        app: [['mietzins', 'Verificare i contributi alla pigione per il suo Cantone']],
+        app: { ansicht: 'mietzins', text: 'Verificare i contributi alla pigione per il suo Cantone' },
         wege: ['sozialhilfe', 'ergaenzungsleistungen'],
         titel: 'Quando la pigione diventa troppo pesante: contributi alla pigione',
         absaetze: [

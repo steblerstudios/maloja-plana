@@ -34,7 +34,7 @@ import { vergleichZahlen, BLOECKE_VERGLEICH } from './seiten-vergleich.mjs';
 import { vorstellungBauen } from './seiten/vorstellung.mjs';
 import { karteBild } from './seiten/kantonsatlas.mjs';
 import { MARKE } from './seiten/marke.mjs';
-import { appBeispiel, appBeispielSprache } from './seiten-ziele.mjs';
+import { appBeispiel, appBeispielSprache, appWeg } from './seiten-ziele.mjs';
 import { KANTONSSEITEN, WEGE, KANTON_HINWEIS } from './seiten/praemienverbilligung-kantone.mjs';
 
 // Tabellen und Bilder aller Hintergrundseiten, an <!--FIG:…--> / <!--TAB:…-->.
@@ -271,16 +271,16 @@ function schichtAbschnitt(a, sprache) {
   const R = RAHMEN[sprache.code];
   const rest = a.absaetze.filter((_, i) => i !== a.kurzAbsatz).map((p) => `          <p>${p}</p>`).join('\n');
   // Ein Weg ist ein Pfad oder { pfad, anker, text }, wenn er zu einer bestimmten Karte führt.
-  const wege = (a.wege || []).map((w) => {
+  const weiterLesen = (a.wege || []).map((w) => {
     const p = w.pfad || w;
     const z = inhalt.seiten.find((s) => s.pfad === p) || HINTERGRUND.find((h) => h.pfad === p);
     if (!z) throw new Error(`Weg zu unbekannter Seite ${p}`);
     return `<a class="weg" href="${pfadIntern(z.pfad, sprache)}${w.anker ? `#${w.anker}` : ''}"><span aria-hidden="true">→</span> ${esc(w.text || z.brotkrume)}</a>`;
-  }).join('') +
-  // Knöpfe in die App an einem Teil (Mieten, Entscheid Stebler Studios 06.12.2026): [Ansicht, Text]. Gleiche
-  // Adresse wie «Beispiel ansehen» — ohne Code das Beispiel, mit Code die eigene App (seiten-ziele.mjs).
-  (a.app || []).map(([view, text]) =>
-    `<a class="weg" href="${esc(appBeispiel(view))}"><span aria-hidden="true">→</span> ${esc(text)}</a>`).join('');
+  }).join('');
+  // Ein Knopf in die App für genau diesen Teil (seiten-ziele.mjs, appWeg). Steht zuerst: es ist das Werkzeug
+  // zum Teil, die übrigen Wege führen weiter lesen.
+  const app = a.app ? appWeg(a.app, esc, `${sprache.code}/${a.id || a.titel}`, sprache.code) : '';
+  const wege = app + weiterLesen;
   // Verweise (Karten zu den Themen) sind selbst das Bild, wenn kein eigenes da ist.
   const karten = !a.bild && a.verweise ? `<ul class="weiter">\n${a.verweise.map((p) => {
     const z = inhalt.seiten.find((s) => s.pfad === p);
@@ -325,6 +325,8 @@ function seiteBauen(seite, sprache) {
   const geprueft = pruefdatum(seite, sprache);
   const andere = inhalt.seiten.filter((s) => s.pfad !== seite.pfad);
 
+  // Der Knopf je Teil steht in der Wegleiste, und die gibt es nur im Aufbau mit Schichten. Ohne sie fiele er still weg.
+  if (!seite.schichten && seite.abschnitte.some((a) => a.app)) throw new Error(`${seite.pfad}: «app» an einem Teil braucht schichten: true`);
   const abschnitte = seite.abschnitte.map((a) => {
     if (seite.schichten) return schichtAbschnitt(a, sprache);
     const absaetze = a.absaetze.map((p) => `        <p>${p}</p>`).join('\n');
@@ -851,6 +853,10 @@ const STIL_SCHICHTEN = `
     a.weg{ display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 16px; border:1px solid var(--rand);
            border-radius:10px; background:var(--flaeche); text-decoration:none; font-size:15px; color:var(--text) }
     a.weg:hover{ border-color:var(--heidel) } a.weg span{ color:var(--heidel-text) }
+    /* Knopf je Teil in die App (06.12.2026): Rand in Sand wie «Beispiel ansehen», die Schrift bleibt ruhig.
+       Der Rand ist nur Zierde; was es ist, sagt «In der App» (leise #575B61 / #A8A5A0, je über 4.5:1). */
+    a.weg-app{ border-color:var(--sand) } a.weg-app:hover{ border-color:var(--sand-tief) }
+    a.weg-app .weg-wo{ color:var(--leise); font-size:13px }
     .kern{ background:var(--flaeche); border:1px solid var(--rand); border-radius:16px; padding:16px 18px }
     .kern .paar{ display:flex; flex-wrap:wrap; gap:8px 40px } .kern .paar p{ margin:0; font-size:15px }
     .kern .zahl{ display:block; font-family:'Hanken Grotesk','Lexend',sans-serif; font-size:44px; font-weight:700; line-height:1.1; color:var(--heidel-text); margin:0 }
@@ -929,6 +935,7 @@ ${seite.abschnitte.map((a) => `          <li><a href="#${a.id}">${esc(a.titel.re
 
   // Abbildungen werden über die ganze Seite durchgezählt.
   const ctx = { abb: 0, einbetten: !!seite.bewegtEinbetten };
+  if (!seite.schichten && seite.abschnitte.some((a) => a.app)) throw new Error(`${seite.pfad}: «app» an einem Teil braucht schichten: true`);
   const roh = seite.abschnitte.map((a) => {
     const m = a.titel.match(/^(\d+)\.\s*(.*)$/);
     const kopfzeile = m ? `<span class="nr">${m[1]}</span> ${esc(m[2])}` : esc(a.titel);
@@ -939,7 +946,7 @@ ${seite.abschnitte.map((a) => `          <li><a href="#${a.id}">${esc(a.titel.re
     // Drei Schichten (Probe 09.11.2026, Stebler Studios «Ja, Probe bauen»):
     // A Bild zuerst, B ein Satz, C der ganze Text aufklappbar, D Wege.
     // Der Text in C bleibt unverändert; nichts fällt weg, es ist nur zu.
-    const wege = (a.wege || []).map((w) =>
+    const wege = (a.app ? appWeg(a.app, esc, `${seite.pfad}/${a.id}`) : '') + (a.wege || []).map((w) =>
       `<a class="weg" href="${w.href}"><span aria-hidden="true">→</span> ${esc(w.text)}</a>`).join('');
     return `${kopf}
       <div class="schicht-bild">${einsetzen(a.bild || '', werte, bloecke, ctx)}</div>

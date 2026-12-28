@@ -257,6 +257,10 @@
     a.weg{ display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 16px; border:1px solid var(--rand);
            border-radius:10px; background:var(--flaeche); text-decoration:none; font-size:15px; color:var(--text) }
     a.weg:hover{ border-color:var(--heidel) } a.weg span{ color:var(--heidel-text) }
+    /* Knopf je Teil in die App (06.12.2026): Rand in Sand wie «Beispiel ansehen», die Schrift bleibt ruhig.
+       Der Rand ist nur Zierde; was es ist, sagt «In der App» (leise #575B61 / #A8A5A0, je über 4.5:1). */
+    a.weg-app{ border-color:var(--sand) } a.weg-app:hover{ border-color:var(--sand-tief) }
+    a.weg-app .weg-wo{ color:var(--leise); font-size:13px }
     .kern{ background:var(--flaeche); border:1px solid var(--rand); border-radius:16px; padding:16px 18px }
     .kern .paar{ display:flex; flex-wrap:wrap; gap:8px 40px } .kern .paar p{ margin:0; font-size:15px }
     .kern .zahl{ display:block; font-family:'Hanken Grotesk','Lexend',sans-serif; font-size:44px; font-weight:700; line-height:1.1; color:var(--heidel-text); margin:0 }
@@ -319,7 +323,7 @@
           <p>Bei einer Erhöhung gelten die 30 Tage für die Anfechtung, ebenso wenn die Vermieterschaft neue Nebenkosten einführt oder bisherige Leistungen vermindert oder streicht (OR Art. 270b).</p>
           <p>Wann ein Brief als empfangen gilt, ist nicht immer derselbe Tag. Eine Kündigung per Einschreiben gilt nach dem Bundesgericht in der Regel am Tag nach der Abholungseinladung als empfangen, auch während der Ferien (BGE 143 III 15). Bei einer Erhöhung kann die Frist bei einem Einschreiben einige Tage später enden (BGE 137 III 208, 140 III 244). Vorsichtig ist, ab dem Tag zu zählen, an dem der Brief oder die Abholungseinladung im Briefkasten lag.</p>
         </details>
-        <nav class="wege" aria-label="Weiter von: Die eine Frist: in der Regel 30 Tage ab Empfang"><a class="weg" href="/app/?beispiel#/wohnunggekuendigt"><span aria-hidden="true">→</span> Frist ausrechnen: Wohnung gekündigt</a><a class="weg" href="/app/?beispiel#/mietesteigt"><span aria-hidden="true">→</span> Frist ausrechnen: Die Miete steigt</a></nav>
+        <nav class="wege" aria-label="Weiter von: Die eine Frist: in der Regel 30 Tage ab Empfang"><a class="weg weg-app" href="/app/?beispiel#/wohnunggekuendigt"><span aria-hidden="true">→</span> <span class="weg-wo">In der App</span> Frist ausrechnen: Wohnung gekündigt</a><a class="weg weg-app" href="/app/?beispiel#/mietesteigt"><span aria-hidden="true">→</span> <span class="weg-wo">In der App</span> Frist ausrechnen: Die Miete steigt</a></nav>
 
         <h2 id="form">Die Form ist streng — die Frist gilt trotzdem</h2>
         <div class="schicht-bild"><div class="kern">
@@ -347,7 +351,7 @@
           <p>Bis drei Jahre nach einem solchen Verfahren ist eine Kündigung ebenfalls anfechtbar, wenn die Vermieterseite zu einem erheblichen Teil unterlag, ihre Forderung zurückzog oder erheblich einschränkte, auf das Gericht verzichtete oder sich mit Ihnen einigte. Diese Sperren gelten unter anderem nicht bei dringendem Eigenbedarf oder Zahlungsrückstand (OR Art. 271a Abs. 3).</p>
           <p>Bedeutet die Kündigung für Sie oder Ihre Familie eine Härte, die sich durch die Interessen der Vermieterschaft nicht rechtfertigen lässt, können Sie eine Erstreckung verlangen, also mehr Zeit bis zum Auszug (OR Art. 272, 272b). Ausgeschlossen ist sie unter anderem nach einer Kündigung wegen Zahlungsrückstand, schwerer Pflichtverletzung oder Konkurs der Mieterin oder des Mieters (OR Art. 272a).</p>
         </details>
-        <nav class="wege" aria-label="Weiter von: Wann eine Kündigung anfechtbar ist — und mehr Zeit zum Auszug"><a class="weg" href="/app/?beispiel#/wohnunggekuendigt"><span aria-hidden="true">→</span> Zum Ablauf «Wohnung gekündigt»</a></nav>
+        <nav class="wege" aria-label="Weiter von: Wann eine Kündigung anfechtbar ist — und mehr Zeit zum Auszug"><a class="weg weg-app" href="/app/?beispiel#/wohnunggekuendigt"><span aria-hidden="true">→</span> <span class="weg-wo">In der App</span> Zum Ablauf «Wohnung gekündigt»</a></nav>
 
         <h2 id="erhoehung">Wann eine Mieterhöhung missbräuchlich ist — und wann man eine Senkung verlangen kann</h2>
         <div class="schicht-bild"><ol class="zeit kern" role="list" aria-label="Referenzzinssatz und Miete">
@@ -363,7 +367,7 @@
           <p>Nebenkosten schulden Sie nur, wenn sie im Vertrag besonders vereinbart sind; abgerechnet werden die tatsächlichen Aufwendungen, und Sie dürfen die Belege einsehen (OR Art. 257a, 257b). Bei Akontozahlungen kommt mindestens einmal im Jahr eine Abrechnung (VMWG Art. 4). Wer eine Abrechnung bestreitet, tut das am besten schriftlich und zahlt die unbestrittenen Beträge.</p>
           <p>Nicht für jede Wohnung gelten die Regeln zur Höhe der Miete: ausgenommen sind «luxuriöse Wohnungen und Einfamilienhäuser mit sechs oder mehr Wohnräumen (ohne Anrechnung der Küche)» sowie Wohnungen, die von der öffentlichen Hand gefördert sind und deren Mietzinse eine Behörde kontrolliert (OR Art. 253b, VMWG Art. 2). Kündigungsschutz und Erstreckung gelten auch dort.</p>
         </details>
-        <nav class="wege" aria-label="Weiter von: Wann eine Mieterhöhung missbräuchlich ist — und wann man eine Senkung verlangen kann"><a class="weg" href="/app/?beispiel#/mietesteigt"><span aria-hidden="true">→</span> Zum Ablauf «Die Miete steigt»</a></nav>
+        <nav class="wege" aria-label="Weiter von: Wann eine Mieterhöhung missbräuchlich ist — und wann man eine Senkung verlangen kann"><a class="weg weg-app" href="/app/?beispiel#/mietesteigt"><span aria-hidden="true">→</span> <span class="weg-wo">In der App</span> Zum Ablauf «Die Miete steigt»</a></nav>
 
         <h2 id="schlichtung">Die Schlichtungsbehörde: ohne Gerichtskosten, mit Fristen danach</h2>
         <div class="schicht-bild"><ol class="zeit kern" role="list" aria-label="Das Verfahren bei der Schlichtungsbehörde">
@@ -394,7 +398,7 @@
           <p>In Maloja Plana erfasst sind vier kantonale Programme: Basel-Stadt, Basel-Landschaft (nur für Haushalte mit Kindern), Genf (nur für bestimmte, vom Kanton anerkannte Wohnungen) und Zug (nur für Wohnungen, die nach dem kantonalen Wohnraumförderungsgesetz gefördert sind). Fehlt Ihr Kanton in dieser Liste, heisst das nicht, dass es nichts gibt: Fragen Sie bei der Gemeinde oder beim Kanton nach. Ob Sie etwas erhalten, entscheidet immer die zuständige Stelle.</p>
           <p>Reicht das Geld trotzdem nicht, berät der Sozialdienst der Gemeinde. Wer eine Rente der AHV oder IV bezieht und zu Hause lebt, dem rechnen die Ergänzungsleistungen die Miete samt Nebenkosten bis zu einem Höchstbetrag an (ELG Art. 10).</p>
         </details>
-        <nav class="wege" aria-label="Weiter von: Wenn die Miete zu schwer wird: Mietbeiträge"><a class="weg" href="/sozialhilfe/"><span aria-hidden="true">→</span> Sozialhilfe</a><a class="weg" href="/ergaenzungsleistungen/"><span aria-hidden="true">→</span> Ergänzungsleistungen</a><a class="weg" href="/app/?beispiel#/mietzins"><span aria-hidden="true">→</span> Mietbeiträge für Ihren Kanton prüfen</a></nav>
+        <nav class="wege" aria-label="Weiter von: Wenn die Miete zu schwer wird: Mietbeiträge"><a class="weg weg-app" href="/app/?beispiel#/mietzins"><span aria-hidden="true">→</span> <span class="weg-wo">In der App</span> Mietbeiträge für Ihren Kanton prüfen</a><a class="weg" href="/sozialhilfe/"><span aria-hidden="true">→</span> Sozialhilfe</a><a class="weg" href="/ergaenzungsleistungen/"><span aria-hidden="true">→</span> Ergänzungsleistungen</a></nav>
 
       <h2>Häufige Fragen</h2>
         <h3>Darf ich weniger zahlen, wenn ich die Erhöhung für falsch halte?</h3>
