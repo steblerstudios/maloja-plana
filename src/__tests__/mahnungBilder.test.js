@@ -49,6 +49,20 @@ describe('Mahnung · Bilder', () => {
     }
   });
 
+  it('nennt in jeder Sprache, was Geld kostet: AGB, Rest, 10 Jahre, kein Zins auf dem Verlustschein', () => {
+    // Fachprüfung 28.12.2026 (B1, S3, S4): diese Kerne dürfen nicht nur unter «Mehr dazu» stehen.
+    const rest = /Rest offen|solde reste ouvert|resta aperto un saldo|balance remains open|resta in rest avert/;
+    const bedingungen = /Vertragsbedingungen|conditions contractuelles|condizioni contrattuali|contract terms|cundiziuns dal contract/;
+    const keinZins = /kein Zins|pas d’intérêt|nessun interesse|no interest|nagin tschains/;
+    for (const [l, d] of Object.entries(SPRACHEN)) {
+      const b = d.mahnung.bild;
+      for (const x of beide(b.belegAchtung)) expect(x, l).toMatch(rest);
+      expect(b.gebuehrText, l).toMatch(bedingungen);
+      expect(b.zinsText, l).toMatch(keinZins);
+      expect(b.dauerAchtung, l).toContain('10');
+    }
+  });
+
   it('Kostenbeleg sagt ja und nein in Worten, nicht nur mit Zeichen', () => {
     const worte = ohneVerstecktes(zeichne(Kostenbeleg));
     expect(worte).toMatch(/Rechnung:\s+ja/);

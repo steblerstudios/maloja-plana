@@ -397,6 +397,7 @@ label:has(> input.mp-datei-eingang:focus-visible) {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
@@ -412,6 +413,7 @@ label:has(> input.mp-datei-eingang:focus-visible) {
 :root[data-reduce-motion="1"] *::before,
 :root[data-reduce-motion="1"] *::after {
   animation-duration: 0.01ms !important;
+  animation-delay: 0ms !important;
   animation-iteration-count: 1 !important;
   transition-duration: 0.01ms !important;
 }

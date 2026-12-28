@@ -66,8 +66,12 @@
   .mp-paragraf-text[hidden] {
     display: inline !important;
   }
-  .mp-paragraf {
+  .mp-paragraf,
+  .mp-nur-bildschirm {
     display: none !important;
+  }
+  figure[data-teil] {
+    break-inside: avoid;
   }
   [aria-controls][aria-expanded] > span[aria-hidden="true"] {
     display: none !important;

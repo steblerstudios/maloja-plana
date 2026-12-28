@@ -93,9 +93,9 @@ describe('Hinter «Mehr dazu» liegt keine Frist', () => {
   // Bewusste Ausnahmen (Probe «Bildsprache», 28.12.2026): der Absatz darf zuklappen, weil sein Kern
   // sichtbar bleibt, im Bild und in der Warnung. Der Test unten verlangt genau das.
   const GEDECKT = {
-    'mahnung.step2Verjaehrung': { bild: 'Dauerbalken', warnung: 'mahnung.bild.dauerAchtung', kern: [/Anzahlung/, /Schuldanerkennung/, /selbst geltend/] },
+    'mahnung.step2Verjaehrung': { bild: 'Dauerbalken', warnung: 'mahnung.bild.dauerAchtung', kern: [/Anzahlung/, /Schuldanerkennung/, /Betreibung/, /immer 10 Jahre/, /selbst geltend/] },
     'mahnung.step4Miete': { bild: 'Fristenweg', warnung: 'mahnung.bild.fristAchtung', kern: [/zuerst/, /Wohnung/] },
-    'mahnung.step3Text': { bild: 'Kostenbeleg', warnung: 'mahnung.bild.belegAchtung', kern: [/Rechnungsnummer/, /Gebühren bestritten/, /schriftlich/] },
+    'mahnung.step3Text': { bild: 'Kostenbeleg', warnung: 'mahnung.bild.belegAchtung', kern: [/Rechnungsnummer/, /Gebühren bestritten/, /schriftlich/, /Rest offen/] },
   };
   it('jede Ausnahme steht sichtbar daneben: Bild und Warnung', () => {
     const src = Object.fromEntries(ansichten)['MahnungErhalten.jsx'];
