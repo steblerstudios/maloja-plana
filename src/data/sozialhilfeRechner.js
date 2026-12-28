@@ -12,7 +12,8 @@ import { vermoegensfreibetragUnbestaetigt } from './vermoegensfreibetragUnbestae
 import { vermoegensfreibetragKanton } from './vermoegensfreibetragKanton.js';
 import { ergebnis, fehlendeAngaben, ERGEBNIS_ART } from './ergebnisArt.js';
 import { EFB_PARAMS, einkommensfreibetrag, sozialhilfeBilanz, KNAPP_OBEN } from './sozialhilfeKern.js';
-import { grundbedarf, gblStand, WOHNFORMEN, grundbedarfNachWohnform } from './skosGrundbedarf.js';
+import { grundbedarf, gblStand, gblHinweis, WOHNFORMEN, grundbedarfNachWohnform } from './skosGrundbedarf.js';
+import { GBL_MIT_INTEGRATION, integrationsForfait } from './grundbedarfKanton.js';
 
 export const SKOS_DATA_VERSION = '2026-01';
 
@@ -52,8 +53,8 @@ export const SKOS_PARAMS = {
 };
 
 // `stichtag` optional (Standard: heute) — das Jahr der Werte steht in gblStand(stichtag).
-export function grundbedarfFuerHaushalt(personen, stichtag) {
-  return grundbedarf(personen, stichtag);
+export function grundbedarfFuerHaushalt(personen, stichtag, kanton) {
+  return grundbedarf(personen, stichtag, kanton);
 }
 
 export { einkommensfreibetrag };
@@ -96,19 +97,21 @@ export function berechneSozialhilfe({
   ohneFreibetrag = false,
   erwerbsunkostenErfasst = false,
   integrationsMassnahme = false,
-  kanton, // Kantonskürzel; ohne → SKOS-Empfehlung beim Vermögensfreibetrag
+  kanton, // Kantonskürzel; ohne → SKOS-Empfehlung bei Grundbedarf und Vermögensfreibetrag
   stichtag, // optional, Standard heute: welches Jahr der GBL-Tabelle gilt
 }) {
   // haushaltGroesse = Grösse der Unterstützungseinheit (Erwachsene + Kinder); Mitbewohnende
   // ausserhalb der Einheit kommen über weiterePersonen + wohnform dazu.
   if (haushaltGroesse == null) haushaltGroesse = adults + kinderImHaushalt;
-  const gbl = grundbedarfNachWohnform(haushaltGroesse, weiterePersonen, wohnform, stichtag);
+  const gbl = grundbedarfNachWohnform(haushaltGroesse, weiterePersonen, wohnform, stichtag, kanton) + integrationsForfait(kanton, adults);
   const stand = gblStand(stichtag);
+  const hinweisGbl = gblHinweis(kanton, stichtag);
   const wohnkosten = Math.max(0, miete);
   const kvgPraemie = Math.max(0, krankenkassePraemie);
 
   let izu = 0;
-  if (integrationsMassnahme && !erwerbstaetig) {
+  // VD und GE: Der Betrag deckt die Integration schon, die Zulage käme sonst doppelt.
+  if (integrationsMassnahme && !erwerbstaetig && !GBL_MIT_INTEGRATION.includes(kanton)) {
     izu = IZU_STANDARD;
   }
 
@@ -136,9 +139,10 @@ export function berechneSozialhilfe({
 
   return {
     gbl,
-    // Jahr der GBL-Werte und ob es das Jahr des Stichtags ist (sonst Hinweis sh.gblNichtBelegt).
+    // Jahr der SKOS-Tabelle; ob der Betrag für Kanton und Stichtag belegt ist; der Satz dazu (gblHinweis).
     gblJahr: stand.jahr,
-    gblBelegt: stand.belegt,
+    gblBelegt: !hinweisGbl?.kurz,
+    gblHinweis: hinweisGbl,
     gblProPerson: Math.round(gbl / haushaltGroesse),
     wohnkosten,
     kvgPraemie,

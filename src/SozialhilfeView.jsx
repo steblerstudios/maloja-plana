@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { calculateSozialhilfe, checkELEligibility, getCantonName, getHouseholdInfo, SKOS_GRUNDBEDARF } from './config/cantonalData.js';
+import { calculateSozialhilfe, checkELEligibility, getCantonName, getHouseholdInfo, grundbedarfTabelle } from './config/cantonalData.js';
 import { rueckerstattungsFreibetrag } from './data/sozialhilfeRechner.js';
 import { SozialhilfeRechner } from './SozialhilfeRechner.jsx';
 import { OfficialLinkBox } from './OfficialLinkBox.jsx';
@@ -177,7 +177,7 @@ export const SozialhilfeView = ({ palette, t, data, onNavigate }) => {
     React.createElement('details', { style: { marginBottom: space.md } },
       React.createElement('summary', { style: { cursor: 'pointer', fontSize: text.sm, fontWeight: weight.semi, color: palette.mid, padding: '8px 0' } }, praefix('document', 16), t('sozialhilfe.skosTable')),
       React.createElement('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))', gap: space.sm, marginTop: space.sm } },
-        Object.entries(SKOS_GRUNDBEDARF).map(([size, amount]) =>
+        Object.entries(grundbedarfTabelle(canton)).map(([size, amount]) =>
           React.createElement('div', {
             key: size,
             style: {

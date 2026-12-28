@@ -19,6 +19,7 @@
 // Bewusst ein kleines Blatt: config/cantonalData.js und Dashboard-Teile liegen im Startbündel.
 
 import { werteFuerStichtag } from './jahrestabelle.js';
+import { gblKanton } from './grundbedarfKanton.js';
 
 export const SKOS_GBL_JE_JAHR = Object.freeze({
   2026: Object.freeze({
@@ -32,8 +33,18 @@ export const SKOS_GBL_JE_JAHR = Object.freeze({
 // { tabelle, proWeitere, quelle, jahr, belegt } für den Stichtag (Standard: heute).
 export const gblStand = (stichtag) => werteFuerStichtag(SKOS_GBL_JE_JAHR, stichtag);
 
-export function grundbedarf(personen, stichtag) {
-  const { tabelle, proWeitere } = gblStand(stichtag);
+// Was unter dem Betrag stehen muss, als { key, kurz, params } für t() — eine Regel für alle Anzeigen.
+// `kurz` (für Klammern) nur, wo der Betrag nicht bestätigt ist. `null`: nichts zu sagen.
+// Mit Kanton gilt data/grundbedarfKanton.js, ohne Kanton die SKOS-Tabelle mit ihrem Jahr.
+export function gblHinweis(kanton, stichtag) {
+  const k = gblKanton(kanton, stichtag);
+  if (k) return k.hinweis && { key: k.hinweis, kurz: k.bestaetigt ? null : 'sh.gblKantonOffenKurz', params: { betrag: k.tabelle[1] } };
+  const s = gblStand(stichtag);
+  return s.belegt ? null : { key: 'sh.gblNichtBelegt', kurz: 'sh.gblStandKurz', params: { jahr: s.jahr, laufend: new Date().getFullYear() } };
+}
+
+export function grundbedarf(personen, stichtag, kanton) {
+  const { tabelle, proWeitere } = gblKanton(kanton, stichtag) || gblStand(stichtag);
   if (personen < 1) return 0;
   if (personen <= 7) return tabelle[personen];
   return tabelle[7] + (personen - 7) * proWeitere;
@@ -51,12 +62,12 @@ export function grundbedarf(personen, stichtag) {
 // Person nachweisen (GR-Merkblatt Ziff. 2.1). Sonderregeln für junge Erwachsene sind kantonal und
 // hier nicht abgebildet.
 export const WOHNFORMEN = ['allein', 'familienaehnlich', 'zweckWg'];
-export function grundbedarfNachWohnform(einheit, weiterePersonen = 0, wohnform = 'allein', stichtag) {
+export function grundbedarfNachWohnform(einheit, weiterePersonen = 0, wohnform = 'allein', stichtag, kanton) {
   const weitere = Math.max(0, Math.floor(Number(weiterePersonen) || 0));
   if (wohnform === 'familienaehnlich' && weitere > 0) {
     const haushalt = einheit + weitere;
-    return Math.round(grundbedarf(haushalt, stichtag) / haushalt * einheit);
+    return Math.round(grundbedarf(haushalt, stichtag, kanton) / haushalt * einheit);
   }
-  if (wohnform === 'zweckWg' && weitere > 0) return Math.round(grundbedarf(einheit, stichtag) * 0.9);
-  return grundbedarf(einheit, stichtag);
+  if (wohnform === 'zweckWg' && weitere > 0) return Math.round(grundbedarf(einheit, stichtag, kanton) * 0.9);
+  return grundbedarf(einheit, stichtag, kanton);
 }

@@ -4,6 +4,8 @@ import { getFullName } from './config/constants.js';
 import { calculateIPV } from './config/cantonalData.js';
 import { ipvAbzug, IPV_ABZUG_GRUND, fristHinweisKey } from './data/ipvAbzug.js';
 import { grundbedarfFuerHaushalt } from './data/sozialhilfeRechner.js';
+import { gblHinweis } from './data/skosGrundbedarf.js';
+import { integrationsForfait } from './data/grundbedarfKanton.js';
 import { haushaltsEinnahmen } from './data/haushaltsEinnahmen.js';
 import { monatsAusgaben, zahltBeitraegeSelbst } from './utils/monatsrechnung.js';
 import { mitEchtenBetraegen } from './utils/geld.js';
@@ -178,7 +180,8 @@ const syncBudgetFromChapters = (data) => {
     adults,
     children,
     isRetired: !!household?.isRetired,
-    skosGrundbedarf: grundbedarfFuerHaushalt(householdSize),
+    skosGrundbedarf: grundbedarfFuerHaushalt(householdSize, undefined, data.basis?.canton) + integrationsForfait(data.basis?.canton, adults),
+    gblHinweis: gblHinweis(data.basis?.canton),
   };
 
   return budget;

@@ -18,7 +18,6 @@ import { GlossarText } from './GlossarBegriff.jsx';
 import { inDays } from './utils/helpers.js';
 import { betrag } from './utils/geld.js';
 import { ansichtIkon } from './config/ansichtenRegister.js';
-import { gblStand } from './data/skosGrundbedarf.js';
 import { BudgetImport, BUDGET_IMPORT_ANKER } from './BudgetImport.jsx';
 import { knopfStil, auswahlStil } from './components/PrimaryButton.jsx';
 
@@ -428,9 +427,9 @@ export const BudgetSync = ({ palette, t, data, isDarkMode, _onUpdate, onImport }
             amount: formatCHF(budget.householdContext.skosGrundbedarf),
           })
         ),
-        // Werte 2027 (Fachprüfung 26.10.2026): Grundbedarf eines Vorjahres → sagen.
-        !gblStand().belegt && React.createElement('div', { style: { marginBottom: space.xs, color: palette.mid } },
-          t('sh.gblNichtBelegt', { jahr: gblStand().jahr, laufend: new Date().getFullYear() })),
+        // Grundbedarf eines Vorjahres oder kantonal nicht bestätigt → sagen.
+        budget.householdContext.gblHinweis && React.createElement('div', { style: { marginBottom: space.xs, color: palette.mid } },
+          t(budget.householdContext.gblHinweis.key, budget.householdContext.gblHinweis.params)),
         // Entitlement orientation: greyed-out "not relevant" when income covers the
         // full support budget (Grundbedarf + rent + KK) — calm, never a rejection.
         sozialhilfe && React.createElement('div', {

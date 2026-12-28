@@ -38,13 +38,13 @@ describe('Eine Wahrheit: Schnellrechnung = ausführlicher Rechner', () => {
 });
 
 describe('Einkommensfreibetrag (SKOS-RL D.2) in der Schnellrechnung', () => {
-  // Bedarf Einzelperson: 1061 + 1000 + 400 = 2461. Freibetrag ab 1200 Lohn: 400.
+  // Bedarf Einzelperson in BE 2026: 1006 (SHV Art. 8) + 1000 + 400 = 2406. Freibetrag ab 1200 Lohn: 400.
   it('Anspruch ohne Freibetrag → der Betrag rechnet mit Freibetrag (D.2 Abs. 1)', () => {
     const r = calculateSozialhilfe(profil({ canton: 'BE', monthlyIncome: 2400 }));
-    expect(r.totalBedarf).toBe(2461);
+    expect(r.totalBedarf).toBe(2406);
     expect(r.efb).toBe(400);
     expect(r.eligible).toBe(true);
-    expect(r.deficit).toBe(2461 - (2400 - 400));
+    expect(r.deficit).toBe(2406 - (2400 - 400));
     expect(r.efbEntscheidet).toBe(false);
   });
 
