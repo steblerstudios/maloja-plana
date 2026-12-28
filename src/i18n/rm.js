@@ -8,9 +8,11 @@ export default {
     neuerTab: 'sa avra en in nov tab',
   },
   lebenszustaende: {
-    sectionTitle: 'Pertutga ina da questas situaziuns a Vus?',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    sectionTitle: 'Correspunda ina da questas situaziuns?',
     // TODO(rm): provisorisch — Gegenlese (Du-Fassung neu, K124, 24.09.2026)
-    sectionIntro: { sie: 'Tscherts agids na dependan betg d’in singul eveniment, mabain d’ina situaziun che dura. Tscherni quai che correspunda. Quai resta sin Voss apparat ed agida mo a mussar a Vus quai che va bain per Vus — nagin profil, nagina valitaziun.', du: 'Tscherts agids na dependan betg d’in singul eveniment, mabain d’ina situaziun che dura. Tscherna quai che correspunda. Quai resta sin tes apparat ed agida mo a mussar a tai quai che va bain per tai — nagin profil, nagina valitaziun.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    sectionIntro: { sie: 'Tscherts agids na dependan betg d’in singul eveniment, mabain d’ina situaziun che dura. Tschernai quai che correspunda. Quai resta sin Voss apparat e gida mo a mussar a Vus quai che va bain per Vus — nagin profil, nagina valitaziun.', du: 'Tscherts agids na dependan betg d’in singul eveniment, mabain d’ina situaziun che dura. Tscherna quai che correspunda. Quai resta sin tes apparat e gida mo a mussar a tai quai che va bain per tai — nagin profil, nagina valitaziun.' },
     selectHint: 'Tutgar ina situaziun per vesair quai che pudess pertutgar.',
     quelleLabel: 'Funtauna',
     standLabel: 'Stadi',
@@ -26,7 +28,8 @@ export default {
       // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
       checkText: { sie: 'La KulturLegi renda attent a purschidas reducidas per regiun — guardai tge che vala tar Vus.', du: 'La KulturLegi renda attent a purschidas reducidas per regiun — guarda tge che vala tar tai.' },
       // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
-      noneNote: { sie: 'En Vossa regiun para betg dar anc ina KulturLegi — quai po midar.', du: 'En tia regiun para betg dar anc ina KulturLegi — quai po midar.' },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      noneNote: { sie: 'En Vossa regiun na para i anc betg da dar ina KulturLegi — quai po sa midar.', du: 'En tia regiun na para i anc betg da dar ina KulturLegi — quai po sa midar.' },
       offers: {
         familienpass: { titel: 'Familienpass Region Basel', text: 'Passa 150 purschidas e reducziuns per famiglias; FamilienpassPlus per pitschens budgets (30.–/onn).' },
         volkszahnklinik: { titel: 'Volkszahnklinik', text: 'Tractament dals dents che resguarda la situaziun finanziala (Soziales Basel / UZB).' },
@@ -34,7 +37,8 @@ export default {
         zhAktionen: { titel: 'Bigliets gratuits & acziuns (Turitg)', text: 'Acziuns concretas en il chantun Turitg cun la KulturLegi — p.ex. buns per cudeschs e gieus, computers per la participaziun digitala.' },
         vhszh: { titel: 'Scola populara Turitg', text: 'Cun la KulturLegi 50% sconti sin curs-referats e 20% sin auters curs.' },
         ferienpassAWelle: { titel: 'FerienPass A-Welle (AG/SO)', text: 'Pass da vacanzas da stad per uffants (6–16); mez pretsch cun la KulturLegi (CHF 18.50 empè da 37).' },
-        gggWegweiser: { titel: 'GGG Wegweiser Basilea', text: 'Orientaziun e cussegliaziun gratuita en dumondas socialas — er agid cumplenir formulars e cussegliaziun en la vegliadetgna.' },
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        gggWegweiser: { titel: 'GGG Wegweiser Basilea', text: 'Orientaziun e cussegliaziun gratuita en dumondas socialas — er agid per emplenir formulars e cussegliaziun en la vegliadetgna.' },
         caritasMarkt: { titel: 'Caritas-Markt', text: 'Victualias ed artitgels dal mintgadi a pretsch reducì per persunas cun in budget stgars — access cun la carta da client Caritas-Markt (via la KulturLegi).' },
       },
     },
@@ -50,14 +54,17 @@ export default {
         ipv: { titel: 'Reducziun da las premias (RIP)', text: 'Il chantun gida a pajar las premias da la cassa da malsauns per bass e mez retgavs. Blers cun dretg na fan mai ina dumonda.' },
         mietzins: { titel: 'Contribuziun a la pigiun', text: 'Tscherts chantuns e vischnancas sa participeschan a la pigiun, sch’ella pesa memia ferm sin in bass retgav.' },
         sozialhilfe: { titel: 'Agid social cumplementar', text: 'Sch’il retgav na cuvra betg il necessari, po l’agid social cumplettar. Quai è in dretg, betg ina almosna.' },
-        stipendien: { titel: 'Stipendis', text: 'Per la furmaziun ed ils studis cun in bass retgav existan stipendis — restituibels u betg.' },
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        stipendien: { titel: 'Stipendis & contribuziuns da furmaziun', text: 'Per la furmaziun ed ils studis cun in bass retgav existan stipendis — restituibels u betg.' },
         franchise: { titel: 'Controllar la franchisa', text: 'Cun paucas visitas dal medi reducescha ina franchisa pli auta la premia mensila — da repetir mintga atun.' },
         // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026) [gilt für text]
-        betreuungsgutscheine: { titel: 'Buns da chüra (structura da di)', text: { sie: 'Blers vischnancas e chantuns reduceschan ils custs da la chüra extrafamigliara tenor l’entrada. Dumandai tar Vossa vischnanca per buns da chüra u plazzas subvenziunadas.', du: 'Blers vischnancas e chantuns reduceschan ils custs da la chüra extrafamigliara tenor l’entrada. Dumonda tar tia vischnanca per buns da chüra u plazzas subvenziunadas.' } },
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        betreuungsgutscheine: { titel: 'Buns per la tgira d’uffants (canorta & tgira da di)', text: { sie: 'Bleras vischnancas e blers chantuns reduceschan ils custs da la tgira extrafamigliara tenor l’entrada. Dumandai tar Vossa vischnanca per buns da tgira u plazzas subvenziunadas.', du: 'Bleras vischnancas e blers chantuns reduceschan ils custs da la tgira extrafamigliara tenor l’entrada. Dumonda tar tia vischnanca per buns da tgira u plazzas subvenziunadas.' } },
         // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026) [gilt für text]
         familienEL: { titel: 'Prestaziuns cumplementaras per famiglias', text: { sie: 'Voss chantun da domicil enconuscha prestaziuns cumplementaras per famiglias cun entradas modestas. Sche e quant che Vus survegnis, dependa da las cundiziuns dal chantun, per exempel da la vegliadetgna dals uffants, da las entradas, da la durada dal domicil en il chantun e dal status da dimora. La pagina uffiziala da Voss chantun las numna.', du: 'Tes chantun da domicil enconuscha prestaziuns cumplementaras per famiglias cun entradas modestas. Sche e quant che ti survegns, dependa da las cundiziuns dal chantun, per exempel da la vegliadetgna dals uffants, da las entradas, da la durada dal domicil en il chantun e dal status da dimora. La pagina uffiziala da tes chantun las numna.' } },
         // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026) [gilt für text]
-        mutterschaftsbeihilfe: { titel: 'Agid da maternitad', text: { sie: 'Tscherts chantuns pajan, suenter la naschientscha e durant plirs mais, in agid per pudair tgirar sez Voss uffant pitschen, sche l’entrada na cuvra betg il basegn vital.', du: 'Tscherts chantuns pajan, suenter la naschientscha e durant plirs mais, in agid per pudair tgirar sez tes uffant pitschen, sche l’entrada na cuvra betg il basegn vital.' } },
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        mutterschaftsbeihilfe: { titel: 'Agid da maternitad', text: { sie: 'Tscherts chantuns As pajan suenter la naschientscha durant plirs mais in agid, per che Vus possias tgirar sez Voss uffant pitschen, sche l’entrada na cuvra betg il basegn vital. Per part dovri ina durada minimala da domicil en il chantun, per part è la dumonda liada ad in termin; la pagina dal chantun numna las cundiziuns.', du: 'Tscherts chantuns ta pajan suenter la naschientscha durant plirs mais in agid, per che ti possias tgirar sez tes uffant pitschen, sche l’entrada na cuvra betg il basegn vital. Per part dovri ina durada minimala da domicil en il chantun, per part è la dumonda liada ad in termin; la pagina dal chantun numna las cundiziuns.' } },
         // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026) [gilt für text]
         kulturlegi: { titel: 'KulturLegi (Caritas)', text: { sie: 'La legitimaziun per pitschens budgets: almain 30% sconti sin millis purschidas en cultura, sport, furmaziun (p.ex. curs) e sanadad (p.ex. tractament dals dents). La purschida variescha tenor regiun — Vossa KulturLegi chantunala mussa tge che vala tar Vus.', du: 'La legitimaziun per pitschens budgets: almain 30% sconti sin millis purschidas en cultura, sport, furmaziun (p.ex. curs) e sanadad (p.ex. tractament dals dents). La purschida variescha tenor regiun — tia KulturLegi chantunala mussa tge che vala tar tai.' } },
         // TODO(rm): provisorisch — Gegenlese (Übersetzung aus de, 16.11.2026)
@@ -65,30 +72,38 @@ export default {
       },
     },
     alleinerziehend: {
-      label: 'Crescher uffants sulet/sula',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      label: 'Trair si uffants sulet/suletta',
       // TODO(rm): provisorisch — Gegenlese (Du-Fassung neu, K124, 24.09.2026)
-      frage: { sie: 'Creschais Vus in u plirs uffants sulet/sula?', du: 'Creschas ti in u plirs uffants sulet/sula?' },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      frage: { sie: 'Tirais Vus si in u plirs uffants sulet/suletta?', du: 'Tiras ti si in u plirs uffants sulet/suletta?' },
       intro: 'Geniturs suls portan dapli — e propri per questa situaziun existan diversas furmas da sustegn.',
       berechtigungen: {
-        alimente: { titel: 'Avanzament dals alimors & agid d’incasso', text: 'Sche las contribuziuns d’mantegniment n’arrivan betg, po la vischnanca las avanzar ed gidar a las incassar — uschia che l’uffant na resta betg senza.' },
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        alimente: { titel: 'Anticipaziun d’aliments & agid d’incasso', text: 'Sche las contribuziuns da mantegniment n’arrivan betg, po la vischnanca las pajar ordavant e gidar a las incassar — uschia che l’uffant na resta betg senza.' },
         ipv: { titel: 'Reducziun da las premias (RIP)', text: 'Chasadas cun in sulet genitur han savens dretg sin in agid per las premias da la cassa da malsauns — per il genitur ed ils uffants.' },
         // TODO(rm): provisorisch — Gegenlese (aus aktuellem de neu übertragen, vorher veraltet, 16.11.2026)
         familienzulagen: { titel: 'Supplements da famiglia', text: "Supplements per uffants e da furmaziun per mintga uffant — supplements emblidads pon vegnir pretendids fin tschintg onns enavos (ATSG Art. 24). Han omadus geniturs il dretg, fixescha la lescha ina successiun (FamZG Art. 7); senza activitad da gudogn datti els cun entradas bassas e senza prestaziuns cumplementaras (FamZG Art. 19)." },
         // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026) [gilt für text]
-        betreuungsgutscheine: { titel: 'Buns da chüra (structura da di)', text: { sie: 'Blers vischnancas e chantuns reduceschan ils custs da la chüra extrafamigliara tenor l’entrada. Dumandai tar Vossa vischnanca per buns da chüra u plazzas subvenziunadas.', du: 'Blers vischnancas e chantuns reduceschan ils custs da la chüra extrafamigliara tenor l’entrada. Dumonda tar tia vischnanca per buns da chüra u plazzas subvenziunadas.' } },
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        betreuungsgutscheine: { titel: 'Buns per la tgira d’uffants (canorta & tgira da di)', text: { sie: 'Bleras vischnancas e blers chantuns reduceschan ils custs da la tgira extrafamigliara tenor l’entrada. Dumandai tar Vossa vischnanca per buns da tgira u plazzas subvenziunadas.', du: 'Bleras vischnancas e blers chantuns reduceschan ils custs da la tgira extrafamigliara tenor l’entrada. Dumonda tar tia vischnanca per buns da tgira u plazzas subvenziunadas.' } },
         // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026) [gilt für text]
         familienEL: { titel: 'Prestaziuns cumplementaras per famiglias', text: { sie: 'Voss chantun da domicil enconuscha prestaziuns cumplementaras per famiglias cun entradas modestas. Sche e quant che Vus survegnis, dependa da las cundiziuns dal chantun, per exempel da la vegliadetgna dals uffants, da las entradas, da la durada dal domicil en il chantun e dal status da dimora. La pagina uffiziala da Voss chantun las numna.', du: 'Tes chantun da domicil enconuscha prestaziuns cumplementaras per famiglias cun entradas modestas. Sche e quant che ti survegns, dependa da las cundiziuns dal chantun, per exempel da la vegliadetgna dals uffants, da las entradas, da la durada dal domicil en il chantun e dal status da dimora. La pagina uffiziala da tes chantun las numna.' } },
         // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026) [gilt für text]
-        mutterschaftsbeihilfe: { titel: 'Agid da maternitad', text: { sie: 'Tscherts chantuns pajan, suenter la naschientscha e durant plirs mais, in agid per pudair tgirar sez Voss uffant pitschen, sche l’entrada na cuvra betg il basegn vital.', du: 'Tscherts chantuns pajan, suenter la naschientscha e durant plirs mais, in agid per pudair tgirar sez tes uffant pitschen, sche l’entrada na cuvra betg il basegn vital.' } },
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        mutterschaftsbeihilfe: { titel: 'Agid da maternitad', text: { sie: 'Tscherts chantuns As pajan suenter la naschientscha durant plirs mais in agid, per che Vus possias tgirar sez Voss uffant pitschen, sche l’entrada na cuvra betg il basegn vital. Per part dovri ina durada minimala da domicil en il chantun, per part è la dumonda liada ad in termin; la pagina dal chantun numna las cundiziuns.', du: 'Tscherts chantuns ta pajan suenter la naschientscha durant plirs mais in agid, per che ti possias tgirar sez tes uffant pitschen, sche l’entrada na cuvra betg il basegn vital. Per part dovri ina durada minimala da domicil en il chantun, per part è la dumonda liada ad in termin; la pagina dal chantun numna las cundiziuns.' } },
         sozialhilfe: { titel: 'Agid social cumplementar', text: 'L’agid social renconuscha il basegn pli grond d’ina chasada cun in sulet genitur e po cumplettar in bass retgav.' },
-        steuern: { titel: 'Tarifa per geniturs & deducziun per uffants', text: 'Geniturs suls vegnan taxads cun la tarifa pli bassa per geniturs e pon deducir las custas per uffants e la chüra.' },
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        steuern: { titel: 'Tarifa per geniturs & deducziun per uffants', text: 'Geniturs suls vegnan taxads cun la tarifa pli bassa per geniturs e pon far valair deducziuns per uffants e per lur tgira.' },
       },
     },
     beeintraechtigung: {
       label: 'Cun in impediment u ina malsogna cronica',
       // TODO(rm): provisorisch — Gegenlese (Du-Fassung neu, K124, 24.09.2026)
-      frage: { sie: 'Vivais Vus cun in impediment, ina malsogna cronica u in’indicaziun renconuschida?', du: 'Vivas ti cun in impediment, ina malsogna cronica u in’indicaziun renconuschida?' },
-      intro: 'In’indicaziun po avrir in sustegn pli baud u pli ampel che quai ch’ins crai.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      frage: { sie: 'Vivais Vus cun in impediment u cun ina malsogna cronica?', du: 'Vivas ti cun in impediment u cun ina malsogna cronica?' },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      intro: 'Ina conferma medicinala po avrir in sustegn pli baud u pli ampel che quai ch’ins crai.',
       berechtigungen: {
         iv: { titel: 'Prestaziuns da l’AI', text: 'Reintegraziun avant la renta: mesiras professiunalas, meds auxiliars e sche necessari ina renta. S’annunziar baud quinta il pli.' },
         // TODO(rm): provisorisch — Gegenlese (Du-Fassung neu, K124, 24.09.2026) [gilt für text]
@@ -96,23 +111,30 @@ export default {
         // TODO(rm): provisorisch — Gegenlese (Übersetzung aus de, 16.11.2026)
         el: { titel: 'Prestaziuns cumplementaras (PC)', text: 'Sche la renta AI u l’indemnisaziun per persunas impotentas na cuvran ensemen cun las ulteriuras entradas betg ils custs da viver, cumplettan las PC, sut ulteriuras cundiziuns (facultad, durada da dimora). Quai è in dretg, betg carezza.' },
         ipv: { titel: 'Reducziun da las premias (RIP)', text: 'Tgi che survegn PC survegn la premia quintada sco import forfetar — il pli aut la premia media chantunala. Quai n’è betg ina exoneraziun. Cun in bass retgav senza PC ha ins savens tuttina dretg sin in agid.' },
-        steuern: { titel: 'Deducziuns fiscalas pervia da l’impediment', text: 'Las custas da malsogna ed impediment — chüra, meds auxiliars, viadis — pon vegnir deducidas dal retgav imponibel.' },
-        serafe: { titel: 'Exoneraziun da la taxa da radio/televisiun', text: 'Tgi che survegn prestaziuns cumplementaras (PC) è exonerà da la taxa SERAFE sin dumonda — recuperabel retroactivamain.' },
-        sbbBegleitabo: { titel: 'Abunament d’accumpagnament dlas VFF', text: 'In abunament d’accumpagnament gratuit sin il SwissPass lascha viagiar gratuitamain ina persuna d’accumpagnament (u in chaun d’assistenza) en il traffic public — en cas d’in impediment permanent, corporal, psichic u cognitiv. Dumonda cun conferma medicinala. La veglia carta verda da palpiri n’è betg pli valaivla.' },
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        steuern: { titel: 'Deducziuns fiscalas pervia da l’impediment', text: 'Ils custs da malsogna e d’impediment — tgira, meds auxiliars, viadis — pon vegnir deducids da l’entrada imponibla.' },
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        serafe: { titel: 'Exoneraziun da la taxa da radio/televisiun', text: 'Tgi che survegn prestaziuns cumplementaras (PC) è exonerà sin dumonda da la taxa SERAFE — retroactivamain a partir dal cumenzament da las PC, maximalmain tschintg onns avant la dumonda.' },
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        sbbBegleitabo: { titel: 'Abunament d’accumpagnament da las VFF', text: 'In abunament d’accumpagnament gratuit sin il SwissPass lascha viagiar gratuitamain ina persuna d’accumpagnament (u in chaun d’assistenza) en il traffic public — en cas d’in impediment permanent, corporal, psichic u cognitiv. Dumonda cun conferma medicinala. La veglia carta verda da palpiri n’è betg pli valaivla.' },
       },
     },
     pflegendeAngehoerige: {
       label: 'Tgirar confamigliars',
       // TODO(rm): provisorisch — Gegenlese (Du-Fassung neu, K124, 24.09.2026)
-      frage: { sie: 'Tgirais Vus regularmain ina persuna confamigliara u dativa?', du: 'Tgiras ti regularmain ina persuna confamigliara u dativa?' },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      frage: { sie: 'Tgirais Vus regularmain ina persuna da la famiglia u ina persuna che As stat datiers?', du: 'Tgiras ti regularmain ina persuna da la famiglia u ina persuna che ta stat datiers?' },
       intro: 'La tgira ch’ins fa en silenzi po crear bunificaziuns da renta e dretgs. I dat er servetschs da sgraventada e cussegliaziun.',
       berechtigungen: {
         // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
-        pflege: { titel: 'Der geführte Ablauf: Angehörige pflegen', text: 'Der geführte Ablauf zeigt die Schritte der Reihe nach: Gutschrift, Entschädigung, Entlastung.' },
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+        pflege: { titel: 'Il decurs guidà: tgirar confamigliars', text: 'Il decurs guidà mussa ils pass in suenter l’auter: bunificaziun, indemnisaziun, distgargia.' },
         // TODO(rm): provisorisch — Gegenlese (Du-Fassung neu, K124, 24.09.2026) [gilt für text]
-        betreuungsgutschriften: { titel: 'Bunificaziuns d’assistenza (AVS)', text: { sie: 'La tgira da confamigliars datvis po vegnir scrita sin Voss conto da l’AVS ed augmentar Vossa renta futura — annunziar mintg’onn tar la cassa da cumpensaziun.', du: 'La tgira da confamigliars datvis po vegnir scrita sin tes conto da l’AVS ed augmentar tia renta futura — annunziar mintg’onn tar la cassa da cumpensaziun.' } },
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        betreuungsgutschriften: { titel: 'Bunificaziuns d’assistenza (AVS)', text: { sie: 'Sche la persuna tgirada retira in’indemnisaziun d’impotenza ed abita uschia ch’ella è facilmain cuntanschibla, po la tgira vegnir scrita bun sin Voss conto da l’AVS ed augmentar la renta futura — annunziar mintg’onn tar la cassa da cumpensaziun.', du: 'Sche la persuna tgirada retira in’indemnisaziun d’impotenza ed abita uschia ch’ella è facilmain cuntanschibla, po la tgira vegnir scrita bun sin tes conto da l’AVS ed augmentar la renta futura — annunziar mintg’onn tar la cassa da cumpensaziun.' } },
         // TODO(rm): provisorisch — deutscher Rückfall nach Fachkorrektur (24.09.2026)
-        betreuungsentschaedigung: { titel: 'Indemnisaziun da tgira (UCG)', text: 'Bezahlter Urlaub von bis zu 14 Wochen zur Betreuung eines schwer kranken oder verunfallten Kindes — entschädigt über die EO. Für kurze Abwesenheiten wegen anderer Angehöriger zahlt der Arbeitgeber bis zu 3 Tage pro Ereignis und 10 pro Jahr (OR Art. 329h).' },
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+        betreuungsentschaedigung: { titel: 'Indemnisaziun da tgira (UCG)', text: 'Congedi pajà da fin a 14 emnas per tgirar in uffant grevamain malsaun u accidentà — indemnisà tras l’EO. Per absenzas curtas pervia d’auters confamigliars paja la patruna u il patrun fin a 3 dis per eveniment e 10 per onn (OR Art. 329h).' },
         hilflosenentschaedigung: { titel: 'Indemnisaziun per persunas impotentas (da la persuna tgirada)', text: 'La persuna tgirada po avair dretg sin in import mensil — quai po gidar a finanziar la tgira necessaria.' },
         steuern: { titel: 'Deducziun per persunas sustegnidas', text: 'Tgi che sustegna essenzialmain ina persuna en basegn po la deducir en la decleraziun da taglia.' },
       },
@@ -121,25 +143,33 @@ export default {
     frischZugezogen: {
       label: 'Nov arrivà en Svizra',
       frage: 'Arrivà dacurt en Svizra da l’exteriur?',
-      intro: 'Las emnas primaras portan cun sai termins silenzius e dretgs facils da perder — intgins pass fatgs baud spargnan lu problems pli tard.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      intro: 'Las emprimas emnas portan cun sai termins quiets e dretgs che van tgunsch en emblidanza — qua ils pli impurtants, in suenter l’auter.',
       berechtigungen: {
         kkErst: { titel: 'S’annunziar tar la cassa da malsauns', text: 'L’assicuranza da basa è obligatorica e sto vegnir concludida entaifer trais mais suenter l’arriv — la protecziun vala lura retroactivamain dapi l’emprim di.' },
         // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
-        bewilligung: { titel: 'Annunzia & permiss da dimora', text: "Innert 14 Tagen bei der Wohngemeinde anmelden — wer eine Bewilligung braucht und hier arbeitet, schon vor dem ersten Arbeitstag. Die Aufenthaltsbewilligung folgt. Fristen und Unterlagen unterscheiden sich je nach Nationalität und Kanton." },
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+        bewilligung: { titel: 'Annunzia & permiss da dimora', text: 'S’annunziar entaifer 14 dis tar la vischnanca da domicil — tgi che dovra ina permissiun e lavura qua, gia avant l’emprim di da lavur. La permissiun da dimora suonda. Termins e documents èn differents tenor naziunalitad e chantun.' },
         // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
-        quellensteuer: { titel: 'Taglia a la funtauna', text: "Ohne Niederlassungsbewilligung (C) wird die Steuer in der Regel direkt vom Lohn abgezogen — nicht aber in rechtlich und tatsächlich ungetrennter Ehe mit einer Person mit Schweizer Bürgerrecht oder C-Bewilligung (DBG Art. 83). Abzüge lassen sich über eine nachträgliche ordentliche Veranlagung geltend machen: auf Antrag bis 31. März des Folgejahres (DBG Art. 89a, QStV Art. 10). Der Antrag ist endgültig (QStV Art. 10 Abs. 1) — er gilt auch für die Ehepartnerin oder den Ehepartner (DBG Art. 89a Abs. 2)." },
-        ipv: { titel: 'Reducziun da premias (IPV)', text: 'Novs arrivads cun in bass u med entrada pon retschaiver agid dal chantun per las premias da la cassa da malsauns — gia l’emprim onn.' },
-        mietzins: { titel: 'Agid per la pigiun', text: 'Intgins chantuns e vischnancas participeschan a la pigiun sch’ella grava fitg sin in modest entrada — da controllar suenter il transferiment.' },
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+        quellensteuer: { titel: 'Taglia a la funtauna', text: 'Senza permissiun da domicil (C) vegn la taglia per regla deducida directamain dal salari — dentant betg en ina lètg giuridicamain ed effectivamain betg separada cun ina persuna cun dretg da burgais svizzer u cun ina permissiun C (DBG Art. 83). Deducziuns pon ins far valair cun ina taxaziun ordinaria posteriura: sin dumonda fin ils 31 da mars da l’onn suandant (DBG Art. 89a, QStV Art. 10). La dumonda è definitiva (QStV Art. 10 al. 1) — ella vala era per la conjugala u il conjugal (DBG Art. 89a al. 2).' },
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        ipv: { titel: 'Reducziun da premias (IPV)', text: 'Persunas novas cun in’entrada bassa u mesauna pon retschaiver agid dal chantun per las premias da la cassa da malsauns — gia l’emprim onn.' },
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        mietzins: { titel: 'Agid per la pigiun', text: 'Intgins chantuns e vischnancas sa participeschan a la pigiun, sch’ella grava fitg in’entrada modesta — da controllar suenter l’entrada en l’abitaziun.' },
       },
     },
     inAusbildung: {
       label: 'En furmaziun',
       frage: 'En in emprendissadi, a scola u en il studi?',
-      intro: 'Esser en furmaziun avra sustegns — e cumenza en silenzi intginas obligaziuns da tegnair en egl.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      intro: 'Ina furmaziun avra l’access a sustegn — e porta cun sai in pèr obligaziuns ch’ins duess tegnair en egl.',
       berechtigungen: {
         // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026) [gilt für text]
-        stipendien: { titel: 'Stipendis & contribuziuns da furmaziun', text: { sie: 'Stipendis ed emprests chantunals sustegnan emprendissadi e studi — tenor Vossa entrada e quella da Voss geniturs, cun termins d’annunzia.', du: 'Stipendis ed emprests chantunals sustegnan emprendissadi e studi — tenor tes entrada e quel da tes geniturs, cun termins d’annunzia.' } },
-        ipv: { titel: 'Reducziun da premias (IPV)', text: 'Giuvens creschids en furmaziun cun bass entrada han savens dretg sin agid per las premias da la cassa da malsauns — per sasezs.' },
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        stipendien: { titel: 'Stipendis & contribuziuns da furmaziun', text: { sie: 'Stipendis ed emprests chantunals sustegnan emprendissadi e studi — tenor Vossa entrada e quella da Voss geniturs, e cun termins per l’annunzia.', du: 'Stipendis ed emprests chantunals sustegnan emprendissadi e studi — tenor tia entrada e quella da tes geniturs, e cun termins per l’annunzia.' } },
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        ipv: { titel: 'Reducziun da premias (IPV)', text: 'Giuvens creschids en furmaziun cun in’entrada bassa han savens dretg sin agid per las premias da la cassa da malsauns — per sasezs.' },
         franchise: { titel: 'Tscherner la franchisa', text: 'Sut 26 onns è la premia pli bassa; cun paucas visitas medicinalas spargna ina franchisa pli auta dapli — da revair mintga atun.' },
         // TODO(rm): provisorisch — Gegenlese (Übersetzung aus de, 16.11.2026)
         ahv: { titel: 'Contribuziuns AVS & largias', text: 'A partir da l’onn suenter il 20avel anniversari èn las contribuziuns AVS debitas, era senza lavur — persunas che studeschan senza activitad da gudogn pajan fin la fin da l’onn, en il qual ellas vegnan 25 onns, la contribuziun minimala. Onns che mancan reduceschan pli tard la renta.' },
@@ -152,24 +182,33 @@ export default {
       intro: 'Da l’exteriur è il sistem grev da chapir. Quests puncts dattan orientaziun — per ils dretgs exacts è in post da cussegliaziun u la SEM la dretga adressa.',
       berechtigungen: {
         asyl: { titel: 'Orientaziun en l’asil', text: 'Ina survista da la procedura, dals posts participads e dals proxims pass — che il percurs paria main opac.' },
-        kkErst: { titel: 'Assicuranza da malsauns', text: 'Tuts en Svizra èn assicurads da basa — durant la procedura d’asil vegn l’assicuranza per il pli organisada e pajada dal chantun.' },
-        ipv: { titel: 'Reducziun da premias (IPV)', text: 'Uschespert ch’i dat in agen entrada po il chantun gidar a pajar las premias da la cassa da malsauns — sco per mintgin cun bass entrada. Uscheditg che agid social vegn retratg, entir u per part, ruaussa il dretg (AsylG art. 82a al. 7).' },
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        kkErst: { titel: 'Assicuranza da malsauns', text: 'Tgi che abita en Svizra, sto avair in’assicuranza da basa — en la procedura d’asil vegn l’assicuranza per il pli organisada e pajada dal chantun.' },
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        ipv: { titel: 'Reducziun da premias (IPV)', text: 'Uschespert ch’i dat in’atgna entrada, po il chantun gidar a pajar las premias da la cassa da malsauns — sco per tut las persunas cun in’entrada bassa. Uscheditg che agid social vegn retratg, entir u per part, ruaussa il dretg (AsylG Art. 82a al. 7).' },
       },
     },
     // TODO(rm): provisorisch, von Muttersprachler:in gegenlesen.
     rentnerin: {
       label: 'Pensiunà / en la vegliadetgna da l’AVS',
-      frage: 'Retschaivas ti ina renta da l’AVS u ta stas ti datiers?',
-      intro: 'Im Alter gibt es Ansprüche, die man anmelden muss — etwa die Ergänzungsleistungen. Vieles davon ist ein Recht, kein Entgegenkommen.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      frage: { sie: 'Retschavais Vus ina renta da l’AVS u stais Vus curt avant?', du: 'Retschaivas ti ina renta da l’AVS u stas ti curt avant?' },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      intro: 'En la vegliadetgna datti dretgs ch’ins sto annunziar — per exempel las prestaziuns cumplementaras. Bler da quai è in dretg, betg carezza.',
       berechtigungen: {
         // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026) [gilt für text]
-        pensionierung: { titel: 'Transiziun en la pensiun', text: { sie: 'Stais Vus prest da pensiun? L’annunzia a l’AVS, la tscherna tranter renta u chapital da la cassa da pensiun ed il retratg spustà da la 3. columna ston vegnir decidids baud — l’access guidà mussa ils pass e las scadenzas.', du: 'Stas ti prest da pensiun? L’annunzia a l’AVS, la tscherna tranter renta u chapital da la cassa da pensiun ed il retratg spustà da la 3. columna ston vegnir decidids baud — l’access guidà mussa ils pass e las scadenzas.' } },
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        pensionierung: { titel: 'Transiziun en la pensiun', text: { sie: 'Stais Vus curt avant? L’annunzia a l’AVS, la tscherna tranter renta u chapital da la cassa da pensiun ed il retratg en etappas da la 3. pitga ston vegnir decidids baud — il decurs guidà mussa ils pass ed ils termins.', du: 'Stas ti curt avant? L’annunzia a l’AVS, la tscherna tranter renta u chapital da la cassa da pensiun ed il retratg en etappas da la 3. pitga ston vegnir decidids baud — il decurs guidà mussa ils pass ed ils termins.' } },
         // TODO(rm): provisorisch — Gegenlese (Übersetzung aus de, 16.11.2026)
         el: { titel: 'Prestaziuns cumplementaras (PC)', text: 'Sche la renta AVS na cuvra betg ils custs da viver e la pigiun, cumplettan las PC quella, sut ulteriuras cundiziuns (facultad, durada da dimora). In dretg, betg carezza.' },
-        ipv: { titel: 'Reducziun da premias (IPV)', text: 'Pensiunads cun bass entrada — e tuts cun prestaziuns cumplementaras — pon laschar gidar il chantun a pajar las premias da la cassa da malsauns.' },
-        hilflosenentschaedigung: { titel: 'Indemnisaziun per impotenza', text: 'In import mensil sche ti dovras regularmain agid en il mintgadi — independent da l’entrada e separà da las PC.' },
-        steuern: { titel: 'Deducziuns en la vegliadetgna', text: 'Cuosts da malsogna, tgira ed impediment pon vegnir deducids da l’entrada taxabla — igl è utigl da tegnair las quittanzas durant l’onn.' },
-        serafe: { titel: 'Exempziun da la taxa da radio/TV', text: 'Chasadas cun prestaziuns cumplementaras (PC) vegnan exemptadas da la taxa SERAFE sin dumonda — cun rembursament retroactiv.' },
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        ipv: { titel: 'Reducziun da premias (IPV)', text: 'Pensiunadas e pensiunads cun in’entrada bassa — e tut las persunas cun prestaziuns cumplementaras — pon laschar gidar il chantun a pajar las premias da la cassa da malsauns.' },
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        hilflosenentschaedigung: { titel: 'Indemnisaziun per impotenza', text: 'In import mensil, sch’ins dovra regularmain agid en il mintgadi — independent da l’entrada e separà da las PC.' },
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        steuern: { titel: 'Deducziuns en la vegliadetgna', text: 'Custs da malsogna, da tgira e d’impediment pon vegnir deducids da l’entrada taxabla — i vala la paina da tegnair en salv las cumprovas durant l’onn.' },
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        serafe: { titel: 'Exempziun da la taxa da radio/TV', text: 'Chasadas cun prestaziuns cumplementaras (PC) vegnan exoneradas sin dumonda da la taxa SERAFE — retroactivamain a partir dal cumenzament da las PC, maximalmain tschintg onns avant la dumonda.' },
       },
     },
     // TODO(rm): provisorisch, von Muttersprachler:in gegenlesen.
@@ -179,14 +218,19 @@ export default {
       intro: 'Senza lavur avran ins sustegns che na vegnan betg automaticamain — e suenter la fin dals dretgs datti auters agids.',
       berechtigungen: {
         // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026) [gilt für text]
-        rav: { titel: 'S’annunziar a temp tar l’URC', text: { sie: 'L’annunzia tar l’URC è la scadenza la pli impurtanta — il meglier il emprim di senza plaz, avant che Vus dumandais indemnisaziuns. Mintga di memia tard custa indemnisaziuns. L’access guidà mussa ils pass e memorisescha la scadenza en Voss chalender.', du: 'L’annunzia tar l’URC è la scadenza la pli impurtanta — il meglier il emprim di senza plaz, avant che ti dumondas indemnisaziuns. Mintga di memia tard custa indemnisaziuns. L’access guidà mussa ils pass e memorisescha la scadenza en tes chalender.' } },
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        rav: { titel: 'S’annunziar a temp tar l’URC', text: { sie: 'L’annunzia tar l’URC è il termin il pli impurtant — il meglier l’emprim di senza plazza, avant che Vus retirais daners da di. Il decurs guidà mussa ils pass e metta il termin en Voss chalender.', du: 'L’annunzia tar l’URC è il termin il pli impurtant — il meglier l’emprim di senza plazza, avant che ti retiras daners da di. Il decurs guidà mussa ils pass e metta il termin en tes chalender.' } },
         // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026) [gilt für text]
-        alv: { titel: 'Indemnisaziun da dischoccupaziun (AD)', text: { sie: 'Annunziai Vus uschè baud sco pussaivel tar l’URC — las indemnisaziuns dependan da Voss mais da contribuziun, ed ina annunzia tardiva custa dis.', du: 'Annunzia ta uschè baud sco pussaivel tar l’URC — las indemnisaziuns dependan da tes mais da contribuziun, ed ina annunzia tardiva custa dis.' } },
-        ipv: { titel: 'Reducziun da premias (IPV)', text: 'In pli bass entrada avra savens in nov dretg sin agid per las premias da la cassa da malsauns — dumandar danovamain tar il chantun, betg spetgar.' },
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        alv: { titel: 'Indemnisaziun da dischoccupaziun (AD)', text: { sie: 'As annunziai uschè baud sco pussaivel tar l’URC — ils daners da di dependan da Voss mais da contribuziun.', du: 'T’annunzia uschè baud sco pussaivel tar l’URC — ils daners da di dependan da tes mais da contribuziun.' } },
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        ipv: { titel: 'Reducziun da premias (IPV)', text: 'In’entrada pli bassa munta savens in nov dretg sin agid per las premias da la cassa da malsauns — dumandar danovamain tar il chantun, betg spetgar.' },
         sozialhilfe: { titel: 'Agid social (era suenter la fin dals dretgs)', text: 'Sche las indemnisaziuns èn exauridas, po l’agid social surpuntar la largia. In dretg, betg carezza — e separà da l’URC.' },
-        franchise: { titel: 'Controllar la franchisa', text: 'Cun in pli bass entrada po ina franchisa bassa esser pli segira, ina auta pli favuraivla sche ins va darar tar il medi — controllar mintg’atun.' },
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        franchise: { titel: 'Controllar la franchisa', text: 'Cun in’entrada pli bassa po ina franchisa bassa esser pli segira, ina auta pli favuraivla, sch’ins va darar en la pratica dal medi — controllar mintg’atun.' },
         // TODO(rm): provisorisch — Gegenlese (Kapitel 5 nachgeführt, 16.11.2026)
-        steuern: { titel: 'Taglias cun in pli bass entrada', text: "Las indemnisaziuns da dischoccupaziun èn taxablas, ma ina entrada annuala pli bassa munta per ordinari main taglias. Tgi che vegn taxà a la funtauna, a quel deducescha la cassa da dischoccupaziun la taglia a la funtauna era da l’indemnisaziun (DBG Art. 84 al. 2 lit. b). Sch’i è vegnì deducì memia bler, po vegnir dumandada fin ils 31 da mars da l’onn suandant ina taxaziun ordinaria posteriura (DBG Art. 89a al. 3). Ella vala lura era per ils onns suandants, uschè ditg che la taglia a la funtauna fiss debita (DBG Art. 89a al. 5 cun Art. 89 al. 5); la dumonda na po betg vegnir retratga (QStV Art. 10 al. 1). Per la taglia chantunala e communala valan las reglas dal chantun." },
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        steuern: { titel: 'Taglias cun in’entrada pli bassa', text: "Las indemnisaziuns da dischoccupaziun èn taxablas, ma ina entrada annuala pli bassa munta per ordinari main taglias. Tgi che vegn taxà a la funtauna, a quel deducescha la cassa da dischoccupaziun la taglia a la funtauna era da l’indemnisaziun (DBG Art. 84 al. 2 lit. b). Sch’i è vegnì deducì memia bler, po vegnir dumandada fin ils 31 da mars da l’onn suandant ina taxaziun ordinaria posteriura (DBG Art. 89a al. 3). Ella vala lura era per ils onns suandants, uschè ditg che la taglia a la funtauna fiss debita (DBG Art. 89a al. 5 cun Art. 89 al. 5); la dumonda na po betg vegnir retratga (QStV Art. 10 al. 1). Per la taglia chantunala e communala valan las reglas dal chantun." },
       },
     },
     // TODO(rm): provisorisch, von Muttersprachler:in gegenlesen.
@@ -194,28 +238,34 @@ export default {
       label: 'Endebità u en scussiun',
       // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
       frage: { sie: 'As grevan debits u ina scussiun (Betreibung)?', du: 'Ta grevan debits u ina scussiun (Betreibung)?' },
-      intro: 'Ils debits fan sentir sulet, dentant datti dretgs clers ed agid gratuit — pli baud ch’ins als acceptescha, pli blera aria resta.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      intro: 'Debits fan sentir sulet, ma i dat dretgs clers ed agid gratuit — omadus èn averts a tuts.',
       berechtigungen: {
         schuldenberatung: { titel: 'Cussegliaziun da debits gratuita', text: 'In post renconuschì da cussegliaziun da debits gida gratuitamain e confidenzialmain — i dat in post en mintga chantun. Ir baud tegna dapli vias avertas.' },
-        mahnung: { titel: 'Admoniziun retschavida', text: 'In’admoniziun n’è anc nagina scussiun — ussa è il spazi d’agir il pli grond: controllar, contestar u proponer ratas.' }, // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        mahnung: { titel: 'Admoniziun retschavida', text: 'In’admoniziun n’è anc nagina scussiun — i dat pliras vias: controllar, contestar u proponer ratas.' }, // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
         betreibung: { titel: 'Chapir la scussiun', text: 'Ina scussiun è ina procedura cun pass e termins clers — als enconuscher cun calma fa ord la tema insatge maneabel.' },
-        existenzminimum: { titel: 'Proteger il minimum d’existenza', text: 'Tar in impegnament dal salari resta in minimum d’existenza protegì intangibel tenor lescha — in budget cler gida a al vesair ed a al mantegnair.' },
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        existenzminimum: { titel: 'Proteger il minimum d’existenza', text: 'Tar in impegnament dal salari resta protegì il minimum existenzial tenor il dretg da scussiun; el vegn fixà da l’uffizi da scussiun. In budget cler gida ad enconuscher ils agens custs fixs.' },
         sozialhilfe: { titel: 'Agid social cumplementar', text: 'Sche l’entrada na cuvra betg pli il pli necessari, po l’agid social cumplettar — in dretg, betg carezza, ed independent dals debits sezs.' },
-        steuern: { titel: 'Prorogaziun u condonaziun da taglias', text: 'En ina vaira miseria pon las autoritads da taglias prorogar la pajaglia u condonar las taglias — meglier dumandar ch’a laschar crescher ils reataps.' },
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        steuern: { titel: 'Prorogaziun u condonaziun da taglias', text: 'En ina vaira situaziun d’urgenza pon las autoritads da taglia prorogar il pajament u relaschar las taglias — meglier dumandar che laschar crescher ils debits averts.' },
       },
     },
     // TODO(rm): provisorisch, von Muttersprachler:in gegenlesen.
     halbwaise: {
       label: 'In genitur è mort (renta d’orfen)',
       // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
-      frage: { sie: 'È in genitur mort, e Vus u Voss uffant avais main che 25 onns u essas en furmaziun?', du: 'È in genitur mort, e ti u tes uffant avais main che 25 onns u essas en furmaziun?' },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      frage: { sie: 'È in genitur mort, e essas Vus u è Voss uffant sut 18 onns, u en furmaziun e sut 25?', du: 'È in genitur mort, e es ti u è tes uffant sut 18 onns, u en furmaziun e sut 25?' },
       intro: 'Suenter la mort d’in genitur han ils uffants dretgs clers che van facilmain a perder en in temp grev — ina renta d’orfen, e sustegn cumplementar sch’ella na tanscha betg.',
       berechtigungen: {
         waisenrente: { titel: 'Renta d’orfen (AVS/AI)', text: 'In uffant che ha pers in genitur retschaiva ina renta mensila — fin 18 onns, u 25 en furmaziun. Ella vegn dumandada tar la cassa da cumpensaziun.' },
         // TODO(rm): provisorisch — Gegenlese (Übersetzung aus de, 16.11.2026)
         el: { titel: 'Prestaziuns cumplementaras (PC)', text: 'Sche la renta d’orfen na cuvra betg ils custs da viver, pon las PC cumplettar — era per uffants e persunas giuvnas en furmaziun, sut ulteriuras cundiziuns (facultad, durada da dimora). In dretg, betg carezza.' },
         stipendien: { titel: 'Stipendis', text: 'Ultra da la renta d’orfen pon stipendis chantunals sustegnair ina furmaziun u studi — controllar en parallel, cun agens termins.' },
-        steuern: { titel: 'Facilitaziun fiscala', text: 'Il genitur survivent po far valair la tarifa parentala e las deducziuns per uffants; era tscherts cuosts en connex cun la mort pon sbassar la taglia.' },
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        steuern: { titel: 'Facilitaziun fiscala', text: 'Il genitur survivent po far valair la tarifa parentala e las deducziuns per uffants; era custs en connex cun la perdita pon sbassar la taglia.' },
       },
     },
   },
@@ -761,48 +811,62 @@ export default {
   },
   bewilligung: {
     // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
-    fristVorbei: { sie: 'Die 14-Tage-Grenze war am {date}. Reichen Sie das Gesuch trotzdem sofort ein und sprechen Sie mit dem Migrationsamt — Ausnahmen sind in begründeten Fällen möglich (VZAE Art. 59).', du: 'Die 14-Tage-Grenze war am {date}. Reiche das Gesuch trotzdem sofort ein und sprich mit dem Migrationsamt — Ausnahmen sind in begründeten Fällen möglich (VZAE Art. 59).' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    fristVorbei: { sie: 'Il cunfin da 14 dis era ils {date}. Inoltrai la dumonda tuttina immediat e discurri cun l’uffizi da migraziun — excepziuns èn pussaivlas en cas motivads (VZAE Art. 59).', du: 'Il cunfin da 14 dis era ils {date}. Inoltrescha la dumonda tuttina immediat e discurra cun l’uffizi da migraziun — excepziuns èn pussaivlas en cas motivads (VZAE Art. 59).' },
     // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
-    fristHinweis: 'Das Gesuch muss spätestens am {date} eingereicht sein — 14 Tage vor Ablauf (VZAE Art. 59). Frühestens geht es drei Monate vor Ablauf.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    fristHinweis: 'La dumonda sto esser inoltrada il pli tard ils {date} — 14 dis avant la scadenza (VZAE Art. 59). Il pli baud vai trais mais avant la scadenza.',
     // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
-    fristLabel: 'Die Bewilligung ist gültig bis',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    fristLabel: 'La permissiun è valaivla fin',
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-    quelle: 'Quellen: [[VZAE Art. 59|https://www.fedlex.admin.ch/eli/cc/2007/759/de#art_59]], [[AIG Art. 33|https://www.fedlex.admin.ch/eli/cc/2007/758/de#art_33]] (geprüft im September 2026).',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    quelle: 'Funtaunas: [[VZAE Art. 59|https://www.fedlex.admin.ch/eli/cc/2007/759/de#art_59]], [[AIG Art. 33|https://www.fedlex.admin.ch/eli/cc/2007/758/de#art_33]] (verifitgà en settember 2026).',
     title: 'Renovar l’autorisaziun da dimora',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
     intro: { sie: 'L’autorisaziun da dimora (B u L) scada e na vegn betg renovada automaticamain — Vus stuais far ina dumonda a temp. Ina survista: termin, documents, obligaziuns d’annunzia e la vista enavant.', du: 'L’autorisaziun da dimora (B u L) scada e na vegn betg renovada automaticamain — ti stos far ina dumonda a temp. Ina survista: termin, documents, obligaziuns d’annunzia e la vista enavant.' },
     step1Title: '1 · Renovar a temp',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
-    step1Text: { sie: 'Fai la dumonda da renovaziun var dus fin trais mais avant la scadenza, tar la vischnanca u l’uffizi chantunal da migraziun. L’autorisaziun na sa renova betg da sasezza. Tgi che emblida il termin ristga largias en il dretg da dimora — notai perquai bain la data da scadenza.', du: 'Fai la dumonda da renovaziun var dus fin trais mais avant la scadenza, tar la vischnanca u l’uffizi chantunal da migraziun. L’autorisaziun na sa renova betg da sasezza. Tgi che emblida il termin ristga largias en il dretg da dimora — nota perquai bain la data da scadenza.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    step1Text: { sie: 'Faschai la dumonda da renovaziun var dus fin trais mais avant la scadenza, tar la vischnanca u l’uffizi chantunal da migraziun. L’autorisaziun na sa renova betg da sasezza. Tgi che emblida il termin ristga largias en il dretg da dimora — notai perquai bain la data da scadenza.', du: 'Fa la dumonda da renovaziun var dus fin trais mais avant la scadenza, tar la vischnanca u l’uffizi chantunal da migraziun. L’autorisaziun na sa renova betg da sasezza. Tgi che emblida il termin ristga largias en il dretg da dimora — nota perquai bain la data da scadenza.' },
     step1Button: 'Termin «Renovar l’autorisaziun» en il chalender ({date})',
     step1Done: 'Termin memorisà en il chalender.',
     step1CalendarLink: 'Guardar en il chalender',
     reminderTitle: 'Renovar l’autorisaziun da dimora a temp',
     step2Title: '2 · Tegnair pronts ils documents',
-    step2Text: 'Tegna pronts tes passaport, l’autorisaziun actuala, in contract da lavur u ina cumprova da gudogn ed il contract da fittanza. Tenor chantun ed autorisaziun po vegnir dumandà in attestat da lingua (criteris d’integraziun). Deponra ils documents en in lieu per als chattar svelt.',
-    step2Link: 'Deponer en il register da vita',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    step2Text: { sie: 'Tegnai pronts Voss passaport, l’autorisaziun actuala, in contract da lavur u ina cumprova da l’entrada ed il contract da locaziun. Tenor chantun ed autorisaziun po vegnir dumandà in attest da lingua (criteris d’integraziun). Deponai ils documents en in lieu, per ch’als chattais Vus svelt.', du: 'Tegna pronts tes passaport, l’autorisaziun actuala, in contract da lavur u ina cumprova da l’entrada ed il contract da locaziun. Tenor chantun ed autorisaziun po vegnir dumandà in attest da lingua (criteris d’integraziun). Depona ils documents en in lieu, per ch’als chattas ti svelt.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    step2Link: 'Deponer en la deposita da documents',
     step3Title: '3 · Annunziar midadas',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
     // TODO(rm): provisorisch — deutscher Rückfall nach Fachkorrektur, rm-Fassung fehlt (24.09.2026)
-    step3Text: { sie: 'Einen Umzug melden Sie innert 14 Tagen (VZAE Art. 15); was die Gemeinde sonst braucht, etwa nach einer Heirat, sagt sie selbst. Mit einer Aufenthaltsbewilligung (B) zur Erwerbstätigkeit können Sie die Stelle ohne weitere Bewilligung wechseln; mit Kurzaufenthaltsbewilligung (L) nur aus wichtigen Gründen und mit Bewilligung (AIG Art. 38). Eine L lässt sich höchstens bis zwei Jahre verlängern (AIG Art. 32). Mit EU/EFTA-Pass wechseln Sie Stelle und Kanton frei (Freizügigkeitsabkommen). Für einen Umzug in einen anderen Kanton braucht es vorher dessen Bewilligung (AIG Art. 37). Eine späte Meldung kann Probleme machen.', du: 'Einen Umzug meldest du innert 14 Tagen (VZAE Art. 15); was die Gemeinde sonst braucht, etwa nach einer Heirat, sagt sie selbst. Mit einer Aufenthaltsbewilligung (B) zur Erwerbstätigkeit kannst du die Stelle ohne weitere Bewilligung wechseln; mit Kurzaufenthaltsbewilligung (L) nur aus wichtigen Gründen und mit Bewilligung (AIG Art. 38). Eine L lässt sich höchstens bis zwei Jahre verlängern (AIG Art. 32). Mit EU/EFTA-Pass wechselst du Stelle und Kanton frei (Freizügigkeitsabkommen). Für einen Umzug in einen anderen Kanton braucht es vorher dessen Bewilligung (AIG Art. 37). Eine späte Meldung kann Probleme machen.' },
-    step3Link: 'Guardar il move da chasa',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step3Text: { sie: 'Ina midada d’abitaziun annunziais Vus entaifer 14 dis (VZAE Art. 15); tge che la vischnanca dovra ultra da quai, per exempel suenter ina maridaglia, di ella sezza. Cun ina permissiun da dimora (B) per in’activitad da gudogn pudais Vus midar la plazza senza ulteriura permissiun; cun ina permissiun da dimora curta (L) mo per motivs impurtants e cun permissiun (AIG Art. 38). Ina L po vegnir prolungada fin a maximalmain dus onns (AIG Art. 32). Cun in passaport da l’UE/AELS midais Vus libramain plazza e chantun (Cunvegna davart la libra circulaziun da persunas). Per ina midada en in auter chantun dovri ordavant la permissiun da quel (AIG Art. 37). In’annunzia tardiva po chaschunar problems.', du: 'Ina midada d’abitaziun annunzias ti entaifer 14 dis (VZAE Art. 15); tge che la vischnanca dovra ultra da quai, per exempel suenter ina maridaglia, di ella sezza. Cun ina permissiun da dimora (B) per in’activitad da gudogn pos ti midar la plazza senza ulteriura permissiun; cun ina permissiun da dimora curta (L) mo per motivs impurtants e cun permissiun (AIG Art. 38). Ina L po vegnir prolungada fin a maximalmain dus onns (AIG Art. 32). Cun in passaport da l’UE/AELS midas ti libramain plazza e chantun (Cunvegna davart la libra circulaziun da persunas). Per ina midada en in auter chantun dovri ordavant la permissiun da quel (AIG Art. 37). In’annunzia tardiva po chaschunar problems.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    step3Link: 'Guardar il decurs «Midada d’abitaziun»',
     step4Title: '4 · Vista enavant: l’autorisaziun C',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
     // TODO(rm): provisorisch — deutscher Rückfall nach Fachkorrektur, rm-Fassung fehlt (24.09.2026)
-    step4Text: { sie: 'In der Regel nach zehn Jahren Aufenthalt, davon die letzten fünf ununterbrochen mit Aufenthaltsbewilligung, können Sie die Niederlassungsbewilligung (C) erhalten; bei guter Integration frühestens nach fünf Jahren (AIG Art. 34). Sie ist unbefristet und sicherer. Wichtig sind die Integrationskriterien wie Sprache, Arbeit und keine Sozialhilfeabhängigkeit (AIG Art. 58a, 62). Gut zu wissen: Die Prämienverbilligung (IPV) gilt im Ausländerrecht nicht als Sozialhilfe (SEM-Weisungen AIG, Ziff. 6.13.1). Lassen Sie aus Sorge kein Geld liegen, das Ihnen zusteht. Ist Ihre Bewilligung an ausreichende eigene Mittel geknüpft, klären Sie das vorher mit dem Migrationsamt oder einer Beratungsstelle.', du: 'In der Regel nach zehn Jahren Aufenthalt, davon die letzten fünf ununterbrochen mit Aufenthaltsbewilligung, kannst du die Niederlassungsbewilligung (C) erhalten; bei guter Integration frühestens nach fünf Jahren (AIG Art. 34). Sie ist unbefristet und sicherer. Wichtig sind die Integrationskriterien wie Sprache, Arbeit und keine Sozialhilfeabhängigkeit (AIG Art. 58a, 62). Gut zu wissen: Die Prämienverbilligung (IPV) gilt im Ausländerrecht nicht als Sozialhilfe (SEM-Weisungen AIG, Ziff. 6.13.1). Lass aus Sorge kein Geld liegen, das dir zusteht. Ist deine Bewilligung an ausreichende eigene Mittel geknüpft, kläre das vorher mit dem Migrationsamt oder einer Beratungsstelle.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step4Text: { sie: 'Per regla suenter diesch onns dimora, da quels ils ultims tschintg senza interrupziun cun ina permissiun da dimora, pudais Vus survegnir la permissiun da domicil (C); cun ina buna integraziun il pli baud suenter tschintg onns (AIG Art. 34). Ella è illimitada e pli segira. Impurtants èn ils criteris d’integraziun sco lingua, lavur e nagina dependenza da l’agid social (AIG Art. 58a, 62). Bun da savair: la reducziun da premias (IPV) na vala en il dretg d’esters betg sco agid social (directivas dal SEM davart l’AIG, cifra 6.13.1). Na laschai betg star daners che As tutgan, mo perquai che Vus avais quitads. Sche Vossa permissiun è liada ad agens meds finanzials suffizients, scleri quai ordavant cun l’uffizi da migraziun u cun in post da cussegliaziun.', du: 'Per regla suenter diesch onns dimora, da quels ils ultims tschintg senza interrupziun cun ina permissiun da dimora, pos ti survegnir la permissiun da domicil (C); cun ina buna integraziun il pli baud suenter tschintg onns (AIG Art. 34). Ella è illimitada e pli segira. Impurtants èn ils criteris d’integraziun sco lingua, lavur e nagina dependenza da l’agid social (AIG Art. 58a, 62). Bun da savair: la reducziun da premias (IPV) na vala en il dretg d’esters betg sco agid social (directivas dal SEM davart l’AIG, cifra 6.13.1). Na lascha betg star daners che ta tutgan, mo perquai che ti has quitads. Sche tia permissiun è liada ad agens meds finanzials suffizients, sclerescha quai ordavant cun l’uffizi da migraziun u cun in post da cussegliaziun.' },
     step4LinkIpv: 'Verifitgar la reducziun da premias (RIP)',
     step4LinkSituation: 'Guardar la situaziun «nov arrivà»',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
-    footerNote: { sie: 'Na laschai mai scadair l’autorisaziun senza avair fatg la dumonda. En cas d’instabilitad gida l’autoritad chantunala da migraziun u in post da cussegliaziun per migrantas e migrants. Quai è orientaziun, betg cussegl giuridic.', du: 'Na lascha mai scadair l’autorisaziun senza avair fatg la dumonda. En cas d’instabilitad gida l’autoritad chantunala da migraziun u in post da cussegliaziun per migrantas e migrants. Quai è orientaziun, betg cussegl giuridic.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    footerNote: { sie: 'Na laschai mai scadair l’autorisaziun senza avair fatg la dumonda. En cas d’intschertezza gida l’autoritad chantunala da migraziun u in post da cussegliaziun per migrantas e migrants. Quai è orientaziun, betg cussegl giuridic.', du: 'Na lascha mai scadair l’autorisaziun senza avair fatg la dumonda. En cas d’intschertezza gida l’autoritad chantunala da migraziun u in post da cussegliaziun per migrantas e migrants. Quai è orientaziun, betg cussegl giuridic.' },
   },
   fuehrerausweis: {
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-    quelle: 'Quellen: [[VZV Art. 27|https://www.fedlex.admin.ch/eli/cc/1976/2423_2423_2423/de#art_27]], [[SVG Art. 15a|https://www.fedlex.admin.ch/eli/cc/1959/679_705_685/de#art_15_a]], [[VZV Art. 151l|https://www.fedlex.admin.ch/eli/cc/1976/2423_2423_2423/de#art_151_l]] (geprüft im November 2026).',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    quelle: 'Funtaunas: [[VZV Art. 27|https://www.fedlex.admin.ch/eli/cc/1976/2423_2423_2423/de#art_27]], [[SVG Art. 15a|https://www.fedlex.admin.ch/eli/cc/1959/679_705_685/de#art_15_a]], [[VZV Art. 151l|https://www.fedlex.admin.ch/eli/cc/1976/2423_2423_2423/de#art_151_l]] (verifitgà en november 2026).',
     title: 'Permess da manar',
     intro: 'Il permess da manar na scada betg en Svizra — tuttina èsi bun da tegnair en egl intgins puncts: baratar il vegl permess da palpiri, la controlla medicinala a partir da 75 onns ed il temp da prova per novs manaders. Qua ina survista.',
     step1Title: '2 · Deponer il permess a segir',
-    step1Text: 'Deponra tes permess en il format da carta da credit en tes register da vita — uschia al chattas ti svelt en cas da perdita u d’ina controlla.',
-    step1Link: 'Deponer en il register da vita',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    step1Text: { sie: 'Deponai Voss permess da manar en il format da carta da credit en Vossa deposita da documents — uschia al chattais Vus svelt en cas da perdita u d’ina controlla.', du: 'Depona tes permess da manar en il format da carta da credit en tia deposita da documents — uschia al chattas ti svelt en cas da perdita u d’ina controlla.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    step1Link: 'Deponer en la deposita da documents',
     step2Title: '3 · Baratar il vegl permess da palpiri',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
     step2Text: { sie: 'Avais Vus anc il vegl permess da manar blau da palpiri? El n’è betg pli valaivel dapi il 1. da november 2024. Baratai el en il format da carta da credit tar l’uffizi chantunal da traffic — il permess sez n’ha nagina data da scadenza.', du: 'Has ti anc il vegl permess da manar blau da palpiri? El n’è betg pli valaivel dapi il 1. da november 2024. Barata el en il format da carta da credit tar l’uffizi chantunal da traffic — il permess sez n’ha nagina data da scadenza.' },
@@ -814,30 +878,39 @@ export default {
     step3Done: 'Regurdientscha memorisada en il chalender.',
     step3CalendarLink: 'Guardar en il chalender',
     // TODO(rm): provisorisch — Gegenlese (Kapitel 6, 10.11.2026)
-    kontrolleLabel: 'Letzte verkehrsmedizinische Untersuchung am',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    kontrolleLabel: 'Ultima examinaziun medicinala da traffic ils',
     // TODO(rm): provisorisch — Gegenlese (Kapitel 6, 10.11.2026)
-    kontrolleHinweis: 'Das nächste Untersuchungsergebnis muss spätestens zwei Jahre nach der letzten Untersuchung vorliegen, um den {date}. Der Kanton erinnert rund drei Monate vorher (VZV Art. 27).',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    kontrolleHinweis: 'Il proxim resultat da l’examinaziun sto esser avant maun il pli tard dus onns suenter l’ultima examinaziun, enturn ils {date}. Il chantun regorda da quai var trais mais ordavant (VZV Art. 27).',
     // TODO(rm): provisorisch — Gegenlese (Kapitel 6, 10.11.2026)
-    kontrolleVorbei: { sie: 'Der {date} ist vorbei. Ist keine Einladung gekommen, fragen Sie beim Strassenverkehrsamt nach.', du: 'Der {date} ist vorbei. Ist keine Einladung gekommen, frag beim Strassenverkehrsamt nach.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    kontrolleVorbei: { sie: 'Ils {date} èn passads. Sche nagin invit n’è arrivà, dumandai tar l’uffizi da traffic.', du: 'Ils {date} èn passads. Sche nagin invit n’è arrivà, dumonda tar l’uffizi da traffic.' },
     reminderTitle: 'Controlla medicinala da traffic (a partir da 75, mintga 2 onns)',
     step4Title: '5 · Nov al volant: permess a prova',
     // TODO(rm): provisorisch — deutscher Rückfall nach Fachkorrektur, rm-Fassung fehlt (24.09.2026)
-    step4Text: 'Wer die Fahrprüfung besteht, bekommt den Führerausweis zuerst auf Probe — für drei Jahre (SVG Art. 15a). Innert zwölf Monaten gehört ein eintägiger Weiterausbildungskurs dazu (VZV Art. 27c); wer ihn versäumt, riskiert eine Busse (VZV Art. 148). Unbefristet wird der Ausweis erst, wenn die Probezeit vorbei und der Kurs besucht ist (SVG Art. 15b); ist die Probezeit ohne Kurs abgelaufen, ist Fahren nicht mehr erlaubt — ausser zum Kurs, mit einer Fahrbewilligung für den Kurstag (VZV Art. 24a, 24b).',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step4Text: 'Tgi che reussescha l’examen da manar, survegn il permess da manar l’emprim a prova — per trais onns (SVG Art. 15a). Entaifer dudesch mais tutga tiers in curs da furmaziun supplementara d’in di (VZV Art. 27c); tgi che al manchenta, ristga ina multa (VZV Art. 148). Illimità daventa il permess pir, cura ch’il temp da prova è passà ed il curs frequentà (SVG Art. 15b); sch’il temp da prova è scadì senza curs, n’èsi betg pli permess da manar — auter che per ir al curs, cun ina permissiun da manar per il di dal curs (VZV Art. 24a, 24b).',
     step5Title: '1 · Perdita u furt',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
-    step5Text: { sie: 'Sch’il permess è svanì, dumandai in duplicat tar l’uffizi chantunal da traffic. Ina copia u ina foto en il register da vita gida da tegnair las infurmaziuns a portada da man.', du: 'Sch’il permess è svanì, dumonda in duplicat tar l’uffizi chantunal da traffic. Ina copia u ina foto en il register da vita gida da tegnair las infurmaziuns a portada da man.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    step5Text: { sie: 'Sch’il permess è svanì, dumandai in duplicat tar l’uffizi chantunal da traffic. Ina copia u ina foto en la deposita da documents gida da tegnair las infurmaziuns a portada da man.', du: 'Sch’il permess è svanì, dumonda in duplicat tar l’uffizi chantunal da traffic. Ina copia u ina foto en la deposita da documents gida da tegnair las infurmaziuns a portada da man.' },
     step5Link: 'Al dossier da las autoritads',
-    footerNote: 'Termins e custs pon variar tenor chantun. Fa fide l’uffizi chantunal da traffic. Quai è orientaziun, betg cussegl giuridic.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    footerNote: 'Termins e custs pon variar tenor chantun. Liantas èn las infurmaziuns da l’uffizi chantunal da traffic. Quai è orientaziun, betg cussegl giuridic.',
   },
   heirat: {
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-    quelle: 'Quellen: [[ZGB Art. 97|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_97]], [[DBG Art. 9|https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de#art_9]] (geprüft im September 2026).',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    quelle: 'Funtaunas: [[CC Art. 97|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_97]], [[DBG Art. 9|https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de#art_9]] (verifitgà en settember 2026).',
     title: 'Maridaglia u partenariat',
     // TODO(rm): provisorisch — deutscher Rückfall nach Fachkorrektur, rm-Fassung fehlt (24.09.2026)
-    intro: 'Eine Heirat verändert Zivilstand, Steuern und Vorsorge zugleich. Hier der ruhige Überblick: Trauung anmelden, Name & Zivilstand, Steuern, Versicherungen. Eine eingetragene Partnerschaft lässt sich seit Juli 2022 nicht mehr neu eingehen; eine bestehende kann in eine Ehe umgewandelt werden (PartG Art. 35).',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    intro: 'Ina maridaglia mida a la giada stadi civil, taglias e prevenziun. Qua la survista quieta: annunziar la maridaglia, num & stadi civil, taglias, assicuranzas. In nov partenadi registrà na pon ins dapi il fanadur 2022 betg pli concluder; in existent po vegnir transfurmà en ina lètg (PartG Art. 35).',
     step1Title: '1 · Annunziar la maridaglia',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
-    step1Text: { sie: 'Avant la maridaglia maina l’uffizi da stadi civil ina procedura da preparaziun. Annunziai Vus baud e tegnai pronts documents d’identitad, attestaziun da domicil e, tenor derivanza, ulteriurs documents. Per burgais esters po quai durar pli ditg — e per ina partenaria u in partenari ester po la maridaglia esser il motiv per in reconjunctiun famigliara ed ina permissiun da dimora.', du: 'Avant la maridaglia maina l’uffizi da stadi civil ina procedura da preparaziun. Annunziai vus baud e tegnai pronts documents d’identitad, attestaziun da domicil e, tenor derivanza, ulteriurs documents. Per burgais esters po quai durar pli ditg — e per ina partenaria u in partenari ester po la maridaglia esser il motiv per in reconjunctiun famigliara ed ina permissiun da dimora.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    step1Text: { sie: 'Avant la maridaglia maina l’uffizi da stadi civil ina procedura da preparaziun. As annunziai baud e tegnai pronts documents d’identitad, attestaziun da domicil e, tenor derivanza, ulteriurs documents. Per burgais esters po quai durar pli ditg — e per ina partenaria estra u in partenari ester po la maridaglia esser il motiv per la reuniun da la famiglia ed ina permissiun da dimora.', du: 'Avant la maridaglia maina l’uffizi da stadi civil ina procedura da preparaziun. T’annunzia baud e tegna pronts documents d’identitad, attestaziun da domicil e, tenor derivanza, ulteriurs documents. Per burgais esters po quai durar pli ditg — e per ina partenaria estra u in partenari ester po la maridaglia esser il motiv per la reuniun da la famiglia ed ina permissiun da dimora.' },
     step1Button: 'Promemoria «Annunziar la maridaglia» en il chalender ({date})',
     step1Done: 'Termin memorisà en il chalender.',
     step1CalendarLink: 'Guardar en il chalender',
@@ -853,7 +926,8 @@ export default {
     step3LinkPremium: 'Stimar la reducziun da premias',
     step4Title: '4 · Assicuranzas & prevenziun',
     // Gleicher Text: der Vus-Imperativ (2. Pl.) deckt «Sie» und de-du «ihr» ab (K124, 24.09.2026).
-    step4Text: { sie: 'La cassa da malsauns resta individuala. Controllai l’economia da chasa e la responsabladad civila — savens basta ina polissa cuminaivla. Adattai il benefiziari en il pilaster 3a ed en la cassa da pensiun, uschia che la persuna gista è protegida en cas da basegns.', du: 'La cassa da malsauns resta individuala. Controllai l’economia da chasa e la responsabladad civila — savens basta ina polissa cuminaivla. Adattai il benefiziari en il pilaster 3a ed en la cassa da pensiun, uschia che la persuna gista è protegida en cas da basegns.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    step4Text: { sie: 'La cassa da malsauns resta individuala. Controllai l’assicuranza da la mobiglia da chasa e la responsabilitad civila — savens basta ina polissa cuminaivla. Adattai la favurisaziun en la pitga 3a ed en la cassa da pensiun, uschia che la persuna gista è protegida en cas da basegn.', du: 'La cassa da malsauns resta individuala. Controllescha l’assicuranza da la mobiglia da chasa e la responsabilitad civila — savens basta ina polissa cuminaivla. Adatta la favurisaziun en la pitga 3a ed en la cassa da pensiun, uschia che la persuna gista è protegida en cas da basegn.' },
     step4Link: 'Guardar la prevenziun',
     footerNote: 'In contract da maridaglia (regim dals bains) è facultativ, ma po esser sensà — surtut cun proprietad u independenza. Quai è orientaziun, betg cussegl giuridic.',
   },
@@ -1293,64 +1367,117 @@ export default {
   },
   // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
   zuzug: {
-    title: 'Neu in der Schweiz',
-    intro: { sie: 'Wer aus dem Ausland in die Schweiz zieht, hat in den ersten Wochen ein paar Fristen, die leicht untergehen. Hier der Überblick: Gemeinde und Bewilligung, Krankenkasse, AHV und Steuern, Führerausweis, Schule — eines nach dem anderen. Vieles hängt von Ihrer Staatsangehörigkeit und vom Kanton ab.', du: 'Wer aus dem Ausland in die Schweiz zieht, hat in den ersten Wochen ein paar Fristen, die leicht untergehen. Hier der Überblick: Gemeinde und Bewilligung, Krankenkasse, AHV und Steuern, Führerausweis, Schule — eines nach dem anderen. Vieles hängt von deiner Staatsangehörigkeit und vom Kanton ab.' },
-    step1Title: '1 · Bei der Gemeinde anmelden — und die Bewilligung',
-    step1Text: { sie: 'Melden Sie sich bei der Einwohnerkontrolle Ihrer Wohngemeinde an, spätestens 14 Tage nach der Einreise (RHG Art. 11). Wer hier arbeitet und eine Bewilligung braucht, meldet sich schon vor dem ersten Arbeitstag an (AIG Art. 12); ohne EU/EFTA-Pass braucht eine Erwerbstätigkeit immer eine Bewilligung, bei einer Anstellung beantragt sie die Arbeitgeberin oder der Arbeitgeber (AIG Art. 11). Mit EU/EFTA-Pass genügt für eine Stelle bis drei Monate eine Meldung (VFP Art. 9 Abs. 1bis). Welche Bewilligung und welche Unterlagen, hängt von Staatsangehörigkeit und Aufenthaltszweck ab; für EU/EFTA gelten eigene Regeln (VFP Art. 9). Auskunft gibt die Gemeinde oder das kantonale Migrationsamt.', du: 'Melde dich bei der Einwohnerkontrolle deiner Wohngemeinde an, spätestens 14 Tage nach der Einreise (RHG Art. 11). Wer hier arbeitet und eine Bewilligung braucht, meldet sich schon vor dem ersten Arbeitstag an (AIG Art. 12); ohne EU/EFTA-Pass braucht eine Erwerbstätigkeit immer eine Bewilligung, bei einer Anstellung beantragt sie die Arbeitgeberin oder der Arbeitgeber (AIG Art. 11). Mit EU/EFTA-Pass genügt für eine Stelle bis drei Monate eine Meldung (VFP Art. 9 Abs. 1bis). Welche Bewilligung und welche Unterlagen, hängt von Staatsangehörigkeit und Aufenthaltszweck ab; für EU/EFTA gelten eigene Regeln (VFP Art. 9). Auskunft gibt die Gemeinde oder das kantonale Migrationsamt.' },
-    fristLabel: 'Tag der Einreise in die Schweiz',
-    fristHinweis: 'Anmelden bis spätestens {date}, 14 Tage nach der Einreise (RHG Art. 11). Wer vorher zu arbeiten beginnt: schon vor dem ersten Arbeitstag (AIG Art. 12).',
-    fristVorbei: { sie: 'Die 14 Tage waren am {date} vorbei. Melden Sie sich trotzdem sofort an — die Gemeinde sagt, was nun gilt.', du: 'Die 14 Tage waren am {date} vorbei. Melde dich trotzdem sofort an — die Gemeinde sagt, was nun gilt.' },
-    step1Button: 'Termin «Anmeldung Gemeinde» en il chalender ({date})',
-    step1Done: 'Frist im Kalender gespeichert.',
-    step1CalendarLink: 'Im Kalender ansehen',
-    reminderTitle: 'Bei der Wohngemeinde anmelden (14 Tage nach Einreise)',
-    step1LinkBewilligung: 'Später: Aufenthaltsbewilligung verlängern',
-    step1LinkTresor: 'Pass, Bewilligung und Mietvertrag ablegen',
-    step2Title: '2 · Krankenkasse innert drei Monaten',
-    step2Text: { sie: 'Wer in der Schweiz Wohnsitz nimmt, muss sich innert drei Monaten für Krankenpflege versichern (KVG Art. 3); wer rechtzeitig abschliesst, ist ab dem Tag der Wohnsitznahme versichert (KVG Art. 5). Wie Sie die Kasse wählen, wie die Franchise funktioniert und wann es eine Prämienverbilligung gibt, zeigt der eigene Ablauf.', du: 'Wer in der Schweiz Wohnsitz nimmt, muss sich innert drei Monaten für Krankenpflege versichern (KVG Art. 3); wer rechtzeitig abschliesst, ist ab dem Tag der Wohnsitznahme versichert (KVG Art. 5). Wie du die Kasse wählst, wie die Franchise funktioniert und wann es eine Prämienverbilligung gibt, zeigt der eigene Ablauf.' },
-    step2LinkKkErst: 'Krankenkasse zum ersten Mal',
-    step2LinkIpv: 'Prämienverbilligung prüfen',
-    step3Title: '3 · AHV, Arbeit und Quellensteuer',
-    step3Text: { sie: 'Wer in der Schweiz wohnt oder arbeitet, ist in der AHV versichert (AHVG Art. 1a) und erhält eine AHV-Nummer (AHVG Art. 50c); einen Versicherungsausweis können Sie bei der Ausgleichskasse verlangen. Sind Sie nicht erwerbstätig, zahlen Sie ab dem 1. Januar nach dem 20. Geburtstag selbst Beiträge (AHVG Art. 3 Abs. 1bis). Ohne Niederlassungsbewilligung (C) wird die Steuer auf dem Lohn meist direkt abgezogen — die Quellensteuer (DBG Art. 83); was dabei zu prüfen ist, zeigt der eigene Ablauf.', du: 'Wer in der Schweiz wohnt oder arbeitet, ist in der AHV versichert (AHVG Art. 1a) und erhält eine AHV-Nummer (AHVG Art. 50c); einen Versicherungsausweis kannst du bei der Ausgleichskasse verlangen. Bist du nicht erwerbstätig, zahlst du ab dem 1. Januar nach dem 20. Geburtstag selbst Beiträge (AHVG Art. 3 Abs. 1bis). Ohne Niederlassungsbewilligung (C) wird die Steuer auf dem Lohn meist direkt abgezogen — die Quellensteuer (DBG Art. 83); was dabei zu prüfen ist, zeigt der eigene Ablauf.' },
-    step3LinkJob: 'Neue Stelle: Vertrag, Pensionskasse, Versicherung',
-    step3LinkQst: 'Quellensteuer — prüfen, was abgezogen wird',
-    step3LinkVorsorge: 'AHV und Vorsorge ansehen',
-    step4Title: '4 · Führerausweis umtauschen',
-    step4Text: { sie: 'Mit Ihrem gültigen ausländischen Führerausweis dürfen Sie zuerst weiterfahren. Wohnen Sie aber seit zwölf Monaten in der Schweiz, dürfen Sie nur noch mit einem schweizerischen Ausweis fahren (VZV Art. 42). Den Umtausch beantragen Sie beim kantonalen Strassenverkehrsamt; in der Regel gehört eine Kontrollfahrt dazu, die nicht wiederholt werden kann (VZV Art. 44). Ob in Ihrem Fall eine Kontrollfahrt nötig ist, sagt das Strassenverkehrsamt. Beantragen Sie den Umtausch früh.', du: 'Mit deinem gültigen ausländischen Führerausweis darfst du zuerst weiterfahren. Wohnst du aber seit zwölf Monaten in der Schweiz, darfst du nur noch mit einem schweizerischen Ausweis fahren (VZV Art. 42). Den Umtausch beantragst du beim kantonalen Strassenverkehrsamt; in der Regel gehört eine Kontrollfahrt dazu, die nicht wiederholt werden kann (VZV Art. 44). Ob in deinem Fall eine Kontrollfahrt nötig ist, sagt das Strassenverkehrsamt. Beantrag den Umtausch früh.' },
-    fristHinweisFa: 'Spätestens am {date} sollte der schweizerische Ausweis da sein — nach zwölf Monaten Wohnsitz genügt der ausländische nicht mehr (VZV Art. 42).',
-    fristVorbeiFa: { sie: 'Die zwölf Monate waren am {date} um. Waren Sie seither nicht länger als drei Monate am Stück im Ausland, brauchen Sie jetzt den schweizerischen Ausweis — melden Sie sich beim Strassenverkehrsamt.', du: 'Die zwölf Monate waren am {date} um. Warst du seither nicht länger als drei Monate am Stück im Ausland, brauchst du jetzt den schweizerischen Ausweis — melde dich beim Strassenverkehrsamt.' },
-    step4Button: 'Termin «Führerausweis umtauschen» en il chalender ({date})',
-    step4Done: 'Frist im Kalender gespeichert.',
-    reminderTitleFa: 'Ausländischen Führerausweis umtauschen (12 Monate nach Zuzug)',
-    step4Link: 'Führerausweis: was sonst noch gilt',
-    step5Title: '5 · Kinder und Schule',
-    step5Text: { sie: 'Der Grundschulunterricht ist obligatorisch und an öffentlichen Schulen unentgeltlich (BV Art. 19, 62). Zuständig sind die Kantone: Wann ein Kind eingeschult wird, wie die Anmeldung läuft und ob es Sprachkurse für Neuankommende gibt, ist je nach Kanton und Gemeinde verschieden. Fragen Sie bei der Anmeldung in der Gemeinde nach der Schulverwaltung.', du: 'Der Grundschulunterricht ist obligatorisch und an öffentlichen Schulen unentgeltlich (BV Art. 19, 62). Zuständig sind die Kantone: Wann ein Kind eingeschult wird, wie die Anmeldung läuft und ob es Sprachkurse für Neuankommende gibt, ist je nach Kanton und Gemeinde verschieden. Frag bei der Anmeldung in der Gemeinde nach der Schulverwaltung.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    title: 'Nov en Svizra',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    intro: { sie: 'Tgi che vegn da l’exteriur a viver en Svizra, ha en las emprimas emnas in pèr termins che van tgunsch en emblidanza. Qua la survista: vischnanca e permissiun, cassa da malsauns, AVS e taglias, permess da manar, scola — ina chaussa suenter l’autra. Bler dependa da Vossa naziunalitad e dal chantun.', du: 'Tgi che vegn da l’exteriur a viver en Svizra, ha en las emprimas emnas in pèr termins che van tgunsch en emblidanza. Qua la survista: vischnanca e permissiun, cassa da malsauns, AVS e taglias, permess da manar, scola — ina chaussa suenter l’autra. Bler dependa da tia naziunalitad e dal chantun.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step1Title: '1 · S’annunziar tar la vischnanca — e la permissiun',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step1Text: { sie: 'As annunziai tar la controlla dals abitants da Vossa vischnanca da domicil, il pli tard 14 dis suenter l’entrada en Svizra (RHG Art. 11). Tgi che lavura qua e dovra ina permissiun, s’annunzia gia avant l’emprim di da lavur (AIG Art. 12); senza passaport da l’UE/AELS dovra in’activitad da gudogn adina ina permissiun, tar in’emploi la dumonda la patruna u il patrun (AIG Art. 11). Cun in passaport da l’UE/AELS basta per ina plazza fin a trais mais in’annunzia (VFP Art. 9 al. 1bis). Tge permissiun e tge documents ch’i dovra, dependa da la naziunalitad e da l’intent da la dimora; per l’UE/AELS valan atgnas reglas (VFP Art. 9). Infurmaziuns dat la vischnanca u l’uffizi chantunal da migraziun.', du: 'T’annunzia tar la controlla dals abitants da tia vischnanca da domicil, il pli tard 14 dis suenter l’entrada en Svizra (RHG Art. 11). Tgi che lavura qua e dovra ina permissiun, s’annunzia gia avant l’emprim di da lavur (AIG Art. 12); senza passaport da l’UE/AELS dovra in’activitad da gudogn adina ina permissiun, tar in’emploi la dumonda la patruna u il patrun (AIG Art. 11). Cun in passaport da l’UE/AELS basta per ina plazza fin a trais mais in’annunzia (VFP Art. 9 al. 1bis). Tge permissiun e tge documents ch’i dovra, dependa da la naziunalitad e da l’intent da la dimora; per l’UE/AELS valan atgnas reglas (VFP Art. 9). Infurmaziuns dat la vischnanca u l’uffizi chantunal da migraziun.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    fristLabel: 'Di da l’entrada en Svizra',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    fristHinweis: 'S’annunziar il pli tard fin ils {date}, 14 dis suenter l’entrada en Svizra (RHG Art. 11). Tgi che cumenza pli baud a lavurar: gia avant l’emprim di da lavur (AIG Art. 12).',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    fristVorbei: { sie: 'Ils 14 dis èn passads ils {date}. As annunziai tuttina immediat — la vischnanca di tge che vala ussa.', du: 'Ils 14 dis èn passads ils {date}. T’annunzia tuttina immediat — la vischnanca di tge che vala ussa.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    step1Button: 'Termin «Annunzia a la vischnanca» en il chalender ({date})',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step1Done: 'Termin memorisà en il chalender.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step1CalendarLink: 'Guardar en il chalender',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    reminderTitle: 'S’annunziar tar la vischnanca da domicil (14 dis suenter l’entrada en Svizra)',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step1LinkBewilligung: 'Pli tard: renovar la permissiun da dimora',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step1LinkTresor: 'Deponer passaport, permissiun e contract da locaziun',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step2Title: '2 · Cassa da malsauns entaifer trais mais',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step2Text: { sie: 'Tgi che prenda domicil en Svizra, sto s’assicurar entaifer trais mais per la tgira da malsauns (LAMal Art. 3); tgi che fa quai a temp, è assicurà a partir dal di ch’el u ella ha prendì domicil (LAMal Art. 5). Co Vus tschernis la cassa, co che la franchisa funcziuna e cura ch’i dat ina reducziun da premias, mussa l’agen decurs.', du: 'Tgi che prenda domicil en Svizra, sto s’assicurar entaifer trais mais per la tgira da malsauns (LAMal Art. 3); tgi che fa quai a temp, è assicurà a partir dal di ch’el u ella ha prendì domicil (LAMal Art. 5). Co ti tschernas la cassa, co che la franchisa funcziuna e cura ch’i dat ina reducziun da premias, mussa l’agen decurs.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step2LinkKkErst: 'Cassa da malsauns per l’emprima giada',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step2LinkIpv: 'Verifitgar la reducziun da premias',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step3Title: '3 · AVS, lavur e taglia a la funtauna',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step3Text: { sie: 'Tgi che abita u lavura en Svizra, è assicurà en l’AVS (LAVS Art. 1a) e survegn in numer da l’AVS (LAVS Art. 50c); in attest d’assicuranza pudais Vus dumandar tar la cassa da cumpensaziun. Sche Vus n’avais nagin’activitad da gudogn, pajais Vus sez contribuziuns a partir dal 1. da schaner suenter il 20avel anniversari (LAVS Art. 3 al. 1bis). Senza permissiun da domicil (C) vegn la taglia sin il salari per il pli deducida directamain — la taglia a la funtauna (DBG Art. 83); tge ch’i dat da controllar en quel cas, mussa l’agen decurs.', du: 'Tgi che abita u lavura en Svizra, è assicurà en l’AVS (LAVS Art. 1a) e survegn in numer da l’AVS (LAVS Art. 50c); in attest d’assicuranza pos ti dumandar tar la cassa da cumpensaziun. Sche ti n’has nagin’activitad da gudogn, pajas ti sez contribuziuns a partir dal 1. da schaner suenter il 20avel anniversari (LAVS Art. 3 al. 1bis). Senza permissiun da domicil (C) vegn la taglia sin il salari per il pli deducida directamain — la taglia a la funtauna (DBG Art. 83); tge ch’i dat da controllar en quel cas, mussa l’agen decurs.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step3LinkJob: 'Nova plazza: contract, cassa da pensiun, assicuranza',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step3LinkQst: 'Taglia a la funtauna — controllar tge che vegn deducì',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step3LinkVorsorge: 'Guardar l’AVS e la prevenziun',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step4Title: '4 · Barattar il permess da manar',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step4Text: { sie: 'Cun Voss permess da manar ester valaivel dastgais Vus l’emprim cuntinuar a manar. Sche Vus abitais dentant dapi dudesch mais en Svizra, dastgais Vus manar mo pli cun in permess svizzer (VZV Art. 42). Il barat dumandais Vus tar l’uffizi chantunal da traffic; per regla tutga tiers ina cursa da controlla che na po betg vegnir repetida (VZV Art. 44). Sch’ina cursa da controlla è necessaria en Voss cas, di l’uffizi da traffic. Dumandai il barat baud.', du: 'Cun tes permess da manar ester valaivel dastgas ti l’emprim cuntinuar a manar. Sche ti abitas dentant dapi dudesch mais en Svizra, dastgas ti manar mo pli cun in permess svizzer (VZV Art. 42). Il barat dumondas ti tar l’uffizi chantunal da traffic; per regla tutga tiers ina cursa da controlla che na po betg vegnir repetida (VZV Art. 44). Sch’ina cursa da controlla è necessaria en tes cas, di l’uffizi da traffic. Dumonda il barat baud.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    fristHinweisFa: 'Il pli tard ils {date} duess il permess svizzer esser qua — suenter dudesch mais domicil na basta il permess ester betg pli (VZV Art. 42).',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    fristVorbeiFa: { sie: 'Ils dudesch mais èn passads ils {date}. Sche Vus n’essas dapi lura betg stads pli ditg che trais mais a la giada a l’exteriur, duvrais Vus ussa il permess svizzer — As annunziai tar l’uffizi da traffic.', du: 'Ils dudesch mais èn passads ils {date}. Sche ti n’es dapi lura betg stà pli ditg che trais mais a la giada a l’exteriur, dovras ti ussa il permess svizzer — t’annunzia tar l’uffizi da traffic.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    step4Button: 'Termin «Barattar il permess da manar» en il chalender ({date})',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step4Done: 'Termin memorisà en il chalender.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    reminderTitleFa: 'Barattar il permess da manar ester (12 mais suenter l’arrivada en Svizra)',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step4Link: 'Permess da manar: tge che vala ultra da quai',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step5Title: '5 · Uffants e scola',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step5Text: { sie: 'L’instrucziun da la scola fundamentala è obligatorica ed en scolas publicas gratuita (BV Art. 19, 62). Cumpetents èn ils chantuns: cura ch’in uffant cumenza la scola, co che l’annunzia funcziuna e sch’i dat curs da lingua per persunas novas, è different tenor chantun e vischnanca. Dumandai tar l’annunzia a la vischnanca suenter l’administraziun da scola.', du: 'L’instrucziun da la scola fundamentala è obligatorica ed en scolas publicas gratuita (BV Art. 19, 62). Cumpetents èn ils chantuns: cura ch’in uffant cumenza la scola, co che l’annunzia funcziuna e sch’i dat curs da lingua per persunas novas, è different tenor chantun e vischnanca. Dumonda tar l’annunzia a la vischnanca suenter l’administraziun da scola.' },
     // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
-    footerNote: { sie: "Quai è orientaziun, betg cussegl giuridic. Vieles hängt von Ihrer Staatsangehörigkeit (EU/EFTA oder nicht) und vom Kanton ab. Verbindlich sind die Gemeinde und das kantonale Migrationsamt. Dies ist Orientierung, keine Rechtsberatung.", du: "Quai è orientaziun, betg cussegl giuridic. Vieles hängt von deiner Staatsangehörigkeit (EU/EFTA oder nicht) und vom Kanton ab. Verbindlich sind die Gemeinde und das kantonale Migrationsamt. Dies ist Orientierung, keine Rechtsberatung." },
-    quelle: 'Quellen: [[VZAE Art. 10|https://www.fedlex.admin.ch/eli/cc/2007/759/de#art_10]], [[AIG Art. 12|https://www.fedlex.admin.ch/eli/cc/2007/758/de#art_12]], [[RHG Art. 11|https://www.fedlex.admin.ch/eli/cc/2006/619/de#art_11]], [[KVG Art. 3|https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de#art_3]], [[AHVG Art. 1a|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de#art_1_a]], [[VZV Art. 42|https://www.fedlex.admin.ch/eli/cc/1976/2423_2423_2423/de#art_42]], [[BV Art. 62|https://www.fedlex.admin.ch/eli/cc/1999/404/de#art_62]] (geprüft im September 2026).',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    footerNote: { sie: 'Bler dependa da Vossa naziunalitad (UE/AELS u betg) e dal chantun. Liantas èn las infurmaziuns da la vischnanca e da l’uffizi chantunal da migraziun. Quai è orientaziun, betg cussegl giuridic.', du: 'Bler dependa da tia naziunalitad (UE/AELS u betg) e dal chantun. Liantas èn las infurmaziuns da la vischnanca e da l’uffizi chantunal da migraziun. Quai è orientaziun, betg cussegl giuridic.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    quelle: 'Funtaunas: [[VZAE Art. 10|https://www.fedlex.admin.ch/eli/cc/2007/759/de#art_10]], [[AIG Art. 12|https://www.fedlex.admin.ch/eli/cc/2007/758/de#art_12]], [[RHG Art. 11|https://www.fedlex.admin.ch/eli/cc/2006/619/de#art_11]], [[LAMal Art. 3|https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de#art_3]], [[LAVS Art. 1a|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de#art_1_a]], [[VZV Art. 42|https://www.fedlex.admin.ch/eli/cc/1976/2423_2423_2423/de#art_42]], [[BV Art. 62|https://www.fedlex.admin.ch/eli/cc/1999/404/de#art_62]] (verifitgà en settember 2026).',
   },
   // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
   einbuergerung: {
-    title: 'Einbürgerung',
-    intro: 'Den Schweizer Pass erhält man nicht mit der Zeit von selbst: Man stellt ein Gesuch, und drei Ebenen entscheiden mit — Gemeinde, Kanton und Bund. Hier der Überblick über die ordentliche Einbürgerung: Voraussetzungen, Integration und Sprache, das Gesuch, der Weg bis zum Entscheid. Am Schluss kurz die erleichterte Einbürgerung.',
-    step1Title: '1 · Die Voraussetzungen: C-Bewilligung und zehn Jahre',
-    step1Text: { sie: 'Für die ordentliche Einbürgerung braucht es beim Gesuch eine Niederlassungsbewilligung (C) und insgesamt zehn Jahre Aufenthalt in der Schweiz, davon drei in den letzten fünf Jahren vor dem Gesuch (BüG Art. 9). Jahre zwischen dem 8. und dem 18. Geburtstag zählen doppelt, tatsächlich hier gelebt haben müssen Sie aber mindestens sechs Jahre; Jahre mit vorläufiger Aufnahme (F) zählen zur Hälfte, Jahre mit L, N oder S gar nicht (BüG Art. 33). Dazu kommt eine Mindestwohndauer im Kanton, je nach Kanton zwei bis fünf Jahre (BüG Art. 18) — wie lange genau, sagt die kantonale Einbürgerungsbehörde.', du: 'Für die ordentliche Einbürgerung braucht es beim Gesuch eine Niederlassungsbewilligung (C) und insgesamt zehn Jahre Aufenthalt in der Schweiz, davon drei in den letzten fünf Jahren vor dem Gesuch (BüG Art. 9). Jahre zwischen dem 8. und dem 18. Geburtstag zählen doppelt, tatsächlich hier gelebt haben musst du aber mindestens sechs Jahre; Jahre mit vorläufiger Aufnahme (F) zählen zur Hälfte, Jahre mit L, N oder S gar nicht (BüG Art. 33). Dazu kommt eine Mindestwohndauer im Kanton, je nach Kanton zwei bis fünf Jahre (BüG Art. 18) — wie lange genau, sagt die kantonale Einbürgerungsbehörde.' },
-    step1LinkBewilligung: 'Aufenthaltsbewilligung und Weg zur C',
-    step2Title: '2 · Integration und Sprache',
-    step2Text: 'Der Bund verlangt eine erfolgreiche Integration (BüG Art. 11, 12): die öffentliche Sicherheit und Ordnung beachten, die Werte der Bundesverfassung respektieren, sich im Alltag in einer Landessprache verständigen, am Wirtschaftsleben oder an einer Ausbildung teilnehmen und die Integration der Familie unterstützen. Für die Sprache gilt mündlich mindestens Niveau B1 und schriftlich A2; wer mindestens fünf Jahre die Schule in einer Landessprache besucht hat, erfüllt das (BüV Art. 6). Wer in den drei Jahren vor dem Gesuch oder während des Verfahrens Sozialhilfe bezieht, erfüllt die Teilnahme am Wirtschaftsleben nicht, ausser sie wurde vollständig zurückbezahlt (BüV Art. 7). Behinderung, Krankheit oder andere gewichtige persönliche Umstände werden angemessen berücksichtigt (BüG Art. 12 Abs. 2). Die Kantone können weitere Integrationskriterien vorsehen (BüG Art. 12 Abs. 3). Zudem müssen Sie mit den Lebensverhältnissen in der Schweiz vertraut sein; die kantonale Behörde kann dazu einen Test verlangen (BüG Art. 11 Bst. b; BüV Art. 2).',
-    step2LinkTresor: 'Sprachnachweis und Zeugnisse ablegen',
-    step3Title: '3 · Das Gesuch: Gemeinde und Kanton',
-    step3Text: { sie: 'Wo Sie das Gesuch einreichen, bestimmt der Kanton (BüG Art. 13); das Verfahren in Kanton und Gemeinde regelt das kantonale Recht, je nach Kanton entscheidet auch eine Gemeindeversammlung mit (BüG Art. 15). Eine Ablehnung muss begründet werden (BüG Art. 16). Der Kanton prüft Integration und Vertrautheit mit den Verhältnissen in der Schweiz (BüG Art. 34). Ziehen Sie während des Verfahrens um, bleibt die bisherige Behörde nur zuständig, wenn sie diese Prüfung schon abgeschlossen hat (BüG Art. 18) — fragen Sie vor einem Umzug bei der Einbürgerungsbehörde nach.', du: 'Wo du das Gesuch einreichst, bestimmt der Kanton (BüG Art. 13); das Verfahren in Kanton und Gemeinde regelt das kantonale Recht, je nach Kanton entscheidet auch eine Gemeindeversammlung mit (BüG Art. 15). Eine Ablehnung muss begründet werden (BüG Art. 16). Der Kanton prüft Integration und Vertrautheit mit den Verhältnissen in der Schweiz (BüG Art. 34). Ziehst du während des Verfahrens um, bleibt die bisherige Behörde nur zuständig, wenn sie diese Prüfung schon abgeschlossen hat (BüG Art. 18) — frag vor einem Umzug bei der Einbürgerungsbehörde nach.' },
-    step3LinkTresor: 'Unterlagen für das Gesuch sammeln',
-    step3LinkUmzug: 'Umzug-Ablauf ansehen',
-    step4Title: '4 · Bund, Entscheid und Kosten',
-    step4Text: { sie: 'Kann der Kanton die Einbürgerung zusichern, geht das Gesuch an das Staatssekretariat für Migration (SEM); es erteilt die Einbürgerungsbewilligung des Bundes (BüG Art. 13), in der Regel innert acht Monaten nach Eingang der vollständigen Unterlagen (BüV Art. 23). Danach entscheidet der Kanton innert eines Jahres (BüG Art. 14); mit dem rechtskräftigen Entscheid erhalten Sie das Bürgerrecht von Gemeinde, Kanton und Bund. Alle drei können Gebühren verlangen, höchstens kostendeckend (BüG Art. 35); die Gebühren von Kanton und Gemeinde sind verschieden hoch — fragen Sie beim Einreichen danach.', du: 'Kann der Kanton die Einbürgerung zusichern, geht das Gesuch an das Staatssekretariat für Migration (SEM); es erteilt die Einbürgerungsbewilligung des Bundes (BüG Art. 13), in der Regel innert acht Monaten nach Eingang der vollständigen Unterlagen (BüV Art. 23). Danach entscheidet der Kanton innert eines Jahres (BüG Art. 14); mit dem rechtskräftigen Entscheid erhältst du das Bürgerrecht von Gemeinde, Kanton und Bund. Alle drei können Gebühren verlangen, höchstens kostendeckend (BüG Art. 35); die Gebühren von Kanton und Gemeinde sind verschieden hoch — frag beim Einreichen danach.' },
-    step5Title: '5 · Kurz: erleichterte Einbürgerung',
-    step5Text: { sie: 'Mit einer Schweizerin oder einem Schweizer verheiratet? Dann ist ein Gesuch um erleichterte Einbürgerung möglich, wenn Sie seit drei Jahren in ehelicher Gemeinschaft leben und insgesamt fünf Jahre in der Schweiz gewohnt haben, davon das letzte Jahr vor dem Gesuch (BüG Art. 21). In der Schweiz geborene Personen der dritten Ausländergeneration können unter bestimmten Voraussetzungen ebenfalls erleichtert eingebürgert werden; das Gesuch muss vor dem 25. Geburtstag eingereicht sein (BüG Art. 24a). Bei der erleichterten Einbürgerung entscheidet das SEM (BüG Art. 25).', du: 'Mit einer Schweizerin oder einem Schweizer verheiratet? Dann ist ein Gesuch um erleichterte Einbürgerung möglich, wenn du seit drei Jahren in ehelicher Gemeinschaft lebst und insgesamt fünf Jahre in der Schweiz gewohnt hast, davon das letzte Jahr vor dem Gesuch (BüG Art. 21). In der Schweiz geborene Personen der dritten Ausländergeneration können unter bestimmten Voraussetzungen ebenfalls erleichtert eingebürgert werden; das Gesuch muss vor dem 25. Geburtstag eingereicht sein (BüG Art. 24a). Bei der erleichterten Einbürgerung entscheidet das SEM (BüG Art. 25).' },
-    step5LinkHeirat: 'Heirat oder Partnerschaft',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    title: 'Natiralisaziun',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    intro: 'Il passaport svizzer na survegn ins betg da sasez cun il temp: ins fa ina dumonda, e trais nivels decidan — vischnanca, chantun e Confederaziun. Qua la survista da la natiralisaziun ordinaria: premissas, integraziun e lingua, la dumonda, la via fin a la decisiun. A la fin curtamain la natiralisaziun facilitada.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step1Title: '1 · Las premissas: permissiun C e diesch onns',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step1Text: { sie: 'Per la natiralisaziun ordinaria dovri tar la dumonda ina permissiun da domicil (C) ed en tut diesch onns dimora en Svizra, da quels trais en ils ultims tschintg onns avant la dumonda (BüG Art. 9). Onns tranter il 8avel ed il 18avel anniversari dumbran dubel, ma Vus stuais avair vivì effectivamain qua almain sis onns; onns cun admissiun provisorica (F) dumbran per la mesadad, onns cun L, N u S insumma betg (BüG Art. 33). Latiers vegn ina durada minimala da domicil en il chantun, tenor chantun dus fin tschintg onns (BüG Art. 18) — quant ditg exactamain, di l’autoritad chantunala da natiralisaziun.', du: 'Per la natiralisaziun ordinaria dovri tar la dumonda ina permissiun da domicil (C) ed en tut diesch onns dimora en Svizra, da quels trais en ils ultims tschintg onns avant la dumonda (BüG Art. 9). Onns tranter il 8avel ed il 18avel anniversari dumbran dubel, ma ti stos avair vivì effectivamain qua almain sis onns; onns cun admissiun provisorica (F) dumbran per la mesadad, onns cun L, N u S insumma betg (BüG Art. 33). Latiers vegn ina durada minimala da domicil en il chantun, tenor chantun dus fin tschintg onns (BüG Art. 18) — quant ditg exactamain, di l’autoritad chantunala da natiralisaziun.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step1LinkBewilligung: 'Permissiun da dimora e via a la permissiun C',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step2Title: '2 · Integraziun e lingua',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step2Text: 'La Confederaziun pretenda in’integraziun reussida (BüG Art. 11, 12): observar la segirezza e l’urden public, respectar las valurs da la Constituziun federala, savair sa chapir en il mintgadi en ina lingua naziunala, participar a la vita economica u ad ina furmaziun e sustegnair l’integraziun da la famiglia. Per la lingua vala a bucca almain il nivel B1 ed en scrit A2; tgi che ha frequentà almain tschintg onns la scola en ina lingua naziunala, ademplescha quai (BüV Art. 6). Tgi che retira agid social en ils trais onns avant la dumonda u durant la procedura, n’ademplescha betg la participaziun a la vita economica, auter che sch’el è vegnì restituì cumplettamain (BüV Art. 7). In impediment, ina malsogna u autras circumstanzas persunalas impurtantas vegnan resguardads adequatamain (BüG Art. 12 al. 2). Ils chantuns pon prevair ulteriurs criteris d’integraziun (BüG Art. 12 al. 3). Ultra da quai sto ins enconuscher las relaziuns da viver en Svizra; l’autoritad chantunala po pretender in test latiers (BüG Art. 11 lit. b; BüV Art. 2).',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step2LinkTresor: 'Deponer l’attest da lingua ed ils attestats',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step3Title: '3 · La dumonda: vischnanca e chantun',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step3Text: { sie: 'Nua che Vus inoltrais la dumonda, fixescha il chantun (BüG Art. 13); la procedura en il chantun ed en la vischnanca regla il dretg chantunal, tenor chantun decida era ina radunanza communala (BüG Art. 15). In refus sto vegnir motivà (BüG Art. 16). Il chantun examinescha l’integraziun e la famigliaritad cun las relaziuns en Svizra (BüG Art. 34). Sche Vus midais domicil durant la procedura, resta l’autoritad d’enfin ussa cumpetenta mo, sch’ella ha gia terminà quest’examinaziun (BüG Art. 18) — dumandai avant ina midada da domicil tar l’autoritad da natiralisaziun.', du: 'Nua che ti inoltreschas la dumonda, fixescha il chantun (BüG Art. 13); la procedura en il chantun ed en la vischnanca regla il dretg chantunal, tenor chantun decida era ina radunanza communala (BüG Art. 15). In refus sto vegnir motivà (BüG Art. 16). Il chantun examinescha l’integraziun e la famigliaritad cun las relaziuns en Svizra (BüG Art. 34). Sche ti midas domicil durant la procedura, resta l’autoritad d’enfin ussa cumpetenta mo, sch’ella ha gia terminà quest’examinaziun (BüG Art. 18) — dumonda avant ina midada da domicil tar l’autoritad da natiralisaziun.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step3LinkTresor: 'Rimnar ils documents per la dumonda',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step3LinkUmzug: 'Guardar il decurs «Midada d’abitaziun»',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step4Title: '4 · Confederaziun, decisiun e custs',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step4Text: { sie: 'Sch’il chantun po garantir la natiralisaziun, va la dumonda al Secretariat da stadi per migraziun (SEM); el dat la permissiun federala da natiralisaziun (BüG Art. 13), per regla entaifer otg mais suenter l’entrada dals documents cumplets (BüV Art. 23). Suenter decida il chantun entaifer in onn (BüG Art. 14); cun la decisiun en vigur legala survegnis Vus il dretg da burgais da la vischnanca, dal chantun e da la Confederaziun. Tut ils trais pon pretender taxas, il maximum per cuvrir ils custs (BüG Art. 35); las taxas dal chantun e da la vischnanca èn differentas — dumandai suenter tar l’inoltraziun.', du: 'Sch’il chantun po garantir la natiralisaziun, va la dumonda al Secretariat da stadi per migraziun (SEM); el dat la permissiun federala da natiralisaziun (BüG Art. 13), per regla entaifer otg mais suenter l’entrada dals documents cumplets (BüV Art. 23). Suenter decida il chantun entaifer in onn (BüG Art. 14); cun la decisiun en vigur legala survegns ti il dretg da burgais da la vischnanca, dal chantun e da la Confederaziun. Tut ils trais pon pretender taxas, il maximum per cuvrir ils custs (BüG Art. 35); las taxas dal chantun e da la vischnanca èn differentas — dumonda suenter tar l’inoltraziun.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step5Title: '5 · Curt: natiralisaziun facilitada',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step5Text: { sie: 'Maridà cun ina Svizra u in Svizzer? Lura è ina dumonda da natiralisaziun facilitada pussaivla, sche Vus vivais dapi trais onns en cuminanza conjugala ed avais abità en tut tschintg onns en Svizra, da quels l’ultim onn avant la dumonda (BüG Art. 21). Persunas da la terza generaziun d’esters naschidas en Svizra pon sut tschertas premissas medemamain vegnir natiralisadas en moda facilitada; la dumonda sto esser inoltrada avant il 25avel anniversari (BüG Art. 24a). Tar la natiralisaziun facilitada decida il SEM (BüG Art. 25).', du: 'Maridà cun ina Svizra u in Svizzer? Lura è ina dumonda da natiralisaziun facilitada pussaivla, sche ti vivas dapi trais onns en cuminanza conjugala ed has abità en tut tschintg onns en Svizra, da quels l’ultim onn avant la dumonda (BüG Art. 21). Persunas da la terza generaziun d’esters naschidas en Svizra pon sut tschertas premissas medemamain vegnir natiralisadas en moda facilitada; la dumonda sto esser inoltrada avant il 25avel anniversari (BüG Art. 24a). Tar la natiralisaziun facilitada decida il SEM (BüG Art. 25).' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step5LinkHeirat: 'Maridaglia u partenariat',
     // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
-    footerNote: "Quai è orientaziun, betg cussegl giuridic. Voraussetzungen, Ablauf und Gebühren sind je nach Kanton und Gemeinde verschieden. Verbindlich sind die kantonale Einbürgerungsbehörde und das SEM. Dies ist Orientierung, keine Rechtsberatung.",
-    quelle: 'Quellen: [[BüG Art. 9|https://www.fedlex.admin.ch/eli/cc/2016/404/de#art_9]], [[BüG Art. 12|https://www.fedlex.admin.ch/eli/cc/2016/404/de#art_12]], [[BüG Art. 18|https://www.fedlex.admin.ch/eli/cc/2016/404/de#art_18]], [[BüG Art. 21|https://www.fedlex.admin.ch/eli/cc/2016/404/de#art_21]], [[BüV Art. 6|https://www.fedlex.admin.ch/eli/cc/2016/405/de#art_6]], [[BüV Art. 7|https://www.fedlex.admin.ch/eli/cc/2016/405/de#art_7]] (geprüft im September 2026).',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    footerNote: 'Premissas, procedura e taxas èn differentas tenor chantun e vischnanca. Liantas èn las infurmaziuns da l’autoritad chantunala da natiralisaziun e dal SEM. Quai è orientaziun, betg cussegl giuridic.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    quelle: 'Funtaunas: [[BüG Art. 9|https://www.fedlex.admin.ch/eli/cc/2016/404/de#art_9]], [[BüG Art. 12|https://www.fedlex.admin.ch/eli/cc/2016/404/de#art_12]], [[BüG Art. 18|https://www.fedlex.admin.ch/eli/cc/2016/404/de#art_18]], [[BüG Art. 21|https://www.fedlex.admin.ch/eli/cc/2016/404/de#art_21]], [[BüV Art. 6|https://www.fedlex.admin.ch/eli/cc/2016/405/de#art_6]], [[BüV Art. 7|https://www.fedlex.admin.ch/eli/cc/2016/405/de#art_7]] (verifitgà en settember 2026).',
   },
   // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
   vorsorgeauftrag: {
@@ -1534,117 +1661,218 @@ export default {
   },
   // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
   adoption: {
-    title: 'Adoption — der Weg in Kürze',
-    intro: { sie: 'Ein Kind zu adoptieren ist ein langer, sorgfältiger Weg — die Behörden prüfen ihn genau, zum Wohl des Kindes. Hier nur die Grundzüge. Für alles Weitere ist die Zentrale Behörde für Adoption in Ihrem Kanton die erste Anlaufstelle.', du: 'Ein Kind zu adoptieren ist ein langer, sorgfältiger Weg — die Behörden prüfen ihn genau, zum Wohl des Kindes. Hier nur die Grundzüge. Für alles Weitere ist die Zentrale Behörde für Adoption in deinem Kanton die erste Anlaufstelle.' },
-    step1Title: '1 · Wer adoptieren darf',
-    step1Text: { sie: 'Ehepaare können gemeinsam adoptieren, wenn sie seit mindestens drei Jahren einen gemeinsamen Haushalt führen und beide mindestens 28 Jahre alt sind (ZGB Art. 264a). Allein adoptieren kann, wer mindestens 28 ist und nicht verheiratet oder in eingetragener Partnerschaft lebt — Ausnahmen gibt es nur in besonderen Fällen (ZGB Art. 264b). Der Altersunterschied zum Kind muss mindestens 16 und höchstens 45 Jahre betragen; abweichen kann die Behörde nur zum Wohl des Kindes (ZGB Art. 264d). Und Sie müssen voraussichtlich bis zur Volljährigkeit des Kindes für es sorgen können (ZGB Art. 264).', du: 'Ehepaare können gemeinsam adoptieren, wenn sie seit mindestens drei Jahren einen gemeinsamen Haushalt führen und beide mindestens 28 Jahre alt sind (ZGB Art. 264a). Allein adoptieren kann, wer mindestens 28 ist und nicht verheiratet oder in eingetragener Partnerschaft lebt — Ausnahmen gibt es nur in besonderen Fällen (ZGB Art. 264b). Der Altersunterschied zum Kind muss mindestens 16 und höchstens 45 Jahre betragen; abweichen kann die Behörde nur zum Wohl des Kindes (ZGB Art. 264d). Und du musst voraussichtlich bis zur Volljährigkeit des Kindes für es sorgen können (ZGB Art. 264).' },
-    step2Title: '2 · Zuerst die Bewilligung, dann ein Pflegejahr',
-    step2Text: { sie: 'Wer ein Kind zur Adoption aufnehmen oder aus dem Ausland adoptieren will, braucht vorher eine Bewilligung der kantonalen Behörde (AdoV Art. 4); sie klärt Ihre Eignung sorgfältig ab (AdoV Art. 5). Danach müssen Sie mindestens ein Jahr lang für Pflege und Erziehung des Kindes gesorgt haben, bevor die Adoption möglich ist (ZGB Art. 264). Die Adoption spricht die kantonale Behörde an Ihrem Wohnsitz aus, nach umfassender Untersuchung aller Umstände (ZGB Art. 268, 268a).', du: 'Wer ein Kind zur Adoption aufnehmen oder aus dem Ausland adoptieren will, braucht vorher eine Bewilligung der kantonalen Behörde (AdoV Art. 4); sie klärt deine Eignung sorgfältig ab (AdoV Art. 5). Danach musst du mindestens ein Jahr lang für Pflege und Erziehung des Kindes gesorgt haben, bevor die Adoption möglich ist (ZGB Art. 264). Die Adoption spricht die kantonale Behörde an deinem Wohnsitz aus, nach umfassender Untersuchung aller Umstände (ZGB Art. 268, 268a).' },
-    step3Title: '3 · Zustimmungen',
-    step3Text: 'Die leiblichen Eltern müssen zustimmen, mündlich oder schriftlich bei der Kindesschutzbehörde (ZGB Art. 265a); frühestens sechs Wochen nach der Geburt, und sie können die Zustimmung innert sechs Wochen widerrufen (ZGB Art. 265b). Ist das Kind urteilsfähig, muss auch es selbst zustimmen (ZGB Art. 265). Mit der Adoption erhält das Kind die Stellung eines eigenen Kindes; das bisherige Kindesverhältnis erlischt (ZGB Art. 267).',
-    step4Title: '4 · Stiefkind und Ausland — zwei besondere Wege',
-    step4Text: { sie: 'Das Kind der Partnerin oder des Partners kann adoptieren, wer mit ihr oder ihm verheiratet ist, in eingetragener Partnerschaft lebt oder eine faktische Lebensgemeinschaft führt — nach mindestens drei Jahren gemeinsamem Haushalt (ZGB Art. 264c); das Kindesverhältnis zum Partner-Elternteil bleibt dann bestehen (ZGB Art. 267). Bei einer Adoption aus dem Ausland gelten zusätzlich das Haager Adoptionsübereinkommen und das Bundesgesetz dazu; zuständig ist die Zentrale Behörde Ihres Kantons (BG-HAÜ Art. 3). Beginnen Sie nie ohne Bewilligung (AdoV Art. 4).', du: 'Das Kind der Partnerin oder des Partners kann adoptieren, wer mit ihr oder ihm verheiratet ist, in eingetragener Partnerschaft lebt oder eine faktische Lebensgemeinschaft führt — nach mindestens drei Jahren gemeinsamem Haushalt (ZGB Art. 264c); das Kindesverhältnis zum Partner-Elternteil bleibt dann bestehen (ZGB Art. 267). Bei einer Adoption aus dem Ausland gelten zusätzlich das Haager Adoptionsübereinkommen und das Bundesgesetz dazu; zuständig ist die Zentrale Behörde deines Kantons (BG-HAÜ Art. 3). Beginne nie ohne Bewilligung (AdoV Art. 4).' },
-    step4LinkZusammenziehen: 'Zusammenziehen ohne Trauschein',
-    step5Title: '5 · Adoptionsurlaub und Entschädigung',
-    step5Text: { sie: 'Nehmen Sie ein Kind unter vier Jahren zur Adoption auf und sind Sie erwerbstätig, haben Sie Anspruch auf zwei Wochen Adoptionsurlaub (OR Art. 329j) und eine Entschädigung der EO, höchstens 14 Taggelder (EOG Art. 16t, 16v, 16w). Dafür müssen Sie in den neun Monaten vor der Aufnahme AHV-versichert gewesen sein und davon mindestens fünf Monate gearbeitet haben. Bei einer gemeinsamen Adoption gibt es nur einen Anspruch, den die Eltern aufteilen können. Bei einer Stiefkindadoption besteht kein Anspruch (EOG Art. 16t).', du: 'Nimmst du ein Kind unter vier Jahren zur Adoption auf und bist du erwerbstätig, hast du Anspruch auf zwei Wochen Adoptionsurlaub (OR Art. 329j) und eine Entschädigung der EO, höchstens 14 Taggelder (EOG Art. 16t, 16v, 16w). Dafür musst du in den neun Monaten vor der Aufnahme AHV-versichert gewesen sein und davon mindestens fünf Monate gearbeitet haben. Bei einer gemeinsamen Adoption gibt es nur einen Anspruch, den die Eltern aufteilen können. Bei einer Stiefkindadoption besteht kein Anspruch (EOG Art. 16t).' },
-    fristLabel: { sie: 'Kind aufgenommen am (Tag, an dem das Kind zu Ihnen kam)', du: 'Kind aufgenommen am (Tag, an dem das Kind zu dir kam)' },
-    fristHinweis: { sie: 'Adoptionsurlaub und Entschädigung müssen bis spätestens am {date} bezogen sein — innerhalb eines Jahres ab dem Tag der Aufnahme (EOG Art. 16u; OR Art. 329j). Sprechen Sie die Daten früh mit Ihrem Arbeitgeber ab.', du: 'Adoptionsurlaub und Entschädigung müssen bis spätestens am {date} bezogen sein — innerhalb eines Jahres ab dem Tag der Aufnahme (EOG Art. 16u; OR Art. 329j). Sprich die Daten früh mit deinem Arbeitgeber ab.' },
-    fristVorbei: { sie: 'Das Jahr ab der Aufnahme war am {date} vorbei. Fragen Sie bei Ihrer Ausgleichskasse nach, was jetzt noch möglich ist.', du: 'Das Jahr ab der Aufnahme war am {date} vorbei. Frag bei deiner Ausgleichskasse nach, was jetzt noch möglich ist.' },
-    step5Button: 'Termin «Adoptionsurlaub beziehen» en il chalender ({date})',
-    step5Done: 'Frist im Kalender gespeichert.',
-    step5CalendarLink: 'Im Kalender ansehen',
-    reminderTitle: 'Adoption — Urlaub und EO-Entschädigung innert 1 Jahr ab Aufnahme',
-    step5LinkEo: 'EO-Entschädigung berechnen',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    title: 'Adopziun — la via en curt',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    intro: { sie: 'Adoptar in uffant è ina via lunga ed exacta — las autoritads l’examineschan precisamain, per il bain da l’uffant. Qua mo ils tratgs fundamentals. Per tut l’ulteriur è l’autoritad centrala per l’adopziun en Voss chantun l’emprim post da contact.', du: 'Adoptar in uffant è ina via lunga ed exacta — las autoritads l’examineschan precisamain, per il bain da l’uffant. Qua mo ils tratgs fundamentals. Per tut l’ulteriur è l’autoritad centrala per l’adopziun en tes chantun l’emprim post da contact.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step1Title: '1 · Tgi che dastga adoptar',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step1Text: { sie: 'Pèrs maridads pon adoptar cuminaivlamain, sch’els mainan dapi almain trais onns ina chasada cuminaivla ed han omadus almain 28 onns (CC Art. 264a). Suletta u sulet po adoptar, tgi che ha almain 28 onns e n’è ni maridà ni viva en in partenadi registrà — excepziuns datti mo en cas spezials (CC Art. 264b). La differenza da vegliadetgna tar l’uffant sto importar almain 16 e maximalmain 45 onns; divergiar da quai po l’autoritad mo per il bain da l’uffant (CC Art. 264d). E Vus stuais previsiblamain pudair procurar per l’uffant fin a sia maiorennitad (CC Art. 264).', du: 'Pèrs maridads pon adoptar cuminaivlamain, sch’els mainan dapi almain trais onns ina chasada cuminaivla ed han omadus almain 28 onns (CC Art. 264a). Suletta u sulet po adoptar, tgi che ha almain 28 onns e n’è ni maridà ni viva en in partenadi registrà — excepziuns datti mo en cas spezials (CC Art. 264b). La differenza da vegliadetgna tar l’uffant sto importar almain 16 e maximalmain 45 onns; divergiar da quai po l’autoritad mo per il bain da l’uffant (CC Art. 264d). E ti stos previsiblamain pudair procurar per l’uffant fin a sia maiorennitad (CC Art. 264).' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step2Title: '2 · L’emprim la permissiun, lura in onn da tgira',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step2Text: { sie: 'Tgi che vul prender si in uffant per l’adoptar u adoptar in uffant da l’exteriur, dovra ordavant ina permissiun da l’autoritad chantunala (AdoV Art. 4); ella sclerescha cun quità Vossa qualificaziun (AdoV Art. 5). Suenter stuais Vus avair procurà almain in onn per la tgira e l’educaziun da l’uffant, avant che l’adopziun è pussaivla (CC Art. 264). L’adopziun vegn pronunziada da l’autoritad chantunala a Voss domicil, suenter in’examinaziun cumplessiva da tut las circumstanzas (CC Art. 268, 268a).', du: 'Tgi che vul prender si in uffant per l’adoptar u adoptar in uffant da l’exteriur, dovra ordavant ina permissiun da l’autoritad chantunala (AdoV Art. 4); ella sclerescha cun quità tia qualificaziun (AdoV Art. 5). Suenter stos ti avair procurà almain in onn per la tgira e l’educaziun da l’uffant, avant che l’adopziun è pussaivla (CC Art. 264). L’adopziun vegn pronunziada da l’autoritad chantunala a tes domicil, suenter in’examinaziun cumplessiva da tut las circumstanzas (CC Art. 268, 268a).' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step3Title: '3 · Consentiments',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step3Text: 'Ils geniturs biologics ston dar lur consentiment, a bucca u en scrit tar l’autoritad per la protecziun d’uffants (CC Art. 265a); il pli baud sis emnas suenter la naschientscha, ed els pon revocar il consentiment entaifer sis emnas (CC Art. 265b). Sche l’uffant è abel da giuditgar, sto er el sez dar ses consentiment (CC Art. 265). Cun l’adopziun survegn l’uffant la posiziun d’in agen uffant; la relaziun d’uffant d’enfin ussa finescha (CC Art. 267).',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step4Title: '4 · Figliaster ed exteriur — duas vias spezialas',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step4Text: { sie: 'L’uffant da la partenaria u dal partenari po adoptar, tgi che è maridà cun ella u el, viva en in partenadi registrà u maina ina cuminanza da vita fattizia — suenter almain trais onns chasada cuminaivla (CC Art. 264c); la relaziun d’uffant tar il genitur partenari resta lura (CC Art. 267). Tar in’adopziun da l’exteriur valan supplementarmain la Convenziun da l’Haia davart l’adopziun e la lescha federala latiers; cumpetenta è l’autoritad centrala da Voss chantun (BG-HAÜ Art. 3). Na cumenzai mai senza permissiun (AdoV Art. 4).', du: 'L’uffant da la partenaria u dal partenari po adoptar, tgi che è maridà cun ella u el, viva en in partenadi registrà u maina ina cuminanza da vita fattizia — suenter almain trais onns chasada cuminaivla (CC Art. 264c); la relaziun d’uffant tar il genitur partenari resta lura (CC Art. 267). Tar in’adopziun da l’exteriur valan supplementarmain la Convenziun da l’Haia davart l’adopziun e la lescha federala latiers; cumpetenta è l’autoritad centrala da tes chantun (BG-HAÜ Art. 3). Na cumenza mai senza permissiun (AdoV Art. 4).' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step4LinkZusammenziehen: 'Ir a star ensemen senza maridar',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step5Title: '5 · Congedi d’adopziun ed indemnisaziun',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step5Text: { sie: 'Sche Vus prendais si in uffant sut quatter onns per l’adoptar ed avais in’activitad da gudogn, avais Vus il dretg da duas emnas congedi d’adopziun (OR Art. 329j) e d’ina indemnisaziun da l’EO, maximalmain 14 daners da di (EOG Art. 16t, 16v, 16w). Per quai stuais Vus esser stads assicurà en l’AVS durant ils nov mais avant l’admissiun da l’uffant ed avair lavurà en quel temp almain tschintg mais. Tar in’adopziun cuminaivla datti mo in dretg ch’ils geniturs pon parter. Tar l’adopziun d’in figliaster na datti nagin dretg (EOG Art. 16t).', du: 'Sche ti prendas si in uffant sut quatter onns per l’adoptar ed has in’activitad da gudogn, has ti il dretg da duas emnas congedi d’adopziun (OR Art. 329j) e d’ina indemnisaziun da l’EO, maximalmain 14 daners da di (EOG Art. 16t, 16v, 16w). Per quai stos ti esser stà assicurà en l’AVS durant ils nov mais avant l’admissiun da l’uffant ed avair lavurà en quel temp almain tschintg mais. Tar in’adopziun cuminaivla datti mo in dretg ch’ils geniturs pon parter. Tar l’adopziun d’in figliaster na datti nagin dretg (EOG Art. 16t).' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    fristLabel: { sie: 'Uffant prendì si ils (di che l’uffant è vegnì tar Vus)', du: 'Uffant prendì si ils (di che l’uffant è vegnì tar tai)' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    fristHinweis: { sie: 'Il congedi d’adopziun e l’indemnisaziun ston esser retratgs il pli tard fin ils {date} — entaifer in onn a partir dal di da l’admissiun (EOG Art. 16u; OR Art. 329j). Fixai las datas baud cun Vossa patruna u Voss patrun.', du: 'Il congedi d’adopziun e l’indemnisaziun ston esser retratgs il pli tard fin ils {date} — entaifer in onn a partir dal di da l’admissiun (EOG Art. 16u; OR Art. 329j). Fixescha las datas baud cun tia patruna u tes patrun.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    fristVorbei: { sie: 'L’onn a partir da l’admissiun è passà ils {date}. Dumandai tar Vossa cassa da cumpensaziun tge ch’è ussa anc pussaivel.', du: 'L’onn a partir da l’admissiun è passà ils {date}. Dumonda tar tia cassa da cumpensaziun tge ch’è ussa anc pussaivel.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    step5Button: 'Termin «Retrair il congedi d’adopziun» en il chalender ({date})',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step5Done: 'Termin memorisà en il chalender.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step5CalendarLink: 'Guardar en il chalender',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    reminderTitle: 'Adopziun — congedi ed indemnisaziun da l’EO entaifer 1 onn a partir da l’admissiun',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step5LinkEo: 'Calcular l’indemnisaziun da l’EO',
     // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
-    footerNote: { sie: "Quai è orientaziun, betg cussegl giuridic. Die Zentrale Behörde für Adoption Ihres Kantons ist die erste Anlaufstelle. Dies ist Orientierung, keine Rechtsberatung; Abläufe, Gebühren und Wartezeiten unterscheiden sich je nach Kanton und Herkunftsland.", du: "Quai è orientaziun, betg cussegl giuridic. Die Zentrale Behörde für Adoption deines Kantons ist die erste Anlaufstelle. Dies ist Orientierung, keine Rechtsberatung; Abläufe, Gebühren und Wartezeiten unterscheiden sich je nach Kanton und Herkunftsland." },
-    quelle: 'Quellen: [[ZGB Art. 264|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_264]], [[ZGB Art. 264a|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_264_a]], [[ZGB Art. 264b|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_264_b]], [[ZGB Art. 264c|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_264_c]], [[ZGB Art. 264d|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_264_d]], [[ZGB Art. 265a|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_265_a]], [[ZGB Art. 267|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_267]], [[ZGB Art. 268|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_268]], [[AdoV Art. 4|https://www.fedlex.admin.ch/eli/cc/2011/505/de#art_4]], [[BG-HAÜ Art. 3|https://www.fedlex.admin.ch/eli/cc/2002/639/de#art_3]], [[EOG Art. 16t|https://www.fedlex.admin.ch/eli/cc/1952/1021_1046_1050/de#art_16_t]], [[EOG Art. 16u|https://www.fedlex.admin.ch/eli/cc/1952/1021_1046_1050/de#art_16_u]], [[OR Art. 329j|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_329_j]] (geprüft im September 2026).',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    footerNote: { sie: 'L’autoritad centrala per l’adopziun da Voss chantun è l’emprim post da contact. Quai è orientaziun, betg cussegl giuridic; proceduras, taxas e temps da spetga èn differents tenor chantun e pajais d’origin.', du: 'L’autoritad centrala per l’adopziun da tes chantun è l’emprim post da contact. Quai è orientaziun, betg cussegl giuridic; proceduras, taxas e temps da spetga èn differents tenor chantun e pajais d’origin.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    quelle: 'Funtaunas: [[CC Art. 264|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_264]], [[CC Art. 264a|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_264_a]], [[CC Art. 264b|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_264_b]], [[CC Art. 264c|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_264_c]], [[CC Art. 264d|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_264_d]], [[CC Art. 265a|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_265_a]], [[CC Art. 267|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_267]], [[CC Art. 268|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_268]], [[AdoV Art. 4|https://www.fedlex.admin.ch/eli/cc/2011/505/de#art_4]], [[BG-HAÜ Art. 3|https://www.fedlex.admin.ch/eli/cc/2002/639/de#art_3]], [[EOG Art. 16t|https://www.fedlex.admin.ch/eli/cc/1952/1021_1046_1050/de#art_16_t]], [[EOG Art. 16u|https://www.fedlex.admin.ch/eli/cc/1952/1021_1046_1050/de#art_16_u]], [[OR Art. 329j|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_329_j]] (verifitgà en settember 2026).',
   },
   // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
   wegzug: {
-    title: 'Wegzug ins Ausland',
-    intro: { sie: 'Ein Wegzug aus der Schweiz löst vieles zugleich: Gemeinde, Krankenkasse, AHV, Pensionskasse, Steuern. Nicht alles muss am selben Tag erledigt sein — und manches hängt davon ab, wohin Sie ziehen. Hier der Überblick, eines nach dem anderen.', du: 'Ein Wegzug aus der Schweiz löst vieles zugleich: Gemeinde, Krankenkasse, AHV, Pensionskasse, Steuern. Nicht alles muss am selben Tag erledigt sein — und manches hängt davon ab, wohin du ziehst. Hier der Überblick, eines nach dem anderen.' },
-    abgrenzung: { sie: 'Sie bleiben in der Schweiz? Dann gilt der Ablauf «Umzug».', du: 'Du bleibst in der Schweiz? Dann gilt der Ablauf «Umzug».' },
-    abgrenzungLink: 'Zum Ablauf Umzug',
-    step1Title: '1 · Bei der Gemeinde abmelden',
-    step1Text: { sie: 'Melden Sie sich bei Ihrer Wohngemeinde ab. Mit Schweizer Pass legt der Kanton Frist und Unterlagen fest (RHG Art. 11). Fragen Sie bei der Einwohnerkontrolle nach, was sie braucht. Bei Schweizer Staatsangehörigen meldet die Gemeinde die Abmeldung ins Ausland dem EDA (ASG Art. 12 Abs. 4); im neuen Land melden Sie sich bei der zuständigen Schweizer Vertretung an (ASG Art. 11 Abs. 1, Art. 12 Abs. 2).', du: 'Melde dich bei deiner Wohngemeinde ab. Mit Schweizer Pass legt der Kanton Frist und Unterlagen fest (RHG Art. 11). Frag bei der Einwohnerkontrolle nach, was sie braucht. Bei Schweizer Staatsangehörigen meldet die Gemeinde die Abmeldung ins Ausland dem EDA (ASG Art. 12 Abs. 4); im neuen Land meldest du dich bei der zuständigen Schweizer Vertretung an (ASG Art. 11 Abs. 1, Art. 12 Abs. 2).' },
-    step1Ausweis: { sie: 'Prüfen Sie vor der Abreise Pass und Identitätskarte. Wer im Ausland wohnt, beantragt einen neuen Ausweis bei der Schweizer Vertretung, bei der die Anmeldung erfolgt ist (VAwG Art. 6 Abs. 2).', du: 'Prüf vor der Abreise Pass und Identitätskarte. Wer im Ausland wohnt, beantragt einen neuen Ausweis bei der Schweizer Vertretung, bei der die Anmeldung erfolgt ist (VAwG Art. 6 Abs. 2).' },
-    step1Bewilligung: { sie: 'Mit Ausländerausweis gilt eine Frist des Bundes: Melden Sie sich spätestens 14 Tage vor der Ausreise ab (VZAE Art. 15). Mit der Abmeldung erlischt Ihre Bewilligung (AIG Art. 61 Abs. 1 Bst. a). Eine Niederlassungsbewilligung (C) kann auf Gesuch bis vier Jahre aufrechterhalten werden (AIG Art. 61 Abs. 2); das Gesuch muss vor Ablauf von sechs Monaten beim Migrationsamt sein (VZAE Art. 79 Abs. 2). Stellen Sie es am besten vor der Ausreise.', du: 'Mit Ausländerausweis gilt eine Frist des Bundes: Melde dich spätestens 14 Tage vor der Ausreise ab (VZAE Art. 15). Mit der Abmeldung erlischt deine Bewilligung (AIG Art. 61 Abs. 1 Bst. a). Eine Niederlassungsbewilligung (C) kann auf Gesuch bis vier Jahre aufrechterhalten werden (AIG Art. 61 Abs. 2); das Gesuch muss vor Ablauf von sechs Monaten beim Migrationsamt sein (VZAE Art. 79 Abs. 2). Stell es am besten vor der Ausreise.' },
-    abmeldeHinweis: { sie: 'Mit Ausländerausweis melden Sie sich spätestens am {date} ab, 14 Tage vor der Ausreise (VZAE Art. 15). Mit Schweizer Pass sagt die Gemeinde, bis wann.', du: 'Mit Ausländerausweis meldest du dich spätestens am {date} ab, 14 Tage vor der Ausreise (VZAE Art. 15). Mit Schweizer Pass sagt die Gemeinde, bis wann.' },
-    abmeldeVorbei: { sie: 'Der {date} ist vorbei. Mit Ausländerausweis fragen Sie zuerst beim Migrationsamt nach, was nun gilt, und melden sich dann ab.', du: 'Der {date} ist vorbei. Mit Ausländerausweis fragst du zuerst beim Migrationsamt nach, was nun gilt, und meldest dich dann ab.' },
-    step1Button: 'Frist «Abmelden» in den Kalender ({date})',
-    abmeldeReminder: 'Bei der Gemeinde abmelden (mit Ausländerausweis 14 Tage vor der Ausreise)',
-    step1LinkAusweis: 'Pass oder Identitätskarte erneuern',
-    step1LinkTresor: 'Abmeldebestätigung ablegen',
-    step2Title: '2 · Krankenkasse: die Grundversicherung endet mit dem Wohnsitz',
-    step2Text: { sie: 'Die obligatorische Grundversicherung knüpft an den Wohnsitz in der Schweiz (KVG Art. 3 Abs. 1; KVV Art. 1 Abs. 1). Sie endet, wenn die Versicherungspflicht nicht mehr besteht (KVG Art. 5 Abs. 3) — eine Kündigung mit Frist wie beim Kassenwechsel braucht es dafür nicht. Für ausländische Staatsangehörige mit Bewilligung endet sie am Tag des bei der Gemeinde gemeldeten Wegzugs, spätestens am Tag der tatsächlichen Ausreise (KVV Art. 7 Abs. 3). Melden Sie Ihrer Krankenkasse den Wegzug schriftlich, am besten mit der Abmeldebestätigung der Gemeinde.', du: 'Die obligatorische Grundversicherung knüpft an den Wohnsitz in der Schweiz (KVG Art. 3 Abs. 1; KVV Art. 1 Abs. 1). Sie endet, wenn die Versicherungspflicht nicht mehr besteht (KVG Art. 5 Abs. 3) — eine Kündigung mit Frist wie beim Kassenwechsel braucht es dafür nicht. Für ausländische Staatsangehörige mit Bewilligung endet sie am Tag des bei der Gemeinde gemeldeten Wegzugs, spätestens am Tag der tatsächlichen Ausreise (KVV Art. 7 Abs. 3). Melde deiner Krankenkasse den Wegzug schriftlich, am besten mit der Abmeldebestätigung der Gemeinde.' },
-    step2Warn: { sie: 'Wichtige Ausnahme: Wer in einem EU-Staat, in Island, Norwegen oder einem Staat mit einem entsprechenden Sozialversicherungsabkommen (etwa dem Vereinigten Königreich) wohnt, kann weiter der Schweizer Versicherung unterstellt sein (KVV Art. 1 Abs. 2 Bst. d, e und ebis). Ziehen Sie in eines dieser Länder, klären Sie das mit Ihrer Krankenkasse, bevor Sie etwas beenden. Zusatzversicherungen sind eigene Verträge — ihre Bedingungen sagen, wie sie enden.', du: 'Wichtige Ausnahme: Wer in einem EU-Staat, in Island, Norwegen oder einem Staat mit einem entsprechenden Sozialversicherungsabkommen (etwa dem Vereinigten Königreich) wohnt, kann weiter der Schweizer Versicherung unterstellt sein (KVV Art. 1 Abs. 2 Bst. d, e und ebis). Ziehst du in eines dieser Länder, klär das mit deiner Krankenkasse, bevor du etwas beendest. Zusatzversicherungen sind eigene Verträge — ihre Bedingungen sagen, wie sie enden.' },
-    step2LinkKk: 'Krankenkasse ansehen',
-    step2LinkZusatz: 'Zusatzversicherung',
-    step3Title: '3 · AHV: freiwillig weiterversichern — nur unter Bedingungen',
-    step3Text: 'Mit dem Wohnsitz (und ohne Erwerb in der Schweiz) endet die obligatorische AHV (AHVG Art. 1a Abs. 1 Bst. a und b). Weiterführen können sie etwa Personen, die für einen Arbeitgeber mit Sitz in der Schweiz im Ausland arbeiten und von ihm entlöhnt werden, wenn er einverstanden ist, sowie nicht erwerbstätige Studierende bis Ende des Jahres, in dem sie 30 werden (AHVG Art. 1a Abs. 3). Der freiwilligen Versicherung beitreten können nur Schweizer Staatsangehörige und Staatsangehörige der EU/EFTA, die nicht in einem EU/EFTA-Staat leben und unmittelbar vorher mindestens fünf aufeinanderfolgende Jahre obligatorisch versichert waren (AHVG Art. 2 Abs. 1). Die Beitrittserklärung geht schriftlich an die Schweizerische Ausgleichskasse, innerhalb eines Jahres ab dem Ausscheiden aus der obligatorischen Versicherung — danach ist ein Beitritt nicht mehr möglich (VFV Art. 2, Art. 8 Abs. 1). Der Mindestbeitrag für AHV und IV zusammen beträgt {min} Franken im Jahr (AHV {ahv}, IV {iv} Franken); dazu kommen 5 % Verwaltungskosten (AHVG Art. 2 Abs. 4 und 5, IVG Art. 3 Abs. 1bis, VFV Art. 13b und 18a, Verordnung des EDI über den Höchstansatz der Verwaltungskostenbeiträge in der AHV, SR 831.143.41, Art. 1; Beträge für {jahr}).',
-    fristLabel: { sie: 'Wegzugsdatum (der Tag, an dem Sie die Schweiz verlassen bzw. auf den Sie sich abmelden)', du: 'Wegzugsdatum (der Tag, an dem du die Schweiz verlässt bzw. auf den du dich abmeldest)' },
-    fristHinweis: { sie: 'Das gilt nur, wenn Sie beitreten können: als Schweizer Staatsangehörige oder Staatsangehörige der EU/EFTA, nicht bei einem Wegzug in einen EU/EFTA-Staat und nach mindestens fünf aufeinanderfolgenden Jahren obligatorischer Versicherung unmittelbar davor (AHVG Art. 2 Abs. 1). Dann sollte die Beitrittserklärung spätestens am {date} bei der Schweizerischen Ausgleichskasse sein (VFV Art. 8 Abs. 1). Gerechnet ab dem Wegzug — endet Ihre obligatorische Versicherung später, ist die echte Frist länger. Früher ist nie falsch.', du: 'Das gilt nur, wenn du beitreten kannst: als Schweizer Staatsangehörige oder Staatsangehöriger der EU/EFTA, nicht bei einem Wegzug in einen EU/EFTA-Staat und nach mindestens fünf aufeinanderfolgenden Jahren obligatorischer Versicherung unmittelbar davor (AHVG Art. 2 Abs. 1). Dann sollte die Beitrittserklärung spätestens am {date} bei der Schweizerischen Ausgleichskasse sein (VFV Art. 8 Abs. 1). Gerechnet ab dem Wegzug — endet deine obligatorische Versicherung später, ist die echte Frist länger. Früher ist nie falsch.' },
-    fristVorbei: { sie: 'Die Jahresfrist war am {date} vorbei, gerechnet ab dem Wegzug. Endete Ihre obligatorische Versicherung später, kann sie noch laufen — fragen Sie sofort bei der Schweizerischen Ausgleichskasse nach.', du: 'Die Jahresfrist war am {date} vorbei, gerechnet ab dem Wegzug. Endete deine obligatorische Versicherung später, kann sie noch laufen — frag sofort bei der Schweizerischen Ausgleichskasse nach.' },
-    step3Button: 'Termin «Freiwillige AHV» en il chalender ({date})',
-    step3Done: 'Frist im Kalender gespeichert.',
-    step3CalendarLink: 'Im Kalender ansehen',
-    reminderTitle: 'Freiwillige AHV — Beitrittserklärung (1-Jahres-Frist)',
-    step3LinkVorsorge: 'AHV mit Auslandbezug',
-    step4Title: '4 · Pensionskasse und Säule 3a',
-    step4Text: { sie: 'Wer die Schweiz endgültig verlässt, kann die Barauszahlung der Austrittsleistung verlangen (FZG Art. 5 Abs. 1 Bst. a). Sind Sie verheiratet oder leben Sie in eingetragener Partnerschaft, braucht es die schriftliche Zustimmung Ihres Ehegatten bzw. Ihrer eingetragenen Partnerin oder Ihres eingetragenen Partners (FZG Art. 5 Abs. 2). Ziehen Sie in einen EU-Staat, nach Island oder Norwegen und sind Sie dort weiterhin obligatorisch für Alter, Tod und Invalidität versichert — oder wohnen Sie in Liechtenstein —, können Sie den obligatorischen Teil (Altersguthaben nach BVG) nicht bar beziehen (FZG Art. 25f Abs. 1). Teilen Sie Ihrer Pensionskasse mit, wohin das Geld soll; sonst überweist sie es frühestens nach sechs Monaten, spätestens nach zwei Jahren an die Auffangeinrichtung (FZG Art. 4 Abs. 2).', du: 'Wer die Schweiz endgültig verlässt, kann die Barauszahlung der Austrittsleistung verlangen (FZG Art. 5 Abs. 1 Bst. a). Bist du verheiratet oder lebst du in eingetragener Partnerschaft, braucht es die schriftliche Zustimmung deines Ehegatten bzw. deiner eingetragenen Partnerin oder deines eingetragenen Partners (FZG Art. 5 Abs. 2). Ziehst du in einen EU-Staat, nach Island oder Norwegen und bist du dort weiterhin obligatorisch für Alter, Tod und Invalidität versichert — oder wohnst du in Liechtenstein —, kannst du den obligatorischen Teil (Altersguthaben nach BVG) nicht bar beziehen (FZG Art. 25f Abs. 1). Teil deiner Pensionskasse mit, wohin das Geld soll; sonst überweist sie es frühestens nach sechs Monaten, spätestens nach zwei Jahren an die Auffangeinrichtung (FZG Art. 4 Abs. 2).' },
-    step4Saeule3a: { sie: 'Die Säule 3a darf vorzeitig ausbezahlt werden, wenn eine Vorsorgeeinrichtung nach FZG Art. 5 zur Barauszahlung verpflichtet wäre (BVV 3 Art. 3 Abs. 2 Bst. d); Verheiratete brauchen auch hier die schriftliche Zustimmung (BVV 3 Art. 3 Abs. 6). Ob das bei Ihrem Zielland gilt, bestätigt Ihre 3a-Stiftung.', du: 'Die Säule 3a darf vorzeitig ausbezahlt werden, wenn eine Vorsorgeeinrichtung nach FZG Art. 5 zur Barauszahlung verpflichtet wäre (BVV 3 Art. 3 Abs. 2 Bst. d); Verheiratete brauchen auch hier die schriftliche Zustimmung (BVV 3 Art. 3 Abs. 6). Ob das bei deinem Zielland gilt, bestätigt deine 3a-Stiftung.' },
-    step4Steuer: { sie: 'Wohnen Sie bei der Auszahlung schon im Ausland, wird auf dem Kapital eine Quellensteuer abgezogen (DBG Art. 96; bei öffentlich-rechtlichen Kassen Art. 95), immer, auch wenn ein Doppelbesteuerungsabkommen besteht (QStV Art. 19 Abs. 1). Die direkte Bundessteuer darauf wird zinslos zurückerstattet, wenn Sie innert drei Jahren seit der Auszahlung bei der kantonalen Steuerbehörde einen Antrag stellen und eine Bestätigung der Steuerbehörde Ihres neuen Wohnsitzstaats beilegen (QStV Art. 19 Abs. 2). Das setzt voraus, dass die Schweiz mit Ihrem neuen Wohnsitzstaat ein Doppelbesteuerungsabkommen hat und Sie dort im Sinne dieses Abkommens ansässig sind (QStV Art. 19 Abs. 2 Bst. b). Für die Kantons- und Gemeindesteuer gilt kantonales Recht — fragen Sie dort nach. Lassen Sie sich vor dem Bezug beraten.', du: 'Wohnst du bei der Auszahlung schon im Ausland, wird auf dem Kapital eine Quellensteuer abgezogen (DBG Art. 96; bei öffentlich-rechtlichen Kassen Art. 95), immer, auch wenn ein Doppelbesteuerungsabkommen besteht (QStV Art. 19 Abs. 1). Die direkte Bundessteuer darauf wird zinslos zurückerstattet, wenn du innert drei Jahren seit der Auszahlung bei der kantonalen Steuerbehörde einen Antrag stellst und eine Bestätigung der Steuerbehörde deines neuen Wohnsitzstaats beilegst (QStV Art. 19 Abs. 2). Das setzt voraus, dass die Schweiz mit deinem neuen Wohnsitzstaat ein Doppelbesteuerungsabkommen hat und du dort im Sinne dieses Abkommens ansässig bist (QStV Art. 19 Abs. 2 Bst. b). Für die Kantons- und Gemeindesteuer gilt kantonales Recht — frag dort nach. Lass dich vor dem Bezug beraten.' },
-    fristRueckLabel: 'Kapital ausbezahlt am (steht auf der Abrechnung der Kasse oder Stiftung)',
-    fristRueckHinweis: { sie: 'Nur mit Doppelbesteuerungsabkommen: Antrag auf Rückerstattung (direkte Bundessteuer) spätestens am {date} bei der kantonalen Steuerbehörde (QStV Art. 19 Abs. 2). Legen Sie die Bestätigung Ihres Wohnsitzstaats bei. Für die Kantons- und Gemeindesteuer kann eine andere Frist gelten.', du: 'Nur mit Doppelbesteuerungsabkommen: Antrag auf Rückerstattung (direkte Bundessteuer) spätestens am {date} bei der kantonalen Steuerbehörde (QStV Art. 19 Abs. 2). Leg die Bestätigung deines Wohnsitzstaats bei. Für die Kantons- und Gemeindesteuer kann eine andere Frist gelten.' },
-    fristRueckVorbei: { sie: 'Die drei Jahre waren am {date} vorbei. Fragen Sie trotzdem bei der kantonalen Steuerbehörde nach, was noch möglich ist.', du: 'Die drei Jahre waren am {date} vorbei. Frag trotzdem bei der kantonalen Steuerbehörde nach, was noch möglich ist.' },
-    step4Button: 'Termin «Quellensteuer zurückfordern» en il chalender ({date})',
-    step4Done: 'Frist im Kalender gespeichert.',
-    step4CalendarLink: 'Im Kalender ansehen',
-    reminderRueckTitle: 'Quellensteuer auf Vorsorgekapital — Rückerstattung beantragen (3 Jahre)',
-    step4LinkVorsorge: 'Freizügigkeit und AHV im Vorsorge-Rechner',
-    step4LinkTresor: 'Unterlagen der Pensionskasse ablegen',
-    step5Title: '5 · Steuern, Führerausweis, Post',
-    step5Text: { sie: 'Die Steuerpflicht in der Schweiz endet mit dem Wegzug (DBG Art. 8 Abs. 2); für Grundstücke, Geschäftsbetriebe oder Betriebsstätten in der Schweiz bleibt sie bestehen (DBG Art. 4 Abs. 1). Besteuert wird das Einkommen bis dahin; der Satz richtet sich nach dem auf zwölf Monate gerechneten Einkommen (DBG Art. 40 Abs. 3). Für Steuerpflichtige, die die Schweiz dauernd verlassen wollen, wird die Steuer schon an dem Tag fällig, an dem sie Anstalten zur Ausreise treffen (DBG Art. 161 Abs. 4 Bst. a) — melden Sie den Wegzug darum früh dem Steueramt. Kantons- und Gemeindesteuern regelt der Kanton. Für den Führerausweis im neuen Land gelten dessen Regeln; die dortige Behörde gibt Auskunft. Ob und wie die Post ins Ausland nachgesandt werden kann, sagt die Post.', du: 'Die Steuerpflicht in der Schweiz endet mit dem Wegzug (DBG Art. 8 Abs. 2); für Grundstücke, Geschäftsbetriebe oder Betriebsstätten in der Schweiz bleibt sie bestehen (DBG Art. 4 Abs. 1). Besteuert wird das Einkommen bis dahin; der Satz richtet sich nach dem auf zwölf Monate gerechneten Einkommen (DBG Art. 40 Abs. 3). Für Steuerpflichtige, die die Schweiz dauernd verlassen wollen, wird die Steuer schon an dem Tag fällig, an dem sie Anstalten zur Ausreise treffen (DBG Art. 161 Abs. 4 Bst. a) — melde den Wegzug darum früh dem Steueramt. Kantons- und Gemeindesteuern regelt der Kanton. Für den Führerausweis im neuen Land gelten dessen Regeln; die dortige Behörde gibt Auskunft. Ob und wie die Post ins Ausland nachgesandt werden kann, sagt die Post.' },
-    step5LinkTax: 'Steuern ansehen',
-    step5LinkFuehrerausweis: 'Führerausweis',
-    step5LinkUmzug: 'Wer braucht meine neue Adresse? (Ablauf Umzug)',
-    step5LinkBriefe: 'Adressänderung als Brief',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    title: 'Partenza a l’exteriur',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    intro: { sie: 'Ina partenza da la Svizra metta en moviment bler a la giada: vischnanca, cassa da malsauns, AVS, cassa da pensiun, taglias. Betg tut sto vegnir fatg il medem di — e tschertas chaussas dependan da nua che Vus gis. Qua la survista, ina chaussa suenter l’autra.', du: 'Ina partenza da la Svizra metta en moviment bler a la giada: vischnanca, cassa da malsauns, AVS, cassa da pensiun, taglias. Betg tut sto vegnir fatg il medem di — e tschertas chaussas dependan da nua che ti vas. Qua la survista, ina chaussa suenter l’autra.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    abgrenzung: { sie: 'Vus restais en Svizra? Lura vala il decurs «Midada d’abitaziun».', du: 'Ti restas en Svizra? Lura vala il decurs «Midada d’abitaziun».' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    abgrenzungLink: 'Al decurs «Midada d’abitaziun»',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step1Title: '1 · S’annunziar giu tar la vischnanca',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step1Text: { sie: 'As annunziai giu tar Vossa vischnanca da domicil. Cun passaport svizzer fixescha il chantun il termin ed ils documents (RHG Art. 11). Dumandai tar la controlla dals abitants tge ch’ella dovra. Tar persunas cun naziunalitad svizra annunzia la vischnanca la partenza a l’exteriur al DFAE (ASG Art. 12 al. 4); en il nov pajais As annunziais Vus tar la represchentanza svizra cumpetenta (ASG Art. 11 al. 1, Art. 12 al. 2).', du: 'T’annunzia giu tar tia vischnanca da domicil. Cun passaport svizzer fixescha il chantun il termin ed ils documents (RHG Art. 11). Dumonda tar la controlla dals abitants tge ch’ella dovra. Tar persunas cun naziunalitad svizra annunzia la vischnanca la partenza a l’exteriur al DFAE (ASG Art. 12 al. 4); en il nov pajais t’annunzias ti tar la represchentanza svizra cumpetenta (ASG Art. 11 al. 1, Art. 12 al. 2).' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step1Ausweis: { sie: 'Controllai avant la partenza il passaport e la carta d’identitad. Tgi che abita a l’exteriur, dumonda in nov document d’identitad tar la represchentanza svizra, nua ch’el u ella è annunzià (VAwG Art. 6 al. 2).', du: 'Controllescha avant la partenza il passaport e la carta d’identitad. Tgi che abita a l’exteriur, dumonda in nov document d’identitad tar la represchentanza svizra, nua ch’el u ella è annunzià (VAwG Art. 6 al. 2).' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step1Bewilligung: { sie: 'Cun in document per persunas estras vala in termin da la Confederaziun: As annunziai giu il pli tard 14 dis avant la partenza (VZAE Art. 15). Cun l’annunzia da partenza scada Vossa permissiun (AIG Art. 61 al. 1 lit. a). Ina permissiun da domicil (C) po vegnir mantegnida sin dumonda fin a quatter onns (AIG Art. 61 al. 2); la dumonda sto esser tar l’uffizi da migraziun avant che sis mais èn passads (VZAE Art. 79 al. 2). Inoltrai ella il meglier avant la partenza.', du: 'Cun in document per persunas estras vala in termin da la Confederaziun: T’annunzia giu il pli tard 14 dis avant la partenza (VZAE Art. 15). Cun l’annunzia da partenza scada tia permissiun (AIG Art. 61 al. 1 lit. a). Ina permissiun da domicil (C) po vegnir mantegnida sin dumonda fin a quatter onns (AIG Art. 61 al. 2); la dumonda sto esser tar l’uffizi da migraziun avant che sis mais èn passads (VZAE Art. 79 al. 2). Inoltrescha ella il meglier avant la partenza.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    abmeldeHinweis: { sie: 'Cun in document per persunas estras As annunziais Vus giu il pli tard ils {date}, 14 dis avant la partenza (VZAE Art. 15). Cun passaport svizzer di la vischnanca fin cura.', du: 'Cun in document per persunas estras t’annunzias ti giu il pli tard ils {date}, 14 dis avant la partenza (VZAE Art. 15). Cun passaport svizzer di la vischnanca fin cura.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    abmeldeVorbei: { sie: 'Ils {date} èn passads. Cun in document per persunas estras dumandais Vus l’emprim tar l’uffizi da migraziun tge che vala ussa, ed As annunziais lura giu.', du: 'Ils {date} èn passads. Cun in document per persunas estras dumondas ti l’emprim tar l’uffizi da migraziun tge che vala ussa, ed t’annunzias lura giu.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step1Button: 'Termin «S’annunziar giu» en il chalender ({date})',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    abmeldeReminder: 'S’annunziar giu tar la vischnanca (cun in document per persunas estras 14 dis avant la partenza)',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step1LinkAusweis: 'Renovar il passaport u la carta d’identitad',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step1LinkTresor: 'Deponer la conferma da partenza',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step2Title: '2 · Cassa da malsauns: l’assicuranza da basa finescha cun il domicil',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step2Text: { sie: 'L’assicuranza da basa obligatorica è liada al domicil en Svizra (LAMal Art. 3 al. 1; KVV Art. 1 al. 1). Ella finescha, sche l’obligaziun d’assicuranza n’exista betg pli (LAMal Art. 5 al. 3) — ina disditga cun termin sco tar la midada da la cassa na dovri betg per quai. Per persunas estras cun ina permissiun finescha ella il di da la partenza annunziada a la vischnanca, il pli tard il di da la partenza effectiva (KVV Art. 7 al. 3). Annunziai la partenza en scrit a Vossa cassa da malsauns, il meglier cun la conferma da partenza da la vischnanca.', du: 'L’assicuranza da basa obligatorica è liada al domicil en Svizra (LAMal Art. 3 al. 1; KVV Art. 1 al. 1). Ella finescha, sche l’obligaziun d’assicuranza n’exista betg pli (LAMal Art. 5 al. 3) — ina disditga cun termin sco tar la midada da la cassa na dovri betg per quai. Per persunas estras cun ina permissiun finescha ella il di da la partenza annunziada a la vischnanca, il pli tard il di da la partenza effectiva (KVV Art. 7 al. 3). Annunzia la partenza en scrit a tia cassa da malsauns, il meglier cun la conferma da partenza da la vischnanca.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step2Warn: { sie: 'Excepziun impurtanta: tgi che abita en in stadi da l’UE, en Islanda, en Norvegia u en in stadi cun ina cunvegna correspundenta davart la segirezza sociala (per exempel il Reginam Unì), po restar suttamess a l’assicuranza svizra (KVV Art. 1 al. 2 lit. d, e ed ebis). Sche Vus gis en in da quests pajais, scleri quai cun Vossa cassa da malsauns, avant che Vus terminais insatge. Assicuranzas cumplementaras èn agens contracts — lur cundiziuns din co ch’ellas fineschan.', du: 'Excepziun impurtanta: tgi che abita en in stadi da l’UE, en Islanda, en Norvegia u en in stadi cun ina cunvegna correspundenta davart la segirezza sociala (per exempel il Reginam Unì), po restar suttamess a l’assicuranza svizra (KVV Art. 1 al. 2 lit. d, e ed ebis). Sche ti vas en in da quests pajais, sclerescha quai cun tia cassa da malsauns, avant che ti terminas insatge. Assicuranzas cumplementaras èn agens contracts — lur cundiziuns din co ch’ellas fineschan.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step2LinkKk: 'Guardar la cassa da malsauns',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step2LinkZusatz: 'Assicuranza cumplementara',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step3Title: '3 · AVS: cuntinuar facultativamain — mo sut cundiziuns',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step3Text: 'Cun il domicil (e senza gudogn en Svizra) finescha l’AVS obligatorica (LAVS Art. 1a al. 1 lit. a e b). Cuntinuar l’assicuranza pon per exempel persunas che lavuran a l’exteriur per in patrun cun sedia en Svizra e che vegnan pajadas dad el, sch’el è d’accord, sco er persunas che studegian senza activitad da gudogn fin la fin da l’onn, en il qual ellas cumpleschan 30 onns (LAVS Art. 1a al. 3). En l’assicuranza facultativa pon entrar mo persunas cun naziunalitad svizra u d’in stadi da l’UE/AELS, che na vivan betg en in stadi da l’UE/AELS e ch’eran directamain avant assicuradas obligatoricamain durant almain tschintg onns consecutivs (LAVS Art. 2 al. 1). La decleraziun d’adesiun va en scrit a la Cassa svizra da cumpensaziun, entaifer in onn a partir da la sortida da l’assicuranza obligatorica — suenter n’èsi betg pli pussaivel d’entrar (VFV Art. 2, Art. 8 al. 1). La contribuziun minimala per l’AVS e l’AI ensemen importa {min} francs per onn (AVS {ahv}, AI {iv} francs); latiers vegnan 5 % custs d’administraziun (LAVS Art. 2 al. 4 e 5, IVG Art. 3 al. 1bis, VFV Art. 13b e 18a, Ordinaziun dal DFI davart la tariffa maximala da las contribuziuns als custs d’administraziun en l’AVS, SR 831.143.41, Art. 1; imports per {jahr}).',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    fristLabel: { sie: 'Data da partenza (il di che Vus bandunais la Svizra resp. per il qual Vus As annunziais giu)', du: 'Data da partenza (il di che ti bandunas la Svizra resp. per il qual ti t’annunzias giu)' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    fristHinweis: { sie: 'Quai vala mo, sche Vus pudais entrar en l’assicuranza facultativa: cun naziunalitad svizra u d’in stadi da l’UE/AELS, betg tar ina partenza en in stadi da l’UE/AELS e suenter almain tschintg onns consecutivs d’assicuranza obligatorica directamain avant (LAVS Art. 2 al. 1). Lura duess la decleraziun d’adesiun esser il pli tard ils {date} tar la Cassa svizra da cumpensaziun (VFV Art. 8 al. 1). Quintà a partir da la partenza — sche Vossa assicuranza obligatorica finescha pli tard, è il termin effectiv pli lung. Pli baud n’è mai fauss.', du: 'Quai vala mo, sche ti pos entrar en l’assicuranza facultativa: cun naziunalitad svizra u d’in stadi da l’UE/AELS, betg tar ina partenza en in stadi da l’UE/AELS e suenter almain tschintg onns consecutivs d’assicuranza obligatorica directamain avant (LAVS Art. 2 al. 1). Lura duess la decleraziun d’adesiun esser il pli tard ils {date} tar la Cassa svizra da cumpensaziun (VFV Art. 8 al. 1). Quintà a partir da la partenza — sche tia assicuranza obligatorica finescha pli tard, è il termin effectiv pli lung. Pli baud n’è mai fauss.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    fristVorbei: { sie: 'Il termin d’in onn è passà ils {date}, quintà a partir da la partenza. Sche Vossa assicuranza obligatorica è finida pli tard, po el anc currer — dumandai immediat tar la Cassa svizra da cumpensaziun.', du: 'Il termin d’in onn è passà ils {date}, quintà a partir da la partenza. Sche tia assicuranza obligatorica è finida pli tard, po el anc currer — dumonda immediat tar la Cassa svizra da cumpensaziun.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    step3Button: 'Termin «AVS facultativa» en il chalender ({date})',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step3Done: 'Termin memorisà en il chalender.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step3CalendarLink: 'Guardar en il chalender',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    reminderTitle: 'AVS facultativa — decleraziun d’adesiun (termin d’1 onn)',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step3LinkVorsorge: 'AVS cun connex a l’exteriur',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step4Title: '4 · Cassa da pensiun e pitga 3a',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step4Text: { sie: 'Tgi che banduna la Svizra definitivamain, po pretender il pajament en daner blut da la prestaziun da sortida (FZG Art. 5 al. 1 lit. a). Sche Vus essas maridà u vivais en in partenadi registrà, dovri il consentiment en scrit da Vossa conjugala u Voss conjugal resp. da Vossa partenaria registrada u Voss partenari registrà (FZG Art. 5 al. 2). Sche Vus gis en in stadi da l’UE, en Islanda u en Norvegia ed essas là vinavant assicurà obligatoricamain per vegliadetgna, mort ed invaliditad — u sche Vus abitais en Liechtenstein —, na pudais Vus betg retrair la part obligatorica (avair da vegliadetgna tenor LPP) en daner blut (FZG Art. 25f al. 1). Communitgai a Vossa cassa da pensiun nua ch’ils daners duain ir; uschiglio transferescha ella els il pli baud suenter sis mais, il pli tard suenter dus onns a l’instituziun supplementara (Auffangeinrichtung) (FZG Art. 4 al. 2).', du: 'Tgi che banduna la Svizra definitivamain, po pretender il pajament en daner blut da la prestaziun da sortida (FZG Art. 5 al. 1 lit. a). Sche ti es maridà u vivas en in partenadi registrà, dovri il consentiment en scrit da tia conjugala u tes conjugal resp. da tia partenaria registrada u tes partenari registrà (FZG Art. 5 al. 2). Sche ti vas en in stadi da l’UE, en Islanda u en Norvegia ed es là vinavant assicurà obligatoricamain per vegliadetgna, mort ed invaliditad — u sche ti abitas en Liechtenstein —, na pos ti betg retrair la part obligatorica (avair da vegliadetgna tenor LPP) en daner blut (FZG Art. 25f al. 1). Communitgescha a tia cassa da pensiun nua ch’ils daners duain ir; uschiglio transferescha ella els il pli baud suenter sis mais, il pli tard suenter dus onns a l’instituziun supplementara (Auffangeinrichtung) (FZG Art. 4 al. 2).' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step4Saeule3a: { sie: 'La pitga 3a dastga vegnir pajada ora avant il temp, sch’ina instituziun da prevenziun fiss obligada tenor FZG Art. 5 da pajar ora en daner blut (BVV 3 Art. 3 al. 2 lit. d); persunas maridadas dovran era qua il consentiment en scrit (BVV 3 Art. 3 al. 6). Sche quai vala per Voss pajais da destinaziun, conferma Vossa fundaziun 3a.', du: 'La pitga 3a dastga vegnir pajada ora avant il temp, sch’ina instituziun da prevenziun fiss obligada tenor FZG Art. 5 da pajar ora en daner blut (BVV 3 Art. 3 al. 2 lit. d); persunas maridadas dovran era qua il consentiment en scrit (BVV 3 Art. 3 al. 6). Sche quai vala per tes pajais da destinaziun, conferma tia fundaziun 3a.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step4Steuer: { sie: 'Sche Vus abitais tar il pajament gia a l’exteriur, vegn ina taglia a la funtauna deducida dal chapital (DBG Art. 96; tar cassas da dretg public Art. 95), adina, era sch’i dat ina cunvegna da taxaziun dubla (QStV Art. 19 al. 1). La taglia federala directa sin quest chapital vegn restituida senza tschains, sche Vus inoltrais entaifer trais onns dapi il pajament ina dumonda tar l’autoritad chantunala da taglia ed agiuntais ina conferma da l’autoritad da taglia da Voss nov stadi da domicil (QStV Art. 19 al. 2). Premissa è che la Svizra haja ina cunvegna da taxaziun dubla cun Voss nov stadi da domicil e che Vus sajas domicilià là en il senn da questa cunvegna (QStV Art. 19 al. 2 lit. b). Per la taglia chantunala e communala vala il dretg chantunal — dumandai là. As laschai cussegliar avant che retrair il chapital.', du: 'Sche ti abitas tar il pajament gia a l’exteriur, vegn ina taglia a la funtauna deducida dal chapital (DBG Art. 96; tar cassas da dretg public Art. 95), adina, era sch’i dat ina cunvegna da taxaziun dubla (QStV Art. 19 al. 1). La taglia federala directa sin quest chapital vegn restituida senza tschains, sche ti inoltreschas entaifer trais onns dapi il pajament ina dumonda tar l’autoritad chantunala da taglia ed agiuntas ina conferma da l’autoritad da taglia da tes nov stadi da domicil (QStV Art. 19 al. 2). Premissa è che la Svizra haja ina cunvegna da taxaziun dubla cun tes nov stadi da domicil e che ti sajas domicilià là en il senn da questa cunvegna (QStV Art. 19 al. 2 lit. b). Per la taglia chantunala e communala vala il dretg chantunal — dumonda là. Ta lascha cussegliar avant che retrair il chapital.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    fristRueckLabel: 'Chapital pajà ora ils (stat sin il rendaquint da la cassa u da la fundaziun)',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    fristRueckHinweis: { sie: 'Mo cun ina cunvegna da taxaziun dubla: dumonda da restituziun (taglia federala directa) il pli tard ils {date} tar l’autoritad chantunala da taglia (QStV Art. 19 al. 2). Agiuntai la conferma da Voss stadi da domicil. Per la taglia chantunala e communala po valair in auter termin.', du: 'Mo cun ina cunvegna da taxaziun dubla: dumonda da restituziun (taglia federala directa) il pli tard ils {date} tar l’autoritad chantunala da taglia (QStV Art. 19 al. 2). Agiunta la conferma da tes stadi da domicil. Per la taglia chantunala e communala po valair in auter termin.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    fristRueckVorbei: { sie: 'Ils trais onns èn passads ils {date}. Dumandai tuttina tar l’autoritad chantunala da taglia tge ch’è anc pussaivel.', du: 'Ils trais onns èn passads ils {date}. Dumonda tuttina tar l’autoritad chantunala da taglia tge ch’è anc pussaivel.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    step4Button: 'Termin «Pretender enavos la taglia a la funtauna» en il chalender ({date})',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step4Done: 'Termin memorisà en il chalender.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step4CalendarLink: 'Guardar en il chalender',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    reminderRueckTitle: 'Taglia a la funtauna sin chapital da prevenziun — dumandar la restituziun (3 onns)',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step4LinkVorsorge: 'Liber passadi ed AVS en il calculatur da prevenziun',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step4LinkTresor: 'Deponer ils documents da la cassa da pensiun',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step5Title: '5 · Taglias, permess da manar, posta',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step5Text: { sie: 'L’obligaziun da pajar taglias en Svizra finescha cun la partenza (DBG Art. 8 al. 2); per bains immobigliars, interpresas u lieus da manaschi en Svizra resta ella (DBG Art. 4 al. 1). Taxada vegn l’entrada fin a quel mument; la tariffa sa drizza tenor l’entrada quintada sin dudesch mais (DBG Art. 40 al. 3). Per persunas taglientas che vulan bandunar la Svizra per adina, scada la taglia gia il di ch’ellas fan preparativas per la partenza (DBG Art. 161 al. 4 lit. a) — annunziai perquai la partenza baud a l’uffizi da taglia. Las taglias chantunalas e communalas regla il chantun. Per il permess da manar en il nov pajais valan las reglas da quel; l’autoritad da là dat infurmaziuns. Sche e co che la posta po vegnir tramessa suenter a l’exteriur, di la Posta.', du: 'L’obligaziun da pajar taglias en Svizra finescha cun la partenza (DBG Art. 8 al. 2); per bains immobigliars, interpresas u lieus da manaschi en Svizra resta ella (DBG Art. 4 al. 1). Taxada vegn l’entrada fin a quel mument; la tariffa sa drizza tenor l’entrada quintada sin dudesch mais (DBG Art. 40 al. 3). Per persunas taglientas che vulan bandunar la Svizra per adina, scada la taglia gia il di ch’ellas fan preparativas per la partenza (DBG Art. 161 al. 4 lit. a) — annunzia perquai la partenza baud a l’uffizi da taglia. Las taglias chantunalas e communalas regla il chantun. Per il permess da manar en il nov pajais valan las reglas da quel; l’autoritad da là dat infurmaziuns. Sche e co che la posta po vegnir tramessa suenter a l’exteriur, di la Posta.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step5LinkTax: 'Guardar las taglias',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step5LinkFuehrerausweis: 'Permess da manar',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step5LinkUmzug: 'Tgi dovra mia nova adressa? (decurs «Midada d’abitaziun»)',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step5LinkBriefe: 'Midada d’adressa sco brev',
     // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
-    footerNote: { sie: "Quai è orientaziun, betg cussegl giuridic. Wohin Sie ziehen, entscheidet über vieles — besonders EU/EFTA oder nicht. Dies ist Orientierung, keine Rechtsberatung und keine Steuer- oder Vorsorgeberatung; verbindlich sind Gemeinde, Krankenkasse, Schweizerische Ausgleichskasse, Pensionskasse und Steueramt. Kantonale Regeln unterscheiden sich.", du: "Quai è orientaziun, betg cussegl giuridic. Wohin du ziehst, entscheidet über vieles — besonders EU/EFTA oder nicht. Dies ist Orientierung, keine Rechtsberatung und keine Steuer- oder Vorsorgeberatung; verbindlich sind Gemeinde, Krankenkasse, Schweizerische Ausgleichskasse, Pensionskasse und Steueramt. Kantonale Regeln unterscheiden sich." },
-    quelle: 'Quellen: [[RHG Art. 11|https://www.fedlex.admin.ch/eli/cc/2006/619/de#art_11]], [[KVG Art. 5|https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de#art_5]], [[KVV Art. 7|https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de#art_7]], [[AHVG Art. 2|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de#art_2]], [[VFV Art. 8|https://www.fedlex.admin.ch/eli/cc/1961/419_429_439/de#art_8]], [[FZG Art. 5|https://www.fedlex.admin.ch/eli/cc/1994/2386_2386_2386/de#art_5]], [[FZG Art. 25f|https://www.fedlex.admin.ch/eli/cc/1994/2386_2386_2386/de#art_25_f]], [[QStV Art. 19|https://www.fedlex.admin.ch/eli/cc/2018/274/de#art_19]], [[DBG Art. 8|https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de#art_8]], [[VZAE Art. 15|https://www.fedlex.admin.ch/eli/cc/2007/759/de#art_15]], [[AIG Art. 61|https://www.fedlex.admin.ch/eli/cc/2007/758/de#art_61]] (geprüft im November 2026).',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    footerNote: { sie: 'Nua che Vus gis, decida davart bler — cunzunt sche quai è l’UE/AELS u betg. Quai è orientaziun, betg cussegl giuridic e nagina cussegliaziun da taglia u da prevenziun; liantas èn las infurmaziuns da la vischnanca, da la cassa da malsauns, da la Cassa svizra da cumpensaziun, da la cassa da pensiun e da l’uffizi da taglia. Las reglas chantunalas èn differentas.', du: 'Nua che ti vas, decida davart bler — cunzunt sche quai è l’UE/AELS u betg. Quai è orientaziun, betg cussegl giuridic e nagina cussegliaziun da taglia u da prevenziun; liantas èn las infurmaziuns da la vischnanca, da la cassa da malsauns, da la Cassa svizra da cumpensaziun, da la cassa da pensiun e da l’uffizi da taglia. Las reglas chantunalas èn differentas.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    quelle: 'Funtaunas: [[RHG Art. 11|https://www.fedlex.admin.ch/eli/cc/2006/619/de#art_11]], [[LAMal Art. 5|https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de#art_5]], [[KVV Art. 7|https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de#art_7]], [[LAVS Art. 2|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de#art_2]], [[VFV Art. 8|https://www.fedlex.admin.ch/eli/cc/1961/419_429_439/de#art_8]], [[FZG Art. 5|https://www.fedlex.admin.ch/eli/cc/1994/2386_2386_2386/de#art_5]], [[FZG Art. 25f|https://www.fedlex.admin.ch/eli/cc/1994/2386_2386_2386/de#art_25_f]], [[QStV Art. 19|https://www.fedlex.admin.ch/eli/cc/2018/274/de#art_19]], [[DBG Art. 8|https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de#art_8]], [[VZAE Art. 15|https://www.fedlex.admin.ch/eli/cc/2007/759/de#art_15]], [[AIG Art. 61|https://www.fedlex.admin.ch/eli/cc/2007/758/de#art_61]] (verifitgà en november 2026).',
   },
   // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
   ausweis: {
-    title: 'Pass oder Identitätskarte erneuern',
-    intro: { sie: 'Pass und Identitätskarte laufen ab — und manchmal gehen sie verloren. Beides ist gut geregelt. Hier der Überblick: wann erneuern, wo beantragen, was es kostet und was bei Verlust zu tun ist. Er gilt für Schweizer Staatsangehörige (AwG Art. 1 Abs. 1); einen Ausländerausweis verlängern Sie über den Ablauf «Bewilligung».', du: 'Pass und Identitätskarte laufen ab — und manchmal gehen sie verloren. Beides ist gut geregelt. Hier der Überblick: wann erneuern, wo beantragen, was es kostet und was bei Verlust zu tun ist. Er gilt für Schweizer Staatsangehörige (AwG Art. 1 Abs. 1); einen Ausländerausweis verlängerst du über den Ablauf «Bewilligung».' },
-    introLinkBewilligung: 'Ausländerausweis: Bewilligung verlängern',
-    step1Title: '2 · Wie lange gilt mein Ausweis?',
-    step1Text: { sie: 'Das Ablaufdatum steht auf dem Ausweis (AwG Art. 2 Abs. 1 Bst. l). Pass und Identitätskarte gelten 10 Jahre, wenn Sie beim Antrag 18 oder älter sind, sonst 5 Jahre (VAwG Art. 5 Abs. 1). Verlängern lässt sich ein Ausweis in der Regel nicht — es braucht einen neuen (VAwG Art. 5 Abs. 4). Manche Länder verlangen, dass ein Ausweis über das Reiseende hinaus gilt; das sagt das Zielland.', du: 'Das Ablaufdatum steht auf dem Ausweis (AwG Art. 2 Abs. 1 Bst. l). Pass und Identitätskarte gelten 10 Jahre, wenn du beim Antrag 18 oder älter bist, sonst 5 Jahre (VAwG Art. 5 Abs. 1). Verlängern lässt sich ein Ausweis in der Regel nicht — es braucht einen neuen (VAwG Art. 5 Abs. 4). Manche Länder verlangen, dass ein Ausweis über das Reiseende hinaus gilt; das sagt das Zielland.' },
-    step1LinkTresor: 'Ausweis im Dokumenten-Tresor ablegen',
-    step2Title: '3 · Wo und wie beantragen',
-    step2Text: { sie: 'Den Antrag stellen Sie persönlich bei der Stelle, die Ihr Wohnsitzkanton bezeichnet — im Ausland bei der Schweizer Vertretung, bei der Sie angemeldet sind (AwG Art. 5 Abs. 1; VAwG Art. 6). Ihre Daten können Sie vorher online oder per Telefon übermitteln (VAwG Art. 9 Abs. 1). Eine Identitätskarte ohne Chip nehmen je nach Kanton auch die Wohngemeinden entgegen (VAwG Art. 14d Abs. 1). Den alten Ausweis geben Sie dort ab; er wird ungültig gemacht und kann Ihnen auf Wunsch bleiben (VAwG Art. 25 Abs. 1 und 3).', du: 'Den Antrag stellst du persönlich bei der Stelle, die dein Wohnsitzkanton bezeichnet — im Ausland bei der Schweizer Vertretung, bei der du angemeldet bist (AwG Art. 5 Abs. 1; VAwG Art. 6). Deine Daten kannst du vorher online oder per Telefon übermitteln (VAwG Art. 9 Abs. 1). Eine Identitätskarte ohne Chip nehmen je nach Kanton auch die Wohngemeinden entgegen (VAwG Art. 14d Abs. 1). Den alten Ausweis gibst du dort ab; er wird ungültig gemacht und kann dir auf Wunsch bleiben (VAwG Art. 25 Abs. 1 und 3).' },
-    step3Title: '4 · Vor Ort: Fingerabdrücke, Kinder',
-    step3Text: 'Für den Pass und die Identitätskarte mit Chip werden zwei Fingerabdrücke erfasst, bei Kindern unter 12 Jahren nicht; für die Identitätskarte ohne Chip keine (VAwG Art. 13 Abs. 2 und 3). Für Kinder und Jugendliche unter 18 und für Personen unter umfassender Beistandschaft braucht es die schriftliche Einwilligung der gesetzlichen Vertretung (AwG Art. 5 Abs. 1). Haben beide Eltern die elterliche Sorge, genügt die Unterschrift eines Elternteils — ausser die Zustimmung des anderen ist nicht ohne weiteres anzunehmen (VAwG Art. 11).',
-    step4Title: '5 · Was es kostet und wann er kommt',
-    step4Text: { sie: 'Die Gebühren (VAwG Anhang 2, Stand November 2026): ab 18 Jahren Identitätskarte 65, Pass 140, beide zusammen 148 Franken; unter 18 Jahren 30, 60 und 68 Franken; Notpass 100 Franken. Dazu kommen Auslagen wie Porto (VAwG Art. 49). Bezahlt wird bei der Vorsprache (VAwG Art. 50 Abs. 1). Nach der Genehmigung kommt der Ausweis im Inland innert 10, im Ausland innert 30 Arbeitstagen (VAwG Art. 52 Abs. 2). Prüfen Sie ihn sofort auf Fehler (VAwG Art. 27a Abs. 1): Ein fehlerhafter oder beschädigter Ausweis wird kostenlos ersetzt, wenn Sie den Mangel innert 30 Arbeitstagen nach Empfang melden (VAwG Art. 52 Abs. 1).', du: 'Die Gebühren (VAwG Anhang 2, Stand November 2026): ab 18 Jahren Identitätskarte 65, Pass 140, beide zusammen 148 Franken; unter 18 Jahren 30, 60 und 68 Franken; Notpass 100 Franken. Dazu kommen Auslagen wie Porto (VAwG Art. 49). Bezahlt wird bei der Vorsprache (VAwG Art. 50 Abs. 1). Nach der Genehmigung kommt der Ausweis im Inland innert 10, im Ausland innert 30 Arbeitstagen (VAwG Art. 52 Abs. 2). Prüf ihn sofort auf Fehler (VAwG Art. 27a Abs. 1): Ein fehlerhafter oder beschädigter Ausweis wird kostenlos ersetzt, wenn du den Mangel innert 30 Arbeitstagen nach Empfang meldest (VAwG Art. 52 Abs. 1).' },
-    step4Dringend: { sie: 'Eilt es, stellt die kantonale Passstelle in dringenden Fällen einen Notpass aus, höchstens für 12 Monate (VAwG Art. 3, 5 Abs. 2, 7). Nicht alle Staaten anerkennen ihn — fragen Sie beim Zielland nach.', du: 'Eilt es, stellt die kantonale Passstelle in dringenden Fällen einen Notpass aus, höchstens für 12 Monate (VAwG Art. 3, 5 Abs. 2, 7). Nicht alle Staaten anerkennen ihn — frag beim Zielland nach.' },
-    fristLabel: 'Ausweis erhalten am',
-    fristHinweis: { sie: 'Melden Sie Mängel spätestens am {date}, dann ist die Frist sicher gewahrt. Das Gesetz gibt 30 Arbeitstage (VAwG Art. 52 Abs. 1) — wir rechnen vorsichtig mit Kalendertagen, die echte Frist ist länger.', du: 'Melde Mängel spätestens am {date}, dann ist die Frist sicher gewahrt. Das Gesetz gibt 30 Arbeitstage (VAwG Art. 52 Abs. 1) — wir rechnen vorsichtig mit Kalendertagen, die echte Frist ist länger.' },
-    fristVorbei: { sie: 'Die vorsichtig gerechneten 30 Tage waren am {date} vorbei. Die gesetzlichen 30 Arbeitstage können noch laufen — melden Sie den Mangel sofort der ausstellenden Stelle.', du: 'Die vorsichtig gerechneten 30 Tage waren am {date} vorbei. Die gesetzlichen 30 Arbeitstage können noch laufen — melde den Mangel sofort der ausstellenden Stelle.' },
-    step4Button: 'Termin «Ausweis auf Fehler prüfen» en il chalender ({date})',
-    step4Done: 'Frist im Kalender gespeichert.',
-    step4CalendarLink: 'Im Kalender ansehen',
-    reminderTitle: 'Neuer Ausweis — auf Fehler prüfen und Mängel melden',
-    step5Title: '1 · Verloren oder gestohlen',
-    step5Text: { sie: 'Melden Sie den Verlust sofort der örtlichen Polizei (AwG Art. 8; VAwG Art. 23 Abs. 1). Für einen Ersatz brauchen Sie die Verlustanzeige der Polizei (VAwG Art. 23 Abs. 4). Ein verlorener Ausweis ist ungültig — auch wenn er wieder auftaucht, dürfen Sie ihn nicht mehr benutzen; geben Sie ihn einer ausstellenden Behörde ab (VAwG Art. 24). Im Ausland melden Sie den Verlust der lokalen Polizei; wer dort wohnt, zusätzlich der Schweizer Vertretung; wer nur reist und keinen Ersatz beantragt, nach der Rückkehr auch einer Schweizer Polizeistelle (VAwG Art. 23 Abs. 2 und 3). Gehen drei oder mehr Ausweise derselben Art innert 5 Jahren verloren, gilt der neue nur 2 Jahre — ausser, es wird glaubhaft gemacht, dass die Ausweise sorgfältig behandelt wurden (VAwG Art. 5 Abs. 3).', du: 'Melde den Verlust sofort der örtlichen Polizei (AwG Art. 8; VAwG Art. 23 Abs. 1). Für einen Ersatz brauchst du die Verlustanzeige der Polizei (VAwG Art. 23 Abs. 4). Ein verlorener Ausweis ist ungültig — auch wenn er wieder auftaucht, darfst du ihn nicht mehr benutzen; gib ihn einer ausstellenden Behörde ab (VAwG Art. 24). Im Ausland meldest du den Verlust der lokalen Polizei; wer dort wohnt, zusätzlich der Schweizer Vertretung; wer nur reist und keinen Ersatz beantragt, nach der Rückkehr auch einer Schweizer Polizeistelle (VAwG Art. 23 Abs. 2 und 3). Gehen drei oder mehr Ausweise derselben Art innert 5 Jahren verloren, gilt der neue nur 2 Jahre — ausser, es wird glaubhaft gemacht, dass die Ausweise sorgfältig behandelt wurden (VAwG Art. 5 Abs. 3).' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    title: 'Renovar il passaport u la carta d’identitad',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    intro: { sie: 'Passaport e carta d’identitad scadan — e mintgatant van els a perder. Omadus cas èn bain reglads. Qua la survista: cura renovar, nua dumandar, quant ch’i custa e tge far en cas da perdita. Ella vala per persunas cun naziunalitad svizra (AwG Art. 1 al. 1); in document per persunas estras renovais Vus cun il decurs «Renovar l’autorisaziun».', du: 'Passaport e carta d’identitad scadan — e mintgatant van els a perder. Omadus cas èn bain reglads. Qua la survista: cura renovar, nua dumandar, quant ch’i custa e tge far en cas da perdita. Ella vala per persunas cun naziunalitad svizra (AwG Art. 1 al. 1); in document per persunas estras renovas ti cun il decurs «Renovar l’autorisaziun».' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    introLinkBewilligung: 'Document per persunas estras: renovar la permissiun',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step1Title: '2 · Quant ditg vala mes document d’identitad?',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step1Text: { sie: 'La data da scadenza stat sin il document d’identitad (AwG Art. 2 al. 1 lit. l). Passaport e carta d’identitad valan 10 onns, sche Vus avais tar la dumonda 18 onns u dapli, uschiglio 5 onns (VAwG Art. 5 al. 1). Prolungar in document d’identitad na van ins per regla betg — i dovra in nov (VAwG Art. 5 al. 4). Tscherts pajais pretendan ch’in document d’identitad valia sur la fin dal viadi or; quai di il pajais da destinaziun.', du: 'La data da scadenza stat sin il document d’identitad (AwG Art. 2 al. 1 lit. l). Passaport e carta d’identitad valan 10 onns, sche ti has tar la dumonda 18 onns u dapli, uschiglio 5 onns (VAwG Art. 5 al. 1). Prolungar in document d’identitad na van ins per regla betg — i dovra in nov (VAwG Art. 5 al. 4). Tscherts pajais pretendan ch’in document d’identitad valia sur la fin dal viadi or; quai di il pajais da destinaziun.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    step1LinkTresor: 'Deponer il document d’identitad en la deposita da documents',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step2Title: '3 · Nua e co dumandar',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step2Text: { sie: 'La dumonda faschais Vus persunalmain tar il post che Voss chantun da domicil designescha — a l’exteriur tar la represchentanza svizra, nua che Vus essas annunzià (AwG Art. 5 al. 1; VAwG Art. 6). Vossas datas pudais Vus transmetter ordavant online u per telefon (VAwG Art. 9 al. 1). Dumondas per ina carta d’identitad senza chip prendan tenor chantun era encunter las vischnancas da domicil (VAwG Art. 14d al. 1). Il vegl document d’identitad dais Vus giu là; el vegn fatg nunvalaivel e po sin giavisch restar tar Vus (VAwG Art. 25 al. 1 e 3).', du: 'La dumonda fas ti persunalmain tar il post che tes chantun da domicil designescha — a l’exteriur tar la represchentanza svizra, nua che ti es annunzià (AwG Art. 5 al. 1; VAwG Art. 6). Tias datas pos ti transmetter ordavant online u per telefon (VAwG Art. 9 al. 1). Dumondas per ina carta d’identitad senza chip prendan tenor chantun era encunter las vischnancas da domicil (VAwG Art. 14d al. 1). Il vegl document d’identitad das ti giu là; el vegn fatg nunvalaivel e po sin giavisch restar tar tai (VAwG Art. 25 al. 1 e 3).' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step3Title: '4 · Al lieu: improntas dals dets, uffants',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step3Text: 'Per il passaport e la carta d’identitad cun chip vegnan registradas duas improntas dals dets, tar uffants sut 12 onns betg; per la carta d’identitad senza chip naginas (VAwG Art. 13 al. 2 e 3). Per uffants e giuvenils sut 18 onns e per persunas sut curatella cumplessiva dovri il consentiment en scrit da la represchentanza legala (AwG Art. 5 al. 1). Sche omadus geniturs han la tgira genituriala, basta la suttascripziun d’in genitur — auter che sch’ins na po betg senz’auter partir dal consentiment da l’auter (VAwG Art. 11).',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step4Title: '5 · Quant ch’el custa e cura ch’el arriva',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step4Text: { sie: 'Las taxas (VAwG agiunta 2, stadi november 2026): a partir da 18 onns carta d’identitad 65, passaport 140, omadus ensemen 148 francs; sut 18 onns 30, 60 e 68 francs; passaport provisoric 100 francs. Latiers vegnan expensas sco il porto (VAwG Art. 49). Pajà vegn tar la visita al post (VAwG Art. 50 al. 1). Suenter l’approvaziun arriva il document en Svizra entaifer 10, a l’exteriur entaifer 30 dis da lavur (VAwG Art. 52 al. 2). Controllai immediat sch’el ha sbagls (VAwG Art. 27a al. 1): in document cun sbagls u donnegià vegn remplazzà gratuitamain, sche Vus annunziais la mancanza entaifer 30 dis da lavur suenter la retschavida (VAwG Art. 52 al. 1).', du: 'Las taxas (VAwG agiunta 2, stadi november 2026): a partir da 18 onns carta d’identitad 65, passaport 140, omadus ensemen 148 francs; sut 18 onns 30, 60 e 68 francs; passaport provisoric 100 francs. Latiers vegnan expensas sco il porto (VAwG Art. 49). Pajà vegn tar la visita al post (VAwG Art. 50 al. 1). Suenter l’approvaziun arriva il document en Svizra entaifer 10, a l’exteriur entaifer 30 dis da lavur (VAwG Art. 52 al. 2). Controllescha immediat sch’el ha sbagls (VAwG Art. 27a al. 1): in document cun sbagls u donnegià vegn remplazzà gratuitamain, sche ti annunzias la mancanza entaifer 30 dis da lavur suenter la retschavida (VAwG Art. 52 al. 1).' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step4Dringend: { sie: 'Sch’i prescha, emetta il post chantunal da passaports en cas urgents in passaport provisoric, per maximalmain 12 mais (VAwG Art. 3, 5 al. 2, 7). Betg tut ils stadis al renconuschan — dumandai tar il pajais da destinaziun.', du: 'Sch’i prescha, emetta il post chantunal da passaports en cas urgents in passaport provisoric, per maximalmain 12 mais (VAwG Art. 3, 5 al. 2, 7). Betg tut ils stadis al renconuschan — dumonda tar il pajais da destinaziun.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    fristLabel: 'Document d’identitad retschavì ils',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    fristHinweis: { sie: 'Annunziai mancanzas il pli tard ils {date}, lura è il termin segiramain observà. La lescha dat 30 dis da lavur (VAwG Art. 52 al. 1) — nus quintain precautamain cun dis da chalender, il termin effectiv è pli lung.', du: 'Annunzia mancanzas il pli tard ils {date}, lura è il termin segiramain observà. La lescha dat 30 dis da lavur (VAwG Art. 52 al. 1) — nus quintain precautamain cun dis da chalender, il termin effectiv è pli lung.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    fristVorbei: { sie: 'Ils 30 dis quintads precautamain èn passads ils {date}. Ils 30 dis da lavur tenor lescha pon anc currer — annunziai la mancanza immediat al post che ha emess il document.', du: 'Ils 30 dis quintads precautamain èn passads ils {date}. Ils 30 dis da lavur tenor lescha pon anc currer — annunzia la mancanza immediat al post che ha emess il document.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    step4Button: 'Termin «Controllar il document d’identitad» en il chalender ({date})',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step4Done: 'Termin memorisà en il chalender.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step4CalendarLink: 'Guardar en il chalender',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    reminderTitle: 'Nov document d’identitad — controllar sch’el ha sbagls ed annunziar mancanzas',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step5Title: '1 · Pers u engulà',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step5Text: { sie: 'Annunziai la perdita immediat a la polizia locala (AwG Art. 8; VAwG Art. 23 al. 1). Per in remplazzament duvrais Vus l’annunzia da perdita da la polizia (VAwG Art. 23 al. 4). In document d’identitad pers è nunvalaivel — era sch’el cumpara puspè, na dastgais Vus betg pli duvrar el; dai el giu ad in’autoritad che emetta documents (VAwG Art. 24). A l’exteriur annunziais Vus la perdita a la polizia locala; tgi che abita là, era a la represchentanza svizra; tgi che viagia mo e na dumonda nagin remplazzament, suenter il return era ad in post da polizia svizzer (VAwG Art. 23 al. 2 e 3). Sche trais u dapli documents d’identitad dal medem tip van a perder entaifer 5 onns, vala il nov mo 2 onns — auter che sch’i vegn fatg vardaivel ch’ils documents èn vegnids tractads cun quità (VAwG Art. 5 al. 3).', du: 'Annunzia la perdita immediat a la polizia locala (AwG Art. 8; VAwG Art. 23 al. 1). Per in remplazzament dovras ti l’annunzia da perdita da la polizia (VAwG Art. 23 al. 4). In document d’identitad pers è nunvalaivel — era sch’el cumpara puspè, na dastgas ti betg pli duvrar el; da el giu ad in’autoritad che emetta documents (VAwG Art. 24). A l’exteriur annunzias ti la perdita a la polizia locala; tgi che abita là, era a la represchentanza svizra; tgi che viagia mo e na dumonda nagin remplazzament, suenter il return era ad in post da polizia svizzer (VAwG Art. 23 al. 2 e 3). Sche trais u dapli documents d’identitad dal medem tip van a perder entaifer 5 onns, vala il nov mo 2 onns — auter che sch’i vegn fatg vardaivel ch’ils documents èn vegnids tractads cun quità (VAwG Art. 5 al. 3).' },
     // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
-    step5Tipp: { sie: "Eine Kopie der Personalienseite in der Dokumentenablage hilft, der Polizei die Ausweisnummer zu nennen.", du: "Eine Kopie der Personalienseite in der Dokumentenablage hilft dir, der Polizei die Ausweisnummer zu nennen." },
-    step5LinkTresor: 'Kopie im Tresor ablegen',
-    step5LinkFuehrerausweis: 'Führerausweis verloren?',
-    step5LinkWegzug: 'Ins Ausland ziehen',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step5Tipp: { sie: 'Ina copia da la pagina cun las datas persunalas en la deposita da documents gida da numnar a la polizia il numer dal document.', du: 'Ina copia da la pagina cun las datas persunalas en la deposita da documents ta gida da numnar a la polizia il numer dal document.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    step5LinkTresor: 'Deponer la copia en la deposita da documents',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step5LinkFuehrerausweis: 'Pers il permess da manar?',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step5LinkWegzug: 'Ir a viver a l’exteriur',
     // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
-    footerNote: "Quai è orientaziun, betg cussegl giuridic. Abläufe, Termine und Fotoregeln unterscheiden sich je nach Kanton; verbindlich ist die kantonale Passstelle bzw. die Schweizer Vertretung. Dies ist Orientierung, keine Rechtsberatung.",
-    quelle: 'Quellen: [[AwG Art. 5|https://www.fedlex.admin.ch/eli/cc/2002/441/de#art_5]], [[AwG Art. 8|https://www.fedlex.admin.ch/eli/cc/2002/441/de#art_8]], [[VAwG Art. 5|https://www.fedlex.admin.ch/eli/cc/2002/468/de#art_5]], [[VAwG Art. 6|https://www.fedlex.admin.ch/eli/cc/2002/468/de#art_6]], [[VAwG Art. 13|https://www.fedlex.admin.ch/eli/cc/2002/468/de#art_13]], [[VAwG Art. 23|https://www.fedlex.admin.ch/eli/cc/2002/468/de#art_23]], [[VAwG Art. 24|https://www.fedlex.admin.ch/eli/cc/2002/468/de#art_24]], [[VAwG Art. 52|https://www.fedlex.admin.ch/eli/cc/2002/468/de#art_52]] (geprüft im November 2026).',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    footerNote: 'Proceduras, termins e reglas per las fotografias èn differents tenor chantun; liantas èn las infurmaziuns dal post chantunal da passaports resp. da la represchentanza svizra. Quai è orientaziun, betg cussegl giuridic.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    quelle: 'Funtaunas: [[AwG Art. 5|https://www.fedlex.admin.ch/eli/cc/2002/441/de#art_5]], [[AwG Art. 8|https://www.fedlex.admin.ch/eli/cc/2002/441/de#art_8]], [[VAwG Art. 5|https://www.fedlex.admin.ch/eli/cc/2002/468/de#art_5]], [[VAwG Art. 6|https://www.fedlex.admin.ch/eli/cc/2002/468/de#art_6]], [[VAwG Art. 13|https://www.fedlex.admin.ch/eli/cc/2002/468/de#art_13]], [[VAwG Art. 23|https://www.fedlex.admin.ch/eli/cc/2002/468/de#art_23]], [[VAwG Art. 24|https://www.fedlex.admin.ch/eli/cc/2002/468/de#art_24]], [[VAwG Art. 52|https://www.fedlex.admin.ch/eli/cc/2002/468/de#art_52]] (verifitgà en november 2026).',
   },
   // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
   betreibungsAuszug: {
@@ -2766,7 +2994,8 @@ export default {
     finanzen: { sie: 'Vossas finanzas prendan furma.', du: 'Tias finanzas prendan furma.' },
     versicherungen: { sie: 'Vossa protecziun daventa visibla.', du: 'Tia protecziun daventa visibla.' },
     ausbildung: { sie: 'Voss percurs professiunal è registrà.', du: 'Tes percurs professiunal è registrà.' },
-    behoerden: { sie: 'Voss documents uffizials èn pronts.', du: 'Tes documents uffizials èn pronts.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    behoerden: { sie: 'Vossas indicaziuns per las autoritads èn prontas.', du: 'Tias indicaziuns per las autoritads èn prontas.' },
     notfall: { sie: "Voss plan d'urgenza prenda furma.", du: "Tes plan d'urgenza prenda furma." },
   },
 
@@ -6114,19 +6343,26 @@ export default {
   expiryHints: {
     idCard: 'Legitimaziun: 10 onns valida (< 18: 5 onns)',
     // TODO(rm): provisorisch — deutscher Rückfall nach Fachkorrektur, rm-Fassung fehlt (25.09.2026)
-    betreibung: 'Betreibungsauszug: keine gesetzliche Gültigkeitsdauer — massgebend ist das Ausstellungsdatum',
-    lease: 'Contract da locaziun: Illimitadamain',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    betreibung: 'Extract da scussiun: nagina durada da validitad legala — decisiva è la data d’emissiun',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    lease: 'Contract da locaziun: illimità',
     insurance: "Polizza d'assicuranza: controllar annualmain",
     // TODO(rm): provisorisch — deutscher Rückfall nach Fachkorrektur, rm-Fassung fehlt (25.09.2026)
-    ikExtract: 'IK-Auszug: keine gesetzliche Gültigkeitsdauer — massgebend ist das Ausstellungsdatum',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    ikExtract: 'Extract dal conto individual (CI): nagina durada da validitad legala — decisiva è la data d’emissiun',
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-    paySlip: 'Lohnzettel: keine gesetzliche Gültigkeitsdauer — massgebend ist der Monat, den er belegt',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    paySlip: 'Attest da salari: nagina durada da validitad legala — decisiv è il mais ch’el cumprova',
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-    bankStatement: 'Kontoauszug: keine gesetzliche Gültigkeitsdauer — massgebend ist der Zeitraum, den er belegt',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    bankStatement: 'Extract da conto: nagina durada da validitad legala — decisiva è la perioda ch’el cumprova',
     passport: 'Passaport: 10 onns valid (< 18: 5 onns)',
-    diploma: 'Diploma: Illimitadamain',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    diploma: 'Diplom: illimità',
     // TODO(rm): provisorisch — deutscher Rückfall nach Fachkorrektur, rm-Fassung fehlt (25.09.2026)
-    kkCard: "Krankenkassenkarte: das Ablaufdatum steht auf der Karte",
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    kkCard: 'Carta da la cassa da malsauns: la data da scadenza stat sin la carta',
     unknown: 'Durada da validitad nunenconuschenta',
   },
 
@@ -9138,12 +9374,18 @@ export default {
     gruppe: {
       erwachsen: 'Daventar creschì',
     },
-    intro: 'Chaque domaine de la vie est un équipement dans le sac à dos. Déballez, ouvrez un objet — à l’intérieur se trouvent les chemins de la vie. Un chemin mène à son parcours guidé.',
-    ctaSub: 'Les événements de la vie comme équipement — déballer, regarder à l’intérieur.',
-    unpack: 'Déballer',
-    pack: 'Remballer',
-    wege: '{n} chemins',
-    wegeOne: '1 chemin',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    intro: { sie: 'Mintga champ da la vita è in toc d’equipament en il satgados. Prendai ora las chaussas, avri in object — ladens èn las vias tras la vita. Ina via maina en ses decurs.', du: 'Mintga champ da la vita è in toc d’equipament en il satgados. Prenda ora las chaussas, avra in object — ladens èn las vias tras la vita. Ina via maina en ses decurs.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    ctaSub: 'Eveniments da la vita sco equipament — prender ora, guardar viaden.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    unpack: 'Prender ora',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    pack: 'Metter puspè en',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    wege: '{n} vias',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    wegeOne: '1 via',
     // TODO(rm): provisorisch — Gegenlese (Werkzeug-Vorschau, 27.09.2026)
     // Werkzeug-Vorschau 27.09.2026: Werkzeuge im Gepäck, Portemonnaie, Aussenfach.
     werkzeuge: '{n} utensils',
@@ -9151,20 +9393,28 @@ export default {
     wegeTitel: 'Vias',
     werkzeugeTitel: 'Utensils',
     aussenfach: 'Tastga dadora · Deponer ed ordinar',
-    aussenfachSub: 'Documents, termins e glistas — a maun, dadora vi dal satg.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    aussenfachSub: 'Documents, termins e glistas — a maun, dadora vi dal satgados.',
     // TODO(rm): provisorisch — Gegenlese (Werkzeug-Vorschau, 27.09.2026)
     // Die achte, zuklappbare Karte: dasselbe Fach wie oben, eigener kurzer Name.
     aussenfachKarte: 'Tastga dadora',
-    aussenfachKarteSub: 'Ils medems utensils, per pachetar',
-    menuAlle: 'Tut ils utensils en il bagagi',
-    packed: '{done} sur {total} renseignés',
-    legend: 'Chaque domaine un objet réel — trousseau de clés, sacoche de médecin, trousse à outils. Un chemin mène à son parcours guidé. À côté de l’arbre et du verger.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    aussenfachKarteSub: 'Ils medems utensils, per metter en',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    menuAlle: 'Tut ils utensils en il satgados',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    packed: '{done} da {total} registrads',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    legend: 'Mintga champ in vair object — mazzel da clavs, valisch da medi, rolla d’utensils. Ina via maina en ses decurs guidà. Sper la planta ed il curtin da pumera.',
     // TODO(rm): provisorisch — Gegenlese (Werkzeug-Vorschau, 27.09.2026)
-    obj: { wohnen: 'Trousseau de clés', arbeit: 'Trousse à outils', familie: 'Boîte à souvenirs', gesundheit: 'Sacoche de médecin', alter: 'Gourde', abschied: 'Lettre scellée', geld: 'Buorsa' },
-    objSub: { wohnen: 'Arriver & habiter', arbeit: 'Travail & revenu', familie: 'Famille & relation', gesundheit: 'Santé & assurance', alter: 'Âge & prévoyance', abschied: 'Adieu', geld: 'Daners & taglias' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    obj: { wohnen: 'Mazzel da clavs', arbeit: 'Rolla d’utensils', familie: 'Chista da regurdientschas', gesundheit: 'Valisch da medi', alter: 'Buttiglia da viandar', abschied: 'Brev sigillada', geld: 'Buorsa' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    objSub: { wohnen: 'Arrivar & abitar', arbeit: 'Lavur & entrada', familie: 'Famiglia & relaziun', gesundheit: 'Sanadad & cassa', alter: 'Vegliadetgna & prevenziun', abschied: 'Cumià', geld: 'Daners & taglias' },
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
     // TODO(rm): provisorisch — Gegenlese (F7, 27.10.2026) — nur w.selbstmahnen
-    w: { digitaleordnung: 'Digitale Ordnung', selbstmahnen: 'Insatgi ma debita daners', bestattung: 'Fixar ils giavischs da sepultura', mahnung: 'Admoniziun retschavida', dienst: 'Service militaire ou civil', volljaehrig: 'Avoir 18 ans', lehre: 'Commencer un apprentissage', betreibungsauszug: 'Commander un extrait des poursuites', ausweis: 'Passeport ou carte d’identité', wegzug: 'Départ à l’étranger', adoption: 'Adoption', zusammenziehen: 'Emménager ensemble sans être marié·e·s', ergaenzungsleistungen: 'Demander des prestations complémentaires', vorsorgeauftrag: 'Mandat pour cause d’inaptitude et directives anticipées', einbuergerung: 'Naturalisation', aussteuerung: 'Fin de droits', quellensteuer: 'Impôt à la source', wohnunggekuendigt: 'Logement résilié', mietesteigt: 'Die Miete steigt', umzug: 'Déménagement', neuch: 'Nouveau en Suisse', bewilligung: 'Séjour & permis', mietzins: 'Vérifier le loyer', fuehrerausweis: 'Permis de conduire', asyl: 'Asile & protection', job: 'Premier emploi', stelleweg: 'Perte d’emploi', selbst: 'Devenir indépendant', betreibung: 'Zahlungsbefehl erhalten', stipendien: 'Formation & bourses', heirat: 'Mariage', geburt: 'Naissance', trennung: 'Séparation', unfall: 'Maladie ou accident', kkwechsel: 'Changer de caisse maladie', kkerst: 'Assurance-maladie pour la première fois', zusatz: 'Changer d’assurance complémentaire', iv: 'Invalidité (AI)', pension: 'Retraite', pflege: 'Quand des soins deviennent nécessaires', todesfall: 'Décès', organ: 'Don d’organes' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    w: { digitaleordnung: 'Urden digital', selbstmahnen: 'Insatgi ma debita daners', bestattung: 'Fixar ils giavischs da sepultura', mahnung: 'Admoniziun retschavida', dienst: 'Servetsch militar u civil', volljaehrig: 'Cumplenir 18 onns', lehre: 'Cumenzar in emprendissadi', betreibungsauszug: 'Empustar in extract da scussiun', ausweis: 'Passaport u carta d’identitad', wegzug: 'Partenza a l’exteriur', adoption: 'Adopziun', zusammenziehen: 'Ir a star ensemen senza maridar', ergaenzungsleistungen: 'Dumandar prestaziuns cumplementaras', vorsorgeauftrag: 'Incumbensa preventiva & disposiziun da pazient', einbuergerung: 'Natiralisaziun', aussteuerung: 'Dretg da daners da di exaurì', quellensteuer: 'Taglia a la funtauna', wohnunggekuendigt: 'Abitaziun disdida', mietesteigt: 'Il tschains s’auza', umzug: 'Midada d’abitaziun', neuch: 'Nov en Svizra', bewilligung: 'Dimora & permissiun', mietzins: 'Verifitgar contribuziuns al tschains', fuehrerausweis: 'Permess da manar', asyl: 'Asil & protecziun', job: 'Emprima plazza', stelleweg: 'Pers la plazza', selbst: 'Daventar independent', betreibung: 'Retschavì in cumond da pajament', stipendien: 'Furmaziun & stipendis', heirat: 'Maridaglia', geburt: 'Naschientscha', trennung: 'Separaziun', unfall: 'Malsogna u accident', kkwechsel: 'Midar la cassa da malsauns', kkerst: 'Cassa da malsauns per l’emprima giada', zusatz: 'Midar l’assicuranza cumplementara', iv: 'Invaliditad (AI)', pension: 'Pensiunament', pflege: 'Sche tgira daventa necessaria', todesfall: 'Mortori', organ: 'Donaziun d’organs' },
   },
   // Ablesewörter am Fieberthermometer, gross (11.11.2026). Wortlaut wie im KVG-Reiter.
   thermometer: {
@@ -9833,10 +10083,12 @@ export default {
   },
   asyl: {
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-    quelle: 'Quellen: [[AsylG Art. 108|https://www.fedlex.admin.ch/eli/cc/1999/358/de#art_108]], [[AIG Art. 85a|https://www.fedlex.admin.ch/eli/cc/2007/758/de#art_85_a]], [[AsylG Art. 24|https://www.fedlex.admin.ch/eli/cc/1999/358/de#art_24]], [[AsylG Art. 43|https://www.fedlex.admin.ch/eli/cc/1999/358/de#art_43]], [[AsylG Art. 71|https://www.fedlex.admin.ch/eli/cc/1999/358/de#art_71]], [[AsylG Art. 102h|https://www.fedlex.admin.ch/eli/cc/1999/358/de#art_102_h]], [[AIG Art. 59|https://www.fedlex.admin.ch/eli/cc/2007/758/de#art_59]], [[AIG Art. 85c|https://www.fedlex.admin.ch/eli/cc/2007/758/de#art_85_c]], [[RDV Art. 9|https://www.fedlex.admin.ch/eli/cc/2012/713/de#art_9]], [[VZAE Art. 53|https://www.fedlex.admin.ch/eli/cc/2007/759/de#art_53]] (geprüft im November 2026).',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    quelle: 'Funtaunas: [[AsylG Art. 108|https://www.fedlex.admin.ch/eli/cc/1999/358/de#art_108]], [[AIG Art. 85a|https://www.fedlex.admin.ch/eli/cc/2007/758/de#art_85_a]], [[AsylG Art. 24|https://www.fedlex.admin.ch/eli/cc/1999/358/de#art_24]], [[AsylG Art. 43|https://www.fedlex.admin.ch/eli/cc/1999/358/de#art_43]], [[AsylG Art. 71|https://www.fedlex.admin.ch/eli/cc/1999/358/de#art_71]], [[AsylG Art. 102h|https://www.fedlex.admin.ch/eli/cc/1999/358/de#art_102_h]], [[AIG Art. 59|https://www.fedlex.admin.ch/eli/cc/2007/758/de#art_59]], [[AIG Art. 85c|https://www.fedlex.admin.ch/eli/cc/2007/758/de#art_85_c]], [[RDV Art. 9|https://www.fedlex.admin.ch/eli/cc/2012/713/de#art_9]], [[VZAE Art. 53|https://www.fedlex.admin.ch/eli/cc/2007/759/de#art_53]] (verifitgà en november 2026).',
     title: "Asil & protecziun en Svizra",
     intro: { sie: "La procedura d'asil è cumplexa e savens pesanta. Questa pagina As dat ina emprima orientaziun: tge status ch'i dat, co la procedura va e nua ch'i dat cussegliaziun persunala.", du: "La procedura d'asil è cumplexa e savens pesanta. Questa pagina At dat ina emprima orientaziun: tge status ch'i dat, co la procedura va e nua ch'i dat cussegliaziun persunala." },
-    disclaimer: { sie: "Quai è ina orientaziun, betg ina cussegliaziun giuridica. Per Vossa situaziun concreta As gidan gratuitamain e confidenzialmain las plazzas numnadas qua sut.", du: "Quai è ina orientaziun, betg ina cussegliaziun giuridica. Per Tia situaziun concreta At gidan gratuitamain e confidenzialmain las plazzas numnadas qua sut." },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    disclaimer: { sie: 'Quai è ina orientaziun, betg ina cussegliaziun giuridica. Per Vossa situaziun concreta As gidan gratuitamain e confidenzialmain ils posts numnads qua sut.', du: 'Quai è ina orientaziun, betg ina cussegliaziun giuridica. Per tia situaziun concreta ta gidan gratuitamain e confidenzialmain ils posts numnads qua sut.' },
     statusTitle: "Ils status principals",
     status: {
       n: { label: "Document N — petents d'asil", desc: { sie: "Vus avais fatg ina dumonda d'asil ed spettais la decisiun da la SEM. Il document N conferma la procedura currenta — el n'è betg ina permissiun da dimora.", du: "Ti has fatg ina dumonda d'asil ed spettas la decisiun da la SEM. Il document N conferma la procedura currenta — el n'è betg ina permissiun da dimora." } },
@@ -9866,13 +10118,15 @@ export default {
     rightsTitle: { sie: "Voss dretgs en la procedura", du: "Tes dretgs en la procedura" },
     rights: {
       rechtsvertretung: { sie: "Represchentanza giuridica gratuita: en il center federal d'asil As vegn attribuida ina represchentanza giuridica gratuita che As accumpogna tras la procedura. Acceptai la — quai è Voss dretg.", du: "Represchentanza giuridica gratuita: en il center federal d'asil At vegn attribuida ina represchentanza giuridica gratuita che T'accumpogna tras la procedura. Acceptescha la — quai è Tes dretg." },
-      anhoerung: { sie: "Audiziun & interpret: Vus avais dretg ad ina audiziun davart Voss motivs da fugia, cun translaziun.", du: "Audiziun & interpret: Ti has dretg ad ina audiziun davart Tes motivs da fugia, cun translaziun." },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      anhoerung: { sie: 'Audiziun & interpret: Vus avais per regla il dretg d’ina audiziun davart Voss motivs da fugia, cun translaziun.', du: 'Audiziun & interpret: Ti has per regla il dretg d’ina audiziun davart tes motivs da fugia, cun translaziun.' },
       // TODO(rm): provisorisch — Gegenlese (aus aktuellem de neu übertragen, vorher veraltet, 16.11.2026)
       beschwerde: { sie: "Recurs: Vus pudais contestar ina decisiun negativa. Sche Vossa represchentanza giuridica tegna in recurs per senza speranza, po ella terminar il mandat (AsylG Art. 102h). Lura As drizzai immediat ad in post da cussegliaziun — il termin cuntinuescha a currer.", du: "Recurs: Ti pos contestar ina decisiun negativa. Sche tia represchentanza giuridica tegna in recurs per senza speranza, po ella terminar il mandat (AsylG Art. 102h). Lura ta drizza immediat ad in post da cussegliaziun — il termin cuntinuescha a currer." },
     },
     fristenTitle: "Impurtant: ils termins èn curts",
     // TODO(rm): provisorisch — deutscher Rückfall nach Fachkorrektur, rm-Fassung fehlt (24.09.2026)
-    fristenBody: { sie: 'Gegen einen Nichteintretensentscheid (z. B. Dublin) haben Sie 5 Arbeitstage, gegen einen Asylentscheid im beschleunigten Verfahren 7 Arbeitstage, im erweiterten Verfahren 30 Tage — jeweils ab Eröffnung (AsylG Art. 108). Massgebend ist die Frist in Ihrem Entscheid. Warten Sie nicht — kontaktieren Sie umgehend Ihre Rechtsvertretung oder eine Beratungsstelle.', du: 'Gegen einen Nichteintretensentscheid (z. B. Dublin) hast du 5 Arbeitstage, gegen einen Asylentscheid im beschleunigten Verfahren 7 Arbeitstage, im erweiterten Verfahren 30 Tage — jeweils ab Eröffnung (AsylG Art. 108). Massgebend ist die Frist in deinem Entscheid. Warte nicht — kontaktiere umgehend deine Rechtsvertretung oder eine Beratungsstelle.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    fristenBody: { sie: 'Cunter ina decisiun da betg entrar en chaussa (p.ex. Dublin) avais Vus 5 dis da lavur, cunter ina decisiun d’asil en la procedura accelerada 7 dis da lavur, en la procedura extendida 30 dis — mintgamai a partir da la communicaziun (AsylG Art. 108). Decisiv è il termin en Vossa decisiun. Na spetgai betg — contactai immediat Vossa represchentanza giuridica u in post da cussegliaziun.', du: 'Cunter ina decisiun da betg entrar en chaussa (p.ex. Dublin) has ti 5 dis da lavur, cunter ina decisiun d’asil en la procedura accelerada 7 dis da lavur, en la procedura extendida 30 dis — mintgamai a partir da la communicaziun (AsylG Art. 108). Decisiv è il termin en tia decisiun. Na spetga betg — contactescha immediat tia represchentanza giuridica u in post da cussegliaziun.' },
     fristenKalender: 'Notar il termin en il chalender',
     cantonLink: { sie: "Voss chantun: {canton} → chattar cussegliaziun d'asil & autoritads", du: "Tes chantun: {canton} → chattar cussegliaziun d'asil & autoritads" },
     cantonOfficeTitle: { sie: "Cussegliaziun en Voss chantun ({canton})", du: "Cussegliaziun en tes chantun ({canton})" },
@@ -9881,7 +10135,8 @@ export default {
     },
     nextStepsTitle: "Proxims pass",
     linkKkErst: 'Far la cassa da malsauns per l’emprima giada',
-    linkDocs: { sie: "Tegnair Voss documents segirs → Cassaforte da documents", du: "Tegnair tes documents segirs → Cassaforte da documents" },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    linkDocs: { sie: 'Tegnair Voss documents segirs → Deposita da documents', du: 'Tegnair tes documents segirs → Deposita da documents' },
     linkEmergency: "Preparar infurmaziuns d'urgenza → Urgenza",
     linkAhvIntl: "L'AVS cun referenza internaziunala → Prevenziun",
     alltagTitle: { sie: "Tge che Voss status munta en il mintgadi", du: "Tge che tes status munta en il mintgadi" },
@@ -9889,7 +10144,8 @@ export default {
     alltag: {
       dim: { arbeit: "Lavurar", familie: "Reuniun da la famiglia", reisen: "Viagiar" },
       n: {
-        arbeit: "Mo cun ina permissiun anticipada dal chantun, e betg en in center federal d'asil. Programs da formaziun èn pussaivels.",
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        arbeit: 'Mo cun ina permissiun anticipada dal chantun, e betg durant la dimora en in center federal d’asil. Programs da furmaziun èn pussaivels.',
         familie: "Betg pussaivel durant la procedura currenta.",
         reisen: "Mo en cas excepziunals, cun permissiun dal SEM per motivs impurtants (p.ex. malsogna greva u mort d'in confamigliar).",
       },
@@ -9900,22 +10156,27 @@ export default {
         familie: "La conjugala u il conjugal ed uffants minorens pon suandar, sche la famiglia è vegnida separada tras ils eveniments, e survegnan era il status S (AsylG Art. 71).",
         // Anredefrei (rm-Text ohne Anrede) — wie in de als { sie, du } mit gleichem Text geführt (K124, 24.09.2026).
         // TODO(rm): provisorisch — deutscher Rückfall nach Fachkorrektur, rm-Fassung fehlt (24.09.2026)
-        reisen: { sie: 'Mit Status S wegen des Kriegs in der Ukraine dürfen Sie ohne Reisebewilligung ins Ausland reisen und zurückkehren, solange der Schutz besteht (RDV Art. 9 Abs. 8). Wer sich wiederholt oder länger im Heimatstaat aufhält, riskiert den Widerruf des Schutzes (AsylG Art. 78). Für andere Personen mit Status S gelten die Regeln für vorläufig Aufgenommene sinngemäss.', du: 'Mit Status S wegen des Kriegs in der Ukraine darfst du ohne Reisebewilligung ins Ausland reisen und zurückkehren, solange der Schutz besteht (RDV Art. 9 Abs. 8). Wer sich wiederholt oder länger im Heimatstaat aufhält, riskiert den Widerruf des Schutzes (AsylG Art. 78). Für andere Personen mit Status S gelten die Regeln für vorläufig Aufgenommene sinngemäss.' },
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+        reisen: { sie: 'Cun il status S pervia da la guerra en l’Ucraina dastgais Vus viagiar a l’exteriur e returnar senza permissiun da viadi, uschè ditg che la protecziun exista (RDV Art. 9 al. 8). Tgi che sa trategna repetidamain u pli ditg en il stadi d’origin, ristga la revocaziun da la protecziun (AsylG Art. 78). Per autras persunas cun il status S valan confurm al senn las reglas per persunas admessas provisoricamain.', du: 'Cun il status S pervia da la guerra en l’Ucraina dastgas ti viagiar a l’exteriur e returnar senza permissiun da viadi, uschè ditg che la protecziun exista (RDV Art. 9 al. 8). Tgi che sa trategna repetidamain u pli ditg en il stadi d’origin, ristga la revocaziun da la protecziun (AsylG Art. 78). Per autras persunas cun il status S valan confurm al senn las reglas per persunas admessas provisoricamain.' },
       },
       f: {
         // TODO(rm): provisorisch — Gegenlese (aus aktuellem de neu übertragen, vorher veraltet, 16.11.2026)
         arbeit: "Permess en tut la Svizra, nagin termin da spetga — la plazza sto vegnir annunziada avant il cumenzament (AIG Art. 85a; cun asil AsylG Art. 61).",
         // TODO(rm): provisorisch — deutscher Rückfall nach Fachkorrektur, rm-Fassung fehlt (24.09.2026)
-        familie: 'Frühestens drei Jahre nach Anordnung der vorläufigen Aufnahme möglich (Ehepartner und ledige Kinder unter 18). Bedingungen: zusammenwohnen, eine passende Wohnung, keine Sozialhilfe und keine Ergänzungsleistungen, Verständigung in der Landessprache am Wohnort oder Anmeldung zu einem Sprachkurs — gilt nicht für Kinder (AIG Art. 85c).',
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+        familie: 'Pussaivel il pli baud trais onns suenter l’ordinaziun da l’admissiun provisorica (conjugala u conjugal ed uffants nunmaridads sut 18 onns). Cundiziuns: abitar ensemen, in’abitaziun adattada, nagin agid social e naginas prestaziuns cumplementaras, savair sa chapir en la lingua naziunala dal lieu da domicil u esser annunzià per in curs da lingua — quai na vala betg per uffants (AIG Art. 85c).',
         // Anredefrei (rm-Text ohne Anrede) — wie in de als { sie, du } mit gleichem Text geführt (K124, 24.09.2026).
         // TODO(rm): provisorisch — deutscher Rückfall nach Fachkorrektur, rm-Fassung fehlt (24.09.2026)
-        reisen: { sie: 'Vorläufig aufgenommene Flüchtlinge erhalten den Reiseausweis für Flüchtlinge (AIG Art. 59); für sie gilt dasselbe wie beim Ausweis B. Für alle anderen gibt es keine freie Reise: In den ersten drei Jahren gibt es ein Reisedokument nur aus wichtigen Gründen, danach auch aus anderen Gründen für höchstens 30 Tage pro Jahr; in den Heimatstaat nur ausnahmsweise in begründeten Fällen (RDV Art. 9).', du: 'Vorläufig aufgenommene Flüchtlinge erhalten den Reiseausweis für Flüchtlinge (AIG Art. 59); für sie gilt dasselbe wie beim Ausweis B. Für alle anderen gibt es keine freie Reise: In den ersten drei Jahren gibt es ein Reisedokument nur aus wichtigen Gründen, danach auch aus anderen Gründen für höchstens 30 Tage pro Jahr; in den Heimatstaat nur ausnahmsweise in begründeten Fällen (RDV Art. 9).' },
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+        reisen: { sie: 'Fugitivs admess provisoricamain survegnan il document da viadi per fugitivs (AIG Art. 59); per els vala il medem sco tar il document B. Per tut las autras persunas na datti betg ina libra da viagiar: en ils emprims trais onns datti in document da viadi mo per motivs impurtants, suenter era per auters motivs per maximalmain 30 dis per onn; en il stadi d’origin mo excepziunalmain en cas motivads (RDV Art. 9).', du: 'Fugitivs admess provisoricamain survegnan il document da viadi per fugitivs (AIG Art. 59); per els vala il medem sco tar il document B. Per tut las autras persunas na datti betg ina libra da viagiar: en ils emprims trais onns datti in document da viadi mo per motivs impurtants, suenter era per auters motivs per maximalmain 30 dis per onn; en il stadi d’origin mo excepziunalmain en cas motivads (RDV Art. 9).' },
       },
       b: {
         // TODO(rm): provisorisch — Gegenlese (aus aktuellem de neu übertragen, vorher veraltet, 16.11.2026)
         arbeit: "Permess en tut la Svizra, nagin termin da spetga — la plazza sto vegnir annunziada avant il cumenzament (AIG Art. 85a; cun asil AsylG Art. 61).",
-        familie: "Privilegià: il conjugal e las uffants minorens separads tras la fugia pon vegnir e vegnan includids en il status da fugitiv.",
-        reisen: "Viagiar è pussaivel cun in document da viagi per fugitivs — ma mai en il pajais d'origin.",
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        familie: 'Privilegià: la conjugala u il conjugal ed ils uffants minorens ch’èn vegnids separads tras la fugia pon suandar e vegnan includids en la qualitad da fugitiv.',
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        reisen: 'Viagiar è pussaivel cun in document da viadi per fugitivs — ma mai en il pajais d’origin.',
       },
     },
   },
