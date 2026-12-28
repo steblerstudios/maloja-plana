@@ -1,0 +1,14 @@
+{
+ "abgerufen": "2026-11-30",
+ "j1": {"quelle": null, "url": null, "werte": null, "ch": null,
+  "definition": "Menschen ohne Krankenversicherung / Zuweisungen nach Art. 6 Abs. 2 KVG: keine amtliche Reihe (BAG STAT KV 25, BFS) gefunden. Art. 6 KVG legt die Kontrolle bei den Kantonen; das BAG veröffentlicht nur die kantonalen Stellen (PDF 'kantonale Stellen Befreiung OKP 2026'), keine Zahlen.",
+  "falle": "Differenz Bevölkerung (BFS) minus Versicherte (T 7.04) NICHT als 'Unversicherte' rechnen: Befreite (Art. 2 KVV), Diplomaten, EU-Versicherte, Stichtag und Zuordnung verfälschen sie."},
+ "j3": {"quelle": "BAG, STAT KV 25, T 7.13 (Datenstand 30.5.2026)", "url": "https://www.bag.admin.ch/dam/de/sd-web/rWlJ55QOv17B/KVSTAT2025_V20261124.zip", "werte": null,
+  "ch": {"versicherte_mit_sistierten_leistungen_2025": 16511, "betrag_je_person_fr": 3227, "versicherer_mit_vollstaendigen_angaben": 24},
+  "definition": "Nur CH, Schätzung aus 24 Versicherern, 'Daten teilweise unvollständig'. Welche Kantone eine Liste nach Art. 64a Abs. 7 KVG führen: auf BAG-Seite 'Krankenversicherung: Prämienausstände' nicht aufgeführt, nicht belegt."},
+ "j6": {"quelle": null, "url": null, "werte": null, "ch": null,
+  "definition": "Doppel- oder Überversicherung (Zusatzversicherung, Hausrat): keine amtliche Zahl gefunden, auch nicht für die Schweiz. Nicht belegt."},
+ "j7": {"quelle": "BAG, STAT KV 25, T 7.11 (Datenstand 30.5.2026)", "url": "https://www.bag.admin.ch/dam/de/sd-web/rWlJ55QOv17B/KVSTAT2025_V20261124.zip", "werte": null,
+  "ch": {"austritte_2025": 861359, "austritte_in_prozent": 9.49, "eintritte_2025": 1352840, "eintritte_in_prozent": 14.9},
+  "definition": "Nur CH, keine Kantonswerte. BAG-Schätzung; enthält auch Transfers, die Versicherte nicht selbst ausgelöst haben, sowie Geburten/Todesfälle/Zu- und Wegzug. Keine Wechselquote."}
+}
