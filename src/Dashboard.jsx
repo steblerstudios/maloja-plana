@@ -361,9 +361,10 @@ export const DashboardComplete = ({ palette, t, chapters, data, onSelectChapter,
         // Neben den Erinnerungen auch die Steuerfrist aus dem Kapitel Behörden — bis
         // 27.09.2026 stand hier «keine offene», während das Kapitel dieselbe Frist
         // «in 3 Tagen» zeigte. Sie ist die einzige Frist, die ein Kapitel als Datum führt.
+        // Im Beispiel und in der Probe ohne die echten Erinnerungen, wie Banner und Kalender (Entscheid 18.10.2026).
         const today = inDays(0);
         const steuerfrist = data.behoerden && data.behoerden.taxFilingDeadline;
-        const kandidaten = loadReminders().filter((r) => !r.done && r.dueDate);
+        const kandidaten = (vorlaeufig ? [] : loadReminders()).filter((r) => !r.done && r.dueDate);
         if (steuerfrist) kandidaten.push({ title: t('behördenStatus.taxDeadline'), dueDate: steuerfrist });
         const kvgFrist = festeFristenModul?.kvgFristImFenster(data, today);
         if (kvgFrist) kandidaten.push({ title: t('calendar.jahreskreis.kvgTitle'), dueDate: kvgFrist });
