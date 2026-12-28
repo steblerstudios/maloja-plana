@@ -135,8 +135,8 @@ Arbeitsspeicher. Am Ende gehen sie mit Stufe 1 wieder aufs Handy zurück.
 **Was gemeint ist:** Handy über das Papier halten, Maloja findet den Rand, schneidet zu, richtet gerade, macht die Schrift gut lesbar und
 legt mehrere Seiten als ein Dokument ab. Alles auf dem Gerät, nichts wird hochgeladen. Nützlich für alle, nicht nur bei Planet13.
 
-**Was es schon gibt:** Im Kapitel kann man ein Dokument direkt mit der Handykamera fotografieren (`src/ChapterView.jsx`,
-`capture: 'environment'`). Das Foto wird so abgelegt, wie es ist: kein Zuschneiden, kein Geraderichten.
+**Was es schon gibt:** Im Kapitel **Finanzen** kann man ein Dokument direkt mit der Handykamera fotografieren (`src/ChapterView.jsx`,
+`istFinanzen`, `capture: 'environment'`). Die anderen Kapitel haben nur «Datei auswählen», der Knopf müsste dort dazukommen. Das Foto wird so abgelegt, wie es ist: kein Zuschneiden, kein Geraderichten.
 
 | Schritt | Was | Aufwand und Haken |
 |---|---|---|
