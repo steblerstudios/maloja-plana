@@ -6083,10 +6083,12 @@ export default {
     leer: 'Pas encore de sauvegarde automatique. La première est créée à la prochaine ouverture de Maloja, dès que des données sont saisies.',
     fehlerLesen: { sie: 'Les sauvegardes automatiques n\'ont pas pu être lues sur cet appareil. Vos données actuelles ne sont pas touchées.', du: 'Les sauvegardes automatiques n\'ont pas pu être lues sur cet appareil. Tes données actuelles ne sont pas touchées.' },
     zurueckholen: 'Restaurer',
-    rueckfrage: { sie: 'Cette sauvegarde remplacera vos données actuelles. La restaurer ?', du: 'Cette sauvegarde remplacera tes données actuelles. La restaurer ?' },
+    zurueckholenVom: 'Restaurer : sauvegarde du {datum}',
+    rueckfrage: { sie: 'La sauvegarde du {datum} remplacera vos données actuelles. Votre état actuel est d\'abord ajouté à cette liste, comme entrée à part. La restaurer ?', du: 'La sauvegarde du {datum} remplacera tes données actuelles. Ton état actuel est d\'abord ajouté à cette liste, comme entrée à part. La restaurer ?' },
     ja: 'Oui, restaurer',
     erfolg: 'Sauvegarde restaurée. La page va se recharger.',
     fehlerZurueck: { sie: 'La restauration n\'a pas abouti. Réessayez, ou importez un fichier de sauvegarde.', du: 'La restauration n\'a pas abouti. Réessaie, ou importe un fichier de sauvegarde.' },
+    fehlerVorher: { sie: 'Votre état actuel n\'a pas pu être sauvegardé au préalable, la mémoire est peut-être pleine. Rien n\'a donc été remplacé. Téléchargez d\'abord un fichier de sauvegarde, puis libérez de l\'espace sur l\'appareil.', du: 'Ton état actuel n\'a pas pu être sauvegardé au préalable, la mémoire est peut-être pleine. Rien n\'a donc été remplacé. Télécharge d\'abord un fichier de sauvegarde, puis libère de l\'espace sur l\'appareil.' },
   },
 
   // E10 (16.09.2026) : sauvegarde chiffrée par défaut, mot de passe d'au moins 12 caractères.

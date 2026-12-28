@@ -4284,10 +4284,12 @@ export default {
     leer: 'Anc nagina segirezza automatica. L\'emprima vegn creada la proxima giada che Maloja vegn avert, uschespert che datas èn registradas.',
     fehlerLesen: { sie: 'Las segirezzas automaticas n\'han betg pudì vegnir legidas sin quest apparat. Vossas datas actualas na vegnan betg tangadas.', du: 'Las segirezzas automaticas n\'han betg pudì vegnir legidas sin quest apparat. Tes datas actualas na vegnan betg tangadas.' },
     zurueckholen: 'Restituir',
-    rueckfrage: { sie: 'Questa segirezza remplazza Vossas datas actualas. Restituir?', du: 'Questa segirezza remplazza Tes datas actualas. Restituir?' },
+    zurueckholenVom: 'Restituir: segirezza, {datum}',
+    rueckfrage: { sie: 'Segirezza: {datum}. Ella remplazza Vossas datas actualas. Voss stadi actual vegn l\'emprim agiuntà a questa glista sco atgna endataziun. Restituir?', du: 'Segirezza: {datum}. Ella remplazza Tes datas actualas. Tes stadi actual vegn l\'emprim agiuntà a questa glista sco atgna endataziun. Restituir?' },
     ja: 'Gea, restituir',
     erfolg: 'Segirezza restituida. La pagina vegn chargida da nov.',
     fehlerZurueck: { sie: 'La restituziun n\'è betg reussida. Empruvai anc ina giada u importai ina datoteca da segirezza.', du: 'La restituziun n\'è betg reussida. Emprova anc ina giada u importa ina datoteca da segirezza.' },
+    fehlerVorher: { sie: 'Voss stadi actual n\'ha betg pudì vegnir segirà l\'emprim, forsa è la memoria plaina. Perquai n\'è nagut vegnì remplazzà. Telechargiai l\'emprim ina datoteca da segirezza e faschai plazza sin l\'apparat.', du: 'Tes stadi actual n\'ha betg pudì vegnir segirà l\'emprim, forsa è la memoria plaina. Perquai n\'è nagut vegnì remplazzà. Telechargia l\'emprim ina datoteca da segirezza e fa plazza sin l\'apparat.' },
   },
 
   // E10 (16.09.2026): segirezza criptada sco predefiniziun, pled-clav almain 12 segns.

@@ -6148,10 +6148,12 @@ export default {
     leer: 'Noch keine automatische Sicherung. Die erste entsteht beim nächsten Öffnen von Maloja, sobald Angaben erfasst sind.',
     fehlerLesen: { sie: 'Die automatischen Sicherungen liessen sich auf diesem Gerät nicht lesen. Ihre aktuellen Daten sind davon nicht betroffen.', du: 'Die automatischen Sicherungen liessen sich auf diesem Gerät nicht lesen. Deine aktuellen Daten sind davon nicht betroffen.' },
     zurueckholen: 'Zurückholen',
-    rueckfrage: { sie: 'Diese Sicherung ersetzt Ihre aktuellen Daten. Zurückholen?', du: 'Diese Sicherung ersetzt deine aktuellen Daten. Zurückholen?' },
+    zurueckholenVom: 'Zurückholen: Sicherung vom {datum}',
+    rueckfrage: { sie: 'Die Sicherung vom {datum} ersetzt Ihre aktuellen Daten. Ihr jetziger Stand kommt vorher als eigener Eintrag in diese Liste. Zurückholen?', du: 'Die Sicherung vom {datum} ersetzt deine aktuellen Daten. Dein jetziger Stand kommt vorher als eigener Eintrag in diese Liste. Zurückholen?' },
     ja: 'Ja, zurückholen',
     erfolg: 'Sicherung zurückgeholt. Die Seite wird neu geladen.',
     fehlerZurueck: { sie: 'Das Zurückholen hat nicht geklappt. Versuchen Sie es noch einmal, oder spielen Sie eine Sicherungsdatei ein.', du: 'Das Zurückholen hat nicht geklappt. Versuch es noch einmal, oder spiel eine Sicherungsdatei ein.' },
+    fehlerVorher: { sie: 'Ihr jetziger Stand liess sich nicht zuerst sichern, vielleicht ist der Speicher voll. Darum wurde nichts ersetzt. Laden Sie zuerst eine Sicherung als Datei herunter und schaffen Sie Platz auf dem Gerät.', du: 'Dein jetziger Stand liess sich nicht zuerst sichern, vielleicht ist der Speicher voll. Darum wurde nichts ersetzt. Lade zuerst eine Sicherung als Datei herunter und schaffe Platz auf dem Gerät.' },
   },
 
   // E10 (16.09.2026): verschlüsselte Sicherung als Voreinstellung, Passphrase mind. 12 Zeichen.

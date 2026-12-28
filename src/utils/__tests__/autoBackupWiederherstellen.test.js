@@ -59,7 +59,7 @@ const backupDb = (() => {
         },
         get: (id) => anfrage(() => snapshots.get(id) || null),
         getAll: () => anfrage(() => [...snapshots.values()]),
-        delete: (id) => { snapshots.delete(id); },
+        delete: (id) => { snapshots.delete(id); setTimeout(() => tx.oncomplete && tx.oncomplete(), 0); },
         index: () => ({ getAllKeys: () => anfrage(() => [...snapshots.keys()]) }),
       };
       tx.objectStore = () => store;
