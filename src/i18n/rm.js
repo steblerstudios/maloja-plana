@@ -2389,27 +2389,38 @@ export default {
   },
   tresorLock: {
     // TODO(rm): DE-Fallback — Sie-Fassung aus de übernommen (K124, 24.09.2026)
-    title: { sie: 'Ihr Tresor ist gesperrt', du: 'Dein Tresor ist gesperrt' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    title: { sie: 'Voss tresor è bloccà', du: 'Tes tresor è bloccà' },
     // TODO(rm): DE-Fallback — Sie-Fassung aus de übernommen (K124, 24.09.2026)
-    intro: { sie: 'Geben Sie Ihre Passphrase ein, um Ihre Unterlagen zu entsperren. Die Unterlagen werden nur auf diesem Gerät entschlüsselt.', du: "Gib deine Passphrase ein, um deine Unterlagen zu entsperren. Die Unterlagen werden nur auf diesem Gerät entschlüsselt." },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    intro: { sie: 'Endatai Voss pled-clav per debloccar Voss documents. Ils documents vegnan decriptads mo sin quest apparat.', du: 'Endatescha tes pled-clav per debloccar tes documents. Ils documents vegnan decriptads mo sin quest apparat.' },
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-    passphraseLabel: 'Passphrase',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    passphraseLabel: 'Pled-clav',
     // TODO(rm): DE-Fallback — Sie-Fassung aus de übernommen (K124, 24.09.2026)
-    passphrasePlaceholder: { sie: 'Ihre Passphrase', du: 'Deine Passphrase' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    passphrasePlaceholder: { sie: 'Voss pled-clav', du: 'Tes pled-clav' },
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-    showPassphrase: 'Anzeigen',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    showPassphrase: 'Mussar',
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-    hidePassphrase: 'Verbergen',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    hidePassphrase: 'Zuppar',
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-    unlock: 'Entsperren',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    unlock: 'Debloccar',
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-    unlocking: 'Entsperre…',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    unlocking: 'Debloccar…',
     // TODO(rm): DE-Fallback — Sie-Fassung aus de übernommen (K124, 24.09.2026)
-    wrong: { sie: 'Passphrase stimmt nicht. Versuchen Sie es nochmal.', du: 'Passphrase stimmt nicht. Versuch es nochmal.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    wrong: { sie: 'Il pled-clav n’è betg correct. Empruvai anc ina giada.', du: 'Il pled-clav n’è betg correct. Emprova anc ina giada.' },
     // TODO(rm): DE-Fallback — Sie-Fassung aus de übernommen (K124, 24.09.2026)
-    corrupted: { sie: 'Der Tresor-Datensatz ist beschädigt. Stellen Sie ihn aus einem Backup wieder her.', du: 'Der Tresor-Datensatz ist beschädigt. Stell ihn aus einem Backup wieder her.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    corrupted: { sie: 'Las datas dal tresor èn donnegiadas. Restituì ellas or d’ina segirezza.', du: 'Las datas dal tresor èn donnegiadas. Restituescha ellas or d’ina segirezza.' },
     // TODO(rm): DE-Fallback — Sie-Fassung aus de übernommen (K124, 24.09.2026)
-    noReset: { sie: 'Maloja kann Ihre Passphrase nicht zurücksetzen — nur Sie kennen sie.', du: 'Maloja kann deine Passphrase nicht zurücksetzen — nur du kennst sie.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    noReset: { sie: 'Maloja na po betg redefinir Voss pled-clav — mo Vus al enconuschais.', du: 'Maloja na po betg redefinir tes pled-clav — mo ti al enconuschas.' },
   },
   kvgWechsel: {
     // TODO(rm): provisorisch — Gegenlese (F7, 27.10.2026)
@@ -2504,48 +2515,63 @@ export default {
   },
   sections: {
     basis: { person: 'Persuna', contact: 'Contact', family: 'Famiglia' },
-    wohnen: { address: 'Adressa', costs: 'Custs', landlord: 'Possessur', property: 'Immobiglia' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    wohnen: { address: 'Adressa', costs: 'Custs', landlord: 'Locatura u locatur', property: 'Immobiglia' },
     finanzen: { income: 'Entrada', budgetLight: 'Expensas mensialas', obligations: 'Obligaziuns', savings: 'Spargn', assets: 'Facultad e investiziuns', credit: 'Credit', provision: 'Prevenziun', expenses: 'Expensas', budget: 'Budget' },
     versicherungen: { basic: 'Assicuranza da basa', occupational: 'Prevenziun professiunala', additional: 'Ulteriuras assicuranzas', property: 'Assicuranzas da chaussas & da viadi', mobility: 'Mobilitad', social: 'Assicuranza sociala', health: 'Assicuranza da malsognas', pension: 'Prevenziun', other: 'Autras assicuranzas' },
     ausbildung: { education: 'Furmaziun', work: 'Lavur', languages: 'Linguas', job: 'Professiun', employer: 'Patrun' },
-    behoerden: { taxes: 'Taglia', legal: 'Dretgira', representation: 'Represchentanza', tax: 'Taglia', debt: 'Debits', gemeinde: "Vischnanca" },
-    notfall: { contact: "Contact d'urgenza", medical: 'Medical', care: 'Tractament medical', provision: 'Prevenziun', contacts: "Contacts d'urgenza", documents: 'Documents' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    behoerden: { taxes: 'Taglia', legal: 'Dretg', representation: 'Represchentanza', tax: 'Taglia', debt: 'Debits', gemeinde: "Vischnanca" },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    notfall: { contact: "Contact d'urgenza", medical: 'Medical', care: 'Tractament medical', provision: 'Donaziun d’organs & disposiziuns', contacts: "Contacts d'urgenza", documents: 'Documents' },
   },
 
   sectionIntros: {
     basis: {
       // Anredefrei (rm-Kurztext ohne Anrede) — wie in de als { sie, du } mit gleichem Text geführt (K124, 24.09.2026).
-      person: { sie: 'Num, data da naschientscha e naziunalitad.', du: 'Num, data da naschientscha e naziunalitad.' },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      person: { sie: 'Voss num e Vossa data da naschientscha, sco quai ch’els stattan en documents uffizials.', du: 'Tes num e tia data da naschientscha, sco quai ch’els stattan en documents uffizials.' },
       // Anredefrei (rm-Kurztext ohne Anrede) — wie in de als { sie, du } mit gleichem Text geführt (K124, 24.09.2026).
-      contact: { sie: 'Telefon, e-mail e adressa.', du: 'Telefon, e-mail e adressa.' },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      contact: { sie: 'Co che Vus essas cuntanschibel — per autoritads, locatura u locatur, patruna u patrun.', du: 'Co che ti es cuntanschibel — per autoritads, locatura u locatur, patruna u patrun.' },
       // Anredefrei (rm-Kurztext ohne Anrede) — wie in de als { sie, du } mit gleichem Text geführt (K124, 24.09.2026).
-      family: { sie: 'Stadi civil, uffants e ménaschi.', du: 'Stadi civil, uffants e ménaschi.' },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      family: { sie: 'Tgi che tutga tar Vossa chasada, influenzescha taglias, assicuranzas e dretgs da sustegn.', du: 'Tgi che tutga tar tia chasada, influenzescha taglias, assicuranzas e dretgs da sustegn.' },
     },
     wohnen: {
-      address: { sie: "Vossa adressa actuala e PLZ.", du: "Tia adressa actuala e PLZ." },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      address: { sie: 'Vossa adressa da domicil actuala — ella vegn duvrada per bunamain mintga document uffizial.', du: 'Tia adressa da domicil actuala — ella vegn duvrada per bunamain mintga document uffizial.' },
       // Anredefrei (rm-Kurztext ohne Anrede) — wie in de als { sie, du } mit gleichem Text geführt (K124, 24.09.2026).
-      costs: { sie: "Tschains, custs accessorics e finanzas d'abitar.", du: "Tschains, custs accessorics e finanzas d'abitar." },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      costs: { sie: 'Quant che Vossa chasa custa per mais. Util per il budget, las taglias ed eventualas dumondas da sustegn.', du: 'Quant che tia chasa custa per mais. Util per il budget, las taglias ed eventualas dumondas da sustegn.' },
       // Anredefrei (rm-Kurztext ohne Anrede) — wie in de als { sie, du } mit gleichem Text geführt (K124, 24.09.2026).
-      landlord: { sie: 'Num e contact dal possessur.', du: 'Num e contact dal possessur.' },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      landlord: { sie: 'Las datas da contact da Vossa locatura u Voss locatur — utilas en cas da dumondas, reparaturas u ina disditga.', du: 'Las datas da contact da tia locatura u tes locatur — utilas en cas da dumondas, reparaturas u ina disditga.' },
       // Anredefrei (rm-Kurztext ohne Anrede) — wie in de als { sie, du } mit gleichem Text geführt (K124, 24.09.2026).
-      property: { sie: "Ipoteca, valur e assicuranza d'edifizi.", du: "Ipoteca, valur e assicuranza d'edifizi." },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      property: { sie: 'Sche Vus possedais in’abitaziun u ina chasa. Questas indicaziuns èn relevantas per la decleraziun da taglia.', du: 'Sche ti possedas in’abitaziun u ina chasa. Questas indicaziuns èn relevantas per la decleraziun da taglia.' },
     },
     finanzen: {
       // Anredefrei (rm-Kurztext ohne Anrede) — wie in de als { sie, du } mit gleichem Text geführt (K124, 24.09.2026).
-      income: { sie: 'Entrada mensiala ed annaira.', du: 'Entrada mensiala ed annaira.' },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      income: { sie: 'Quai che arriva mintga mais sin Voss conto. Il punct da partenza per tut il rest.', du: 'Quai che arriva mintga mais sin tes conto. Il punct da partenza per tut il rest.' },
       budgetLight: 'Ina survista grossa basta. Imports exacts èn main impurtants che la dimensiun.',
       obligations: 'Pajaments regulars che na pon betg vegnir spustads — debits, aliments, deducziuns fixas.',
-      savings: 'Spargn, banca e cartas da credit.',
-      credit: { sie: 'Cartas da credit e imprest currents — per la survista cumulativa da Vossa situaziun finanziala.', du: 'Cartas da credit e imprest currents — per la survista cumulativa da Tia situaziun finanziala.' },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      savings: 'Er pitschnas reservas quintan. Qua vai per la survista, betg per ina valur en mira.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      credit: { sie: 'Cartas da credit ed emprests currents — per la survista generala da Vossa situaziun finanziala.', du: 'Cartas da credit ed emprests currents — per la survista generala da tia situaziun finanziala.' },
       provision: { sie: 'Pitga 3a, 3b ed investiziuns. Prevenziun voluntara che Vus vulais tegnair en vista.', du: 'Pitga 3a, 3b ed investiziuns. Prevenziun voluntara che Ti vuls tegnair en vista.' },
-      assets: 'Facultad al valur fiscal — actuns, spargn ed auter. La pitga 3a liada resta ord quai.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      assets: 'Facultad a la valur fiscala — titels, spargn ed auter. La pitga 3a liada na quinta betg qua.',
       expenses: 'Expensas fixas e variablas.',
       budget: 'Survista dal budget e finamiras.',
     },
     versicherungen: {
       basic: { sie: 'Mintga persuna en Svizra ha ina cassa da malsauns. Qua rimnais Vus las indicaziuns las pli impurtantas.', du: 'Mintga persuna en Svizra ha ina cassa da malsauns. Qua rimnas Ti las indicaziuns las pli impurtantas.' },
       occupational: { sie: 'Vossa cassa da pensiun — ella vegn finanziada ensemen cun Voss patrun e segirescha Vossa vegliadetgna.', du: 'Tia cassa da pensiun — ella vegn finanziada ensemen cun Tes patrun e segirescha Tia vegliadetgna.' },
-      additional: { sie: 'LAINF (assicuranza d\'accidents): Sco emploià/ada essas Vus assicurà/ada obligatoricamain via il patrun cunter accidents professiunals, e da 8 uras l’emna tar il medem patrun er cunter accidents betg professiunals (OAINF art. 13). ICM (indemnità per cas da malsogna): Betg obligatoric, ma blers patrun han ina. Quant ch’ella paja en cas da malsogna stat en la polizza.', du: 'LAINF (assicuranza d\'accidents): Sco emploià/ada es Ti assicurà/ada obligatoricamain via il patrun cunter accidents professiunals, e da 8 uras l’emna tar il medem patrun er cunter accidents betg professiunals (OAINF art. 13). ICM (indemnità per cas da malsogna): Betg obligatoric, ma blers patrun han ina. Quant ch’ella paja en cas da malsogna stat en la polizza.' }, // TODO(rm): Gegenlese Muttersprache (UVV Art. 13, 10.11.)
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      additional: { sie: "LAINF (assicuranza d'accidents): Sco emploià/ada essas Vus assicurà/ada obligatoricamain via il patrun cunter accidents professiunals, e da 8 uras l’emna tar il medem patrun er cunter accidents betg professiunals (OAINF art. 13). ICM (indemnità per cas da malsogna): Betg obligatoric, ma blers patruns han ina. Quant ch’ella paja en cas da malsogna stat en la polizza.", du: "LAINF (assicuranza d'accidents): Sco emploià/ada es Ti assicurà/ada obligatoricamain via il patrun cunter accidents professiunals, e da 8 uras l’emna tar il medem patrun er cunter accidents betg professiunals (OAINF art. 13). ICM (indemnità per cas da malsogna): Betg obligatoric, ma blers patruns han ina. Quant ch’ella paja en cas da malsogna stat en la polizza." }, // TODO(rm): Gegenlese Muttersprache (UVV Art. 13, 10.11.)
       // TODO(rm): provisorisch — Gegenlese (F7, 01.11.2026)
       property: 'Ménaschi, viadi, cyber — per il pli facultativas. Il ménaschi po esser obligatoric tenor il chantun.',
       mobility: { sie: "Sche Vus avais in auto: l'assicuranza da vehichel a motor appartegna qua.", du: "Sche Ti has in auto: l'assicuranza da vehichel a motor appartegna qua." },
@@ -2570,10 +2596,12 @@ export default {
     },
     notfall: {
       contact: "Tgi duai vegnir infurmà sco emprima persuna? In num ed in numer da telefon bastan sco cumenzament.",
-      medical: { sie: "Tge medis e forzas da salvament duain savair da Vus en cas d'urgenza.", du: "Tge medis e forzas da salvament duain savair da Tai en cas d'urgenza." },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      medical: { sie: 'Quai che medias, medis e forzas da salvament duain savair da Vus en cas d’urgenza.', du: 'Quai che medias, medis e forzas da salvament duain savair da tai en cas d’urgenza.' },
       care: { sie: "Voss medi da famiglia e Vossa clinica preferida — per che questa infurmaziun saja chattabla cura ch'ella vegn dovrada.", du: "Tes medi da famiglia e Tia clinica preferida — per che questa infurmaziun saja chattabla cura ch'ella vegn dovrada." },
       // TODO(rm): provisorisch — deutscher Rückfall nach Fachkorrektur, rm-Fassung fehlt (25.09.2026)
-      provision: { sie: 'Diese zwei Dokumente schützen Sie und Ihre Angehörigen: Die Patientenverfügung regelt medizinische Entscheide (ZGB Art. 370). Der Vorsorgeauftrag bestimmt, wer für Sie handelt bei Urteilsunfähigkeit (ZGB Art. 360). Der Vorsorgeauftrag muss ganz von Hand geschrieben oder öffentlich beurkundet sein (ZGB Art. 361); für die Patientenverfügung genügt schriftlich, datiert und unterzeichnet — eine Vorlage reicht (ZGB Art. 371). Einmal erledigt — dauerhaft abgelegt.', du: "Diese zwei Dokumente schützen dich und deine Angehörigen: Die Patientenverfügung regelt medizinische Entscheide (ZGB Art. 370). Der Vorsorgeauftrag bestimmt, wer für dich handelt bei Urteilsunfähigkeit (ZGB Art. 360). Der Vorsorgeauftrag muss ganz von Hand geschrieben oder öffentlich beurkundet sein (ZGB Art. 361); für die Patientenverfügung genügt schriftlich, datiert und unterzeichnet — eine Vorlage reicht (ZGB Art. 371). Einmal erledigt — dauerhaft abgelegt." },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      provision: { sie: 'Quests dus documents protegian Vus e Voss confamigliars: La disposiziun da pazient regla decisiuns medicalas (CC art. 370). L’incumbensa preventiva fixescha tgi che agescha per Vus en cas d’incapacitad da giuditgar (CC art. 360). L’incumbensa preventiva sto esser scritta cumplettamain a maun u documentada publicamain (CC art. 361); per la disposiziun da pazient basti ch’ella saja en scrit, datada e suttascritta — in model basta (CC art. 371). Fatg ina giada — deponì durablamain.', du: 'Quests dus documents protegian tai e tes confamigliars: La disposiziun da pazient regla decisiuns medicalas (CC art. 370). L’incumbensa preventiva fixescha tgi che agescha per tai en cas d’incapacitad da giuditgar (CC art. 360). L’incumbensa preventiva sto esser scritta cumplettamain a maun u documentada publicamain (CC art. 361); per la disposiziun da pazient basti ch’ella saja en scrit, datada e suttascritta — in model basta (CC art. 371). Fatg ina giada — deponì durablamain.' },
       contacts: "Contact d'urgenza e relaziun.",
       documents: "Carta d'organs e certificat da vaccinaziun.",
     },
@@ -2592,7 +2620,8 @@ export default {
     anredeLabel: 'Furma da curtaschia: {form}',
     anredeTooltip: 'Furma da curtaschia: {formell} / {informell}',
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-    betraegeVerordnung: 'Beträge {jahr}: [[Verordnung vom {datum}|https://www.fedlex.admin.ch/{eli}/de]].',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    betraegeVerordnung: 'Imports {jahr}: [[Ordinaziun dals {datum}|https://www.fedlex.admin.ch/{eli}/de]].',
     // TODO(rm): K80 provisorisch — von Muttersprachler:in gegenlesen.
     qrFehler: 'Il code QR n’ha betg pudì vegnir generà per il mument.',
     qrErstellt: "Code QR generà.", // TODO(rm): provisorisch
@@ -2613,14 +2642,16 @@ export default {
     delete: 'Allontanar',
     entfernt: 'Allontanà',
     rueckgaengig: 'Revocar',
-    zurueckgeholt: 'Zurückgeholt', // TODO(rm): übersetzen
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    zurueckgeholt: 'Restituì', // TODO(rm): übersetzen
     pickDate: 'Tscherner ina data',
     betraegeVerbergen: 'Zuppar ils imports',
     betragVerborgen: 'Import zuppà',
     simpleView: 'Vista simpla',
     grayscale: 'Stgala da grisch',
     colorBlind: 'Modus daltonic',
-    reduceMotion: 'Reducir la moviment',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    reduceMotion: 'Reducir il moviment',
     leftHand: 'Modus per sanesters',
     readable: 'Meglra legibilitad',
     download: 'Telechargiar',
@@ -2632,7 +2663,8 @@ export default {
     skipToContent: 'Siglir al cuntegn',
     saved: 'Memorisà',
     // TODO(rm): deutscher Rückfall (27.09.2026), Romanisch fehlt noch.
-    savedTemporary: 'Übernommen — nur für jetzt, nicht dauerhaft gespeichert.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    savedTemporary: 'Surpiglià — mo per ussa, betg memorisà permanentamain.',
     saveError: 'Betg pussaivel da memorisar — controllar per plaschair il spazi.',
     // TODO(rm): provisorisch — von Muttersprachler:in gegenlesen.
     fremdGeaendert: 'Midà en in\'autra fanestra. Per che nagut na vegnia surscrit là, na memorisescha questa fanestra betg pli.',
@@ -2675,13 +2707,17 @@ export default {
     settingsTheme: 'Apparientscha',
     settingsAnrede: 'Furma da curtaschia',
   // TODO(rm): provisorisch — deutsch, Gruppe C (11.11.2026), Übersetzung offen
-    schalterAn: 'An',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    schalterAn: 'Activà',
   // TODO(rm): provisorisch — deutsch, Gruppe C (11.11.2026), Übersetzung offen
-    schalterAus: 'Aus',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    schalterAus: 'Deactivà',
   // TODO(rm): provisorisch — deutsch, Gruppe C (11.11.2026), Übersetzung offen
-    settingsDunkel: 'Dunkle Darstellung',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    settingsDunkel: 'Preschentaziun stgira',
   // TODO(rm): provisorisch — deutsch, Gruppe C (11.11.2026), Übersetzung offen
-    sicherungAnlegen: 'Sicherung anlegen',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    sicherungAnlegen: 'Far ina segirezza',
     editPersonalData: 'Modifitgar las datas persunalas',
   },
 
@@ -2720,7 +2756,8 @@ export default {
     export: 'Segirezza',
     merkliste: 'Mia glista da memoria',
     umzug: 'Midada da domicil',
-    unfallkrankheit: 'Accident u malsauna',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    unfallkrankheit: 'Accident u malsogna',
     neuerjob: 'Nov job',
     stelleverloren: 'Plazza persa',
     search: 'Tschertgar',
@@ -2729,7 +2766,8 @@ export default {
     menu: 'Menu',
     erfassen: 'Agiuntar',
     // Kurzname des Wanderrucksacks für die untere Leiste am Handy (27.09.2026).
-    rucksack: 'Sac à dos',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    rucksack: 'Satgados',
     // Fassung 5 · Menü (23.10.2026): eigener Menü-Name für den Kalender-Anker — nav.calendar
     // speist auch Boden-Anker, Gepäck und «Zurück zu …» und bleibt darum, wie es ist.
     // rm ungeprüft F5
@@ -2750,43 +2788,62 @@ export default {
     capFrist: 'Termin',
     settings: 'Vista e lingua',
     completion: '{value}% cumplet',
-    privacyNote: { sie: 'Naginas datas bandunan Voss apparat.', du: 'Naginas datas bandunan Tes apparat.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    privacyNote: { sie: 'Memorisà localmain. Vossas endataziuns na bandunan betg Voss apparat.', du: 'Memorisà localmain. Tias endataziuns na bandunan betg tes apparat.' },
     kkerst: 'Cassa da malsauns — emprima giada',
     pensionierung: 'Pensiunament',
     mahnung: 'Admoniziun retschavida', // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
-    betreibung: 'Scussiun retschavida',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    betreibung: 'Cumond da pajament retschavì',
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-    dienst: 'Militär- oder Zivildienst',
-    digitaleordnung: 'Digitale Ordnung', // TODO(rm): provisorisch — Gegenlese (01.11.2026)
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    dienst: 'Servetsch militar u civil',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    digitaleordnung: 'Urden digital', // TODO(rm): provisorisch — Gegenlese (01.11.2026)
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-    volljaehrig: '18 werden',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    volljaehrig: 'Cumplir 18 onns',
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-    lehre: 'Lehre beginnen',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    lehre: 'Cumenzar in emprendissadi',
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-    betreibungsauszug: 'Betreibungsauszug bestellen',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    betreibungsauszug: 'Empustar l’extract da scussiun',
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-    ausweis: 'Pass oder Identitätskarte',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    ausweis: 'Passaport u carta d’identitad',
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-    wegzug: 'Wegzug ins Ausland',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    wegzug: 'Midar a l’exteriur',
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-    adoption: 'Adoption',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    adoption: 'Adopziun',
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-    zusammenziehen: 'Zusammenziehen ohne Trauschein',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    zusammenziehen: 'Conviver senza maridar',
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-    ergaenzungsleistungen: 'Ergänzungsleistungen beantragen',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    ergaenzungsleistungen: 'Dumandar prestaziuns cumplementaras',
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-    vorsorgeauftrag: 'Vorsorgeauftrag & Patientenverfügung',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    vorsorgeauftrag: 'Incumbensa preventiva & disposiziun da pazient',
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-    einbuergerung: 'Einbürgerung',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    einbuergerung: 'Natiralisaziun',
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-    zuzug: 'Neu in der Schweiz',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    zuzug: 'Nov en Svizra',
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-    aussteuerung: 'Ausgesteuert',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    aussteuerung: 'Daners da di exaurids',
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-    quellensteuer: 'Quellensteuer',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    quellensteuer: 'Taglia a la funtauna',
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-    wohnunggekuendigt: 'Wohnung gekündigt',
-    mietesteigt: 'Die Miete steigt', // TODO(rm): provisorisch — deutscher Rückfall (21.11.2026)
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    wohnunggekuendigt: 'Abitaziun disdida',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    mietesteigt: 'Il tschains crescha', // TODO(rm): provisorisch — deutscher Rückfall (21.11.2026)
     selbstaendigkeit: 'Daventar independent',
     heirat: 'Maridaglia u partenariat',
     kind: 'Avair in uffant',
@@ -2810,49 +2867,70 @@ export default {
       mahnung: 'Controllar, contestar, dumandar ratas', // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
       // TODO(rm): provisorisch — Gegenlese (F7, 27.10.2026)
       selbstmahnen: 'Admonir, retard, tschains da retard',
-      betreibung: 'Reagir cun calma',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      betreibung: 'Cumond da pajament — termin e proxims pass',
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-      dienst: 'Rekrutierung, Zivildienst, EO, Ersatz',
-      digitaleordnung: 'Konten, Geräte, Daten, Betrug', // TODO(rm): provisorisch — Gegenlese (01.11.2026)
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      dienst: 'Recrutaziun, servetsch civil, EO, taxa da cumpensaziun',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      digitaleordnung: 'Contos, apparats, datas, engion', // TODO(rm): provisorisch — Gegenlese (01.11.2026)
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-      volljaehrig: 'Verträge, Krankenkasse, Steuern, Stimme',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      volljaehrig: 'Contracts, cassa, taglias, votar',
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-      lehre: 'Lehrvertrag, Probezeit, Ferien, Lohn',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      lehre: 'Contract, temp d’emprova, vacanzas, salari',
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-      betreibungsauszug: 'Wo, was er kostet, falsche Einträge',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      betreibungsauszug: 'Nua, quant ch’el custa, inscripziuns faussas',
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-      ausweis: 'Erneuern, Kosten, Verlust',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      ausweis: 'Renovar, custs, perdita',
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-      wegzug: 'Abmelden, Krankenkasse, AHV, Vorsorge',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      wegzug: 'Annunziar la partenza, cassa, AVS, prevenziun',
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-      adoption: 'Voraussetzungen, Bewilligung, Urlaub',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      adoption: 'Premissas, permissiun, congedi',
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-      zusammenziehen: 'Miete, Erben, Vorsorge, Kinder',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      zusammenziehen: 'Tschains, ierta, prevenziun, uffants',
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-      ergaenzungsleistungen: 'Anspruch, Anmeldung, 6 Monate',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      ergaenzungsleistungen: 'Dretg, annunzia, 6 mais',
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-      vorsorgeauftrag: 'Wer handelt, was medizinisch gilt',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      vorsorgeauftrag: 'Tgi che agescha, tge che vala medicalmain',
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-      einbuergerung: 'C-Bewilligung, Integration, Gesuch',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      einbuergerung: 'Permissiun C, integraziun, dumonda',
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-      zuzug: 'Gemeinde, Kasse, AHV, Führerausweis',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      zuzug: 'Vischnanca, cassa, AVS, permess da manar',
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-      aussteuerung: 'AHV, Unfall, Sozialhilfe, ab 60',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      aussteuerung: 'AVS, accident, agid social, a partir da 60',
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-      quellensteuer: 'Tarifcode, 31. März, Wechsel',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      quellensteuer: 'Code da tariffa, 31 da mars, midada',
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-      wohnunggekuendigt: 'Anfechten, Erstreckung, 30 Tage',
-      mietesteigt: 'Erhöhung prüfen, Referenzzins, Nebenkosten', // TODO(rm): provisorisch — deutscher Rückfall (21.11.2026)
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      wohnunggekuendigt: 'Contestar, prolungaziun, 30 dis',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      mietesteigt: 'Controllar l’augment, tschains da referenza, custs accessorics', // TODO(rm): provisorisch — deutscher Rückfall (21.11.2026)
       selbstaendigkeit: 'AVS, assicuranza, prevenziun, taglias',
       heirat: 'Stadi civil, taglias, prevenziun',
       kind: 'Naschientscha, cassa, supplements, IPG',
       trennung: 'Abitar, uffants, finanzas',
-      bewilligung: 'Termin, documents, annunzias',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      bewilligung: 'Termin, documents, obligaziuns d’annunzia',
       fuehrerausweis: 'Barat, controlla a partir da 75, temp da prova',
       iv: 'Salari, AI, existenza, sustegn',
       pflege: 'Bonificaziun, indemnisaziun, sgravi',
-      todesfall: 'Emprims pass, rentas, lubientscha',
-      kvgwechsel: 'Cumparar, midar, resguardar il termin',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      todesfall: 'Emprims pass, rentas, ierta',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      kvgwechsel: 'Cumparegliar, midar, segirar il termin',
       zusatzwechsel: 'Reglas e termins separads',
       calendar: 'Termins & scadenzas',
       merkliste: 'Notizias & proxims pass',
@@ -2865,19 +2943,23 @@ export default {
       budgetSync: 'Entradas ed expensas en detagl',
       kvgIpv: 'Examinar il dretg',
       praemien: 'Premias, franchisa, cassas',
-      mietzins: 'Dretg e test svelt',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      mietzins: 'Examinar il dretg',
       kvgLeistungen: 'Tge paja la cassa?',
       vorsorge: 'AVS & cassa da pensiun',
       // TODO(rm): «Adoption» fehlt, rm-Wort durch Muttersprache ergänzen (25.09.2026) — «servetsch» entfernt, der Rechner rechnet keinen Dienst
-      eo: 'Maternitad, paternitad, tgira',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      eo: 'Maternitad, paternitad, adopziun, tgira',
       stipendien: 'Contribuziuns da furmaziun, chantunal',
       alv: "Stimar l'indemnisaziun dal di",
       asyl: "Orientaziun en la procedura d'asil",
       taxes: 'Stimar la chargia fiscala',
       finanzuebersicht: 'Taglia, IPV, agid social, PC — tut en ina egliada.',
-      sozialhilfe: 'Orientaziun COSAS',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      sozialhilfe: 'Calculatur tenor COSAS',
       direktlinks: 'Autoritads & uffizis',
-      tresor: 'Deposita segira',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      tresor: 'Deposita sin quest apparat',
       cv: 'Crear in curriculum vitae',
       unterlagen: 'Administrar documents',
       flyer: 'Flyer QR per stampar',
@@ -2899,7 +2981,8 @@ export default {
       mindestlohnNews: { sie: 'Voss chantun ha in salari minimal legal.', du: 'Tes chantun ha in salari minimal legal.' },
       mindestlohnHint: 'Examinar il salari',
       cantonTaxHint: 'Stimar la taglia',
-      cantonSozialhilfeHint: 'Orientaziun d\'agid social',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      cantonSozialhilfeHint: 'Calculatur d’agid social',
       kkModelHint: 'Cumparegliar alternativas',
       notfallkarteHint: 'Crear la carta d\'urgenza',
       finanzuebersichtHint: "Tut las calculaziuns en ina egliada",
@@ -2908,7 +2991,8 @@ export default {
       // TODO(rm): provisorisch — Gegenlese (Bildungsabzug, 21.10.2026)
       educationTaxHint: "Custs da furmaziun? Fin a CHF 13'000 deducibels per la taglia federala (stadi 2026), ils chantuns han agens limits",
       taxFromBehoerdenHint: 'Stimar la chargia fiscala',
-      schuldenFromBehoerdenHint: 'Administrar las esecuziuns',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      schuldenFromBehoerdenHint: 'Administrar las scussiuns',
     },
     backToDashboard: 'Survista',
     pfad: 'Percurs', // Name der Brotkrume für Screenreader (components/Brotkrume.jsx)
@@ -2944,13 +3028,15 @@ export default {
   },
 
   guidedStart: {
-    title: 'Emprims pass',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    title: 'Pront en paucas minutas',
     subtitle: { sie: "Cumenzai cun il pli impurtant — il rest po spetgar.", du: "Cumenza cun il pli impurtant — il rest po spetgar." },
     firstChapter: 'Avrir "Basa persunala"',
     firstField: 'Endatar il prenum',
     text: { sie: 'Trais pitschens pass — suenter lavura Maloja Plana per Vus.', du: 'Trais pitschens pass — suenter lavura Maloja Plana per Tai.' },
     basicInfo: { sie: 'Deponar Voss chantun — per taglia e IPV', du: 'Deponar Tes chantun — per taglia e IPV' },
-    documents: 'Memorisar in document segir — dura 30 secundas',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    documents: 'Deponer in document — dura 30 secundas',
     emergency: "Preparar la carta d'urgenza — 2 minutas",
   },
 
@@ -2977,7 +3063,8 @@ export default {
     taxCanton: 'Chantun da taglia {canton}',
     emergencyContact: "En cas d'urgenza: {name}",
     freePerMonth: "liber/mais",
-    franchise: "Franschisa {value}",
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    franchise: 'Franchisa {value}',
     taxDeadline: "Termin {date}",
     checklistDone: "{n}/{total} fatgs",
     bloodType: "Grupa da sang {type}",
@@ -3000,8 +3087,10 @@ export default {
   },
 
   datenWirken: {
-    title: { sie: 'Vossas datas funcziunan gia:', du: 'Tes datas funcziunan gia:' },
-    treeCaption: { sie: 'Quai che crescha da Vossas datas', du: 'Quai che crescha da Tes datas' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    title: { sie: 'Vossas datas funcziunan gia:', du: 'Tias datas funcziunan gia:' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    treeCaption: { sie: 'Quai che crescha da Vossas datas', du: 'Quai che crescha da Tias datas' },
     drehHinweis: 'Las tastas da frizza a sanestra e a dretga volvan l’arber. Mintga branca è er tscherniblia separadamain.',
     ansichtRaeumlich: 'Vista spaziala',
     ansichtFlach: 'Vista plauna',
@@ -3010,7 +3099,8 @@ export default {
     anspruchAria: 'dretg pussaivel',
     tax: 'Calculatur da taglia persunalisà',
     ipv: 'Controlla da reducziun da premias activa',
-    sozial: "Orientaziun d'agid social activa",
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    sozial: 'Calculatur d’agid social: activ',
     lohn: 'Controlla dal salari minimal activa',
     notfall: "Carta d'urgenza pronta",
     budget: 'Survista dal budget activa',
@@ -3047,17 +3137,21 @@ export default {
     anderesJahr: 'La charta mussa il stadi {jahr}. Survart vegn quintà cun las valurs da l\'onn current, sche quellas èn cumprovadas.',
     belegWort: 'Funtauna',
     nochmals: 'Empruvar anc ina giada',
-    karteZeigtErwachsene: { sie: 'La charta mussa creschids a partir da 26 onns. Prima media en Vossa classa da vegliadetgna, medema funtauna:', du: 'La charta mussa creschids a partir da 26 onns. Prima media en tia classa da vegliadetgna, medema funtauna:' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    karteZeigtErwachsene: { sie: 'La charta mussa creschids a partir da 26 onns. Premia media en Vossa classa da vegliadetgna, medema funtauna:', du: 'La charta mussa creschids a partir da 26 onns. Premia media en tia classa da vegliadetgna, medema funtauna:' },
     klasseKind: 'Uffants fin 18 onns',
-    klasseJung: 'Giuvenils creschids da 19 fin 25 onns',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    klasseJung: 'Giuvens creschids da 19 fin 25 onns',
     bewegt: 'Empruvar il maletg animà (en tudestg)',
   },
   dashboard: {
     welcome: 'Chapir ils dretgs. Ordinar quai che spetga.',
-    tagline: { sie: 'Voss organisatur svizzer persunala — memorisà localmain, offline-abel, gratuit.', du: 'Tes organisatur svizzer persunala — memorisà localmain, offline-abel, gratuit.' }, // TODO(rm): Gegenlese Muttersprache («offline-abel» wie legal.ethics.sustain4)
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    tagline: { sie: 'Voss organisatur da vita svizzer persunal — memorisà localmain, utilisabel offline, gratuit.', du: 'Tes organisatur da vita svizzer persunal — memorisà localmain, utilisabel offline, gratuit.' }, // TODO(rm): Gegenlese Muttersprache («offline-abel» wie legal.ethics.sustain4)
     taglineBenefit: "Calculatur da taglia, IPV, agid social, carta d'urgenza — senza annunzia.",
     progress: { sie: 'Voss progress', du: 'Tes progress' },
-    progressComplete: { sie: 'Voss organisatur da vita stat. Quietezza.', du: 'Tes organisatur da vita stat. Quietezza.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    progressComplete: { sie: 'Voss organisatur da vita stat.', du: 'Tes organisatur da vita stat.' },
     progressStart: { sie: 'Vossa via cumenza qua', du: 'Tia via cumenza qua' },
     progressEarly: { sie: 'Vus avais fatg ils emprims pass', du: 'Ti has fatg ils emprims pass' },
     progressMid: { sie: 'Voss organisatur da vita prenda furma', du: 'Tes organisatur da vita prenda furma' },
@@ -3071,7 +3165,8 @@ export default {
     tierSupporting: { sie: 'Vossa segirezza', du: 'Tia segirezza' },
     tierProtective: { sie: 'Vossa protecziun', du: 'Tia protecziun' },
     toolsAndFeatures: 'Utensils',
-    toolsSubtitle: { sie: 'Calculaturs ed agids — independents da Vossas datas da chapitels.', du: 'Calculaturs ed agids — independents da Tes datas da chapitels.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    toolsSubtitle: { sie: 'Calculaturs ed agids — independents da Vossas datas da chapitels.', du: 'Calculaturs ed agids — independents da Tias datas da chapitels.' },
     // TODO(rm): provisorisch — Gegenlese (A2 Lebensbereiche, 06.11.2026)
     // A2 (06.11.2026): Zwischentitel der Lebensereignisse, je Lebensbereich (ABLAEUFE.bereich).
     bereich: { versicherungen: 'Assicuranzas', arbeit: 'Lavur', gesundheit: 'Sanadad', wohnen: 'Abitar', vorsorge: 'Prevenziun', finanzen: 'Daners', familie: 'Famiglia', behoerden: 'Autoritads', person: 'Vita persunala', bildung: 'Furmaziun', notfall: 'Urgenza' },
@@ -3084,10 +3179,12 @@ export default {
       klammer: 'Chalender, glista & documents',
     },
     anspruchTitle: 'A tge hai jau dretg?',
-    anspruchIntro: 'Savens han ins dretg a dapli. Ina survista calma — senza obligaziun u giudizi.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    anspruchIntro: 'Savens ha ins in dretg senza savair quai. Qua ina survista calma — senza impegn, senza giudizi.',
     anspruchMoeglich: 'Dretg pussaivel',
     nextUpTitle: 'Tge è ussa da far?',
-    nextUpAllDone: 'Tia basa è en plaz — bel.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    nextUpAllDone: 'La basa è en plaz — bel.',
     nextUpReassure: { sie: 'Mo ina proposta — Vus fixais il tempo.', du: 'Mo ina proposta — ti fixeschas il tempo.' },
     // TODO(rm)
     rechnungFristVorbei: 'Quint dal medi avert, termin passà: {betrag}',
@@ -3096,7 +3193,8 @@ export default {
     glanceDeadline: 'Proxim termin',
     glanceNoDeadline: 'nagin avert',
     // TODO(rm): provisorisch — Gegenlese (verpasste Steuerfrist, 21.10.2026)
-    glanceDeadlinePast: '{title} · scadì dals {date}',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    glanceDeadlinePast: '{title} · scadì ils {date}',
     glanceSaved: 'Ultima segirada',
     glanceNeverSaved: 'Anc nagina datoteca da backup creada',
     nextUpAction: 'Cumplettar: {feld}',
@@ -3104,7 +3202,8 @@ export default {
     nextUpWeiter: 'Cuntinuar cun {name}',
     nextUpDokumente: 'Deponer documents', // TODO(rm): provisorisch
     nextUpBudget: 'Endrizzar il budget', // TODO(rm): provisorisch
-    exportReminder: { sie: "Vossas datas sa chattan mo sin quest apparat. Ina segirezza As protegia en cas da perdita da l'apparat.", du: "Tes datas sa chattan mo sin quest apparat. Ina segirezza Ta protegia en cas da perdita da l'apparat." },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    exportReminder: { sie: "Vossas datas sa chattan mo sin quest apparat. Ina segirezza As protegia en cas da perdita da l'apparat.", du: "Tias datas sa chattan mo sin quest apparat. Ina segirezza Ta protegia en cas da perdita da l'apparat." },
     exportReminderAction: 'Far ina segirezza ussa',
     openChapter: 'Avrir',
     fieldsCount: '{filled}/{total} champs',
@@ -3112,14 +3211,16 @@ export default {
     highlightFinanzSub: 'Taglia, IPV, agid social, PC — tut en ina egliada.',
     highlightIpv: 'Examinar il dretg IPV',
     highlightIpvSub: { sie: 'Dependa dal chantun e da l\'entrada — endatai omadus directamain en il calculatur.', du: 'Dependa dal chantun e da l\'entrada — endatescha omadus directamain en il calculatur.' },
-    highlightSozialhilfe: 'Orientaziun agid social',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    highlightSozialhilfe: 'Calculatur d’agid social',
     highlightSozialhilfeSub: { sie: "CHF {betrag}/mais basegn da basa (1 persuna) — nua stais Vus?", du: "CHF {betrag}/mais basegn da basa (1 persuna) — nua stas Ti?" },
     highlightNotfall: 'Preparaziun per il cas d’urgenza',
     highlightNotfallSub: 'Carta d’urgenza, pass d’urgenza e prevenziun en in lieu.',
     highlightPrivacy: { sie: 'Endataziuns restan sin Voss apparat', du: 'Endataziuns restan sin tes apparat' }, // TODO(rm): E43 umformuliert, Gegenlese
     quickCheckTitle: { sie: 'Verifica svelta: A tge pudessas Vus avair dretg?', du: 'Verifica svelta: A tge pudessas Ti avair dretg?' },
     quickCheckIpv: 'Reducziun da premias',
-    quickCheckWithIncome: 'Cun questa entrada pudessas ti avair dretg a:',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    quickCheckWithIncome: 'Cun questa entrada fiss forsa pussaivel:',
     quickCheckAllLeistungen: 'Verifitgar tuttas prestaziuns',
     quickCheckIncome: 'Entrada per mais (brut)',
     quickCheckResult: "Tar CHF {income}/onn: reducziun pussaivla da ca. CHF {amount}/onn.",
@@ -3151,14 +3252,17 @@ export default {
         // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
         gender: { label: 'Schlattaina', options: { male: 'Masculin', female: 'Feminin', diverse: 'Divers' } },
         // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-        pronouns: { label: 'Pronoms', options: { she: 'ella', he: 'el', they: 'they (neutral)', none: 'Nagina indicaziun' } },
-        nationality: { label: 'Naziunalitad', options: { swiss: 'Svizzer/a', german: 'Tudestg/a', french: 'Franzos/a', italian: 'Talian/a', austrian: 'Austriac/a', other: 'Auter' } },
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        pronouns: { label: 'Pronoms', options: { she: 'ella', he: 'el', they: 'nagins pronoms (mo il prenum)', none: 'Nagina indicaziun' } },
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        nationality: { label: 'Naziunalitad', options: { swiss: 'Svizzer/a', german: 'Tudestg/a', french: 'Franzos/a', italian: 'Talian/a', austrian: 'Austriac/a', other: 'Autra' } },
         canton: 'Chantun',
         // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
         phone: 'Telefon',
         email: 'E-mail',
         ahv: 'Numer AVS',
-        maritalStatus: { label: 'Stadi civil', options: { single: 'Liber/a', married: 'Maridà/ada', registeredPartnership: 'Partenadi registrà', cohabiting: 'Concubinat', divorced: 'Divorziada/à', widowed: 'Vaidg/va', dissolvedPartnership: 'Partenadi schlià' } },
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        maritalStatus: { label: 'Stadi civil', options: { single: 'Liber/a', married: 'Maridà/ada', registeredPartnership: 'Partenadi registrà', cohabiting: 'Concubinat', divorced: 'Divorziada/à', widowed: 'Vaiv/vaiva', dissolvedPartnership: 'Partenadi schlià' } },
         dependents: "Dumber d'uffants",
         household: {
           adults: 'Creschids en il ménaschi',
@@ -3178,9 +3282,11 @@ export default {
           relPartner: 'Partenari/a',
           relRoommate: 'Coabitant/a',
           relParent: 'Genitur',
-          relOther: 'Auter',
+          // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+          relOther: 'Autra',
           removeChild: 'Allontanar',
-          childAgeAuto: "La vegliadegna vegn calculada automaticamain da la data da naschientscha",
+          // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+          childAgeAuto: 'La vegliadetgna vegn calculada automaticamain da la data da naschientscha',
           partnerIncome: "Salari net dal partenari/da la partenaria (CHF/mais)",
           partnerIncomeHint: "Entrada netta mensiala da la segunda persuna en il menaschi. Vegn duvrada per il calcul da taglias, reducziun da premias e agid social.",
           retired: 'Pensiunà/ada',
@@ -3207,7 +3313,8 @@ export default {
       short: 'Abitar',
       description: { sie: "Vossa chasa, tschains e situaziun d'abitar", du: "Tia chasa, tschains e situaziun d'abitar" },
       intro: { sie: "Tut enturn Vossa chasa. Util per la decleraziun da taglia, assicuranzas e dumondas d'agid.", du: "Tut enturn Tia chasa. Util per la decleraziun da taglia, assicuranzas e dumondas d'agid." },
-      emptyState: { sie: "Voss tschains flueschan en il budget e la calculaziun da l'agid social.", du: "Tes tschains flueschan en il budget e la calculaziun da l'agid social." },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      emptyState: { sie: "Voss tschains fluescha en il budget e la calculaziun da l'agid social.", du: "Tes tschains fluescha en il budget e la calculaziun da l'agid social." },
       emptyStateHint: { sie: "Endatar l'adressa u il tschains — il rest pudais Vus cumplettar pli tard.", du: "Endatar l'adressa u il tschains — il rest pos Ti cumplettar pli tard." },
       benefits: ['Agid social', 'Survista dal budget', "Part dals custs d'abitar"],
       fields: {
@@ -3217,11 +3324,14 @@ export default {
         moveInDate: "Data d'entrada",
         rentAmount: 'Tschains net CHF/mais (senza custs accessorics)',
         utilities: 'Custs accessorics CHF/mais',
-        landlord: 'Num dal possessur',
-        landlordPhone: 'Telefon dal possessur',
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        landlord: 'Num da la locatura u dal locatur',
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        landlordPhone: 'Telefon da la locatura u dal locatur',
         mortgageStatus: { label: 'Ipoteca existenta?', options: { no: 'Na', fixedRate: 'Gea tschains fix', variable: 'Gea variabel' } },
         mortgagePayment: 'Tschains ipotecar ed amortisaziun CHF/mais',
-        rooms: 'Dumber da stanzas (p.ex. 3,5)',
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        rooms: 'Dumber da stanzas (p.ex. 3.5)',
         propertyValue: "Valur da l'immobiglia CHF",
         buildingsInsurance: "Assicuranza d'edifizi CHF/onn",
         residenceType: { label: 'Tip da domicil', options: { main: 'Domicil principal', weekly: "Dimorant per l'emna", secondary: 'Domicil secundar' } },
@@ -3247,8 +3357,10 @@ export default {
       },
       short: 'Finanzas',
       description: { sie: 'Vossa entrada, spargn e datas bancaras', du: 'Tia entrada, spargn e datas bancaras' },
-      intro: { sie: "Ina maletg clara da Vossa situaziun finanziala. Gida tar budget, taglia e dumondas d'agid.", du: "Ina maletg clara da Tia situaziun finanziala. Gida tar budget, taglia e dumondas d'agid." },
-      emptyState: { sie: "Vossa entrada activescha il calculatur da taglia, l'examinaziun IPV ed il controlla dal salari.", du: "Tia entrada activescha il calculatur da taglia, l'examinaziun IPV ed il controlla dal salari." },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      intro: { sie: "In maletg cler da Vossa situaziun finanziala. Gida tar budget, taglia e dumondas d'agid.", du: "In maletg cler da tia situaziun finanziala. Gida tar budget, taglia e dumondas d'agid." },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      emptyState: { sie: 'Vossa entrada activescha il calculatur da taglia, e Vus pudais examinar la reducziun da premias ed il salari minimal.', du: 'Tia entrada activescha il calculatur da taglia, e ti pos examinar la reducziun da premias ed il salari minimal.' },
       emptyStateHint: 'Endatar il salari mensil — dura 10 secundas.',
       benefits: ['Calculatur da taglia', 'Examinaziun IPV', 'Agid social', 'Controlla dal salari'],
       // F5 · Kapitel Finanzen (23.10.2026, Copy-Prüfer)
@@ -3263,7 +3375,8 @@ export default {
         eigenFehlen: "Cun l'atgna entrada mancan mintga mais",
         // rm ungeprüft F5
         verplant: "{betrag} planisads",
-        doppeltVersichert: "Èn premias dal chapitel Assicuranzas (ménaschi, responsabladad civila, supplements, vita) era cuntegnidas en «Ulteriuras assicuranzas»? Lura po l’import là vegnir reducì. En il budget quintan ellas gia sur il chapitel Assicuranzas.", // TODO(rm): provisorisch — Gegenlese (F7-K3-6, 31.10.2026)
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        doppeltVersichert: 'Èn premias dal chapitel Assicuranzas (ménaschi, responsabladad civila, assicuranza cumplementara da la cassa da malsauns, assicuranza supplementara d’accident, vita) era cuntegnidas en «Ulteriuras assicuranzas»? Lura po l’import là vegnir reducì. En il budget quintan ellas gia sur il chapitel Assicuranzas.', // TODO(rm): provisorisch — Gegenlese (F7-K3-6, 31.10.2026)
         // rm ungeprüft F5
         vonEinkommenNetto: "da {betrag} entrada netta",
         // rm ungeprüft F5
@@ -3322,10 +3435,12 @@ export default {
         incomeType: { label: "Tip d'entrada", options: { netto: 'Net (quai che jau retschaiv)', brutto: 'Brut (avant deducziuns)' } },
         dreizehnter: { label: '13avel salari mensil?', options: { no: 'Na', yes: 'Gea' } },
         employer: 'Patrun',
-        workCanton: 'Arbeitsort (Kanton)', // TODO(rm): übersetzen
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+        workCanton: 'Lieu da lavur (chantun)', // TODO(rm): übersetzen
         employerAddress: 'Adressa dal patrun',
         employmentType: { label: "Tip d'engaschament", options: { employed: 'Emploià/ada', apprentice: 'En emprendissadi', selfEmployed: 'Independent/a', freelance: 'Freelancer', retired: 'Pensiunà/ada' } },
-        startDate: 'Cumenzament dal lavur',
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        startDate: 'Cumenzament da la lavur',
         savingsGoal: 'Finamira da spargn CHF',
         savingsAccount: 'Spargn CHF',
         bankName: 'Banca principala',
@@ -3334,7 +3449,8 @@ export default {
         creditCard: { label: 'Carta da credit existenta?', options: { no: 'Na', one: 'Gea (1)', multiple: 'Gea (2+)' } },
         creditCardLimit: 'Limit total da las cartas da credit (CHF)',
         creditCardBalance: 'Saldo avert da la carta (CHF)',
-        loans: 'Imprest persunal CHF',
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        loans: 'Emprests persunals CHF',
         monthlyTax: 'Taglia mensiala CHF',
         groceries: 'Vivondas & ménaschi CHF',
         communication: 'Internet & telefon CHF',
@@ -3357,30 +3473,37 @@ export default {
       },
       hints: {
         // Anredefrei (rm-Kurztext ohne Anrede) — wie in de als { sie, du } mit gleichem Text geführt (K124, 24.09.2026).
-        monthlyIncome: { sie: 'Salari mensil net (quai che arriva sin il conto) Las rentas betg qua, mabain tar ils champs da rentas.', du: 'Salari mensil net (quai che arriva sin il conto) Las rentas betg qua, mabain tar ils champs da rentas.' },
-        creditCardLimit: 'La summa da tut ils limits da tias cartas.',
-        creditCardBalance: 'Import actualmain debit sin tias cartas — quinta sco debit, savens cun auts tschains.',
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        monthlyIncome: { sie: 'Vossa entrada — net è quai che arriva sin Voss conto. Las rentas betg qua, mabain tar ils champs da rentas.', du: 'Tia entrada — net è quai che arriva sin tes conto. Las rentas betg qua, mabain tar ils champs da rentas.' },
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        creditCardLimit: 'La summa da las limitas da tut las cartas.',
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        creditCardBalance: 'Import actualmain avert sin las cartas — quinta sco debit, savens cun auts tschains.',
         sideIncome: 'Entrada supplementara ultra l’activitad principala. Vegn quintada sco entrada.',
         sideEmployer: 'Mo necessari, sche ina brev duai vegnir scritta davart l’entrada accessorica.',
         sideEmployerAddress: 'Per il chau da brev — via, NPA e lieu, sco sin il certificat da salari.',
         sideHoursPerWeek: 'Necessari per la controlla dal salari minimal da l’activitad accessorica: senza uras na po nagin salari per ura vegnir calculà.',
         employerAddress: 'Per brevs al patrun — via, NPA e lieu.',
-        workCanton: { sie: 'Für den Mindestlohn zählt der Kanton, in dem Sie arbeiten. Leer bedeutet: Ihr Wohnkanton.', du: 'Für den Mindestlohn zählt der Kanton, in dem du arbeitest. Leer bedeutet: dein Wohnkanton.' }, // TODO(rm): übersetzen
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+        workCanton: { sie: 'Per il salari minimal quinta il chantun, en il qual Vus lavurais. Vid munta: Voss chantun da domicil.', du: 'Per il salari minimal quinta il chantun, en il qual ti lavuras. Vid munta: tes chantun da domicil.' }, // TODO(rm): übersetzen
         taxableIncome: 'Entrada taxabla da la decleraziun da taglia (per onn, suenter deducziuns). Mo per orientaziun — po alimentar il quintader da taglia.',
-        familienzulagen: "Incl. supplements d'uffants e supplements da furmaziun. Sche las allocaziuns èn gia cuntegnidas en la paja endatada, betg endatar nagut qua, uschiglio dumbran ellas dubel.", // TODO(rm): provisorisch
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        familienzulagen: 'Supplements d’uffants da la patruna, dal patrun u da la cassa da cumpensaziun. Sch’ils supplements èn gia cuntegnids en la paja endatada, betg endatar nagut qua, uschiglio quintan els dubel.', // TODO(rm): provisorisch
         monthlyTax: 'Stimà u tenor quint da taglia.',
         groceries: 'Vivondas, drogheria, basegns dal ménaschi per mais.',
         communication: 'Internet, telefon mobil, telefon fix per mais.',
         mobility: 'AG, Halbtax, abunament u custs dad auto per mais.',
         childcare: "Cresch, scola da di, mamma da di — custs mensils.",
-        otherInsurance: "Protecziun giuridica ed autras ensemen per mais. Premias dal chapitel Assicuranzas (ménaschi, responsabladad civila, supplements, vita) èn gia en il budget. AVS e cassa da pensiun na tutgan betg en quest champ.", // TODO(rm): provisorisch — Gegenlese (F7-K3-6, 31.10.2026)
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        otherInsurance: 'Protecziun giuridica ed autras ensemen per mais. Premias dal chapitel Assicuranzas (ménaschi, responsabladad civila, assicuranza cumplementara da la cassa da malsauns, assicuranza supplementara d’accident, vita) èn gia en il budget. AVS e cassa da pensiun na tutgan betg en quest champ.', // TODO(rm): provisorisch — Gegenlese (F7-K3-6, 31.10.2026)
         alimenteReceived: { sie: 'Contribuziuns da mantegniment che Vus retschavais per mais.', du: 'Contribuziuns da mantegniment che Ti retschaivas per mais.' },
         alimentePaid: { sie: 'Contribuziuns da mantegniment che Vus pajais per mais.', du: 'Contribuziuns da mantegniment che Ti pajas per mais.' },
         debtPayments: 'Ratas mensualas per debits currents u pajaments.',
         securitiesValue: 'Valur fiscala d’aczias, fonds ed obligaziuns ils 31.12 — relevant per la taglia sin la facultad.',
         otherAssets: 'Daners blut, metals prezius, criptomonedas, vehichels e.u.v. (valur fiscala).',
         pension3aBalance: { sie: 'L’import total spargnà fin ussa sin Voss conto 3a — betg la contribuziun annuala.', du: 'L’import total spargnà fin ussa sin tes conto 3a — betg la contribuziun annuala.' },
-        ivBezug: { sie: "Stat en la decisiun dal post AI. Facultativ. Serva mo per l’orientaziun tar agid social e prestaziuns supplementaras e resta sin quest apparat, enfin che Vus transmettais la decisiun.", du: "Stat en la decisiun dal post AI. Facultativ. Serva mo per l’orientaziun tar agid social e prestaziuns supplementaras e resta sin quest apparat, enfin che ti transmettas la decisiun." }, // TODO(rm)
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        ivBezug: { sie: 'Stat en la decisiun dal post AI. Facultativ. Serva mo per l’orientaziun tar agid social e prestaziuns supplementaras e resta sin quest apparat, enfin che Vus dais vinavant quai sezs.', du: 'Stat en la decisiun dal post AI. Facultativ. Serva mo per l’orientaziun tar agid social e prestaziuns supplementaras e resta sin quest apparat, enfin che ti das vinavant quai sez.' }, // TODO(rm)
         ahvRente: "Tenor la decisiun da renta da la cassa da cumpensaziun, import per mais. 0, sche nagina renta vegn retratga. Senza endataziun na numna l’app nagin import per agid social e reducziun da premias a partir da la vegliadetgna da pensiun u en la pensiun.", // TODO(rm)
         ivRente: { sie: "Tenor la decisiun da renta, import per mais. 0, sche nagina renta vegn retratga. Senza endataziun na numna l’app nagin import per agid social e reducziun da premias cun ina renta AI. Facultativ. Resta sin quest apparat, enfin che Vus al transmettais.", du: "Tenor la decisiun da renta, import per mais. 0, sche nagina renta vegn retratga. Senza endataziun na numna l’app nagin import per agid social e reducziun da premias cun ina renta AI. Facultativ. Resta sin quest apparat, enfin che ti al transmettas." }, // TODO(rm)
         bvgRente: "Tenor l’attestaziun da renta da la cassa da pensiun, import per mais. Quai che vegn retratg sco chapital, er ina part, tutga tar la facultad. En la pensiun 0, sche nagina renta vegn retratga; senza endataziun na numna l’app lura nagin import per agid social e reducziun da premias.", // TODO(rm)
@@ -3401,17 +3524,24 @@ export default {
       // ina/in linguist/a natal/a.
       short: 'Assicuranza',
       description: 'Cassa da malsauns, cassa da pensiun e protecziun',
-      intro: { sie: 'Vossas assicuranzas protegian Vus. Impurtant: la cassa da malsauns è obligatorica en Svizra.', du: 'Tias assicuranzas protegian Tai. Impurtant: la cassa da malsauns è obligatorica en Svizra.' },
-      emptyState: { sie: 'Vossa premia da la cassa da malsauns activescha la calculaziun IPV.', du: 'Tia premia da la cassa da malsauns activescha la calculaziun IPV.' },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      intro: { sie: 'Ils detagls da Vossas assicuranzas en in lieu. Util per midar u per dumondas da reducziun da premias.', du: 'Ils detagls da tias assicuranzas en in lieu. Util per midar u per dumondas da reducziun da premias.' },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      emptyState: { sie: 'Vossa premia da la cassa da malsauns determinescha, sche Vus avais dretg da la reducziun da premias.', du: 'Tia premia da la cassa da malsauns determinescha, sche ti has dretg da la reducziun da premias.' },
       // Anredefrei (Infinitiv) — wie in de als { sie, du } mit gleichem Text geführt (K124, 24.09.2026).
-      emptyStateHint: { sie: 'Endatar la cassa da malsauns e la premia — dura 20 secundas.', du: 'Endatar la cassa da malsauns e la premia — dura 20 secundas.' },
-      benefits: ['Calculaziun IPV', 'Survista da las premias', 'Prevenziun'],
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      emptyStateHint: { sie: 'Endatar la cassa da malsauns — il rest pudais Vus cumplettar pli tard.', du: 'Endatar la cassa da malsauns — il rest pos ti cumplettar pli tard.' },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      benefits: ['Calculaziun IPV', 'Cumparegliaziun da premias', 'Calculatur da prevenziun'],
       fields: {
         kkInsurer: 'Cassa da malsauns',
-        kkPremium: 'Premia mensiala CHF',
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        kkPremium: 'Premia da la cassa da malsauns CHF/mais',
         // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-        kkModel: { label: 'Model', options: { standard: 'Standard', hmo: 'HMO', telmed: 'Telmed', hausarzt: 'Medi da chasa', basic: 'Basic', comfort: 'Comfort', apotheke: 'Model dad apoteca' } },
-        franchise: { label: 'Franschisa CHF', options: { 300: '300', 500: '500', 1000: "1'000", 1500: "1'500", 2500: "2'500", f300: '300', f500: '500', f1000: "1'000", f1500: "1'500", f2500: "2'500" } },
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        kkModel: { label: 'Model da la cassa da malsauns', options: { standard: 'Standard (libra tscherna dal medi)', hmo: 'HMO (pratica en gruppa)', telmed: 'Telmed (emprima cussegliaziun per tel.)', hausarzt: 'Model dal medi da chasa', basic: 'Basic', comfort: 'Comfort', apotheke: 'Model dad apoteca' } },
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        franchise: { label: 'Franchisa CHF', options: { 300: '300', 500: '500', 1000: '1’000', 1500: '1’500', 2500: '2’500', f300: '300', f500: '500', f1000: '1’000', f1500: '1’500', f2500: '2’500' } },
         bvgContribution: 'Contribuziun LPP CHF/mais',
         ahvContribution: 'Contribuziun AVS CHF/onn',
         uvgPremium: 'Premia LAINF CHF/mais',
@@ -3445,7 +3575,8 @@ export default {
       placeholders: {
         kkInsurer: 'p.ex. Swica, Helsana, CSS',
         kkZusatz: 'p.ex. Helsana COMPLETA, Sanitas Vital',
-        freizuegigkeit: 'p.ex. fundaziun da liber passadi',
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        freizuegigkeit: 'p.ex. Stiftung Auffangeinrichtung BVG',
       },
       hints: {
         kkPremium: 'Premia avant la deducziun da la reducziun da premias.',
@@ -3455,9 +3586,11 @@ export default {
         bvgInsurer: 'Nagina cassa da pensiun? Lura tscherner «Na concerna betg». En intgins chantuns vala quai per la reducziun da premias sco «nagina 2. pitga».',
         bvgContribution: "Tar in engaschament mo per la survista: na vegn betg anc ina giada deducì dal salari net en il budget. Tar ina activitad independenta dumbra la contribuziun en il budget. Endatar l’entrada avant questa contribuziun.", // TODO(rm): provisorisch — Gegenlese (Selbständige, 01.11.2026)
         ahvContribution: "Tar in engaschament mo per la survista. Tar ina activitad independenta dumbra la contribuziun en il budget. Endatar l’entrada avant questa contribuziun.", // TODO(rm): provisorisch — Gegenlese (Selbständige, 01.11.2026)
-        bvgBalance: "Ultim attest PC. Flueschan en il calculatur da prevenziun.",
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        bvgBalance: 'Ultim attest da la cassa da pensiun. Fluescha en il calculatur da prevenziun.',
         policyNumber: 'Numer da contract/polissa da l\'assicuranza da basa — sin la polissa, betg il numer da la carta.',
-        ktg: { sie: "La LAMal na la prescriva betg, in contract da lavur u in CCL la po prevair. Blers patrun han ina ICM. Quant ch’ella paja en cas da malsogna stat en la polizza u en ils documents da Voss patrun.", du: "La LAMal na la prescriva betg, in contract da lavur u in CCL la po prevair. Blers patrun han ina ICM. Quant ch’ella paja en cas da malsogna stat en la polizza u en ils documents da tes patrun." },
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        ktg: { sie: 'La LAMal na la prescriva betg, in contract da lavur u in CCL la po prevair. Blers patruns han ina ICM. Quant ch’ella paja en cas da malsogna stat en la polizza u en ils documents da Voss patrun.', du: 'La LAMal na la prescriva betg, in contract da lavur u in CCL la po prevair. Blers patruns han ina ICM. Quant ch’ella paja en cas da malsogna stat en la polizza u en ils documents da tes patrun.' },
         uvgZusatzPremium: { sie: "Inditgar mo sche Vus pajais la premia sezs. Quai che vegn deducì dal salari è gia en il salari net.", du: "Inditgar mo sche ti pajas la premia sez. Quai che vegn deducì dal salari è gia en il salari net." }, // TODO(rm): provisorisch — Gegenlese (F7-K3-6, 31.10.2026)
       },
       docs: {
@@ -3474,9 +3607,12 @@ export default {
       title: 'Furmaziun & lavur',
       short: 'Furmaziun',
       description: { sie: 'Vossas qualificaziuns e plazza da lavur', du: 'Tias qualificaziuns e plazza da lavur' },
-      intro: { sie: 'Vossa furmaziun e Voss engaschament — relevant per il curriculum vitae ed ils dretgs sin il plaz da lavur.', du: 'Tia furmaziun e Tes engaschament — relevant per il curriculum vitae ed ils dretgs sin il plaz da lavur.' },
-      emptyState: { sie: 'Voss patrun ed il tip d\'engaschament gidan tar documents e referenzas.', du: 'Tes patrun ed il tip d\'engaschament gidan tar documents e referenzas.' },
-      emptyStateHint: 'Endatar la professiun u il patrun — basta per cumenzar.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      intro: { sie: 'Vossa furmaziun ed experientscha professiunala. Util per il curriculum vitae, candidaturas e permissiuns da lavur.', du: 'Tia furmaziun ed experientscha professiunala. Util per il curriculum vitae, candidaturas e permissiuns da lavur.' },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      emptyState: 'Professiun e pensum flueschan en la survista da taglia e da prevenziun.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      emptyStateHint: 'Endatar la professiun u la furmaziun actuala — 30 secundas.',
       benefits: ['Controlla dal salari minimal', 'Calculatur da taglia'],
       fields: {
         jobTitle: 'Professiun',
@@ -3485,7 +3621,8 @@ export default {
         startDate: 'Engaschà dapi',
         employmentPercent: 'Grond da lavur %',
         // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-        educationLevel: { label: 'Nivel da furmaziun', options: { mandatory: 'Scola obligatorica', apprenticeship: 'Emprendissadi', matura: 'Matura', vocMatura: 'Matura professiunala', bachelor: 'Bachelor', master: 'Master', phd: 'Doctorat', doctorate: 'Doctorat', other: 'Auter' } },
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        educationLevel: { label: 'Nivel da furmaziun', options: { mandatory: 'Scola obligatorica', apprenticeship: 'Emprendissadi EFZ', matura: 'Matura', vocMatura: 'Matura professiunala', bachelor: 'Bachelor', master: 'Master', phd: 'Doctorat', doctorate: 'Doctorat', other: 'Auter' } },
         fieldOfStudy: 'Sectur da furmaziun',
         currentlyStudying: { label: 'Actualmain en furmaziun?', options: { no: 'Na', partTime: 'Gea, part-time', fullTime: 'Gea, full-time' } },
         schoolName: 'Scola/universitad',
@@ -3511,25 +3648,31 @@ export default {
     behoerden: {
       title: 'Autoritads & dretg',
       short: 'Autoritads',
-      description: 'Taglia, affars legals',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      description: 'Taglias, fatgs giuridics e documents uffizials',
       // Anredefrei (rm-Kurztext ohne Anrede) — wie in de als { sie, du } mit gleichem Text geführt (K124, 24.09.2026).
-      emptyState: { sie: 'Voss chantun da taglia activescha la calculaziun da taglia.', du: 'Tes chantun da taglia activescha la calculaziun da taglia.' },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      emptyState: 'Contacts d’autoritads a la maun — spargna temp tar il proxim termin u telefon.',
       // Anredefrei (rm-Kurztext ohne Anrede) — wie in de als { sie, du } mit gleichem Text geführt (K124, 24.09.2026).
-      emptyStateHint: { sie: 'Chantun da taglia e stadi dals debits — in bun cumenzament.', du: 'Chantun da taglia e stadi dals debits — in bun cumenzament.' },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      emptyStateHint: { sie: 'Administraziun da taglia, uffizi da scussiun, assistenza giuridica — endatai quai che Vus savais.', du: 'Administraziun da taglia, uffizi da scussiun, assistenza giuridica — endatescha quai che ti sas.' },
       benefits: ['Calculatur da taglia', 'Links directs'],
       fields: {
         cantoneOfTaxation: 'Chantun da taglia',
         taxId: 'Numer da taglia',
         taxFilingDeadline: 'Decleraziun da taglia scada',
-        pendingTaxReturns: 'Decleraziuns da taglia avantatgas',
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        pendingTaxReturns: 'Decleraziuns da taglia avertas',
         registryOffice: 'Uffizi da scussiun',
         taxClass: { label: 'Classa da taglia', options: { single: 'Singul', married: 'Maridà', headOfHousehold: 'Chef/a dal ménaschi' } },
-        betreibungsStatus: { label: 'Stadi da scussiun', options: { none: 'Nagina scussiun', active: 'Scussiun activa', resolved: 'Scussiun regulada', bankruptcy: 'Concurs', entries: 'Inscripziuns avant maun', unknown: 'Nunenconuschent' } },
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        betreibungsStatus: { label: 'Register da scussiun', options: { none: 'Naginas inscripziuns', active: 'Scussiun activa', resolved: 'Scussiun regulada', bankruptcy: 'Concurs', entries: 'Inscripziuns avant maun', unknown: 'Nunenconuschent' } },
         schuldenberatung: { label: 'Cussegliaziun da debits', options: { none: 'Nagina', active: 'Activa', planned: 'Planisada' } },
         courtCases: { label: 'Process giudizials currents?', options: { no: 'Na', yes: 'Gea' } },
         legalRepresentative: 'Assistenza giuridica',
         representativePhone: "Telefon da l'assistenza giuridica",
-        willMade: { label: 'Testament scrit?', options: { yes: 'Gea', no: 'Na', planned: 'Planisà', handwritten: 'Gea olografic', public: 'Gea public', inProgress: 'En elavuraziun' } },
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        willMade: { label: 'Testament scrit?', options: { yes: 'Gea', no: 'Na', planned: 'Planisà', handwritten: 'Gea, scrit a maun', public: 'Gea, documentà publicamain', inProgress: 'En elavuraziun' } },
         gemeindeWebsite: "Pagina d’internet da la vischnanca",
         vorsorgeauftrag: { label: 'Mandat da prevenziun scrit?', options: { yes: 'Gea', no: 'Na', planned: 'Planisà' } },
         patientenverfuegung: { label: 'Disposiziun dal pazient scritta?', options: { yes: 'Gea', no: 'Na', planned: 'Planisà' } },
@@ -3551,8 +3694,10 @@ export default {
       description: 'Sanadad, urgenza e disposiziuns',
       // Anredefrei (rm-Kurztext ohne Anrede) — wie in de als { sie, du } mit gleichem Text geführt (K124, 24.09.2026).
       // Anredefrei (Infinitiv) — wie in de als { sie, du } mit gleichem Text geführt (K124, 24.09.2026).
-      emptyState: { sie: "Ina carta d'urgenza po salvar vitas. Endatar il contact d'urgenza e la gruppa da sang.", du: "Ina carta d'urgenza po salvar vitas. Endatar il contact d'urgenza e la gruppa da sang." },
-      emptyStateHint: "Contact d'urgenza e gruppa da sang — las infurmaziuns las pli impurtantas.",
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      emptyState: { sie: 'Vossa carta d’urgenza — pronta en 2 minutas, sch’i fa basegn.', du: 'Tia carta d’urgenza — pronta en 2 minutas, sch’i fa basegn.' },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      emptyStateHint: 'In contact cun numer da telefon basta sco cumenzament.',
       benefits: ["Carta d'urgenza", 'Survista da prevenziun'],
       fields: {
         bloodType: { label: 'Gruppa da sang', options: { oPos: '0+', oNeg: '0−', aPos: 'A+', aNeg: 'A−', bPos: 'B+', bNeg: 'B−', abPos: 'AB+', abNeg: 'AB−', unknown: 'Nunenconuschent', 'A+': 'A+', 'A-': 'A−', 'B+': 'B+', 'B-': 'B−', 'AB+': 'AB+', 'AB-': 'AB−', 'O+': '0+', 'O-': '0−' } },
@@ -3560,7 +3705,8 @@ export default {
         emergencyPhone: "Telefon d'urgenza",
         emergencyRelation: 'Relaziun',
         allergies: 'Allergias',
-        medications: 'Medicaments',
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        medications: 'Medicaments regulars',
         chronicDiseases: 'Malsognas cronicas',
         chronicConditions: 'Malsognas cronicas',
         doctor: 'Medi da chasa',
@@ -3581,7 +3727,8 @@ export default {
       hints: {
         patientenverfuegung: { sie: "Instrucziuns per il tractament medical, sche Vus na pudais betg pli exprimer Voss giavischs. CC art. 370-373.", du: "Instrucziuns per il tractament medical, sche Ti na pos betg pli exprimer Tes giavischs. CC art. 370-373." },
         // TODO(rm): provisorisch — Gegenlese (Hinweis Vorsorgeauftrag korrigiert, ZGB Art. 361 Abs. 3, 27.09.2026)
-        vorsorgeauftrag: { sie: "Determinescha ina persuna da confidonza che agischa per Vus en cas d'incapacitad da giuditgar. Sin dumonda inscriva l'uffizi da stadi civil ch'el exista e nua ch'el è deponì.", du: "Determinescha ina persuna da confidonza che agischa per Tai en cas d'incapacitad da giuditgar. Sin dumonda inscriva l'uffizi da stadi civil ch'el exista e nua ch'el è deponì." },
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        vorsorgeauftrag: { sie: "Determinescha ina persuna da confidenza che agischa per Vus en cas d'incapacitad da giuditgar. Sin dumonda inscriva l'uffizi da stadi civil ch'el exista e nua ch'el è deponì.", du: "Determinescha ina persuna da confidenza che agischa per Tai en cas d'incapacitad da giuditgar. Sin dumonda inscriva l'uffizi da stadi civil ch'el exista e nua ch'el è deponì." },
         bestattungswuensche: { sie: 'Voss giavischs per la sepultura u la cremaziun: als fixar en scrit e dir als confamigliars nua ch’els sa chattan. Tge ch’è pussaivel reglan il chantun e la vischnanca.', du: 'Tes giavischs per la sepultura u la cremaziun: als fixar en scrit e dir als confamigliars nua ch’els sa chattan. Tge ch’è pussaivel reglan il chantun e la vischnanca.' },
       },
       docs: {
@@ -3605,11 +3752,14 @@ export default {
     encryptedExport: { sie: 'Export criptà: be Vus pudais leger Vossas datas.', du: 'Export criptà: be Ti pos leger Tes datas.' },
     footer: 'Mo sin quest apparat · Nagin server',
     emergency: 'Questas infurmaziuns vegnan memorisadas mo localmain.',
-    localOnly: { sie: 'Vossas datas restan sin quest apparat.', du: 'Tes datas restan sin quest apparat.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    localOnly: { sie: 'Vossas datas restan sin quest apparat.', du: 'Tias datas restan sin quest apparat.' },
     chapterTrust: { sie: 'Vossas indicaziuns vegnan memorisadas mo localmain. Nagin server, nagin conto.', du: 'Tias indicaziuns vegnan memorisadas mo localmain. Nagin server, nagin conto.' },
-    detail1: { sie: 'Nagin conto, nagin login, nagin server. Vossas datas existan mo en quest navigatur.', du: 'Nagin conto, nagin login, nagin server. Tes datas existan mo en quest navigatur.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    detail1: { sie: 'Nagin conto, nagin login, nagin server. Vossas datas existan mo en il navigatur da quest apparat.', du: 'Nagin conto, nagin login, nagin server. Tias datas existan mo en il navigatur da quest apparat.' },
     detail2: 'Nagut vegn tramess, memorisà u persequità — era betg da nus. Code-source avert sin GitHub.',
-    detail3: { sie: 'Tip: Fai regularmain ina segiranza (export JSON) per proteger Vossas datas.', du: 'Tip: Fai regularmain ina segiranza (export JSON) per proteger Tes datas.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    detail3: { sie: 'Tip: Faschai regularmain ina segirezza (export JSON), per che Vossas datas na giajan betg a perder, sch’il navigatur vegn reinizialisà.', du: 'Tip: Fa regularmain ina segirezza (export JSON), per che tias datas na giajan betg a perder, sch’il navigatur vegn reinizialisà.' },
   },
 
   legal: {
@@ -3618,11 +3768,13 @@ export default {
     tabs: { privacy: 'Protecziun da datas', terms: 'Utilisaziun', imprint: 'Impressum', license: 'Licenza', ethics: 'Etica', resources: 'Resursas', faq: 'FAQ', support: 'Contribuziun' },
     support: {
       whatTitle: 'Quant che Maloja custa',
-      intro1: 'Maloja Plana resta disponibla per tuts — er dal tut gratuit sche necessari. Sche l’argent è stret, stos ti pudair duvrar tut senza limitas.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      intro1: 'Maloja Plana è e resta utilisabla per tuts — er dal tut senza pajar. Tgi che ha pauc daners, duai pudair duvrar tut senza limitas.',
       intro2: 'Transparent ditg: per che quai restia uschia, dumandain nus quels che pon sa la lubir ina contribuziun voluntaria. Uschia resta Maloja gratuit per persunas cun pauc daners — senza sforz, senza controlla da las entradas, senza funcziuns bloccadas.',
       scaleTitle: 'Contribuir tenor las pussaivladads',
       // TODO(rm): provisorisch — deutsch, Gruppe C (11.11.2026), Übersetzung offen
-      tierLow: '0 CHF: Maloja bleibt für alle kostenlos, auch ohne Beitrag.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      tierLow: '0 CHF: Maloja resta gratuit per tuts, er senza contribuziun.',
       tierMid: 'I va uschè-uschè: ina pitschna contribuziun ina giada gida gia.',
       tierHigh: 'I ma va bain: ina contribuziun regulara tegna Maloja avert per auters.',
       medianNote: 'Tgi che ha in pau spazi sustegna per il mument — e cun mintga partener vegn Maloja pli favuraivel.',
@@ -3642,13 +3794,16 @@ export default {
       responsible4: { sie: "Quai che Vus endatais en l'app resta sin Voss apparat — questas indicaziuns na ans cuntanschan betg. La nLPD vala tuttina per nus sco gestura da la pagina web: cun la clomada da la pagina vegnan generadas datas tecnicas tar il purschider, e nus elavurain e-mails a info@malojaplana.ch per pudair respunder.", du: "Quai che Ti endateschas en l'app resta sin Tes apparat — questas indicaziuns na ans cuntanschan betg. La nLPD vala tuttina per nus sco gestura da la pagina web: cun la clomada da la pagina vegnan generadas datas tecnicas tar il purschider, e nus elavurain e-mails a info@malojaplana.ch per pudair respunder." }, // TODO(rm): Gegenlese Muttersprache
       responsible5: "Per l'applicaziun è lianta questa versiun qua en l'app; per malojaplana.ch e las paginas explicativas vala la pagina malojaplana.ch/rechtliches. Las versiuns da lavur en il code da funtauna public (docs/legal) èn sbozs e cumprova da l'origin, betg la versiun lianta.", // TODO(rm): provisorisch — Gegenlese (neu 28.09.2026)
       localTitle: 'Memorisaziun locala da datas',
-      local1: { sie: "Maloja Plana è ina applicaziun web Local-First. Tut las datas persunalas vegnan memorisadas exclusivamain sin Voss apparat — en il localStorage e l'IndexedDB da Voss navigatur; datotecas partidas anc betg ordinadas en il cache dal navigatur.", du: "Maloja Plana è ina applicaziun web Local-First. Tut las datas persunalas vegnan memorisadas exclusivamain sin Tes apparat — en il localStorage e l'IndexedDB da Tes navigatur; datotecas partidas anc betg ordinadas en il cache dal navigatur." }, // TODO(rm): Gegenlese Muttersprache (Cache-Zusatz 10.11.)
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      local1: { sie: 'Maloja Plana memorisescha tut sin l’apparat, betg sin in server. Tut las datas persunalas vegnan memorisadas exclusivamain sin Voss apparat — en il localStorage ed en l’IndexedDB da Voss navigatur; datotecas partidas ed anc betg ordinadas en il cache dal navigatur.', du: 'Maloja Plana memorisescha tut sin l’apparat, betg sin in server. Tut las datas persunalas vegnan memorisadas exclusivamain sin tes apparat — en il localStorage ed en l’IndexedDB da tes navigatur; datotecas partidas ed anc betg ordinadas en il cache dal navigatur.' }, // TODO(rm): Gegenlese Muttersprache (Cache-Zusatz 10.11.)
       local2: "Naginas datas vegnan transmessas ad in server, ina cloud u a terzs. I na dat nagin conto dad utilisader e nagina registraziun.",
       local3: "Suenter il prim chargiar funcziuna l'applicaziun er offline — per regla en ils secturs ch'èn gia vegnids averts almain ina giada.", // TODO(rm): Gegenlese Muttersprache
       dataTitle: 'Tge datas vegnan memorisadas localmain?',
       data1: "Indicaziuns persunalas (num, data da naschientscha, adressa, datas da contact) — per l'auto-organisaziun.",
-      data2: "Datas dal ménaschi (situaziun d'abitar, tschains, entrada) — per l'orientaziun da budget e d'agid social.",
-      data3: "Datas d'assicuranza, documents, commemoraziuns e termins — per l'archiv persunal.",
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      data2: "Datas da la chasada (situaziun d'abitar, tschains, entrada) — per il budget e per il calculatur d'agid social.",
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      data3: "Datas d'assicuranza, documents, promemorias e termins — per l'archiv persunal.",
       data4: 'Tut las calculaziuns (taglia, agid social, premias, prevenziun) vegnan fatgas mo en la memoria da lavur e na vegnan betg memorisadas separadamain.',
       sensitiveTitle: 'Datas particularamain sensitivas',
       // TODO(rm): provisorisch — Gegenlese (F7, 01.11.2026)
@@ -3656,7 +3811,8 @@ export default {
       sensitive2: { sie: "Questas indicaziuns restan sin Voss apparat. Ellas na vegnan transmessas ni a nus ni ad in server. Las copias automaticas en il navigatur n'èn betg criptadas. Endatai talas rubricas mo sche quai Vus convegn — e protegì l'apparat cun in code.", du: "Questas indicaziuns restan sin Tes apparat. Ellas na vegnan transmessas ni a nus ni ad in server. Las copias automaticas en il navigatur n'èn betg criptadas. Endatescha talas rubricas mo sche quai ta convegn — e protegia l'apparat cun in code." }, // TODO(rm): Gegenlese Muttersprache
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
       hostingTitle: 'Hosting',
-      hosting1: "L'applicaziun web statica (senza datas d'utilisader) vegn hosted tar Infomaniak Network SA (Rue Eugène-Marziano 25, 1227 Les Acacias / Genevra, Svizra) — in purschider svizzer cun centers da datas en Svizra. Cun la clomada da la pagina elavurescha Infomaniak sco incumbensada da l'elavuraziun (art. 9 nLPD) datas tecnicas: adressa IP, mument, datoteca clamada, tip da navigatur e sistem operativ. Intent: la consegna da la pagina e la segirezza da la gestiun. Tenor indicaziun dal purschider vegnan ils logs d'access e d'errur conservads almain 7 dis.", // TODO(rm): Gegenlese Muttersprache
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      hosting1: "L'applicaziun web statica (senza datas d'utilisader) vegn hostada tar Infomaniak Network SA (Rue Eugène-Marziano 25, 1227 Les Acacias GE, Svizra) — in purschider svizzer cun centers da datas en Svizra. Cun la clomada da la pagina elavurescha Infomaniak sco incumbensada da l'elavuraziun (art. 9 nLPD) datas tecnicas: adressa IP, mument, datoteca clamada, tip da navigatur e sistem operativ. Intent: la consegna da la pagina e la segirezza da la gestiun. Tenor indicaziun dal purschider vegnan ils logs d'access e d'errur conservads almain 7 dis.", // TODO(rm): Gegenlese Muttersprache
       hostingSource: "Funtauna dal termin da conservaziun: Infomaniak Support-FAQ 1926 (indicaziun dal purschider, consultada ils 23 da settember 2026).", // TODO(rm): Gegenlese Muttersprache
       hosting2: "I na dat nagins cookies d'analisa, nagin tracking, nagins Social-Media-Plugins e nagina reclama.",
       contactTitle: 'Contact per e-mail',
@@ -3665,21 +3821,28 @@ export default {
       // K39: backup1/rights2/faq a1/a5/a7 adattads ad E10 ed E18.
       // TODO(rm): provisoric — laschar controllar d'ina persuna da lingua materna.
       // TODO(rm): Cloud-Satz (iCloud/OneDrive) und Weg fehlen noch, Gruppe C L4 (11.11.2026)
-      backup1: { sie: "Cun aviar l'app fa Maloja automaticamain maletgs instantans da Vossas indicaziuns e documents en il navigatur (IndexedDB, maximalmain in mintga 12 uras, ils ultims 5 restan). Quests maletgs instantans n'èn betg criptads. Ina segirezza sco datoteca faschais Vus sut Configuraziuns → Datas & segirezza → Sicherung anlegen: sco predefiniziun è ella criptada cun in pled-clav d'almain 12 caracters; senza criptaziun pudais Vus la tscherner conscientamain. Ultra da quai pudais Vus exportar Vossas indicaziuns senza criptaziun sco JSON u CSV. Questas datotecas bandunan Voss apparat mo sche Vus las dastgais vinavant activamain.", du: "Cun aviar l'app fa Maloja automaticamain maletgs instantans da Tias indicaziuns e documents en il navigatur (IndexedDB, maximalmain in mintga 12 uras, ils ultims 5 restan). Quests maletgs instantans n'èn betg criptads. Ina segirezza sco datoteca fas Ti sut Configuraziuns → Datas & segirezza → Segirezza: sco predefiniziun è ella criptada cun in pled-clav d'almain 12 caracters; senza criptaziun pos Ti la tscherner conscientamain. Ultra da quai pos Ti exportar Tias indicaziuns senza criptaziun sco JSON u CSV. Questas datotecas bandunan Tes apparat mo sch'Ti las dastgas vinavant activamain." },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      backup1: { sie: "Cun aviar l'app fa Maloja automaticamain maletgs instantans da Vossas indicaziuns e documents en il navigatur (IndexedDB, maximalmain in mintga 12 uras, ils ultims 5 restan). Quests maletgs instantans n'èn betg criptads. Ina segirezza sco datoteca faschais Vus sut Configuraziuns → Datas e segirezza → Far ina segirezza: sco predefiniziun è ella criptada cun in pled-clav d'almain 12 caracters; senza criptaziun pudais Vus la tscherner conscientamain. Ultra da quai pudais Vus exportar Vossas indicaziuns senza criptaziun sco JSON u CSV. Questas datotecas bandunan Voss apparat mo sche Vus las dais vinavant activamain. Sche Voss ordinatur da telechargiadas è en ina cloud (p.ex. iCloud Drive u OneDrive), vegn la datoteca er copiada là; tscherni per tals lieus la segirezza cun pled-clav.", du: "Cun aviar l'app fa Maloja automaticamain maletgs instantans da tias indicaziuns e documents en il navigatur (IndexedDB, maximalmain in mintga 12 uras, ils ultims 5 restan). Quests maletgs instantans n'èn betg criptads. Ina segirezza sco datoteca fas ti sut Configuraziuns → Datas e segirezza → Far ina segirezza: sco predefiniziun è ella criptada cun in pled-clav d'almain 12 caracters; senza criptaziun pos ti la tscherner conscientamain. Ultra da quai pos ti exportar tias indicaziuns senza criptaziun sco JSON u CSV. Questas datotecas bandunan tes apparat mo sche ti las das vinavant activamain. Sche tes ordinatur da telechargiadas è en ina cloud (p.ex. iCloud Drive u OneDrive), vegn la datoteca er copiada là; tscherna per tals lieus la segirezza cun pled-clav." },
       rightsTitle: { sie: 'Voss dretgs (nLPD)', du: 'Tes dretgs (nLPD)' },
-      rights1: { sie: "Cunquai che tut las datas èn memorisadas localmain, avais Vus da tut temp access direct a tut Vossas datas — senza dumonda d'infurmaziun.", du: "Cunquai che tut las datas èn memorisadas localmain, has Ti da tut temp access direct a tut Tes datas — senza dumonda d'infurmaziun." },
-      rights2: { sie: "Vus pudais stizzar Vossas datas da tut temp: singulas en l'app, tut ensemen sut Configuraziuns → «Datas sin quest apparat» → «Stizzar tut las datas sin quest apparat», u via las datas dal navigatur. Datotecas da segirezza telechargiadas èn ordaifer l'app; quellas stizzais Vus sez. I na dat naginas copias sin servers.", du: "Ti pos stizzar Tes datas da tut temp: singulas en l'app, tut ensemen sut Configuraziuns → «Datas sin quest apparat» → «Stizzar tut las datas sin quest apparat», u via las datas dal navigatur. Datotecas da segirezza telechargiadas èn ordaifer l'app; quellas stizzas Ti sez. I na dat naginas copias sin servers." },
-      rights3: { sie: 'Vus pudais exportar Vossas datas en in format legibel da maschinas (JSON u CSV).', du: 'Ti pos exportar Tes datas en in format legibel da maschinas (JSON u CSV).' },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      rights1: { sie: "Cunquai che tut las datas èn memorisadas localmain, avais Vus da tut temp access direct a tut Vossas datas — senza dumonda d'infurmaziun.", du: "Cunquai che tut las datas èn memorisadas localmain, has Ti da tut temp access direct a tut Tias datas — senza dumonda d'infurmaziun." },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      rights2: { sie: "Vus pudais stizzar Vossas datas da tut temp: singulas en l'app, tut ensemen sut Configuraziuns → «Datas sin quest apparat» → «Stizzar tut las datas sin quest apparat», u via las datas dal navigatur. Datotecas da segirezza telechargiadas èn ordaifer l'app; quellas stizzais Vus sez. I na dat naginas copias sin servers.", du: "Ti pos stizzar Tias datas da tut temp: singulas en l'app, tut ensemen sut Configuraziuns → «Datas sin quest apparat» → «Stizzar tut las datas sin quest apparat», u via las datas dal navigatur. Datotecas da segirezza telechargiadas èn ordaifer l'app; quellas stizzas Ti sez. I na dat naginas copias sin servers." },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      rights3: { sie: 'Vus pudais exportar sezs Vossas datas da tut temp sco JSON u CSV.', du: 'Ti pos exportar sez tias datas da tut temp sco JSON u CSV.' },
       // TODO(rm): provisorisch — deutsch, Gruppe C (11.11.2026), Übersetzung offen
-      rights4: { sie: 'Zu E-Mails, Warteliste und Feedback, die bei uns liegen, können Sie Auskunft (Art. 25 nDSG) und Löschung verlangen; ebenso Fragen zu den Hosting-Logs: info@malojaplana.ch', du: 'Zu E-Mails, Warteliste und Feedback, die bei uns liegen, kannst du Auskunft (Art. 25 nDSG) und Löschung verlangen; ebenso Fragen zu den Hosting-Logs: info@malojaplana.ch' },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      rights4: { sie: 'Per e-mails, glista da spetga e feedback che sa chattan tar nus, pudais Vus pretender infurmaziun (art. 25 nLPD) e stizzada; medemamain dumondas davart ils logs dal hosting: info@malojaplana.ch', du: 'Per e-mails, glista da spetga e feedback che sa chattan tar nus, pos ti pretender infurmaziun (art. 25 nLPD) e stizzada; medemamain dumondas davart ils logs dal hosting: info@malojaplana.ch' },
       securityTitle: 'Segirezza da datas',
       security1: { sie: "Las datas d'utilisader na bandunan betg Voss apparat. Tut las connexiuns a la pagina web èn criptadas cun HTTPS. Il code-source è accessibel publicamain.", du: "Las datas d'utilisader na bandunan betg Tes apparat. Tut las connexiuns a la pagina web èn criptadas cun HTTPS. Il code-source è accessibel publicamain." },
-      security2: { sie: 'Cunquai che tut las datas vegnan memorisadas localmain, è la segirezza en Vossa responsabladad: Segirai Voss apparat cun in pled-clav e fai regularmain segirezzas.', du: 'Cunquai che tut las datas vegnan memorisadas localmain, è la segirezza en Tia responsabladad: Segirescha Tes apparat cun in pled-clav e fai regularmain segirezzas.' },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      security2: { sie: 'Cunquai che tut las datas vegnan memorisadas localmain, protegia er Voss apparat Vossas datas. Ina bloccada da l’apparat e segirezzas regularas gidan latiers.', du: 'Cunquai che tut las datas vegnan memorisadas localmain, protegia er tes apparat tias datas. Ina bloccada da l’apparat e segirezzas regularas gidan latiers.' },
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
       cookiesTitle: 'Cookies',
       cookies1: "Maloja Plana n'utilisescha nagins cookies — ni agens ni da terzs.",
       notificationsTitle: 'Communicaziuns dal navigatur',
-      notifications1: { sie: "Maloja Plana po utilisar communicaziuns dal navigatur per commemoraziuns da termins. Quellas pretendan Vossa approvaziun explicita e vegnan elavuradas cumplettamain localmain.", du: "Maloja Plana po utilisar communicaziuns dal navigatur per commemoraziuns da termins. Quellas pretendan Tia approvaziun explicita e vegnan elavuradas cumplettamain localmain." },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      notifications1: { sie: 'Maloja Plana po utilisar communicaziuns dal navigatur per promemorias da termins. Quellas pretendan Vossa approvaziun explicita e vegnan elavuradas cumplettamain localmain.', du: 'Maloja Plana po utilisar communicaziuns dal navigatur per promemorias da termins. Quellas pretendan tia approvaziun explicita e vegnan elavuradas cumplettamain localmain.' },
       supervisoryTitle: "Autoritad da surveglianza",
       supervisory1: 'Incumbensà federal per la protecziun da datas e per la transparenza (IFPDT), Feldeggweg 1, CH-3003 Berna — edoeb.admin.ch',
     },
@@ -3689,28 +3852,36 @@ export default {
       scope2: "L'applicaziun sa chatta en svilup activ. Las funcziuns pon sa midar.",
       noAdviceTitle: 'Nagina cussegliaziun giuridica u finanziala',
       noAdvice1: "Maloja Plana n'offra nagina cussegliaziun giuridica, nagina cussegliaziun finanziala e nagina cussegliaziun medicala.",
-      noAdvice2: "Calculaziuns (budget, agid social, reducziun da premias, taglia) servan exclusivamain a l'orientaziun. Ellas pon deviar dals dretgs effecivs.",
-      noAdvice3: { sie: "Controllai per plaschair tut las indicaziuns tar Vossa autoritad cumpetenta u ina post spezialisada.", du: "Controllescha per plaschair tut las indicaziuns tar Tia autoritad cumpetenta u ina post spezialisada." },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      noAdvice2: "Calculaziuns (budget, agid social, reducziun da premias, taglia) servan exclusivamain a l'orientaziun. Ellas pon deviar dals dretgs effectivs.",
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      noAdvice3: { sie: 'Controllai per plaschair tut las indicaziuns tar Vossa autoritad cumpetenta u in post spezialisà.', du: 'Controllescha per plaschair tut las indicaziuns tar Tia autoritad cumpetenta u in post spezialisà.' },
       accuracyTitle: 'Exactezza',
       accuracy1: 'Regulaziuns svizras (COSAS, LAMal, AVS, LPP, PC) vegnan reproducidas tenor meglier savair, ma pon esser veglias u incumpletas.',
-      accuracy2: 'Differenzas chantunalaas vegnan consideradas mo parzialmain.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      accuracy2: 'Differenzas chantunalas vegnan consideradas mo parzialmain.',
       responsibilityTitle: 'Atgna responsabladad',
       responsibility1: { sie: "Vus essas sez responsabel da controllar l'exactezza da Vossas indicaziuns e l'actualitad da Voss documents. Maloja Plana n'accepta nagina responsabladad per decisiuns che vegnan presas sin basa da las infurmaziuns mussadas.", du: "Ti es sez responsabel da controllar l'exactezza da Tias indicaziuns e l'actualitad da Tes documents. Maloja Plana n'accepta nagina responsabladad per decisiuns che vegnan presas sin basa da las infurmaziuns mussadas." },
-      ipTitle: 'Dretg intellectual',
-      ip1: { sie: 'Maloja Plana è in project open source. Il code fundamental è disponibel sut la licenza AGPL-3.0. Vus pudais al guardar, copiar e sviluppar vinavant.', du: 'Maloja Plana è in project open source. Il code fundamental è disponibel sut la licenza AGPL-3.0. Ti pos al guardar, copiar e sviluppar vinavant.' },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      ipTitle: 'Proprietad intellectuala',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      ip1: { sie: 'Maloja Plana è in project open source. Il code da funtauna stat sut la licenza AGPL-3.0. Vus al dastgais guardar, copiar e sviluppar vinavant.', du: 'Maloja Plana è in project open source. Il code da funtauna stat sut la licenza AGPL-3.0. Ti al dastgas guardar, copiar e sviluppar vinavant.' },
       ip2: "Il num, il logo ed il design da Maloja Plana èn protegids e na dastgan betg vegnir duvrads per auters projects senza permissiun.",
       availabilityTitle: 'Disponibladad',
       availability1: "Maloja Plana è in'applicaziun web che funcziuna er offline. Suenter il prim chargiar funcziuna ella er senza connexiun d'internet — per regla en ils secturs ch'èn gia vegnids averts almain ina giada. I na dat nagina dependenza da server e nagin SLA.", // TODO(rm): Gegenlese Muttersprache
       availability2: "Nus ans stentan da mantegnair l'applicaziun stabila e actuala, ma na pudain betg garantir ina disponibladad nuninterrutta.",
       dataLossTitle: 'Memorisaziun & perdita da datas',
-      dataLoss1: { sie: 'Tut Vossas datas vegnan memorisadas exclusivamain en Voss navigatur (localStorage ed IndexedDB). Maloja Plana na ha nagin access a Vossas datas.', du: 'Tut Tias datas vegnan memorisadas exclusivamain en Tes navigatur (localStorage ed IndexedDB). Maloja Plana na ha nagin access a Tias datas.' },
-      dataLoss2: { sie: "Stizzar las datas dal navigatur, midar il navigatur u reinizialisar l'apparat po manar a la perdita da Vossas datas. Dovrai regularmain la funcziun d'export per crear backups.", du: "Stizzar las datas dal navigatur, midar il navigatur u reinizialisar l'apparat po manar a la perdita da Tias datas. Dovra regularmain la funcziun d'export per crear backups." },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      dataLoss1: { sie: 'Tut Vossas datas vegnan memorisadas exclusivamain localmain en Voss navigatur (localStorage ed IndexedDB). Maloja Plana na ha nagin access a Vossas datas.', du: 'Tut tias datas vegnan memorisadas exclusivamain localmain en tes navigatur (localStorage ed IndexedDB). Maloja Plana na ha nagin access a tias datas.' },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      dataLoss2: { sie: "Stizzar las datas dal navigatur, midar il navigatur u reinizialisar l'apparat po manar a la perdita da Vossas datas. Faschai regularmain ina segirezza (Configuraziuns → Datas e segirezza).", du: "Stizzar las datas dal navigatur, midar il navigatur u reinizialisar l'apparat po manar a la perdita da tias datas. Fa regularmain ina segirezza (Configuraziuns → Datas e segirezza)." },
       changesTitle: 'Midadas',
       changes1: "Questas cundiziuns d'utilisaziun pon vegnir adattadas da tut temp. Midadas entran en vigur cun la proxima utilisaziun da l'applicaziun.",
       changes2: 'Stadi: november 2026',
     },
     imprint: {
-      operatorTitle: 'Exploratrice',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      operatorTitle: 'Gestura',
       operator1: 'Stebler Studios — Sophie Stebler',
       operator2: 'Basilea, Svizra',
       contactTitle: 'Contact',
@@ -3719,7 +3890,8 @@ export default {
       projectTitle: 'Project',
       project1: "Maloja Plana è in project Open Source independent da Stebler Studios en svilup activ. L'utilisaziun da l'app è gratuita ed il code-source è accessibel publicamain (AGPL-3.0). Per white-label ed autras utilisaziuns commerzialas datti sin dumonda ina licenza separada.", // TODO(rm): Gegenlese Muttersprache
       hostingTitle: 'Hosting & domena',
-      hosting1: "Il hosting e la domena vegnan furnids da Infomaniak Network SA (Genevra, Svizra) — in purschider svizzer cun centers da datas en Svizra, manads tenor il purschider cun electricitad regenerabla.", // TODO(rm): Gegenlese Muttersprache
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      hosting1: 'Il hosting e la domena vegnan furnids da Infomaniak Network SA (chantun Genevra, Svizra) — in purschider svizzer cun centers da datas en Svizra, manads tenor il purschider cun electricitad regenerabla.', // TODO(rm): Gegenlese Muttersprache
       disclaimerTitle: "Exclusiun da responsabladad",
       // TODO(rm): provisorisch — Gegenlese (Haftungsvorbehalt OR Art. 100 Abs. 1 wie de, 16.11.2026)
       disclaimer1: "Ils cuntegns da questa applicaziun èn vegnids creads cun la pli gronda premura. Per l'exactezza, cumplettezza ed actualitad na vegn surpigliada nagina garanzia. La responsabladad per donns chaschunads intenziunadamain u per negligientscha greva resta resalvada.",
@@ -3747,26 +3919,31 @@ export default {
       valuesTitle: 'Nossa posiziun',
       values1: "Maloja Plana è in utensil per persunas en Svizra che vulan purtar urden en lur vita — independent da l'entrada, la furmaziun u la derivanza.",
       values2: "Orientaziun è in dretg fundamental, betg in product premium.",
-      values3: { sie: 'La sfera privata na è betg negoziaivla. Vossas datas appartegnan a Vus.', du: 'La sfera privata na è betg negoziaivla. Tes datas appartegnan a Tai.' },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      values3: { sie: 'La sfera privata na è betg negoziaivla. Vossas datas appartegnan a Vus.', du: 'La sfera privata na è betg negoziaivla. Tias datas appartegnan a Tai.' },
       values4: 'La tecnologia duai tranquillisar, betg surchargar.',
       principlesTitle: 'Principis',
       principles1: { sie: "Suveranitad locala: Tut las datas restan sin Voss apparat. Nagin conto, nagin tracking, nagin profiling.", du: "Suveranitad locala: Tut las datas restan sin Tes apparat. Nagin conto, nagin tracking, nagin profiling." },
-      principles2: "Nagina monetarisaziun dad utilisaders: Nagins daners cun datas, reclama u upselling.",
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      principles2: 'Nagina monetarisaziun dad utilisadras ed utilisaders: Nagins daners cun datas, reclama u upselling.',
       principles3: "Accessibladad: Lingua clara, pitschens pass, sbagls pardunabels. 4 linguas naziunalas.",
       principles4: "Nagina cussegliaziun: Maloja Plana infurmescha — ella na cussegliescha betg e na decida betg.",
       principles5: "Avertura: Code-source avert, calculaziuns reproduciblas, nagina logica zuppada.",
       noTitle: 'Tge che nus na faschain betg',
-      no1: "Nagins utilisaders trackar, profilerar u dar vinavant lur datas.",
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      no1: 'Betg persequitar u profilar utilisadras ed utilisaders e betg dar vinavant lur datas.',
       no2: "Nagins Dark Patterns: nagina registraziun sfurzada, custs zuppads u manipulaziun.",
       no3: 'Naginas decisiuns automatisadas davart persunas.',
       sustainTitle: 'Durabladad',
       sustain1: "Maloja Plana consuma uschè pauca energia sco pussaivel: Nagin backend, nagin server en modus permanent, naginas dumondas da banca da datas.",
-      sustain2: "Hosting tar Infomaniak Network SA (Genevra, Svizra): centers da datas en Svizra, tenor il purschider manads cun electricitad regenerabla certifitgada (forza idraulica ed autras funtaunas regenerablas localas).", // TODO(rm): Gegenlese Muttersprache
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      sustain2: 'Hosting tar Infomaniak Network SA (chantun Genevra, Svizra): centers da datas en Svizra, tenor il purschider manads cun electricitad regenerabla certifitgada (forza idraulica ed autras funtaunas regenerablas localas).', // TODO(rm): Gegenlese Muttersprache
       sustain3: "Infomaniak è certifitgà ISO 14001 e cumpensescha tenor atgnas indicaziuns sias emissiuns da CO₂ cun projects da la fundaziun myclimate.", // TODO(rm): Gegenlese Muttersprache
       sustainSource: "Funtauna da las indicaziuns davart Infomaniak: https://www.infomaniak.com/en/about, https://www.infomaniak.com/en/ecology, https://www.infomaniak.com/en/ecology/certificates-rewards (indicaziuns dal purschider, consultadas ils 17.09.2026).", // TODO(rm): Gegenlese Muttersprache
       sustain4: "Offline-abel: Suenter il prim chargiar funcziuna l'app vinavant era senza rait — per regla en ils secturs ch'èn gia vegnids averts almain ina giada.", // TODO(rm): Gegenlese Muttersprache
       contactTitle: 'Donaziuns & participar',
-      contact1: { sie: "Maloja Plana è in project Open Source. Sche Vus vulais gidar — cun code, translaziuns, feedback u ina donaziun — annunziai Vus gugent.", du: "Maloja Plana è in project Open Source. Sche Ti vuls gidar — cun code, translaziuns, feedback u ina donaziun — annunziescha Tai gugent." },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      contact1: { sie: 'Maloja Plana è in project Open Source. Sche Vus vulais gidar — cun code, translaziuns, feedback u ina donaziun — As annunziai gugent.', du: 'Maloja Plana è in project Open Source. Sche ti vuls gidar — cun code, translaziuns, feedback u ina donaziun — t’annunzia gugent.' },
       contact2: 'Contact: info@malojaplana.ch · GitHub: https://github.com/steblerstudios/maloja-plana',
     },
     resources: {
@@ -3774,7 +3951,8 @@ export default {
       // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
       movedText: { sie: 'Questas resursas — chanals segirs, plazzas da cussegl e d’ombudsman, petiziuns e las recumandaziuns dal cor — chattais Vus ussa radunadas en la biblioteca.', du: 'Questas resursas — chanals segirs, plazzas da cussegl e d’ombudsman, petiziuns e las recumandaziuns dal cor — chattas ti ussa radunadas en la biblioteca.' },
       movedCta: 'Tar la biblioteca',
-      secure1: "Per il barat segir cun autoritads e posts spezialisadas recumandain nus:",
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      secure1: 'Per il barat segir cun autoritads e posts spezialisads recumandain nus:',
       threema: { name: 'Threema', url: 'https://threema.ch', desc: 'Messenger svizzer, criptà end-to-end, utilisabel senza numer da telefon.' },
       secureSafe: { name: 'SecureSafe', url: 'https://www.securesafe.com', desc: 'Tresor svizzer da datas per pleds-clav e documents (protecziun dal secret bancari).' },
       incamail: { name: 'IncaMail', url: 'https://www.incamail.com', desc: 'E-mail recommandà da la Posta Svizra, giuridicamain valid.' },
@@ -3786,19 +3964,23 @@ export default {
       // TODO(rm): communeHint durch Fachperson gegenlesen lassen
       communeHint: 'La pagina d’internet da la vischnanca {city} n’è betg deponida qua — ella sa lascha chattar sur il portal chantunal u cun ina tschertga.',
       helpTitle: 'Posts da cussegliaziun',
-      help1: { name: 'La Maun Dertgida · tel. 143', url: 'tel:143', desc: 'Permanent, gratuit, anonim.', web: 'https://www.143.ch' },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      help1: { name: 'Die Dargebotene Hand · tel. 143', url: 'tel:143', desc: 'Permanent, gratuit, anonim.', web: 'https://www.143.ch' },
       help2: { name: 'Pro Juventute · tel. 147', url: 'tel:147', desc: 'Cussegliaziun per uffants e giuvenils.', web: 'https://www.projuventute.ch' },
       help3: { name: 'Agid a victimas Svizra', url: 'https://www.opferhilfe-schweiz.ch/rm/', desc: 'Cussegliaziun gratuita per persunas pertutgadas da delicts.' },
       help4: { name: 'Chasa da dunnas', url: 'https://www.frauenhaus-schweiz.ch', desc: 'Protecziun e cussegliaziun tar violenza domestica.' },
       ombudsTitle: 'Mediaturs',
       // TODO(rm): provisorisch — deutscher Rückfall (25.09.2026)
-      verbaendeTitle: 'Verbände & Interessenvertretung',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      verbaendeTitle: 'Associaziuns & represchentanza d’interess',
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-      verbaendeHinweis: 'Diese Verbände vertreten eine Seite — Mieterinnen und Mieter bzw. Konsumentinnen und Konsumenten. Sie beraten, sind aber keine neutrale Vermittlungsstelle.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      verbaendeHinweis: 'Questas associaziuns represchentan ina part — las locatarias ed ils locataris resp. las consumentas ed ils consuments. Ellas cusseglian, n’èn dentant betg in post da mediaziun neutral.',
       ombuds1: { name: 'Ombudsman da l\'assicuranza da malsogna', url: 'https://www.om-kv.ch', desc: 'Mediaziun gratuita tar dispitas cun la cassa da malsogna.' },
       ombuds2: { name: 'Ombudsman da las bancas', url: 'https://www.bankingombudsman.ch', desc: 'Mediaziun tar conflicts cun bancas.' },
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-      ombuds3: { name: 'Associaziun dals abitants', url: 'https://www.mieterverband.ch', desc: 'Interessenverband der Mieterinnen und Mieter: Beratung (teils nur für Mitglieder) und Begleitung vor die Schlichtungsbehörde.' },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      ombuds3: { name: 'Associaziun da locatarias e locataris', url: 'https://www.mieterverband.ch', desc: 'Associaziun d’interess da las locatarias e dals locataris: cussegliaziun (per part mo per commembras e commembers) ed accumpagnament davant l’autoritad da conciliaziun.' },
       ombuds4: { name: 'Protecziun dals consumaders', url: 'https://www.konsumentenschutz.ch', desc: 'Cussegliaziun independenta per dretgs dals consumaders.' },
       heartfeltIntro: 'Servetschs e projects che nus stimain persunalmain — recumandads gratuitamain, senza cuntraprestaziun.',
       // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
@@ -3806,53 +3988,74 @@ export default {
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
       affiliateMarker: 'Affiliate',
       // TODO(rm): provisorischer DE-Fallback — RM nachziehen
-      heartfeltGroups: { digital: 'Digital & Privatsphäre', soziales: 'Sustegn social', konsum: 'Konsum & Medien', tiere: 'Tiere & Assistenz', gesundheit: 'Körper & Gesundheit', kunst: 'Kunst & Handwerk', gemeinschaft: 'Gemeinschaft & Lebensübergänge' },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      heartfeltGroups: { digital: 'Digital & sfera privata', soziales: 'Sustegn social', konsum: 'Consum & medias', tiere: 'Animals & assistenza', gesundheit: 'Corp & sanadad', kunst: 'Art & mastergn', gemeinschaft: 'Cuminanza & midadas en la vita' },
       heartfelt1: 'Maschina da tschertgar che investescha sias entradas en il reboschiment.',
-      heartfelt2: 'Hosting svizzer cun energia verda e agens center da datas spargnaivels — e noss agen hoster.',
-      heartfelt3: 'Servetsch d’e-mail senza reclama, respectus da la sfera privata, cun energia verda.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      heartfelt2: 'Hosting svizzer cun energia ecologica ed agens centers da datas che spargnan resursas — e noss agen hoster.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      heartfelt3: 'Servetsch d’e-mail senza reclama, che respecta la sfera privata, cun energia ecologica.',
       heartfelt4: 'Bischuts fatgs a maun da pasta polimera e fotografias da viadi.',
       heartfelt5: 'Lavurs da gipsader, pictur e plattas en la regiun da Basilea.',
       heartfelt6: 'Construcziun e curtinaria da Pratteln: lain, curtins, plauns, enverdiment.',
       heartfelt7: 'La pli gronda organisaziun da uffants e giuvenils da la Svizra.',
       heartfelt8: 'Refugi d’animals, intermediaziun e cussegliaziun da protecziun d’animals en la regiun da Basilea.',
-      heartfelt9: 'Tgira a chasa, cussegliaziun da prevenziun ed accumpagnament en cas da mort, cun sedia a Münchenstein.',
-      heartfelt10: 'l’app da pendenzas (App Store, Rau Media) — In’app da pendenzas minimalistica e calma. Tenor il purschider senza conto, senza fil-suandar, las datas restan sin l’apparat.',
-      heartfelt11: 'La pli veglia scola svizra per chauns da mussavia — eleva ed instruescha chauns da mussavia e d’assistenza.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      heartfelt9: 'Tgira a chasa, cussegliaziun da prevenziun ed accumpagnament empatic en cas da mort, cun sedia a Münchenstein.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      heartfelt10: 'l’app da pendenzas (App Store, Rau Media) — In’app da pendenzas minimalistica e calma. Tenor il purschider senza conto, senza tracking, las datas restan sin l’apparat.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      heartfelt11: 'La pli veglia scola svizra per chauns da mussavia per persunas tschorvas — eleva e scolescha chauns da mussavia e d’assistenza.',
       heartfelt12: 'Scola per chauns da mussavia a Liestal — mobilitad ed independenza per persunas cun impediment da vesair.',
       heartfelt13: 'Lavur dal corp, moviment e lavur d’energia — turnar a la atgna vivacitad.',
-      heartfelt14: 'Revista svizra independenta dals consuments — tests, cussegls e dretg dals consuments, senza reclama.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      heartfelt14: 'Revista independenta per consumentas e consuments — tests, cussegls e dretg dals consuments, senza reclama.',
       heartfelt15: 'Revista da consum davart daners, assicuranzas e prevenziun — independenta e senza reclama.',
       heartfelt16: 'Emissiun da la SRF davart ils consuments — revelescha abus e controllescha products e servetschs.',
-      heartfelt17: 'App cunter il spreder da victualias — gestiunescha tes provisiuns e datas da durabladad. Nagin conto, nagin tracking, nagina pajada cun datas.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      heartfelt17: 'App cunter il sguaz da victualias — administrescha provisiuns da victualias e datas da conservaziun. Nagin conto, nagin tracking, nagin pajament cun datas.',
       // TODO(rm): provisorischer DE-Fallback — sauberes Romanisch nachziehen
       // TODO(rm): DE-Fallback — Sie-Fassung aus de übernommen (K124, 24.09.2026)
-      heartfelt18: { sie: 'Schweizer Tastatur-App, die mit Ihnen mitdenkt — datensparsam, ohne Tracking.', du: 'Schweizer Tastatur-App, die mit dir mitdenkt — datensparsam, ohne Tracking.' },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      heartfelt18: { sie: 'App svizra da tastatura che pensa cun Vus — spargnusa cun datas, senza tracking.', du: 'App svizra da tastatura che pensa cun tai — spargnusa cun datas, senza tracking.' },
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-      heartfelt19: 'Tätowier-Kunst mit eigener Handschrift — derzeit auf Instagram zu finden.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      heartfelt19: 'Art da tatuar cun in agen stil — actualmain da chattar sin Instagram.',
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-      heartfelt20: 'Tätowier-Kunst, die uns berührt — derzeit auf Instagram zu finden.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      heartfelt20: 'Art da tatuar che ans tutga — actualmain da chattar sin Instagram.',
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-      heartfelt21: 'Malergeschäft aus Nunningen — sorgfältiges Handwerk, persönlich.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      heartfelt21: 'Fatschenta da picturas da Nunningen — mastergn premurà, persunal.',
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-      heartfelt22: 'Traditionelle Chinesische Medizin — achtsame, ganzheitliche Behandlung.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      heartfelt22: 'Medischina tradiziunala chinaisa — tractament attent ed integral.',
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-      heartfelt23: 'Überbrückt finanzielle Notlagen, damit Menschen das Nötigste haben und ihre Wohnung nicht verlieren.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      heartfelt23: 'Gida a surmuntar situaziuns finanzialas precaras, per che persunas hajan il pli necessari e na perdian betg lur abitaziun.',
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-      heartfelt24: 'Begleitet Menschen mit psychischer Belastung zu einem selbstbestimmten Leben — Beratung, Wohnen, Tagesstruktur.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      heartfelt24: 'Accumpogna persunas cun grevezza psichica tar ina vita autodeterminada — cussegliaziun, abitar, structura dal di.',
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-      heartfelt25: 'Gemeinnützige Leihplattform in Basel — „Leihen statt kaufen“: über 1’300 Gegenstände zum Ausleihen, ehrenamtlich betrieben.',
-      heartfelt26: 'Wildblumen-Saatgut, das Rasen in eine Blühwiese verwandelt — Nahrung für Wildbienen und andere Insekten. Liefert auch in die Schweiz.', // TODO(rm): Übersetzung
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      heartfelt25: 'Plattafurma d’emprest d’utilitad publica a Basilea — «emprestar empè da cumprar»: passa 1’300 objects per emprestar, manada a titel onorific.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      heartfelt26: 'Sem da flurs selvadias che transfurma tschispet en in prà flurì — nutriment per avieuls selvadis ed auters insects. Furnescha er en Svizra.', // TODO(rm): Übersetzung
       // TODO(rm): provisorisch — Gegenlese (Nexter, 25.09.2026)
       heartfelt27: 'il tracker d’usits (App Store e Google Play, Crewz) — Notar usits senza squitsch da seria e senza mala conscienza. Tenor il purschider utilisabel senza conto, tut las datas exportablas da tut temp sco datoteca.',
-      heartfelt28: 'Englisches Gratis-Spiel zum Datenschutz: Konten sichern und Betrug erkennen, Mission für Mission. Die Seite nutzt Analyse- und Fehlerdienste. Für die Schweiz führt Maloja durch «Digitale Ordnung».', // TODO(rm): Übersetzung
-      heartfelt29: 'Beispiel für einen E-Mail-Dienst: Proton AG, Plan-les-Ouates GE, laut Anbieter verschlüsselt und Schweizer Recht unterstellt. Standort der Daten vor dem Wechsel beim Anbieter prüfen.', // TODO(rm): Übersetzung
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      heartfelt28: 'Gieu gratuit englais davart la protecziun da datas: segirar contos e renconuscher engion, missiun per missiun. La pagina dovra servetschs d’analisa e d’errurs. Per la Svizra accumpogna Maloja tras «Urden digital».', // TODO(rm): Übersetzung
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      heartfelt29: 'Exempel per in servetsch d’e-mail: Proton AG, Plan-les-Ouates GE, tenor il purschider criptà e suttamess al dretg svizzer. Controllar tar il purschider il lieu da las datas avant che midar.', // TODO(rm): Übersetzung
       heartfelt30: 'Noah Müller da Basilea — informaticher e magister. El sviluppa websites, pitschens instruments e pipelines da datas ed instruescha informatica.', // TODO(rm): Übersetzung prüfen lassen
     },
     faq: {
       q1: 'Nua vegnan memorisadas mias datas?',
-      a1: { sie: 'Tut las datas restan sin Voss apparat en la memoria dal navigatur (localStorage ed IndexedDB). Maloja na trametta betg Vossas endataziuns ad in server; cun chargiar la pagina elavura mo il hoster datas tecnicas (vesair protecziun da datas). Sche Vus stizzais la memoria dal navigatur, èn las datas idas — segirai perquai regularmain Vossas datas sco datoteca (Utensils → Export).', du: 'Tut las datas restan sin tes apparat en la memoria dal navigatur (localStorage ed IndexedDB). Maloja na trametta betg tias endataziuns ad in server; cun chargiar la pagina elavura mo il hoster datas tecnicas (vesair protecziun da datas). Sche ti stizzas la memoria dal navigatur, èn las datas idas — segirescha perquai regularmain tias datas sco datoteca (Utensils → Export).' },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      a1: { sie: 'Tut las datas restan sin Voss apparat en la memoria dal navigatur (localStorage ed IndexedDB). Maloja na trametta betg Vossas endataziuns ad in server; cun chargiar la pagina elavurescha mo il hoster datas tecnicas (vesair protecziun da datas). Sche Vus stizzais la memoria dal navigatur, èn las datas davent — segirai perquai regularmain Vossas datas sco datoteca (Utensils → Export).', du: 'Tut las datas restan sin tes apparat en la memoria dal navigatur (localStorage ed IndexedDB). Maloja na trametta betg tias endataziuns ad in server; cun chargiar la pagina elavurescha mo il hoster datas tecnicas (vesair protecziun da datas). Sche ti stizzas la memoria dal navigatur, èn las datas davent — segirescha perquai regularmain tias datas sco datoteca (Utensils → Export).' },
       q2: 'È Maloja Plana gratuita?',
-      a2: 'Gea, cumplettamain e permanentamain. Nagin abunament, nagins custs zuppads, nagina reclama. Il code font è open source (AGPL-3.0).',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      a2: 'Gea, cumplettamain e permanentamain. Nagin abunament, nagins custs zuppads, nagina reclama. Il code da funtauna è open source (AGPL-3.0).',
       q3: 'Funcziuna l\'app senza internet?',
       a3: 'Gea, suenter il prim chargiar — grazia al Service Worker, per regla en ils secturs ch\'èn gia vegnids averts almain ina giada. Maloja Plana sez na trametta naginas endataziuns sur la rait: las datas bandunan l\'apparat mo tras in export u ina spediziun da la persuna sezza.', // TODO(rm): Gegenlese Muttersprache (K55: Satz neu, vorsichtig übersetzt)
       q4: 'Èn ils calculs giuridicamain vinculants?',
@@ -3861,56 +4064,72 @@ export default {
       q5: 'Poss jau exportar mias datas?',
       // K17: l'export scriva datotecas singulas (JSON, CSV, .maloja criptà), nagin ZIP.
       // TODO(rm): a1/a5/a7 laschar controllar d'ina persuna da lingua materna.
-      a5: { sie: 'Gea. Sut Utensils → Export pudais Vus telechargiar Vossas datas da tut temp sco datoteca: sco segirezza, sco predefiniziun criptada cun pled-clav (senza criptaziun sche Vus tschernis quai), u senza criptaziun sco JSON u CSV. La segirezza cuntegna tuts chapitels, documents ed opziuns.', du: 'Gea. Sut Utensils → Export pos ti telechargiar tias datas da tut temp sco datoteca: sco segirezza, sco predefiniziun criptada cun pled-clav (senza criptaziun sche ti tschernas quai), u senza criptaziun sco JSON u CSV. La segirezza cuntegna tuts chapitels, documents ed opziuns.' },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      a5: { sie: 'Gea. Sut Utensils → Export pudais Vus telechargiar Vossas datas da tut temp sco datoteca: sco segirezza, sco predefiniziun criptada cun pled-clav (senza criptaziun sche Vus tschernis quai), u senza criptaziun sco JSON u CSV. La segirezza cuntegna tuts chapitels, documents e configuraziuns.', du: 'Gea. Sut Utensils → Export pos ti telechargiar tias datas da tut temp sco datoteca: sco segirezza, sco predefiniziun criptada cun pled-clav (senza criptaziun sche ti tschernas quai), u senza criptaziun sco JSON u CSV. La segirezza cuntegna tuts chapitels, documents e configuraziuns.' },
       q6: 'Tge navigaturs vegnan sustegnids?',
       a6: 'Tuts navigaturs moderns: Chrome, Firefox, Safari, Edge. L\'app funcziuna il meglier sin il smartphone sco PWA (agiuntar a la pagina principala).',
-      q7: 'Tge capita sch\'jau midel l\'apparat?',
-      a7: { sie: 'Creai sut Utensils → Export ina segirezza (sco predefiniziun criptada, senza criptaziun sche Vus tschernis quai) e importai ella sin il nov apparat. Sin il vegl apparat pudais Vus lura stizzar tut sut Configuraziuns → «Datas sin quest apparat». I na dat nagina sincronisaziun automatica — quai dovress in server.', du: 'Creescha sut Utensils → Export ina segirezza (sco predefiniziun criptada, senza criptaziun sche ti tschernas quai) e importescha ella sin il nov apparat. Sin il vegl apparat pos ti lura stizzar tut sut Configuraziuns → «Datas sin quest apparat». I na dat nagina sincronisaziun automatica — quai dovress in server.' },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      q7: 'Tge capita, sche jau mid l’apparat?',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      a7: { sie: 'Creai sut Utensils → Export ina segirezza (sco predefiniziun criptada, senza criptaziun sche Vus tschernis quai) e importai ella sin il nov apparat. Sin il vegl apparat pudais Vus lura stizzar tut sut Configuraziuns → «Datas sin quest apparat». Ina sincronisaziun automatica na datti sapientivamain betg — quai dovrass in server.', du: 'Creescha sut Utensils → Export ina segirezza (sco predefiniziun criptada, senza criptaziun sche ti tschernas quai) e importescha ella sin il nov apparat. Sin il vegl apparat pos ti lura stizzar tut sut Configuraziuns → «Datas sin quest apparat». Ina sincronisaziun automatica na datti sapientivamain betg — quai dovrass in server.' },
       q8: 'Quant actuals èn las datas (taglia, assicuranza da malsogna, AVS)?',
-      a8: 'Las datas sa basan sin las valurs uffizialas 2026. Midadas da taglia, premias d\'assicuranza e parameters AVS vegnan actualisads cun ils updates da l\'app.',
-      q9: 'Co vegn jau tar l’app sin il telefonin?',
-      a9: 'Maloja Plana n’è en nagin app store — la website sa laschar percunter metter sin il homescreen e sa cumporta lura sco ina app. Il camin è different tenor navigatur; la scursanida mussa mintga pass.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      a8: "Las datas sa basan sin las valurs uffizialas 2026. Midadas da taglia, premias LAMal e parameters AVS vegnan actualisads cun ils updates da l'app.",
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      q9: 'Co survegn jau l’app sin mes telefonin?',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      a9: 'Maloja Plana n’è en nagin app store — la website sa lascha percunter metter sin il homescreen e sa cumporta lura sco ina app. Il camin è different tenor navigatur; l’instrucziun mussa mintga pass.',
     },
   },
 
   alpha: {
     title: 'Versiun tempriva',
     summary: "Maloja Plana sa chatta en svilup activ. Calculaziuns servan a l'orientaziun — ellas na remplazzan nagina cussegliaziun giuridica u finanziala.",
-    disclaimer: { sie: 'Controllai las indicaziuns tar Vossa autoritad chantunala u specialista. Vossas datas restan cumplettamain sin quest apparat.', du: 'Controllescha las indicaziuns tar Tia autoritad chantunalas u specialista. Tes datas restan cumplettamain sin quest apparat.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    disclaimer: { sie: 'Controllai per plaschair las indicaziuns tar Vossa autoritad u in post spezialisà. Vossas datas restan cumplettamain sin quest apparat.', du: 'Controllescha per plaschair las indicaziuns tar tia autoritad u in post spezialisà. Tias datas restan cumplettamain sin quest apparat.' },
     noAdviceHint: "Maloja Plana serva a l'orientaziun e na remplazza nagina cussegliaziun giuridica, fiscala u d'assicuranza.",
   },
 
   beta: {
-    bannerLabel: 'Beta segira',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    bannerLabel: 'Beta serrada',
     intro: { sie: "Vossa survista calma da la vita en Svizra — taglias, assicuranzas, documents. Memorisà localmain, offline-abel, gratuit.", du: "Tia survista calma da la vita en Svizra — taglias, assicuranzas, documents. Memorisà localmain, offline-abel, gratuit." }, // TODO(rm): Gegenlese Muttersprache («offline-abel» wie legal.ethics.sustain4)
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
     gateMessage: { sie: "Questa app sa chatta en la beta serrada. Endatai per plaschair il code d'access.", du: "Questa app sa chatta en la beta serrada. Endatescha per plaschair il code d'access." },
     codePlaceholder: "Code d'access",
-    codeWrong: 'Quest code na funcziunescha per lunsch betg.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    codeWrong: 'Quest code n’è deplorablamain betg valaivel.',
   // TODO(rm): provisorisch — deutsch, Gruppe C (11.11.2026), Übersetzung offen
-    keinCode: { sie: 'Noch keinen Code? Auf der Warteliste erfahren Sie, wenn die Beta endet.', du: 'Noch keinen Code? Auf der Warteliste erfährst du, wenn die Beta endet.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    keinCode: { sie: 'Anc nagin code? Sin la glista da spetga vegnis Vus a savair, cura che la beta finescha.', du: 'Anc nagin code? Sin la glista da spetga vegns ti a savair, cura che la beta finescha.' },
   // TODO(rm): provisorisch — deutsch, Gruppe C (11.11.2026), Übersetzung offen
-    wartelisteLink: 'Zur Warteliste',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    wartelisteLink: 'Tar la glista da spetga',
     enter: 'Avrir',
     // TODO(rm): provisorisch, von Muttersprachler:in gegenlesen.
     demoEnter: 'Empruvar senza code',
     demoHint: 'Demo — nagut na vegn memorisà.',
     legalLink: 'Protecziun da datas & infurmaziuns giuridicas',
     feedbackMail: 'Feedback via e-mail',
-    feedbackContext: 'Questas infurmaziuns gidan a diagnostitgar il problem (facultativ, stridabel):',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    feedbackContext: 'Questas indicaziuns gidan a chapir il problem (facultativ, pon vegnir stizzadas avant che trametter; sin giavisch las stizzain nus er pli tard):',
     feedbackForm: 'Formular da feedback',
     feedback: {
       title: { sie: 'Voss feedback tar la beta', du: 'Tes feedback tar la beta' },
-      subtitle: { sie: 'Gidai nus a meglierar Maloja Plana. Vossas respostas bandunan l\'apparat mo, sche Vus trametteis sez il sboz dad e-mail.', du: 'Gida nus a meglierar Maloja Plana. Tias respostas bandunan l\'apparat mo, sche Ti trametteschas sez il sboz dad e-mail.' },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      subtitle: { sie: "Ans gidai a meglierar Maloja Plana. Vossas respostas bandunan l'apparat mo, sche Vus tramettais sezs il sboz dad e-mail.", du: "Ans gida a meglierar Maloja Plana. Tias respostas bandunan l'apparat mo, sche ti tramettas sez il sboz dad e-mail." },
       q1: { sie: 'Avais Vus chapì il niz da Maloja Plana en la emprima minuta?', du: 'Has Ti chapì il niz da Maloja Plana en la emprima minuta?' },
-      q2: { sie: 'Quant segir As sentais Vus che Vossas datas restan privatas?', du: 'Quant segir Ta sentas Ti che Tes datas restan privatas?' },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      q2: { sie: 'Quant segir As sentais Vus che Vossas datas restan privatas?', du: 'Quant segir Ta sentas Ti che Tias datas restan privatas?' },
       q3: { sie: "Tge As ha plaschair u mancà?", du: "Tge T'ha plaschair u mancà?" },
       q3placeholder: 'Facultativ — ma fitg util per nus.',
       scaleYes: 'Gea, immediat',
       scaleMostly: 'Per gronda part',
-      scaleUnclear: 'Era incler',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      scaleUnclear: 'N’era betg cler',
       trustHigh: 'Fitg segir',
-      trustOk: 'Pli probabel segir',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      trustOk: 'Plitost segir',
       trustLow: 'Insegir',
       // TODO(rm): neu 26.10.2026, provisorisch wie der ganze Block — gegenlesen.
       submit: 'Preparar sco e-mail',
@@ -3923,7 +4142,8 @@ export default {
       noMailApp: 'Nagin program dad e-mail è s\'avert?',
       reopen: 'Avrir danovamain il sboz',
       thanks: 'Grazia, il sboz è preparà.',
-      thanksDetail: { sie: 'El arriva tar nus, uschespert che Vus al trametteis da Voss program dad e-mail.', du: 'El arriva tar nus, uschespert che Ti al trametteschas da Tes program dad e-mail.' },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      thanksDetail: { sie: 'El arriva tar nus, uschespert che Vus al tramettais en Voss program dad e-mail.', du: 'El arriva tar nus, uschespert che ti al tramettas en tes program dad e-mail.' },
       thanksLater: { sie: 'Grazia per Voss feedback tar la beta. Ulteriuras indicaziuns èn adina bainvegnidas a info@malojaplana.ch.', du: 'Grazia per Tes feedback tar la beta. Ulteriuras indicaziuns èn adina bainvegnidas a info@malojaplana.ch.' },
     },
   },
@@ -3972,7 +4192,8 @@ export default {
     weiter: 'Vinavant',
     endgueltig: "Quai na sa lascha betg revocar. Senza copia da segirezza n'èn las datas suenter betg pli qua. Maloja cumenza silsuenter da nov, sco l'emprima giada.",
     // TODO(rm): andereFenster durch Fachperson gegenlesen lassen
-    andereFenster: { sie: 'Per plaschair serrar avant las autras fanestras e tabs da Maloja.', du: 'Serra avant las autras fanestras e tabs da Maloja.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    andereFenster: 'Serrar per plaschair avant las autras fanestras e tabs da Maloja.',
     verstanden: "Jau hai chapì e vuless stizzar tut las datas sin quest apparat.",
     zurueck: 'Enavos',
     jetztLoeschen: 'Stizzar tut ussa',
@@ -4011,7 +4232,8 @@ export default {
   pwa: {
     installHint: 'Installar Maloja Plana sco app — disponibel offline, directamain dal homescreen.',
     install: 'Installar',
-    anleitungHint: 'Maloja Plana sa laschar metter sin il homescreen — en quest navigatur sur il menu dal navigatur.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    anleitungHint: 'Maloja Plana sa lascha metter sin il homescreen — en quest navigatur sur il menu dal navigatur.',
     anleitung: 'Uschia va quai',
   },
 
@@ -4023,7 +4245,8 @@ export default {
   install: {
     title: 'Installar sco app',
     navSub: 'Metter sin il homescreen',
-    lead: 'Maloja Plana n\'è en nagin app store. Ella è ina website che sa laschar metter sin il homescreen — lura s\'avra ella cun in agen simbol e sin tut il visur, senza lingia d\'adressa. Mintga navigatur numna quest camin autramain. Qua stattan ils pass, in suenter l\'auter.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    lead: "Maloja Plana n'è en nagin app store. Ella è ina website che sa lascha metter sin il homescreen — lura s'avra ella cun in agen simbol e sin tut il visur, senza lingia d'adressa. Mintga navigatur numna quest camin autramain. Qua stattan ils pass, in suenter l'auter.",
     schonInstalliert: 'Sin quest apparat funcziuna Maloja Plana gia sco app.',
     jetztInstallieren: 'Installar ussa',
     jetztInstallierenHinweis: 'Quest navigatur po surpigliar sez l\'installaziun. Ina fanestra dumonda; lura sa chatta Maloja Plana tar las autras apps.',
@@ -4044,7 +4267,8 @@ export default {
     schritte: {
       ios: [
         'Avrir malojaplana.ch/app en Safari.',
-        'Tutgar il simbol da cundivider en la lingia sutvart — il quadrat cun la frizza si.',
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        'Tutgar il simbol da cundivider — il quadrat cun la frizza ensi. Sin l’iPhone è el giudim, sin l’iPad sisum a dretga; en versiuns pli novas da Safari tutgar l’emprim «…».',
         'Sfulattar la glista giu enfin che «Zum Home-Bildschirm» cumpara.',
         'Tutgar «Hinzufügen» sisum a dretga.',
       ],
@@ -4074,7 +4298,8 @@ export default {
     hinweis: {
       ios: 'En Safari na dat i nagin buttun per quai en la pagina sezza; il camin va adina sur il simbol da cundivider. Quai vala er per Chrome e Firefox sin l\'iPhone — sin iOS dovran tut ils navigaturs la medema tecnica.',
       macSafari: '«Zum Dock hinzufügen» exista a partir da Safari 17 (macOS Sonoma). Versiuns pli veglias na pon betg installar apps web; là resta in segnapagina.',
-      firefox: 'Firefox sin il computer na po betg installar apps web. Maloja Plana funcziuna là normalmain en il navigatur, cun tut las funcziuns, cuntanschibla sco segnapagina. Per in agen simbol sin il computer dovrar Chrome, Edge u Safari.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      firefox: 'Firefox sin il computer na po actualmain betg installar dapertut apps web. Maloja Plana funcziuna là normalmain en il navigatur, cun tut las funcziuns — cuntanschibla da tut temp sco segnapagina. Tgi che vul in agen simbol sin il computer, dovra Chrome, Edge u Safari.',
     },
 
     daten: {
@@ -4088,7 +4313,8 @@ export default {
       title: 'Tge che mida — e tge betg',
       items: [
         'Agen simbol, agen cumenzament, nagin rom dal navigatur. L\'app vesa ora sco mintga autra sin l\'apparat.',
-        'Utilisabla offline en ils secturs ch\'èn gia vegnids avierts ina giada. In calculatur che n\'è mai vegnì chargià dovra internet la emprima giada.',
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        "Utilisabla offline en ils secturs ch'èn gia vegnids averts ina giada. In calculatur sco il calculatur da taglia che n'è anc mai vegnì avert dovra internet l’emprima giada.",
         'Nagin conto, nagina annunzia, naginas communicaziuns senza ina acziun explicita. L\'installaziun na mida nagut vi da quai.',
         'Novas versiuns arrivan da sasezzas cun avrir, uschespert ch\'igl ha danovamain internet. I n\'è nagut da telechargiar.',
         'Per allontanar basta stizzar il simbol sco tar mintga app. Las datas memorisadas pon svanir cun el — la segirezza resta.',
@@ -4106,7 +4332,8 @@ export default {
     generic: "Ina errur è succedida. Emprova anc ina giada.",
     storageQuota: "Spazi da memoria plain. Stizza documents nunduvrads per far liber plazza.",
     indexedDB: "La banca da datas locala n'è betg disponibla.",
-    message: { sie: 'Vossas datas èn segiras — ellas vegnan memorisadas mo localmain sin Voss apparat. Empruvai per plaschair anc ina giada.', du: 'Tes datas èn segiras — ellas vegnan memorisadas mo localmain sin Tes apparat. Emprova per plaschair anc ina giada.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    message: { sie: 'Vossas datas èn segiras — ellas vegnan memorisadas mo localmain sin Voss apparat. Empruvai per plaschair anc ina giada.', du: 'Tias datas èn segiras — ellas vegnan memorisadas mo localmain sin Tes apparat. Emprova per plaschair anc ina giada.' },
     tryAgain: 'Empruvar anc ina giada',
     reload: 'Chargiar la pagina da nov',
     report: 'Annunziar in problem',
@@ -4121,7 +4348,8 @@ export default {
     clear: 'Stizzar tut las datas',
     clearConfirm: { sie: 'Vulais Vus propi stizzar tut las datas? Questa acziun na po betg vegnir revocada.', du: 'Vuls Ti propi stizzar tut las datas? Questa acziun na po betg vegnir revocada.' },
     warningTitle: 'La memoria vegn stretga',
-    warningMessage: { sie: '{percent}% occupà ({usedKB} KB da ~{limitKB} KB). Exportai Vossas datas per far liber plazza.', du: '{percent}% occupà ({usedKB} KB da ~{limitKB} KB). Exportescha Tes datas per far liber plazza.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    warningMessage: { sie: '{percent}% occupà ({usedKB} KB da ~{limitKB} KB). Faschai ina segirezza. Suenter pudais Vus stizzar documents gronds per far plazza.', du: '{percent}% occupà ({usedKB} KB da ~{limitKB} KB). Fa ina segirezza. Suenter pos ti stizzar documents gronds per far plazza.' },
     largestKey: 'Pli grond endatament: {key} ({size} KB)',
   },
 
@@ -4150,7 +4378,8 @@ export default {
     sortByUpload: 'Tenor data',
     sortByName: 'Num (A-Z)',
     noDocuments: { sie: 'Voss classader è pront', du: 'Tes classader è pront' },
-    noDocumentsHint: { sie: "Uschespert che Vus chargiais si in document en in chapitel, cumpara el qua — segir e mo sin Voss apparat.", du: "Uschespert che Ti chargias si in document en in chapitel, cumpara el qua — segir e mo sin Tes apparat." },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    noDocumentsHint: { sie: 'Agiuntai in document survart u en il chapitel correspundent. El cumpara qua e resta mo sin quest apparat, betg criptà en la memoria dal navigatur.', du: 'Agiunta in document survart u en il chapitel correspundent. El cumpara qua e resta mo sin quest apparat, betg criptà en la memoria dal navigatur.' },
     expired: 'Scadì',
     expiryDate: 'Scadenza: {date}',
     uploadedInfo: 'Chargiada si: {date} · {size}',
@@ -4871,10 +5100,13 @@ export default {
     blocked: 'Communicaziuns bloccadas dal navigatur',
     notSupported: 'Communicaziuns betg sustegnidas',
     enable: 'Activar las communicaziuns',
-    blockedHint: 'Va a las configuraziuns dal navigatur per permetter communicaziuns per questa app.',
-    overdueReminders: 'Commemoraziuns scadidas',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    blockedHint: { sie: 'Avri las configuraziuns dal navigatur per permetter communicaziuns per questa app.', du: 'Avra las configuraziuns dal navigatur per permetter communicaziuns per questa app.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    overdueReminders: 'Promemorias scadidas',
   // TODO(rm): provisorisch — deutsch, Gruppe C (11.11.2026), Übersetzung offen
-    nurBeimOeffnen: { sie: 'Maloja meldet sich, wenn Sie die App öffnen und eine Erinnerung überfällig ist. Bei geschlossener App kommt keine Meldung. Tragen Sie wichtige Fristen darum auch im eigenen Kalender ein.', du: 'Maloja meldet sich, wenn du die App öffnest und eine Erinnerung überfällig ist. Bei geschlossener App kommt keine Meldung. Trag wichtige Fristen darum auch im eigenen Kalender ein.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    nurBeimOeffnen: { sie: 'Maloja s’annunzia, cura che Vus avris l’app ed ina promemoria è scadida. Cun l’app serrada na vegn nagin avis. Endatai perquai termins impurtants er en l’agen chalender.', du: 'Maloja s’annunzia, cura che ti avras l’app ed ina promemoria è scadida. Cun l’app serrada na vegn nagin avis. Endatescha perquai termins impurtants er en l’agen chalender.' },
     privacyNote: { sie: 'Las communicaziuns vegnan elavuradas localmain sin Voss apparat. Naginas datas vegnan tramessas a servers.', du: 'Las communicaziuns vegnan elavuradas localmain sin Tes apparat. Naginas datas vegnan tramessas a servers.' },
   },
 
@@ -4900,7 +5132,8 @@ export default {
       },
       notfall: {
         title: "Dossier d'urgenza",
-        description: "Infurmaziuns impurtantas per appartenents. Contacts, medischina, disposiziuns.",
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        description: 'Infurmaziuns impurtantas per confamigliars. Contacts, medischina, disposiziuns.',
       },
       behoerden: {
         title: "Dossier d'autoritads",
@@ -4914,11 +5147,13 @@ export default {
     backup: {
       // TODO(rm): provisorisch — Gegenlese (F7, 27.10.2026)
       title: 'Segirezza',
-      description: { sie: 'Memorisar u restituir Vossas datas localmain.', du: 'Memorisar u restituir Tes datas localmain.' },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      description: { sie: 'Memorisar u restituir Vossas datas localmain.', du: 'Memorisar u restituir Tias datas localmain.' },
       // TODO(rm): provisorisch — Gegenlese (F7, 27.10.2026)
       action: 'Avrir la segirezza',
     },
-    note: { sie: 'Tut ils documents restan sin Voss apparat. Nagut vegn chargiada si.', du: 'Tut ils documents restan sin Tes apparat. Nagut vegn chargiada si.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    note: { sie: 'Tut ils documents restan sin Voss apparat. Nagut vegn chargià si.', du: 'Tut ils documents restan sin tes apparat. Nagut vegn chargià si.' },
   },
 
   notfallkarte: {
@@ -5105,29 +5340,36 @@ export default {
     success: 'Segirezza chargiada cun success.',
     restoreSuccess: 'Datas restituidas cun success.',
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-    exportPlain: 'Export (JSON)',
-    exportEncrypted: 'Export (criptà)',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    exportPlain: 'Segirar senza pled-clav',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    exportEncrypted: 'Far ina segirezza cun pled-clav',
     importFile: 'Importar ina segirezza',
     passphrase: 'Pled-clav',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
-    passphraseHint: { sie: 'Almain {min} segns, il meglier plirs pleds. Regordai il, i na dat nagina restituziun.', du: 'Almain {min} segns, il meglier plirs pleds. Regorda il, i na dat nagina restituziun.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    passphraseHint: { sie: 'Almain {min} segns, il meglier plirs pleds. Senza quest pled-clav na sa lascha la segirezza betg avrir, e Maloja na po betg restituir el. Conservai el en in lieu segir.', du: 'Almain {min} segns, il meglier plirs pleds. Senza quest pled-clav na sa lascha la segirezza betg avrir, e Maloja na po betg restituir el. Conserva el en in lieu segir.' },
     passphraseConfirm: 'Confermar il pled-clav',
     passphraseMismatch: 'Ils pleds-clavs na correspundan betg.',
     encrypting: 'Criptar...',
     decrypting: 'Decriptar...',
     exportSuccess: 'Segirezza exportada cun success.',
-    importSuccess: 'Datas restituidas cun success. La pagina vegn chargida da nov.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    importSuccess: 'Datas restituidas cun success. La pagina vegn chargiada da nov.',
     importFailed: 'Import betg reussì: {error}',
     invalidFile: 'Nagina datoteca da segirezza valida da Maloja Plana.',
     wrongPassphrase: 'Decriptaziun betg reussida. Fauss pled-clav u datoteca donnegiada.',
-    preRestoreNote: { sie: 'Avant mintga restituziun vegn memorisà in snapshot da Vossas datas actualas.', du: 'Avant mintga restituziun vegn memorisà in snapshot da Tes datas actualas.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    preRestoreNote: { sie: 'Avant mintga restituziun vegn memorisà in snapshot da Vossas datas actualas.', du: 'Avant mintga restituziun vegn memorisà in snapshot da Tias datas actualas.' },
     sessionCount: 'Sessiun: {count} backup creà',
     sessionCountPlural: 'Sessiun: {count} backups creads',
     letterPreview: 'Prevista da la brev',
     letterPreviewZeigen: 'Mussar la prevista',
-    confirmRestore: { sie: 'Quai remplazza Vossas datas actualas. Cuntinuar?', du: 'Quai remplazza Tes datas actualas. Cuntinuar?' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    confirmRestore: { sie: 'Quai remplazza Vossas datas actualas. Cuntinuar?', du: 'Quai remplazza Tias datas actualas. Cuntinuar?' },
     restoreJa: 'Gea, restituir',
-    encryptionInfo: { sie: 'Criptaziun AES-256, elavurada localmain. Voss pled-clav na banduna mai quest apparat.', du: 'Criptaziun AES-256, elavurada localmain. Tes pled-clav na banduna mai quest apparat.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    encryptionInfo: { sie: 'Criptà cun Voss pled-clav (AES-256), qua sin l’apparat. Voss pled-clav na banduna mai quest apparat.', du: 'Criptà cun tes pled-clav (AES-256), qua sin l’apparat. Tes pled-clav na banduna mai quest apparat.' },
     noWebCrypto: 'Segirezza criptada dovra HTTPS u localhost.',
     selectFile: 'Tscherner la datoteca da segirezza',
     fileTypes: '.json u .maloja',
@@ -5136,21 +5378,26 @@ export default {
     fileTooLarge: 'La datoteca è pli gronda che {max} ed è perquai betg vegnida legida. Nagut n\'è vegnì midà.',
     restored: 'Restituì',
   // TODO(rm): provisorisch — deutsch, Gruppe C (11.11.2026), Übersetzung offen
-    ohneDokumente: { sie: 'Diese Datei ist ein Export für andere Programme. Eingespielt werden nur Ihre Angaben; Dokumente, Erinnerungen und Kontakte enthält sie nicht.', du: 'Diese Datei ist ein Export für andere Programme. Eingespielt werden nur deine Angaben; Dokumente, Erinnerungen und Kontakte enthält sie nicht.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    ohneDokumente: { sie: 'Questa datoteca è in export per auters programs. Surpigliadas vegnan mo Vossas indicaziuns; documents, promemorias e contacts na cuntegna ella betg.', du: 'Questa datoteca è in export per auters programs. Surpigliadas vegnan mo tias indicaziuns; documents, promemorias e contacts na cuntegna ella betg.' },
   },
 
   // Return tar las segirezzas automaticas (Architektur-Durchsicht 29.11.2026), components/AutoSicherungen.jsx.
   // TODO(rm): provisorisch, von Muttersprachler:in gegenlesen (29.11.2026).
   autoSicherung: {
     titel: 'Segirezzas automaticas',
-    erklaerung: { sie: 'Cura che Vus avris Maloja, vegn memorisada sin quest apparat ina copia da Vossas datas, inclus ils documents, maximalmain mintga 12 uras. Las tschintg las pli novas restan. Sche Vus stizzais las datas da la website en il navigatur, èn era questas copias davent.', du: 'Cura che ti avras Maloja, vegn memorisada sin quest apparat ina copia da Tes datas, inclus ils documents, maximalmain mintga 12 uras. Las tschintg las pli novas restan. Sche ti stizzas las datas da la website en il navigatur, èn era questas copias davent.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    erklaerung: { sie: 'Cura che Vus avris Maloja, vegn memorisada sin quest apparat ina copia da Vossas datas, inclus ils documents, maximalmain mintga 12 uras. Las tschintg las pli novas restan. Sche Vus stizzais las datas da la website en il navigatur, èn era questas copias davent.', du: 'Cura che ti avras Maloja, vegn memorisada sin quest apparat ina copia da Tias datas, inclus ils documents, maximalmain mintga 12 uras. Las tschintg las pli novas restan. Sche ti stizzas las datas da la website en il navigatur, èn era questas copias davent.' },
     laedt: 'Las segirezzas vegnan legidas …',
     leer: 'Anc nagina segirezza automatica. L\'emprima vegn creada la proxima giada che Maloja vegn avert, uschespert che datas èn registradas.',
-    fehlerLesen: { sie: 'Las segirezzas automaticas n\'han betg pudì vegnir legidas sin quest apparat. Vossas datas actualas na vegnan betg tangadas.', du: 'Las segirezzas automaticas n\'han betg pudì vegnir legidas sin quest apparat. Tes datas actualas na vegnan betg tangadas.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    fehlerLesen: { sie: "Las segirezzas automaticas n'han betg pudì vegnir legidas sin quest apparat. Vossas datas actualas na vegnan betg tangadas.", du: "Las segirezzas automaticas n'han betg pudì vegnir legidas sin quest apparat. Tias datas actualas na vegnan betg tangadas." },
     zurueckholen: 'Restituir',
-    rueckfrage: { sie: 'Questa segirezza remplazza Vossas datas actualas. Restituir?', du: 'Questa segirezza remplazza Tes datas actualas. Restituir?' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    rueckfrage: { sie: 'Questa segirezza remplazza Vossas datas actualas. Restituir?', du: 'Questa segirezza remplazza Tias datas actualas. Restituir?' },
     ja: 'Gea, restituir',
-    erfolg: 'Segirezza restituida. La pagina vegn chargida da nov.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    erfolg: 'Segirezza restituida. La pagina vegn chargiada da nov.',
     fehlerZurueck: { sie: 'La restituziun n\'è betg reussida. Empruvai anc ina giada u importai ina datoteca da segirezza.', du: 'La restituziun n\'è betg reussida. Emprova anc ina giada u importa ina datoteca da segirezza.' },
   },
 
@@ -5159,18 +5406,23 @@ export default {
   backupVoreinstellung: {
     titelVerschluesselt: 'Segirar cun pled-clav (predefinì)',
     titelUnverschluesselt: 'Segirar senza criptar',
-    hinweisUnverschluesselt: 'Tgi che avra questa datoteca, la po leger. Tscherna questa via mo, sche ti conservas la datoteca en in lieu protegì.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    hinweisUnverschluesselt: { sie: 'Tgi che avra questa datoteca, la po leger. Ella cuntegna tut las indicaziuns e tut ils documents, er datas da sanadad. Tscherni questa via mo, sche Vus conservais la datoteca en in lieu protegì.', du: 'Tgi che avra questa datoteca, la po leger. Ella cuntegna tut las indicaziuns e tut ils documents, er datas da sanadad. Tscherna questa via mo, sche ti conservas la datoteca en in lieu protegì.' },
     altePasswoerter: 'Segirezzas pli veglias cun in pled-clav pli curt sa laschan anc adina avrir.',
   },
 
   tour: {
-    a11yLabel: 'Rundgang tras Maloja Plana',
-    reopen: 'Reaviar il rundgang',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    a11yLabel: 'Tura tras Maloja Plana',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    reopen: 'Reaviar la tura',
     next: 'Vinavant', back: 'Enavos', skip: 'Sursiglir', later: 'Pli tard', done: 'Finì',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026) [gilt für text]
-    welcome: { title: 'Bainvegni tar Maloja Plana', text: { sie: 'Voss lieu tranquil per tut il Svizzer — palpiris, budget, assicuranzas, termins. In curt rundgang, adina da sursiglir.', du: 'Tes lieu tranquil per tut il Svizzer — palpiris, budget, assicuranzas, termins. In curt rundgang, adina da sursiglir.' } },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    welcome: { title: 'Bainvegni tar Maloja Plana', text: { sie: 'Voss lieu tranquil per tut quai ch’è svizzer — documents, budget, assicuranzas, termins. Ina curta tura che po vegnir sursiglida da tut temp.', du: 'Tes lieu tranquil per tut quai ch’è svizzer — documents, budget, assicuranzas, termins. Ina curta tura che po vegnir sursiglida da tut temp.' } },
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026) [gilt für text]
-    berge: { title: 'Il progress', text: { sie: 'Las muntognas mussan a moda tranquilla quant lunsch che Vossa urden da vita è endrizzada — senza pressiun.', du: 'Las muntognas mussan a moda tranquilla quant lunsch che tes urden da vita è endrizzà — senza pressiun.' } },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    berge: { title: 'Il progress', text: { sie: 'Las muntognas mussan a moda tranquilla quant lunsch che Voss organisatur da vita è endrizzà — senza pressiun, senza chatscha a pertschients.', du: 'Las muntognas mussan a moda tranquilla quant lunsch che tes organisatur da vita è endrizzà — senza pressiun, senza chatscha a pertschients.' } },
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026) [gilt für text]
     anspruch: { title: 'Pussaivels dretgs', text: { sie: 'Qua mussa Maloja sin tge che Vus pudessas avair dretg — tenor quai che Vus avais tschernì al cumenzament.', du: 'Qua mussa Maloja sin tge che ti pudessas avair dretg — tenor quai che ti has tschernì al cumenzament.' } },
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026) [gilt für text]
@@ -5190,7 +5442,8 @@ export default {
     step3: { sie: 'Ordinai Voss documents', du: 'Ordinescha Tes documents' },
     chooseLanguage: { sie: 'Tschernai Vossa lingua', du: 'Tscherna Tia lingua' },
     welcomeTitle: 'Curtas indicaziuns',
-    welcomeSubtitle: { sie: 'Quai nus gida ad installar Voss organisatur. Vus pudais midar tut pli tard.', du: 'Quai nus gida ad installar Tes organisatur. Ti pos midar tut pli tard.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    welcomeSubtitle: { sie: 'Quai ans gida ad endrizzar Voss organisatur. Vus pudais midar tut pli tard.', du: 'Quai ans gida ad endrizzar tes organisatur. Ti pos midar tut pli tard.' },
     yourName: { sie: 'Voss num', du: 'Tes num' },
     namePlaceholder: 'Prenum e surnum',
     firstName: 'Prenum',
@@ -5198,7 +5451,8 @@ export default {
     firstNamePlaceholder: 'Prenum',
     lastNamePlaceholder: 'Surnum',
     yourCanton: { sie: 'Voss chantun', du: 'Tes chantun' },
-    privacyNote: { sie: 'Vossas indicaziuns restan sin quest apparat. Nagin conto. Nagin cloud.', du: 'Tias indicaziuns restan sin quest apparat. Nagin conto. Nagin cloud.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    privacyNote: { sie: 'Vossas indicaziuns restan sin quest apparat. Nagin conto. Nagina cloud.', du: 'Tias indicaziuns restan sin quest apparat. Nagin conto. Nagina cloud.' },
     skipForNow: 'Sursiglir per il mument',
     // App installada vida (Onboarding.jsx, zurSicherungWechseln) — TODO(rm): Gegenlese
     appLeer: {
@@ -5209,10 +5463,12 @@ export default {
     stepOf: 'Pass {current} da {total}',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
     needsTitle: { sie: 'Tge pertutga Vus en quest mument?', du: 'Tge pertutga tai en quest mument?' },
-    needsSubtitle: 'Tscherna tge che correspunda — Maloja ta mussa immediatamain tge che ta stat a disposiziun. Ti pos midar quai da mintga mument.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    needsSubtitle: { sie: 'Tscherni quai che va bain — uschia As mussa Maloja immediatamain tge che As pudess tutgar. Vus pudais midar quai da tut temp.', du: 'Tscherna quai che va bain — uschia ta mussa Maloja immediatamain tge che ta pudess tutgar. Ti pos midar quai da tut temp.' },
     readyTitle: 'Pront, {name}.',
     readyTitleGeneric: 'Tut è pront.',
-    readyMessage: { sie: 'Voss organisatur svizzer persunala è installà.', du: 'Tes organisatur svizzer persunala è installà.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    readyMessage: { sie: 'Voss organisatur da vita svizzer persunal è endrizzà.', du: 'Tes organisatur da vita svizzer persunal è endrizzà.' },
     readyNext: { sie: 'Voss emprim pass As spetga en la survista. Ina chaussa suenter l\'autra.', du: 'Tes emprim pass ta spetga en la survista. Ina chaussa suenter l\'autra.' },
     getStarted: 'Dai!',
   },
@@ -5240,19 +5496,24 @@ export default {
       sozialdienst: 'Servetsch social',
       ipv: 'Dumandar la reducziun da premias',
       // TODO(rm): provisorisch — Gegenlese (Brücke 5, 18.11.2026)
-      leistungsrechner: 'Sozialleistungen abschätzen (Leistungsrechner)',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      leistungsrechner: 'Stimar las prestaziuns socialas (calculatur da prestaziuns)',
       // TODO(rm): provisorisch — Gegenlese (Brücke 5, 18.11.2026)
-      anlaufstelle: 'Regionale Anlaufstelle (GSR): ein Formular für mehrere Leistungen',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      anlaufstelle: 'Post da contact regiunal (GSR): in formular per pliras prestaziuns',
       // TODO(rm): provisorisch — Gegenlese (Brücke 5, 18.11.2026)
-      orientierung: 'Kostenlose, vertrauliche Orientierung zu Sozialleistungen (JU-lien)',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      orientierung: 'Orientaziun gratuita e confidenziala davart prestaziuns socialas (JU-lien)',
       // TODO(rm): provisorisch — Gegenlese (Brücke 6, 19.11.2026)
-      mehrsprachig: 'Erste Informationen in vielen Sprachen, auch zu Sozialhilfe und Versicherungen («Hallo»-Seite des Kantons)',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      mehrsprachig: 'Emprimas infurmaziuns en bleras linguas, er davart agid social ed assicuranzas (pagina «Hallo» dal chantun)',
     },
   },
 
   behoerdenDossier: {
     title: 'Dossier per autoritads',
-    subtitle: { sie: "Per Voss termin tar l'uffizi social, la vischnanca u ina post spezialisada.", du: "Per Tes termin tar l'uffizi social, la vischnanca u ina post spezialisada." },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    subtitle: { sie: "Per Voss termin tar l'uffizi social, la vischnanca u in post spezialisà.", du: "Per Tes termin tar l'uffizi social, la vischnanca u in post spezialisà." },
     openDossier: 'Avrir il dossier',
     printAction: 'Stampar sco PDF',
     exportJSON: 'Exportar la datoteca dal dossier',
@@ -5267,22 +5528,26 @@ export default {
       annahmeAusBrutto: "Paja inditgada brut, quintada cun ina paja netta stimada (deducziuns forfetaras)", // TODO(rm): provisorisch
       annahmeAlleinverdiener: "Pèr maridà cun ina suletta entrada (entrada dal partenari u da la partenaria: 0)", // TODO(rm): provisorisch
       annahmeEinzeln: "Concubinat: quintà per la persuna suletta (taxaziun individuala)", // TODO(rm): provisorisch
-      annahmeKinderabzugKonkubinat: "Concubinat cun uffants: entira deducziun per uffants quintada tar la persuna (mesadad cun autoritad parentala cuminaivla, circular AFC nr. 30, cifra 14.8.1)", // TODO(rm): provisorisch
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      annahmeKinderabzugKonkubinat: 'Concubinat cun uffants: entira deducziun per uffants quintada tar la persuna (mesadad cun tgira genituriala cuminaivla, circulara AFT nr. 30, cifra 14.8.1)', // TODO(rm): provisorisch
       disclaimer: "Orientaziun sin basa da las indicaziuns endatadas; na remplazza nagin examen liant tras il post cumpetent.", // TODO(rm): provisorisch
     },
     generated: 'Creà ils {date}',
-    disclaimer: { sie: "Quest dossier serva a l'orientaziun. Las calculaziuns sa basan sin Vossas indicaziuns e na remplazzan nagina examinaziun vinculanta da la post cumpetenta.", du: "Quest dossier serva a l'orientaziun. Las calculaziuns sa basan sin Tias indicaziuns e na remplazzan nagina examinaziun vinculanta da la post cumpetenta." },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    disclaimer: { sie: "Quest dossier serva a l'orientaziun. Las calculaziuns sa basan sin Vossas indicaziuns e na remplazzan nagina examinaziun vinculanta dal post cumpetent.", du: "Quest dossier serva a l'orientaziun. Las calculaziuns sa basan sin Tias indicaziuns e na remplazzan nagina examinaziun vinculanta dal post cumpetent." },
     sectionPerson: 'Persuna',
     sectionFinanzen: 'Situaziun finanziala',
     sectionSozialhilfe: "Orientaziun d'agid social (COSAS)",
     sectionIPV: 'Reducziun da premias (IPV)',
     sectionEL: 'Prestaziuns cumplementaras (PC)',
-    sectionSteuern: 'Orientaziun taglia federala',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    sectionSteuern: 'Calculatur da la taglia federala',
     elNotApplicable: 'Betg applitgabel (mo cun ina prestaziun AVS/AI)',
     rentenSumme: 'Rentas per mais', // TODO(rm)
     ipvNein: 'Tenor quint approximativ nagina reducziun; quai n’è betg ina decisiun',
     elKeinHinweis: 'Tenor quint approximativ nagin indizi per PC; quai n’è betg ina decisiun',
-    footerPrivacy: 'Quest document è vegnì creà localmain. Naginas datas èn vegnidas tramessas.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    footerPrivacy: 'Quest document è vegnì creà localmain. Naginas datas èn vegnidas tramessas. El po cuntegnair indicaziuns persunalas sco il numer AVS; per plaschair conservar cun quità.',
     footerCredit: 'Maloja Plana — Organisatur svizzer da vita (Open Source)',
     empty: { sie: 'Emplenai emprim Vossas indicaziuns persunalas e finanzas per che il dossier possia vegnir creà.', du: 'Emplenescha emprim Tias indicaziuns persunalas e finanzas per che il dossier possia vegnir creà.' },
     previewNote: { sie: 'Prevista — uschia vesa Voss dossier ora:', du: 'Prevista — uschia vesa Tes dossier ora:' },
@@ -5297,21 +5562,25 @@ export default {
     assets: 'Facultad',
     assetsDetail: 'Investiziuns, spargns ed autra facultad (valur fiscala)',
     healthCosts: 'Custs da sanadad pajads',
-    healthCostsDetail: 'Quints dal medi pajads {year}',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    healthCostsDetail: 'Quints dal medi pajads {year}, er custs betg cuvrids',
     healthCostsOpen: 'anc avert: {amount}',
     taxMonthlyCompare: { sie: '≈ {estimate} per mais stimà · Vossa indicaziun en il budget: {angabe} per mais.', du: '≈ {estimate} per mais stimà · Tia indicaziun en il budget: {angabe} per mais.' },
     taxOwnFigure: { sie: 'Vossa indicaziun en il budget: {angabe} per mais.', du: 'Tia indicaziun en il budget: {angabe} per mais.' },
     canton: 'Chantun',
-    taxes: 'Taglientas',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    taxes: 'Taglias',
     ipv: 'Reducziun da premias (IPV)',
-    sozialhilfe: "Orientaziun d'agid social",
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    sozialhilfe: 'Calculatur d’agid social',
     el: 'Prestaziuns cumplementaras (PC)',
     noIncome: 'Nagina entrada registrada',
     noData: { sie: "Anc naginas datas finanzialas avant maun. Endatai Vossa entrada per vesair la survista.", du: "Anc naginas datas finanzialas avant maun. Endatescha Tia entrada per vesair la survista." },
     enterIncome: "Endatar l'entrada",
     notEligible: 'Probablamain nagin dretg',
     notApplicable: 'Betg applitgabel',
-    selectCanton: 'Tscherna in chantun per la calculaziun chantunalas',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    selectCanton: 'Tscherner in chantun per la calculaziun chantunala',
     toBudget: 'Survista dal budget',
     toDossier: "Dossier d'autoritads",
     budgetBalance: 'Budget mensil',
@@ -5328,14 +5597,18 @@ export default {
     tankReadout: { sie: 'Vossa reserva (CHF {savings}) cuvra var {months} mais. {recommend} èn recumandads.', du: 'Tia reserva (CHF {savings}) cuvra var {months} mais. {recommend} èn recumandads.' },
     printAction: 'Stampar la survista / memorisar sco PDF',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
-    disclaimer: { sie: "Tut las valurs servan a l'orientaziun. Per infurmaziuns vinculantas, contactai la post cumpetenta.", du: "Tut las valurs servan a l'orientaziun. Per infurmaziuns vinculantas, contactescha la post cumpetenta." },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    disclaimer: { sie: "Tut las valurs servan a l'orientaziun. Per infurmaziuns vinculantas, contactai il post cumpetent.", du: "Tut las valurs servan a l'orientaziun. Per infurmaziuns vinculantas, contactescha il post cumpetent." },
     showPosition: 'Mussar la classificaziun',
-    belowPoverty: 'Sut la limita da povrezza',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    belowPoverty: 'Entrada disponibla sut la limita da povrezza',
     // TODO(rm): Gegenlese Muttersprachler:in — Bau-Qualität wie die übrigen neuen rm-Strings
     povertyLineNote: { sie: 'Limita da povrezza per Vossa chasada: {amount}/mais (tenor la [[metodologia UST|https://www.bfs.admin.ch/bfs/de/home/statistiken/wirtschaftliche-soziale-situation-bevoelkerung/erhebungen/armutsstatistik.html]] 2024). Il confront sa basa sin Vossa entrada disponibla: il net, senza taglias, premias e deducziuns.', du: 'Limita da povrezza per tia chasada: {amount}/mais (tenor la [[metodologia UST|https://www.bfs.admin.ch/bfs/de/home/statistiken/wirtschaftliche-soziale-situation-bevoelkerung/erhebungen/armutsstatistik.html]] 2024). Il confront sa basa sin tia entrada disponibla: il net, senza taglias, premias e deducziuns.' },
-    povertyBruttoHint: { sie: 'Vossa entrada neta correspunda radund a ~ {brutto} brut (stimà da AVS/AD e LPP, senza taglias — variabel tenor la cassa da pensiun).', du: 'Tia entrada neta correspunda radund a ~ {brutto} brut (stimà da AVS/AD e LPP, senza taglias — variabel tenor la cassa da pensiun).' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    povertyBruttoHint: { sie: 'Vossa entrada netta correspunda radund a ~ {brutto} brut (stimà da AVS/AD e LPP, senza taglias — variabel tenor la cassa da pensiun).', du: 'Tia entrada netta correspunda radund a ~ {brutto} brut (stimà da AVS/AD e LPP, senza taglias — variabel tenor la cassa da pensiun).' },
     // TODO(rm): provisorisch — von Muttersprachler:in gegenlesen.
-    povertyBruttoHintRente: { sie: 'Vossa entrada neta correspunda radund a ~ {brutto} brut (stimà da la contribuziun AVS/AI/IPG sin la paja sur {freibetrag} il mais, senza taglias). A partir da la vegliadetgna da referenza n\'èn AD e LPP betg quintads; sche l\'assicuranza tar la cassa da pensiun cuntinuescha, è il brut pli aut.', du: 'Tia entrada neta correspunda radund a ~ {brutto} brut (stimà da la contribuziun AVS/AI/IPG sin la paja sur {freibetrag} il mais, senza taglias). A partir da la vegliadetgna da referenza n\'èn AD e LPP betg quintads; sche l\'assicuranza tar la cassa da pensiun cuntinuescha, è il brut pli aut.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    povertyBruttoHintRente: { sie: "Vossa entrada netta correspunda radund a ~ {brutto} brut (stimà da la contribuziun AVS/AI/IPG sin la paja sur {freibetrag} il mais, senza taglias). A partir da la vegliadetgna da referenza n'èn AD e LPP betg quintads; sche l'assicuranza tar la cassa da pensiun cuntinuescha, è il brut pli aut.", du: "Tia entrada netta correspunda radund a ~ {brutto} brut (stimà da la contribuziun AVS/AI/IPG sin la paja sur {freibetrag} il mais, senza taglias). A partir da la vegliadetgna da referenza n'èn AD e LPP betg quintads; sche l'assicuranza tar la cassa da pensiun cuntinuescha, è il brut pli aut." },
     povertyLine: 'Limita da povrezza',
     median: 'Mediana CH',
     household: 'Chasada',
@@ -5344,12 +5617,14 @@ export default {
     branchenvergleich: { sie: 'Voss salari en cumparegliaziun da la branscha (salari brut median):', du: 'Tes salari en cumparegliaziun da la branscha (salari brut median):' },
     // TODO(rm): provisorisch — Gegenlese (F7, 27.10.2026)
     // TODO(rm)
-    brancheAltesJahr: 'Questa valur da la branscha è da {jahr}, la mediana svizra da 2024. Las cifras èn be approximativamain cumparablas.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    brancheAltesJahr: 'Questa valur da la branscha è da {jahr}, la mediana svizra da 2024. Las cifras èn be approximativamain cumparegliablas.',
     eigeneBranche: { sie: 'Vossa branscha:', du: 'Tia branscha:' },
     // TODO(rm): provisorisch — Gegenlese (F7, 27.10.2026)
     andereBranchen: 'Autras branschas ({n})',
     // TODO(rm): provisorisch — Gegenlese (F7, 27.10.2026)
-    brancheVergleichen: 'Cumparar cun autras branschas ({n})',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    brancheVergleichen: 'Cumparegliar cun autras branschas ({n})',
     // TODO(rm): provisorisch — Gegenlese (F7, 27.10.2026)
     brancheAngeben: { sie: 'Vossa branscha pudais Vus inditgar en il chapitel Furmaziun & lavur.', du: 'Tia branscha pos ti inditgar en il chapitel Furmaziun & lavur.' },
     branchenQuelle: 'Funtauna: UST retschertga da la structura da salaris 2022/2024',
@@ -5386,9 +5661,11 @@ export default {
   },
 
   behördenStatus: {
-    intro: 'Suandants stands e termins èn registrads.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    intro: 'Ils suandants stadis e termins èn registrads.',
     taxDeadline: 'Termin da taglia',
-    pendingReturns: 'Decleraziuns da taglia avantatgas',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    pendingReturns: 'Decleraziuns da taglia pendentas',
     betreibung: 'Register da scussiun',
     courtCases: 'Process giudizials',
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
@@ -5418,7 +5695,8 @@ export default {
   chapterView: {
     // Abschnittsliste (Entscheid 27.09.2026): Werte einmal, «ändern ›» öffnet genau diesen Abschnitt.
     abschnitt: { aendern: 'midar', fertig: 'fatg', ergaenzen: 'cumplettar', leer: 'anc vid', aendernAria: 'Midar {name}', fertigAria: '{name} fatg', erfasst: '{n} da {total}', nichtErfasst: 'Betg endatà: {liste}.', ergaenzenAria: 'Cumplettar {name}', erfasstSr: '{n} da {total} indicaziuns endatadas' },
-    benefitsLabel: { sie: 'Vossas datas flueschan en:', du: 'Tes datas flueschan en:' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    benefitsLabel: { sie: 'Vossas datas flueschan en:', du: 'Tias datas flueschan en:' },
     emptyState: { sie: 'Anc vid — in pèr indicaziuns bastan, e Maloja lavura per Vus.', du: 'Anc vid — in pèr indicaziuns bastan, e Maloja lavura per Tai.' },
     emptyStateHint: { sie: 'Vus pudais adina cumplettar. Nagut sto vegnir fatg en ina giada.', du: 'Ti pos adina cumplettar. Nagut sto vegnir fatg en ina giada.' },
     fields: 'Indicaziuns',
@@ -5429,8 +5707,10 @@ export default {
     selectFile: 'Tscherner ina datoteca u trair qua',
     upload: 'Chargiar si',
     requiredDocs: 'Documents necessaris',
-    selectDocType: 'Tscherna per plaschair il tip da document',
-    selectExpiry: 'Endatescha per plaschair la data da scadenza',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    selectDocType: 'Tscherner per plaschair il tip da document',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    selectExpiry: 'Endatar per plaschair la data da scadenza',
     fileTooLarge: 'Datoteca memia gronda (max. {max}). Tscherner per plaschair ina datoteca pli pitschna.',
     uploadError: 'Errur cun chargiar si',
     uploadSuccess: 'Document agiunschì',
@@ -5446,18 +5726,23 @@ export default {
     passend: {
       lebensmappeSub: "Tut ils chapitels en ina survista · per stampar",
       briefeSub: "Prolungaziun dal termin, disditga da l’abitaziun, midada da la cassa da malsauns",
-      bestattungSub: { sie: "Fixar quai che Vus è impurtant", du: "Fixar quai che ta è impurtant" },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      bestattungSub: { sie: 'Fixar quai che As è impurtant', du: 'Fixar quai che ta è impurtant' },
       ablageBasis: "Deponer ina copia dal document d’identitad",
       ablageWohnen: "Deponer il contract da locaziun",
-      ablageVersicherungen: "Deponer las policas",
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      ablageVersicherungen: 'Deponer las polissas',
       alleVersicherungen: "Tut las assicuranzas en in sguard",
-      alleVersicherungenSub: "Premias, franschisa, regiun, RIP, termin da midada",
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      alleVersicherungenSub: 'Premias, franchisa, regiun, IPV, termin da midada',
       ablageAusbildung: "Deponer ils diploms",
       ablageDokumente: "Deponer documents",
       // TODO(rm): provisorisch — deutsch, Kapitel 7 (10.11.2026)
-      gruppeKrankenkasse: 'Krankenkasse & Leistungen',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      gruppeKrankenkasse: 'Cassa da malsauns & prestaziuns',
       // TODO(rm): provisorisch — deutsch, Kapitel 7 (10.11.2026)
-      gruppePassiert: 'Wenn es passiert',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      gruppePassiert: 'Sch’i capita insatge',
       // TODO(rm): provisorisch — Gegenlese (Behörden «Passend» in zwei Gruppen, 23.11.2026).
       gruppeUnterwegs: "Documents d’identitad e viadis",
       gruppeSchreiben: "Daners, brevs, dossier",
@@ -5470,7 +5755,8 @@ export default {
       ausweisSub: "Process · 5 pass · renovar, custs, perdita",
       mietzinsSub: "Mo en singuls chantuns e vischnancas · tenor entrada",
       gekuendigtSub: "Process · termins e contestaziun",
-      steigtSub: 'Ablauf · Erhöhung prüfen und anfechten', // TODO(rm): provisorisch — deutscher Rückfall (21.11.2026)
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      steigtSub: 'Process · controllar e contestar l’augment', // TODO(rm): provisorisch — deutscher Rückfall (21.11.2026)
       ipvSub: "Dretg · tenor entrada e chantun",
       kvgwechselSub: "Process · la disditga sto esser tar la cassa fin ils 30.11.",
       vorsorgeSub: "AVS e cassa da pensiun · quai che vegn circa en la vegliadetgna",
@@ -5490,7 +5776,8 @@ export default {
     bewilligungNichtNoetig: "betg necessari (burgais svizzer)",
     // Muster M1/M4 (Fassung 6, 25.10.2026) — rm ungeprüft.
     stdProWoche: "uras/emna",
-    plzOrt: "NP · Lieu",
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    plzOrt: 'NPA · Lieu',
     proJahr: "/ onn",
     haushaltAllein: "ina persuna",
     haushaltErwachsene: "{n} creschids",
@@ -5521,11 +5808,14 @@ export default {
   },
 
   overdue: {
-    ariaLabel: '{count} commemoraziuns dovran attenziun',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    ariaLabel: 'Promemorias cun data dad oz u pli baud: {count}',
     overdueCount: '{count} scadì',
     dueTodayCount: "{count} scada oz",
-    notificationTitle: '{count} commemoraziun(s) scadida(s)',
-    notificationBody: { sie: 'Avri Maloja Plana per examinar Vossas commemoraziuns.', du: 'Avra Maloja Plana per examinar Tias commemoraziuns.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    notificationTitle: 'Promemorias cun data passada: {count}',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    notificationBody: { sie: 'Avri Maloja Plana per controllar Vossas promemorias.', du: 'Avra Maloja Plana per controllar tias promemorias.' },
   },
 
 
@@ -6084,8 +6374,10 @@ export default {
       steuer: "Taglias sin 80’000 paja",
       sozialhilfe: "Agid social",
       el: "PC tar la renta da vegliadetgna",
-      steuerSatz: "da la paja bruta, en il chaumanoir",
-      steuerLegende: "Taglias a la Confederaziun, al chantun ed a la vischnanca en il chaumanoir per ina paja bruta da 80’000 francs, nubil, senza uffants e senza confessiun, onn fiscal 2026.",
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      steuerSatz: 'da la paja bruta, en il lieu principal',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      steuerLegende: 'Taglias a la Confederaziun, al chantun ed a la vischnanca en il lieu principal dal chantun per ina paja bruta da 80’000 francs, nubil, senza uffants e senza confessiun, onn fiscal 2026.',
       sozialhilfeLegende: "Part da la populaziun che ha retschavì il 2025 agid social economic, q.v.d. daners dal servetsch social.",
       elLegende: "Part da las persunas cun renta da vegliadetgna che han retschavì en december 2025 prestaziuns cumplementaras (PC).",
       tiefer: "{n} da {von} chantuns èn pli bass.",
@@ -6093,7 +6385,8 @@ export default {
       tiefster: "Nagin chantun n’è pli bass.",
       schweizWert: "Svizra {ch}",
     },
-    offen: "Decleraziuns averts",
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    offen: 'Decleraziuns avertas',
     eingereicht: "Ultima inoltrada",
     fristMehr: "Termin",
     leistungenMehr: "Pertge",
@@ -8110,7 +8403,8 @@ export default {
       since: "Durada d'abitar {duration}",
       rentOnly: 'Tschains net {rent}',
       rentAndUtils: 'Tschains net {rent} plus {utilities} custs accessorics',
-      landlordLabel: 'Possessur',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      landlordLabel: 'Locatura u locatur',
       durationUnder1: 'main che 1 mais',
       durationMonths: '{months} mais',
       // TODO(rm) Einzahl provisorisch, Gegenlese offen (26.10.2026)
@@ -8149,8 +8443,10 @@ export default {
     },
     versicherungen: {
       insurerSentence: { sie: "Vus essas assicurà/ada tar {insurer} en l'assicuranza da basa.", du: "Ti es assicurà/ada tar {insurer} en l'assicuranza da basa." },
-      insurerAndFranchise: { sie: "Vus essas assicurà/ada tar {insurer} en l'assicuranza da basa. Franschisa CHF {franchise}.", du: "Ti es assicurà/ada tar {insurer} en l'assicuranza da basa. Franschisa CHF {franchise}." },
-      insurerFranchiseBvg: { sie: "Vus essas assicurà/ada tar {insurer} en l'assicuranza da basa. Franschisa CHF {franchise}. Ina cassa da pensiun è deponida.", du: "Ti es assicurà/ada tar {insurer} en l'assicuranza da basa. Franschisa CHF {franchise}. Ina cassa da pensiun è deponida." },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      insurerAndFranchise: { sie: "Vus essas assicurà/ada tar {insurer} en l'assicuranza da basa. Franchisa CHF {franchise}.", du: "Ti es assicurà/ada tar {insurer} en l'assicuranza da basa. Franchisa CHF {franchise}." },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      insurerFranchiseBvg: { sie: "Vus essas assicurà/ada tar {insurer} en l'assicuranza da basa. Franchisa CHF {franchise}. Ina cassa da pensiun è deponida.", du: "Ti es assicurà/ada tar {insurer} en l'assicuranza da basa. Franchisa CHF {franchise}. Ina cassa da pensiun è deponida." },
     },
     ausbildung: {
       jobSentence: 'Actualmain activ/a sco {job} tar {employer}.',
@@ -8175,12 +8471,16 @@ export default {
     notRecorded: 'Anc betg registrà',
     emptyNote: { sie: '{count} categorias pudais Vus anc cumplettar — nagin stress, mintga pass quinta.', du: '{count} categorias pos Ti anc cumplettar — nagin stress, mintga pass quinta.' },
     emptyNoteSingle: { sie: "Ina categoria è anc averta — Vus pudais la cumplettar da tut temp.", du: "Ina categoria è anc averta — Ti pos la cumplettar da tut temp." },
-    emptyStateGuide: { sie: "Cumenzai cun Vossa entrada mensiala en il chapitel Finanzas. Bler vegn surpigià automaticamain — Vus na stuais betg far tut en ina giada.", du: "Cumenza cun Tia entrada mensiala en il chapitel Finanzas. Bler vegn surpigià automaticamain — Ti na stos betg far tut en ina giada." },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    emptyStateGuide: { sie: 'Cumenzai cun Vossa entrada mensiala en il chapitel Finanzas. Bler vegn surpiglià automaticamain — Vus na stuais betg emplenir tut en ina giada.', du: 'Cumenza cun tia entrada mensiala en il chapitel Finanzas. Bler vegn surpiglià automaticamain — ti na stos betg emplenir tut en ina giada.' },
     expensesOverview: "Survista d'expensas",
     total: 'Total expensas',
-    annualView: 'Vista annaira',
-    annualIncome: 'Entrada annaira',
-    annualExpenses: 'Expensas anniaras',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    annualView: 'Vista annuala',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    annualIncome: 'Entrada annuala',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    annualExpenses: 'Expensas annualas',
     annualAvailable: "Disponibel per l'onn",
     skosOrientation: 'Basegn da basa COSAS per menaschi da {size} persunas: {amount}/mais',
     skosNote: "Valur indicativa da la Conferenza svizra per l'agid social. Serva sco orientaziun, betg sco evaluaziun.",
@@ -8234,12 +8534,15 @@ export default {
     ipvRelief: 'Reducziun IPV',
     ipvEffective: 'Grevezza effectiva',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
-    benchmark: { sie: 'Per orientaziun: ina chasada cumparabla dat qua var {amount} (UST 2020/21). La Vossa po fitg bain variar.', du: 'Per orientaziun: ina chasada cumparabla dat qua var {amount} (UST 2020/21). La tia po fitg bain variar.' },
-    priceTrend: 'Qua èn ils pretschs sa midads per {pct} dapi 2020 — en general {general} (rincar UST).',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    benchmark: { sie: 'Per orientaziun: ina chasada cumparegliabla dat ora qua var {amount} (UST 2020/21). La Vossa po fitg bain variar.', du: 'Per orientaziun: ina chasada cumparegliabla dat ora qua var {amount} (UST 2020/21). La tia po fitg bain variar.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    priceTrend: 'Qua èn ils pretschs sa midads per {pct} dapi 2020 — en general {general} (rincar UST, stadi avust 2025).',
     infoToggle: 'Valurs d\'orientaziun & rincar',
     skosTitle: 'Basegns da basa SKOS (orientaziun)',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
-    skosOffen: "L’entrada è in pau sur il budget da sustegn (≈ {amount}/mais). Ils custs da lavur n’èn betg inclus, il servetsch social scleresch il dretg.", // TODO(rm): provisorisch
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    skosOffen: 'L’entrada è in pau sur il budget da sustegn (≈ {amount}/mais). Ils custs da lavur n’èn betg inclus, il servetsch social sclerescha il dretg.', // TODO(rm): provisorisch
     skosClaim: { sie: "Vossa entrada è sut il budget da sustegn (≈ {amount}/mais) — l'agid social pudess esser relevant.", du: "Tia entrada è sut il budget da sustegn (≈ {amount}/mais) — l'agid social pudess esser relevant." },
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
     skosNoClaim: { sie: "L'agid social n'è qua probablamain betg relevant — Vossa entrada è sur quai ch'el cuvrissi (≈ {amount}/mais).", du: "L'agid social n'è qua probablamain betg relevant — tia entrada è sur quai ch'el cuvrissi (≈ {amount}/mais)." },
@@ -8296,7 +8599,8 @@ export default {
     eintrag: '1 inscripziun',
     eintraege: '{count} inscripziuns',
     keineErkannt: "En questa datoteca n'è vegnida renconuschida nagina inscripziun. È il format correct? L'exempel da format mussa la structura spetgada.",
-    selectCsvOrExcel: 'Tscherna ina datoteca CSV u Excel',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    selectCsvOrExcel: { sie: 'Tscherni ina datoteca CSV u Excel', du: 'Tscherna ina datoteca CSV u Excel' },
   },
 
   zipExport: {
@@ -8305,13 +8609,16 @@ export default {
     documents: 'Documents',
     dataSize: 'Grondezza da datas',
     lastExport: "L'ultima giada",
-    exportFormats: "Formats d'export",
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    exportFormats: 'Per auters programs (betg per restituir)',
     exporting: 'Exportar...',
     whatIsExported: 'Tge vegn exportà?',
     allChapterData: 'Tut las datas da chapitels',
-    documentMetadata: 'Metadatas da documents',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    documentMetadata: 'Glista dals documents (senza datotecas)',
   // TODO(rm): provisorisch — deutsch, Gruppe C (11.11.2026), Übersetzung offen
-    andereHinweis: { sie: 'Für eine Tabelle oder eine Liste. Die Dateien enthalten Ihre Angaben, JSON und Liste auch die Namen Ihrer Dokumente, aber keine Dateien, Erinnerungen oder Kontakte, und sie sind nicht verschlüsselt. Zum Wiederherstellen eignet sich nur die Sicherung oben.', du: 'Für eine Tabelle oder eine Liste. Die Dateien enthalten deine Angaben, JSON und Liste auch die Namen deiner Dokumente, aber keine Dateien, Erinnerungen oder Kontakte, und sie sind nicht verschlüsselt. Zum Wiederherstellen eignet sich nur die Sicherung oben.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    andereHinweis: { sie: 'Per ina tabella u ina glista. Las datotecas cuntegnan Vossas indicaziuns, JSON e glista er ils nums da Voss documents, dentant naginas datotecas, promemorias u contacts, ed ellas n’èn betg criptadas. Per restituir è adattada mo la segirezza survart.', du: 'Per ina tabella u ina glista. Las datotecas cuntegnan tias indicaziuns, JSON e glista er ils nums da tes documents, dentant naginas datotecas, promemorias u contacts, ed ellas n’èn betg criptadas. Per restituir è adattada mo la segirezza survart.' },
     settingsAndPreferences: 'Configuraziuns & preferenzas',
     security: 'Segirezza',
     securityNote: { sie: 'La datoteca exportada cuntegna datas persunalas. Conservai ella en segirezza.', du: 'La datoteca exportada cuntegna datas persunalas. Conservescha ella en segirezza.' },
@@ -8320,8 +8627,10 @@ export default {
     vorschau: {
       titelDatei: 'Quai stat en la datoteca',
       titelDruck: 'Quai stat en il document',
-      introDatei: { sie: 'La datoteca vegn creada sin quest apparat. Ella banduna Voss apparat mo sche Vus la dastgais vinavant.', du: "La datoteca vegn creada sin quest apparat. Ella banduna tes apparat mo sch'ti la dastgas vinavant." },
-      introDruck: { sie: "Il document s'avra en ina nova fanestra, per stampar u memorisar sco PDF. El banduna Voss apparat mo sche Vus al dastgais vinavant.", du: "Il document s'avra en ina nova fanestra, per stampar u memorisar sco PDF. El banduna tes apparat mo sch'ti al dastgas vinavant." },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      introDatei: { sie: 'La datoteca vegn creada sin quest apparat. Ella banduna Voss apparat pir, sche Vus la dais vinavant sezs.', du: 'La datoteca vegn creada sin quest apparat. Ella banduna tes apparat pir, sche ti la das vinavant sez.' },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      introDruck: { sie: "Il document s'avra en ina nova fanestra, per stampar u memorisar sco PDF. El banduna Voss apparat pir, sche Vus al dais vinavant.", du: "Il document s'avra en ina nova fanestra, per stampar u memorisar sco PDF. El banduna tes apparat pir, sche ti al das vinavant." },
       leer: 'Anc naginas datas registradas.',
       verschluesselt: { sie: 'Criptà cun Voss pled-clav (AES-256). Senza il pled-clav na po la datoteca betg vegnir averta.', du: 'Criptà cun tes pled-clav (AES-256). Senza il pled-clav na po la datoteca betg vegnir averta.' },
       offen: 'Betg criptà: tgi che avra la datoteca, la po leger.',
@@ -8335,7 +8644,8 @@ export default {
         gesundheit: 'Datas da sanadad',
         dokumenteListe: { sie: 'Glista da Voss documents ({count}) — mo ils nums, senza cuntegn', du: 'Glista da tes documents ({count}) — mo ils nums, senza cuntegn' },
         dokumenteInhalt: { sie: 'Voss documents ({count}) — cun cuntegn', du: 'Tes documents ({count}) — cun cuntegn' },
-        termine: 'Termins ed algordanzas ({count})',
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        termine: 'Termins e promemorias ({count})',
         kontakte: 'Contacts ({count})',
         merkliste: 'Glista da memoria ({count})',
         einstellungen: 'Configuraziuns (lingua, preschentaziun)',
@@ -8350,10 +8660,13 @@ export default {
         lohn: 'Datas da salari',
         briefAngaben: 'Indicaziuns dal formular dal brev (numers, datas, nums)', // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
         // TODO(rm): provisorisch, von Muttersprachler:in gegenlesen.
-        ipvErgebnis: 'Reducziun da premias stimada (RIP)',
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        ipvErgebnis: 'Reducziun da premias stimada (IPV)',
         ipvOrientierung: 'Stimaziun da la reducziun da premias (senza import)', // TODO(rm): provisorisch
-        einkommen: 'Entrada (salari, supplements per famiglias, alimentaziuns)',
-        ausgaben: 'Expensas mensilas tenor sectur',
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        einkommen: 'Entrada (salari, supplements da famiglia, aliments)',
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        ausgaben: 'Expensas mensialas tenor sectur',
         schulden: 'Pajaments da debits',
         haushalt: 'Grondezza da la chasada (creschids, uffants)',
         kontakt: 'Telefon ed e-mail',
@@ -8391,7 +8704,8 @@ export default {
       pillar3a: 'Pitga 3a',
       healthInsurer: 'Cassa da malsauns',
       premium: 'Premia',
-      franchise: 'Franschisa',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      franchise: 'Franchisa',
       bvg: 'LPP',
       jobTitle: 'Professiun',
       educationLevel: 'Il pli aut diplom',
@@ -8426,7 +8740,8 @@ export default {
   },
 
   search: {
-    tasteSchalter: 'Taste «/» öffnet die Suche', // TODO(rm): übersetzen
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    tasteSchalter: 'La tasta «/» avra la tschertga', // TODO(rm): übersetzen
     title: 'Tschertgar',
     placeholder: 'Tschertgar utensils e chapitels…',
     emptyTitle: 'Nagins resultats',
@@ -8445,7 +8760,8 @@ export default {
     linkLabel: 'Colliar cun',
     linkNone: 'Nagin link',
     add: 'Agiuntar',
-    emptyTitle: 'Anc navot memorisà',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    emptyTitle: 'Anc nagut notà',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
     empty: { sie: 'Vossa glista da memoria è vida. Agiuntai ina emprima notizia survart.', du: 'Tia glista da memoria è vida. Agiuntescha ina emprima notizia survart.' },
     openTitle: 'Da far',
@@ -9230,11 +9546,13 @@ export default {
     // rm ungeprüft F5
     jetztTagAntippen: { sie: 'Tutgai ussa survart in di.', du: 'Tutga ussa survart in di.' },
     anspruchTitle: { sie: 'Eventualmain per Vus', du: 'Eventualmain per Tai' },
-    anspruchIntro: { sie: 'Da Vossas datas — nagin oblig, mo in indizi nua ch’i vala la paina da dar in’egliada.', du: 'Da Tes datas — nagin oblig, mo in indizi nua ch’i vala la paina da dar in’egliada.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    anspruchIntro: { sie: 'Da Vossas datas — nagin oblig, mo in indizi nua ch’i vala la paina da dar in’egliada.', du: 'Da Tias datas — nagin oblig, mo in indizi nua ch’i vala la paina da dar in’egliada.' },
     upcoming: 'Proxim',
     overdue: 'Scadì',
     completed: 'Fatg',
-    addReminder: 'Agiuntar ina commemoraziun',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    addReminder: 'Agiuntar ina promemoria',
     noteLabel: 'Nota',
     exportIcs: 'Exportar il chalender (.ics)',
     locale: 'rm-CH',
@@ -9251,8 +9569,10 @@ export default {
       taxSource: 'Dal chapitel Autoritads',
     },
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
-    exportIcsHint: { sie: 'Surpigliai Vossas commemoraziuns en il chalender da Voss telefon u computer.', du: 'Surpiglia Tias commemoraziuns en il chalender da Tes telefon u computer.' },
-    editReminder: 'Modifitgar la commemoraziun',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    exportIcsHint: { sie: 'Surpigliai Vossas promemorias en il chalender da Voss telefon u computer.', du: 'Surpiglia Tias promemorias en il chalender da Tes telefon u computer.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    editReminder: 'Modifitgar la promemoria',
     noRemindersTitle: 'Anc nagut planisà',
     noReminders: { sie: 'Anc naginas commemoraziuns. Agiuntai Vossa emprima commemoraziun per restar organisà.', du: 'Anc naginas commemoraziuns. Agiunta Tia emprima commemoraziun per restar organisà.' },
     today: 'Oz',
@@ -9290,9 +9610,11 @@ export default {
     coverage: {
       doctor: 'Visitas tar il medi èn cuvridas sch’ellas èn medicinalmain necessarias — suenter la franchisa e la part da quota. L’assicuranza da basa na cuvra betg automaticamain in check-up annual fix.',
       dentist: 'Tractaments dentals n’èn per regla betg part da l’assicuranza da basa — ils custs ston per ordinari vegnir purtads sez (cun excepziun da tschertas malsognas). In’assicuranza cumplementara po surpigliar ina part.',
-      gyn: 'Assicuranza da basa: la prevenziun ginecologica dal chancer (Pap) vegn per regla pajada mintga 3 onns (suenter dus controls annuals senza disturbis). Pli savens è pussaivel — ils termins supplementars ston lura vegnir pajads sez. Tge ch’è raschunaivel dal puntg da vista medicinal sa decida cun il medi.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      gyn: 'Assicuranza da basa: la prevenziun ginecologica dal cancer (Pap) vegn per regla pajada mintga 3 onns (suenter duas controllas annualas cun resultat normal). Pli savens è pussaivel — ils termins supplementars ston lura vegnir pajads sez. Tge ch’è raschunaivel dal puntg da vista medicinal sclerescha la media u il medi.',
       vaccinations: "Vaccinaziuns recumandadas da l’UFSP èn per regla cuvridas, dapi il 2026 senza franchisa (participaziun da 10 %). Vaccinaziuns da viadi betg.",
-      medication: 'Medicaments prescrits da la glista da spezialitads èn cuvrids — suenter la franchisa e la part da quota. Renovar la recepta a temp per evitar ina lacuna.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      medication: 'Medicaments da la glista da spezialitads, prescrits d’ina media u d’in medi, èn cuvrids — suenter la franchisa e la part da quota. Renovar la recepta a temp per evitar ina lacuna.',
     },
     coverageThisYear: {
       label: 'Cuvrì da l’assicuranza da basa? (opziunal)',
@@ -9313,16 +9635,21 @@ export default {
       taxDeadline: 'Termin da la decleraziun da taglia',
       insuranceRenewal: "Renovar l'assicuranza",
       permitRenewal: 'Renovar la permissiun',
-      ravAppointment: 'Termin RAV',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      ravAppointment: 'Termin URC',
       integrationCourse: "Curs d'integraziun",
-      vaccinations: 'Commemoraziun da vaccinaziun',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      vaccinations: 'Promemoria da vaccinaziun',
       medicationRefill: 'Reordinar medicaments / renovar la recepta',
-      kkChange: 'Termin per midar la cassa da malsauns (30 nov.)',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      kkChange: 'Midar la cassa da malsauns: trametter la disditga (retschaida fin la fin da november)',
     },
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
-    disclaimer: { sie: "Questas commemoraziuns servan mo a l'infurmaziun. Contactai per plaschair l'autoritad cumpetenta u la persuna spezialisada per infurmaziuns uffizialas.", du: "Questas commemoraziuns servan mo a l'infurmaziun. Contactescha per plaschair l'autoritad cumpetenta u la persuna spezialisada per infurmaziuns uffizialas." },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    disclaimer: { sie: "Questas promemorias servan mo a l'infurmaziun. Contactai per plaschair l'autoritad cumpetenta u la persuna spezialisada per infurmaziuns uffizialas.", du: "Questas promemorias servan mo a l'infurmaziun. Contactescha per plaschair l'autoritad cumpetenta u la persuna spezialisada per infurmaziuns uffizialas." },
     stats: {
-      total: 'Total commemoraziuns',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      total: 'Total promemorias',
       upcoming: 'Proximas',
       done: 'Fatgas',
     },
@@ -9352,8 +9679,10 @@ export default {
   },
 
   seo: {
-    title: 'Maloja Plana — tes ordinatur da vita svizzer: taglias, agid social, assicuranzas',
-    description: 'Maloja Plana — tes ordinatur da vita svizzer. Quintader da taglias, agid social, reducziun da premias, carta d\'urgenza — memorisà localmain, offline-abel, gratuit.', // TODO(rm): Gegenlese Muttersprache («offline-abel» wie legal.ethics.sustain4)
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    title: 'Maloja Plana — reducziun da premias, taglias, agid social',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    description: 'Survista calma da la vita en Svizra: reducziun da premias, cassa da malsauns, taglias, agid social e carta d’urgenza. Memorisà localmain, gratuit.', // TODO(rm): Gegenlese Muttersprache («offline-abel» wie legal.ethics.sustain4)
   },
   obstgarten: {
     title: 'Mes iert da fritgs',
@@ -9421,7 +9750,8 @@ export default {
     // Ablesung am Thermometer (18.11.2026)
     offen: 'resta',
     erreicht: 'cuntanschì',
-    franchise: 'Franschisa',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    franchise: 'Franchisa',
     selbstbehalt: 'Quota da participaziun',
   },
   instrumente: {
@@ -9560,7 +9890,8 @@ export default {
     teilweise: 'Endatà per part: {liste}.',
     // TODO(rm): provisorisch — Gegenlese (F7, 01.11.2026)
     ganz: 'En questa glista n’è avert nagin endataziun obligatorica.',
-    kurz: { kk: 'Sanadad', uvg: 'Accident', vorsorge: 'Prevenziun', haushalt: 'Chasada', leben: 'Vita' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    kurz: { kk: 'Cassa', uvg: 'Accident', vorsorge: 'Prevenziun', haushalt: 'Chasada', leben: 'Vita' },
     vers: { kvg: 'Assicuranza da basa (LAMal)', kkZusatz: 'Assicuranza supplementara', uvg: 'Assicuranza d’accident (LAINF)', uvgZusatz: 'Supplementara d’accident', ahv: '1. pitga · AVS/AI', bvg: '2. pitga · cassa da pensiun', saeule3a: '3. pitga · pitga 3a', haftpflicht: 'Responsabladad civila', hausrat: 'Ménaschi', leben: 'Assicuranza da vita' },
     art: { pflicht: 'obligatoric', freiwillig: 'facultativ', haftpflicht: 'betg prescrit da la lescha', kantonPflicht: 'obligatoric en {kanton} (fieu ed elements)', jeNachKanton: 'obligatoric tenor il chantun' },
     // TODO(rm): provisorisch — Gegenlese (F7, 01.11.2026)
@@ -9637,18 +9968,21 @@ export default {
   },
   pegel: {
     ohneFreibetrag: "Quintà senza franchisa sin l’entrada per persunas en furmaziun. Blers chantuns dattan ad ellas ina franchisa u in’allocaziun d’integraziun. Il chantun decida tge che vala.", // TODO(rm): provisorisch
-    konkubinatBetragOffen: "Nagin import: En in concubinat stabil po il servetsch social dumbrar ina contribuziun da la partenaria u dal partenari sco entrada, il dretg po esser pli bass u crudar davent. L’app na enconuscha betg questa contribuziun. Il servetsch social scleresch il dretg.", // TODO(rm): provisorisch
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    konkubinatBetragOffen: 'Nagin import: En in concubinat stabil po il servetsch social dumbrar ina contribuziun da la partenaria u dal partenari sco entrada, il dretg po esser pli bass u crudar davent. L’app na enconuscha betg questa contribuziun. Il servetsch social sclerescha il dretg.', // TODO(rm): provisorisch
     konkubinatOffen: "Quintà senza contribuziun da concubinat. En in concubinat stabil po il servetsch social dumbrar ina contribuziun da la partenaria u dal partenari sco entrada, il dretg po esser pli bass u crudar davent.", // TODO(rm): provisorisch
     zivilstandOffen: "Il stadi civil manca en il profil. Quintà sco pèr cun tegnairchasa cuminaivel; senza matrimoni u partenadi registrà è il quint auter.", // TODO(rm): provisorisch
     rechnungOffen: "Quint incomplet, detagls sin la pagina agid social.", // TODO(rm): provisorisch
     haushaltsfuehrungOffen: "Indemnisaziun per manar il tegnairchasa betg quintada. Tgi che maina il tegnairchasa per conabitants che lavuran, a quel po il servetsch social dumbrar fin 950 francs per persuna sco entrada, cun tgira d’uffants dapli.", // TODO(rm): provisorisch
-    kinderEinnahmen: "Alimentaziun ed allocaziuns per uffants èn quintadas cumplettamain. Entradas d’in uffant minoren dumbran mo fin a sia part dal budget, il dretg po esser pli aut.", // TODO(rm): provisorisch
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    kinderEinnahmen: 'Aliments e supplements per uffants èn quintads cumplettamain. Entradas d’in uffant minoren dumbran mo fin a sia part dal budget, il dretg po esser pli aut.', // TODO(rm): provisorisch
     zweitePersonFehlt: "Registrada è mo ina persuna creschida: la paja da la partenaria u dal partenari dumbra, ses basegn manca en il quint.", // TODO(rm): provisorisch
     lohnartOffen: "Tar la paja manca l’indicaziun brut u net. Quintada è ella sco netta. Sch’ella è bruta, po il dretg esser pli aut u nascher pir lura.", // TODO(rm): provisorisch
     vorBeitraegen: "L’entrada da l’activitad independenta è quintada sco endatada. Las atgnas contribuziuns AVS e da la cassa da pensiun n’èn betg deducidas.", // TODO(rm): provisorisch
     ansatzTiefer: "Cun la permissiun F, N u S è il sustegn per il solit pli bass che en quest quint: La tariffa è sut quella per la populaziun indigena, il chantun la regla, per part dat i prestaziuns en natura (AsylG art. 82 al. 1 e 3, AIG art. 86 al. 1). In dretg po er crudar davent dal tuttafatg. Excepziun fan fugitivs admess provisoricamain e persunas senza stadi: Per els valan ils medems standards d’agid social sco per fugitivs cun asil (AIG art. 86 al. 1bis).", // TODO(rm): provisorisch
     // TODO(rm): provisorisch — Gegenlese (F7, 01.11.2026)
-    coveredOffen: 'En quest quint basta l’entrada. Custs da lavur mancan — il dretg scleresch il servetsch social.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    coveredOffen: 'En quest quint basta l’entrada. Custs da lavur mancan — il dretg sclerescha il servetsch social.',
     grenze: 'Limita',
     luft: 'spazi',
     empty: 'Endatar entrada e chantun — lura mussa l’indicatur il spazi disponibel.',
@@ -10184,18 +10518,23 @@ export default {
     title: "Flyer per derasar",
     intro: "In flyer per stampar cun in code QR a Maloja Plana — ideal per posts da cussegliaziun, vischnancas ed affissaziuns.",
     claim: "Chapir ils dretgs. Ordinar quai che spetga.",
-    lead: "Tia survista calma da la vita en Svizra.",
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    lead: 'Vossa survista calma da la vita en Svizra.',
     point1: "Vossas endataziuns restan sin Voss apparat", // TODO(rm): E43 umformuliert, Gegenlese
     point2: "Gratuit & offline-abel, senza conto", // TODO(rm): Gegenlese Muttersprache («offline-abel» wie legal.ethics.sustain4)
     point3: "Disponibel en pliras linguas",
-    scan: "Scannegiar & cumenzar:",
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    scan: 'Scannar il code QR ed avrir:',
     foot: "Local, privat, gratuit · da Stebler Studios",
     print: "Stampar / memorisar sco PDF",
     share: "Cundivider il link",
-    shareText: "Maloja Plana — tia survista calma da la vita en Svizra. Privat, offline-abel, gratuit.", // TODO(rm): Gegenlese Muttersprache («offline-abel» wie legal.ethics.sustain4)
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    shareText: 'Maloja Plana — Vossa survista calma da la vita en Svizra. Privat, utilisabel offline, gratuit.', // TODO(rm): Gegenlese Muttersprache («offline-abel» wie legal.ethics.sustain4)
     copied: "Link copià",
-    langHint: "Il flyer vegn creà en la lingua tschernida actualmain. Per in'autra lingua, mida l'emprim la lingua sura.",
-    printHint: "Format A5, vart davant e vart davos. Tscherni «dubla vart» en il dialog da stampa per avair omaduas varts sin in fegl.", // TODO(rm): Flyer A5 25.09., Gegenlese
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    langHint: "Il flyer vegn creà en la lingua tschernida actualmain. Per in'autra lingua, midar l'emprim la lingua survart.",
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    printHint: 'Format A5, vart davant e vart davos. Tscherner «dubla vart» en il dialog da stampa per avair omaduas varts sin in fegl.', // TODO(rm): Flyer A5 25.09., Gegenlese
     backTitle: "In lieu quiet per Voss proxims pass.", // TODO(rm): Flyer A5 25.09., Gegenlese
     step1Title: "Ordinar ils documents.", // TODO(rm): Flyer A5 25.09., Gegenlese
     step1Text: "Avair en egl en in sulet lieu las indicaziuns ed ils documents impurtants.", // TODO(rm): Flyer A5 25.09., Gegenlese
@@ -10424,16 +10763,24 @@ export default {
   // Orientierung) von Muttersprachler:in setzen lassen, nicht maschinell übersetzen (24.09.2026).
   ergebnisArt: {
     satz: {
-      berechnung: 'Berechnung nach den geltenden Regeln; verbindlich entscheidet die zuständige Stelle',
-      schaetzung: 'Schätzung nach amtlichen Eckwerten, vereinfacht',
-      vorpruefung: 'Vorprüfung, ob ein Anspruch infrage kommt, ohne Betrag',
-      orientierung: 'Orientierung: eine Grössenordnung, nicht nach amtlicher Regel gerechnet',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      berechnung: 'Calculaziun tenor las reglas vertentas; a moda lianta decida il post cumpetent',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      schaetzung: 'Stimaziun tenor valurs da basa uffizialas, simplifitgada',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      vorpruefung: 'Examinaziun preliminara, sch’in dretg è pussaivel, senza import',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      orientierung: 'Orientaziun: ina dimensiun approximativa, betg calculada tenor ina regla uffiziala',
     },
     vollstaendig: '{satz}.',
-    fehltEine: '{satz}. Noch eine Angabe nötig.',
-    fehltMehrere: '{satz}. Noch {n} Angaben nötig.',
-    fehltNamen: "{satz}. Noch nötig: {liste}.",
-    angabe: { erreichbar: "cuntanschibladad", mind180Tage: "dis d’assistenza", erziehung: "bunificaziun per incumbensas d’educaziun", referenzalter: "vegliadetgna da referenza", bruttolohn: "Bruttolohn", beitragsmonate: "Beitragsmonate", geburtsdatum: "Alter", einkommen: "Einkommen", einkommensart: "Brutto oder netto", wochenstunden: "Wochenstunden", miete: "Miete", kvgPraemie: "Krankenkassenprämie", erwerbseinkommen: "Erwerbseinkommen", vermoegen: "Vermögen", kanton: "Kanton", stundenlohn: "Stundenlohn", ferienform: "Ferienregelung", erwerbsunkosten: "Erwerbsunkosten", grad: "Grad der Hilflosigkeit", status: "Aufenthaltsstatus", scope: "Art der Ausbildung" },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    fehltEine: '{satz}. Anc ina indicaziun necessaria.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    fehltMehrere: '{satz}. Anc {n} indicaziuns necessarias.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    fehltNamen: '{satz}. Anc necessari: {liste}.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    angabe: { erreichbar: "cuntanschibladad", mind180Tage: "dis d’assistenza", erziehung: "bunificaziun per incumbensas d’educaziun", referenzalter: "vegliadetgna da referenza", bruttolohn: 'salari brut', beitragsmonate: 'mais da contribuziun', geburtsdatum: 'vegliadetgna', einkommen: 'entrada', einkommensart: 'brut u net', wochenstunden: 'uras per emna', miete: 'tschains', kvgPraemie: 'premia da la cassa da malsauns', erwerbseinkommen: 'entrada da gudogn', vermoegen: 'facultad', kanton: 'chantun', stundenlohn: 'salari per ura', ferienform: 'regulaziun da vacanzas', erwerbsunkosten: 'custs da gudogn', grad: 'grad d’impotenza', status: 'status da dimora', scope: 'gener da furmaziun' },
   },
   // Furma dal quintader X (F7-A2, 27.10.2026): components/RechnerForm.jsx.
   rechnerForm: {
