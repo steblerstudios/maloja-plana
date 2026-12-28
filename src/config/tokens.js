@@ -53,9 +53,9 @@ export const radius = {
   hair: 2,  // feine Balken und Markierungen (Fortschritt, Tacho, Diagramme)
   xs:   4,  // kleine Marken, Abzeichen, Knöpfe in dichten Tabellen
   sm:   6,
-  md:   10,
-  lg:   16,
-  xl:   24,
+  md:   12, // Ecken B, 21.12.2026 (vorher 10): Knopf/Feld 44 hoch → ¼ ≈ 11 → 12
+  lg:   20, // Karte (vorher 16)
+  xl:   28, // Blatt (vorher 24). Dazu die kontinuierliche Ecke (Squircle) in tokens.css
   full: 9999, // Pillen und Kreise. Ersetzt seit 25.09.2026 die rohen '999px' und das nie
             // definierte `radius.pill` (fiel still auf 10 px zurück, IDEEN §15)
 };
@@ -75,6 +75,8 @@ export const shadow = {
 
 // ─── Motion ─────────────────────────────────────────────────
 export const ease = 'cubic-bezier(0.4, 0, 0.2, 1)';
+// Ruhige Feder (21.12.2026): kritisch gedämpft, für Erscheinen und Nachgeben. Spiegel von --mp-ease-feder.
+export const feder = 'linear(0, 0.13 6%, 0.42 16%, 0.69 28%, 0.85 40%, 0.94 53%, 0.98 66%, 1)';
 
 export const duration = {
   fast:   150,

@@ -224,13 +224,13 @@ Quelle der Wahrheit: [`src/config/tokens.js`](../../src/config/tokens.js) (JS-Sp
 
 - **Spacing** (4px-Grid): `2xs 2 · xs 4 · sm 8 · ms 12 · md 16 · lg 24 · xl 32 · 2xl 48 · 3xl 64`
   *(`ms 12` seit 06.11.2026 — war der häufigste Festwert und fehlte in der Skala.)*
-- **Radius:** `hair 2 · xs 4 · sm 6 · md 10 · lg 16 · xl 24 · full 9999`, **nach Rolle** (Regel C
+- **Radius:** `hair 2 · xs 4 · sm 6 · md 12 · lg 20 · xl 28 · full 9999` *(seit 21.12.2026 «Ecken B», vorher md 10 · lg 16 · xl 24; dazu die kontinuierliche Ecke, siehe §9 «Farbe, Ecken, Bewegung»)*, **nach Rolle** (Regel C
   unten): `hair` feine Balken · `xs` Knöpfe in dichten Tabellen · `sm` kleine Elemente ohne
   Bedienhöhe · `md` Felder, Knöpfe (`KNOPF_RADIUS`), Symbolkacheln · `lg` Karten · `xl` Blätter · `full` Marken,
   Pillen, Kreise. *(Bis 06.11.2026 war `sm` der Normalfall für alles — überholt.)*
 - **Shadow** (subtil): `sm` bis `xl` mit `rgba(0,0,0,0.06…0.12)`
-- **Motion:** Easing `cubic-bezier(0.4,0,0.2,1)` · Dauer `fast 150 · normal 250 · slow 400 ·
-  cinematic 600` (ms)
+- **Motion:** Easing `cubic-bezier(0.4,0,0.2,1)` · Feder `feder` (seit 21.12.2026, Erscheinen und Nachgeben der
+  Kacheln) · Dauer `fast 150 · normal 250 · slow 400 · cinematic 600` (ms) · Staffel 60 ms
 - **Font-Stack:** Body `'Lexend', sans-serif` · Display `'Hanken Grotesk', sans-serif`
 
 ### 7a. Verhältnisse — woher die Werte kommen
@@ -242,7 +242,7 @@ sechs Regeln. Ein neuer Wert, der keiner Regel folgt, kommt nicht in den Code. *
 |---|---|---|
 | **A** | **Nähe** — was zusammengehört, steht enger; innen immer weniger Luft als aussen | Beschriftung → Feld `sm 8` · Zeile → Zeile `ms 12` · Baustein → Baustein `md 16` · Karte → Karte `md 16` · Abschnitt → Abschnitt `2xl 48` |
 | **B** | **Skala mit festem Verhältnis** (~1.5) — nur so unterscheidet das Auge die Stufen | `4 · 8 · 12 · 16 · 24 · 32 · 48 · 64`. 10, 14, 20 liegen zu nah an einer Nachbarstufe und fallen weg |
-| **C** | **Ecke wächst mit der Grösse** — bei Bedienelementen etwa ¼ der Höhe | Marke rund · Knopf/Feld (44 hoch) `md 10` (= `KNOPF_RADIUS`) · Symbolkachel (36) `md 10` · Karte `lg 16` · Blatt `xl 24` |
+| **C** | **Ecke wächst mit der Grösse** — bei Bedienelementen etwa ¼ der Höhe | Marke rund · Knopf/Feld (44 hoch) `md 12` (= `KNOPF_RADIUS`) · Symbolkachel (36) `md 12` · Karte `lg 20` · Blatt `xl 28` *(bis 21.12.2026: 10 · 10 · 16 · 24)* |
 | **D** | **Verschachtelte Ecken** — liegt etwas eng in einer Fläche: aussen = innen + Abstand | Bild mit 8 Rand in einer Karte: Karte 16, Bild 8. Nie gleiche Ecke innen und aussen bei engem Rand |
 | **E** | **Bewegung nach Weg** — kurzer Weg, kurze Zeit; Erscheinen bremst ab, Verschwinden geht schneller (~⅔) | Druck/Haken `fast 150` · Aufklappen `normal 250` · Erscheinen `slow 400` · nur Berglandschaft `cinematic 600` · Bildwechsel der Reise `buehne 900` (= 600 × 1,5, seit 10.11.2026; vorher 1,1 s ohne Regel) |
 | **F** | **Takt aus der Schrift** — Grundschrift × Zeilenhöhe ergibt den Grundtakt | 16 × 1.5 = **24** = `lg`. Fliesstext höchstens etwa 65 Zeichen breit |
@@ -459,9 +459,9 @@ Wächter: `src/__tests__/knopfarten.test.js`.
 | **Gefahr** | leer, Rand + Schrift `roseDeep`; gefüllt nur im letzten Bestätigungsschritt | nur wenn etwas verloren geht |
 | **Leise** | goldener Text ohne Rand | Aufklapper («Mehr zeigen ›», «ändern ›») |
 | **Link** | goldener Text, immer unterstrichen | führt woanders hin, löst nichts aus |
-| **Auswahl** | gewählt Sand gefüllt, sonst Rand `border` | Reiter, Segmente, Chips, Schalter |
+| **Auswahl** | gewählt Sand gefüllt, sonst Rand `border`. **Ausnahme Kapitel-Reiter «Angaben / Dokumente»** (seit 21.12.2026): Linie — gewählt Strich 3 px in `sandDeep` unter dem Wort, Textfarbe halbfett; sonst leise | Reiter, Segmente, Chips, Schalter |
 
-- **Rundung:** alle Knöpfe und Auswahlen **10 px** (`KNOPF_RADIUS` = `radius.md`, Regel C in §7a; überholt 6 px am 06.11.2026). Kreise nur für
+- **Rundung:** alle Knöpfe und Auswahlen **12 px** (`KNOPF_RADIUS` = `radius.md`, Regel C in §7a; 10 px bis 21.12.2026, davor 6 px bis 06.11.2026). Kreise nur für
   reine Symbolknöpfe ohne Text (Plus in der Leiste, runde Icon-Knöpfe). Keine Pillen an Textknöpfen.
 - **Mindesthöhe** 44 px.
 - **Ausnahme:** der rot gefüllte Ernstfall-Knopf im Kapitel Notfall (Notruf).
@@ -542,7 +542,7 @@ Richtung «Stationen sammeln» (Vorbild «Collecting Stamps on Mt. Fuji»): nur 
 | **Zwei Höhenbilder mit Aufgabe (D/E)** *(10.11.2026 spät, Stebler Studios «ja D und E», dann «wie beim iPhone-Android-Computer-Ding», «zu jedem Thema gibt es sicher was zu lesen — antippen, dann ploppen die Berichte auf» und «der Text darf aufs Bild»)* | Beide **gebaut wie «App holen» (O)**: Kopf (Etikett, Titel, Satz) auf dem Auslauf des Bildes in die Seitenfarbe, die Wahl als **Auswahl-Knöpfe auf echten Punkten der Passstrasse** (gewählt Sand gefüllt, Punkt mit Sandring, 10 px, 44 px hoch). Ohne Skript (Auswahlfelder; sie liegen in der Bildmitte, sonst zog der Fokus die Seite hoch), Pfeiltasten wechseln. Bis 900 px stehen Wahl und Text unter dem Bild. **D · heller Blick = «Zum Nachlesen»:** drei **Themen = Kapitel der App** (Behörden, Versicherungen, Finanzen; Einordnung wie `werkzeugRegister.js`), Knopf mit Kapitel-Zeichen (65 % Kapitelfarbe in Anthrazit). Tippen öffnet **im Bild oben rechts** eine Papier-Karte mit allen Erklärseiten des Themas (Titel als Link, ein Satz aus der Seite selbst); über dem Thema deckte sie den Titel zu. Alle sieben Erklärseiten der Website, jede genau einmal. **E · Salbei-Karte = «Was Sie eingeben, bleibt bei Ihnen»:** die Fläche trägt das Salbei und läuft per Maske in die Creme aus; die Karte beginnt 96 px unter dem Kopf (Satz auf Creme; Salbei trägt keinen Fliesstext: Weiss 3,4:1, Anthrazit 4,4:1). Fünf Versprechen, neu **«Grün gehostet»** als Angabe des Anbieters mit Link zur Quelle; der Text des gewählten steht **im Bild** rechts auf der freien Seite der Karte (Papier). **Zeichen der Versprechen typisch, ohne Strich** (Stebler Studios 11.11.2026): Person mit Häkchen, Telefon mit Schloss, Auge geschlossen, spitze Klammern, Blatt wie in der App — Linienstil, Farbe aus dem Knopf; Herleitung im Icon-Wörterbuch (Nachtrag 11.11.). Reihenfolge danach: Situationen, Kantone, App holen, Häufige Fragen, Schluss |
 | **Zum Nachlesen** *(bis 10.11. spät als Liste neben den Fragen)* | Jede Erklärseite trägt links das **Kapitel-Zeichen ihres Kapitels** (32 px, Kapitelfarbe, `aria-hidden`), so wie die App sie einordnet: Steuern und Sozialhilfe Finanzen, Prämienverbilligung und Krankenkasse Versicherungen, «Was steht mir zu?» Behörden (Bund, Kantone, Gemeinden). Die **häufigen Fragen bekommen keine Zeichen**: keine Frage ist ein Kapitel, ein Bild hat eine Bedeutung (§7b) |
 | **Schluss (N)** | «Beginnen Sie mit einem kleinen Schritt» steht **auf der Karte von oben** (Papier): Text oben links auf einer ruhigen Fläche (die Linien laufen dort aus), **«Beispiel ansehen» am Fuss der Kehren** (der Weg beginnt), **«App holen» an der Passhöhe** (angekommen). Beide Nebenknöpfe deckend auf Papier, ein kurzer Strich in sandDeep zum Punkt. Die Punkte sind echt (Passhöhe 1815 m, tiefster Bogen der Kehren). Der Text steht **auf allen Breiten auf den Linien** (Stebler Studios 10.11. abends): unter 960 px ist die Karte 4:3 mittig beschnitten, am Handy hochkant 3:5 (Text links oben auf 62 % Breite, «App holen» über seinem Punkt, weil rechts kein Platz ist); die Knöpfe bleiben an ihren Punkten |
-| **Seitenfarbe** | **eine** Farbe für die ganze Startseite: die Creme des Passbilds `#FCF0E4` (Design-Durchgang 10.11.2026, A). Flächen darauf (Karten, Leiste, Knöpfe auf dem Bild, «Zum Inhalt springen») warmes Papier `#FFF8F0`, Haarlinie `#E6DACB`. Gemessen auf Creme: Text `#24262A` 13,5:1, leise `#575B61` 6,1:1, Gold `#7A5F30` 5,3:1. Der Hero-Schleier ist dieselbe Creme. *(Bis 10.11. abends vier Töne: `#F2F2F0` Seite, `#FCF0E4` Ausklang, `#F4F0E6` Schleier, `#FBFBFA` Leiste — man sah die Naht nach der Reise.)* Die App bleibt Granit. Dunkler Modus unverändert `#22211F`; die Papier-Höhenlinien werden dort hell umgekehrt |
+| **Seitenfarbe** | **eine** Farbe für die ganze Startseite: die Creme des Passbilds `#FCF0E4` (Design-Durchgang 10.11.2026, A). Flächen darauf (Karten, Leiste, Knöpfe auf dem Bild, «Zum Inhalt springen») warmes Papier `#FFF8F0`, Haarlinie `#E6DACB`. Gemessen auf Creme: Text `#24262A` 13,5:1, leise `#575B61` 6,1:1, Gold `#7A5F30` 5,3:1. Der Hero-Schleier ist dieselbe Creme. *(Bis 10.11. abends vier Töne: `#F2F2F0` Seite, `#FCF0E4` Ausklang, `#F4F0E6` Schleier, `#FBFBFA` Leiste — man sah die Naht nach der Reise.)* Die App bleibt Granit (21.12.2026 am Abend kurz auf das Papier der Startseite gestellt und am selben Abend zurückgenommen, Stebler Studios: «das Papier gefällt mir nicht»). Dunkler Modus unverändert `#22211F`; die Papier-Höhenlinien werden dort hell umgekehrt |
 | **Ausklang und Abstände** | nach der letzten Kehre verläuft das Bild auf 45 % der Bildhöhe ins **Creme des Himmels von C** (= Seitenfarbe), nach der Karte in 16 % der Bildhöhe in die Seitenfarbe (kein harter Schnitt). Übergänge zwischen Creme und Salbei **in Oklab** gemischt (`linear-gradient(in oklab, …)`, sRGB-Verlauf als Rückfall davor): keine graue Mitte. Die Karte von oben steht auf **Inhaltsbreite** (höchstens 1040 px, Linien laufen seitlich weich aus; das Salbei bleibt randlos), «Passhöhe 1815 m» 16 px. Nach Kehre 7 folgt der **Blick auf Papier** (Tinte auf Creme), dann verläuft die Creme in 16 % der Bildhöhe ins Salbei der Karte von oben. Die Karte auf Papier trägt den Schluss (N), der Blick in Salbei steht in «App holen» (O) — keine Höhenlinien mehr als blosse Zwischenbilder. Bildhinweis «KI-gemalt» links unten. Abschnitte der Startseite 96 px (= 64 × 1.5, Kapitelstufe nach §7a B), am Handy 64; Spalten 64 |
 | **Schrift (Startseite)** | wie §3: **Titel in Hanken Grotesk** (h2/h3 700/600), alles andere Lexend; Grössen nur aus der Skala 13 · 15 · 16 · 19 · 23 · 28 · 36, einzige Ausnahme der h1 im Hero (48, Tablet 38, Handy 32). Keine Versalien-Etiketten (wirken wie SaaS-«Eyebrows»), Etiketten 15 px normal. Kleintext mindestens 15, Fliesstext 16; Zweitfarbe hell `#575B61`. KI-Bilder am Bild nur «KI-gemalt», der ganze Satz im Fuss. Wächter `vorstellungSeite.test.js` («Schrift») |
 | **Kein Zwang** | Nägel sind Zeichen, keine Punkte; nichts wird gespeichert |
@@ -721,3 +721,30 @@ ein wörtlich übernommener Satz kann allein zu absolut werden. *(Stebler Studio
 *Erledigt:* Granit-Palette · Wortmarke (Gipfel-M, **abgelöst 24.09.2026**) · **Markenpaket 1.0 in App, Icons und Link-Vorschau** · Typo-Entscheid (Lexend/Hanken/Atkinson) ·
 Voice-Entscheid + **Anrede-Toggle DE/IT/RM umgesetzt** · Kapitel-Icons · Bergketten-Karte ·
 **Brand Guidelines gebündelt (dieses Dokument)**.
+
+### Feedback-Durchgang 21.12.2026 *(Vorschlag eines Kollegen, «Vorschlag Gestaltung Maloja Plana.pdf»)*
+
+| Was | Entscheid |
+|---|---|
+| **Kapitelkopf** | Landschaftsband 160 px (vorher 112), Bergbild in der Kapitelfarbe getönt (`Landschaftsband` mit `ton`, Mischmodus «color») |
+| **Abschnitte im Kapitel** | je eine Karte: `surface`, Haarlinie `border`, **Oberkante 3 px in der Kapitelfarbe** (`bereichsTon`), **kein Schatten**. Löst «eine Liste, keine Karte je Abschnitt» (27.09.2026) ab. Wächter `kapitelMuster.test.js` |
+| **Reiter Angaben / Dokumente** | Linie statt Sand-Fläche (siehe Knopfarten, Auswahl) |
+| **Kopfzeile** | Lupe, Zahnrad, Menü, Dunkel/Hell und Auge ohne Kästchen, Tippfläche 44 px; das Auge behält Sand, solange die Beträge verborgen sind |
+| **Reduzierte Bewegung** | Blatt der Übersicht deckend (wie bei reduzierter Transparenz) — sonst lief «Frühe Version» über den Hero-Titel |
+| **Abgelehnt** | Papier im Hellmodus (gefiel nicht, die App bleibt Granit) · Schieferblau im Dunkelmodus · Buchschrift Source Serif (§3 bleibt: Hanken Grotesk) |
+
+Entschieden von Stebler Studios am 21.12.2026 («Ja, so umsetzen»; Papier zurück). Reiter und Abschnitte: «B und D vielleicht» — eingebaut zum Ansehen in der App, noch nicht endgültig.
+
+### Farbe, Ecken, Bewegung 21.12.2026 *(Skizze `docs/design/farbe-ecken-motion-2026-12-21.html`)*
+
+| Was | Entscheid |
+|---|---|
+| **Kacheln der Übersicht** | **Hauch** (Variante A): deckend, in die Kapitelfarbe getaucht — Fläche hell 8 % / dunkel 12 % (beim Überfahren 14 % / 18 %), **Rand als Hauch** 35 % / 40 % der Kapitelfarbe statt grauer Haarlinie. Gemischt mit `color-mix` auf `surface`. Kapitel je Kachel: `KACHEL_KAPITEL` in `InstrumentePanel.jsx` (= Kapitelzeile). Kleine Zusatzzeilen dunkel in `mid` statt `soft` (soft hätte 4.05:1). Kontraste: Text hell ≥ 13.0:1, dunkel ≥ 8.7:1; leise ≥ 5.3:1 / ≥ 4.6:1 |
+| **Regel G, Ausnahme** | Kacheln trennen sich über ihren Ton und einen farbigen Hauch-Rand, nicht über die graue Haarlinie. Bleibt Material (deckend), kein Glas, kein Schatten |
+| **Bewegung** | **Ruhige Feder** (Variante B): neue Kurve `feder` / `--mp-ease-feder` (kritisch gedämpft, `linear()`), Kacheln erscheinen nacheinander (`--mp-staffel` 60 ms = fast × 0,4), beim Drücken geben sie nach (0.98, unter der Grenze 1.04). Bei weniger Bewegung: nichts davon (Gerät und App-Schalter). Browser ohne `linear()` zeigen die Kachel ohne Bewegung |
+| **Verworfen** | Voll gefüllte Kacheln mit weisser Schrift (brauchten abgedunkelte Kapitelfarben, bricht §8) · Stardust-Körner in der App (grenzt an «gamifiziert nicht») |
+| **Ecken** | **B · weicher, kontinuierlich**: Knopf/Feld 12 · Karte 20 · Blatt 28 (vorher 10 · 16 · 24), Regel C bleibt (44 × ¼ ≈ 11 → 12). Dazu `corner-shape: squircle` — die Apple-Ecke, die sanft ansetzt — **nur** auf diesen drei Radien, nie auf Kreisen und Pillen, hinter `@supports`. Stand 21.12.2026 zeichnen das nur Chromium-Browser; Safari und damit die iPhone-App zeigen die normale Rundung (nicht im Simulator geprüft). Die Erklärseiten (§7f D, Karte 12) sind nicht nachgezogen. Wächter `eckenKontinuierlich.test.js`, angepasst `knopfarten`, `kapitelMuster`, `f5KapitelFinanzen` (Stebler Studios: «ja zeig mal bitte») |
+| **Abschnitte im Kapitel** | ebenfalls Hauch und Rand als Hauch (Stebler Studios: «Ja, auch dort»), die Oberkante 3 px bleibt. **Schwächer als die Kacheln:** hell 8 %, **dunkel 6 %** (Rand 35 % / 40 %). Grund: in den Abschnitten stehen Eingabefelder und kleine graue Schrift — bei 12 % fiele der Feldrand (`feldrand`) auf 2.94:1 (Regel I, 1.4.11 will 3:1) und `soft` auf 4.05:1. Bei 6 % / 8 %: Feldrand ≥ 3.2:1, `soft` ≥ 4.6:1 |
+| **Offen** | Erklärseiten-Ecken angleichen? |
+
+Wächter: `src/components/__tests__/kachelFarbeBewegung.test.js`. Entschieden von Stebler Studios am 21.12.2026 (Füllung «A · Hauch», Rand «vlt der rand als hauch?», Bewegung «B · Ruhige Feder») — eingebaut zum Ansehen in der App.

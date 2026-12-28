@@ -1388,6 +1388,8 @@ const AppInner = ({ demo }) => {
         // öffnete dieselbe Schublade; Barrierefreiheit ist dort eine eigene Gruppe, der Tooltip
         // nennt sie. Desktop zusätzlich: Sprache + Erscheinungsbild inline und Hamburger; am
         // Handy liegt die Navigation am Boden-Anker.
+        // Symbole ohne Kästchen (Feedback-Durchgang 21.12.2026): Rand durchsichtig statt `border`, damit
+        // die Tippfläche 44 × 44 und die Lage gleich bleiben; der Fokusring zeigt weiter, wo man ist.
         React.createElement('button', {
           key: 'search',
           'aria-label': t('nav.search'),
@@ -1397,18 +1399,23 @@ const AppInner = ({ demo }) => {
           'aria-keyshortcuts': isMobile ? undefined : '/ Control+K Meta+K',
           'aria-current': view === 'search' ? 'page' : undefined,
           onClick: () => handleNavigate('search'),
-          style: { padding: '8px 12px', minWidth: '44px', minHeight: '44px', background: 'transparent', color: palette.text, border: '1px solid ' + palette.border, borderRadius: radius.md, cursor: 'pointer', lineHeight: 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }
+          style: { padding: '8px 12px', minWidth: '44px', minHeight: '44px', background: 'transparent', color: palette.text, border: '1px solid transparent', borderRadius: radius.md, cursor: 'pointer', lineHeight: 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }
         },
           zeichen('search', 18, 1.5)
         ),
-        ...(isMobile ? [] : settingsControls.filter(c => c.key === 'lang' || c.key === 'theme' || c.key === 'betraege')),
+        ...(isMobile ? [] : settingsControls.filter(c => c.key === 'lang' || c.key === 'theme' || c.key === 'betraege')
+          // In der Kopfzeile ohne Kästchen wie Lupe und Zahnrad (21.12.2026). Das Auge behält Fläche und Rand
+          // in Sand, solange es an ist — sonst sähe man nicht, dass die Beträge verborgen sind.
+          .map(c => c.key === 'theme' ? React.cloneElement(c, { ohneRahmen: true })
+            : c.key === 'betraege' && !betraegeAus ? React.cloneElement(c, { style: { ...c.props.style, border: '1px solid transparent' } })
+            : c)),
         React.createElement('button', {
           key: 'settings',
           'aria-label': t('nav.settings'),
           title: isMobile ? undefined : t('common.settingsTitle') + ' · ' + t('common.settingsAccessibility'),
           'aria-haspopup': 'dialog', 'aria-expanded': settingsOpen,
           onClick: () => setSettingsOpen(true),
-          style: { padding: '8px 12px', minWidth: '44px', minHeight: '44px', background: 'transparent', color: palette.text, border: '1px solid ' + palette.border, borderRadius: radius.md, cursor: 'pointer', lineHeight: 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }
+          style: { padding: '8px 12px', minWidth: '44px', minHeight: '44px', background: 'transparent', color: palette.text, border: '1px solid transparent', borderRadius: radius.md, cursor: 'pointer', lineHeight: 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }
         },
           zeichen('settings', 18, 1.5)
         ),
@@ -1416,7 +1423,7 @@ const AppInner = ({ demo }) => {
           key: 'menu',
           'aria-label': t('nav.menu'),
           onClick: () => setMobileNavOpen(!mobileNavOpen),
-          style: { padding: '8px 12px', minWidth: '44px', minHeight: '44px', background: 'transparent', color: palette.text, border: '1px solid ' + palette.border, borderRadius: radius.md, cursor: 'pointer', fontSize: text.body, lineHeight: 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }
+          style: { padding: '8px 12px', minWidth: '44px', minHeight: '44px', background: 'transparent', color: palette.text, border: '1px solid transparent', borderRadius: radius.md, cursor: 'pointer', fontSize: text.body, lineHeight: 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }
         },
           zeichen('sackmesser', 16, 1.5)
         )
