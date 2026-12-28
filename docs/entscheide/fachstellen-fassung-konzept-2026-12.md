@@ -1,8 +1,8 @@
 # Weitergabe-Fassung für Fachstellen · Konzept zur Entscheidung · 21.12.2026
 
-**Art:** Konzept. Kein Code, nichts gebaut, nichts veröffentlicht. Gebaut wird erst nach Sophies Ja, je Entscheid (§ 9).
+**Art:** Konzept. Kein Code, nichts gebaut, nichts veröffentlicht. Gebaut wird erst nach dem Ja von Stebler Studios, je Entscheid (§ 9).
 **Anlass:** Punkt D aus `docs/entscheide/weplus-luecken-2026-12.md`; Wettbewerbsmatrix `competitor-matrix.md` § 3 Lücke 2 und § 5
-(`stebler-studios/founder-lauf/maloja-plana/`). Sophie am 21.12.2026: in dieser Runde nur ein Konzept.
+(`stebler-studios/founder-lauf/maloja-plana/`). Stebler Studios am 21.12.2026: in dieser Runde nur ein Konzept.
 **Gelesen am Stand** `origin/main` `598b0563f`: `src/FlyerView.jsx`, `src/demo/demoSpeicher.js`, `src/config/demoData.js`,
 `src/utils/icsExport.js`, `src/BetaGateTor.jsx`, `docs/product/privacy-security-position.md`, `docs/legal/trademark-notice.md`,
 `NOTICE`, `CONTRIBUTING.md`, `index.html` (CSP), `validate-idea.md` (Prüfung 2).
@@ -37,7 +37,7 @@ dafür der vorgesehene Weg und sollte vor jedem Bau laufen (Empfehlung E1, § 9)
 | Hash-Router (`#/seite`, `utils/hashRouter.js`) | live | Einstiegsadresse, die nie an den Server geht |
 | Sprachen de, fr, it, en, rm (rm ungeprüft markiert) | live | Mehrsprachigkeit |
 | **Öffentliche statische Erklärseiten vor der Code-Wand** (`scripts/build-seiten.mjs`, `scripts/seiten-inhalt.mjs`, Ausgabe unter `public/<pfad>/`, z. B. `praemienverbilligung/`, `ergaenzungsleistungen/`, `rechtliches/`, in 5 Sprachen): Entscheid Stebler Studios, `SESSION_START.md` um Z. 1488: «öffentliche Erklärseiten **vor** dem Gate, die App dahinter». Kein Code, kein JavaScript-Zustand nötig | live | **Hier setzt die Fassung an** (§ 4, Variante A/B) |
-| Beta-Code-Wand (`BetaGateTor.jsx`): wer keinen gespeicherten Zugang hat, sieht erst die Wand; **Beispiel ist ohne Code erreichbar, eigene Nutzung in der App nicht**. Laut Sophie (21.12.) ist die Wand der **spätere Anmelde-Ort** (vgl. ADR-011: Stufen 0 bis 2); die Erklärseiten für Ratsuchende bleiben auch dann frei | live (Beta) | Kein Hindernis für Erklärungen; nur für «eigene Daten anlegen» (§ 7, Punkt 1) |
+| Beta-Code-Wand (`BetaGateTor.jsx`): wer keinen gespeicherten Zugang hat, sieht erst die Wand; **Beispiel ist ohne Code erreichbar, eigene Nutzung in der App nicht**. Laut Stebler Studios (21.12.) ist die Wand der **spätere Anmelde-Ort** (vgl. ADR-011: Stufen 0 bis 2); die Erklärseiten für Ratsuchende bleiben auch dann frei | live (Beta) | Kein Hindernis für Erklärungen; nur für «eigene Daten anlegen» (§ 7, Punkt 1) |
 | CSP `default-src 'self'; img-src 'self' data: blob:; connect-src 'self'` (`index.html`) | live | Grenze: Logos der Stellen müssen **mitgeliefert** werden, nie von aussen geladen |
 | Marke: nicht eingetragen; Name, Logo, Erscheinungsbild von der AGPL ausgenommen (`trademark-notice.md`, README) | – | Grundlage für «Name der Stelle» vs. «Name Maloja» |
 
@@ -72,11 +72,11 @@ Aufwand in Entwicklertagen (Schätzung, kein Messwert), Risiko als erste Einsch�
 | **B** | **Eigener Einstieg** (Seite «Für Ratsuchende von …») | Erklärung, was Maloja kann und nicht kann; Knöpfe «Beispiel ansehen», «Fristen als Kalenderdatei», «Eigene Daten anlegen»; Logo der Stelle | mittel (8–12): neue Seite nachgeladen (Startbündel 65 kB!), Texte je Stelle, Beispiel-Einsprung, Fristen-Hilfsrechner | Pflegeaufwand je Stelle; Gefahr, dass Maloja wie ein Produkt der Stelle aussieht → Zeile «Maloja Plana, quelloffen, von Stebler Studios» bleibt immer sichtbar |
 | **C** | **Gedrucktes Blatt mit QR** (A5 oder A4, je Stelle) | Name der Stelle, 3 Sätze, QR, URL, Raum für Stempel der Stelle | klein (3–4), baut auf `buildFlyerHtml`; gedruckt wird auf dem Gerät | schwächster Träger bei der Vorwahl der Sprache; QR verweist auf A oder B, nicht auf sich |
 | **D** | **Eigene Instanz der Stelle** (Fork, eigenes Hosting, eigenes Aussehen) | Alles unter der Adresse der Stelle | Betrieb liegt bei der Stelle; für Maloja nur Lizenz und Regeln | **AGPL und Marke** (§ 5); Aktualitätsrisiko: die Instanz zeigt veraltete Werte; mögliches Haftungs- und Rufrisiko für Zahlen, die wir nicht mehr liefern (offen, K48 B3) |
-| **E** | **«Weitergeben»-Knopf in der App** (Sophie gibt Flyer/Blatt selbst weiter; die App selbst führt keine Stellen) | wie heute | schon gebaut (Flyer) | trägt das Ziel «Stelle als Kanal» nicht |
+| **E** | **«Weitergeben»-Knopf in der App** (Stebler Studios gibt Flyer/Blatt selbst weiter; die App selbst führt keine Stellen) | wie heute | schon gebaut (Flyer) | trägt das Ziel «Stelle als Kanal» nicht |
 
 **Zusammenhang:** C ist der Träger, A die Mindestlösung, B das, was die Matrix meint («eigener Einstieg»). D ist **kein** Teil dieser Runde.
 
-## 4a. Neu nach Sophies Rückmeldung (21.12.): auf die Erklärseiten aufsetzen
+## 4a. Neu nach der Rückmeldung von Stebler Studios (21.12.): auf die Erklärseiten aufsetzen
 
 Weil die öffentlichen Erklärseiten schon **vor** der Wand liegen, ist die einfachste Fassung eine **statische Stellen-Seite** im gleichen Bauweg (`scripts/build-seiten.mjs`): Name der Stelle, Logo aus dem Build, 3 Sätze, Links zu den Erklärseiten und zum Beispiel. Kein Code, keine Wand, kein Speicher, nichts Laufzeit-Gefährliches (kein Parameter, der Text einsetzt; das Spoofing-Risiko aus § 7 Punkt 2 sinkt auf «wer darf in den Build»).
 
@@ -98,12 +98,12 @@ Diese Fragen entscheidet weder dieses Konzept noch die Entwicklung. Sie sind die
 1. **Anpassung durch Dritte (AGPL-3.0, § 13).** Wenn eine Stelle (oder deren IT-Dienstleister) die App anpasst, selbst hostet und Ratsuchenden zugänglich
    macht: Welche Pflichten hat sie (Quelltext anbieten an alle, die über das Netz damit arbeiten)? Gilt ein reines **Austauschen von Stammdaten**
    (Logo, Name, Texte) bereits als «Änderung»? Wie ist das bei Konfigurationsdateien, die zur Laufzeit geladen werden?
-2. **Zweitlizenz.** `NOTICE` sagt: «Commercial licensing is available for white-label and enterprise use». Voraussetzung wäre, dass **alle** Urheberrechte bei Sophie / Stebler Studios liegen.
-   Befund aus der Historie: 4 Namensformen im Verlauf (`Stebler Studios`, `steblerstudios`, `Sophie Stebler`, einmal `S`), keine Fremdnamen; `CONTRIBUTING.md` verlangt «Beitrag unter AGPL-3.0»,
+2. **Zweitlizenz.** `NOTICE` sagt: «Commercial licensing is available for white-label and enterprise use». Voraussetzung wäre, dass **alle** Urheberrechte bei Stebler Studios liegen.
+   Befund aus der Historie: 4 Namensformen im Verlauf (`Stebler Studios`, `steblerstudios`, Vor- und Nachname, einmal `S`), keine Fremdnamen; `CONTRIBUTING.md` verlangt «Beitrag unter AGPL-3.0»,
    aber **keine** Abtretung oder Zweitlizenz-Erlaubnis. Reicht das, falls später doch Fremdbeiträge kommen? Rund 4 300 Commits tragen zudem `Co-Authored-By: Claude`: Wieweit sind KI-erzeugte Teile urheberrechtlich geschützt (URG Art. 2, geistige Schöpfung; zu prüfen), und was folgt für Zweitlizenz und Durchsetzung der AGPL? Ausserdem sagt `docs/legal/nutzungsbedingungen.md` (Z. 76), für kommerzielle Nutzung sei eine separate Lizenz «erforderlich»; die AGPL erlaubt sie ohne Zusatzlizenz, zusätzliche Einschränkungen sind nach AGPL § 7 und § 10 nicht zulässig. Widerspricht der Text der AGPL? Die App-Texte («auf Anfrage») sind richtig formuliert. Und sind alle gelieferten Fremdbestandteile
    (`NOTICE`, `third-party-licenses.md`) unter AGPL-3.0 **und** Zweitlizenz weiterzugeben?
 3. **Name «Maloja Plana» bei Stellen.** Die Marke ist **nicht** eingetragen (`compliance-overview.md` § 11), es gibt eine fremde aktive Marke «maloja» in Klassen 18, 25, 35.
-   Welche Rechte hat Sophie am Namen **ohne** Eintragung, und was darf eine Stelle damit, wenn sie «Maloja Plana» als Teil ihres Angebots nennt oder die Fassung weiterführt?
+   Welche Rechte hat Stebler Studios am Namen **ohne** Eintragung, und was darf eine Stelle damit, wenn sie «Maloja Plana» als Teil ihres Angebots nennt oder die Fassung weiterführt?
    Hilft eine schriftliche Nutzungserlaubnis je Stelle, solange es keine Marke gibt? (Die Recherche vom 23.09. war eine reine Wortlaut-Suche, keine Ähnlichkeitsrecherche; `trademark-notice.md` schwächt das ab, `compliance-overview.md` § 11 und K48 E1 noch nicht.)
 4. **Haftung und Haftungsausschluss.** Sobald eine Stelle Maloja an Ratsuchende weitergibt, entsteht der Eindruck einer Empfehlung. Wer haftet, wenn eine Zahl nicht stimmt
    (Maloja zeigt Orientierungswerte; `privacy-security-position.md`)? Braucht die Fassung einen zusätzlichen Hinweis («Orientierung, keine Beratung der Stelle»)?
@@ -156,16 +156,16 @@ Weg: **nicht vor** Prüfung 2 (E1) und den Antworten aus § 5.
 - **Blatt (C):** Name der Stelle, 3 Sätze, QR, URL, freie Fläche für Stempel; Sprache wählbar vor dem Druck.
 - Vor dem Bau 2–3 Varianten im echten Maloja (Beispiel Maria, 375 px, hell/dunkel), wie im Plan beschrieben.
 
-## 9. Entscheide für Sophie
+## 9. Entscheide für Stebler Studios
 
-**Stand 21.12.2026, Sophie im Auswahl-Dialog:**
+**Stand 21.12.2026, Stebler Studios im Auswahl-Dialog:**
 
-| # | Entscheid | Antwort Sophie | Folge |
+| # | Entscheid | Antwort Stebler Studios | Folge |
 |---|---|---|---|
 | **E1** | Prüfung 2 vor dem Bau? | «b», also nicht zuerst fragen, sondern bauen; «im Januar, wenn wir aus der Beta rauswollen, gehen wir auf a nochmals» | Bau in **eigener späterer Sitzung** (diese Runde bleibt Konzept, Plan Punkt D). **Prüfung 2 (10 Stellen anfragen) im Januar 2027 beim Beta-Ende.** Ohne Gespräch bleibt die Nachfrage bis dahin Annahme. |
-| **E2** | Welche Variante? | «hä?», offen | Empfehlung bleibt **A + C** (Link mit Stellenname plus gedrucktes Blatt mit QR); mit § 4a: A als **statische Stellen-Seite**. B später. Nochmals vorlegen, wenn gebaut wird (dann mit Varianten im echten Maloja, wie im Plan). |
+| **E2** | Welche Variante? | 21.12.: «hä?». **28.12.2026, nach einer Skizze: entschieden, Blatt und Link** | ✅ **A + C zusammen.** Die Stelle gibt ein gedrucktes Blatt mit QR-Code mit (C) oder schickt einen Link (A). **Beides führt auf dieselbe statische Seite** mit «Mitgegeben von …» (§ 4a). B später. Gebaut wird erst nach den Antworten aus § 5 (E6) und auf Zuruf. |
 | **E4** | Beta-Code-Wand? | Wand = späterer Anmelde-Ort; Erklärseiten für Ratsuchende gehen so oder so ohne Code; beides hängt zusammen («hatten wir doch gesagt») | Bestätigt durch den Bestand (`SESSION_START.md` um Z. 1488, ADR-011). **Kein Entscheid mehr offen:** Fassung setzt auf die öffentlichen Erklärseiten und das Beispiel; eigene Daten bleiben hinter der Wand. |
-| **E9** | Marke vor dem ersten Gespräch eintragen? | «ja a, aber prüfe den IGE noch» | Ja. IGE geprüft (unten). Eintragung selbst ist **nicht ausgelöst**, nur entschieden; erst nach der juristischen Klärung (§ 5 Frage 3) und Sophies Auftrag. |
+| **E9** | Marke vor dem ersten Gespräch eintragen? | «ja a, aber prüfe den IGE noch» | Ja. IGE geprüft (unten). Eintragung selbst ist **nicht ausgelöst**, nur entschieden; erst nach der juristischen Klärung (§ 5 Frage 3) und dem Auftrag von Stebler Studios. |
 
 **IGE-Gebühren, gelesen am 21.12.2026** auf [ige.ch, Kosten und Gebühren](https://www.ige.ch/de/etwas-schuetzen/marken/anmeldung-in-der-schweiz/kosten-und-gebuehren), Seitenstand «1. Juli 2024» (kein neueres Datum; Stand 2026 **nicht belegt**):
 - Hinterlegungsgebühr **CHF 450** (zehn Jahre), e-Rabatt CHF 100 (Bedingungen nicht gelesen), Klassenzuschlag **ab der vierten Klasse** CHF 100 je Klasse. Klassen 9 und 42 liegen damit in der Grundgebühr. Expressprüfung CHF 400, Widerspruch CHF 800, Löschung CHF 800.
