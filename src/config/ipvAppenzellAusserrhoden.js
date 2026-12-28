@@ -1,5 +1,5 @@
 // Prämienverbilligung (IPV) Kanton Appenzell Ausserrhoden — Richtprämie minus Selbstbehalt über dem
-// allgemeinen Lebensbedarf, Jahr 2026 (K31).
+// allgemeinen Lebensbedarf, Jahre 2026 und 2027 (K31).
 //
 // Belege (an der Quelle gelesen 28.09.2026; Erlasse über die API-Route von ar.clex.ch, Gegenprobe
 // `texts_of_law/833.199` und `versions/9999999` → HTTP 404), Wortlaute in
@@ -35,19 +35,29 @@
 //   Die RRB mit den Werten 2026 selbst sind nicht publiziert; die Zahlen stehen im Merkblatt der
 //   vollziehenden Kasse [3] und decken sich mit [4]. Ein Berechnungsbeispiel gibt es nicht.
 //
-// ⏳ 2027 geprüft am 29.11.2026: NICHT eingetragen, die Werte 2027 sind nicht publiziert.
-//    · SOVAR, Seite «Prämienverbilligung (IPV)» (https://www.sovar.ch/dienstleistungen/pr%C3%A4mienverbilligung-ipv),
-//      wörtlich: «Das Merkblatt mit weiteren Informationen zur Anspruchsberechtigung und zur Höhe der
-//      Prämienverbilligung 2027 wird voraussichtlich Anfang bis Mitte Dezember 2026 veröffentlicht.
-//      Dies erfolgt nach dem entsprechenden Beschluss des Regierungsrates.» Antragsfrist 2027 laut
-//      derselben Seite: 1. Dezember 2026 bis 31. März 2027.
-//    · …/Beitraege/Merkblatt-IPV-2027.pdf → HTTP 404 (Gegenprobe …-2099.pdf ebenfalls 404).
-//    · ar.clex.ch/api/de/texts_of_law/833.14 und 833.141: aktuelle Versionen 1156 / 1167 (2017), keine
-//      künftige Version.
-//    Wiedervorlage: Mitte Dezember 2026 (Merkblatt 2027 und Medienmitteilung des Regierungsrats).
+//   [7] SOVAR, «Merkblatt über die Verbilligung der Prämien … im Jahr 2027», gelesen 28.12.2026:
+//       https://www.sovar.ch/uploads/SOVAR/Formulare/AK/IPV/Merkblatt-ueber-IPV-2027.pdf — Richtprämien,
+//       Kinder 80 %, Selbstbehalt 61 %, Lebensbedarf 21'000 / 31'500, Kinderabzug 2'000, Obergrenzen, Frist.
+//       Bestätigt durch die Mitteilung der Kantonskanzlei vom 11.12.2026, gelesen in der Wiedergabe von
+//       appenzell24.ch (nicht auf ar.ch): «Der Selbstbehalt wird auf 61 Prozent festgelegt», «Der
+//       Kinderabzug wird demnach bei 2000 Franken belassen».
+//   [8] SOVAR, «Prämienverbilligung - Antrag für das Jahr 2027» (2.0_IPV_Antrag_2027.pdf): Jahrgänge («2002
+//       oder jünger» in Ausbildung, «Kinder der Jahrgänge 2009 - 2027»); «bis spätestens am 31. März 2027
+//       bei uns einreichen». ⚠️ Art. 10 Abs. 1 [2] nennt weiter die AHV-Gemeindezweigstelle; die App folgt
+//       dem Formular der vollziehenden Kasse.
+//   EG [1] und Verordnung [2] gelten für 2027 unverändert (Versionen 1156 / 1167, keine künftige, 28.12.2026).
+//   Steuerperiode 2025: Steuergesetz [6] Version 1634 (in Kraft seit 01.01.2025), Anhang 1 weiterhin «Betrag
+//   per 1. Januar 2024» — Kinderabzug und steuerfreie Beträge also gleich.
+//
+// 🛑 OBERGRENZE 2027 FÜR ALLEINSTEHENDE OHNE KINDER: im Merkblatt [7] nicht mehr genannt (2026: 35'000).
+//    Den Betrag ändert das nicht, und das ist belegt, nicht vermutet: Art. 12 Abs. 1 lit. a Ziff. 1 [1]
+//    setzt 35'000, und nach Abs. 2 darf der Regierungsrat «um maximal 10 %» abweichen — die Grenze liegt
+//    also bei mindestens 31'500. Der Nullpunkt der Formel 2027 liegt tiefer: 21'000 + 6'302.40 / 0,61 =
+//    31'331.80. Wo die Grenze greifen könnte, ist der Betrag schon null. Darum `null` in der Tabelle: die App
+//    rechnet, nennt aber keine Grenze.
 //
 // DAS MODELL IN EINEM SATZ
-// Die erwachsene Person erhält die Richtprämie 6'025.20 minus 46 % ihres Einkommens über dem
+// (Zahlen 2026, für 2027 siehe IPV_AR_2027.) Die erwachsene Person erhält die Richtprämie 6'025.20 minus 46 % ihres Einkommens über dem
 // allgemeinen Lebensbedarf (20'670 allein, 31'005 + 2'000 je Kind mit Kindern); jedes Kind erhält
 // fest 80 % seiner Richtprämie (1'114.80) — alles nur bis zu harten Obergrenzen bei Einkommen und
 // Vermögen, darüber nichts.
@@ -73,7 +83,7 @@
 //    Prämie, zeigt die App darum keine Zahl (`praemieFranchise`) — sonst wäre sie zu tief.
 //
 // GEWÄHLT, NICHT BELEGT (Fragen an die SOVAR: FRAGEN-AN-DIE-AEMTER.md):
-//   · Steuerjahr der «letzten rechtskräftigen Steuerveranlagung» (Art. 19 [1]): 2024. Es zählt nur
+//   · Steuerjahr der «letzten rechtskräftigen Steuerveranlagung» (Art. 19 [1]): zwei Jahre zurück, 2024 bzw. 2025. Es zählt nur
 //     für den steuerlichen Kinderabzug nach Alter; wo 2024 und die Angaben der App nicht eindeutig
 //     dieselbe Altersstufe ergeben, keine Zahl.
 //   · Kinder: der feste Anteil von 80 % wird NICHT um den Selbstbehalt gekürzt (Art. 11 Abs. 2 [1]:
@@ -143,10 +153,44 @@ export const IPV_AR = {
   frist: { ordentlich: '2026-03-31', haertefall: '2026-04-30' },
 };
 
+// Werte 2027, wörtlich aus [7]; Vermögensanteil, Freibeträge, Kinderabzug der Steuer und Mindestbetrag
+// unverändert (siehe Kopf).
+export const IPV_AR_2027 = {
+  ...IPV_AR,
+  jahr: 2027,
+  // [7]: «Richtprämie für Erwachsene CHF 6'302.40», «Richtprämie für junge Erwachsene CHF 4'548.00».
+  richtpraemie: { e: 6302.40, j: 4548.00 },
+  // [7]: «Prämie für minderjährige Kinder (80%) CHF 1'166.40».
+  kinderBetrag: 1166.40,
+  // [7]: «Der Selbstbehalt entspricht 61% der Differenz zwischen dem massgebenden Einkommen und dem
+  // allgemeinen Lebensbedarf.»
+  selbstbehalt: 0.61,
+  // [7]: «Alleinstehende ohne Kindern CHF 21'000.00», «Verheiratete und Alleinerziehende mit Kinder
+  // CHF 31'500.00», «Pro Kind CHF 2'000.00».
+  lebensbedarf: { alleinstehend: 21000, mitKindern: 31500 },
+  abzugJeKind: 2000,
+  // [7] «Obergrenzen Massgebendes Einkommen»: Alleinerziehende mit 1 bis 5 und mehr Kindern. Ohne Kinder
+  // nicht publiziert und ohne Wirkung (siehe Kopf).
+  obergrenzeEinkommen: [null, 46200, 47000, 50400, 56700, 63000],
+  // [7]: «Alleinstehende und Alleinerziehende CHF 120'000.00».
+  obergrenzeVermoegen: 120000,
+  steuerjahr: 2025,
+  // [7]: «Diese läuft bis zum 31. März 2027»; Härtefälle Art. 10 Abs. 2 [2].
+  frist: { ordentlich: '2027-03-31', haertefall: '2027-04-30' },
+};
+
+// Werte je Anspruchsjahr, gewählt nach dem Kalenderjahr (Muster wie IPV_SH_JAHRE). Fehlt ein Jahr,
+// rechnet die App nicht — der Jahres-Riegel.
+export const IPV_AR_JAHRE = { 2026: IPV_AR, 2027: IPV_AR_2027 };
+
+export function arWerte(jahr = new Date().getFullYear()) {
+  return IPV_AR_JAHRE[jahr] || null;
+}
+
 // Steuerlicher Kinderabzug für ein Kind im Alter `alter` am Ende der Steuerperiode ([6] Art. 38
 // Abs. 2). Noch nicht geboren (`alter < 0`) → kein Abzug.
-export function arKinderabzugSteuer(alter) {
-  const k = IPV_AR.kinderabzugSteuer;
+export function arKinderabzugSteuer(alter, werte = IPV_AR) {
+  const k = werte.kinderabzugSteuer;
   if (alter < 0) return 0;
   if (alter < 4) return k.bis4;
   if (alter < 15) return k.bis15;
@@ -154,9 +198,9 @@ export function arKinderabzugSteuer(alter) {
 }
 
 // Die Rechnung selbst — ohne App-Daten. `me` = massgebendes Einkommen, `kinderZahl` = minderjährige
-// Kinder. Jahresbeträge in CHF, ungerundet.
-export function ipvAppenzellAusserrhodenRechnen({ me, kinderZahl = 0 }) {
-  const p = IPV_AR;
+// Kinder. Jahresbeträge in CHF, ungerundet. `werte`: Datensatz des Anspruchsjahres (Vorgabe 2026).
+export function ipvAppenzellAusserrhodenRechnen({ me, kinderZahl = 0, werte = IPV_AR }) {
+  const p = werte;
   const me0 = Math.max(0, me);
   const obergrenze = p.obergrenzeEinkommen[Math.min(kinderZahl, p.obergrenzeEinkommen.length - 1)];
   const lebensbedarf = kinderZahl > 0 ? p.lebensbedarf.mitKindern : p.lebensbedarf.alleinstehend;
@@ -166,7 +210,8 @@ export function ipvAppenzellAusserrhodenRechnen({ me, kinderZahl = 0 }) {
   const kinder = kinderZahl * p.kinderBetrag;
   const basis = { obergrenze, lebensbedarf, anrechenbar, selbstbehaltBetrag, unklar: false };
   // Art. 12 [1]: über der Obergrenze kein Anspruch, auch nicht für die Kinder.
-  if (me0 > obergrenze) return { ...basis, erwachsen: 0, kinder: 0, total: 0, grund: 'ueberGrenze' };
+  // `null` = nicht publiziert und ohne Wirkung (2027, Alleinstehende ohne Kinder; siehe Kopf).
+  if (obergrenze !== null && me0 > obergrenze) return { ...basis, erwachsen: 0, kinder: 0, total: 0, grund: 'ueberGrenze' };
   // Art. 16 Abs. 1 lit. c [1] gegen Art. 11 Abs. 2 [1] (siehe Kopf): mit Kindern und einem
   // Selbstbehalt über der Richtprämie ist offen, ob die Kinder ihren Anteil behalten.
   if (kinderZahl > 0 && selbstbehaltBetrag > p.richtpraemie.e) {
@@ -186,9 +231,11 @@ export function ipvAppenzellAusserrhoden(data, hh, ipvData, youngAdultsCount, or
   const b = data.basis || {};
   const f = data.finanzen || {};
   const v = data.versicherungen || {};
-  const jahr = IPV_AR.jahr;
-  // Der Regierungsrat legt die Werte jährlich im Dezember fest (für 2026 am 12.12.2025 [4]). Ab dem
-  // 01.01. des Folgejahres lieber keine Zahl als eine aus veralteten Sätzen.
+  // Der Regierungsrat legt die Werte jährlich im Dezember fest (für 2026 am 12.12.2025 [4], für 2027 im
+  // Dezember 2026 [7]). Anspruchsjahr = laufendes Kalenderjahr; ohne Eintrag lieber keine Zahl.
+  const p = arWerte();
+  if (!p) return orientierung('jahr');
+  const jahr = p.jahr;
   if (jahrVorbei(jahr)) return orientierung('jahr');
   if (mehrereErwachsene(hh, b)) return orientierung('haushalt');
   // [5]: «Für Personen mit Jahrgang 2001 oder jünger: Befinden Sie sich am 1.1.2026 in Ausbildung?»
@@ -207,31 +254,31 @@ export function ipvAppenzellAusserrhoden(data, hh, ipvData, youngAdultsCount, or
   if (UEBER_18(kinderJahre)) return orientierung('haushalt');
   const kinderZahl = kinderJahre.length;
 
-  // Steuerlicher Kinderabzug im Steuerjahr (gewählt 2024). Aus dem Geburtsdatum eindeutig; aus dem
-  // eingetippten Alter (heute, ohne Datum) liegt das Alter Ende 2024 bei «Alter − 2» oder «Alter − 1»
+  // Steuerlicher Kinderabzug im Steuerjahr (gewählt, zwei Jahre zurück). Aus dem Geburtsdatum eindeutig; aus dem
+  // eingetippten Alter (heute, ohne Datum) liegt das Alter Ende des Steuerjahres bei «Alter − 2» oder «Alter − 1»
   // — geben die beiden verschiedene Stufen, keine Zahl.
-  const abstand = jahr - IPV_AR.steuerjahr;
+  const abstand = jahr - p.steuerjahr;
   let kinderabzug = 0;
   for (const c of kinder) {
     if (/^\d{4}-/.test(c.birthDate || '')) {
-      kinderabzug += arKinderabzugSteuer(IPV_AR.steuerjahr - Number(c.birthDate.slice(0, 4)));
+      kinderabzug += arKinderabzugSteuer(p.steuerjahr - Number(c.birthDate.slice(0, 4)), p);
     } else {
       const a = Number(c.age);
-      const tief = arKinderabzugSteuer(a - abstand);
-      if (tief !== arKinderabzugSteuer(a - abstand + 1)) return orientierung('alter');
+      const tief = arKinderabzugSteuer(a - abstand, p);
+      if (tief !== arKinderabzugSteuer(a - abstand + 1, p)) return orientierung('alter');
       kinderabzug += tief;
     }
   }
   // Minderjährige Kinder mit Kinderabzug im Steuerjahr zählen für den Vermögens-Freibetrag.
   const kinderImSteuerjahr = kinder.filter((c) => (/^\d{4}-/.test(c.birthDate || '')
-    ? Number(c.birthDate.slice(0, 4)) <= IPV_AR.steuerjahr
+    ? Number(c.birthDate.slice(0, 4)) <= p.steuerjahr
     : Number(c.age) - abstand >= 0)).length;
 
   const vermoegen = vermoegenSumme(f);
-  const steuerbaresVermoegen = Math.max(0, vermoegen - IPV_AR.vermoegenFreibetrag.alleinstehend
-    - IPV_AR.vermoegenFreibetrag.jeKind * kinderImSteuerjahr);
+  const steuerbaresVermoegen = Math.max(0, vermoegen - p.vermoegenFreibetrag.alleinstehend
+    - p.vermoegenFreibetrag.jeKind * kinderImSteuerjahr);
   // Art. 12 Abs. 1 lit. b [1], Betrag 2026 [3]: harte Grenze. Die App kennt nur die erfassten Posten.
-  if (steuerbaresVermoegen > IPV_AR.obergrenzeVermoegen) return orientierung('vermoegen');
+  if (steuerbaresVermoegen > p.obergrenzeVermoegen) return orientierung('vermoegen');
 
   const roh = rohesEinkommenJahr(f);
   if (!(roh >= 0)) return orientierung('einkommenNegativ');
@@ -246,10 +293,10 @@ export function ipvAppenzellAusserrhoden(data, hh, ipvData, youngAdultsCount, or
   const bvBekannt = status !== null;
   const mitBV = status === true;
   const massgebend = (mitVorsorge) => einkommenJahr(f, mitVorsorge ? SAEULE_3A.voll : SAEULE_3A.freibetragOhneSaeule2)
-    - kinderabzug + IPV_AR.vermoegenAnteil * steuerbaresVermoegen;
-  const r = ipvAppenzellAusserrhodenRechnen({ me: massgebend(bvBekannt ? mitBV : true), kinderZahl });
+    - kinderabzug + p.vermoegenAnteil * steuerbaresVermoegen;
+  const r = ipvAppenzellAusserrhodenRechnen({ me: massgebend(bvBekannt ? mitBV : true), kinderZahl, werte: p });
   if (!bvBekannt && saeule3a > 0) {
-    const ohneBV = ipvAppenzellAusserrhodenRechnen({ me: massgebend(false), kinderZahl });
+    const ohneBV = ipvAppenzellAusserrhodenRechnen({ me: massgebend(false), kinderZahl, werte: p });
     if (Math.round(ohneBV.total) !== Math.round(r.total) || ohneBV.unklar !== r.unklar) {
       return orientierung('saeule2Unbekannt');
     }
@@ -269,9 +316,10 @@ export function ipvAppenzellAusserrhoden(data, hh, ipvData, youngAdultsCount, or
   // unbekannten Deckel; die erfasste Prämie ist die untere Schranke dafür.
   // ⟨Fachprüfung #480 K3: vorher an der erfassten Prämie gedeckelt — die ist aber nur die untere
   // Schranke des Deckels, «höchstens möglich» fiel dadurch zu tief aus.⟩
-  const maxAnnual = Math.round(IPV_AR.richtpraemie.e + kinderZahl * IPV_AR.kinderBetrag);
+  const maxAnnual = Math.round(p.richtpraemie.e + kinderZahl * p.kinderBetrag);
 
-  // Die Obergrenze des massgebenden Einkommens ist amtlich als Zahl publiziert [3] — je Haushalt.
+  // Die Obergrenze des massgebenden Einkommens ist amtlich als Zahl publiziert ([3], [7]) — je Haushalt.
+  // 2027 ohne Kinder nicht: dann `null`, die Anzeige nennt keine Grenze (wie AI, NW, SG).
   const cantonData = { ...ipvData, maxIncome: r.obergrenze };
   // Keine Prämienregion: eigener Satz statt `ipv.jahrOhneRegion`, der den Aargau nennt.
   const gemeinsam = { canton: 'AR', cantonData, jahr, vorbehaltKey: 'ipv.vorbehaltAR', extra: { jahrKey: 'ipv.jahrAR' } };
@@ -279,6 +327,8 @@ export function ipvAppenzellAusserrhoden(data, hh, ipvData, youngAdultsCount, or
     return ergebnisOhneAnspruch({
       ...gemeinsam,
       noteKey: r.grund === 'mindestbetrag' ? 'ipv.arUnterMindestbetrag' : 'ipv.arKeinAnspruch',
+      // Der Satz «kein Anspruch» nennt den Selbstbehalt des Jahres (2026: 46, 2027: 61).
+      noteParams: { prozent: Math.round(p.selbstbehalt * 100) },
     });
   }
   // Art. 22 Abs. 2 lit. a [1]: nach der Frist verwirkt. Dann zieht die App im Budget, in der
@@ -286,7 +336,7 @@ export function ipvAppenzellAusserrhoden(data, hh, ipvData, youngAdultsCount, or
   // Text `ipv.arFristNichtAbgezogen` (Leser wie in FR: `fristNichtAbgezogenKey`).
   // ⟨Fachprüfung #480 W2: vorher bewusst nicht gesetzt, weil die Leser nur den Luzerner Text kannten;
   // das Budget zog dadurch seit dem 31.03. einen verwirkten Betrag ab.⟩
-  const fristVorbei = new Date() > new Date(`${IPV_AR.frist.ordentlich}T23:59:59`);
+  const fristVorbei = new Date() > new Date(`${p.frist.ordentlich}T23:59:59`);
   return ergebnisMitAnspruch({
     ...gemeinsam, annual, maxAnnual, youngAdultsCount,
     extra: { ...gemeinsam.extra, anmeldefristVorbei: fristVorbei, fristNichtAbgezogenKey: 'ipv.arFristNichtAbgezogen' },

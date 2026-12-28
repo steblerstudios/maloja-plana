@@ -1,5 +1,5 @@
 // Prämienverbilligung (IPV) Kanton Appenzell Innerrhoden — Richtprämie minus gestufter Selbstbehalt,
-// Jahr 2026 (K31).
+// Jahre 2026 und 2027 (K31).
 //
 // Belege (an der Quelle gelesen 28.09.2026; Erlasse über die API-Route von ai.clex.ch, Gegenprobe
 // `texts_of_law/832.599` → 404, `versions/99999999` → 404), Wortlaute in docs/sources/ipv-kantone-2026.md,
@@ -16,13 +16,16 @@
 //       Rückerstattung · Anhang A1-1: Richtprämien und Selbstbehalt 2026.
 //   [2] Gesundheitsamt AI, «Merkblatt zur individuellen Prämienverbilligung (IPV) 2026»
 //       (AI 511.2-34.5-1358131, PDF 09.12.2025) — vier Berechnungsbeispiele, der Prüfstein.
-//   ⏳ 2027 geprüft am 29.11.2026: NICHT eingetragen, die Werte 2027 sind nicht publiziert.
-//      · ai.clex.ch/api/de/texts_of_law/832.501 (StKB IPV): aktuelle Version 2395 «in Kraft seit:
-//        01.01.2026 (Beschlussdatum: 02.12.2025)», keine künftige Version — Anhang A1-1 also noch 2026.
-//      · ai.ch, Seite «Individuelle Prämienverbilligung»: Merkblätter IPV 2025 und 2026, kein 2027.
-//      · Mitteilungen der Standeskommission (Websuche): Festlegung für 2026 am 2. Dezember 2025, für
-//        2027 nichts gefunden.
-//      Wiedervorlage: nach der Standeskommissions-Sitzung Anfang Dezember 2026.
+//   [4] StKB IPV (GS 832.501), Version 2479 «Zukünftige Version in Kraft ab: 01.01.2027
+//       (Beschlussdatum: 15.12.2026)», cGS 2026-38, gelesen 28.12.2026:
+//       https://ai.clex.ch/api/de/versions/2479/pdf_file_with_annexes. Volltext gegen [1] verglichen: neu
+//       sind die Richtprämien (Anhang A1-1 Ziff. 1), 80 % statt 100 % der BGSA-Einkommen (Art. 5 Abs. 3
+//       lit. f, hier nicht gebaut), Art. 5a Abs. 5 (junge Erwachsene: Nachweis der Ausbildung bis 31. März
+//       aufgehoben) und Art. 6a (Wohnsitz im Ausland). Selbstbehalt (Ziff. 2), Anhebung, Mindestbetrag,
+//       Vermögen und die 12'000 in Art. 6 Abs. 5 sind gleich.
+//   [5] Gesundheitsamt AI, «Merkblatt zur individuellen Prämienverbilligung (IPV) 2027» (AI
+//       511.2-34.6-1495932, PDF 23.12.2026), verlinkt auf ai.ch «Individuelle Prämienverbilligung»:
+//       dieselben Zahlen, Steuerveranlagung 2025, vier neue Berechnungsbeispiele.
 //   [3] Steuergesetz (GS 640.000), «Aktuelle Version in Kraft seit: 01.01.2024»: Art. 37 Abs. 1
 //       lit. a (Kinderabzug 6'000 für das erste und zweite, 8'000 für jedes weitere Kind) ·
 //       Art. 38 Abs. 5 (auf 100 abgerundet) · Art. 45 Abs. 1/3 (steuerfreie Vermögensbeträge
@@ -40,6 +43,11 @@
 // Daraus abgeleitet (nicht zitiert): der Selbstbehalt wird auf ganze Franken ABGERUNDET
 // (10,75 % × 75'000 = 8'062.50 → 8'062), die Anteile nach Art. 3 Abs. 5 auf ganze Franken gerundet
 // und die Anhebung auf den ganzen Franken unter 80 % aufgefüllt (827.20 → 827).
+//
+// 2027 [5]: 20'000 allein → 3'487; Eltern mit zwei Kindern, 60'000 → 6'665 + 540 = 7'205; junger Erwachsener
+// allein, 20'000 → 2'268 — alle drei gehen auf. Das Beispiel mit jungem Erwachsenen im Haushalt der Eltern
+// (75'000) weicht in der Erhöhung um einen Franken ab (Merkblatt 750, diese Rechnung 751): eine Rundung beim
+// Anteil der jungen erwachsenen Person, die die App nicht rechnet. Kinder ohne junge Erwachsene sind gedeckt.
 //
 // GEWÄHLT, NICHT BELEGT (Fragen an das Gesundheitsamt: FRAGEN-AN-DIE-AEMTER.md):
 //   · «schrittweise um 0.125% pro Fr. 1'000»: je VOLLE Fr. 1'000 über 45'000. Die Beispiele liegen
@@ -108,29 +116,49 @@ export const IPV_AI = {
   kinderabzug: { erstesZweites: 6000, weitere: 8000 },
 };
 
+// Werte 2027, wörtlich aus [4]; alles Übrige unverändert aus [4] und [3] (siehe Kopf; das Steuergesetz ist
+// für die Steuerjahre 2024 bis 2026 dieselbe Version).
+export const IPV_AI_2027 = {
+  ...IPV_AI,
+  jahr: 2027,
+  // Anhang A1-1 Ziff. 1 [4]: «a) für Kinder (Jahrgang 2009 und jünger) Fr. 1'108.--; b) für junge
+  // Erwachsene (Jahrgang 2002 bis 2008) Fr. 3'668.--; c) für Erwachsene (Jahrgang 2001 und älter)
+  // Fr. 4'887.--».
+  richtpraemie: { e: 4887, j: 3668, k: 1108 },
+};
+
+// Werte je Anspruchsjahr, gewählt nach dem Kalenderjahr (Muster wie IPV_SH_JAHRE). Fehlt ein Jahr,
+// rechnet die App nicht — der Jahres-Riegel.
+export const IPV_AI_JAHRE = { 2026: IPV_AI, 2027: IPV_AI_2027 };
+
+export function aiWerte(jahr = new Date().getFullYear()) {
+  return IPV_AI_JAHRE[jahr] || null;
+}
+
 // Selbstbehalt in PROZENT. Stufen je VOLLE Fr. 1'000 über 45'000 (gewählt, siehe Kopf).
-export function aiSelbstbehaltProzent(me) {
-  const s = IPV_AI.selbstbehalt;
+export function aiSelbstbehaltProzent(me, werte = IPV_AI) {
+  const s = werte.selbstbehalt;
   if (me < s.ab) return s.satz;
   if (me >= s.bis) return s.max;
   return s.satz + s.jeSchritt * Math.floor((me - s.ab) / s.schritt);
 }
 
 // Steuerlicher Kinderabzug für `anzahl` Kinder ([3] Art. 37 Abs. 1 lit. a).
-export function aiKinderabzug(anzahl) {
-  const k = IPV_AI.kinderabzug;
+export function aiKinderabzug(anzahl, werte = IPV_AI) {
+  const k = werte.kinderabzug;
   return Math.min(anzahl, 2) * k.erstesZweites + Math.max(0, anzahl - 2) * k.weitere;
 }
 
 // Die Rechnung selbst — ohne App-Daten, damit die Tests sie gegen die Beispiele [2] prüfen können.
 // `personen`: 'e' Erwachsene, 'j' junge Erwachsene, 'ja' junge Erwachsene in Ausbildung, 'k' Kinder.
-// Die App ruft sie immer mit einer erwachsenen Person und Kindern auf.
-export function ipvAppenzellInnerrhodenRechnen({ personen, me }) {
-  const p = IPV_AI;
+// Die App ruft sie immer mit einer erwachsenen Person und Kindern auf. `werte`: Datensatz des
+// Anspruchsjahres (Vorgabe 2026).
+export function ipvAppenzellInnerrhodenRechnen({ personen, me, werte = IPV_AI }) {
+  const p = werte;
   const rp = (c) => (c === 'e' ? p.richtpraemie.e : c === 'k' ? p.richtpraemie.k : p.richtpraemie.j);
   const summe = personen.reduce((s, c) => s + rp(c), 0);
   const me0 = Math.max(0, me);
-  const prozent = aiSelbstbehaltProzent(me0);
+  const prozent = aiSelbstbehaltProzent(me0, p);
   // Auf ganze Franken abgerundet (Beispiel [2]: 10,75 % von 75'000 = 8'062.50 → «Fr. 8'062.00»).
   const selbstbehaltBetrag = Math.floor((prozent / 100) * me0 + 1e-9);
   const basis = Math.max(0, summe - selbstbehaltBetrag);
@@ -160,8 +188,11 @@ export function ipvAppenzellInnerrhodenRechnen({ personen, me }) {
 export function ipvAppenzellInnerrhoden(data, hh, ipvData, youngAdultsCount, orientierung) {
   const b = data.basis || {};
   const f = data.finanzen || {};
-  const jahr = IPV_AI.jahr;
-  // Die Standeskommission legt Richtprämien und Selbstbehalt jährlich fest (für 2026 am 02.12.2025).
+  // Die Standeskommission legt Richtprämien und Selbstbehalt jährlich fest (für 2026 am 02.12.2025, für
+  // 2027 am 15.12.2026 [4]). Anspruchsjahr = laufendes Kalenderjahr; ohne Eintrag keine Zahl.
+  const p = aiWerte();
+  if (!p) return orientierung('jahr');
+  const jahr = p.jahr;
   if (jahrVorbei(jahr)) return orientierung('jahr');
   if (mehrereErwachsene(hh, b)) return orientierung('haushalt');
   // Anhang A1-1 [1]: «Erwachsene (Jahrgang 2000 und älter)» — erwachsen ist, wer im Anspruchsjahr
@@ -169,7 +200,7 @@ export function ipvAppenzellInnerrhoden(data, hh, ipvData, youngAdultsCount, ori
   const geburt = geburtsjahr(b);
   if (!geburt || !ERWACHSEN.imAnspruchsjahr(jahr, geburt)) return orientierung('alter');
   // Art. 3 Abs. 4 [1]: «Bezüglich der familiären … Verhältnisse … gilt als Stichtag der 1. Januar» —
-  // ein später geborenes Kind gehört 2026 noch nicht zum Gesamtanspruch.
+  // ein später geborenes Kind gehört in diesem Jahr noch nicht zum Gesamtanspruch.
   const kinder = (hh.children || []).filter((c) => !(/^\d{4}-\d{2}-\d{2}/.test(c.birthDate || '')
     && c.birthDate.slice(0, 10) > `${jahr}-01-01`));
   // «Kinder (Jahrgang 2008 und jünger)» — höchstens 18 im Anspruchsjahr.
@@ -199,25 +230,25 @@ export function ipvAppenzellInnerrhoden(data, hh, ipvData, youngAdultsCount, ori
     const n = kinderImJahr(steuerjahr);
     if (n === null) return null;
     // [3] Art. 38 Abs. 5 und Art. 45 Abs. 3: auf 100 bzw. 1'000 Franken abgerundet.
-    const einkommen = Math.floor(Math.max(0, einkommenJahr(f, SAEULE_3A.voll) - aiKinderabzug(n)) / 100) * 100;
-    const steuerbaresVermoegen = Math.floor(Math.max(0, vermoegen - IPV_AI.vermoegenFreibetrag.person
-      - IPV_AI.vermoegenFreibetrag.jeKind * n) / 1000) * 1000;
-    return einkommen + IPV_AI.vermoegenAnteil * steuerbaresVermoegen;
+    const einkommen = Math.floor(Math.max(0, einkommenJahr(f, SAEULE_3A.voll) - aiKinderabzug(n, p)) / 100) * 100;
+    const steuerbaresVermoegen = Math.floor(Math.max(0, vermoegen - p.vermoegenFreibetrag.person
+      - p.vermoegenFreibetrag.jeKind * n) / 1000) * 1000;
+    return einkommen + p.vermoegenAnteil * steuerbaresVermoegen;
   };
-  let basisjahr = jahr - IPV_AI.basisjahrAbstand;
+  let basisjahr = jahr - p.basisjahrAbstand;
   let me = massgebend(basisjahr);
   // Art. 6 Abs. 5 [1]: lag das Einkommen im Vorvorjahr unter 12'000, zählt die Veranlagung des Vorjahres.
-  if (me !== null && me < IPV_AI.grenzeVorjahr) { basisjahr += 1; me = massgebend(basisjahr); }
+  if (me !== null && me < p.grenzeVorjahr) { basisjahr += 1; me = massgebend(basisjahr); }
   if (me === null) return orientierung('alter');
 
-  const r = ipvAppenzellInnerrhodenRechnen({ personen: ['e', ...kinderJahre.map(() => 'k')], me });
+  const r = ipvAppenzellInnerrhodenRechnen({ personen: ['e', ...kinderJahre.map(() => 'k')], me, werte: p });
 
   // Art. 5 Abs. 1bis [1]: «höchstens in der Höhe der effektiven Prämienlast». Die App kennt nur die
   // Prämie der erwachsenen Person — nur deren Anteil wird gedeckelt.
   const praemie = praemieJahr(data);
   if (praemieFehlt(praemie)) return orientierung('praemie');
   const annual = r.total > 0 ? deckelnProPerson(r.total, r.anteilErwachsen, praemie) : 0;
-  const r0 = ipvAppenzellInnerrhodenRechnen({ personen: ['e', ...kinderJahre.map(() => 'k')], me: 0 });
+  const r0 = ipvAppenzellInnerrhodenRechnen({ personen: ['e', ...kinderJahre.map(() => 'k')], me: 0, werte: p });
   const maxAnnual = deckelnProPerson(r0.total, r0.anteilErwachsen, praemie);
 
   // Keine publizierte Einkommensgrenze: sie ergibt sich nur aus der Formel (Merkblatt [2] nennt keine).

@@ -3790,7 +3790,7 @@ Junge Erwachsene nicht in Ausbildung: im Merkblatt nicht geregelt.
 ### Nachtrag 28.09.2026 abends — Fachprüfung PR #474 eingearbeitet
 
 - **«ohne steuerbares Vermögen (Fr. 0)»** ⟨präzisiert⟩: gemeint ist das steuerbare Vermögen nach den steuerfreien
-  Beträgen. TG StG (RB 640.1), Rechtsbuch-Version 2929, in Kraft 01.01.2025–31.12.2028, selbst gelesen 28.09.2026:
+  Beträgen. TG StG (RB 640.1), Rechtsbuch-Version 2929, in Kraft 01.01.2025–31.12.2028 ⟨28.12.2026: neu bis 31.12.2026, danach Version 3083 mit gleichem § 53 Abs. 1⟩, selbst gelesen 28.09.2026:
   § 53 Abs. 1 «Vom Reinvermögen werden abgezogen: 1. bei Steuerpflichtigen in ungetrennter Ehe Fr. 200'000 2. bei allen
   übrigen Steuerpflichtigen Fr. 100'000 3. für jedes nicht selbständig besteuerte Kind zusätzlich Fr. 100'000». Die
   Anzeige nennt die Beträge.
@@ -5393,3 +5393,119 @@ JU Vermögensgrenze 150 000 aus der geltenden Ordonnance Art. 7a, auf die Art. 1
   // Art. 5 [1]: gilt «jusqu'au 31 décembre 2026»; Art. 5 [4]: 2027 «jusqu'au 31 décembre 2027». Anspruchsjahr
   // = laufendes Kalenderjahr (juWerte); 2027 seit 29.11.2026 eingetragen. Ohne Eintrag der Jahres-Grund.
 ```
+
+---
+
+## Nachtrag 28.12.2026 — Werte 2027 für NW, SG, AI, AR, TG
+
+Alle Quellen am 28.12.2026 von diesem Rechner abgerufen (`curl`, PDF mit `pdftotext -layout`). Die Erlasse 2027 wurden
+im Volltext gegen die Fassung 2026 verglichen, damit auch geänderte Regeln auffallen, nicht nur Zahlen. Code: Tabellen
+`IPV_<KT>_JAHRE` nach dem Muster SH. Am 31.12.2026 gilt der Datensatz 2026, am 01.01.2027 der Datensatz 2027, ab 2028
+wieder der Jahres-Riegel (je ein Test).
+
+### NW — `src/config/ipvNidwalden.js`
+
+Quelle: NG 742.111, Version 1551, «Zukünftige Version in Kraft ab: 01.01.2027 (Beschlussdatum: 07.12.2026)», 2026-042 —
+<https://gesetze.nw.ch/api/de/versions/1551/pdf_file>.
+
+> § 1 Abs. 1 «Der Selbstbehalt für das Jahr 2027 beträgt 10 Prozent.» Abs. 2 «… Anteil des anrechenbaren Reinvermögens
+> beträgt 20 Prozent.» · § 2 Abs. 2 «Die Richtprämien für die übrigen Personen betragen für Erwachsene Fr. 5'544.–, für
+> junge Erwachsene Fr. 3'912.– und für Kinder Fr. 1'260.–.» · § 3 «… ist die Steuerperiode 2025 massgebend» · § 5
+> «Beträge unter Fr. 100.– sind von der Auszahlung ausgeschlossen.»
+
+Nicht verwechseln: § 2 Abs. 1 (6'216 / 4'452 / 1'452) gilt für EL-Beziehende. kKVG (NG 742.1, Version 1409) ohne künftige
+Version. StG Art. 19, 20, 26, 27 und 35 Abs. 1 Ziff. 3/5 in der Fassung 2025 (Version 1337) wie 2026.
+**Offen:** kein Merkblatt 2027 der Ausgleichskasse («…-2027.pdf» → 404). Die Jahrgänge 2027 sind die Regel von 2026 ein
+Jahr weiter — nachsehen, sobald das Merkblatt da ist (2026 erschien es im Februar).
+
+### SG — `src/config/ipvStGallen.js`
+
+🛑 **Die Regel hat sich geändert, nicht nur die Zahlen.** Der Regierungsbeschluss 2027 enthält keine Referenzprämien mehr.
+Sie folgen seit dem XXXVIII. Nachtrag (nGS 2026-033, vom 1.9.2026) aus der Verordnung.
+
+- Regierungsbeschluss sGS 331.538 vom 8.12.2026, nGS 2026-080, Fassung 3990 —
+  <https://www.gesetzessammlung.sg.ch/api/de/versions/3990/pdf_file_with_annexes>
+
+> Art. 2 Abs. 1 «Für Alleinstehende ohne Kinder mit einem massgebenden Einkommen bis Fr. 18'700.– beträgt die
+> Belastungsgrenze: 15,04 Prozent. Diese erhöht sich für das gesamte massgebende Einkommen um je 0,0002 Prozentpunkte für
+> jeden Franken, um den es Fr. 18'700.– übersteigt.» · Abs. 3 (Alleinstehende mit Kindern) «13,84 Prozent», Sockel und
+> Zuwachs wie 2026 · Art. 3 Abs. 1 Bst. a–f: 42'700 / 67'200 / 67'200 / 72'200 / 77'200 / 82'200.
+
+- Verordnung sGS 331.111, Fassung 3939 (ab 1.1.2027) — <https://www.gesetzessammlung.sg.ch/api/de/versions/3939/pdf_file>
+
+> Art. 18a Abs. 3 «Die Referenzprämie für eine Altersgruppe in einer Prämienregion entspricht der günstigsten Prämie der
+> ordentlichen obligatorischen Krankenpflegeversicherung mit Unfalleinschluss für diese Altersgruppe und Prämienregion.
+> Massgebend ist die günstigste ordentliche Prämie am 1. Januar des Bezugsjahres.»
+
+- SVA St.Gallen, Merkblatt IPV 2027, Form. 4100 01.27 (PDF vom 15.12.2026), Ziff. 4.1 —
+  <https://www.svasg.ch/online-schalter/pdf/form_4100.pdf>
+
+| Referenzprämie 2027 | Region 1 | Region 2 | Region 3 |
+|---|---|---|---|
+| Erwachsene ab 2001 | 6'726.00 | 6'118.80 | 5'856.00 |
+| Junge Erwachsene 2002–2008 | 4'538.40 | 4'428.00 | 4'218.00 |
+| Kinder bis 2009 | 1'479.60 | 1'346.40 | 1'288.80 |
+
+**Zweite Quelle:** alle neun Zahlen sind auf den Rappen das Zwölffache der günstigsten BAG-Standardprämie 2027 (Franchise
+300 bzw. 0, mit Unfall) in `src/data/praemienDetail.js`; der Test hält das fest.
+⚠️ **Fehler im Merkblatt-Beispiel (Ziff. 6):** «15,04 Prozent von CHF 10 000.00» steht dort als 1'540.00, Summe 5'186.00.
+Richtig sind 1'504 und 5'222. Die App folgt dem Beschluss.
+Vormerken für 2028: Art. 12 Abs. 2 Ziff. 2 (Säule 3a) ändert ab 1.1.2028 (Fassung 3940).
+
+### AI — `src/config/ipvAppenzellInnerrhoden.js`
+
+Quelle: StKB IPV GS 832.501, Version 2479, «Zukünftige Version in Kraft ab: 01.01.2027 (Beschlussdatum: 15.12.2026)», cGS
+2026-38 — <https://ai.clex.ch/api/de/versions/2479/pdf_file_with_annexes>; Merkblatt IPV 2027 (AI 511.2-34.6-1495932, PDF
+23.12.2026), verlinkt auf <https://www.ai.ch/themen/gesundheit-alter-und-soziales/individuelle-praemienverbilligung>.
+
+> Anhang A1-1 Ziff. 1 «a) für Kinder (Jahrgang 2009 und jünger) Fr. 1'108.--; b) für junge Erwachsene (Jahrgang 2002 bis
+> 2008) Fr. 3'668.--; c) für Erwachsene (Jahrgang 2001 und älter) Fr. 4'887.--.» · Ziff. 2 «a) 7% bei einem massgebenden
+> Gesamteinkommen unter Fr. 45'000.--; b) 12% … von Fr. 85'000.-- und darüber; c) dazwischen steigt der Selbstbehalt
+> schrittweise um 0.125% pro Fr. 1'000.-- von 7% auf 12%.»
+
+Prüfstein Merkblatt Ziff. 3.4: 20'000 allein → 3'487 ✓ · Eltern mit zwei Kindern, 60'000 → 6'665 + 540 = 7'205 ✓ · junge
+erwachsene Person allein → 2'268 ✓ · mit jungem Erwachsenen im Haushalt, 75'000 → Merkblatt 8'346, unsere Rechnung 8'347
+(ein Franken Rundung in einem Fall, den die App nicht rechnet).
+Ebenfalls geändert, hier ohne Wirkung: Art. 5 Abs. 3 lit. f (80 % der BGSA-Einkommen), Art. 5a Abs. 5, Art. 6a.
+
+### AR — `src/config/ipvAppenzellAusserrhoden.js`
+
+Quelle: SOVAR, Merkblatt 2027 — <https://www.sovar.ch/uploads/SOVAR/Formulare/AK/IPV/Merkblatt-ueber-IPV-2027.pdf>; Antrag
+2027 — <https://www.sovar.ch/uploads/SOVAR/Formulare/AK/IPV/2.0_IPV_Antrag_2027.pdf>. Mitteilung der Kantonskanzlei vom
+11.12.2026 nur in der Wiedergabe von appenzell24.ch gelesen (61 %, Kinderabzug 2'000), auf ar.ch nicht gefunden.
+
+> «Richtprämie für Erwachsene CHF 6'302.40» · «Richtprämie für junge Erwachsene CHF 4'548.00» · «Prämie für minderjährige
+> Kinder (80%) CHF 1'166.40» · «Der Selbstbehalt entspricht 61% der Differenz zwischen dem massgebenden Einkommen und dem
+> allgemeinen Lebensbedarf.» · Lebensbedarf 21'000 / 31'500, «Pro Kind CHF 2'000.00» · Obergrenzen Alleinerziehende 46'200 /
+> 47'000 / 50'400 / 56'700 / 63'000 · steuerbares Vermögen «Alleinstehende und Alleinerziehende CHF 120'000.00» · Frist
+> «läuft bis zum 31. März 2027»
+
+🛑 **Die Obergrenze für Alleinstehende ohne Kinder fehlt im Merkblatt 2027** (2026: 35'000). Der Betrag hängt nicht daran:
+EG zum KVG Art. 12 Abs. 1 lit. a Ziff. 1 setzt 35'000, Abs. 2 erlaubt dem Regierungsrat höchstens 10 % Abweichung, also
+mindestens 31'500. Der Nullpunkt der Formel liegt mit 21'000 + 6'302.40 / 0,61 = 31'331.80 darunter. Die App rechnet und
+nennt keine Grenze.
+⚠️ **Einreichungsort geändert:** Der Antrag 2027 sagt «bis spätestens am 31. März 2027 bei uns einreichen» (SOVAR). Die
+Verordnung (bGS 833.141 Art. 10 Abs. 1) nennt weiter die AHV-Gemeindezweigstelle. Die App folgt dem Formular; Texte in fünf
+Sprachen angepasst.
+
+### TG — `src/config/ipvThurgau.js` (weiter bewusst ohne Betrag)
+
+Quelle: TG KVV RB 832.10, Version 3075 (ab 01.01.2027, Beschluss 24.11.2026, 48/2026) —
+<https://www.rechtsbuch.tg.ch/api/de/versions/3075/pdf_file>. Version 3099 (ab 01.04.2027) ändert §§ 14/15 nicht. Dazu
+«Information zur Prämienverbilligung 2027», Amt für Gesundheit —
+<https://gesundheit.tg.ch/public/upload/assets/194636/Merkblatt%20IPV%202027.pdf>.
+
+> § 14 Abs. 1 «1. Fr. 3'516 bis zum Steuerbetrag von Fr. 400 einfache satzbestimmende Steuer zu 100 % und ohne steuerbares
+> Vermögen · 2. Fr. 2'640 bis … Fr. 600 · 3. Fr. 1'764 bis … Fr. 800 · 5. Fr. 1'296 für Kinder bis zum Steuerbetrag von
+> Fr. 1'600 …»
+
+### Weitere Kantone, am 28.12.2026 nachgesehen — nichts eingetragen
+
+| Kt. | Befund |
+|---|---|
+| ZG | **Publiziert.** RRB vom 10.11.2026 (<https://cdn.zg.ch/dam/jcr:805b725f-3b9c-41b9-b353-51d39bc6f91f/RRB_IPV_2027.pdf>) und Broschüre 2027 der Ausgleichskasse (PDF 23.12.2026): Richtprämien 5'202.00 / 3'591.60 / 1'286.40, 8,0 %, Kinderabzug 8'500, Mindestbetrag 50. 🛑 Die Reduktion ist neu: ab 70'000 je Fr. 100 um 1/3 % (2026: 0,5 %), Obergrenze 99'900 (2026: 89'900). |
+| TI | Unverändert zum 29.11.: Referenzprämien 2027 bekannt, aber LCAMal Art. 32a steht in der Raccolta weiter mit der Konstante 3.8; die Fassung 2027 fehlt. |
+| UR | Keine Parameter gefunden. Nur die Summe (22,3 Mio., Meldung Keystone-SDA vom 21.12.2026); RB 20.2213 ohne künftige Version; SVS Uri führt Antrag und Rechenblatt 2026. |
+| SO | Keine Parameter. AKSO führt nur 2026; Antragsformular 2027 laut AKSO «ab dem 3. Januar 2027». 2026 kam die Verfügung am 27.01. |
+| VS | Keine Einkommenstabelle und keine Referenzprämien 2027; die Seite der Dienststelle führt «RIP 2026». |
+| GR | Keine Richtprämien 2027; die Wegleitung der SVA ist weiter jene für 2026 (PDF 05.01.2026). |

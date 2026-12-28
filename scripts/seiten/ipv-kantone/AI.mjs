@@ -31,7 +31,9 @@ export default {
     punkte: [
       // StKB Art. 6a Abs. 4: Personen mit Wohnsitz in einem Staat nach Art. 65a KVG «haben einen
       // Antrag auf Prämienverbilligung mittels dem dafür vorgesehenen Formular zu stellen».
-      'Sie wohnen in einem Staat nach Art. 65a KVG, etwa einem EU-Staat, und sind in der Schweiz versichert. Dann stellen Sie den Antrag selbst, mit dem Formular des Gesundheitsamts.',
+      // Fassung ab 01.01.2027 (Version 2479): «bis spätestens 31. März des Anspruchsjahres … Andernfalls verfällt
+      // der Anspruch … spätestens vier Monate nach Beginn der Versicherungspflicht» (28.12.2026).
+      'Sie wohnen in einem Staat nach Art. 65a KVG, etwa einem EU-Staat, und sind in der Schweiz versichert. Dann stellen Sie den Antrag selbst, mit dem Formular des Gesundheitsamts und spätestens Ende März des Anspruchsjahres. Sonst verfällt der Anspruch. Beginnt die Versicherungspflicht erst später, haben Sie ab dann vier Monate Zeit.',
       // StKB Art. 5 Abs. 2: «Liegt auch eine solche nicht vor, wird mit der Berechnung gewartet,
       // bis sie vorliegt.»
       'Es liegt noch keine rechtskräftige definitive Steuerveranlagung vor. Dann wartet das Amt mit der Berechnung, bis sie da ist.',
@@ -52,10 +54,10 @@ export default {
   // StKB Art. 15a Abs. 1: «Gegen Verfügungen über Prämienverbilligungen kann innert 30 Tagen nach
   // der Eröffnung beim Gesundheits- und Sozialdepartement schriftlich Einsprache geführt werden.»
   // Eine Antragsfrist für die Prüfung von Amtes wegen nennen Merkblatt und StKB nicht.
-  // StKB Art. 5a Abs. 5: «Eine erhöhte Prämienverbilligung nach Art. 5 Abs. 5 kann nur geleistet
+  // ⟨Aufgehoben ab 01.01.2027, Version 2479 vom 15.12.2026:⟩ StKB Art. 5a Abs. 5: «Eine erhöhte Prämienverbilligung nach Art. 5 Abs. 5 kann nur geleistet
   // werden, wenn der junge Erwachsene bis zum 31. März des Anspruchsjahres nachgewiesen hat, dass er
   // im Vorjahr zumindest mehrheitlich in Ausbildung war.» (Prüfbefund 09.11.2026, Blocker)
-  fristSatz: 'Eine Antragsfrist gibt es nicht. Für junge Erwachsene in Ausbildung kann aber eine Nachweisfrist gelten, siehe unten. Mit einer Verfügung nicht einverstanden? Dann gilt für die Einsprache eine kurze Frist; sie steht im Standeskommissionsbeschluss. Die Einsprache richten Sie schriftlich und begründet an das Gesundheits- und Sozialdepartement.',
+  fristSatz: 'Wer im Kanton wohnt, braucht keinen Antrag und hat darum keine Antragsfrist. Wer im Ausland wohnt, hat eine, siehe oben. Mit einer Verfügung nicht einverstanden? Dann gilt für die Einsprache eine kurze Frist; sie steht im Standeskommissionsbeschluss. Die Einsprache richten Sie schriftlich und begründet an das Gesundheits- und Sozialdepartement.',
   stelle: 'Gesundheitsamt Appenzell Innerrhoden',
   // StKB Art. 2 (Vollzug beim Gesundheits- und Sozialdepartement), Art. 10, Art. 11; Merkblatt
   // Ziff. 4: «im Verlaufe des Jahres rückwirkend für das gesamte Jahr … direkt der
@@ -91,7 +93,8 @@ export default {
     // Erwachsene bis zum 31. März des Anspruchsjahres nachgewiesen hat, dass er im Vorjahr zumindest
     // mehrheitlich in Ausbildung war. Die zuständige Amtsstelle informiert die jungen Erwachsenen
     // vorgängig über diese Obliegenheit.» Widerspruch FAQ ↔ StKB: Blocker der Prüfung 09.11.2026.
-    'Laut Gesundheitsamt wird die Ausbildung elektronisch abgefragt. Der Beschluss verlangt aber weiterhin einen Nachweis bis zu einem Stichtag im Frühling. Fragen Sie beim Gesundheitsamt nach, ob Sie selbst einen Nachweis einreichen müssen, besonders wenn für Sie keine Ausbildungszulage bezahlt wird.',
+    // ⟨28.12.2026⟩ Aufgelöst: Art. 5a Abs. 5 ist auf den 01.01.2027 aufgehoben (Version 2479).
+    'Laut Gesundheitsamt wird die Ausbildung elektronisch abgefragt. Einen Nachweis verlangt der Beschluss ab 2027 nicht mehr. Fragen Sie beim Gesundheitsamt nach, wenn für Sie keine Ausbildungszulage bezahlt wird.',
     // StKB Art. 6 Abs. 1: bei Quellensteuer das auf ein Jahr umgerechnete Einkommen abzüglich eines
     // Pauschalabzugs; bei nachträglicher ordentlicher Veranlagung gilt diese. Wie Quellenbesteuerte
     // erfasst werden (von Amtes wegen oder auf Antrag), sagen weder StKB noch Merkblatt noch Fragen und

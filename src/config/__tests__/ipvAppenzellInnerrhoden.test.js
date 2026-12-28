@@ -1,5 +1,5 @@
-import { describe, it, expect, beforeAll, vi } from 'vitest';
-import { IPV_AI, ipvAppenzellInnerrhodenRechnen, aiSelbstbehaltProzent, aiKinderabzug } from '../ipvAppenzellInnerrhoden.js';
+import { describe, it, expect, beforeAll, afterEach, vi } from 'vitest';
+import { IPV_AI, ipvAppenzellInnerrhodenRechnen, aiSelbstbehaltProzent, aiKinderabzug, IPV_AI_2027, IPV_AI_JAHRE, aiWerte } from '../ipvAppenzellInnerrhoden.js';
 import { calculateIPV, preloadPLZ, CANTONAL_IPV, IPV_MODULE } from '../cantonalData.js';
 
 // K31 — Prämienverbilligung Kanton Appenzell Innerrhoden 2026.
@@ -188,11 +188,31 @@ describe('K31 calculateIPV für AI (App-Angaben → Modell)', () => {
     expect(calculateIPV(person({ monthlyIncome: -10 }))).toMatchObject({ offen: 'einkommenNegativ' });
   });
 
-  it('ab 2027 keine Zahl mehr', () => {
-    vi.useFakeTimers(); vi.setSystemTime(new Date('2027-01-01T12:00:00'));
-    try {
+  describe('Jahreswechsel', () => {
+    afterEach(() => { vi.useRealTimers(); });
+    it('am 31.12.2026 mit den Werten 2026: 3 240', () => {
+      vi.useFakeTimers(); vi.setSystemTime(new Date('2026-12-31T12:00:00'));
+      expect(calculateIPV(person({ monthlyIncome: 20000 / 12 }))).toMatchObject({ belegt: true, jahr: 2026, annual: 3240, basisjahr: 2024 });
+    });
+    it('am 01.01.2027 das Merkblatt-Beispiel 2027 [5] über die App: 20 000 → 3 487, Basisjahr 2025', () => {
+      vi.useFakeTimers(); vi.setSystemTime(new Date('2027-01-01T12:00:00'));
+      expect(calculateIPV(person({ monthlyIncome: 20000 / 12 }))).toMatchObject({
+        belegt: true, jahr: 2027, annual: 3487, maxAnnual: 4887, basisjahr: 2025, noteKey: 'ipv.aiAutomatisch', noteParams: { jahr: 2027 },
+      });
+      // unter 12 000: Veranlagung des Vorjahres 2026 ([5] Ziff. 2)
+      expect(calculateIPV(person({ monthlyIncome: 500 }))).toMatchObject({ jahr: 2027, basisjahr: 2026 });
+    });
+    it('2027: Jahrgang 2001 erwachsen, 2002 nicht; Kinder 2009 und jünger [4]', () => {
+      vi.useFakeTimers(); vi.setSystemTime(new Date('2027-01-01T12:00:00'));
+      expect(calculateIPV(person({ dob: '2001-12-31' })).belegt).toBe(true);
+      expect(calculateIPV(person({ dob: '2002-01-01' }))).toMatchObject({ belegt: false, offen: 'alter' });
+      expect(calculateIPV(person({ children: [{ birthDate: '2009-01-01' }] })).belegt).toBe(true);
+      expect(calculateIPV(person({ children: [{ birthDate: '2008-12-31' }] }))).toMatchObject({ offen: 'haushalt' });
+    });
+    it('ab 2028 keine Zahl mehr', () => {
+      vi.useFakeTimers(); vi.setSystemTime(new Date('2028-01-01T12:00:00'));
       expect(calculateIPV(person({ monthlyIncome: 3000 }))).toMatchObject({ belegt: false, amount: null, offen: 'jahr' });
-    } finally { vi.useRealTimers(); }
+    });
   });
 });
 
@@ -205,5 +225,32 @@ describe('K31 calculateIPV für AI — vor dem Laden', () => {
       finanzen: { monthlyIncome: 3000 }, versicherungen: { kkPremium: 450 },
     });
     expect(r).toMatchObject({ belegt: false, amount: null, offen: 'laden' });
+  });
+});
+
+// ── Werte 2027 ──
+//   [4] StKB IPV GS 832.501, Version 2479 (Beschluss 15.12.2026, in Kraft ab 01.01.2027)
+//   [5] Gesundheitsamt AI, Merkblatt IPV 2027 (PDF 23.12.2026), Ziff. 3 — gelesen 28.12.2026
+describe('K31 AI 2027: Werte [4] und die amtlichen Beispiele [5] Ziff. 3.4', () => {
+  const rechnen = (personen, me) => ipvAppenzellInnerrhodenRechnen({ personen, me, werte: IPV_AI_2027 });
+  it('Richtprämien neu, alles Übrige wie 2026', () => {
+    expect(IPV_AI_2027).toEqual({ ...IPV_AI, jahr: 2027, richtpraemie: { e: 4887, j: 3668, k: 1108 } });
+    expect(IPV_AI_JAHRE).toEqual({ 2026: IPV_AI, 2027: IPV_AI_2027 });
+    expect(aiWerte(2027)).toBe(IPV_AI_2027);
+    expect(aiWerte(2028)).toBe(null);
+  });
+  it('Alleinstehend, 20 000: Selbstbehalt 1 400, IPV 3 487', () => {
+    expect(rechnen(['e'], 20000)).toMatchObject({ selbstbehaltBetrag: 1400, total: 3487 });
+  });
+  it('Eltern mit zwei Kindern, 60 000: 11 990 − 5 325 = 6 665, Erhöhung 540, total 7 205', () => {
+    expect(rechnen(['e', 'e', 'k', 'k'], 60000)).toMatchObject({ summe: 11990, selbstbehaltBetrag: 5325, basis: 6665, erhoehung: 540, total: 7205 });
+  });
+  it('junge erwachsene Person allein, 20 000: 3 668 − 1 400 = 2 268, keine Erhöhung', () => {
+    expect(rechnen(['ja'], 20000)).toMatchObject({ basis: 2268, erhoehung: 0, total: 2268 });
+  });
+  it('mit jungem Erwachsenen, 75 000: 15 658 − 8 062 = 7 596; Erhöhung 751 statt 750 im Merkblatt (Rundung, nicht gebaut)', () => {
+    const r = rechnen(['e', 'e', 'ja', 'k', 'k'], 75000);
+    expect(r).toMatchObject({ summe: 15658, selbstbehaltBetrag: 8062, basis: 7596 });
+    expect(Math.abs(r.erhoehung - 750)).toBeLessThanOrEqual(1);
   });
 });

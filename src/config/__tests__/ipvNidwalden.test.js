@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeAll, afterEach, vi } from 'vitest';
-import { IPV_NW, ipvNidwaldenRechnen } from '../ipvNidwalden.js';
+import { IPV_NW, IPV_NW_2027, IPV_NW_JAHRE, nwWerte, ipvNidwaldenRechnen } from '../ipvNidwalden.js';
 import { SAEULE_3A } from '../kantonsModell.js';
 import { calculateIPV, preloadPLZ, CANTONAL_IPV, IPV_MODULE } from '../cantonalData.js';
 import { ipvAbzug } from '../../data/ipvAbzug.js';
@@ -237,9 +237,49 @@ describe('K31 calculateIPV für NW (App-Angaben → Modell)', () => {
       expect(texte.some((x) => x.startsWith('ipv.nwFristNichtAbgezogen('))).toBe(true);
       expect(texte.some((x) => /LuFrist|luFrist/.test(x))).toBe(false);
     });
-    it('ab 2027 keine Zahl mehr', () => {
+    it('am 31.12.2026 noch mit den Werten 2026: 3 400, Basisjahr 2024', () => {
+      vi.useFakeTimers(); vi.setSystemTime(new Date('2026-12-31T12:00:00'));
+      expect(calculateIPV(person({ monthlyIncome: 20000 / 12 }))).toMatchObject({ belegt: true, jahr: 2026, annual: 3400, basisjahr: 2024 });
+    });
+    it('am 01.01.2027 mit den Werten 2027 [5]: 5 544 − 2 000 = 3 544, Basisjahr 2025, Frist läuft', () => {
       vi.useFakeTimers(); vi.setSystemTime(new Date('2027-01-01T12:00:00'));
+      expect(calculateIPV(person({ monthlyIncome: 20000 / 12, kkPremium: 500 }))).toMatchObject({
+        belegt: true, jahr: 2027, annual: 3544, maxAnnual: 5544, basisjahr: 2025,
+        noteKey: 'ipv.nwFristLaeuft', noteParams: { jahr: 2027, folgejahr: 2028 },
+      });
+    });
+    it('2027: Frist bis 30.04.2027; Jahrgang 2001 erwachsen, 2002 nicht; Kind «2009 und jünger»', () => {
+      vi.useFakeTimers(); vi.setSystemTime(new Date('2027-05-01T12:00:00'));
+      expect(calculateIPV(person({ monthlyIncome: 20000 / 12 }))).toMatchObject({ jahr: 2027, noteKey: 'ipv.nwFristVorbei', anmeldefristVorbei: true });
+      expect(calculateIPV(person({ dob: '2001-12-31' })).belegt).toBe(true);
+      expect(calculateIPV(person({ dob: '2002-01-01' }))).toMatchObject({ belegt: false, offen: 'ausbildung' });
+      expect(calculateIPV(person({ monthlyIncome: 70000 / 12, children: [{ birthDate: '2009-01-01' }] }))).toMatchObject({ annual: 1008 });
+      expect(calculateIPV(person({ children: [{ birthDate: '2008-12-31' }] }))).toMatchObject({ offen: 'haushalt' });
+    });
+    it('ab 2028 keine Zahl mehr', () => {
+      vi.useFakeTimers(); vi.setSystemTime(new Date('2028-01-01T12:00:00'));
       expect(calculateIPV(person({ monthlyIncome: 20000 / 12 }))).toMatchObject({ belegt: false, amount: null, offen: 'jahr' });
     });
+  });
+});
+
+// ── Werte 2027 ──
+// [5] NG 742.111, Version 1551 (Beschluss 07.12.2026, in Kraft ab 01.01.2027), gelesen 28.12.2026.
+describe('K31 NW 2027: Werte aus [5]', () => {
+  it('Richtprämien § 2 Abs. 2 (nicht die EL-Richtprämien 6 216 / 4 452 / 1 452), Selbstbehalt, Vermögen, Periode', () => {
+    expect(IPV_NW_2027).toMatchObject({ jahr: 2027, richtpraemie: { e: 5544, j: 3912, k: 1260 }, selbstbehalt: 0.10, vermoegenAnteil: 0.20, basisjahrAbstand: 2 });
+    expect(IPV_NW_2027.kind).toEqual({ anteil: 0.8, grenze: 100000 });
+    expect(IPV_NW_2027.mindestbetrag).toBe(100);
+  });
+  it('Auswahl nach Kalenderjahr, sonst null', () => {
+    expect(IPV_NW_JAHRE).toEqual({ 2026: IPV_NW, 2027: IPV_NW_2027 });
+    expect(nwWerte(2026)).toBe(IPV_NW);
+    expect(nwWerte(2027)).toBe(IPV_NW_2027);
+    expect(nwWerte(2028)).toBe(null);
+  });
+  it('Nullpunkt 55 440; die Vorgabe ohne `werte` bleibt 2026', () => {
+    expect(ipvNidwaldenRechnen({ sw: 55440, werte: IPV_NW_2027 })).toMatchObject({ total: 0, grund: 'ueberGrenze' });
+    expect(ipvNidwaldenRechnen({ sw: 50000, werte: IPV_NW_2027 }).total).toBeCloseTo(544, 9);
+    expect(ipvNidwaldenRechnen({ sw: 50000 }).total).toBeCloseTo(400, 9);
   });
 });

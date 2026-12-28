@@ -1,6 +1,7 @@
-import { describe, it, expect, beforeAll } from 'vitest';
-import { IPV_SG, ipvStGallenRechnen, sgBelastungsgrenze } from '../ipvStGallen.js';
+import { describe, it, expect, beforeAll, afterEach, vi } from 'vitest';
+import { IPV_SG, IPV_SG_2027, IPV_SG_JAHRE, sgWerte, ipvStGallenRechnen, sgBelastungsgrenze } from '../ipvStGallen.js';
 import { calculateIPV, preloadPLZ, CANTONAL_IPV } from '../cantonalData.js';
+import { allInsurerNrs, getInsurerPremium } from '../../data/praemienDetail.js';
 
 // K31 — Prämienverbilligung Kanton St.Gallen 2026.
 // Quellen (an der Quelle nachgeprüft 20.09.2026), Wortlaute in
@@ -274,5 +275,96 @@ describe('K31 SG durch die App (calculateIPV)', () => {
   it('der Vorbehalt nennt das Bezugsjahr und die Referenzprämie', () => {
     expect(calculateIPV(person()).vorbehaltKey).toBe('ipv.vorbehaltSG');
     expect(calculateIPV(person()).basisjahr).toBe(2024);
+  });
+});
+
+// ── Werte 2027 ──
+// Gelesen 28.12.2026:
+//   [4] Regierungsbeschluss 2027 sGS 331.538 vom 8.12.2026 (nGS 2026-080) — Art. 2, 3
+//   [5] Verordnung sGS 331.111, Fassung ab 1.1.2027 — Art. 18a, 18b
+//   [6] SVA St.Gallen, Merkblatt IPV 2027 (Form. 4100 01.27) — Ziff. 4.1, 6
+describe('K31 SG 2027: Werte aus [4] und [6]', () => {
+  it('Referenzprämien [6] Ziff. 4.1, wörtlich', () => {
+    expect(IPV_SG_2027.jahr).toBe(2027);
+    expect(IPV_SG_2027.referenz).toEqual({
+      erwachsen: { 1: 6726.00, 2: 6118.80, 3: 5856.00 },
+      jungeErwachsene: { 1: 4538.40, 2: 4428.00, 3: 4218.00 },
+      kind: { 1: 1479.60, 2: 1346.40, 3: 1288.80 },
+    });
+  });
+  it('🛑 zweite Quelle: jede Referenzprämie ist die günstigste BAG-Standardprämie 2027 × 12 ([5] Art. 18a Abs. 3)', () => {
+    const tag = new Date(2027, 0, 1);
+    const guenstigste = (region, klasse, franchise) => Math.min(...allInsurerNrs(tag)
+      .map((nr) => getInsurerPremium(nr, 'SG', region, klasse, franchise, true, tag)).filter((x) => x > 0));
+    for (const region of [1, 2, 3]) {
+      expect(guenstigste(region, 'erwachsen', 300) * 12).toBeCloseTo(IPV_SG_2027.referenz.erwachsen[region], 6);
+      expect(guenstigste(region, 'jung', 300) * 12).toBeCloseTo(IPV_SG_2027.referenz.jungeErwachsene[region], 6);
+      expect(guenstigste(region, 'kind', 0) * 12).toBeCloseTo(IPV_SG_2027.referenz.kind[region], 6);
+    }
+  });
+  it('Belastungsgrenzen [4] Art. 2 Abs. 1 und 3: 15,04 % und 13,84 %, Sockel und Zuwachs wie 2026', () => {
+    expect(IPV_SG_2027.belastung.alleinOhneKinder).toEqual({ satz: 15.04, sockel: 18700, zuwachs: 0.0002 });
+    expect(IPV_SG_2027.belastung.alleinMitKindern).toEqual({
+      satz: 13.84, sockel: 18700, sockelJungeErwachsene: 9350, sockelKind: 5610,
+      zuwachs: 0.0002, zuwachsJungeErwachsene: 0.00005, zuwachsKind: 0.00003, zuwachsMax: 0.0003,
+    });
+    expect(sgBelastungsgrenze({ me: 25310, kinderZahl: 1, werte: IPV_SG_2027 })).toBeCloseTo(13.84 + 1000 * 0.00023, 9);
+  });
+  it('Obergrenzen [4] Art. 3 Abs. 1 Bst. a–f', () => {
+    expect(IPV_SG_2027.obergrenzeGarantieAllein).toEqual([42700, 67200, 67200, 72200, 77200, 82200]);
+    expect(ipvStGallenRechnen({ region: 1, personen: ['e', 'k'], me: 67200, werte: IPV_SG_2027 }).garantieGilt).toBe(true);
+    expect(ipvStGallenRechnen({ region: 1, personen: ['e', 'k'], me: 67201, werte: IPV_SG_2027 }).garantieGilt).toBe(false);
+  });
+  it('unverändert nach [5]: Vermögen, Kinderabzug, Minimalgarantie, Mindestbetrag, Basisjahr', () => {
+    for (const k of ['basisjahrAbstand', 'minimalgarantie', 'vermoegenAnteil', 'vermoegen', 'kinderabzug', 'mindestbetrag']) {
+      expect(IPV_SG_2027[k], k).toEqual(IPV_SG[k]);
+    }
+  });
+  it('⚠️ das Merkblatt-Beispiel [6] Ziff. 6 verrechnet sich: 15,04 % von 10 000 sind 1 504, nicht 1 540', () => {
+    // Die App folgt dem Beschluss [4] («15,04 Prozent»): 6 726 − 1 504 = 5 222, nicht 5 186.
+    const r = ipvStGallenRechnen({ region: 1, personen: ['e'], me: 10000, werte: IPV_SG_2027 });
+    expect(r.eigenanteil).toBeCloseTo(1504, 6);
+    expect(r.total).toBeCloseTo(5222, 6);
+  });
+  it('Auswahl nach Kalenderjahr, sonst null', () => {
+    expect(IPV_SG_JAHRE).toEqual({ 2026: IPV_SG, 2027: IPV_SG_2027 });
+    expect(sgWerte(2026)).toBe(IPV_SG);
+    expect(sgWerte(2027)).toBe(IPV_SG_2027);
+    expect(sgWerte(2028)).toBe(null);
+  });
+});
+
+describe('K31 SG: der Jahreswechsel durch die App', () => {
+  beforeAll(async () => {
+    preloadPLZ();
+    await import('../../data/plzGemeinde.js');
+    await import('../ipvStGallen.js');
+    await new Promise((r) => setTimeout(r, 0));
+  });
+  afterEach(() => { vi.useRealTimers(); });
+  const person = (plz = '9000', city = 'St.Gallen', children = []) => ({
+    basis: { canton: 'SG', dateOfBirth: '1980-05-01', maritalStatus: 'single', household: { adults: 1, children } },
+    finanzen: { monthlyIncome: 2000 }, wohnen: { postalCode: plz, city }, versicherungen: {},
+  });
+  it('am 31.12.2026 mit den Werten 2026: 3 113', () => {
+    vi.useFakeTimers(); vi.setSystemTime(new Date('2026-12-31T12:00:00'));
+    expect(calculateIPV(person())).toMatchObject({ belegt: true, jahr: 2026, annual: 3113, basisjahr: 2024 });
+  });
+  it('am 01.01.2027 mit den Werten 2027: 6 726 − 16,10 % × 24 000 = 2 862, Frist läuft', () => {
+    vi.useFakeTimers(); vi.setSystemTime(new Date('2027-01-01T12:00:00'));
+    expect(calculateIPV(person())).toMatchObject({
+      belegt: true, jahr: 2027, annual: 2862, maxAnnual: 6726, basisjahr: 2025, noteKey: 'ipv.sgFristLaeuft', noteParams: { jahr: 2027, folgejahr: 2028 },
+    });
+  });
+  it('01.01.2027 mit einem Kind (5 Jahre): me 20 000, 13,84 % — 8 205.60 − 2 768 = 5 437.60', () => {
+    vi.useFakeTimers(); vi.setSystemTime(new Date('2027-01-01T12:00:00'));
+    // Anteile 4 457.12 / 980.48; das Kind hebt die Minimalgarantie auf 80 % × 1 479.60 = 1 183.68 → 5 640.80
+    expect(calculateIPV(person('9000', 'St.Gallen', [{ birthDate: '2021-06-01' }]))).toMatchObject({ jahr: 2027, annual: 5641 });
+  });
+  it('ab 01.04.2027 der Hinweis auf das Folgejahr; ab 2028 keine Zahl', () => {
+    vi.useFakeTimers(); vi.setSystemTime(new Date('2027-04-01T12:00:00'));
+    expect(calculateIPV(person())).toMatchObject({ jahr: 2027, noteKey: 'ipv.sgFristFolgejahr' });
+    vi.setSystemTime(new Date('2028-01-01T12:00:00'));
+    expect(calculateIPV(person())).toMatchObject({ belegt: false, amount: null, offen: 'jahr' });
   });
 });

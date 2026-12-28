@@ -100,11 +100,15 @@ describe('K31 IPV-Rechner, Kanton Appenzell Ausserrhoden', () => {
     const de = TEXTE.de.ipv;
     expect(de.vorbehaltAR).toMatch(/eher höher/);
     expect(de.arKeinAnspruch).toMatch(/Antrag lohnt sich/);
+    // Der Prozentsatz ändert sich jährlich: nie fest im Text, in keiner Sprache.
+    for (const l of ['de', 'fr', 'it', 'en', 'rm']) expect(TEXTE[l].ipv.arKeinAnspruch, l).toContain('{prozent}');
     expect(de.offenGrund.praemieFranchise).toMatch(/mindestens so hoch wie die erfasste Prämie/);
     // ⟨26.10.2026⟩ Zwei Auswege: 0 eintragen oder «Trifft nicht zu» bei der Pensionskasse.
     expect(de.offenGrund.saeule2Unbekannt).toMatch(/0 eintragen/);
     expect(de.offenGrund.saeule2Unbekannt).toMatch(/«Trifft nicht zu»/);
-    expect(de.arFristLaeuft).toMatch(/AHV-Zweigstelle der Wohngemeinde/);
+    // Seit dem Antragsformular 2027 «bei uns einreichen» — bei der SOVAR, nicht mehr bei der Gemeinde (28.12.2026).
+    expect(de.arFristLaeuft).toMatch(/direkt bei den Sozialversicherungen Appenzell Ausserrhoden \(SOVAR\)/);
+    expect(de.arFristLaeuft).not.toMatch(/Zweigstelle/);
   }, 30000);
 
   it('Paare und Kinder ohne Alter: Orientierung mit Grund statt Zahl', () => {
