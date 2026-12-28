@@ -8,6 +8,7 @@ import { calculateSozialhilfe, calculateIPV, checkELEligibility } from './config
 import { steuernFuerProfil, steuerEingabenAusDaten, KANTONAL_DATA_VERSION } from './data/kantonaleSteuerdaten.js';
 import { text, weight, radius, leading, space } from './config/tokens.js';
 import { openPrintWindow, inDays } from './utils/helpers.js';
+import { useVorlaeufig } from './hooks/vorlaeufigContext.js';
 
 // Seit 27.10.2026 (F7-S2) keine eigene Seite mehr, sondern eine Auswahl in «Unterlagen drucken»
 // (UnterlagenDrucken.jsx): dort stehen Brotkrume und Seitentitel, hier ein Abschnittstitel.
@@ -15,6 +16,7 @@ import { openPrintWindow, inDays } from './utils/helpers.js';
 export const BehoerdenDossier = ({ palette, t, data, chapters }) => {
   // Export-Vorschau (K3): null | 'druck' | 'json' — erst zeigen, was rausgeht, dann erstellen.
   const [vorschau, setVorschau] = useState(null);
+  const vorlaeufig = useVorlaeufig(); // Beispiel oder Probe: die echten Haken gehören nicht ins Dossier
 
   const sozialhilfe = calculateSozialhilfe(data);
   const ipv = calculateIPV(data);
@@ -48,11 +50,11 @@ export const BehoerdenDossier = ({ palette, t, data, chapters }) => {
     } : null,
   };
 
-  const preview = getBehoerdenDossierPreview(data, chapters, t, calculations);
+  const preview = getBehoerdenDossierPreview(data, chapters, t, calculations, vorlaeufig);
   const hasSections = preview.sections.length > 0;
 
   const handlePrint = () => {
-    const html = generateBehoerdenDossier(data, chapters, t, calculations);
+    const html = generateBehoerdenDossier(data, chapters, t, calculations, vorlaeufig);
     openPrintWindow(html);
   };
 

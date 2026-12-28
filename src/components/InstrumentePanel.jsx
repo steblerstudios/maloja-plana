@@ -7,6 +7,7 @@ import { ReserveTank } from './ReserveTank.jsx';
 import { wohnkostenRechnung, DrittelHaus, wohnkostenSatzKey, Vergleichshaus, lageZurRegion, mietVorbehalte } from '../bereiche/wohnen/wohnen.js';
 import { Gemeindehaus } from '../bereiche/behoerden/behoerden.js';
 import { Kalenderblatt } from './Kalenderblatt.jsx';
+import { useVorlaeufig } from '../hooks/vorlaeufigContext.js';
 import { GAENGE, gangErledigt, gespeicherteHaken } from '../utils/behoerdenGaenge.js';
 import { bereitschaft, lagenStand, franchiseStand, FranchiseThermometer, HerzPuls } from '../bereiche/notfall/notfall.js';
 import { lohnLage, LohnKlein, lohnLageWert } from './LohnEinordnung.jsx';
@@ -261,6 +262,7 @@ export const InstrumentePanel = ({ palette, t, data, onNavigate, eingebettet = f
   const lang = useContext(I18nContext)?.lang || 'de';
   const blattLocale = { de: 'de-CH', fr: 'fr-CH', it: 'it-CH', en: 'en-GB', rm: 'de-CH' }[lang] || 'de-CH';
   // Behörden (10.11.2026): dieselben Regeln wie das Kapitel (BehoerdenInstrument, utils/behoerdenGaenge.js).
+  const vorlaeufig = useVorlaeufig();
   const bh = data?.behoerden || {};
   const fristIso = bh.taxFilingDeadline ? String(bh.taxFilingDeadline).slice(0, 10) : null;
   const fristVorbei = !!fristIso && steuerfristVorbei(bh, heute);
@@ -270,7 +272,7 @@ export const InstrumentePanel = ({ palette, t, data, onNavigate, eingebettet = f
   const wechselAb = wechsel.zeigen ? fristAbstand(wechsel.iso, (jetzt || new Date()).getTime()) : null;
   // Zahl nur, wenn die Frist noch kommt oder verpasst ist und noch etwas offen sein kann — eine erledigte alte Frist ist Geschichte.
   const fristZeigen = fristAb && (!fristAb.vorbei || fristVorbei);
-  const erledigteGaenge = GAENGE.filter((g) => gangErledigt(g.id, gespeicherteHaken(), bh)).length;
+  const erledigteGaenge = GAENGE.filter((g) => gangErledigt(g.id, gespeicherteHaken(vorlaeufig), bh)).length;
   const gaengeBegonnen = Object.keys(bh).length > 0;
 
   // Gesundheit (10.11.2026): Bereitschaft wie das Kapitel Notfall, Franchise-Stand wie die KVG-Seite (Reiter Franchise).
