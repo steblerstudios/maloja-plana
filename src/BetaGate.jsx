@@ -40,6 +40,8 @@ const ERKLAERSEITEN = [
   ['/ergaenzungsleistungen/', 'Ergänzungs­leistungen', 'seite:ergaenzungsleistungen'],
   ['/arbeitslosigkeit/', 'Arbeitslosigkeit', 'seite:alv'],
   ['/ahv-pensionierung/', 'AHV und Pensionierung', 'seite:vorsorge'],
+  // 08.12.2026: Hintergrundseite, nur Deutsch (scripts/seiten/umziehen.mjs).
+  ['/umziehen/', 'Umziehen', 'seite:umzug'],
   ['/familie/', 'Kinder und Geld', 'seite:eo'],
   // 07.12.2026: Hintergrundseite, nur Deutsch (scripts/seiten/vorsorgeauftrag.mjs).
   ['/vorsorgeauftrag/', 'Vorsorgeauftrag und Patienten\u00ADverfügung', 'seite:vorsorgeauftrag'],
