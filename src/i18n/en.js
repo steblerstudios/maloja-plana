@@ -6084,10 +6084,12 @@ export default {
     leer: 'No automatic backup yet. The first one is made the next time you open Maloja, once you have entered some details.',
     fehlerLesen: 'The automatic backups could not be read on this device. Your current data is not affected.',
     zurueckholen: 'Restore',
-    rueckfrage: 'This backup will replace your current data. Restore it?',
+    zurueckholenVom: 'Restore: backup from {datum}',
+    rueckfrage: 'The backup from {datum} will replace your current data. Your current data is first added to this list as its own entry. Restore it?',
     ja: 'Yes, restore',
     erfolg: 'Backup restored. The page will reload.',
     fehlerZurueck: 'Restoring did not work. Please try again, or import a backup file.',
+    fehlerVorher: 'Your current data could not be backed up first; storage may be full. Nothing was replaced. Download a backup file first, then free up space on the device.',
   },
 
   // E10 (16.09.2026): encrypted backup as the default, passphrase at least 12 characters.

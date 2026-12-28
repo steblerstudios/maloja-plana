@@ -15,6 +15,8 @@ kommt der Changelog immer mit, nie doppelt.*
 - **Sozialhilfe: Grundbedarf je Kanton.** Die App rechnete überall mit der SKOS-Empfehlung und lag damit in BE, SO und FR zu hoch, in VD und GE zu tief.
   Jetzt gilt der Betrag des Kantons mit Datum (z. B. BS ab 1.3.2027), Werte 2027 schalten von selbst um. Wo kein amtlicher Beleg vorliegt,
   steht es dabei. Belege: `docs/sources/sozialhilfe-grundbedarf-kantone-2027.md`.
+- **Automatische Sicherung zurückholen ist umkehrbar.** Vorher kommt der jetzige Stand samt Dokumenten als eigener Eintrag in die Liste;
+  gelingt das nicht, wird nichts ersetzt. Die Rückfrage nennt Datum und Uhrzeit, jeder Knopf «Zurückholen» hat das Datum im Namen.
 
 ---
 

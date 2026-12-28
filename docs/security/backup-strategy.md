@@ -52,7 +52,8 @@ Bis zum 16.09.2026 stand hier: «Manuelles Backup · JSON (AES-256-verschlüssel
 - Vor dem Schreiben prüft die App den Aufbau der Datei und fragt nach einer Bestätigung; passt der Aufbau nicht, wird nichts geschrieben (`ZipExport.jsx` Z. 169–200; `backupCrypto.js` Z. 286–294)
 - Die App legt vorher Sicherheitskopien `or5_*_prerestore` an (`backupCrypto.js` Z. 216–227); sie werden nicht automatisch gelöscht
 - Restore überschreibt die bestehenden lokalen Daten, soweit die Datei sie enthält (`backupCrypto.js` Z. 234–276)
-- Für die automatischen Schnappschüsse gibt es heute keine Wiederherstellung in der Oberfläche: `restoreBackup` in `src/utils/autoBackup.js` hat ausserhalb der Datei keinen Aufrufer
+- Automatische Schnappschüsse holt die nutzende Person auf der Seite «Sicherung» unter «Automatische Sicherungen» zurück (`src/components/AutoSicherungen.jsx`; die Rückfrage nennt Datum und Uhrzeit). Der Weg ist umkehrbar: Zuerst kommt der jetzige Stand samt Dokumenten als eigener Eintrag in dieselbe Liste; gelingt das nicht, etwa bei vollem Speicher, wird nichts ersetzt. Es bleiben höchstens 5 Einträge, die gewählte Sicherung und die neue Kopie werden beim Aufräumen nie gelöscht (`restoreBackup` in `src/utils/autoBackup.js`; Test `src/utils/__tests__/autoBackupUmkehrbar.test.js`). Für den Datei-Import gilt das nicht: dort bleibt es bei den `or5_*_prerestore`-Kopien, die keine Stelle der App zurückliest
+- Bis zum 28.12.2026 stand hier, für die automatischen Schnappschüsse gebe es keine Wiederherstellung in der Oberfläche
 
 ---
 

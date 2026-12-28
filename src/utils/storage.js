@@ -128,6 +128,10 @@ const getDB = async () => {
 };
 
 export const idb = {
+  // Wirft, wenn sich die Datenbank nicht öffnen lässt. get und getAllKeys melden das nur als
+  // «nichts da» — wer beides unterscheiden muss (autoBackup.js), fragt hier.
+  oeffnen: async () => { await getDB(); },
+
   save: async (id, file, metadata = {}) => {
     try {
       const db = await getDB();

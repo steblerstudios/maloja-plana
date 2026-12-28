@@ -6054,10 +6054,12 @@ export default {
     leer: 'Ancora nessun backup automatico. Il primo viene creato alla prossima apertura di Maloja, non appena sono stati inseriti dei dati.',
     fehlerLesen: { sie: 'Non è stato possibile leggere i backup automatici su questo dispositivo. I Suoi dati attuali non ne sono toccati.', du: 'Non è stato possibile leggere i backup automatici su questo dispositivo. I tuoi dati attuali non ne sono toccati.' },
     zurueckholen: 'Ripristina',
-    rueckfrage: { sie: 'Questo backup sostituirà i Suoi dati attuali. Ripristinarlo?', du: 'Questo backup sostituirà i tuoi dati attuali. Ripristinarlo?' },
+    zurueckholenVom: 'Ripristina: backup del {datum}',
+    rueckfrage: { sie: 'Il backup del {datum} sostituirà i Suoi dati attuali. Prima, il Suo stato attuale viene aggiunto a questo elenco come voce a sé. Ripristinarlo?', du: 'Il backup del {datum} sostituirà i tuoi dati attuali. Prima, il tuo stato attuale viene aggiunto a questo elenco come voce a sé. Ripristinarlo?' },
     ja: 'Sì, ripristina',
     erfolg: 'Backup ripristinato. La pagina verrà ricaricata.',
     fehlerZurueck: { sie: 'Il ripristino non è riuscito. Riprovi, oppure importi un file di backup.', du: 'Il ripristino non è riuscito. Riprova, oppure importa un file di backup.' },
+    fehlerVorher: { sie: 'Non è stato possibile salvare prima il Suo stato attuale, forse la memoria è piena. Perciò non è stato sostituito nulla. Scarichi prima un file di backup, poi liberi spazio sul dispositivo.', du: 'Non è stato possibile salvare prima il tuo stato attuale, forse la memoria è piena. Perciò non è stato sostituito nulla. Scarica prima un file di backup, poi libera spazio sul dispositivo.' },
   },
 
   // E10 (16.09.2026): backup cifrato come impostazione predefinita, password di almeno 12 caratteri.
