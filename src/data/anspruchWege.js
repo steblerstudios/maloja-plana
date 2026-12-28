@@ -97,12 +97,17 @@ export function ipvAnzeige(probe) {
 // nächste Lücke zu finden; ein Betrag daraus verlässt diese Funktion nie.
 // Grenze: für eine fehlende PLZ wird nichts angenommen. Eine Prämie, die erst danach gefragt wird (z. B. ZH, BE),
 // steht darum erst da, wenn die PLZ erfasst ist.
-//   → { key, felder? }, felder: 'geburtsdatum' | 'praemie' | 'plz'
+// Fehlt nur die Prämie und kommt auch mit einer sehr hohen nichts heraus, steht das Nein fest: die Prämie deckelt
+// den Betrag nur, sie erhöht ihn nie (über alle Kantone geprüft: anspruchDreiPunkte.test.js). Dann wird sie nicht
+// verlangt. Bei angenommenem Geburtsdatum gilt das nicht — junge Erwachsene rechnen anders.
+// Eine Verfügung mit Betrag geht vor: der Betrag steht schon da, ein Satz «kein Anspruch» wäre daneben falsch.
+//   → { key, felder? }, felder: 'geburtsdatum' | 'praemie' | 'plz'; key null = kein Satz
 export function satzOhneWeg(probe) {
   const keiner = { key: 'wasStehtMirZu.ergebnisKeiner' };
   try {
     const art = ipvAnzeige(probe).art;
     if (art === 'laden') return { key: 'common.loading' };
+    if (art === 'verfuegung') return { key: null };
     if (art !== 'offen') return keiner;
     const felder = [];
     let p = probe;
@@ -113,21 +118,25 @@ export function satzOhneWeg(probe) {
         p = { ...p, basis: { ...p.basis, dateOfBirth: (new Date().getFullYear() - 40) + '-01-01' } };
       } else if (offen === 'praemie' && !felder.includes('praemie')) {
         felder.push('praemie');
-        p = { ...p, versicherungen: { ...p.versicherungen, kkPremium: 400 } };
+        p = { ...p, versicherungen: { ...p.versicherungen, kkPremium: 5000 } };
       } else {
         if (offen === 'region' && !/^\d{4}$/.test(String(p.wohnen?.postalCode || '').trim())) felder.push('plz');
         break;
       }
     }
+    if (felder.join() === 'praemie') {
+      const mitPraemie = calculateIPV(p);
+      if (mitPraemie.belegt && !mitPraemie.eligible && !mitPraemie.anspruchMoeglich) return keiner;
+    }
     return felder.length ? { key: 'wasStehtMirZu.ergebnisAngabenFehlen', felder } : { key: 'wasStehtMirZu.ergebnisOffen' };
   } catch { return keiner; }
 }
 
-// Derselbe Satz als Text, für beide Orte (Lebenssituationen.jsx, Schnellcheck.jsx). `ergaenzen`: es fehlen Angaben,
+// Derselbe Satz als Text, für alle drei Orte (Lebenssituationen.jsx, Schnellcheck.jsx, AnspruchCheck.jsx). `ergaenzen`: es fehlen Angaben,
 // die der Prämien-Rechner abfragt — dann steht darunter der Link dorthin.
 export function textOhneWeg(probe, t) {
   const { key, felder = [] } = satzOhneWeg(probe);
-  return { text: t(key, { angaben: felder.map((f) => t('wasStehtMirZu.angabe.' + f)).join(', ') }), ergaenzen: felder.length > 0 };
+  return { text: key && t(key, { angaben: felder.map((f) => t('wasStehtMirZu.angabe.' + f)).join(', ') }), ergaenzen: felder.length > 0 };
 }
 
 // Sozialhilfe-Pegel: braucht Kanton, Einkommen und Miete, sonst wäre der Bedarf unvollständig.
