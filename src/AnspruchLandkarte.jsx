@@ -1,4 +1,5 @@
 import React from 'react';
+import { nurMitZeiger } from './utils/zeiger.js';
 import { ExternerLink } from './components/ExternerLink.jsx';
 import { ANSPRUCH_GRUPPEN } from './data/anspruchLandkarte.js';
 import { text, weight, leading, space, radius, duration, ease } from './config/tokens.js';
@@ -30,7 +31,7 @@ export const LandkarteGruppen = ({ palette, t, onNavigate, ohne = [], mitFuss = 
       transition: `border-color ${duration.normal}ms ${ease}`,
     };
     const hover = {
-      onMouseEnter: (e) => { e.currentTarget.style.borderColor = palette.sage + '55'; },
+      onMouseEnter: nurMitZeiger((e) => { e.currentTarget.style.borderColor = palette.sage + '55'; }),
       onMouseLeave: (e) => { e.currentTarget.style.borderColor = palette.border + '44'; },
     };
     const inner = [

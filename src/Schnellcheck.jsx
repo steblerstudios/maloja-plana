@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { nurMitZeiger } from './utils/zeiger.js';
 import { einnahmenErfasst } from './utils/unterstuetzungseinheit.js';
 import { PageTitle } from './components/Heading.jsx';
 import { calculateSozialhilfe, getCantonName, getHouseholdInfo, ladeIPVModelle } from './config/cantonalData.js';
@@ -196,7 +197,7 @@ export const Schnellcheck = ({ palette, t, data, onNavigate, onProbeChange }) =>
       background: 'transparent', color: palette.text,
       border: '1px solid ' + palette.border, borderRadius: radius.md + 'px',
     },
-    onMouseEnter: (e) => { e.currentTarget.style.background = palette.up; },
+    onMouseEnter: nurMitZeiger((e) => { e.currentTarget.style.background = palette.up; }),
     onMouseLeave: (e) => { e.currentTarget.style.background = 'transparent'; },
   },
     React.createElement('span', { style: { width: '10px', height: '10px', borderRadius: '50%', background: b.color, flexShrink: 0 }, 'aria-hidden': true }),

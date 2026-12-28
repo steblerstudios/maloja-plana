@@ -1,4 +1,5 @@
 import React from 'react';
+import { nurMitZeiger } from '../utils/zeiger.js';
 import { einnahmenErfasst } from '../utils/unterstuetzungseinheit.js';
 import Icons from '../IconKern.jsx';
 import { hatAusweisFNS, sozHinweisSchluessel } from '../data/ausweis.js';
@@ -159,7 +160,7 @@ export const QuickCheck = ({ palette, t, onNavigate, data }) => {
         border: 'none', borderTop: '1px solid ' + palette.border + '55', borderRadius: 0,
         transition: `background ${duration.normal}ms ${ease}`,
       },
-      onMouseEnter: (e) => { e.currentTarget.style.background = palette.up; },
+      onMouseEnter: nurMitZeiger((e) => { e.currentTarget.style.background = palette.up; }),
       onMouseLeave: (e) => { e.currentTarget.style.background = 'transparent'; },
     },
       React.createElement('div', { style: { width: '20px', height: '20px', flexShrink: 0, color: f ? (palette.sageDeep || palette.sage) : palette.mid } }, IconFn ? IconFn() : null),

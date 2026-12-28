@@ -87,6 +87,9 @@ const MODAL = [
 // bände den Fokus an etwas, das der Mensch gar nicht betreten hat.
 const KEIN_DIALOG = {
   'GlossarBegriff.jsx': 'Sprechblase (role="tooltip"), nicht modal — die Seite dahinter bleibt bedienbar',
+  // 30.11.2026: am Handy öffnet das Glossar dieses Blatt. Dialog-Rolle mit aria-modal="false",
+  // wie das Vorbild tcm-kompass: Fokus hinein und zurück, Escape, Zurück-Taste, aber keine Falle.
+  'components/Blatt.jsx': 'Blatt von unten, nicht modal (aria-modal="false") — Fokus hinein und zurück, keine Falle',
   'AutoSaveStatus.jsx': 'aria-live-Meldung, nimmt nie Fokus',
   'main.jsx': 'Erfassen-Fächer: Auswahl am Knopf, der geöffnet bleibt — Escape schliesst ihn, gefangen wird nichts',
 };

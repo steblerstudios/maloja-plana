@@ -1,0 +1,430 @@
+<title>Maloja-Landkarte</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Hanken+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: ein ruhiges Blatt. Oben ein Bild der ganzen Ordnung, darunter je Bereich eine Zeile mit zwei Hälften:
+   links «Die Schweiz verstehen» (öffentlich), rechts «Die App» (eigene Angaben). Auf dem Handy untereinander. */
+:root {
+  --bg: #F3F2EE; --blatt: #FBFAF7; --fg: #23272B; --leise: #5E6469; --linie: #DAD7D0;
+  --gold: #8A6A1F; --gold-flaeche: #F1E7CF; --himmel: #3F6688; --himmel-flaeche: #E3ECF3; --neu: #6B4F8A; --neu-flaeche: #ECE5F3;
+  --f-titel: 'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --f-text: 'Atkinson Hyperlegible', 'Helvetica Neue', Arial, sans-serif;
+  --f-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #16191C; --blatt: #1E2226; --fg: #E6E3DC; --leise: #A3A8AC; --linie: #343A40;
+  --gold: #D8B66A; --gold-flaeche: #2E2A1F; --himmel: #9DBFDC; --himmel-flaeche: #1F2B36; --neu: #C2A8E0; --neu-flaeche: #2A2333; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #16191C; --blatt: #1E2226; --fg: #E6E3DC; --leise: #A3A8AC; --linie: #343A40;
+  --gold: #D8B66A; --gold-flaeche: #2E2A1F; --himmel: #9DBFDC; --himmel-flaeche: #1F2B36; --neu: #C2A8E0; --neu-flaeche: #2A2333; color-scheme: dark; }
+
+body { background: var(--bg); color: var(--fg); font-family: var(--f-text); font-size: 16px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.huelle { max-width: 1120px; margin: 0 auto; padding-block: 40px 64px; display: grid; gap: 52px; }
+h1, h2, h3, h4 { font-family: var(--f-titel); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: clamp(30px, 5vw, 44px); font-weight: 700; }
+h2 { font-size: 26px; font-weight: 700; }
+h3 { font-size: 19px; font-weight: 700; }
+h4 { font: 600 12px var(--f-titel); letter-spacing: 0.07em; text-transform: uppercase; color: var(--leise); }
+p { margin: 0; max-width: 70ch; }
+.leise { color: var(--leise); }
+.klein { font-size: 14px; }
+code { font-family: var(--f-mono); font-size: 13px; }
+section { display: grid; gap: 18px; }
+.augenbraue { font: 600 13px var(--f-titel); letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); }
+
+.zahlen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--linie); border: 1px solid var(--linie); border-radius: 10px; overflow: hidden; }
+@media (max-width: 640px) { .zahlen { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.zahl { background: var(--blatt); padding: 14px 18px; display: grid; gap: 2px; }
+.zahl b { font: 700 30px var(--f-titel); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.zahl span { font-size: 14px; color: var(--leise); }
+
+.bild { background: var(--blatt); border: 1px solid var(--linie); border-radius: 12px; padding: 14px; overflow-x: auto; }
+.bild svg { display: block; width: 100%; min-width: 640px; height: auto; }
+.bild svg text { font-family: var(--f-text); fill: var(--fg); }
+.bild svg .t-leise { fill: var(--leise); font-size: 12px; }
+.bild svg .t-titel { font-family: var(--f-titel); font-weight: 700; }
+.bild svg .kasten { fill: var(--bg); stroke: var(--linie); stroke-width: 1.2; }
+.bild svg .kasten-gold { fill: var(--gold-flaeche); stroke: var(--gold); stroke-width: 1.4; }
+.bild svg .kasten-himmel { fill: var(--himmel-flaeche); stroke: var(--himmel); stroke-width: 1.4; }
+.bild svg .pfeil { stroke: var(--leise); stroke-width: 1.4; fill: none; }
+.bild svg .spiegel { stroke: var(--leise); stroke-width: 1; stroke-dasharray: 3 4; fill: none; }
+.bild svg .spitze { fill: var(--leise); }
+
+.legende { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: var(--leise); align-items: center; }
+.art { display: inline-flex; align-items: center; gap: 7px; }
+.zeichen { width: 10px; height: 10px; flex: none; display: inline-block; background: var(--farbe, var(--leise)); }
+.zeichen.ablauf { border-radius: 50%; }
+.zeichen.werkzeug { transform: rotate(45deg) scale(0.85); }
+.zeichen.seite { border-radius: 2px; background: transparent; border: 2px solid var(--farbe, var(--leise)); }
+.zeichen.instrument { border-radius: 2px 2px 6px 6px; }
+.zeichen.web { border-radius: 2px; background: var(--himmel); }
+.zeichen.karte { border-radius: 50% 50% 50% 0; background: var(--himmel); transform: rotate(-45deg) scale(0.9); }
+.marke { font: 700 11px var(--f-titel); border-radius: 4px; padding: 1px 6px; white-space: nowrap; }
+.marke.neu { color: var(--neu); background: var(--neu-flaeche); }
+.marke.app { color: var(--gold); background: var(--gold-flaeche); }
+
+.kopfzeile { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 8px; }
+.kopfzeile div { font: 700 14px var(--f-titel); padding: 8px 14px; border-radius: 8px; }
+.kopfzeile .links { background: var(--himmel-flaeche); color: var(--himmel); }
+.kopfzeile .rechts { background: var(--gold-flaeche); color: var(--gold); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+
+.bereich { background: var(--blatt); border: 1px solid var(--linie); border-radius: 12px; overflow: hidden; }
+.bereich-kopf { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding: 14px 18px; border-left: 6px solid var(--farbe, var(--linie)); border-bottom: 1px solid var(--linie); }
+.bereich-kopf .unter { font-size: 14px; color: var(--leise); }
+.haelften { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.haelfte { padding: 14px 18px 16px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.haelfte + .haelfte { border-left: 1px solid var(--linie); }
+@media (max-width: 760px) {
+  .haelften, .kopfzeile { grid-template-columns: minmax(0, 1fr); }
+  .kopfzeile { position: static; }
+  .haelfte + .haelfte { border-left: 0; border-top: 1px solid var(--linie); }
+}
+.haelfte-titel { display: none; font: 700 13px var(--f-titel); }
+@media (max-width: 760px) { .haelfte-titel { display: block; } .links-t { color: var(--himmel); } .rechts-t { color: var(--gold); } }
+.gruppe { display: grid; gap: 4px; }
+ul.liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.eintrag { display: flex; align-items: baseline; gap: 8px; font-size: 15px; flex-wrap: wrap; }
+.eintrag .zeichen { position: relative; top: 1px; }
+.eintrag .ziel { font-size: 13px; color: var(--leise); }
+.leer { font-size: 14px; color: var(--leise); font-style: italic; }
+
+.tabelle-huelle { overflow-x: auto; background: var(--blatt); border: 1px solid var(--linie); border-radius: 10px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 9px 14px; border-bottom: 1px solid var(--linie); vertical-align: top; }
+th { font: 600 12px var(--f-titel); letter-spacing: 0.06em; text-transform: uppercase; color: var(--leise); }
+tr:last-child td { border-bottom: 0; }
+td:last-child { font-variant-numeric: tabular-nums; }
+.bild svg { color: var(--fg); }
+.wege { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.weg { background: var(--blatt); border: 1px solid var(--linie); border-radius: 10px; padding: 16px 18px; display: grid; gap: 6px; align-content: start; }
+.offen { margin: 0; padding-left: 22px; display: grid; gap: 8px; max-width: 80ch; }
+.offen li span { color: var(--leise); font-size: 14px; }
+footer { border-top: 1px solid var(--linie); padding-top: 18px; display: grid; gap: 6px; }
+</style>
+
+<div class="huelle">
+  <header style="display:grid; gap:14px">
+    <div class="augenbraue">Maloja · Landkarte</div>
+    <h1>So ist Maloja geordnet</h1>
+    <p class="leise">Jede Seite hat genau einen Platz. Die Ordnung ist der Vorschlag vom 30.11.2026 und noch nicht gebaut. Die Seiten, Namen und Zahlen sind aus dem Code gelesen (Stand <code>feature/muster-schwester-apps</code>). Was der Vorschlag verschiebt, trägt die Marke <span class="marke neu">neu hier</span>.</p>
+    <div class="zahlen" id="zahlen"></div>
+  </header>
+
+  <section aria-labelledby="t-bild">
+    <h2 id="t-bild">Das ganze Bild</h2>
+    <p>Vorne die Vorstellung. Dahinter zwei Türen auf gleicher Höhe. <b>Die Schweiz verstehen</b> ist öffentlich: lesen, ohne etwas einzugeben. <b>Die App</b> ist der eigene Ordner: die eigenen Angaben, gespeichert nur auf dem Gerät. Beide Seiten haben dieselben sieben Bereiche in denselben Farben. Wer in einem Bereich steht, kommt mit einem Knopf auf die andere Seite.</p>
+    <div class="bild" role="img" aria-label="Vorstellung oben. Darunter links Die Schweiz verstehen, rechts Die App. Beide mit denselben sieben Bereichen, gespiegelt verbunden.">
+      <svg id="gesamtbild" viewBox="0 0 960 470" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-bereiche">
+    <h2 id="t-bereiche">Die sieben Bereiche</h2>
+    <div class="legende">
+      <span class="art"><i class="zeichen web"></i>Erklärseite</span>
+      <span class="art"><i class="zeichen karte"></i>Karte im Kantonsatlas</span>
+      <span class="art"><i class="zeichen instrument"></i>Instrument: kleines Bild mit eigener Zahl</span>
+      <span class="art"><i class="zeichen werkzeug"></i>Werkzeug oder Rechner</span>
+      <span class="art"><i class="zeichen ablauf"></i>Ablauf: Schritt für Schritt</span>
+      <span class="art"><i class="zeichen seite"></i>Weitere Seite</span>
+    </div>
+    <div class="kopfzeile" aria-hidden="true"><div class="links">Die Schweiz verstehen · öffentlich</div><div class="rechts">Die App · eigene Angaben</div></div>
+    <div id="bereiche" style="display:grid; gap:16px"></div>
+  </section>
+
+  <section aria-labelledby="t-quer">
+    <h2 id="t-quer">Quer über alle Bereiche</h2>
+    <p>Was zu keinem einzelnen Bereich gehört, steht auf beiden Seiten oben, vor den Bereichen.</p>
+    <div class="bereich"><div class="haelften" id="quer"></div></div>
+  </section>
+
+  <section aria-labelledby="t-fehlt">
+    <h2 id="t-fehlt">Wo etwas fehlt</h2>
+    <p>Die Spiegelung zeigt die Lücken von selbst: Je Bereich steht hier, wie viel die App hat und wie viel die Website dazu erklärt. Die Balken sind gezählt, nicht geschätzt.</p>
+    <div class="bild" role="img" aria-label="Je Bereich zwei Balken: Seiten in der App und Erklärseiten auf der Website."><svg id="luecken" viewBox="0 0 960 330" xmlns="http://www.w3.org/2000/svg"></svg></div>
+
+    <h3>Kandidaten für neue Erklärseiten</h3>
+    <p>Wo die App viel hat und die Website nichts erklärt, wäre eine Erklärseite der Spiegel dazu. Die Reihenfolge folgt den <b>Verweisen im Code</b>: wie oft andere Seiten der App auf diese Seiten führen. Das zeigt, wie zentral ein Thema in der App ist. Wie oft es gelesen wird, weiss niemand, weil Maloja keine Besuche zählt. Welche zuerst kommt, entscheidest du.</p>
+    <div class="tabelle-huelle"><table>
+      <thead><tr><th>Bereich</th><th>Mögliche Erklärseite</th><th>Spiegelt in der App</th><th>Verweise</th></tr></thead>
+      <tbody id="kandidaten"></tbody>
+    </table></div>
+    <p class="klein leise">Jede neue Erklärseite braucht Quellen aufs Wort und den vollen Prüfdurchgang (Fachlogik, Recht, Sprache), wie die bisherigen. Die Titel oben sind nur Arbeitstitel.</p>
+
+    <h3>Kleinere Lücken</h3>
+    <ul class="offen" id="kleine-luecken"></ul>
+  </section>
+
+  <section aria-labelledby="t-wege">
+    <h2 id="t-wege">Wie man sich bewegt</h2>
+    <div class="wege">
+      <div class="weg"><h3>Drei Ebenen</h3><p class="klein">Vorstellung, dann Tür, dann Bereich und Seite. «Zurück» führt immer eine Ebene hinauf, und die Brotkrume oben sagt, wo man ist: «Start › Die Schweiz verstehen › Steuern» oder «Übersicht › Finanzen › Schulden».</p></div>
+      <div class="weg"><h3>Gespiegelt</h3><p class="klein">Jede Erklärseite hat einen Knopf in den passenden Rechner der App, er öffnet das Beispiel. Jeder Bereich der App zeigt unten «Zum Verstehen» und «Auf der Karte», das öffnet die Erklärseite in einem neuen Tab, die Eingaben bleiben stehen.</p></div>
+      <div class="weg"><h3>Mit anderen Zahlen rechnen</h3><p class="klein"><b>Beispiel</b>: fremde Zahlen (Maria Muster) anschauen. <b>Probier-Modus</b>: mit einer Kopie der eigenen Zahlen rechnen. In beiden bleibt nichts gespeichert, erst «In den Stand übernehmen» ändert die eigenen Angaben.</p></div>
+      <div class="weg"><h3>Alte Adressen bleiben</h3><p class="klein">Keine Adresse wird verschoben, weil der Server nicht weiterleiten kann. <span id="z-umleitungen"></span> alte Adressen aus früheren Zusammenlegungen führen weiter an die richtige Stelle.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-offen">
+    <h2 id="t-offen">Was noch offen ist</h2>
+    <ol class="offen">
+      <li>Die Ordnung oben bauen: Seite «Die Schweiz verstehen», Brotkrumen, die Verschiebungen mit <span class="marke neu">neu hier</span>. <span>Entscheid steht aus.</span></li>
+      <li>Ein Schalter «Meine Angaben · Beispiel · Probe» statt zwei ähnlicher Knöpfe. <span>Gestaltungsentscheid.</span></li>
+      <li>Der Probier-Knopf in jedem Rechner gleich, nicht nach Liste. <span>Bauweise.</span></li>
+      <li>Basis, Finanzen, Versicherungen und Arbeit in eigene Ordner, wie Wohnen, Gesundheit und Behörden schon. <span>Bauweise.</span></li>
+      <li>Gesundheit hat keine Erklärseite, Basis und Wohnen nur Karten. <span>Inhaltsfrage.</span></li>
+      <li>Ein Test über alle Stellen, die selbst etwas speichern. <span>Die zwei gefundenen Fehler sind am 30.11. behoben.</span></li>
+    </ol>
+    <p class="klein leise">Die Herleitung mit allen Fundstellen steht in <code>docs/entscheide/app-ueberblick-2026-11.md</code>.</p>
+  </section>
+
+  <footer class="klein leise">
+    <p><b>Wie gemessen.</b> App-Seiten: jede Ansicht im Verteiler <code>src/main.jsx</code>, ihr heutiger Platz aus <code>elternVon</code> (<code>config/ansichtenEbenen.js</code>). Website: alle Seiten in <code>public/</code> und <code>website/</code>. Spiegelung: <code>ZUM_VERSTEHEN</code> und <code>KANTONSKARTE</code> in <code>components/ErklaerseiteLink.jsx</code>. Instrumente: <code>INSTRUMENTE_JE_KAPITEL</code> in <code>Dashboard.jsx</code>. Neu erzeugen: <code>node scripts/app-ueberblick.mjs</code>.</p>
+    <p>Nicht hier: die Übersetzungen (je 9 Seiten Französisch, Italienisch, Englisch, Rätoromanisch) und die Fehler- und Wartungsseite.</p>
+  </footer>
+</div>
+
+<script>
+const DATEN = /*DATEN*/null;
+
+// ─── Die Ordnung (Vorschlag 30.11.2026) ───
+// Reihenfolge der Bereiche = Reihenfolge der Kapitel in der App.
+const BEREICHE = ['basis', 'wohnen', 'finanzen', 'versicherungen', 'ausbildung', 'behoerden', 'notfall'];
+// Vorschlag: App-Seiten, die heute direkt an der Übersicht hängen, kommen in ihren Bereich.
+const APP_NEU = { impfausweis: 'notfall', karteikarten: 'notfall', blister: 'notfall', fieber: 'notfall', kk: 'notfall',
+  notfallkarte: 'notfall', notfallpass: 'notfall', tax: 'finanzen', sync: 'finanzen', premium: 'versicherungen', cv: 'ausbildung' };
+// Was in der App zu keinem Bereich gehört: drei kleine Gruppen.
+const ALLTAG = [
+  ['Überblick und Suche', ['situationen', 'anspruchcheck', 'gepaeck', 'obstgarten', 'search']],
+  ['Ablage und Termine', ['tresor', 'briefe', 'drucken', 'calendar', 'export']],
+  ['Teilen, Hilfe, Einstellungen', ['direktlinks', 'flyer', 'installApp', 'legal', 'settings']],
+];
+// Website: Seiten, die keine Zeile in ZUM_VERSTEHEN haben, und Karten aus KANTONSKARTE ohne Kapitelzeile.
+const WEB_NEU = { '/politsystem/': 'behoerden' };
+const KARTE_EXTRA = { wohnen: [['/kantonsatlas/#karte-miete', 'Miete']], ausbildung: [['/kantonsatlas/#karte-mindestlohn', 'Mindestlohn']] };
+const WEB_QUER = ['/was-steht-mir-zu/', '/kantone-im-vergleich/', '/kantonsatlas/'];
+
+const dunkel = () => document.documentElement.dataset.theme === 'dark' || (document.documentElement.dataset.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+const farbeVon = (kap) => { const b = DATEN.bereiche.find((x) => x.kapitel === kap); return b ? (dunkel() ? b.dark : b.light) : null; };
+const titel = (kap) => (DATEN.chapters.find((c) => c.key === kap) || {}).title || kap;
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const webNach = (p) => DATEN.web.find((w) => w.pfad === p);
+const kurzTitel = (w) => w.titel.split(/[:—]/)[0].trim();
+const appName = (v) => v.startsWith('chapter/') ? titel(DATEN.chapters[+v.split('/')[1]].key) : ((DATEN.seiten.find((s) => s.v === v) || {}).name || v);
+
+// Platz jeder App-Seite
+function appPlatz(s) {
+  if (APP_NEU[s.v]) return APP_NEU[s.v];
+  if (s.eltern.startsWith('chapter:')) return s.eltern.slice(8);
+  return 'alltag';
+}
+// Platz jeder Website-Seite
+function webPlaetze() {
+  const platz = {};
+  for (const k of BEREICHE) for (const [p] of ((DATEN.zumVerstehen[k] || {}).seiten || [])) platz[p] = k;
+  Object.assign(platz, WEB_NEU);
+  return platz;
+}
+
+function eintrag(art, text, f, extra) {
+  const li = el('li', 'eintrag'); const z = el('i', 'zeichen ' + art); if (f) z.style.setProperty('--farbe', f);
+  li.append(z, el('span', null, text)); (extra || []).forEach((x) => x && li.append(x)); return li;
+}
+function gruppe(titelText, eintraege) {
+  if (!eintraege.length) return null;
+  const g = el('div', 'gruppe'); g.append(el('h4', null, titelText + ' · ' + eintraege.length));
+  const ul = el('ul', 'liste'); eintraege.forEach((e) => ul.append(e)); g.append(ul); return g;
+}
+const neu = () => el('span', 'marke neu', 'neu hier');
+const nachName = (a, b) => a.name.localeCompare(b.name, 'de');
+
+function webHaelfte(kap, platz) {
+  const h = el('div', 'haelfte'); h.append(el('div', 'haelfte-titel links-t', 'Die Schweiz verstehen'));
+  const seiten = DATEN.web.filter((w) => platz[w.pfad] === kap);
+  const zeilen = seiten.map((w) => {
+    const extras = [];
+    if (WEB_NEU[w.pfad]) extras.push(neu());
+    if (w.app.length) extras.push(el('span', 'ziel', '→ App: ' + w.app.map(appName).join(', ')));
+    if (w.pfad === '/praemienverbilligung/') extras.push(el('span', 'ziel', '+ 26 Kantonsseiten'));
+    if (w.pfad === '/krankenkasse/') extras.push(el('span', 'ziel', '+ 5 bewegte Bilder'));
+    return eintrag('web', kurzTitel(w), null, extras);
+  });
+  const karten = [...((DATEN.zumVerstehen[kap] || {}).karten || []), ...(KARTE_EXTRA[kap] || [])].map(([, n]) => eintrag('karte', n));
+  const g1 = gruppe('Erklärseiten', zeilen), g2 = gruppe('Karten im Atlas', karten);
+  if (!g1 && !g2) h.append(el('p', 'leer', 'Noch keine Erklärseite und keine Karte.'));
+  [g1, g2].forEach((g) => g && h.append(g));
+  return h;
+}
+
+function appHaelfte(kap, f) {
+  const h = el('div', 'haelfte'); h.append(el('div', 'haelfte-titel rechts-t', 'Die App'));
+  const inst = (DATEN.instrumente.find((i) => i.kapitel === kap) || { liste: [] }).liste.map((i) => eintrag('instrument', i.name, f));
+  const seiten = DATEN.seiten.filter((s) => appPlatz(s) === kap).sort(nachName);
+  const zeilen = (art) => seiten.filter((s) => s.typ === art).map((s) => eintrag(art, s.name, f, [APP_NEU[s.v] && neu()]));
+  [gruppe('Instrumente', inst), gruppe('Werkzeuge und Rechner', zeilen('werkzeug')), gruppe('Abläufe', zeilen('ablauf')), gruppe('Weitere Seiten', zeilen('seite'))]
+    .forEach((g) => g && h.append(g));
+  return h;
+}
+
+function bereiche() {
+  const box = document.getElementById('bereiche'); box.replaceChildren();
+  const platz = webPlaetze();
+  for (const kap of BEREICHE) {
+    const f = farbeVon(kap);
+    const b = el('article', 'bereich');
+    const kopf = el('div', 'bereich-kopf'); if (f) kopf.style.setProperty('--farbe', f);
+    const leb = DATEN.bereiche.filter((x) => x.kapitel === kap).map((x) => x.key);
+    const N = { wohnen: 'Wohnen', finanzen: 'Finanzen', person: 'Person', versicherungen: 'Versicherungen', gesundheit: 'Gesundheit', arbeit: 'Arbeit', familie: 'Familie', vorsorge: 'Vorsorge', bildung: 'Bildung', notfall: 'Notfall', behoerden: 'Behörden' };
+    kopf.append(el('h3', null, titel(kap)), el('span', 'unter', 'mit ' + leb.map((k) => N[k]).join(' und ')));
+    const hh = el('div', 'haelften'); hh.append(webHaelfte(kap, platz), appHaelfte(kap, f));
+    b.append(kopf, hh); box.append(b);
+  }
+}
+
+function quer() {
+  const box = document.getElementById('quer'); box.replaceChildren();
+  const links = el('div', 'haelfte'); links.append(el('div', 'haelfte-titel links-t', 'Die Schweiz verstehen'));
+  links.append(gruppe('Für alle Themen', WEB_QUER.map(webNach).map((w) => eintrag('web', kurzTitel(w), null, [w.app.length > 1 ? el('span', 'ziel', '→ ' + w.app.length + ' Rechner der App') : w.app.length ? el('span', 'ziel', '→ App: ' + appName(w.app[0])) : null]))));
+  links.append(gruppe('Dazu', [eintrag('web', 'Impressum, Datenschutz, Haftung')]));
+  const rechts = el('div', 'haelfte'); rechts.append(el('div', 'haelfte-titel rechts-t', 'Die App'));
+  for (const [t, liste] of ALLTAG) {
+    rechts.append(gruppe(t, liste.map((v) => DATEN.seiten.find((s) => s.v === v)).filter(Boolean).map((s) => eintrag(s.typ, s.name))));
+  }
+  box.append(links, rechts);
+}
+
+function zahlen() {
+  const platz = webPlaetze();
+  const appImBereich = DATEN.seiten.filter((s) => appPlatz(s) !== 'alltag').length;
+  const instr = DATEN.instrumente.reduce((s, k) => s + k.liste.length, 0);
+  const deutsch = DATEN.web.filter((w) => w.pfad !== '/404' && w.pfad !== '/wartung');
+  [[deutsch.length, 'Seiten «Die Schweiz verstehen» mit Vorstellung'], [DATEN.seiten.length, 'Seiten in der App'],
+   [appImBereich, 'davon in einem Bereich'], [DATEN.seiten.length - appImBereich, 'davon quer (Ablage, Suche …)'],
+   [BEREICHE.length, 'Bereiche, auf beiden Seiten gleich'], [instr, 'Instrumente'],
+   [DATEN.seiten.filter((s) => s.typ === 'ablauf').length, 'Abläufe'], [DATEN.seiten.filter((s) => s.typ === 'werkzeug').length, 'Werkzeuge und Rechner']]
+    .forEach(([b, t]) => { const d = el('div', 'zahl'); d.append(el('b', null, String(b)), el('span', null, t)); document.getElementById('zahlen').append(d); });
+  document.getElementById('z-umleitungen').textContent = String(DATEN.umleitungen.length);
+  void platz;
+}
+
+function gesamtbild() {
+  const svg = document.getElementById('gesamtbild'); const NS = 'http://www.w3.org/2000/svg';
+  svg.replaceChildren();
+  const mk = (tag, attr, text) => { const e = document.createElementNS(NS, tag); for (const k in attr) e.setAttribute(k, attr[k]); if (text != null) e.textContent = text; svg.append(e); return e; };
+  const defs = mk('defs', {}); const m = document.createElementNS(NS, 'marker');
+  Object.entries({ id: 'sp', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto' }).forEach(([k, v]) => m.setAttribute(k, v));
+  const pf = document.createElementNS(NS, 'path'); pf.setAttribute('d', 'M0 0 L10 5 L0 10 z'); pf.setAttribute('class', 'spitze'); m.append(pf); defs.append(m);
+  const platz = webPlaetze();
+  mk('rect', { x: 355, y: 10, width: 250, height: 54, rx: 9, class: 'kasten' });
+  mk('text', { x: 480, y: 35, 'text-anchor': 'middle', class: 't-titel' }, 'Vorstellung');
+  mk('text', { x: 480, y: 54, 'text-anchor': 'middle', class: 't-leise' }, 'malojaplana.ch');
+  mk('rect', { x: 30, y: 100, width: 400, height: 60, rx: 9, class: 'kasten-himmel' });
+  mk('text', { x: 230, y: 127, 'text-anchor': 'middle', class: 't-titel' }, 'Die Schweiz verstehen');
+  mk('text', { x: 230, y: 147, 'text-anchor': 'middle', class: 't-leise' }, 'öffentlich lesen · ' + DATEN.web.filter((w) => w.pfad !== '/404' && w.pfad !== '/wartung' && w.pfad !== '/').length + ' Seiten');
+  mk('rect', { x: 530, y: 100, width: 400, height: 60, rx: 9, class: 'kasten-gold' });
+  mk('text', { x: 730, y: 127, 'text-anchor': 'middle', class: 't-titel' }, 'Die App');
+  mk('text', { x: 730, y: 147, 'text-anchor': 'middle', class: 't-leise' }, 'eigene Angaben · ' + DATEN.seiten.length + ' Seiten');
+  mk('path', { d: 'M440 64 C 400 80, 300 85, 240 98', class: 'pfeil', 'marker-end': 'url(#sp)' });
+  mk('path', { d: 'M520 64 C 560 80, 660 85, 720 98', class: 'pfeil', 'marker-end': 'url(#sp)' });
+  mk('rect', { x: 30, y: 176, width: 400, height: 34, rx: 7, class: 'kasten' });
+  mk('text', { x: 230, y: 198, 'text-anchor': 'middle', 'font-size': 13 }, 'Für alle: Was steht mir zu? · Vergleich · Kantonsatlas');
+  mk('rect', { x: 530, y: 176, width: 400, height: 34, rx: 7, class: 'kasten' });
+  mk('text', { x: 730, y: 198, 'text-anchor': 'middle', 'font-size': 13 }, 'Für alle: Übersicht · Ablage · Was ansteht · Suche');
+  BEREICHE.forEach((kap, i) => {
+    const y = 226 + i * 33, f = farbeVon(kap);
+    const nWeb = DATEN.web.filter((w) => platz[w.pfad] === kap).length + ((DATEN.zumVerstehen[kap] || {}).karten || []).length + (KARTE_EXTRA[kap] || []).length;
+    const nApp = DATEN.seiten.filter((s) => appPlatz(s) === kap).length + ((DATEN.instrumente.find((x) => x.kapitel === kap) || { liste: [] }).liste.length);
+    for (const [x, n, w] of [[30, nWeb, 'Seiten und Karten'], [530, nApp, 'Seiten und Instrumente']]) {
+      mk('rect', { x, y, width: 400, height: 27, rx: 6, class: 'kasten' });
+      mk('rect', { x, y, width: 7, height: 27, rx: 2, fill: f });
+      mk('text', { x: x + 18, y: y + 18, 'font-size': 13, 'font-weight': 700 }, titel(kap));
+      mk('text', { x: x + 388, y: y + 18, 'text-anchor': 'end', class: 't-leise' }, n ? n + ' ' + w : 'noch leer');
+    }
+    mk('path', { d: `M430 ${y + 13} L 530 ${y + 13}`, class: 'spiegel' });
+  });
+  mk('text', { x: 480, y: 222, 'text-anchor': 'middle', class: 't-leise' }, 'gespiegelt');
+}
+
+// ─── Wo etwas fehlt ───
+// Arbeitstitel und Zuordnung: Vorschlag 30.11.2026. Die Zahlen rechnet die Seite aus den gemessenen Verweisen.
+const KANDIDATEN = [
+  ['notfall', 'Krank oder verunfallt: wer zahlt was', ['unfallkrankheit', 'iv', 'kvg'], 'Franchise und Selbstbehalt erklärt /krankenkasse/ schon (Teil 3). Sie könnte auch hier stehen.'],
+  ['notfall', 'Vorsorgeauftrag und Patientenverfügung', ['vorsorgeauftrag', 'patientenverfuegung', 'bestattung', 'organ'], ''],
+  ['wohnen', 'Mieten: Kündigung, Erhöhung, Mietbeiträge', ['mietzins', 'wohnunggekuendigt', 'mietesteigt'], ''],
+  ['wohnen', 'Umziehen', ['umzug', 'zusammenziehen'], ''],
+  ['finanzen', 'Schulden, Mahnung und Betreibung', ['schulden', 'mahnung', 'betreibung', 'selbstmahnen'], ''],
+  ['basis', 'Familie und Geld', ['eo', 'kind', 'heirat', 'trennung', 'adoption'], 'Karten Kinderzulage, Kinderbetreuung und Alimente gibt es schon.'],
+  ['basis', 'Todesfall', ['todesfall'], ''],
+  ['behoerden', 'Aufenthalt, Bewilligung, Einbürgerung', ['bewilligung', 'zuzug', 'einbuergerung', 'asyl', 'wegzug'], ''],
+  ['ausbildung', 'Stipendien', ['stipendien', 'lehre'], ''],
+  ['versicherungen', 'Vorsorge: die drei Säulen', ['vorsorge'], 'Prüfen, wie viel /ahv-pensionierung/ schon abdeckt.'],
+];
+function luecken() {
+  const platz = webPlaetze();
+  const svg = document.getElementById('luecken'); const NS = 'http://www.w3.org/2000/svg';
+  svg.replaceChildren();
+  const mk = (tag, attr, text) => { const e = document.createElementNS(NS, tag); for (const k in attr) e.setAttribute(k, attr[k]); if (text != null) e.textContent = text; svg.append(e); return e; };
+  const zeilen = BEREICHE.map((kap) => ({ kap,
+    app: DATEN.seiten.filter((s) => appPlatz(s) === kap).length,
+    web: DATEN.web.filter((w) => platz[w.pfad] === kap).length,
+    karten: ((DATEN.zumVerstehen[kap] || {}).karten || []).length + (KARTE_EXTRA[kap] || []).length }));
+  const max = Math.max(...zeilen.map((z) => z.app)), breite = 330, eins = breite / max;
+  mk('text', { x: 230, y: 18, class: 't-leise' }, 'Erklärseiten und Karten · Website');
+  mk('text', { x: 590, y: 18, class: 't-leise' }, 'Seiten in der App');
+  zeilen.forEach((z, i) => {
+    const y = 34 + i * 41, f = farbeVon(z.kap);
+    mk('text', { x: 10, y: y + 18, 'font-size': 13, 'font-weight': 700 }, titel(z.kap));
+    // Website nach links, App nach rechts, gleicher Massstab
+    const wW = z.web * eins, wK = z.karten * eins;
+    mk('rect', { x: 560 - wW, y, width: Math.max(wW, 0.01), height: 24, rx: 3, class: 'kasten-himmel' });
+    mk('rect', { x: 560 - wW - wK, y, width: Math.max(wK, 0.01), height: 24, rx: 3, class: 'kasten', 'stroke-dasharray': '3 3' });
+    mk('text', { x: 552 - wW - wK, y: y + 17, 'text-anchor': 'end', 'font-size': 12 }, z.web + z.karten === 0 ? 'nichts' : z.web + ' Seiten, ' + z.karten + ' Karten');
+    mk('rect', { x: 580, y, width: z.app * eins, height: 24, rx: 3, fill: f });
+    mk('text', { x: 588 + z.app * eins, y: y + 17, 'font-size': 12 }, String(z.app));
+  });
+  mk('line', { x1: 570, y1: 28, x2: 570, y2: 322, stroke: 'currentColor', 'stroke-opacity': 0.3 });
+
+  const tb = document.getElementById('kandidaten'); tb.replaceChildren();
+  KANDIDATEN.map(([kap, t, views, notiz]) => ({ kap, t, views, notiz, n: views.reduce((s, v) => s + (DATEN.verweise[v] || 0), 0) }))
+    .sort((a, b) => b.n - a.n)
+    .forEach((k) => {
+      const tr = el('tr');
+      const tdT = el('td', null, k.t); if (k.notiz) tdT.append(el('div', 'klein leise', k.notiz));
+      tr.append(el('td', null, titel(k.kap)), tdT, el('td', null, k.views.map(appName).join(', ')), el('td', null, String(k.n)));
+      tb.append(tr);
+    });
+
+  const ul = document.getElementById('kleine-luecken'); ul.replaceChildren();
+  const nurDeutsch = DATEN.web.filter((w) => !w.sprachen.length && !w.noindex && w.pfad !== '/404' && w.pfad !== '/wartung');
+  const kantone = nurDeutsch.filter((w) => /^\/praemienverbilligung\/[a-z-]+\/$/.test(w.pfad)).length;
+  const ohneApp = DATEN.web.filter((w) => !w.app.length && !w.noindex && !['/rechtliches/', '/404', '/wartung'].includes(w.pfad));
+  const genutzt = new Set([...Object.values(DATEN.appZuSeite.karte), ...Object.values(DATEN.zumVerstehen).flatMap((x) => x.karten || []).map(([p]) => p), ...Object.values(KARTE_EXTRA).flat().map(([p]) => p)]
+    .map((p) => p.split('#karte-')[1]).concat(['alimente', 'kinderzulage', 'kita']));
+  const ohneWeg = DATEN.atlasKarten.filter((k) => !genutzt.has(k.key));
+  const punkte = [
+    ['Nur deutsch: ' + nurDeutsch.filter((w) => !/^\/praemienverbilligung\/[a-z-]+\/$/.test(w.pfad)).map(kurzTitel).join(', ') + ' und die ' + kantone + ' Kantonsseiten.', 'Die übrigen Seiten gibt es in vier Sprachen, noch nicht gegengelesen.'],
+    ['Ohne Knopf in die App: ' + ohneApp.map(kurzTitel).join(', ') + '.', 'Für «Politik» gibt es noch keine passende Seite in der App.'],
+    ...ohneWeg.map((k) => ['Atlas-Karte ohne Link aus der App: ' + k.titel + '.', 'Die Zahl steht im Kapitel Wohnen als Bild, der Link auf die Karte fehlt (ErklaerseiteLink.jsx:63).']),
+    ['Gesundheit ist der einzige Bereich ganz ohne Erklärseite und ohne Karte.', 'Die App hat dort ' + zeilen.find((z) => z.kap === 'notfall').app + ' Seiten.'],
+  ];
+  punkte.forEach(([a, b]) => { const li = el('li', null, a); li.append(' ', el('span', null, b)); ul.append(li); });
+}
+
+function alles() { bereiche(); quer(); gesamtbild(); luecken(); }
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', alles);
+new MutationObserver(alles).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+zahlen(); alles();
+
+// Prüfung beim Laden: jede App-Seite und jede Website-Seite steht genau einmal (Ergebnis in der Konsole).
+window.__pruefung = (() => {
+  const platz = webPlaetze();
+  const appGezeigt = DATEN.seiten.filter((s) => appPlatz(s) !== 'alltag').length + ALLTAG.flatMap(([, l]) => l).filter((v) => DATEN.seiten.some((s) => s.v === v)).length;
+  const alltagSoll = DATEN.seiten.filter((s) => appPlatz(s) === 'alltag').map((s) => s.v).sort();
+  const alltagIst = ALLTAG.flatMap(([, l]) => l).sort();
+  const webGezeigt = Object.keys(platz).length + WEB_QUER.length;
+  return { appSeiten: DATEN.seiten.length, appGezeigt, alltagGleich: JSON.stringify(alltagSoll) === JSON.stringify(alltagIst), webErklaer: webGezeigt };
+})();
+</script>

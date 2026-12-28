@@ -96,7 +96,7 @@ export function betraegeFuer(key, v = {}, finanzen = {}) {
   switch (key) {
     case 'kvg': return monat(v.kkPremium);
     case 'kkZusatz': return has(v.kkZusatz) ? { ...monat(v.kkZusatzPremium), name: String(v.kkZusatz).trim() } : {};
-    case 'uvgZusatz': return v.uvgZusatz === 'no' ? {} : jahr(v.uvgZusatzPremium);
+    case 'uvgZusatz': return ['no', 'unknown'].includes(v.uvgZusatz) ? {} : jahr(v.uvgZusatzPremium);
     case 'leben': return v.lifeInsurance === 'no' ? {} : jahr(v.lifeInsurancePremium);
     // Nicht «Lohnabzug»: die Berufsunfall-Prämie trägt der Arbeitgeber (UVG Art. 91), nur die Nichtberufsunfall-Prämie
     // kann vom Lohn abgehen. Ein Betrag ist nicht erfasst.

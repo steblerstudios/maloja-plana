@@ -2715,9 +2715,9 @@ export default {
         bvgBalance: 'Avair LPP actual CHF',
         // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
         uvg: { label: 'Assicuranza LAINF', options: { yes: 'Gea', employer: 'Tras l’engaschament', private: 'Privat', none: 'Nagina' } },
-        uvgZusatz: { label: 'Assicuranza supplementara d’accident', options: { yes: 'Gea', no: 'Na / nunenconuschent' } }, // TODO(rm): provisorisch
+        uvgZusatz: { label: 'Assicuranza supplementara d’accident', options: { yes: 'Gea', no: 'Na', unknown: 'Jau na sai betg' } }, // TODO(rm): provisorisch
         uvgZusatzPremium: "Premia supplementara d’accident CHF/onn", // TODO(rm): provisorisch — Gegenlese (F7-K3-6, 31.10.2026)
-        ktg: { label: 'Indemnità per cas da malsogna (ICM)', options: { yes: 'Gea', employer: 'Tras l’engaschament', none: 'Nagina / Nunenconuschent' } },
+        ktg: { label: 'Indemnità per cas da malsogna (ICM)', options: { yes: 'Gea', employer: 'Tras l’engaschament', none: 'Nagina', unknown: 'Jau na sai betg' } }, // TODO(rm): provisorisch
         liabilityInsurance: { label: 'Responsabladad civila', options: { no: 'Na', yes: 'Gea' } },
         liabilityAmount: 'Summa dad assicuranza CHF',
         liabilityPremium: "Premia responsabladad civila CHF/onn",
@@ -3396,6 +3396,12 @@ export default {
     report: 'Annunziar in problem',
     privacy: { sie: 'Naginas datas èn vegnidas tramessas. Tut resta sin Voss apparat.', du: 'Naginas datas èn vegnidas tramessas. Tut resta sin Tes apparat.' },
     viewCrash: { sie: 'Questa secziun ha gì in sbagl. Vossas datas èn segiras.', du: 'Questa secziun ha gì in sbagl. Tias datas èn segiras.' },
+    // TODO(rm): provisorisch — Gegenlese (Nachladen, 30.11.2026)
+    nachladen: { sie: 'Questa part n’ha betg pudì vegnir chargiada per il mument. Vossas datas èn memorisadas a moda segira.', du: 'Questa part n’ha betg pudì vegnir chargiada per il mument. Tias datas èn memorisadas a moda segira.' },
+    // TODO(rm): provisorisch — Gegenlese (Nachladen, 30.11.2026)
+    nochEinmal: 'Empruvar anc ina giada',
+    // TODO(rm): provisorisch — Gegenlese (Fehler im Teil, 30.11.2026)
+    teil: { sie: 'Questa part na po betg vegnir mussada per il mument. Il rest da la pagina funcziuna, Vossas datas èn segiras.', du: 'Questa part na po betg vegnir mussada per il mument. Il rest da la pagina funcziuna, Tias datas èn segiras.' },
   },
 
   storage: {
@@ -6380,6 +6386,8 @@ export default {
       ktgArbeitgeber: 'Krankentaggeld über die Anstellung eingetragen.',
       ktgErfasst: 'Krankentaggeld eingetragen.',
       ktgNicht: 'Lohnausfall bei Krankheit (Krankentaggeld): nichts eingetragen. Das KVG verlangt keine Taggeldversicherung, ein Arbeitsvertrag oder GAV kann eine vorsehen (KVG Art. 1a Abs. 1: freiwillig). Angestellte erhalten bei Krankheit ohne eigenes Verschulden für eine beschränkte Zeit Lohn, wenn die Anstellung mehr als drei Monate gedauert hat oder dafür eingegangen ist (OR Art. 324a).',
+      // TODO(rm): provisorisch — deutscher Rückfall (ktgUnklar, 30.11.2026)
+      ktgUnklar: 'Lohnausfall bei Krankheit (Krankentaggeld): noch offen. Das KVG verlangt keine Taggeldversicherung, ein Arbeitsvertrag oder GAV kann eine vorsehen (KVG Art. 1a Abs. 1: freiwillig).',
       uvgArbeitgeber: 'Unfallversicherung über die Anstellung.',
       uvgErfasst: 'Unfallversicherung eingetragen.',
       uvgOffen: 'Unfallversicherung noch nicht eingetragen — für Angestellte obligatorisch (UVG Art. 1a).',
@@ -7319,6 +7327,8 @@ export default {
     emptyTitle: 'Nagins resultats',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
     empty: { sie: 'Nagut chattà per «{query}». Empruvai in auter term.', du: 'Nagut chattà per «{query}». Emprova in auter term.' },
+    // TODO(rm): provisorisch — Gegenlese (Suche ohne Treffer, 30.11.2026)
+    zumRucksack: 'Tut ils eveniments da la vita en il sac à dos',
     toolsTitle: 'Utensils',
     chaptersTitle: 'Chapitels',
   },
@@ -8086,7 +8096,8 @@ export default {
     exportIcsHint: { sie: 'Surpigliai Vossas commemoraziuns en il chalender da Voss telefon u computer.', du: 'Surpiglia Tias commemoraziuns en il chalender da Tes telefon u computer.' },
     editReminder: 'Modifitgar la commemoraziun',
     noRemindersTitle: 'Anc nagut planisà',
-    noReminders: { sie: 'Anc naginas commemoraziuns. Agiuntai Vossa emprima commemoraziun per restar organisà.', du: 'Anc naginas commemoraziuns. Agiunta Tia emprima commemoraziun per restar organisà.' },
+    // TODO(rm): provisorisch — Gegenlese (Kalender leer, 30.11.2026)
+    noReminders: { sie: 'Anc naginas commemoraziuns. Agiuntai survart in emprim termin.', du: 'Anc naginas commemoraziuns. Agiunta survart in emprim termin.' },
     today: 'Oz',
     thisWeek: "Quest'emna",
     thisMonth: 'Quest mais',

@@ -1,3 +1,4 @@
+import { popAbfangen } from './blattVerlauf.js';
 // ─── Hash-Based Router ──────────────────────────────────────
 // Syncs app view state with URL hash for browser back/forward.
 // Format: #/view or #/chapter/0
@@ -178,7 +179,12 @@ export function setHash(view, chapterIndex) {
     // Der Eintrag merkt sich, woher man kam (die Adresse davor). So weiss die Ansicht,
     // wohin «Zurück zu …» führt — und weil es genau der vorige Verlaufs-Eintrag ist,
     // führt history.back() dorthin, im Gleichschritt mit der Zurück-Taste des Browsers.
-    window.history.pushState({ von: window.location.hash }, '', hash);
+    // Stand der aktuelle Eintrag für ein Blatt (utils/blattVerlauf.js), das mit seiner Seite
+    // verschwand, wird er ersetzt statt überholt: sonst bliebe ein Eintrag mit derselben Adresse
+    // liegen, und die Zurück-Taste wirkte einmal tot (Qualitäts-Prüfer 30.11.2026).
+    const st = window.history.state;
+    if (st && st.blatt) window.history.replaceState({ von: window.location.hash }, '', hash);
+    else window.history.pushState({ von: window.location.hash }, '', hash);
   }
 }
 
@@ -244,6 +250,8 @@ export function replaceHash(view, chapterIndex) {
  */
 export function onHashChange(onNavigate) {
   const handler = () => {
+    // Zurück bei offenem Blatt schliesst nur das Blatt (utils/blattVerlauf.js, 30.11.2026).
+    if (popAbfangen()) return;
     const parsed = parseHash();
     if (parsed) {
       const y = window.history.state && window.history.state.y;

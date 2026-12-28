@@ -624,7 +624,41 @@ werden. Stand 11.11.:
 - **Zurückhaltende Bewegung:** Vergrösserung max. ~1.04 — beim Darüberfahren **und** in
   Rückmelde-Animationen (Haken, Stempel, Aufspringen); kein `1.12`. Zeiten und Kurve nur aus
   `duration`/`ease`, keine festen `ms`/`s` (hartcodierte px/Farben ebenso vermeiden). Einzige
-  bewusste Ausnahme: das Atmen des Ladezeichens (`mp-breathe`, 2.6 s Schleife).
+  bewusste Ausnahme: das Atmen beim Laden, 2.6 s Schleife — der Berg (`mp-breathe`) und seit 30.11.2026 im
+  selben Takt das Ladegerüst (`mp-geruest-atmen`).
+- **Laden mit Gerüst, nie still** *(30.11.2026, Muster aus matura-lernapp und seelen-kompass)*. Seiten und
+  Kapitel laden mit dem **Ladegerüst** (`components/Ladegeruest.jsx`): echter Titel, darunter Platzhalter aus
+  Papier mit Haarlinie, kein Schatten, `role="status"`; sie atmen nur ohne «weniger Bewegung». Der kleine Berg
+  (`CalmLoader`) bleibt für kleine nachgeladene Teile. Scheitert das Nachladen, sagt die Fehlergrenze genau das
+  und bietet «Noch einmal versuchen» mit echtem neuem Versuch (`nachladenNeuVersuchen`, `i18n/index.js`).
+  Wächter: `ladegeruest.test.js`, `nachladenNeuVersuchen.test.js`.
+- **Fehler nur im betroffenen Teil** *(30.11.2026, Muster matura-lernapp)*. Jede Ansicht, jedes Kapitel, jede
+  Schublade und die Übersicht stehen unter einer Fehlergrenze (`components/Fehlergrenze.jsx`), Instrumente und
+  Werkzeuge der Übersicht unter einer kleinen (`klein`: Karte aus Papier mit Haarlinie). Nie still: immer ein
+  Satz und ein Knopf. Wächter: `fehlergrenze.test.js`.
+- **Leer heisst: ehrlich und mit Weg** *(30.11.2026, Muster tcm-kompass «In Vorbereitung»)*. Ein Leerzustand sagt,
+  warum es leer ist, und zeigt einen Weg zu dem, was es schon gibt (Suche ohne Treffer → Rucksack). Keine
+  Software-Floskeln («um organisiert zu bleiben»).
+- **Blatt von unten** *(30.11.2026, Muster tcm-kompass)*. Am Handy für kurze Erklärungen (zuerst das Glossar):
+  Papier mit Haarlinie oben, Griff, ×, kein Schatten, kein Glas; nicht modal (keine Fokus-Falle), Fokus hinein und
+  zurück zum Auslöser, Escape, Wischen, Zurück-Taste (`utils/blattVerlauf.js`, der Router fragt zuerst das Blatt).
+  Baustein `components/Blatt.jsx`. Wächter: `blatt.test.js`, `blattVerlauf.test.js`.
+- **«Weiss ich nicht» ist eine eigene Antwort** *(30.11.2026, Muster seelen-kompass)*, gleichwertig neben Ja und
+  Nein, nie zusammengeworfen («Nein / unbekannt»). Was danach angezeigt wird, sagt «noch offen», nicht «nichts
+  eingetragen». Wächter: `weissIchNicht.test.js`.
+- **Leise Richtung** *(30.11.2026, Muster tcm-kompass)*. Tiefer 12 px von rechts, hinauf von links, quer nur Deckkraft;
+  `duration.normal`, `ease`. Verschoben über `left`, nie über `transform` auf `<main>` (sonst verrutscht alles Feste).
+  Ebenen aus einer Quelle: `config/ansichtenEbenen.js` (liest PFADE, RECHNER_KAPITEL, Abläufe). Beim Browser-«Zurück»
+  keine Bewegung, dort gilt die gemerkte Stelle. Wächter: `config/__tests__/ansichtenEbenen.test.js`.
+- **Mehr Kontrast** *(30.11.2026)*. Bei `prefers-contrast: more` wird `border` zu `feldrand` (≥ 3:1), auf deckendem
+  Papier, ohne Glas (`applyMehrKontrast`). Wächter: `mehrKontrast.test.js`.
+- **Eine Hauptaktion pro Ansicht** gilt seit Fassung 9 (§7 Knöpfe). Seit 30.11.2026 mit Sperrklinke
+  `eineHauptaktion.test.js`: keine Datei mehr Hauptknöpfe als heute, neue höchstens einen.
+- **Erster Auftritt** *(30.11.2026, Stebler Studios «Ja, mit Auftritt»; Vorbild tcm-kompass)*. Beim Start
+  einmal je Sitzung: das Licht der Tageszeit (Sonne in `sand`, nachts Mond in `mid`), drei Bergketten in `mid`
+  mit Luftperspektive, dann das Logo; deckender Grund, kein Glas. Zeiten aus `duration` (rund 2,3 s).
+  Überspringen per Antippen oder Taste; nie bei «weniger Bewegung», nie nach der Vorstellungsseite, nie in der
+  Demo. Regel `utils/auftritt.js`, Bild `components/Auftritt.jsx`. Wächter: `utils/__tests__/auftritt.test.js`.
 - **Weniger Bewegung gilt für beide Schalter:** die Systemeinstellung *und* den App-Schalter
   (`data-reduce-motion`). Animationen aus JavaScript (`el.animate`) erreicht die CSS-Regel nicht —
   sie prüfen beides selbst. *(Nachgeführt 06.11.2026.)*

@@ -4,7 +4,7 @@
   "webDir": "dist-ios",
   "ios": {
     "contentInset": "automatic",
-    "backgroundColor": "#F5F2EE",
+    "backgroundColor": "#F2F2F0",
     "preferredContentMode": "mobile"
   },
   "server": {

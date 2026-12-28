@@ -1,5 +1,5 @@
 import React from 'react';
-import { text, weight, radius, space } from '../config/tokens.js';
+import { text, weight, radius, space, tippflaeche } from '../config/tokens.js';
 
 // Die Knopfarten der App (Fassung 9, Stebler Studios 05.11.2026). Eine Quelle für Form,
 // Rundung und Farbe — Ansichten rufen knopfStil / linkStil / auswahlStil statt eigene Stile
@@ -21,7 +21,7 @@ export const KNOPF_RADIUS = radius.md + 'px';
 // Kompakt geschrieben: der Baustein liegt im Startbündel (Limit 65 kB).
 export const knopfStil = (p, art = 'haupt', { disabled: d = false, gefuellt: g = false } = {}) => {
   const s = { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: space.xs + 'px',
-    padding: '12px 16px', minHeight: '44px', boxSizing: 'border-box', borderRadius: KNOPF_RADIUS,
+    padding: '12px 16px', minHeight: tippflaeche + 'px', boxSizing: 'border-box', borderRadius: KNOPF_RADIUS,
     fontSize: text.sm, fontFamily: 'inherit', fontWeight: weight.semi, cursor: d ? 'not-allowed' : 'pointer' };
   if (art === 'haupt' || (art === 'gefahr' && g)) {
     return { ...s, border: 'none', background: d ? p.mid : g ? p.roseBtn : p.sand, color: d || g ? '#fff' : p.onSand };
