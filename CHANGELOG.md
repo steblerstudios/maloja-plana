@@ -15,6 +15,8 @@ kommt der Changelog immer mit, nie doppelt.*
 - **«Was steht mir zu?» nennt fehlende Angaben.** Bisher stand dort «kein klarer Geld-Anspruch», auch wenn für die Prämienverbilligung
   nur Geburtsdatum, Prämie oder Postleitzahl fehlten. Jetzt steht, was fehlt; ist die Rechnung aus einem anderen Grund offen, sagt der Satz das.
   Darunter führt «Angaben ergänzen» zum Prämien-Rechner und nimmt das eingetippte Netto-Einkommen mit.
+  Die Prämie wird nicht verlangt, wenn auch mit ihr kein Anspruch besteht. Neben einer Verfügung mit Betrag steht der Satz «kein klarer
+  Geld-Anspruch» nicht mehr. Schritt 3 des geführten Checks sagt dasselbe wie Schritt 1, statt nach dem erfassten Einkommen zu fragen.
 - **Sozialhilfe: Grundbedarf je Kanton.** Die App rechnete überall mit der SKOS-Empfehlung und lag damit in BE, SO und FR zu hoch, in VD und GE zu tief.
   Jetzt gilt der Betrag des Kantons mit Datum (z. B. BS ab 1.3.2027), Werte 2027 schalten von selbst um. Wo kein amtlicher Beleg vorliegt,
   steht es dabei. Belege: `docs/sources/sozialhilfe-grundbedarf-kantone-2027.md`.

@@ -61,7 +61,7 @@ export const Schnellcheck = ({ palette, t, data, onNavigate, onProbeChange }) =>
   // sonst blieben sie in diesem lokalen Zustand gefangen. Ohne Callback (Solo-
   // Ansicht) passiert nichts. Kanton bleibt profilgebunden (kein Feld hier).
   // eslint-disable-next-line react-hooks/exhaustive-deps -- Absicht: bei Änderung der Roh-Eingaben feuern und das abgeleitete `probe` durchreichen. `probe` (jedes Render neu) / `onProbeChange` (Prop) als Dep würden bei jedem Render feuern.
-  useEffect(() => { if (onProbeChange) onProbeChange(probe); }, [numIncome, rent, kk, data]);
+  useEffect(() => { if (onProbeChange) onProbeChange(probe, uebergabe); }, [numIncome, rent, kk, data, e.geschaetzt]);
   // Lohn oder Rente aus dem Profil: dieselbe Bedingung wie die Wege (utils/unterstuetzungseinheit.js).
   const erfasst = einnahmenErfasst(probe.finanzen);
 
@@ -272,7 +272,8 @@ export const Schnellcheck = ({ palette, t, data, onNavigate, onProbeChange }) =>
               bar || null,
               React.createElement('div', { style: { marginTop: space.md + 'px' } }, benefits.map(benefitRow))
             )
-          : React.createElement('div', { style: { ...s.section, color: palette.mid, fontSize: text.sm, lineHeight: leading.relaxed } },
+          // Verfügung mit Betrag: kein Satz, also auch kein leerer Kasten.
+          : (!canton || ohneWeg?.text) && React.createElement('div', { style: { ...s.section, color: palette.mid, fontSize: text.sm, lineHeight: leading.relaxed } },
               canton ? ohneWeg?.text : t('schnellcheck.noResultNoCanton'),
               // Es fehlen Angaben: der Rechner fragt sie ab, das eingetippte Netto geht mit (B-1/E22).
               ohneWeg?.ergaenzen && React.createElement('button', {
