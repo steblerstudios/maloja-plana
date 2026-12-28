@@ -554,28 +554,38 @@ export default {
   // Bewusst kein erfundenes RM; RM-Sprechende verstehen DE. Übersetzung folgt im i18n-Durchgang.
   todesfall: {
     // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
-    fristVorbei: { sie: 'Die drei Monate sind am {date} abgelaufen. Wer nicht ausgeschlagen hat, hat die Erbschaft in der Regel erworben (ZGB Art. 571) — lassen Sie sich bei der zuständigen Behörde oder einer Beratungsstelle beraten.', du: 'Die drei Monate sind am {date} abgelaufen. Wer nicht ausgeschlagen hat, hat die Erbschaft in der Regel erworben (ZGB Art. 571) — lass dich bei der zuständigen Behörde oder einer Beratungsstelle beraten.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    fristVorbei: { sie: 'Ils trais mais èn scadids ils {date}. Tgi che n’ha betg refusà l’ierta, l’ha per regla acquistada (CC art. 571) — laschai As cussegliar tar l’autoritad cumpetenta u tar in post da cussegliaziun.', du: 'Ils trais mais èn scadids ils {date}. Tgi che n’ha betg refusà l’ierta, l’ha per regla acquistada (CC art. 571) — lascha ta cussegliar tar l’autoritad cumpetenta u tar in post da cussegliaziun.' },
     // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
-    fristHinweis: { sie: 'Die drei Monate für eine Ausschlagung enden am {date} (ZGB Art. 567). Sind Sie in einem Testament als Erbin oder Erbe eingesetzt, zählt stattdessen der Tag der amtlichen Mitteilung.', du: 'Die drei Monate für eine Ausschlagung enden am {date} (ZGB Art. 567). Bist du in einem Testament als Erbin oder Erbe eingesetzt, zählt stattdessen der Tag der amtlichen Mitteilung.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    fristHinweis: { sie: 'Ils trais mais per refusar l’ierta fineschan ils {date} (CC art. 567). Sche Vus essas instituì en in testament sco ertavla u ertavel, quinta empè da quai il di da la communicaziun uffiziala.', du: 'Ils trais mais per refusar l’ierta fineschan ils {date} (CC art. 567). Sche ti es instituì en in testament sco ertavla u ertavel, quinta empè da quai il di da la communicaziun uffiziala.' },
     // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
-    fristLabel: { sie: 'Tag, an dem Sie vom Tod erfahren haben', du: 'Tag, an dem du vom Tod erfahren hast' },
-    quelle: 'Quellen: [[ZStV Art. 35|https://www.fedlex.admin.ch/eli/cc/2004/362/de#art_35]], [[ZGB Art. 567|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_567]] (geprüft im September 2026).',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    fristLabel: { sie: 'Di che Vus avais vegnì a savair da la mort', du: 'Di che ti has vegnì a savair da la mort' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    quelle: 'Funtaunas: [[ZStV art. 35|https://www.fedlex.admin.ch/eli/cc/2004/362/de#art_35]], [[CC art. 567|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_567]] (controllà en settember 2026).',
     title: 'In mortori en il conturn',
-    intro: 'Cura ch’ina persuna stretga mora, sto vegnir reglà bler a medem temp — e tuttina po la gronda part spetgar. Ina survista calma senza squetsch: ils emprims dis, l’enterrament, rentas & assicuranzas, la lubientscha.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    intro: 'Cura ch’ina persuna stretga mora, sto vegnir reglà bler a medem temp — e tuttina po la gronda part spetgar. Ina survista calma senza squetsch: ils emprims dis, l’enterrament, rentas & assicuranzas, l’ierta.',
     step1Title: '1 · Ils emprims dis',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
-    step1Text: { sie: 'In medi emetta l’attestat da mort. Il mortori vegn annunzià entaifer dus dis a l’uffizi da stadi civil dal lieu da mort — in’interpresa da pompas funebras surpiglia quai per ordinari per Vus. Vus na stuais betg purtar tut sulet en quels dis.', du: 'In medi emetta l’attestat da mort. Il mortori vegn annunzià entaifer dus dis a l’uffizi da stadi civil dal lieu da mort — in’interpresa da pompas funebras surpiglia quai per ordinari per tai. Ti na stos betg purtar tut sulet en quels dis.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    step1Text: { sie: 'Ina media u in medi emetta l’attestat da mort. Il mortori vegn annunzià entaifer dus dis a l’uffizi da stadi civil dal lieu da mort — in’interpresa da pompas funebras surpiglia quai per ordinari per Vus. Vus na stuais betg purtar tut sulet en quels dis.', du: 'Ina media u in medi emetta l’attestat da mort. Il mortori vegn annunzià entaifer dus dis a l’uffizi da stadi civil dal lieu da mort — in’interpresa da pompas funebras surpiglia quai per ordinari per tai. Ti na stos betg purtar tut sulet en quels dis.' },
     step2Title: '2 · Organisar l’enterrament',
     // TODO(rm): provisorisch — Gegenlese (Du-Fassung neu, K124, 24.09.2026)
-    step2Text: { sie: 'L’interpresa da pompas funebras As accumpogna tras l’organisaziun. Dumandai ils giavischs da la persuna morta (testament, documents da provediment) e laschai As detaglar ils custs transparentamain. La vischnanca reglescha la fossa.', du: 'L’interpresa da pompas funebras as accumpogna tras l’organisaziun. Dumandai ils giavischs da la persuna morta (testament, documents da provediment) e laschai as detaglar ils custs transparentamain. La vischnanca reglescha la fossa.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    step2Text: { sie: 'L’interpresa da pompas funebras As accumpogna tras l’organisaziun. Dumandai ils giavischs da la persuna morta (testament, documents da provediment) e laschai As detaglar ils custs transparentamain. La vischnanca reglescha la fossa.', du: 'L’interpresa da pompas funebras ta accumpogna tras l’organisaziun. Dumonda ils giavischs da la persuna morta (testament, documents da provediment) e lascha ta detaglar ils custs transparentamain. La vischnanca reglescha la fossa.' },
     step3Title: '3 · Annunziar a rentas & assicuranzas',
     // Gleicher Text: der Vus-Imperativ (2. Pl.) deckt «Sie» und de-du «ihr» ab (K124, 24.09.2026).
-    step3Text: { sie: 'Annunziai il mortori a la cassa da cumpensaziun AVS, a la cassa da pensiun, a la cassa da malsauns, a l’assicuranza da vita e a la banca. Bler da quai ha intginas emnas temp.', du: 'Annunziai il mortori a la cassa da cumpensaziun AVS, a la cassa da pensiun, a la cassa da malsauns, a l’assicuranza da vita e a la banca. Bler da quai ha intginas emnas temp.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    step3Text: { sie: 'Annunziai il mortori a la cassa da cumpensaziun AVS, a la cassa da pensiun, a la cassa da malsauns, a l’assicuranza da vita e a la banca. Bler da quai ha intginas emnas temp.', du: 'Annunzia il mortori a la cassa da cumpensaziun AVS, a la cassa da pensiun, a la cassa da malsauns, a l’assicuranza da vita e a la banca. Bler da quai ha intginas emnas temp.' },
     step3Link: 'Guardar la prevenziun',
     step3LinkSituation: 'Sche in genitur è mort: la situaziun «mez orfen»',
-    stepElTitle: '4 · Renta da survivents & prestaziuns cumplementaras',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    stepElTitle: '4 · Verifitgar la renta da survivents & las PC',
     stepElText: 'Survivents pon avair dretg ad ina renta da vaivas, vaivs u orfens. Sche ella na cuvra betg ils custs da viver, pon prestaziuns cumplementaras (PC) la cumplettar — betg ina almosna, mabain in dretg legal.',
-    step4Title: '5 · Ierta & lubientscha',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    step4Title: '5 · Ierta & successiun',
     // TODO(rm): provisorisch — deutscher Rückfall nach Fachkorrektur, rm-Fassung fehlt (24.09.2026)
     step4Text: "Für den Nachlass braucht es je nach Situation einen Erbschein; ein Testament wird von der zuständigen Behörde eröffnet — welche das ist, regelt der Kanton (ZGB Art. 557). Ist der Nachlass überschuldet, kann das Erbe innert drei Monaten ausgeschlagen werden; wer nicht ausschlägt, übernimmt auch die Schulden. Vorsicht schon vorher: Wer vor Ablauf der Frist mehr tut, als den Nachlass bloss zu verwalten, etwa Dinge an sich nimmt, das Konto leert oder nicht dringende Schulden daraus begleicht, kann das Recht zum Ausschlagen verlieren (ZGB Art. 571 Abs. 2). Bei Unsicherheit lieber früh beraten lassen.",
     step4Button: 'Termin «Examinar/refusar l’ierta» en il chalender ({date})',
@@ -1346,30 +1356,50 @@ export default {
   vorsorgeauftrag: {
     vorlageLink: 'Far in model per copiar',
     step6Title: '6 · Il testament — tge che vala suenter la mort',
-    step6Text: 'In testament po far, tgi che ha 18 onns ed è abel da giuditgar (CC art. 467). Scrit a maun munta: dal cumenzament fin a la fin a maun, cun onn, mais e di, e suttascrit (art. 505 al. 1). Public munta: tar ina persuna da documentaziun, cun dus perdittas (art. 499). A bucca è quai mo pussaivel en circumstanzas extraordinarias, avant dus perdittas (art. 506). In testament scrit a maun po vegnir deponì tar in uffizi (art. 505 al. 2). Descendents, conjugals e partenaris registrads han ina part obligatorica: la mesadad da lur dretg d’ierta legal (art. 470 s.).',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    step6Text: 'In testament po far, tgi che ha 18 onns ed è abel da giuditgar (CC art. 467). Cun agen maun munta: scrit a maun dal cumenzament fin a la fin, cun onn, mais e di, e suttascrit (art. 505 al. 1). Documentà publicamain munta: tar ina persuna da documentaziun, cun duas perditgas (art. 499). A bucca è quai mo pussaivel en circumstanzas extraordinarias, avant duas perditgas (art. 506). In testament scrit cun agen maun po vegnir deponì tar in uffizi (art. 505 al. 2). Descendents, conjugals e partenarias e partenaris registrads han ina part obligatorica: la mesadad da lur dretg d’ierta legal (art. 470 s.).',
     step6Warn: 'Maloja na fa nagin testament: parts obligatoricas, dretg matrimonial e furma dependan da l’atgna situaziun da famiglia. Cussegl porschan notariats ed advocatura.',
     step6LinkBw: 'Fixar ils giavischs da sepultura',
     step4LinkPv: 'Far ina disposiziun da pazient en dumondas',
-    title: 'Vorsorgeauftrag und Patientenverfügung',
-    intro: 'Niemand denkt gern daran, einmal nicht mehr selbst entscheiden zu können. Wer es heute ordnet, nimmt den Nächsten später viel ab — und bestimmt selbst, wer handelt und was medizinisch gelten soll. Hier der Überblick in fünf Schritten.',
-    step1Title: '1 · Wer handelt, wenn nichts geregelt ist?',
-    step1Text: { sie: 'Führen Sie mit der Person, mit der Sie verheiratet sind oder in eingetragener Partnerschaft leben, einen gemeinsamen Haushalt, oder leistet sie Ihnen regelmässig und persönlich Beistand, darf sie Sie von Gesetzes wegen vertreten, sofern kein Vorsorgeauftrag und keine entsprechende Beistandschaft besteht. Das gilt für den üblichen Unterhalt, die ordentliche Verwaltung von Einkommen und Vermögen und nötigenfalls die Post (ZGB Art. 374). Für ausserordentliche Vermögensgeschäfte braucht es die Zustimmung der Erwachsenenschutzbehörde (KESB). Für Paare ohne Trauschein gilt dieses Vertretungsrecht nicht; reicht die eigene Vorsorge nicht, ordnet die KESB wenn nötig eine Beistandschaft an (ZGB Art. 389, 390).', du: 'Führst du mit der Person, mit der du verheiratet bist oder in eingetragener Partnerschaft lebst, einen gemeinsamen Haushalt, oder leistet sie dir regelmässig und persönlich Beistand, darf sie dich von Gesetzes wegen vertreten, sofern kein Vorsorgeauftrag und keine entsprechende Beistandschaft besteht. Das gilt für den üblichen Unterhalt, die ordentliche Verwaltung von Einkommen und Vermögen und nötigenfalls die Post (ZGB Art. 374). Für ausserordentliche Vermögensgeschäfte braucht es die Zustimmung der Erwachsenenschutzbehörde (KESB). Für Paare ohne Trauschein gilt dieses Vertretungsrecht nicht; reicht die eigene Vorsorge nicht, ordnet die KESB wenn nötig eine Beistandschaft an (ZGB Art. 389, 390).' },
-    step2Title: '2 · Der Vorsorgeauftrag — wer für mich handelt',
-    step2Text: { sie: 'Mit einem Vorsorgeauftrag beauftragen Sie eine Person oder Organisation, im Fall Ihrer Urteilsunfähigkeit für Sie zu sorgen: für Ihre Person, Ihr Vermögen oder die Vertretung im Rechtsverkehr; Sie können Weisungen geben und eine Ersatzperson bestimmen (ZGB Art. 360). Errichten können Sie ihn, solange Sie handlungsfähig sind: ganz von Hand geschrieben, datiert und unterzeichnet — von Anfang bis Ende — oder öffentlich beurkundet (ZGB Art. 361). Widerrufen können Sie ihn jederzeit in einer dieser Formen oder indem Sie die Urkunde vernichten (ZGB Art. 362).', du: 'Mit einem Vorsorgeauftrag beauftragst du eine Person oder Organisation, im Fall deiner Urteilsunfähigkeit für dich zu sorgen: für deine Person, dein Vermögen oder die Vertretung im Rechtsverkehr; du kannst Weisungen geben und eine Ersatzperson bestimmen (ZGB Art. 360). Errichten kannst du ihn, solange du handlungsfähig bist: ganz von Hand geschrieben, datiert und unterzeichnet — von Anfang bis Ende — oder öffentlich beurkundet (ZGB Art. 361). Widerrufen kannst du ihn jederzeit in einer dieser Formen oder indem du die Urkunde vernichtest (ZGB Art. 362).' },
-    step2Warn: 'Ein am Computer geschriebener und nur unterschriebener Vorsorgeauftrag erfüllt die Form nicht — nur ganz von Hand oder öffentlich beurkundet (ZGB Art. 361).',
-    step2Link: 'Scan im Lebensordner ablegen',
-    step3Title: '3 · Auffindbar machen',
-    step3Text: { sie: 'Auf Antrag trägt das Zivilstandsamt ein, dass Sie einen Vorsorgeauftrag errichtet haben und wo er liegt (ZGB Art. 361 Abs. 3). Wird eine Person urteilsunfähig, erkundigt sich die KESB dort, prüft den Auftrag und händigt der beauftragten Person eine Urkunde über ihre Befugnisse aus (ZGB Art. 363). Sagen Sie der beauftragten Person, dass es den Auftrag gibt und wo er liegt.', du: 'Auf Antrag trägt das Zivilstandsamt ein, dass du einen Vorsorgeauftrag errichtet hast und wo er liegt (ZGB Art. 361 Abs. 3). Wird eine Person urteilsunfähig, erkundigt sich die KESB dort, prüft den Auftrag und händigt der beauftragten Person eine Urkunde über ihre Befugnisse aus (ZGB Art. 363). Sag der beauftragten Person, dass es den Auftrag gibt und wo er liegt.' },
-    step4Title: '4 · Die Patientenverfügung — was medizinisch gelten soll',
-    step4Text: { sie: 'In einer Patientenverfügung legen Sie fest, welchen medizinischen Massnahmen Sie zustimmen oder nicht, und Sie können eine Person bestimmen, die dann mit der Ärztin oder dem Arzt entscheidet (ZGB Art. 370). Sie muss schriftlich, datiert und unterzeichnet sein — von Hand schreiben müssen Sie sie nicht, eine Vorlage genügt (ZGB Art. 371). Die Ärztin oder der Arzt folgt ihr, ausser sie verstösst gegen das Gesetz oder es bestehen begründete Zweifel an Ihrem Willen (ZGB Art. 372). Fehlt eine Patientenverfügung oder sagt sie zu einer Frage nichts, entscheidet der Reihe nach: die in der Patientenverfügung oder im Vorsorgeauftrag bezeichnete Person, eine Beiständin oder ein Beistand mit Vertretungsrecht bei medizinischen Massnahmen, dann nahe Personen — auch wer mit Ihnen im gemeinsamen Haushalt lebt und Ihnen regelmässig und persönlich beisteht. Sie entscheiden nach Ihrem mutmasslichen Willen und Ihren Interessen (ZGB Art. 378).', du: 'In einer Patientenverfügung legst du fest, welchen medizinischen Massnahmen du zustimmst oder nicht, und du kannst eine Person bestimmen, die dann mit der Ärztin oder dem Arzt entscheidet (ZGB Art. 370). Sie muss schriftlich, datiert und unterzeichnet sein — von Hand schreiben musst du sie nicht, eine Vorlage genügt (ZGB Art. 371). Die Ärztin oder der Arzt folgt ihr, ausser sie verstösst gegen das Gesetz oder es bestehen begründete Zweifel an deinem Willen (ZGB Art. 372). Fehlt eine Patientenverfügung oder sagt sie zu einer Frage nichts, entscheidet der Reihe nach: die in der Patientenverfügung oder im Vorsorgeauftrag bezeichnete Person, eine Beiständin oder ein Beistand mit Vertretungsrecht bei medizinischen Massnahmen, dann nahe Personen — auch wer mit dir im gemeinsamen Haushalt lebt und dir regelmässig und persönlich beisteht. Sie entscheiden nach deinem mutmasslichen Willen und deinen Interessen (ZGB Art. 378).' },
-    step5Title: '5 · Hinweis auf die Karte, Kopie ins Dossier',
-    step5Text: { sie: 'Dass es eine Patientenverfügung gibt und wo sie liegt, können Sie auf Ihrer Krankenkassen-Versichertenkarte eintragen lassen (ZGB Art. 371 Abs. 2; VVK Art. 6); wer solche Einträge vornehmen kann, ist dazu aber nicht verpflichtet. Ein Hinweis im Notfallpass und bei Ihren Nächsten hilft zusätzlich. Halten Sie in Maloja fest, dass beide Dokumente bestehen und wo sie liegen.', du: 'Dass es eine Patientenverfügung gibt und wo sie liegt, kannst du auf deiner Krankenkassen-Versichertenkarte eintragen lassen (ZGB Art. 371 Abs. 2; VVK Art. 6); wer solche Einträge vornehmen kann, ist dazu aber nicht verpflichtet. Ein Hinweis im Notfallpass und bei deinen Nächsten hilft zusätzlich. Halte in Maloja fest, dass beide Dokumente bestehen und wo sie liegen.' },
-    step5LinkNotfall: 'Im Notfall-Kapitel festhalten',
-    step5LinkPass: 'Notfallpass ansehen',
-    step5LinkDossier: 'Notfall-Dossier für Angehörige',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    title: 'Incumbensa preventiva e disposiziun da pazient',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    intro: 'Nagin na pensa gugent che el u ella na pudess ina giada betg pli decider sez. Tgi che regla quai oz, prenda pli tard giu bler a las persunas las pli datiers — e decida sez, tgi che agescha e tge che duai valair medicinalmain. Qua la survista en tschintg pass.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step1Title: '1 · Tgi agescha, sche nagut n’è reglà?',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step1Text: { sie: 'Sche Vus manais ina chasada cuminaivla cun la persuna cun la quala Vus essas maridà u vivais en partenadi registrà, u sch’ella As assista regularmain e persunalmain, dastga ella As represchentar tenor la lescha, sch’i n’exista nagin’incumbensa preventiva e nagina curatella correspundenta. Quai vala per il mantegniment usità, l’administraziun ordinaria da l’entrada e da la facultad e, sche necessari, la posta (CC art. 374). Per fatschentas da facultad extraordinarias dovri il consentiment da l’autoritad per la protecziun da creschids (KESB). Per pèrs betg maridads na vala quest dretg da represchentanza betg; sche l’atgna prevenziun na basta betg, ordinescha la KESB sche necessari ina curatella (CC art. 389, 390).', du: 'Sche ti mainas ina chasada cuminaivla cun la persuna cun la quala ti es maridà u vivas en partenadi registrà, u sch’ella ta assista regularmain e persunalmain, dastga ella ta represchentar tenor la lescha, sch’i n’exista nagin’incumbensa preventiva e nagina curatella correspundenta. Quai vala per il mantegniment usità, l’administraziun ordinaria da l’entrada e da la facultad e, sche necessari, la posta (CC art. 374). Per fatschentas da facultad extraordinarias dovri il consentiment da l’autoritad per la protecziun da creschids (KESB). Per pèrs betg maridads na vala quest dretg da represchentanza betg; sche l’atgna prevenziun na basta betg, ordinescha la KESB sche necessari ina curatella (CC art. 389, 390).' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step2Title: '2 · L’incumbensa preventiva — tgi che agescha per mai',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step2Text: { sie: 'Cun in’incumbensa preventiva incumbensais Vus ina persuna u in’organisaziun da procurar per Vus en cas che Vus essas inabel da giuditgar: per Vossa persuna, Vossa facultad u la represchentanza giuridica; Vus pudais dar instrucziuns e designar ina persuna substituta (CC art. 360). Far la pudais Vus, uschè ditg che Vus essas abel d’agir: scritta cumplettamain a maun, datada e suttascritta — dal cumenzament fin a la fin — u documentada publicamain (CC art. 361). Revocar la pudais Vus da tut temp en ina da questas furmas u cun destruir il document (CC art. 362).', du: 'Cun in’incumbensa preventiva incumbenseschas ti ina persuna u in’organisaziun da procurar per tai en cas che ti es inabel da giuditgar: per tia persuna, tia facultad u la represchentanza giuridica; ti pos dar instrucziuns e designar ina persuna substituta (CC art. 360). Far la pos ti, uschè ditg che ti es abel d’agir: scritta cumplettamain a maun, datada e suttascritta — dal cumenzament fin a la fin — u documentada publicamain (CC art. 361). Revocar la pos ti da tut temp en ina da questas furmas u cun destruir il document (CC art. 362).' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step2Warn: 'In’incumbensa preventiva scritta cun il computer e mo suttascritta n’ademplescha betg la furma — mo cumplettamain a maun u documentada publicamain (CC art. 361).',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step2Link: 'Deponer il scan en il register da vita',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step3Title: '3 · Far ch’ella vegn chattada',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step3Text: { sie: 'Sin dumonda registrescha l’uffizi da stadi civil che Vus avais fatg in’incumbensa preventiva e nua ch’ella sa chatta (CC art. 361 al. 3). Sch’ina persuna daventa inabla da giuditgar, s’infurmescha la KESB là, examinescha l’incumbensa e surdat a la persuna incumbensada in document davart sias cumpetenzas (CC art. 363). Schai a la persuna incumbensada ch’i dat l’incumbensa e nua ch’ella sa chatta.', du: 'Sin dumonda registrescha l’uffizi da stadi civil che ti has fatg in’incumbensa preventiva e nua ch’ella sa chatta (CC art. 361 al. 3). Sch’ina persuna daventa inabla da giuditgar, s’infurmescha la KESB là, examinescha l’incumbensa e surdat a la persuna incumbensada in document davart sias cumpetenzas (CC art. 363). Di a la persuna incumbensada ch’i dat l’incumbensa e nua ch’ella sa chatta.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step4Title: '4 · La disposiziun da pazient — tge che duai valair medicinalmain',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step4Text: { sie: 'En ina disposiziun da pazient fixais Vus, a tge mesiras medicinalas che Vus consentis u betg, e Vus pudais designar ina persuna che decida lura ensemen cun la media u il medi (CC art. 370). Ella sto esser en scrit, datada e suttascritta — Vus na la stuais betg scriver a maun, in model basta (CC art. 371). La media u il medi la suonda, auter che sch’ella violescha la lescha u sch’i dat dubis motivads davart Vossa voluntad (CC art. 372). Sch’ina disposiziun da pazient manca u na di nagut davart ina dumonda, decida en questa successiun: la persuna designada en la disposiziun da pazient u en l’incumbensa preventiva, ina procuratura u in procuratur cun dretg da represchentanza tar mesiras medicinalas, lura persunas stretgas — er tgi che viva cun Vus en la medema chasada ed As assista regularmain e persunalmain. Ellas decidan tenor Vossa voluntad presumtiva e Voss interess (CC art. 378).', du: 'En ina disposiziun da pazient fixeschas ti, a tge mesiras medicinalas che ti consentas u betg, e ti pos designar ina persuna che decida lura ensemen cun la media u il medi (CC art. 370). Ella sto esser en scrit, datada e suttascritta — ti na la stos betg scriver a maun, in model basta (CC art. 371). La media u il medi la suonda, auter che sch’ella violescha la lescha u sch’i dat dubis motivads davart tia voluntad (CC art. 372). Sch’ina disposiziun da pazient manca u na di nagut davart ina dumonda, decida en questa successiun: la persuna designada en la disposiziun da pazient u en l’incumbensa preventiva, ina procuratura u in procuratur cun dretg da represchentanza tar mesiras medicinalas, lura persunas stretgas — er tgi che viva cun tai en la medema chasada e ta assista regularmain e persunalmain. Ellas decidan tenor tia voluntad presumtiva e tes interess (CC art. 378).' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step5Title: '5 · Indicaziun sin la carta, copia en il dossier',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step5Text: { sie: 'Ch’i dat ina disposiziun da pazient e nua ch’ella sa chatta, pudais Vus laschar endatar sin Vossa carta d’assicurà da la cassa da malsauns (CC art. 371 al. 2; OCA art. 6); tgi che po far talas endataziuns n’è dentant betg obligà da las far. In’indicaziun en il pass d’urgenza e tar las persunas las pli datiers gida supplementarmain. Fixai en Maloja che omadus documents existan e nua ch’els sa chattan.', du: 'Ch’i dat ina disposiziun da pazient e nua ch’ella sa chatta, pos ti laschar endatar sin tia carta d’assicurà da la cassa da malsauns (CC art. 371 al. 2; OCA art. 6); tgi che po far talas endataziuns n’è dentant betg obligà da las far. In’indicaziun en il pass d’urgenza e tar las persunas las pli datiers gida supplementarmain. Fixescha en Maloja che omadus documents existan e nua ch’els sa chattan.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step5LinkNotfall: 'Fixar en il chapitel Urgenza',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step5LinkPass: 'Guardar il pass d’urgenza',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step5LinkDossier: 'Dossier d’urgenza per confamigliars',
     // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
-    footerNote: "Quai è orientaziun, betg cussegl giuridic. Diese Dokumente sind persönlich; Vorlagen und Beratung bieten Fachstellen, Ärztinnen und Ärzte sowie Notariate. Dies ist Orientierung, keine Rechtsberatung; die Abläufe bei KESB und Zivilstandsamt unterscheiden sich je nach Kanton.",
-    quelle: 'Quellen: [[ZGB Art. 360|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_360]], [[ZGB Art. 361|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_361]], [[ZGB Art. 363|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_363]], [[ZGB Art. 370|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_370]], [[ZGB Art. 371|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_371]], [[ZGB Art. 372|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_372]], [[ZGB Art. 374|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_374]], [[ZGB Art. 378|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_378]], [[VVK Art. 6|https://www.fedlex.admin.ch/eli/cc/2007/101/de#art_6]] (geprüft im September 2026).',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    footerNote: 'Quests documents èn persunals; models e cussegliaziun porschan posts spezialisads, medias e medis sco er notariats. Quai è orientaziun, betg cussegl giuridic; las proceduras tar la KESB e l’uffizi da stadi civil varieschan tenor il chantun.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    quelle: 'Funtaunas: [[CC art. 360|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_360]], [[CC art. 361|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_361]], [[CC art. 363|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_363]], [[CC art. 370|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_370]], [[CC art. 371|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_371]], [[CC art. 372|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_372]], [[CC art. 374|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_374]], [[CC art. 378|https://www.fedlex.admin.ch/eli/cc/24/233_245_233/de#art_378]], [[OCA art. 6|https://www.fedlex.admin.ch/eli/cc/2007/101/de#art_6]] (controllà en settember 2026).',
   },
   // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
   ergaenzungsleistungen: {
@@ -2046,31 +2076,39 @@ export default {
   },
   pensionierung: {
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-    quelle: 'Quellen: [[AHVG Art. 21|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de#art_21]], [[BVG Art. 37|https://www.fedlex.admin.ch/eli/cc/1983/797_797_797/de#art_37]], [[AHV-Merkblatt 3.01|https://www.ahv-iv.ch/p/3.01.d]] (geprüft im September 2026).',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    quelle: 'Funtaunas: [[LAVS art. 21|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de#art_21]], [[LPP art. 37|https://www.fedlex.admin.ch/eli/cc/1983/797_797_797/de#art_37]], [[Fegl d’infurmaziun AVS 3.01|https://www.ahv-iv.ch/p/3.01.d]] (controllà en settember 2026).',
     title: 'Pensiunament',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
-    intro: { sie: 'Il passatg en la pensiun sto vegnir planisà baud — bler na va betg automaticamain ed ha agens termins. Ina survista calma: s’annunziar a l’AVS, decider davart la cassa da pensiun, retrair il 3. pilaster e verifitgar Voss dretgs.', du: 'Il passatg en la pensiun sto vegnir planisà baud — bler na va betg automaticamain ed ha agens termins. Ina survista calma: s’annunziar a l’AVS, decider davart la cassa da pensiun, retrair il 3. pilaster e verifitgar tes dretgs.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    intro: { sie: 'Il passatg en la pensiun sto vegnir planisà baud — bler na va betg automaticamain ed ha agens termins. Ils pass: s’annunziar a l’AVS, decider davart la cassa da pensiun, retrair la pitga 3a e verifitgar Voss dretgs.', du: 'Il passatg en la pensiun sto vegnir planisà baud — bler na va betg automaticamain ed ha agens termins. Ils pass: s’annunziar a l’AVS, decider davart la cassa da pensiun, retrair la pitga 3a e verifitgar tes dretgs.' },
     step1Title: '1 · Dumandar la renta AVS',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
     // TODO(rm): provisorisch — deutscher Rückfall nach Fachkorrektur, rm-Fassung fehlt (24.09.2026)
-    step1Text: { sie: 'Die AHV-Rente kommt nicht automatisch — Sie müssen sie bei Ihrer Ausgleichskasse anmelden, etwa drei bis vier Monate vor der Pensionierung (Merkblatt 3.01). Das Referenzalter ist 65 Jahre; für Frauen der Jahrgänge 1961 bis 1963 liegt es wegen der Übergangsregelung etwas tiefer. Ein Vorbezug ist ab 63 möglich, für Frauen der Jahrgänge 1961 bis 1969 ab 62, und kürzt die Rente in der Regel lebenslang. Er gilt nur für die Zukunft: Melden Sie ihn spätestens im Monat vor dem gewünschten Beginn an, rückwirkend geht es nicht (AHVG Art. 40, Merkblatt 3.04). Einen Aufschub erklären Sie innert eines Jahres nach Erreichen des Referenzalters mit dem amtlichen Formular (AHVV Art. 55quater, Merkblatt 3.04).', du: 'Die AHV-Rente kommt nicht automatisch — du musst sie bei deiner Ausgleichskasse anmelden, etwa drei bis vier Monate vor der Pensionierung (Merkblatt 3.01). Das Referenzalter ist 65 Jahre; für Frauen der Jahrgänge 1961 bis 1963 liegt es wegen der Übergangsregelung etwas tiefer. Ein Vorbezug ist ab 63 möglich, für Frauen der Jahrgänge 1961 bis 1969 ab 62, und kürzt die Rente in der Regel lebenslang. Er gilt nur für die Zukunft: Melde ihn spätestens im Monat vor dem gewünschten Beginn an, rückwirkend geht es nicht (AHVG Art. 40, Merkblatt 3.04). Einen Aufschub erklärst du innert eines Jahres nach Erreichen des Referenzalters mit dem amtlichen Formular (AHVV Art. 55quater, Merkblatt 3.04).' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step1Text: { sie: 'La renta AVS na vegn betg automaticamain — Vus As stuais annunziar per ella tar Vossa cassa da cumpensaziun, var trais fin quatter mais avant il pensiunament (fegl d’infurmaziun 3.01). La vegliadetgna da referenza è 65 onns; per dunnas da las annadas 1961 fin 1963 è ella pervia da la regla da transiziun in pau pli bassa. Ina retratga anticipada è pussaivla a partir da 63 onns, per dunnas da las annadas 1961 fin 1969 a partir da 62, e reducescha la renta per regla per tut la vita. Ella vala mo per l’avegnir: Annunziai ella il pli tard il mais avant il cumenzament giavischà, retroactivamain na va quai betg (LAVS art. 40, fegl d’infurmaziun 3.04). Ina prorogaziun declerais Vus entaifer in onn suenter avair cuntanschì la vegliadetgna da referenza cun il formular uffizial (OAVS art. 55quater, fegl d’infurmaziun 3.04).', du: 'La renta AVS na vegn betg automaticamain — ti ta stos annunziar per ella tar tia cassa da cumpensaziun, var trais fin quatter mais avant il pensiunament (fegl d’infurmaziun 3.01). La vegliadetgna da referenza è 65 onns; per dunnas da las annadas 1961 fin 1963 è ella pervia da la regla da transiziun in pau pli bassa. Ina retratga anticipada è pussaivla a partir da 63 onns, per dunnas da las annadas 1961 fin 1969 a partir da 62, e reducescha la renta per regla per tut la vita. Ella vala mo per l’avegnir: Annunzia ella il pli tard il mais avant il cumenzament giavischà, retroactivamain na va quai betg (LAVS art. 40, fegl d’infurmaziun 3.04). Ina prorogaziun decleras ti entaifer in onn suenter avair cuntanschì la vegliadetgna da referenza cun il formular uffizial (OAVS art. 55quater, fegl d’infurmaziun 3.04).' },
     step1Button: 'Termin «S’annunziar a l’AVS» en il chalender ({date})',
     step1Done: 'Termin memorisà en il chalender.',
     step1CalendarLink: 'Guardar en il chalender',
     reminderTitle: 'Dumandar la renta AVS — a temp avant il pensiunament',
     step1Link: 'Guardar la prevenziun',
     step2Title: '2 · Cassa da pensiun: renta u chapital',
-    step2Text: { sie: 'Per Voss avair da la cassa da pensiun tschernais Vus tranter renta e chapital. Tenor lescha pudais Vus pretender in quart sco chapital; dapli u tut mo, sche il reglament da Vossa cassa prevesa quai. Il reglament po fixar in termin d’annunzia per mintga retratga da chapital; controllai el baud. Sche Vus essas maridà u vivais en in partenadi registrà, dovra il retrair dal chapital il consentiment en scrit (BVG Art. 37, 37a). La decisiun è definitiva ed impurtanta fiscalmain. Laschai As cussegliar baud.', du: 'Per tes avair da la cassa da pensiun tscherndas ti tranter renta e chapital. Tenor lescha pos ti pretender in quart sco chapital; dapli u tut mo, sche il reglament da tia cassa prevesa quai. Il reglament po fixar in termin d’annunzia per mintga retratga da chapital; controllescha el baud. Sche ti es maridà u vivas en in partenadi registrà, dovra il retrair dal chapital il consentiment en scrit (BVG Art. 37, 37a). La decisiun è definitiva ed impurtanta fiscalmain. Lascha ta cussegliar baud.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    step2Text: { sie: 'Per Voss avair da la cassa da pensiun tschernais Vus tranter renta e chapital. Tenor lescha pudais Vus pretender in quart sco chapital; dapli u tut mo, sche il reglament da Vossa cassa prevesa quai. Il reglament po fixar in termin d’annunzia per mintga retratga da chapital; controllai el baud. Sche Vus essas maridà u vivais en in partenadi registrà, dovra il retrair dal chapital il consentiment en scrit (LPP art. 37, 37a). La decisiun è definitiva ed impurtanta fiscalmain. Laschai As cussegliar baud.', du: 'Per tes avair da la cassa da pensiun tschernas ti tranter renta e chapital. Tenor lescha pos ti pretender in quart sco chapital; dapli u tut mo, sche il reglament da tia cassa prevesa quai. Il reglament po fixar in termin d’annunzia per mintga retratga da chapital; controllescha el baud. Sche ti es maridà u vivas en in partenadi registrà, dovra il retrair dal chapital il consentiment en scrit (LPP art. 37, 37a). La decisiun è definitiva ed impurtanta fiscalmain. Lascha ta cussegliar baud.' },
     step2Link: 'Guardar la prevenziun',
-    step3Title: '3 · Retrair il 3. pilaster',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    step3Title: '3 · Retrair la pitga 3a',
     // TODO(rm): provisorisch — deutscher Rückfall nach Fachkorrektur, rm-Fassung fehlt (24.09.2026)
-    step3Text: 'Das Guthaben der Säule 3a wird mit dem Referenzalter fällig; beziehen lässt es sich frühestens fünf Jahre vorher, bei weiterer Erwerbstätigkeit bis fünf Jahre später (BVV 3 Art. 3). Kapitalbezüge werden je Steuerjahr besteuert, bei Verheirateten zusammen; mehrere Konten in verschiedenen Jahren zu beziehen kann darum Steuern sparen (DBG Art. 9, 38). Die kantonale Praxis vorher beim Steueramt prüfen.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step3Text: 'L’avair da la pitga 3a daventa exigibel cun la vegliadetgna da referenza; retrair al pon ins il pli baud tschintg onns avant, cun cuntinuar cun l’activitad da gudogn fin tschintg onns pli tard (OPP 3 art. 3). Retratgas da chapital vegnan taxadas per onn da taglia, tar persunas maridadas ensemen; retrair plirs contos en differents onns po perquai spargnar taglias (LIFD art. 9, 38). Controllar ordavant la pratica chantunala tar l’uffizi da taglia.',
     step3Link: 'Guardar la prevenziun',
     step4Title: '4 · Verifitgar las prestaziuns cumplementaras',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
-    step4Text: { sie: 'Sche l’AVS e la cassa da pensiun na bastan betg per viver, avais Vus eventualmain dretg a prestaziuns cumplementaras (PC). Quai n’è betg ina elemosina, mabain in dretg legal — verifitgai el senza temma. En vegliadetgna da l’AVS po s’agiuntar dapli: reducziun da premias (RIP), exempziun SERAFE cun las PC, indemnisaziun d’impotenza — il stadi da vita «pensiunà» als rimna en in lieu calm.', du: 'Sche l’AVS e la cassa da pensiun na bastan betg per viver, has ti eventualmain dretg a prestaziuns cumplementaras (PC). Quai n’è betg ina elemosina, mabain in dretg legal — verifitgescha el senza temma. En vegliadetgna da l’AVS po s’agiuntar dapli: reducziun da premias (RIP), exempziun SERAFE cun las PC, indemnisaziun d’impotenza — il stadi da vita «pensiunà» als rimna en in lieu calm.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    step4Text: { sie: 'Sche l’AVS e la cassa da pensiun na bastan betg per viver, avais Vus eventualmain dretg a prestaziuns cumplementaras (PC). Quai n’è betg ina elemosina, mabain in dretg legal — verifitgai el. En vegliadetgna da l’AVS po s’agiuntar dapli: reducziun da premias (RIP), exempziun SERAFE cun las PC, indemnisaziun d’impotenza — il stadi da vita «pensiunà» als rimna en in lieu.', du: 'Sche l’AVS e la cassa da pensiun na bastan betg per viver, has ti eventualmain dretg a prestaziuns cumplementaras (PC). Quai n’è betg ina elemosina, mabain in dretg legal — verifitgescha el. En vegliadetgna da l’AVS po s’agiuntar dapli: reducziun da premias (RIP), exempziun SERAFE cun las PC, indemnisaziun d’impotenza — il stadi da vita «pensiunà» als rimna en in lieu.' },
     step4Link: 'Verifitgar il dretg',
-    step4LinkSituation: 'Guardar la situaziun «pensiunà»',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    step4LinkSituation: 'Guardar la situaziun «Pensiunà / en la vegliadetgna AVS»',
     step5Title: '5 · Sche pli tard è basegn da cura',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
     step5Text: { sie: 'Intgins custs vegnan pir en la vegliadetgna: cura a chasa (Spitex) u en in dom da cura. La cassa da malsauns surpiglia la cura sezza — assistenza ed abitar (en il dom l’abitaziun ed il mangiar) pajais Vus sez. Sche la renta ed il patrimoni na bastan betg, intervegnan las prestaziuns cumplementaras. Sche Vus avais regularmain basegn d’agid en il mintgadi, dat i l’indemnisaziun per impotents da l’AVS, independentamain da l’entrada. Tar meds auxiliars sco apparats d’udida sa participescha l’AVS. Pro Senectute As cussegliescha gratuitamain.', du: 'Intgins custs vegnan pir en la vegliadetgna: cura a chasa (Spitex) u en in dom da cura. La cassa da malsauns surpiglia la cura sezza — assistenza ed abitar (en il dom l’abitaziun ed il mangiar) pajas ti sez. Sche la renta ed il patrimoni na bastan betg, intervegnan las prestaziuns cumplementaras. Sche ti has regularmain basegn d’agid en il mintgadi, dat i l’indemnisaziun per impotents da l’AVS, independentamain da l’entrada. Tar meds auxiliars sco apparats d’udida sa participescha l’AVS. Pro Senectute ta cussegliescha gratuitamain.' },
@@ -2079,7 +2117,8 @@ export default {
     step5LinkSituation: { sie: 'Pensiunà / en la vegliadetgna AVS: a tge Vus avais dretg', du: 'Pensiunà / en la vegliadetgna AVS: a tge ti has dretg' },
     step5LinkProSenectute: 'Pro Senectute — cussegliaziun gratuita en la vegliadetgna',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
-    footerEarly: { sie: 'In pensiunament anticipà reducescha l’AVS e savens la renta da la cassa da pensiun per la vita. Quintai baud tge ch’è purtabel — e dumandai in quen uffizial tar Vossa cassa da cumpensaziun.', du: 'In pensiunament anticipà reducescha l’AVS e savens la renta da la cassa da pensiun per la vita. Quenta baud tge ch’è purtabel — e dumonda in quen uffizial tar tia cassa da cumpensaziun.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    footerEarly: { sie: 'In pensiunament anticipà reducescha l’AVS e savens la renta da la cassa da pensiun per la vita. Quintai baud tge ch’è purtabel — e dumandai in quint preventiv uffizial tar Vossa cassa da cumpensaziun.', du: 'In pensiunament anticipà reducescha l’AVS e savens la renta da la cassa da pensiun per la vita. Quenta baud tge ch’è purtabel — e dumonda in quint preventiv uffizial tar tia cassa da cumpensaziun.' },
   },
   kkErst: {
     // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
@@ -4260,8 +4299,10 @@ export default {
     vertrauenspersonKurz: 'Persuna da confidenza',
     vertrauenspersonHinweis: { sie: "Discurri cun la persuna ch'ella stat qua. Num e numer cumparan en il code QR da la donaziun d'organs ed en il dossier d'urgenza.", du: "Discurra cun la persuna ch'ella stat qua. Num e numer cumparan en il code QR da la donaziun d'organs ed en il dossier d'urgenza." },
     keineOrganeGewaehlt: { sie: "Anc nagin organ marcà. Tscherni per plaschair tge organs e taissì che Vus vulais donar — uschiglio na sa nagin en cas d'urgenza tge ch'è manegià.", du: "Anc nagin organ marcà. Tscherna per plaschair tge organs e taissì che ti vuls donar — uschiglio na sa nagin en cas d'urgenza tge ch'è manegià." },
-    bitteBestaetigen: { sie: "En il chapitel Urgenza steva pli baud «Donatur d'organs: gea». Quai na di betg tge organs che èn manegiads. Tscherni per plaschair danovamain Vossa decisiun e memorisai ella.", du: "En il chapitel Urgenza steva pli baud «Donatur d'organs: gea». Quai na di betg tge organs che èn manegiads. Tscherna per plaschair danovamain tia decisiun e memorisescha ella." },
-    bitteBestaetigenWiderspruch: { sie: "Pli baud stevan qua duas indicaziuns che sa cuntradin: «Donatur d'organs: gea» en il chapitel Urgenza, «Refusà» sin questa pagina. Tscherni per plaschair danovamain Vossa decisiun e memorisai ella.", du: "Pli baud stevan qua duas indicaziuns che sa cuntradin: «Donatur d'organs: gea» en il chapitel Urgenza, «Refusà» sin questa pagina. Tscherna per plaschair danovamain tia decisiun e memorisescha ella." },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    bitteBestaetigen: { sie: 'En il chapitel Urgenza steva pli baud «Donatur d’organs registrà: gea». Quai na di betg tge organs che èn manegiads. Tscherni per plaschair danovamain Vossa decisiun e memorisai ella.', du: 'En il chapitel Urgenza steva pli baud «Donatur d’organs registrà: gea». Quai na di betg tge organs che èn manegiads. Tscherna per plaschair danovamain tia decisiun e memorisescha ella.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    bitteBestaetigenWiderspruch: { sie: 'Pli baud stevan qua duas indicaziuns che sa cuntradin: «Donatur d’organs registrà: gea» en il chapitel Urgenza, «Refusà» sin questa pagina. Tscherni per plaschair danovamain Vossa decisiun e memorisai ella.', du: 'Pli baud stevan qua duas indicaziuns che sa cuntradin: «Donatur d’organs registrà: gea» en il chapitel Urgenza, «Refusà» sin questa pagina. Tscherna per plaschair danovamain tia decisiun e memorisescha ella.' },
     wirkung: { sie: "Maloja n'è nagin register. Vossa decisiun vala, sch'ins la chatta: sin la carta da donaziun, en la disposiziun dal pazient — e sche voss confamigliars la enconuschan.", du: "Maloja n'è nagin register. Tia decisiun vala, sch'ins la chatta: sin la carta da donaziun, en la disposiziun dal pazient — e sche tes confamigliars la enconuschan." },
     speicherort: 'Maloja memorisescha oz questas indicaziuns en la memoria da quest navigatur.',
     organsAndTissue: 'Organs & taissì',
@@ -6126,47 +6167,67 @@ export default {
   orientation: {
     ahv: { sie: "Voss numer AVS As accumpogna durant tut la vita da lavur. Vus al dovrais tar patrun, assicuranzas e autoritads.", du: "Tes numer AVS Ta accumpogna durant tut la vita da lavur. Ti al dovras tar patrun, assicuranzas e autoritads." },
     miete: "Il tschains è per la gronda part dals ménaschi il pli grond post da spesas. En tscherts chantuns datti contribuziuns da tschains.",
-    wohnform: { sie: "Sche Vus vivais en locaziun u possedais proprietad, influenzescha taglientas, assicuranzas e dretgs da sustegn.", du: "Sche Ti vivas en locaziun u possedas proprietad, influenzescha taglientas, assicuranzas e dretgs da sustegn." },
-    einkommen: { sie: "Vossa entrada è la basa per il budget, las taglientas e eventuals dretgs da sustegn sco la reducziun da premias.", du: "Tia entrada è la basa per il budget, las taglientas e eventuals dretgs da sustegn sco la reducziun da premias." },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    wohnform: { sie: 'Sche Vus vivais en locaziun u possedais proprietad, influenzescha taglias, assicuranzas e dretgs da sustegn.', du: 'Sche Ti vivas en locaziun u possedas proprietad, influenzescha taglias, assicuranzas e dretgs da sustegn.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    einkommen: { sie: 'Vossa entrada è la basa per il budget, las taglias e eventuals dretgs da sustegn sco la reducziun da premias.', du: 'Tia entrada è la basa per il budget, las taglias e eventuals dretgs da sustegn sco la reducziun da premias.' },
     ahvBeitrag: { sie: "L'AVS assicurescha Vossa renta. Sco persuna emploiada pajais Vus la mesadad da la contribuziun, deducida directamain dal salari — l'autra mesadad paja il patrun. Persunas independentas e persunas senza activitad da gudogn pajan per regla sezzas lur contribuziun.", du: "L'AVS assicurescha tia renta. Sco persuna emploiada pajas ti la mesadad da la contribuziun, deducida directamain dal salari — l'autra mesadad paja il patrun. Persunas independentas e persunas senza activitad da gudogn pajan per regla sezzas lur contribuziun." }, // Fachprüfung 25.10.2026 — rm ungeprüft
     bvg: { sie: 'Vossa cassa da pensiun vegn finanzada communablamain da Vus e da Voss patrun. Ella procura che Vus survegnis pli che mo la renta AVS.', du: 'Tia cassa da pensiun vegn finanzada communablamain da Tai e da Tes patrun. Ella procura che Ti survegns pli che mo la renta AVS.' },
     kvg: { sie: "En Svizra è ina assicuranza da basa tar ina cassa da malsauns obligatorica. Vus tschernais Vossa cassa da malsauns e Voss model sez.", du: "En Svizra è ina assicuranza da basa tar ina cassa da malsauns obligatorica. Ti tschernas Tia cassa da malsauns e Tes model sez." },
     franchise: { sie: 'La franschischa è l’import che Vus portais sez per onn, avant che Vossa cassa da malsauns surpiglia prestaziuns. Per prestaziuns en cas da maternitad e per tscherts programs da scuvrida baud da la Confederaziun u dals chantuns na vala ella betg (KVG Art. 64). Pli auta franschischa = premia pli bassa.', du: 'La franschischa è l’import che Ti portas sez per onn, avant che Tia cassa da malsauns surpiglia prestaziuns. Per prestaziuns en cas da maternitad e per tscherts programs da scuvrida baud da la Confederaziun u dals chantuns na vala ella betg (KVG Art. 64). Pli auta franschischa = premia pli bassa.' },
     // TODO(rm): Gegenlese — «8h» gilt pro Arbeitgeber (UVV Art. 13), Satz zu Selbständigen fehlt (07.11.2026)
-    uvg: { sie: "Voss patrun As assicurescha cunter accidents da professiun (obligatoric). A partir da 8h/emna essas Vus era assicurà cunter accidents betg professiunals.", du: "Tes patrun T'assicurescha cunter accidents da professiun (obligatoric). A partir da 8h/emna es Ti era assicurà cunter accidents betg professiunals." },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    uvg: { sie: 'Sco persuna emploiada essas Vus obligatoricamain assicurà cunter accidents professiunals. Sche Vus lavurais en ina plazza almain 8 uras per emna, essas Vus er assicurà cunter accidents betg professiunals. Persunas independentas pon s’assicurar voluntarmain.', du: 'Sco persuna emploiada es ti obligatoricamain assicurà cunter accidents professiunals. Sche ti lavuras en ina plazza almain 8 uras per emna, es ti er assicurà cunter accidents betg professiunals. Persunas independentas pon s’assicurar voluntarmain.' },
     // TODO(rm): provisorisch — deutscher Rückfall, Gegenlese (Versicherungen C5, 07.11.2026)
-    haftpflicht: { sie: "Die Privathaftpflicht bezahlt je nach Vertrag Schäden an anderen Menschen oder fremden Sachen, für die Sie haften. Allgemein vorgeschrieben ist sie nicht. Ob Ihr Mietvertrag sie verlangt, steht im Vertrag.", du: "Die Privathaftpflicht bezahlt je nach Vertrag Schäden an anderen Menschen oder fremden Sachen, für die du haftest. Allgemein vorgeschrieben ist sie nicht. Ob dein Mietvertrag sie verlangt, steht im Vertrag." },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    haftpflicht: { sie: 'L’assicuranza privata da responsabladad civila paja tenor il contract donns vi d’autras persunas u vi da chaussas estras, per ils quals Vus stais buns. En general n’è ella betg prescritta. Sche Voss contract da locaziun la pretenda, stat en il contract.', du: 'L’assicuranza privata da responsabladad civila paja tenor il contract donns vi d’autras persunas u vi da chaussas estras, per ils quals ti stas bun. En general n’è ella betg prescritta. Sche tes contract da locaziun la pretenda, stat en il contract.' },
     // TODO(rm): deutscher Rückfall (Versicherungen C5, 07.11.2026)
-    hausrat: { sie: "Die Hausratversicherung ersetzt je nach Vertrag Ihre eigenen Sachen, etwa nach Feuer, Wasserschaden oder Diebstahl. In einigen Kantonen ist eine Versicherung des Hausrats gegen Feuer und Naturgefahren Pflicht. Fragen Sie im Wohnkanton nach.", du: "Die Hausratversicherung ersetzt je nach Vertrag deine eigenen Sachen, etwa nach Feuer, Wasserschaden oder Diebstahl. In einigen Kantonen ist eine Versicherung des Hausrats gegen Feuer und Naturgefahren Pflicht. Frage im Wohnkanton nach." },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    hausrat: { sie: 'L’assicuranza d’inventari da chasa remplazza tenor il contract Vossas atgnas chaussas, per exempel suenter in incendi, in donn d’aua u in enguladitsch. En intgins chantuns è in’assicuranza da l’inventari da chasa cunter fieu e privels da la natira obligatorica. Dumandai en il chantun da domicil.', du: 'L’assicuranza d’inventari da chasa remplazza tenor il contract tias atgnas chaussas, per exempel suenter in incendi, in donn d’aua u in enguladitsch. En intgins chantuns è in’assicuranza da l’inventari da chasa cunter fieu e privels da la natira obligatorica. Dumonda en il chantun da domicil.' },
     // TODO(rm): deutscher Rückfall (Versicherungen C5, 07.11.2026)
-    rechtsschutz: { sie: "Eine Rechtsschutzversicherung übernimmt je nach Vertrag Anwalts- und Gerichtskosten. Die Versicherung ist freiwillig. Können Sie die Kosten eines Verfahrens nicht tragen, gibt es unter Umständen unentgeltliche Rechtspflege — sie muss später zurückgezahlt werden, wenn es finanziell wieder geht.", du: "Eine Rechtsschutzversicherung übernimmt je nach Vertrag Anwalts- und Gerichtskosten. Die Versicherung ist freiwillig. Kannst du die Kosten eines Verfahrens nicht tragen, gibt es unter Umständen unentgeltliche Rechtspflege — sie muss später zurückgezahlt werden, wenn es finanziell wieder geht." },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    rechtsschutz: { sie: 'In’assicuranza da protecziun giuridica surpiglia tenor il contract custs d’advocat e da dretgira. L’assicuranza è facultativa. Sche Vus na pudais betg purtar ils custs d’ina procedura, datti sut tschertas circumstanzas assistenza giudiziala gratuita — ella sto vegnir pajada enavos pli tard, sche quai è puspè pussaivel finanzialmain.', du: 'In’assicuranza da protecziun giuridica surpiglia tenor il contract custs d’advocat e da dretgira. L’assicuranza è facultativa. Sche ti na pos betg purtar ils custs d’ina procedura, datti sut tschertas circumstanzas assistenza giudiziala gratuita — ella sto vegnir pajada enavos pli tard, sche quai è puspè pussaivel finanzialmain.' },
     // TODO(rm): deutscher Rückfall (Versicherungen C5, 07.11.2026)
-    ktg: { sie: "Das Krankentaggeld ersetzt einen Teil des Lohns, wenn Sie länger krank sind. Gesetzlich vorgeschrieben ist es nicht, Ihr Arbeits- oder Gesamtarbeitsvertrag kann es aber vorsehen. Ohne Versicherung zahlen Arbeitgebende den Lohn nur für eine beschränkte Zeit weiter; Selbständige erhalten dann nichts.", du: "Das Krankentaggeld ersetzt einen Teil des Lohns, wenn du länger krank bist. Gesetzlich vorgeschrieben ist es nicht, dein Arbeits- oder Gesamtarbeitsvertrag kann es aber vorsehen. Ohne Versicherung zahlen Arbeitgebende den Lohn nur für eine beschränkte Zeit weiter; Selbständige erhalten dann nichts." },
-    saeule3a: { sie: "Cun la pitga 3a spargnais Vus voluntarmain per pli tard — e spargnais en il medem mument taglientas.", du: "Cun la pitga 3a spargnas Ti voluntarmain per pli tard — e spargnas en il medem mument taglientas." },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    ktg: { sie: 'Ils daners da di en cas da malsogna remplazzan ina part dal salari, sche Vus essas malsaun pli ditg. Prescrits da la lescha n’èn els betg, Voss contract da lavur u contract collectiv da lavur als po dentant prevair. Senza assicuranza cuntinueschan patrunas e patruns a pajar il salari mo per in temp limità; persunas independentas na survegnan lura nagut.', du: 'Ils daners da di en cas da malsogna remplazzan ina part dal salari, sche ti es malsaun pli ditg. Prescrits da la lescha n’èn els betg, tes contract da lavur u contract collectiv da lavur als po dentant prevair. Senza assicuranza cuntinueschan patrunas e patruns a pajar il salari mo per in temp limità; persunas independentas na survegnan lura nagut.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    saeule3a: { sie: 'Cun la pitga 3a spargnais Vus voluntarmain per pli tard — e spargnais en il medem mument taglias.', du: 'Cun la pitga 3a spargnas Ti voluntarmain per pli tard — e spargnas en il medem mument taglias.' },
     saeule3b: { sie: "La pitga 3b è ina prevenziun libra: betg privilegiada fiscalmain, ma disponibla da tut temp (conto da spargn, assicuranza da vita, titels) — en cuntrast a la pitga 3a liada.", du: "La pitga 3b è ina prevenziun libra: betg privilegiada fiscalmain, ma disponibla da tut temp (conto da spargn, assicuranza da vita, titels) — en cuntrast a la pitga 3a liada." },
-    betreibung: "Il register da scussiun è en Svizra ina sort carta da visita finanziala. Possessurs, patruns e bancas dumandan savens suenter.",
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    betreibung: 'Il register da scussiun è en Svizra ina sort carta da visita finanziala. Locaturs, patruns e bancas dumandan savens suenter.',
     bewilligung_b: { sie: "Bleras permissiuns èn limitadas. Pensai da las prolungar a temp. La data da scadenza stat sin la permissiun.", du: "Bleras permissiuns èn limitadas. Pensa da las prolungar a temp. La data da scadenza stat sin la permissiun." }, // TODO(rm): provisorisch
-    steuern: { sie: 'En Svizra pajais Vus taglientas a la vischnanca, al chantun e a la confederaziun. La summa dependa dal lieu da domicil e da la entrada.', du: 'En Svizra pajas Ti taglientas a la vischnanca, al chantun e a la confederaziun. La summa dependa dal lieu da domicil e da la entrada.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    steuern: { sie: 'En Svizra pajais Vus taglias a la vischnanca, al chantun e a la confederaziun. La summa dependa dal lieu da domicil e da l’entrada.', du: 'En Svizra pajas Ti taglias a la vischnanca, al chantun e a la confederaziun. La summa dependa dal lieu da domicil e da l’entrada.' },
     schuldenraten: 'Ratas da debits mensilas fan part dals custs fix. Cussegliaziun da debits gratuita datti en mintga chantun.',
-    sozialdienst: { sie: "Il servetsch social da Vossa vischnanca è l'emprima post d'infurmaziun per sustegn. Ina conversaziun è senza obligaziun e confidenziala.", du: "Il servetsch social da Tia vischnanca è l'emprima post d'infurmaziun per sustegn. Ina conversaziun è senza obligaziun e confidenziala." },
-    steuerverwaltung: "La decleraziun da taglia è en Svizra obligatorica — era cun pauc entrada. L'administraziun chantunalas da taglia gida tar dumondas.",
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    sozialdienst: { sie: "Il servetsch social da Vossa vischnanca è l’emprim post d'infurmaziun per sustegn. Ina conversaziun è senza obligaziun e confidenziala.", du: "Il servetsch social da Tia vischnanca è l’emprim post d'infurmaziun per sustegn. Ina conversaziun è senza obligaziun e confidenziala." },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    steuerverwaltung: "La decleraziun da taglia è en Svizra obligatorica — era cun pauca entrada. L'administraziun chantunala da taglia gida tar dumondas.",
     beruf: { sie: "Vossa professiun e Vossas qualificaziuns èn relevantas per permissiuns da lavur, assicuranzas e dretgs da sustegn.", du: "Tia professiun e Tias qualificaziuns èn relevantas per permissiuns da lavur, assicuranzas e dretgs da sustegn." },
     // TODO(rm): provisorisch — Gegenlese (übersetzt 01.11.2026, E-5; vorher deutscher Rückfall nach Fachkorrektur 25.09.2026)
     patientenverfuegung: { sie: "Ina disposiziun da pazient fixescha tge tractaments medicals che Vus giavischais, sche Vus na pudais betg pli exprimer Voss giavischs. Ella sto esser en scrit, datada e suttascritta — in model emplenì basta (CC art. 371). Models datti tar la FMH u tar la CRS — il meglier discutar quai cun Voss medi da famiglia.", du: "Ina disposiziun da pazient fixescha tge tractaments medicals che ti giavischas, sche ti na pos betg pli exprimer tes giavischs. Ella sto esser en scrit, datada e suttascritta — in model emplenì basta (CC art. 371). Models datti tar la FMH u tar la CRS — il meglier discutar quai cun tes medi da famiglia." },
     // TODO(rm): provisorisch — deutscher Rückfall nach Fachkorrektur, rm-Fassung fehlt (25.09.2026)
-    vorsorgeauftrag: { sie: 'Ein Vorsorgeauftrag bestimmt, wer für Sie entscheidet bei Urteilsunfähigkeit — Finanzen, Rechtsverkehr, Personensorge. Er muss ganz von Hand geschrieben, datiert und unterzeichnet oder öffentlich beurkundet sein (ZGB Art. 361). Die KESB prüft ihn im Ernstfall. Dass es ihn gibt und wo er liegt, können Sie beim Zivilstandsamt eintragen lassen (ZGB Art. 361 Abs. 3).', du: "Ein Vorsorgeauftrag bestimmt, wer für dich entscheidet bei Urteilsunfähigkeit — Finanzen, Rechtsverkehr, Personensorge. Er muss ganz von Hand geschrieben, datiert und unterzeichnet oder öffentlich beurkundet sein (ZGB Art. 361). Die KESB prüft ihn im Ernstfall. Dass es ihn gibt und wo er liegt, kannst du beim Zivilstandsamt eintragen lassen (ZGB Art. 361 Abs. 3)." },
-    testament: "En Svizra vala senza testament la successiun legala (ZGB Art. 457 ss.). In testament a maun sto esser scrit cumplettamain a maun, datà e suttascrit (Art. 505 al. 1). Tar la documentaziun publica coopereschan ina persuna da documentaziun e dus perditgas (Art. 499) — sbagls da furma èn lura main probabels. In testament a maun po vegnir deponì tar in post uffizial che il chantun designescha (Art. 505 al. 2).",
-    contextFamilienzulagen: { sie: "Per Voss uffants As stattan a disposiziun allocaziuns per famiglia. La summa dependa dal chantun. Voss patrun po gidar enavant.", du: "Per Tes uffants Ta stattan a disposiziun allocaziuns per famiglia. La summa dependa dal chantun. Tes patrun po gidar enavant." },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    vorsorgeauftrag: { sie: 'In’incumbensa preventiva fixescha, tgi che decida per Vus, sche Vus essas inabel da giuditgar — finanzas, represchentanza giuridica, tgira da la persuna. Ella sto esser scritta cumplettamain a maun, datada e suttascritta u documentada publicamain (CC art. 361). La KESB la controlla en il cas serius. Ch’ella exista e nua ch’ella sa chatta, pudais Vus laschar endatar tar l’uffizi da stadi civil (CC art. 361 al. 3).', du: 'In’incumbensa preventiva fixescha, tgi che decida per tai, sche ti es inabel da giuditgar — finanzas, represchentanza giuridica, tgira da la persuna. Ella sto esser scritta cumplettamain a maun, datada e suttascritta u documentada publicamain (CC art. 361). La KESB la controlla en il cas serius. Ch’ella exista e nua ch’ella sa chatta, pos ti laschar endatar tar l’uffizi da stadi civil (CC art. 361 al. 3).' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    testament: 'En Svizra vala senza testament la successiun legala (CC art. 457 ss.). In testament cun agen maun sto esser scrit cumplettamain a maun, datà e suttascrit (art. 505 al. 1). Tar la documentaziun publica coopereschan ina persuna da documentaziun e duas perditgas (art. 499) — sbagls da furma èn lura main probabels. In testament cun agen maun po vegnir deponì tar in post uffizial che il chantun designescha (art. 505 al. 2).',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    contextFamilienzulagen: { sie: 'Per Voss uffants avais Vus dretg ad allocaziuns per famiglia. L’autezza dependa dal chantun. Voss patrun po gidar enavant.', du: 'Per tes uffants has ti dretg ad allocaziuns per famiglia. L’autezza dependa dal chantun. Tes patrun po gidar enavant.' },
     ipv: { sie: "Tenor l'entrada e il chantun pudess ina reducziun tar ils custs da cassa da malsauns esser pussaivla per Vus.", du: "Tenor l'entrada e il chantun pudess ina reducziun tar ils custs da cassa da malsauns esser pussaivla per Tai." },
     familienzulagen: "Per uffants datti en Svizra allocaziuns per famiglia. La summa è differenta tenor il chantun — almain CHF 215 per uffant e mais, per uffants en furmaziun almain CHF 268 (FamZG Art. 5).", // TODO(rm): provisorisch — Gegenlese (CHF 268 / FamZG Art. 5 ergänzt, 16.11.2026)
-    bewilligung_c: { sie: "La permissiun C è illimitada. Vus na stuais betg la prolungar e avais pratischamain ils medems dretgs sco burgais svizzers.", du: "La permissiun C è illimitada. Ti na stos betg la prolungar e has pratischamain ils medems dretgs sco burgais svizzers." },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    bewilligung_c: { sie: 'La permissiun C è illimitada. Vus na stuais betg la prolungar e avais per gronda part ils medems dretgs sco burgais svizzers.', du: 'La permissiun C è illimitada. Ti na stos betg la prolungar e has per gronda part ils medems dretgs sco burgais svizzers.' },
     // TODO(rm): provisorisch — deutscher Rückfall nach Fachkorrektur, rm-Fassung fehlt (25.09.2026)
-    el: { sie: 'Ergänzungsleistungen helfen, wenn die AHV- oder IV-Rente nicht zum Leben reicht. Die EL-Stelle Ihres Kantons sagt Ihnen, ob Sie Anspruch haben (ELG Art. 21).', du: "Ergänzungsleistungen helfen, wenn die AHV- oder IV-Rente nicht zum Leben reicht. Die EL-Stelle deines Kantons sagt dir, ob du Anspruch hast (ELG Art. 21)." },
-    alv: { sie: "L'assicuranza da dischoccupaziun As assicurescha en cas da perdita dal plaz da lavur. Las contribuziuns vegnan deducidas directamain dal salari.", du: "L'assicuranza da dischoccupaziun T'assicurescha en cas da perdita dal plaz da lavur. Las contribuziuns vegnan deducidas directamain dal salari." },
-    rav: { sie: "Il RAV (Mediaziun regiunala da lavur) è Vossa post d'infurmaziun en cas da dischoccupaziun. Annunziai Vus là l'emprim di.", du: "Il RAV (Mediaziun regiunala da lavur) è Tia post d'infurmaziun en cas da dischoccupaziun. Annunzia Tai là l'emprim di." },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    el: { sie: 'Las prestaziuns cumplementaras gidan, sche la renta AVS u AI na basta betg per viver. Il post da las EL da Voss chantun As di, sche Vus avais dretg (LPC art. 21).', du: 'Las prestaziuns cumplementaras gidan, sche la renta AVS u AI na basta betg per viver. Il post da las EL da tes chantun ta di, sche ti has dretg (LPC art. 21).' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    alv: { sie: "L'assicuranza da dischoccupaziun As assicurescha en cas da perdita da la plazza da lavur. Las contribuziuns vegnan deducidas directamain dal salari.", du: "L'assicuranza da dischoccupaziun T'assicurescha en cas da perdita da la plazza da lavur. Las contribuziuns vegnan deducidas directamain dal salari." },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    rav: { sie: "Il RAV (Mediaziun regiunala da lavur) è Voss post d'infurmaziun en cas da dischoccupaziun. Annunziai As là l'emprim di.", du: "Il RAV (Mediaziun regiunala da lavur) è tes post d'infurmaziun en cas da dischoccupaziun. Annunzia ta là l'emprim di." },
     skos: 'Las directivas SKOS recumondan quant auta che l’agid social duess esser. Ellas èn liantas mo uschè lunsch sco in chantun las surpiglia en ses dretg.',
     iv: "L'assicuranza d'invaliditad (AI) sustegna persunas che èn limitadas durablamain pervia da malsogna u accident.",
-    selbstbehalt: { sie: "Sper la franschischa pajais Vus 10% dals custs da medi sez — quai è il parteniment. Maximalmain CHF 700 per onn.", du: "Sper la franschischa pajas Ti 10% dals custs da medi sez — quai è il parteniment. Maximalmain CHF 700 per onn." },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    selbstbehalt: { sie: 'Supplementarmain a la franchisa pajais Vus sez 10 % dals ulteriurs custs, tar tscherts medicaments 40 % — quai è il parteniment. Maximalmain CHF 700 per onn.', du: 'Supplementarmain a la franchisa pajas ti sez 10 % dals ulteriurs custs, tar tscherts medicaments 40 % — quai è il parteniment. Maximalmain CHF 700 per onn.' },
     verlustschein: 'In attestat da deficit munta: Ina scussiun è terminada, ma il debit resta — 20 onns ditg.',
     eo: { sie: "Tar servetsch militar, servetsch civil u maternitad retschavais Vus ina cumpensaziun per il gudogn pers.", du: "Tar servetsch militar, servetsch civil u maternitad retschaivas Ti ina cumpensaziun per il gudogn pers." },
   },
@@ -7097,49 +7158,90 @@ export default {
   vu: {
     // TODO(rm): provisorisch deutsch — Absicherung je Risiko (26.10.2026)
     risiko: {
-      titel: 'Absicherung je Risiko',
-      subOffen: '{n} noch offen',
-      subKeins: 'Was zu jedem Risiko eingetragen ist',
-      satz: 'Zeigt, was eingetragen ist — nicht, ob die Leistungen reichen oder die Beiträge vollständig sind. Haftpflicht und Hausrat stehen im Schild.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      titel: 'Protecziun per mintga ristg',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      subOffen: '{n} anc averts',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      subKeins: 'Tge ch’è endatà per mintga ristg',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      satz: 'Mussa tge ch’è endatà — betg, sche las prestaziuns bastan u sche las contribuziuns èn cumplettas. La responsabladad civila e l’inventari da chasa stattan en il scud.',
       marke: {
-        offen: 'offen',
-        zusatz: 'zusätzlich',
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+        offen: 'avert',
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+        zusatz: 'supplementar',
       },
-      krankheit: 'Krankheit',
-      unfall: 'Unfall',
-      invaliditaet: 'Invalidität',
-      tod: 'Tod (Hinterbliebene)',
-      alter: 'Alter',
-      kkErfasst: 'Krankenkasse: {name}',
-      kkOffen: 'Keine Krankenkasse eingetragen — für alle mit Wohnsitz in der Schweiz Pflicht (KVG Art. 3).',
-      ktgArbeitgeber: 'Krankentaggeld über die Anstellung eingetragen.',
-      ktgErfasst: 'Krankentaggeld eingetragen.',
-      ktgNicht: 'Lohnausfall bei Krankheit (Krankentaggeld): nichts eingetragen. Das KVG verlangt keine Taggeldversicherung, ein Arbeitsvertrag oder GAV kann eine vorsehen (KVG Art. 1a Abs. 1: freiwillig). Angestellte erhalten bei Krankheit ohne eigenes Verschulden für eine beschränkte Zeit Lohn, wenn die Anstellung mehr als drei Monate gedauert hat oder dafür eingegangen ist (OR Art. 324a).',
-      uvgArbeitgeber: 'Unfallversicherung über die Anstellung.',
-      uvgErfasst: 'Unfallversicherung eingetragen.',
-      uvgOffen: 'Unfallversicherung noch nicht eingetragen — für Angestellte obligatorisch (UVG Art. 1a).',
-      unfallKk: 'Über die Krankenkasse, soweit keine Unfallversicherung aufkommt: Behandlungskosten, kein Lohnersatz (KVG Art. 1a Abs. 2 lit. b).',
-      unfallOhneKk: 'Weder Krankenkasse noch Unfallversicherung eingetragen.',
-      uvgFreiwillig: 'Selbständige können sich freiwillig gegen Unfall versichern (UVG Art. 4).',
-      iv: 'IV: Versichert ist, wer in der AHV versichert ist (IVG Art. 1b). Eine ordentliche Rente setzt mindestens drei Beitragsjahre voraus; ausserordentliche Renten richten sich nach eigenen Regeln (IVG Art. 36, 39).',
-      ivRente: 'Mit der Altersrente endet der Anspruch auf eine IV-Rente (IVG Art. 30).',
-      ahvHinterlassene: 'AHV: Witwen- oder Witwerrente, wenn bei der Verwitwung Kinder da sind; eine Witwe auch ohne Kinder, wenn sie dann mindestens 45 Jahre alt und mindestens fünf Jahre verheiratet war; Waisenrente für Kinder (AHVG Art. 23, 24, 25).',
-      ahvAlter: 'AHV: Altersrente ab dem Referenzalter; ob als Voll- oder Teilrente, hängt von den Beitragsjahren ab (AHVG Art. 21, 29).',
-      pkErfasst: 'Pensionskasse: {name}',
-      pkErfasstOhneName: 'Pensionskasse eingetragen.',
-      pkSelbst: 'Pensionskasse: für Selbständige freiwillig (BVG Art. 4).',
-      pkMindestalter: 'Pensionskasse: obligatorisch erst ab dem 1. Januar nach dem 17. Geburtstag (BVG Art. 7).',
-      pkAltersparen: 'Pensionskasse: Alterssparen erst ab dem 1. Januar nach dem 24. Geburtstag (BVG Art. 7).',
-      pkOffen: 'Pensionskasse noch nicht eingetragen — bei einer Arbeitgeberin oder einem Arbeitgeber mit diesem Lohn in der Regel obligatorisch (BVG Art. 2, 7).',
-      pkUnklar: 'Pensionskasse: Ob sie obligatorisch ist, hängt vom Bruttolohn ab (BVG Art. 7).',
-      pkUnterSchwelle: 'Pensionskasse: beim eingetragenen Lohn nicht obligatorisch (BVG Art. 7).',
-      pkJeNachArbeit: 'Pensionskasse: obligatorisch für Angestellte mit einem Jahreslohn über der Eintrittsschwelle (BVG Art. 2, 7).',
-      leben: 'Lebensversicherung eingetragen.',
-      saeule3a: 'Säule 3a eingetragen.',
-      pkGuthaben: 'Eingetragen ist nur ein Guthaben, keine Pensionskasse mit laufenden Beiträgen.',
-      pkOhneGeburtsdatum: 'Pensionskasse: Alterssparen ab dem 1. Januar nach dem 24. Geburtstag — dafür fehlt das Geburtsdatum (BVG Art. 7).',
-      nbuUnter8: 'Unter 8 Stunden pro Woche bei derselben Arbeitgeberin oder demselben Arbeitgeber sind Freizeitunfälle nicht versichert; der Arbeitsweg gilt als Berufsunfall (UVG Art. 8 Abs. 2, UVV Art. 13).',
-      unfallArbeitslos: 'Bei Arbeitslosigkeit gilt: Wer die Voraussetzungen nach AVIG Art. 8 erfüllt oder Entschädigungen nach AVIG Art. 29 bezieht, ist obligatorisch unfallversichert (UVG Art. 1a Abs. 1 lit. b).', // TODO(rm): provisorisch
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      krankheit: 'Malsogna',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      unfall: 'Accident',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      invaliditaet: 'Invaliditad',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      tod: 'Mort (survivents)',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      alter: 'Vegliadetgna',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      kkErfasst: 'Cassa da malsauns: {name}',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      kkOffen: 'Nagina cassa da malsauns endatada — obligatorica per tut las persunas cun domicil en Svizra (LAMal art. 3).',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      ktgArbeitgeber: 'Daners da di en cas da malsogna tras l’engaschament endatads.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      ktgErfasst: 'Daners da di en cas da malsogna endatads.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      ktgNicht: 'Perdita da salari en cas da malsogna (daners da di): endatà nagut. La LAMal na pretenda nagina assicuranza da daners da di, in contract da lavur u in CCL po prevair ina (LAMal art. 1a al. 1: facultativ). Persunas emploiadas survegnan en cas da malsogna senza atgna culpa il salari per in temp limità, sche l’engaschament ha durà dapli che trais mais u è vegnì fatg per dapli che trais mais (OR art. 324a).',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      uvgArbeitgeber: 'Assicuranza cunter accidents tras l’engaschament.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      uvgErfasst: 'Assicuranza cunter accidents endatada.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      uvgOffen: 'Assicuranza cunter accidents anc betg endatada — obligatorica per persunas emploiadas (UVG art. 1a).',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      unfallKk: 'Tras la cassa da malsauns, uschenavant che nagina assicuranza cunter accidents na paja: custs da tractament, nagina cumpensaziun dal salari (LAMal art. 1a al. 2 lit. b).',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      unfallOhneKk: 'Endatà ni cassa da malsauns ni assicuranza cunter accidents.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      uvgFreiwillig: 'Persunas independentas pon s’assicurar voluntarmain cunter accidents (UVG art. 4).',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      iv: 'AI: Assicurà è tgi ch’è assicurà en l’AVS (IVG art. 1b). Ina renta ordinaria premetta almain trais onns da contribuziun; rentas extraordinarias suondan atgnas reglas (IVG art. 36, 39).',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      ivRente: 'Cun la renta da vegliadetgna finescha il dretg ad ina renta AI (IVG art. 30).',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      ahvHinterlassene: 'AVS: renta da vaiva u da vaiv, sch’i dat uffants il mument ch’il conjugal u la conjugala mora; ina vaiva er senza uffants, sch’ella ha lura almain 45 onns ed è stada maridada almain tschintg onns; renta d’orfens per uffants (LAVS art. 23, 24, 25).',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      ahvAlter: 'AVS: renta da vegliadetgna a partir da la vegliadetgna da referenza; sch’ella è ina renta cumpletta u parziala, dependa dals onns da contribuziun (LAVS art. 21, 29).',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      pkErfasst: 'Cassa da pensiun: {name}',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      pkErfasstOhneName: 'Cassa da pensiun endatada.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      pkSelbst: 'Cassa da pensiun: facultativa per persunas independentas (LPP art. 4).',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      pkMindestalter: 'Cassa da pensiun: obligatorica pir a partir dal 1. da schaner suenter il 17avel anniversari (LPP art. 7).',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      pkAltersparen: 'Cassa da pensiun: spargn da vegliadetgna pir a partir dal 1. da schaner suenter il 24avel anniversari (LPP art. 7).',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      pkOffen: 'Cassa da pensiun anc betg endatada — tar ina patruna u in patrun cun quest salari per regla obligatorica (LPP art. 2, 7).',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      pkUnklar: 'Cassa da pensiun: Sch’ella è obligatorica, dependa dal salari brut (LPP art. 7).',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      pkUnterSchwelle: 'Cassa da pensiun: cun il salari endatà betg obligatorica (LPP art. 7).',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      pkJeNachArbeit: 'Cassa da pensiun: obligatorica per persunas emploiadas cun in salari annual sur la limita d’entrada (LPP art. 2, 7).',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      leben: 'Assicuranza da vita endatada.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      saeule3a: 'Pitga 3a endatada.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      pkGuthaben: 'Endatà è mo in avair, nagina cassa da pensiun cun contribuziuns currentas.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      pkOhneGeburtsdatum: 'Cassa da pensiun: spargn da vegliadetgna a partir dal 1. da schaner suenter il 24avel anniversari — per quai manca la data da naschientscha (LPP art. 7).',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      nbuUnter8: 'Sut 8 uras per emna tar la medema patruna u il medem patrun n’èn accidents en il temp liber betg assicurads; la via da lavur vala sco accident professiunal (UVG art. 8 al. 2, UVV art. 13).',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      unfallArbeitslos: 'En cas da dischoccupaziun vala: Tgi che ademplescha las premissas tenor AVIG art. 8 u retschaiva indemnisaziuns tenor AVIG art. 29, è obligatoricamain assicurà cunter accidents (UVG art. 1a al. 1 lit. b).', // TODO(rm): provisorisch
     },
     satz: { sie: 'Vossas assicuranzas en ina survista — sin basa da Vossas indicaziuns.', du: 'Tias assicuranzas en ina survista — sin basa da tias indicaziuns.' },
     darin: 'Tge che quai cuntegna',
@@ -7173,7 +7275,8 @@ export default {
     referenz: 'Tariffa standard da la cassa CHF {betrag}/mt.',
     kassenZahl: '{n} cassas',
     alleKassen: 'Mussar tut las {n} cassas',
-    wenigerKassen: 'Mo las tschintg las pli bunmartgadas',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    wenigerKassen: 'Mo las tschintg pli bunmartgadas',
     zusatzSub: 'Proceder',
     scanner: 'Scannar la carta d’assicuranza',
     schluss: { sie: 'Tut las valurs èn agids d’orientaziun. Per infurmaziuns liantas As drizzai a Vossa assicuranza.', du: 'Tut las valurs èn agids d’orientaziun. Per infurmaziuns liantas drizza ta a tia assicuranza.' },
@@ -7185,14 +7288,17 @@ export default {
   },
   po: {
     // TODO(rm): provisorisch — von Muttersprachler:in gegenlesen (neu gefasst 25.10.2026).
-    franchiseChangeWhen: 'Ina franchisa pli auta vala pir a partir dal 1. da schaner; il termin fixescha la cassa en sias condiziuns. Ina franchisa pli bassa è pussaivla mo per la fin da l\'onn, cun ils medems termins sco ina midada da cassa: suenter la communicaziun da la nova prima sto la dumonda entrar tar la cassa fin ils 30 da november. Funtauna: [[LAMal art. 7 al. 2|https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de#art_7]], [[OAMal art. 94 al. 1 e 2|https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de#art_94]].',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    franchiseChangeWhen: "Ina franchisa pli auta vala pir a partir dal 1. da schaner; il termin fixescha la cassa en sias condiziuns. Ina franchisa pli bassa è pussaivla mo per la fin da l'onn, cun ils medems termins sco ina midada da cassa: suenter la communicaziun da la nova premia sto la dumonda entrar tar la cassa fin ils 30 da november. Funtauna: [[LAMal art. 7 al. 2|https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de#art_7]], [[OAMal art. 94 al. 1 e 2|https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de#art_94]].",
     franchiseOptTitle: 'Vala ina franchisa pli auta la paina?',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
     franchiseOptSaving: { sie: 'Cun ina franchisa da CHF {high} enstagl CHF {low} spargnais Vus var CHF {saving}/onn da premias.', du: 'Cun ina franchisa da CHF {high} enstagl CHF {low} spargnas ti var CHF {saving}/onn da premias.' },
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
-    franchiseOptReserve: { sie: 'En picada portais Vus en in onn nausch enfin CHF {reserve} sez (franchisa + quota-part max. CHF {sb}). Per ina dimora en l’ospital vegnan vitiers CHF 15 per di, senza limita; uffants, giuvens creschids en scolaziun e dunnas en cas da maternitad na pajan betg questa contribuziun (KVG Art. 64 Abs. 5, KVV Art. 104). Quest cussin stuessas Vus pudair metter da maun.', du: 'En picada portas ti en in onn nausch enfin CHF {reserve} sez (franchisa + quota-part max. CHF {sb}). Per ina dimora en l’ospital vegnan vitiers CHF 15 per di, senza limita; uffants, giuvens creschids en scolaziun e dunnas en cas da maternitad na pajan betg questa contribuziun (KVG Art. 64 Abs. 5, KVV Art. 104). Quest cussin stuessas ti pudair metter da maun.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    franchiseOptReserve: { sie: 'Persuenter portais Vus en in onn nausch enfin CHF {reserve} sez (franchisa + quota-part max. CHF {sb}). Per ina dimora en l’ospital vegnan vitiers CHF 15 per di, senza limita; uffants, giuvens creschids en scolaziun e dunnas en cas da maternitad na pajan betg questa contribuziun (LAMal art. 64 al. 5, KVV art. 104). Quest cussin stuessas Vus pudair metter da la vart.', du: 'Persuenter portas ti en in onn nausch enfin CHF {reserve} sez (franchisa + quota-part max. CHF {sb}). Per ina dimora en l’ospital vegnan vitiers CHF 15 per di, senza limita; uffants, giuvens creschids en scolaziun e dunnas en cas da maternitad na pajan betg questa contribuziun (LAMal art. 64 al. 5, KVV art. 104). Quest cussin stuessas ti pudair metter da la vart.' },
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
-    franchiseOptBreakeven: { sie: 'La franchisa pli auta vala la paina, uschelunga Voss cuosts da sanadad restan sut var CHF {breakeven}/onn.', du: 'La franchisa pli auta vala la paina, uschelunga tes cuosts da sanadad restan sut var CHF {breakeven}/onn.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    franchiseOptBreakeven: { sie: 'La franchisa pli auta vala la paina, uschè ditg che Voss custs da sanadad restan sut var CHF {breakeven}/onn.', du: 'La franchisa pli auta vala la paina, uschè ditg che tes custs da sanadad restan sut var CHF {breakeven}/onn.' },
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
     tachoBreakeven: 'Punct da midada',
     tachoLegendHigh: 'franchisa auta pli favuraivla',
@@ -7229,14 +7335,17 @@ export default {
     reserveCheckLink: 'Reserva en il chapitel «Finanzas & daners»',
     franchiseOptSource: 'Funtauna: [[LAMal art. 64|https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de]] · quota-part 10% / max. CHF 700 (creschids), CHF 350 (uffants).',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
-    pickFranchiseHint: { sie: 'Tutgai ina franchisa per cumparegliar las cassas a quel nivel.', du: 'Tutgia ina franchisa per cumparegliar las cassas a quel nivel.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    pickFranchiseHint: { sie: 'Tutgai ina franchisa per cumparegliar las cassas a quel nivel.', du: 'Tutga ina franchisa per cumparegliar las cassas a quel nivel.' },
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
     wunschkasseWaehlen: '{kasse}, {variante}, CHF {betrag}: tscherner sco cassa giavischada',
-    chooseByPrice: { sie: 'Tutgai in pretsch (cun/senza accident) per tscherner la cassa sco cassa giavischada.', du: 'Tutgia in pretsch (cun/senza accident) per tscherner la cassa sco cassa giavischada.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    chooseByPrice: { sie: 'Tutgai in pretsch (cun/senza accident) per tscherner la cassa sco cassa giavischada.', du: 'Tutga in pretsch (cun/senza accident) per tscherner la cassa sco cassa giavischada.' },
     unfallLabel: 'Cuvrida d’accident',
     mitUnfall: 'Cun accident',
     ohneUnfall: 'Senza accident',
-    unfallSaving: 'Senza cuvrida d’accident: CHF {diff}/mais damain. Mo deselecziunar, sch’ina plazza d’almain 8 uras l’emna assicurescha er en il temp liber.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    unfallSaving: 'Senza cuvrida d’accident: CHF {diff}/mais damain. Mo deselecziunar, sch’ina plazza d’almain 8 uras l’emna assicurescha er en il temp liber cunter accidents.',
     title: 'Survista da las assicuranzas',
     plzLabel: 'Numer postal',
     selectGemeinde: 'Pliras vischnancas — per plaschair tscherner:',
@@ -7257,29 +7366,41 @@ export default {
     thFranchise: 'Franschischa',
     thPremium: 'Premia/mt.',
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-    thInsurer: 'Kasse',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    thInsurer: 'Cassa',
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-    allInsurersTitle: 'Alle Kassen vergleichen',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    allInsurersTitle: 'Cumparegliar tut las cassas',
     // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
-    compareFranchiseNote: "Monatsprämien bei Franchise CHF {franchise} — günstigste zuerst. Für Details eine Kasse antippen.",
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    compareFranchiseNote: 'Premias mensilas cun ina franchisa da CHF {franchise} — las pli favuraivlas l’emprim. Per detagls tutgar ina cassa.',
     // TODO(rm): provisorisch deutsch — Wechselzeit-Hinweis (26.10.2026)
-    wechselzeit: 'Prämien {jahr} — sie gelten ab 1. Januar {jahr}. Für einen Kassenwechsel muss die Kündigung spätestens am {datum} bei der Kasse eingehen.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    wechselzeit: 'Premias {jahr} — ellas valan a partir dal 1. da schaner {jahr}. Per ina midada da cassa sto la disditga arrivar tar la cassa il pli tard ils {datum}.',
     // TODO(rm): provisorisch deutsch — Wechselzeit-Hinweis (26.10.2026)
-    wechselzeitNachFrist: 'Prämien {jahr} — sie gelten ab 1. Januar {jahr}. Die Kündigungsfrist für einen Kassenwechsel auf diesen Termin ist abgelaufen.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    wechselzeitNachFrist: 'Premias {jahr} — ellas valan a partir dal 1. da schaner {jahr}. Il termin da disditga per ina midada da cassa sin questa data è scadì.',
     // TODO(rm): provisorisch deutsch — Wechselzeit-Hinweis (26.10.2026)
-    wechselzeitStufen: 'Prämien {jahr} — sie gelten ab 1. Januar {jahr}. Eine tiefere Franchise: Antrag spätestens am {datum} bei der Kasse. Eine höhere: Die Frist legt die Kasse in ihren Bedingungen fest.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    wechselzeitStufen: 'Premias {jahr} — ellas valan a partir dal 1. da schaner {jahr}. Ina franchisa pli bassa: la dumonda sto esser tar la cassa il pli tard ils {datum}. Ina pli auta: il termin fixescha la cassa en sias cundiziuns.',
     // TODO(rm): provisorisch deutsch — Wechselzeit-Hinweis (26.10.2026)
-    wechselzeitStufenNachFrist: 'Prämien {jahr} — sie gelten ab 1. Januar {jahr}. Eine tiefere Franchise geht auf diesen Termin nicht mehr. Ob eine höhere noch geht, legt die Kasse in ihren Bedingungen fest.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    wechselzeitStufenNachFrist: 'Premias {jahr} — ellas valan a partir dal 1. da schaner {jahr}. Ina franchisa pli bassa n’è betg pli pussaivla sin questa data. Sch’ina pli auta è anc pussaivla, fixescha la cassa en sias cundiziuns.',
     // TODO(rm): provisorisch deutsch — Wechselzeit-Hinweis (26.10.2026)
-    refJahr: 'Prämien {jahr}',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    refJahr: 'Premias {jahr}',
     // TODO(rm): provisorisch deutsch — Prämien veraltet (26.10.2026)
-    veraltet: 'Für {aktuell} sind hier noch keine Prämien hinterlegt. Die Werte unten sind die Prämien {jahr} — massgebend ist die Prämienmitteilung der Kasse.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    veraltet: 'Per {aktuell} n’èn qua anc naginas premias memorisadas. Las valurs sutvart èn las premias {jahr} — decisiva è la communicaziun da la premia da la cassa.',
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-    chooseTarget: 'Wunsch-Kasse',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    chooseTarget: 'Cassa giavischada',
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-    targetSelected: 'Wunsch-Kasse',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    targetSelected: 'Cassa giavischada',
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-    targetChosenHint: 'Wunsch-Kasse: {insurer} — sie erscheint im Wechsel-Ablauf.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    targetChosenHint: 'Cassa giavischada: {insurer} — ella cumpara en il process da midada.',
     source: 'Funtauna: [[BAG|priminfo.admin.ch]] · model standard cun accident · stadi {jahr}',
     disclaimer: { sie: "Mo premias da referenza. Premias effectivas pon divergiar — decisiv è la polizza da Voss assicurader.", du: "Mo premias da referenza. Premias effectivas pon divergiar — decisiv è la polizza da Tes assicurader." },
     regionalCompare: {
@@ -7319,7 +7440,8 @@ export default {
         userEqual: { sie: 'Vossa fittanza è circa en la media da Vossa regiun.', du: 'Tia fittanza è circa en la media da tia regiun.' },
         structural: 'Quai è surtut structural — en citads e regiuns dumandadas èn terren ed abitaziuns pli rars e pli chars. La media svizra na sa chatta là savens betg.',
         thresholdBreachedLine: { sie: 'Voss custs d’abitar surpassan in terz da Vossa entrada.', du: 'Tes custs d’abitar surpassan in terz da tia entrada.' }, // TODO(rm): Gegenlese
-        source: 'Funtauna: [[UST|www.bfs.admin.ch]], enquista structurala davart ils tschains {year} · tschains net, senza cuosts secundars',
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        source: 'Funtauna: [[UST|www.bfs.admin.ch]], enquista structurala davart ils tschains {year} · tschains net, senza custs accessoris',
         // rm ungeprüft F6
         vergleichZimmer: 'Cumparà cun abitaziuns da {n} stanzas.',
         vergleichAb6: 'Cumparà cun abitaziuns da 6 stanzas e dapli.',
@@ -8193,7 +8315,8 @@ export default {
       title: 'Far ina disposiziun da pazient',
       intro: 'Tredesch dumondas, ina per pagina. Mintgina po restar averta cun «Quai na sai jau anc betg» — lura na cumpara ella betg en il document. A la fin dat i ina prevista per stampar.',
       speicher: 'Las respostas vegnan memorisadas en quest navigatur, sco tut las indicaziuns en Maloja. I sa tracta da datas da sanadad e perquai da datas spezialmain degnas da protecziun.',
-      einstiegPsych: 'Per il tractament d’ina disturbanza psichica en ina clinica valan ultra da quai las reglas dal plazzament a scopi d’assistenza (CC art. 380).',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      einstiegPsych: 'Sch’ina disturbanza psichica d’ina persuna inabla da giuditgar vegn tractada en ina clinica psichiatrica, valan las reglas dal plazzament per motivs da provediment. La disposiziun da pazient vegn resguardada là, n’è dentant betg en mintga cas lianta (CC art. 380, 433).',
       hinweis: 'Agid d’orientaziun, nagin cussegl medicinal e nagin cussegl giuridic. Discutar decisiuns medicinalas cun la media u il medi.',
       fortschritt: 'Dumonda {n} da {total}',
       zurueck: 'Enavos',
@@ -8235,10 +8358,13 @@ export default {
       werte: 'Facultativ. Gida la media u il medi e la persuna represchentanta a chapir l’atgna voluntad.',
       therapieziel: 'La direcziun che las singulas decisiuns suondan.',
       situationen: 'Pliras pussaivladads. La disposiziun vala adina, sch’ins na po betg pli decider sez.',
-      reanimation: 'Reanimaziun munta massascha dal cor, respiraziun e eventualmain in cuntact electric.',
-      lebensverlaengernd: '«Mo per in temp limità» munta: empruvar e cuntinuar betg, sch’i na dat nagina meglieraziun.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      reanimation: 'Reanimaziun munta massascha dal cor, respiraziun artifiziala ed eventualmain in schoc electric.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      lebensverlaengernd: '«Mo per in temp limità» munta: empruvar, e terminar, sch’i na dat nagina meglieraziun.',
       ernaehrung: 'Offrir da mangiar e da baiver fa adina part da la tgira da basa. Qua sa tracta i mo da l’alimentaziun artifiziala.',
-      linderung: 'Il levgiament fa adina part dal tractament. Questa dumonda fixescha, sch’el ha la precedenza envers auters finamiras.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      linderung: 'Il levgiament fa adina part dal tractament. Questa dumonda fixescha, sch’el ha la precedenza envers autras finamiras.',
       sedierung: 'Cun medicaments vegn ins mess en in stadi sumegliant al sien per levgiar plagas grevas.',
       ortBegleitung: 'Facultativ. Per exempel in lieu, persunas, assistenza spirituala, musica.',
       organe: 'En Svizra vala la regulaziun da consentiment extendida (stadi dals 27.09.2026, UFSP). Sch’i n’è nagina decisiun fixada, vegnan dumandads ils proxims confamigliars.',
@@ -8253,10 +8379,13 @@ export default {
       reanimation: 'Fixar a tge mesiras medicinalas ch’ins consenta ed a tgeninas betg è il nuc d’ina disposiziun da pazient (CC art. 370 al. 1). Respostas cleras gidan, perquai che respostas nunclera pon far dubis (art. 372 al. 2).',
       lebensverlaengernd: 'Fixar a tge mesiras medicinalas ch’ins consenta ed a tgeninas betg è il nuc d’ina disposiziun da pazient (CC art. 370 al. 1).',
       ernaehrung: 'L’alimentaziun artifiziala è ina mesira medicinala ch’ins po acceptar u refusar (CC art. 370 al. 1).',
-      linderung: 'Tenor las directivas da l’ASSM «Il mort ed il murir» (cifra 6.1.2) duain las plagas vegnir levgiadas suffizientamain; ils medicaments pon prolungar u scursanir la vita.',
-      sedierung: 'La sedaziun palliativa è reglada en las directivas da l’ASSM «Il mort ed il murir» (cifra 6.1.3).',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      linderung: 'Tenor las directivas da l’ASSM «Umgang mit Sterben und Tod» (cifra 6.1.2) duain las plagas vegnir levgiadas suffizientamain; ils medicaments pon prolungar u scursanir la vita.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      sedierung: 'La sedaziun palliativa è reglada en las directivas da l’ASSM «Umgang mit Sterben und Tod» (cifra 6.1.3).',
       ortBegleitung: 'Ins po dar instrucziuns a la persuna represchentanta (CC art. 370 al. 2). Giavischs davart lieu ed accumpagnament fan part da quai.',
-      organe: 'Ina decisiun fixada n’sto betg pli vegnir engiavinada d’auters.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      organe: 'Ina decisiun fixada na sto betg pli vegnir chattada d’auters.',
       vertretung: 'Ins po designar ina persuna e, per il cas ch’ella n’è betg adattada, n’accepta betg l’incumbensa u la desditga, ina persuna substituta (CC art. 370 al. 2 e 3). Senza ellas decidan persunas stretgas en ina successiun fixada (art. 378).',
       original: 'La media u il medi verifitgescha sin la carta d’assicurà, sch’i dat ina disposiziun (CC art. 372 al. 1; OCA art. 6 al. 1 lit. i).',
     },
@@ -8351,7 +8480,8 @@ export default {
   va: {
     ui: {
       title: 'Incumbensa preventiva: model per copiar',
-      intro: 'Sis dumondas, ina per pagina. Da quellas resulta in text ch’ins copiescha cumplettamain a maun, datescha e suttascriva. In’incumbensa preventiva è pussaivla a partir da 18 onns e sch’ins è abel da giuditgar (CC art. 13).',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      intro: 'Sis dumondas, ina per pagina. Da quellas resulta in text ch’ins copiescha cumplettamain a maun, datescha e suttascriva. In’incumbensa preventiva è pussaivla per tut quellas e quels ch’èn abels d’agir: maiorens, abels da giuditgar e betg sut curatella cumplessiva (CC art. 13, 360, 398 al. 3).',
       hinweis: 'Model per copiar — la stampa sezza n’è betg in’incumbensa preventiva. Agid d’orientaziun, nagin cussegl giuridic.',
       fortschritt: 'Dumonda {n} da {total}',
       zurueck: 'Enavos',
@@ -8391,7 +8521,8 @@ export default {
       beauftragtFrage: 'Incumbensada po vegnir ina persuna natirala u giuridica (CC art. 360 al. 1).',
       bereiche: 'Tgira da la persuna, tgira da la facultad e represchentanza giuridica èn ils trais secturs da la lescha; las incumbensas ston vegnir descrittas (CC art. 360 al. 1 e 2).',
       weisungen: 'Ins po dar instrucziuns a la persuna incumbensada (CC art. 360 al. 2).',
-      ersatzFrage: 'Per il cas che la persuna incumbensada n’è betg adattada, n’accepta betg l’incumbensa u la desditga, po ins designar ina substituziun (CC art. 360 al. 3). Ella po desdir cun in termin da dus mais (art. 367).',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      ersatzFrage: 'Per il cas che la persuna incumbensada n’è betg adattada, n’accepta betg l’incumbensa u la desditga, po ins designar ina substituziun (CC art. 360 al. 3). Ella po desdir da tut temp en scrit tar la KESB, cun in termin da dus mais, per motivs impurtants immediatamain (art. 367).',
       entschaedigung: 'Sch’i manca ina disposiziun, fixescha l’autoritad in’indemnisaziun adequata, sche la dimensiun da las incumbensas giustifitgescha quai u sche talas prestaziuns vegnan per ordinari pajadas. Las spesas vegnan adina indemnisadas (CC art. 366).',
     },
     opt: {
@@ -8419,19 +8550,22 @@ export default {
       entschaedigung_angemessen: 'La persuna incumbensada survegn in’indemnisaziun adequata.',
       ersetzt: 'Questa incumbensa preventiva remplazza tut las pli veglias.',
       ergaenzt: 'Questa incumbensa preventiva cumplettescha mia incumbensa dals {datum}.',
-      handschrift: { sie: 'Ort, Datum und Unterschrift setzen Sie von Hand auf Ihre Abschrift, nicht auf dieses Blatt.', du: 'Ort, Datum und Unterschrift setzt du von Hand auf deine Abschrift, nicht auf dieses Blatt.' },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      handschrift: { sie: 'Lieu, data e suttascripziun scrivais Vus a maun sin Vossa copia, betg sin quest fegl.', du: 'Lieu, data e suttascripziun scrivas ti a maun sin tia copia, betg sin quest fegl.' },
       rolle_beauftragt: 'Persuna incumbensada',
       rolle_ersatz: 'Persuna substituta',
     },
     vorlage: {
       titel: 'Incumbensa preventiva — model per copiar',
       nichtAbschreiben: 'Betg copiar.',
-      warnung: 'Questa stampa n’è betg in’incumbensa preventiva – er betg cun suttascripziun. La furma pretenda: scrit dal cumenzament fin a la fin a maun, datà e suttascrit (CC art. 361 al. 2) u documentà publicamain (al. 1). Agid d’orientaziun, nagin cussegl giuridic.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      warnung: 'Questa stampa n’è betg in’incumbensa preventiva – er betg cun suttascripziun. La furma pretenda: scrit cun agen maun dal cumenzament fin a la fin, datà e suttascrit (CC art. 361 al. 2) u documentà publicamain (al. 1). Agid d’orientaziun, nagin cussegl giuridic.',
     },
     begleit: {
       titel: 'Fegl d’accumpagnament — betg copiar',
       form: 'Valaivla mo sch’ella è scritta dal cumenzament fin a la fin a maun, datada e suttascritta (CC art. 361 al. 2) u documentada publicamain (al. 1).',
-      alter: 'Far la po, tgi che ha 18 onns ed è abel da giuditgar (CC art. 13).',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      alter: 'Far la po, tgi ch’è abel d’agir: maioren, abel da giuditgar e betg sut curatella cumplessiva (CC art. 13, 360, 398 al. 3).',
       zivilstandsamt: 'Sin dumonda registrescha l’uffizi da stadi civil ch’i dat l’incumbensa e nua ch’ella sa chatta — facultativ (CC art. 361 al. 3).',
       kesb: 'Sche la persuna daventa inabla da giuditgar, examinescha l’autoritad l’incumbensa e surdat a la persuna incumbensada in document (CC art. 363).',
       besondere: 'Sche bains immobigliars dastgan vegnir vendids u donaziuns fatgas: scriver quai expressivamain.',
@@ -9052,7 +9186,8 @@ export default {
     kreuzPasstPolster: { sie: 'Vossa franchisa va bain, controllar la reserva (stimaziun)', du: 'Tia franchisa va bain, controllar la reserva (stimaziun)' },
     kreuzWechsel: 'Plitost {franchise} (stimaziun, premias {jahr})',
     kreuzWechselPolster: 'Plitost {franchise}, sche la reserva tanscha (stimaziun)',
-    kompass: 'Boussola da prestaziuns',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    kompass: 'Cumpass da prestaziuns',
     kompassFound: '{n} vias pussaivlas',
     kompassFoundOne: 'ina via pussaivla',
     kompassNone: 'autras vias',
@@ -9071,9 +9206,12 @@ export default {
     wohnkostenSatzTeilsBrutto: 'Quant da l’entrada registrada (per part brutta) va per l’abitar',
     wohnkostenDrittel: 'Lingia: in terz — ina regla empirica, betg ina prescripziun.',
     wohnkostenOhneEinkommen: 'La part sa mussa, uschespert ch’ina entrada è registrada.',
-    miete: 'Fitg en cumparegliaziun',
-    mieteSatz: { sie: 'Voss fitg net cumpareglià cun la media da Vossa regiun (UST {year})', du: 'Tes fitg net cumpareglià cun la media da tia regiun (UST {year})' },
-    mieteEigentum: 'Nagina cumparegliaziun da fitg per proprietad',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    miete: 'Tschains en cumparegliaziun',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    mieteSatz: { sie: 'Voss tschains net cumpareglià cun la media da Vossa regiun (UST {year})', du: 'Tes tschains net cumpareglià cun la media da tia regiun (UST {year})' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    mieteEigentum: 'Nagina cumparegliaziun dal tschains per proprietad',
     steuerfrist: 'Termin da taglia',
     steuerfristSatz: 'Temp fin al termin da taglia',
     steuerfristVorbeiSatz: 'Temp dapi ch’il termin da taglia è passà',
@@ -9103,28 +9241,35 @@ export default {
     dienstSatz: { sie: 'Uschè ditg essas Vus en Vossa plazza', du: 'Uschè ditg es ti en tia plazza' },
     dienstSatzBei: { sie: 'Uschè ditg lavurais Vus tar {employer}', du: 'Uschè ditg lavuras ti tar {employer}' },
     // TODO(rm): provisorisch — «DO», «CNL», «CCL» und Fachbegriffe ohne amtliche rm-Fassung, Gegenlese offen
-    dienstFrist: 'Termin da disdetga legal per in contract nunterminà: {n} mais sin la fin dal mais (DO art. 335c), sch’il contract, il CNL u il CCL na reglan betg auter.',
-    dienstFristEins: 'Termin da disdetga legal per in contract nunterminà: 1 mais sin la fin dal mais (DO art. 335c), sch’il contract, il CNL u il CCL na reglan betg auter.',
-    dienstProbezeit: 'Durant il temp d’emprova vala senza auter accord in termin da disdetga da 7 dis (DO art. 335b).',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    dienstFrist: 'Termin da disditga legal per in contract nunterminà: {n} mais sin la fin dal mais (OR art. 335c), sch’il contract, il CNL u il CCL na reglan betg auter.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    dienstFristEins: 'Termin da disditga legal per in contract nunterminà: 1 mais sin la fin dal mais (OR art. 335c), sch’il contract, il CNL u il CCL na reglan betg auter.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    dienstProbezeit: 'Durant il temp d’emprova vala senza auter accord in termin da disditga da 7 dis (OR art. 335b).',
     // TODO(rm): provisorisch — «Pensum» wie im Deutschen, Gegenlese offen
     pensum: 'Pensum',
     stunden: 'uras',
     pensumSatz: 'Temp da lavur per emna',
     pensumAnteil: { sie: '≈ {pct} % mesirà a {basis} uras (basa da la cumparegliaziun da salari, UST). Decisiv è il pensum en Voss contract.', du: '≈ {pct} % mesirà a {basis} uras (basa da la cumparegliaziun da salari, UST). Decisiv è il pensum en tes contract.' },
-    dienstProbezeitLaenger: 'Sch’il contract prevesa in temp d’emprova pli lung (fin 3 mais), valan fin lura 7 dis (DO art. 335b).',
-    dienstLehre: 'Il contract da giarsunadi ha atgnas reglas: temp d’emprova da 3 mais senza auter accord (DO art. 344a), lura dissoluziun mo senza termin per motivs impurtants (DO art. 346).',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    dienstProbezeitLaenger: 'Sch’il contract prevesa in temp d’emprova pli lung (fin 3 mais), valan fin lura 7 dis (OR art. 335b).',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    dienstLehre: 'Il contract da giarsunadi ha atgnas reglas: temp d’emprova da 3 mais senza auter accord (OR art. 344a), lura dissoluziun mo senza termin per motivs impurtants (OR art. 346).',
     pensumVollzeit: 'Temp cumplain, mesirà a {basis} uras (basa da la cumparegliaziun da salari, UST).',
     ferien: 'Vacanzas',
     ferienOffenSatz: 'Dis da vacanzas anc averts quest onn',
     ferienJahrSatz: 'Dis da vacanzas per onn',
-    ferienMinimum: 'Tenor lescha almain 4 emnas per onn da servetsch, fin ils 20 onns cumplenids 5 emnas (DO art. 329a).',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    ferienMinimum: 'Tenor lescha almain 4 emnas per onn da servetsch, fin ils 20 onns cumplenids 5 emnas (OR art. 329a).',
     ausweis: 'Document d’identitad',
     ausweisSatz: { sie: 'Uschè ditg è Voss document anc valaivel', du: 'Uschè ditg è tes document anc valaivel' },
     ausweisAbgelaufenSatz: { sie: 'Uschè ditg è Voss document gia scadì', du: 'Uschè ditg è tes document gia scadì' },
     referenz: 'Vegliadetgna da referenza',
     referenzSatz: 'Temp fin a la vegliadetgna da referenza AVS ({alter})',
     referenzAlterMonate: '{jahre} onns e {monate} mais',
-    referenzOhneGeschlecht: 'Senza indicaziun dal schlattaina quintà cun 65; per dunnas naschidas 1961–1963 è ella pli bassa (AVS 21).',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    referenzOhneGeschlecht: 'Senza indicaziun da la schlattaina quintà cun 65; per dunnas naschidas 1961–1963 è ella pli bassa (AVS 21).',
     referenzErreicht: 'Vegliadetgna da referenza cuntanschida',
     grundordnung: 'Urden da basa',
     grundordnungSatz: { sie: 'Quant da Voss urden da basa stat', du: 'Quant da tes urden da basa stat' },
@@ -9139,7 +9284,8 @@ export default {
     steuerGanz: 'Taglia sin il retgav ≈ CHF {total} / onn',
     steuerDavon: 'Stimaziun grossa per la chapitala, senza taglia da baselgia. Da quai Confederaziun ≈ CHF {bund}.',
     steuerOhne13: 'Calculà senza 13avel salari.',
-    steuerAllein: 'Calculà per in pèr cun ina suletta paja.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    steuerAllein: 'Calculà per in pèr maridà cun ina suletta paja.',
     steuerEinzeln: { sie: 'Calculà be per Vus.', du: 'Calculà be per tai.' },
     steuerKinder: 'Calculà cun la deducziun cumpletta per uffants.',
     steuerFrist: 'Decleraziun da taglia fin ils {datum}',
@@ -9330,9 +9476,11 @@ export default {
     tabVergleich: 'Cumparegliaziun',
     tabZukunft: 'Futur',
     // TODO(rm): provisorisch — Gegenlese (Du-Fassung neu, K124, 24.09.2026)
-    zukunftIntro: { sie: 'Co ch’Vossa facultad da prevenziun pudess crescher fin la pensiun — 2. pitga, 3a e 3b ensemen. Import da «Finanzas», la rendita è ina supposiziun.', du: 'Co che tia facultad da prevenziun pudess crescher fin la pensiun — 2. pitga, 3a e 3b ensemen. Import da «Finanzas», la rendita è ina supposiziun.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    zukunftIntro: { sie: 'Co ch’Vossa facultad da prevenziun pudess crescher fin la pensiun — 2. pitga, 3a e 3b ensemen. Imports da «Finanzas», la rendita è ina supposiziun.', du: 'Co che tia facultad da prevenziun pudess crescher fin la pensiun — 2. pitga, 3a e 3b ensemen. Imports da «Finanzas», la rendita è ina supposiziun.' },
     // TODO(rm): provisorisch — Gegenlese (Du-Fassung neu, K124, 24.09.2026)
-    zukunftIkTitle: { sie: 'Basa AVS: Vossa istorgia da contribuziuns', du: 'Basa AVS: tia istorgia da contribuziuns' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    zukunftIkTitle: { sie: 'Basa AVS: Voss conto da contribuziuns (CI)', du: 'Basa AVS: tes conto da contribuziuns (CI)' },
     // TODO(rm): provisorisch — Gegenlese (Du-Fassung neu, K124, 24.09.2026)
     zukunftIkAktiv: { sie: 'Questa proiecziun utilisescha Vossa istorgia da contribuziuns (CI) sco fundament AVS — {jahre} onns da contribuziun, medi CHF {eink}.', du: 'Questa proiecziun utilisescha tia istorgia da contribuziuns (CI) sco fundament AVS — {jahre} onns da contribuziun, medi CHF {eink}.' },
     // TODO(rm): provisorisch — Gegenlese (Du-Fassung neu, K124, 24.09.2026)
@@ -9351,21 +9499,27 @@ export default {
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
     altersHilfenTitle: { sie: 'Tge che As allevgia en la vegliadetgna', du: 'Tge che at allevgia en la vegliadetgna' },
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
-    altersHilfenIntro: { sie: 'Cun ina renta bassa As tutga savens dapli che blers pensan — igl vala la paina da controllar.', du: 'Cun ina renta bassa ta tutga savens dapli che blers pensan — igl vala la paina da controllar.' },
-    altersHilfenRegional: 'Regiunalmain dat quai ulteriuras reglas da favur — bigliets dad in di reducids, offertas culturalas e da temp liber (p.ex. tras la KulturLegi) u reducziuns da la vischnanca. Dumondar il meglier tar vischnanca e chantun.',
-    altersHilfenCheck: 'Controllar tes dretgs',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    altersHilfenIntro: { sie: 'Cun ina renta bassa As tutga savens dapli che blers pensan — i vala la paina da controllar.', du: 'Cun ina renta bassa ta tutga savens dapli che blers pensan — i vala la paina da controllar.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    altersHilfenRegional: 'Regiunalmain datti ulteriuras reducziuns — bigliets dad in di reducids, offertas culturalas e da temp liber (p.ex. tras la KulturLegi) u reducziuns da la vischnanca. Il meglier dumandar tar vischnanca e chantun.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    altersHilfenCheck: 'Controllar ils dretgs',
     // Anredefrei (rm-Titel ohne Anrede) — wie in de als { sie, du } mit gleichem Text geführt (K124, 24.09.2026).
     altersKostenTitle: { sie: 'Tge che spetta en la vegliadetgna', du: 'Tge che spetta en la vegliadetgna' },
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
-    altersKostenIntro: { sie: 'Ina survista grofla da las custentschas da quintar en la vegliadetgna — senza summas, perquai ch’ellas dependan fitg da Vossa situaziun ed il chantun.', du: 'Ina survista grofla da las custentschas da quintar en la vegliadetgna — senza summas, perquai ch’ellas dependan fitg da tia situaziun ed il chantun.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    altersKostenIntro: { sie: 'Ina survista grofla da las custentschas da quintar en la vegliadetgna — senza summas, perquai ch’ellas dependan fitg da Vossa situaziun e dal chantun.', du: 'Ina survista grofla da las custentschas da quintar en la vegliadetgna — senza summas, perquai ch’ellas dependan fitg da tia situaziun e dal chantun.' },
     altersKostenK1: 'Cassa da malsauns & franchisa — las premias cuntinueschan e creschan savens; la franchisa e la partizipaziun returnan mintg’onn.',
     altersKostenK2: 'Tractaments dals dents — betg cuvrids da l’assicuranza da basa e savens pli chars cun la vegliadetgna.',
     altersKostenK3: 'Abitar — fittanza u ipoteca cuntinueschan; magari cun in adattament a la vegliadetgna.',
     altersKostenK4: 'Tgira & assistenza — la Spitex u ina chasa da tgira pon daventar la posiziun la pli greva; per part cuvrida da prestaziuns cumplementaras e da l’indemnisaziun per impotents.',
     altersKostenK5: 'Taglias — er la renta vegn tributada; sin il prelevament en chapital vegn applitgada ina taglia unica (guarda sutvart).',
     zukunftRente: 'Renta mensila spetgada',
-    zukunftRenteAufteilung: 'Tut ils quatter pitgas sco entrada mensila — AVS e LPP sco rentas, 3a e 3b (chapital) convertids en in import mensil.',
-    zukunftRenteKapitalHinweis: { sie: 'Las pitgas 3a e 3b èn chapital — qua mussadas sco import mensil simplifitgà (repartì fin {le} onns). Vus sezs decidais il pajament effectiv.', du: 'Las pitgas 3a e 3b èn chapital — qua mussadas sco import mensil simplifitgà (repartì fin {le} onns). Ti sez decidas il pajament effectiv.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    zukunftRenteAufteilung: 'Tut las quatter pitgas sco entrada mensila — AVS e LPP sco rentas, 3a e 3b (chapital) convertids en in import mensil.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    zukunftRenteKapitalHinweis: { sie: 'Las pitgas 3a e 3b èn chapital — qua mussadas sco import mensil simplifitgà (repartì uniformamain fin {le} onns). Vus sezs decidais il pajament effectiv.', du: 'Las pitgas 3a e 3b èn chapital — qua mussadas sco import mensil simplifitgà (repartì uniformamain fin {le} onns). Ti sez decidas il pajament effectiv.' },
     lebenserwartung: 'Spetgativa da vita',
     lebenserwartungHint: 'Statistica, dals 65 (UST). Prefullida, adattabla.',
     zukunftRenteHinweis: 'La 2. pitga cunta u sco chapital (survart) u sco renta mensila (qua) — betg omadus.',
@@ -9376,7 +9530,8 @@ export default {
     achseAlter: 'Vegliadetgna',
     zukunftGraphHinweis: 'Spusta la vegliadetgna da pensiun: tira la marca sin il grafic u cun ←/→ — la renta e il chapital s’adattan immediatamain.',
     zukunft3aSchwelleTitle: 'Repartir il 3a sin plirs contos',
-    zukunft3aSchwelle: 'Sur circa CHF {schwelle} paja blers contos 3a da banca damain tschains. Emplenir plirs contos cun moderaziun gida a mantegnair il tschains preferenzial — e avra pli tard il retratg stafflà che spargna taglias (guarda sutvart).',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    zukunft3aSchwelle: 'Sur circa CHF {schwelle} pajan blers contos 3a da banca damain tschains. Emplenir plirs contos cun moderaziun gida a mantegnair il tschains preferenzial — e avra pli tard il retratg stafflà che spargna taglias (guarda sutvart).',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
     zukunftSzenarioTitle: { sie: 'Tge che Vossa vegliadetgna da pensiun munta', du: 'Tge che tia vegliadetgna da pensiun munta' },
     zukunftSzenarioFrueh: 'Pensiun anticipada: {dauer} avant la vegliadetgna da referenza ({referenzalter}).',
@@ -9385,15 +9540,18 @@ export default {
     zukunftSzenarioAhvFrueh: 'AVS retratga a partir da {alter} onns: {pct} durant l’entira vita (il pli baud a partir da 63 onns).',
     zukunftSzenarioAhvAufschub: 'AVS spustada fin {alter} onns: {pct} durant l’entira vita.',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
-    zukunftSzenarioBridge: { sie: 'Ils onns da {von} fin 63 surpassais Vus senza AVS — p.ex. cun la renta LPP u il chapital dal pitgin 3a.', du: 'Ils onns da {von} fin 63 surpassas ti senza AVS — p.ex. cun la renta LPP u il chapital dal pitgin 3a.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    zukunftSzenarioBridge: { sie: 'Ils onns da {von} fin 63 finanziais Vus senza AVS — p.ex. cun la renta LPP u il chapital da la pitga 3a.', du: 'Ils onns da {von} fin 63 finanzieschas ti senza AVS — p.ex. cun la renta LPP u il chapital da la pitga 3a.' },
     // TODO(rm): provisorisch — Gegenlese (Bugsuche-Texte 10.11.2026)
     zukunftIkHochgerechnet: { sie: 'Calculà enfin a la vegliadetgna da referenza: {jahre} onns da contribuziun, medi CHF {eink} — ils onns futurs cun Vossas entradas actualas.', du: 'Calculà enfin a la vegliadetgna da referenza: {jahre} onns da contribuziun, medi CHF {eink} — ils onns futurs cun tias entradas actualas.' },
     // TODO(rm): provisorisch — Gegenlese (Bugsuche-Texte 10.11.2026)
     zukunftAhvAnnahme: { sie: 'Supposiziun: Vus retragais l’AVS uschè baud sco pussaivel e pajais fin a la vegliadetgna da referenza contribuziuns sco persuna senza activitad da gudogn. Questas contribuziuns dependan da la facultad e da las entradas da renta; l’estimaziun quinta simplifitgadamain vinavant cun las entradas da fin ussa.', du: 'Supposiziun: Ti retiras l’AVS uschè baud sco pussaivel e pajas fin a la vegliadetgna da referenza contribuziuns sco persuna senza activitad da gudogn. Questas contribuziuns dependan da la facultad e da las entradas da renta; l’estimaziun quinta simplifitgadamain vinavant cun las entradas da fin ussa.' },
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
-    zukunftSzenarioSaeulen: { sie: 'Ina renta LPP è pussaivla a partir da 58 onns, il chapital dal pitgin 3a a partir da 60 onns — tenor il reglament da Vossa cassa da pensiun.', du: 'Ina renta LPP è pussaivla a partir da 58 onns, il chapital dal pitgin 3a a partir da 60 onns — tenor il reglament da tia cassa da pensiun.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    zukunftSzenarioSaeulen: { sie: 'Ina renta LPP è pussaivla a partir da 58 onns, il chapital da la pitga 3a a partir da 60 onns — tenor il reglament da Vossa cassa da pensiun.', du: 'Ina renta LPP è pussaivla a partir da 58 onns, il chapital da la pitga 3a a partir da 60 onns — tenor il reglament da tia cassa da pensiun.' },
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
-    zukunftSzenarioWeiter: { sie: 'LPP e pitgin 3a creschan vinavant, uschè ditg che Vus pajais endament (3a al pli tard fin 70 onns).', du: 'LPP e pitgin 3a creschan vinavant, uschè ditg che ti pajas endament (3a al pli tard fin 70 onns).' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    zukunftSzenarioWeiter: { sie: 'LPP e pitga 3a creschan vinavant, uschè ditg che Vus pajais endament (3a al pli tard fin 70 onns).', du: 'LPP e pitga 3a creschan vinavant, uschè ditg che ti pajas endament (3a al pli tard fin 70 onns).' },
     szenarioJahr: 'onn',
     szenarioJahre: 'onns',
     szenarioMonat: 'mais',
@@ -9416,12 +9574,14 @@ export default {
     erziehungsjahre: "Onns d'educaziun",
     erziehungsjahreHint: 'Onns cun uffants sut 16',
     betreuungsjahre: 'Onns da tgira',
-    betreuungsjahreHint: 'Onns da tgirar confamigliars datiers (annunziar mintg\'onn)',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    betreuungsjahreHint: 'Onns cun tgira da confamigliars stretgs (annunziar mintg’onn)',
     gutschriftHinweis: 'Per onn chalendar quinta mo ina bonificaziun (educaziun u tgira).',
     // TODO(rm): provisorisch — Gegenlese (AHV B8, 21.10.2026)
     gutschriftGeteilt: 'Per ils onns da matrimoni vegn la bonificaziun repartida per mesadad tranter ils dus conjugals — er suenter in divorzi u la mort dal conjugal. Il quint suppona che tut ils onns inditgads crodian en il matrimoni.',
     verheiratet: 'Maridà/ada u en partenadi registrà',
-    einkommenPartner: 'Entrada dal partenari (CHF)',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    einkommenPartner: 'Entrada da la partenaria u dal partenari (CHF)',
     ahvRente: 'Renta da vegliadetgna AVS stimada',
     monat: 'Mais',
     jahr: 'Onn',
@@ -9468,8 +9628,10 @@ export default {
     umwandlungssatzMindest: '(minim LPP)',
     mindestzins: 'Tschains minimal LPP',
     mindestzinsAnnahme: 'Fin {bisJahr} vegn quintà cun las tariffas fixadas dal Cussegl federal, a partir da {abJahr} cun precauziun cun {annahme} %. Il Cussegl federal fixescha il tschains mintga onn da nov.',  // TODO(rm): Gegenlese
-    bvgNichtVersichert: "Entrada sut la limita d'entrada LPP",
-    bvgSchwelle: '≤ CHF {schwelle}, stadi {jahr}',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    bvgNichtVersichert: 'Salari annual betg sur la limita d’entrada LPP',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    bvgSchwelle: 'CHF {schwelle}, stadi {jahr}',
     geburtsdatumFehlt: 'Endatar la data da naschientscha sut «Basa» per la calculaziun LPP.',
     vorbezugVergleich: 'Retschavida anticipada / prorogaziun en cumparegliaziun',
     bezugAlterLabel: 'Vegliadetgna',
@@ -9486,18 +9648,22 @@ export default {
     einkommenEingeben: { sie: 'Endatai Vossa entrada annaira per stimar la renta.', du: 'Endatescha Tia entrada annaira per stimar la renta.' },
     source: 'Stimaziun tenor [[LAVS art. 21 + 34–40 (etad da referenza, AVS 21)|https://www.fedlex.admin.ch/eli/cc/63/837_843_843/de]], [[LPP art. 16|https://www.fedlex.admin.ch/eli/cc/1983/797_797_797/de]]. Nagina infurmaziun giuridicamain vinculanta. Stadi {jahr}.',
     tabFreizuegigkeit: 'Liber passadi',
-    fzTitle: { sie: 'Tge capita cun Voss LPP tar midada da plazza?', du: 'Tge capita cun Tes LPP tar midada da plazza?' },
-    fzIntro: { sie: "Sche Vus bandunais Vossa plazza, na vegn Voss avair LPP betg pajà ora — el mida sin in conto da liber passadi, enfin che Vus entrais ina nova plazza.", du: "Sche Ti bandunas Tia plazza, na vegn Tes avair LPP betg pajà ora — el mida sin in conto da liber passadi, enfin che Ti entras ina nova plazza." },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    fzTitle: { sie: 'Tge capita cun Voss avair da la cassa da pensiun tar midada da plazza?', du: 'Tge capita cun tes avair da la cassa da pensiun tar midada da plazza?' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    fzIntro: { sie: 'Sche Vus bandunais Vossa plazza, na vegn Voss avair LPP betg pajà ora — el mida sin in conto da liber passadi, enfin che Vus cumenzais ina nova plazza.', du: 'Sche ti bandunas tia plazza, na vegn tes avair LPP betg pajà ora — el mida sin in conto da liber passadi, enfin che ti cumenzas ina nova plazza.' },
     fzScenarioJob: 'Nova plazza entaifer 30 dis',
     fzScenarioJobText: { sie: "Voss avair vegn transferì automaticamain a la nova cassa da pensiun. Vus na stuais far nagut — la nova CP s'annunzia tar la veglia.", du: "Tes avair vegn transferì automaticamain a la nova cassa da pensiun. Ti na stos far nagut — la nova CP s'annunzia tar la veglia." },
     fzScenarioGap: 'Intermissiun tranter duas plazzas',
-    fzScenarioGapText: { sie: 'Voss avair va sin in conto da liber passadi (banca u assicuranza). Vus tschernais il purschider. Sche Vus na communitgais nagut, transferescha la cassa da pensiun l’avair a l’instituziun suppletiva il pli baud suenter 6 mais, il pli tard suenter 2 onns (FZG Art. 4 Abs. 2).', du: 'Tes avair va sin in conto da liber passadi (banca u assicuranza). Ti tschernas il purschider. Sche ti na communitgeschas nagut, transferescha la cassa da pensiun l’avair a l’instituziun suppletiva il pli baud suenter 6 mais, il pli tard suenter 2 onns (FZG Art. 4 Abs. 2).' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    fzScenarioGapText: { sie: 'Voss avair va sin in conto da liber passadi (banca u assicuranza). Vus tschernais il purschider. Sche Vus na communitgais nagut, transferescha la cassa da pensiun l’avair a l’instituziun suppletiva il pli baud suenter 6 mais, il pli tard suenter 2 onns (FZG art. 4 al. 2).', du: 'Tes avair va sin in conto da liber passadi (banca u assicuranza). Ti tschernas il purschider. Sche ti na communitgeschas nagut, transferescha la cassa da pensiun l’avair a l’instituziun suppletiva il pli baud suenter 6 mais, il pli tard suenter 2 onns (FZG art. 4 al. 2).' },
     fzScenarioSelf: 'Independenza',
     fzScenarioSelfText: { sie: "Vus pudais retschaiver Voss avair en barguotta entaifer 1 onn — ma mo cun cumprova da l'independenza (conferma SVA).", du: "Ti pos retschaiver Tes avair en barguotta entaifer 1 onn — ma mo cun cumprova da l'independenza (conferma SVA)." },
     fzScenarioAbroad: 'Emigraziun',
     fzScenarioAbroadText: 'Entaifer UE/EFTA: La part obligatorica resta sin il conto da liber passadi. Ordaifer: Pajament pussaivel.',
     fzTip: { sie: 'Tip: Dus contos da liber passadi èn lubids — quai dat a Vus tar la pensiun flexibilitad fiscala (retschavida gradada).', du: 'Tip: Dus contos da liber passadi èn lubids — quai dat a Tai tar la pensiun flexibilitad fiscala (retschavida gradada).' },
-    fzLinks: 'Posts utilas',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    fzLinks: 'Posts utils',
     fzLinkBSV: 'UFAS — Liber passadi explicà',
     fzLinkAuffang: 'Instituziun suppletiva LPP',
     fzLinkFINMA: 'FINMA — Cumparegliar contos da liber passadi',
@@ -9516,11 +9682,13 @@ export default {
     ikDurchschnitt: 'Retgav media determinant',
     ikJugendGenutzt: 'Onns da giuventetgna duvrads per emplenir largias',
     ikLuecken: 'Largias da contribuziun',
-    ikAlvHinweis: 'En {n} onn(s) da dischoccupaziun ha cuntinuà l\'AVS, ma senza spargn da vegliadetgna BVG — quai po significar ina largia BVG.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    ikAlvHinweis: 'En {n} onn(s) da dischoccupaziun ha cuntinuà l’AVS, ma senza spargn da vegliadetgna en la cassa da pensiun — quai po significar ina largia en la cassa da pensiun.',
     ikEditHint: 'Tutga ina fasa per midar singuls onns.',
     ikReset: 'Reinizialisar',
     ikFromIk: 'da l\'extract IC',
-    ikDisclaimer: 'Stima — decisiv è l\'extract IC uffizial da tia cassa da cumpensaziun (ordinabel gratuitamain).',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    ikDisclaimer: 'Stima — decisiv è l’extract IC uffizial da la cassa da cumpensaziun (ordinabel gratuitamain).',
     ikYear: 'Onn',
     ikIncome: 'Retgav',
     ikTypErwerb: 'Activitad lucrativa',
@@ -9530,10 +9698,12 @@ export default {
     ikTypBetreuung: 'Tgira (confamigliars)',
     ikTypLuecke: 'Largia da contribuziun',
     kbTitle: 'Taglia sil prelevament da chapital',
-    kbIntro: 'Sche la 2. colonna u la colonna 3a vegn prelevada sco chapital enstagl da renta, vegn ina taglia unica e separada — separada dals auters retgavs, cun ina tariffa reducida.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    kbIntro: 'Sche la 2. colonna u la colonna 3a vegn prelevada sco chapital enstagl da renta, vegn incassada ina giada ina taglia speziala — separada dals auters retgavs, cun ina tariffa reducida.',
     kbCanton: 'Chantun',
     kbCantonNone: 'Tscherner il chantun …',
-    kbBasisHint: 'Stima al chapoluog chantunal, persuna suletta, senza taglia da baselgia.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    kbBasisHint: 'Stima al chapoluog chantunal, persuna nunmaridada, senza taglia da baselgia.',
     kbOnCapital: 'Sin il chapital spetgà da CHF {betrag}',
     kbEffective: '{pct}% effectiv',
     kbExact: 'exact',
@@ -9546,13 +9716,16 @@ export default {
     kbStaffelYears: 'sur {n} onns da taglia',
     kbStaffelResult: 'CHF {total} enstagl da CHF {einmal} — spargn da var CHF {ersparnis}.',
     kbStaffelNone: 'Per quest import gida la repartiziun bunamain nagut.',
-    kbStaffelHint: 'Perquai che la tariffa è progressiva, reducescha la repartiziun dal prelevament sur plirs onns da taglia la taglia — p. ex. cun plirs contos 3a, u cun prelevar la 2. colonna e la 3a en onns differents. Limitas: per ordinari èn mo paucs contos senmisads, e singuls chantuns quintan ensemen ils prelevaments dal medem onn (er quels dal conjugal).',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    kbStaffelHint: 'Perquai che la tariffa è progressiva, reducescha la repartiziun dal prelevament sur plirs onns da taglia la taglia — p. ex. cun plirs contos 3a, u cun prelevar la 2. colonna e la 3a en onns differents. Limitas: per ordinari èn mo paucs contos raschunaivels, e singuls chantuns quintan ensemen ils prelevaments dal medem onn (er quels dal conjugal).',
     kbEinkaufSperre: { sie: 'Sche Vus avais fatg ina cumpra en la cassa da pensiun, na dastgais Vus betg retrair las prestaziuns che resultan da quai durant ils proxims trais onns sco chapital (art. 79b al. 3 LPP).', du: 'Sche ti has fatg ina cumpra en la cassa da pensiun, na dastgas ti betg retrair las prestaziuns che resultan da quai durant ils proxims trais onns sco chapital (art. 79b al. 3 LPP).' },
-    kbDisclaimer: 'Orientaziun grossa, nagin quint obligatoric. Decisiv è il quntader da taglias uffizial dal chantun.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    kbDisclaimer: 'Orientaziun grossa, nagin quint liant. Decisiv è il quntader da taglias uffizial dal chantun.',
     kbOfficialLink: 'Quntader da taglias uffizial da l\'AFC',
     kbSource: 'Part federala exacta tenor [[LIFD art. 38|https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de]] (in tschintgavel da la tariffa). Valurs chantunalas: cumparegliaziun finpension da la taglia sin prelevaments da chapital 2026, chapoluog, approximativ. Stadi 2026.',
     intlTitle: "L'AVS cun referenza internaziunala",
-    intlIntro: { sie: 'Avais Vus lavurà u vivì a l’exteriur, bandunais Vus la Svizra, u avais Vus pajà l’AVS qua ed essas ids davent? Ils cas internaziunals da la 1. colonna vegnan tractads da la Centrala da cumpensaziun (ZAS) e da la Cassa svizra da cumpensaziun (SAK) a Genevra. Quai è ina orientaziun — la SAK clerescha Voss cas concret.', du: 'Has ti lavurà u vivì a l’exteriur, bandunas ti la Svizra, u has ti pajà l’AVS qua e ta n’es ì? Ils cas internaziunals da la 1. colonna vegnan tractads da la Centrala da cumpensaziun (ZAS) e da la Cassa svizra da cumpensaziun (SAK) a Genevra. Quai è ina orientaziun — la SAK clerescha tes cas concret.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    intlIntro: { sie: 'Avais Vus lavurà u vivì a l’exteriur, bandunais Vus la Svizra, u avais Vus pajà l’AVS qua ed essas ids davent? Ils cas internaziunals da la 1. colonna vegnan tractads da la Centrala da cumpensaziun (ZAS) e da la Cassa svizra da cumpensaziun (SAK) a Genevra. Quai è ina orientaziun — la SAK clerescha Voss cas concret.', du: 'Has ti lavurà u vivì a l’exteriur, bandunas ti la Svizra, u has ti pajà l’AVS qua ed es ì davent? Ils cas internaziunals da la 1. colonna vegnan tractads da la Centrala da cumpensaziun (ZAS) e da la Cassa svizra da cumpensaziun (SAK) a Genevra. Quai è ina orientaziun — la SAK clerescha tes cas concret.' },
     intlLeavingTitle: "Bandunar la Svizra",
     intlLeavingText: "Ina renta AVS po vegnir pajada a l'exteriur. Burgais svizzers mantegnan lur dretg; per persunas estras dependa quai d'ina cunvegna da segirezza sociala tranter la Svizra e lur pajais.",
     intlVoluntaryTitle: "AVS/AI facultativa",
