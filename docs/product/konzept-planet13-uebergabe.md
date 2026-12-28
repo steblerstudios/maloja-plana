@@ -122,7 +122,14 @@ Keine Nutzerkonten für die Personen selbst, keine Inhalte im Klartext, kein Tra
 | Kann der Bildschirm so stehen, dass andere nicht mitlesen? | ja | Die Codes dürfen kurz am Bildschirm stehen |
 | Auch der umgekehrte Weg, vom Handy auf den PC? | ja | Siehe unten |
 
-**Noch offen, bei Planet13 zu klären:** Welche PCs und Browser sind es? Haben die PCs eine **Webcam**?
+**PCs (Stebler Studios, 28.12.2026):** wiederaufbereitete PCs mit **Linux**. Webcams gibt es, soweit bekannt («ich glaube»), nicht bestätigt.
+
+Folgen daraus:
+- Ältere Geräte: Die Codes müssen auch auf einem langsamen PC und einem einfachen Bildschirm sauber erscheinen. Probe auf einem solchen PC, nicht nur auf einem neuen.
+- Welcher Browser in welcher Version läuft, ist noch offen. Unter Linux ist es oft Firefox oder Chromium; für beide testen.
+- Mit Webcam geht auch der Rückweg vom Handy auf den PC. Ob die Webcams unter Linux im Browser funktionieren, zeigt erst die Probe vor Ort.
+
+**Noch offen, vor Ort zu klären:** Browser und Version, und ob an jedem Beratungsplatz eine Webcam funktioniert.
 
 ### Der umgekehrte Weg: vom Handy auf den PC
 
@@ -154,7 +161,7 @@ im Browser wirklich geladen würde, ist nicht gemessen. OpenCV läuft üblicherw
 
 ## 8. Nächste Schritte
 
-1. Bei Planet13 klären: PCs, Browser, Webcam.
+1. Bei Planet13 vor Ort nachsehen: Browser mit Version, funktionierende Webcam.
 2. Probe Übergabe: vier Codes nacheinander am PC zeigen und mit zwei, drei verschiedenen Handys lesen.
 3. Mit einem voll ausgefüllten Stand messen, wie viele Codes es werden.
 4. Probe Scanner: Schritt A als kleiner Versuch mit einem echten Brief, ausserhalb der App.
