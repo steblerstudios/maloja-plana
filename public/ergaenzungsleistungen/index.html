@@ -230,6 +230,10 @@
     a.weg{ display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 16px; border:1px solid var(--rand);
            border-radius:10px; background:var(--flaeche); text-decoration:none; font-size:15px; color:var(--text) }
     a.weg:hover{ border-color:var(--heidel) } a.weg span{ color:var(--heidel-text) }
+    /* Knopf je Teil in die App (06.12.2026): Rand in Sand wie «Beispiel ansehen», die Schrift bleibt ruhig.
+       Der Rand ist nur Zierde; was es ist, sagt «In der App» (leise #575B61 / #A8A5A0, je über 4.5:1). */
+    a.weg-app{ border-color:var(--sand) } a.weg-app:hover{ border-color:var(--sand-tief) }
+    a.weg-app .weg-wo{ color:var(--leise); font-size:13px }
     .kern{ background:var(--flaeche); border:1px solid var(--rand); border-radius:16px; padding:16px 18px }
     .kern .paar{ display:flex; flex-wrap:wrap; gap:8px 40px } .kern .paar p{ margin:0; font-size:15px }
     .kern .zahl{ display:block; font-family:'Hanken Grotesk','Lexend',sans-serif; font-size:44px; font-weight:700; line-height:1.1; color:var(--heidel-text); margin:0 }
@@ -285,7 +289,7 @@
           <p>Für Ausländerinnen und Ausländer gilt zusätzlich eine Mindestaufenthaltsdauer: in der Regel zehn Jahre ununterbrochen in der Schweiz, für Flüchtlinge und Staatenlose fünf Jahre (ELG Art. 5). Für Staatsangehörige eines EU- oder EFTA-Staates gilt sie nicht.</p>
           <p>Wer keine Rente hat, nur weil zu wenige Beitragsjahre zusammenkamen, kann unter gewissen Voraussetzungen trotzdem EL erhalten (ELG Art. 4). Wer ganz ohne Leistung der AHV oder IV in Not gerät, wendet sich an die Sozialhilfe der Wohngemeinde.</p>
         </details>
-        <nav class="wege" aria-label="Weiter von: Ohne Leistung der AHV oder IV gibt es keine EL"><a class="weg" href="/sozialhilfe/"><span aria-hidden="true">→</span> Sozialhilfe</a></nav>
+        <nav class="wege" aria-label="Weiter von: Ohne Leistung der AHV oder IV gibt es keine EL"><a class="weg weg-app" href="/app/?beispiel#/iv"><span aria-hidden="true">→</span> <span class="weg-wo">In der App</span> Krankheit und IV</a><a class="weg" href="/sozialhilfe/"><span aria-hidden="true">→</span> Sozialhilfe</a></nav>
 
         <h2 id="berechnung">Die Lücke zwischen Ausgaben und Einnahmen</h2>
         <div class="schicht-bild"><div class="kern">
