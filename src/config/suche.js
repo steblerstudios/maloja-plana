@@ -30,13 +30,19 @@ const ohneAkzent = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ß
 const mitE = (s) => ohneAkzent(s.replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue'));
 const angleichen = (s) => ohneAkzent((s || '').trim().toLowerCase());
 
-// Die Trefferregel: Name, Untertitel, Schlüssel und Suchwörter. Leere Anfrage = alles.
-export const suchTreffer = (anfrage, t, chapters = []) => {
+// Die eine Trefferregel für beliebige Texte (auch Dashboard-Eintrag im Menü und Tresor-Suche,
+// Portfolio-Prüfung 22.12.2026: dort stand noch rohes toLowerCase().includes). Leere Anfrage = alles.
+export const passtAnfrage = (anfrage, teile) => {
   const q = angleichen(anfrage);
-  const passt = (teile) => !q || teile.some((p) => {
+  return !q || teile.some((p) => {
     const text = (p || '').toLowerCase();
     return ohneAkzent(text).includes(q) || mitE(text).includes(q);
   });
+};
+
+// Die Trefferregel: Name, Untertitel, Schlüssel und Suchwörter. Leere Anfrage = alles.
+export const suchTreffer = (anfrage, t, chapters = []) => {
+  const passt = (teile) => passtAnfrage(anfrage, teile);
   return {
     werkzeuge: SUCHLISTE.filter((v) => passt([t(v.nav), v.sub ? t(v.sub) : '', eintragKey(v), ...(v.aliases || [])])),
     kapitel: chapters.map((ch, idx) => ({ ch, idx })).filter(({ ch }) => passt([ch.title, ch.description, ch.key])),
