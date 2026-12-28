@@ -6264,7 +6264,8 @@ export default {
     leer: "Anc nagina carta. Qua stattan medis, terapias e contacts sco l’apoteca u la Spitex, mintgamai cun numer da telefon.",
     karten: "Cartotecas",
     anrufen: "Telefonar",
-    aufNotfallkarte: "Vala sco indicaziun d’urgenza «medi da famiglia».",
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    aufNotfallkarte: 'Vala sco indicaziun d’urgenza «Medi da chasa».',
     frueher: "Endataziun precedenta dal chapitel Sanadad.",
     eineListe: "La medema glista sco en il chapitel Sanadad: quai che stat qua, stat er là.",
     bearbeiten: "Elavurar las cartas",
