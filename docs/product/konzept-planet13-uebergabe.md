@@ -112,20 +112,51 @@ Keine Nutzerkonten für die Personen selbst, keine Inhalte im Klartext, kein Tra
 - [ ] **Vereinbarung mit Planet13:** wer Zugang bekommt, dass auf ihren PCs nichts bleibt und wer bei Problemen zuständig ist.
 - [ ] **Hosting:** Schweizer Hosting wie im Rohbau vorgesehen (Infomaniak/Jelastic).
 
-## 6. Offene Fragen an Planet13
+## 6. Antworten zu Planet13 (Stebler Studios, 28.12.2026)
 
-1. **Scannt ihr am PC überhaupt Papiere ein, oder reicht es, wenn die Person sie danach mit dem eigenen Handy fotografiert?** Davon hängt ab, ob Stufe 1 genügt.
-2. Haben die Personen meist ein Smartphone mit Kamera dabei?
-3. Welche PCs sind es, mit welchen Browsern? Laufen sie mit gemeinsamen Benutzerkonten?
-4. Kann der Bildschirm so stehen, dass andere im Internetcafé nicht mitlesen?
-5. Braucht es auch den umgekehrten Weg: vom Handy auf den PC, um gemeinsam weiterzuarbeiten?
+| Frage | Antwort | Folge |
+|---|---|---|
+| Papiere am PC einscannen, oder reicht das eigene Handy? | «ja», idealerweise mit eingebautem automatischem Scanner, «der das gleich sauber packt» | Gelesen als: das Handy reicht. Stufe 1 genügt, dazu der Scanner aus Abschnitt 7 |
+| Smartphone mit Kamera dabei? | ja, meistens | Stufe 1 ist machbar |
+| Teilen sich mehrere Personen ein Benutzerkonto am PC? | ja | Der Beratungsmodus ohne Spuren ist **Pflicht**, nicht Kür. Auch Verlauf, automatisches Ausfüllen und Downloads prüfen |
+| Kann der Bildschirm so stehen, dass andere nicht mitlesen? | ja | Die Codes dürfen kurz am Bildschirm stehen |
+| Auch der umgekehrte Weg, vom Handy auf den PC? | ja | Siehe unten |
 
-*Erst für Stufe 2:* Wie viele Mitarbeitende bräuchten ein Login?
+**Noch offen, bei Planet13 zu klären:** Welche PCs und Browser sind es? Haben die PCs eine **Webcam**?
 
-## 7. Nächste Schritte
+### Der umgekehrte Weg: vom Handy auf den PC
 
-1. Die Fragen aus Abschnitt 6 mit Planet13 klären.
-2. Probe: vier Codes nacheinander am PC zeigen und mit zwei, drei verschiedenen Handys lesen.
+Gleiche Technik, nur gespiegelt: Das Handy zeigt die Codes, der PC liest sie mit der Webcam. Ohne Webcam geht es nicht ohne Weiteres; ein
+QR-Lesegerät am USB-Anschluss wäre ein möglicher Ersatz (nicht geprüft). Die Angaben landen am PC nur im Beratungsmodus, also im
+Arbeitsspeicher. Am Ende gehen sie mit Stufe 1 wieder aufs Handy zurück.
+
+## 7. Eingebauter Scanner am Handy (Wunsch, 28.12.2026)
+
+**Was gemeint ist:** Handy über das Papier halten, Maloja findet den Rand, schneidet zu, richtet gerade, macht die Schrift gut lesbar und
+legt mehrere Seiten als ein Dokument ab. Alles auf dem Gerät, nichts wird hochgeladen. Nützlich für alle, nicht nur bei Planet13.
+
+**Was es schon gibt:** Im Kapitel kann man ein Dokument direkt mit der Handykamera fotografieren (`src/ChapterView.jsx`,
+`capture: 'environment'`). Das Foto wird so abgelegt, wie es ist: kein Zuschneiden, kein Geraderichten.
+
+| Schritt | Was | Aufwand und Haken |
+|---|---|---|
+| **A · Foto aufbereiten** | Nach dem Foto die vier Ecken antippen oder verschieben, Maloja richtet gerade und macht die Schrift kontrastreich. Mehrere Seiten werden ein PDF | Läuft über das heutige Foto. Braucht **keine** Kamera-Freigabe |
+| **B · Ecken automatisch finden** | Maloja schlägt die vier Ecken vor, die Person bestätigt | Fertige Bibliothek oder eigener kleiner Baustein, beides ungeprüft (siehe unten) |
+| **C · Live-Scanner** | Rahmen im Kamerabild, löst von selbst aus | Braucht die Kamera-Freigabe wie Stufe 1 der Übergabe |
+
+**Zu B, gemessen 28.12.2026:** `jscanify` (MIT) ist ausgepackt rund 30 MB gross, `@techstark/opencv-js` (Apache-2.0) rund 15 MB. Was davon
+im Browser wirklich geladen würde, ist nicht gemessen. OpenCV läuft üblicherweise als WebAssembly, und die heutige Sicherheitsregel
+(`script-src 'self'`) erlaubt das nicht. Die Regel dafür zu lockern, wäre ein eigener Entscheid.
+
+**Regeln:** Das Original bleibt, bis die Person das Ergebnis bestätigt. Von Hand korrigieren geht immer. Text im Bild lesen (OCR) gehört nicht dazu.
+
+**Vorschlag:** A zuerst, danach B, C nur wenn die Kamera ohnehin freigegeben ist.
+
+## 8. Nächste Schritte
+
+1. Bei Planet13 klären: PCs, Browser, Webcam.
+2. Probe Übergabe: vier Codes nacheinander am PC zeigen und mit zwei, drei verschiedenen Handys lesen.
 3. Mit einem voll ausgefüllten Stand messen, wie viele Codes es werden.
-4. Stufe 1 auf Zuruf bauen, mit Tests. Vor jedem Livegang Sicherheits-Review (`sicherheits-pruefer`) und Rechts-Review (`rechts-pruefer`).
-5. Stufe 2 erst wieder aufnehmen, wenn es einen Server gibt. Dann `maloja-server` holen und nur die Funktionen aus Abschnitt 4 bauen.
+4. Probe Scanner: Schritt A als kleiner Versuch mit einem echten Brief, ausserhalb der App.
+5. Stufe 1 und Scanner auf Zuruf bauen, je eigener Zweig, mit Tests. Vor jedem Livegang Sicherheits-Review (`sicherheits-pruefer`) und Rechts-Review (`rechts-pruefer`).
+6. Stufe 2 erst wieder aufnehmen, wenn es einen Server gibt. Dann `maloja-server` holen und nur die Funktionen aus Abschnitt 4 bauen.
