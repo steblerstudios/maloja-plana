@@ -55,7 +55,7 @@ describe.each(FAELLE)('Uhr $uhr: Texte zeigen die Werte $jahr', (f) => {
   });
 
   it('«Lehre», Schritte 4 und 5: Schwelle und maximale AHV-Rente samt «Stand {jahr}»', () => {
-    const stand = { de: 'Stand', rm: 'Stand', fr: 'état', it: 'stato', en: 'as of' };
+    const stand = { de: 'Stand', rm: 'stadi', fr: 'état', it: 'stato', en: 'as of' };
     for (const lang of Object.keys(alle)) for (const anrede of ['sie', 'du']) {
       const html = zeichne(Lehre, {}, lang, anrede);
       const k = `${lang}/${anrede}`;
@@ -120,7 +120,7 @@ describe('Quellenzeilen: Verordnung 2027 und EO «Stand {jahr}»', () => {
   });
   it('Uhr 2027: EO-Quelle «Stand 2027», in allen Sprachen ohne offenen Platzhalter', () => {
     uhr('2027-01-15T10:00:00');
-    const stand = { de: 'Stand', rm: 'Stand', fr: 'état', it: 'stato', en: 'as of' };
+    const stand = { de: 'Stand', rm: 'stadi', fr: 'état', it: 'stato', en: 'as of' };
     for (const lang of Object.keys(alle)) {
       const html = zeichne(EOrechner, { data: {} }, lang);
       expect(html, lang).toContain(`(${stand[lang]} 2027)`);

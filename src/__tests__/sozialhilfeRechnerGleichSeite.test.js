@@ -230,7 +230,7 @@ describe('Offene Befunde aus #651 geschlossen', () => {
     expect(JSON.stringify(en)).toMatch(/compensation office\.[^"]*twice/);
     expect(JSON.stringify(fr)).toMatch(/caisse de compensation\.[^"]*double/);
     expect(JSON.stringify(itTranslations)).toMatch(/cassa di compensazione\.[^"]*due volte/);
-    expect(JSON.stringify(rm)).toMatch(/supplements da furmaziun\.[^"]*dubel/);
+    expect(JSON.stringify(rm)).toMatch(/cassa da cumpensaziun\.[^"]*dubel/);
   });
 });
 
