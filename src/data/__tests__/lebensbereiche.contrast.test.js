@@ -24,7 +24,7 @@ function kontrast(a, b) {
 describe('Frucht-Füllung trägt WCAG 1.4.11 (3:1)', () => {
   const AA_GRAFIK = 3.0;
   // Die Bereiche, die heute tatsächlich eine Balken-Füllung zeichnen.
-  const MIT_FUELLUNG = ['wohnen', 'arbeit'];
+  const MIT_FUELLUNG = ['wohnen', 'arbeit', 'gesundheit']; // gesundheit: Franchise-Thermometer (22.12.2026)
 
   describe('Hellmodus', () => {
     for (const key of MIT_FUELLUNG) {

@@ -88,3 +88,17 @@ enthalten keinen Code des Kits, nur dessen gezeichnete Ausgabe; die CSS-Regeln f
 `scripts/build-seiten.mjs` sind an dessen `iso.css` angelehnt (wie auf /krankenkasse/). Die Figuren
 selbst sind Werk von Stebler Studios. Die Schriften
 der Quelle (SIL OFL) sind nicht übernommen, die Seite nutzt Malojas eigene.
+
+## Bewegte Kugelbahn (Nachtrag 30.11.2026)
+
+`bewegt/politsystem/kugelbahn-werkstatt.html` ist die Werkstatt-Seite «Schweizer Politsystem als
+Kugelbahn», **unverändert kopiert** aus `in Arbeit/schweizer-politsystem/index.html` (Commit
+`c981516` vom 02.11.2026, SHA-256 `b378809585a15822dbe8230ba68d85df326bf646c4c72dfecf3681a11c50e88f`).
+Nicht von Hand bearbeiten: Änderungen in der Werkstatt bauen, dann hierher kopieren.
+
+`scripts/seiten/politsystem-bewegt.mjs` zerlegt sie für die Live-CSP: Farbschema-Skript → `farbe.js`,
+Kugelbahn (Anatomy-Kit, MIT) → `kugelbahn.js`, die drei eingebetteten Schriften → Malojas eigene
+Dateien unter `/fonts/`. Bricht ab, wenn die Quelle nicht mehr genau so aussieht.
+
+Noch **nicht ausgeliefert** (Entscheid 05.11.2026 «Erst Handy-Test»). Test auf dem Handy:
+`npm run handytest:kugelbahn`, dann die angezeigte Adresse im selben WLAN öffnen.

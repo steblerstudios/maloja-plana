@@ -24,6 +24,7 @@ SFTP_USER="${SFTP_USER:-DEIN-USER}"
 REMOTE_DIR="${REMOTE_DIR:-/home/clients/DEIN-KLIENT-HASH/sites/malojaplana.ch/}"
 
 command -v lftp >/dev/null 2>&1 || { echo "✗ lftp fehlt — installieren mit:  brew install lftp"; exit 1; }
+ssh-keygen -F "${SFTP_HOST}" >/dev/null 2>&1 || { echo "✗ Host-Schlüssel für ${SFTP_HOST} fehlt in ~/.ssh/known_hosts (siehe deploy.sh)"; exit 1; }
 [ -d dist/app/assets ] && [ -f dist/app/index.html ] || { echo "✗ dist/ fehlt oder unvollständig — erst:  npm run build"; exit 1; }
 
 LOKAL_ANZAHL="$(find dist/app/assets -type f | wc -l | tr -d ' ')"
@@ -39,7 +40,7 @@ PROTOKOLL="$(mktemp -t aufraeumen-trockenlauf)"
 echo "→ Trockenlauf gegen ${SFTP_HOST}:${REMOTE_DIR%/}/app/assets  (nichts wird geändert)…"
 # LC_ALL=C: englische lftp-Meldungen, damit die Zählung unten sprachunabhängig ist.
 LC_ALL=C LFTP_PASSWORD="${SFTP_PASSWORD}" lftp -u "${SFTP_USER}" --env-password "sftp://${SFTP_HOST}" \
-  -e "set sftp:auto-confirm yes; set net:max-retries 3; set net:timeout 20; mirror -R --delete --dry-run --verbose ./dist/app/assets/ \"${REMOTE_DIR%/}/app/assets\"; bye" \
+  -e "set sftp:auto-confirm no; set net:max-retries 3; set net:timeout 20; mirror -R --delete --dry-run --verbose ./dist/app/assets/ \"${REMOTE_DIR%/}/app/assets\"; bye" \
   > "$PROTOKOLL" 2>&1 || { echo "✗ lftp-Fehler:"; tail -5 "$PROTOKOLL"; exit 1; }
 
 # Gezählt wird über die BEFEHLSZEILEN, nicht über die Meldungen. Gemessen am

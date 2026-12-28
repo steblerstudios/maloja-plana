@@ -5,19 +5,26 @@ import { text, weight, space, radius, leading } from './config/tokens.js';
 import { betrag } from './utils/geld.js';
 import { betragText } from './components/BetragText.jsx';
 import { berechneHilflosenentschaedigung, heErgebnis, GRADE } from './data/hilflosenentschaedigung.js';
-import { auswahlStil, linkStil } from './components/PrimaryButton.jsx';
+import { auswahlStil, linkStil, SecondaryButton } from './components/PrimaryButton.jsx';
+import { Icon } from './IconSystem.jsx';
+import { openPrintWindow } from './utils/helpers.js';
+import { heBlattHtml } from './data/heVorbereitungsblatt.js';
 
 // Hilflosenentschädigung — kleiner Rechner, eingebettet in die Abläufe «Angehörige pflegen» und
 // «Krankheit & IV» (keine eigene Seite, Entscheid «Seiten bündeln» 24.10.2026).
 // Fragt: wer zahlt (IV / AHV / Kind), Wohnform, Grad. Ohne Grad zeigt er nur die Spanne — den
 // Grad legt die IV-Stelle fest. Beträge und Quellen: data/hilflosenentschaedigung.js.
 // Nichts wird gespeichert; die Antworten leben nur in dieser Ansicht.
+// 21.12.2026: Vorbereitungsblatt (data/heVorbereitungsblatt.js) — Druck aus den Antworten und dem Profil
+// (`data`, nur gelesen). `fuerStandard`: im Pflege-Ablauf geht es um die begleitete Person, in «Krankheit & IV»
+// meist um einen selbst. Der Rechner liegt nur in nachgeladenen Seiten, darum kostet der Import das Startbündel nichts.
 
 const PERSON = ['iv', 'ahv', 'kind'];
 
 // `onErgebnis` (optional): meldet das Ergebnis samt `person` nach oben — für die Übersicht im
 // Pflege-Ablauf. Ohne das Prop (z. B. in IvVerfahren) verhält sich der Rechner wie bisher.
-export const HilflosenRechner = ({ palette, t, onErgebnis }) => {
+export const HilflosenRechner = ({ palette, t, onErgebnis, data, lang, fuerStandard = 'ich' }) => {
+  const [fuer, setFuer] = useState(fuerStandard === 'andere' ? 'andere' : 'ich');
   const [person, setPerson] = useState('iv');
   const [wohnen, setWohnen] = useState('zuhause');
   const [grad, setGrad] = useState(null);
@@ -43,6 +50,7 @@ export const HilflosenRechner = ({ palette, t, onErgebnis }) => {
     big: { fontSize: text.lg, fontWeight: weight.bold, color: palette.text, fontVariantNumeric: 'tabular-nums' },
     sub: { fontSize: text.xs, color: palette.mid, marginTop: '2px', lineHeight: leading.relaxed },
     note: { fontSize: text.xs, color: palette.mid, lineHeight: leading.relaxed, marginTop: space.sm + 'px' },
+    blatt: { marginTop: space.md + 'px', paddingTop: space.sm + 'px', borderTop: '1px solid ' + palette.border },
     extLink: { ...linkStil(palette), display: 'inline-block', fontSize: text.sm, fontWeight: weight.medium, marginTop: space.sm + 'px' },
   };
 
@@ -124,7 +132,21 @@ export const HilflosenRechner = ({ palette, t, onErgebnis }) => {
       t, style: s.extLink,
       // Merkblätter gibt es auf d/f/i; en und rm führen aufs deutsche (hilflos.merkblattSprache).
       href: 'https://www.ahv-iv.ch/p/' + (r.traeger === 'ahv' ? '3.01' : '4.13') + '.' + t('hilflos.merkblattSprache'),
-    }, t(r.traeger === 'ahv' ? 'hilflos.linkAhv' : 'hilflos.linkIv'))
+    }, t(r.traeger === 'ahv' ? 'hilflos.linkAhv' : 'hilflos.linkIv')),
+    // Vorbereitungsblatt: nur lesen, drucken. Beim Kind ist das Blatt immer für das Kind (eigene Angaben unter «Eltern»).
+    React.createElement('div', { style: s.blatt },
+      !minderjaehrig && auswahl(t('heBlatt.fuerWen'), [
+        { v: 'ich', l: t('heBlatt.fuer.ich') },
+        { v: 'andere', l: t('heBlatt.fuer.andere') },
+      ], fuer, setFuer),
+      !minderjaehrig && fuer === 'andere' && React.createElement('div', { style: s.note }, t('heBlatt.fuerAndereHinweis')),
+      React.createElement(SecondaryButton, {
+        palette, 'data-he-blatt': '', style: { minHeight: '44px', marginTop: space.sm + 'px' },
+        icon: React.createElement(Icon, { name: 'drucker', size: 16 }),
+        onClick: () => openPrintWindow(heBlattHtml({ daten: data, rechner: { person, wohnen, grad, besitzstandIV, intensivStunden }, fuer, t, lang })),
+      }, t('heBlatt.knopf')),
+      React.createElement('div', { style: s.note }, t('heBlatt.knopfHinweis'))
+    )
   );
 };
 

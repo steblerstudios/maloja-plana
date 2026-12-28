@@ -199,6 +199,23 @@
     footer .sprachen{ margin-top:16px }
     footer .sprachen a{ text-decoration:underline }
     footer .sprachen span[aria-current]{ color:var(--text); font-weight:600 }
+    /* Kopf und Fuss nach dem Studio-Standard (stebler-studios/marke/fuss-standard.md, 29.11.2026). */
+    /* Zum Inhalt springen (wie Vorstellungsseite und App, .mp-skip-link): erst beim Fokus sichtbar. */
+    .sprung{ position:absolute; z-index:20; left:16px; top:-80px; padding:10px 16px; border-radius:10px;
+      background:var(--flaeche); color:var(--text); font-weight:600; border:2px solid var(--sand-tief) }
+    .sprung:focus{ top:12px }
+    main:focus{ outline:none }
+    /* Sprache im Kopf: rechts neben der Marke, am Handy darunter. Leise, gleiche Tippfläche wie die Brotkrume. */
+    .kopfzeile{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0 16px }
+    nav.sprachwahl{ font-size:13px; color:var(--leise) }
+    nav.sprachwahl a{ color:var(--leise); padding:12px 2px }
+    nav.sprachwahl span[aria-current]{ color:var(--text); font-weight:600 }
+    /* Fuss: Hilfe am deutlichsten, Pflichtangaben als Liste, Absender zuletzt. */
+    footer .fuss-hilfe{ font-size:15px; color:var(--text) }
+    footer .fuss-hilfe a{ color:var(--text) }
+    footer ul.fuss-recht{ list-style:none; margin:8px 0 0; padding:0 }
+    footer ul.fuss-recht li{ margin-bottom:0 }
+    footer .absender{ margin-top:16px }
     /* Nur sichtbar, solange eine Sprache nicht gegengelesen ist. Ruhig, aber
        nicht übersehbar: wer hier liest, soll wissen, woran er ist. Hinweisstreifen: 6 px (kleinste Rolle). */
     .entwurf{ border:1px solid var(--sand); border-radius:6px; padding:12px 16px;
@@ -208,6 +225,8 @@
     /* Kantonsliste auf der Hauptseite: zweispaltig, solange Platz ist (24 Einträge). */
     ul.kantone{ columns:2; column-gap:32px }
     ul.kantone li{ break-inside:avoid }
+    /* Eigenständige Linkliste: 44 px Zielhöhe (a11y-Prüfung 29.11.2026, Hauptseite und Kantonsatlas). */
+    ul.kantone a{ display:inline-flex; align-items:center; min-height:44px }
     @media (max-width:600px){ h1{ font-size:28px } .vorspann{ font-size:16px } h2{ font-size:19px; margin-top:32px }
       .karte{ padding:24px } ul.kantone{ columns:1 } }
     :root{ --heidel:#6787A5; --heidel-text:#4A6A88; --heidel-hauch:#E9EEF3 }
@@ -251,15 +270,19 @@
   </style>
 </head>
 <body>
+  <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
   <div class="rahmen">
     <header>
-      <a class="marke" href="/"><svg viewBox="0 0 500 540" aria-hidden="true"><path d="M 0 190 C 0 169 7 152 22 138 L 89 78 C 102 66 119 65 131 78 C 177 122 206 136 270 153 C 299 163 321 172 302 193 C 284 208 228 224 182 242 C 128 264 92 294 92 330 L 92 467 C 92 529 0 529 0 468 Z" fill="currentColor"/><path d="M 176 92 L 265 7 C 278 -4 294 -3 307 10 L 392 110 C 405 101 421 96 434 110 L 479 154 C 493 168 500 186 500 205 L 500 280 C 455 234 433 196 379 175 C 335 157 282 143 240 127 C 216 118 194 105 176 92 Z" fill="currentColor"/><path d="M 200 331 C 200 286 269 248 322 242 C 410 230 500 278 500 349 C 500 414 431 467 328 467 L 328 375 C 328 345 275 312 275 351 L 275 529 C 275 562 200 563 200 517 Z" fill="currentColor"/></svg>Maloja&nbsp;Plana</a>
+      <div class="kopfzeile">
+        <a class="marke" href="/"><svg viewBox="0 0 500 540" aria-hidden="true"><path d="M 0 190 C 0 169 7 152 22 138 L 89 78 C 102 66 119 65 131 78 C 177 122 206 136 270 153 C 299 163 321 172 302 193 C 284 208 228 224 182 242 C 128 264 92 294 92 330 L 92 467 C 92 529 0 529 0 468 Z" fill="currentColor"/><path d="M 176 92 L 265 7 C 278 -4 294 -3 307 10 L 392 110 C 405 101 421 96 434 110 L 479 154 C 493 168 500 186 500 205 L 500 280 C 455 234 433 196 379 175 C 335 157 282 143 240 127 C 216 118 194 105 176 92 Z" fill="currentColor"/><path d="M 200 331 C 200 286 269 248 322 242 C 410 230 500 278 500 349 C 500 414 431 467 328 467 L 328 375 C 328 345 275 312 275 351 L 275 529 C 275 562 200 563 200 517 Z" fill="currentColor"/></svg>Maloja&nbsp;Plana</a>
+        <nav class="sprachwahl" aria-label="Sprache"><span aria-current="true">Deutsch</span> · <a href="/fr/ahv-pensionierung/" hreflang="fr" lang="fr">Français</a> · <a href="/it/ahv-pensionierung/" hreflang="it" lang="it">Italiano</a> · <a href="/en/ahv-pensionierung/" hreflang="en" lang="en">English</a> · <a href="/rm/ahv-pensionierung/" hreflang="rm" lang="rm">Rumantsch</a></nav>
+      </div>
       <nav class="krume" aria-label="Sie sind hier">
         <a href="/">Start</a> › AHV und Pensionierung
       </nav>
     </header>
 
-    <main>
+    <main id="inhalt" tabindex="-1">
       <h1>AHV und Pensionierung — eine Orientierung</h1>
       <p class="vorspann">Die Alters- und Hinterlassenenversicherung (AHV) ist die erste Säule der Schweizer Altersvorsorge und für alle obligatorisch, die hier wohnen oder arbeiten. Wie hoch die Rente einmal ausfällt, entscheidet sich über viele Jahre: an den Beitragsjahren, den Einkommen und den Gutschriften für Kinder und Betreuung. Und sie kommt nicht von selbst: Man muss sie anmelden.</p>
       <p class="hinweis">Orientierung, keine Rechts- oder Finanzberatung — massgebend ist die zuständige Stelle. Diese Seite nennt bewusst keine Beträge; Fristen nur, wo das Bundesrecht sie für alle gleich festlegt.<br>
@@ -277,7 +300,7 @@
           <p>Die <strong>Pensionskasse</strong>, die berufliche Vorsorge, ist für Angestellte ab einem Mindestlohn obligatorisch. Zusammen mit der AHV soll sie die gewohnte Lebenshaltung in angemessener Weise ermöglichen (BV Art. 113).</p>
           <p>Die <strong>dritte Säule</strong> ist freiwillig. Einzahlungen in die Säule 3a können vom steuerbaren Einkommen abgezogen werden; einzahlen kann aber nur, wer ein Erwerbseinkommen hat (BVV 3 Art. 7).</p>
         </details>
-        <nav class="wege" aria-label="Weiter von: Drei Säulen mit verschiedenen Aufgaben"><a class="weg" href="/ergaenzungsleistungen/"><span aria-hidden="true">→</span> Ergänzungsleistungen</a></nav>
+        <nav class="wege" aria-label="Weiter von: Drei Säulen mit verschiedenen Aufgaben"><a class="weg" href="/drei-saeulen/"><span aria-hidden="true">→</span> Die drei Säulen</a><a class="weg" href="/ergaenzungsleistungen/"><span aria-hidden="true">→</span> Ergänzungsleistungen</a></nav>
 
         <h2 id="beitraege">Was die Rente bestimmt, und warum Lücken zählen</h2>
         <div class="schicht-bild"><div class="kern">
@@ -333,9 +356,9 @@
         <details class="schicht-mehr">
           <summary>Ausführlich lesen</summary>
           <p>Wer die ganze Altersrente oder Ergänzungsleistungen bezieht, in der Schweiz wohnt und im Alltag dauernd auf die Hilfe anderer angewiesen ist, etwa beim Ankleiden, bei der Körperpflege oder beim Essen, kann eine <strong>Hilflosenentschädigung</strong> der AHV erhalten, wenn die Hilflosigkeit seit mindestens sechs Monaten ununterbrochen besteht und kein Anspruch auf eine Hilflosenentschädigung der Unfall- oder Militärversicherung besteht. Sie hängt nicht von Einkommen und Vermögen ab (AHVG Art. 43bis, Merkblatt 3.01).</p>
-          <p>Bei der <strong>Pensionskasse</strong> entscheiden Sie zwischen Rente und Kapital. Einen Viertel können Sie gesetzlich als Kapital verlangen, mehr nur, wenn das Reglement es vorsieht; bei Verheirateten braucht es die schriftliche Zustimmung (BVG Art. 37, 37a). Bis wann Sie wählen müssen, steht im Reglement; ist das Kapital einmal ausbezahlt, lässt sich das nicht rückgängig machen. Lassen Sie sich früh beraten.</p>
+          <p>Bei der <strong>Pensionskasse</strong> entscheiden Sie zwischen Rente und Kapital. Einen Viertel können Sie gesetzlich als Kapital verlangen, mehr nur, wenn das Reglement es vorsieht; bei Verheirateten braucht es die schriftliche Zustimmung (BVG Art. 37, 37a). Bis wann Sie wählen müssen, steht im Reglement; ist das Kapital einmal ausbezahlt, lässt sich das nicht rückgängig machen. Fragen Sie früh bei Ihrer Pensionskasse nach; zur Steuer gibt die Steuerverwaltung Ihres Kantons Auskunft.</p>
         </details>
-        <nav class="wege" aria-label="Weiter von: Was im Alter sonst noch zusteht"><a class="weg" href="/ergaenzungsleistungen/"><span aria-hidden="true">→</span> Ergänzungsleistungen</a><a class="weg" href="/praemienverbilligung/"><span aria-hidden="true">→</span> Prämienverbilligung</a></nav>
+        <nav class="wege" aria-label="Weiter von: Was im Alter sonst noch zusteht"><a class="weg" href="/drei-saeulen/"><span aria-hidden="true">→</span> Die drei Säulen</a><a class="weg" href="/ergaenzungsleistungen/"><span aria-hidden="true">→</span> Ergänzungsleistungen</a><a class="weg" href="/praemienverbilligung/"><span aria-hidden="true">→</span> Prämienverbilligung</a></nav>
 
       <h2>Häufige Fragen</h2>
         <h3>Wie hoch wird meine AHV-Rente?</h3>
@@ -379,25 +402,29 @@
           <li><a href="/steuern/">Steuern</a></li>
           <li><a href="/ergaenzungsleistungen/">Ergänzungsleistungen</a></li>
           <li><a href="/arbeitslosigkeit/">Arbeitslosigkeit</a></li>
+          <li><a href="/drei-saeulen/">Die drei Säulen</a></li>
+          <li><a href="/krank-oder-verunfallt/">Krank oder verunfallt</a></li>
+          <li><a href="/schulden/">Schulden und Betreibung</a></li>
+          <li><a href="/familie/">Kinder und Geld</a></li>
           <li><a href="/kantonsatlas/">Kantonsatlas: die 26 Kantone auf der Karte</a></li>
           <li><a href="/rechtliches/">Impressum, Datenschutz und Haftungsausschluss</a></li>
       </ul>
     </main>
 
     <footer>
-      <p>Maloja Plana ist ein Projekt von Stebler Studios, Basel ·
-      <a href="mailto:info@malojaplana.ch">info@malojaplana.ch</a></p>
-      <p>Quelloffen unter
-      <a href="https://www.gnu.org/licenses/agpl-3.0.html" rel="noopener">AGPL-3.0</a> ·
-      <a href="https://github.com/steblerstudios/maloja-plana" rel="noopener">Quellcode auf GitHub</a></p>
-      <p><a href="/rechtliches/">Impressum, Datenschutz und Haftungsausschluss</a> —
-      ohne Zugangscode lesbar.</p>
-      <!-- Melde-Weg VOR dem Beta-Gate. Die Adresse steht schon oben als Kontakt; hier
-           mit Betreff, damit eine Meldung im Postfach als solche erkennbar ist und nicht
-           zwischen allgemeinen Anfragen untergeht. Kein Formular: das waere ein
-           Datenabfluss und widerspricht local-first / CSP self-only. -->
-      <p><a href="mailto:info@malojaplana.ch?subject=Maloja%20Plana%3A%20Problem%20melden">Problem melden</a></p>
+      <!-- Melde-Weg VOR dem Beta-Gate: die Adresse sichtbar als Text, dazu der Link mit Betreff,
+           damit eine Meldung im Postfach als solche erkennbar ist und nicht zwischen allgemeinen
+           Anfragen untergeht. Kein Formular: das waere ein Datenabfluss und widerspricht
+           local-first / CSP self-only. -->
+      <p class="fuss-hilfe"><a href="mailto:info@malojaplana.ch">info@malojaplana.ch</a> ·
+      <a href="mailto:info@malojaplana.ch?subject=Maloja%20Plana%3A%20Problem%20melden">Problem melden</a></p>
+      <ul class="fuss-recht">
+        <li><a href="/rechtliches/">Impressum, Datenschutz und Haftungsausschluss</a> — ohne Zugangscode lesbar.</li>
+        <li>Quelloffen unter <a href="https://www.gnu.org/licenses/agpl-3.0.html" rel="noopener">AGPL-3.0</a></li>
+        <li><a href="https://github.com/steblerstudios/maloja-plana" rel="noopener">Quellcode auf GitHub</a></li>
+      </ul>
       <p class="sprachen">Sprache: <span aria-current="true">Deutsch</span> · <a href="/fr/ahv-pensionierung/" hreflang="fr" lang="fr">Français</a> · <a href="/it/ahv-pensionierung/" hreflang="it" lang="it">Italiano</a> · <a href="/en/ahv-pensionierung/" hreflang="en" lang="en">English</a> · <a href="/rm/ahv-pensionierung/" hreflang="rm" lang="rm">Rumantsch</a></p>
+      <p class="absender">Ein unabhängiges Angebot von Stebler Studios</p>
     </footer>
   </div>
 </body>

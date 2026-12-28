@@ -14,6 +14,7 @@ import { StatusForm } from './components/StatusForm.jsx';
 import { inDays } from './utils/helpers.js';
 import { betrag } from './utils/geld.js';
 import { AblaufLink } from './AblaufSchale.jsx';
+import { ErklaerseiteLink } from './components/ErklaerseiteLink.jsx';
 import { istBelegUebernehmbar } from './utils/offenePosten.js';
 import { heuteIso } from './utils/fristen.js';
 import { belegeImJahr } from './data/franchiseTacho.js';
@@ -73,9 +74,10 @@ const KatalogRow = ({ palette, t, item, isLast, canton }) => {
   // Faden 3-II/2: opt-in persönlicher Intervall-Abgleich (nur für Screenings mit
   // belegbarem Monats-Intervall). Druckfrei, lokal, nie aggressiver als das Intervall.
   const recMonths = VORSORGE_INTERVAL_MONATE[item.key];
-  const [lastVisit, setLastVisit] = React.useState(() => recMonths ? (loadVorsorgeDates()[item.key] || '') : '');
-  // null | 'gespeichert' | 'vorlaeufig' (Beispiel/Ausprobieren: nichts im echten Kalender).
+  // Beispiel/Ausprobieren: weder das echte Datum zeigen noch es überschreiben (speicherImBeispiel.test.js).
   const vorlaeufig = useVorlaeufig();
+  const [lastVisit, setLastVisit] = React.useState(() => recMonths ? (loadVorsorgeDates(vorlaeufig)[item.key] || '') : '');
+  // null | 'gespeichert' | 'vorlaeufig' (Beispiel/Ausprobieren: nichts im echten Kalender).
   const [reminderSaved, setReminderSaved] = React.useState(null);
 
   return React.createElement('div', {
@@ -153,7 +155,7 @@ const KatalogRow = ({ palette, t, item, isLast, canton }) => {
                 type: 'date',
                 value: lastVisit || '',
                 max: inDays(0),
-                onChange: (e) => { const v = e.target.value; setLastVisit(v); saveVorsorgeDate(item.key, v); setReminderSaved(false); },
+                onChange: (e) => { const v = e.target.value; setLastVisit(v); saveVorsorgeDate(item.key, v, vorlaeufig); setReminderSaved(false); },
                 style: {
                   fontSize: text.xs, padding: '4px 8px', border: '1px solid ' + palette.feldrand,
                   borderRadius: radius.full, fontFamily: 'inherit', color: palette.text,
@@ -1005,7 +1007,9 @@ export const KVGLeistungen = ({ palette, t, data, onUpdateData, initialTab, onNa
     quelle: React.createElement(React.Fragment, null,
       hinweisZeichen(), React.createElement(GlossarText, { palette, t }, t('kvg.disclaimer')),
       React.createElement('br'),
-      hinweisZeichen(), renderSource(t('kvg.source'), null, t), ' · v' + KVG_DATA_VERSION),
+      hinweisZeichen(), renderSource(t('kvg.source'), null, t), ' · v' + KVG_DATA_VERSION,
+      // Gesundheit (06.12.2026): zur Erklärseite «Krank oder verunfallt», in allen drei Reitern.
+      React.createElement(ErklaerseiteLink, { palette, t, view: 'kvg' })),
     ...teile,
   }, weiteres || null);
 

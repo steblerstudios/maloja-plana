@@ -20,7 +20,10 @@ import { ExternerLink } from './components/ExternerLink.jsx';
 import { Belege } from './components/Belege.jsx';
 import { NichtbezugHuerden, ZhRestpraemie } from './components/Nichtbezug.jsx';
 import { linkStil, auswahlStil } from './components/PrimaryButton.jsx';
+import { SEITENTITEL_STIL } from './components/Heading.jsx';
 import { hatAusweisFNS, sozHinweisSchluessel } from './data/ausweis.js';
+import { useVorlaeufig } from './hooks/vorlaeufigContext.js';
+import { ladeLebenszustaende, sichereLebenszustaende } from './utils/lebenszustaendeSpeicher.js';
 
 // ─── Lebenslagen (Auswahl) ─────────────────────────────────
 // Lebenszustände — andauernde Situationen, die versteckte Berechtigungen
@@ -29,7 +32,9 @@ import { hatAusweisFNS, sozHinweisSchluessel } from './data/ausweis.js';
 // Seit 27.10.2026 der zweite Teil von «Was steht mir zu?» (unten) und Schritt 2 des
 // geführten Anspruch-Checks (AnspruchCheck.jsx) — dieselbe Auswahl an beiden Orten.
 export const LebenslagenAuswahl = ({ palette, t, data, onNavigate }) => {
-  const storageKey = 'or5_lebenszustaende';
+  // Speicher über utils/lebenszustaendeSpeicher.js: im Beispiel und beim Ausprobieren weder die echte
+  // Auswahl zeigen noch sie überschreiben (App-Überblick 30.11.2026, speicherImBeispiel.test.js).
+  const vorlaeufig = useVorlaeufig();
 
   // Wohnkanton für kanton-bewusste Angebote — aus der PLZ abgeleitet (wie in UmzugAblauf),
   // Fallback auf ein explizit erfasstes basis.canton. Kein Auto-Erkennen von Anspruch, nur Ort.
@@ -49,9 +54,7 @@ export const LebenslagenAuswahl = ({ palette, t, data, onNavigate }) => {
     if (hh && Array.isArray(hh.children)) return hh.children.length > 0;
     return Number(data?.basis?.dependents || 0) > 0;
   })();
-  const [active, setActive] = useState(() => {
-    try { return JSON.parse(localStorage.getItem(storageKey) || '[]'); } catch { return []; }
-  });
+  const [active, setActive] = useState(() => ladeLebenszustaende(vorlaeufig));
   // Auf schmalen Bildschirmen erscheint das aufgedeckte Panel unterhalb aller Chips,
   // ausserhalb des Sichtfelds. Beim Anwählen ruhig dorthin blicken (nur beim Aktivieren,
   // nur auf dem Handy, Reduce-Motion respektiert) — sonst wirkt es, als passiere nichts.
@@ -71,7 +74,7 @@ export const LebenslagenAuswahl = ({ palette, t, data, onNavigate }) => {
     const turningOn = !active.includes(key);
     setActive((prev) => {
       const next = prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key];
-      try { localStorage.setItem(storageKey, JSON.stringify(next)); } catch { /* localStorage nicht verfügbar */ }
+      sichereLebenszustaende(next, vorlaeufig);
       return next;
     });
     if (turningOn) setScrollTarget(key);
@@ -344,7 +347,8 @@ const Lebenssituationen = ({ palette, t, data, onNavigate }) => {
 
   return h('div', { style: { maxWidth: '640px' } },
     // Kopf links (Fassung 5): Titel und ein Satz für beides.
-    h('h2', { style: { fontSize: text.xl, fontWeight: weight.semi, color: palette.text, margin: '0 0 ' + space.xs + 'px 0', letterSpacing: '-0.3px' } }, t('dashboard.anspruchTitle')),
+    // Probe 23.11.2026: das eine Seitentitel-Rezept (F9-A1) statt eigener 23 px.
+    h('h2', { style: { ...SEITENTITEL_STIL, color: palette.text, margin: '0 0 ' + space.sm + 'px 0' } }, t('dashboard.anspruchTitle')),
     h('p', { style: { fontSize: text.sm, color: palette.mid, margin: 0, lineHeight: leading.relaxed } }, t('wasStehtMirZu.intro')),
 
     // (1) Mit Ihren Angaben

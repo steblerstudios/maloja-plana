@@ -296,7 +296,7 @@ das Schild fehlte im eigenen Kapitel. Quelle der Grössen: `INSTRUMENT_GROESSE` 
   dieselben Marken wie das Barometer als Häuser: Ihr Haus gefüllt (= Füllung), Region mit Dach in der Farbe des
   Punkts (= Ihre Lage), Schweiz gestrichelt (= Strich), das Drittel als Linie quer über die Strasse mit «!» (= Schwelle,
   nur wo A fehlt: Mietzins, Budget). Kapitel Wohnen: A + B gross 256; Mietzins und Budget: B mittel 128; Übersicht:
-  beide klein 64. Lohn und Prämie bleiben Balken. Eine Rechnung: `data/wohnkosten.js`. Bauteile:
+  beide klein 64. Lohn und Prämie bleiben Balken. Eine Rechnung: `bereiche/wohnen/rechnung.js`. Bauteile:
   `DrittelHaus` (`WohnkostenInstrument.jsx`), `RegionalBarometer` mit `form: 'haeuser'`. Wächter: `wohnenHaus.test.js`.
   **Budget** (11.11.2026): Gruppe «Wohnen» aufgeklappt mit Drittel-Haus mittel (nur ohne Partner/in, dann gleich der
   Gruppen-Prozentzahl) und dem BFS-Richtwert als zwei Häuser klein (`HaeuserVergleich`: Sie gefüllt, vergleichbarer
@@ -319,7 +319,8 @@ das Schild fehlte im eigenen Kapitel. Quelle der Grössen: `INSTRUMENT_GROESSE` 
   - **«alles andere»** (D) steht im obersten Stock.
   - Das **Partner-Haus ist geteilt** (E): ein feiner Strich nach den Netto-Einnahmen, darunter «Sie | Partner/in».
   - Nach Grösse: **gross** A–E, **mittel** A + B + C, **klein** A + B. Schrift im Bild nur gross, bei 256 px genau
-    13 px (Regel H). Wächter: `drittelHausAusbau.test.js`.
+    13 px (Regel H). ⟨Seit 23.11.2026 14 px: Schriftskala, Stebler Studios «Untergrenze 14 px», gilt für alle Bilder.⟩
+    Wächter: `drittelHausAusbau.test.js`, `querschnittGestaltung.test.js`.
   **Mietbeiträge als Szene** (11.11.2026, Stebler Studios: «im Haus weiter füllen, gestrichelt, Behörden-Farbe» und
   «Ja, so bauen»):
   - Im Drittel-Haus steht der mögliche Beitrag **oben in der Füllung, schraffiert und gestrichelt in Zwetschge**

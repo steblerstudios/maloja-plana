@@ -10,7 +10,7 @@ import de from '../i18n/de.js';
 import frD from '../i18n/fr.js';
 import itD from '../i18n/it.js';
 import enD from '../i18n/en.js';
-import { GEPRUEFT } from '../../scripts/seiten-inhalt.mjs';
+import { GEPRUEFT, SEITEN, pruefdatum } from '../../scripts/seiten-inhalt.mjs';
 
 // ─────────────────────────────────────────────────────────────
 // Gruppe D «Fachseiten ausserhalb der Kapitel» (Befund 11.11.2026,
@@ -91,7 +91,8 @@ describe('Gruppe D · Gestaltung', () => {
       const html = lies(p);
       const hinweis = html.match(/<p class="hinweis">([\s\S]*?)<\/p>/);
       expect(hinweis, p).not.toBeNull();
-      expect(hinweis[1], p).toContain(`Inhaltlich geprüft: ${GEPRUEFT}.`);
+      const seite = SEITEN.find((s) => s.pfad === p);
+      expect(hinweis[1], p).toContain(`Inhaltlich geprüft: ${pruefdatum(seite, { geprueft: GEPRUEFT })}.`);
       expect(html.indexOf('class="hinweis"'), p).toBeLessThan(html.indexOf('<h2'));
     }
   });

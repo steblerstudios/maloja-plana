@@ -15,6 +15,8 @@ const OLD_BACKUP_DB_NAME = 'ordnung-ruhe-backups';
 const BACKUP_STORE = 'snapshots';
 const MAX_BACKUPS = 5;
 const MIN_BACKUP_INTERVAL_MS = 12 * 60 * 60 * 1000; // 12 hours minimum between backups
+// Zeitpunkt der letzten AUTOMATISCHEN Sicherung im Browser. Nicht zu verwechseln mit `or5_lastBackup`: das ist die
+// letzte heruntergeladene Datei (ZipExport.jsx). Beide Namen bleiben, sie stehen so auf den Geräten.
 const BACKUP_TIMESTAMP_KEY = 'or5_last_backup';
 
 let backupDb = null;
@@ -244,102 +246,6 @@ export async function listBackups() {
   } catch (e) {
     console.error('[backup] List failed:', e.message);
     return null;
-  }
-}
-
-/**
- * Compare current data with a backup snapshot.
- * Returns { added: [...], removed: [...], changed: [...] }
- * where each entry is { chapter, field, oldValue, newValue }.
- */
-export async function compareWithBackup(backupId) {
-  try {
-    const db = await openBackupDB();
-    const tx = db.transaction(BACKUP_STORE, 'readonly');
-    const store = tx.objectStore(BACKUP_STORE);
-
-    const snapshot = await new Promise((resolve, reject) => {
-      const req = store.get(backupId);
-      req.onsuccess = () => resolve(req.result || null);
-      req.onerror = () => reject(new Error('Backup not found'));
-    });
-
-    if (!snapshot || !snapshot.data) return { added: [], removed: [], changed: [] };
-
-    const oldData = JSON.parse(snapshot.data);
-    const currentRaw = localStorage.getItem('or5_data');
-    const currentData = currentRaw ? JSON.parse(currentRaw) : {};
-
-    const added = [];
-    const removed = [];
-    const changed = [];
-
-    const allChapters = new Set([...Object.keys(oldData), ...Object.keys(currentData)]);
-    for (const chapter of allChapters) {
-      if (chapter === '_version' || chapter === '_meta') continue;
-      const oldChapter = oldData[chapter] || {};
-      const newChapter = currentData[chapter] || {};
-      const allFields = new Set([...Object.keys(oldChapter), ...Object.keys(newChapter)]);
-      for (const field of allFields) {
-        const oldVal = oldChapter[field];
-        const newVal = newChapter[field];
-        if (oldVal === undefined && newVal !== undefined && newVal !== '') {
-          added.push({ chapter, field, newValue: newVal });
-        } else if (newVal === undefined && oldVal !== undefined && oldVal !== '') {
-          removed.push({ chapter, field, oldValue: oldVal });
-        } else if (JSON.stringify(oldVal) !== JSON.stringify(newVal) && (oldVal || newVal)) {
-          changed.push({ chapter, field, oldValue: oldVal, newValue: newVal });
-        }
-      }
-    }
-
-    return { added, removed, changed };
-  } catch (e) {
-    console.error('[backup] Compare failed:', e.message);
-    return { added: [], removed: [], changed: [] };
-  }
-}
-
-/**
- * Force-create a backup regardless of time interval.
- * Returns same shape as createBackup().
- */
-export async function createManualBackup() {
-  try {
-    const data = localStorage.getItem('or5_data');
-    const reminders = localStorage.getItem('or5_reminders');
-    const contacts = localStorage.getItem('or5_contacts');
-    const merkliste = localStorage.getItem('or5_merkliste');
-
-    if (!data || data === '{}') {
-      return { success: false, id: null, error: 'empty_data' };
-    }
-
-    const docs = await hydratedDocsString();
-
-    const snapshot = {
-      id: 'manual_' + Date.now(),
-      createdAt: new Date().toISOString(),
-      data,
-      docs,
-      reminders,
-      contacts,
-      merkliste,
-      sizeBytes: (data?.length || 0) + (docs?.length || 0) + (reminders?.length || 0) + (contacts?.length || 0) + (merkliste?.length || 0),
-      manual: true,
-    };
-
-    const db = await openBackupDB();
-    await schreibeSnapshot(db, snapshot, 'Manual backup write failed');
-
-    localStorage.setItem(BACKUP_TIMESTAMP_KEY, snapshot.createdAt);
-    await pruneOldBackups(db);
-
-    console.info('[backup] Manual snapshot created:', snapshot.id);
-    return { success: true, id: snapshot.id, error: null };
-  } catch (e) {
-    console.error('[backup] Manual backup failed:', e.message);
-    return { success: false, id: null, error: e.message };
   }
 }
 

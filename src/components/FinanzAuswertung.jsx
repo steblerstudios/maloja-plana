@@ -17,14 +17,14 @@ import { LohnEinordnung } from './LohnEinordnung.jsx';
 import { lohnBandState, lohnSpiegel, lohnVergleichSperre } from '../data/lohnEinordnung.js';
 import { alterUndRentenalter } from '../utils/nettoAusProfil.js';
 import { CHAPTER_KEYS } from '../config/constants.js';
-import { KKLastCard, KKLastSpiegel } from '../KKLastCard.jsx';
+import { KKLastCard } from '../KKLastCard.jsx';
+import { steuerFranken } from '../bereiche/finanzen/rechnung.js';
 import { calculateMonthlyBudget } from '../budgetSync.js';
 import { einnahmenZeilen } from '../data/haushaltsEinnahmen.js';
 import { renderSource } from '../utils/renderSource.js';
 import { steuerkantonVorbelegung } from '../utils/steuerkanton.js';
 import { GlossarText } from '../GlossarBegriff.jsx';
 import { betrag } from '../utils/geld.js';
-import { ReserveTank } from './ReserveTank.jsx';
 import { Lebensbaum } from '../Lebensbaum.jsx';
 import { astFarben, bereichsFruechte } from '../utils/lebensbereichFruechte.js';
 import { GeldflussImKapitel } from './Geldfluss.jsx';
@@ -265,7 +265,7 @@ const generatePrintHTMLRoh = (t, data, w) => {
 // nicht ins eigene Kapitel — die Einkommensart liegt dort (LohnEinordnung).
 // F7-K4-1 (Stebler Studios 01.11.2026): Der Lohnvergleich gehört zur Arbeit. Im Kapitel Finanzen (`nurBefund`) bleibt der
 // Armutsgrenzen-Befund mit dem Weg dorthin; in Ausbildung & Arbeit (LohnImKapitel) steht der Vergleich ohne diesen Befund.
-export const LohnStandort = ({ palette, t, data, isDarkMode, onNavigate, w, aktuellesKapitel, nurBefund, ohneBefund }) => {
+export const LohnStandort = ({ palette, t, data, isDarkMode, onNavigate, w, aktuellesKapitel, nurBefund, ohneBefund, nurArmutsbefund }) => {
   // Angetippte Branche → ihr Median als neutrale Marke auf dem Lohn-Barometer. `null` = keine.
   const [selBranche, setSelBranche] = React.useState(null);
   const eigeneBranche = BRANCHENLOHN.find((b) => b.key !== 'gesamt' && b.key === data?.ausbildung?.branche) || null;
@@ -291,7 +291,7 @@ export const LohnStandort = ({ palette, t, data, isDarkMode, onNavigate, w, aktu
   const { bvgAlter, rentenalter, beitragsfrei } = alterUndRentenalter(data.basis);
   const personenAb16 = hh.adults + (hh.children || []).filter(c => (Number(c.age) || 0) >= 16).length;
   const armutsgrenze = berechneArmutsgrenze({
-    grundbedarf: sozialhilfe.grundbedarf,
+    grundbedarf: sozialhilfe.grundbedarfSkos,
     effektiveWohnkosten: sozialhilfe.effectiveRent,
     personenAb16,
   });
@@ -310,6 +310,9 @@ export const LohnStandort = ({ palette, t, data, isDarkMode, onNavigate, w, aktu
     incomeType: f.incomeType, dreizehnter: f.dreizehnter, alter: bvgAlter, rentenalter, beitragsfrei,
   }), data, { alter: bvgAlter, rentenalter, beitragsfrei });
 
+  // Bauplan Finanzen (20.11.2026): Lohn, Brutto und Weg stehen in der Szene (Münzleiste). Hier bleibt nur der
+  // Armutsgrenzen-Befund — und nur, wenn er zutrifft, damit das Signal nie fehlt.
+  if (nurArmutsbefund && !unterArmutsgrenze) return null;
   return React.createElement('div', {
     style: { padding: '12px 16px', background: palette.up, borderRadius: radius.md, marginBottom: '16px', fontSize: text.xs, color: palette.mid, lineHeight: '1.6' }
   },
@@ -463,6 +466,15 @@ export const steuerOrientierung = ({ palette, t, w }) =>
     palette, t, canton: w.steuerkanton, schaetzung: w.kantonsSchaetzung, jahr: KANTONAL_DATA_VERSION, style: { marginTop: '-4px' },
   });
 
+// Der IPV-Stand als kurzer Text — Karte und Szene (bereiche/finanzen, Versicherungs-Stück) sagen dasselbe (20.11.2026).
+export const ipvStatusKurz = (t, w) => {
+  const { ipv, ipvVerfuegung, ipvOhneJahr } = w;
+  if (ipvVerfuegung != null || ipvOhneJahr != null) return formatCHF(ipvVerfuegung != null ? ipvVerfuegung : ipvOhneJahr) + ' ' + t('common.perMonth');
+  if (ipv.eligible) return formatCHF(ipv.amount) + ' ' + t('common.perMonth');
+  if (ipv.belegt === false) return t('ipv.statusOffen');
+  return t(ipvUnterMindestbetrag(ipv) ? 'premium.keineAuszahlung' : 'finanzUebersicht.notEligible');
+};
+
 export const ipvKarte = ({ palette, t, onNavigate, w }) => {
   const { ipv, ipvVerfuegung, ipvOhneJahr, ipvFristVorbei } = w;
   return React.createElement(StatusCard, {
@@ -512,7 +524,7 @@ export const sozialhilfeKarte = ({ palette, t, onNavigate, w }) => {
     statusColor: sozialhilfe.einkommenFehlt ? palette.mid : sozialhilfe.eligible ? palette.skyDeep : (palette.sageDeep || palette.sage),
     detail: t('sozialhilfe.basicNeeds') + ': ' + formatCHF(sozialhilfe.grundbedarf)
       // Werte 2027 (Fachprüfung 26.10.2026): Grundbedarf eines Vorjahres → Jahr dazu.
-      + (sozialhilfe.gblBelegt === false ? ' (' + t('sh.gblStandKurz', { jahr: sozialhilfe.gblJahr }) + ')' : '')
+      + (sozialhilfe.gblHinweis?.kurz ? ' (' + t(sozialhilfe.gblHinweis.kurz, sozialhilfe.gblHinweis.params) + ')' : '')
       + ' | ' + t('sozialhilfe.totalNeeds') + ': ' + formatCHF(sozialhilfe.totalBedarf)
       + (sozialhilfe.ansatzTiefer ? ' | ' + t('pegel.ansatzTiefer') : '')
       + (sozialhilfe.vorBeitraegen ? ' | ' + t('pegel.vorBeitraegen') : '')
@@ -646,14 +658,16 @@ export const FinanzenImKapitel = ({ teil, palette, t, data, onNavigate, isDarkMo
     w.hasData && React.createElement('div', { 'data-teil': 'geldfluss' },
       React.createElement(GeldflussImKapitel, { data, t, palette })
     ),
-    w.hasData && React.createElement(LohnStandort, { palette, t, data, isDarkMode, onNavigate, w, aktuellesKapitel: 'finanzen', nurBefund: true }),
-    w.hasData && React.createElement('section', { 'data-teil': 'folgt', 'aria-labelledby': 'mp-folgt-titel', style: { marginBottom: space.md + 'px' } },
+    w.hasData && React.createElement(LohnStandort, { palette, t, data, isDarkMode, onNavigate, w, aktuellesKapitel: 'finanzen', nurBefund: true, nurArmutsbefund: true }),
+    // Bauplan Finanzen (20.11.2026): «Was sich daraus ergibt» fliesst in die Szene oben (Steuer-Münzen, IPV am Versicherungs-Stück,
+    // Gesundheitskosten am Thermometer, Vermögen am Sparschwein). Hier nur noch der Rückfall ohne Kantonszahl für die Steuer.
+    w.hasData && !steuerFranken(data) && React.createElement('section', { 'data-teil': 'folgt', 'aria-labelledby': 'mp-folgt-titel', style: { marginBottom: space.md + 'px' } },
       React.createElement('h3', { id: 'mp-folgt-titel', style: titel }, t('chapters.finanzen.folgt.titel')),
-      steuerKarte({ ...p, imKapitel: true }), steuerOrientierung(p), ipvKarte(p), React.createElement(KKLastSpiegel, { palette, t, data, onNavigate }), gesundheitKarte(p), vermoegenKarte(p),
-      // Reserve-Tankanzeige: wie viele Monate trägt der Notgroschen? Nur wenn etwas erfasst ist.
-      (w.savingsAccount > 0 || w.totalExpenses > 0) && React.createElement(ReserveTank, {
-        palette, t, savings: w.savingsAccount, monthlyExpenses: w.totalExpenses,
-      })
+      // Bauplan Finanzen (20.11.2026): Steuer und Krankenkasse stehen am Ring (Steuerfranken, Versicherungs-Stück). Die
+      // Steuer-Karte nur, wenn dort kein Steuerfranken steht (keine Kantonszahl) — dann trägt sie den Grund.
+      steuerKarte({ ...p, imKapitel: true }), steuerOrientierung(p),
+      // Der Notgroschen steht seit dem Bauplan Finanzen (Entwurf 20.11.2026) als Sparschwein in der Szene oben — jedes Bild einmal.
+      null
     ),
     w.hasData && React.createElement('details', {
       'data-ansprueche': anspruch ? 'moeglich' : 'keiner', open: anspruch || undefined,
@@ -666,9 +680,36 @@ export const FinanzenImKapitel = ({ teil, palette, t, data, onNavigate, isDarkMo
         React.createElement('span', { style: { fontSize: text.xs, fontWeight: weight.normal, color: palette.mid } }, t('chapters.finanzen.weitereAnsprueche.sub'))
       ),
       React.createElement('div', { style: { paddingTop: space.sm + 'px' } }, sozialhilfeKarte(p), elKarte(p))
-    )
+    ),
+    // «Mehr dazu» (Entscheid Stebler Studios 06.12.2026): der Schwelleneffekt-Simulator, eingeklappt, erst beim Öffnen
+    // geladen und gerechnet (bereiche/finanzen/SchwelleSimulator.jsx).
+    w.hasData && React.createElement(MehrDazu, { palette, t, data, onNavigate })
   );
 };
+
+const SchwelleSimulator = React.lazy(() => import('../bereiche/finanzen/SchwelleSimulator.jsx').then((m) => ({ default: m.SchwelleSimulator })));
+
+function MehrDazu({ palette, t, data, onNavigate }) {
+  const [offen, setOffen] = React.useState(false);
+  return React.createElement('details', {
+    'data-teil': 'mehr-dazu', onToggle: (e) => setOffen(e.currentTarget.open),
+    style: { borderBottom: '1px solid ' + palette.border + '88', marginBottom: space.md + 'px' },
+  },
+    React.createElement('summary', {
+      style: { cursor: 'pointer', minHeight: '44px', display: 'flex', alignItems: 'center', gap: space.sm + 'px', fontSize: text.sm, fontWeight: weight.semi, color: palette.text },
+    },
+      t('chapters.finanzen.mehrDazu.titel'),
+      React.createElement('span', { style: { fontSize: text.xs, fontWeight: weight.normal, color: palette.mid } }, t('chapters.finanzen.mehrDazu.sub'))
+    ),
+    offen && React.createElement('section', { 'aria-labelledby': 'mp-schwelle-titel', style: { paddingTop: space.sm + 'px', paddingBottom: space.md + 'px' } },
+      React.createElement('h3', { id: 'mp-schwelle-titel', style: { margin: '0 0 ' + space.sm + 'px', fontSize: text.sm, fontWeight: weight.semi, color: palette.text } },
+        t('chapters.finanzen.schwelle.titel')),
+      React.createElement(React.Suspense, {
+        fallback: React.createElement('p', { role: 'status', style: { fontSize: text.sm, color: palette.mid } }, t('chapters.finanzen.schwelle.laden')),
+      }, React.createElement(SchwelleSimulator, { palette, t, data, onNavigate }))
+    )
+  );
+}
 
 // Dokument verlässt die App: immer mit echten Beträgen (utils/geld.js, Sichtschutz).
 const generatePrintHTML = (...args) => mitEchtenBetraegen(() => generatePrintHTMLRoh(...args));

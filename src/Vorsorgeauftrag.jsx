@@ -7,6 +7,7 @@ import { FragenAblauf } from './components/FragenAblauf.jsx';
 import { SecondaryButton } from './components/PrimaryButton.jsx';
 import { FRAGEN_VA, vorlage, vorlageHtml, abweichendeVertretung } from './data/vorsorgeauftrag.js';
 import { PanelTitle } from './components/Heading.jsx';
+import { ErklaerseiteLink } from './components/ErklaerseiteLink.jsx';
 
 // Vorsorgeauftrag und Patientenverfügung — geführter Ablauf, gebaut 25.09.2026 auf Wunsch von Stebler Studios.
 // Inhalt aus der Fachprüfung (swiss-precision) vom 25.09.2026, jede Aussage am Gesetzeswortlaut
@@ -60,7 +61,9 @@ export const Vorsorgeauftrag = ({ palette, t, chapters, onNavigate, data, onUpda
     intro: t('vorsorgeauftrag.intro'),
   },
     React.createElement(AblaufStep, { palette, title: t('vorsorgeauftrag.step1Title') },
-      React.createElement('p', { style: s.stepText }, t('vorsorgeauftrag.step1Text'))
+      React.createElement('p', { style: s.stepText }, t('vorsorgeauftrag.step1Text')),
+      // 07.12.2026: Rückweg zur Hintergrundseite «Vorsorgeauftrag und Patientenverfügung», wie beim Ablauf Todesfall.
+      React.createElement(ErklaerseiteLink, { palette, t, view: 'vorsorgeauftrag' })
     ),
     React.createElement(AblaufStep, { palette, title: t('vorsorgeauftrag.step2Title') },
       React.createElement('p', { style: s.stepText }, t('vorsorgeauftrag.step2Text')),

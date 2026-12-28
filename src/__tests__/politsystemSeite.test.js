@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import { zugeklappteIds } from './_schichten.js';
@@ -37,13 +37,14 @@ const text = sichtbar(html);
 
 describe('/politsystem/', () => {
   it('steht in der Liste der Hintergrundseiten, nach Krankenkasse und Kantonsvergleich', () => {
-    expect(HINTERGRUND.map((h) => h.pfad)).toEqual(['krankenkasse', 'kantone-im-vergleich', 'politsystem', 'kantonsatlas']);
+    expect(HINTERGRUND.map((h) => h.pfad)).toEqual(['krankenkasse', 'kantone-im-vergleich', 'politsystem', 'kantonsatlas', 'todesfall', 'vorsorgeauftrag', 'umziehen']);
   });
 
   it('ist noch nicht über ihr Prüfdatum hinaus', () => {
     // Wird das rot: Wahlen 2027 und Bundesratswahl gegen den Text lesen, dann
     // Sitze, Parteien, `stand` und `pruefenBis` in politsystem.mjs nachführen.
     expect(seite.pruefenBis).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    vi.useRealTimers(); // echte Uhr, nicht die feste Test-Uhr (festeUhr.setup.js)
     const heute = new Date().toISOString().slice(0, 10);
     expect(heute <= seite.pruefenBis, `Prüfdatum ${seite.pruefenBis} überschritten`).toBe(true);
   });
@@ -51,6 +52,7 @@ describe('/politsystem/', () => {
   it('die Gemeindezahl ist noch nicht über ihr eigenes Prüfdatum hinaus', () => {
     // Fusionen gelten zum Jahreswechsel: Zahl im BFS-Verzeichnis neu zählen,
     // dann GEMEINDEN in politsystem.mjs nachführen.
+    vi.useRealTimers(); // echte Uhr, nicht die feste Test-Uhr (festeUhr.setup.js)
     const heute = new Date().toISOString().slice(0, 10);
     expect(heute <= GEMEINDEN.pruefenBis, `Gemeindezahl: Prüfdatum ${GEMEINDEN.pruefenBis} überschritten`).toBe(true);
     expect(text).toContain(`Stand ${GEMEINDEN.stand}`);
@@ -85,11 +87,19 @@ describe('/politsystem/', () => {
     expect(html).not.toContain('<iframe');
   });
 
-  it('zeigt die Kugelbahn nur als Standbild — keine bewegte Fassung, kein Link darauf', () => {
+  // Bis 30.11.2026 stand hier «nur als Standbild». Handy-Test bestanden (Stebler Studios,
+  // 30.11.2026): seither ein Link auf die bewegte Fassung — nie eingebettet, kein Rahmen.
+  // Seit «die Seite einzeln» (30.11.2026): je Figur eine eigene Seite unter /politsystem/bewegt/<frage>/.
+  it('verlinkt die bewegten Bilder als eigene Seiten, ohne sie einzubetten', () => {
     expect(seite.bewegtEinbetten).toBe(false);
-    expect(seite.bewegtVerlinken).toBe(false);
-    expect(html).not.toContain('/bewegt/');
-    expect(fs.existsSync(path.resolve(WURZEL, 'public', 'politsystem', 'bewegt'))).toBe(false);
+    expect(seite.bewegtVerlinken).toBe(true);
+    expect(html).toMatch(/<figure class="abb" id="abb-bahn">[\s\S]*?href="\/politsystem\/bewegt\/weg\/"[\s\S]*?<\/figure>/);
+    for (const frage of ['ebenen', 'bundesrat', 'mehr', 'nationalrat', 'staenderat']) {
+      expect(html).toContain(`href="/politsystem/bewegt/${frage}/"`);
+    }
+    for (const datei of ['index.html', 'farbe.js', 'kugelbahn.js', 'weg/index.html']) {
+      expect(fs.existsSync(path.resolve(WURZEL, 'public', 'politsystem', 'bewegt', datei))).toBe(true);
+    }
   });
 
   it('gibt es nur auf Deutsch — kein hreflang, keine Übersetzung', () => {

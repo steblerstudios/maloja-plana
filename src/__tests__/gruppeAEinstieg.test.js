@@ -209,7 +209,7 @@ describe('Sprache S1–S7 (nur Schlüssel der Gruppe-A-Seiten)', () => {
 
 describe('Gestaltung D: eine Ebene nach der anderen auf dem ersten Bildschirm', () => {
   it('die Startbildschirm-Karte erscheint nicht, solange der Rundgang offen ist', () => {
-    expect(quelle('main.jsx')).toMatch(/installKarte: !tourOpen && \(\(klein\) =>/);
+    expect(quelle('main.jsx')).toMatch(/installKarte: !tourOpen && (?:!isMobile && )?\(\(klein\) =>/); // seit 28.11.2026 am Handy in der Kopfzeile (Variante D)
   });
   it('«Frühe Version» ist eine ruhige Zeile, keine Karte (kein Grund, kein Rand, kein Schatten)', () => {
     const s = quelle('Dashboard.jsx');

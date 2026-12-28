@@ -14,6 +14,7 @@ import fr from '../i18n/fr.js';
 import itL from '../i18n/it.js';
 import en from '../i18n/en.js';
 import rm from '../i18n/rm.js';
+import { ansichtInMain } from './_ansichten.js';
 
 const SRC = path.resolve(__dirname, '..');
 const lies = (p) => fs.readFileSync(path.join(SRC, p), 'utf8');
@@ -21,7 +22,7 @@ const hol = (w, k) => k.split('.').reduce((o, s) => o?.[s], w);
 const t = (k) => { const v = hol(de, k); return v && typeof v === 'object' ? v.sie : (v ?? k); };
 
 // F7-S2 (27.10.2026): Lebensmappe, Behörden- und Notfall-Dossier sind eine Seite «Unterlagen drucken» (drucken).
-const ANSICHTEN = { drucken: 'UnterlagenDrucken.jsx', briefe: 'BriefGenerator.jsx', notfallpass: 'NotfallpassBlatt.jsx', notfallkarte: 'NotfallVorlesekarte.jsx', praemien: 'PraemienOrientierung.jsx',
+const ANSICHTEN = { drucken: 'UnterlagenDrucken.jsx', briefe: 'BriefGenerator.jsx', notfallpass: 'NotfallpassBlatt.jsx', vertretung: 'bereiche/notfall/vertretungsblatt.jsx', notfallkarte: 'NotfallVorlesekarte.jsx', praemien: 'PraemienOrientierung.jsx',
   // F7-S10 (27.10.2026): die drei Vorsorge-Formulare unter «Notfall» (Stufe → Block Vorsorge).
   patientenverfuegung: 'Patientenverfuegung.jsx', bestattung: 'Bestattung.jsx', organ: 'OrganDonation.jsx',
   // Der Arztkoffer stand vom 10.11. bis 18.11.2026 hier als eigene Seite unter «Gesundheit»; seither ist er Teil des
@@ -48,12 +49,13 @@ describe('Pfade', () => {
   // `notfalleinstieg` keine eigene Seite mehr, die Stufe «Notfall» führt ins Kapitel Notfall.
   it('Ansicht und Eltern gibt es in main.jsx wirklich (oder als Umleitung)', () => {
     const main = lies('main.jsx');
+    // Eigene Zeile in der Render-Kette oder Eintrag in ANSICHTEN (Ansichts-Register Stufe 1, _ansichten.js).
     for (const v of Object.keys(PFADE)) {
-      expect(main, v).toMatch(new RegExp("view === '" + v + "' && React\\.createElement"));
+      expect(ansichtInMain(main, v), v).not.toBeNull();
     }
     for (const v of new Set(Object.values(PFADE).map((p) => p.eltern))) {
       if (UMLEITUNGEN[v]) continue;
-      expect(main, v).toMatch(new RegExp("view === '" + v + "' && React\\.createElement"));
+      expect(ansichtInMain(main, v), v).not.toBeNull();
     }
   });
   it('drei Stufen: Übersicht › Eltern › hier', () => {

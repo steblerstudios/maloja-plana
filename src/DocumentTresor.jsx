@@ -4,6 +4,7 @@ import { Icon, hinweisZeichen } from './IconSystem.jsx';
 import { getBereichForChapter } from './data/lebensbereiche.js';
 import { text, weight, space, radius, shadow } from './config/tokens.js';
 import { ansichtIkon } from './config/ansichtenRegister.js';
+import { passtAnfrage } from './config/suche.js';
 import { UnterlagenWege } from './components/UnterlagenWege.jsx';
 import { knopfStil, auswahlStil, KNOPF_RADIUS } from './components/PrimaryButton.jsx';
 import { Kalenderblatt, blattDatum } from './components/Kalenderblatt.jsx';
@@ -133,11 +134,8 @@ export const DocumentTresor = ({
 
   const filteredDocs = imAktuellenFach.filter(doc => {
     const matchTab = activeTab === 'all' || doc.chapter === activeTab;
-    const q = searchTerm.toLowerCase();
-    const matchSearch = !searchTerm ||
-      (doc.fileName || '').toLowerCase().includes(q) ||
-      (doc.type || '').toLowerCase().includes(q) ||
-      typLabel(doc).toLowerCase().includes(q);
+    // Eine Trefferregel mit Lupe und Menü (config/suche.js, 22.12.2026): «Kündigung» = «Kuendigung».
+    const matchSearch = passtAnfrage(searchTerm, [doc.fileName, doc.type, typLabel(doc)]);
     return matchTab && matchSearch;
   });
 

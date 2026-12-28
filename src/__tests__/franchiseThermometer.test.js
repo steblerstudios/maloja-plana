@@ -37,7 +37,7 @@ describe('FranchiseThermometer · ein Bauteil, drei Grössen', () => {
     expect(html).toContain('data-lage="stehend"');
     expect(html).toContain('height:128px');
     expect(html).toContain('data-teil="selbstbehalt"');
-    // 1300 − 300 = 1000 über der Franchise → 10 % = 100 von 700
+    // 1300 − 300 = 1000 über der Franchise → 10\u202f% = 100 von 700
     expect(zahl(html, 'data-selbstbehalt-anteil')).toBeCloseTo(100 / 700, 3);
   });
 
@@ -63,7 +63,8 @@ describe('FranchiseThermometer · ein Bauteil, drei Grössen', () => {
   it('in der Farbe des Lebensbereichs Gesundheit (Hagebutte), wie das Drittel-Haus in der Wohnen-Farbe', () => {
     const p = { sky: '#111111', border: '#222222', text: '#333333', mid: '#444444', bg: '#FAFAF8' };
     const html = renderToStaticMarkup(React.createElement(FranchiseThermometer, { palette: p, stand: berechneFranchise(1500, 420), groesse: 'klein' }));
-    expect(html).toContain('#C67A4A');
+    // Füllung im Hellmodus = Flächenton lightDeep der Hagebutte (WCAG 1.4.11, 22.12.2026), nicht die hellere Identitätsfarbe #C67A4A.
+    expect(html).toContain('#B46839');
     expect(html).not.toContain('#111111');
   });
 
@@ -91,7 +92,7 @@ describe('KVG-Reiter Franchise (mittel 128): Thermometer, darunter die Hauptzahl
     const z = html.indexOf('data-instrument-zahl="franchise"');
     expect(b).toBeGreaterThan(-1);
     expect(z).toBeGreaterThan(b);
-    expect(html).toMatch(/data-instrument-zahl="franchise"[^>]*>CHF 420</);
+    expect(html).toMatch(/data-instrument-zahl="franchise"[^>]*>CHF\u00a0420</);
   });
 
   it('keine zwei Balken mehr', () => {

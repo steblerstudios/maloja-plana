@@ -16,30 +16,40 @@ import fr from '../i18n/fr.js';
 import it_ from '../i18n/it.js';
 import rm from '../i18n/rm.js';
 import { DEMO_DATA } from '../config/demoData.js';
+import { MirrorCards } from '../MirrorCards.jsx';
 
 const t = createT({ de }, 'de', 'sie');
 const chapters = getChapters(t);
 const nurText = (html) => html.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
+// Seit dem Bauplan (29.11.2026) stehen die Angaben zur Arbeit am Bild; die Liste klappt unter «Alle Angaben» auf ('liste').
 const kapitel = (ausbildung = DEMO_DATA.ausbildung, allData = DEMO_DATA) => nurText(renderToStaticMarkup(React.createElement(ChapterViewComplete, {
   palette: LIGHT_PALETTE, t, chapter: chapters.find((c) => c.key === 'ausbildung'), data: ausbildung, allData: { ...allData, ausbildung },
-  onUpdate: () => {}, onUpdateIn: () => {}, onNavigate: () => {},
+  onUpdate: () => {}, onUpdateIn: () => {}, onNavigate: () => {}, anfangsOffen: 'liste',
 })));
 const QUELLE = fs.readFileSync(path.resolve(__dirname, '../ChapterView.jsx'), 'utf8');
 
+// Runde 6 (Stebler Studios 29.11.2026, «Satz über dem Kopf weg»): der Satz steht nicht mehr auf der Kapitelseite; der
+// Baustein (MirrorCards) bleibt und wird hier direkt geprüft.
+const satz = (ausbildung = DEMO_DATA.ausbildung) => nurText(renderToStaticMarkup(React.createElement(MirrorCards, { chapterKey: 'ausbildung', data: ausbildung, allData: { ...DEMO_DATA, ausbildung }, palette: LIGHT_PALETTE, t })));
 describe('Zusammenfassung', () => {
+  it('steht nicht mehr über dem Kopf der Kapitelseite', () => {
+    expect(kapitel()).not.toContain('Aktuell tätig als');
+  });
   it('Maria: Arbeitgeber, seit wann, wie lange, Stunden', () => {
-    expect(kapitel()).toMatch(/Bachelor\. Aktuell tätig als Pflegefachfrau FH — bei Kantonsspital Zürich seit 01\.04\.2019 \(\d+ Jahre(, \d+ Monate?)?\), 42 Std\.\/Woche\./);
+    expect(satz()).toMatch(/Bachelor\. Aktuell tätig als Pflegefachfrau FH — bei Kantonsspital Zürich seit 01\.04\.2019 \(\d+ Jahre(, \d+ Monate?)?\), 42 Std\.\/Woche\./);
   });
   it('ohne Datum und Stunden: nur der Grundsatz mit Arbeitgeber', () => {
     const a = { ...DEMO_DATA.ausbildung, employmentStart: '', workHoursPerWeek: '' };
-    expect(kapitel(a)).toContain('Bachelor. Aktuell tätig als Pflegefachfrau FH — bei Kantonsspital Zürich.');
+    expect(satz(a)).toContain('Bachelor. Aktuell tätig als Pflegefachfrau FH — bei Kantonsspital Zürich.');
   });
 });
 
 describe('Oben im Kapitel', () => {
-  it('F7-K4-1: der Lohnvergleich steht hier, nachgeladen, fest auf «ausbildung»', () => {
-    expect(QUELLE).toContain("const LohnImKapitel = React.lazy(");
-    expect(fs.readFileSync(path.resolve(__dirname, '../components/FinanzAuswertung.jsx'), 'utf8')).toContain("aktuellesKapitel: 'ausbildung', ohneBefund: true");
+  // F7-K4-1 (01.11.2026) «Der Lohnvergleich gehört zur Arbeit», seit 29.11.2026 als Meterstab im Treppenhaus
+  // (bereiche/ausbildung, Wächter bauplanAusbildung.test.js) statt als Barometer aus FinanzAuswertung.
+  it('F7-K4-1: der Lohnvergleich steht hier, nachgeladen, im Treppenhaus', () => {
+    expect(QUELLE).toContain("import('./bereiche/ausbildung/ausbildung.js')");
+    expect(fs.readFileSync(path.resolve(__dirname, '../bereiche/ausbildung/zuhause.jsx'), 'utf8')).toContain('lohnLage(daten)');
   });
   it('Vorschau des Lebenslaufs nur aus erfassten Angaben', () => {
     const text = nurText(renderToStaticMarkup(React.createElement(LebenslaufVorschau, { palette: LIGHT_PALETTE, t, ausbildung: DEMO_DATA.ausbildung, allData: DEMO_DATA, onNavigate: () => {} })));

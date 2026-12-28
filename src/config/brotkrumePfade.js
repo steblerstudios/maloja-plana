@@ -12,6 +12,7 @@ export const PFADE = Object.freeze({
   briefe:           { eltern: 'tresor',         titel: 'briefe.title' },
   notfallpass:      { eltern: 'notfalleinstieg', titel: 'notfallpass.title' },
   notfallkarte:     { eltern: 'notfalleinstieg', titel: 'notfallkarte.title' },
+  vertretung:       { eltern: 'notfalleinstieg', titel: 'vertretung.title' },
   // Kapitel 7, Gestaltung A (10.11.2026): der Arztkoffer unter dem Kapitel Gesundheit — vorher «Übersicht › Arztkoffer»
   // ohne Weg ins Kapitel.
   // F7-S10 (27.10.2026): die drei Vorsorge-Formulare unter Notfall — die Stufe führt zum Block «Vorsorge».

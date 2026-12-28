@@ -30,7 +30,7 @@ export const CVGenerator = ({ palette, t, data, onNavigate }) => {
 
   // Aus dem App-Fenster drucken (die CSP sperrt Inline-Handler im Druckfenster), wie beim Flyer.
   const drucken = () => {
-    const win = openPrintWindow(generateCVHTML(cv, t));
+    const win = openPrintWindow(generateCVHTML(cv, t), { meldet: false }); // sagt es selbst, s. u.
     if (win) {
       const bereit = win.document.fonts ? win.document.fonts.ready : Promise.resolve();
       bereit.then(() => { win.focus(); win.print(); });

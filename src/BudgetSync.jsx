@@ -16,9 +16,8 @@ import { text, weight, shadow, radius , leading , space, INSTRUMENT_GROESSE } fr
 import { ExportVorschau } from './components/ExportVorschau.jsx';
 import { GlossarText } from './GlossarBegriff.jsx';
 import { inDays } from './utils/helpers.js';
-import { betrag } from './utils/geld.js';
+import { betrag, PROZENT } from './utils/geld.js';
 import { ansichtIkon } from './config/ansichtenRegister.js';
-import { gblStand } from './data/skosGrundbedarf.js';
 import { BudgetImport, BUDGET_IMPORT_ANKER } from './BudgetImport.jsx';
 import { knopfStil, auswahlStil } from './components/PrimaryButton.jsx';
 
@@ -39,7 +38,7 @@ export const BudgetSync = ({ palette, t, data, isDarkMode, _onUpdate, onImport }
   // Export-Vorschau (K20): erst zeigen, was im Budget-Bericht steht, dann herunterladen.
   const [berichtVorschau, setBerichtVorschau] = useState(false);
 
-  // Wohnkosten aus der einen Rechnung (data/wohnkosten.js): Drittel-Haus in der Gruppe «Wohnen» und der
+  // Wohnkosten aus der einen Rechnung (bereiche/wohnen/rechnung.js): Drittel-Haus in der Gruppe «Wohnen» und der
   // Wohn-Hinweis unten folgen derselben Regel wie Kapitel Wohnen und Mietzins (11.11.2026).
   const wohn = useMemo(() => wohnkostenRechnung(data?.wohnen, data), [data]);
   useEffect(() => {
@@ -183,7 +182,7 @@ export const BudgetSync = ({ palette, t, data, isDarkMode, _onUpdate, onImport }
 
   // Quiet BFS price-trend line (Faden 4 / 3b) — change since the index base, factual.
   // Signed whole-percent vs. the general index; lets the housing outlier speak for itself.
-  const fmtTrend = (n) => (n >= 0 ? '+' : '−') + Math.abs(Math.round(n)) + ' %';
+  const fmtTrend = (n) => (n >= 0 ? '+' : '−') + Math.abs(Math.round(n)) + PROZENT;
   const generalTrend = fmtTrend(BUDGET_PRICE_TREND.total - 100);
   const renderTrendLine = (index, key, groupLevel) => React.createElement('div', {
     key: 'tr-' + key,
@@ -245,7 +244,7 @@ export const BudgetSync = ({ palette, t, data, isDarkMode, _onUpdate, onImport }
   // Group percentage (only shown when income > 0 and group has values)
   const groupPercent = (total) => {
     if (budget.income <= 0 || total <= 0) return null;
-    return Math.round((total / budget.income) * 100) + '%';
+    return Math.round((total / budget.income) * 100) + PROZENT;
   };
 
   // Render a group section
@@ -428,9 +427,9 @@ export const BudgetSync = ({ palette, t, data, isDarkMode, _onUpdate, onImport }
             amount: formatCHF(budget.householdContext.skosGrundbedarf),
           })
         ),
-        // Werte 2027 (Fachprüfung 26.10.2026): Grundbedarf eines Vorjahres → sagen.
-        !gblStand().belegt && React.createElement('div', { style: { marginBottom: space.xs, color: palette.mid } },
-          t('sh.gblNichtBelegt', { jahr: gblStand().jahr, laufend: new Date().getFullYear() })),
+        // Grundbedarf eines Vorjahres oder kantonal nicht bestätigt → sagen.
+        budget.householdContext.gblHinweis && React.createElement('div', { style: { marginBottom: space.xs, color: palette.mid } },
+          t(budget.householdContext.gblHinweis.key, budget.householdContext.gblHinweis.params)),
         // Entitlement orientation: greyed-out "not relevant" when income covers the
         // full support budget (Grundbedarf + rent + KK) — calm, never a rejection.
         sozialhilfe && React.createElement('div', {

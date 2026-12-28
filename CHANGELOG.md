@@ -11,6 +11,17 @@ Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 die Versionsnummer + Datum, und `package.json` wird im selben PR angehoben — so
 kommt der Changelog immer mit, nie doppelt.*
 
+### Behoben
+- **Sozialhilfe: Grundbedarf je Kanton.** Die App rechnete überall mit der SKOS-Empfehlung und lag damit in BE, SO und FR zu hoch, in VD und GE zu tief.
+  Jetzt gilt der Betrag des Kantons mit Datum (z. B. BS ab 1.3.2027), Werte 2027 schalten von selbst um. Wo kein amtlicher Beleg vorliegt,
+  steht es dabei. Belege: `docs/sources/sozialhilfe-grundbedarf-kantone-2027.md`.
+### Sicherheit
+- **Deploy prüft den Host-Schlüssel**: `deploy.sh` und `scripts/aufraeumen-trockenlauf.sh` brechen ab, wenn der Schlüssel von `SFTP_HOST` nicht in `~/.ssh/known_hosts` steht; lftp nimmt unbekannte Schlüssel nicht mehr ungeprüft an (`sftp:auto-confirm no`, alle drei Aufrufe).
+- **Clickjacking-Header widerspruchsfrei**: `X-Frame-Options "DENY"` passend zu `frame-ancestors 'none'` (Abschrift `public/.htaccess`; die Server-Datei wird von Hand nachgezogen).
+
+### Doku
+- README (Version, drei Laufzeit-Abhängigkeiten), CONTRIBUTING (5 Sprachen), LOOPS.md (Modelle der Prüfer), PROMPT.md (Testzahl) auf den Bestand gebracht; `SESSION_START.md` beansprucht keinen Vorrang mehr, es gilt der Code.
+
 ---
 
 ## [0.1.49-beta] — 2026-11-02 (Deploy durch Stebler Studios)

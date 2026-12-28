@@ -1,0 +1,215 @@
+{
+  "definition": "P2 Frist in Kalendertagen (so im Erlass formuliert, keine Arbeitstage), innert der sich eine Person nach dem Zuzug (Niederlassung/Hauptwohnsitz) bei der Gemeinde anmelden muss. Grundfall Schweizer:in. Quelle: kantonales Gesetz oder kantonale Verordnung. null = nicht eindeutig belegt.",
+  "abgerufen": "2026-11-29",
+  "quelle_methode": "Kandidaten über LexFind (Systematik 1.10.70.10 / 1.10.70.10.10), dann Wortlaut und Fassung an der amtlichen Gesetzessammlung geprüft (LexWork-API /api/de/texts_of_law/<SR> bzw. amtliches PDF/HTML: zh.ch, sz.ch, silgeneve.ch, rsn.ne.ch, rsju.jura.ch, www3.ti.ch, prestations.vd.ch). Ausländer:innen: Bundesrecht (AIG Art. 12 / VZAE) nicht erhoben.",
+  "werte": {
+    "ZH": {
+      "wert": 14,
+      "erlass": "Gesetz über das Meldewesen und die Einwohnerregister (MERG), LS 142.1",
+      "artikel": "§ 10 i.V.m. § 3 Abs. 1",
+      "stand": "Nachtrag 100, publiziert 01.04.2018 (laut zh.ch aktuell)",
+      "url": "https://www.zh.ch/de/politik-staat/gesetze-beschluesse/gesetzessammlung/zhlex-ls/erlass-142_1-2015_05_11-2016_01_01-100.html",
+      "notiz": "«Die Meldungen nach §§ 3, 4 und 8 müssen innert 14 Tagen nach Eintritt der Meldepflicht erfolgen.» § 3: meldepflichtig ist, wer sich in der Gemeinde niederlässt oder Aufenthalt begründet."
+    },
+    "BE": {
+      "wert": 14,
+      "erlass": "Gesetz über Niederlassung und Aufenthalt der Schweizerinnen und Schweizer (NAG), BSG 122.11",
+      "artikel": "Art. 1 Abs. 1",
+      "stand": "Version in Kraft seit 01.09.2026",
+      "url": "https://www.belex.sites.be.ch/app/de/texts_of_law/122.11",
+      "notiz": "«Schweizerinnen und Schweizer, die in eine Gemeinde einziehen, haben sich innert 14 Tagen bei der Einwohnerkontrolle anzumelden.» Gilt dem Titel nach für Schweizer:innen."
+    },
+    "LU": {
+      "wert": 14,
+      "erlass": "Gesetz über die Niederlassung und den Aufenthalt (NG), SRL Nr. 5",
+      "artikel": "§ 3 Abs. 1 (Aufenthalter: § 5)",
+      "stand": "Stand 01.09.2021",
+      "url": "https://srl.lu.ch/app/de/texts_of_law/5",
+      "notiz": "«Wer in einer Gemeinde des Kantons Wohnsitz nimmt oder dort länger als drei Monate verweilen will, hat zur Begründung der Niederlassung binnen 14 Tagen folgende Vorschriften zu erfüllen» (Hinterlegung Heimatschein usw.). Formuliert als Hinterlegungspflicht, nicht wörtlich als «anmelden»."
+    },
+    "UR": {
+      "wert": 14,
+      "erlass": "Gesetz über die Harmonisierung amtlicher Register (KRG), RB 1.4201",
+      "artikel": "Art. 21 Abs. 1 i.V.m. Art. 19 Abs. 1",
+      "stand": "Stand 11.11.2023",
+      "url": "https://rechtsbuch.ur.ch/app/de/texts_of_law/1.4201",
+      "notiz": "«Meldepflichten nach Artikel 19 und 20 sind innert 14 Tagen seit dem Eintritt der meldepflichtigen Tatsache zu erfüllen.»"
+    },
+    "SZ": {
+      "wert": 14,
+      "erlass": "Gesetz über das Einwohnermeldewesen (EMG), SRSZ 111.110",
+      "artikel": "§ 10 Abs. 1 Bst. a",
+      "stand": "Änderung vom 21.05.2025 in Kraft seit 01.01.2026 (letzte Änderung laut PDF)",
+      "url": "https://www.sz.ch/public/upload/assets/33326/111_110.pdf?fp=6",
+      "notiz": "«Innert 14 Tagen hat sich beim Einwohneramt zu melden, wer: a) in eine Gemeinde zu- oder aus ihr wegzieht»."
+    },
+    "OW": {
+      "wert": 14,
+      "erlass": "Verordnung über das Einwohnerregister (Einwohnerregisterverordnung, ERV), GDB 113.11",
+      "artikel": "Art. 11 Abs. 1",
+      "stand": "Stand 01.09.2023",
+      "url": "https://gdb.ow.ch/app/de/texts_of_law/113.11",
+      "notiz": "«… innerhalb von 14 Tagen nach dem Umzug bei der Einwohnerregisterstelle der neuen Wohnsitzgemeinde anmelden.» Frist steht in einer Verordnung, nicht im kantonalen Registerharmonisierungsgesetz (GDB 131.4, dort keine Frist für Personen). Erlassen vom Kantonsrat."
+    },
+    "NW": {
+      "wert": 14,
+      "erlass": "Gesetz über Niederlassung und Aufenthalt (NAG), NG 122.1",
+      "artikel": "Art. 5 Abs. 1 i.V.m. Art. 4 Abs. 1",
+      "stand": "Stand 01.04.2025",
+      "url": "https://gesetze.nw.ch/app/de/texts_of_law/122.1",
+      "notiz": "«Die Meldung hat unaufgefordert innert 14 Tagen seit dem Eintritt des meldepflichtigen Sachverhalts zu erfolgen.»"
+    },
+    "GL": {
+      "wert": 14,
+      "erlass": "Einführungsgesetz zum Registerharmonisierungsgesetz (EG RHG), GS I C/21/2",
+      "artikel": "Art. 4 Abs. 1",
+      "stand": "Stand 01.01.2023",
+      "url": "https://gesetze.gl.ch/app/de/texts_of_law/I-C.21.2",
+      "notiz": "«Wer in eine Gemeinde zu-, in ihr um- oder aus ihr wegzieht, hat dies innert 14 Tagen der Einwohnerkontrolle zu melden.»"
+    },
+    "ZG": {
+      "wert": 14,
+      "erlass": "Gesetz über die Organisation und die Verwaltung der Gemeinden (Gemeindegesetz, GG), BGS 171.1",
+      "artikel": "§ 57a Abs. 1",
+      "stand": "Version in Kraft seit 17.10.2025",
+      "url": "https://bgs.zg.ch/app/de/texts_of_law/171.1",
+      "notiz": "«… hat sich innert 14 Tagen nach Ankunft bei der Einwohnerkontrolle anzumelden.» Steht im Gemeindegesetz, nicht im EG RHG (BGS 251.1) und nicht in dessen Verordnung (BGS 251.12)."
+    },
+    "FR": {
+      "wert": 14,
+      "erlass": "Gesetz über die Einwohnerkontrolle (EKG), SGF 114.21.1",
+      "artikel": "Art. 5 Abs. 1",
+      "stand": "Fassung in Kraft seit 01.01.2022",
+      "url": "https://bdlf.fr.ch/app/de/texts_of_law/114.21.1",
+      "notiz": "«Wer sich in einer Gemeinde niederlässt, muss innerhalb von vierzehn Tagen nach seiner Ankunft angemeldet sein.» (fr: «dans les quatorze jours»)"
+    },
+    "SO": {
+      "wert": 14,
+      "erlass": "Verordnung über die Harmonisierung amtlicher Register (RegV), BGS 131.51",
+      "artikel": "§ 11 Abs. 1",
+      "stand": "Stand 01.01.2024",
+      "url": "https://bgs.so.ch/app/de/texts_of_law/131.51",
+      "notiz": "«Natürliche Personen haben innerhalb von 14 Tagen einen Zuzug, einen Wegzug oder einen Umzug innerhalb der Gemeinde bei der zuständigen Einwohnerkontrolle zu melden.» Frist in einer Verordnung, erlassen vom Kantonsrat."
+    },
+    "BS": {
+      "wert": 14,
+      "erlass": "Gesetz über Niederlassung und Aufenthalt (NAG), SG 122.200",
+      "artikel": "§ 4 Abs. 1",
+      "stand": "Stand 01.07.2020",
+      "url": "https://www.gesetzessammlung.bs.ch/app/de/texts_of_law/122.200",
+      "notiz": "«Wer zwecks Niederlassung oder Aufenthalt in eine Gemeinde zuzieht … hat dies innerhalb von 14 Tagen einer Einwohnerkontrollbehörde mitzuteilen.»"
+    },
+    "BL": {
+      "wert": 14,
+      "erlass": "Anmeldungs- und Registergesetz (ARG), SGS 111",
+      "artikel": "§ 5 Abs. 1",
+      "stand": "Version in Kraft seit 01.07.2024 bis 30.06.2032 (eine Folgeversion ab 01.07.2032 ist beschlossen, Inhalt nicht geprüft)",
+      "url": "https://bl.clex.ch/app/de/texts_of_law/111",
+      "notiz": "«Meldepflichtige Personen nehmen die An-, Um- oder Abmeldung innert 14 Tagen seit dem begründenden Ereignis vor.»"
+    },
+    "SH": {
+      "wert": 14,
+      "erlass": "Gemeindegesetz, SHR 120.100",
+      "artikel": "Art. 89 Abs. 1",
+      "stand": "Version in Kraft seit 01.01.2026",
+      "url": "https://rechtsbuch.sh.ch/app/de/texts_of_law/120.100",
+      "notiz": "«Wer in eine Gemeinde zuzieht … hat dies innert 14 Tagen der zur Führung des Einwohnerregisters zuständigen Stelle zu melden.» Steht im Gemeindegesetz, nicht in der Einwohnerregister-Verordnung (SHR 431.101)."
+    },
+    "AR": {
+      "wert": 14,
+      "erlass": "Registergesetz, bGS 122.1",
+      "artikel": "Art. 5 Abs. 2 i.V.m. Abs. 1",
+      "stand": "Stand 01.11.2019",
+      "url": "https://ar.clex.ch/app/de/texts_of_law/122.1",
+      "notiz": "«Wer meldepflichtig ist, hat sich innert 14 Tagen mittels persönlicher Vorsprache oder auf elektronischem Weg bei der Gemeinde zu melden.»"
+    },
+    "AI": {
+      "wert": null,
+      "erlass": "Verordnung zum RHG (RegV), GS 172.910 / Standeskommissionsbeschluss über Niederlassung und Aufenthalt der Schweizerbürger, GS 142.001",
+      "artikel": "RegV Art. 7 Abs. 1 / StKB Art. 2 Abs. 1",
+      "stand": "RegV Stand 16.06.2008 / StKB Stand 16.09.2014 (Art. 2 Abs. 1 zuletzt geändert 25.11.1996)",
+      "url": "https://ai.clex.ch/app/de/texts_of_law/172.910",
+      "notiz": "WIDERSPRUCH, nicht aufgelöst: RegV (Grosser Rat, 2008) Art. 7 Abs. 1: «innerhalb von 14 Tagen einen Zuzug … zu melden»; StKB (Standeskommission, 1994) Art. 2 Abs. 1: «Wer in einen Bezirk des Kantons zuzieht … hat sich innert acht Tagen … zu melden.» Beide laut ai.clex.ch in Kraft. Welche gilt, ist eine Rechtsfrage. Bitte bei der Einwohnerkontrolle Appenzell klären. Zweite URL: https://ai.clex.ch/app/de/texts_of_law/142.001"
+    },
+    "SG": {
+      "wert": 14,
+      "erlass": "Gesetz über Niederlassung und Aufenthalt (NAG), sGS 453.1",
+      "artikel": "Art. 6 Abs. 1 i.V.m. Art. 3",
+      "stand": "Fassung in Vollzug seit 01.01.2019",
+      "url": "https://www.gesetzessammlung.sg.ch/app/de/texts_of_law/453.1",
+      "notiz": "«Wer meldepflichtig ist, erfüllt die Meldepflicht innert vierzehn Tagen.»"
+    },
+    "GR": {
+      "wert": 14,
+      "erlass": "Einwohnerregistergesetz (ERG), BR 171.200",
+      "artikel": "Art. 13 Abs. 1",
+      "stand": "Version in Kraft seit 01.01.2026",
+      "url": "https://www.gr-lex.gr.ch/app/de/texts_of_law/171.200",
+      "notiz": "«Wer in eine Gemeinde zwecks Niederlassung oder Aufenthalt zuzieht, hat sich innert 14 Tagen bei der Gemeinde anzumelden.»"
+    },
+    "AG": {
+      "wert": 14,
+      "erlass": "Gesetz über die Register und das Meldewesen (RMG), SAR 122.200",
+      "artikel": "§ 14 Abs. 1 i.V.m. § 7 Abs. 1",
+      "stand": "Stand 01.07.2024",
+      "url": "https://gesetzessammlungen.ag.ch/app/de/texts_of_law/122.200",
+      "notiz": "«Für die im 2. Abschnitt dieses Gesetzes genannten Meldepflichten gilt eine Frist von 14 Tagen ab Ereignisdatum.»"
+    },
+    "TG": {
+      "wert": 14,
+      "erlass": "Gesetz über das Einwohnerregister sowie kantonale Register (ErG), RB 142.15",
+      "artikel": "§ 7 Abs. 1",
+      "stand": "Stand 01.08.2013",
+      "url": "https://www.rechtsbuch.tg.ch/app/de/texts_of_law/142.15",
+      "notiz": "«Wer in eine Gemeinde zuzieht, in ihr umzieht oder aus ihr wegzieht, hat dies innert 14 Tagen dem Einwohneramt zu melden.»"
+    },
+    "TI": {
+      "wert": 8,
+      "erlass": "Regolamento della legge di applicazione della legge federale sull’armonizzazione dei registri e concernente il controllo degli abitanti e la banca dati movimento della popolazione, RL 144.110",
+      "artikel": "Art. 12 Abs. 1",
+      "stand": "stato 1° gennaio 2023",
+      "url": "https://www3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/legge/num/18",
+      "notiz": "«Ogni persona fisica di cittadinanza svizzera, tenuta alla registrazione, deve notificare il proprio arrivo nel Comune entro 8 giorni.» Frist in einer Verordnung (Consiglio di Stato). Ausländer: Art. 13 ebenfalls 8 Tage. Art. 20: Dokumente innert 10 Tagen."
+    },
+    "VD": {
+      "wert": 8,
+      "erlass": "Loi sur le contrôle des habitants (LCH), BLV 142.01",
+      "artikel": "Art. 3 Abs. 3",
+      "stand": "Version en vigueur dès le 01.01.2015 (laut BLV aktuell)",
+      "url": "https://prestations.vd.ch/pub/blv-publication/actes/consolide/142.01?id=fc900847-d4ff-4d68-80b9-386b00aefa8a",
+      "notiz": "«Lorsqu'un séjour de plus de trois mois est d'emblée prévisible, l'annonce aura lieu dans les huit jours qui suivent l'arrivée.» Achtung: an die Bedingung «mehr als drei Monate von Anfang an absehbar» geknüpft."
+    },
+    "VS": {
+      "wert": 14,
+      "erlass": "Gesetz über die Einwohnerkontrolle, SGS 176.1",
+      "artikel": "Art. 7 Abs. 1",
+      "stand": "Stand 21.07.2023",
+      "url": "https://lex.vs.ch/app/de/texts_of_law/176.1",
+      "notiz": "«Eine Person, die sich in einer Gemeinde niederlässt, hat sich innert 14 Tagen bei der Einwohnerkontrolle anzumelden.»"
+    },
+    "NE": {
+      "wert": 14,
+      "erlass": "Loi concernant l'harmonisation des registres officiels de personnes et le contrôle des habitants (LHRCH), RSN 132.0",
+      "artikel": "Art. 40 i.V.m. Art. 39",
+      "stand": "Etat au 1er janvier 2026",
+      "url": "https://rsn.ne.ch/DATA/program/books/rsne/pdf/132.0.pdf",
+      "notiz": "«La déclaration doit avoir lieu dans les quatorze jours qui suivent le changement de domicile …»"
+    },
+    "GE": {
+      "wert": 14,
+      "erlass": "Loi sur le séjour et l’établissement des Confédérés (LSEC), rsGE F 2 05; Loi d'application de la LHR (LaLHR), rsGE F 2 25",
+      "artikel": "LSEC Art. 1 Abs. 2; LaLHR Art. 5 Abs. 3",
+      "stand": "Dernières modifications au 29 août 2023 (beide)",
+      "url": "https://silgeneve.ch/legis/program/books/RSG/pdf/rsg_f2_05.pdf",
+      "notiz": "LSEC: «… doit s'annoncer auprès de l'autorité communale compétente … ou de l'office cantonal de la population et des migrations … dans les 14 jours qui suivent son arrivée.» LaLHR Art. 5 Abs. 3: «dans les 14 jours dès la survenance du fait». Anmeldung beim kantonalen Amt (OCPM) oder der Gemeinde, nicht nur Gemeinde."
+    },
+    "JU": {
+      "wert": 14,
+      "erlass": "Loi concernant le contrôle des habitants, RSJU 142.11",
+      "artikel": "Art. 6",
+      "stand": "Version en vigueur depuis le 01.01.2013 (laut rsju.jura.ch «Texte en vigueur actuellement»)",
+      "url": "https://rsju.jura.ch/fr/viewdocument.html?idn=20009&id=34141",
+      "notiz": "«… a l'obligation de s'annoncer personnellement auprès du préposé communal dans un délai de 14 jours.»"
+    }
+  }
+}

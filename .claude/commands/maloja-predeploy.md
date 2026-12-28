@@ -10,6 +10,10 @@ Führe das **Maloja-Deploy-Gate** aus. Wichtig: Dieser Loop **deployt nie**. Dep
 2. **Volles Gate laufen lassen** (wie /maloja-check, aber streng):
    - `npm test -- --run` — alle grün (sonst 🔴 Blocker).
    - `npm run build` — sauber durch, keine neuen Warnungen.
+   - **Browser-Rundgang** (Architektur-Durchsicht 29.11.2026): `npm run e2e` — Playwright geht jede Seite aus
+     `VALID_VIEWS`, jedes Kapitel und jede Umleitung aus `UMLEITUNGEN` (src/utils/hashRouter.js) im echten Browser
+     durch, ~3 Min. Rot (Absturz, Seite fällt auf die Übersicht zurück, Umleitung/Sprungmarke falsch) = **🔴 Blocker**.
+     Einzelne Seiten: `RUNDGANG_NUR=tax,kreditkarte npm run e2e`. Chromium einmalig: `npx playwright install chromium`.
    - **SEO/GEO-Fundament:** `bash scripts/check-seo.sh dist` (nach dem Build) — Pflicht-Bausteine (title/description/lang/canonical/OG/JSON-LD/robots.txt/sitemap.xml) müssen da sein. Exit ≠ 0 = **🔴 Blocker** (identisch mit dem harten Gate in `deploy.sh`). **Weiche Warnungen hier ernst nehmen** (Titel-Länge, hreflang, og:image-Datei, twitter:card) — `deploy.sh` bricht bei ihnen NICHT ab, deshalb ist dies der Ort, sie zu sehen und zu entscheiden. Doku/Befund: `docs/SEO_GEO.md`.
    - `npm run size` — im Budget.
    - **PII-Scan:** `bash scripts/pii-scan.sh` — kein privater Name/Mail/Home-Pfad/

@@ -1,8 +1,8 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { SEITEN, SONDERSEITEN, QUELLEN, BASIS, GEPRUEFT } from '../../scripts/seiten-inhalt.mjs';
+import { SEITEN, SONDERSEITEN, QUELLEN, BASIS, GEPRUEFT, pruefdatum } from '../../scripts/seiten-inhalt.mjs';
 import { SPRACHEN } from '../../scripts/seiten-sprachen.mjs';
 import { HINTERGRUND } from '../../scripts/seiten/hintergrund.mjs';
 import { KANTONSSEITEN } from '../../scripts/seiten/praemienverbilligung-kantone.mjs';
@@ -92,11 +92,23 @@ describe('Öffentliche Erklärseiten', () => {
       // September 2026»). Es kam auf Empfehlung der Rechtsprüfung dazu, weil die
       // Seiten Recht erklären, das jährlich ändert. Die Ausnahme ist der exakte
       // String, nicht ein aufgeweichtes Muster — sonst wäre die Regel offen für
-      // jede Jahreszahl.
-      const ausnahme = `Inhaltlich geprüft: ${GEPRUEFT}.`;
+      // jede Jahreszahl. Seit 08.12.2026 kann eine Seite ein eigenes Datum
+      // tragen (`geprueft` am Eintrag); dann gilt genau dieses als Ausnahme.
+      const ausnahme = `Inhaltlich geprüft: ${pruefdatum(seite, { geprueft: GEPRUEFT })}.`;
       expect(text, 'Prüfdatum fehlt — dann darf auch die Ausnahme nicht gelten')
         .toContain(ausnahme);
-      const zuPruefen = text.split(ausnahme).join(' ');
+      let zuPruefen = text.split(ausnahme).join(' ');
+      // Zweite benannte Ausnahme (Entscheid Stebler Studios 07.12.2026, /familie/): Mindestbeträge, die das
+      // Bundesrecht für alle festlegt, mit sichtbarem Stand. Auch hier exakte Strings aus `betraege`, kein
+      // aufgeweichtes Muster: jede andere Zahl auf der Seite bleibt verboten.
+      if (seite.betraege) {
+        zuPruefen = zuPruefen.split(`Stand der Beträge: ${seite.betraege.stand}.`).join(' ');
+        for (const t of seite.betraege.texte) zuPruefen = zuPruefen.split(t).join(' ');
+      }
+      // Zweite benannte Ausnahme (06.12.2026): Seiten mit festen Sätzen aus dem Gesetz zeigen
+      // sichtbar, welche Fassung gelesen wurde. Auch hier der exakte String; die Sätze selbst
+      // stehen als «Prozent» im Text, nie als «%», und Franken bleiben verboten.
+      if (seite.saetze) zuPruefen = zuPruefen.split(`Stand der Sätze: ${seite.saetze.stand}.`).join(' ');
       const verboten = [
         /\bCHF\b/i,
         /\bFr\.\s*\d/,
@@ -109,6 +121,41 @@ describe('Öffentliche Erklärseiten', () => {
       for (const muster of verboten) {
         expect(zuPruefen, `Muster ${muster} im sichtbaren Text von /${pfad}/`).not.toMatch(muster);
       }
+    });
+
+    it('nennt Beträge nur mit sichtbarem Stand und vor dem Prüfdatum (Entscheid 07.12.2026)', () => {
+      // «Mit Betrag und Prüftermin»: Wird dieser Test rot, ist das Prüfdatum vorbei. Dann den Erlass auf
+      // Fedlex lesen (Liste im Kommentar über der Seite in seiten-inhalt.mjs), Text und `betraege.stand`
+      // nachführen, `betraege.pruefenBis` neu setzen.
+      if (!seite.betraege) return;
+      expect(seite.betraege.pruefenBis).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(seite.betraege.texte.length).toBeGreaterThan(0);
+      // Die echte Uhr, nicht die feste Test-Uhr (festeUhr.setup.js): mit ihr schlüge der Riegel nie an.
+      vi.useRealTimers();
+      const heute = new Date().toISOString().slice(0, 10);
+      expect(heute <= seite.betraege.pruefenBis,
+        `${pfad}: Prüfdatum ${seite.betraege.pruefenBis} überschritten — Beträge auf Fedlex neu lesen`).toBe(true);
+      expect(text).toContain(`Stand der Beträge: ${seite.betraege.stand}.`);
+      for (const t of seite.betraege.texte) expect(text, `${t} fehlt auf der Seite`).toContain(t);
+    });
+
+    it('nennt Prozent-Sätze nur mit sichtbarem Stand und Prüfdatum (Entscheid 06.12.2026)', () => {
+      // «Prozente, auch bei Arbeitslosigkeit»: feste Sätze aus dem Gesetz dürfen stehen, aber wie
+      // bei /krankenkasse/ mit einem Datum, nach dem dieser Test rot wird. Wird es rot: die Fassungen
+      // auf Fedlex lesen (Liste im Kommentar über der Seite in seiten-inhalt.mjs), Text nachführen,
+      // dann `saetze.stand` und `saetze.pruefenBis` setzen.
+      if (!seite.saetze) return;
+      expect(seite.bundesrecht, 'feste Sätze nur auf Seiten zu reinem Bundesrecht').toBe(true);
+      expect(seite.saetze.pruefenBis).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      // Die echte Uhr, nicht die feste Test-Uhr (festeUhr.setup.js steht auf dem 22.10.2026):
+      // mit ihr würde dieser Riegel nie anschlagen. Das afterEach dort setzt die feste Uhr zurück.
+      vi.useRealTimers();
+      const heute = new Date().toISOString().slice(0, 10);
+      expect(heute <= seite.saetze.pruefenBis,
+        `${pfad}: Prüfdatum ${seite.saetze.pruefenBis} überschritten — Sätze am Fedlex-Volltext neu lesen`).toBe(true);
+      expect(text).toContain(`Stand der Sätze: ${seite.saetze.stand}.`);
+      expect(text).toMatch(/\d+ Prozent/);
+      expect(text).not.toMatch(/nennen wir hier bewusst nicht|Einordnung ohne Zahlen|nennt bewusst keine Beträge, Sätze/);
     });
 
     it('verlinkt Impressum und Datenschutz — echter Link, nicht nur ein Satz', () => {
@@ -125,7 +172,10 @@ describe('Öffentliche Erklärseiten', () => {
       // Und zwar auch WEIT OBEN: der ausführliche Vorbehalt steht nach dem FAQ und
       // der Werbekarte. Die Rechtsprüfung wollte eine kurze Zeile direkt unter dem
       // Vorspann — sonst liest ihn kaum jemand.
-      const oben = text.slice(0, 700);
+      // Gezählt ab der Hauptüberschrift (21.12.2026): Der Kopf nach Studio-Standard (#939) bringt
+      // «Zum Inhalt springen» und die Sprachwahl vor den Inhalt; Navigation zählt nicht zur Lesestrecke.
+      const h1 = text.indexOf(seite.titel, text.indexOf(seite.titel) + 1);
+      const oben = text.slice(Math.max(0, h1), Math.max(0, h1) + 700);
       expect(oben).toContain('keine Rechts- oder Finanzberatung');
     });
 

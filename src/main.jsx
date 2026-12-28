@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, startTransition } from 'react';
+import React, { useState, useEffect, useMemo, useRef, startTransition } from 'react';
 import { PFADE, RECHNER_KAPITEL } from './config/brotkrumePfade.js';
 import { herkunftName, ablaufBereich, SCHLUSS_ZIELE } from './config/ansichtenRegister.js';
 import { LEBENSBEREICHE } from './data/lebensbereiche.js';
@@ -15,6 +15,7 @@ import { I18nProvider, useT, lazyMitTexten } from './i18n/index.js';
 import { useVorlesen } from './hooks/useVorlesen.js';
 import { VorlesenContext } from './hooks/vorlesenContext.js';
 import { VorlaeufigContext } from './hooks/vorlaeufigContext.js';
+import { vergissVorlaeufigeLebenszustaende } from './utils/lebenszustaendeSpeicher.js';
 import { migrateData } from './utils/dataMigration.js';
 import { speichereFallsOffen, beimVerlassenSpeichern, hoechstWarteRest, AUTOSAVE_RUHE_MS } from './utils/autoSave.js';
 import { gesamtVollstaendigkeit, naechsterSchritt } from './utils/vollstaendigkeit.js';
@@ -141,6 +142,7 @@ const KVGLeistungen = lazyMitTexten(() => import('./KVGLeistungen.jsx'));
 // Fach Impfausweis (19.11.2026): über den Eingang des Bereichs, eigener Baustein.
 // Die vier Fächer (Impfausweis, Karteikarten, Blister, Fiebertagebuch) als EIN nachgeladener Baustein (23.11.2026).
 const NotfallFach = lazyMitTexten(() => import('./bereiche/notfall/notfall.js').then((m) => ({ default: m.NotfallFach })));
+const Vertretungsblatt = lazyMitTexten(() => import('./bereiche/notfall/notfall.js').then((m) => ({ default: m.Vertretungsblatt })));
 const FlyerView = lazyMitTexten(() => import('./FlyerView.jsx'));
 // MerklisteView: seit 27.10.2026 keine eigene Seite — Reiter in «Was ansteht» (UMLEITUNGEN, CalendarReminders.jsx).
 const SearchView = lazyMitTexten(() => import('./SearchView.jsx'));
@@ -150,11 +152,73 @@ import { knopfStil, linkStil, KNOPF_RADIUS } from './components/PrimaryButton.js
 // Glossar nachgeladen (23.11.2026, Startbündel-Deckel 65 kB): die Leistungs-Zeile unten ist sein
 // einziger Nutzer im Startbündel. Bis es da ist, steht derselbe Satz ohne Glossar-Unterstreichung.
 const GlossarText = lazyMitTexten(() => import('./GlossarBegriff.jsx').then((m) => ({ default: m.GlossarText })));
-import { inDays } from './utils/helpers.js';
+import { inDays, DRUCK_ALS_DATEI } from './utils/helpers.js';
 // heuteIso (utils/fristen.js) zog die ganze Fristen-Datei ins Startbündel; inDays(0) liefert dasselbe (lokal,
 // YYYY-MM-DD) und liegt ohnehin hier (Startbündel-Diät 26.10.2026).
 import { uebernehmen, nachSchuldenSpeichern } from './utils/offenePosten.js';
 import { installiereNeuLadenNachDeploy } from './utils/neuLadenNachDeploy.js';
+
+// Ansichts-Register, Stufe 1 (Architektur-Durchsicht 29.11.2026): Ansichten, die nur Standard-Angaben
+// bekommen, stehen hier in EINER Tabelle statt je einer Zeile `view === '…' && React.createElement(…)`.
+// Je Eintrag: [Komponente, welche Standard-Angaben sie bekommt] — genau die, die sie vorher bekam, keine mehr
+// (eine Ansicht kann auf das blosse Vorhandensein eines Props reagieren, z. B. onUpdateData). `palette` und `t`
+// bekommt jede. Was eigene Angaben braucht (key, Rückrufe, Reiter, Dokumente), bleibt unten in der Render-Kette.
+// Neue Ansicht mit Standard-Angaben: eine Zeile hier + VALID_VIEWS (utils/hashRouter.js). Der Browser-Rundgang
+// (npm run e2e) geht jede Ansicht aus VALID_VIEWS durch; ansichtenTabelle.test.js prüft die Tabelle.
+const ANSICHTEN = {
+  praemien: [PraemienOrientierung, 'data onNavigate onUpdateData'],
+  mietzins: [MietzinsOrientierung, 'data onNavigate onUpdateData isDarkMode'],
+  stundenlohn: [Stundenlohn, 'data onUpdateData onNavigate'],
+  kvgwechsel: [KVGWechsel, 'data onNavigate'],
+  unfallkrankheit: [UnfallKrankheit, 'chapters onNavigate'],
+  neuerjob: [NeuerJob, 'chapters onNavigate'],
+  stelleverloren: [StelleVerloren, 'onNavigate'],
+  kkerst: [KKErstAnmeldung, 'data onNavigate'],
+  pensionierung: [Pensionierung, 'data onNavigate'],
+  selbstmahnen: [SelbstMahnen, 'onNavigate'],
+  dienst: [Dienst, 'data onNavigate'],
+  digitaleordnung: [DigitaleOrdnung, 'onNavigate'],
+  volljaehrig: [Volljaehrig, 'data onNavigate'],
+  lehre: [Lehre, 'data onNavigate'],
+  betreibungsauszug: [BetreibungsAuszug, 'data onNavigate'],
+  ausweis: [Ausweis, 'data onNavigate'],
+  wegzug: [Wegzug, 'data onNavigate'],
+  adoption: [Adoption, 'data onNavigate'],
+  zusammenziehen: [Zusammenziehen, 'data chapters onNavigate'],
+  ergaenzungsleistungen: [Ergaenzungsleistungen, 'data onNavigate'],
+  vorsorgeauftrag: [Vorsorgeauftrag, 'lang data chapters onNavigate onUpdateData'],
+  patientenverfuegung: [Patientenverfuegung, 'lang data onUpdateData onNavigate'],
+  bestattung: [Bestattung, 'lang data onUpdateData onNavigate'],
+  einbuergerung: [Einbuergerung, 'data onNavigate'],
+  zuzug: [ZuzugAusland, 'data onNavigate'],
+  quellensteuer: [Quellensteuer, 'data onNavigate'],
+  wohnunggekuendigt: [WohnungGekuendigt, 'data onNavigate'],
+  mietesteigt: [MieteSteigt, 'onNavigate'],
+  selbstaendigkeit: [Selbstaendigkeit, 'onNavigate'],
+  heirat: [Heirat, 'onNavigate'],
+  kind: [KindBekommen, 'onNavigate kanton'],
+  trennung: [Trennung, 'onNavigate kanton'],
+  bewilligung: [BewilligungFristen, 'onNavigate'],
+  fuehrerausweis: [Fuehrerausweis, 'onNavigate'],
+  todesfall: [Todesfall, 'onNavigate'],
+  iv: [IvVerfahren, 'lang data onNavigate'],
+  pflege: [PflegeAblauf, 'lang data onNavigate'],
+  vorsorge: [VorsorgeRechner, 'data onNavigate onUpdateData'],
+  alv: [AlvRechner, 'data onNavigate'],
+  asyl: [AsylView, 'data onNavigate'],
+  flyer: [FlyerView, 'lang'],
+  search: [SearchView, 'chapters onNavigate'],
+  eo: [EOrechner, 'data onNavigate'],
+  stipendien: [StipendienView, 'data onNavigate'],
+  // Seit 27.09.2026 eine Seite: Leistungs-Kompass und Anspruchs-Landkarte zusammen.
+  obstgarten: [Obstgarten, 'data onNavigate isDarkMode'],
+  gepaeck: [Gepaeck, 'data onNavigate isDarkMode chapters'],
+  cv: [CVGenerator, 'data onNavigate'],
+  sozialhilfe: [SozialhilfeView, 'data onNavigate'],
+  direktlinks: [DirektLinks, 'data'],
+  notfallkarte: [NotfallVorlesekarte, 'data chapters onNavigate'],
+  notfallpass: [NotfallpassBlatt, 'data chapters onNavigate'],
+};
 
 // Tab über einen Deploy offen gelassen → nachgeladene Ansicht fehlt → einmal neu laden.
 installiereNeuLadenNachDeploy();
@@ -471,6 +535,9 @@ const AppInner = ({ demo }) => {
   // Unter dieser Breite passt die volle Kopfzeile (Logo + 5 Bedienelemente + Menü)
   // nicht mehr in eine Reihe → Sekundär-Bedienelemente wandern ins ☰-Menü.
   const isMobile = vw < 560;
+  // Unter 360 px (z. B. iPhone SE 1) Logo 150 statt 180 und etwas weniger Abstand, damit Logo und drei
+  // Kopfknöpfe auf eine Zeile passen (Stebler Studios 28.11.2026: «Logo etwas schmaler»): 8+150+8+3·44+2·6+8 = 318.
+  const eng = vw < 360;
   const contentMax = vw >= 1024 ? '780px' : isTablet ? '680px' : '520px';
 
   // ─── Kopfhöhe als CSS-Variable ───────────────────────────────────────────
@@ -564,6 +631,16 @@ const AppInner = ({ demo }) => {
 
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  // Startbildschirm-Zeichen in der Kopfzeile, nur am Handy (Stebler Studios 28.11.2026, Variante D): das
+  // Kärtchen im Bergbild rutschte bei langem Titel (320 px, fr) auf die Stationen. Das Zeichen führt
+  // zur Anleitung und geht danach weg; der Weg bleibt im Menü. Nicht, wenn Maloja schon als App läuft
+  // oder das Kärtchen früher weggeklickt wurde. Bewusst ohne geraetErkennung.js (Startbündel).
+  const [startbildZeichen, setStartbildZeichen] = useState(() => {
+    try {
+      return !(navigator.standalone === true || matchMedia('(display-mode: standalone)').matches)
+        && !localStorage.getItem('or5_install_gesehen') && localStorage.getItem('or5_install_hinweis') !== 'weg';
+    } catch { return false; }
+  });
   const [legalSection, setLegalSection] = useState('privacy');
   // Reiter bzw. Auswahl einer Seite, die frühere Seiten bündelt (F7, 27.10.2026): «Merkliste» in «Was ansteht»,
   // «Alles / Für ein Amt / Für den Notfall» in «Unterlagen drucken». Kommt aus UMLEITUNGEN (`wahl`) oder `extra`.
@@ -613,6 +690,8 @@ const AppInner = ({ demo }) => {
   const [ersetzenFragen, setErsetzenFragen] = useState(false);
   const [isOffline, setIsOffline] = useState(!navigator.onLine);
   const [dbBlocked, setDbBlocked] = useState(false);
+  // Druckfenster blockiert, Dokument als Datei gespeichert (utils/helpers.js openPrintWindow, 22.12.2026).
+  const [druckAlsDatei, setDruckAlsDatei] = useState(false);
   const [installPrompt, setInstallPrompt] = useState(null);
   // Läuft die Seite schon als installierte App, ist jeder Installations-Hinweis
   // falsch. Einmal beim Start bestimmt — der Modus wechselt nicht mitten drin.
@@ -627,6 +706,14 @@ const AppInner = ({ demo }) => {
   // blieb der Schuldenmanager eingehängt, hielt die Beispiel-Listen und schrieb sie beim nächsten
   // Speichern über die ECHTEN Schulden, Betreibungen und Verlustscheine.
   const datenModus = demoMode && demoData ? 'beispiel' : sandboxActive ? 'probe' : 'echt';
+  // Wechsel des Datenstands: die vorläufige Auswahl der Lebenslagen gehört nur zu dem Besuch, in dem sie
+  // getroffen wurde. Hier im Render, nicht in einem Effekt: die Ansichten unten bauen im selben Durchgang
+  // neu auf (key: datenModus) und sollen schon den geräumten Stand lesen (speicherImBeispiel.test.js).
+  const letzterDatenModus = useRef(datenModus);
+  if (letzterDatenModus.current !== datenModus) {
+    letzterDatenModus.current = datenModus;
+    vergissVorlaeufigeLebenszustaende();
+  }
   // Für «Gespeichert»-Zeilen: in beiden Fällen bleibt nichts dauerhaft (GespeichertZeile).
   const vorlaeufig = demoMode || !!sandboxActive;
   // K24: Beim Verlassen des Beispiels fällt die Beispiel-Dokumentliste mit weg — sie lag
@@ -822,13 +909,16 @@ const AppInner = ({ demo }) => {
     const on = () => setIsOffline(false);
     const off = () => setIsOffline(true);
     const blocked = () => setDbBlocked(true);
+    const alsDatei = () => setDruckAlsDatei(true);
     window.addEventListener('online', on);
     window.addEventListener('offline', off);
     window.addEventListener('maloja:db-blocked', blocked);
+    window.addEventListener(DRUCK_ALS_DATEI, alsDatei);
     return () => {
       window.removeEventListener('online', on);
       window.removeEventListener('offline', off);
       window.removeEventListener('maloja:db-blocked', blocked);
+      window.removeEventListener(DRUCK_ALS_DATEI, alsDatei);
     };
   }, []);
   useEffect(() => {
@@ -1282,6 +1372,11 @@ const AppInner = ({ demo }) => {
     )
   );
 
+  // Ansichts-Register Stufe 1: die Ansicht aus ANSICHTEN mit genau den Standard-Angaben, die ihr Eintrag nennt.
+  const standardAnsicht = ANSICHTEN[view];
+  const standardAngaben = { data: activeData, chapters, onNavigate: handleNavigate, onUpdateData: updateData, lang, isDarkMode, kanton: activeData?.basis?.canton };
+  const standardProps = (namen) => namen.split(' ').reduce((p, n) => { p[n] = standardAngaben[n]; return p; }, { palette, t });
+
   return React.createElement(VorlesenContext.Provider, { value: vorlesen },
   // Abläufe bekommen keine Modus-Props; der Frist-Knopf liest `vorlaeufig` hier (AblaufSchale).
   React.createElement(VorlaeufigContext.Provider, { value: vorlaeufig },
@@ -1346,7 +1441,7 @@ const AppInner = ({ demo }) => {
         onLater: () => setTourOpen(false),
       })
     ),
-    React.createElement('header', { role: 'banner', style: { background: palette.surface, borderBottom: '1px solid ' + palette.border, padding: '16px 12px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: space.sm, flexWrap: 'wrap', position: 'sticky', top: 0, zIndex: 10 } },
+    React.createElement('header', { role: 'banner', style: { background: palette.surface, borderBottom: '1px solid ' + palette.border, padding: eng ? '16px 8px' : '16px 12px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: space.sm, flexWrap: 'wrap', position: 'sticky', top: 0, zIndex: 10 } },
       // Das h1 bleibt eine ECHTE Überschrift. Vorher trug es `role="link"` — eine
       // ARIA-Rolle ersetzt die native Semantik, damit hatte die Seite für
       // Screenreader gar kein h1 mehr (WCAG 1.3.1). Das Anklickbare ist jetzt ein
@@ -1369,16 +1464,32 @@ const AppInner = ({ demo }) => {
           }
         },
           // Logo aus EINER Quelle (MarkenLogo.jsx) — Bildmarke + Schriftzug, Name als versteckter Text
-          React.createElement(MarkenLogo, { palette, breite: 180 })
+          React.createElement(MarkenLogo, { palette, breite: eng ? 150 : 180 })
         )
       ),
-      React.createElement('div', { style: { display: 'flex', gap: space.sm, alignItems: 'center', flexWrap: 'wrap', justifyContent: 'flex-end' } },
+      React.createElement('div', { style: { display: 'flex', gap: eng ? '6px' : space.sm, alignItems: 'center', flexWrap: 'wrap', justifyContent: 'flex-end' } },
         // Oben rechts, Handy wie Desktop: Lupe (Suche) und Zahnrad (Einstellungen-Schublade).
         // Die Lupe sitzt seit 23.10.2026 hier statt in der Fusszeile (dort waren sieben Plätze
         // zu viel). Am Desktop ersetzt das Zahnrad die frühere Barrierefreiheits-Figur — sie
         // öffnete dieselbe Schublade; Barrierefreiheit ist dort eine eigene Gruppe, der Tooltip
         // nennt sie. Desktop zusätzlich: Sprache + Erscheinungsbild inline und Hamburger; am
         // Handy liegt die Navigation am Boden-Anker.
+        isMobile && startbildZeichen && React.createElement('button', {
+          key: 'startbild',
+          'aria-label': t('install.navSub'),
+          'data-testid': 'kopf-startbildschirm',
+          onClick: () => {
+            // Privatmodus: dann gilt «angeschaut» nur für diese Sitzung.
+            try { localStorage.setItem('or5_install_gesehen', '1'); } catch { /* */ }
+            setStartbildZeichen(false);
+            handleNavigate('installApp');
+          },
+          style: { position: 'relative', padding: '8px 12px', minWidth: '44px', minHeight: '44px', background: 'transparent', color: palette.text, border: '1px solid ' + palette.border, borderRadius: radius.md, cursor: 'pointer', lineHeight: 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }
+        },
+          // Handy aus dem Zeichen-Register (IconKern, wie das Kärtchen); der Punkt sagt «neu», bis man es einmal geöffnet hat.
+          zeichen('handy', 18, 1.5),
+          React.createElement('span', { 'aria-hidden': 'true', style: { position: 'absolute', top: '6px', right: '8px', width: '8px', height: '8px', borderRadius: '50%', background: palette.sandDeep } })
+        ),
         React.createElement('button', {
           key: 'search',
           'aria-label': t('nav.search'),
@@ -1441,6 +1552,23 @@ const AppInner = ({ demo }) => {
       React.createElement('div', { role: 'status', style: { flex: 1, minWidth: 0, fontSize: text.xs, color: palette.mid } }, t('trust.dbBlocked')),
       React.createElement('button', {
         onClick: () => setDbBlocked(false),
+        style: { ...knopfStil(palette, 'neben'), flexShrink: 0 }
+      }, t('common.close'))
+    ),
+    // Ruhig, nicht rot: nichts ist schiefgegangen, die Datei liegt nur an einem anderen Ort als erwartet.
+    druckAlsDatei && React.createElement('div', {
+      'data-band': 'druck-als-datei',
+      style: {
+        padding: '12px 16px',
+        background: palette.up,
+        borderBottom: '1px solid ' + palette.border,
+        display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px',
+        flexWrap: 'wrap',
+      }
+    },
+      React.createElement('div', { role: 'status', style: { flex: 1, minWidth: 0, fontSize: text.xs, color: palette.text } }, t('trust.druckAlsDatei')),
+      React.createElement('button', {
+        onClick: () => setDruckAlsDatei(false),
         style: { ...knopfStil(palette, 'neben'), flexShrink: 0 }
       }, t('common.close'))
     ),
@@ -1572,7 +1700,8 @@ const AppInner = ({ demo }) => {
           hatDokumente: (docs || []).length > 0,
           dokumente: docs,
           // Gruppe A D (11.11.2026): erst der Rundgang, dann die Karte — nie beide zugleich auf dem Bild.
-          installKarte: !tourOpen && ((klein) => React.createElement(React.Suspense, { fallback: null },
+          // Am Handy steht der Weg seit 28.11.2026 als Zeichen in der Kopfzeile (Variante D), nicht im Bild.
+          installKarte: !tourOpen && !isMobile && ((klein) => React.createElement(React.Suspense, { fallback: null },
             React.createElement(InstallHinweis, {
               palette, t, onNavigate: handleNavigate, installPrompt, klein,
               onPromptWeg: () => setInstallPrompt(null),
@@ -1680,10 +1809,8 @@ const AppInner = ({ demo }) => {
         // Bereichsfarbe) — ohne den Prop läge `bereichFillColor` im Dunkelmodus stumm daneben.
         view === 'sync' && React.createElement(BudgetSync, { palette, t, data: activeData, isDarkMode, onImport: (updated) => writeData(prev => ({ ...prev, finanzen: { ...prev.finanzen, ...updated } })) }),
         view === 'premium' && React.createElement(PremiumSubsidy, { key: datenModus, palette, t, data: activeData, onNavigate: handleNavigate, onUpdateData: updateData, schnellcheckZahlen: ipvUebergabe }),
-        view === 'praemien' && React.createElement(PraemienOrientierung, { palette, t, data: activeData, onNavigate: handleNavigate, onUpdateData: updateData }),
-        view === 'mietzins' && React.createElement(MietzinsOrientierung, { palette, t, data: activeData, onNavigate: handleNavigate, onUpdateData: updateData, isDarkMode }),
-        view === 'stundenlohn' && React.createElement(Stundenlohn, { palette, t, data: activeData, onUpdateData: updateData, onNavigate: handleNavigate }),
-        view === 'kvgwechsel' && React.createElement(KVGWechsel, { palette, t, data: activeData, onNavigate: handleNavigate }),
+        // Ansichten mit Standard-Angaben: ein Nachschlag in ANSICHTEN (oben), statt je einer Zeile.
+        standardAnsicht && React.createElement(standardAnsicht[0], standardProps(standardAnsicht[1])),
         // Design-Vorschau des Tresor-LockScreens (nur DEV; onUnlock ist ein Stub —
         // Passphrase „test1234" = Erfolg, sonst Fehler). Noch NICHT an secureStore verdrahtet.
         import.meta.env.DEV && view === 'lockpreview' && React.createElement(LockScreen, {
@@ -1692,66 +1819,18 @@ const AppInner = ({ demo }) => {
           onLegal: () => handleNavigate('legal'),
         }),
         view === 'umzug' && React.createElement(UmzugAblauf, { key: datenModus, palette, t, data: activeData, chapters, onNavigate: handleNavigate, datenModus }),
-        view === 'unfallkrankheit' && React.createElement(UnfallKrankheit, { palette, t, chapters, onNavigate: handleNavigate }),
-        view === 'neuerjob' && React.createElement(NeuerJob, { palette, t, chapters, onNavigate: handleNavigate }),
-        view === 'stelleverloren' && React.createElement(StelleVerloren, { palette, t, onNavigate: handleNavigate }),
-        view === 'kkerst' && React.createElement(KKErstAnmeldung, { palette, t, data: activeData, onNavigate: handleNavigate }),
-        view === 'pensionierung' && React.createElement(Pensionierung, { palette, t, data: activeData, onNavigate: handleNavigate }),
         (view === 'mahnung' || view === 'betreibung') && React.createElement(RechnungOffen, { key: view, palette, t, onNavigate: handleNavigate, stufe: view }),
-        view === 'selbstmahnen' && React.createElement(SelbstMahnen, { palette, t, onNavigate: handleNavigate }),
-        view === 'dienst' && React.createElement(Dienst, { palette, t, data: activeData, onNavigate: handleNavigate }),
-        view === 'digitaleordnung' && React.createElement(DigitaleOrdnung, { palette, t, onNavigate: handleNavigate }),
-        view === 'volljaehrig' && React.createElement(Volljaehrig, { palette, t, data: activeData, onNavigate: handleNavigate }),
-        view === 'lehre' && React.createElement(Lehre, { palette, t, data: activeData, onNavigate: handleNavigate }),
-        view === 'betreibungsauszug' && React.createElement(BetreibungsAuszug, { palette, t, data: activeData, onNavigate: handleNavigate }),
-        view === 'ausweis' && React.createElement(Ausweis, { palette, t, data: activeData, onNavigate: handleNavigate }),
-        view === 'wegzug' && React.createElement(Wegzug, { palette, t, data: activeData, onNavigate: handleNavigate }),
-        view === 'adoption' && React.createElement(Adoption, { palette, t, data: activeData, onNavigate: handleNavigate }),
-        view === 'zusammenziehen' && React.createElement(Zusammenziehen, { palette, t, data: activeData, chapters, onNavigate: handleNavigate }),
-        view === 'ergaenzungsleistungen' && React.createElement(Ergaenzungsleistungen, { palette, t, data: activeData, onNavigate: handleNavigate }),
-        view === 'vorsorgeauftrag' && React.createElement(Vorsorgeauftrag, { palette, t, lang, data: activeData, chapters, onNavigate: handleNavigate, onUpdateData: updateData }),
-        view === 'patientenverfuegung' && React.createElement(Patientenverfuegung, { palette, t, lang, data: activeData, onUpdateData: updateData, onNavigate: handleNavigate }),
-        view === 'bestattung' && React.createElement(Bestattung, { palette, t, lang, data: activeData, onUpdateData: updateData, onNavigate: handleNavigate }),
-        view === 'einbuergerung' && React.createElement(Einbuergerung, { palette, t, data: activeData, onNavigate: handleNavigate }),
-        view === 'zuzug' && React.createElement(ZuzugAusland, { palette, t, data: activeData, onNavigate: handleNavigate }),
-        view === 'quellensteuer' && React.createElement(Quellensteuer, { palette, t, data: activeData, onNavigate: handleNavigate }),
-        view === 'wohnunggekuendigt' && React.createElement(WohnungGekuendigt, { palette, t, data: activeData, onNavigate: handleNavigate }),
-        view === 'mietesteigt' && React.createElement(MieteSteigt, { palette, t, onNavigate: handleNavigate }),
-        view === 'selbstaendigkeit' && React.createElement(Selbstaendigkeit, { palette, t, onNavigate: handleNavigate }),
-        view === 'heirat' && React.createElement(Heirat, { palette, t, onNavigate: handleNavigate }),
-        view === 'kind' && React.createElement(KindBekommen, { palette, t, onNavigate: handleNavigate, kanton: activeData?.basis?.canton }),
-        view === 'trennung' && React.createElement(Trennung, { palette, t, onNavigate: handleNavigate, kanton: activeData?.basis?.canton }),
-        view === 'bewilligung' && React.createElement(BewilligungFristen, { palette, t, onNavigate: handleNavigate }),
-        view === 'fuehrerausweis' && React.createElement(Fuehrerausweis, { palette, t, onNavigate: handleNavigate }),
-        view === 'todesfall' && React.createElement(Todesfall, { palette, t, onNavigate: handleNavigate }),
-        view === 'iv' && React.createElement(IvVerfahren, { palette, t, onNavigate: handleNavigate }),
-        view === 'pflege' && React.createElement(PflegeAblauf, { palette, t, onNavigate: handleNavigate }),
-        view === 'vorsorge' && React.createElement(VorsorgeRechner, { palette, t, data: activeData, onNavigate: handleNavigate, onUpdateData: updateData }),
-        view === 'alv' && React.createElement(AlvRechner, { palette, t, data: activeData, onNavigate: handleNavigate }),
-        view === 'asyl' && React.createElement(AsylView, { palette, t, data: activeData, onNavigate: handleNavigate }),
-        view === 'flyer' && React.createElement(FlyerView, { palette, t, lang }),
-        // key: datenModus — wie beim Kalender: nach «Beispiel verlassen» keine Beispiel-Liste über die echte.
-        view === 'search' && React.createElement(SearchView, { palette, t, chapters, onNavigate: handleNavigate }),
-        view === 'eo' && React.createElement(EOrechner, { palette, t, data: activeData, onNavigate: handleNavigate }),
-        view === 'stipendien' && React.createElement(StipendienView, { palette, t, data: activeData, onNavigate: handleNavigate }),
-        // Seit 27.09.2026 eine Seite: Leistungs-Kompass und Anspruchs-Landkarte zusammen.
-        // Beide alten Adressen bleiben gültig und zeigen dasselbe.
-        view === 'anspruchcheck' && React.createElement(AnspruchCheck, { palette, t, data: activeData, onNavigate: handleNavigate }),
-        view === 'obstgarten' && React.createElement(Obstgarten, { palette, t, data: activeData, onNavigate: handleNavigate, isDarkMode }),
-        view === 'gepaeck' && React.createElement(Gepaeck, { palette, t, data: activeData, onNavigate: handleNavigate, isDarkMode, chapters }),
-        view === 'situationen' && React.createElement(Lebenssituationen, { palette, t, data: activeData, onNavigate: handleNavigate }),
-        view === 'cv' && React.createElement(CVGenerator, { palette, t, data: activeData, onNavigate: handleNavigate }),
-        // chapters/onSelectChapter/isMobile seit 21.09.: der Lebensbaum steht jetzt
-        // hier statt auf dem Dashboard und braucht die Kapitel für seine Äste.
-        view === 'sozialhilfe' && React.createElement(SozialhilfeView, { palette, t, data: activeData, onNavigate: handleNavigate }),
-        view === 'direktlinks' && React.createElement(DirektLinks, { palette, t, data: activeData }),
+        // key: datenModus bei Anspruch-Check, «Was steht mir zu?» und KVG-Leistungen: wer Beispiel oder Probe auf der
+        // Seite verlässt, sähe sonst weiter den vorläufigen Stand, und der nächste Tipp schriebe ihn in den echten.
+        view === 'anspruchcheck' && React.createElement(AnspruchCheck, { key: datenModus, palette, t, data: activeData, onNavigate: handleNavigate }),
+        view === 'situationen' && React.createElement(Lebenssituationen, { key: datenModus, palette, t, data: activeData, onNavigate: handleNavigate }),
         // ③ Übernehmen: im Beispiel schreibt nichts (wie updateData), in der Probe nur in den Probe-Stand.
         ['impfausweis', 'karteikarten', 'blister', 'fieber'].includes(view) && React.createElement(NotfallFach, { fach: view, palette, t, lang, data: activeData, onUpdateData: updateData }),
-        view === 'kvg' && React.createElement(KVGLeistungen, { palette, t, data: activeData, onUpdateData: updateData, initialTab: kvgInitialTab, onNavigate: handleNavigate, onUebernehmen: demoMode ? undefined : (id) => writeData(prev => uebernehmen(prev, id, inDays(0), Date.now())) }),
+        // «Wer übernimmt, wenn ich ausfalle?» (Entscheid Stebler Studios 21.12.2026, Variante A): fünfte Notfall-Unterlage, kein Fach.
+        view === 'vertretung' && React.createElement(Vertretungsblatt, { palette, t, data: activeData, onUpdateData: updateData, onNavigate: handleNavigate }),
+        view === 'kvg' && React.createElement(KVGLeistungen, { key: datenModus, palette, t, data: activeData, onUpdateData: updateData, initialTab: kvgInitialTab, onNavigate: handleNavigate, onUebernehmen: demoMode ? undefined : (id) => writeData(prev => uebernehmen(prev, id, inDays(0), Date.now())) }),
         view === 'drucken' && React.createElement(UnterlagenDrucken, { palette, t, data: activeData, chapters, documents: docs, onNavigate: handleNavigate, wahl, onWahl: waehle }),
         view === 'briefe' && React.createElement(BriefGenerator, { palette, t, data: activeData, onNavigate: handleNavigate, initialTemplate: briefInitialTemplate, initialAngaben: briefInitialAngaben }),
-        view === 'notfallkarte' && React.createElement(NotfallVorlesekarte, { palette, t, data: activeData, chapters, onNavigate: handleNavigate }),
-        view === 'notfallpass' && React.createElement(NotfallpassBlatt, { palette, t, data: activeData, chapters, onNavigate: handleNavigate }),
         view === 'export' && React.createElement(ZipExport, { palette, t, lang, data: activeData, documents: docs, demoMode }),
         // key: datenModus — sonst hielte der Kalender nach «Beispiel verlassen» die Beispiel-Liste
         // und schriebe sie über die echten Erinnerungen (wie der Schuldenmanager, 27.09.2026).

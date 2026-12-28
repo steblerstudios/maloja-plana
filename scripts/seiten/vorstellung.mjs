@@ -22,7 +22,7 @@ import { BRILLEN, KARTE_MASS } from './kantonsatlas.mjs';
 // Brillen aus kantonsatlas.mjs, damit Name und Frage hier und dort dieselben sind.
 const ATLAS_KARTEN = new Set(BRILLEN.flatMap((b) => b.karten)).size;
 // Zahlen im Fliesstext ausgeschrieben wie «sieben Kapitel» (Copy-Prüfung 09.11.2026). Ändert sich die Zahl, hier ergänzen.
-const ATLAS_KARTEN_WORT = { 10: 'zehn', 11: 'elf', 12: 'zwölf' }[ATLAS_KARTEN];
+const ATLAS_KARTEN_WORT = { 10: 'zehn', 11: 'elf', 12: 'zwölf', 13: 'dreizehn', 14: 'vierzehn', 15: 'fünfzehn', 16: 'sechzehn', 17: 'siebzehn', 18: 'achtzehn' }[ATLAS_KARTEN];
 if (!ATLAS_KARTEN_WORT) throw new Error(`vorstellung.mjs: ${ATLAS_KARTEN} Atlas-Karten, Wort fehlt`);
 
 // Warteliste (Entscheid Stebler Studios 09.11.2026, Plan «Sichtbarkeit», Weg 1): nur ein Mail-Entwurf.
@@ -109,10 +109,13 @@ const THEMEN = [
     ['/krankenkasse/', 'Warum die Krankenkasse so viel kostet', 'Gemeinsamer Topf, Franchise und Prämie — Schritt für Schritt.'],
     ['/ergaenzungsleistungen/', 'Ergänzungsleistungen', 'Wann EL in Frage kommen und warum sie keine Sozialhilfe sind.'],
     ['/ahv-pensionierung/', 'AHV und Pensionierung', 'Drei Säulen, Beitragslücken, Vorbezug und Aufschub.'],
+    ['/drei-saeulen/', 'Die drei Säulen', 'Pensionskasse und Säule 3a: was mit dem Geld geschieht und was Sie selbst tun müssen.'],
   ] },
   { k: 2, x: '75.9%', y: '84.9%', berichte: [   // Finanzen · (1215 | 609)
     ['/steuern/', 'Steuern', 'Warum derselbe Lohn je nach Wohnort anders besteuert wird.'],
     ['/sozialhilfe/', 'Sozialhilfe', 'Wer entscheidet und woraus sie sich zusammensetzt.'],
+    // 06.12.2026; der Satz steht so in der Beschreibung der Seite (seiten-inhalt.mjs), gekürzt.
+    ['/schulden/', 'Schulden und Betreibung', 'Was eine Mahnung bedeutet, was ein Zahlungsbefehl ist und welche Frist zählt.'],
   ] },
 ];
 
@@ -1040,6 +1043,7 @@ ${json}
         <a href="#weg">Kapitel</a>
         <a href="#situationen">Situationen</a>
         <a href="#atlas">Kantone</a>
+        <a href="#politik">Politik</a>
         <a href="#holen">App holen</a>
         <a href="/app/">Öffnen</a>
       </nav>
@@ -1055,6 +1059,7 @@ ${json}
         <a href="#weg">Kapitel</a>
         <a href="#situationen">Situationen</a>
         <a href="#atlas">Kantone</a>
+        <a href="#politik">Politik</a>
         <a href="#holen">App holen</a>
         <a href="/app/">Öffnen</a>
       </div>
@@ -1211,7 +1216,7 @@ ${SITUATIONEN.map(([, text], i) => `        <div class="tafel t${i + 1}"><p clas
     <section id="atlas" aria-labelledby="t-atlas">
       <p class="augenbraue">Kantonsatlas</p>
       <h2 id="t-atlas">Die Kantone auf der Karte.</h2>
-      <p class="unterzeile">Prämie, Steuern, Miete, Familie, Arbeit und Unterstützung: ${ATLAS_KARTEN_WORT} Karten der 26 Kantone aus öffentlichen Statistiken, frei zugänglich und ohne Rangliste. Welche Karten wichtig sind, hängt von der Frage ab. Vier Beispiele:</p>
+      <p class="unterzeile">Prämie, Steuern, Miete, Familie, Arbeit, Unterstützung, Betreibungen und Gesundheit: ${ATLAS_KARTEN_WORT} Karten der 26 Kantone aus öffentlichen Statistiken, frei zugänglich und ohne Rangliste. Welche Karten wichtig sind, hängt von der Frage ab. Vier Beispiele:</p>
       <figure class="atlas-bild">
         <a href="/kantonsatlas/#karte-praemie"><img src="/kantonsatlas/karte-praemie.svg" width="${KARTE_MASS.w}" height="${KARTE_MASS.h}" loading="lazy" decoding="async" alt="Karte der 26 Kantone: mittlere Monatsprämie für Erwachsene 2027, in vier Stufen von tief bis hoch. Zur Karte im Kantonsatlas, mit den Werten jedes Kantons."></a>
         <figcaption>Ein Beispiel: die mittlere Monatsprämie 2027. Werte und Quelle stehen im Kantonsatlas.</figcaption>
@@ -1221,6 +1226,20 @@ ${BRILLEN.map((b) => `        <li><h3>${esc(b.name)}</h3><p>${esc(b.frage)}</p><
       </ul>
       <div class="wege"><a class="knopf zweit" href="/kantonsatlas/">Alle ${ATLAS_KARTEN_WORT} Karten ansehen</a></div>
       <p class="atlas-hinweis">Die Karten zeigen Durchschnitte je Kanton, nicht Ihre eigene Lage. Was davon für Sie gilt, zeigt die App Schritt für Schritt, mit Ihren Angaben, auf Ihrem Gerät.</p>
+    </section>
+
+    <!-- ═══ Politik erklärt: die Kugelbahn (Entscheid Stebler Studios 30.11.2026, «Eigener Abschnitt»).
+         Gebaut wie der Atlas: ein Bild als eigene Datei, lädt erst beim Hinscrollen, Mass am Bild. ═══ -->
+    <section id="politik" aria-labelledby="t-politik">
+      <p class="augenbraue">Politik erklärt</p>
+      <h2 id="t-politik">Wie die Schweiz entscheidet.</h2>
+      <p class="unterzeile">Eine kleine Kugelbahn zeigt, welchen Weg ein Vorschlag nimmt: vom Bundesrat durch beide Räte, vielleicht zur Abstimmung, bis er gilt. Dazu Bund, Kantone und Gemeinden, das doppelte Mehr und warum der Kanton bei Wahlen zählt.</p>
+      <figure class="atlas-bild">
+        <a href="/politsystem/bewegt/weg/"><img src="/politsystem/kugelbahn.svg" width="760" height="600" loading="lazy" decoding="async" alt="Eine Kugelbahn mit fünf Türmen für Bundesrat, Nationalrat, Ständerat, Referendum und Urne. Zum bewegten Bild «Der Weg einer Vorlage»."></a>
+        <figcaption>Ein Standbild. Im bewegten Bild wählen Sie einen Fall, und die goldene Kugel rollt los.</figcaption>
+      </figure>
+      <div class="wege"><a class="knopf zweit" href="/politsystem/bewegt/">Sechs Bilder zum Ausprobieren</a> <a class="knopf zweit" href="/politsystem/">In sieben Fragen lesen</a></div>
+      <p class="atlas-hinweis">Orientierung, keine Rechtsberatung. Die Regeln mit Quellen stehen auf der Seite <a href="/politsystem/">«Wie die Schweiz entscheidet»</a>.</p>
     </section>
 
     <!-- ═══ Holen ═══ -->
@@ -1324,7 +1343,7 @@ ${GERAETE.map((g, i) => `            <label for="g${i + 1}" style="--x:${g.x}; -
       <div class="fuss-spalten">
         <div class="fuss-marke">
           <a class="marke" href="#inhalt" aria-label="Maloja Plana, nach oben">${MARKE}Maloja&nbsp;Plana</a>
-          <p>Ein Schweizer Lebensordner. Ein Projekt von Stebler Studios, Basel.</p>
+          <p>Ein Schweizer Lebensordner.</p>
           <p><a href="mailto:info@malojaplana.ch">info@malojaplana.ch</a></p>
         </div>
         <nav aria-labelledby="f-entdecken">
@@ -1341,6 +1360,12 @@ ${GERAETE.map((g, i) => `            <label for="g${i + 1}" style="--x:${g.x}; -
             <li><a href="/ergaenzungsleistungen/">Ergänzungsleistungen</a></li>
             <li><a href="/arbeitslosigkeit/">Arbeitslosigkeit</a></li>
             <li><a href="/ahv-pensionierung/">AHV und Pensionierung</a></li>
+            <li><a href="/politsystem/">Wie die Schweiz entscheidet</a></li>
+            <li><a href="/politsystem/bewegt/">Wie die Schweiz entscheidet: zum Ausprobieren</a></li>
+            <li><a href="/familie/">Kinder und Geld</a></li>
+            <li><a href="/schulden/">Schulden und Betreibung</a></li>
+            <li><a href="/drei-saeulen/">Die drei Säulen</a></li>
+            <li><a href="/krank-oder-verunfallt/">Krank oder verunfallt</a></li>
           </ul>
         </nav>
         <nav aria-labelledby="f-recht">
@@ -1358,6 +1383,8 @@ ${GERAETE.map((g, i) => `            <label for="g${i + 1}" style="--x:${g.x}; -
         <p>Die Bilder der Reise sind KI-gemalt, eine freie Darstellung des Malojapasses.</p>
         <p>Diese Seite gibt es auf Deutsch. Die App lässt sich auch auf Englisch, Französisch, Italienisch und Rätoromanisch (noch provisorisch) einstellen.</p>
         <p>Orientierungshilfe auf Basis öffentlicher Informationen — keine Rechts- oder Finanzberatung. Massgebend ist die zuständige Stelle.</p>
+        <!-- Absender als letzte Zeile, gleich in allen Produkten (Studio-Standard, Entscheid 29.11.2026). -->
+        <p class="absender">Ein unabhängiges Angebot von Stebler Studios</p>
       </div>
     </div>
   </footer>

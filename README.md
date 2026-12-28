@@ -2,7 +2,7 @@
 
 **Dein ruhiger Überblick über das Leben in der Schweiz — privat, offline-fähig, kostenlos.**
 
-![Version](https://img.shields.io/badge/version-0.1.0--beta-7E9F8C)
+![Version](https://img.shields.io/badge/version-0.1.49--beta-7E9F8C)
 ![License](https://img.shields.io/badge/license-AGPL--3.0-C4A870)
 
 Maloja Plana hilft Menschen in der Schweiz, zu verstehen, was ihnen zusteht und was als
@@ -45,7 +45,7 @@ Vorsorge- und Mindestlohn-Rechner, Dokumentenablage und eine offline scannbare N
 
 ## Technik
 
-- **React 18 + Vite**, ohne Runtime-Abhängigkeiten (bewusst schlank).
+- **React 18 + Vite**, bewusst schlank: nur drei Laufzeit-Abhängigkeiten (`react`, `react-dom`, `three` für den 3D-Baum).
 - **100 % client-seitig** — localStorage + IndexedDB, kein Backend.
 - **Strikte Content-Security-Policy** (`script-src 'self'`) — keine externen Requests, keine Cookies.
 - **Lokal gehostete Schriften** (Lexend für den Text, Hanken Grotesk für die Wortmarke).
@@ -70,7 +70,7 @@ npx vitest run   # Tests
 
 ## Status
 
-**0.1.0-beta** — live und in ruhiger, aktiver Weiterentwicklung. Bewusst **ohne Backend, ohne
+**0.1.49-beta** — live und in ruhiger, aktiver Weiterentwicklung. Bewusst **ohne Backend, ohne
 Konten, ohne Cloud** — und das bleibt so.
 
 ---

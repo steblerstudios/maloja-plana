@@ -8,3 +8,5 @@ export * from './karteikarten.jsx';
 export * from './wochenblister.jsx';
 export * from './fiebertagebuch.jsx';
 export * from './fach.jsx';
+export * from './vertretung.js';
+export * from './vertretungsblatt.jsx';

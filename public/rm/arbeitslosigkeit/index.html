@@ -88,7 +88,7 @@
             "name": "Survegn jau pajaments per di, sche jau hai disdì sez?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Gea, ma per il solit pir suenter ina suspensiun: tgi che disdi senza garanzia d’ina nova plazza na survegn durant in tschert temp nagin pajament per di. Quai vala per regla sco culpa greva, il stgalim il pli aut, cun 31 fin 60 dis da suspensiun. Excepziun fa tgi che na pudeva betg raschunaivlamain restar en la plazza (art. 30 LACI, art. 44 e 45 OACI). Laschai Vus cussegliar ordavant."
+              "text": "Gea, ma per il solit pir suenter ina suspensiun: tgi che disdi senza garanzia d’ina nova plazza na survegn durant in tschert temp nagin pajament per di. Quai vala per regla sco culpa greva, il stgalim il pli aut, cun 31 fin 60 dis da suspensiun. Excepziun fa tgi che na pudeva betg raschunaivlamain restar en la plazza (art. 30 LACI, art. 44 e 45 OACI). Laschai As cussegliar ordavant."
             }
           },
           {
@@ -96,7 +96,7 @@
             "name": "Poss jau m’annunziar gia avant la fin da la plazza?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Gea, e quai è raschunaivel. Il pli tard stuais Vus s’annunziar l’emprim di, per il qual Vus pretendais pajaments per di (art. 17 LACI). Sforzs da tschertgar lavur vegnan pretendids gia per il temp dal termin da disdetga."
+              "text": "Gea, e quai è raschunaivel. Il pli tard stuais Vus s’annunziar l’emprim di, per il qual Vus pretendais pajaments per di (art. 17 LACI). Sforzs da tschertgar lavur vegnan pretendids gia per il temp dal termin da disditga."
             }
           },
           {
@@ -199,6 +199,23 @@
     footer .sprachen{ margin-top:16px }
     footer .sprachen a{ text-decoration:underline }
     footer .sprachen span[aria-current]{ color:var(--text); font-weight:600 }
+    /* Kopf und Fuss nach dem Studio-Standard (stebler-studios/marke/fuss-standard.md, 29.11.2026). */
+    /* Zum Inhalt springen (wie Vorstellungsseite und App, .mp-skip-link): erst beim Fokus sichtbar. */
+    .sprung{ position:absolute; z-index:20; left:16px; top:-80px; padding:10px 16px; border-radius:10px;
+      background:var(--flaeche); color:var(--text); font-weight:600; border:2px solid var(--sand-tief) }
+    .sprung:focus{ top:12px }
+    main:focus{ outline:none }
+    /* Sprache im Kopf: rechts neben der Marke, am Handy darunter. Leise, gleiche Tippfläche wie die Brotkrume. */
+    .kopfzeile{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0 16px }
+    nav.sprachwahl{ font-size:13px; color:var(--leise) }
+    nav.sprachwahl a{ color:var(--leise); padding:12px 2px }
+    nav.sprachwahl span[aria-current]{ color:var(--text); font-weight:600 }
+    /* Fuss: Hilfe am deutlichsten, Pflichtangaben als Liste, Absender zuletzt. */
+    footer .fuss-hilfe{ font-size:15px; color:var(--text) }
+    footer .fuss-hilfe a{ color:var(--text) }
+    footer ul.fuss-recht{ list-style:none; margin:8px 0 0; padding:0 }
+    footer ul.fuss-recht li{ margin-bottom:0 }
+    footer .absender{ margin-top:16px }
     /* Nur sichtbar, solange eine Sprache nicht gegengelesen ist. Ruhig, aber
        nicht übersehbar: wer hier liest, soll wissen, woran er ist. Hinweisstreifen: 6 px (kleinste Rolle). */
     .entwurf{ border:1px solid var(--sand); border-radius:6px; padding:12px 16px;
@@ -208,20 +225,26 @@
     /* Kantonsliste auf der Hauptseite: zweispaltig, solange Platz ist (24 Einträge). */
     ul.kantone{ columns:2; column-gap:32px }
     ul.kantone li{ break-inside:avoid }
+    /* Eigenständige Linkliste: 44 px Zielhöhe (a11y-Prüfung 29.11.2026, Hauptseite und Kantonsatlas). */
+    ul.kantone a{ display:inline-flex; align-items:center; min-height:44px }
     @media (max-width:600px){ h1{ font-size:28px } .vorspann{ font-size:16px } h2{ font-size:19px; margin-top:32px }
       .karte{ padding:24px } ul.kantone{ columns:1 } }
   </style>
 </head>
 <body>
+  <a class="sprung" href="#inhalt">Siglir al cuntegn</a>
   <div class="rahmen">
     <header>
-      <a class="marke" href="/"><svg viewBox="0 0 500 540" aria-hidden="true"><path d="M 0 190 C 0 169 7 152 22 138 L 89 78 C 102 66 119 65 131 78 C 177 122 206 136 270 153 C 299 163 321 172 302 193 C 284 208 228 224 182 242 C 128 264 92 294 92 330 L 92 467 C 92 529 0 529 0 468 Z" fill="currentColor"/><path d="M 176 92 L 265 7 C 278 -4 294 -3 307 10 L 392 110 C 405 101 421 96 434 110 L 479 154 C 493 168 500 186 500 205 L 500 280 C 455 234 433 196 379 175 C 335 157 282 143 240 127 C 216 118 194 105 176 92 Z" fill="currentColor"/><path d="M 200 331 C 200 286 269 248 322 242 C 410 230 500 278 500 349 C 500 414 431 467 328 467 L 328 375 C 328 345 275 312 275 351 L 275 529 C 275 562 200 563 200 517 Z" fill="currentColor"/></svg>Maloja&nbsp;Plana</a>
+      <div class="kopfzeile">
+        <a class="marke" href="/"><svg viewBox="0 0 500 540" aria-hidden="true"><path d="M 0 190 C 0 169 7 152 22 138 L 89 78 C 102 66 119 65 131 78 C 177 122 206 136 270 153 C 299 163 321 172 302 193 C 284 208 228 224 182 242 C 128 264 92 294 92 330 L 92 467 C 92 529 0 529 0 468 Z" fill="currentColor"/><path d="M 176 92 L 265 7 C 278 -4 294 -3 307 10 L 392 110 C 405 101 421 96 434 110 L 479 154 C 493 168 500 186 500 205 L 500 280 C 455 234 433 196 379 175 C 335 157 282 143 240 127 C 216 118 194 105 176 92 Z" fill="currentColor"/><path d="M 200 331 C 200 286 269 248 322 242 C 410 230 500 278 500 349 C 500 414 431 467 328 467 L 328 375 C 328 345 275 312 275 351 L 275 529 C 275 562 200 563 200 517 Z" fill="currentColor"/></svg>Maloja&nbsp;Plana</a>
+        <nav class="sprachwahl" aria-label="Lingua"><a href="/arbeitslosigkeit/" hreflang="de" lang="de">Deutsch</a> · <a href="/fr/arbeitslosigkeit/" hreflang="fr" lang="fr">Français</a> · <a href="/it/arbeitslosigkeit/" hreflang="it" lang="it">Italiano</a> · <a href="/en/arbeitslosigkeit/" hreflang="en" lang="en">English</a> · <span aria-current="true">Rumantsch</span></nav>
+      </div>
       <nav class="krume" aria-label="Vus essas qua">
         <a href="/">Entrada</a> › Dischoccupaziun
       </nav>
     </header>
 
-    <main>
+    <main id="inhalt" tabindex="-1">
       <p class="entwurf" role="note">Questa translaziun n’è anc betg vegnida legida d’ina persuna. Decisiv è il text tudestg.</p>
       <h1>Dischoccupà: tge che l’assicuranza paja</h1>
       <p class="vorspann">L’assicuranza cunter la dischoccupaziun (AD) è obligatorica per emploiadas ed emploiads: tgi che lavura paja contribuziuns sin la paja, e tgi che perda la plazza survegn sut tschertas premissas in pajament per di che remplazza ina part da la paja. Ella è reglada en la lescha davart l’assicuranza cunter la dischoccupaziun (LACI) e vala en tut la Svizra en il medem moda. Ils chantuns mainan ils centers regiunals d’intermediaziun da lavur (RAV).</p>
@@ -230,22 +253,22 @@
         <h2>Tgi che ha dretg sin pajaments per di</h2>
         <p>Dretg sin indemnisaziun da dischoccupaziun ha tranter auter tgi ch’è dischoccupà dal tuttafatg u per part, ha ina perdita da lavur imputabla, abita en Svizra, n’ha anc betg cuntanschì la vegliadetgna da referenza e na retschaiva nagina renta da vegliadetgna da l’AVS, ha avunda temp da contribuziun u è liberà da quel, è abel d’intermediar e satisfa a las prescripziuns da controlla (art. 8 LACI). Tgi che anticipescha la renta da l’AVS perda perquai il dretg.</p>
         <p>Temp da contribuziun vul dir: en in tschert temp avant la dischoccupaziun avais Vus lavurà avunda ditg sco emploiada u emploià e pajà contribuziuns (art. 13 LACI). Tgi che n’era betg emploià en quest temp pervia da scolaziun, malsogna, accident u maternitad, u tgi che sto tschertgar ina plazza suenter ina separaziun, in divorzi u la mort dal consort u da la consorta, era en partenadi registrà, po esser liberà dal temp da contribuziun (art. 14 LACI).</p>
-        <p>Persunas cun activitad da gudogn independenta n’èn betg assicuradas cunter la dischoccupaziun per lur activitad independenta; activitad independenta na quinta betg sco temp da contribuziun. Senza pass svizzer fa part da l’abilitad d’intermediar che Vus dastgais lavurar en Svizra (art. 15 LACI). Laschai Vus cussegliar tar dumondas davart la permissiun.</p>
+        <p>Persunas cun activitad da gudogn independenta n’èn betg assicuradas cunter la dischoccupaziun per lur activitad independenta; activitad independenta na quinta betg sco temp da contribuziun. Senza pass svizzer fa part da l’abilitad d’intermediar che Vus dastgais lavurar en Svizra (art. 15 LACI). Laschai As cussegliar tar dumondas davart la permissiun.</p>
 
         <h2>S’annunziar tar il RAV, e baud</h2>
-        <p>Pajaments per di datti il pli baud a partir dal di da l’annunzia, betg retroactivamain. S’annunziai perquai il pli tard l’emprim di, per il qual Vus pretendais pajaments per di, tar il RAV cumpetent, online sur arbeit.swiss u persunalmain (art. 10 e 17 LACI).</p>
-        <p>Gia durant il termin da disdetga stuais Vus tschertgar ina nova plazza e documentar Voss sforzs. Sch’els mancan u na tanschan betg, datti dis da suspensiun, quai vul dir dis senza pajament per di (art. 17 e 30 LACI).</p>
+        <p>Pajaments per di datti il pli baud a partir dal di da l’annunzia, betg retroactivamain. As annunziai perquai il pli tard l’emprim di, per il qual Vus pretendais pajaments per di, tar il RAV cumpetent, online sur arbeit.swiss u persunalmain (art. 10 e 17 LACI).</p>
+        <p>Gia durant il termin da disditga stuais Vus tschertgar ina nova plazza e documentar Voss sforzs. Sch’els mancan u na tanschan betg, datti dis da suspensiun, quai vul dir dis senza pajament per di (art. 17 e 30 LACI).</p>
         <p>Suenter l’annunzia cumenza il pajament per di per regla pir suenter in pèr dis da spetga; quants dependa da l’entrada da fin qua e d’obligaziuns da mantegniment envers uffants. Per persunas liberadas dal temp da contribuziun po valair in temp da spetga spezial (art. 18 LACI).</p>
 
         <h2>Il pajament per di remplazza ina part da la paja</h2>
         <p>Il pajament per di sa drizza tenor il <strong>gudogn assicurà</strong>, quai vul dir la paja da fin qua fin ad in maximum legal (art. 23 LACI). Pajada vegn ina part da quel; la part è pli auta, sche Vus avais obligaziuns da mantegniment envers uffants, avevas ina paja bassa u retschavais ina renta da l’AI a partir d’in tschert grad d’invaliditad (art. 22 LACI).</p>
-        <p>Quants pajaments per di ch’i dat il pli, dependa dal temp da contribuziun e da la vegliadetgna; els vegnan pajads entaifer in termin da basa (art. 9 e 27 LACI). Nus na numnain qua intenziunadamain ni las quotas ni ils dumbers maximals. Vossa cassa da dischoccupaziun als calcula en moda obligatorica.</p>
-        <p>Sco da la paja vegnan deducidas era dal pajament per di contribuziuns, per exempel per l’AVS (art. 22a LACI). El è entrada da substituziun e vegn taglià sco la paja (art. 23 lit. a LIFD).</p>
+        <p>Quants pajaments per di ch’i dat il pli, dependa dal temp da contribuziun e da la vegliadetgna; els vegnan pajads entaifer in termin da basa (art. 9 e 27 LACI). Nus na numnain qua intenziunadamain ni las quotas ni ils dumbers maximals. Vossa cassa da dischoccupaziun als calcula en moda lianta.</p>
+        <p>Sco da la paja vegnan deducidas era dal pajament per di contribuziuns, per exempel per l’AVS (art. 22a LACI). El è entrada da substituziun e vegn taxà sco la paja (art. 23 lit. a LIFD).</p>
 
         <h2>Gudogn intermediar e lavur supportabla</h2>
         <p>Sche Vus gudagnais insatge durant la dischoccupaziun, vala quai sco gudogn intermediar. Sch’el è pli bass che Voss gudogn assicurà, cumpensescha la cassa da dischoccupaziun ina part da la differenza; ensemen survegnis Vus uschia per il solit dapli ch’il pajament per di sulet. Sco paja quinta almain quai ch’è usità al lieu per questa lavur (art. 24 LACI).</p>
         <p>Per princip stuais Vus acceptar mintga lavur supportabla. Betg supportabla è ina plazza per exempel, sch’ella na correspunda betg a las cundiziuns usitadas dal lieu e da la professiun, n’è betg adequata a Vossa vegliadetgna, a Vossas relaziuns persunalas u a Vossa sanadad, u pretenda in viadi da lavur fitg lung (art. 16 LACI).</p>
-        <p>Tgi che refusa ina plazza supportabla u disdi sez la plazza senza motiv impurtant, vegn suspendì: tenor la culpa na datti durant in tschert temp nagin pajament per di (art. 30 LACI). Laschai Vus cussegliar avant che disdir sez.</p>
+        <p>Tgi che refusa ina plazza supportabla u disdi sez la plazza senza motiv impurtant, vegn suspendì: tenor la culpa na datti durant in tschert temp nagin pajament per di (art. 30 LACI). Laschai As cussegliar avant che disdir sez.</p>
 
         <h2>Cura ch’ils pajaments per di èn consumads</h2>
         <p>Exclus è tgi ch’ha retratg tut ils pajaments per di u il termin da basa dal qual è scadì, senza ch’in nov possia vegnir avert. L’intermediaziun publica da lavur resta averta e gratuita (art. 26 e 27 LSE). Tgi che rimna puspè avunda temp da contribuziun po acquistar in nov dretg (art. 9 e 13 LACI).</p>
@@ -254,10 +277,10 @@
 
       <h2>Dumondas frequentas</h2>
         <h3>Survegn jau pajaments per di, sche jau hai disdì sez?</h3>
-        <p>Gea, ma per il solit pir suenter ina suspensiun: tgi che disdi senza garanzia d’ina nova plazza na survegn durant in tschert temp nagin pajament per di. Quai vala per regla sco culpa greva, il stgalim il pli aut, cun 31 fin 60 dis da suspensiun. Excepziun fa tgi che na pudeva betg raschunaivlamain restar en la plazza (art. 30 LACI, art. 44 e 45 OACI). Laschai Vus cussegliar ordavant.</p>
+        <p>Gea, ma per il solit pir suenter ina suspensiun: tgi che disdi senza garanzia d’ina nova plazza na survegn durant in tschert temp nagin pajament per di. Quai vala per regla sco culpa greva, il stgalim il pli aut, cun 31 fin 60 dis da suspensiun. Excepziun fa tgi che na pudeva betg raschunaivlamain restar en la plazza (art. 30 LACI, art. 44 e 45 OACI). Laschai As cussegliar ordavant.</p>
 
         <h3>Poss jau m’annunziar gia avant la fin da la plazza?</h3>
-        <p>Gea, e quai è raschunaivel. Il pli tard stuais Vus s’annunziar l’emprim di, per il qual Vus pretendais pajaments per di (art. 17 LACI). Sforzs da tschertgar lavur vegnan pretendids gia per il temp dal termin da disdetga.</p>
+        <p>Gea, e quai è raschunaivel. Il pli tard stuais Vus s’annunziar l’emprim di, per il qual Vus pretendais pajaments per di (art. 17 LACI). Sforzs da tschertgar lavur vegnan pretendids gia per il temp dal termin da disditga.</p>
 
         <h3>Sun jau assicurà cunter accidents durant la dischoccupaziun?</h3>
         <p>Gea, uschè ditg che Vus retschavais pajaments per di, essas Vus assicurà cunter accidents tras l’assicuranza cunter la dischoccupaziun (art. 1a LAA). Suenter finescha questa cuvrida suenter ina curta cuvrida supplementara. Communitgai a la cassa da malsauns ch’ella stoppia puspè cuvrir accidents; ella paja lura sco tar malsogna, cun franchisa e part da custs.</p>
@@ -270,8 +293,8 @@
 
 
       <div class="karte">
-        <p><strong>Maloja Plana calculescha quai per Vossa situaziun.</strong></p>
-        <p>In classeur da vita svizzer — taglias, reducziun da premi, agid social, salari minimal, prevenziun e carta d’urgenza en in lieu. Tut las indicaziuns restan sin Voss apparat: nagin conto, nagina transmissiun ad in server, nagin traçar. Gratuit e da funtauna averta.</p>
+        <p><strong>Cun Vossas indicaziuns sa lascha quai calcular en l’applicaziun.</strong></p>
+        <p>In classeur da vita svizzer — taglias, reducziun da premi, agid social, salari minimal, prevenziun e carta d’urgenza en in lieu. Tut las indicaziuns restan sin Voss apparat: nagin conto, nagina transmissiun ad in server, nagin tracking. Gratuit e da funtauna averta.</p>
         <p>L’applicaziun è actualmain en ina <strong>beta serrada</strong> e dovra in code d’access. <strong>Senza code sa laschar guardar in exempel</strong> — cun datas inventadas, i na vegn memorisà nagut.</p>
         <p><a class="knopf" href="/app/?beispiel#/alv">Guardar l’exempel — senza code d’access</a></p>
       </div>
@@ -279,6 +302,8 @@
       <h2>Funtaunas e calculaturs</h2>
       <ul>
           <li><a href="https://www.arbeit.swiss/de" rel="noopener">arbeit.swiss, assicuranza cunter la dischoccupaziun e intermediaziun publica da lavur</a> <span class="leise">(disponibel mo per tudestg)</span></li>
+          <li><a href="https://www.fedlex.admin.ch/eli/cc/1982/2184_2184_2184/de" rel="noopener">AVIG, Arbeitslosenversicherungsgesetz (CS 837.0)</a> <span class="leise">(disponibel mo per tudestg)</span></li>
+          <li><a href="https://www.fedlex.admin.ch/eli/cc/1983/1205_1205_1205/de" rel="noopener">AVIV, Arbeitslosenversicherungsverordnung (CS 837.02)</a> <span class="leise">(disponibel mo per tudestg)</span></li>
       </ul>
       <p class="leise">Maloja Plana n’ha nagina relaziun cun quests posts. Il link na munta ni collavuraziun ni approvaziun. Betg tuts èn autoritads — la SKOS per exempel è ina associaziun professiunala, sias directivas èn recumandaziuns.</p>
 
@@ -292,24 +317,28 @@
           <li><a href="/rm/steuern/">Taglias</a></li>
           <li><a href="/rm/ergaenzungsleistungen/">Prestaziuns cumplementaras</a></li>
           <li><a href="/rm/ahv-pensionierung/">AVS e pensiun</a></li>
+          <li><a href="/rm/drei-saeulen/">Las trais pitgas</a></li>
+          <li><a href="/rm/krank-oder-verunfallt/">Malsaun u accidentà</a></li>
+          <li><a href="/rm/schulden/">Debits e scussiun</a></li>
+          <li><a href="/rm/familie/">Uffants e daners</a></li>
           <li><a href="/rm/rechtliches/">Impressum, protecziun da datas e exclusiun da responsabladad</a></li>
       </ul>
     </main>
 
     <footer>
-      <p>Maloja Plana è in project da Stebler Studios, Basilea ·
-      <a href="mailto:info@malojaplana.ch">info@malojaplana.ch</a></p>
-      <p>Da funtauna averta sut
-      <a href="https://www.gnu.org/licenses/agpl-3.0.html" rel="noopener">AGPL-3.0</a> ·
-      <a href="https://github.com/steblerstudios/maloja-plana" rel="noopener">Code da funtauna sin GitHub</a></p>
-      <p><a href="/rm/rechtliches/">Impressum, protecziun da datas e exclusiun da responsabladad</a> —
-      legibel senza code d’access.</p>
-      <!-- Melde-Weg VOR dem Beta-Gate. Die Adresse steht schon oben als Kontakt; hier
-           mit Betreff, damit eine Meldung im Postfach als solche erkennbar ist und nicht
-           zwischen allgemeinen Anfragen untergeht. Kein Formular: das waere ein
-           Datenabfluss und widerspricht local-first / CSP self-only. -->
-      <p><a href="mailto:info@malojaplana.ch?subject=Maloja%20Plana%3A%20Annunziar%20in%20problem">Annunziar in problem</a></p>
+      <!-- Melde-Weg VOR dem Beta-Gate: die Adresse sichtbar als Text, dazu der Link mit Betreff,
+           damit eine Meldung im Postfach als solche erkennbar ist und nicht zwischen allgemeinen
+           Anfragen untergeht. Kein Formular: das waere ein Datenabfluss und widerspricht
+           local-first / CSP self-only. -->
+      <p class="fuss-hilfe"><a href="mailto:info@malojaplana.ch">info@malojaplana.ch</a> ·
+      <a href="mailto:info@malojaplana.ch?subject=Maloja%20Plana%3A%20Annunziar%20in%20problem">Annunziar in problem</a></p>
+      <ul class="fuss-recht">
+        <li><a href="/rm/rechtliches/">Impressum, protecziun da datas e exclusiun da responsabladad</a> — legibel senza code d’access.</li>
+        <li>Da funtauna averta sut <a href="https://www.gnu.org/licenses/agpl-3.0.html" rel="noopener">AGPL-3.0</a></li>
+        <li><a href="https://github.com/steblerstudios/maloja-plana" rel="noopener">Code da funtauna sin GitHub</a></li>
+      </ul>
       <p class="sprachen">Lingua: <a href="/arbeitslosigkeit/" hreflang="de" lang="de">Deutsch</a> · <a href="/fr/arbeitslosigkeit/" hreflang="fr" lang="fr">Français</a> · <a href="/it/arbeitslosigkeit/" hreflang="it" lang="it">Italiano</a> · <a href="/en/arbeitslosigkeit/" hreflang="en" lang="en">English</a> · <span aria-current="true">Rumantsch</span></p>
+      <p class="absender">Ina purschida independenta da Stebler Studios</p>
     </footer>
   </div>
 </body>

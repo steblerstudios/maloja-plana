@@ -65,16 +65,40 @@ describe('L4, L5, L8, L9 · KVG-Sätze am Volltext', () => {
   });
   it('L5 Franchise und Selbstbehalt sind zwei Teile, Kinder 350 (KVG Art. 64)', () => {
     expect(t('kvg.franchiseExplain')).not.toContain('Franchise ist Ihr jährlicher Selbstbehalt');
-    expect(t('kvg.franchiseExplain')).toContain('für Kinder CHF 350');
+    expect(t('kvg.franchiseExplain')).toContain('für Kinder CHF\u00a0350');
   });
   it('L8 Mutterschaftsleistungen während der ganzen Schwangerschaft ohne Kostenbeteiligung (Art. 64 Abs. 7)', () => {
     expect(t('kvg.schwangerschaftDetail2')).toContain('während der ganzen Schwangerschaft ohne Franchise und Selbstbehalt');
-    expect(t('kvg.schwangerschaftDetail2')).toContain('ab der 13. Schwangerschaftswoche');
     for (const k of ['schwangerschaftNote', 'mutterschaftNote']) expect(t('kvg.' + k)).not.toContain('franchisefrei');
+  });
+  // Art. 64 Abs. 7 Bst. b KVG, Fassung vom 21.3.2025, in Kraft seit 1.1.2027 (AS 2026 294, 724). Der Satz nennt
+  // beide Zeiträume und stimmt darum vor und nach dem Jahreswechsel; Rechnungen für 2026 kommen auch 2027 noch.
+  it('L8 andere Behandlungen: ab 2027 ab Beginn der Schwangerschaft, bis Ende 2026 ab der 13. Woche', () => {
+    for (const anrede of ['sie', 'du']) {
+      const tt = createT({ de }, 'de', anrede);
+      for (const k of ['schwangerschaftDetail2', 'franchiseExplain']) {
+        const satz = tt('kvg.' + k);
+        expect(satz, k).toMatch(/ab 1\. Januar 2027 .*ab Beginn der Schwangerschaft bis (8|acht) Wochen nach der Geburt oder dem Ende der Schwangerschaft/);
+        expect(satz, k).toMatch(/bis Ende 2026 .*ab der 13\. Schwangerschaftswoche/);
+      }
+    }
+  });
+  it('L8 beide Zeiträume stehen in allen fünf Sprachen und in beiden Anreden', () => {
+    for (const [lang, d] of Object.entries(SPRACHEN)) {
+      for (const anrede of ['sie', 'du']) {
+        const tt = createT({ [lang]: d }, lang, anrede);
+        for (const k of ['schwangerschaftDetail2', 'franchiseExplain']) {
+          const satz = tt('kvg.' + k);
+          expect(satz.indexOf('2027'), `${lang} ${anrede} ${k}`).toBeGreaterThan(-1);
+          expect(satz.indexOf('2026'), `${lang} ${anrede} ${k}`).toBeGreaterThan(satz.indexOf('2027'));
+          expect(satz.slice(satz.indexOf('2026')), `${lang} ${anrede} ${k}`).toContain('13');
+        }
+      }
+    }
   });
   it('L9 nach dem Höchstbetrag nicht «100 %»', () => {
     expect(t('kvg.selbstbehaltDone')).not.toContain('100');
-    expect(t('kvg.selbstbehaltDone')).toContain('CHF 15 je Spitaltag');
+    expect(t('kvg.selbstbehaltDone')).toContain('CHF\u00a015 je Spitaltag');
     expect(t('kvg.selbstbehaltDone')).toContain('nicht für Kinder');
     expect(t('kvg.selbstbehaltDone')).not.toContain('Medikamenten');
   });
@@ -94,16 +118,16 @@ describe('L10 · Franchise-Rechner kennt Kinder (KVG Art. 64 Abs. 4, KVV Art. 10
     const h = rechne('600');
     expect(h).toMatch(/<option value="kind" selected="">/);
     expect(h).toMatch(/<option value="600" selected="">/);
-    // seit 18.11.2026 an der Skala des Thermometers: «Selbstbehalt CHF … von CHF 350»
-    expect(h).toMatch(/data-teil="ablese-selbstbehalt"[^<]*>[^<]*<span[^>]*>[^<]*<\/span> von CHF 350</);
-    expect(h).toContain('CHF 950'); // 600 Franchise + 350 Selbstbehalt bei 5000 Franken Kosten
+    // seit 18.11.2026 an der Skala des Thermometers: «Selbstbehalt CHF … von CHF\u00a0350»
+    expect(h).toMatch(/data-teil="ablese-selbstbehalt"[^<]*>[^<]*<span[^>]*>[^<]*<\/span> von CHF\u00a0350</);
+    expect(h).toContain('CHF\u00a0950'); // 600 Franchise + 350 Selbstbehalt bei 5000 Franken Kosten
   });
   it('Erwachsene rechnen weiter mit 700', () => {
     const h = rechne('2500');
     expect(h).toMatch(/<option value="erwachsen" selected="">/);
-    // seit 18.11.2026 an der Skala des Thermometers: «Selbstbehalt CHF … von CHF 700»
-    expect(h).toMatch(/data-teil="ablese-selbstbehalt"[^<]*>[^<]*<span[^>]*>[^<]*<\/span> von CHF 700</);
-    expect(h).toContain('CHF 2’750'); // 2500 + 250
+    // seit 18.11.2026 an der Skala des Thermometers: «Selbstbehalt CHF … von CHF\u00a0700»
+    expect(h).toMatch(/data-teil="ablese-selbstbehalt"[^<]*>[^<]*<span[^>]*>[^<]*<\/span> von CHF\u00a0700</);
+    expect(h).toContain('CHF\u00a02’750'); // 2500 + 250
   });
   it('ein unbekannter Wert wird genannt, nicht still zu 300', () => {
     expect(rechne('750')).toContain('Die gespeicherte Franchise (750) passt zu keiner Stufe.');

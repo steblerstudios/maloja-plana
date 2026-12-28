@@ -25,12 +25,12 @@
 // Der Kommentar hier behauptete ausserdem „CHF 3000 bei 50% sind CHF 6800" — es sind 6000.
 
 import { LSE_VERTEILUNG, LSE_VOLLZEIT_STUNDEN_WOCHE } from './branchenLohn.js';
-// ⚠️ `STUNDEN_PRO_MONAT` (182 = 42-Std.-Mindestlohn-Welt) wird HIER nur für den einen
+// ⚠️ `VOLLZEIT_STUNDEN_WOCHE` (42 = 182 Std./Monat, im Tessin 181.86; Mindestlohn-Welt) wird HIER nur für den einen
 // legitimen Zweck genutzt: den TEXT „bei Vollzeit im Monat" in `mindestlohnBoden.monatVollzeit`
 // (derselbe Wert wie Kapitel/Brief). Die SKALA/Marke rechnet durchgehend auf der LSE-Norm
-// (40 Std.). Wer die 182 für die Marke oder `incomeFTE` verwendet, holt die Zwei-Welten-
+// (40 Std.). Wer die 42 für die Marke oder `incomeFTE` verwendet, holt die Zwei-Welten-
 // Krankheit zurück — siehe `mindestlohnBoden`.
-import { getMindestlohn, pruefeStundenlohn, STUNDEN_PRO_MONAT, wochenstundenUnplausibel, wochenstundenZuTiefFuerMonatslohn, mindestlohnJahrNichtBelegt } from './lohnCheck.js';
+import { getMindestlohn, pruefeStundenlohn, VOLLZEIT_STUNDEN_WOCHE, mindestlohnMonat, wochenstundenUnplausibel, wochenstundenZuTiefFuerMonatslohn, mindestlohnJahrNichtBelegt } from './lohnCheck.js';
 import { nettoZuBruttoRichtwert } from './ahvRechner.js';
 import { ergebnis, fehlendeAngaben, ERGEBNIS_ART } from './ergebnisArt.js';
 import { quellensteuerMoeglich } from './kantonaleSteuerdaten.js';
@@ -74,7 +74,7 @@ const num = (v) => {
 //   · `monat` = auf der LSE-Norm (40 Std.) → die POSITION der „!"-Marke auf dem Balken, der
 //     `incomeFTE` (ebenfalls 40 Std.) zeigt. GE: 4262. Sonst stünde der Balken systematisch
 //     5 % neben der Marke (die Zwei-Welten-Krankheit, hier korrekt behoben).
-//   · `monatVollzeit` = auf der Mindestlohn-Norm (42 Std., wie `STUNDEN_PRO_MONAT`) → der
+//   · `monatVollzeit` = auf der Mindestlohn-Norm (`VOLLZEIT_STUNDEN_WOCHE`, 42 Std.) → der
 //     TEXT „bei Vollzeit rund CHF X im Monat". GE: 4475 — derselbe Wert wie Kapitel und Brief.
 // Beide sind offiziell: ge.ch publiziert „4263 CHF pour 40 heures … 4475 CHF pour 42 heures".
 // Der Fix der zweiten Batterie nahm für die MARKE die 40 Std. — richtig — liess aber den
@@ -85,8 +85,8 @@ export function mindestlohnBoden(canton) {
   if (!ml || mindestlohnJahrNichtBelegt(ml.jahr)) return null;
   return {
     chfStunde: ml.chfStunde,
-    monat: Math.round(ml.chfStunde * (LSE_VOLLZEIT_STUNDEN_WOCHE * 52 / 12)), // 40 Std. — Marke
-    monatVollzeit: Math.round(ml.chfStunde * STUNDEN_PRO_MONAT),              // 42 Std. — Text
+    monat: Math.round(mindestlohnMonat(ml.chfStunde, LSE_VOLLZEIT_STUNDEN_WOCHE, canton)), // 40 Std. — Marke
+    monatVollzeit: Math.round(mindestlohnMonat(ml.chfStunde, VOLLZEIT_STUNDEN_WOCHE, canton)),  // 42 Std. — Text (TI: 4.33 Wochen)
     jahr: ml.jahr,
     // TI: nach Branche gestuft — der Text sagt «tiefster Satz, je nach Branche bis …» (17.12.2026).
     ...(ml.obergrenze ? { obergrenze: ml.obergrenze } : {}),

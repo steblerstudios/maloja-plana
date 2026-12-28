@@ -3,7 +3,7 @@ import { AblaufContainer, AblaufStep, AblaufLink, FristButton, AblaufFooter, abl
 import { inDays, formatDE } from './utils/helpers.js';
 import { referenzalterMonate } from './data/ahvRechner.js';
 import { ExternerLink } from './components/ExternerLink.jsx';
-import { ErklaerseiteLink } from './components/ErklaerseiteLink.jsx';
+import { ErklaerseiteLink, MehrDazu } from './components/ErklaerseiteLink.jsx';
 
 // Pensionierung — geführter Ablauf für den Übergang in den Ruhestand. Ruhige Orientierung
 // mit den Dingen, die NICHT automatisch laufen: AHV anmelden (Rente kommt nicht von selbst),
@@ -56,7 +56,8 @@ export const Pensionierung = ({ palette, t, data, onNavigate }) => {
     // Schritt 2 — Pensionskasse: Rente oder Kapital
     React.createElement(AblaufStep, { palette, title: t('pensionierung.step2Title') },
       React.createElement('p', { style: s.stepText }, t('pensionierung.step2Text')),
-      onNavigate && React.createElement(AblaufLink, { palette, label: t('pensionierung.step2Link'), onClick: () => onNavigate('vorsorge') })
+      onNavigate && React.createElement(AblaufLink, { palette, label: t('pensionierung.step2Link'), onClick: () => onNavigate('vorsorge') }),
+      React.createElement(MehrDazu, { palette, t, seite: 'vorsorge' })
     ),
 
     // Schritt 3 — 3. Säule beziehen (gestaffelt = Steuern sparen)
