@@ -393,7 +393,7 @@ export const QUELLEN = {
       fr: 'Loi fédérale sur la poursuite pour dettes et la faillite, LP (RS 281.1, recueil systématique)',
       it: 'Legge federale sulla esecuzione e sul fallimento, LEF (RS 281.1, raccolta sistematica)',
       en: 'Debt Enforcement and Bankruptcy Act, SchKG (SR 281.1)',
-      rm: 'Lescha federala davart la scussiun e la concurrenza, LP (CS 281.1)',
+      rm: 'Lescha federala davart la scussiun ed il concurs, LP (CS 281.1)',
     },
   },
   fedlexOr: {
@@ -455,7 +455,7 @@ export const QUELLEN = {
       fr: 'K-Tipp Rechtsschutz : dois-je payer les frais de rappel ? (média)',
       it: 'K-Tipp Rechtsschutz: devo pagare le spese di sollecito? (media)',
       en: 'K-Tipp Rechtsschutz: Do I have to pay reminder fees? (media)',
-      rm: 'K-Tipp Rechtsschutz: Stoss jau pajar las taxas da monituri? (medium)',
+      rm: 'K-Tipp Rechtsschutz: Stoss jau pajar las taxas d’admoniziun? (medium)',
     },
   },
   srfInkasso: {

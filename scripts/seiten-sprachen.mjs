@@ -374,11 +374,11 @@ export const RAHMEN = {
       'In’orientaziun, betg ina cussegliaziun giuridica u finanziala — decisiv è il post cumpetent. Questa pagina numna a posta nagins imports; termins mo là, nua ch’il dretg federal als fixescha per tuts en il medem moda.',
     vorbehaltBund:
       'Questa pagina è in <strong>agid d’orientaziun sin fundament d’infurmaziuns publicas — betg ina cussegliaziun giuridica u finanziala</strong>. Ella numna a posta nagins imports, naginas quotas e nagins limits d’entrada: quels midan regularmain. Termins e limits da vegliadetgna numna ella mo là, nua ch’il dretg federal als fixescha per tut la Svizra en il medem moda. Decisiv è adina l’infurmaziun respectivamain la disposiziun dal post cumpetent.',
-    karteTitel: 'Maloja Plana calculescha quai per Vossa situaziun.',
+    karteTitel: 'Cun Vossas indicaziuns sa lascha quai calcular en l’applicaziun.',
     karteText:
       'In classeur da vita svizzer — taglias, reducziun da premi, agid social, salari minimal, ' +
       'prevenziun e carta d’urgenza en in lieu. Tut las indicaziuns restan sin Voss apparat: nagin ' +
-      'conto, nagina transmissiun ad in server, nagin traçar. Gratuit e da funtauna averta.',
+      'conto, nagina transmissiun ad in server, nagin tracking. Gratuit e da funtauna averta.',
     karteBeta:
       'L’applicaziun è actualmain en ina <strong>beta serrada</strong> e dovra in code d’access. ' +
       '<strong>Senza code sa laschar guardar in exempel</strong> — cun datas inventadas, i na vegn ' +
