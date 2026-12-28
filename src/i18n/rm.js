@@ -381,14 +381,14 @@ export default {
       ab8Text: 'Bei derselben Arbeitgeberin oder demselben Arbeitgeber.',
       unter8: 'In der Freizeit, unter 8 Stunden pro Woche',
       unter8Wert: 'nein',
-      unter8Text: 'Die Krankenkasse zahlt. Der Arbeitsweg zählt aber als Berufsunfall.',
+      unter8Text: 'Die Krankenkasse zahlt die Behandlung, nicht den Lohnausfall. Der Arbeitsweg zählt aber als Berufsunfall.',
       ohne: 'Selbständig oder nicht erwerbstätig',
       ohneWert: 'in der Regel nein',
-      ohneText: 'Die Krankenkasse zahlt.',
+      ohneText: 'Die Krankenkasse zahlt die Behandlung, nicht den Lohnausfall.',
       alv: 'Arbeitslos mit Anspruch auf Taggeld',
       alvWert: 'ja',
-      alvText: 'Über die Suva, bis zum 31. Tag nach dem letzten Anspruch oder Bezug. Danach die Krankenkasse informieren.',
-      belegAchtung: 'Den Unfall sofort melden: Angestellte bei der Arbeitgeberin oder beim Arbeitgeber, Arbeitslose bei der Arbeitslosenversicherung oder der Suva. Zahlt die Unfallversicherung nicht, muss der Unfall in der Krankenkasse eingeschlossen sein.',
+      alvText: 'Über die Suva, bis zum 31. Tag nach dem letzten Anspruch oder Bezug. Endet der Anspruch, sofort die Krankenkasse informieren.',
+      belegAchtung: 'Den Unfall sofort melden: Angestellte bei der Arbeitgeberin oder beim Arbeitgeber, Arbeitslose bei der Arbeitslosenversicherung oder der Suva. Zahlt die Unfallversicherung nicht, den Unfall der Krankenkasse melden, auch wenn die Unfalldeckung dort ausgeschlossen war.',
     },
     quelle: 'Quellen: [[UVG Art. 45|https://www.fedlex.admin.ch/eli/cc/1982/1676_1676_1676/de#art_45]], [[KVG Art. 8|https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de#art_8]] (geprüft im September 2026).',
     title: 'Unfall oder Krankheit — was tun?',
@@ -416,7 +416,7 @@ export default {
     step3Title: { sie: '3 · Wenn Sie nicht arbeiten können', du: '3 · Wenn du nicht arbeiten kannst' },
     // TODO(rm): DE-Fallback — Sie-Fassung aus de übernommen (K124, 24.09.2026)
     // TODO(rm): provisorisch — deutscher Rückfall nach Fachkorrektur, rm-Fassung fehlt (24.09.2026)
-    step3Text: { sie: 'Informieren Sie Ihre Arbeitgeberin oder Ihren Arbeitgeber und holen Sie ein Arztzeugnis — ab wann es nötig ist, regeln Arbeitsvertrag, Personalreglement oder GAV. Den Lohnausfall federt die Lohnfortzahlung oder ein Krankentaggeld (KTG) ab — bei einem Unfall die Unfallversicherung.', du: 'Informiere deine Arbeitgeberin oder deinen Arbeitgeber und hol ein Arztzeugnis — ab wann es nötig ist, regeln Arbeitsvertrag, Personalreglement oder GAV. Den Lohnausfall federt die Lohnfortzahlung oder ein Krankentaggeld (KTG) ab — bei einem Unfall die Unfallversicherung.' },
+    step3Text: { sie: 'Informieren Sie Ihre Arbeitgeberin oder Ihren Arbeitgeber und holen Sie ein Arztzeugnis — ab wann es nötig ist, regeln Arbeitsvertrag, Personalreglement oder GAV. Den Lohnausfall federt die Lohnfortzahlung oder ein Krankentaggeld (KTG) ab — bei einem Unfall die Unfallversicherung, wenn sie zuständig ist.', du: 'Informiere deine Arbeitgeberin oder deinen Arbeitgeber und hol ein Arztzeugnis — ab wann es nötig ist, regeln Arbeitsvertrag, Personalreglement oder GAV. Den Lohnausfall federt die Lohnfortzahlung oder ein Krankentaggeld (KTG) ab — bei einem Unfall die Unfallversicherung, wenn sie zuständig ist.' },
     step3Link: 'Versicherungen ansehen',
     step3LinkIv: 'Dauert es länger: Krankheit & IV',
     step4Title: '4 · Belege sammeln & ablegen',
@@ -953,7 +953,7 @@ export default {
       halt2Text: 'Bei der Schlichtungsbehörde: anfechten, mehr Zeit verlangen oder beides.',
       strecke2: 'Verhandlung',
       halt3: 'Ohne Einigung: die Klagebewilligung',
-      halt3Text: 'Macht die Behörde einen Entscheidvorschlag, gilt ein anderer Weg: 20 Tage zum Ablehnen.',
+      halt3Text: 'Macht die Behörde einen Entscheidvorschlag, gilt er, wenn ihn niemand innert 20 Tagen ablehnt. Wer ablehnt, muss auch klagen.',
       strecke3: '30 Tage',
       halt4: 'Letzter Tag für die Klage',
       halt4Text: 'Beim Gericht.',
@@ -1279,7 +1279,7 @@ export default {
       s3aText: 'Nach fünf Jahren Zusammenleben bis zum Tod oder mit gemeinsamen Kindern, für die man aufkommen muss. Eine bestehende Ehe geht vor.',
       waisen: 'Waisenrente für gemeinsame Kinder',
       waisenWert: 'ja',
-      waisenText: 'Auch ohne Ehe, wenn das Kind anerkannt ist.',
+      waisenText: 'Auch ohne Ehe, wenn die verstorbene Person rechtlich Elternteil war.',
       belegAchtung: 'Ein eigenhändiges Testament gilt nur, wenn es ganz von Hand geschrieben, datiert und unterschrieben ist.',
     },
     title: 'Zusammenziehen ohne Trauschein',
@@ -1649,7 +1649,7 @@ export default {
       dauer20: 'Attest da mancanza da bains',
       dauerEinheit: '{n} onns',
       dauerNotiz: 'Quintà a partir da la scadenza, tar l’attest da mancanza da bains a partir da l’emissiun. Per taglias e cassa da malsauns valan atgnas reglas.',
-      dauerAchtung: 'In pajament parzial, ina renconuschientscha da debit u ina scussiun lascha cumenzar da nov il termin. Suenter ina renconuschientscha da debit suttascritta èn quai adina 10 onns. Perquai l’emprim controllar, lura pajar u suttascriver. La dretgira resguarda la surannaziun mo, sch’ins la fa valair sez.',
+      dauerAchtung: 'Sch’il termin curra anc, al lascha in pajament parzial, ina renconuschientscha da debit u ina scussiun cumenzar da nov. Suenter ina renconuschientscha da debit suttascritta èn quai adina 10 onns. Perquai l’emprim controllar, lura pajar u suttascriver. La dretgira resguarda la surannaziun mo, sch’ins la fa valair sez.',
     },
     step1Title: '1 · Tge ch’in’admoniziun munta', // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
     step1Text: { sie: 'Sch’in quint è scadì, As metta l’admoniziun en retard da pajament; sch’in di da pajament fix era concordà, essas Vus gia en retard suenter quel di (OR art. 102). Ina scussiun n’è quai anc betg — ella cumenza pir cun in cumond da pajament da l’uffizi da scussiun (SchKG art. 38 al. 2). Il termin da pajament sin l’admoniziun fixescha il creditur, betg la lescha (excepziuns: fittanza e cassa da malsauns, guardai pass 4). S’annunziai entaifer quest termin — quai tegna avertas las bleras vias.', du: 'Sch’in quint è scadì, ta metta l’admoniziun en retard da pajament; sch’in di da pajament fix era concordà, es ti gia en retard suenter quel di (OR art. 102). Ina scussiun n’è quai anc betg — ella cumenza pir cun in cumond da pajament da l’uffizi da scussiun (SchKG art. 38 al. 2). Il termin da pajament sin l’admoniziun fixescha il creditur, betg la lescha (excepziuns: fittanza e cassa da malsauns, guarda pass 4). T’annunzia entaifer quest termin — quai tegna avertas las bleras vias.' }, // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
@@ -1700,7 +1700,7 @@ export default {
       halt2Text: 'Der Rechtsvorschlag stoppt die Betreibung vorerst. Eine Begründung braucht es nicht.',
       strecke2: 'frühestens 20 Tage nach der Zustellung',
       halt3: 'Ohne Rechtsvorschlag geht es weiter',
-      halt3Text: 'Die Gläubigerseite kann die Fortsetzung verlangen. Dann folgt in der Regel die Pfändung, bei Eintrag im Handelsregister meist der Weg zum Konkurs.',
+      halt3Text: 'Die Gläubigerseite kann die Fortsetzung verlangen. Dann folgt in der Regel die Pfändung. Bei einer Einzelfirma im Handelsregister ist es meist der Weg zum Konkurs.',
       kern: 'Ist die Forderung berechtigt: zahlen oder Raten vereinbaren. Ist sie es nicht: Rechtsvorschlag erheben, bei einem Teil den bestrittenen Betrag nennen.',
       fristAchtung: 'Auch nach dem Rechtsvorschlag auf Post achten. Erteilt das Gericht die provisorische Rechtsöffnung, bleiben nach dem Entscheid 20 Tage für die eigene Klage, sonst wird sie definitiv. Eine Verfügung, etwa vom Amt oder von der Krankenkasse, muss man rechtzeitig anfechten, sonst kann der Rechtsvorschlag wegfallen. Nach dem Zahlen darum bitten, dass die Betreibung zurückgezogen wird, sonst bleibt sie im Register sichtbar.',
       belegTitel: 'Was darf gepfändet werden?',
@@ -1711,7 +1711,7 @@ export default {
       rente: 'AHV- und IV-Renten, Ergänzungsleistungen, Sozialhilfe',
       sachen: 'Unentbehrliche persönliche Gegenstände',
       belegNotiz: 'Das Existenzminimum legt das Betreibungsamt fest. Es ist nicht dieselbe Zahl wie der Grundbedarf im Budget.',
-      beratung: 'Eine gemeinnützige Schuldenberatung ist kostenlos und vertraulich. Je früher, desto mehr Spielraum.',
+      beratung: 'Eine gemeinnützige Schuldenberatung hilft, oft kostenlos. Je früher, desto mehr Spielraum.',
       erspartesWert: 'ja',
       erspartesText: 'Etwa Geld auf dem Konto. Das Nötigste für zwei Monate Essen und Heizen bleibt.',
       renteWert: 'nein',
@@ -1739,7 +1739,7 @@ export default {
     reminderTitle: 'Far opposiziun — termin da 10 dis',
     step2Title: '2 · È la pretensiun correcta?',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
-    step2Text: {"sie": "Ist die Forderung berechtigt, können Sie zahlen oder mit der Gläubigerseite eine Ratenzahlung vereinbaren — das ist oft möglich. Ist sie ganz oder teilweise unberechtigt, erheben Sie Rechtsvorschlag; bestreiten Sie nur einen Teil, nennen Sie den bestrittenen Betrag (SchKG Art. 74 Abs. 2). Danach muss die Gläubigerseite handeln, um die Betreibung fortzusetzen. Liegt eine unterschriebene Schuldanerkennung vor, kann sie beim Gericht die provisorische Rechtsöffnung verlangen (SchKG Art. 82); erteilt das Gericht sie, müssen Sie innert 20 Tagen nach dem Entscheid selbst klagen (Aberkennungsklage, SchKG Art. 83 Abs. 2), wenn Sie die Forderung weiter bestreiten. Bei Forderungen von Behörden und aus der Grundversicherung der Krankenkasse genügt oft eine Verfügung: Die Stelle hebt den Rechtsvorschlag damit selbst auf, oder das Gericht erteilt gestützt darauf die definitive Rechtsöffnung (SchKG Art. 79, 80). Wer die Verfügung bestreitet, muss rechtzeitig Einsprache oder Beschwerde erheben. Erheben Sie keinen Rechtsvorschlag, kann die Gläubigerseite frühestens 20 Tage nach der Zustellung des Zahlungsbefehls die Fortsetzung verlangen (SchKG Art. 88 Abs. 1); dann folgt in der Regel die Pfändung (wer im Handelsregister eingetragen ist, erhält meist eine Konkursandrohung). Wer zahlt, bittet die Gläubigerseite am besten, die Betreibung zurückzuziehen — sonst bleibt sie im Register sichtbar. Behalten Sie den Überblick über offene Forderungen.", "du": "Ist die Forderung berechtigt, kannst du zahlen oder mit der Gläubigerseite eine Ratenzahlung vereinbaren — das ist oft möglich. Ist sie ganz oder teilweise unberechtigt, erhebst du Rechtsvorschlag; bestreitest du nur einen Teil, nenn den bestrittenen Betrag (SchKG Art. 74 Abs. 2). Danach muss die Gläubigerseite handeln, um die Betreibung fortzusetzen. Liegt eine unterschriebene Schuldanerkennung vor, kann sie beim Gericht die provisorische Rechtsöffnung verlangen (SchKG Art. 82); erteilt das Gericht sie, musst du innert 20 Tagen nach dem Entscheid selbst klagen (Aberkennungsklage, SchKG Art. 83 Abs. 2), wenn du die Forderung weiter bestreitest. Bei Forderungen von Behörden und aus der Grundversicherung der Krankenkasse genügt oft eine Verfügung: Die Stelle hebt den Rechtsvorschlag damit selbst auf, oder das Gericht erteilt gestützt darauf die definitive Rechtsöffnung (SchKG Art. 79, 80). Wer die Verfügung bestreitet, muss rechtzeitig Einsprache oder Beschwerde erheben. Erhebst du keinen Rechtsvorschlag, kann die Gläubigerseite frühestens 20 Tage nach der Zustellung des Zahlungsbefehls die Fortsetzung verlangen (SchKG Art. 88 Abs. 1); dann folgt in der Regel die Pfändung (wer im Handelsregister eingetragen ist, erhält meist eine Konkursandrohung). Wer zahlt, bittet die Gläubigerseite am besten, die Betreibung zurückzuziehen — sonst bleibt sie im Register sichtbar. Behalte den Überblick über offene Forderungen."}, // TODO(rm): Sinnfehler in der rm-Fassung (Sprach-Prüfung 10.11.2026), deutsch bis zur Gegenlese
+    step2Text: {"sie": "Ist die Forderung berechtigt, können Sie zahlen oder mit der Gläubigerseite eine Ratenzahlung vereinbaren — das ist oft möglich. Ist sie ganz oder teilweise unberechtigt, erheben Sie Rechtsvorschlag; bestreiten Sie nur einen Teil, nennen Sie den bestrittenen Betrag (SchKG Art. 74 Abs. 2). Danach muss die Gläubigerseite handeln, um die Betreibung fortzusetzen. Liegt eine unterschriebene Schuldanerkennung vor, kann sie beim Gericht die provisorische Rechtsöffnung verlangen (SchKG Art. 82); erteilt das Gericht sie, müssen Sie innert 20 Tagen nach dem Entscheid selbst klagen (Aberkennungsklage, SchKG Art. 83 Abs. 2), wenn Sie die Forderung weiter bestreiten. Bei Forderungen von Behörden und aus der Grundversicherung der Krankenkasse genügt oft eine Verfügung: Die Stelle hebt den Rechtsvorschlag damit selbst auf, oder das Gericht erteilt gestützt darauf die definitive Rechtsöffnung (SchKG Art. 79, 80). Wer die Verfügung bestreitet, muss rechtzeitig Einsprache oder Beschwerde erheben. Erheben Sie keinen Rechtsvorschlag, kann die Gläubigerseite frühestens 20 Tage nach der Zustellung des Zahlungsbefehls die Fortsetzung verlangen (SchKG Art. 88 Abs. 1); dann folgt in der Regel die Pfändung (wer zum Beispiel mit einer Einzelfirma im Handelsregister eingetragen ist, erhält meist eine Konkursandrohung). Wer zahlt, bittet die Gläubigerseite am besten, die Betreibung zurückzuziehen — sonst bleibt sie im Register sichtbar. Behalten Sie den Überblick über offene Forderungen.", "du": "Ist die Forderung berechtigt, kannst du zahlen oder mit der Gläubigerseite eine Ratenzahlung vereinbaren — das ist oft möglich. Ist sie ganz oder teilweise unberechtigt, erhebst du Rechtsvorschlag; bestreitest du nur einen Teil, nenn den bestrittenen Betrag (SchKG Art. 74 Abs. 2). Danach muss die Gläubigerseite handeln, um die Betreibung fortzusetzen. Liegt eine unterschriebene Schuldanerkennung vor, kann sie beim Gericht die provisorische Rechtsöffnung verlangen (SchKG Art. 82); erteilt das Gericht sie, musst du innert 20 Tagen nach dem Entscheid selbst klagen (Aberkennungsklage, SchKG Art. 83 Abs. 2), wenn du die Forderung weiter bestreitest. Bei Forderungen von Behörden und aus der Grundversicherung der Krankenkasse genügt oft eine Verfügung: Die Stelle hebt den Rechtsvorschlag damit selbst auf, oder das Gericht erteilt gestützt darauf die definitive Rechtsöffnung (SchKG Art. 79, 80). Wer die Verfügung bestreitet, muss rechtzeitig Einsprache oder Beschwerde erheben. Erhebst du keinen Rechtsvorschlag, kann die Gläubigerseite frühestens 20 Tage nach der Zustellung des Zahlungsbefehls die Fortsetzung verlangen (SchKG Art. 88 Abs. 1); dann folgt in der Regel die Pfändung (wer zum Beispiel mit einer Einzelfirma im Handelsregister eingetragen ist, erhält meist eine Konkursandrohung). Wer zahlt, bittet die Gläubigerseite am besten, die Betreibung zurückzuziehen — sonst bleibt sie im Register sichtbar. Behalte den Überblick über offene Forderungen."}, // TODO(rm): Sinnfehler in der rm-Fassung (Sprach-Prüfung 10.11.2026), deutsch bis zur Gegenlese
     step2Link: 'Ordinar las debitas',
     step2LinkMahnung: 'Anc nagin cumond da pajament, pir in’admoniziun? Admoniziun retschavida', // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
     step3Title: '3 · Proteger il budget & tschertgar cussegl',
