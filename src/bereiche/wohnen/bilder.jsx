@@ -175,26 +175,56 @@ const KACHEL = { b: 26, h: 18, dach: 7, abstand: 3 };
 const STUFEN_MASS = { 1: 0.7, 2: 0.8, 3: 0.9, 4: 1 };
 // `form` (Stebler Studios 23.11.2026, Behörden «Kanton im Vergleich»): jede Ebene ihre eigene Gestalt statt Häuser —
 // 'haus' (Standard, Wohnen) · 'muenze' (Steuern, Goldmünze) · 'schirm' (Sozialhilfe) · 'puzzle' (EL, «ergänzt, was fehlt»).
+// Ausbildung & Arbeit (Stebler Studios 29.11.2026, «hat mindest lohn nicht ein icon? und die arbeitslosen quote gerne der
+// helm»): 'waage' (Mindestlohn, das Zeichen aus seitenZeichen.js) · 'helm' (Arbeitslosenquote, Leitform des Kapitels).
+// `aussen`: das Kürzel steht neben der Füllung (Waage), darum immer in Textfarbe.
 // Alle stehen in derselben Zelle (26 × 25 Einheiten), damit Lage und Kürzel gleich bleiben. `f.rand`: eigene Randfarbe
 // (Goldrand der Münzen), sonst die Füllfarbe wie bisher.
-const kachelForm = (form, x, oben) => {
+const kachelForm = (form, x, oben, mini = false) => {
   const y0 = oben - KACHEL.dach, y1 = oben + KACHEL.h, mx = x + KACHEL.b / 2;
   if (form === 'muenze') return { d: 'M' + mx + ' ' + y0 + 'a12.5 12.5 0 1 0 0.01 0Z', textY: (y0 + y1) / 2, ring: { cx: mx, cy: (y0 + y1) / 2, r: 10 } };
   if (form === 'schirm') return { d: 'M' + x + ' ' + (y0 + 15) + 'Q' + x + ' ' + y0 + ' ' + mx + ' ' + y0 + 'Q' + (x + KACHEL.b) + ' ' + y0 + ' ' + (x + KACHEL.b) + ' ' + (y0 + 15) + 'Z',
     textY: y0 + 12, griff: 'M' + mx + ' ' + (y0 + 15) + 'V' + (y1 - 2) + 'Q' + mx + ' ' + y1 + ' ' + (mx - 3) + ' ' + y1 };
+  if (form === 'helm') {
+    // Die Helm-Leitform der App (IconMuenzen.jsx `helm`, 24er-Raster) in die Zelle gesetzt (Stebler Studios 29.11.2026, «die
+    // helme sollen auch besser sein wie der helm icon»): Kuppel und Krempe gefüllt, der Grat oben als Linie, das Kürzel in
+    // der Kuppel unter dem Grat.
+    const m = 24 / 20.8, X = (v) => +(x + 1 + (v - 1.6) * m).toFixed(2), Y = (v) => +(y1 - (18.2 - v) * m).toFixed(2);
+    return {
+      d: 'M' + X(3.6) + ' ' + Y(15.2) + 'Q' + X(3.6) + ' ' + Y(6) + ' ' + X(12) + ' ' + Y(6) + 'Q' + X(20.4) + ' ' + Y(6) + ' ' + X(20.4) + ' ' + Y(15.2) + 'Z'
+        + 'M' + X(1.6) + ' ' + Y(15.4) + 'H' + X(22.4) + 'Q' + X(22.4) + ' ' + Y(18.2) + ' ' + X(20) + ' ' + Y(18.2) + 'H' + X(4) + 'Q' + X(1.6) + ' ' + Y(18.2) + ' ' + X(1.6) + ' ' + Y(15.4) + 'Z',
+      griff: 'M' + X(12) + ' ' + Y(5.4) + 'V' + Y(9.6),
+      textY: Y(11.8),
+    };
+  }
+  if (form === 'waage') {
+    // Das Waage-Zeichen der App (IconAbzeichen.jsx `waage`) in die Zelle gesetzt (Stebler Studios 30.11.2026, «die karte
+    // beim mindestlohn sieht immer noch so aus», wie vorher die Helme): Säule mit Fuss und Balken als Linie (griff), zwei
+    // gefüllte Schalen als Dreiecke, die an den Balkenenden hängen. Die Waage nutzt die Zelle über dem Kürzel ganz aus;
+    // vorher waren die Schalen flache Bögen von 3 Einheiten Höhe, auf der Kachel nicht mehr als Waage lesbar.
+    // Auf der Kachel (`mini`, ohne Kürzel) füllt sie die ganze Zelle, sonst zerfiele die kleine Karte in Streifen.
+    const balken = y0 + (mini ? 2 : 1.5), schale = y0 + (mini ? 15 : 10.5), fuss = y0 + (mini ? 23 : 14.5);
+    return {
+      d: 'M' + (x + 4.5) + ' ' + balken + 'L' + (x + 0.5) + ' ' + schale + 'H' + (x + 8.5) + 'Z'
+        + 'M' + (x + 21.5) + ' ' + balken + 'L' + (x + 17.5) + ' ' + schale + 'H' + (x + 25.5) + 'Z',
+      griff: 'M' + (x + 4.5) + ' ' + balken + 'H' + (x + 21.5) + 'M' + mx + ' ' + (y0 + 0.5) + 'V' + fuss + 'M' + (x + 9) + ' ' + fuss + 'H' + (x + 17),
+      textY: y0 + 21, aussen: true, umriss: true,
+    };
+  }
   if (form === 'puzzle') {
     const r = x + 21, oy = y0 + 5, my = (oy + y1) / 2;
     return { d: 'M' + x + ' ' + oy + 'H' + (x + 7) + 'a3.5 3.5 0 0 1 7 0H' + r + 'V' + (my - 3.5) + 'a3.5 3.5 0 0 1 0 7V' + y1 + 'H' + x + 'Z', textY: my, textX: x + 10.5 };
   }
   return { d: 'M' + x + ' ' + y1 + 'V' + oben + 'L' + mx + ' ' + y0 + 'L' + (x + KACHEL.b) + ' ' + oben + 'V' + y1 + 'Z', textY: oben + KACHEL.h / 2 };
 };
-export const Kachelkarte = ({ palette, t, kanton, gefuellt = [], isDarkMode, farbe = null, mini = false, teil = 'kachelkarte', aria = null, form = 'haus' }) => {
+// `kuerzelGross` (Ausbildung & Arbeit, 29.11.2026): Kantonskürzel ein Viertel grösser.
+export const Kachelkarte = ({ palette, t, kanton, gefuellt = [], isDarkMode, farbe = null, mini = false, teil = 'kachelkarte', aria = null, form = 'haus', kuerzelGross = false }) => {
   const h = React.createElement;
   const zelleB = KACHEL.b + KACHEL.abstand, zelleH = KACHEL.h + KACHEL.dach + KACHEL.abstand;
   const breite = 8 * zelleB;
   const hoehe = 6 * zelleH;
   const frucht = bereichFillColor('wohnen', isDarkMode) || palette.sage;
-  const schrift = Math.ceil(text.xs * breite / INSTRUMENT_GROESSE.gross * 100) / 100;
+  const schrift = Math.ceil(text.xs * breite / INSTRUMENT_GROESSE.gross * (kuerzelGross ? 1.25 : 1) * 100) / 100;
   const wert = farbe || ((k) => gefuellt.includes(k) ? { fill: frucht, deck: 0.45 } : null);
   return h('svg', {
     viewBox: '0 0 ' + breite + ' ' + hoehe, width: '100%', 'data-teil': teil,
@@ -206,9 +236,11 @@ export const Kachelkarte = ({ palette, t, kanton, gefuellt = [], isDarkMode, far
       const voll = !!f;
       const ihr = k === kanton;
       const x = spalte * zelleB + 1, oben = zeile * zelleH + KACHEL.dach + 1;
-      const randFarbe = ihr ? palette.text : voll ? (f.rand || f.fill) : palette.border;
+      const g = kachelForm(form, x, oben, mini);
+      // `umriss` (Waage, 30.11.2026): die Schalen tragen den Umriss in der Farbe von Säule und Balken, sonst verschwänden
+      // die dunklen Stufen im dunklen Modus und es bliebe nur ein «T» stehen.
+      const randFarbe = ihr ? palette.text : voll ? (g.umriss ? (f.rand || palette.mid) : (f.rand || f.fill)) : palette.border;
       const rand = { stroke: randFarbe, strokeWidth: ihr ? 2.5 : 1, strokeLinejoin: 'round' };
-      const g = kachelForm(form, x, oben);
       // Wert auch in der Grösse (Stebler Studios 23.11.2026, «Wert in der Form zeigen»): bei den Formen ausser dem Haus
       // wächst die Gestalt mit der Stufe `f.s` (1–4), damit sie ohne Farbe und Legende lesbar ist (WCAG 1.4.1).
       // Das Kürzel bleibt gleich gross; ist die Gestalt kleiner, steht es in Textfarbe auf dem Grund.
@@ -222,7 +254,7 @@ export const Kachelkarte = ({ palette, t, kanton, gefuellt = [], isDarkMode, far
           g.ring && h('circle', { ...g.ring, fill: 'none', stroke: randFarbe, strokeWidth: 0.75, opacity: 0.7 }),
           g.griff && h('path', { d: g.griff, fill: 'none', stroke: voll ? (f.rand || palette.mid) : palette.border, strokeWidth: 1.5, strokeLinecap: 'round' })),
         !mini && h('text', { x: g.textX ?? x + KACHEL.b / 2, y: g.textY + schrift * 0.35, textAnchor: 'middle', fontSize: schrift,
-          fill: voll && f.hellSchrift && !klein ? palette.surface : voll || ihr ? palette.text : palette.mid }, k));
+          fill: voll && f.hellSchrift && !klein && !g.aussen ? palette.surface : voll || ihr ? palette.text : palette.mid }, k));
     }));
 };
 

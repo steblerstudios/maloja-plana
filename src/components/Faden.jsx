@@ -10,6 +10,13 @@ import { linkStil } from './PrimaryButton.jsx';
 export const FadenZeichen = ({ art, farbe, groesse = 16 }) => {
   const h = React.createElement;
   const svg = (...kinder) => h('svg', { width: groesse, height: groesse, viewBox: '0 0 18 18', 'aria-hidden': 'true', focusable: 'false', 'data-faden-zeichen': art, style: { flexShrink: 0, display: 'block' } }, ...kinder);
+  // Ausbildung & Arbeit (Stebler Studios 29.11.2026, «F1–F4»): Fünfliber für Finanzen, Schild für Versicherungen.
+  if (art === 'muenze') {
+    return svg(h('circle', { cx: 9, cy: 9, r: 7, fill: farbe }), h('circle', { cx: 9, cy: 9, r: 4.6, fill: 'none', stroke: 'currentColor', strokeOpacity: 0.35, strokeWidth: 1 }));
+  }
+  if (art === 'schild') {
+    return svg(h('path', { d: 'M9 1.5 L15.5 4 V9 Q15.5 14 9 16.5 Q2.5 14 2.5 9 V4 Z', fill: farbe }));
+  }
   if (art === 'haus') {
     return svg(
       h('path', { d: 'M2 8.5 L9 2.5 L16 8.5', fill: 'none', stroke: farbe, strokeWidth: 1.8, strokeLinejoin: 'round' }),
