@@ -377,6 +377,18 @@ export const Vertiefung = ({ palette, t, children }) => {
     React.createElement('div', { id, className: 'mp-belege-liste', hidden: !offen }, children));
 };
 
+// Die drei Textformen eines Ablaufs mit Bildern (Bildsprache, 28.12.2026): `absatz` steht sichtbar, `warnung`
+// trägt, was Geld oder Rechte kostet, `mehr` klappt den vollen Wortlaut auf. Wächter: wenigerText.test.js.
+export const ablaufTexte = (palette, t) => {
+  const s = styles(palette);
+  const absatz = (key) => React.createElement('p', { key, style: { ...s.stepText, marginTop: space.sm + 'px' } }, React.createElement(RechtsText, { palette, t }, t(key)));
+  return {
+    absatz,
+    warnung: (key) => React.createElement(AblaufWarnung, { palette }, t(key)),
+    mehr: (...keys) => React.createElement(Vertiefung, { palette, t }, ...keys.map(absatz)),
+  };
+};
+
 // «Verwandte Ereignisse» (Entwurf W): keine Station, steht immer unten über dem Fuss.
 export const AblaufVerwandt = ({ palette, title, children }) => React.createElement('div', { 'data-ablauf-verwandt': '', style: { marginTop: space['2xl'] + 'px', borderTop: '1px solid ' + palette.border, paddingTop: space.md + 'px' } },
   React.createElement(PanelTitle, { palette, style: { fontSize: text.body, margin: '0 0 ' + space.xs + 'px' } }, title),

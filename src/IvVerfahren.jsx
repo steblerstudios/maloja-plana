@@ -1,5 +1,6 @@
 import React from 'react';
-import { AblaufContainer, AblaufStep, AblaufLink, FristButton, EreignisFrist, AblaufFooter, ablaufStyles } from './AblaufSchale.jsx';
+import { AblaufContainer, AblaufStep, AblaufLink, FristButton, EreignisFrist, AblaufFooter, ablaufStyles, ablaufTexte } from './AblaufSchale.jsx';
+import { Fristenweg } from './components/AblaufBilder.jsx';
 import { plusTage } from './utils/fristen.js';
 import { inDays, formatDE } from './utils/helpers.js';
 import { HilflosenRechner } from './HilflosenRechner.jsx';
@@ -11,6 +12,7 @@ import { HilflosenRechner } from './HilflosenRechner.jsx';
 
 export const IvVerfahren = ({ palette, t, onNavigate }) => {
   const s = ablaufStyles(palette);
+  const { warnung, mehr } = ablaufTexte(palette, t);
   const deadline = inDays(30); // IV-Anmeldung früh prüfen (Orientierung, kein fixes Datum)
 
   return React.createElement(AblaufContainer, {
@@ -49,7 +51,9 @@ export const IvVerfahren = ({ palette, t, onNavigate }) => {
     // (ATSG Art. 38 Abs. 1: Beginn am Folgetag, also Erhalt + 30); fällt das Ende auf ein Wochenende, gibt das Gesetz
     // mehr Zeit (Abs. 3) — angezeigt wird nie ein späterer Tag.
     React.createElement(AblaufStep, { palette, title: t('iv.stepRechtTitle') },
-      React.createElement('p', { style: s.stepText }, t('iv.stepRechtText')),
+      React.createElement(Fristenweg, { palette, t, ns: 'iv', halte: 4 }),
+      warnung('iv.bild.fristAchtung'),
+      mehr('iv.stepRechtText'),
       React.createElement(EreignisFrist, {
         palette, t, onNavigate, id: 'iv-vorbescheid', frist: (d) => plusTage(d, 30),
         labelKey: 'iv.stepRechtLabel', hinweisKey: 'iv.stepRechtHinweis', vorbeiKey: 'iv.stepRechtVorbei',

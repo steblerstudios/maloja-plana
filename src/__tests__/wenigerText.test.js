@@ -84,7 +84,7 @@ describe('Hinter «Mehr dazu» liegt keine Frist', () => {
   const SRC = path.resolve(__dirname, '..');
   const ansichten = fs.readdirSync(SRC).filter((f) => f.endsWith('.jsx'))
     .map((f) => [f, fs.readFileSync(path.join(SRC, f), 'utf8')])
-    .filter(([, src]) => /\bVertiefung\b/.test(src) && !/^export const Vertiefung/m.test(src));
+    .filter(([, src]) => /\bmehr\('/.test(src));
 
   it('mindestens eine Ansicht nutzt die Vertiefung', () => {
     expect(ansichten.map(([f]) => f)).toContain('MieteSteigt.jsx');
@@ -92,22 +92,30 @@ describe('Hinter «Mehr dazu» liegt keine Frist', () => {
 
   // Bewusste Ausnahmen (Probe «Bildsprache», 28.12.2026): der Absatz darf zuklappen, weil sein Kern
   // sichtbar bleibt, im Bild und in der Warnung. Der Test unten verlangt genau das.
+  // Kern: was bei Nichtlesen Geld oder Rechte kostet (deutscher Text der sichtbaren Bildtexte).
   const GEDECKT = {
-    'mahnung.step2Verjaehrung': { bild: 'Dauerbalken', warnung: 'mahnung.bild.dauerAchtung', kern: [/Anzahlung/, /Schuldanerkennung/, /Betreibung/, /immer 10 Jahre/, /selbst geltend/] },
-    'mahnung.step4Miete': { bild: 'Fristenweg', warnung: 'mahnung.bild.fristAchtung', kern: [/zuerst/, /Wohnung/] },
-    'mahnung.step3Text': { bild: 'Kostenbeleg', warnung: 'mahnung.bild.belegAchtung', kern: [/Rechnungsnummer/, /Gebühren bestritten/, /schriftlich/, /Rest offen/] },
+    'mahnung.step2Verjaehrung': ['Dauerbalken', 'dauerAchtung', [/Anzahlung/, /Schuldanerkennung/, /Betreibung/, /immer 10 Jahre/, /selbst geltend/]],
+    'mahnung.step4Miete': ['Fristenweg', 'fristAchtung', [/zuerst/, /Wohnung/, /mindestens 30 Tage/]],
+    'mahnung.step3Text': ['Beleg', 'belegAchtung', [/Rechnungsnummer/, /Gebühren bestritten/, /schriftlich/, /Rest offen/]],
+    'betreibung.step2Text': ['Fristenweg', 'fristAchtung', [/20 Tage für die eigene Klage/, /rechtzeitig anfechten/, /10 Tage/, /frühestens 20 Tage/]],
+    'wohnungGekuendigt.step4Danach': ['Fristenweg', 'fristAchtung', [/Ohne Klage innert 30 Tagen/, /Verhandlung unbedingt erscheinen/]],
+    'iv.stepRechtText': ['Fristenweg', 'fristAchtung', [/30 Tage/, /Versicherungsgericht/, /200 bis 1000/]],
+    'kind.step4Text': ['Dauerbalken', 'dauerAchtung', [/innert sechs Monaten/, /Bedingungen/]],
+    'unfallKrankheit.step2UnfallText': ['Beleg', 'belegAchtung', [/melden/, /eingeschlossen/, /31\. Tag/]],
+    'zusammenziehen.step3Text': ['Beleg', 'belegAchtung', [/ganz von Hand/, /Testament oder Erbvertrag/]],
+    'zusammenziehen.step3Vorsorge': ['Beleg', 'belegAchtung', [/Reglement/, /Meldung/, /fünf Jahren/]],
+    'betreibung.step3Text': ['Beleg', null, [/Existenzminimum bleibt/, /unpfändbar/, /kostenlos und vertraulich/]],
   };
-  it('jede Ausnahme steht sichtbar daneben: Bild und Warnung', () => {
-    const src = Object.fromEntries(ansichten)['MahnungErhalten.jsx'];
-    const imMehr = [...src.matchAll(/\bmehr\(([^)]*)\)/g)].map((m) => m[1]).join();
-    for (const [key, g] of Object.entries(GEDECKT)) {
-      expect(imMehr, key).toContain(key);
-      expect(imMehr, key).not.toContain(g.warnung);
-      expect(src, key).toContain('createElement(' + g.bild + ',');
-      expect(src, key).toContain("warnung('" + g.warnung + "')");
-      for (const re of g.kern) expect(sie(de.mahnung.bild[g.warnung.split('.')[2]]), key).toMatch(re);
-    }
-  });
+  for (const [key, [bild, achtung, kern]] of Object.entries(GEDECKT)) {
+    it('sichtbar neben «Mehr dazu»: ' + key, () => {
+      const ns = key.split('.')[0];
+      const [, src] = ansichten.find(([, x]) => x.includes("mehr('" + key + "'") || x.includes(", '" + key + "')"));
+      expect(src).toContain('createElement(' + bild + ", { palette, t, ns: '" + ns + "'");
+      if (achtung) expect(src).toContain("warnung('" + ns + '.bild.' + achtung + "')");
+      const sichtbar = Object.values(de[ns].bild).map(sie).join(' ');
+      for (const re of kern) expect(sichtbar).toMatch(re);
+    });
+  }
 
   for (const [datei, src] of ansichten) {
     it(datei, () => {

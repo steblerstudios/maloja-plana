@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { AblaufStep, AblaufLink, AblaufFooter, ablaufStyles, AblaufWarnung, RechtsText, Vertiefung } from './AblaufSchale.jsx';
-import { Fristenweg, Kostenbeleg, Dauerbalken } from './components/MahnungBilder.jsx';
+import { AblaufStep, AblaufLink, AblaufFooter, ablaufStyles, ablaufTexte } from './AblaufSchale.jsx';
+import { Fristenweg, Beleg, Dauerbalken } from './components/AblaufBilder.jsx';
 import { leseBetrag } from './briefGenerator.js';
 import { verzugszins, zinsEingabeStatus, SATZ_GESETZ } from './utils/verzugszins.js';
 import { zahl } from './utils/geld.js';
@@ -54,9 +54,7 @@ export const MahnungTeil = ({ palette, t, onNavigate }) => {
   // Probe «Bildsprache» (28.12.2026): Bild statt Absatz, der volle Wortlaut unverändert unter «Mehr dazu».
   // Was Geld oder Rechte kostet, steht sichtbar im Bild oder in der Warnung daneben (Wächter: wenigerText.test.js,
   // GEDECKT). Verweise im Satz → §-Marke, wie bei «Die Miete steigt».
-  const absatz = (key) => React.createElement('p', { key, style: { ...s.stepText, marginTop: '8px' } }, React.createElement(RechtsText, { palette, t }, t(key)));
-  const warnung = (key) => React.createElement(AblaufWarnung, { palette }, t(key));
-  const mehr = (...keys) => React.createElement(Vertiefung, { palette, t }, ...keys.map(absatz));
+  const { absatz, warnung, mehr } = ablaufTexte(palette, t);
   const brief = (template) => () => onNavigate('briefe', undefined, { template });
   return React.createElement(React.Fragment, null,
     // Schritt 1 — Einordnen: Verzug ja, Betreibung nein (OR 102, SchKG 38 Abs. 2)
@@ -68,7 +66,7 @@ export const MahnungTeil = ({ palette, t, onNavigate }) => {
     // Schritt 2 — Stimmt die Forderung? Inkl. Verjährung und die Falle «Anzahlung = Anerkennung»
     React.createElement(AblaufStep, { palette, title: t('mahnung.step2Title') },
       React.createElement('p', { style: s.stepText }, t('mahnung.step2Text')),
-      React.createElement(Dauerbalken, { palette, t }),
+      React.createElement(Dauerbalken, { palette, t, ns: 'mahnung', dauern: [5, 10, 20] }),
       warnung('mahnung.bild.dauerAchtung'),
       mehr('mahnung.step2Verjaehrung'),
       onNavigate && React.createElement(AblaufLink, { palette, label: t('briefe.ablaufLink.claimDispute'), onClick: brief('claimDispute') })
@@ -76,7 +74,7 @@ export const MahnungTeil = ({ palette, t, onNavigate }) => {
 
     // Schritt 3 — Was dazukommen darf (Verzugszins 5 %, kein Zinseszins, Gebühren nur mit Grundlage)
     React.createElement(AblaufStep, { palette, title: t('mahnung.step3Title') },
-      React.createElement(Kostenbeleg, { palette, t }),
+      React.createElement(Beleg, { palette, t, ns: 'mahnung', posten: [['forderung', 'ja'], ['zins', 'ja'], ['gebuehr', 'nein']] }),
       warnung('mahnung.bild.belegAchtung'),
       mehr('mahnung.step3Text'),
       // Inkassobüro statt Gläubiger: Vollmacht verlangen, nur Forderung + Zins + Betreibungskosten
@@ -89,7 +87,7 @@ export const MahnungTeil = ({ palette, t, onNavigate }) => {
     // Schritt 4 — Sonderfälle mit festen Regeln: Miete (OR 257d, Kündigungsandrohung),
     // Krankenkasse (KVG 64a, KVV 105a/105b) + IPV, direkte Bundessteuer (DBG 163–167)
     React.createElement(AblaufStep, { palette, title: t('mahnung.step4Title') },
-      React.createElement(Fristenweg, { palette, t }),
+      React.createElement(Fristenweg, { palette, t, ns: 'mahnung' }),
       warnung('mahnung.bild.fristAchtung'),
       mehr('mahnung.step4Miete'),
       onNavigate && React.createElement(AblaufLink, { palette, label: t('mahnung.step4LinkWohnung'), onClick: () => onNavigate('wohnunggekuendigt') }),

@@ -139,7 +139,11 @@ describe('L2, L3 · Vertretung und Patientenverfügung am Volltext', () => {
 describe('L6 · IV: Vorbescheid und Beschwerde statt Einsprache (IVG Art. 57a, 69)', () => {
   const x = seite(IvVerfahren);
   it('nennt die 30 Tage für Einwände und die direkte Beschwerde', () => {
-    expect(x).toContain('innert 30 Tagen Ihre Einwände vor (IVG Art. 57a)');
+    // seit 28.12.2026 als Fristenweg sichtbar; der Verweis steht in der §-Marke, der Satz unter «Mehr dazu»
+    expect(x).toMatch(/30 Tage Letzter Tag für Einwände/);
+    expect(x).toMatch(/30 Tage Letzter Tag für die Beschwerde Direkt beim kantonalen Versicherungsgericht/);
+    expect(x).toContain('innert 30 Tagen Ihre Einwände vor');
+    expect(x).toContain('IVG Art. 57a');
     expect(x).toContain('gibt es bei der IV keine Einsprache');
     expect(x).toContain('Vorbescheid erhalten am');
   });

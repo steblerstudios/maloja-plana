@@ -1,6 +1,7 @@
 import React from 'react';
 import { text, weight, space, radius, leading } from './config/tokens.js';
-import { AblaufContainer, AblaufStep, AblaufLink, AblaufFooter, ablaufStyles } from './AblaufSchale.jsx';
+import { AblaufContainer, AblaufStep, AblaufLink, AblaufFooter, ablaufStyles, ablaufTexte } from './AblaufSchale.jsx';
+import { Beleg } from './components/AblaufBilder.jsx';
 import { hinweisZeichen } from './IconSystem.jsx';
 import { GlossarText } from './GlossarBegriff.jsx';
 
@@ -22,6 +23,7 @@ const EMERGENCY = [
 export const UnfallKrankheit = ({ palette, t, chapters, onNavigate }) => {
   // Kapitel-Index über den Schlüssel auflösen (nicht hartkodieren) — robust gegen Umsortierung.
   const chapterIdx = (key) => (chapters ? chapters.findIndex(ch => ch.key === key) : -1);
+  const { warnung, mehr } = ablaufTexte(palette, t);
   const s = {
     ...ablaufStyles(palette),
     cardWrap: { display: 'flex', flexWrap: 'wrap', gap: space.sm + 'px', marginTop: space.sm + 'px' },
@@ -55,10 +57,12 @@ export const UnfallKrankheit = ({ palette, t, chapters, onNavigate }) => {
     // ── Schritt 2 — Wer zahlt? (Unfall = UVG, Krankheit = KVG) ──
     React.createElement(AblaufStep, { palette, title: t('unfallKrankheit.step2Title') },
       React.createElement('p', { style: s.stepText }, t('unfallKrankheit.step2Intro')),
+      React.createElement(Beleg, { palette, t, ns: 'unfallKrankheit', notizKey: null, posten: [['arbeit', 'ja'], ['ab8', 'ja'], ['unter8', 'nein'], ['ohne', 'nein'], ['alv', 'ja']] }),
+      warnung('unfallKrankheit.bild.belegAchtung'),
       React.createElement('div', { style: s.cardWrap },
         React.createElement('div', { style: s.card },
           React.createElement('div', { style: s.cardTitle }, t('unfallKrankheit.step2UnfallTitle')),
-          React.createElement('div', { style: s.cardText }, t('unfallKrankheit.step2UnfallText'))
+          mehr('unfallKrankheit.step2UnfallText')
         ),
         React.createElement('div', { style: s.card },
           React.createElement('div', { style: s.cardTitle }, t('unfallKrankheit.step2KrankheitTitle')),

@@ -1,5 +1,6 @@
 import React from 'react';
-import { AblaufContainer, AblaufStep, AblaufLink, AblaufFooter, ablaufStyles } from './AblaufSchale.jsx';
+import { AblaufContainer, AblaufStep, AblaufLink, AblaufFooter, ablaufStyles, ablaufTexte } from './AblaufSchale.jsx';
+import { Beleg } from './components/AblaufBilder.jsx';
 
 // Zusammenziehen ohne Trauschein — geführter Ablauf, gebaut 25.09.2026 auf Wunsch von Stebler Studios.
 // Inhalt aus der Fachprüfung (swiss-precision) vom 25.09.2026, jede Aussage am Gesetzeswortlaut
@@ -8,6 +9,7 @@ import { AblaufContainer, AblaufStep, AblaufLink, AblaufFooter, ablaufStyles } f
 
 export const Zusammenziehen = ({ palette, t, chapters, onNavigate }) => {
   const s = ablaufStyles(palette);
+  const { warnung, mehr } = ablaufTexte(palette, t);
   const chapterIdx = (key) => (chapters ? chapters.findIndex((ch) => ch.key === key) : -1);
   return React.createElement(AblaufContainer, {
     palette, t, onNavigate, ablauf: 'zusammenziehen', icon: 'ereignisZusammenziehen',
@@ -23,8 +25,9 @@ export const Zusammenziehen = ({ palette, t, chapters, onNavigate }) => {
       React.createElement('p', { style: s.stepText }, t('zusammenziehen.step2Text'))
     ),
     React.createElement(AblaufStep, { palette, title: t('zusammenziehen.step3Title') },
-      React.createElement('p', { style: s.stepText }, t('zusammenziehen.step3Text')),
-      React.createElement('p', { style: { ...s.stepText, marginTop: '8px' } }, t('zusammenziehen.step3Vorsorge')),
+      React.createElement(Beleg, { palette, t, ns: 'zusammenziehen', notizKey: null, posten: [['erbe', 'nein'], ['witwen', 'nein'], ['pk', 'offen'], ['s3a', 'offen'], ['waisen', 'ja']] }),
+      warnung('zusammenziehen.bild.belegAchtung'),
+      mehr('zusammenziehen.step3Text', 'zusammenziehen.step3Vorsorge'),
       onNavigate && React.createElement(AblaufLink, { palette, label: t('zusammenziehen.step3LinkBehoerden'), onClick: () => onNavigate('chapter', chapterIdx('behoerden')) }),
       onNavigate && React.createElement(AblaufLink, { palette, label: t('zusammenziehen.step3LinkVorsorge'), onClick: () => onNavigate('vorsorge') })
     ),
