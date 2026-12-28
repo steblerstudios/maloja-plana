@@ -58,6 +58,7 @@ export const KARTEN_FRUCHT = {
   alimente: 'zwetschge',                              // Familie, Ausnahme wie Kinderzulage
   el: 'traube',                                       // Vorsorge
   sozialhilfe: 'zwetschge',                           // Behörden
+  betreibungen: 'zwetschge',                          // Behörden: das Betreibungsamt (08.12.2026)
   steuer: 'zwetschge', kinderzulage: 'zwetschge', kita: 'zwetschge', // Ausnahme, siehe Kopf
   // Gesundheit (Entscheid Stebler Studios 06.12.2026, gebaut 07.12.2026): Hagebutte, die Farbe des
   // Lebensbereichs Gesundheit (src/data/lebensbereiche.js, light #C67A4A).
@@ -435,6 +436,9 @@ export const LEGENDE = {
   kita: `Höchster Steuerabzug für die Betreuung von Kindern durch Dritte, Steuerjahr 2026, je Kind. Für ${KITA_NICHT_VERGLICHEN.map((k) => de.cantons[k]).join(' und ')} ist nur der Wert 2025 ausgewiesen; dort ist der Abzug auf die Elternbeiträge an die Betreuung begrenzt, die Zahl ist also kein fester Höchstbetrag. [[q:estvKantonsblaetter]] [[q:estvDrittbetreuung]]`,
   alimente: `Höchster Betrag, den der Kanton je Kind und Monat vorschiesst, wenn Kinderalimente nicht bezahlt werden. ${ALIMENTE_GEKOPPELT.length} Kantone koppeln den Betrag an die höchste AHV-Waisenrente und stehen darum gleich hoch (${EBENEN.alimente.fmt(1008)} Franken, Stand 2026); bei mehreren steht der Betrag nicht im Gesetz, sondern folgt aus dieser Kopplung. Ob und wie viel jemand erhält, hängt in den meisten Kantonen von Einkommen und Vermögen ab; die Regeln sind je Kanton verschieden. ${KANTONE.filter((x) => ATLAS_DATEN.alimente[x].einheit).map((x) => `${de.cantons[x]} rechnet ${ATLAS_DATEN.alimente[x].einheit.replace(/^pro /, 'je ').replace(/ und Monat$/, '')}, nicht je Kind. `).join('')}${KANTONE.filter((x) => ATLAS_DATEN.alimente[x].sicher === false).length ? `Nicht gesichert ist der Betrag für ${und(KANTONE.filter((x) => ATLAS_DATEN.alimente[x].sicher === false).map((x) => `den Kanton ${de.cantons[x]}`))}.` : ''}`.trim(),
   mindestlohn: 'Kantone mit einem gesetzlichen Mindestlohn, Stand 2026. Die Farbe zeigt nur, ob es einen gibt, nicht, wie hoch er ist. Ausnahmen, etwa für Lernende, regelt jeder Kanton selbst.',
+  // 08.12.2026, Fassung 2 nach dem sozio-pruefer (docs/entscheide/atlas-betreibungen-2026-12.md): kein Anteil
+  // der Menschen, keine Ursache, keine Deutung über Zahlungsmoral, nur eingeschränkt mit Vorjahren vergleichbar.
+  betreibungen: 'Zahlungsbefehle, die die Betreibungsämter 2025 ausgestellt haben, je 1000 Einwohnerinnen und Einwohner (ständige Wohnbevölkerung am 31. Dezember 2025). Die Zahl sagt nicht, wie viele Menschen betrieben wurden: Eine Person kann mehrere Zahlungsbefehle bekommen, und auch Firmen sind enthalten, werden aber nicht zur Bevölkerung gezählt. Sie sagt auch nichts darüber, ob Menschen in einem Kanton ihre Rechnungen zuverlässiger bezahlen oder mehr Geldsorgen haben. Seit 2025 erhebt das BFS die Zahlen anders; mit früheren Jahren lassen sie sich nur eingeschränkt vergleichen. Eigene Rechnung aus zwei Tabellen des BFS. [[q:bfsBetreibung]] [[q:bfsStatpop]]',
   // Gesundheit (07.12.2026).
   ivQuote: 'Anteil der Menschen, die im Dezember 2025 eine Rente der Invalidenversicherung bezogen, an der versicherten Bevölkerung. Gezählt sind Menschen, die in der Schweiz wohnen und das AHV-Alter noch nicht erreicht haben, mit der Bevölkerungszahl des Vorjahres; Renten ins Ausland fehlen. Die Quote steigt stark mit dem Alter. Die Kantone sind nicht gleich alt; das und anderes ist in der Karte nicht herausgerechnet. [[q:bsvIvStat]]',
   okpKosten: 'Was die Leistungen der Grundversicherung 2024 im Durchschnitt je versicherte Person im Kanton kosteten, einschliesslich des Teils, den die Versicherten selbst tragen (Franchise, Selbstbehalt, Spitalbeitrag), aber ohne den Anteil, den der Kanton direkt dem Spital zahlt. [[q:kvg]] Gezählt nach Wohnkanton, ohne Versicherte mit Wohnsitz im Ausland. Die Kosten steigen stark mit dem Alter. Die Kantone sind nicht gleich alt; das und anderes ist in der Karte nicht herausgerechnet. [[q:efind]]',
@@ -495,6 +499,9 @@ const BLOECKE_ATLAS = {
   'FIG:el': (ctx) => karte(ctx, 'el', {
     legende: LEGENDE.el,
     nachher: werteTabelle('vunterstuetzung', 'Sozialhilfe und Ergänzungsleistungen je Kanton als Tabelle') }),
+  'FIG:betreibungen': (ctx) => karte(ctx, 'betreibungen', {
+    legende: LEGENDE.betreibungen,
+    nachher: werteTabelle('vbetreibung', 'Zahlungsbefehle und Verlustscheine je Kanton als Tabelle') }),
 };
 
 const QUELLEN_AUS_VERGLEICH = ['praemienKantone', 'estvStatistik', 'bagOkp', 'estvSteuerrechner', 'bfsMiete', 'bfsLeer', 'bsvFamz', 'estvKantonsblaetter', 'seco', 'bfsSozialhilfe', 'bsvEl', 'estvDrittbetreuung', 'dbg'];
@@ -509,7 +516,7 @@ const QUELLEN_AUS_VERGLEICH = ['praemienKantone', 'estvStatistik', 'bagOkp', 'es
 // Keine selbst gewählte Schwelle (Rechtsprüfung 07.11.2026: wirkte wie eine Rangliste).
 const BEFUNDE_ABSCHNITT = {
   id: 'befunde',
-  titel: '10. Befunde',
+  titel: '11. Befunde',
   html: `
         <p>Manchmal zeigen die Zahlen selbst einen Unterschied: eine grosse Spanne oder eine beschlossene Regel, die noch nicht in Kraft ist. Hier stehen solche Befunde. Ein Befund ist eine Beobachtung, keine Forderung. Er nennt, was belegt ist, woher es kommt und wer die Regel festlegt. Was jemand daraus macht, steht nicht auf dieser Seite.</p>
         <article class="befund" aria-labelledby="befund-kita">
@@ -548,9 +555,11 @@ export const BRILLEN = [
     text: 'Miete, Wohnungsmarkt, Arbeitslosenquote, Mindestlohn sowie Kinderzulage und Kita-Abzug. Es sind Werte je Kanton; einen Standortentscheid ersetzen sie nicht.',
     karten: ['miete', 'leer', 'alq', 'mindestlohn', 'kinderzulage', 'kita'] },
   { id: 'kanton', name: 'Kanton oder Gemeinde', frage: 'Wie schwer wiegt die Prämie, wie häufig sind Sozialleistungen und Renten?',
-    text: 'Prämienlast nach der Verbilligung, Sozialhilfe, Ergänzungsleistungen (EL), Arbeitslosigkeit, Leerwohnungen, IV-Renten, Kosten der Grundversicherung und Taxpunktwert im Kanton. Dazu die <a href="#befunde">Befunde</a>.',
-    karten: ['lastNachIpv', 'sozialhilfe', 'el', 'alq', 'leer', 'ivQuote', 'okpKosten', 'taxpunkt'] },
+    text: 'Prämienlast nach der Verbilligung, Sozialhilfe, Ergänzungsleistungen (EL), Arbeitslosigkeit, Leerwohnungen, IV-Renten, Kosten der Grundversicherung und Taxpunktwert im Kanton, dazu, wie oft die Betreibungsämter Zahlungsbefehle ausstellen (Fälle, nicht Menschen). Dazu die <a href="#befunde">Befunde</a>.',
+    karten: ['lastNachIpv', 'sozialhilfe', 'el', 'alq', 'leer', 'betreibungen', 'ivQuote', 'okpKosten', 'taxpunkt'] },
   { id: 'stiftung', name: 'Stiftung oder Verein', frage: 'Wo beziehen viele Menschen Sozialleistungen oder Renten?',
+    // Ohne Zahlungsbefehle (sozio-pruefer 08.12.2026): sie zählen Fälle, nicht Menschen, und zeigen nicht, wo
+    // Menschen Unterstützung beziehen.
     text: 'Sozialhilfe, Ergänzungsleistungen, Renten der Invalidenversicherung, Arbeitslosenquote und Prämienlast nach der Verbilligung. Ein hoher Anteil zeigt, wo mehr Menschen eine Leistung beziehen, nicht, wo sie mehr nützt.',
     karten: ['sozialhilfe', 'el', 'ivQuote', 'alq', 'lastNachIpv'] },
 ];
@@ -623,7 +632,7 @@ export const KANTONSATLAS = {
   pfad: 'kantonsatlas',
   titel: 'Kantonsatlas: die 26 Kantone auf der Karte',
   beschreibung:
-    'Prämie, Steuern, Miete, Familie, Arbeit, Unterstützung und Gesundheit: sechzehn Karten der Schweizer Kantone, mit Quelle und Stand, ohne Rangliste.',
+    'Prämie, Steuern, Miete, Familie, Arbeit, Unterstützung, Betreibungen und Gesundheit: siebzehn Karten der Schweizer Kantone, mit Quelle und Stand, ohne Rangliste.',
   brotkrume: 'Kantonsatlas',
   kicker: 'Kantonsatlas',
   inhaltTitel: 'Inhalt',
@@ -703,9 +712,18 @@ export const KANTONSATLAS = {
         <p class="leise"><strong>Vorbehalt:</strong> Die Quoten zeigen, wer bezieht, nicht, wer Anspruch hätte. Wer eine Leistung nicht beantragt, fehlt. Eine hohe Quote kann auf mehr Bedarf hindeuten, aber auch darauf, dass die Leistung bekannter ist oder leichter beantragt wird. Was Ihnen zustehen könnte, zeigt die Seite <a href="/was-steht-mir-zu/">Was steht mir zu?</a></p>`,
     },
     {
+      // 08.12.2026, docs/entscheide/atlas-betreibungen-2026-12.md. Link auf /schulden/ seit 21.12.2026 (Zweig auf #952 gestapelt).
+      id: 'betreibungen',
+      titel: '9. Betreibungen',
+      html: `
+        <p>Wer Geld fordert, kann beim Betreibungsamt die Betreibung verlangen. Das Amt stellt dann einen Zahlungsbefehl zu. 2025 waren es zwischen {{v.betreibungen.tief}} je 1000 Einwohnerinnen und Einwohner {{v.betreibungen.tiefName}} und {{v.betreibungen.hoch}} {{v.betreibungen.hochName}}, in der ganzen Schweiz {{v.betreibungen.ch}}. Das sind Zahlungsbefehle, nicht Personen: Wer mehrere bekommt, zählt mehrfach. [[q:bfsBetreibung]] [[q:bfsStatpop]]</p>
+<!--FIG:betreibungen-->
+        <p class="leise"><strong>Vorbehalt:</strong> Gezählt werden Zahlungsbefehle, nicht Menschen, und die Werte gelten je Kanton, nicht je Gemeinde. Woran die Unterschiede zwischen den Kantonen liegen, ist nicht untersucht; ebenso wenig, ob es einen Zusammenhang mit der Sozialhilfe gibt. Wo Schuldnerinnen und Schuldner ohne Wohnsitz in der Schweiz gezählt werden, ist nicht geklärt. Ein Zahlungsbefehl ist noch kein Urteil: Wer einen bekommt, kann in der Regel innert 10 Tagen nach der Zustellung beim Betreibungsamt Rechtsvorschlag erheben, also widersprechen, ohne Begründung (SchKG Art. 74 Abs. 1 und Art. 75 Abs. 1). [[q:schkg]] Was die einzelnen Stufen bedeuten und wo es Hilfe gibt, zeigt die Seite <a href="/schulden/">Schulden und Betreibung</a>.</p>`,
+    },
+    {
       // Gesundheit (Entscheid Stebler Studios 06.12.2026, gebaut 07.12.2026).
       id: 'gesundheit',
-      titel: '9. Gesundheit',
+      titel: '10. Gesundheit',
       html: `
         <p>Die Bundesgesetze über Kranken-, Unfall- und Invalidenversicherung gelten in der ganzen Schweiz gleich; einzelne Angebote wie ein Programm zur Mammografie hängen vom Kanton ab. Wie häufig eine Leistung bezogen wird und was die Behandlung kostet, unterscheidet sich aber von Kanton zu Kanton. Wer zahlt, wenn Sie krank oder verunfallt sind, erklärt die Seite <a href="/krank-oder-verunfallt/">Krank oder verunfallt</a>.</p>
         <p>Im Dezember 2025 bezogen zwischen {{v.ivQuote.tief}} der versicherten Bevölkerung {{v.ivQuote.tiefName}} und {{v.ivQuote.hoch}} {{v.ivQuote.hochName}} eine Rente der Invalidenversicherung; in der ganzen Schweiz waren es {{v.ivQuote.ch}}.</p>
@@ -735,6 +753,11 @@ export const KANTONSATLAS = {
     // Rechtsprüfung 06.11.2026: Die BFS-Geodaten stehen unter «OPEN-BY» (freie Nutzung,
     // Quellenangabe mit Autor, Titel und Link Pflicht). swiss-maps (BSD-3-Clause) hat sie
     // aufbereitet. swisstopo nicht nennen: als Rechteinhaber nicht belegt.
+    // Betreibungen (08.12.2026): Tabelle und Bevölkerung per curl gemessen, Werte aus der xlsx erzeugt
+    // (docs/entscheide/atlas-betreibungen-2026-12.md). Beide OPEN-BY bzw. BFS-Daten, Quellenangabe Pflicht.
+    { key: 'bfsBetreibung', herausgeber: 'Bundesamt für Statistik (BFS)', titel: 'Betreibungs- und Konkursstatistik: Betreibungsverfahren nach Kanton, 2025 (T 06.02.03.16)', datum: '2025, publiziert 21.05.2026; freie Nutzung, Quellenangabe Pflicht (OPEN-BY)', url: 'https://statistik.admin.ch/de/asset/36588897', belegt: 'Zahlungsbefehle und Pfändungsverlustscheine je Kanton; Bern mit, Jura ohne Gemeinde Moutier; neuer Fragebogen seit 2025 (Weisung Nr. 10 der Oberaufsicht SchKG)', amtlich: true },
+    { key: 'bfsStatpop', herausgeber: 'Bundesamt für Statistik (BFS), STATPOP', titel: 'Ständige und nichtständige Wohnbevölkerung nach institutionellen Gliederungen, Staatsangehörigkeit (Kategorie), Geschlecht und Alter, 2010-2025 (STAT-TAB px-x-0102010000_101)', datum: 'Jahr 2025, aktualisiert 20.08.2026', url: 'https://www.pxweb.bfs.admin.ch/pxweb/de/px-x-0102010000_101/', belegt: 'ständige Wohnbevölkerung je Kanton am 31.12.2025, Nenner für «je 1000 Einwohnerinnen und Einwohner»', amtlich: true },
+    { key: 'schkg', herausgeber: 'Bundeskanzlei (Fedlex), SR 281.1', titel: 'Bundesgesetz über Schuldbetreibung und Konkurs (SchKG), Art. 74 und 75', datum: 'geltende Fassung', url: 'https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de#art_74', belegt: 'Rechtsvorschlag innert 10 Tagen nach Zustellung des Zahlungsbefehls, mündlich oder schriftlich (Art. 74 Abs. 1); er muss nicht begründet werden (Art. 75 Abs. 1)', amtlich: true },
     { key: 'karte', herausgeber: 'Bundesamt für Statistik (BFS), GEOSTAT', titel: 'Generalisierte Gemeindegrenzen: Geodaten', datum: 'Stand 2021; freie Nutzung, Quellenangabe Pflicht (OPEN-BY)', url: 'https://statistik.admin.ch/de/asset/15724821', belegt: 'Grenzen der Kantone und der grossen Seen, Grundlage der Karten', amtlich: true },
     // Mindestlohn (14.11.2026): Beträge aus src/data/lohnCheck.js, Quellen wie in der Atlas-Vorschau.
     { key: 'mlGe', herausgeber: 'République et canton de Genève', titel: 'Montant et calcul du salaire minimum', datum: 'gelesen 14.11.2026', url: 'https://www.ge.ch/appliquer-salaire-minimum-genevois/montant-calcul-du-salaire-minimum', belegt: '24.59 Fr. pro Stunde seit 1.1.2026, jährliche Anpassung an die Teuerung', amtlich: true },
