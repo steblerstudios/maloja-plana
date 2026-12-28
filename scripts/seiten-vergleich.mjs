@@ -39,6 +39,14 @@ const A = {
   // Gesundheit (07.12.2026): nur auf /kantonsatlas/, nicht auf /kantone-im-vergleich/.
   ivQuote: lies('iv_quote'),
   okpKosten: lies('okp_kosten'),
+  // Stipendien 2025 (10.12.2026): BFS-Bildungsindikator «Stipendien nach Wohnkanton», aus der xlsx erzeugt.
+  stipendien: lies('stipendien'),
+  // Behörden (10.12.2026, Konzept Aufenthalt G4): nicht aus dem Atlas-Ordner, sondern hier erhoben; Herkunft in
+  // scripts/daten/kantonsatlas/_HERKUNFT.md. Nur auf /kantonsatlas/ (nurAtlas), /kantone-im-vergleich/ bleibt gleich.
+  auslaender: lies('auslaenderanteil'),
+  niederlassung: lies('niederlassung_c'),
+  einbuergerung: lies('einbuergerungen'),
+  ausweisF: lies('ausweis_f_arbeit'),
 };
 export { A as ATLAS_DATEN };
 
@@ -97,6 +105,23 @@ export const EBENEN = {
     wert: (k) => A.ivQuote[k].q, ch: A.ivQuote.CH.q, fmt: (n) => pz(n, 2), quelle: 'bsvIvStat', nurAtlas: true },
   okpKosten: { titel: 'Kosten der Grundversicherung je Person', einheit: 'Fr. im Jahr, vor Abzug der Kostenbeteiligung', kurz: 'Kosten je Person',
     wert: (k) => A.okpKosten[k].brutto, ch: A.okpKosten.CH.brutto, fmt: fr, quelle: 'efind', nurAtlas: true },
+  // Ausbildungszulage 2026 (10.12.2026, Erklärseite /stipendien/ Teil «Lehre»): dieselbe BSV-Tabelle wie die
+  // Kinderzulage (familienzulagen.json, Feld `ausb`), erster Ansatz. Gesetzliches Minimum: FamZG Art. 5 Abs. 2.
+  ausbildungszulage: { titel: 'Ausbildungszulage', einheit: 'Fr. im Monat je Kind', kurz: 'Ausbildungszulage',
+    wert: (k) => A.famz[k].ausb, ch: null, fmt: fr, quelle: 'bsvFamz', nurAtlas: true },
+  // Stipendienquote 2025 (10.12.2026): Bezügerinnen und Bezüger von Stipendien in % der Personen in
+  // nachobligatorischer Ausbildung, nach Wohnkanton. Amtliche Kennzahl des BFS, keine eigene Rechnung.
+  stipendien: { titel: 'Stipendienquote', einheit: '% der Personen in Ausbildung', kurz: 'Stipendienquote',
+    wert: (k) => A.stipendien[k].q, ch: A.stipendien.CH.q, fmt: (n) => pz(n), quelle: 'bfsStip', nurAtlas: true },
+  // Behörden (10.12.2026). Anteile ohne Wertung: eine hohe Zahl ist weder gut noch schlecht.
+  auslaender: { titel: 'Ausländische Wohnbevölkerung', einheit: '% der ständigen Wohnbevölkerung, Ende 2025', kurz: 'ohne Schweizer Pass',
+    wert: (k) => A.auslaender[k].q, ch: A.auslaender.CH.q, fmt: (n) => pz(n), quelle: 'bfsStatpop', nurAtlas: true },
+  niederlassung: { titel: 'Niederlassung C', einheit: '% der ständigen ausländischen Wohnbevölkerung', kurz: 'mit Niederlassung C',
+    wert: (k) => A.niederlassung[k].q, ch: A.niederlassung.CH.q, fmt: (n) => pz(n), quelle: 'semAuslaender', nurAtlas: true },
+  einbuergerung: { titel: 'Einbürgerungen', einheit: 'je 100 Personen ohne Schweizer Pass, 2025', kurz: 'Einbürgerungen',
+    wert: (k) => A.einbuergerung[k].q, ch: A.einbuergerung.CH.q, fmt: (n) => Number(n).toFixed(2).replace('.', ','), quelle: 'semEinbuergerung', nurAtlas: true },
+  ausweisF: { titel: 'Ausweis F und Arbeit', einheit: '% der 18- bis 64-Jährigen mit Ausweis F, erwerbstätig', kurz: 'erwerbstätig mit F',
+    wert: (k) => A.ausweisF[k].q, ch: A.ausweisF.CH.q, fmt: (n) => pz(n), quelle: 'semAsyl', nurAtlas: true },
 };
 
 // Stand und wichtigster Vorbehalt je Zahl, für die Punktstreifen, die zuerst
@@ -150,7 +175,7 @@ function tabelle(keys, { caption, sortiere = keys[0], zusatz = null }) {
   const legende = keys.length > 1
     ? `<p class="leise legende" aria-hidden="true">${keys.map((key, i) => `<span class="b${i}"></span> ${EBENEN[key].titel}`).join(' · ')}</p>` : '';
   return `${legende}
-        <div class="tabelle zahlen" tabindex="0" role="region" aria-label="${caption.replace(/<[^>]+>/g, '')}"><table>
+        <div class="tabelle zahlen${zusatz ? ' zweiwerte' : ''}" tabindex="0" role="region" aria-label="${caption.replace(/<[^>]+>/g, '')}"><table>
           <caption>${caption}, sortiert nach ${EBENEN[sortiere].titel}</caption>
           <tr><th scope="col">Kanton</th><th scope="col"><span class="sr-only">Balken</span></th>${kopf}${zusatz ? `<th scope="col" class="n">${zusatz(null)}</th>` : ''}</tr>
 ${zeilen}${chZeile}
@@ -313,9 +338,17 @@ export const BLOECKE_VERGLEICH = {
   'TAB:vbetreibung': () => tabelle(['betreibungen', 'verlustscheine'], { caption: 'Zahlungsbefehle und Pfändungsverlustscheine 2025 je 1000 Einwohnerinnen und Einwohner. Gezählt werden Fälle, nicht Personen. Einen Verlustschein stellt das Amt aus, wenn eine Pfändung die Forderung nicht deckt; Verlustscheine betreffen nicht dieselben Fälle wie die Zahlungsbefehle desselben Jahres', sortiere: 'betreibungen' }),
   'TAB:vivquote': () => tabelle(['ivQuote'], { caption: 'Anteil der IV-Rentenbeziehenden an der versicherten Bevölkerung, Dezember 2025' }),
   'TAB:vokpkosten': () => tabelle(['okpKosten'], { caption: 'Leistungen der Grundversicherung je versicherte Person 2024, in Franken im Jahr, vor Abzug der Kostenbeteiligung, ohne Kantonsanteil am Spital' }),
+  'TAB:vstipendien': () => tabelle(['stipendien'], { caption: 'Stipendienquote 2025: Anteil der Personen in Ausbildung nach der obligatorischen Schule, die ein Stipendium beziehen, nach Wohnkanton. Daneben der Median des Stipendiums je Bezügerin und Bezüger',
+    zusatz: (k) => (k === null ? 'Median, Fr. im Jahr' : fr(A.stipendien[k].median)) }),
+  'TAB:vausbildungszulage': () => tabelle(['ausbildungszulage'], { caption: 'Ausbildungszulage 2026 je Kind und Monat (erster Ansatz), in Franken' }),
   'TAB:valimente': () => tabelle(['alimente'], { caption: 'Höchster Vorschuss für Kinderalimente je Kind und Monat, in Franken',
     zusatz: (k) => (k === null ? 'Stand und Hinweis'
       : `${A.alimente[k].jahr}${A.alimente[k].einheit ? ` · ${A.alimente[k].einheit}` : ''}${A.alimente[k].sicher === false ? ' · <strong>nicht gesichert</strong>' : ''} [[q:alimente${k}]]`) }),
+  // Behörden (10.12.2026), nur auf /kantonsatlas/.
+  'TAB:vauslaender': () => tabelle(['auslaender'], { caption: 'Anteil der ständigen Wohnbevölkerung ohne Schweizer Pass, Ende 2025' }),
+  'TAB:vniederlassung': () => tabelle(['niederlassung'], { caption: 'Anteil mit Niederlassungsbewilligung C an der ständigen ausländischen Wohnbevölkerung, 31. Oktober 2026' }),
+  'TAB:veinbuergerung': () => tabelle(['einbuergerung'], { caption: 'Einbürgerungen 2025 von Personen mit Wohnsitz in der Schweiz, je 100 Personen der ständigen ausländischen Wohnbevölkerung Ende 2024' }),
+  'TAB:vausweisf': () => tabelle(['ausweisF'], { caption: 'Erwerbstätige 18- bis 64-Jährige mit Ausweis F, 31. Oktober 2026' }),
   'TAB:nebeneinander': nebeneinander,
   'FIG:spraemie': streifenKarte('praemie'),
   'FIG:ssteuer': streifenKarte('steuer'),

@@ -441,6 +441,102 @@ export const SEITEN = [
     quellen: ['arbeitSwiss', 'fedlexAvig', 'fedlexAviv'],
   },
 
+  // ─── Borse di studio (10.12.2026) ─────────────────────────────────────────
+  // Konkordat = concordato sulle borse di studio (CDPE) · Stipendium = borsa di studio · Darlehen = prestito di
+  // studio · Ausbildungszulage = assegno di formazione (LAFam) · AHVV = OAVS · KVG = LAMal.
+  // Senza importi in franchi: figurano solo nell’originale tedesco (`zahlen`).
+  {
+    pfad: 'stipendien',
+    titel: 'Borse di studio: soldi per la formazione',
+    karteTitel: 'Nell’app, due domande mostrano se una richiesta può valere la pena.',
+    beschreibung:
+      'Chi può ottenere una borsa di studio, quale Cantone è competente e cosa distingue borsa e prestito. Con le regole minime comuni ai Cantoni.',
+    brotkrume: 'Borse di studio',
+    vorspann:
+      'Se i soldi della famiglia non bastano per una formazione, i Cantoni aiutano con sussidi all’istruzione: con <strong>borse di studio</strong>, che non si restituiscono, e con <strong>prestiti</strong>, che si restituiscono. Ogni Cantone ha una propria legge. Ventidue Cantoni si sono accordati su regole minime comuni in un concordato della Conferenza delle direttrici e dei direttori cantonali della pubblica educazione (CDPE); <strong>Appenzello Interno, Nidvaldo, Soletta e Svitto</strong> non ne fanno parte. Le regole di questa pagina valgono quindi per i Cantoni concordatari; secondo la CDPE anche gli altri ne applicano molte.',
+    abschnitte: [
+      {
+        titel: 'Chi può ottenere una borsa di studio',
+        absaetze: [
+          'Le borse di studio sono concesse quando i mezzi della persona in formazione, dei suoi genitori e delle altre persone tenute per legge a contribuire non bastano (art. 3 del concordato). Possono presentare una domanda le cittadine e i cittadini svizzeri domiciliati in Svizzera, le straniere e gli stranieri con permesso di domicilio (C), i rifugiati e gli apolidi riconosciuti domiciliati in Svizzera, nonché i cittadini dell’UE e dell’AELS nella misura in cui sono equiparati agli svizzeri in virtù degli accordi con l’UE e l’AELS. Anche le cittadine e i cittadini svizzeri i cui genitori vivono all’estero possono, a determinate condizioni, presentare una domanda per una formazione in Svizzera. Con un permesso di dimora (B) può presentare una domanda solo se ha il diritto di soggiornare in Svizzera da cinque anni (art. 5 cpv. 1 del concordato).',
+          'Chi soggiorna in Svizzera solo per la formazione non ottiene una borsa di studio cantonale (art. 5 cpv. 2 del concordato).',
+        ],
+      },
+      {
+        titel: 'Quale Cantone è competente',
+        absaetze: [
+          'La domanda va presentata al Cantone del <strong>domicilio determinante per le borse di studio</strong> (art. 5 cpv. 3 del concordato). Di regola è il Cantone in cui vivono i genitori, non quello in cui si studia (art. 6 cpv. 1 lett. a del concordato).',
+          'Se dopo una prima formazione che abilita a una professione ha abitato almeno due anni in un Cantone vivendo del proprio lavoro, è competente questo Cantone (art. 6 cpv. 1 lett. d del concordato). Quattro anni di indipendenza finanziaria grazie al proprio lavoro equivalgono a una prima formazione conclusa; valgono come lavoro anche la gestione di un’economia domestica con figli o persone bisognose di cure, il servizio militare e civile e la disoccupazione (art. 7 del concordato).',
+          'Se i genitori di cittadine e cittadini svizzeri vivono all’estero, è competente il Cantone di attinenza; per i rifugiati e gli apolidi riconosciuti i cui genitori vivono all’estero vale il loro domicilio (art. 6 cpv. 1 lett. b e c del concordato). Se i genitori vivono in Cantoni diversi, decide di regola chi ha l’autorità parentale o presso chi si vive principalmente (art. 6 cpv. 2 del concordato). La CDPE elenca gli uffici delle borse di studio di tutti i Cantoni.',
+        ],
+      },
+      {
+        titel: 'Quali formazioni contano',
+        absaetze: [
+          'Come regola minima, i Cantoni concordatari sostengono la prima formazione riconosciuta del livello secondario II, cioè tirocinio, liceo o scuola specializzata, e del livello terziario, cioè scuola universitaria o formazione professionale superiore, oltre alle passerelle e alle offerte transitorie (art. 8 cpv. 1, art. 9 e art. 10 cpv. 1 del concordato). Nel livello terziario il diritto arriva almeno fino al bachelor o a un master consecutivo; conta anche uno studio dopo un diploma della formazione professionale superiore (art. 8 cpv. 2 e 3 del concordato).',
+          'Per una seconda formazione o un perfezionamento i Cantoni <strong>possono</strong> concedere borse di studio, ma non sono obbligati (art. 10 cpv. 2 del concordato). Un Cantone può sostenere anche altre formazioni (art. 9 cpv. 3 del concordato).',
+          'Le borse di studio non premiano i bei voti: occorre soddisfare le condizioni di ammissione e di promozione della propria formazione (art. 11 del concordato). Indirizzo e luogo di studio si scelgono liberamente; se la formazione scelta non è la meno cara, il Cantone può ridurre adeguatamente il contributo (art. 14 cpv. 1 e 3 del concordato).',
+        ],
+      },
+      {
+        titel: 'Borsa o prestito, quanto, per quanto tempo',
+        absaetze: [
+          'Una <strong>borsa di studio</strong> non va restituita, un <strong>prestito</strong> sì (art. 12 cpv. 1 del concordato). Per uno studio una parte del contributo può essere versata come prestito; la borsa deve però costituire almeno due terzi (art. 15 cpv. 4 del concordato).',
+          'Il Cantone calcola l’importo con un budget: spese di formazione e di sostentamento, meno quanto lei e i suoi genitori potete ragionevolmente contribuire; un salario di apprendista può essere computato (art. 17 e 18 cpv. 1 del concordato). Il concordato stabilisce una soglia per il limite massimo: ogni Cantone concordatario deve poter concedere almeno fino a un determinato importo, con un supplemento per ogni figlio a carico (art. 15 cpv. 1 e 2 del concordato). Sono regole minime per la legge cantonale, non importi che si ricevono automaticamente.',
+          'Le borse di studio sono versate per tutta la durata della formazione, per le formazioni pluriennali fino a due semestri oltre la durata prevista. Chi cambia formazione una volta non perde il diritto (art. 13 del concordato). Se deve studiare a tempo parziale per motivi sociali, familiari o di salute, la durata si prolunga (art. 16 cpv. 2 del concordato).',
+        ],
+      },
+      {
+        titel: 'Durante il tirocinio: salario, assegno, borsa, premio',
+        absaetze: [
+          'Durante il tirocinio i genitori ricevono al posto dell’assegno per i figli un <strong>assegno di formazione</strong>, fino alla fine della formazione, al più tardi fino alla fine del mese in cui si compiono venticinque anni (art. 3 cpv. 1 lett. b LAFam). La Confederazione fissa l’importo minimo (art. 5 cpv. 2 LAFam), i Cantoni possono prevedere di più (art. 3 cpv. 2 LAFam); l’atlante dei Cantoni mostra l’importo del suo Cantone. Se il suo reddito lavorativo mensile medio supera la rendita di vecchiaia mensile completa massima dell’AVS, non si è più considerati in formazione e l’assegno decade (art. 49bis cpv. 3 OAVS, art. 1 OAFami).',
+          'Se i soldi non bastano comunque, può chiedere una borsa di studio; il salario di apprendista può essere computato nel budget (art. 18 cpv. 1 lett. a del concordato).',
+          'Per i redditi bassi e medi il Cantone riduce il premio della cassa malati: per i figli di almeno quattro quinti, per i giovani adulti in formazione di almeno la metà (art. 65 cpv. 1bis LAMal).',
+        ],
+      },
+      {
+        titel: 'Se il Cantone rifiuta',
+        absaetze: [
+          'Legga prima perché il Cantone ha rifiutato ed entro quando può opporsi. Lo stabilisce il Cantone e il termine può essere breve. Guardi alla fine della decisione; se non c’è scritto nulla, chieda subito all’ufficio delle borse di studio.',
+          'Fondazioni e fondi privati possono completare; molti uffici delle borse di studio conoscono tali indirizzi. Nell’app c’è un elenco di repertori, gratuiti e a pagamento separati.',
+          'L’aiuto sociale integra altri diritti come le borse di studio. Se adesso i soldi non bastano per vivere, non aspetti la decisione sulla borsa di studio e si rivolga subito al servizio sociale del suo Comune. La pagina sull’aiuto sociale spiega come è strutturato.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        frage: 'Devo restituire una borsa di studio?',
+        antwort:
+          'Una borsa di studio no, un prestito sì (art. 12 cpv. 1 del concordato). Se il suo Cantone prevede eccezioni, lo dice la sua legge; l’ufficio delle borse di studio la informa.',
+      },
+      {
+        frage: 'Ho più di trent’anni. È troppo tardi?',
+        antwort:
+          'Non per forza. Nei Cantoni concordatari il limite d’età per le borse di studio non può essere inferiore a 35 anni all’inizio della formazione; per i prestiti i Cantoni lo fissano liberamente (art. 12 cpv. 2 e 3 del concordato). Ad Appenzello Interno, Nidvaldo, Soletta e Svitto questa regola minima non si applica; si informi presso l’ufficio delle borse di studio.',
+      },
+      {
+        frage: 'Il reddito dei miei genitori conta anche se non abito più con loro?',
+        antwort:
+          'Di regola sì. Il Cantone può rinunciarvi in parte se ha venticinque anni, ha concluso una prima formazione e prima della nuova formazione ha vissuto due anni del proprio lavoro (art. 19 del concordato).',
+      },
+      {
+        frage: 'Posso lavorare parallelamente agli studi?',
+        antwort:
+          'Sì. Un certo reddito è possibile senza riduzione. Una riduzione a causa di un guadagno accessorio è possibile se la borsa e le altre entrate superano le spese riconosciute; il Cantone può in ogni caso computare un piccolo contributo proprio (art. 18 cpv. 1 lett. a e cpv. 3 del concordato).',
+      },
+      {
+        frage: 'Ho cambiato formazione. E adesso?',
+        antwort:
+          'Un cambiamento unico non fa perdere il diritto. Per quanto tempo riceve ancora borse di studio dipende dalla nuova formazione; il Cantone può dedurre la durata della prima (art. 13 cpv. 2 del concordato).',
+      },
+      {
+        frage: 'Ci sono borse di studio per una formazione all’estero?',
+        antwort:
+          'È possibile. Occorre che lei soddisfi in linea di principio anche le condizioni di ammissione per una formazione equivalente in Svizzera (art. 14 cpv. 2 del concordato).',
+      },
+    ],
+    quellen: ['edkKonkordat', 'edkStipendien', 'edkKurzinfo', 'fedlexFamzg', 'fedlexFamzv', 'fedlexAhvvArt49bis', 'fedlexKvgArt65'],
+  },
   // ─── AVS e pensionamento (16.11.2026) ─────────────────────────────────────
   // LAVS = AHVG · OAVS = AHVV · Cost. = BV · LPP = BVG · OPP 3 = BVV 3 · LADI = AVIG ·
   // LPTD = ÜLG · età di riferimento = Referenzalter · conto individuale (CI) = IK.
@@ -930,6 +1026,172 @@ export const SEITEN = [
       },
     ],
     quellen: ['merkblattMutterschaft', 'merkblattAndererElternteil', 'merkblattAdoption', 'merkblattFamilienzulagen'],
+  },
+
+  // ─── Locazione ────────────────────────────────────────────────────────────
+  // OR → CO · VMWG → OLAL · ZPO → CPC · ELG → LPC · BGE → DTF.
+  // Schlichtungsbehörde = autorità di conciliazione · Kündigung = disdetta · Mietzins = pigione ·
+  // Erstreckung = protrazione · Vermieterschaft = parte locatrice · Referenzzinssatz = tasso di riferimento ·
+  // Mietbeiträge = contributi alla pigione (alle aus `src/i18n/it.js`).
+  // Entscheidvorschlag = proposta di decisione (Wortlaut CPC; die App schreibt «proposta di decisione»).
+  // Das Zitat aus der VMWG (Art. 2) ist hier bewusst umschrieben, nicht als wörtliches Zitat gesetzt.
+  {
+    pfad: 'mieten',
+    titel: 'Locazione: disdetta, aumento della pigione e contributi alla pigione',
+    beschreibung:
+      'Che cosa vale in caso di disdetta o di aumento della pigione, perché conta il termine di 30 giorni e dove esiste un aiuto per la pigione. Un orientamento senza importi.',
+    brotkrume: 'Locazione',
+    vorspann:
+      'Il diritto della locazione si trova nel Codice delle obbligazioni (art. 253–273c CO). È diritto federale e vale in tutta la Svizzera; i moduli e singole procedure sono stabiliti dal Cantone. Protegge le conduttrici e i conduttori da pigioni e disdette abusive. Chi vuole far esaminare una disdetta o un aumento si rivolge all’autorità di conciliazione, e di regola entro 30 giorni. I contributi alla pigione, invece, sono di competenza dei Cantoni e dei Comuni ed esistono soltanto in singoli luoghi.',
+    kurzhinweis:
+      'Orientamento, non consulenza giuridica o finanziaria — fa stato il servizio competente. Questa pagina non indica importi. I termini nel diritto della locazione sono rigorosi: nel dubbio chieda all’autorità di conciliazione prima della scadenza del termine.',
+    vorbehalt:
+      'Questa pagina è un <strong>aiuto all’orientamento basato su informazioni pubbliche — non una consulenza giuridica o finanziaria</strong>; Maloja Plana non esamina alcun caso singolo. Volutamente non indica importi né il tasso di riferimento: cambiano regolarmente. Indica i termini là dove la legge li fissa. Questi termini sono rigorosi; un termine mancato di regola non si può recuperare. Nel dubbio chieda all’autorità di conciliazione prima della scadenza del termine; essa presta consulenza in materia di locazione. Fanno stato la legge, l’autorità di conciliazione e il tribunale, per i contributi alla pigione l’informazione del servizio competente del Cantone o del Comune.',
+    schichten: true,
+    abschnitte: [
+      {
+        id: 'frist',
+        bild: `<ol class="zeit kern" role="list" aria-label="Il percorso dopo una lettera della parte locatrice">
+          <li><span class="jahr">Lettera</span><span class="was">Arriva la disdetta o l’aumento, spesso per raccomandata</span></li>
+          <li><span class="jahr">30 giorni</span><span class="was">Tempo per contestare presso l’autorità di conciliazione</span></li>
+          <li><span class="jahr">Udienza</span><span class="was">Accordo, proposta dell’autorità o via al tribunale</span></li>
+        </ol>`,
+        kurzAbsatz: 0,
+        app: [{ ansicht: 'wohnunggekuendigt', text: 'Calcolare il termine: disdetta dell’appartamento' }, { ansicht: 'mietesteigt', text: 'Calcolare il termine: la pigione aumenta' }],
+        titel: 'L’unico termine: di regola 30 giorni dalla ricezione',
+        absaetze: [
+          'Chi vuole contestare una disdetta o un aumento della pigione presenta la domanda all’autorità di conciliazione di regola entro 30 giorni dalla ricezione. Per farlo non deve ancora sapere se ha ragione: rispettare il termine basta per cominciare. Un termine mancato di regola non si può recuperare.',
+          'In caso di disdetta il termine vale per la contestazione e per la domanda di protrazione, cioè di più tempo per lasciare l’abitazione (art. 273 cpv. 1 e cpv. 2 lett. a CO). Per un contratto di durata determinata la protrazione va chiesta al più tardi 60 giorni prima della scadenza del contratto (art. 273 cpv. 2 lett. b CO).',
+          'In caso di aumento i 30 giorni valgono per la contestazione, e così pure quando la parte locatrice introduce nuove spese accessorie oppure riduce o sopprime prestazioni finora fornite (art. 270b CO).',
+          'Il giorno in cui una lettera è considerata ricevuta non è sempre lo stesso. Secondo il Tribunale federale una disdetta per raccomandata è considerata ricevuta di regola il giorno successivo all’avviso di ritiro, anche durante le vacanze (DTF 143 III 15). Per un aumento, in caso di raccomandata il termine può terminare qualche giorno più tardi (DTF 137 III 208, 140 III 244). È prudente contare dal giorno in cui la lettera o l’avviso di ritiro si trovava nella bucalettere.',
+        ],
+      },
+      {
+        id: 'form',
+        bild: `<div class="kern">
+          <p class="unter" id="form-chips">Che cosa deve rispettare la parte locatrice:</p>
+          <ul class="chips" role="list" aria-labelledby="form-chips">
+            <li>per iscritto</li><li>modulo del Cantone, tranne per la pigione scalare</li><li>per l’abitazione familiare: a entrambi separatamente</li><li>per l’aumento: con motivazione</li>
+          </ul>
+        </div>`,
+        kurzAbsatz: 2,
+        titel: 'La forma è rigorosa — il termine vale comunque',
+        absaetze: [
+          'Una disdetta data dalla parte locatrice deve arrivare per iscritto e con un modulo approvato dal Cantone. Se l’abitazione è l’abitazione familiare, deve essere notificata separatamente a entrambi i coniugi o partner registrati. Se manca uno di questi elementi, la disdetta è nulla (art. 266l, 266n, 266o CO).',
+          'Un aumento deve arrivare sul modulo e con una motivazione. È nullo se manca il modulo o la motivazione, oppure se la parte locatrice nel contempo minaccia la disdetta o la dà (art. 269d cpv. 2 CO). Deve essere comunicato almeno dieci giorni prima dell’inizio del termine di preavviso (art. 269d cpv. 1 CO); se arriva troppo tardi, vale soltanto per la scadenza successiva (DTF 107 II 189). Per una pigione scalare basta la forma scritta (art. 269d cpv. 5 CO).',
+          'Se una disdetta o un aumento è nullo lo chiarisce l’autorità di conciliazione. I 30 giorni valgono comunque: chi fa affidamento su un vizio di forma e non intraprende nulla rischia di lasciar scadere il termine.',
+          'Chi ritiene sbagliato un aumento può contestarlo. Pagare semplicemente di meno può portare a un arretrato, e chi è in mora con la pigione o con le spese accessorie può ricevere una diffida e la disdetta (art. 257d CO).',
+        ],
+      },
+      {
+        id: 'kuendigung',
+        bild: `<ul class="irrtum" role="list">
+          <li><span class="falsch"><span class="sr-only">Errore: </span>Una disdetta senza motivazione non è valida.</span><span class="richtig"><span class="sr-only">Corretto: </span>La parte locatrice deve motivarla su richiesta. È contestabile una disdetta contraria alle regole della buona fede.</span></li>
+          <li><span class="falsch"><span class="sr-only">Errore: </span>Dopo una disdetta bisogna lasciare subito l’abitazione.</span><span class="richtig"><span class="sr-only">Corretto: </span>Vale la scadenza di disdetta, e una protrazione può dare più tempo.</span></li>
+        </ul>`,
+        kurzAbsatz: 0,
+        app: { ansicht: 'wohnunggekuendigt', text: 'Al percorso «Disdetta dell’appartamento»' },
+        titel: 'Quando una disdetta è contestabile — e più tempo per lasciare l’abitazione',
+        absaetze: [
+          'Una disdetta è contestabile se è contraria alle regole della buona fede; su richiesta deve essere motivata (art. 271 CO). La legge cita esempi, come una disdetta data perché lei fa valere in buona fede pretese derivanti dalla locazione, o durante una procedura di conciliazione o giudiziaria relativa alla locazione (art. 271a CO).',
+          'Fino a tre anni dopo una tale procedura una disdetta è ugualmente contestabile se la parte locatrice è rimasta in ampia misura soccombente, ha ritirato o ridotto considerevolmente la sua pretesa, ha rinunciato ad adire il tribunale o ha raggiunto un accordo con lei. Queste protezioni non valgono, tra l’altro, in caso di urgente bisogno proprio o di mora nel pagamento (art. 271a cpv. 3 CO).',
+          'Se la disdetta comporta per lei o per la sua famiglia effetti gravosi che gli interessi della parte locatrice non giustificano, può chiedere una protrazione, cioè più tempo fino alla partenza (art. 272, 272b CO). È esclusa, tra l’altro, dopo una disdetta per mora nel pagamento, grave violazione degli obblighi o fallimento della conduttrice o del conduttore (art. 272a CO).',
+        ],
+      },
+      {
+        id: 'erhoehung',
+        bild: `<ol class="zeit kern" role="list" aria-label="Tasso di riferimento e pigione">
+          <li><span class="jahr">Il tasso sale</span><span class="was">un aumento può essere giustificato, con un limite massimo</span></li>
+          <li><span class="jahr">Il tasso scende</span><span class="was">può chiedere una riduzione, per iscritto</span></li>
+        </ol>`,
+        kurzAbsatz: 0,
+        app: { ansicht: 'mietesteigt', text: 'Al percorso «La pigione aumenta»' },
+        titel: 'Quando un aumento della pigione è abusivo — e quando si può chiedere una riduzione',
+        absaetze: [
+          'È abusiva una pigione che procura alla parte locatrice un reddito sproporzionato o che si fonda su un prezzo d’acquisto manifestamente eccessivo (art. 269 CO). Di regola non è abusiva se, per esempio, rientra nei limiti delle pigioni in uso nella località o nel quartiere, è giustificata da un aumento dei costi o da prestazioni supplementari, oppure compensa soltanto il rincaro (art. 269a CO).',
+          'Due motivi frequenti hanno limiti massimi: la variazione del tasso di riferimento e il rincaro (art. 13, 16 OLAL). La Confederazione rende noto ogni trimestre il tasso di riferimento attuale (art. 12a OLAL); si trova presso l’Ufficio federale delle abitazioni. Qui non lo indichiamo, perché cambia.',
+          'Se i costi diminuiscono notevolmente, per esempio perché scende il tasso di riferimento, può chiedere una riduzione per la prossima scadenza di disdetta. La domanda va dapprima presentata per iscritto alla parte locatrice, che ha 30 giorni per rispondere. Se rifiuta, riduce solo in parte o non risponde, può adire l’autorità di conciliazione entro 30 giorni (art. 270a CO).',
+          'Con una pigione scalare il contratto indica di quale importo e quando aumenta la pigione; si può allora contestare soltanto la pigione iniziale. Con una pigione indicizzata la pigione segue l’indice nazionale dei prezzi al consumo (art. 269b, 269c, 270c, 270d CO). Anche la pigione iniziale può essere contestata entro 30 giorni dalla consegna dell’abitazione, ma solo in due casi: in caso di necessità personale o familiare o di penuria di abitazioni nella località, oppure se è stata aumentata in modo rilevante rispetto alla pigione precedente (art. 270 cpv. 1 CO).',
+          'Deve pagare spese accessorie soltanto se sono state specialmente pattuite nel contratto; sono conteggiate le spese effettive, e lei può consultare i giustificativi (art. 257a, 257b CO). Se paga acconti, riceve un conteggio almeno una volta all’anno (art. 4 OLAL). Chi contesta un conteggio fa bene a farlo per iscritto e a pagare gli importi non contestati.',
+          'Le regole sull’ammontare della pigione non valgono per ogni abitazione: ne sono esclusi gli appartamenti e le case unifamiliari di lusso con sei o più locali, cucina non compresa, come pure le abitazioni promosse dall’ente pubblico le cui pigioni sono controllate da un’autorità (art. 253b CO, art. 2 OLAL). La protezione dalla disdetta e la protrazione valgono anche in questi casi.',
+        ],
+      },
+      {
+        id: 'schlichtung',
+        bild: `<ol class="zeit kern" role="list" aria-label="La procedura presso l’autorità di conciliazione">
+          <li><span class="jahr">Istanza</span><span class="was">firmata su carta oppure oralmente, non per semplice e-mail</span></li>
+          <li><span class="jahr">Udienza</span><span class="was">comparire di persona</span></li>
+          <li><span class="jahr">Dopo</span><span class="was">accordo, proposta dell’autorità (20 giorni) o autorizzazione ad agire (30 giorni)</span></li>
+        </ol>`,
+        kurzAbsatz: 0,
+        titel: 'L’autorità di conciliazione: senza spese processuali, con termini dopo',
+        absaetze: [
+          'È competente l’autorità di conciliazione del luogo dell’abitazione (art. 33 CPC); è indicata sul modulo. È composta da rappresentanti di entrambe le parti e, in materia di locazione, è anche servizio di consulenza giuridica (art. 200, 201 CPC). Nella procedura di conciliazione, per le locazioni di abitazioni non sono riscosse spese processuali; un’avvocata o un avvocato proprio resta però a suo carico (art. 113 CPC).',
+          'Presenti l’istanza firmata su carta, per via elettronica solo con una firma elettronica qualificata, oppure la faccia mettere a verbale oralmente; una semplice e-mail non basta (art. 130, 202 CPC). Si presenti all’udienza: se chi ha presentato l’istanza non compare, l’istanza è considerata ritirata (art. 206 CPC).',
+          'L’autorità può formulare una proposta di decisione. Essa vale se nessuno la rifiuta entro 20 giorni. Chi la rifiuta riceve l’autorizzazione ad agire e deve adire il tribunale entro 30 giorni, altrimenti la proposta vale comunque, anche in caso di aumento (art. 210, 211 CPC).',
+          'Se non si giunge a un accordo e l’autorità non formula una proposta, in caso di aumento l’autorizzazione ad agire è rilasciata alla parte locatrice, negli altri casi alla parte che ha presentato l’istanza. Chi la riceve e vuole mantenere la propria richiesta promuove l’azione davanti al tribunale entro 30 giorni (art. 209 CPC). Davanti al tribunale possono sorgere spese; si informi prima (art. 95, 106, 114 CPC).',
+          'Durante la procedura il contratto di locazione in vigore continua a valere invariato (art. 270e CO).',
+        ],
+      },
+      {
+        id: 'mietbeitraege',
+        bild: `<div class="kern">
+          <p class="unter" id="beitraege-chips">In Maloja sono registrati programmi cantonali in:</p>
+          <ul class="chips" role="list" aria-labelledby="beitraege-chips">
+            <li>Basilea Città</li><li>Basilea Campagna, solo con figli</li><li>Ginevra, per determinate abitazioni</li><li>Zugo, per abitazioni promosse</li>
+          </ul>
+          <p class="unter">Altrove chiedere al Comune o al Cantone: i Comuni possono avere programmi propri.</p>
+        </div>`,
+        kurzAbsatz: 0,
+        app: { ansicht: 'mietzins', text: 'Verificare i contributi alla pigione per il suo Cantone' },
+        wege: ['sozialhilfe', 'ergaenzungsleistungen'],
+        titel: 'Quando la pigione diventa troppo pesante: contributi alla pigione',
+        absaetze: [
+          'I contributi alla pigione sono disciplinati autonomamente dai Cantoni e dai Comuni. A differenza della riduzione dei premi, il diritto federale non li impone a tutti i Cantoni; esistono soltanto in singoli Cantoni e Comuni.',
+          'In Maloja Plana sono registrati quattro programmi cantonali: Basilea Città, Basilea Campagna (solo per le economie domestiche con figli), Ginevra (solo per determinate abitazioni riconosciute dal Cantone) e Zugo (solo per le abitazioni promosse secondo la legge cantonale sulla promozione dell’alloggio). Se il suo Cantone manca in questo elenco, non significa che non esista nulla: chieda al Comune o al Cantone. Se lei riceve qualcosa lo decide sempre il servizio competente.',
+          'Se il denaro non basta comunque, il servizio sociale del Comune offre consulenza. A chi percepisce una rendita dell’AVS o dell’AI e vive a casa, le prestazioni complementari computano la pigione, spese accessorie comprese, fino a un importo massimo (art. 10 LPC).',
+        ],
+      },
+    ],
+    faq: [
+      {
+        frage: 'Posso pagare di meno se ritengo sbagliato l’aumento?',
+        antwort:
+          'Senza contestazione l’aumento vale a partire dalla scadenza, e chi paga di meno cade in mora (art. 257d CO). Chi contesta entro 30 giorni continua a pagare la pigione attuale durante la procedura (art. 270e CO). Mettere da parte la differenza è prudente, nel caso l’aumento venga confermato.',
+      },
+      {
+        frage: 'Dopo una disdetta devo lasciare subito l’abitazione?',
+        antwort:
+          'Di regola no: la locazione termina alla scadenza per la quale è stata data la disdetta; una disdetta data con un termine troppo breve vale per la scadenza successiva (art. 266a cpv. 2 CO). Con una protrazione può durare più a lungo (art. 272 CO). Dopo una disdetta per mora nel pagamento il termine è breve, e una protrazione è esclusa (art. 257d cpv. 2, 272a CO).',
+      },
+      {
+        frage: 'Quanto costa la procedura presso l’autorità di conciliazione?',
+        antwort:
+          'Per le locazioni di abitazioni, nella procedura di conciliazione non sono riscosse spese processuali. Un’avvocata o un avvocato proprio resta a suo carico (art. 113 CPC). Davanti al tribunale possono sorgere spese.',
+      },
+      {
+        frage: 'Siamo in due nel contratto di locazione. Che cosa vale?',
+        antwort:
+          'Un aumento lo contestate insieme, e firmano tutti; se contesta una sola persona, l’aumento può comunque diventare valido (DTF 136 III 431). Una disdetta può essere contestata anche da una persona sola, se coinvolge nella procedura le altre persone che figurano nel contratto (DTF 140 III 598).',
+      },
+      {
+        frage: 'Voglio dare io la disdetta. Che cosa vale?',
+        antwort:
+          'Per le abitazioni vale, per iscritto, un termine di tre mesi per una scadenza secondo l’uso locale, salvo che il contratto preveda un termine più lungo o un’altra scadenza; per l’abitazione familiare occorre il consenso espresso del coniuge o della o del partner registrato (art. 266a, 266c, 266l, 266m CO). La riconsegna dell’abitazione e il deposito di garanzia fanno parte del trasloco.',
+      },
+      {
+        frage: 'Vale anche per la mia casa unifamiliare?',
+        antwort:
+          'L’eccezione per gli appartamenti di lusso e le grandi case unifamiliari riguarda soltanto l’ammontare della pigione (art. 253b CO, art. 2 OLAL). La protezione dalla disdetta e la protrazione valgono anche in questi casi. Nel dubbio rispetti i 30 giorni e chieda all’autorità di conciliazione.',
+      },
+      {
+        frage: 'Chi mi aiuta?',
+        antwort:
+          'L’autorità di conciliazione presta consulenza in materia di locazione (art. 201 CPC). L’associazione degli inquilini (ASI) è un’associazione che difende gli interessi delle conduttrici e dei conduttori; offre consulenza, in parte solo ai membri. In caso di preoccupazioni finanziarie offre consulenza il servizio sociale del Comune.',
+      },
+    ],
+    quellen: ['fedlexOrMiete', 'fedlexVmwg', 'fedlexZpo', 'bwoReferenzzins', 'bwoSchlichtung', 'bwoKantone'],
+    hintergrund: ['kantonsatlas', 'kantone-im-vergleich'],
   },
 ];
 

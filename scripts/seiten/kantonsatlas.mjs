@@ -56,15 +56,18 @@ export const KARTEN_FRUCHT = {
   praemie: 'heidelbeere', lastNachIpv: 'heidelbeere', // Versicherungen
   miete: 'birne', leer: 'birne',                      // Wohnen
   alq: 'haselnuss', mindestlohn: 'haselnuss',         // Arbeit
+  stipendien: 'haselnuss',                            // Arbeit und Ausbildung (10.12.2026)
   alimente: 'zwetschge',                              // Familie, Ausnahme wie Kinderzulage
   geburt: 'zwetschge',                                // Familie (07.12.2026), wie Kinderzulage
   el: 'traube',                                       // Vorsorge
   sozialhilfe: 'zwetschge',                           // Behörden
   betreibungen: 'zwetschge',                          // Behörden: das Betreibungsamt (08.12.2026)
-  steuer: 'zwetschge', kinderzulage: 'zwetschge', kita: 'zwetschge', // Ausnahme, siehe Kopf
+  steuer: 'zwetschge', kinderzulage: 'zwetschge', ausbildungszulage: 'zwetschge', kita: 'zwetschge', // Ausnahme, siehe Kopf
   // Gesundheit (Entscheid Stebler Studios 06.12.2026, gebaut 07.12.2026): Hagebutte, die Farbe des
   // Lebensbereichs Gesundheit (src/data/lebensbereiche.js, light #C67A4A).
   ivQuote: 'hagebutte', okpKosten: 'hagebutte', taxpunkt: 'hagebutte', mammografie: 'hagebutte',
+  // Behörden (10.12.2026, Konzept Aufenthalt G4).
+  auslaender: 'zwetschge', niederlassung: 'zwetschge', einbuergerung: 'zwetschge', ausweisF: 'zwetschge',
 };
 export const FRUCHT_STUFEN = {
   heidelbeere: { hell: ['#D3DEE9', '#98AFC4', '#6787A5', '#3D5A76'], dunkel: ['#2E3742', '#576A7D', '#86A6C2', '#D3E0EC'] },
@@ -479,6 +482,7 @@ export const KARTE_WERKZEUG = {
   mindestlohn: { view: 'stundenlohn', name: 'Stundenlohn' }, // 14.11.2026
   // Gesundheit (07.12.2026): nur der Taxpunktwert hat ein Werkzeug, das damit rechnet (Arztrechnung).
   taxpunkt: { view: 'kvg', name: 'KVG-Leistungen, Arztrechnung' },
+  stipendien: { view: 'stipendien', name: 'Stipendien' }, // 10.12.2026
 };
 // Namen der Karten ohne eigene Ebene in EBENEN (Sonderformen), für Brillen, Titel und App.
 export const KARTEN_NAME_ATLAS = { mindestlohn: 'Kantonaler Mindestlohn', geburt: 'Geburts- und Adoptionszulage', taxpunkt: 'Taxpunktwert in der Arztpraxis', mammografie: 'Mammografie-Programm' };
@@ -497,6 +501,8 @@ export const LEGENDE = {
   lastNachIpv: 'Prämienlast einer unverheirateten Person mit Medianeinkommen nach der durchschnittlichen Verbilligung im Kanton, gerechnet mit der Prämie 2026, dem Einkommen 2022 und der Verbilligung 2025. Ein Rechenwert über alle Versicherten, nicht die Last einer bestimmten Person. [[q:estvStatistik]] [[q:bagOkp]]',
   steuer: 'Steuern an Bund, Kanton und Gemeinde im Kantonshauptort bei 80\'000 Franken Bruttolohn, ledig, ohne Kinder und ohne Konfession, Steuerjahr 2026. [[q:estvSteuerrechner]]',
   miete: 'Durchschnittliche Nettomiete einer 3-Zimmer-Wohnung 2024, über alle vermieteten Wohnungen, auch langjährige Verträge. [[q:bfsMiete]]',
+  // Seit 07.12.2026 auch in der App (Ablauf «Wohnung gekündigt», Schritt «Nächste Wohnung»; Entscheid Stebler Studios 06.12.2026).
+  leer: 'Leerwohnungsziffer am 1. Juni 2026: Anteil der Wohnungen und Einfamilienhäuser, die leer stehen und zur Miete oder zum Kauf angeboten sind. [[q:bfsLeer]]',
   alq: 'Anteil der Erwerbspersonen, die im September 2026 beim RAV als arbeitslos gemeldet waren. [[q:seco]]',
   sozialhilfe: 'Anteil der Bevölkerung, der 2025 wirtschaftliche Sozialhilfe, also Geld vom Sozialdienst, bezog. [[q:bfsSozialhilfe]]',
   el: 'Anteil der Menschen mit Altersrente, die im Dezember 2025 Ergänzungsleistungen (EL) bezogen. [[q:bsvEl]]',
@@ -505,6 +511,15 @@ export const LEGENDE = {
   kita: `Höchster Steuerabzug für die Betreuung von Kindern durch Dritte, Steuerjahr 2026, je Kind. Für ${KITA_NICHT_VERGLICHEN.map((k) => de.cantons[k]).join(' und ')} ist nur der Wert 2025 ausgewiesen; dort ist der Abzug auf die Elternbeiträge an die Betreuung begrenzt, die Zahl ist also kein fester Höchstbetrag. [[q:estvKantonsblaetter]] [[q:estvDrittbetreuung]]`,
   alimente: `Höchster Betrag, den der Kanton je Kind und Monat vorschiesst, wenn Kinderalimente nicht bezahlt werden. ${ALIMENTE_GEKOPPELT.length} Kantone koppeln den Betrag an die höchste AHV-Waisenrente und stehen darum gleich hoch (${EBENEN.alimente.fmt(1008)} Franken, Stand 2026); bei mehreren steht der Betrag nicht im Gesetz, sondern folgt aus dieser Kopplung. Ob und wie viel jemand erhält, hängt in den meisten Kantonen von Einkommen und Vermögen ab; die Regeln sind je Kanton verschieden. ${KANTONE.filter((x) => ATLAS_DATEN.alimente[x].einheit).map((x) => `${de.cantons[x]} rechnet ${ATLAS_DATEN.alimente[x].einheit.replace(/^pro /, 'je ').replace(/ und Monat$/, '')}, nicht je Kind. `).join('')}${KANTONE.filter((x) => ATLAS_DATEN.alimente[x].sicher === false).length ? `Nicht gesichert ist der Betrag für ${und(KANTONE.filter((x) => ATLAS_DATEN.alimente[x].sicher === false).map((x) => `den Kanton ${de.cantons[x]}`))}.` : ''}`.trim(),
   geburt: 'Einmalige Zulage bei der Geburt oder Adoption eines Kindes, 2026. Der Bund schreibt sie nicht vor; die Kantone dürfen sie vorsehen. Für die Adoption des Kindes der Partnerin oder des Partners gibt es keine Adoptionszulage (FamZG Art. 3 Abs. 3). Die Farbe zeigt nur, ob der Kanton eine Geburtszulage zahlt, nicht, wie hoch sie ist. [[q:bsvFamz]]',
+  // 10.12.2026 (Erklärseite /stipendien/): Ausbildungszulage aus derselben BSV-Tabelle wie die Kinderzulage.
+  ausbildungszulage: 'Ausbildungszulage 2026 je Kind und Monat, erster Ansatz für Arbeitnehmende. Sie ersetzt ab dem Beginn einer Ausbildung nach der obligatorischen Schule die Kinderzulage, längstens bis zum Ende des Monats, in dem das Kind fünfundzwanzig wird. Das Bundesgesetz legt ein Minimum fest, die Kantone dürfen mehr zahlen. Manche zahlen ab einem bestimmten Alter oder ab dem dritten Kind mehr; das zeigt die Karte nicht. Kantone mit gleichem Betrag stehen in derselben Stufe, darum sind die Stufen nicht gleich gross. [[q:bsvFamz]]',
+  // 10.12.2026, mit Lesehilfe nach dem Konzept (Fachprüfung 06.12.2026): Quote ist nicht Grosszügigkeit.
+  stipendien: 'Anteil der Personen in einer Ausbildung nach der obligatorischen Schule (Lehre, Mittelschule, Hochschule, höhere Berufsbildung), die 2025 ein kantonales Stipendium bezogen haben, nach Wohnkanton. Die Karte zeigt, wie häufig Stipendien sind, nicht, wie viel jemand erhält und nicht, wie grosszügig ein Kanton ist: Manche Kantone geben vielen Menschen kleinere Beträge, andere wenigen grössere. Darum steht in der Tabelle der Median des Stipendiums daneben. Gezählt werden Lernende mit Wohnort in der Schweiz und Studierende, die vor dem Studium in der Schweiz wohnten. Darlehen sind nicht enthalten. Amtliche Kennzahl des BFS. [[q:bfsStip]]',
+  // Behörden (10.12.2026). Jede Legende sagt, was die Zahl nicht zeigt (Konzept Aufenthalt, e und G4b).
+  auslaender: 'Anteil der ständigen Wohnbevölkerung ohne Schweizer Pass, Ende 2025. Mitgezählt sind auch Asylsuchende und vorläufig Aufgenommene, die seit mindestens zwölf Monaten hier leben. [[q:bfsStatpop]]',
+  niederlassung: 'Anteil der ständigen ausländischen Wohnbevölkerung mit Niederlassungsbewilligung C, am 31. Oktober 2026. Die Zahl hängt auch davon ab, wie lange die Menschen schon hier leben und woher sie kommen. [[q:semAuslaender]]',
+  einbuergerung: 'Einbürgerungen 2025 von Menschen mit Wohnsitz in der Schweiz, je 100 Personen der ständigen ausländischen Wohnbevölkerung Ende 2024. Die Karte zeigt nicht, wie leicht oder schwer die Einbürgerung in einem Kanton ist: Wie viele die Voraussetzungen erfüllen und ein Gesuch stellen, ist überall anders. [[q:semEinbuergerung]] [[q:bfsStatpop]]',
+  ausweisF: 'Anteil der 18- bis 64-Jährigen mit Ausweis F, die am 31. Oktober 2026 erwerbstätig waren. Mitgezählt sind vorläufig aufgenommene Flüchtlinge. In kleinen Kantonen leben nur wenige Menschen mit Ausweis F, die Zahl schwankt dort stark. Warum die Anteile verschieden sind, zeigt die Karte nicht. [[q:semAsyl]]',
   mindestlohn: 'Kantone mit einem gesetzlichen Mindestlohn, Stand 2026. Die Farbe zeigt nur, ob es einen gibt, nicht, wie hoch er ist. Ausnahmen, etwa für Lernende, regelt jeder Kanton selbst.',
   // 08.12.2026, Fassung 2 nach dem sozio-pruefer (docs/entscheide/atlas-betreibungen-2026-12.md): kein Anteil
   // der Menschen, keine Ursache, keine Deutung über Zahlungsmoral, nur eingeschränkt mit Vorjahren vergleichbar.
@@ -539,7 +554,7 @@ const BLOECKE_ATLAS = {
     legende: LEGENDE.miete,
     nachher: werteTabelle('vmiete', 'Miete je Kanton als Tabelle') }),
   'FIG:leer': (ctx) => karte(ctx, 'leer', {
-    legende: 'Leerwohnungsziffer am 1. Juni 2026: Anteil der Wohnungen und Einfamilienhäuser, die leer stehen und zur Miete oder zum Kauf angeboten sind. [[q:bfsLeer]]',
+    legende: LEGENDE.leer,
     nachher: werteTabelle('vleer', 'Leerwohnungsziffer je Kanton als Tabelle') }),
   'FIG:kinderzulage': (ctx) => karte(ctx, 'kinderzulage', {
     legende: LEGENDE.kinderzulage,
@@ -550,6 +565,12 @@ const BLOECKE_ATLAS = {
   'FIG:alimente': (ctx) => karte(ctx, 'alimente', {
     legende: LEGENDE.alimente,
     nachher: werteTabelle('valimente', 'Vorschuss je Kanton als Tabelle, mit Stand und Quelle') }),
+  'FIG:ausbildungszulage': (ctx) => karte(ctx, 'ausbildungszulage', {
+    legende: LEGENDE.ausbildungszulage,
+    nachher: werteTabelle('vausbildungszulage', 'Ausbildungszulage je Kanton als Tabelle') }),
+  'FIG:stipendien': (ctx) => karte(ctx, 'stipendien', {
+    legende: LEGENDE.stipendien,
+    nachher: werteTabelle('vstipendien', 'Stipendienquote und Median je Kanton als Tabelle') }),
   'FIG:mindestlohn': (ctx) => karteMindestlohn(ctx),
   'FIG:geburt': (ctx) => karteGeburt(ctx),
   'FIG:feiertage': () => feiertageBlock(),
@@ -573,6 +594,15 @@ const BLOECKE_ATLAS = {
   'FIG:betreibungen': (ctx) => karte(ctx, 'betreibungen', {
     legende: LEGENDE.betreibungen,
     nachher: werteTabelle('vbetreibung', 'Zahlungsbefehle und Verlustscheine je Kanton als Tabelle') }),
+  // Behörden (10.12.2026).
+  'FIG:auslaender': (ctx) => karte(ctx, 'auslaender', {
+    legende: LEGENDE.auslaender, nachher: werteTabelle('vauslaender', 'Ausländische Wohnbevölkerung je Kanton als Tabelle') }),
+  'FIG:niederlassung': (ctx) => karte(ctx, 'niederlassung', {
+    legende: LEGENDE.niederlassung, nachher: werteTabelle('vniederlassung', 'Niederlassung C je Kanton als Tabelle') }),
+  'FIG:einbuergerung': (ctx) => karte(ctx, 'einbuergerung', {
+    legende: LEGENDE.einbuergerung, nachher: werteTabelle('veinbuergerung', 'Einbürgerungen je Kanton als Tabelle') }),
+  'FIG:ausweisf': (ctx) => karte(ctx, 'ausweisF', {
+    legende: LEGENDE.ausweisF, nachher: werteTabelle('vausweisf', 'Ausweis F und Arbeit je Kanton als Tabelle') }),
 };
 
 const QUELLEN_AUS_VERGLEICH = ['praemienKantone', 'estvStatistik', 'bagOkp', 'estvSteuerrechner', 'bfsMiete', 'bfsLeer', 'bsvFamz', 'estvKantonsblaetter', 'seco', 'bfsSozialhilfe', 'bsvEl', 'estvDrittbetreuung', 'dbg'];
@@ -587,7 +617,7 @@ const QUELLEN_AUS_VERGLEICH = ['praemienKantone', 'estvStatistik', 'bagOkp', 'es
 // Keine selbst gewählte Schwelle (Rechtsprüfung 07.11.2026: wirkte wie eine Rangliste).
 const BEFUNDE_ABSCHNITT = {
   id: 'befunde',
-  titel: '11. Befunde',
+  titel: '12. Befunde',
   html: `
         <p>Manchmal zeigen die Zahlen selbst einen Unterschied: eine grosse Spanne oder eine beschlossene Regel, die noch nicht in Kraft ist. Hier stehen solche Befunde. Ein Befund ist eine Beobachtung, keine Forderung. Er nennt, was belegt ist, woher es kommt und wer die Regel festlegt. Was jemand daraus macht, steht nicht auf dieser Seite.</p>
         <article class="befund" aria-labelledby="befund-kita">
@@ -621,18 +651,18 @@ const BEFUNDE_ABSCHNITT = {
 export const BRILLEN = [
   { id: 'person', name: 'Person', frage: 'Was bedeutet der Wohnkanton für mich?',
     text: 'Prämie, Steuern, was Familien erhalten oder abziehen können und ob der Kanton zur Mammografie einlädt. Die Karten zeigen Durchschnitte je Kanton, nicht Ihre eigene Lage; die rechnet Maloja mit Ihren Angaben.',
-    karten: ['praemie', 'lastNachIpv', 'steuer', 'kinderzulage', 'geburt', 'kita', 'alimente', 'mammografie'] },
+    karten: ['praemie', 'lastNachIpv', 'steuer', 'kinderzulage', 'ausbildungszulage', 'geburt', 'kita', 'alimente', 'mammografie'] },
   { id: 'firma', name: 'Firma', frage: 'Wie sieht es für die Mitarbeitenden am Standort aus?',
     text: 'Miete, Wohnungsmarkt, Arbeitslosenquote, Mindestlohn sowie Kinderzulage und Kita-Abzug. Es sind Werte je Kanton; einen Standortentscheid ersetzen sie nicht.',
     karten: ['miete', 'leer', 'alq', 'mindestlohn', 'kinderzulage', 'kita'] },
   { id: 'kanton', name: 'Kanton oder Gemeinde', frage: 'Wie schwer wiegt die Prämie, wie häufig sind Sozialleistungen und Renten?',
-    text: 'Prämienlast nach der Verbilligung, Sozialhilfe, Ergänzungsleistungen (EL), Arbeitslosigkeit, Leerwohnungen, IV-Renten, Kosten der Grundversicherung und Taxpunktwert im Kanton, dazu, wie oft die Betreibungsämter Zahlungsbefehle ausstellen (Fälle, nicht Menschen). Dazu die <a href="#befunde">Befunde</a>.',
-    karten: ['lastNachIpv', 'sozialhilfe', 'el', 'alq', 'leer', 'betreibungen', 'ivQuote', 'okpKosten', 'taxpunkt'] },
+    text: 'Prämienlast nach der Verbilligung, Sozialhilfe, Ergänzungsleistungen (EL), Arbeitslosigkeit, Leerwohnungen, IV-Renten, Kosten der Grundversicherung und Taxpunktwert im Kanton, dazu, wie oft die Betreibungsämter Zahlungsbefehle ausstellen (Fälle, nicht Menschen), ausserdem Aufenthalt und Einbürgerung. Dazu die <a href="#befunde">Befunde</a>.',
+    karten: ['lastNachIpv', 'sozialhilfe', 'el', 'alq', 'leer', 'betreibungen', 'ivQuote', 'okpKosten', 'taxpunkt', 'auslaender', 'niederlassung', 'einbuergerung', 'ausweisF'] },
   { id: 'stiftung', name: 'Stiftung oder Verein', frage: 'Wo beziehen viele Menschen Sozialleistungen oder Renten?',
     // Ohne Zahlungsbefehle (sozio-pruefer 08.12.2026): sie zählen Fälle, nicht Menschen, und zeigen nicht, wo
     // Menschen Unterstützung beziehen.
-    text: 'Sozialhilfe, Ergänzungsleistungen, Renten der Invalidenversicherung, Arbeitslosenquote und Prämienlast nach der Verbilligung. Ein hoher Anteil zeigt, wo mehr Menschen eine Leistung beziehen, nicht, wo sie mehr nützt.',
-    karten: ['sozialhilfe', 'el', 'ivQuote', 'alq', 'lastNachIpv'] },
+    text: 'Sozialhilfe, Ergänzungsleistungen, Renten der Invalidenversicherung, Arbeitslosenquote, Prämienlast nach der Verbilligung und Stipendien. Ein hoher Anteil zeigt, wo mehr Menschen eine Leistung beziehen, nicht, wo sie mehr nützt.',
+    karten: ['sozialhilfe', 'el', 'ivQuote', 'alq', 'lastNachIpv', 'stipendien'] },
 ];
 
 // ─── Brillen als Filter, ohne Skript (A, Brückenstück 09.11.2026) ────────────
@@ -720,7 +750,7 @@ export const KANTONSATLAS = {
   pfad: 'kantonsatlas',
   titel: 'Kantonsatlas: die 26 Kantone auf der Karte',
   beschreibung:
-    'Prämie, Steuern, Miete, Familie, Arbeit, Unterstützung, Betreibungen und Gesundheit: achtzehn Karten der Schweizer Kantone, mit Quelle und Stand, ohne Rangliste.',
+    'Prämie, Steuern, Miete, Familie, Arbeit, Ausbildung, Unterstützung, Betreibungen, Gesundheit und Aufenthalt: vierundzwanzig Karten der Schweizer Kantone, mit Quelle und Stand, ohne Rangliste.',
   brotkrume: 'Kantonsatlas',
   kicker: 'Kantonsatlas',
   inhaltTitel: 'Inhalt',
@@ -777,6 +807,8 @@ ${KANTONSSEITEN_BLOCK}`,
 <!--FIG:kinderzulage-->
         <p>Neun Kantone zahlen bei der Geburt eines Kindes zusätzlich eine einmalige Zulage, die meisten davon auch bei einer Adoption.</p>
 <!--FIG:geburt-->
+        <p>Sobald ein Kind nach der obligatorischen Schule eine Ausbildung beginnt, etwa eine Lehre, tritt die Ausbildungszulage an die Stelle der Kinderzulage. Sie beträgt 2026 in allen Kantonen mindestens {{v.ausbildungszulage.tief}} Franken im Monat. Was sonst noch Geld für die Ausbildung bringt, erklärt die Seite <a href="/stipendien/">Stipendien</a>.</p>
+<!--FIG:ausbildungszulage-->
 <!--FIG:kita-->
         <p class="leise">Ein tiefer Abzug sagt noch nicht, was Betreuung kostet: Das hängt auch davon ab, wie stark Kanton und Gemeinde die Plätze verbilligen.</p>
         <p>Werden Kinderalimente nicht bezahlt, kann der Kanton sie vorschiessen und das Geld danach beim Elternteil einfordern, der sie schuldet. Wie viel er höchstens vorschiesst, legt jeder Kanton selbst fest.</p>
@@ -791,6 +823,9 @@ ${KANTONSSEITEN_BLOCK}`,
         <p class="leise">Wer keine Stelle hat, aber nicht beim RAV gemeldet ist, fehlt in dieser Zahl. Es ist ein Monatswert, der saisonal schwankt.</p>
         <p>Einen Mindestlohn für die ganze Schweiz gibt es nicht. ${Object.keys(MINDESTLOHN).length} Kantone haben einen eigenen festgelegt.</p>
 <!--FIG:mindestlohn-->
+        <p>Reicht das Geld der Familie für eine Ausbildung nicht, helfen die Kantone mit Stipendien. 2025 bezogen in der ganzen Schweiz {{v.stipendien.ch}} der Personen in einer Ausbildung nach der obligatorischen Schule ein Stipendium, zwischen {{v.stipendien.tief}} {{v.stipendien.tiefName}} und {{v.stipendien.hoch}} {{v.stipendien.hochName}}. [[q:bfsStip]]</p>
+<!--FIG:stipendien-->
+        <p class="leise"><strong>Vorbehalt:</strong> Die Quote zeigt, wer ein Stipendium bezieht, nicht, wer Anspruch hätte; wer kein Gesuch stellt, fehlt. Woran die Unterschiede zwischen den Kantonen liegen, ist hier nicht untersucht. Wer ein Stipendium bekommen kann und welcher Kanton zuständig ist, erklärt die Seite <a href="/stipendien/">Stipendien</a>.</p>
 <!--FIG:feiertage-->`,
     },
     {
@@ -827,6 +862,18 @@ ${KANTONSSEITEN_BLOCK}`,
 <!--FIG:mammografie-->
         <p class="leise"><strong>Vorbehalt:</strong> Die Karten zeigen nicht, ob die Menschen in einem Kanton kränker sind, ob Renten anders zugesprochen werden oder ob mehr behandelt wird. Die IV-Rente ist eine Versicherungsleistung, keine Sozialhilfe. Die Quote zeigt, wer eine Rente bezieht, nicht, wer Anspruch hätte.</p>`,
     },
+    // Behörden (10.12.2026, Konzept Aufenthalt G4). Ohne Rangliste und ohne Ursache: die Legenden sagen, was die Zahl nicht zeigt.
+    {
+      id: 'aufenthalt',
+      titel: '11. Aufenthalt und Einbürgerung',
+      html: `
+        <p>Wie viele Menschen ohne Schweizer Pass in einem Kanton leben, wie viele davon eine Niederlassungsbewilligung haben und wie viele sich einbürgern lassen, ist von Kanton zu Kanton verschieden. Was die Ausweise bedeuten und wie die Einbürgerung abläuft, erklärt die Seite <a href="/aufenthalt/">Aufenthalt in der Schweiz</a>, dort auch mit den Wohnsitzfristen aller Kantone.</p>
+<!--FIG:auslaender-->
+<!--FIG:niederlassung-->
+<!--FIG:einbuergerung-->
+<!--FIG:ausweisf-->
+        <p class="leise"><strong>Vorbehalt:</strong> Die Zahlen kommen von zwei Ämtern (BFS und SEM). Diese zählen an verschiedenen Stichtagen und teilweise anders; darum lassen sich die Zahlen nicht genau miteinander verrechnen. Eine hohe oder tiefe Zahl ist keine Bewertung des Kantons.</p>`,
+    },
     BEFUNDE_ABSCHNITT,
   ],
   zahlen: () => ({ ...zahlenKrankenkasse(), ...vergleichZahlen(), }),
@@ -849,6 +896,9 @@ ${KANTONSSEITEN_BLOCK}`,
     { key: 'bfsBetreibung', herausgeber: 'Bundesamt für Statistik (BFS)', titel: 'Betreibungs- und Konkursstatistik: Betreibungsverfahren nach Kanton, 2025 (T 06.02.03.16)', datum: '2025, publiziert 21.05.2026; freie Nutzung, Quellenangabe Pflicht (OPEN-BY)', url: 'https://statistik.admin.ch/de/asset/36588897', belegt: 'Zahlungsbefehle und Pfändungsverlustscheine je Kanton; Bern mit, Jura ohne Gemeinde Moutier; neuer Fragebogen seit 2025 (Weisung Nr. 10 der Oberaufsicht SchKG)', amtlich: true },
     { key: 'bfsStatpop', herausgeber: 'Bundesamt für Statistik (BFS), STATPOP', titel: 'Ständige und nichtständige Wohnbevölkerung nach institutionellen Gliederungen, Staatsangehörigkeit (Kategorie), Geschlecht und Alter, 2010-2025 (STAT-TAB px-x-0102010000_101)', datum: 'Jahr 2025, aktualisiert 20.08.2026', url: 'https://www.pxweb.bfs.admin.ch/pxweb/de/px-x-0102010000_101/', belegt: 'ständige Wohnbevölkerung je Kanton am 31.12.2025, Nenner für «je 1000 Einwohnerinnen und Einwohner»', amtlich: true },
     { key: 'schkg', herausgeber: 'Bundeskanzlei (Fedlex), SR 281.1', titel: 'Bundesgesetz über Schuldbetreibung und Konkurs (SchKG), Art. 74 und 75', datum: 'geltende Fassung', url: 'https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de#art_74', belegt: 'Rechtsvorschlag innert 10 Tagen nach Zustellung des Zahlungsbefehls, mündlich oder schriftlich (Art. 74 Abs. 1); er muss nicht begründet werden (Art. 75 Abs. 1)', amtlich: true },
+    // Stipendien (10.12.2026): xlsx per curl geladen (SHA-256 0750c6f7…), Werte erzeugt, nicht abgetippt;
+    // Blatt T2 «Stipendien nach Wohnkanton, 2025», Stand 06.11.2026 (docs/entscheide/erklaerseite-stipendien-2026-12.md).
+    { key: 'bfsStip', herausgeber: 'Bundesamt für Statistik (BFS), Bildungsindikatoren', titel: 'Stipendien: Daten des Indikators, Tabelle T2 «Stipendien nach Wohnkanton»', datum: '2025, Stand 06.11.2026', url: 'https://statistik.admin.ch/de/asset/36830465', belegt: 'Bezügerinnen und Bezüger von Stipendien in % der Personen in nachobligatorischer Ausbildung und Median des Stipendiums je Bezügerin und Bezüger, je Kanton und Schweiz; Quellen BFS STIP, SDL, SHIS-studex', amtlich: true },
     { key: 'karte', herausgeber: 'Bundesamt für Statistik (BFS), GEOSTAT', titel: 'Generalisierte Gemeindegrenzen: Geodaten', datum: 'Stand 2021; freie Nutzung, Quellenangabe Pflicht (OPEN-BY)', url: 'https://statistik.admin.ch/de/asset/15724821', belegt: 'Grenzen der Kantone und der grossen Seen, Grundlage der Karten', amtlich: true },
     // Mindestlohn (14.11.2026): Beträge aus src/data/lohnCheck.js, Quellen wie in der Atlas-Vorschau.
     { key: 'mlGe', herausgeber: 'République et canton de Genève', titel: 'Montant et calcul du salaire minimum', datum: 'gelesen 14.11.2026', url: 'https://www.ge.ch/appliquer-salaire-minimum-genevois/montant-calcul-du-salaire-minimum', belegt: '24.59 Fr. pro Stunde seit 1.1.2026, jährliche Anpassung an die Teuerung', amtlich: true },
@@ -875,10 +925,15 @@ ${KANTONSSEITEN_BLOCK}`,
     { key: 'kvg', herausgeber: 'Bundeskanzlei (Fedlex), SR 832.10', titel: 'Bundesgesetz über die Krankenversicherung (KVG), Art. 43, 46, 47 und 49a', datum: 'Fassung vom 1.7.2026, am Volltext gelesen 07.12.2026', url: 'https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de', belegt: 'Tarifstruktur für die ganze Schweiz, Tarifverträge, Genehmigung und Festsetzung durch die Kantonsregierung; Kantonsanteil am Spital, den der Kanton dem Spital zahlt', amtlich: true },
     { key: 'swissCancerScreening', herausgeber: 'Swiss Cancer Screening (Dachverband der kantonalen Krebs-Früherkennungsprogramme, keine Behörde)', titel: 'Angebote in Ihrem Kanton: Früherkennungsprogramme Brustkrebs', datum: `Stand ${MAMMO_GEO_STAND}`, url: MAMMO_GEO_URL, belegt: 'Kantone mit organisiertem Programm', amtlich: false },
     { key: 'swissCancerScreeningTeilnahme', herausgeber: 'Swiss Cancer Screening (Dachverband der kantonalen Krebs-Früherkennungsprogramme, keine Behörde)', titel: 'Früherkennung Brustkrebs: Teilnahme', datum: 'abgerufen 21.12.2026', url: 'https://www.swisscancerscreening.ch/de/krebs-frueherkennung/brust/teilnahme', belegt: 'Frauen zwischen 50 und 69/74 Jahren; nach unauffälligem Befund nach 2 Jahren erneut eine Einladung', amtlich: false },
+    // Behörden (10.12.2026).
+    { key: 'bfsStatpop', herausgeber: 'Bundesamt für Statistik (BFS)', titel: 'Statistik der Bevölkerung und der Haushalte (STATPOP): ständige Wohnbevölkerung nach Kanton und Staatsangehörigkeit (Kategorie), Tabelle px-x-0102010000_101', datum: 'Jahre 2024 und 2025, abgerufen 10.12.2026', url: 'https://www.pxweb.bfs.admin.ch/pxweb/de/px-x-0102010000_101/-/px-x-0102010000_101.px/', belegt: 'ständige Wohnbevölkerung und davon ohne Schweizer Pass je Kanton, Ende 2024 und Ende 2025', amtlich: true },
+    { key: 'semAuslaender', herausgeber: 'Staatssekretariat für Migration (SEM)', titel: 'Ausländerstatistik Oktober 2026, Tabelle 2-10: Bestand nach Kanton und Ausländergruppe', datum: 'Stand 31.10.2026', url: 'https://www.sem.admin.ch/dam/de/sd-web/Dq9Osjr0d87N/2-10-best-tot-kat-2026-10-d.xlsx', belegt: 'ständige ausländische Wohnbevölkerung und davon mit Niederlassungsbewilligung C je Kanton', amtlich: true },
+    { key: 'semEinbuergerung', herausgeber: 'Staatssekretariat für Migration (SEM)', titel: 'Einbürgerungen vom 1.1.2025 bis 31.12.2025 nach Kanton', datum: 'Jahr 2025', url: 'https://www.sem.admin.ch/dam/de/sd-web/ylaWut7yqOvn/einbuergerungen-kanton.xlsx', belegt: 'Einbürgerungen je Kanton, davon von Personen mit Wohnsitz in der Schweiz; ohne Einbürgerungen durch Feststellung oder Adoption', amtlich: true },
+    { key: 'semAsyl', herausgeber: 'Staatssekretariat für Migration (SEM)', titel: 'Asylstatistik Oktober 2026, Tabelle 6-20: Bestand im Asylprozess mit Erwerb nach Kanton', datum: 'Stand 31.10.2026', url: 'https://www.sem.admin.ch/dam/de/sd-web/3XIaAvWOLLco/6-20-best-asylprozess-erwerb-2026-10-d.xlsx', belegt: 'Erwerbstätigenquote der 18- bis 64-Jährigen mit Ausweis F, mit vorläufig aufgenommenen Flüchtlingen, ohne Status S', amtlich: true },
     { key: 'swissmaps', herausgeber: 'Interactive Things, swiss-maps 4.5.0', titel: 'swiss-maps: Geodaten der Schweiz als TopoJSON', datum: 'Version 4.5.0, BSD-3-Clause', url: 'https://github.com/interactivethings/swiss-maps', belegt: 'Aufbereitung der BFS-Grenzen, für diese Karten zusätzlich vereinfacht', amtlich: false },
   ],
   quellenHinweis:
-    'Maloja Plana steht mit diesen Stellen in keiner Verbindung; die Verlinkung bedeutet keine Zusammenarbeit und keine Billigung. Die Zahlen sind dieselben wie auf der Seite «Kantone im Vergleich» und stammen aus diesen Quellen.',
+    'Maloja Plana steht mit diesen Stellen in keiner Verbindung; die Verlinkung bedeutet keine Zusammenarbeit und keine Billigung. Alle Zahlen stammen aus diesen Quellen; steht eine Karte auch auf der Seite «Kantone im Vergleich», sind es dort dieselben Zahlen.',
   eigeneRechnungen: [
     'Stufen: Die 26 Kantone sind nach ihrer Zahl sortiert und in vier etwa gleich grosse Gruppen geteilt. Kantone mit gleichem Wert stehen in derselben Stufe. Die Stufen sind für jede Karte neu gerechnet und lassen sich zwischen den Karten nicht vergleichen.',
     ...KANTONE_IM_VERGLEICH.eigeneRechnungen.slice(0, 1),

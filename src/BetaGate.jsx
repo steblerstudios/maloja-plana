@@ -53,6 +53,12 @@ const ERKLAERSEITEN = [
   ['/drei-saeulen/', 'Die drei Säulen', 'seite:pensionierung'],
   // Gesundheit (06.12.2026).
   ['/krank-oder-verunfallt/', 'Krank oder verunfallt', 'seite:unfallkrankheit'],
+  // 10.12.2026.
+  ['/stipendien/', 'Stipendien', 'seite:stipendien'],
+  // Aufenthalt (10.12.2026), Kapitel Behörden.
+  ['/aufenthalt/', 'Aufenthalt in der Schweiz', 'seite:bewilligung'],
+  // Mieten (07.12.2026).
+  ['/mieten/', 'Mieten', 'seite:mietzins'],
 ];
 // Seiten über alle Themen, im Organigramm oben «Die Schweiz verstehen» (Entscheid 07.11.2026,
 // docs/design/seiten-architektur-2026-11.md). Kantonsatlas seit 07.11.2026 auf main (#741), Nachtrag zu #743.

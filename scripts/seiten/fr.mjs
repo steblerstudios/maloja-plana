@@ -449,6 +449,102 @@ export const SEITEN = [
     quellen: ['arbeitSwiss', 'fedlexAvig', 'fedlexAviv'],
   },
 
+  // ─── Bourses d’études (10.12.2026) ────────────────────────────────────────
+  // Konkordat = concordat sur les bourses d’études (CDIP) · Stipendium = bourse d’études · Darlehen = prêt
+  // d’études · Ausbildungszulage = allocation de formation professionnelle (LAFam) · AHVV = RAVS · KVG = LAMal.
+  // Sans montants en francs : ils figurent seulement dans l’original allemand (`zahlen`).
+  {
+    pfad: 'stipendien',
+    titel: 'Bourses d’études : de l’argent pour la formation',
+    karteTitel: 'Dans l’app, deux questions indiquent si une demande peut valoir la peine.',
+    beschreibung:
+      'Qui peut obtenir une bourse d’études, quel canton est compétent et ce qui distingue bourse et prêt. Avec les règles minimales communes aux cantons.',
+    brotkrume: 'Bourses d’études',
+    vorspann:
+      'Si l’argent de la famille ne suffit pas pour une formation, les cantons aident avec des aides à la formation : des <strong>bourses</strong>, que l’on ne rembourse pas, et des <strong>prêts</strong>, que l’on rembourse. Chaque canton a sa propre loi. Vingt-deux cantons se sont mis d’accord sur des règles minimales communes dans un concordat de la Conférence des directrices et directeurs cantonaux de l’instruction publique (CDIP) ; <strong>Appenzell Rhodes-Intérieures, Nidwald, Soleure et Schwytz</strong> n’en font pas partie. Les règles de cette page valent donc pour les cantons concordataires ; selon la CDIP, les autres en appliquent aussi beaucoup.',
+    abschnitte: [
+      {
+        titel: 'Qui peut obtenir une bourse',
+        absaetze: [
+          'Des bourses sont accordées lorsque les moyens de la personne en formation, de ses parents et des autres personnes tenues légalement de contribuer ne suffisent pas (art. 3 du concordat). Peuvent déposer une demande les Suissesses et les Suisses domiciliés en Suisse, les étrangères et les étrangers titulaires d’une autorisation d’établissement (C), les réfugiés et les apatrides reconnus domiciliés en Suisse, ainsi que les ressortissants de l’UE et de l’AELE dans la mesure où ils sont assimilés aux Suisses en vertu des accords avec l’UE et l’AELE. Les Suissesses et les Suisses dont les parents vivent à l’étranger peuvent aussi, à certaines conditions, déposer une demande pour une formation en Suisse. Avec une autorisation de séjour (B), vous ne pouvez déposer une demande que si vous avez le droit de séjourner en Suisse depuis cinq ans (art. 5, al. 1, du concordat).',
+          'Qui séjourne en Suisse uniquement pour sa formation n’obtient pas de bourse cantonale (art. 5, al. 2, du concordat).',
+        ],
+      },
+      {
+        titel: 'Quel canton est compétent',
+        absaetze: [
+          'La demande est adressée au canton du <strong>domicile déterminant en matière de bourses</strong> (art. 5, al. 3, du concordat). En règle générale, c’est le canton où vivent les parents, et non celui où vous étudiez (art. 6, al. 1, let. a, du concordat).',
+          'Si, après une première formation qualifiante, vous avez habité au moins deux ans dans un canton en vivant de votre propre travail, c’est ce canton qui est compétent (art. 6, al. 1, let. d, du concordat). Quatre ans d’indépendance financière par votre propre travail équivalent à une première formation achevée ; comptent aussi comme travail la tenue d’un ménage avec des enfants ou des personnes nécessitant des soins, le service militaire et civil ainsi que le chômage (art. 7 du concordat).',
+          'Si les parents de Suissesses et de Suisses vivent à l’étranger, le canton d’origine est compétent ; pour les réfugiés et les apatrides reconnus dont les parents vivent à l’étranger, c’est leur propre domicile qui compte (art. 6, al. 1, let. b et c, du concordat). Si les parents vivent dans des cantons différents, est déterminant en règle générale celui qui a l’autorité parentale ou chez qui vous vivez principalement (art. 6, al. 2, du concordat). La CDIP recense les services des bourses de tous les cantons.',
+        ],
+      },
+      {
+        titel: 'Quelles formations comptent',
+        absaetze: [
+          'Comme règle minimale, les cantons concordataires soutiennent la première formation reconnue du degré secondaire II, c’est-à-dire apprentissage, gymnase ou école de culture générale, et du degré tertiaire, c’est-à-dire haute école ou formation professionnelle supérieure, ainsi que les passerelles et les offres transitoires (art. 8, al. 1, art. 9 et art. 10, al. 1, du concordat). Au degré tertiaire, le droit va au moins jusqu’au bachelor ou à un master consécutif ; des études après un diplôme de la formation professionnelle supérieure comptent également (art. 8, al. 2 et 3, du concordat).',
+          'Pour une deuxième formation ou une formation continue, les cantons <strong>peuvent</strong> accorder des bourses, mais n’y sont pas tenus (art. 10, al. 2, du concordat). Un canton peut aussi soutenir d’autres formations (art. 9, al. 3, du concordat).',
+          'Les bourses ne récompensent pas de bonnes notes : il faut remplir les conditions d’admission et de promotion de sa formation (art. 11 du concordat). Vous choisissez librement l’orientation et le lieu d’études ; si la formation choisie n’est pas la moins chère, le canton peut réduire la contribution de manière appropriée (art. 14, al. 1 et 3, du concordat).',
+        ],
+      },
+      {
+        titel: 'Bourse ou prêt, combien, combien de temps',
+        absaetze: [
+          'Vous ne devez pas rembourser une <strong>bourse</strong> ; un <strong>prêt</strong>, en revanche, oui (art. 12, al. 1, du concordat). Pour des études, une partie de la contribution peut être versée sous forme de prêt ; la bourse doit toutefois représenter au moins deux tiers (art. 15, al. 4, du concordat).',
+          'Le canton calcule le montant à l’aide d’un budget : frais de formation et d’entretien, moins ce que vous-même et vos parents pouvez raisonnablement apporter ; un salaire d’apprenti peut être pris en compte (art. 17 et 18, al. 1, du concordat). Le concordat fixe un seuil pour le plafond : chaque canton concordataire doit pouvoir accorder au moins jusqu’à un certain montant, avec un supplément par enfant à charge (art. 15, al. 1 et 2, du concordat). Ce sont des règles minimales pour la loi cantonale, pas des montants que l’on reçoit automatiquement.',
+          'Les bourses sont versées pendant toute la durée de la formation, pour les formations de plusieurs années jusqu’à deux semestres au-delà de la durée prévue. Qui change une fois de formation ne perd pas son droit (art. 13 du concordat). Si vous devez étudier à temps partiel pour des raisons sociales, familiales ou de santé, la durée est prolongée (art. 16, al. 2, du concordat).',
+        ],
+      },
+      {
+        titel: 'En apprentissage : salaire, allocation, bourse, prime',
+        absaetze: [
+          'Pendant l’apprentissage, les parents reçoivent à la place de l’allocation pour enfant une <strong>allocation de formation professionnelle</strong>, jusqu’à la fin de la formation, au plus tard jusqu’à la fin du mois de vos vingt-cinq ans (art. 3, al. 1, let. b, LAFam). La Confédération fixe le montant minimal (art. 5, al. 2, LAFam), les cantons peuvent prévoir davantage (art. 3, al. 2, LAFam) ; l’atlas des cantons montre le montant de votre canton. Si le revenu mensuel moyen de votre activité lucrative dépasse la rente de vieillesse mensuelle complète maximale de l’AVS, votre situation n’est plus considérée comme une formation et l’allocation n’est plus versée (art. 49bis, al. 3, RAVS, art. 1 OAFam).',
+          'Si l’argent ne suffit toujours pas, vous pouvez demander une bourse ; le salaire d’apprenti peut être pris en compte dans le budget (art. 18, al. 1, let. a, du concordat).',
+          'Pour les revenus bas et moyens, le canton réduit la prime d’assurance-maladie : pour les enfants de quatre cinquièmes au moins, pour les jeunes adultes en formation de moitié au moins (art. 65, al. 1bis, LAMal).',
+        ],
+      },
+      {
+        titel: 'Si le canton refuse',
+        absaetze: [
+          'Lisez d’abord pourquoi le canton a refusé et jusqu’à quand vous pouvez contester la décision. C’est le canton qui le règle, et le délai peut être court. Regardez à la fin de la décision ; si rien n’y figure, demandez tout de suite au service des bourses.',
+          'Des fondations et fonds privés peuvent compléter ; de nombreux services des bourses connaissent de telles adresses. L’application contient une liste de répertoires, gratuits et payants séparés.',
+          'L’aide sociale complète d’autres droits comme les bourses. Si l’argent ne suffit pas pour vivre maintenant, n’attendez pas la décision sur la bourse et adressez-vous tout de suite au service social de votre commune. La page sur l’aide sociale explique comment elle est conçue.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        frage: 'Dois-je rembourser une bourse ?',
+        antwort:
+          'Une bourse non, un prêt oui (art. 12, al. 1, du concordat). Si votre canton connaît des exceptions, c’est sa loi qui le dit ; le service des bourses vous renseigne.',
+      },
+      {
+        frage: 'J’ai plus de trente ans. Est-ce trop tard ?',
+        antwort:
+          'Pas forcément. Dans les cantons concordataires, la limite d’âge pour les bourses ne peut pas être inférieure à 35 ans au début de la formation ; pour les prêts, les cantons la fixent librement (art. 12, al. 2 et 3, du concordat). À Appenzell Rhodes-Intérieures, Nidwald, Soleure et Schwytz, cette règle minimale ne s’applique pas ; renseignez-vous auprès du service des bourses.',
+      },
+      {
+        frage: 'Le revenu de mes parents compte-t-il aussi si j’ai quitté la maison ?',
+        antwort:
+          'En règle générale, oui. Le canton peut y renoncer en partie si vous avez vingt-cinq ans, avez achevé une première formation et avez vécu deux ans de votre propre travail avant la nouvelle formation (art. 19 du concordat).',
+      },
+      {
+        frage: 'Puis-je travailler à côté de mes études ?',
+        antwort:
+          'Oui. Un certain revenu est possible sans réduction. Une réduction en raison d’un gain accessoire est possible si la bourse et les autres revenus dépassent les frais reconnus ; le canton peut de toute façon prendre en compte une petite contribution personnelle (art. 18, al. 1, let. a, et al. 3, du concordat).',
+      },
+      {
+        frage: 'J’ai changé de formation. Et maintenant ?',
+        antwort:
+          'Un changement unique ne fait pas perdre le droit. La durée pendant laquelle vous recevez encore des bourses dépend de la nouvelle formation ; le canton peut déduire la durée de la première (art. 13, al. 2, du concordat).',
+      },
+      {
+        frage: 'Existe-t-il des bourses pour une formation à l’étranger ?',
+        antwort:
+          'C’est possible. Il faut que vous remplissiez en principe aussi les conditions d’admission pour une formation équivalente en Suisse (art. 14, al. 2, du concordat).',
+      },
+    ],
+    quellen: ['edkKonkordat', 'edkStipendien', 'edkKurzinfo', 'fedlexFamzg', 'fedlexFamzv', 'fedlexAhvvArt49bis', 'fedlexKvgArt65'],
+  },
   // ─── AVS et retraite (16.11.2026) ─────────────────────────────────────────
   // LAVS = AHVG · RAVS = AHVV · Cst. = BV · LPP = BVG · OPP 3 = BVV 3 · LACI = AVIG ·
   // LPtra = ÜLG · âge de référence = Referenzalter · compte individuel (CI) = IK.
@@ -939,6 +1035,171 @@ export const SEITEN = [
       },
     ],
     quellen: ['merkblattMutterschaft', 'merkblattAndererElternteil', 'merkblattAdoption', 'merkblattFamilienzulagen'],
+  },
+  // ─── Bail à loyer ─────────────────────────────────────────────────────────
+  // Terminologie aus `src/i18n/fr.js` (wohnungGekuendigt, mieteSteigt, schlichtungMiete):
+  //   Schlichtungsbehörde → autorité de conciliation · Vermieterschaft → partie bailleresse
+  //   Erstreckung → prolongation · Formular → formule · anfechtbar → annulable
+  //   Entscheidvorschlag → proposition de décision · Klagebewilligung → autorisation de procéder
+  //   Mietbeiträge → aides au loyer · Referenzzinssatz → taux (hypothécaire) de référence
+  // Die Ausnahme nach OR Art. 253b / VMWG Art. 2 ist bewusst umschrieben, nicht zitiert.
+  {
+    pfad: 'mieten',
+    titel: 'Bail à loyer : résiliation, hausse de loyer et aides au loyer',
+    beschreibung:
+      'Ce qui vaut en cas de résiliation ou de hausse de loyer, pourquoi le délai de 30 jours compte et où il existe une aide pour le loyer. Un cadrage sans montants.',
+    brotkrume: 'Bail à loyer',
+    vorspann:
+      'Le droit du bail figure dans le code des obligations (art. 253 à 273c CO). C’est du droit fédéral, qui s’applique dans toute la Suisse ; les formules et certaines procédures sont fixées par le canton. Il protège les locataires contre les loyers abusifs et les résiliations abusives. Qui veut faire examiner une résiliation ou une hausse s’adresse à l’autorité de conciliation, et cela en règle générale dans les 30 jours. Les aides au loyer, en revanche, relèvent des cantons et des communes et n’existent qu’à certains endroits.',
+    kurzhinweis:
+      'Orientation, pas un conseil juridique ou financier — l’organe compétent fait foi. Cette page ne cite aucun montant. Les délais du droit du bail sont stricts : en cas de doute, interrogez l’autorité de conciliation avant l’expiration du délai.',
+    vorbehalt:
+      'Cette page est une <strong>aide à l’orientation fondée sur des informations publiques — pas un conseil juridique ou financier</strong> ; Maloja Plana n’examine aucun cas individuel. Elle ne cite volontairement aucun montant ni aucun taux de référence : ils changent régulièrement. Elle cite des délais là où la loi les fixe. Ces délais sont stricts, un délai manqué ne peut en règle générale pas être rattrapé. En cas de doute, interrogez l’autorité de conciliation avant l’expiration du délai ; elle conseille en matière de bail. Font foi la loi, l’autorité de conciliation et le tribunal, et, pour les aides au loyer, le renseignement de l’organe compétent du canton ou de la commune.',
+    schichten: true,
+    abschnitte: [
+      {
+        id: 'frist',
+        bild: `<ol class="zeit kern" role="list" aria-label="Le chemin après une lettre de la partie bailleresse">
+          <li><span class="jahr">Lettre</span><span class="was">la résiliation ou la hausse arrive, souvent par recommandé</span></li>
+          <li><span class="jahr">30 jours</span><span class="was">le temps pour contester auprès de l’autorité de conciliation</span></li>
+          <li><span class="jahr">Audience</span><span class="was">accord, proposition de l’autorité ou voie du tribunal</span></li>
+        </ol>`,
+        kurzAbsatz: 0,
+        app: [{ ansicht: 'wohnunggekuendigt', text: 'Calculer le délai : logement résilié' }, { ansicht: 'mietesteigt', text: 'Calculer le délai : le loyer augmente' }],
+        titel: 'Le délai qui compte : en règle générale 30 jours dès la réception',
+        absaetze: [
+          'Qui veut contester une résiliation ou une hausse de loyer dépose la requête auprès de l’autorité de conciliation, en règle générale dans les 30 jours qui suivent la réception. Vous n’avez pas besoin de savoir déjà si vous avez raison : respecter le délai suffit pour commencer. Un délai manqué ne peut en règle générale pas être rattrapé.',
+          'En cas de résiliation, le délai vaut pour la contestation et pour la demande de prolongation du bail, c’est-à-dire de plus de temps pour quitter le logement (art. 273, al. 1 et al. 2, let. a, CO). Pour un bail de durée déterminée, la prolongation se demande au plus tard 60 jours avant l’expiration du contrat (art. 273, al. 2, let. b, CO).',
+          'En cas de hausse, les 30 jours valent pour la contestation, de même lorsque la partie bailleresse introduit de nouveaux frais accessoires ou réduit ou supprime des prestations fournies jusque-là (art. 270b CO).',
+          'Le jour où une lettre est réputée reçue n’est pas toujours le même. Selon le Tribunal fédéral, une résiliation envoyée par recommandé est en règle générale réputée reçue le lendemain du dépôt de l’avis de retrait, même pendant les vacances (ATF 143 III 15). Pour une hausse, le délai peut, en cas de recommandé, se terminer quelques jours plus tard (ATF 137 III 208, 140 III 244). Il est prudent de compter à partir du jour où la lettre ou l’avis de retrait se trouvait dans la boîte aux lettres.',
+        ],
+      },
+      {
+        id: 'form',
+        bild: `<div class="kern">
+          <p class="unter" id="form-chips">Ce que la partie bailleresse doit respecter&nbsp;:</p>
+          <ul class="chips" role="list" aria-labelledby="form-chips">
+            <li>par écrit</li><li>formule du canton, sauf pour le loyer échelonné</li><li>pour le logement de la famille : aux deux, séparément</li><li>pour la hausse : avec motivation</li>
+          </ul>
+        </div>`,
+        kurzAbsatz: 2,
+        titel: 'La forme est stricte — le délai vaut quand même',
+        absaetze: [
+          'Une résiliation donnée par la partie bailleresse doit être faite par écrit et au moyen d’une formule approuvée par le canton. Si le logement est le logement de la famille, elle doit être notifiée séparément aux deux conjoints ou partenaires enregistrés. Si l’un de ces éléments manque, la résiliation est nulle (art. 266l, 266n et 266o CO).',
+          'Une hausse doit être notifiée au moyen de la formule et avec une motivation. Elle est nulle si la formule ou la motivation manque, ou si la partie bailleresse, par la même occasion, menace de résilier ou résilie (art. 269d, al. 2, CO). Elle doit être communiquée au moins dix jours avant le début du délai de résiliation (art. 269d, al. 1, CO) ; si elle arrive trop tard, elle ne vaut que pour le terme suivant (ATF 107 II 189). Pour un loyer échelonné, la forme écrite suffit (art. 269d, al. 5, CO).',
+          'C’est l’autorité de conciliation qui clarifie si une résiliation ou une hausse est nulle. Les 30 jours valent quand même : qui se fie à un vice de forme et n’entreprend rien risque de manquer le délai.',
+          'Qui estime qu’une hausse est injustifiée peut la contester. Payer simplement moins peut conduire à un arriéré, et qui est en retard dans le paiement du loyer ou des frais accessoires peut recevoir une sommation, puis une résiliation (art. 257d CO).',
+        ],
+      },
+      {
+        id: 'kuendigung',
+        bild: `<ul class="irrtum" role="list">
+          <li><span class="falsch"><span class="sr-only">Idée reçue : </span>Une résiliation sans motivation n’est pas valable.</span><span class="richtig"><span class="sr-only">En réalité : </span>La partie bailleresse doit motiver sur demande. Est annulable une résiliation qui contrevient aux règles de la bonne foi.</span></li>
+          <li><span class="falsch"><span class="sr-only">Idée reçue : </span>Après une résiliation, il faut quitter le logement tout de suite.</span><span class="richtig"><span class="sr-only">En réalité : </span>C’est le terme de résiliation qui vaut, et une prolongation peut donner plus de temps.</span></li>
+        </ul>`,
+        kurzAbsatz: 0,
+        app: { ansicht: 'wohnunggekuendigt', text: 'Vers le parcours « Logement résilié »' },
+        titel: 'Quand une résiliation est annulable — et plus de temps pour quitter le logement',
+        absaetze: [
+          'Une résiliation est annulable si elle contrevient aux règles de la bonne foi ; elle doit être motivée sur demande (art. 271 CO). La loi cite des exemples, comme une résiliation donnée parce que vous faites valoir de bonne foi des prétentions découlant du bail, ou pendant une procédure de conciliation ou une procédure judiciaire relative au bail (art. 271a CO).',
+          'Jusqu’à trois ans après une telle procédure, une résiliation est également annulable si la partie bailleresse y a succombé dans une large mesure, a retiré ou considérablement réduit sa prétention, a renoncé à saisir le juge ou a conclu un accord avec vous. Ces protections ne valent pas, entre autres, en cas de besoin propre urgent ou de retard de paiement (art. 271a, al. 3, CO).',
+          'Si la résiliation a pour vous ou votre famille des conséquences pénibles que les intérêts de la partie bailleresse ne justifient pas, vous pouvez demander une prolongation du bail, c’est-à-dire plus de temps jusqu’au départ (art. 272 et 272b CO). Elle est exclue, entre autres, après une résiliation pour retard de paiement, violation grave des obligations ou faillite de la ou du locataire (art. 272a CO).',
+        ],
+      },
+      {
+        id: 'erhoehung',
+        bild: `<ol class="zeit kern" role="list" aria-label="Taux de référence et loyer">
+          <li><span class="jahr">Le taux monte</span><span class="was">une hausse peut être justifiée, avec un plafond</span></li>
+          <li><span class="jahr">Le taux baisse</span><span class="was">vous pouvez demander une baisse, par écrit</span></li>
+        </ol>`,
+        kurzAbsatz: 0,
+        app: { ansicht: 'mietesteigt', text: 'Vers le parcours « Le loyer augmente »' },
+        titel: 'Quand une hausse de loyer est abusive — et quand on peut demander une baisse',
+        absaetze: [
+          'Est abusif un loyer qui procure à la partie bailleresse un rendement excessif ou qui résulte d’un prix d’achat manifestement exagéré (art. 269 CO). Il n’est en règle générale pas abusif, par exemple, s’il se situe dans les limites des loyers usuels dans la localité ou le quartier, s’il est justifié par des hausses de coûts ou des prestations supplémentaires, ou s’il compense seulement le renchérissement (art. 269a CO).',
+          'Deux motifs fréquents ont des plafonds : la modification du taux hypothécaire de référence et le renchérissement (art. 13 et 16 OBLF). La Confédération publie le taux de référence actuel chaque trimestre (art. 12a OBLF) ; il figure sur le site de l’Office fédéral du logement. Nous ne le citons pas ici, parce qu’il change.',
+          'Si les coûts baissent de façon notable, par exemple parce que le taux de référence baisse, vous pouvez demander une baisse pour le prochain terme de résiliation. La demande est d’abord adressée par écrit à la partie bailleresse ; elle a 30 jours pour répondre. Si elle refuse, n’accorde qu’une baisse partielle ou ne répond pas, vous pouvez saisir l’autorité de conciliation dans les 30 jours (art. 270a CO).',
+          'Pour un loyer échelonné, le bail indique de quel montant le loyer augmente et quand ; seul le loyer au moment de l’emménagement peut alors être contesté. Pour un loyer indexé, le loyer suit l’indice suisse des prix à la consommation (art. 269b, 269c, 270c et 270d CO). Le loyer au moment de l’emménagement peut lui aussi être contesté dans les 30 jours qui suivent la prise de possession du logement, mais seulement dans deux cas : en cas de nécessité personnelle ou familiale ou de pénurie de logements dans la localité, ou s’il a sensiblement augmenté par rapport au loyer précédent (art. 270, al. 1, CO).',
+          'Vous ne devez des frais accessoires que s’ils ont été spécialement convenus dans le bail ; ce sont les dépenses effectives qui sont décomptées, et vous pouvez consulter les pièces justificatives (art. 257a et 257b CO). En cas d’acomptes, un décompte est établi au moins une fois par an (art. 4 OBLF). Qui conteste un décompte le fait de préférence par écrit et paie les montants non contestés.',
+          'Les règles sur le montant du loyer ne s’appliquent pas à tous les logements : en sont exclus les appartements et maisons familiales de luxe comptant six pièces ou plus, cuisine non comprise, ainsi que les logements encouragés par les pouvoirs publics dont les loyers sont contrôlés par une autorité (art. 253b CO, art. 2 OBLF). La protection contre les résiliations et la prolongation du bail s’appliquent là aussi.',
+        ],
+      },
+      {
+        id: 'schlichtung',
+        bild: `<ol class="zeit kern" role="list" aria-label="La procédure devant l’autorité de conciliation">
+          <li><span class="jahr">Requête</span><span class="was">signée sur papier ou oralement, pas par simple courriel</span></li>
+          <li><span class="jahr">Audience</span><span class="was">se présenter en personne</span></li>
+          <li><span class="jahr">Ensuite</span><span class="was">accord, proposition de l’autorité (20 jours) ou autorisation de procéder (30 jours)</span></li>
+        </ol>`,
+        kurzAbsatz: 0,
+        titel: 'L’autorité de conciliation : sans frais judiciaires, avec des délais ensuite',
+        absaetze: [
+          'Est compétente l’autorité de conciliation du lieu du logement (art. 33 CPC) ; elle figure sur la formule. Elle est composée de représentants des deux parties et, en matière de bail, elle est aussi un office de consultation juridique (art. 200 et 201 CPC). En procédure de conciliation, aucuns frais judiciaires ne sont perçus pour les baux d’habitations ; une avocate ou un avocat reste toutefois à votre charge (art. 113 CPC).',
+          'Déposez la requête signée sur papier, par voie électronique seulement avec une signature électronique qualifiée, ou dictez-la au procès-verbal ; un simple courriel ne suffit pas (art. 130 et 202 CPC). Présentez-vous à l’audience : si la partie qui a déposé la requête ne vient pas, sa requête est considérée comme retirée (art. 206 CPC).',
+          'L’autorité peut faire une proposition de décision. Elle vaut si personne ne s’y oppose dans les 20 jours. La partie qui s’y oppose reçoit l’autorisation de procéder et doit saisir le tribunal dans les 30 jours, sinon la proposition vaut malgré tout, y compris en cas de hausse (art. 210 et 211 CPC).',
+          'Si aucun accord n’est trouvé et que l’autorité ne fait pas de proposition, l’autorisation de procéder est délivrée à la partie bailleresse en cas de hausse, sinon à la partie qui a déposé la requête. Qui la reçoit et veut maintenir sa position dépose une demande auprès du tribunal dans les 30 jours (art. 209 CPC). Devant le tribunal, des frais peuvent être perçus ; renseignez-vous avant (art. 95, 106 et 114 CPC).',
+          'Pendant la procédure, le bail en vigueur continue de s’appliquer sans changement (art. 270e CO).',
+        ],
+      },
+      {
+        id: 'mietbeitraege',
+        bild: `<div class="kern">
+          <p class="unter" id="beitraege-chips">Maloja recense des programmes cantonaux dans les cantons suivants&nbsp;:</p>
+          <ul class="chips" role="list" aria-labelledby="beitraege-chips">
+            <li>Bâle-Ville</li><li>Bâle-Campagne, seulement avec des enfants</li><li>Genève, pour certains logements</li><li>Zoug, pour des logements encouragés</li>
+          </ul>
+          <p class="unter">Ailleurs, renseignez-vous auprès de la commune ou du canton : les communes peuvent avoir leurs propres programmes.</p>
+        </div>`,
+        kurzAbsatz: 0,
+        app: { ansicht: 'mietzins', text: 'Vérifier les aides au loyer pour votre canton' },
+        wege: ['sozialhilfe', 'ergaenzungsleistungen'],
+        titel: 'Quand le loyer devient trop lourd : les aides au loyer',
+        absaetze: [
+          'Les aides au loyer sont réglées par les cantons et les communes eux-mêmes. À la différence de la réduction des primes, le droit fédéral ne les impose pas à tous les cantons ; elles n’existent que dans certains cantons et certaines communes.',
+          'Maloja Plana recense quatre programmes cantonaux : Bâle-Ville, Bâle-Campagne (seulement pour les ménages avec enfants), Genève (seulement pour certains logements reconnus par le canton) et Zoug (seulement pour les logements encouragés en vertu de la loi cantonale sur l’encouragement du logement). Si votre canton manque dans cette liste, cela ne veut pas dire qu’il n’existe rien : renseignez-vous auprès de la commune ou du canton. C’est toujours l’organe compétent qui décide si vous recevez quelque chose.',
+          'Si l’argent ne suffit toujours pas, le service social de la commune vous conseille. Pour qui touche une rente de l’AVS ou de l’AI et vit à domicile, les prestations complémentaires prennent en compte le loyer, frais accessoires compris, jusqu’à un montant maximal (art. 10 LPC).',
+        ],
+      },
+    ],
+    faq: [
+      {
+        frage: 'Puis-je payer moins si j’estime que la hausse est injustifiée ?',
+        antwort:
+          'Sans contestation, la hausse vaut dès le terme, et qui paie moins se retrouve en retard de paiement (art. 257d CO). Qui conteste dans les 30 jours continue de payer l’ancien loyer pendant la procédure (art. 270e CO). Il est prudent de mettre la différence de côté, au cas où la hausse serait confirmée.',
+      },
+      {
+        frage: 'Dois-je quitter le logement tout de suite après une résiliation ?',
+        antwort:
+          'En règle générale non : le bail prend fin au terme pour lequel la résiliation a été donnée ; une résiliation donnée avec un délai trop court vaut pour le terme suivant (art. 266a, al. 2, CO). Avec une prolongation, cela peut durer plus longtemps (art. 272 CO). Après une résiliation pour retard de paiement, le délai est court, et une prolongation est exclue (art. 257d, al. 2, et art. 272a CO).',
+      },
+      {
+        frage: 'Que coûte la procédure devant l’autorité de conciliation ?',
+        antwort:
+          'Pour les baux d’habitations, aucuns frais judiciaires ne sont perçus en procédure de conciliation. Une avocate ou un avocat reste à votre charge (art. 113 CPC). Devant le tribunal, des frais peuvent être perçus.',
+      },
+      {
+        frage: 'Nous figurons à deux sur le bail. Qu’est-ce qui vaut ?',
+        antwort:
+          'Une hausse se conteste ensemble, et tous signent ; si une seule personne conteste, la hausse peut tout de même devenir valable (ATF 136 III 431). Une résiliation peut aussi être contestée par une personne seule, si elle fait participer les autres colocataires à la procédure (ATF 140 III 598).',
+      },
+      {
+        frage: 'Je veux résilier moi-même. Qu’est-ce qui vaut ?',
+        antwort:
+          'Pour les logements, la résiliation se fait par écrit, avec un délai de trois mois pour un terme fixé par l’usage local, sauf si le bail prévoit un délai plus long ou un autre terme ; pour le logement de la famille, il faut le consentement exprès de la conjointe ou du conjoint, ou de la ou du partenaire enregistré (art. 266a, 266c, 266l et 266m CO). La restitution du logement et la garantie de loyer relèvent du déménagement.',
+      },
+      {
+        frage: 'Cela vaut-il aussi pour ma maison individuelle ?',
+        antwort:
+          'L’exception pour les logements de luxe et les grandes maisons familiales ne concerne que le montant du loyer (art. 253b CO, art. 2 OBLF). La protection contre les résiliations et la prolongation du bail s’appliquent là aussi. En cas de doute, respectez les 30 jours et renseignez-vous auprès de l’autorité de conciliation.',
+      },
+      {
+        frage: 'Qui peut m’aider ?',
+        antwort:
+          'L’autorité de conciliation conseille en matière de bail (art. 201 CPC). L’association des locataires (ASLOCA) est une association de défense des intérêts des locataires ; elle conseille, en partie seulement ses membres. En cas de soucis d’argent, le service social de la commune vous conseille.',
+      },
+    ],
+    quellen: ['fedlexOrMiete', 'fedlexVmwg', 'fedlexZpo', 'bwoReferenzzins', 'bwoSchlichtung', 'bwoKantone'],
+    hintergrund: ['kantonsatlas', 'kantone-im-vergleich'],
   },
 ];
 

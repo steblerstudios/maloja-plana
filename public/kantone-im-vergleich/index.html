@@ -238,7 +238,9 @@
     .tabelle.zahlen:focus-visible, .tabelle.breit:focus-visible, .tabelle[role="region"]:focus-visible{ outline:2px solid var(--text); outline-offset:2px }
     /* Breite Tabelle: die Kantonsspalte bleibt beim Verschieben stehen. */
     .tabelle.breit th[scope="row"], .tabelle.breit tr > th:first-child{ position:sticky; left:0; background:var(--bg); z-index:1 }
-    @media (max-width:600px){ .zahlen th[scope="row"]{ white-space:normal } }
+    @media (max-width:600px){ .zahlen th[scope="row"], .zahlen th.n{ white-space:normal } }
+    /* Tabelle mit zweitem Wert (Median): auf dem Handy ohne Balken, sonst liegen die Zahlen ausserhalb. */
+    @media (max-width:600px){ .zahlen.zweiwerte tr > :nth-child(2){ display:none } .zahlen.zweiwerte th[scope="row"]{ white-space:normal } }
     /* Kontrastmodus und Druck: Balken nicht nur als Hintergrund. */
     @media (forced-colors:active){ .zahlen td.balken span.b0, .legende span.b0{ background:CanvasText; forced-color-adjust:none } }
     .zahlen td.balken span, .legende span{ -webkit-print-color-adjust:exact; print-color-adjust:exact }
@@ -346,6 +348,10 @@
     a.weg{ display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 16px; border:1px solid var(--rand);
            border-radius:10px; background:var(--flaeche); text-decoration:none; font-size:15px; color:var(--text) }
     a.weg:hover{ border-color:var(--heidel) } a.weg span{ color:var(--heidel-text) }
+    /* Knopf je Teil in die App (06.12.2026): Rand in Sand wie «Beispiel ansehen», die Schrift bleibt ruhig.
+       Der Rand ist nur Zierde; was es ist, sagt «In der App» (leise #575B61 / #A8A5A0, je über 4.5:1). */
+    a.weg-app{ border-color:var(--sand) } a.weg-app:hover{ border-color:var(--sand-tief) }
+    a.weg-app .weg-wo{ color:var(--leise); font-size:13px }
     .kern{ background:var(--flaeche); border:1px solid var(--rand); border-radius:16px; padding:16px 18px }
     .kern .paar{ display:flex; flex-wrap:wrap; gap:8px 40px } .kern .paar p{ margin:0; font-size:15px }
     .kern .zahl{ display:block; font-family:'Hanken Grotesk','Lexend',sans-serif; font-size:44px; font-weight:700; line-height:1.1; color:var(--heidel-text); margin:0 }
@@ -365,6 +371,8 @@
     .formel .glied strong{ display:block; font-family:'Hanken Grotesk','Lexend',sans-serif; color:var(--heidel-text) }
     .formel .op{ font-size:20px; color:var(--leise) }
     .irrtum{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin:0; padding:0; list-style:none }
+    .zwei{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin:0; padding:0; list-style:none }
+    .zwei li{ background:var(--flaeche); border:1px solid var(--rand); border-radius:16px; padding:14px 16px }
     .irrtum li{ background:var(--flaeche); border:1px solid var(--rand); border-radius:16px; padding:14px 16px }
     .irrtum .falsch{ display:block; color:var(--leise); text-decoration:line-through; text-decoration-thickness:1.5px }
     .irrtum .richtig{ display:block; margin-top:6px; font-weight:600 }
@@ -516,7 +524,7 @@
         <summary>Ausführlich lesen, mit Ausnahmen und Quellen</summary>
         <p>Bei 80'000 Franken Bruttolohn zahlt eine ledige Person ohne Kinder und ohne Konfession im Kantonshauptort zwischen 4,2 % des Lohns im Kanton Zug und 16,1 % im Kanton Neuenburg an Bund, Kanton und Gemeinde.<sup class="beleg"><a href="#quelle-estvSteuerrechner" id="beleg-estvSteuerrechner-2" aria-label="Quelle 5">5</a></sup> Auch innerhalb eines Kantons zählt die Gemeinde; die Spalte «Gemeinden im Kanton» zeigt die Spanne von der tiefsten zur höchsten Belastung.</p>
 
-        <div class="tabelle zahlen" tabindex="0" role="region" aria-label="Steuern im Kantonshauptort bei 80'000 Franken Bruttolohn, ledig, ohne Kinder, ohne Konfession, Steuerjahr 2026"><table>
+        <div class="tabelle zahlen zweiwerte" tabindex="0" role="region" aria-label="Steuern im Kantonshauptort bei 80'000 Franken Bruttolohn, ledig, ohne Kinder, ohne Konfession, Steuerjahr 2026"><table>
           <caption>Steuern im Kantonshauptort bei 80'000 Franken Bruttolohn, ledig, ohne Kinder, ohne Konfession, Steuerjahr 2026, sortiert nach Steuern bei 80'000 Fr. Lohn</caption>
           <tr><th scope="col">Kanton</th><th scope="col"><span class="sr-only">Balken</span></th><th scope="col" class="n">Steuern bei 80'000 Fr.<br><span class="leise">% des Bruttolohns</span></th><th scope="col" class="n">Gemeinden im Kanton<br><span class="leise">tiefste bis höchste Belastung</span></th></tr>
               <tr><th scope="row">Zug</th><td class="balken" aria-hidden="true"><span class="b0" style="width:26.1%"></span></td><td class="n">4,2 %</td><td class="n leise">4,1 % bis 4,3 %</td></tr>
@@ -769,7 +777,7 @@
         </table></div>
         <p>Für die Betreuung durch Kita, Tagesfamilie oder Hort lassen sich bei den Steuern die belegten Kosten abziehen, bis zu einer Grenze. Das gilt für Kinder unter 14, die im gleichen Haushalt leben wie die Person, die für ihren Unterhalt sorgt, wenn die Betreuung wegen Arbeit, Ausbildung oder Erwerbsunfähigkeit nötig ist. Bei der direkten Bundessteuer liegt die Grenze im Steuerjahr 2026 bei 25'800 Franken je Kind.<sup class="beleg"><a href="#quelle-dbg" id="beleg-dbg-1" aria-label="Quelle 12">12</a></sup> Ab 2027 sind es 25'900 Franken.<sup class="beleg"><a href="#quelle-as2026486" id="beleg-as2026486-1" aria-label="Quelle 13">13</a></sup> Die Kantone setzen eigene Grenzen: 17 Kantone liegen im Steuerjahr 2026 darunter, 8 auf oder über dem Bund.<sup class="beleg"><a href="#quelle-estvKantonsblaetter" id="beleg-estvKantonsblaetter-1" aria-label="Quelle 14">14</a></sup> Neuenburg ist nicht mitgezählt, siehe den Vorbehalt.</p>
 
-        <div class="tabelle zahlen" tabindex="0" role="region" aria-label="Höchster Abzug für Kinderbetreuung durch Dritte, Steuerjahr 2026, in Franken je Kind"><table>
+        <div class="tabelle zahlen zweiwerte" tabindex="0" role="region" aria-label="Höchster Abzug für Kinderbetreuung durch Dritte, Steuerjahr 2026, in Franken je Kind"><table>
           <caption>Höchster Abzug für Kinderbetreuung durch Dritte, Steuerjahr 2026, in Franken je Kind, sortiert nach Abzug für Kinderbetreuung</caption>
           <tr><th scope="col">Kanton</th><th scope="col"><span class="sr-only">Balken</span></th><th scope="col" class="n">Kita-Abzug<br><span class="leise">Fr. im Jahr je Kind</span></th><th scope="col" class="n">Hinweis</th></tr>
               <tr><th scope="row">Schwyz</th><td class="balken" aria-hidden="true"><span class="b0" style="width:29.3%"></span></td><td class="n">8'000</td><td class="n leise"></td></tr>
@@ -1141,17 +1149,20 @@
           <li><a href="/steuern/">Steuern</a></li>
           <li><a href="/ergaenzungsleistungen/">Ergänzungsleistungen</a></li>
           <li><a href="/arbeitslosigkeit/">Arbeitslosigkeit</a></li>
+          <li><a href="/stipendien/">Stipendien</a></li>
           <li><a href="/ahv-pensionierung/">AHV und Pensionierung</a></li>
           <li><a href="/drei-saeulen/">Die drei Säulen</a></li>
           <li><a href="/krank-oder-verunfallt/">Krank oder verunfallt</a></li>
           <li><a href="/schulden/">Schulden und Betreibung</a></li>
           <li><a href="/familie/">Kinder und Geld</a></li>
+          <li><a href="/mieten/">Mieten</a></li>
           <li><a href="/krankenkasse/">Krankenkasse erklärt</a></li>
           <li><a href="/politsystem/">Politik erklärt</a></li>
           <li><a href="/kantonsatlas/">Kantonsatlas</a></li>
           <li><a href="/todesfall/">Todesfall</a></li>
           <li><a href="/vorsorgeauftrag/">Vorsorgeauftrag und Patientenverfügung</a></li>
           <li><a href="/umziehen/">Umziehen</a></li>
+          <li><a href="/aufenthalt/">Aufenthalt</a></li>
           <li><a href="/rechtliches/">Impressum, Datenschutz und Haftungsausschluss</a></li>
       </ul>
     </main>

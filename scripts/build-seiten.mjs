@@ -34,7 +34,7 @@ import { vergleichZahlen, BLOECKE_VERGLEICH } from './seiten-vergleich.mjs';
 import { vorstellungBauen } from './seiten/vorstellung.mjs';
 import { karteBild } from './seiten/kantonsatlas.mjs';
 import { MARKE } from './seiten/marke.mjs';
-import { appBeispiel, appBeispielSprache } from './seiten-ziele.mjs';
+import { appBeispiel, appBeispielSprache, appWeg } from './seiten-ziele.mjs';
 import { KANTONSSEITEN, WEGE, KANTON_HINWEIS } from './seiten/praemienverbilligung-kantone.mjs';
 
 // Tabellen und Bilder aller Hintergrundseiten, an <!--FIG:…--> / <!--TAB:…-->.
@@ -75,6 +75,12 @@ const WERKZEUG_IN_DER_APP = {
   // Gesundheit (06.12.2026): der Ablauf «Unfall oder Krankheit». Knöpfe je Teil (kvg, iv) folgen mit
   // der eigenen Aufgabe «Erklärseiten: Knöpfe je Teil in die App».
   'krank-oder-verunfallt': 'unfallkrankheit',
+  // 10.12.2026: das Werkzeug «Stipendien» (Kurz-Check, Stipendienseite des eigenen Kantons).
+  stipendien: 'stipendien',
+  // Aufenthalt (10.12.2026): der Ablauf «Aufenthaltsbewilligung verlängern», von dem die übrigen vier abzweigen.
+  aufenthalt: 'bewilligung',
+  // Mieten (07.12.2026): der Rechner «Mietbeiträge»; die beiden Abläufe stehen als Knöpfe in den Teilen.
+  mieten: 'mietzins',
   'kantone-im-vergleich': 'praemien',
   // E-A (Wege durch Maloja, 07.11.2026): dieselben Daten wie Kantone im Vergleich, erste Karte ist die Prämie.
   // Politsystem bleibt bei der Startseite: kein Werkzeug rechnet Politik.
@@ -262,12 +268,19 @@ function hinweisOben(sprache) {
 // etwas zeigt. `wege` nennt Pfade; der Text ist die Brotkrume der Zielseite.
 function schichtAbschnitt(a, sprache) {
   const inhalt = inhaltFuer(sprache.code);
+  const R = RAHMEN[sprache.code];
   const rest = a.absaetze.filter((_, i) => i !== a.kurzAbsatz).map((p) => `          <p>${p}</p>`).join('\n');
-  const wege = (a.wege || []).map((p) => {
+  // Ein Weg ist ein Pfad oder { pfad, anker, text }, wenn er zu einer bestimmten Karte führt.
+  const weiterLesen = (a.wege || []).map((w) => {
+    const p = w.pfad || w;
     const z = inhalt.seiten.find((s) => s.pfad === p) || HINTERGRUND.find((h) => h.pfad === p);
     if (!z) throw new Error(`Weg zu unbekannter Seite ${p}`);
-    return `<a class="weg" href="${pfadIntern(z.pfad, sprache)}"><span aria-hidden="true">→</span> ${esc(z.brotkrume)}</a>`;
+    return `<a class="weg" href="${pfadIntern(z.pfad, sprache)}${w.anker ? `#${w.anker}` : ''}"><span aria-hidden="true">→</span> ${esc(w.text || z.brotkrume)}</a>`;
   }).join('');
+  // Ein Knopf in die App für genau diesen Teil (seiten-ziele.mjs, appWeg). Steht zuerst: es ist das Werkzeug
+  // zum Teil, die übrigen Wege führen weiter lesen.
+  const app = a.app ? appWeg(a.app, esc, `${sprache.code}/${a.id || a.titel}`, sprache.code) : '';
+  const wege = app + weiterLesen;
   // Verweise (Karten zu den Themen) sind selbst das Bild, wenn kein eigenes da ist.
   const karten = !a.bild && a.verweise ? `<ul class="weiter">\n${a.verweise.map((p) => {
     const z = inhalt.seiten.find((s) => s.pfad === p);
@@ -279,10 +292,10 @@ function schichtAbschnitt(a, sprache) {
   const bildHtml = bild ? `\n        <div class="schicht-bild">${bild}</div>` : '';
   return `        <h2${a.id ? ` id="${a.id}"` : ''}>${esc(a.titel)}</h2>${karten ? kurz + bildHtml : bildHtml + kurz}${rest ? `
         <details class="schicht-mehr">
-          <summary>Ausführlich lesen</summary>
+          <summary>${esc(R.ausfuehrlich)}</summary>
 ${rest}
         </details>` : ''}${wege ? `
-        <nav class="wege" aria-label="Weiter von: ${esc(a.titel)}">${wege}</nav>` : ''}`;
+        <nav class="wege" aria-label="${esc(R.weiterVon)} ${esc(a.titel)}">${wege}</nav>` : ''}`;
 }
 
 function seiteBauen(seite, sprache) {
@@ -301,12 +314,19 @@ function seiteBauen(seite, sprache) {
   // Feste Sätze aus dem Gesetz (`saetze`, 06.12.2026): steht nur im deutschen Original, die Übersetzungen
   // haben das Feld nicht und behalten den Bundesrecht-Hinweis.
   const saetze = seite.saetze;
-  const kurzhinweis = betraege ? R.kurzhinweisBetraege : saetze ? R.kurzhinweisSaetze : (bund || mitBetraegen) ? R.kurzhinweisBund : R.kurzhinweis;
-  const vorbehalt = betraege ? R.vorbehaltBetraege : saetze ? R.vorbehaltSaetze : (bund || mitBetraegen) ? R.vorbehaltBund : R.vorbehalt;
+  // Feste Zahlen aus einem Konkordat (`zahlen`, /stipendien/, 10.12.2026): nur im deutschen Original,
+  // die Übersetzungen haben das Feld nicht und behalten den allgemeinen Hinweis.
+  const zahlen = seite.zahlen;
+  // Eine Seite kann eigene Hinweise tragen (Mieten, Rechtsprüfung 06.12.2026: Privatrecht, keine «Verfügung»,
+  // strenge Fristen). Dann gelten ihre, in jeder Sprache aus dem Eintrag dieser Sprache.
+  const kurzhinweis = seite.kurzhinweis ? seite.kurzhinweis : betraege ? R.kurzhinweisBetraege : saetze ? R.kurzhinweisSaetze : zahlen ? R.kurzhinweisZahlen : (bund || mitBetraegen) ? R.kurzhinweisBund : R.kurzhinweis;
+  const vorbehalt = seite.vorbehalt ? seite.vorbehalt : betraege ? R.vorbehaltBetraege : saetze ? R.vorbehaltSaetze : zahlen ? R.vorbehaltZahlen : (bund || mitBetraegen) ? R.vorbehaltBund : R.vorbehalt;
   // Seiten-Datum vor dem gemeinsamen; ohne Freigabe der Sprache gar keins.
   const geprueft = pruefdatum(seite, sprache);
   const andere = inhalt.seiten.filter((s) => s.pfad !== seite.pfad);
 
+  // Der Knopf je Teil steht in der Wegleiste, und die gibt es nur im Aufbau mit Schichten. Ohne sie fiele er still weg.
+  if (!seite.schichten && seite.abschnitte.some((a) => a.app)) throw new Error(`${seite.pfad}: «app» an einem Teil braucht schichten: true`);
   const abschnitte = seite.abschnitte.map((a) => {
     if (seite.schichten) return schichtAbschnitt(a, sprache);
     const absaetze = a.absaetze.map((p) => `        <p>${p}</p>`).join('\n');
@@ -413,7 +433,8 @@ ${hinweisOben(sprache)}      <h1>${esc(seite.titel)}</h1>
       <p class="vorspann">${seite.vorspann}</p>
 ${istErklaerseite ? `      <p class="hinweis">${esc(kurzhinweis)}${geprueft
         ? `<br>\n      <strong class="stand">${esc(R.geprueftLabel)}: ${esc(geprueft)}.</strong>` : ''}${saetze
-        ? `<br>\n      <strong class="stand">${esc(R.saetzeStandLabel)}:</strong> ${esc(saetze.stand)}.` : ''}${betraege
+        ? `<br>\n      <strong class="stand">${esc(R.saetzeStandLabel)}:</strong> ${esc(saetze.stand)}.` : ''}${zahlen
+        ? `<br>\n      <strong class="stand">${esc(R.zahlenStandLabel)}:</strong> ${esc(zahlen.stand)}.` : ''}${betraege
         ? `<br>\n      <strong class="stand">${esc(R.betraegeStandLabel)}: ${esc(betraege.stand)}.</strong>` : ''}</p>` : ''}
 
 ${abschnitte}${kantonsBlock}
@@ -423,7 +444,7 @@ ${faq}
 ` : ''}
 
 ${istErklaerseite ? `      <div class="karte">
-        <p><strong>${esc(R.karteTitel)}</strong></p>
+        <p><strong>${esc(seite.karteTitel || R.karteTitel)}</strong></p>
         <p>${esc(R.karteText)}</p>
         <p>${R.karteBeta}</p>
         <p><a class="knopf" href="${beispielZiel(seite.pfad)}">${esc(R.karteKnopf)}</a></p>
@@ -657,7 +678,9 @@ const stilHintergrund = `
     .tabelle.zahlen:focus-visible, .tabelle.breit:focus-visible, .tabelle[role="region"]:focus-visible{ outline:2px solid var(--text); outline-offset:2px }
     /* Breite Tabelle: die Kantonsspalte bleibt beim Verschieben stehen. */
     .tabelle.breit th[scope="row"], .tabelle.breit tr > th:first-child{ position:sticky; left:0; background:var(--bg); z-index:1 }
-    @media (max-width:600px){ .zahlen th[scope="row"]{ white-space:normal } }
+    @media (max-width:600px){ .zahlen th[scope="row"], .zahlen th.n{ white-space:normal } }
+    /* Tabelle mit zweitem Wert (Median): auf dem Handy ohne Balken, sonst liegen die Zahlen ausserhalb. */
+    @media (max-width:600px){ .zahlen.zweiwerte tr > :nth-child(2){ display:none } .zahlen.zweiwerte th[scope="row"]{ white-space:normal } }
     /* Kontrastmodus und Druck: Balken nicht nur als Hintergrund. */
     @media (forced-colors:active){ .zahlen td.balken span.b0, .legende span.b0{ background:CanvasText; forced-color-adjust:none } }
     .zahlen td.balken span, .legende span{ -webkit-print-color-adjust:exact; print-color-adjust:exact }
@@ -785,7 +808,8 @@ function zugeklappteBelege(text) {
     const h = teil.match(/^<h2 id="([^"]+)"/);
     if (!h) continue;
     for (const d of teil.matchAll(/<details class="schicht-mehr">([\s\S]*?)<\/details>/g))
-      for (const m of d[1].matchAll(/id="(beleg-[^"]+)"/g)) ziel.set(m[1], h[1]);
+      for (const m of d[1].matchAll(/id="(beleg-[^"]+)"/g))
+          ziel.set(m[1], { id: h[1], aufklapper: (d[1].match(/<summary>([^<,]+)/) || [])[1] || 'Ausführlich lesen' });
   }
   return ziel;
 }
@@ -794,13 +818,15 @@ function quellenListe(quellen, nummer, stellen, zugeklappt = new Map()) {
   return [...quellen].sort((a, b) => nummer.get(a.key) - nummer.get(b.key)).map((q) => {
     const n = nummer.get(q.key);
     const anzahl = stellen.get(q.key);
+    // `kurz` unterscheidet gleich lautende Links in der Linkliste («Stelle 1 zu Kanton Bern», WCAG 2.4.4).
+    const zu = q.kurz ? ` zu ${esc(q.kurz)}` : '';
     const zurueck = 'Zurück zum Text: ' + Array.from({ length: anzahl }, (_, i) =>
       {
         const id = `beleg-${q.key}-${i + 1}`;
         const abschnitt = zugeklappt.get(id);
         return abschnitt
-          ? `<a href="#${abschnitt}" aria-label="Zurück zum Abschnitt mit Stelle ${i + 1}; sie steht unter «Ausführlich lesen»">${anzahl > 1 ? i + 1 : '↩'}</a>`
-          : `<a href="#${id}" aria-label="Zurück zur Stelle ${i + 1} im Text">${anzahl > 1 ? i + 1 : '↩'}</a>`;
+          ? `<a href="#${abschnitt.id}" aria-label="Zurück zum Abschnitt mit Stelle ${i + 1}${zu}; sie steht unter «${abschnitt.aufklapper}»">${anzahl > 1 ? i + 1 : '↩'}</a>`
+          : `<a href="#${id}" aria-label="Zurück zur Stelle ${i + 1}${zu} im Text">${anzahl > 1 ? i + 1 : '↩'}</a>`;
       }).join(' · ');
     const auch = q.auch ? `\n            <p class="q-her">Dazu: <a href="${esc(q.auch.url)}" rel="noopener">${esc(q.auch.text)}</a></p>` : '';
     return `        <li id="quelle-${q.key}">
@@ -827,6 +853,10 @@ const STIL_SCHICHTEN = `
     a.weg{ display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 16px; border:1px solid var(--rand);
            border-radius:10px; background:var(--flaeche); text-decoration:none; font-size:15px; color:var(--text) }
     a.weg:hover{ border-color:var(--heidel) } a.weg span{ color:var(--heidel-text) }
+    /* Knopf je Teil in die App (06.12.2026): Rand in Sand wie «Beispiel ansehen», die Schrift bleibt ruhig.
+       Der Rand ist nur Zierde; was es ist, sagt «In der App» (leise #575B61 / #A8A5A0, je über 4.5:1). */
+    a.weg-app{ border-color:var(--sand) } a.weg-app:hover{ border-color:var(--sand-tief) }
+    a.weg-app .weg-wo{ color:var(--leise); font-size:13px }
     .kern{ background:var(--flaeche); border:1px solid var(--rand); border-radius:16px; padding:16px 18px }
     .kern .paar{ display:flex; flex-wrap:wrap; gap:8px 40px } .kern .paar p{ margin:0; font-size:15px }
     .kern .zahl{ display:block; font-family:'Hanken Grotesk','Lexend',sans-serif; font-size:44px; font-weight:700; line-height:1.1; color:var(--heidel-text); margin:0 }
@@ -846,6 +876,8 @@ const STIL_SCHICHTEN = `
     .formel .glied strong{ display:block; font-family:'Hanken Grotesk','Lexend',sans-serif; color:var(--heidel-text) }
     .formel .op{ font-size:20px; color:var(--leise) }
     .irrtum{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin:0; padding:0; list-style:none }
+    .zwei{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin:0; padding:0; list-style:none }
+    .zwei li{ background:var(--flaeche); border:1px solid var(--rand); border-radius:16px; padding:14px 16px }
     .irrtum li{ background:var(--flaeche); border:1px solid var(--rand); border-radius:16px; padding:14px 16px }
     .irrtum .falsch{ display:block; color:var(--leise); text-decoration:line-through; text-decoration-thickness:1.5px }
     .irrtum .richtig{ display:block; margin-top:6px; font-weight:600 }
@@ -903,6 +935,7 @@ ${seite.abschnitte.map((a) => `          <li><a href="#${a.id}">${esc(a.titel.re
 
   // Abbildungen werden über die ganze Seite durchgezählt.
   const ctx = { abb: 0, einbetten: !!seite.bewegtEinbetten };
+  if (!seite.schichten && seite.abschnitte.some((a) => a.app)) throw new Error(`${seite.pfad}: «app» an einem Teil braucht schichten: true`);
   const roh = seite.abschnitte.map((a) => {
     const m = a.titel.match(/^(\d+)\.\s*(.*)$/);
     const kopfzeile = m ? `<span class="nr">${m[1]}</span> ${esc(m[2])}` : esc(a.titel);
@@ -913,13 +946,13 @@ ${seite.abschnitte.map((a) => `          <li><a href="#${a.id}">${esc(a.titel.re
     // Drei Schichten (Probe 09.11.2026, Stebler Studios «Ja, Probe bauen»):
     // A Bild zuerst, B ein Satz, C der ganze Text aufklappbar, D Wege.
     // Der Text in C bleibt unverändert; nichts fällt weg, es ist nur zu.
-    const wege = (a.wege || []).map((w) =>
+    const wege = (a.app ? appWeg(a.app, esc, `${seite.pfad}/${a.id}`) : '') + (a.wege || []).map((w) =>
       `<a class="weg" href="${w.href}"><span aria-hidden="true">→</span> ${esc(w.text)}</a>`).join('');
     return `${kopf}
       <div class="schicht-bild">${einsetzen(a.bild || '', werte, bloecke, ctx)}</div>
       <p class="schicht-kurz">${einsetzen(a.kurz, werte, bloecke, ctx)}</p>
       <details class="schicht-mehr">
-        <summary>Ausführlich lesen, mit Ausnahmen und Quellen</summary>${einsetzen(a.html, werte, bloecke, ctx)}
+        <summary>${esc(a.mehr || 'Ausführlich lesen, mit Ausnahmen und Quellen')}</summary>${einsetzen(a.html, werte, bloecke, ctx)}
       </details>${wege ? `
       <nav class="wege" aria-label="Weiter von: ${esc(a.titel.replace(/^\d+\.\s*/, ''))}">${wege}</nav>` : ''}`;
   }).join('\n\n');
@@ -951,7 +984,7 @@ ${inhaltsverzeichnis}
 ${abschnitte}
 
       <div class="karte">
-        <p><strong>${esc(R.karteTitel)}</strong></p>
+        <p><strong>${esc(seite.karteTitel || R.karteTitel)}</strong></p>
         <p>${esc(R.karteText)}</p>
         <p>${R.karteBeta}</p>
         <p><a class="knopf" href="${beispielZiel(seite.pfad)}">${esc(R.karteKnopf)}</a></p>

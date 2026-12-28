@@ -46,6 +46,12 @@ export const ERKLAERSEITE = {
   unfallkrankheit: '/krank-oder-verunfallt/',
   iv: '/krank-oder-verunfallt/',
   kvg: '/krank-oder-verunfallt/',
+  // 10.12.2026: Werkzeug Stipendien → Erklärseite /stipendien/ (docs/entscheide/erklaerseite-stipendien-2026-12.md).
+  stipendien: '/stipendien/',
+  // Mieten (07.12.2026): der Rechner und die beiden Abläufe führen auf dieselbe Seite.
+  mietzins: '/mieten/',
+  wohnunggekuendigt: '/mieten/',
+  mietesteigt: '/mieten/',
 };
 
 // Ergänzung A (Wege durch Maloja, Entscheid Stebler Studios 07.11.2026): aus dem Werkzeug zur passenden Karte
@@ -62,6 +68,7 @@ export const KANTONSKARTE = {
   stundenlohn: '/kantonsatlas/#karte-mindestlohn', // 14.11.2026
   // Gesundheit (07.12.2026): nur die Karte, mit der das Werkzeug selbst rechnet (Arztrechnung).
   kvg: '/kantonsatlas/#karte-taxpunkt',
+  stipendien: '/kantonsatlas/#karte-stipendien', // 10.12.2026
 };
 
 // Kantonswege (29.11.2026): Die App kennt den Kanton (basis.canton). Im Werkzeug Prämienverbilligung führt
@@ -98,8 +105,8 @@ export const ErklaerseiteLink = ({ palette, t, view, kanton, kantonName }) => {
 
 // ─── C-A · «Zum Verstehen» und «Auf der Karte» am Ende der Kapitelseite (Entscheid 07.11.2026) ───────────
 // Dieselbe Zuordnung wie im Organigramm (docs/design/seiten-architektur-organigramm.html): Erklärseiten zu
-// einem Thema an ihrem Kapitel, die Karten des Kantonsatlas nach Thema. Behörden hat weder Erklärseite
-// noch Karte — dort steht keine Zeile. Gesundheit (Kapitelschlüssel `notfall`) hat seit 06.12.2026 die
+// einem Thema an ihrem Kapitel, die Karten des Kantonsatlas nach Thema. Behörden seit 10.12.2026:
+// Aufenthalt und Politik erklärt, vier Atlas-Karten (docs/entscheide/erklaerseite-aufenthalt-2026-12.md, G4). Gesundheit (Kapitelschlüssel `notfall`) hat seit 06.12.2026 die
 // Seite «Krank oder verunfallt» und seit 07.12.2026 vier Atlas-Karten im Teil «Gesundheit». Namen deutsch wie im Beta-Tor; die Kartennamen sind die
 // Titel über den Karten (Wächter appZurErklaerseite.test.js vergleicht sie mit der Seite).
 // Steht UNTER «Passend zu diesem Bereich», weil dort laut Regel nur Ziele in der App stehen, und nicht oben,
@@ -114,9 +121,9 @@ export const ZUM_VERSTEHEN = {
   },
   // Wohnen: Miete und Leerwohnungen stehen seit 20.11.2026 als Bilder im Kapitel (Dreier-Set, bereiche/wohnen/zuhause.jsx).
   // 08.12.2026 (Entscheid Stebler Studios, Konzept Umziehen Frage 4): trotzdem auch unten als Link, damit die
-  // Leerwohnungsziffer einen Weg aus der App hat. Dazu die Erklärseite; «Mieten» kommt aus der eigenen Sitzung dazu.
+  // Leerwohnungsziffer einen Weg aus der App hat. Dazu die Erklärseiten Mieten und Umziehen.
   wohnen: {
-    seiten: [['/umziehen/', 'Umziehen']],
+    seiten: [['/mieten/', 'Mieten'], ['/umziehen/', 'Umziehen']],
     karten: [[ATLAS + 'miete', 'Miete 3 Zimmer'], [ATLAS + 'leer', 'Leerwohnungsziffer']],
   },
   finanzen: {
@@ -127,12 +134,20 @@ export const ZUM_VERSTEHEN = {
     seiten: [['/krankenkasse/', 'Krankenkasse'], ['/praemienverbilligung/', 'Prämienverbilligung'], ['/ergaenzungsleistungen/', 'Ergänzungsleistungen'], ['/ahv-pensionierung/', 'AHV und Pensionierung'], ['/drei-saeulen/', 'Die drei Säulen']],
     karten: [[ATLAS + 'praemie', 'Prämie Erwachsene'], [ATLAS + 'lastnachipv', 'Prämienlast nach Verbilligung'], [ATLAS + 'el', 'Ergänzungsleistungen zur AHV']],
   },
-  ausbildung: { seiten: [['/arbeitslosigkeit/', 'Arbeitslosigkeit']], karten: [[ATLAS + 'alq', 'Arbeitslosenquote']] },
+  // 10.12.2026: Stipendien-Seite und die zwei neuen Karten (Stipendienquote, Ausbildungszulage).
+  ausbildung: {
+    seiten: [['/arbeitslosigkeit/', 'Arbeitslosigkeit'], ['/stipendien/', 'Stipendien']],
+    karten: [[ATLAS + 'alq', 'Arbeitslosenquote'], [ATLAS + 'stipendien', 'Stipendienquote'], [ATLAS + 'ausbildungszulage', 'Ausbildungszulage']],
+  },
   // Gesundheit (Schlüssel `notfall`): «Krank oder verunfallt» (06.12.2026) und Vorsorgeauftrag (07.12.2026), dazu die
   // vier Atlas-Karten im Teil «Gesundheit» (07.12.2026).
   notfall: {
     seiten: [['/krank-oder-verunfallt/', 'Krank oder verunfallt'], ['/vorsorgeauftrag/', 'Vorsorgeauftrag und Patientenverfügung']],
     karten: [[ATLAS + 'ivquote', 'IV-Rentenquote'], [ATLAS + 'okpkosten', 'Kosten der Grundversicherung je Person'], [ATLAS + 'taxpunkt', 'Taxpunktwert in der Arztpraxis'], [ATLAS + 'mammografie', 'Mammografie-Programm']],
+  },
+  behoerden: {
+    seiten: [['/aufenthalt/', 'Aufenthalt in der Schweiz'], ['/politsystem/', 'Wie die Schweiz entscheidet']],
+    karten: [[ATLAS + 'auslaender', 'Ausländische Wohnbevölkerung'], [ATLAS + 'niederlassung', 'Niederlassung C'], [ATLAS + 'einbuergerung', 'Einbürgerungen'], [ATLAS + 'ausweisf', 'Ausweis F und Arbeit']],
   },
 };
 
@@ -179,6 +194,10 @@ export const MEHR_DAZU = {
   kantone: ['/kantone-im-vergleich/', 'Kantone im Vergleich'],
   // Vorsorge (07.12.2026): Pensionierung, Schritt «Pensionskasse: Rente oder Kapital».
   vorsorge: ['/drei-saeulen/', 'Die drei Säulen'],
+  // 10.12.2026: Ablauf «Lehre beginnen», Schritt 5 (Ausbildungszulage, Stipendien, Prämienverbilligung).
+  stipendien: ['/stipendien/', 'Stipendien: Geld für die Ausbildung'],
+  // 10.12.2026: an Bewilligung, Zuzug, Einbürgerung und Wegzug (Konzept Aufenthalt, Teil d). Asyl bekommt später /asyl/ (G1).
+  aufenthalt: ['/aufenthalt/', 'Aufenthalt in der Schweiz'],
 };
 
 export const MehrDazu = ({ palette, t, seite }) => {
@@ -207,6 +226,7 @@ export const VERSTEHEN = {
   sozialhilfe: { karte: 'sozialhilfe' },
   ergaenzungsleistungen: { karte: 'el' },
   stundenlohn: { karte: 'mindestlohn' }, // 14.11.2026
+  stipendien: { karte: 'stipendien' }, // 10.12.2026
 };
 
 // Die beiden Teile werden nur dynamisch importiert (Wächter verstehenImWerkzeug.test.js).
@@ -279,7 +299,9 @@ const Aufklapper = ({ palette, t, titel, teil, laden, props }) => {
 // («Kind»: Kinderzulage, Kita-Abzug; «Trennung»: Alimente). Ein Ablauf kann so mehrere Karten zeigen.
 // Kartennamen für den Titel des Aufklappers, wenn ein Ablauf mehrere Karten zeigt (a11y-Prüfung 16.11.2026:
 // zweimal «Ihr Kanton auf der Karte» war für Vorlese-Programme nicht zu unterscheiden). Deutsch wie im Atlas.
-export const KARTEN_NAME = { kinderzulage: 'Kinderzulage', kita: 'Abzug für Kinderbetreuung', alimente: 'Alimentenbevorschussung' };
+export const KARTEN_NAME = { kinderzulage: 'Kinderzulage', kita: 'Abzug für Kinderbetreuung', alimente: 'Alimentenbevorschussung', leer: 'Leerwohnungsziffer', ausbildungszulage: 'Ausbildungszulage',
+  // Behörden (10.12.2026): Abläufe «Neu in der Schweiz» und «Einbürgerung».
+  auslaender: 'Ausländische Wohnbevölkerung', einbuergerung: 'Einbürgerungen' };
 
 export const VerstehenImWerkzeug = ({ palette, t, view, karte, kanton, altersklasse }) => {
   const v = karte ? { karte } : VERSTEHEN[view];

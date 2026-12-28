@@ -443,6 +443,102 @@ export const SEITEN = [
     quellen: ['arbeitSwiss', 'fedlexAvig', 'fedlexAviv'],
   },
 
+  // ─── Scholarships (10.12.2026) ────────────────────────────────────────────
+  // Konkordat = scholarship concordat (EDK) · Stipendium = scholarship (grant) · Darlehen = study loan ·
+  // Ausbildungszulage = education allowance (FamZG) · AHVV · KVG as in the original.
+  // No franc amounts: they appear only in the German original (`zahlen`).
+  {
+    pfad: 'stipendien',
+    titel: 'Scholarships: money for education and training',
+    karteTitel: 'In the app, two questions show whether an application may be worthwhile.',
+    beschreibung:
+      'Who can get a scholarship, which canton is responsible and how a scholarship differs from a loan. With the minimum rules the cantons agreed on.',
+    brotkrume: 'Scholarships',
+    vorspann:
+      'If the family’s money is not enough for an education or training, the cantons help with education grants: <strong>scholarships</strong>, which you do not pay back, and <strong>loans</strong>, which you do. Every canton has its own law. Twenty-two cantons have agreed on common minimum rules in a concordat of the Swiss Conference of Cantonal Ministers of Education (EDK); <strong>Appenzell Innerrhoden, Nidwalden, Solothurn and Schwyz</strong> are not part of it. The rules on this page therefore apply to the concordat cantons; according to the EDK, the others also apply many of them.',
+    abschnitte: [
+      {
+        titel: 'Who can get a scholarship',
+        absaetze: [
+          'Scholarships are granted when the means of the person in training, their parents and others legally required to contribute are not enough (concordat Art. 3). The following can apply: Swiss citizens living in Switzerland; foreign nationals with a settlement permit (C); recognised refugees and stateless persons living in Switzerland; and EU or EFTA citizens insofar as they are treated like Swiss citizens under the agreements with the EU and EFTA. Swiss citizens whose parents live abroad can also apply for a programme in Switzerland, subject to conditions. With a residence permit (B), you can apply only once you have been entitled to stay in Switzerland for five years (concordat Art. 5 para. 1).',
+          'If you are in Switzerland only for your education, you do not receive a cantonal scholarship (concordat Art. 5 para. 2).',
+        ],
+      },
+      {
+        titel: 'Which canton is responsible',
+        absaetze: [
+          'You apply to the canton of your <strong>domicile for scholarship purposes</strong> (concordat Art. 5 para. 3). As a rule, this is the canton where your parents live, not the canton where you study (concordat Art. 6 para. 1 lit. a).',
+          'If, after a first vocational qualification, you lived in a canton for at least two years and supported yourself from your own work, that canton is responsible (concordat Art. 6 para. 1 lit. d). Four years of financial independence through your own work count like a completed first qualification; running a household with children or people needing care, military and civilian service, and unemployment also count as work (concordat Art. 7).',
+          'If the parents of Swiss citizens live abroad, the canton of origin is responsible; for recognised refugees and stateless persons whose parents live abroad, their own domicile counts (concordat Art. 6 para. 1 lit. b and c). If the parents live in different cantons, what usually decides is who has parental responsibility or with whom you mainly live (concordat Art. 6 para. 2). The EDK lists the scholarship offices of all cantons.',
+        ],
+      },
+      {
+        titel: 'Which programmes count',
+        absaetze: [
+          'As a minimum rule, the concordat cantons support the first recognised programme at upper-secondary level, that is an apprenticeship, Gymnasium or specialised upper-secondary school, and at tertiary level, that is a university or higher vocational education, as well as bridging programmes (concordat Art. 8 para. 1, Art. 9, Art. 10 para. 1). At tertiary level, entitlement extends at least to the bachelor’s degree or a consecutive master’s; studies after a higher vocational qualification also count (concordat Art. 8 paras. 2 and 3).',
+          'For a second programme or further training, the cantons <strong>may</strong> grant scholarships but do not have to (concordat Art. 10 para. 2). A canton may also support other programmes (concordat Art. 9 para. 3).',
+          'Scholarships are not a reward for good grades: you need to meet the admission and progression requirements of your programme (concordat Art. 11). You choose your field and place of study freely; if the programme you choose is not the cheapest, the canton may reduce the grant appropriately (concordat Art. 14 paras. 1 and 3).',
+        ],
+      },
+      {
+        titel: 'Scholarship or loan, how much, how long',
+        absaetze: [
+          'You do not have to pay back a <strong>scholarship</strong>; you do have to pay back a <strong>loan</strong> (concordat Art. 12 para. 1). For studies, part of the grant may be paid as a loan, but the scholarship should make up at least two thirds (concordat Art. 15 para. 4).',
+          'The canton works out the amount from a budget: costs of education and living, minus what you and your parents can reasonably contribute; an apprentice’s wage may be counted (concordat Art. 17, Art. 18 para. 1). The concordat sets a lowest permitted maximum amount that every concordat canton must be able to grant, with an extra amount for each child the person in training supports (concordat Art. 15 paras. 1 and 2). These are minimum rules for cantonal law, not amounts anyone receives automatically.',
+          'Scholarships are paid for the whole programme, for programmes lasting several years up to two semesters beyond the standard duration. Changing programme once does not cost you the entitlement (concordat Art. 13). If you have to study part-time for social, family or health reasons, the period is extended (concordat Art. 16 para. 2).',
+        ],
+      },
+      {
+        titel: 'During an apprenticeship: wage, allowance, scholarship, premium',
+        absaetze: [
+          'During the apprenticeship, your parents receive an <strong>education allowance</strong> instead of the child allowance, until the end of the training, at the latest until the end of the month in which you turn twenty-five (FamZG Art. 3 para. 1 lit. b). The Confederation sets the minimum (FamZG Art. 5 para. 2), and the cantons may provide for more (FamZG Art. 3 para. 2); the cantonal atlas shows the amount in your canton. If your own average monthly earnings are higher than the maximum full monthly AHV old-age pension, you no longer count as being in education and the allowance stops (AHVV Art. 49bis para. 3, FamZV Art. 1).',
+          'If the money is still not enough, you can apply for a scholarship; the apprentice’s wage may be counted in the budget (concordat Art. 18 para. 1 lit. a).',
+          'For lower and middle incomes, the canton reduces the health insurance premium: for children by at least four fifths, for young adults in education by at least half (KVG Art. 65 para. 1bis).',
+        ],
+      },
+      {
+        titel: 'If the canton says no',
+        absaetze: [
+          'First read why the canton refused and by when you can challenge the decision. This is set by the canton, and the deadline can be short. Look at the end of the decision; if it says nothing, ask the scholarship office straight away.',
+          'Private foundations and funds can help further; many scholarship offices know such addresses. The app contains a list of directories, free and paid ones shown separately.',
+          'Social assistance supplements other entitlements such as scholarships. If you do not have enough to live on now, do not wait for the scholarship decision; contact the social services of your commune straight away. The page on social assistance explains how it works.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        frage: 'Do I have to pay back a scholarship?',
+        antwort:
+          'A scholarship no, a loan yes (concordat Art. 12 para. 1). Whether your canton has exceptions is set out in its law; the scholarship office can tell you.',
+      },
+      {
+        frage: 'I am over thirty. Am I too old?',
+        antwort:
+          'Not necessarily. In the concordat cantons, the age limit for scholarships may not be lower than 35 at the start of the programme; for loans, the cantons set it freely (concordat Art. 12 paras. 2 and 3). In Appenzell Innerrhoden, Nidwalden, Solothurn and Schwyz this minimum rule does not apply; ask the scholarship office there.',
+      },
+      {
+        frage: 'Does my parents’ income count even if I have moved out?',
+        antwort:
+          'As a rule, yes. The canton may partly disregard it if you are twenty-five, have completed a first qualification and supported yourself from your own work for two years before the new programme (concordat Art. 19).',
+      },
+      {
+        frage: 'May I work alongside my studies?',
+        antwort:
+          'Yes. A certain income is possible without a reduction. The grant may be reduced because of extra earnings if the scholarship and other income exceed the recognised costs; the canton may in any case count a small own contribution (concordat Art. 18 para. 1 lit. a and para. 3).',
+      },
+      {
+        frage: 'I changed programme. What now?',
+        antwort:
+          'Changing once does not cost you the entitlement. How long you continue to receive scholarships depends on the new programme; the canton may deduct the time spent on the first one (concordat Art. 13 para. 2).',
+      },
+      {
+        frage: 'Are there scholarships for studying abroad?',
+        antwort:
+          'That is possible. You must in principle also meet the admission requirements for an equivalent programme in Switzerland (concordat Art. 14 para. 2).',
+      },
+    ],
+    quellen: ['edkKonkordat', 'edkStipendien', 'edkKurzinfo', 'fedlexFamzg', 'fedlexFamzv', 'fedlexAhvvArt49bis', 'fedlexKvgArt65'],
+  },
   // ─── AHV and retirement (16.11.2026) ──────────────────────────────────────
   // German abbreviations as on the other English pages; terms follow leaflet 3.04 in English
   // (“reference age”, “early withdrawal”, “deferral”).
@@ -928,6 +1024,168 @@ export const SEITEN = [
       },
     ],
     quellen: ['merkblattMutterschaft', 'merkblattAndererElternteil', 'merkblattAdoption', 'merkblattFamilienzulagen'],
+  },
+
+  // ─── Renting ──────────────────────────────────────────────────────────────
+  // Acts: CO = Code of Obligations (OR), CPC = Civil Procedure Code (ZPO); VMWG and ELG keep their
+  // German abbreviations, as on the other English pages. Terms follow the app (src/i18n/en.js).
+  {
+    pfad: 'mieten',
+    titel: 'Renting: notice of termination, rent increase and rent subsidies',
+    beschreibung:
+      'What applies when you receive a notice of termination or a rent increase, why the 30-day deadline matters and where there is help towards the rent. An overview without amounts.',
+    brotkrume: 'Renting',
+    vorspann:
+      'Tenancy law is set out in the Code of Obligations (Obligationenrecht, OR; cited here as CO: Art. 253–273c CO). It is federal law and applies throughout Switzerland; the forms and individual procedures are determined by the canton. It protects tenants against abusive rents and abusive notices of termination. Anyone who wants to have a notice of termination or an increase checked turns to the conciliation authority (Schlichtungsbehörde), as a rule within 30 days. Rent subsidies (Mietbeiträge), by contrast, are a matter for the cantons and municipalities and exist only in some places.',
+    kurzhinweis:
+      'Orientation, not legal or financial advice — the competent office is authoritative. This page states no amounts. The deadlines in tenancy law are strict: if in doubt, ask the conciliation authority before the deadline expires.',
+    vorbehalt:
+      'This page is an <strong>orientation aid based on public information — not legal or financial advice</strong>; Maloja Plana does not examine individual cases. It deliberately states no amounts and no reference interest rate: these change regularly. It states deadlines where the law sets them. These deadlines are strict; a missed deadline can as a rule not be made up for. If in doubt, ask the conciliation authority before the deadline expires; it gives advice in tenancy matters. What is authoritative is the law, the conciliation authority and the court; for rent subsidies, the information from the competent office of the canton or municipality.',
+    schichten: true,
+    abschnitte: [
+      {
+        id: 'frist',
+        bild: `<ol class="zeit kern" role="list" aria-label="The path after a letter from the landlord">
+          <li><span class="jahr">Letter</span><span class="was">Notice of termination or increase arrives, often by registered mail</span></li>
+          <li><span class="jahr">30 days</span><span class="was">Time to challenge it before the conciliation authority</span></li>
+          <li><span class="jahr">Hearing</span><span class="was">Agreement, proposal by the authority or the route to court</span></li>
+        </ol>`,
+        kurzAbsatz: 0,
+        app: [{ ansicht: 'wohnunggekuendigt', text: 'Work out the deadline: flat notice received' }, { ansicht: 'mietesteigt', text: 'Work out the deadline: rent going up' }],
+        titel: 'The one deadline: as a rule 30 days from receipt',
+        absaetze: [
+          'Anyone who wants to challenge a notice of termination or a rent increase files the request with the conciliation authority, as a rule within 30 days of receipt. You do not need to know yet whether you are in the right: meeting the deadline is enough to start. A missed deadline can as a rule not be made up for.',
+          'For a notice of termination, the deadline applies to the challenge and to the request for an extension of the tenancy (Erstreckung), that is, for more time to move out (Art. 273 para. 1 and para. 2 let. a CO). For a fixed-term lease, the extension is requested no later than 60 days before the lease term expires (Art. 273 para. 2 let. b CO).',
+          'For an increase, the 30 days apply to the challenge, and likewise when the landlord introduces new service charges or reduces or removes existing services (Art. 270b CO).',
+          'The day on which a letter counts as received is not always the same. According to the Federal Supreme Court, a notice of termination sent by registered mail counts as received, as a rule, on the day after the collection notice, even during holidays (BGE 143 III 15). For an increase sent by registered mail, the deadline can end a few days later (BGE 137 III 208, 140 III 244). The cautious approach is to count from the day on which the letter or the collection notice was in the letterbox.',
+        ],
+      },
+      {
+        id: 'form',
+        bild: `<div class="kern">
+          <p class="unter" id="form-chips">What the landlord must comply with:</p>
+          <ul class="chips" role="list" aria-labelledby="form-chips">
+            <li>in writing</li><li>the canton’s form, except for stepped rent</li><li>for the family home: to both separately</li><li>for an increase: with reasons</li>
+          </ul>
+        </div>`,
+        kurzAbsatz: 2,
+        titel: 'The form is strict — the deadline applies all the same',
+        absaetze: [
+          'A notice of termination by the landlord must come in writing and on a form approved by the canton. If the flat is the family home, it must be sent separately to both spouses or registered partners. If one of these is missing, the notice is void (Art. 266l, 266n, 266o CO).',
+          'An increase must come on the form and with reasons. It is void if the form or the reasons are missing, or if the landlord threatens to terminate or gives notice of termination at the same time (Art. 269d para. 2 CO). It must be notified at least ten days before the notice period starts (Art. 269d para. 1 CO); if it arrives too late, it only takes effect from the next termination date (BGE 107 II 189). For a stepped rent (Staffelmiete), written form is sufficient (Art. 269d para. 5 CO).',
+          'Whether a notice of termination or an increase is void is clarified by the conciliation authority. The 30 days apply all the same: anyone who relies on a formal defect and does nothing risks missing the deadline.',
+          'Anyone who thinks an increase is wrong can challenge it. Simply paying less can lead to arrears, and anyone who is in arrears with rent or service charges can be sent a reminder and given notice of termination (Art. 257d CO).',
+        ],
+      },
+      {
+        id: 'kuendigung',
+        bild: `<ul class="irrtum" role="list">
+          <li><span class="falsch"><span class="sr-only">Misconception: </span>A notice of termination without reasons is not valid.</span><span class="richtig"><span class="sr-only">Correct: </span>The landlord must give reasons on request. A notice that breaches good faith can be challenged.</span></li>
+          <li><span class="falsch"><span class="sr-only">Misconception: </span>After a notice of termination you have to move out immediately.</span><span class="richtig"><span class="sr-only">Correct: </span>The termination date applies, and an extension can give more time.</span></li>
+        </ul>`,
+        kurzAbsatz: 0,
+        app: { ansicht: 'wohnunggekuendigt', text: 'To the steps “Flat notice received”' },
+        titel: 'When a notice of termination can be challenged — and more time to move out',
+        absaetze: [
+          'A notice of termination can be challenged if it breaches good faith; on request, reasons must be given for it (Art. 271 CO). The law gives examples, such as a notice given because you assert claims under the tenancy in good faith, or during conciliation or court proceedings concerning the tenancy (Art. 271a CO).',
+          'Up to three years after such proceedings, a notice of termination can likewise be challenged if the landlord’s side lost to a significant extent, withdrew its claim or significantly reduced it, refrained from going to court or reached an agreement with you. These bars do not apply, among other cases, in the event of urgent own use or payment arrears (Art. 271a para. 3 CO).',
+          'If the notice of termination means a hardship for you or your family that cannot be justified by the landlord’s interests, you can request an extension, that is, more time until you move out (Art. 272, 272b CO). It is excluded, among other cases, after a notice given because of payment arrears, a serious breach of duty or the bankruptcy of the tenant (Art. 272a CO).',
+        ],
+      },
+      {
+        id: 'erhoehung',
+        bild: `<ol class="zeit kern" role="list" aria-label="Reference interest rate and rent">
+          <li><span class="jahr">Rate rises</span><span class="was">an increase can be justified, with an upper limit</span></li>
+          <li><span class="jahr">Rate falls</span><span class="was">you can request a reduction, in writing</span></li>
+        </ol>`,
+        kurzAbsatz: 0,
+        app: { ansicht: 'mietesteigt', text: 'To the steps “Rent going up”' },
+        titel: 'When a rent increase is abusive — and when you can request a reduction',
+        absaetze: [
+          'A rent is abusive if it gives the landlord an excessive return or is based on a clearly excessive purchase price (Art. 269 CO). As a rule it is not abusive if, for example, it is within the range of the rents customary in the locality or neighbourhood, is justified by increased costs or additional services, or only compensates for inflation (Art. 269a CO).',
+          'Two common reasons have upper limits: a change in the reference interest rate (Referenzzinssatz) and inflation (Art. 13, 16 VMWG). The Confederation publishes the current reference interest rate every quarter (Art. 12a VMWG); it can be found at the Federal Office for Housing. We do not state it here because it changes.',
+          'If costs fall significantly, for example because the reference interest rate falls, you can request a reduction as of the next termination date. The request first goes to the landlord in writing; the landlord has 30 days to reply. If the landlord refuses, reduces the rent only in part or does not reply, you can apply to the conciliation authority within 30 days (Art. 270a CO).',
+          'With a stepped rent, the lease states by what amount the rent rises and when; in that case only the rent at the time of moving in can be challenged. With an index-linked rent (Indexmiete), the rent follows the Swiss consumer price index (Art. 269b, 269c, 270c, 270d CO). The rent at the time of moving in can also be challenged within 30 days of taking over the flat, but only in two cases: in the event of personal or family hardship or a housing shortage in the locality, or if it has risen significantly compared with the previous rent (Art. 270 para. 1 CO).',
+          'You owe service charges only if they are specifically agreed in the lease; what is charged is the actual expenditure, and you may inspect the supporting documents (Art. 257a, 257b CO). If you pay on account, a statement comes at least once a year (Art. 4 VMWG). Anyone who disputes a statement is best advised to do so in writing and to pay the undisputed amounts.',
+          'The rules on the level of the rent do not apply to every home: excluded are luxury flats and single-family houses with six or more living rooms, the kitchen not being counted, as well as flats that are subsidised by the public sector and whose rents are controlled by an authority (Art. 253b CO, Art. 2 VMWG). Protection against termination and the extension apply there too.',
+        ],
+      },
+      {
+        id: 'schlichtung',
+        bild: `<ol class="zeit kern" role="list" aria-label="The proceedings before the conciliation authority">
+          <li><span class="jahr">Request</span><span class="was">signed on paper or orally, not by ordinary email</span></li>
+          <li><span class="jahr">Hearing</span><span class="was">attend in person</span></li>
+          <li><span class="jahr">Afterwards</span><span class="was">agreement, proposal by the authority (20 days) or authorisation to proceed (30 days)</span></li>
+        </ol>`,
+        kurzAbsatz: 0,
+        titel: 'The conciliation authority: no court costs, with deadlines afterwards',
+        absaetze: [
+          'The competent body is the conciliation authority at the place where the flat is located (Art. 33 of the Civil Procedure Code, Zivilprozessordnung, ZPO; cited here as CPC); it is named on the form. It is made up of representatives of both sides and, in tenancy matters, is also a legal advice office (Art. 200, 201 CPC). In conciliation proceedings concerning residential tenancies, no court costs are charged; you do, however, pay for your own lawyer yourself (Art. 113 CPC).',
+          'File the request signed on paper, electronically only with a qualified electronic signature, or give it orally for the record; an ordinary email is not enough (Art. 130, 202 CPC). Attend the hearing: if the person who filed the request does not come, the request is deemed to have been withdrawn (Art. 206 CPC).',
+          'The authority may make a proposed decision (Entscheidvorschlag). It applies if nobody rejects it within 20 days. Whoever rejects it receives the authorisation to proceed (Klagebewilligung) and must go to court within 30 days; otherwise the proposal applies after all, including in the case of an increase (Art. 210, 211 CPC).',
+          'If no agreement is reached and the authority makes no proposal, the landlord receives the authorisation to proceed in the case of an increase; otherwise the party that filed the request does. Whoever receives it and wants to pursue the matter files a claim with the court within 30 days (Art. 209 CPC). Costs can arise before the court; ask beforehand (Art. 95, 106, 114 CPC).',
+          'During the proceedings, the existing lease continues to apply unchanged (Art. 270e CO).',
+        ],
+      },
+      {
+        id: 'mietbeitraege',
+        bild: `<div class="kern">
+          <p class="unter" id="beitraege-chips">Cantonal programmes recorded in Maloja exist in:</p>
+          <ul class="chips" role="list" aria-labelledby="beitraege-chips">
+            <li>Basel-Stadt</li><li>Basel-Landschaft, only with children</li><li>Geneva, for certain flats</li><li>Zug, for subsidised flats</li>
+          </ul>
+          <p class="unter">Elsewhere, ask the municipality or the canton: municipalities can have their own programmes.</p>
+        </div>`,
+        kurzAbsatz: 0,
+        app: { ansicht: 'mietzins', text: 'Check rent subsidies for your canton' },
+        wege: ['sozialhilfe', 'ergaenzungsleistungen'],
+        titel: 'When the rent becomes too heavy: rent subsidies',
+        absaetze: [
+          'Rent subsidies are regulated by the cantons and municipalities themselves. Unlike premium reduction (Prämienverbilligung), federal law does not require them of all cantons; they exist only in individual cantons and municipalities.',
+          'Four cantonal programmes are recorded in Maloja Plana: Basel-Stadt, Basel-Landschaft (only for households with children), Geneva (only for certain flats recognised by the canton) and Zug (only for flats that are subsidised under the cantonal housing promotion act). If your canton is missing from this list, that does not mean there is nothing: ask the municipality or the canton. Whether you receive anything is always decided by the competent office.',
+          'If the money is still not enough, the social services of your municipality give advice. For anyone who receives a pension from the AHV or IV and lives at home, supplementary benefits (Ergänzungsleistungen, EL) count the rent including service charges up to a maximum amount (Art. 10 ELG).',
+        ],
+      },
+    ],
+    faq: [
+      {
+        frage: 'May I pay less if I think the increase is wrong?',
+        antwort:
+          'Without a challenge, the increase applies from the effective date, and anyone who pays less falls into arrears (Art. 257d CO). Anyone who challenges it within 30 days keeps paying the existing rent during the proceedings (Art. 270e CO). Setting the difference aside is the cautious approach in case the increase is confirmed.',
+      },
+      {
+        frage: 'Do I have to move out immediately after a notice of termination?',
+        antwort:
+          'As a rule, no: the tenancy ends on the date for which notice was given; a notice given with too short a period takes effect on the next termination date (Art. 266a para. 2 CO). With an extension it can last longer (Art. 272 CO). After a notice given because of payment arrears, the period is short and an extension is excluded (Art. 257d para. 2, 272a CO).',
+      },
+      {
+        frage: 'What do the proceedings before the conciliation authority cost?',
+        antwort:
+          'For residential tenancies, no court costs are charged in conciliation proceedings. You pay for your own lawyer yourself (Art. 113 CPC). Costs can arise before the court.',
+      },
+      {
+        frage: 'Two of us are on the lease. What applies?',
+        antwort:
+          'You challenge an increase jointly, and everyone signs; if only one person challenges it, the increase can become valid all the same (BGE 136 III 431). A notice of termination may also be challenged by one person alone, if that person brings the other co-tenants into the proceedings (BGE 140 III 598).',
+      },
+      {
+        frage: 'I want to give notice myself. What applies?',
+        antwort:
+          'For flats, notice is given in writing with a period of three months to a customary local date, unless the lease provides for a longer period or another date; for the family home, the express consent of the spouse or registered partner is required (Art. 266a, 266c, 266l, 266m CO). Handing back the flat and the deposit belong to the topic of moving.',
+      },
+      {
+        frage: 'Does this also apply to my single-family house?',
+        antwort:
+          'The exception for luxury flats and large single-family houses concerns only the level of the rent (Art. 253b CO, Art. 2 VMWG). Protection against termination and the extension apply there too. If in doubt, meet the 30-day deadline and ask the conciliation authority.',
+      },
+      {
+        frage: 'Who can help me?',
+        antwort:
+          'The conciliation authority gives advice in tenancy matters (Art. 201 CPC). The tenants’ association (Mieterinnen- und Mieterverband) is an interest group for tenants; it gives advice, in part only to members. If you have money worries, the social services of your municipality give advice.',
+      },
+    ],
+    quellen: ['fedlexOrMiete', 'fedlexVmwg', 'fedlexZpo', 'bwoReferenzzins', 'bwoSchlichtung', 'bwoKantone'],
+    hintergrund: ['kantonsatlas', 'kantone-im-vergleich'],
   },
 ];
 

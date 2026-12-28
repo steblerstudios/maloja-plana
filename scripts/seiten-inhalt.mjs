@@ -45,6 +45,17 @@ import { SEITEN as SEITEN_FR, SONDERSEITEN as SONDERSEITEN_FR } from './seiten/f
 import { SEITEN as SEITEN_IT, SONDERSEITEN as SONDERSEITEN_IT } from './seiten/it.mjs';
 import { SEITEN as SEITEN_EN, SONDERSEITEN as SONDERSEITEN_EN } from './seiten/en.mjs';
 import { SEITEN as SEITEN_RM, SONDERSEITEN as SONDERSEITEN_RM } from './seiten/rm.mjs';
+// Die festen Konkordatsbeträge für /stipendien/ (Entscheid 10.12.2026): eine Quelle, in der App wie auf der Seite.
+import { STIPENDIEN_KONKORDAT } from '../src/data/stipendienData.js';
+
+// «12'000 Franken» wie auf den übrigen Seiten (Kantonsatlas: 80'000 Fr.).
+const franken = (n) => `${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "'")} Franken`;
+const datumLang = (iso) => {
+  const [j, m, t] = iso.split('-').map(Number);
+  const MONAT = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+  return `${t}. ${MONAT[m - 1]} ${j}`;
+};
+const K = STIPENDIEN_KONKORDAT;
 
 export const BASIS = 'https://malojaplana.ch';
 
@@ -273,6 +284,85 @@ export const QUELLEN = {
       it: 'Ordinanza sull’assicurazione contro la disoccupazione, OADI (RS 837.02, raccolta sistematica)',
       en: 'Swiss Unemployment Insurance Ordinance (AVIV), SR 837.02',
       rm: 'AVIV, Arbeitslosenversicherungsverordnung (CS 837.02)',
+    },
+  },
+  // Stipendien (10.12.2026). Das Konkordat als amtliches PDF der EDK auf edudoc.ch: de per curl 200 und Text
+  // gelesen (06.12.2026), fr und it aus dem Sprachumschalter der EDK-Seite selbst, je per curl 200 mit
+  // application/pdf und dem passenden Titel im Text (10.12.2026). en/rm gibt es nicht.
+  edkKonkordat: {
+    url: 'https://edudoc.ch/record/106358/files/Konkordat_Stip_d.pdf',
+    text: 'EDK: Interkantonale Vereinbarung zur Harmonisierung von Ausbildungsbeiträgen (Stipendien-Konkordat)',
+    sprachen: {
+      fr: 'https://edudoc.ch/record/106357/files/Konkordat_Stip_f.pdf',
+      it: 'https://edudoc.ch/record/106359/files/Konkordat_Stip_it.pdf',
+    },
+    texte: {
+      fr: 'CDIP : Accord intercantonal sur l’harmonisation des régimes de bourses d’études (concordat sur les bourses d’études)',
+      it: 'CDPE: Accordo intercantonale sull’armonizzazione dei criteri per la concessione dei sussidi all’istruzione (concordato sulle borse di studio)',
+      en: 'EDK: Intercantonal Agreement on the Harmonisation of Training Grants (scholarship concordat)',
+      rm: 'EDK: Concordat davart ils stipendis',
+    },
+  },
+  // Teil «In der Lehre» auf /stipendien/: FamZG Art. 3 (Stand 1.1.2026) und AHVV Art. 49bis (Stand 1.1.2026) am
+  // 10.12.2026 im Browser gelesen. Nur die deutsche Adresse: fr/it nicht einzeln geöffnet, also nicht eingetragen.
+  fedlexFamzg: {
+    url: 'https://www.fedlex.admin.ch/eli/cc/2008/51/de#art_3',
+    text: 'Familienzulagengesetz, FamZG, Art. 3 und 5 (SR 836.2, Systematische Sammlung)',
+    texte: {
+      fr: 'Loi sur les allocations familiales, LAFam, art. 3 et 5 (RS 836.2)',
+      it: 'Legge sugli assegni familiari, LAFam, art. 3 e 5 (RS 836.2)',
+      en: 'Swiss Family Allowances Act (FamZG), Art. 3 and 5 (SR 836.2)',
+      rm: 'FamZG, Familienzulagengesetz, art. 3 e 5 (CS 836.2)',
+    },
+  },
+  fedlexAhvvArt49bis: {
+    url: 'https://www.fedlex.admin.ch/eli/cc/63/1185_1183_1185/de#art_49_bis',
+    text: 'AHV-Verordnung, AHVV, Art. 49bis (SR 831.101, Systematische Sammlung)',
+    texte: {
+      fr: 'Règlement sur l’AVS, RAVS, art. 49bis (RS 831.101)',
+      it: 'Ordinanza sull’assicurazione per la vecchiaia e per i superstiti, OAVS, art. 49bis (RS 831.101)',
+      en: 'Swiss Old-Age and Survivors’ Insurance Ordinance (AHVV), Art. 49bis (SR 831.101)',
+      rm: 'AHVV, art. 49bis (CS 831.101)',
+    },
+  },
+  // Zwei Aussagen stehen nur hier: die übrigen Kantone setzen viele Bestimmungen ebenfalls um, und ein gewisses
+  // Einkommen ist ohne Kürzung möglich (Stand 27.10.2022, Wortlaut gelesen 27.12.2026). Nur die deutsche Adresse gelesen.
+  edkKurzinfo: {
+    url: 'https://edudoc.ch/record/213271/files/kurzinfo_stipendien_d.pdf',
+    text: 'EDK: Kurz-Information «Das Stipendienkonkordat der EDK»',
+    texte: {
+      fr: 'CDIP : brève information sur le concordat sur les bourses d’études',
+      it: 'CDPE: informazione breve sul concordato sulle borse di studio',
+      en: 'EDK: brief information on the scholarship concordat',
+      rm: 'EDK: curta infurmaziun davart il concordat da stipendis',
+    },
+  },
+  // FamZV Art. 1: für die Ausbildungszulage gelten Art. 49bis und 49ter AHVV (gelesen 27.12.2026).
+  fedlexFamzv: {
+    url: 'https://www.fedlex.admin.ch/eli/cc/2008/52/de#art_1',
+    text: 'Familienzulagenverordnung, FamZV, Art. 1 (SR 836.21, Systematische Sammlung)',
+    texte: {
+      fr: 'Ordonnance sur les allocations familiales, OAFam, art. 1 (RS 836.21)',
+      it: 'Ordinanza sugli assegni familiari, OAFami, art. 1 (RS 836.21)',
+      en: 'Swiss Family Allowances Ordinance (FamZV), Art. 1 (SR 836.21)',
+      rm: 'FamZV, Familienzulagenverordnung, art. 1 (CS 836.21)',
+    },
+  },
+  // EDK-Themenseite: curl bekommt 403 (Bot-Sperre), im Browser am 06. und 10.12.2026 gelesen; fr/it aus ihrem
+  // eigenen Sprachumschalter, im Browser geöffnet (Titel «Bourses d’études - EDK», «Borse di studio - EDK»).
+  // Darauf stehen die Liste der Beitrittskantone und die Stipendienstellen aller Kantone.
+  edkStipendien: {
+    url: 'https://www.edk.ch/de/themen/stipendien',
+    text: 'EDK: Stipendien, mit Liste der Beitrittskantone und den Stipendienstellen aller Kantone',
+    sprachen: {
+      fr: 'https://www.edk.ch/fr/themes/bourses',
+      it: 'https://www.edk.ch/it/temi/borse-di-studio',
+    },
+    texte: {
+      fr: 'CDIP : Bourses d’études, avec la liste des cantons signataires et les services cantonaux des bourses',
+      it: 'CDPE: Borse di studio, con l’elenco dei Cantoni aderenti e gli uffici cantonali delle borse di studio',
+      en: 'EDK: Scholarships, with the list of member cantons and every canton’s scholarship office',
+      rm: 'EDK: Stipendis, cun la glista dals chantuns participants e dals posts chantunals',
     },
   },
   arbeitSwiss: {
@@ -546,6 +636,80 @@ export const QUELLEN = {
       it: 'Promemoria 6.08 «Assegni familiari»',
       en: 'Leaflet 6.08 “Family allowances”',
       rm: 'Fegl d’infurmaziun 6.08 «Supplements per famiglias»',
+    },
+  },
+  // ─── Mieten (07.12.2026) ───────────────────────────────────────────────────
+  // Fedlex: ELI am 06.12.2026 gegen die Erlasse geprüft (link-checker); die Seite selbst liefert per curl
+  // nur die SPA-Hülle (s. o.), Anker und Sprachen sind darum nicht per curl belegt. Wortlaut gelesen aus den
+  // amtlichen Fedlex-Dateien: OR Fassung 01.10.2026, VMWG 01.10.2025, ZPO 01.07.2026 (swiss-precision 06.12.2026).
+  // fr/it: dasselbe ELI-Muster wie fedlexKvgArt65 und fedlexUwgArt3; en/rm bewusst nicht verlinkt.
+  fedlexOrMiete: {
+    url: 'https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_253',
+    text: 'Obligationenrecht, Achter Titel: Die Miete, Art. 253–273c (SR 220, Systematische Sammlung)',
+    sprachen: {
+      fr: 'https://www.fedlex.admin.ch/eli/cc/27/317_321_377/fr#art_253',
+      it: 'https://www.fedlex.admin.ch/eli/cc/27/317_321_377/it#art_253',
+    },
+    texte: {
+      fr: 'Code des obligations, titre huitième : Du bail à loyer, art. 253–273c (RS 220, recueil systématique)',
+      it: 'Codice delle obbligazioni, titolo ottavo: Della locazione, art. 253–273c (RS 220, raccolta sistematica)',
+      en: 'Swiss Code of Obligations, Title Eight: Lease, Art. 253–273c (SR 220)',
+      rm: 'Dretg d’obligaziuns, titel otg: La locaziun, art. 253–273c (CS 220)',
+    },
+  },
+  fedlexVmwg: {
+    url: 'https://www.fedlex.admin.ch/eli/cc/1990/835_835_835/de',
+    text: 'Verordnung über die Miete und Pacht von Wohn- und Geschäftsräumen (VMWG, SR 221.213.11)',
+    sprachen: {
+      fr: 'https://www.fedlex.admin.ch/eli/cc/1990/835_835_835/fr',
+      it: 'https://www.fedlex.admin.ch/eli/cc/1990/835_835_835/it',
+    },
+    texte: {
+      fr: 'Ordonnance sur le bail à loyer et le bail à ferme d’habitations et de locaux commerciaux (OBLF, RS 221.213.11)',
+      it: 'Ordinanza concernente la locazione e l’affitto di locali d’abitazione o commerciali (OLAL, RS 221.213.11)',
+      en: 'Ordinance on the Lease of Residential and Commercial Premises (VMWG, SR 221.213.11)',
+      rm: 'Ordinaziun davart la locaziun e la fittanza da localitads d’abitar e da fatschenta (VMWG, CS 221.213.11)',
+    },
+  },
+  fedlexZpo: {
+    url: 'https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_197',
+    text: 'Zivilprozessordnung, Schlichtungsverfahren und Kosten (ZPO, SR 272)',
+    sprachen: {
+      fr: 'https://www.fedlex.admin.ch/eli/cc/2010/262/fr#art_197',
+      it: 'https://www.fedlex.admin.ch/eli/cc/2010/262/it#art_197',
+    },
+    texte: {
+      fr: 'Code de procédure civile, procédure de conciliation et frais (CPC, RS 272)',
+      it: 'Codice di procedura civile, procedura di conciliazione e spese (CPC, RS 272)',
+      en: 'Swiss Civil Procedure Code, conciliation procedure and costs (CPC, SR 272)',
+      rm: 'Urden da procedura civila, procedura da cunciliaziun e custs (CPC, CS 272)',
+    },
+  },
+  // BWO, am 06.12.2026 per curl gemessen (link-checker): 200 mit passendem Titel, Gegenprobe erfundener Pfad 404.
+  // fr/it-Adressen nicht gemessen → nur deutsch, mit sichtbarem Vermerk.
+  bwoReferenzzins: {
+    url: 'https://www.bwo.admin.ch/de/referenzzinssatz',
+    text: 'Hypothekarischer Referenzzinssatz, Bundesamt für Wohnungswesen',
+    sprachen: {},
+    texte: {
+      fr: 'Taux d’intérêt de référence, Office fédéral du logement',
+      it: 'Tasso d’interesse di riferimento, Ufficio federale delle abitazioni',
+      en: 'Reference interest rate, Federal Housing Office',
+      rm: 'Tschains da referenza, Uffizi federal d’abitaziun',
+    },
+  },
+  // Alte Adresse /bwo/de/home/mietrecht/schlichtungsbehoerden.html leitet hierher um. Die Seite verlinkt die
+  // Adressliste der Schlichtungsbehörden (PDF, Stand 4.12.2026); auf die Seite verlinkt, weil der PDF-Name das
+  // Datum trägt und bei jeder Neuauflage wechselt.
+  bwoSchlichtung: {
+    url: 'https://www.bwo.admin.ch/de/schlichtungsverfahren',
+    text: 'Schlichtungsverfahren Miete und Pacht, mit den Adressen der Schlichtungsbehörden (Bundesamt für Wohnungswesen)',
+    sprachen: {},
+    texte: {
+      fr: 'Procédure de conciliation en matière de bail, avec les adresses des autorités de conciliation (Office fédéral du logement)',
+      it: 'Procedura di conciliazione in materia di locazione, con gli indirizzi delle autorità di conciliazione (Ufficio federale delle abitazioni)',
+      en: 'Conciliation procedure for leases, with the addresses of the conciliation authorities (Federal Housing Office)',
+      rm: 'Procedura da cunciliaziun per locaziuns, cun las adressas da las autoritads da cunciliaziun (Uffizi federal d’abitaziun)',
     },
   },
 };
@@ -973,6 +1137,8 @@ export const SEITEN = [
     abschnitte: [
       {
         id: 'voraussetzungen',
+        // Knopf je Teil (06.12.2026, Stebler Studios im Durchgang der Vorschlagsliste): der Weg zur IV.
+        app: { ansicht: 'iv', text: 'Krankheit und IV' },
         bild: `<ol class="zeit kern" role="list" aria-label="Was vorausgesetzt ist">
           <li><span class="jahr">AHV oder IV</span><span class="was">eine Rente, eine Hilflosenentschädigung oder ein länger laufendes Taggeld der IV</span></li>
           <li><span class="jahr">Schweiz</span><span class="was">Wohnsitz und gewöhnlicher Aufenthalt hier</span></li>
@@ -1162,6 +1328,8 @@ export const SEITEN = [
       },
       {
         id: 'anmelden',
+        // Knopf je Teil (06.12.2026, Stebler Studios «Ja, die zwei klaren»): der Ablauf «Stelle verloren».
+        app: { ansicht: 'stelleverloren', text: 'Stelle verloren: RAV, Versicherungen, Vorsorge' },
         bild: `<ol class="zeit kern" role="list" aria-label="Der Weg zum Taggeld">
           <li><span class="jahr">Kündigung</span><span class="was">schon jetzt Stellen suchen und die Bemühungen festhalten</span></li>
           <li><span class="jahr">Anmeldung</span><span class="was">beim RAV, spätestens am ersten Tag, für den Sie Taggeld wollen</span></li>
@@ -1250,6 +1418,177 @@ export const SEITEN = [
       },
     ],
     quellen: ['arbeitSwiss', 'fedlexAvig', 'fedlexAviv'],
+    hintergrund: ['kantonsatlas', 'kantone-im-vergleich'],
+  },
+
+  // ─── Stipendien ───────────────────────────────────────────────────────────
+  // Kandidat 9 aus «Wo etwas fehlt» (docs/entscheide/app-ueberblick-2026-11.md), Konzept und Entscheide in
+  // docs/entscheide/erklaerseite-stipendien-2026-12.md. Kapitel Ausbildung & Arbeit. Gebaut 10.12.2026 auf das
+  // «bauen» von Stebler Studios.
+  //
+  // KEIN Bundesrecht: Stipendien sind kantonal. Was hier für mehrere Kantone gilt, steht im Stipendien-Konkordat
+  // der EDK vom 18.6.2009 (Text gelesen im amtlichen PDF, edudoc.ch/record/106358), dem 22 Kantone beigetreten
+  // sind (EDK-Liste Stand 2.9.2021; EDK-Seite am 10.12.2026: weiter 22). Nicht beigetreten: AI, NW, SO, SZ.
+  // Darum sagt der Vorspann einmal, dass die Regeln nur für die Konkordatskantone gelten (Fachprüfung 06.12.2026:
+  // zwingend), und die FAQ nennen es dort, wo es zählt.
+  //
+  // Belege je Aussage: Konkordat Art. 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19; Lesart Art. 11 und
+  // 18 nach EDK-Kurzinfo 27.10.2022. Teil Lehre: FamZG Art. 3 Abs. 1 Bst. b und Abs. 2 (Fedlex, Stand 1.1.2026),
+  // AHVV Art. 49bis Abs. 3 (Stand 1.1.2026), KVG Art. 65 Abs. 1bis (Stand 1.7.2026), alle am 10.12.2026 im
+  // Browser gelesen.
+  //
+  // 🟡 AUSNAHME VON «KEINE BETRÄGE» (Entscheid Stebler Studios 07.12. und 10.12.2026, «Zahlen und Franken, aber
+  // mit Wartungsterminen»): genau drei Frankenbeträge aus Art. 15 Abs. 1 und 2, die seit 2009 unverändert gelten,
+  // als «tiefster erlaubter Höchstbetrag» beschriftet. Sie kommen aus STIPENDIEN_KONKORDAT
+  // (src/data/stipendienData.js); `zahlen.erlaubt` sind die einzigen Franken, die der Wächter auf dieser Seite
+  // durchlässt, und `zahlen.pruefenBis` ist der Wartungstermin (Register: src/data/datenstand.js). Andere
+  // Beträge (Ausbildungszulage, Durchschnitte) stehen bewusst nicht hier, sondern auf dem Kantonsatlas.
+  {
+    pfad: 'stipendien',
+    // Das Werkzeug rechnet keinen Betrag, es prüft zwei Mindestkriterien (Rechtsprüfung 27.12.2026).
+    karteTitel: 'In der App prüfen Sie mit zwei Fragen, ob sich ein Gesuch lohnen kann.',
+    titel: 'Stipendien: Geld für die Ausbildung',
+    beschreibung:
+      'Wer ein Stipendium bekommen kann, welcher Kanton zuständig ist und was Stipendium und Darlehen unterscheidet. Mit den Mindestregeln der Kantone.',
+    brotkrume: 'Stipendien',
+    vorspann:
+      'Reicht das Geld der Familie für eine Ausbildung nicht, helfen die Kantone: mit <strong>Stipendien</strong>, die man nicht zurückzahlt, und mit <strong>Darlehen</strong>, die man zurückzahlt. Jeder Kanton hat sein eigenes Gesetz. 22 Kantone haben sich in einem Konkordat auf Mindestregeln geeinigt; <strong>Appenzell Innerrhoden, Nidwalden, Solothurn und Schwyz</strong> sind nicht dabei. Die Regeln hier gelten für die Konkordatskantone; die übrigen setzen laut EDK viele davon ebenfalls um.',
+    schichten: true,
+    zahlen: {
+      stand: `Stipendien-Konkordat der EDK, gelesen am ${datumLang(K.stand)}; nächste Prüfung bis ${datumLang(K.pruefenBis)}`,
+      pruefenBis: K.pruefenBis,
+      erlaubt: [franken(K.hoechstansatzSekII), franken(K.hoechstansatzTertiaer), franken(K.zuschlagProKind)],
+    },
+    abschnitte: [
+      {
+        id: 'wer',
+        bild: `<div class="kern">
+          <p class="unter" id="stip-wer">Ein Gesuch stellen können:</p>
+          <ul class="chips" role="list" aria-labelledby="stip-wer">
+            <li>Schweizer Pass</li><li>Ausweis C</li><li>Ausweis B und seit fünf Jahren aufenthaltsberechtigt</li><li>anerkannte Flüchtlinge und Staatenlose</li><li>EU und EFTA, unter Bedingungen</li>
+          </ul>
+        </div>`,
+        kurzAbsatz: 0,
+        wege: ['was-steht-mir-zu'],
+        titel: 'Wer ein Stipendium bekommen kann',
+        absaetze: [
+          'Stipendien gibt es, wenn das Geld der Person in Ausbildung, ihrer Eltern und anderer, die von Gesetzes wegen zahlen müssen, nicht reicht (Konkordat Art. 3). Ein Gesuch stellen können Schweizerinnen und Schweizer mit Wohnsitz in der Schweiz, Ausländerinnen und Ausländer mit Niederlassungsbewilligung (C), anerkannte Flüchtlinge und Staatenlose mit Wohnsitz in der Schweiz sowie Bürgerinnen und Bürger der EU und der EFTA, soweit sie nach den Abkommen mit EU und EFTA gleichgestellt sind. Schweizerinnen und Schweizer, deren Eltern im Ausland leben, können für eine Ausbildung in der Schweiz unter Bedingungen ebenfalls ein Gesuch stellen. Mit Aufenthaltsbewilligung (B) können Sie erst ein Gesuch stellen, wenn Sie seit fünf Jahren in der Schweiz aufenthaltsberechtigt sind (Konkordat Art. 5 Abs. 1).',
+          'Wer nur für die Ausbildung in die Schweiz gekommen ist, erhält kein kantonales Stipendium (Konkordat Art. 5 Abs. 2).',
+        ],
+      },
+      {
+        id: 'kanton',
+        bild: `<ol class="zeit kern" role="list" aria-label="Welcher Kanton zuständig ist">
+          <li><span class="jahr">In der Regel</span><span class="was">der Kanton, in dem die Eltern wohnen, nicht der Studienort</span></li>
+          <li><span class="jahr">Eigener Erwerb</span><span class="was">nach einer ersten Ausbildung zwei Jahre im Kanton gewohnt und vom eigenen Lohn gelebt: dieser Kanton</span></li>
+          <li><span class="jahr">Eltern im Ausland</span><span class="was">für Schweizerinnen und Schweizer der Heimatkanton</span></li>
+        </ol>`,
+        kurzAbsatz: 0,
+        titel: 'Welcher Kanton zuständig ist',
+        absaetze: [
+          'Das Gesuch geht an den Kanton des <strong>stipendienrechtlichen Wohnsitzes</strong> (Konkordat Art. 5 Abs. 3). Das ist in der Regel der Kanton, in dem die Eltern wohnen, nicht der Kanton, in dem Sie studieren (Konkordat Art. 6 Abs. 1 Bst. a).',
+          'Haben Sie nach einer ersten Ausbildung, die zu einem Beruf befähigt, mindestens zwei Jahre in einem Kanton gewohnt und von Ihrer eigenen Arbeit gelebt, ist dieser Kanton zuständig (Konkordat Art. 6 Abs. 1 Bst. d). Vier Jahre, in denen Sie von Ihrer Arbeit gelebt haben, zählen wie eine abgeschlossene erste Ausbildung; als Arbeit gelten auch ein eigener Haushalt mit Kindern oder Pflegebedürftigen, Militär- und Zivildienst sowie Arbeitslosigkeit (Konkordat Art. 7).',
+          'Wohnen die Eltern von Schweizerinnen und Schweizern im Ausland, ist der Heimatkanton zuständig; für anerkannte Flüchtlinge und Staatenlose, deren Eltern im Ausland wohnen, gilt ihr eigener Wohnsitz (Konkordat Art. 6 Abs. 1 Bst. b und c). Wohnen die Eltern in verschiedenen Kantonen, entscheidet in der Regel, wer die elterliche Sorge hat oder bei wem Sie hauptsächlich leben (Konkordat Art. 6 Abs. 2). Die Stipendienstellen aller Kantone verzeichnet die EDK.',
+        ],
+      },
+      {
+        id: 'ausbildung',
+        bild: `<div class="kern">
+          <p class="unter" id="stip-ausb">Unterstützt werden mindestens:</p>
+          <ul class="chips" role="list" aria-labelledby="stip-ausb">
+            <li>Berufslehre</li><li>Gymnasium und Fachmittelschule</li><li>Universität, Fachhochschule, Pädagogische Hochschule</li><li>höhere Berufsbildung</li><li>Passerellen und Brückenangebote</li>
+          </ul>
+        </div>`,
+        kurzAbsatz: 0,
+        titel: 'Welche Ausbildungen zählen',
+        absaetze: [
+          'Als Mindestregel unterstützen die Konkordatskantone die erste anerkannte Ausbildung auf der Sekundarstufe II, also Berufslehre, Gymnasium oder Fachmittelschule, und auf der Tertiärstufe, also Hochschule oder höhere Berufsbildung, dazu Passerellen und Brückenangebote (Konkordat Art. 8 Abs. 1, Art. 9, Art. 10 Abs. 1). Auf der Tertiärstufe reicht die Berechtigung mindestens bis zum Bachelor oder einem darauf aufbauenden Master; ein Studium nach einem Abschluss der höheren Berufsbildung zählt ebenfalls (Konkordat Art. 8 Abs. 2 und 3).',
+          'Für eine zweite Ausbildung oder eine Weiterbildung <strong>können</strong> die Kantone Stipendien geben, müssen aber nicht (Konkordat Art. 10 Abs. 2). Ein Kanton kann auch weitere Ausbildungen unterstützen (Konkordat Art. 9 Abs. 3).',
+          'Stipendien sind keine Belohnung für gute Noten: Vorausgesetzt ist, dass Sie die Aufnahme- und Promotionsbestimmungen Ihrer Ausbildung erfüllen (Konkordat Art. 11). Studienrichtung und Studienort wählen Sie frei; ist die gewählte Ausbildung nicht die günstigste, kann der Kanton den Beitrag angemessen kürzen (Konkordat Art. 14 Abs. 1 und 3).',
+        ],
+      },
+      {
+        id: 'form',
+        bild: `<ul class="irrtum" role="list">
+          <li><span class="falsch"><span class="sr-only">Irrtum: </span>Wer ein Stipendium bekommt, erhält ${franken(K.hoechstansatzTertiaer)} im Jahr.</span><span class="richtig"><span class="sr-only">Richtig: </span>Bis mindestens zu diesem Betrag muss ein Konkordatskanton bei einem Studium gehen können. Wie viel Sie erhalten, rechnet der Kanton aus Ihrem Budget; es kann deutlich weniger sein.</span></li>
+          <li><span class="falsch"><span class="sr-only">Irrtum: </span>Ein Stipendium muss man später zurückzahlen.</span><span class="richtig"><span class="sr-only">Richtig: </span>Ein Stipendium nicht, ein Darlehen schon.</span></li>
+        </ul>`,
+        kurzAbsatz: 0,
+        wege: [{ pfad: 'kantonsatlas', anker: 'karte-stipendien', text: 'Karte: Stipendienquote' }],
+        titel: 'Stipendium oder Darlehen, wie viel, wie lange',
+        absaetze: [
+          'Ein <strong>Stipendium</strong> müssen Sie nicht zurückzahlen, ein <strong>Darlehen</strong> schon (Konkordat Art. 12 Abs. 1). Für ein Studium darf ein Teil des Beitrags als Darlehen kommen; das Stipendium soll aber mindestens zwei Drittel ausmachen (Konkordat Art. 15 Abs. 4).',
+          `Wie viel es gibt, rechnet der Kanton mit einem Budget: Kosten für Ausbildung und Lebensunterhalt, abzüglich dessen, was Sie selbst und Ihre Eltern zumutbar beitragen können; ein Lehrlingslohn kann angerechnet werden (Konkordat Art. 17, Art. 18 Abs. 1). Für die Obergrenze gibt das Konkordat ein Minimum vor, den tiefsten erlaubten Höchstbetrag: Der Kanton muss im Jahr bis mindestens <strong>${franken(K.hoechstansatzSekII)}</strong> für eine Ausbildung auf der Sekundarstufe II und bis mindestens <strong>${franken(K.hoechstansatzTertiaer)}</strong> für eine Ausbildung auf der Tertiärstufe gewähren können, dazu <strong>${franken(K.zuschlagProKind)}</strong> mehr für jedes Kind, für das die Person in Ausbildung sorgen muss (Konkordat Art. 15 Abs. 1 und 2). Das sind Mindestregeln für das Gesetz des Kantons, keine Beträge, die jemand automatisch erhält.`,
+          'Stipendien gibt es für die ganze Dauer der Ausbildung, bei mehrjährigen Ausbildungen bis zwei Semester über die vorgesehene Studienzeit hinaus. Wer die Ausbildung einmal wechselt, verliert den Anspruch nicht (Konkordat Art. 13). Müssen Sie aus sozialen, familiären oder gesundheitlichen Gründen in Teilzeit studieren, verlängert sich die Zeit (Konkordat Art. 16 Abs. 2).',
+        ],
+      },
+      {
+        id: 'lehre',
+        bild: `<div class="kern">
+          <p class="unter" id="stip-lehre">In der Lehre kommen zusammen:</p>
+          <ul class="chips" role="list" aria-labelledby="stip-lehre">
+            <li>Lehrlingslohn</li><li>Ausbildungszulage an die Eltern</li><li>Stipendium, wenn es nicht reicht</li><li>Prämienverbilligung</li>
+          </ul>
+        </div>`,
+        kurzAbsatz: 0,
+        wege: ['praemienverbilligung', { pfad: 'kantonsatlas', anker: 'karte-ausbildungszulage', text: 'Karte: Ausbildungszulage' }],
+        titel: 'In der Lehre: Lohn, Zulage, Stipendium, Prämie',
+        absaetze: [
+          'Während der Lehre erhalten die Eltern statt der Kinderzulage eine <strong>Ausbildungszulage</strong>, bis zum Abschluss, längstens bis zum Ende des Monats, in dem Sie fünfundzwanzig werden (FamZG Art. 3 Abs. 1 Bst. b). Den Mindestbetrag legt der Bund fest (FamZG Art. 5 Abs. 2), die Kantone können mehr vorsehen (FamZG Art. 3 Abs. 2); wie viel Ihr Kanton zahlt, zeigt die Karte im Kantonsatlas. Verdienen Sie selbst im Durchschnitt pro Monat mehr als die höchste volle AHV-Altersrente im Monat, gelten Sie nicht mehr als in Ausbildung und die Zulage entfällt (AHVV Art. 49bis Abs. 3, FamZV Art. 1).',
+          'Reicht das Geld trotzdem nicht, können Sie ein Stipendium beantragen; der Lehrlingslohn kann dabei im Budget angerechnet werden (Konkordat Art. 18 Abs. 1 Bst. a).',
+          'Bei unteren und mittleren Einkommen verbilligt der Kanton die Krankenkassenprämie: für Kinder um mindestens vier Fünftel, für junge Erwachsene in Ausbildung um mindestens die Hälfte (KVG Art. 65 Abs. 1bis).',
+        ],
+      },
+      {
+        id: 'ablehnung',
+        bild: `<ol class="zeit kern" role="list" aria-label="Wenn der Kanton ablehnt">
+          <li><span class="jahr">Entscheid lesen</span><span class="was">warum abgelehnt: Einkommen, Ausbildung, Frist?</span></li>
+          <li><span class="jahr">Frist prüfen</span><span class="was">oft am Ende des Entscheids; steht dort nichts, sofort die Stipendienstelle fragen</span></li>
+          <li><span class="jahr">Weitere Hilfe</span><span class="was">private Stiftungen und Fonds; zuletzt die Sozialhilfe</span></li>
+        </ol>`,
+        kurzAbsatz: 0,
+        wege: ['sozialhilfe'],
+        titel: 'Wenn der Kanton ablehnt',
+        absaetze: [
+          'Lesen Sie zuerst, warum der Kanton abgelehnt hat und bis wann Sie sich wehren können. Das ist kantonal geregelt, und die Frist kann kurz sein. Schauen Sie am Ende des Entscheids nach; steht dort nichts, fragen Sie sofort die Stipendienstelle.',
+          'Private Stiftungen und Fonds können ergänzen; viele Stipendienstellen kennen solche Adressen. In der App steht eine Liste mit Verzeichnissen, gratis und kostenpflichtige getrennt.',
+          'Sozialhilfe ergänzt andere Ansprüche wie Stipendien. Reicht das Geld jetzt nicht zum Leben, warten Sie nicht auf den Entscheid über das Stipendium, sondern fragen Sie sofort beim Sozialdienst Ihrer Gemeinde nach. Wie die Sozialhilfe aufgebaut ist, erklärt die Seite zur Sozialhilfe.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        frage: 'Muss ich ein Stipendium zurückzahlen?',
+        antwort:
+          'Ein Stipendium nicht, ein Darlehen schon (Konkordat Art. 12 Abs. 1). Ob Ihr Kanton Ausnahmen kennt, steht in seinem Gesetz; die Stipendienstelle gibt Auskunft.',
+      },
+      {
+        frage: 'Ich bin über dreissig. Bin ich zu alt?',
+        antwort:
+          `Nicht unbedingt. In den Konkordatskantonen darf die Altersgrenze für Stipendien nicht unter ${K.alterslimiteMindestens} Jahren bei Beginn der Ausbildung liegen; für Darlehen legen die Kantone sie frei fest (Konkordat Art. 12 Abs. 2 und 3). In Appenzell Innerrhoden, Nidwalden, Solothurn und Schwyz gilt diese Mindestregel nicht; fragen Sie dort die Stipendienstelle.`,
+      },
+      {
+        frage: 'Zählt das Einkommen meiner Eltern auch, wenn ich ausgezogen bin?',
+        antwort:
+          'In der Regel ja. Der Kanton kann teilweise darauf verzichten, wenn Sie fünfundzwanzig sind, eine erste Ausbildung abgeschlossen und vor der neuen Ausbildung zwei Jahre von Ihrer eigenen Arbeit gelebt haben (Konkordat Art. 19).',
+      },
+      {
+        frage: 'Darf ich nebenher arbeiten?',
+        antwort:
+          'Ja. Ein gewisses Einkommen ist ohne Kürzung möglich. Wegen eines Nebenverdienstes gekürzt werden kann, wenn Stipendium und übrige Einnahmen die anerkannten Kosten übersteigen; einen kleinen eigenen Beitrag darf der Kanton ohnehin anrechnen (Konkordat Art. 18 Abs. 1 Bst. a und Abs. 3).',
+      },
+      {
+        frage: 'Ich habe die Ausbildung gewechselt. Was nun?',
+        antwort:
+          'Ein einmaliger Wechsel kostet den Anspruch nicht. Wie lange Sie weiter Stipendien erhalten, richtet sich nach der neuen Ausbildung; der Kanton kann die Zeit der ersten abziehen (Konkordat Art. 13 Abs. 2).',
+      },
+      {
+        frage: 'Gibt es Stipendien für eine Ausbildung im Ausland?',
+        antwort:
+          'Das ist möglich. Vorausgesetzt ist, dass Sie die Aufnahmebedingungen für eine gleichwertige Ausbildung in der Schweiz grundsätzlich auch erfüllen würden (Konkordat Art. 14 Abs. 2).',
+      },
+    ],
+    quellen: ['edkKonkordat', 'edkStipendien', 'edkKurzinfo', 'fedlexFamzg', 'fedlexFamzv', 'fedlexAhvvArt49bis', 'fedlexKvgArt65'],
     hintergrund: ['kantonsatlas', 'kantone-im-vergleich'],
   },
 
@@ -1342,6 +1681,8 @@ export const SEITEN = [
       },
       {
         id: 'mehr',
+        // Knopf je Teil (06.12.2026, Stebler Studios im Durchgang der Vorschlagsliste): Angehörige pflegen.
+        app: { ansicht: 'pflege', text: 'Angehörige pflegen' },
         bild: `<div class="kern">
           <p class="unter" id="zusatz">Was im Alter dazukommen kann:</p>
           <ul class="chips" role="list" aria-labelledby="zusatz">
@@ -2042,6 +2383,181 @@ export const SEITEN = [
     ],
     quellen: ['merkblattMutterschaft', 'merkblattAndererElternteil', 'merkblattAdoption', 'merkblattFamilienzulagen'],
     hintergrund: ['kantonsatlas'],
+  },
+
+  // ─── Mieten ───────────────────────────────────────────────────────────────
+  // Konzept docs/entscheide/erklaerseite-mieten-2026-12.md (Fach-, Rechts- und Link-Prüfung 06.12.2026),
+  // Entscheide und Bau-Ja Stebler Studios 06./07.12.2026. Kapitel Wohnen & Leben, «Zum Verstehen».
+  // Spiegelt die App-Seiten `wohnunggekuendigt`, `mietesteigt` und `mietzins`.
+  //
+  // Belegt an den fachgeprüften App-Texten `wohnungGekuendigt.*` (24.09. und 23.11.2026), `mieteSteigt.*`
+  // (Fassung 3, 23.11.2026), `schlichtungMiete.*` und `mietzins.*` mit src/data/mietzinsbeitraege.js.
+  // Neu gegenüber der App, darum besonders zu prüfen: OR Art. 253–273c als Fundstelle, OR Art. 266a Abs. 2
+  // (zu kurz bemessene Kündigung), ZPO Art. 33 (Ort der Wohnung), BGE 140 III 598 (Kündigung bei uneinigen
+  // Mitmietenden), BGE 143 III 15 E. 4.1 (Empfang «en règle générale le lendemain»), der Vergleich mit der
+  // Prämienverbilligung in «Mietbeiträge».
+  //
+  // Eigener Vorbehalt statt des Bundes-Vorbehalts (Rechtsprüfung 06.12.2026): das Mietrecht ist Privatrecht,
+  // es gibt keine «Verfügung», und eine verpasste Frist lässt sich meist nicht nachholen.
+  // Abgrenzung zu «Umziehen» (Entscheid Stebler Studios 07.12.2026, zwei Seiten): selbst kündigen,
+  // Wohnungsabgabe und Kaution stehen dort; hier nur ein Satz.
+  {
+    pfad: 'mieten',
+    titel: 'Mieten: Kündigung, Mieterhöhung und Mietbeiträge',
+    beschreibung:
+      'Was bei einer Kündigung oder Mieterhöhung gilt, warum die Frist von 30 Tagen zählt und wo es Hilfe an die Miete gibt. Eine Einordnung ohne Beträge.',
+    brotkrume: 'Mieten',
+    vorspann:
+      'Das Mietrecht steht im Obligationenrecht (OR Art. 253–273c). Es ist Bundesrecht und gilt in der ganzen Schweiz; die Formulare und einzelne Abläufe bestimmt der Kanton. Es schützt Mieterinnen und Mieter vor missbräuchlichen Mietzinsen und Kündigungen. Wer eine Kündigung oder eine Erhöhung prüfen lassen will, wendet sich an die Schlichtungsbehörde, und zwar in der Regel innert 30 Tagen. Mietbeiträge dagegen sind Sache der Kantone und Gemeinden und gibt es nur an einzelnen Orten.',
+    kurzhinweis:
+      'Orientierung, keine Rechts- oder Finanzberatung — massgebend ist die zuständige Stelle. Diese Seite nennt keine Beträge. Die Fristen im Mietrecht sind streng: Im Zweifel fragen Sie vor Ablauf der Frist die Schlichtungsbehörde.',
+    vorbehalt:
+      'Diese Seite ist eine <strong>Orientierungshilfe auf Basis öffentlicher Informationen — keine Rechts- oder Finanzberatung</strong>; Maloja Plana prüft keinen Einzelfall. Sie nennt bewusst keine Beträge und keinen Referenzzinssatz: die ändern regelmässig. Fristen nennt sie, wo das Gesetz sie festlegt. Diese Fristen sind streng, eine verpasste Frist lässt sich in der Regel nicht nachholen. Im Zweifel fragen Sie vor Ablauf der Frist die Schlichtungsbehörde; sie berät in Mietsachen. Massgebend sind das Gesetz, die Schlichtungsbehörde und das Gericht, bei den Mietbeiträgen die Auskunft der zuständigen Stelle von Kanton oder Gemeinde.',
+    schichten: true,
+    abschnitte: [
+      {
+        id: 'frist',
+        bild: `<ol class="zeit kern" role="list" aria-label="Der Weg nach einem Brief der Vermieterschaft">
+          <li><span class="jahr">Brief</span><span class="was">Kündigung oder Erhöhung kommt an, oft als Einschreiben</span></li>
+          <li><span class="jahr">30 Tage</span><span class="was">Zeit, um bei der Schlichtungsbehörde anzufechten</span></li>
+          <li><span class="jahr">Verhandlung</span><span class="was">Einigung, Vorschlag der Behörde oder Weg ans Gericht</span></li>
+        </ol>`,
+        kurzAbsatz: 0,
+        app: [{ ansicht: 'wohnunggekuendigt', text: 'Frist ausrechnen: Wohnung gekündigt' }, { ansicht: 'mietesteigt', text: 'Frist ausrechnen: Die Miete steigt' }],
+        titel: 'Die eine Frist: in der Regel 30 Tage ab Empfang',
+        absaetze: [
+          'Wer eine Kündigung oder eine Mieterhöhung anfechten will, reicht das Begehren in der Regel innert 30 Tagen nach Empfang bei der Schlichtungsbehörde ein. Sie müssen dafür noch nicht wissen, ob Sie im Recht sind: Die Frist zu wahren genügt für den Anfang. Eine verpasste Frist lässt sich in der Regel nicht nachholen.',
+          'Bei einer Kündigung gilt die Frist für die Anfechtung und für das Begehren um Erstreckung, also um mehr Zeit für den Auszug (OR Art. 273 Abs. 1 und Abs. 2 Bst. a). Bei einem befristeten Vertrag verlangt man die Erstreckung spätestens 60 Tage vor Ablauf der Vertragsdauer (OR Art. 273 Abs. 2 Bst. b).',
+          'Bei einer Erhöhung gelten die 30 Tage für die Anfechtung, ebenso wenn die Vermieterschaft neue Nebenkosten einführt oder bisherige Leistungen vermindert oder streicht (OR Art. 270b).',
+          'Wann ein Brief als empfangen gilt, ist nicht immer derselbe Tag. Eine Kündigung per Einschreiben gilt nach dem Bundesgericht in der Regel am Tag nach der Abholungseinladung als empfangen, auch während der Ferien (BGE 143 III 15). Bei einer Erhöhung kann die Frist bei einem Einschreiben einige Tage später enden (BGE 137 III 208, 140 III 244). Vorsichtig ist, ab dem Tag zu zählen, an dem der Brief oder die Abholungseinladung im Briefkasten lag.',
+        ],
+      },
+      {
+        id: 'form',
+        bild: `<div class="kern">
+          <p class="unter" id="form-chips">Was die Vermieterschaft einhalten muss:</p>
+          <ul class="chips" role="list" aria-labelledby="form-chips">
+            <li>schriftlich</li><li>Formular des Kantons, ausser bei der Staffelmiete</li><li>bei der Familienwohnung: an beide separat</li><li>bei der Erhöhung: mit Begründung</li>
+          </ul>
+        </div>`,
+        kurzAbsatz: 2,
+        titel: 'Die Form ist streng — die Frist gilt trotzdem',
+        absaetze: [
+          'Eine Kündigung durch die Vermieterschaft muss schriftlich und mit einem vom Kanton genehmigten Formular kommen. Ist die Wohnung die Familienwohnung, muss sie beiden Ehe- oder eingetragenen Partnern separat zugestellt werden. Fehlt eines davon, ist die Kündigung nichtig (OR Art. 266l, 266n, 266o).',
+          'Eine Erhöhung muss auf dem Formular und mit Begründung kommen. Nichtig ist sie, wenn das Formular oder die Begründung fehlt oder wenn die Vermieterschaft im selben Zug mit der Kündigung droht oder kündigt (OR Art. 269d Abs. 2). Sie muss mindestens zehn Tage vor Beginn der Kündigungsfrist mitgeteilt werden (OR Art. 269d Abs. 1); kommt sie zu spät, gilt sie erst auf den nächsten Termin (BGE 107 II 189). Bei einer Staffelmiete genügt die schriftliche Form (OR Art. 269d Abs. 5).',
+          'Ob eine Kündigung oder eine Erhöhung nichtig ist, klärt die Schlichtungsbehörde. Die 30 Tage gelten trotzdem: Wer sich auf einen Formfehler verlässt und nichts unternimmt, riskiert, die Frist zu verpassen.',
+          'Wer eine Erhöhung für falsch hält, kann sie anfechten. Einfach weniger zu zahlen, kann zu einem Rückstand führen, und wer mit Mietzinsen oder Nebenkosten im Rückstand ist, kann gemahnt und gekündigt werden (OR Art. 257d).',
+        ],
+      },
+      {
+        id: 'kuendigung',
+        bild: `<ul class="irrtum" role="list">
+          <li><span class="falsch"><span class="sr-only">Irrtum: </span>Eine Kündigung ohne Begründung gilt nicht.</span><span class="richtig"><span class="sr-only">Richtig: </span>Begründen muss die Vermieterschaft auf Verlangen. Anfechtbar ist eine Kündigung, die gegen Treu und Glauben verstösst.</span></li>
+          <li><span class="falsch"><span class="sr-only">Irrtum: </span>Nach einer Kündigung muss man sofort ausziehen.</span><span class="richtig"><span class="sr-only">Richtig: </span>Es gilt der Kündigungstermin, und eine Erstreckung kann mehr Zeit geben.</span></li>
+        </ul>`,
+        kurzAbsatz: 0,
+        app: { ansicht: 'wohnunggekuendigt', text: 'Zum Ablauf «Wohnung gekündigt»' },
+        titel: 'Wann eine Kündigung anfechtbar ist — und mehr Zeit zum Auszug',
+        absaetze: [
+          'Eine Kündigung ist anfechtbar, wenn sie gegen Treu und Glauben verstösst; auf Verlangen muss sie begründet werden (OR Art. 271). Das Gesetz nennt Beispiele, etwa eine Kündigung, weil Sie nach Treu und Glauben Ansprüche aus dem Mietverhältnis geltend machen, oder während eines Schlichtungs- oder Gerichtsverfahrens zum Mietverhältnis (OR Art. 271a).',
+          'Bis drei Jahre nach einem solchen Verfahren ist eine Kündigung ebenfalls anfechtbar, wenn die Vermieterseite zu einem erheblichen Teil unterlag, ihre Forderung zurückzog oder erheblich einschränkte, auf das Gericht verzichtete oder sich mit Ihnen einigte. Diese Sperren gelten unter anderem nicht bei dringendem Eigenbedarf oder Zahlungsrückstand (OR Art. 271a Abs. 3).',
+          'Bedeutet die Kündigung für Sie oder Ihre Familie eine Härte, die sich durch die Interessen der Vermieterschaft nicht rechtfertigen lässt, können Sie eine Erstreckung verlangen, also mehr Zeit bis zum Auszug (OR Art. 272, 272b). Ausgeschlossen ist sie unter anderem nach einer Kündigung wegen Zahlungsrückstand, schwerer Pflichtverletzung oder Konkurs der Mieterin oder des Mieters (OR Art. 272a).',
+        ],
+      },
+      {
+        id: 'erhoehung',
+        bild: `<ol class="zeit kern" role="list" aria-label="Referenzzinssatz und Miete">
+          <li><span class="jahr">Satz steigt</span><span class="was">eine Erhöhung kann begründet sein, mit Obergrenze</span></li>
+          <li><span class="jahr">Satz sinkt</span><span class="was">Sie können eine Senkung verlangen, schriftlich</span></li>
+        </ol>`,
+        kurzAbsatz: 0,
+        app: { ansicht: 'mietesteigt', text: 'Zum Ablauf «Die Miete steigt»' },
+        titel: 'Wann eine Mieterhöhung missbräuchlich ist — und wann man eine Senkung verlangen kann',
+        absaetze: [
+          'Missbräuchlich ist ein Mietzins, der der Vermieterschaft einen übersetzten Ertrag bringt oder auf einem offensichtlich übersetzten Kaufpreis beruht (OR Art. 269). Nicht missbräuchlich ist er in der Regel, wenn er etwa im Rahmen der orts- oder quartierüblichen Mieten liegt, durch gestiegene Kosten oder Mehrleistungen begründet ist oder nur die Teuerung ausgleicht (OR Art. 269a).',
+          'Zwei häufige Gründe haben Obergrenzen: die Änderung des Referenzzinssatzes und die Teuerung (VMWG Art. 13, 16). Den aktuellen Referenzzinssatz gibt der Bund vierteljährlich bekannt (VMWG Art. 12a); er steht beim Bundesamt für Wohnungswesen. Wir nennen ihn hier nicht, weil er sich ändert.',
+          'Sinken die Kosten wesentlich, etwa weil der Referenzzinssatz sinkt, können Sie eine Senkung auf den nächsten Kündigungstermin verlangen. Das Begehren geht zuerst schriftlich an die Vermieterschaft; sie hat 30 Tage für eine Antwort. Lehnt sie ab, senkt sie nur teilweise oder antwortet sie nicht, können Sie innert 30 Tagen die Schlichtungsbehörde anrufen (OR Art. 270a).',
+          'Bei einer Staffelmiete steht im Vertrag, um welchen Betrag die Miete wann steigt; anfechten lässt sich dann nur der Mietzins beim Einzug. Bei einer Indexmiete folgt die Miete dem Landesindex der Konsumentenpreise (OR Art. 269b, 269c, 270c, 270d). Auch den Mietzins beim Einzug kann man innert 30 Tagen nach Übernahme anfechten, aber nur in zwei Fällen: bei einer persönlichen oder familiären Notlage oder Wohnungsnot am Ort, oder wenn er gegenüber der Vormiete erheblich gestiegen ist (OR Art. 270 Abs. 1).',
+          'Nebenkosten schulden Sie nur, wenn sie im Vertrag besonders vereinbart sind; abgerechnet werden die tatsächlichen Aufwendungen, und Sie dürfen die Belege einsehen (OR Art. 257a, 257b). Bei Akontozahlungen kommt mindestens einmal im Jahr eine Abrechnung (VMWG Art. 4). Wer eine Abrechnung bestreitet, tut das am besten schriftlich und zahlt die unbestrittenen Beträge.',
+          'Nicht für jede Wohnung gelten die Regeln zur Höhe der Miete: ausgenommen sind «luxuriöse Wohnungen und Einfamilienhäuser mit sechs oder mehr Wohnräumen (ohne Anrechnung der Küche)» sowie Wohnungen, die von der öffentlichen Hand gefördert sind und deren Mietzinse eine Behörde kontrolliert (OR Art. 253b, VMWG Art. 2). Kündigungsschutz und Erstreckung gelten auch dort.',
+        ],
+      },
+      {
+        id: 'schlichtung',
+        bild: `<ol class="zeit kern" role="list" aria-label="Das Verfahren bei der Schlichtungsbehörde">
+          <li><span class="jahr">Gesuch</span><span class="was">unterschrieben auf Papier oder mündlich, nicht per gewöhnlicher E-Mail</span></li>
+          <li><span class="jahr">Verhandlung</span><span class="was">persönlich erscheinen</span></li>
+          <li><span class="jahr">Danach</span><span class="was">Einigung, Vorschlag der Behörde (20 Tage) oder Klagebewilligung (30 Tage)</span></li>
+        </ol>`,
+        kurzAbsatz: 0,
+        titel: 'Die Schlichtungsbehörde: ohne Gerichtskosten, mit Fristen danach',
+        absaetze: [
+          'Zuständig ist die Schlichtungsbehörde am Ort der Wohnung (ZPO Art. 33); sie steht auf dem Formular. Sie ist mit Vertretungen beider Seiten besetzt und in Mietsachen auch Rechtsberatungsstelle (ZPO Art. 200, 201). Im Schlichtungsverfahren werden bei Wohnungsmieten keine Gerichtskosten erhoben; eine eigene Anwältin oder einen eigenen Anwalt zahlen Sie aber selbst (ZPO Art. 113).',
+          'Reichen Sie das Gesuch unterschrieben auf Papier ein, elektronisch nur mit qualifizierter elektronischer Signatur, oder geben Sie es mündlich zu Protokoll; eine gewöhnliche E-Mail genügt nicht (ZPO Art. 130, 202). Erscheinen Sie zur Verhandlung: Wer das Gesuch gestellt hat und nicht kommt, dessen Gesuch gilt als zurückgezogen (ZPO Art. 206).',
+          'Die Behörde kann einen Entscheidvorschlag machen. Er gilt, wenn ihn niemand innert 20 Tagen ablehnt. Wer ihn ablehnt, erhält die Klagebewilligung und muss innert 30 Tagen ans Gericht, sonst gilt der Vorschlag doch, auch bei einer Erhöhung (ZPO Art. 210, 211).',
+          'Kommt keine Einigung zustande und macht die Behörde keinen Vorschlag, erhält bei einer Erhöhung die Vermieterschaft die Klagebewilligung, sonst die Partei, die das Gesuch gestellt hat. Wer sie erhält und an der Sache festhalten will, klagt innert 30 Tagen beim Gericht (ZPO Art. 209). Vor Gericht können Kosten entstehen; fragen Sie vorher nach (ZPO Art. 95, 106, 114).',
+          'Während des Verfahrens gilt der bisherige Mietvertrag unverändert weiter (OR Art. 270e).',
+        ],
+      },
+      {
+        id: 'mietbeitraege',
+        bild: `<div class="kern">
+          <p class="unter" id="beitraege-chips">In Maloja erfasst sind kantonale Programme in:</p>
+          <ul class="chips" role="list" aria-labelledby="beitraege-chips">
+            <li>Basel-Stadt</li><li>Basel-Landschaft, nur mit Kindern</li><li>Genf, für bestimmte Wohnungen</li><li>Zug, für geförderte Wohnungen</li>
+          </ul>
+          <p class="unter">Anderswo bei der Gemeinde oder beim Kanton nachfragen: Gemeinden können eigene Programme haben.</p>
+        </div>`,
+        kurzAbsatz: 0,
+        app: { ansicht: 'mietzins', text: 'Mietbeiträge für Ihren Kanton prüfen' },
+        wege: ['sozialhilfe', 'ergaenzungsleistungen'],
+        titel: 'Wenn die Miete zu schwer wird: Mietbeiträge',
+        absaetze: [
+          'Mietbeiträge regeln Kantone und Gemeinden selbst. Anders als bei der Prämienverbilligung schreibt das Bundesrecht sie nicht allen Kantonen vor; es gibt sie nur in einzelnen Kantonen und Gemeinden.',
+          'In Maloja Plana erfasst sind vier kantonale Programme: Basel-Stadt, Basel-Landschaft (nur für Haushalte mit Kindern), Genf (nur für bestimmte, vom Kanton anerkannte Wohnungen) und Zug (nur für Wohnungen, die nach dem kantonalen Wohnraumförderungsgesetz gefördert sind). Fehlt Ihr Kanton in dieser Liste, heisst das nicht, dass es nichts gibt: Fragen Sie bei der Gemeinde oder beim Kanton nach. Ob Sie etwas erhalten, entscheidet immer die zuständige Stelle.',
+          'Reicht das Geld trotzdem nicht, berät der Sozialdienst der Gemeinde. Wer eine Rente der AHV oder IV bezieht und zu Hause lebt, dem rechnen die Ergänzungsleistungen die Miete samt Nebenkosten bis zu einem Höchstbetrag an (ELG Art. 10).',
+        ],
+      },
+    ],
+    faq: [
+      {
+        frage: 'Darf ich weniger zahlen, wenn ich die Erhöhung für falsch halte?',
+        antwort:
+          'Ohne Anfechtung gilt die Erhöhung ab dem Termin, und wer weniger zahlt, gerät in Rückstand (OR Art. 257d). Wer innert 30 Tagen anficht, zahlt während des Verfahrens die bisherige Miete weiter (OR Art. 270e). Die Differenz zur Seite zu legen ist vorsichtig, falls die Erhöhung bestätigt wird.',
+      },
+      {
+        frage: 'Muss ich nach einer Kündigung sofort ausziehen?',
+        antwort:
+          'In der Regel nicht: Das Mietverhältnis endet auf den Termin, auf den gekündigt wurde; eine zu kurz bemessene Kündigung gilt auf den nächsten Termin (OR Art. 266a Abs. 2). Mit einer Erstreckung kann es länger werden (OR Art. 272). Nach einer Kündigung wegen Zahlungsrückstand ist die Frist kurz, und eine Erstreckung ist ausgeschlossen (OR Art. 257d Abs. 2, 272a).',
+      },
+      {
+        frage: 'Was kostet das Verfahren bei der Schlichtungsbehörde?',
+        antwort:
+          'Bei Wohnungsmieten werden im Schlichtungsverfahren keine Gerichtskosten erhoben. Eine eigene Anwältin oder einen eigenen Anwalt zahlen Sie selbst (ZPO Art. 113). Vor Gericht können Kosten entstehen.',
+      },
+      {
+        frage: 'Wir stehen zu zweit im Mietvertrag. Was gilt?',
+        antwort:
+          'Eine Erhöhung fechten Sie gemeinsam an, und alle unterschreiben; ficht nur eine Person an, kann die Erhöhung trotzdem gültig werden (BGE 136 III 431). Eine Kündigung darf eine Person auch allein anfechten, wenn sie die übrigen Mitmietenden mit ins Verfahren nimmt (BGE 140 III 598).',
+      },
+      {
+        frage: 'Ich will selbst kündigen. Was gilt?',
+        antwort:
+          'Bei Wohnungen gilt schriftlich eine Frist von drei Monaten auf einen ortsüblichen Termin, sofern der Vertrag keine längere Frist oder keinen anderen Termin vorsieht; bei der Familienwohnung braucht es die ausdrückliche Zustimmung der Ehe- oder eingetragenen Partnerin oder des Partners (OR Art. 266a, 266c, 266l, 266m). Wohnungsabgabe und Kaution gehören zum Umzug.',
+      },
+      {
+        frage: 'Gilt das auch für mein Einfamilienhaus?',
+        antwort:
+          'Die Ausnahme für luxuriöse Wohnungen und grosse Einfamilienhäuser betrifft nur die Höhe der Miete (OR Art. 253b, VMWG Art. 2). Kündigungsschutz und Erstreckung gelten auch dort. Im Zweifel wahren Sie die 30 Tage und fragen bei der Schlichtungsbehörde nach.',
+      },
+      {
+        frage: 'Wer hilft mir?',
+        antwort:
+          'Die Schlichtungsbehörde berät in Mietsachen (ZPO Art. 201). Der Mieterinnen- und Mieterverband ist ein Interessenverband der Mietenden; er berät, teils nur Mitglieder. Bei Geldsorgen berät der Sozialdienst der Gemeinde.',
+      },
+    ],
+    quellen: ['fedlexOrMiete', 'fedlexVmwg', 'fedlexZpo', 'bwoReferenzzins', 'bwoSchlichtung', 'bwoKantone'],
+    hintergrund: ['kantonsatlas', 'kantone-im-vergleich'],
   },
 ];
 

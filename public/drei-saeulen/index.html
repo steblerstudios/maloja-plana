@@ -241,6 +241,10 @@
     a.weg{ display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 16px; border:1px solid var(--rand);
            border-radius:10px; background:var(--flaeche); text-decoration:none; font-size:15px; color:var(--text) }
     a.weg:hover{ border-color:var(--heidel) } a.weg span{ color:var(--heidel-text) }
+    /* Knopf je Teil in die App (06.12.2026): Rand in Sand wie «Beispiel ansehen», die Schrift bleibt ruhig.
+       Der Rand ist nur Zierde; was es ist, sagt «In der App» (leise #575B61 / #A8A5A0, je über 4.5:1). */
+    a.weg-app{ border-color:var(--sand) } a.weg-app:hover{ border-color:var(--sand-tief) }
+    a.weg-app .weg-wo{ color:var(--leise); font-size:13px }
     .kern{ background:var(--flaeche); border:1px solid var(--rand); border-radius:16px; padding:16px 18px }
     .kern .paar{ display:flex; flex-wrap:wrap; gap:8px 40px } .kern .paar p{ margin:0; font-size:15px }
     .kern .zahl{ display:block; font-family:'Hanken Grotesk','Lexend',sans-serif; font-size:44px; font-weight:700; line-height:1.1; color:var(--heidel-text); margin:0 }
@@ -260,6 +264,8 @@
     .formel .glied strong{ display:block; font-family:'Hanken Grotesk','Lexend',sans-serif; color:var(--heidel-text) }
     .formel .op{ font-size:20px; color:var(--leise) }
     .irrtum{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin:0; padding:0; list-style:none }
+    .zwei{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin:0; padding:0; list-style:none }
+    .zwei li{ background:var(--flaeche); border:1px solid var(--rand); border-radius:16px; padding:14px 16px }
     .irrtum li{ background:var(--flaeche); border:1px solid var(--rand); border-radius:16px; padding:14px 16px }
     .irrtum .falsch{ display:block; color:var(--leise); text-decoration:line-through; text-decoration-thickness:1.5px }
     .irrtum .richtig{ display:block; margin-top:6px; font-weight:600 }
@@ -423,10 +429,12 @@
           <li><a href="/steuern/">Steuern</a></li>
           <li><a href="/ergaenzungsleistungen/">Ergänzungsleistungen</a></li>
           <li><a href="/arbeitslosigkeit/">Arbeitslosigkeit</a></li>
+          <li><a href="/stipendien/">Stipendien</a></li>
           <li><a href="/ahv-pensionierung/">AHV und Pensionierung</a></li>
           <li><a href="/krank-oder-verunfallt/">Krank oder verunfallt</a></li>
           <li><a href="/schulden/">Schulden und Betreibung</a></li>
           <li><a href="/familie/">Kinder und Geld</a></li>
+          <li><a href="/mieten/">Mieten</a></li>
           <li><a href="/kantonsatlas/">Kantonsatlas: die 26 Kantone auf der Karte</a></li>
           <li><a href="/rechtliches/">Impressum, Datenschutz und Haftungsausschluss</a></li>
       </ul>

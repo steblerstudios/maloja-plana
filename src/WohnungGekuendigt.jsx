@@ -1,6 +1,7 @@
 import React from 'react';
 import { AblaufContainer, AblaufStep, AblaufLink, EreignisFrist, AblaufFooter, ablaufStyles, AblaufWarnung } from './AblaufSchale.jsx';
 import { plusTage } from './utils/fristen.js';
+import { ErklaerseiteLink, VerstehenImWerkzeug } from './components/ErklaerseiteLink.jsx';
 
 // Wohnung gekündigt (durch die Vermieterschaft) — geführter Ablauf, gebaut 24.09.2026
 // auf Wunsch von Stebler Studios («neue Abläufe: ja unbedingt»). Anti-Panik-Ton wie «Betreibung»:
@@ -12,7 +13,7 @@ import { plusTage } from './utils/fristen.js';
 // 137 III 208): bei einem Einschreiben zählt die Abholungseinladung, nicht der Tag
 // der Abholung — darum fragt das Feld nach genau diesem Tag. Nie später als das Gesetz.
 
-export const WohnungGekuendigt = ({ palette, t, onNavigate }) => {
+export const WohnungGekuendigt = ({ palette, t, onNavigate, data }) => {
   const s = ablaufStyles(palette);
   const absatz = (key) => React.createElement('p', { style: { ...s.stepText, marginTop: '8px' } }, t(key));
   return React.createElement(AblaufContainer, {
@@ -28,7 +29,9 @@ export const WohnungGekuendigt = ({ palette, t, onNavigate }) => {
         art: 'frist', buttonKey: 'wohnungGekuendigt.step1Button', doneKey: 'wohnungGekuendigt.step1Done', calendarKey: 'wohnungGekuendigt.step1CalendarLink',
         reminderTitle: t('wohnungGekuendigt.reminderTitle'), category: 'admin',
       }),
-      React.createElement('p', { style: { ...s.stepText, marginTop: '8px' } }, t('wohnungGekuendigt.step1Befristet'))
+      React.createElement('p', { style: { ...s.stepText, marginTop: '8px' } }, t('wohnungGekuendigt.step1Befristet')),
+      // Erklärseite Mieten (07.12.2026): Rückweg zur Seite, wie im Ablauf Pensionierung.
+      React.createElement(ErklaerseiteLink, { palette, t, view: 'wohnunggekuendigt' })
     ),
     React.createElement(AblaufStep, { palette, title: t('wohnungGekuendigt.step2Title') },
       React.createElement('p', { style: s.stepText }, t('wohnungGekuendigt.step2Text')),
@@ -58,6 +61,8 @@ export const WohnungGekuendigt = ({ palette, t, onNavigate }) => {
       onNavigate && React.createElement(AblaufLink, { palette, label: t('wohnungGekuendigt.step5LinkUmzug'), onClick: () => onNavigate('umzug') }),
       onNavigate && React.createElement(AblaufLink, { palette, label: t('wohnungGekuendigt.step5LinkMietzins'), onClick: () => onNavigate('mietzins') }),
       onNavigate && React.createElement(AblaufLink, { palette, label: t('wohnungGekuendigt.step5LinkSozialhilfe'), onClick: () => onNavigate('sozialhilfe') }),
+      // Wie knapp Wohnungen im Kanton sind (Entscheid Stebler Studios 06.12.2026): bis dahin führte kein Weg aus der App zur Karte.
+      React.createElement(VerstehenImWerkzeug, { palette, t, karte: 'leer', kanton: data?.basis?.canton || '' }),
       React.createElement('p', { style: { ...s.stepText, marginTop: '8px' } }, t('wohnungGekuendigt.abgrenzung'))
     ),
     React.createElement(AblaufFooter, { palette, t, quelle: t('wohnungGekuendigt.quelle'), notes: [t('wohnungGekuendigt.footerNote'), t('trust.localOnly')] })

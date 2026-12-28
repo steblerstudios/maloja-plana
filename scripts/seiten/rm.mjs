@@ -460,6 +460,102 @@ export const SEITEN = [
     quellen: ['arbeitSwiss', 'fedlexAvig', 'fedlexAviv'],
   },
 
+  // ─── Stipendis (10.12.2026) ───────────────────────────────────────────────
+  // TODO(rm): provisorisch, von Claude übersetzt, ungeprüft — Gegenlese durch Muttersprachlerin (Januar 2027).
+  // Stipendium = stipendi · Darlehen = emprest · Konkordat = concordat · Ausbildungszulage = supplement da
+  // scolaziun. Senza imports en francs: quels stattan mo en l’original tudestg (`zahlen`).
+  {
+    pfad: 'stipendien',
+    titel: 'Stipendis: daners per la scolaziun',
+    karteTitel: 'En l’app mussan duas dumondas, sch’ina dumonda po valair la paina.',
+    beschreibung:
+      'Tgi che po survegnir in stipendi, tge chantun ch’è cumpetent e tge che distingua stipendi ed emprest. Cun las reglas minimalas communablas dals chantuns.',
+    brotkrume: 'Stipendis',
+    vorspann:
+      'Sche ils daners da la famiglia na tanschan betg per ina scolaziun, gidan ils chantuns cun contribuziuns da scolaziun: cun <strong>stipendis</strong> che na ston betg vegnir restituids e cun <strong>emprests</strong> che ston vegnir restituids. Mintga chantun ha sia atgna lescha. Ventgadus chantuns èn sa cunvegnids en in concordat da la Conferenza dals directurs chantunals da l’educaziun publica (EDK) davart reglas minimalas communablas; <strong>Appenzell Dadens, Sutsilvania, Soloturn e Sviz</strong> na fan betg part. Las reglas da questa pagina valan perquai per ils chantuns dal concordat; tenor la EDK applitgan er ils auters bleras da quellas.',
+    abschnitte: [
+      {
+        titel: 'Tgi che po survegnir in stipendi',
+        absaetze: [
+          'Stipendis vegnan concedids, sche ils meds da la persuna en scolaziun, da ses geniturs e d’autras persunas ch’èn obligadas da lescha da contribuir na tanschan betg (art. 3 dal concordat). Ina dumonda pon far Svizras e Svizzers cun domicil en Svizra, persunas estras cun permissiun da domicil (C), fugitivs e persunas senza naziunalitad renconuschids cun domicil en Svizra sco er burgais da la UE e da l’AELS, uschenavant ch’els èn parificads tenor las cunvegnas cun la UE e l’AELS. Er Svizras e Svizzers, dals quals ils geniturs vivan a l’exteriur, pon sut tschertas cundiziuns far ina dumonda per ina scolaziun en Svizra. Cun ina permissiun da dimora (B) pudais Vus far ina dumonda pir, sche Vus avais dapi tschintg onns il dretg da star en Svizra (art. 5 al. 1 dal concordat).',
+          'Tgi ch’è en Svizra mo per la scolaziun na survegn nagin stipendi chantunal (art. 5 al. 2 dal concordat).',
+        ],
+      },
+      {
+        titel: 'Tge chantun ch’è cumpetent',
+        absaetze: [
+          'La dumonda va al chantun dal <strong>domicil decisiv per ils stipendis</strong> (art. 5 al. 3 dal concordat). Per regla è quai il chantun nua che ils geniturs abitan, betg il chantun nua che Vus studegiais (art. 6 al. 1 lit. a dal concordat).',
+          'Sche Vus avais, suenter ina emprima scolaziun che qualifitgescha per ina professiun, abità almain dus onns en in chantun ed avais vivì da Vossa atgna lavur, è quest chantun cumpetent (art. 6 al. 1 lit. d dal concordat). Quatter onns d’independenza finanziala tras atgna lavur valan sco ina emprima scolaziun terminada; sco lavur quintan er l’agen manaschi da chasada cun uffants u persunas che basegnan tgira, il servetsch militar e civil sco er la dischoccupaziun (art. 7 dal concordat).',
+          'Sche ils geniturs da Svizras e Svizzers abitan a l’exteriur, è il chantun d’origin cumpetent; per fugitivs e persunas senza naziunalitad renconuschids, dals quals ils geniturs abitan a l’exteriur, vala lur agen domicil (art. 6 al. 1 lit. b e c dal concordat). Sche ils geniturs abitan en chantuns differents, decida per regla tgi che ha la tgira parentala u tar tgi che Vus vivais principalmain (art. 6 al. 2 dal concordat). La EDK enumerescha ils posts da stipendis da tut ils chantuns.',
+        ],
+      },
+      {
+        titel: 'Tge scolaziuns che quintan',
+        absaetze: [
+          'Sco regla minimala sustegnan ils chantuns dal concordat l’emprima scolaziun renconuschida dal stgalim secundar II, quai vul dir giarsunadi, gimnasi u scola media spezialisada, e dal stgalim terziar, quai vul dir scola auta u furmaziun professiunala superiura, ultra da quai passarellas e purschidas da punt (art. 8 al. 1, art. 9 ed art. 10 al. 1 dal concordat). Sin il stgalim terziar cuntinuescha il dretg almain fin al bachelor u ad in master che sa basa sin quel; er in studi suenter in diplom da la furmaziun professiunala superiura quinta (art. 8 al. 2 e 3 dal concordat).',
+          'Per ina segunda scolaziun u ina furmaziun supplementara <strong>pon</strong> ils chantuns dar stipendis, ma na ston betg (art. 10 al. 2 dal concordat). In chantun po er sustegnair autras scolaziuns (art. 9 al. 3 dal concordat).',
+          'Stipendis n’èn betg ina recumpensa per bunas notas: premissa è che Vus ademplias las disposiziuns d’admissiun e da promoziun da Vossa scolaziun (art. 11 dal concordat). La direcziun ed il lieu da studi tschernis Vus liberamain; sche la scolaziun tschernida n’è betg la pli bunmartgada, po il chantun reducir la contribuziun en moda adequata (art. 14 al. 1 e 3 dal concordat).',
+        ],
+      },
+      {
+        titel: 'Stipendi u emprest, quant, quant ditg',
+        absaetze: [
+          'In <strong>stipendi</strong> na stuais Vus betg restituir, in <strong>emprest</strong> gea (art. 12 al. 1 dal concordat). Per in studi po ina part da la contribuziun vegnir pajada sco emprest; il stipendi duai dentant far almain dus terzs (art. 15 al. 4 dal concordat).',
+          'Il chantun quinta l’import cun in budget: custs per la scolaziun e per viver, deducì quai che Vus e Voss geniturs pudais contribuir en moda raschunaivla; ina paja da giarsun po vegnir messa en quint (art. 17, art. 18 al. 1 dal concordat). Il concordat fixescha in import maximal il pli bass permess che mintga chantun dal concordat sto pudair conceder, cun in supplement per mintga uffant che la persuna en scolaziun sto mantegnair (art. 15 al. 1 e 2 dal concordat). Quai èn reglas minimalas per la lescha chantunala, betg imports che insatgi survegn automaticamain.',
+          'Stipendis dat quai durant l’entira durada da la scolaziun, per scolaziuns da plirs onns fin dus semesters sur la durada previsa. Tgi che mida ina giada la scolaziun na perda betg il dretg (art. 13 dal concordat). Sche Vus stuais studegiar a temp parzial per motivs socials, famigliars u da sanadad, sa prolunghescha il temp (art. 16 al. 2 dal concordat).',
+        ],
+      },
+      {
+        titel: 'Durant il giarsunadi: paja, supplement, stipendi, premi',
+        absaetze: [
+          'Durant il giarsunadi survegnan ils geniturs empè dal supplement per uffants in <strong>supplement da scolaziun</strong>, fin a la fin da la scolaziun, il pli tard fin a la fin dal mais che Vus cumplenis ventgatschintg onns (art. 3 al. 1 lit. b FamZG). La Confederaziun fixescha l’import minimal (art. 5 al. 2 FamZG), ils chantuns pon prevair dapli (art. 3 al. 2 FamZG); l’atlas dals chantuns mussa l’import da Voss chantun. Sche Vus gudagnais en media per mais dapli che la renta da vegliadetgna mensila cumpleta maximala da l’AVS, na vala Vossa situaziun betg pli sco scolaziun ed il supplement croda davent (art. 49bis al. 3 AHVV, art. 1 FamZV).',
+          'Sch’ils daners na tanschan tuttina betg, pudais Vus dumandar in stipendi; la paja da giarsun po vegnir messa en quint en il budget (art. 18 al. 1 lit. a dal concordat).',
+          'Tar entradas bassas e mesaunas reducescha il chantun il premi da la cassa da malsauns: per uffants almain per quatter tschintgavels, per giuvens creschids en scolaziun almain per la mesadad (art. 65 al. 1bis LAMal).',
+        ],
+      },
+      {
+        titel: 'Sch’il chantun refusa',
+        absaetze: [
+          'Legiai l’emprim pertge ch’il chantun ha refusà e fin cura che Vus pudais As defender. Quai regla il chantun, ed il termin po esser curt. Guardai a la fin da la decisiun; sche là na stat nagut, dumandai immediat il post da stipendis.',
+          'Fundaziuns e fonds privats pon cumplettar; blers posts da stipendis enconuschan talas adressas. En l’app stat ina glista da registers, gratuits e cun custs separads.',
+          'L’agid social cumplettescha auters dretgs sco ils stipendis. Sche ils daners na tanschan ussa betg per viver, na spetgai betg la decisiun davart il stipendi e contactai immediat il servetsch social da Vossa vischnanca. La pagina davart l’agid social declera co ch’el è construì.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        frage: 'Stoss jau restituir in stipendi?',
+        antwort:
+          'In stipendi na, in emprest gea (art. 12 al. 1 dal concordat). Sche Voss chantun enconuscha excepziuns, stat quai en sia lescha; il post da stipendis dat infurmaziun.',
+      },
+      {
+        frage: 'Jau hai dapli che trenta onns. È quai memia tard?',
+        antwort:
+          'Betg necessariamain. En ils chantuns dal concordat na dastga il limit d’etad per stipendis betg esser sut 35 onns al cumenzament da la scolaziun; per emprests fixeschan ils chantuns quel liberamain (art. 12 al. 2 e 3 dal concordat). En Appenzell Dadens, Sutsilvania, Soloturn e Sviz na vala questa regla minimala betg; dumandai là il post da stipendis.',
+      },
+      {
+        frage: 'Quinta l’entrada da mes geniturs er, sche jau n’abit betg pli tar els?',
+        antwort:
+          'Per regla gea. Il chantun po renunziar parzialmain a quai, sche Vus avais ventgatschintg onns, avais terminà ina emprima scolaziun ed avais vivì avant la nova scolaziun dus onns da Vossa atgna lavur (art. 19 dal concordat).',
+      },
+      {
+        frage: 'Dastg jau lavurar sper il studi?',
+        antwort:
+          'Gea. Ina tscherta entrada è pussaivla senza reducziun. Pervia d’in gudogn supplementar po vegnir reducì, sche stipendi ed autras entradas surpassan ils custs renconuschids; ina pitschna contribuziun atgna dastga il chantun en mintga cas metter en quint (art. 18 al. 1 lit. a ed al. 3 dal concordat).',
+      },
+      {
+        frage: 'Jau hai midà la scolaziun. E uss?',
+        antwort:
+          'Ina midada unica na fa betg perder il dretg. Quant ditg che Vus survegnis anc stipendis, sa drizza tenor la nova scolaziun; il chantun po deducir il temp da l’emprima (art. 13 al. 2 dal concordat).',
+      },
+      {
+        frage: 'Datti stipendis per ina scolaziun a l’exteriur?',
+        antwort:
+          'Quai è pussaivel. Premissa è che Vus ademplias per princip er las cundiziuns d’admissiun per ina scolaziun equivalenta en Svizra (art. 14 al. 2 dal concordat).',
+      },
+    ],
+    quellen: ['edkKonkordat', 'edkStipendien', 'edkKurzinfo', 'fedlexFamzg', 'fedlexFamzv', 'fedlexAhvvArt49bis', 'fedlexKvgArt65'],
+  },
   // ─── AVS e pensiun (16.11.2026) ───────────────────────────────────────────
   // 🛑 Mit Sorgfalt gebaut, nicht geprüft. Abkürzungen nach dem Französischen: LAVS = AHVG ·
   // RAVS = AHVV · Cst. = BV · LPP = BVG · OPP 3 = BVV 3 · LACI = AVIG · LPtra = ÜLG.
@@ -954,6 +1050,172 @@ export const SEITEN = [
       },
     ],
     quellen: ['merkblattMutterschaft', 'merkblattAndererElternteil', 'merkblattAdoption', 'merkblattFamilienzulagen'],
+  },
+
+  // ─── Fittanza (27.12.2026) ────────────────────────────────────────────────
+  // 🛑 Mit Sorgfalt gebaut, nicht geprüft. Wortschatz aus `src/i18n/rm.js`: fittanza · tschains da
+  // fittanza · disditga · locatura · custs accessorics · autoritad da conciliaziun · contribuziuns a la fittanza.
+  // OR, VMWG, ZPO und BGE bleiben als deutsche Abkürzungen stehen (kein Vorbild in dieser Datei, so findet
+  // man sie auf Fedlex); ELG = LPC wie auf der PC-Seite. Der deutsche Fachbegriff steht bei der ersten
+  // Nennung in Klammern, wo die rm-Bezeichnung nicht belegt ist.
+  // TODO(rm): provisorisch — Gegenlese (Fittanza, 27.12.2026)
+  {
+    pfad: 'mieten',
+    titel: 'Fittanza: disditga, augment dal tschains e contribuziuns a la fittanza',
+    beschreibung:
+      'Tge che vala tar ina disditga u tar in augment dal tschains da fittanza, pertge ch’il termin da 30 dis quinta e nua ch’i dat agid per la fittanza. In inquadrament senza imports.',
+    brotkrume: 'Fittanza',
+    vorspann:
+      'Il dretg da fittanza stat en il Dretg d’obligaziuns (art. 253–273c OR). El è dretg federal e vala en tut la Svizra; ils formulars e singuls andaments fixescha il chantun. El protegia locatarias e locataris da tschains da fittanza abusivs e da disditgas abusivas. Tgi che vul laschar examinar ina disditga u in augment, sa drizza a l’autoritad da conciliaziun (Schlichtungsbehörde), e quai per regla entaifer 30 dis. Las contribuziuns a la fittanza percunter èn chaussa dals chantuns e da las vischnancas ed existan mo en singuls lieus.',
+    kurzhinweis:
+      'Orientaziun, betg cussegliaziun giuridica u finanziala — decisiv è il post cumpetent. Questa pagina na numna nagins imports. Ils termins en il dretg da fittanza èn rigurus: en cas da dubi dumandai l’autoritad da conciliaziun avant la scadenza dal termin.',
+    vorbehalt:
+      'Questa pagina è in <strong>agid d’orientaziun sin basa d’infurmaziuns publicas — betg ina cussegliaziun giuridica u finanziala</strong>; Maloja Plana n’examinescha nagin cas singul. Ella na numna intenziunadamain nagins imports e nagin tschains da referenza: quels midan regularmain. Termins numna ella là, nua che la lescha als fixescha. Quests termins èn rigurus, in termin manchentà na sa lascha per regla betg recuperar. En cas da dubi dumandai l’autoritad da conciliaziun avant la scadenza dal termin; ella cusseglia en chaussas da fittanza. Decisivs èn la lescha, l’autoritad da conciliaziun e la dretgira, tar las contribuziuns a la fittanza l’infurmaziun dal post cumpetent dal chantun u da la vischnanca.',
+    schichten: true,
+    abschnitte: [
+      {
+        id: 'frist',
+        bild: `<ol class="zeit kern" role="list" aria-label="La via suenter ina brev da la locatura">
+          <li><span class="jahr">Brev</span><span class="was">La disditga u l’augment arriva, savens sco brev recumandada</span></li>
+          <li><span class="jahr">30 dis</span><span class="was">Temp per contestar tar l’autoritad da conciliaziun</span></li>
+          <li><span class="jahr">Tractativa</span><span class="was">Cunvegna, proposta da l’autoritad u via a la dretgira</span></li>
+        </ol>`,
+        kurzAbsatz: 0,
+        app: [{ ansicht: 'wohnunggekuendigt', text: 'Calcular il termin: abitaziun disditga' }, { ansicht: 'mietesteigt', text: 'Calcular il termin: il tschains s’augmenta' }],
+        titel: 'In termin quinta: per regla 30 dis a partir da la retschavida',
+        absaetze: [
+          'Tgi che vul contestar ina disditga u in augment dal tschains da fittanza, inoltrescha la dumonda per regla entaifer 30 dis suenter la retschavida tar l’autoritad da conciliaziun. Vus na stuais per quai anc betg savair, sche Vus avais raschun: observar il termin basta per l’entschatta. In termin manchentà na sa lascha per regla betg recuperar.',
+          'Tar ina disditga vala il termin per la contestaziun e per la dumonda da prolungaziun (Erstreckung), pia da dapli temp per bandunar l’abitaziun (art. 273 al. 1 ed al. 2 lit. a OR). Tar in contract limità pretenda ins la prolungaziun il pli tard 60 dis avant la scadenza da la durada dal contract (art. 273 al. 2 lit. b OR).',
+          'Tar in augment valan ils 30 dis per la contestaziun, medemamain sche la locatura introducescha novs custs accessorics u reducescha u stritga prestaziuns d’enfin ussa (art. 270b OR).',
+          'Cura ch’ina brev vala sco retschavida, n’è betg adina il medem di. Ina disditga per brev recumandada vala tenor il Tribunal federal per regla sco retschavida il di suenter l’avis da retratga (Abholungseinladung), era durant las vacanzas (BGE 143 III 15). Tar in augment po il termin tar ina brev recumandada finir intgins dis pli tard (BGE 137 III 208, 140 III 244). Prudent èsi da quintar a partir dal di, il qual la brev u l’avis da retratga era en la chascha da brevs.',
+        ],
+      },
+      {
+        id: 'form',
+        bild: `<div class="kern">
+          <p class="unter" id="form-chips">Tge che la locatura sto observar:</p>
+          <ul class="chips" role="list" aria-labelledby="form-chips">
+            <li>en scrit</li><li>formular dal chantun, auter che tar la fittanza graduada</li><li>tar l’abitaziun da la famiglia: ad omadus separadamain</li><li>tar l’augment: cun motivaziun</li>
+          </ul>
+        </div>`,
+        kurzAbsatz: 2,
+        titel: 'La furma è rigurusa — il termin vala tuttina',
+        absaetze: [
+          'Ina disditga tras la locatura sto vegnir en scrit e cun in formular approvà dal chantun. Sche l’abitaziun è l’abitaziun da la famiglia, sto ella vegnir consegnada separadamain ad omadus conjugals u ad omadus partenaris registrads. Sche in da quests elements manca, è la disditga nulla (art. 266l, 266n, 266o OR).',
+          'In augment sto vegnir sin il formular e cun motivaziun. Nulla è el, sch’il formular u la motivaziun manca u sche la locatura smanatscha en il medem mument cun la disditga u dat la disditga (art. 269d al. 2 OR). El sto vegnir communitgà almain diesch dis avant il cumenzament dal termin da disditga (art. 269d al. 1 OR); sch’el arriva memia tard, vala el pir per il proxim termin (BGE 107 II 189). Tar ina fittanza graduada (Staffelmiete) basta la furma en scrit (art. 269d al. 5 OR).',
+          'Sche ina disditga u in augment è nulla, sclerescha l’autoritad da conciliaziun. Ils 30 dis valan tuttina: tgi che sa fida d’in sbagl da furma e n’interprenda nagut, ristga da manchentar il termin.',
+          'Tgi che tegna in augment per fallà, po al contestar. Simplamain pajar damain po manar ad in retard, e tgi ch’è en retard cun tschains da fittanza u custs accessorics, po vegnir admonì e survegnir la disditga (art. 257d OR).',
+        ],
+      },
+      {
+        id: 'kuendigung',
+        bild: `<ul class="irrtum" role="list">
+          <li><span class="falsch"><span class="sr-only">Errur: </span>Ina disditga senza motivaziun na vala betg.</span><span class="richtig"><span class="sr-only">Correct: </span>Motivar sto la locatura sin dumonda. Contestabla è ina disditga che cuntrafa a la buna fai.</span></li>
+          <li><span class="falsch"><span class="sr-only">Errur: </span>Suenter ina disditga ston ins bandunar immediat l’abitaziun.</span><span class="richtig"><span class="sr-only">Correct: </span>I vala il termin da la disditga, ed ina prolungaziun po dar dapli temp.</span></li>
+        </ul>`,
+        kurzAbsatz: 0,
+        app: { ansicht: 'wohnunggekuendigt', text: 'A l’andament «Abitaziun disditga»' },
+        titel: 'Cura ch’ina disditga è contestabla — e dapli temp per bandunar l’abitaziun',
+        absaetze: [
+          'Ina disditga è contestabla, sch’ella cuntrafa a la buna fai (Treu und Glauben); sin dumonda sto ella vegnir motivada (art. 271 OR). La lescha numna exempels, per exempel ina disditga, perquai che Vus faschais valair tenor la buna fai pretensiuns che resultan da la relaziun da fittanza, u durant ina procedura da conciliaziun u ina procedura giudiziala davart la relaziun da fittanza (art. 271a OR).',
+          'Fin trais onns suenter ina tala procedura è ina disditga medemamain contestabla, sche la vart da la locatura ha perdì per ina part considerabla, ha retratg u limità considerablamain sia pretensiun, ha renunzià a la dretgira u è sa cunvegnida cun Vus. Questas bloccadas na valan tranter auter betg en cas d’agen basegn urgent u da retard da pajament (art. 271a al. 3 OR).',
+          'Sche la disditga munta per Vus u per Vossa famiglia ina direzza che na sa lascha betg giustifitgar tras ils interess da la locatura, pudais Vus pretender ina prolungaziun, pia dapli temp fin a la partenza or da l’abitaziun (art. 272, 272b OR). Exclusa è ella tranter auter suenter ina disditga pervia da retard da pajament, da violaziun greva da las obligaziuns u da concurs da la locataria u dal locatari (art. 272a OR).',
+        ],
+      },
+      {
+        id: 'erhoehung',
+        bild: `<ol class="zeit kern" role="list" aria-label="Tschains da referenza e fittanza">
+          <li><span class="jahr">Il tschains crescha</span><span class="was">in augment po esser motivà, cun limita superiura</span></li>
+          <li><span class="jahr">Il tschains sa sbassa</span><span class="was">Vus pudais pretender ina reducziun, en scrit</span></li>
+        </ol>`,
+        kurzAbsatz: 0,
+        app: { ansicht: 'mietesteigt', text: 'A l’andament «Il tschains s’augmenta»' },
+        titel: 'Cura ch’in augment da la fittanza è abusiv — e cura ch’ins po pretender ina reducziun',
+        absaetze: [
+          'Abusiv è in tschains da fittanza che porta a la locatura in retgav exagerà u che sa basa sin in pretsch da cumpra evidentamain exagerà (art. 269 OR). Betg abusiv è el per regla, sch’el sa chatta per exempel en il rom da las fittanzas usitadas en il lieu u en il quartier, è motivà tras custs creschids u prestaziuns supplementaras u cumpensescha mo la chareschia (art. 269a OR).',
+          'Dus motivs frequents han limitas superiuras: la midada dal tschains da referenza (Referenzzinssatz) e la chareschia (art. 13, 16 VMWG). Il tschains da referenza actual communitgescha la Confederaziun mintga quartal (art. 12a VMWG); el stat tar l’Uffizi federal d’abitaziuns. Nus na al numnain betg qua, perquai ch’el sa mida.',
+          'Sch’ils custs sa sbassan considerablamain, per exempel perquai ch’il tschains da referenza sa sbassa, pudais Vus pretender ina reducziun per il proxim termin da disditga. La dumonda va l’emprim en scrit a la locatura; ella ha 30 dis per ina resposta. Sch’ella refusa, sch’ella reducescha mo per part u sch’ella na respunda betg, pudais Vus As drizzar entaifer 30 dis a l’autoritad da conciliaziun (art. 270a OR).',
+          'Tar ina fittanza graduada stat en il contract, per tge import che la fittanza crescha e cura; contestar sa lascha lura mo il tschains da fittanza tar l’entrada en l’abitaziun. Tar ina fittanza indexada (Indexmiete) suonda la fittanza l’index naziunal dals pretschs da consum (art. 269b, 269c, 270c, 270d OR). Era il tschains da fittanza tar l’entrada en l’abitaziun pon ins contestar entaifer 30 dis suenter la surpigliada, ma mo en dus cas: en cas d’ina situaziun d’urgenza persunala u famigliara u da mancanza d’abitaziuns en il lieu, u sch’el è creschì considerablamain en cumparegliaziun cun la fittanza precedenta (art. 270 al. 1 OR).',
+          'Custs accessorics debitais Vus mo, sch’els èn fixads spezialmain en il contract; quintadas vegnan las expensas effectivas, e Vus dastgais prender invista dals mussaments (art. 257a, 257b OR). Tar pajaments a quint datti almain ina giada l’onn in rendaquint (art. 4 VMWG). Tgi che contesta in rendaquint, fa quai il meglier en scrit e paja ils imports betg contestads.',
+          'Betg per mintga abitaziun valan las reglas davart l’autezza da la fittanza: exceptadas èn abitaziuns e chasas d’ina famiglia luxuriusas cun sis u dapli stanzas d’abitar, la cuschina betg quintada, sco er abitaziuns ch’èn promovidas da la maun publica e da las qualas ina autoritad controllescha ils tschains da fittanza (art. 253b OR, art. 2 VMWG). La protecziun cunter la disditga e la prolungaziun valan era là.',
+        ],
+      },
+      {
+        id: 'schlichtung',
+        bild: `<ol class="zeit kern" role="list" aria-label="La procedura tar l’autoritad da conciliaziun">
+          <li><span class="jahr">Dumonda</span><span class="was">suttascritta sin palpiri u a bucca, betg per e-mail ordinari</span></li>
+          <li><span class="jahr">Tractativa</span><span class="was">cumparair persunalmain</span></li>
+          <li><span class="jahr">Suenter</span><span class="was">Cunvegna, proposta da l’autoritad (20 dis) u permissiun da purtar plant (30 dis)</span></li>
+        </ol>`,
+        kurzAbsatz: 0,
+        titel: 'L’autoritad da conciliaziun: senza custs da dretgira, cun termins suenter',
+        absaetze: [
+          'Cumpetenta è l’autoritad da conciliaziun al lieu da l’abitaziun (art. 33 ZPO); ella stat sin il formular. Ella è cumponida da represchentanzas d’omaduas varts ed è en chaussas da fittanza era post da cussegliaziun giuridica (art. 200, 201 ZPO). En la procedura da conciliaziun na vegnan incassads nagins custs da dretgira tar fittanzas d’abitaziuns; in’atgna advocata u in agen advocat pajais Vus dentant sez (art. 113 ZPO).',
+          'Inoltrai la dumonda suttascritta sin palpiri, electronicamain mo cun ina signatura electronica qualifitgada, u la dai a bucca a protocol; in e-mail ordinari na basta betg (art. 130, 202 ZPO). Cumparai a la tractativa: tgi che ha fatg la dumonda e na vegn betg, da quel vala la dumonda sco retratga (art. 206 ZPO).',
+          'L’autoritad po far ina proposta da decisiun (Entscheidvorschlag). Ella vala, sche nagin na la refusa entaifer 20 dis. Tgi che la refusa, survegn la permissiun da purtar plant (Klagebewilligung) e sto ir entaifer 30 dis a la dretgira, uschiglio vala la proposta tuttina, era tar in augment (art. 210, 211 ZPO).',
+          'Sch’i na vegn betg ad ina cunvegna e sche l’autoritad na fa nagina proposta, survegn tar in augment la locatura la permissiun da purtar plant, uschiglio la partida che ha fatg la dumonda. Tgi che la survegn e vul tegnair vi da la chaussa, porta plant entaifer 30 dis tar la dretgira (art. 209 ZPO). Davant dretgira pon resultar custs; dumandai ordavant (art. 95, 106, 114 ZPO).',
+          'Durant la procedura vala il contract da fittanza d’enfin ussa vinavant senza midadas (art. 270e OR).',
+        ],
+      },
+      {
+        id: 'mietbeitraege',
+        bild: `<div class="kern">
+          <p class="unter" id="beitraege-chips">En Maloja èn registrads programs chantunals en:</p>
+          <ul class="chips" role="list" aria-labelledby="beitraege-chips">
+            <li>Basilea-Citad</li><li>Basilea-Champagna, mo cun uffants</li><li>Genevra, per tschertas abitaziuns</li><li>Zug, per abitaziuns promovidas</li>
+          </ul>
+          <p class="unter">Autrò dumandar tar la vischnanca u tar il chantun: vischnancas pon avair agens programs.</p>
+        </div>`,
+        kurzAbsatz: 0,
+        app: { ansicht: 'mietzins', text: 'Verifitgar las contribuziuns a la fittanza per Voss chantun' },
+        wege: ['sozialhilfe', 'ergaenzungsleistungen'],
+        titel: 'Sche la fittanza daventa memia greva: contribuziuns a la fittanza',
+        absaetze: [
+          'Las contribuziuns a la fittanza reglan ils chantuns e las vischnancas sezs. Auter che tar la reducziun da premi na las prescriva il dretg federal betg a tut ils chantuns; ellas existan mo en singuls chantuns e singulas vischnancas.',
+          'En Maloja Plana èn registrads quatter programs chantunals: Basilea-Citad, Basilea-Champagna (mo per chasadas cun uffants), Genevra (mo per tschertas abitaziuns renconuschidas dal chantun) e Zug (mo per abitaziuns ch’èn promovidas tenor la lescha chantunala davart la promoziun da la construcziun d’abitaziuns). Sche Voss chantun manca en questa glista, na vul quai betg dir ch’i na dettia nagut: dumandai tar la vischnanca u tar il chantun. Sche Vus survegnis insatge, decida adina il post cumpetent.',
+          'Sch’ils daners na tanschan tuttina betg, cusseglia il servetsch social da la vischnanca. A tgi che retschaiva ina renta da l’AVS u da l’AI e viva a chasa, quintan las prestaziuns cumplementaras la fittanza cun ils custs accessorics fin ad in import maximal (art. 10 LPC).',
+        ],
+      },
+    ],
+    faq: [
+      {
+        frage: 'Dastg jau pajar damain, sche jau tegn l’augment per fallà?',
+        antwort:
+          'Senza contestaziun vala l’augment a partir dal termin, e tgi che paja damain, vegn en retard (art. 257d OR). Tgi che contesta entaifer 30 dis, paja durant la procedura vinavant la fittanza d’enfin ussa (art. 270e OR). Metter d’ina vart la differenza è prudent, per il cas che l’augment vegn confermà.',
+      },
+      {
+        frage: 'Stoss jau bandunar immediat l’abitaziun suenter ina disditga?',
+        antwort:
+          'Per regla betg: la relaziun da fittanza finescha sin il termin, per il qual la disditga è vegnida dada; ina disditga cun in termin memia curt vala per il proxim termin (art. 266a al. 2 OR). Cun ina prolungaziun po quai durar pli ditg (art. 272 OR). Suenter ina disditga pervia da retard da pajament è il termin curt, ed ina prolungaziun è exclusa (art. 257d al. 2, 272a OR).',
+      },
+      {
+        frage: 'Tge custa la procedura tar l’autoritad da conciliaziun?',
+        antwort:
+          'Tar fittanzas d’abitaziuns na vegnan incassads nagins custs da dretgira en la procedura da conciliaziun. In’atgna advocata u in agen advocat pajais Vus sez (art. 113 ZPO). Davant dretgira pon resultar custs.',
+      },
+      {
+        frage: 'Nus essan dus en il contract da fittanza. Tge vala?',
+        antwort:
+          'In augment contestais Vus cuminaivlamain, e tuts suttascrivan; sche mo ina persuna contesta, po l’augment tuttina daventar valaivel (BGE 136 III 431). Ina disditga dastga ina persuna era contestar suletta, sch’ella includa las autras conlocatarias ed ils auters conlocataris en la procedura (BGE 140 III 598).',
+      },
+      {
+        frage: 'Jau vi dar sez la disditga. Tge vala?',
+        antwort:
+          'Tar abitaziuns vala en scrit in termin da trais mais per in termin usità en il lieu, uschenavant ch’il contract na prevesa betg in termin pli lung u in auter termin; tar l’abitaziun da la famiglia dovri il consentiment explicit da la conjugala u dal conjugal u da la partenaria registrada u dal partenari registrà (art. 266a, 266c, 266l, 266m OR). La consegna da l’abitaziun e la cauziun tutgan tar la midada da chasa.',
+      },
+      {
+        frage: 'Vala quai era per mia chasa d’ina famiglia?',
+        antwort:
+          'L’excepziun per abitaziuns luxuriusas e grondas chasas d’ina famiglia pertutga mo l’autezza da la fittanza (art. 253b OR, art. 2 VMWG). La protecziun cunter la disditga e la prolungaziun valan era là. En cas da dubi observai ils 30 dis e dumandai tar l’autoritad da conciliaziun.',
+      },
+      {
+        frage: 'Tgi ma gida?',
+        antwort:
+          'L’autoritad da conciliaziun cusseglia en chaussas da fittanza (art. 201 ZPO). L’Associaziun da locatarias e locataris (Mieterinnen- und Mieterverband) è ina associaziun d’interess da las locatarias e dals locataris; ella cusseglia, per part mo commembers. En cas da quitads da daners cusseglia il servetsch social da la vischnanca.',
+      },
+    ],
+    quellen: ['fedlexOrMiete', 'fedlexVmwg', 'fedlexZpo', 'bwoReferenzzins', 'bwoSchlichtung', 'bwoKantone'],
+    hintergrund: ['kantonsatlas', 'kantone-im-vergleich'],
   },
 ];
 

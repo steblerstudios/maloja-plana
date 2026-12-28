@@ -55,7 +55,7 @@ export default {
         mietzins: { titel: 'Contribuziun a la pigiun', text: 'Tscherts chantuns e vischnancas sa participeschan a la pigiun, sch’ella pesa memia ferm sin in bass retgav.' },
         sozialhilfe: { titel: 'Agid social cumplementar', text: 'Sch’il retgav na cuvra betg il necessari, po l’agid social cumplettar. Quai è in dretg, betg ina almosna.' },
         // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
-        stipendien: { titel: 'Stipendis & contribuziuns da furmaziun', text: 'Per la furmaziun ed ils studis cun in’entrada bassa datti stipendis — restituibels u betg.' },
+        stipendien: { titel: 'Stipendis & contribuziuns da furmaziun', text: 'Per la furmaziun ed ils studis cun in’entrada bassa datti stipendis, ch’ins na restituescha betg, ed emprests, ch’ins restituescha.' },
         franchise: { titel: 'Controllar la franchisa', text: 'Cun paucas visitas dal medi reducescha ina franchisa pli auta la premia mensila — da repetir mintga atun.' },
         // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026) [gilt für text]
         // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
@@ -11317,9 +11317,9 @@ export default {
     checkStatusOther: 'Auter status (p.ex. permissiun F ordvart fugitivs renconuschids, permissiun B dapi main che 5 onns, ordvart UE/AELS)', // TODO(rm): provisorisch deutsch (13.11.2026) — Stipendien-Konkordat Art. 5 Abs. 1 Bst. c/e, rm-Fassung nannte noch «5 Jahre Wohnsitz»; Übersetzung offen
     checkScopeOther: "Auter / furmaziun cuntinuanta",
     // TODO(rm): provisorisch — Gegenlese (Gruppe D, 11.11.2026)
-    // TODO(rm): provisorisch deutsch (13.11.2026) — «ob der Kanton beigetreten ist, erfahren Sie bei der Stipendienstelle»; Übersetzung offen
+    // TODO(rm): provisorisch deutsch (13.11.2026) — Kantone im Konkordat (27.12.2026 nachgeführt); Übersetzung offen
     // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
-    resultEligible: { sie: 'Tenor las reglas minimalas dal concordat da stipendis para quai sco sche Vus pudessas avair il dretg. Sche Voss chantun è sa participà al concordat, vegnis Vus a savair tar l’uffizi da stipendis; el decida er, tge limitas che valan e sche Vus avais il dretg. Inoltrai la dumonda tar il chantun cumpetent, per regla il chantun da domicil da Voss geniturs.', du: 'Tenor las reglas minimalas dal concordat da stipendis para quai sco sche ti pudessas avair il dretg. Sche tes chantun è sa participà al concordat, vegns ti a savair tar l’uffizi da stipendis; el decida er, tge limitas che valan e sche ti has il dretg. Inoltrescha la dumonda tar il chantun cumpetent, per regla il chantun da domicil da tes geniturs.' },
+    resultEligible: { sie: 'Tenor las reglas minimalas dal concordat da stipendis para quai sco sche Vus pudessas avair il dretg. Al concordat èn sa participads 22 chantuns, betg dentant Appenzell dadens, Sutsilvania, Soloturn e Sviz. L’uffizi da stipendis decida, tge limitas che valan e sche Vus avais il dretg. Inoltrai la dumonda tar il chantun cumpetent, per regla il chantun da domicil da Voss geniturs.', du: 'Tenor las reglas minimalas dal concordat da stipendis para quai sco sche ti pudessas avair il dretg. Al concordat èn sa participads 22 chantuns, betg dentant Appenzell dadens, Sutsilvania, Soloturn e Sviz. L’uffizi da stipendis decida, tge limitas che valan e sche ti has il dretg. Inoltrescha la dumonda tar il chantun cumpetent, per regla il chantun da domicil da tes geniturs.' },
     resultNotEligible: "Persunas che sa trategnan en Svizra mo per lur furmaziun n'han per ordinari nagin dretg sin stipendis chantunals. Il register privat sutvart po esser in'alternativa.",
     resultScopeOther: { sie: "Per segundas furmaziuns e furmaziun cuntinuanta valan reglas pli strictas. Clerai Voss cas directamain cun l'uffizi chantunal da stipendis.", du: "Per segundas furmaziuns e furmaziun cuntinuanta valan reglas pli strictas. Clerescha tes cas directamain cun l'uffizi chantunal da stipendis." },
     // TODO(rm): provisorisch — Gegenlese (Gruppe D, 11.11.2026)
@@ -11330,7 +11330,7 @@ export default {
     who: {
       swiss: 'Burgaisas e burgais svizzers',
       // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
-      foreigner5y: 'Persunas estras cun permissiun da domicil (C) u cun permissiun da dimora (B), sch’ellas han dapi 5 onns il dretg da dimora en Svizra', // TODO(rm): provisorisch deutsch (13.11.2026) — Stipendien-Konkordat Art. 5 Abs. 1 Bst. c/e, rm-Fassung nannte noch «5 Jahre Wohnsitz»; Übersetzung offen
+      foreigner5y: 'Persunas estras cun permissiun da domicil (C); cun permissiun da dimora (B), sch’ellas han dapi 5 onns il dretg da dimora en Svizra', // TODO(rm): provisorisch deutsch (13.11.2026) — Stipendien-Konkordat Art. 5 Abs. 1 Bst. c/e, rm-Fassung nannte noch «5 Jahre Wohnsitz»; Übersetzung offen
       euefta: 'Burgais da stadis da la UE/AELS (sut tschertas cundiziuns)',
       refugee: 'Fugitivs renconuschids ed apatrids',
     },
@@ -11371,7 +11371,7 @@ export default {
     checklist2: "Controllar il termin da recurs — el stat a la fin da la decisiun e po esser curt",
     checklist3: 'Tschertgar fundaziuns privatas adattadas a la furmaziun e situaziun',
     checklist4: 'Postular baud — fundaziuns han lur agens termins',
-    source: 'Funtaunas: [[CDEP|edk.ch]], concordat da stipendis, [[ch.ch|ch.ch]], [[SEFRI|sbfi.admin.ch]].',
+    source: 'Funtaunas: [[CDEP|edk.ch]], [[concordat da stipendis|https://edudoc.ch/record/106358/files/Konkordat_Stip_d.pdf]] (per tudestg), art. 5, 6, 7, 12 e 15, [[ch.ch|ch.ch]], [[SEFRI|sbfi.admin.ch]].',
   },
   saeule3a: {
     add: 'Agiuntar pajament',

@@ -1789,5 +1789,699 @@ export const KARTEN = {
     "text": "kein kantonaler Mindestlohn"
    }
   }
+ },
+ "stipendien": {
+  "titel": "Stipendienquote",
+  "einheit": "% der Personen in Ausbildung",
+  "anker": "karte-stipendien",
+  "frucht": "haselnuss",
+  "legende": "Anteil der Personen in einer Ausbildung nach der obligatorischen Schule (Lehre, Mittelschule, Hochschule, höhere Berufsbildung), die 2025 ein kantonales Stipendium bezogen haben, nach Wohnkanton. Die Karte zeigt, wie häufig Stipendien sind, nicht, wie viel jemand erhält und nicht, wie grosszügig ein Kanton ist: Manche Kantone geben vielen Menschen kleinere Beträge, andere wenigen grössere. Darum steht in der Tabelle der Median des Stipendiums daneben. Gezählt werden Lernende mit Wohnort in der Schweiz und Studierende, die vor dem Studium in der Schweiz wohnten. Darlehen sind nicht enthalten. Amtliche Kennzahl des BFS.",
+  "quellen": [
+   {
+    "text": "Bundesamt für Statistik (BFS), Bildungsindikatoren, Stipendien: Daten des Indikators, Tabelle T2 «Stipendien nach Wohnkanton», 2025, Stand 06.11.2026",
+    "url": "https://statistik.admin.ch/de/asset/36830465"
+   }
+  ],
+  "ch": "7,1 %",
+  "spannen": [
+   {
+    "s": 1,
+    "text": "2,7 % bis 4,4 %"
+   },
+   {
+    "s": 2,
+    "text": "4,7 % bis 5,5 %"
+   },
+   {
+    "s": 3,
+    "text": "5,7 % bis 8,8 %"
+   },
+   {
+    "s": 4,
+    "text": "9,5 % bis 14,3 %"
+   }
+  ],
+  "werte": {
+   "AG": {
+    "s": 3,
+    "text": "5,7 %"
+   },
+   "AR": {
+    "s": 2,
+    "text": "5,2 %"
+   },
+   "AI": {
+    "s": 1,
+    "text": "3,7 %"
+   },
+   "BL": {
+    "s": 2,
+    "text": "4,8 %"
+   },
+   "BS": {
+    "s": 4,
+    "text": "12,9 %"
+   },
+   "BE": {
+    "s": 1,
+    "text": "3,5 %"
+   },
+   "FR": {
+    "s": 3,
+    "text": "5,9 %"
+   },
+   "GE": {
+    "s": 4,
+    "text": "14,3 %"
+   },
+   "GL": {
+    "s": 2,
+    "text": "4,7 %"
+   },
+   "GR": {
+    "s": 4,
+    "text": "12,0 %"
+   },
+   "JU": {
+    "s": 3,
+    "text": "8,3 %"
+   },
+   "LU": {
+    "s": 1,
+    "text": "3,9 %"
+   },
+   "NE": {
+    "s": 3,
+    "text": "8,4 %"
+   },
+   "NW": {
+    "s": 1,
+    "text": "2,7 %"
+   },
+   "OW": {
+    "s": 1,
+    "text": "2,7 %"
+   },
+   "SH": {
+    "s": 4,
+    "text": "9,5 %"
+   },
+   "SZ": {
+    "s": 3,
+    "text": "6,6 %"
+   },
+   "SO": {
+    "s": 2,
+    "text": "5,4 %"
+   },
+   "SG": {
+    "s": 1,
+    "text": "2,9 %"
+   },
+   "TI": {
+    "s": 3,
+    "text": "8,8 %"
+   },
+   "TG": {
+    "s": 2,
+    "text": "5,5 %"
+   },
+   "UR": {
+    "s": 2,
+    "text": "4,9 %"
+   },
+   "VD": {
+    "s": 4,
+    "text": "11,3 %"
+   },
+   "VS": {
+    "s": 4,
+    "text": "10,9 %"
+   },
+   "ZG": {
+    "s": 1,
+    "text": "4,4 %"
+   },
+   "ZH": {
+    "s": 3,
+    "text": "6,3 %"
+   }
+  }
+ },
+ "ausbildungszulage": {
+  "titel": "Ausbildungszulage",
+  "einheit": "Fr. im Monat je Kind",
+  "anker": "karte-ausbildungszulage",
+  "frucht": "zwetschge",
+  "legende": "Ausbildungszulage 2026 je Kind und Monat, erster Ansatz für Arbeitnehmende. Sie ersetzt ab dem Beginn einer Ausbildung nach der obligatorischen Schule die Kinderzulage, längstens bis zum Ende des Monats, in dem das Kind fünfundzwanzig wird. Das Bundesgesetz legt ein Minimum fest, die Kantone dürfen mehr zahlen. Manche zahlen ab einem bestimmten Alter oder ab dem dritten Kind mehr; das zeigt die Karte nicht. Kantone mit gleichem Betrag stehen in derselben Stufe, darum sind die Stufen nicht gleich gross.",
+  "quellen": [
+   {
+    "text": "Bundesamt für Sozialversicherungen, Arten und Ansätze der Familienzulagen 2026, Stand 1.1.2026",
+    "url": "https://www.bsv.admin.ch/dam/de/sd-web/acU7RgJgeisY/Arten%20und%20Ans%C3%A4tze%20der%20Familienzulagen_2026.pdf"
+   }
+  ],
+  "ch": null,
+  "spannen": [
+   {
+    "s": 1,
+    "text": "268 bis 270"
+   },
+   {
+    "s": 2,
+    "text": "278 bis 290"
+   },
+   {
+    "s": 3,
+    "text": "298 bis 325"
+   },
+   {
+    "s": 4,
+    "text": "330 bis 477"
+   }
+  ],
+  "werte": {
+   "AG": {
+    "s": 2,
+    "text": "278"
+   },
+   "AR": {
+    "s": 2,
+    "text": "280"
+   },
+   "AI": {
+    "s": 3,
+    "text": "298"
+   },
+   "BL": {
+    "s": 1,
+    "text": "268"
+   },
+   "BS": {
+    "s": 3,
+    "text": "325"
+   },
+   "BE": {
+    "s": 3,
+    "text": "310"
+   },
+   "FR": {
+    "s": 3,
+    "text": "325"
+   },
+   "GE": {
+    "s": 4,
+    "text": "415"
+   },
+   "GL": {
+    "s": 1,
+    "text": "268"
+   },
+   "GR": {
+    "s": 2,
+    "text": "290"
+   },
+   "JU": {
+    "s": 3,
+    "text": "325"
+   },
+   "LU": {
+    "s": 1,
+    "text": "268"
+   },
+   "NE": {
+    "s": 3,
+    "text": "320"
+   },
+   "NW": {
+    "s": 3,
+    "text": "311"
+   },
+   "OW": {
+    "s": 1,
+    "text": "270"
+   },
+   "SH": {
+    "s": 2,
+    "text": "290"
+   },
+   "SZ": {
+    "s": 2,
+    "text": "280"
+   },
+   "SO": {
+    "s": 1,
+    "text": "268"
+   },
+   "SG": {
+    "s": 3,
+    "text": "298"
+   },
+   "TI": {
+    "s": 1,
+    "text": "268"
+   },
+   "TG": {
+    "s": 2,
+    "text": "280"
+   },
+   "UR": {
+    "s": 2,
+    "text": "290"
+   },
+   "VD": {
+    "s": 4,
+    "text": "425"
+   },
+   "VS": {
+    "s": 4,
+    "text": "477"
+   },
+   "ZG": {
+    "s": 4,
+    "text": "330"
+   },
+   "ZH": {
+    "s": 1,
+    "text": "268"
+   }
+  }
+ },
+ "auslaender": {
+  "titel": "Ausländische Wohnbevölkerung",
+  "einheit": "% der ständigen Wohnbevölkerung, Ende 2025",
+  "anker": "karte-auslaender",
+  "frucht": "zwetschge",
+  "legende": "Anteil der ständigen Wohnbevölkerung ohne Schweizer Pass, Ende 2025. Mitgezählt sind auch Asylsuchende und vorläufig Aufgenommene, die seit mindestens zwölf Monaten hier leben.",
+  "quellen": [
+   {
+    "text": "Bundesamt für Statistik (BFS), STATPOP, Ständige und nichtständige Wohnbevölkerung nach institutionellen Gliederungen, Staatsangehörigkeit (Kategorie), Geschlecht und Alter, 2010-2025 (STAT-TAB px-x-0102010000_101), Jahr 2025, aktualisiert 20.08.2026",
+    "url": "https://www.pxweb.bfs.admin.ch/pxweb/de/px-x-0102010000_101/"
+   }
+  ],
+  "ch": "27,7 %",
+  "spannen": [
+   {
+    "s": 1,
+    "text": "13,0 % bis 18,6 %"
+   },
+   {
+    "s": 2,
+    "text": "21,2 % bis 25,9 %"
+   },
+   {
+    "s": 3,
+    "text": "26,5 % bis 29,2 %"
+   },
+   {
+    "s": 4,
+    "text": "29,4 % bis 41,9 %"
+   }
+  ],
+  "werte": {
+   "AG": {
+    "s": 3,
+    "text": "28,1 %"
+   },
+   "AR": {
+    "s": 1,
+    "text": "18,2 %"
+   },
+   "AI": {
+    "s": 1,
+    "text": "13,0 %"
+   },
+   "BL": {
+    "s": 2,
+    "text": "25,9 %"
+   },
+   "BS": {
+    "s": 4,
+    "text": "39,2 %"
+   },
+   "BE": {
+    "s": 1,
+    "text": "18,6 %"
+   },
+   "FR": {
+    "s": 2,
+    "text": "25,8 %"
+   },
+   "GE": {
+    "s": 4,
+    "text": "41,9 %"
+   },
+   "GL": {
+    "s": 3,
+    "text": "26,9 %"
+   },
+   "GR": {
+    "s": 2,
+    "text": "21,2 %"
+   },
+   "JU": {
+    "s": 1,
+    "text": "16,5 %"
+   },
+   "LU": {
+    "s": 2,
+    "text": "21,9 %"
+   },
+   "NE": {
+    "s": 3,
+    "text": "27,3 %"
+   },
+   "NW": {
+    "s": 1,
+    "text": "18,1 %"
+   },
+   "OW": {
+    "s": 1,
+    "text": "17,4 %"
+   },
+   "SH": {
+    "s": 4,
+    "text": "29,4 %"
+   },
+   "SZ": {
+    "s": 2,
+    "text": "24,3 %"
+   },
+   "SO": {
+    "s": 2,
+    "text": "25,9 %"
+   },
+   "SG": {
+    "s": 3,
+    "text": "27,2 %"
+   },
+   "TI": {
+    "s": 4,
+    "text": "29,8 %"
+   },
+   "TG": {
+    "s": 3,
+    "text": "27,9 %"
+   },
+   "UR": {
+    "s": 1,
+    "text": "15,8 %"
+   },
+   "VD": {
+    "s": 4,
+    "text": "34,3 %"
+   },
+   "VS": {
+    "s": 3,
+    "text": "26,5 %"
+   },
+   "ZG": {
+    "s": 4,
+    "text": "30,6 %"
+   },
+   "ZH": {
+    "s": 3,
+    "text": "29,2 %"
+   }
+  }
+ },
+ "einbuergerung": {
+  "titel": "Einbürgerungen",
+  "einheit": "je 100 Personen ohne Schweizer Pass, 2025",
+  "anker": "karte-einbuergerung",
+  "frucht": "zwetschge",
+  "legende": "Einbürgerungen 2025 von Menschen mit Wohnsitz in der Schweiz, je 100 Personen der ständigen ausländischen Wohnbevölkerung Ende 2024. Die Karte zeigt nicht, wie leicht oder schwer die Einbürgerung in einem Kanton ist: Wie viele die Voraussetzungen erfüllen und ein Gesuch stellen, ist überall anders.",
+  "quellen": [
+   {
+    "text": "Staatssekretariat für Migration (SEM), Einbürgerungen vom 1.1.2025 bis 31.12.2025 nach Kanton, Jahr 2025",
+    "url": "https://www.sem.admin.ch/dam/de/sd-web/ylaWut7yqOvn/einbuergerungen-kanton.xlsx"
+   },
+   {
+    "text": "Bundesamt für Statistik (BFS), STATPOP, Ständige und nichtständige Wohnbevölkerung nach institutionellen Gliederungen, Staatsangehörigkeit (Kategorie), Geschlecht und Alter, 2010-2025 (STAT-TAB px-x-0102010000_101), Jahr 2025, aktualisiert 20.08.2026",
+    "url": "https://www.pxweb.bfs.admin.ch/pxweb/de/px-x-0102010000_101/"
+   }
+  ],
+  "ch": "1,66",
+  "spannen": [
+   {
+    "s": 1,
+    "text": "0,52 bis 1,13"
+   },
+   {
+    "s": 2,
+    "text": "1,15 bis 1,30"
+   },
+   {
+    "s": 3,
+    "text": "1,32 bis 1,67"
+   },
+   {
+    "s": 4,
+    "text": "1,69 bis 2,34"
+   }
+  ],
+  "werte": {
+   "AG": {
+    "s": 3,
+    "text": "1,62"
+   },
+   "AR": {
+    "s": 2,
+    "text": "1,25"
+   },
+   "AI": {
+    "s": 1,
+    "text": "0,52"
+   },
+   "BL": {
+    "s": 3,
+    "text": "1,63"
+   },
+   "BS": {
+    "s": 4,
+    "text": "1,89"
+   },
+   "BE": {
+    "s": 4,
+    "text": "1,77"
+   },
+   "FR": {
+    "s": 1,
+    "text": "1,13"
+   },
+   "GE": {
+    "s": 3,
+    "text": "1,32"
+   },
+   "GL": {
+    "s": 1,
+    "text": "1,10"
+   },
+   "GR": {
+    "s": 4,
+    "text": "1,69"
+   },
+   "JU": {
+    "s": 2,
+    "text": "1,30"
+   },
+   "LU": {
+    "s": 3,
+    "text": "1,41"
+   },
+   "NE": {
+    "s": 3,
+    "text": "1,66"
+   },
+   "NW": {
+    "s": 2,
+    "text": "1,30"
+   },
+   "OW": {
+    "s": 1,
+    "text": "0,61"
+   },
+   "SH": {
+    "s": 3,
+    "text": "1,67"
+   },
+   "SZ": {
+    "s": 1,
+    "text": "1,04"
+   },
+   "SO": {
+    "s": 1,
+    "text": "1,01"
+   },
+   "SG": {
+    "s": 3,
+    "text": "1,47"
+   },
+   "TI": {
+    "s": 1,
+    "text": "1,08"
+   },
+   "TG": {
+    "s": 2,
+    "text": "1,20"
+   },
+   "UR": {
+    "s": 2,
+    "text": "1,15"
+   },
+   "VD": {
+    "s": 4,
+    "text": "1,86"
+   },
+   "VS": {
+    "s": 2,
+    "text": "1,21"
+   },
+   "ZG": {
+    "s": 4,
+    "text": "1,83"
+   },
+   "ZH": {
+    "s": 4,
+    "text": "2,34"
+   }
+  }
+ },
+ "leer": {
+  "titel": "Leerwohnungsziffer",
+  "einheit": "% der Wohnungen",
+  "anker": "karte-leer",
+  "frucht": "birne",
+  "legende": "Leerwohnungsziffer am 1. Juni 2026: Anteil der Wohnungen und Einfamilienhäuser, die leer stehen und zur Miete oder zum Kauf angeboten sind.",
+  "quellen": [
+   {
+    "text": "Bundesamt für Statistik, Leerwohnungszählung 2026, Stichtag 1.6.2026, publiziert 10.9.2026",
+    "url": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/36836216/master"
+   }
+  ],
+  "ch": "0,93 %",
+  "spannen": [
+   {
+    "s": 1,
+    "text": "0,20 % bis 0,51 %"
+   },
+   {
+    "s": 2,
+    "text": "0,52 % bis 0,84 %"
+   },
+   {
+    "s": 3,
+    "text": "0,87 % bis 1,12 %"
+   },
+   {
+    "s": 4,
+    "text": "1,16 % bis 3,35 %"
+   }
+  ],
+  "werte": {
+   "AG": {
+    "s": 3,
+    "text": "1,05 %"
+   },
+   "AR": {
+    "s": 3,
+    "text": "1,12 %"
+   },
+   "AI": {
+    "s": 3,
+    "text": "0,96 %"
+   },
+   "BL": {
+    "s": 2,
+    "text": "0,64 %"
+   },
+   "BS": {
+    "s": 2,
+    "text": "0,78 %"
+   },
+   "BE": {
+    "s": 3,
+    "text": "1,04 %"
+   },
+   "FR": {
+    "s": 4,
+    "text": "1,26 %"
+   },
+   "GE": {
+    "s": 1,
+    "text": "0,31 %"
+   },
+   "GL": {
+    "s": 1,
+    "text": "0,51 %"
+   },
+   "GR": {
+    "s": 1,
+    "text": "0,51 %"
+   },
+   "JU": {
+    "s": 4,
+    "text": "3,35 %"
+   },
+   "LU": {
+    "s": 2,
+    "text": "0,70 %"
+   },
+   "NE": {
+    "s": 4,
+    "text": "1,64 %"
+   },
+   "NW": {
+    "s": 2,
+    "text": "0,62 %"
+   },
+   "OW": {
+    "s": 1,
+    "text": "0,38 %"
+   },
+   "SH": {
+    "s": 2,
+    "text": "0,84 %"
+   },
+   "SZ": {
+    "s": 1,
+    "text": "0,50 %"
+   },
+   "SO": {
+    "s": 4,
+    "text": "1,91 %"
+   },
+   "SG": {
+    "s": 4,
+    "text": "1,16 %"
+   },
+   "TI": {
+    "s": 4,
+    "text": "1,78 %"
+   },
+   "TG": {
+    "s": 3,
+    "text": "1,10 %"
+   },
+   "UR": {
+    "s": 1,
+    "text": "0,42 %"
+   },
+   "VD": {
+    "s": 3,
+    "text": "0,87 %"
+   },
+   "VS": {
+    "s": 3,
+    "text": "1,04 %"
+   },
+   "ZG": {
+    "s": 1,
+    "text": "0,20 %"
+   },
+   "ZH": {
+    "s": 2,
+    "text": "0,52 %"
+   }
+  }
  }
 };

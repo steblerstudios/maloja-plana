@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { ErklaerseiteLink, ERKLAERSEITE, KANTONSKARTE, KANTONSSEITE_IPV, ZUM_VERSTEHEN, ZumVerstehen, MEHR_DAZU, MehrDazu } from '../components/ErklaerseiteLink.jsx';
+import { ErklaerseiteLink, ERKLAERSEITE, KANTONSKARTE, KANTONSSEITE_IPV, ZUM_VERSTEHEN, ZumVerstehen, MEHR_DAZU, MehrDazu, KARTEN_NAME } from '../components/ErklaerseiteLink.jsx';
 import { createT } from '../i18n/index.js';
 import de from '../i18n/de.js';
 import fr from '../i18n/fr.js';
@@ -30,7 +30,9 @@ describe('Werkzeuge verlinken ihre Erklärseite', () => {
       schulden: '/schulden/', mahnung: '/schulden/', betreibung: '/schulden/', selbstmahnen: '/schulden/#selbst-mahnen', betreibungsauszug: '/schulden/#register',
       todesfall: '/todesfall/', vorsorgeauftrag: '/vorsorgeauftrag/',
       eo: '/familie/', kind: '/familie/', adoption: '/familie/', trennung: '/familie/#unterhalt',
-      umzug: '/umziehen/', zusammenziehen: '/umziehen/#zusammenziehen' });
+      umzug: '/umziehen/', zusammenziehen: '/umziehen/#zusammenziehen', stipendien: '/stipendien/',
+      // Mieten (07.12.2026): Rechner und beide Abläufe auf dieselbe Seite.
+      mietzins: '/mieten/', wohnunggekuendigt: '/mieten/', mietesteigt: '/mieten/' });
     for (const ziel of Object.values(ERKLAERSEITE)) {
       const [pfad, anker] = ziel.split('#');
       const datei = path.resolve(process.cwd(), 'public', pfad.slice(1), 'index.html');
@@ -44,7 +46,8 @@ describe('Werkzeuge verlinken ihre Erklärseite', () => {
     ['SchuldenManager.jsx', 'schulden'], ['MahnungErhalten.jsx', 'mahnung'], ['BetreibungErhalten.jsx', 'betreibung'], ['SelbstMahnen.jsx', 'selbstmahnen'], ['BetreibungsAuszug.jsx', 'betreibungsauszug'],
     ['Todesfall.jsx', 'todesfall'], ['Vorsorgeauftrag.jsx', 'vorsorgeauftrag'],
     ['EOrechner.jsx', 'eo'], ['KindBekommen.jsx', 'kind'], ['Adoption.jsx', 'adoption'], ['Trennung.jsx', 'trennung'],
-    ['UmzugAblauf.jsx', 'umzug'], ['Zusammenziehen.jsx', 'zusammenziehen']])(
+    ['UmzugAblauf.jsx', 'umzug'], ['Zusammenziehen.jsx', 'zusammenziehen'],
+    ['MietzinsOrientierung.jsx', 'mietzins'], ['WohnungGekuendigt.jsx', 'wohnunggekuendigt'], ['MieteSteigt.jsx', 'mietesteigt']])(
     '%s zeigt den Link', (datei, view) => {
       // Prämienverbilligung gibt seit 29.11.2026 zusätzlich den Kanton mit (Kantonswege), darum ohne schliessende Klammer.
       expect(quelle(datei)).toContain(`ErklaerseiteLink, { palette, t, view: '${view}'`);
@@ -113,7 +116,7 @@ describe('Werkzeuge verlinken ihre Erklärseite', () => {
     const atlas = fs.readFileSync(path.resolve(process.cwd(), 'public', 'kantonsatlas', 'index.html'), 'utf8');
     const WERKZEUGE = [['PraemienOrientierung.jsx', 'praemien'], ['PremiumSubsidy.jsx', 'premium'], ['TaxCalculator.jsx', 'tax'],
       ['MietzinsOrientierung.jsx', 'mietzins'], ['AlvRechner.jsx', 'alv'], ['SozialhilfeView.jsx', 'sozialhilfe'], ['Ergaenzungsleistungen.jsx', 'ergaenzungsleistungen'],
-      ['Stundenlohn.jsx', 'stundenlohn'], ['KVGLeistungen.jsx', 'kvg']]; // Stundenlohn seit 14.11.2026, KVG (Taxpunktwert) seit 07.12.2026
+      ['Stundenlohn.jsx', 'stundenlohn'], ['KVGLeistungen.jsx', 'kvg'], ['StipendienView.jsx', 'stipendien']]; // Stundenlohn seit 14.11.2026, KVG (Taxpunktwert) seit 07.12.2026, Stipendien seit 10.12.2026
 
     it('neun Werkzeuge, jedes Ziel ist eine Karte, die auf der Seite steht', () => {
       expect(Object.keys(KANTONSKARTE).sort()).toEqual(WERKZEUGE.map(([, v]) => v).sort());
@@ -177,9 +180,9 @@ describe('Werkzeuge verlinken ihre Erklärseite', () => {
     const atlas = fs.readFileSync(path.resolve(process.cwd(), 'public', 'kantonsatlas', 'index.html'), 'utf8');
     const kopf = (anker) => (atlas.match(new RegExp(`<figure class="abb atlas" id="${anker}"[^>]*>[\\s\\S]*?<p class="abb-kopf"[^>]*><span>[^<]*</span><span>([^<]*)</span>`)) || [])[1];
 
-    it('sechs Kapitel, Behörden ohne Zeile (Gesundheit seit 06.12.2026 mit «Krank oder verunfallt»)', () => {
-      expect(Object.keys(ZUM_VERSTEHEN).sort()).toEqual(['ausbildung', 'basis', 'finanzen', 'notfall', 'versicherungen', 'wohnen']);
-      for (const k of ['behoerden']) expect(renderToStaticMarkup(React.createElement(ZumVerstehen, { palette: LIGHT_PALETTE, t, kapitel: k }))).toBe('');
+    it('alle sieben Kapitel haben eine Zeile (Behörden seit 10.12.2026 mit «Aufenthalt», Gesundheit seit 06.12.2026 mit «Krank oder verunfallt»)', () => {
+      expect(Object.keys(ZUM_VERSTEHEN).sort()).toEqual(['ausbildung', 'basis', 'behoerden', 'finanzen', 'notfall', 'versicherungen', 'wohnen']);
+      expect(renderToStaticMarkup(React.createElement(ZumVerstehen, { palette: LIGHT_PALETTE, t, kapitel: 'behoerden' }))).toContain('/aufenthalt/');
       // 07.12.2026: Gesundheit (`notfall`) zeigt auch die Seite Vorsorgeauftrag.
       expect(renderToStaticMarkup(React.createElement(ZumVerstehen, { palette: LIGHT_PALETTE, t, kapitel: 'notfall' }))).toContain('/vorsorgeauftrag/');
     });
@@ -191,7 +194,7 @@ describe('Werkzeuge verlinken ihre Erklärseite', () => {
       // Wohnen: Miete und Leerwohnungen seit 08.12.2026 zusätzlich als Link (Entscheid Konzept Umziehen, Frage 4).
       // Gesundheit seit 07.12.2026 mit vier Karten, Finanzen seit 21.12.2026 mit den Zahlungsbefehlen, Basis seit
       // 07.12.2026 mit Geburts-/Adoptionszulage und Alimenten.
-      expect(karten.length).toBe(17);
+      expect(karten.length).toBe(23); // +4 Behörden (Konzept Aufenthalt, G4) und +2 seit 10.12.2026: Stipendienquote, Ausbildungszulage
       for (const [href, name] of karten) expect(kopf(href.split('#')[1]), href).toBe(name);
     });
 
@@ -215,18 +218,31 @@ describe('Werkzeuge verlinken ihre Erklärseite', () => {
     });
 
     // Seit 20.11.2026 zeigt das Kapitel Wohnen Miete und Leerwohnungen selbst (Dreier-Set). Seit 08.12.2026 stehen
-    // sie unten trotzdem als Link (Entscheid Stebler Studios), dazu die Erklärseite «Umziehen».
-    it('Wohnen: Umziehen und zwei Karten, auch die Leerwohnungsziffer', () => {
+    // sie unten trotzdem als Link (Entscheid Stebler Studios), dazu die Erklärseiten «Mieten» und «Umziehen».
+    it('Wohnen: Mieten, Umziehen und zwei Karten, auch die Leerwohnungsziffer', () => {
       const html = renderToStaticMarkup(React.createElement(ZumVerstehen, { palette: LIGHT_PALETTE, t, kapitel: 'wohnen' }));
+      expect(html).toContain(t('erklaerseite.zumVerstehen'));
+      expect(html).toContain(t('erklaerseite.aufDerKarte'));
+      expect((html.match(/<a /g) || []).length).toBe(4);
+      expect(html).toContain('href="/mieten/"');
       expect(html).toContain('href="/umziehen/"');
       expect(html).toContain('href="/kantonsatlas/#karte-miete"');
       expect(html).toContain('href="/kantonsatlas/#karte-leer"');
+    });
+
+    // Leerwohnungsziffer (Entscheid Stebler Studios 06.12.2026): bis dahin ohne Weg aus der App.
+    it('Wohnung gekündigt zeigt die Leerwohnungsziffer beim Schritt «Nächste Wohnung»', () => {
+      const q = quelle('WohnungGekuendigt.jsx');
+      expect(q).toContain("VerstehenImWerkzeug, { palette, t, karte: 'leer'");
+      expect(q.indexOf("karte: 'leer'")).toBeGreaterThan(q.indexOf('step5Title'));
+      expect(KARTEN_NAME.leer).toBe(kopf('karte-leer'));
     });
   });
 
   // D-A (07.11.2026): «Mehr dazu: <Seite>» am passenden Schritt.
   describe('Abläufe: Mehr dazu', () => {
-    it.each([['Einbuergerung.jsx', 'politsystem'], ['ZuzugAusland.jsx', 'politsystem'], ['UmzugAblauf.jsx', 'kantone'], ['Pensionierung.jsx', 'vorsorge']])('%s → %s', (datei, seite) => {
+    it.each([['Einbuergerung.jsx', 'politsystem'], ['ZuzugAusland.jsx', 'politsystem'], ['UmzugAblauf.jsx', 'kantone'], ['Pensionierung.jsx', 'vorsorge'],
+      ['BewilligungFristen.jsx', 'aufenthalt'], ['ZuzugAusland.jsx', 'aufenthalt'], ['Einbuergerung.jsx', 'aufenthalt'], ['Wegzug.jsx', 'aufenthalt']])('%s → %s', (datei, seite) => {
       expect(quelle(datei)).toContain(`MehrDazu, { `);
       expect(quelle(datei)).toContain(`seite: '${seite}'`);
       const html = renderToStaticMarkup(React.createElement(MehrDazu, { palette: LIGHT_PALETTE, t, seite }));
