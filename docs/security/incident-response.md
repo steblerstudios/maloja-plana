@@ -26,9 +26,9 @@ Since Maloja Plana is local-first with no backend, "incidents" are primarily dat
 
 **Detection**: `applyBackup()` returns `{ success: false }`.
 
-**Response**: Error message shown in UI. Pre-restore snapshot remains intact at `*_prerestore` keys.
+**Response**: Error message shown in UI. `applyBackup()` rolls the localStorage keys back to their previous values.
 
-**Recovery**: User can manually restore from pre-restore snapshot by clearing `or5_data` and renaming `or5_data_prerestore` to `or5_data` in browser console. Future: add a "revert last restore" button.
+**Recovery**: Normally none needed, the previous state is still in place. If it is not, the state from before the restore stays as an entry under «Automatische Sicherungen» on the backup page (since 28.12.2026, for file imports and automatic backups). The same entry reverts a restore that succeeded.
 
 ### 4. Failed migration
 

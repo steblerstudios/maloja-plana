@@ -17,6 +17,8 @@ kommt der Changelog immer mit, nie doppelt.*
   steht es dabei. Belege: `docs/sources/sozialhilfe-grundbedarf-kantone-2027.md`.
 - **Automatische Sicherung zurückholen ist umkehrbar.** Vorher kommt der jetzige Stand samt Dokumenten als eigener Eintrag in die Liste;
   gelingt das nicht, wird nichts ersetzt. Die Rückfrage nennt Datum und Uhrzeit, jeder Knopf «Zurückholen» hat das Datum im Namen.
+- **Auch der Import einer Sicherungsdatei ist umkehrbar.** Der bisherige Stand liegt danach samt Dokumenten in der Liste «Automatische
+  Sicherungen»; gelingt die Kopie nicht, wird nichts ersetzt. Die Rückfrage sagt, wo er liegt.
 
 ---
 

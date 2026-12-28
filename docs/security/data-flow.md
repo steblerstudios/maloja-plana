@@ -62,10 +62,11 @@ How data moves through Maloja Plana. All flows are local — no data leaves the 
 2. File type auto-detected (magic header check)
 3. If encrypted: user enters passphrase, PBKDF2 + AES-GCM decryption
 4. `validateBackupPayload()` checks structure, reports warnings
-5. `window.confirm()` gate before any data is written
-6. `createPreRestoreSnapshot()` saves current data to `*_prerestore` keys
-7. `applyBackup()` writes restored data to localStorage
-8. Page reloads to clean state
+5. In-page confirmation before any data is written
+6. `importiereSicherung()` adds the current state, documents included, to the automatic backups (IndexedDB `maloja-plana-backups`); if that fails, nothing is replaced
+7. `createPreRestoreSnapshot()` saves current data to `*_prerestore` keys
+8. `applyBackup()` writes restored data to localStorage and document files to IndexedDB
+9. Page reloads to clean state
 
 ## Network Calls
 

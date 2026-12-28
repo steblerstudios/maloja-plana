@@ -122,8 +122,12 @@ describe('restoreBackup — Schnappschuss scheitert (Speicher voll)', () => {
     const src = readFileSync(new URL('../../ZipExport.jsx', import.meta.url), 'utf8');
     expect(src).not.toMatch(/^\s+confirmAndRestore\(backup\);/m);
     expect((src.match(/await confirmAndRestore\(backup\);/g) || []).length).toBe(2);
-    const block = src.slice(src.indexOf('const confirmAndRestore'));
-    expect(block).toMatch(/try \{\s*result = await restoreBackup\(backup\);/);
+    // Seit 28.12.2026 fängt importiereSicherung (autoBackup.js) den Wurf und gibt ihn als `error` zurück.
+    const block = src.slice(src.indexOf('const wiederherstellen'));
+    expect(block).toMatch(/const result = await importiereSicherung\(wartendeSicherung\);/);
+    expect(block).toMatch(/t\('backup\.importFailed', \{ error: result\.error \}\)/);
+    const weg = readFileSync(new URL('../autoBackup.js', import.meta.url), 'utf8');
+    expect(weg).toMatch(/try \{\s*return await ersetzeMitRueckweg\(sicherung\);\s*\} catch/);
   });
 });
 
