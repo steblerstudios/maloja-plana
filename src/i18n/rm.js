@@ -1344,29 +1344,49 @@ export default {
   },
   // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
   betreibungsAuszug: {
-    title: 'Betreibungsauszug bestellen',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    title: 'Empustar in extract da scussiun',
     // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
-    intro: "Für eine Wohnung, manchmal auch für eine Stelle, wird ein Betreibungsauszug verlangt. Ihn zu bestellen ist einfach — und steht ein Eintrag darin, der nicht stimmt, gibt es Wege.",
-    step1Title: '1 · Wozu der Auszug dient',
-    step1Text: 'Wer ein Interesse glaubhaft macht, kann die Register der Betreibungsämter einsehen und sich Auszüge geben lassen (SchKG Art. 8a Abs. 1) — insbesondere im Zusammenhang mit dem Abschluss eines Vertrags, etwa eines Mietvertrags (SchKG Art. 8a Abs. 2). Darum fragen Vermieterschaften häufig danach. Wie aktuell er sein soll, bestimmt, wer ihn verlangt. Ein Betreibungsauszug ist kein Strafregisterauszug.',
-    step1LinkWohnung: 'Wohnung gekündigt?',
-    step1LinkMietzins: 'Mietzinsbeiträge',
-    step2Title: { sie: '2 · Beim Betreibungsamt Ihres Wohnorts', du: '2 · Beim Betreibungsamt deines Wohnorts' },
-    step2Text: { sie: 'Jeder Kanton ist in Betreibungskreise mit je einem Betreibungsamt eingeteilt (SchKG Art. 1, 2); betrieben wird eine Person an ihrem Wohnsitz (SchKG Art. 46 Abs. 1). Den Auszug bestellen Sie darum beim Betreibungsamt Ihres Wohnorts. Welches Amt zuständig ist und das Bestellformular finden Sie über den Betreibungsschalter des Bundesamts für Justiz: Formular ausdrucken, unterschreiben und an das Amt schicken. Ob es auch am Schalter oder elektronisch geht, sagt das Amt.', du: 'Jeder Kanton ist in Betreibungskreise mit je einem Betreibungsamt eingeteilt (SchKG Art. 1, 2); betrieben wird eine Person an ihrem Wohnsitz (SchKG Art. 46 Abs. 1). Den Auszug bestellst du darum beim Betreibungsamt deines Wohnorts. Welches Amt zuständig ist und das Bestellformular findest du über den Betreibungsschalter des Bundesamts für Justiz: Formular ausdrucken, unterschreiben und an das Amt schicken. Ob es auch am Schalter oder elektronisch geht, sagt das Amt.' },
-    step2Umzug: { sie: 'Sind Sie kürzlich umgezogen, fragen Sie bei der Stelle, die den Auszug verlangt, ob sie auch einen vom früheren Wohnort braucht.', du: 'Bist du kürzlich umgezogen, frag bei der Stelle, die den Auszug verlangt, ob sie auch einen vom früheren Wohnort braucht.' },
-    step2LinkUmzug: 'Ablauf Umzug',
-    step3Title: '3 · Was er kostet',
-    step3Text: { sie: 'Ein schriftlicher Auszug kostet pauschal 17 Franken, unabhängig von der Seitenzahl. Wird er Ihnen per Post, Fax oder elektronisch zugestellt, sind es 18 Franken, eingeschrieben 22 Franken (GebV SchKG Art. 12a, Stand 2026).', du: 'Ein schriftlicher Auszug kostet pauschal 17 Franken, unabhängig von der Seitenzahl. Wird er dir per Post, Fax oder elektronisch zugestellt, sind es 18 Franken, eingeschrieben 22 Franken (GebV SchKG Art. 12a, Stand 2026).' },
-    step4Title: '4 · Steht etwas darin, das nicht stimmt?',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    intro: 'Per in’abitaziun, mintgatant er per ina plazza, vegn pretendì in extract da scussiun. Empustar el è simpel — e sch’i stat lien ina inscripziun che n’è betg correcta, datti vias.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step1Title: '1 · Per tge che l’extract serva',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step1Text: 'Tgi che fa vardaivel in interess, po guardar ils registers dals uffizis da scussiun e sa laschar dar extracts (SchKG art. 8a al. 1) — en spezial en connex cun la conclusiun d’in contract, per exempel d’in contract da locaziun (SchKG art. 8a al. 2). Perquai dumondan locaturas e locaturs savens suenter el. Quant actual ch’el duai esser, fixescha tgi ch’al pretenda. In extract da scussiun n’è betg in extract dal register penal.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step1LinkWohnung: 'Abitaziun disditga?',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    step1LinkMietzins: 'Contribuziuns al tschains da locaziun',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step2Title: { sie: '2 · Tar l’uffizi da scussiun da Voss domicil', du: '2 · Tar l’uffizi da scussiun da tes domicil' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step2Text: { sie: 'Mintga chantun è dividì en circuls da scussiun cun mintgamai in uffizi da scussiun (SchKG art. 1, 2); la scussiun d’ina persuna vegn fatga a ses domicil (SchKG art. 46 al. 1). L’extract empustais Vus perquai tar l’uffizi da scussiun da Voss domicil. Tge uffizi ch’è cumpetent ed il formular d’empustaziun chattais Vus sur il «Betreibungsschalter» da l’Uffizi federal da giustia: stampar il formular, suttascriver e trametter a l’uffizi. Sch’i va er al fanestrigl u electronicamain, di l’uffizi.', du: 'Mintga chantun è dividì en circuls da scussiun cun mintgamai in uffizi da scussiun (SchKG art. 1, 2); la scussiun d’ina persuna vegn fatga a ses domicil (SchKG art. 46 al. 1). L’extract empustas ti perquai tar l’uffizi da scussiun da tes domicil. Tge uffizi ch’è cumpetent ed il formular d’empustaziun chattas ti sur il «Betreibungsschalter» da l’Uffizi federal da giustia: stampar il formular, suttascriver e trametter a l’uffizi. Sch’i va er al fanestrigl u electronicamain, di l’uffizi.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step2Umzug: { sie: 'Sche Vus avais midà domicil dacurt, dumandai tar il post che pretenda l’extract, sch’el dovra er in dal domicil precedent.', du: 'Sche ti has midà domicil dacurt, dumonda tar il post che pretenda l’extract, sch’el dovra er in dal domicil precedent.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step2LinkUmzug: 'Andament da la midada d’abitaziun',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step3Title: '3 · Quant ch’el custa',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step3Text: { sie: 'In extract en scrit custa pauschalmain 17 francs, independentamain dal dumber da paginas. Sch’el As vegn consegnà per posta, fax u electronicamain, èn quai 18 francs, recumandà 22 francs (GebV SchKG art. 12a, stadi 2026).', du: 'In extract en scrit custa pauschalmain 17 francs, independentamain dal dumber da paginas. Sch’el ta vegn consegnà per posta, fax u electronicamain, èn quai 18 francs, recumandà 22 francs (GebV SchKG art. 12a, stadi 2026).' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step4Title: '4 · Stat lien insatge che n’è betg correct?',
     // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
-    step4Text: { sie: "Die Ämter zeigen Dritten eine Betreibung nicht, wenn sie nichtig ist oder aufgehoben wurde, wenn Sie eine Rückforderungsklage gewonnen haben oder wenn die Gläubigerseite sie zurückgezogen hat (SchKG Art. 8a Abs. 3 Bst. a–c). Haben Sie Rechtsvorschlag erhoben, können Sie frühestens nach Ablauf von drei Monaten seit Zustellung des Zahlungsbefehls ein Gesuch stellen: Weist die Gläubigerseite nicht innert einer vom Amt gesetzten Frist von 20 Tagen nach, dass sie rechtzeitig ein Verfahren zur Beseitigung des Rechtsvorschlags eingeleitet hat, wird die Betreibung Dritten nicht mehr gezeigt. Bringt sie den Nachweis später oder geht die Betreibung weiter, wird sie wieder sichtbar (SchKG Art. 8a Abs. 3 Bst. d). Nach fünf Jahren ab Abschluss des Verfahrens sehen Dritte sie ohnehin nicht mehr (SchKG Art. 8a Abs. 4).", du: "Die Ämter zeigen Dritten eine Betreibung nicht, wenn sie nichtig ist oder aufgehoben wurde, wenn du eine Rückforderungsklage gewonnen hast oder wenn die Gläubigerseite sie zurückgezogen hat (SchKG Art. 8a Abs. 3 Bst. a–c). Hast du Rechtsvorschlag erhoben, kannst du frühestens nach Ablauf von drei Monaten seit Zustellung des Zahlungsbefehls ein Gesuch stellen: Weist die Gläubigerseite nicht innert einer vom Amt gesetzten Frist von 20 Tagen nach, dass sie rechtzeitig ein Verfahren zur Beseitigung des Rechtsvorschlags eingeleitet hat, wird die Betreibung Dritten nicht mehr gezeigt. Bringt sie den Nachweis später oder geht die Betreibung weiter, wird sie wieder sichtbar (SchKG Art. 8a Abs. 3 Bst. d). Nach fünf Jahren ab Abschluss des Verfahrens sehen Dritte sie ohnehin nicht mehr (SchKG Art. 8a Abs. 4)." },
-    step4Zeitpunkt: { sie: 'Das Datum der Zustellung steht auf dem Zahlungsbefehl. Vorher ist das Gesuch noch nicht möglich (SchKG Art. 8a Abs. 3 Bst. d).', du: 'Das Datum der Zustellung steht auf dem Zahlungsbefehl. Vorher ist das Gesuch noch nicht möglich (SchKG Art. 8a Abs. 3 Bst. d).' },
-    step4LinkBetreibung: 'Betreibung erhalten — was tun?',
-    step4LinkSchulden: 'Schulden ordnen',
-    step4LinkTresor: 'Auszug im Tresor ablegen',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step4Text: { sie: 'Ils uffizis na mussan betg ina scussiun a terzas persunas, sch’ella è nulla u è vegnida annullada, sche Vus avais gudagnà in plant da restituziun u sche la vart creditura l’ha retratga (SchKG art. 8a al. 3 lit. a–c). Sche Vus avais fatg opposiziun, pudais Vus far ina dumonda il pli baud suenter trais mais dapi la consegna dal cumond da pajament: sche la vart creditura na cumprova betg entaifer in termin da 20 dis fixà da l’uffizi ch’ella ha inizià a temp ina procedura per eliminar l’opposiziun, na vegn la scussiun betg pli mussada a terzas persunas. Sch’ella furnescha la cumprova pli tard u sche la scussiun va vinavant, daventa quella puspè visibla (SchKG art. 8a al. 3 lit. d). Suenter tschintg onns a partir da la fin da la procedura na la vesan terzas persunas en mintga cas betg pli (SchKG art. 8a al. 4).', du: 'Ils uffizis na mussan betg ina scussiun a terzas persunas, sch’ella è nulla u è vegnida annullada, sche ti has gudagnà in plant da restituziun u sche la vart creditura l’ha retratga (SchKG art. 8a al. 3 lit. a–c). Sche ti has fatg opposiziun, pos ti far ina dumonda il pli baud suenter trais mais dapi la consegna dal cumond da pajament: sche la vart creditura na cumprova betg entaifer in termin da 20 dis fixà da l’uffizi ch’ella ha inizià a temp ina procedura per eliminar l’opposiziun, na vegn la scussiun betg pli mussada a terzas persunas. Sch’ella furnescha la cumprova pli tard u sche la scussiun va vinavant, daventa quella puspè visibla (SchKG art. 8a al. 3 lit. d). Suenter tschintg onns a partir da la fin da la procedura na la vesan terzas persunas en mintga cas betg pli (SchKG art. 8a al. 4).' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step4Zeitpunkt: { sie: 'La data da la consegna stat sin il cumond da pajament. Avant n’è la dumonda anc betg pussaivla (SchKG art. 8a al. 3 lit. d).', du: 'La data da la consegna stat sin il cumond da pajament. Avant n’è la dumonda anc betg pussaivla (SchKG art. 8a al. 3 lit. d).' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    step4LinkBetreibung: 'Cumond da pajament retschavì — tge far?',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step4LinkSchulden: 'Ordinar ils debits',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    step4LinkTresor: 'Deponer l’extract en il register da vita',
     // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
-    footerNote: "Quai è orientaziun, betg cussegl giuridic. Ein Eintrag im Betreibungsregister ist kein Urteil und kein Strafregistereintrag. Dies ist Orientierung, keine Rechtsberatung; verbindlich ist das zuständige Betreibungsamt. Bei Schulden hilft eine Schuldenberatung.",
-    quelle: 'Quellen: [[SchKG Art. 1|https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de#art_1]], [[SchKG Art. 2|https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de#art_2]], [[SchKG Art. 8a|https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de#art_8_a]], [[SchKG Art. 46|https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de#art_46]], [[GebV SchKG Art. 12a|https://www.fedlex.admin.ch/eli/cc/1996/2937_2937_2937/de#art_12_a]] (geprüft im September 2026).',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    footerNote: 'Ina inscripziun en il register da scussiun n’è nagina sentenzia e nagina inscripziun en il register penal. Quai è orientaziun, betg cussegl giuridic; liant è l’uffizi da scussiun cumpetent. Tar debits gida ina cussegliaziun da debits.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    quelle: 'Funtaunas: [[SchKG Art. 1|https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de#art_1]], [[SchKG Art. 2|https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de#art_2]], [[SchKG Art. 8a|https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de#art_8_a]], [[SchKG Art. 46|https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de#art_46]], [[GebV SchKG Art. 12a|https://www.fedlex.admin.ch/eli/cc/1996/2937_2937_2937/de#art_12_a]] (controllà en settember 2026).',
   },
   // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
   lehre: {
@@ -1520,25 +1540,34 @@ export default {
   // Seiten bündeln, Gruppe E (24.10.2026): Mahnung und Betreibung auf einer Seite.
   rechnungOffen: {
     // Ungeprüft (24.10.2026): braucht eine Rumantsch-Fachperson.
-    title: 'Admoniziun u scussiun — tge far?',
-    intro: 'Ils pass sa drizzan tenor quai ch’è arrivà: in’admoniziun u ina scussiun.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    title: 'Admoniziun u cumond da pajament — tge far?',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    intro: 'Ils pass sa drizzan tenor quai ch’è arrivà: in’admoniziun u in cumond da pajament.',
     stufeMahnung: 'Admoniziun retschavida',
-    stufeBetreibung: 'Scussiun retschavida',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    stufeBetreibung: 'Cumond da pajament retschavì',
     frage: 'Tge è arrivà?',
   },
 
   // TODO(rm): provisorisch — Gegenlese (Mahnung-Ablauf, 28.09.2026) — ganzer Block aus dem deutschen Rückfall übersetzt
   mahnung: {
     title: 'Admoniziun retschavida — tge far?', // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
-    intro: 'In’admoniziun è ina regurdada, anc nagina scussiun. Ussa è il spazi d’agir il pli grond: controllar, dumandar, proponer ratas. Qua la survista calma.', // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    intro: 'In’admoniziun è ina regurdada, anc nagina scussiun. Ussa è il spazi d’agir il pli grond: controllar, dumandar, proponer ratas.', // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
     step1Title: '1 · Tge ch’in’admoniziun munta', // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
-    step1Text: { sie: 'Sch’in quint è scadì, As metta l’admoniziun en retard da pajament; sch’in di da pajament fix era concordà, essas Vus gia en retard suenter quel di (OR art. 102). Ina scussiun n’è quai anc betg — ella cumenza pir cun in cumond da pajament da l’uffizi da scussiun (SchKG art. 38 al. 2). Il termin da pajament sin l’admoniziun fixescha il creditur, betg la lescha (excepziuns: fittanza e cassa da malsauns, guardai pass 4). S’annunziai entaifer quest termin — quai tegna avertas las bleras vias.', du: 'Sch’in quint è scadì, ta metta l’admoniziun en retard da pajament; sch’in di da pajament fix era concordà, es ti gia en retard suenter quel di (OR art. 102). Ina scussiun n’è quai anc betg — ella cumenza pir cun in cumond da pajament da l’uffizi da scussiun (SchKG art. 38 al. 2). Il termin da pajament sin l’admoniziun fixescha il creditur, betg la lescha (excepziuns: fittanza e cassa da malsauns, guarda pass 4). T’annunzia entaifer quest termin — quai tegna avertas las bleras vias.' }, // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
-    step1LinkBetreibung: 'Gia arrivà in cumond da pajament? Scussiun retschavida', // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    step1Text: { sie: 'Sch’in quint è scadì, As metta l’admoniziun en retard da pajament; sch’in di da pajament fix era concordà, essas Vus gia en retard suenter quel di (Dretg d’obligaziuns, OR art. 102). Ina scussiun n’è quai anc betg — ella cumenza pir cun in cumond da pajament da l’uffizi da scussiun (Lescha federala davart la scussiun ed il concurs, SchKG art. 38 al. 2). Il termin da pajament sin l’admoniziun fixescha il creditur, betg la lescha (excepziuns: fittanza e cassa da malsauns, guardai pass 4). As annunziai entaifer quest termin — quai tegna avertas las bleras vias.', du: 'Sch’in quint è scadì, ta metta l’admoniziun en retard da pajament; sch’in di da pajament fix era concordà, es ti gia en retard suenter quel di (Dretg d’obligaziuns, OR art. 102). Ina scussiun n’è quai anc betg — ella cumenza pir cun in cumond da pajament da l’uffizi da scussiun (Lescha federala davart la scussiun ed il concurs, SchKG art. 38 al. 2). Il termin da pajament sin l’admoniziun fixescha il creditur, betg la lescha (excepziuns: fittanza e cassa da malsauns, guarda pass 4). T’annunzia entaifer quest termin — quai tegna avertas las bleras vias.' }, // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    step1LinkBetreibung: 'Gia arrivà in cumond da pajament? Cumond da pajament retschavì — tge far?', // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
     step2Title: '2 · È la pretensiun correcta?', // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
-    step2Text: { sie: 'Cumparegliai l’import, il numer dal quint e la prestaziun cun Voss documents. Sche Vus avais gia pajà, tramettai la quittanza da pajament. Sch’insatge è nuncler u fauss, contestai la pretensiun en scrit e pretendai ina glista detagliada — uschia pudais Vus cumprovar pli tard che Vus avais reagì.', du: 'Cumpareglia l’import, il numer dal quint e la prestaziun cun tes documents. Sche ti has gia pajà, tramette la quittanza da pajament. Sch’insatge è nuncler u fauss, contestescha la pretensiun en scrit e pretenda ina glista detagliada — uschia pos ti cumprovar pli tard che ti has reagì.' }, // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
-    step2Verjaehrung: { sie: 'Sche la pretensiun è fitg veglia, po ella esser surannada: las bleras suenter diesch onns, per exempel tschains da fittanza sco er quints d’artisans e da medis suenter tschintg onns, mintgamai a partir da la scadenza (OR art. 127, 128, 130). Ina pretensiun or d’in attest da mancanza da bains suranna dentant pir 20 onns suenter sia emissiun (SchKG art. 149a al. 1); tschains n’èn betg debitads sin quella (art. 149 al. 4). La dretgira na resguarda la surannaziun betg da sasezza — ins sto la far valair sez (OR art. 142). Mintga pajament parzial vala sco renconuschientscha e lascha cumenzar da nov la surannaziun (OR art. 135 cifra 1, art. 137 al. 1). Na suttascrivai nagina renconuschientscha da debit avant che la pretensiun è controllada: sch’ella vegn renconuschida cun in document, importa il nov termin da surannaziun adina diesch onns (OR art. 137 al. 2). Tar pretensiuns veglias perquai l’emprim controllar u sa laschar cussegliar, lura pajar.', du: 'Sche la pretensiun è fitg veglia, po ella esser surannada: las bleras suenter diesch onns, per exempel tschains da fittanza sco er quints d’artisans e da medis suenter tschintg onns, mintgamai a partir da la scadenza (OR art. 127, 128, 130). Ina pretensiun or d’in attest da mancanza da bains suranna dentant pir 20 onns suenter sia emissiun (SchKG art. 149a al. 1); tschains n’èn betg debitads sin quella (art. 149 al. 4). La dretgira na resguarda la surannaziun betg da sasezza — ins sto la far valair sez (OR art. 142). Mintga pajament parzial vala sco renconuschientscha e lascha cumenzar da nov la surannaziun (OR art. 135 cifra 1, art. 137 al. 1). Na suttascriva nagina renconuschientscha da debit avant che la pretensiun è controllada: sch’ella vegn renconuschida cun in document, importa il nov termin da surannaziun adina diesch onns (OR art. 137 al. 2). Tar pretensiuns veglias perquai l’emprim controllar u sa laschar cussegliar, lura pajar.' }, // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    step2Text: { sie: 'Cumparegliai l’import, il numer dal quint e la prestaziun cun Voss documents. Sche Vus avais gia pajà, tramettai la quittanza da pajament. Sch’insatge è nuncler u fauss, contestai la pretensiun en scrit e pretendai ina glista detagliada — uschia pudais Vus cumprovar pli tard che Vus avais reagì.', du: 'Cumpareglia l’import, il numer dal quint e la prestaziun cun tes documents. Sche ti has gia pajà, trametta la quittanza da pajament. Sch’insatge è nuncler u fauss, contestescha la pretensiun en scrit e pretenda ina glista detagliada — uschia pos ti cumprovar pli tard che ti has reagì.' }, // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    step2Verjaehrung: { sie: 'Sche la pretensiun è fitg veglia, po ella esser surannada. Las bleras pretensiuns surannan suenter diesch onns; tschains da fittanza sco er quints d’artisans e da medis gia suenter tschintg onns (OR art. 127, 128, 130). Il termin curra mintgamai a partir da la scadenza. Ina pretensiun or d’in attest da mancanza da bains suranna dentant pir 20 onns suenter sia emissiun (SchKG art. 149a al. 1); tschains n’èn betg debitads sin quella (art. 149 al. 4). La dretgira na resguarda la surannaziun betg da sasezza — ins sto la far valair sez (OR art. 142). Mintga pajament parzial vala sco renconuschientscha e lascha cumenzar da nov la surannaziun (OR art. 135 cifra 1, art. 137 al. 1). Na suttascrivai nagina renconuschientscha da debit avant che la pretensiun è controllada: sch’ella vegn renconuschida cun in document, importa il nov termin da surannaziun adina diesch onns (OR art. 137 al. 2). Tar pretensiuns veglias perquai l’emprim controllar u sa laschar cussegliar, lura pajar.', du: 'Sche la pretensiun è fitg veglia, po ella esser surannada. Las bleras pretensiuns surannan suenter diesch onns; tschains da fittanza sco er quints d’artisans e da medis gia suenter tschintg onns (OR art. 127, 128, 130). Il termin curra mintgamai a partir da la scadenza. Ina pretensiun or d’in attest da mancanza da bains suranna dentant pir 20 onns suenter sia emissiun (SchKG art. 149a al. 1); tschains n’èn betg debitads sin quella (art. 149 al. 4). La dretgira na resguarda la surannaziun betg da sasezza — ins sto la far valair sez (OR art. 142). Mintga pajament parzial vala sco renconuschientscha e lascha cumenzar da nov la surannaziun (OR art. 135 cifra 1, art. 137 al. 1). Na suttascriva nagina renconuschientscha da debit avant che la pretensiun è controllada: sch’ella vegn renconuschida cun in document, importa il nov termin da surannaziun adina diesch onns (OR art. 137 al. 2). Tar pretensiuns veglias perquai l’emprim controllar u sa laschar cussegliar, lura pajar.' }, // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
     step3Title: '3 · Tge che dastga vegnir vitiers', // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
-    step3Text: { sie: 'Sche Vus essas en retard cun in debit da daners, dastga il creditur pretender tschains da retard: 5 % l’onn, u in tschains pli aut, sch’il contract al prevesa (OR art. 104 al. 1–2) — 5 % sin 1000 francs èn radund 4 francs il mais. Tschains sin tschains da retard n’è betg permess (OR art. 105 al. 3). Il Dretg d’obligaziuns na prevesa nagina taxa d’admoniziun. Taxas d’admoniziun e d’incasso na stuais Vus perquai per regla betg pajar: debitadas èn ellas mo, sche Vus avais consentì ad ellas ordavant explicitamain, per exempel en las cundiziuns dal contract — tenor K-Tipp Rechtsschutz cun in import cifrà (K-Tipp Rechtsschutz; SRF Kassensturz). Uschiglio debitais Vus la pretensiun ed il tschains da retard. Sche Vus pajais quels, notai tar il pajament il numer dal quint e «Pretensiun e tschains da retard, taxas contestadas», e contestai las taxas en scrit — la brev «Contestar ina pretensiun» ha per quai in’atgna schelta. Eran las taxas tuttina concordadas, dastga il creditur quintar il pajament l’emprim sin tschains e custs, ed i resta in rest avert (OR art. 85 al. 1). Sche Vus avais plirs quints tar il medem creditur, determinais Vus tar il pajament, tge quint che Vus pajais (OR art. 86 al. 1). Sch’ultra da quai in donn è debità (OR art. 106), è savens contestà; ina cussegliaziun da debits gida a valitar quai. Insatge auter èn ils custs da scussiun: quels porta il debitur (SchKG art. 68 al. 1). Tar autoritads e posts publics, per exempel la cassa da malsauns (pass 4), pon valair taxas legalas.', du: 'Sche ti es en retard cun in debit da daners, dastga il creditur pretender tschains da retard: 5 % l’onn, u in tschains pli aut, sch’il contract al prevesa (OR art. 104 al. 1–2) — 5 % sin 1000 francs èn radund 4 francs il mais. Tschains sin tschains da retard n’è betg permess (OR art. 105 al. 3). Il Dretg d’obligaziuns na prevesa nagina taxa d’admoniziun. Taxas d’admoniziun e d’incasso na stos ti perquai per regla betg pajar: debitadas èn ellas mo, sche ti has consentì ad ellas ordavant explicitamain, per exempel en las cundiziuns dal contract — tenor K-Tipp Rechtsschutz cun in import cifrà (K-Tipp Rechtsschutz; SRF Kassensturz). Uschiglio debitas ti la pretensiun ed il tschains da retard. Sche ti pajas quels, notescha tar il pajament il numer dal quint e «Pretensiun e tschains da retard, taxas contestadas», e contestescha las taxas en scrit — la brev «Contestar ina pretensiun» ha per quai in’atgna schelta. Eran las taxas tuttina concordadas, dastga il creditur quintar il pajament l’emprim sin tschains e custs, ed i resta in rest avert (OR art. 85 al. 1). Sche ti has plirs quints tar il medem creditur, determineschas ti tar il pajament, tge quint che ti pajas (OR art. 86 al. 1). Sch’ultra da quai in donn è debità (OR art. 106), è savens contestà; ina cussegliaziun da debits gida a valitar quai. Insatge auter èn ils custs da scussiun: quels porta il debitur (SchKG art. 68 al. 1). Tar autoritads e posts publics, per exempel la cassa da malsauns (pass 4), pon valair taxas legalas.' }, // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    step3Text: { sie: 'Tschains da retard: Sche Vus essas en retard cun in debit da daners, dastga il creditur pretender tschains da retard: 5 % l’onn, u in tschains pli aut, sch’il contract al prevesa (OR art. 104 al. 1–2) — 5 % sin 1000 francs èn radund 4 francs il mais. Tschains sin tschains da retard n’è betg permess (OR art. 105 al. 3). Taxas: Il Dretg d’obligaziuns na prevesa nagina taxa d’admoniziun. Taxas d’admoniziun e d’incasso na stuais Vus perquai per regla betg pajar: debitadas èn ellas mo, sche Vus avais consentì ad ellas ordavant explicitamain, per exempel en las cundiziuns dal contract, e quai cun in import cifrà (K-Tipp Rechtsschutz; SRF Kassensturz). Uschiglio debitais Vus la pretensiun ed il tschains da retard. Sche Vus pajais quels, notai tar il pajament il numer dal quint e «Pretensiun e tschains da retard, taxas contestadas», e contestai las taxas en scrit — la brev «Contestar ina pretensiun» ha per quai in’atgna schelta. Imputaziun e custs: Eran las taxas tuttina concordadas, dastga il creditur quintar il pajament l’emprim sin tschains e custs, ed i resta in rest avert (OR art. 85 al. 1). Sche Vus avais plirs quints tar il medem creditur, determinais Vus tar il pajament, tge quint che Vus pajais (OR art. 86 al. 1). Sch’ultra da quai in donn è debità (OR art. 106), è savens contestà; ina cussegliaziun da debits gida a valitar quai. Insatge auter èn ils custs da scussiun: quels porta il debitur (SchKG art. 68 al. 1). Tar autoritads e posts publics, per exempel la cassa da malsauns (pass 4), pon valair taxas legalas.', du: 'Tschains da retard: Sche ti es en retard cun in debit da daners, dastga il creditur pretender tschains da retard: 5 % l’onn, u in tschains pli aut, sch’il contract al prevesa (OR art. 104 al. 1–2) — 5 % sin 1000 francs èn radund 4 francs il mais. Tschains sin tschains da retard n’è betg permess (OR art. 105 al. 3). Taxas: Il Dretg d’obligaziuns na prevesa nagina taxa d’admoniziun. Taxas d’admoniziun e d’incasso na stos ti perquai per regla betg pajar: debitadas èn ellas mo, sche ti has consentì ad ellas ordavant explicitamain, per exempel en las cundiziuns dal contract, e quai cun in import cifrà (K-Tipp Rechtsschutz; SRF Kassensturz). Uschiglio debitas ti la pretensiun ed il tschains da retard. Sche ti pajas quels, notescha tar il pajament il numer dal quint e «Pretensiun e tschains da retard, taxas contestadas», e contestescha las taxas en scrit — la brev «Contestar ina pretensiun» ha per quai in’atgna schelta. Imputaziun e custs: Eran las taxas tuttina concordadas, dastga il creditur quintar il pajament l’emprim sin tschains e custs, ed i resta in rest avert (OR art. 85 al. 1). Sche ti has plirs quints tar il medem creditur, determineschas ti tar il pajament, tge quint che ti pajas (OR art. 86 al. 1). Sch’ultra da quai in donn è debità (OR art. 106), è savens contestà; ina cussegliaziun da debits gida a valitar quai. Insatge auter èn ils custs da scussiun: quels porta il debitur (SchKG art. 68 al. 1). Tar autoritads e posts publics, per exempel la cassa da malsauns (pass 4), pon valair taxas legalas.' }, // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
     step3Inkasso: { sie: 'Sch’i s’annunzia empè dal creditur in biro d’incasso, pretendai l’emprim la cumprova ch’el dastga far valair la pretensiun: in plainpudair u ina decleraziun da cessiun dal creditur original. Tenor la Cussegliaziun da debits da Berna restan er lura debitads mo la pretensiun originala, il tschains da retard ed ils custs d’ina scussiun giustifitgada — nun che Vus hajas consentì ordavant explicitamain ad ulteriuras taxas (guardai survart); posts sco «donn da retard», «cussegliader giuridic» u «differentas expensas» n’èn tenor ella betg debitads. Sch’il biro d’incasso represchenta il creditur davant l’uffizi da scussiun, na dastgan ils custs da questa represchentanza betg vegnir surdads a Vus (SchKG art. 27 al. 2).', du: 'Sch’i s’annunzia empè dal creditur in biro d’incasso, pretenda l’emprim la cumprova ch’el dastga far valair la pretensiun: in plainpudair u ina decleraziun da cessiun dal creditur original. Tenor la Cussegliaziun da debits da Berna restan er lura debitads mo la pretensiun originala, il tschains da retard ed ils custs d’ina scussiun giustifitgada — nun che ti hajas consentì ordavant explicitamain ad ulteriuras taxas (guarda survart); posts sco «donn da retard», «cussegliader giuridic» u «differentas expensas» n’èn tenor ella betg debitads. Sch’il biro d’incasso represchenta il creditur davant l’uffizi da scussiun, na dastgan ils custs da questa represchentanza betg vegnir surdads a tai (SchKG art. 27 al. 2).' }, // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
     step3LinkSchulden: 'Ordinar las pretensiuns avertas', // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
     zins: { // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
@@ -1556,45 +1585,59 @@ export default {
     step4Title: '4 · Fittanza, cassa da malsauns, multas, taglias: qua valan reglas fixas', // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
     step4Miete: { sie: 'Fittanza: sch’il tschains da fittanza u ils custs accessorics èn en retard, po la locatura As fixar en scrit in termin da pajament e smanatschar la disditga. Tar in’abitaziun importa quest termin almain 30 dis. Sche Vus na pajais betg entaifer il termin, po ella disdir cun in termin d’almain 30 dis per la fin d’in mais (OR art. 257d). Tractai in’admoniziun uschia l’emprim — i va per l’abitaziun.', du: 'Fittanza: sch’il tschains da fittanza u ils custs accessorics èn en retard, po la locatura ta fixar en scrit in termin da pajament e smanatschar la disditga. Tar in’abitaziun importa quest termin almain 30 dis. Sche ti na pajas betg entaifer il termin, po ella disdir cun in termin d’almain 30 dis per la fin d’in mais (OR art. 257d). Tracta in’admoniziun uschia l’emprim — i va per l’abitaziun.' }, // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
     step4LinkWohnung: 'Abitaziun disditga?', // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
-    step4Kk: { sie: 'Cassa da malsauns: tar premias e participaziuns als custs vegn l’emprim almain in’admoniziun en scrit, lura ina dumonda da pajament cun in termin supplementar da 30 dis ed in’indicaziun a las consequenzas. Sch’il pajament resta ora, sto la cassa introducir la scussiun (KVG art. 64a al. 1–2). Sin premias scadidas importa il tschains da retard 5 % l’onn (KVV art. 105a). Taxas d’elavuraziun dastga ella pretender mo, sche Vus avais chaschunà la lavur supplementara e sche sias disposiziuns generalas prevesan quai — e mo fin als imports maximals dal DFI (KVV art. 105b al. 2). Uschè ditg che pajaments èn averts, na pudais Vus per regla betg midar la cassa (KVG art. 64a al. 6). Insaquants chantuns mainan ultra da quai ina glista da persunas che na pajan betg lur premias: tgi che na paja betg malgrà la scussiun, a quel suspenda la cassa lura la surpigliada dals custs — cun excepziun dals cas d’urgenza (KVG art. 64a al. 7).', du: 'Cassa da malsauns: tar premias e participaziuns als custs vegn l’emprim almain in’admoniziun en scrit, lura ina dumonda da pajament cun in termin supplementar da 30 dis ed in’indicaziun a las consequenzas. Sch’il pajament resta ora, sto la cassa introducir la scussiun (KVG art. 64a al. 1–2). Sin premias scadidas importa il tschains da retard 5 % l’onn (KVV art. 105a). Taxas d’elavuraziun dastga ella pretender mo, sche ti has chaschunà la lavur supplementara e sche sias disposiziuns generalas prevesan quai — e mo fin als imports maximals dal DFI (KVV art. 105b al. 2). Uschè ditg che pajaments èn averts, na pos ti per regla betg midar la cassa (KVG art. 64a al. 6). Insaquants chantuns mainan ultra da quai ina glista da persunas che na pajan betg lur premias: tgi che na paja betg malgrà la scussiun, a quel suspenda la cassa lura la surpigliada dals custs — cun excepziun dals cas d’urgenza (KVG art. 64a al. 7).' }, // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    step4Kk: { sie: 'Cassa da malsauns: tar premias e participaziuns als custs vegn l’emprim almain in’admoniziun en scrit, lura ina dumonda da pajament cun in termin supplementar da 30 dis ed in’indicaziun a las consequenzas. Sch’il pajament resta ora, sto la cassa introducir la scussiun (KVG art. 64a al. 1–2). Sin premias scadidas importa il tschains da retard 5 % l’onn (KVV art. 105a). Taxas d’elavuraziun dastga ella pretender mo, sche Vus avais chaschunà la lavur supplementara per atgna culpa e sche sias disposiziuns generalas prevesan quai — e mo fin als imports maximals dal DFI (KVV art. 105b al. 2). Uschè ditg che pajaments èn averts, na pudais Vus per regla betg midar la cassa (KVG art. 64a al. 6). Insaquants chantuns mainan ultra da quai ina glista da persunas che na pajan betg lur premias: tgi che na paja betg malgrà la scussiun, a quel suspenda la cassa lura la surpigliada dals custs — cun excepziun dals cas d’urgenza (KVG art. 64a al. 7).', du: 'Cassa da malsauns: tar premias e participaziuns als custs vegn l’emprim almain in’admoniziun en scrit, lura ina dumonda da pajament cun in termin supplementar da 30 dis ed in’indicaziun a las consequenzas. Sch’il pajament resta ora, sto la cassa introducir la scussiun (KVG art. 64a al. 1–2). Sin premias scadidas importa il tschains da retard 5 % l’onn (KVV art. 105a). Taxas d’elavuraziun dastga ella pretender mo, sche ti has chaschunà la lavur supplementara per atgna culpa e sche sias disposiziuns generalas prevesan quai — e mo fin als imports maximals dal DFI (KVV art. 105b al. 2). Uschè ditg che pajaments èn averts, na pos ti per regla betg midar la cassa (KVG art. 64a al. 6). Insaquants chantuns mainan ultra da quai ina glista da persunas che na pajan betg lur premias: tgi che na paja betg malgrà la scussiun, a quel suspenda la cassa lura la surpigliada dals custs — cun excepziun dals cas d’urgenza (KVG art. 64a al. 7).' }, // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
     step4LinkIpv: 'Controllar la reducziun da premias', // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
     step4Bussen: 'Multas e painas pecuniaras: l’autoritad d’execuziun fixescha in termin da pajament d’in fin sis mais; ella po ordinar ratas e prolungar il termin sin dumonda (StGB art. 35 al. 1, per multas art. 106 al. 5). Sch’ina multa na vegn betg pajada per atgna culpa, vegn empè da quella ina paina da detenziun substitutiva; ella scroda, uschenavant che la multa vegn pajada posteriuramain (art. 106 al. 2 e 4). Sin dumonda po ina multa u ina paina pecuniara er vegnir prestada sco lavur d’utilitad publica, sch’i na dat nagin privel da fugia u da recidiva; quatter uras correspundan ad ina taxa dal di resp. ad in di da detenziun substitutiva (art. 79a al. 1 e 4). Perquai dumandar baud tar l’autoritad per ratas, dapli temp u lavur d’utilitad publica. Per multas disciplinaras, per exempel en il traffic sin via, valan atgnas reglas. Sche la multa è gia transfurmada en ina paina da detenziun substitutiva, n’è lavur d’utilitad publica betg pli pussaivla (art. 79a al. 2) — perquai dumandar ordavant.', // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
-    step4Steuer: 'Taglias: la taglia federala directa sto vegnir pajada entaifer 30 dis suenter la scadenza; lura curra in tschains da retard che fixescha il Departament federal da finanzas (DBG art. 163, 164). Sch’il pajament è ina grevezza considerabla, po l’autoritad d’incassament prolungar il termin u permetter ratas (DBG art. 166). En ina situaziun d’urgenza è in relasch pussaivel — ina dumonda da relasch vegn dentant mo tractada, sch’ella vegn inoltrada avant ch’in cumond da pajament per questa taglia è consegnà (DBG art. 167 al. 1 e 4). Perquai dumandar baud. Cumpetenta è er per la taglia federala l’administraziun chantunala da taglia (DBG art. 2). Per taglias chantunalas e communalas vala il dretg chantunal — er per la dumonda, fin cura ch’ina dumonda da relasch è pussaivla.', // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    step4Steuer: 'Taglias: la taglia federala directa sto vegnir pajada entaifer 30 dis suenter la scadenza; lura curra in tschains da retard che fixescha il Departament federal da finanzas (Lescha federala davart la taglia federala directa, DBG art. 163 e 164). Sch’il pajament è ina grevezza considerabla, po l’autoritad d’incassament prolungar il termin u permetter ratas (DBG art. 166). En ina situaziun d’urgenza è in relasch pussaivel — ina dumonda da relasch vegn dentant mo tractada, sch’ella vegn inoltrada avant ch’in cumond da pajament per questa taglia è consegnà (DBG art. 167 al. 1 e 4). Perquai dumandar baud. Cumpetenta è er per la taglia federala l’administraziun chantunala da taglia (DBG art. 2). Per taglias chantunalas e communalas vala il dretg chantunal — er per la dumonda, fin cura ch’ina dumonda da relasch è pussaivla.', // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
     step4LinkSteuer: 'Guardar las taglias', // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
     step5Title: '5 · Betg pudair pajar tut en ina giada?', // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
     step5Text: { sie: 'Dumandai baud per in pajament en ratas u ina proroga — quai è savens pussaivel, sch’ins s’annunzia. Proponai mo ratas che Voss budget porta er en in mais difficil, e dumandai ina conferma en scrit. Sche pliras admoniziuns vegnan ensemen, gida ina cussegliaziun da debits a survegnir la survista — avant ch’ina scussiun daventa da quai. Sch’il retgav na basta a la lunga betg per il necessari, cusseglia la cussegliaziun da debits (schuldeninfo.ch) da pajar l’emprim ils quints currents sco fittanza e cassa da malsauns e da betg suttascriver cunvegnas da ratas u renconuschientschas da debit — novs retards pesan dapli che vegls.', du: 'Dumonda baud per in pajament en ratas u ina proroga — quai è savens pussaivel, sch’ins s’annunzia. Propona mo ratas che tes budget porta er en in mais difficil, e dumonda ina conferma en scrit. Sche pliras admoniziuns vegnan ensemen, gida ina cussegliaziun da debits a survegnir la survista — avant ch’ina scussiun daventa da quai. Sch’il retgav na basta a la lunga betg per il necessari, cusseglia la cussegliaziun da debits (schuldeninfo.ch) da pajar l’emprim ils quints currents sco fittanza e cassa da malsauns e da betg suttascriver cunvegnas da ratas u renconuschientschas da debit — novs retards pesan dapli che vegls.' }, // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
     step5LinkBudget: 'Guardar il budget', // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
     step5LinkBeratung: 'Chattar ina cussegliaziun da debits', // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
     footerNote: 'Quai è orientaziun, betg cussegl giuridic. In’admoniziun n’è nagina sentenzia e nagina scussiun. Tar debits gida ina cussegliaziun da debits.', // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
-    quelle: "Quellen: [[OR Art. 102|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_102]], [[OR Art. 104|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_104]], [[OR Art. 105|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_105]], [[OR Art. 106|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_106]], [[OR Art. 127|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_127]], [[OR Art. 128|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_128]], [[OR Art. 130|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_130]], [[OR Art. 135|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_135]], [[OR Art. 137|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_137]], [[OR Art. 142|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_142]], [[OR Art. 257d|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_257_d]], [[SchKG Art. 38|https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de#art_38]], [[SchKG Art. 149a|https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de#art_149_a]], [[KVG Art. 64a|https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de#art_64_a]], [[KVV Art. 105a|https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de#art_105_a]], [[KVV Art. 105b|https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de#art_105_b]], [[DBG Art. 2|https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de#art_2]], [[DBG Art. 163|https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de#art_163]], [[DBG Art. 164|https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de#art_164]], [[DBG Art. 166|https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de#art_166]], [[DBG Art. 167|https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de#art_167]], [[schuldeninfo.ch, «Weiterleben mit Schulden» (2011)|https://www.schuldeninfo.ch/files/_documents/stichwoerter/weiterleben_mit_schulden.pdf]], [[OR Art. 85|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_85]], [[SchKG Art. 68|https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de#art_68]], [[OR Art. 86|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_86]], [[SchKG Art. 149|https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de#art_149]], [[StGB Art. 35|https://www.fedlex.admin.ch/eli/cc/54/757_781_799/de#art_35]], [[StGB Art. 79a|https://www.fedlex.admin.ch/eli/cc/54/757_781_799/de#art_79_a]], [[StGB Art. 106|https://www.fedlex.admin.ch/eli/cc/54/757_781_799/de#art_106]], [[K-Tipp Rechtsschutz, «Muss ich die Mahngebühren zahlen?» (2022)|https://www.ktipprechtsschutz.ch/service/ihre-rechte/muss-ich-die-mahngebuehren/]], [[SRF Kassensturz, Inkassogebühren (2025)|https://www.srf.ch/sendungen/kassensturz-espresso/rechtsfragen/kaufrecht/inkassogebuehren-keine-rechnung-bekommen-muss-ich-inkassogebuehren-bezahlen]], [[schuldeninfo.ch (Berner Schuldenberatung), Stichwort «Inkassobüros» (04.2024)|https://www.schuldeninfo.ch/Schulden-ABC.html#inkassob]], [[SchKG Art. 27|https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de#art_27]] (geprüft im September 2026).", // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    quelle: 'Funtaunas: [[OR Art. 102|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_102]], [[OR Art. 104|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_104]], [[OR Art. 105|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_105]], [[OR Art. 106|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_106]], [[OR Art. 127|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_127]], [[OR Art. 128|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_128]], [[OR Art. 130|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_130]], [[OR Art. 135|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_135]], [[OR Art. 137|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_137]], [[OR Art. 142|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_142]], [[OR Art. 257d|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_257_d]], [[SchKG Art. 38|https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de#art_38]], [[SchKG Art. 149a|https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de#art_149_a]], [[KVG Art. 64a|https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de#art_64_a]], [[KVV Art. 105a|https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de#art_105_a]], [[KVV Art. 105b|https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de#art_105_b]], [[DBG Art. 2|https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de#art_2]], [[DBG Art. 163|https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de#art_163]], [[DBG Art. 164|https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de#art_164]], [[DBG Art. 166|https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de#art_166]], [[DBG Art. 167|https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de#art_167]], [[schuldeninfo.ch, «Weiterleben mit Schulden» (2011)|https://www.schuldeninfo.ch/files/_documents/stichwoerter/weiterleben_mit_schulden.pdf]], [[OR Art. 85|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_85]], [[SchKG Art. 68|https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de#art_68]], [[OR Art. 86|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_86]], [[SchKG Art. 149|https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de#art_149]], [[StGB Art. 35|https://www.fedlex.admin.ch/eli/cc/54/757_781_799/de#art_35]], [[StGB Art. 79a|https://www.fedlex.admin.ch/eli/cc/54/757_781_799/de#art_79_a]], [[StGB Art. 106|https://www.fedlex.admin.ch/eli/cc/54/757_781_799/de#art_106]], [[K-Tipp Rechtsschutz, «Muss ich die Mahngebühren zahlen?» (2022)|https://www.ktipprechtsschutz.ch/service/ihre-rechte/muss-ich-die-mahngebuehren/]], [[SRF Kassensturz, Inkassogebühren (2025)|https://www.srf.ch/sendungen/kassensturz-espresso/rechtsfragen/kaufrecht/inkassogebuehren-keine-rechnung-bekommen-muss-ich-inkassogebuehren-bezahlen]], [[schuldeninfo.ch (Cussegliaziun da debits da Berna), chavazzin «Inkassobüros» (04.2024)|https://www.schuldeninfo.ch/Schulden-ABC.html#inkassob]], [[SchKG Art. 27|https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de#art_27]] (controllà en settember 2026).', // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
   },
   betreibung: {
     // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
-    fristVorbei: { sie: 'Die 10 Tage sind am {date} abgelaufen. Fragen Sie beim Betreibungsamt nach, was jetzt noch möglich ist.', du: 'Die 10 Tage sind am {date} abgelaufen. Frag beim Betreibungsamt nach, was jetzt noch möglich ist.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    fristVorbei: { sie: 'Ils 10 dis èn scadids ils {date}. Dumandai tar l’uffizi da scussiun tge ch’è anc pussaivel ussa.', du: 'Ils 10 dis èn scadids ils {date}. Dumonda tar l’uffizi da scussiun tge ch’è anc pussaivel ussa.' },
     // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
-    fristHinweis: 'Die 10 Tage enden am {date} (SchKG Art. 74). Fällt dieser Tag auf ein Wochenende, einen Feiertag oder in die Betreibungsferien, kann die Frist länger sein — früher ist nie falsch.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    fristHinweis: 'Ils 10 dis fineschan ils {date} (SchKG art. 74). Sche quest di croda sin ina fin d’emna, in di da festa u en las vacanzas da scussiun, po il termin esser pli lung — pli baud n’è mai fallà.',
     // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
-    fristLabel: 'Zugestellt am (steht auf dem Zahlungsbefehl)',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    fristLabel: 'Consegnà ils (stat sin il cumond da pajament)',
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-    quelle: 'Quellen: [[SchKG Art. 74|https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de#art_74]] (geprüft im September 2026).',
-    title: 'Scussiun retschavida — tge far?',
-    intro: 'In cumond da pajar para smanatschant, ma l’emprim è quai mo ina pretensiun — nagina sentenzia e nagina inscripziun en il register penal. Ussa importa mo ina chaussa: il termin da 10 dis. Ina survista calma.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    quelle: 'Funtaunas: [[SchKG Art. 74|https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de#art_74]] (controllà en settember 2026).',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    title: 'Cumond da pajament retschavì — tge far?',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    intro: 'In cumond da pajament para smanatschant, ma l’emprim è quai mo ina pretensiun — nagina sentenzia e nagina inscripziun en il register penal. Ussa importa mo ina chaussa: il termin da 10 dis.',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
-    step1Title: { sie: '1 · Restar calm — Vus avais 10 dis', du: '1 · Restar calm — ti has 10 dis' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    step1Title: '1 · Il termin: 10 dis a partir da la consegna',
     // TODO(rm): provisorisch — deutscher Rückfall nach Fachkorrektur, rm-Fassung fehlt (24.09.2026)
-    step1Text: { sie: "Mit dem Zahlungsbefehl beginnt eine Frist von 10 Tagen. In dieser Zeit können Sie beim Betreibungsamt „Rechtsvorschlag“ erheben — mündlich am Schalter oder schriftlich, ohne Begründung. Das stoppt die Betreibung vorerst. Stimmt die Forderung am Ende, tragen Sie die Betreibungskosten (Bundesgesetz über Schuldbetreibung und Konkurs, SchKG Art. 68) und allenfalls die Prozesskosten, also Gerichtskosten und eine Entschädigung an die Gegenseite (Zivilprozessordnung, ZPO Art. 106).", du: "Mit dem Zahlungsbefehl beginnt eine Frist von 10 Tagen. In dieser Zeit kannst du beim Betreibungsamt „Rechtsvorschlag“ erheben — mündlich am Schalter oder schriftlich, ohne Begründung. Das stoppt die Betreibung vorerst. Stimmt die Forderung am Ende, trägst du die Betreibungskosten (Bundesgesetz über Schuldbetreibung und Konkurs, SchKG Art. 68) und allenfalls die Prozesskosten, also Gerichtskosten und eine Entschädigung an die Gegenseite (Zivilprozessordnung, ZPO Art. 106)." },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step1Text: { sie: 'Cun il cumond da pajament cumenza in termin da 10 dis. Durant quest temp pudais Vus far «opposiziun» (Rechtsvorschlag) tar l’uffizi da scussiun — a bucca al fanestrigl u en scrit, senza motivaziun. Quai ferma per il mument la scussiun. Sche la pretensiun è a la fin correcta, purtais Vus ils custs da scussiun (Lescha federala davart la scussiun ed il concurs, SchKG art. 68) ed eventualmain ils custs da process, pia custs da dretgira ed ina indemnisaziun a la cuntrapartida (Cudesch da procedura civila, ZPO art. 106).', du: 'Cun il cumond da pajament cumenza in termin da 10 dis. Durant quest temp pos ti far «opposiziun» (Rechtsvorschlag) tar l’uffizi da scussiun — a bucca al fanestrigl u en scrit, senza motivaziun. Quai ferma per il mument la scussiun. Sche la pretensiun è a la fin correcta, portas ti ils custs da scussiun (Lescha federala davart la scussiun ed il concurs, SchKG art. 68) ed eventualmain ils custs da process, pia custs da dretgira ed ina indemnisaziun a la cuntrapartida (Cudesch da procedura civila, ZPO art. 106).' },
     step1Button: 'Termin «Far opposiziun» en il chalender ({date})',
     step1Done: 'Termin memorisà en il chalender.',
     step1CalendarLink: 'Guardar en il chalender',
     reminderTitle: 'Far opposiziun — termin da 10 dis',
     step2Title: '2 · È la pretensiun correcta?',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
-    step2Text: {"sie": "Ist die Forderung berechtigt, können Sie zahlen oder mit der Gläubigerseite eine Ratenzahlung vereinbaren — das ist oft möglich. Ist sie ganz oder teilweise unberechtigt, erheben Sie Rechtsvorschlag; bestreiten Sie nur einen Teil, nennen Sie den bestrittenen Betrag (SchKG Art. 74 Abs. 2). Danach muss die Gläubigerseite handeln, um die Betreibung fortzusetzen. Liegt eine unterschriebene Schuldanerkennung vor, kann sie beim Gericht die provisorische Rechtsöffnung verlangen (SchKG Art. 82); erteilt das Gericht sie, müssen Sie innert 20 Tagen nach dem Entscheid selbst klagen (Aberkennungsklage, SchKG Art. 83 Abs. 2), wenn Sie die Forderung weiter bestreiten. Bei Forderungen von Behörden und aus der Grundversicherung der Krankenkasse genügt oft eine Verfügung: Die Stelle hebt den Rechtsvorschlag damit selbst auf, oder das Gericht erteilt gestützt darauf die definitive Rechtsöffnung (SchKG Art. 79, 80). Wer die Verfügung bestreitet, muss rechtzeitig Einsprache oder Beschwerde erheben. Erheben Sie keinen Rechtsvorschlag, kann die Gläubigerseite frühestens 20 Tage nach der Zustellung des Zahlungsbefehls die Fortsetzung verlangen (SchKG Art. 88 Abs. 1); dann folgt in der Regel die Pfändung (wer im Handelsregister eingetragen ist, erhält meist eine Konkursandrohung). Wer zahlt, bittet die Gläubigerseite am besten, die Betreibung zurückzuziehen — sonst bleibt sie im Register sichtbar. Behalten Sie den Überblick über offene Forderungen.", "du": "Ist die Forderung berechtigt, kannst du zahlen oder mit der Gläubigerseite eine Ratenzahlung vereinbaren — das ist oft möglich. Ist sie ganz oder teilweise unberechtigt, erhebst du Rechtsvorschlag; bestreitest du nur einen Teil, nenn den bestrittenen Betrag (SchKG Art. 74 Abs. 2). Danach muss die Gläubigerseite handeln, um die Betreibung fortzusetzen. Liegt eine unterschriebene Schuldanerkennung vor, kann sie beim Gericht die provisorische Rechtsöffnung verlangen (SchKG Art. 82); erteilt das Gericht sie, musst du innert 20 Tagen nach dem Entscheid selbst klagen (Aberkennungsklage, SchKG Art. 83 Abs. 2), wenn du die Forderung weiter bestreitest. Bei Forderungen von Behörden und aus der Grundversicherung der Krankenkasse genügt oft eine Verfügung: Die Stelle hebt den Rechtsvorschlag damit selbst auf, oder das Gericht erteilt gestützt darauf die definitive Rechtsöffnung (SchKG Art. 79, 80). Wer die Verfügung bestreitet, muss rechtzeitig Einsprache oder Beschwerde erheben. Erhebst du keinen Rechtsvorschlag, kann die Gläubigerseite frühestens 20 Tage nach der Zustellung des Zahlungsbefehls die Fortsetzung verlangen (SchKG Art. 88 Abs. 1); dann folgt in der Regel die Pfändung (wer im Handelsregister eingetragen ist, erhält meist eine Konkursandrohung). Wer zahlt, bittet die Gläubigerseite am besten, die Betreibung zurückzuziehen — sonst bleibt sie im Register sichtbar. Behalte den Überblick über offene Forderungen."}, // TODO(rm): Sinnfehler in der rm-Fassung (Sprach-Prüfung 10.11.2026), deutsch bis zur Gegenlese
-    step2Link: 'Ordinar las debitas',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    step2Text: { sie: 'Sche la pretensiun è giustifitgada, pudais Vus pajar u far ina cunvegna da pajament en ratas cun la vart creditura — quai è savens pussaivel. Sch’ella è dal tuttafatg u per part nungiustifitgada, faschais Vus opposiziun; sche Vus contestais mo ina part, numnai l’import contestà (SchKG art. 74 al. 2). Suenter sto la vart creditura agir per cuntinuar la scussiun. Sch’i dat ina renconuschientscha da debit suttascritta, po ella dumandar tar la dretgira l’avertura provisorica da la via legala («provisorische Rechtsöffnung», SchKG art. 82); sche la dretgira la conceda, stuais Vus sezs purtar plant entaifer 20 dis suenter la decisiun (plant da disconuschientscha, «Aberkennungsklage», SchKG art. 83 al. 2), sche Vus contestais vinavant la pretensiun. Tar pretensiuns d’autoritads e da l’assicuranza da basa da la cassa da malsauns basta savens ina disposiziun: il post annullescha cun quella sez l’opposiziun, u la dretgira conceda sin basa da quella l’avertura definitiva da la via legala («definitive Rechtsöffnung», SchKG art. 79, 80). Tgi che contesta la disposiziun, sto far a temp protesta u recurs. Sche Vus na faschais nagina opposiziun, po la vart creditura pretender la cuntinuaziun il pli baud 20 dis suenter la consegna dal cumond da pajament (SchKG art. 88 al. 1); lura suonda per regla il pegnerament (tgi ch’è inscrit en il register da commerzi, survegn per ordinari ina smanatscha da concurs). Tgi che paja, dumonda il meglier la vart creditura da retrair la scussiun — uschiglio resta ella visibla en il register. Tegnai la survista da las pretensiuns avertas.', du: 'Sche la pretensiun è giustifitgada, pos ti pajar u far ina cunvegna da pajament en ratas cun la vart creditura — quai è savens pussaivel. Sch’ella è dal tuttafatg u per part nungiustifitgada, fas ti opposiziun; sche ti contestas mo ina part, numna l’import contestà (SchKG art. 74 al. 2). Suenter sto la vart creditura agir per cuntinuar la scussiun. Sch’i dat ina renconuschientscha da debit suttascritta, po ella dumandar tar la dretgira l’avertura provisorica da la via legala («provisorische Rechtsöffnung», SchKG art. 82); sche la dretgira la conceda, stos ti sez purtar plant entaifer 20 dis suenter la decisiun (plant da disconuschientscha, «Aberkennungsklage», SchKG art. 83 al. 2), sche ti contestas vinavant la pretensiun. Tar pretensiuns d’autoritads e da l’assicuranza da basa da la cassa da malsauns basta savens ina disposiziun: il post annullescha cun quella sez l’opposiziun, u la dretgira conceda sin basa da quella l’avertura definitiva da la via legala («definitive Rechtsöffnung», SchKG art. 79, 80). Tgi che contesta la disposiziun, sto far a temp protesta u recurs. Sche ti na fas nagina opposiziun, po la vart creditura pretender la cuntinuaziun il pli baud 20 dis suenter la consegna dal cumond da pajament (SchKG art. 88 al. 1); lura suonda per regla il pegnerament (tgi ch’è inscrit en il register da commerzi, survegn per ordinari ina smanatscha da concurs). Tgi che paja, dumonda il meglier la vart creditura da retrair la scussiun — uschiglio resta ella visibla en il register. Tegna la survista da las pretensiuns avertas.' }, // TODO(rm): Sinnfehler in der rm-Fassung (Sprach-Prüfung 10.11.2026), deutsch bis zur Gegenlese
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    step2Link: 'Ordinar ils debits',
     step2LinkMahnung: 'Anc nagin cumond da pajament, pir in’admoniziun? Admoniziun retschavida', // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
     step3Title: '3 · Proteger il budget & tschertgar cussegl',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
-    step3Text: { sie: "Tar in pegnerament dal salari As resta il minimum existenzial tenor il dretg da scussiun (SchKG Art. 93). Spargns pon vegnir pegnerads; betg pegnerabels èn tranter auter objects indispensabels d’utilisaziun persunala, agid social, rentas AVS/AI e prestaziuns cumplementaras (SchKG Art. 92). Quest minimum existenzial fixescha l’uffizi da scussiun tenor directivas chantunalas — el n’è betg la medema cifra sco il basegn fundamental en il budget. La cussegliaziun da debitas è gratuita e confidenziala — ella gida a chattar ina via avant che la scussiun daventa in attest da perdita. Pli baud, dapli spazi. Sche l’indebitament daventa ina situaziun persistenta, n’essas Vus betg sulet — il stadi da vita «indebità u en scussiun» rimna ulteriurs sustegns (agid social, relasch da taglia) cun calma en in lieu.", du: "Tar in pegnerament dal salari ta resta il minimum existenzial tenor il dretg da scussiun (SchKG Art. 93). Spargns pon vegnir pegnerads; betg pegnerabels èn tranter auter objects indispensabels d’utilisaziun persunala, agid social, rentas AVS/AI e prestaziuns cumplementaras (SchKG Art. 92). Quest minimum existenzial fixescha l’uffizi da scussiun tenor directivas chantunalas — el n’è betg la medema cifra sco il basegn fundamental en il budget. La cussegliaziun da debitas è gratuita e confidenziala — ella gida a chattar ina via avant che la scussiun daventa in attest da perdita. Pli baud, dapli spazi. Sche l’indebitament daventa ina situaziun persistenta, n’es ti betg sulet — il stadi da vita «indebità u en scussiun» rimna ulteriurs sustegns (agid social, relasch da taglia) cun calma en in lieu." },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    step3Text: { sie: 'Tar in pegnerament dal salari As resta il minimum existenzial tenor il dretg da scussiun (SchKG art. 93). Spargns pon vegnir pegnerads; betg pegnerabels èn tranter auter objects indispensabels d’utilisaziun persunala, agid social, rentas AVS/AI e prestaziuns cumplementaras (SchKG art. 92). Quest minimum existenzial fixescha l’uffizi da scussiun tenor directivas chantunalas — el n’è betg la medema cifra sco il basegn fundamental en il budget. Ina cussegliaziun da debits è gratuita e confidenziala — ella gida a chattar ina via avant che la scussiun daventa in attest da perdita. Pli baud, dapli spazi. Sche l’indebitament daventa ina situaziun persistenta, n’essas Vus betg sulet — il stadi da vita «indebità u en scussiun» rimna ulteriurs sustegns (agid social, relasch da taglia) cun calma en in lieu.', du: 'Tar in pegnerament dal salari ta resta il minimum existenzial tenor il dretg da scussiun (SchKG art. 93). Spargns pon vegnir pegnerads; betg pegnerabels èn tranter auter objects indispensabels d’utilisaziun persunala, agid social, rentas AVS/AI e prestaziuns cumplementaras (SchKG art. 92). Quest minimum existenzial fixescha l’uffizi da scussiun tenor directivas chantunalas — el n’è betg la medema cifra sco il basegn fundamental en il budget. Ina cussegliaziun da debits è gratuita e confidenziala — ella gida a chattar ina via avant che la scussiun daventa in attest da perdita. Pli baud, dapli spazi. Sche l’indebitament daventa ina situaziun persistenta, n’es ti betg sulet — il stadi da vita «indebità u en scussiun» rimna ulteriurs sustegns (agid social, relasch da taglia) cun calma en in lieu.' },
     step3Link: 'Guardar il budget',
     step3LinkSituation: 'Guardar la situaziun «indebità u en scussiun»',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
@@ -3463,12 +3506,14 @@ export default {
 
   schulden: {
     title: 'Debits & quints',
-    intro: { sie: "Quints avertas e debits èn pli frequents che ins manegia. Questa survista As gida a tegnair la survista — pass per pass, senza giuditgar.", du: "Quints avertas e debits èn pli frequents che ins manegia. Questa survista Ta gida a tegnair la survista — pass per pass, senza giuditgar." },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    intro: { sie: 'Quints averts e debits èn pli frequents che ins manegia. Questa survista As gida a tegnair la survista — pass per pass, senza giuditgar.', du: 'Quints averts e debits èn pli frequents che ins manegia. Questa survista Ta gida a tegnair la survista — pass per pass, senza giuditgar.' },
     overview: 'Survista',
     debts: 'Debits',
     debtCollection: 'Scussiun',
     lossReceipts: 'Attestats da deficit',
-    emptyDebts: 'Anc naginas debitas registradas',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    emptyDebts: 'Anc nagins debits registrads',
     emptyBetreibung: 'Naginas scussiuns',
     emptyVerlustschein: 'Nagins attestats da deficit',
     totalDebt: 'Debits totals',
@@ -3478,12 +3523,15 @@ export default {
     debtRegisterAnalysis: 'Register da scussiun — survista',
     addDebt: 'Agiuntar in nov debit',
     // TODO(rm): deutscher Rückfall (27.09.2026), Romanisch fehlt noch.
-    addBetreibung: 'Betreibung erfassen',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    addBetreibung: 'Registrar ina scussiun',
     // TODO(rm): deutscher Rückfall (27.09.2026), Romanisch fehlt noch.
-    addVerlustschein: 'Verlustschein erfassen',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    addVerlustschein: 'Registrar in attestat da deficit',
     moreDetails: 'Ulteriuras indicaziuns',
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-    statusField: 'Status',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    statusField: 'Stadi',
     needInfo: 'Per plaschair agiuntar creditur ed import.',
     creditor: 'Creditur (p.ex. banca, persuna)',
     amount: 'Import (CHF)',
@@ -3498,26 +3546,36 @@ export default {
     statusOpen: 'Avert',
     statusPaid: 'Pajà',
     // TODO(rm): provisorisch — Gegenlese (Schulden R2, 05.10.2026)
-    alsBezahlt: 'Als bezahlt markieren',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    alsBezahlt: 'Marcar sco pajà',
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-    wiederOffen: 'Wieder offen',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    wiederOffen: 'Puspè avert',
     // TODO(rm): provisorisch — Gegenlese (Schulden R2, 05.10.2026)
-    ansageBezahlt: '{name}: bezahlt',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    ansageBezahlt: '{name}: pajà',
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-    ansageOffen: '{name}: wieder offen',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    ansageOffen: '{name}: puspè avert',
     // TODO(rm): provisorisch — Gegenlese (Schulden R2, 05.10.2026)
-    ansageGeloescht: '{name} gelöscht',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    ansageGeloescht: '{name} stizzà',
     category: 'Tip da debit',
-    catWohnen: 'Patg / abitar',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    catWohnen: 'Tschains da locaziun / abitar',
     catKrankenkasse: 'Cassa da malsauns',
     // TODO(rm): provisorisch — Gegenlese (Schulden R2, 05.10.2026)
-    catGesundheit: 'Arzt, Labor, Spital',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    catGesundheit: 'Medi, labor, ospital',
     // TODO(rm): provisorisch — Gegenlese (Schulden R2, 05.10.2026)
     catHilfe: {
-      krankenkasse: { sie: 'Prämien sowie Franchise und Selbstbehalt, die Ihnen die Krankenkasse in Rechnung stellt (KVG Art. 64a).', du: 'Prämien sowie Franchise und Selbstbehalt, die dir die Krankenkasse in Rechnung stellt (KVG Art. 64a).' },
-      gesundheit: { sie: 'Rechnungen von Arztpraxis, Labor oder Spital, die Sie direkt erhalten, schulden Sie dem Leistungserbringer; Ihre Krankenkasse erstattet Ihnen den versicherten Teil (KVG Art. 42 Abs. 1). Reichen Sie die Rechnung darum bei der Krankenkasse ein, falls noch nicht geschehen. Im Abbau-Plan steht sie bei den übrigen Schulden.', du: 'Rechnungen von Arztpraxis, Labor oder Spital, die du direkt erhältst, schuldest du dem Leistungserbringer; deine Krankenkasse erstattet dir den versicherten Teil (KVG Art. 42 Abs. 1). Reiche die Rechnung darum bei der Krankenkasse ein, falls noch nicht geschehen. Im Abbau-Plan steht sie bei den übrigen Schulden.' },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      krankenkasse: { sie: 'Premias sco er franchisa e parteniment che la cassa da malsauns As metta a quint (LAMal art. 64a).', du: 'Premias sco er franchisa e parteniment che la cassa da malsauns ta metta a quint (LAMal art. 64a).' },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      gesundheit: { sie: 'Quints da la pratica da medi, dal labor u da l’ospital che Vus survegnis directamain, debitais Vus al furnitur da prestaziuns; Vossa cassa da malsauns As restituescha la part assicurada (LAMal art. 42 al. 1). Inoltrai perquai il quint a la cassa da malsauns, sche quai n’è betg anc fatg. En il plan da reducziun stat el tar ils auters debits.', du: 'Quints da la pratica da medi, dal labor u da l’ospital che ti survegns directamain, debitas ti al furnitur da prestaziuns; tia cassa da malsauns ta restituescha la part assicurada (LAMal art. 42 al. 1). Inoltrescha perquai il quint a la cassa da malsauns, sche quai n’è betg anc fatg. En il plan da reducziun stat el tar ils auters debits.' },
     },
-    catAlimente: 'Alimentaziun',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    catAlimente: 'Aliments',
     catBussen: 'Multas',
     catSteuern: 'Taglias',
     catKredit: 'Credit / carta da credit',
@@ -3528,161 +3586,249 @@ export default {
     methodLawine: 'Lavina — il tschains il pli aut l\'emprim',
     methodSchneeball: 'Balla da naiv — il pli pitschen l\'emprim',
     tier1: 'Existenzial / prioritar',
-    tier2: 'Uffizial',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    tier2: 'Autoritads (taglias)',
     tier3: 'Auters',
-    tier1Reason: "Laufende Rechnungen für Miete, Krankenkasse und Alimente gehen vor — so rät es die Schuldenberatung (schuldeninfo.ch). Bei Rückständen wiegen die Folgen hier am schwersten: bei der Miete droht nach einer schriftlichen Frist die Kündigung, bei der Krankenkasse die Betreibung (Obligationenrecht, OR Art. 257d; KVG Art. 64a). Bussen und Geldstrafen gehören dazu, weil sie auch in einer Schuldensanierung ganz bezahlt werden müssen (Caritas).", // TODO(rm): provisorisch — deutscher Rückfall (27.09.2026)
-    tier2Reason: "Bald angehen — ein Erlassgesuch für die Bundessteuer wird nur behandelt, wenn es vor dem Zahlungsbefehl für diese Steuer eingereicht ist (Bundesgesetz über die direkte Bundessteuer, DBG Art. 167 Abs. 4). Für Kantons- und Gemeindesteuern gilt kantonales Recht.", // TODO(rm): provisorisch — deutscher Rückfall (27.09.2026)
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    tier1Reason: 'Quints currents per il tschains da locaziun, la cassa da malsauns ed ils aliments han prioritad — uschia cusseglia la cussegliaziun da debits (schuldeninfo.ch). Tar pajaments en retard èn las consequenzas qua las pli grevas: tar il tschains da locaziun smanatscha suenter in termin en scrit la disditga, tar la cassa da malsauns la scussiun (Dretg d’obligaziuns, OR art. 257d; LAMal art. 64a). Multas e painas pecuniaras tutgan tiers, perquai ch’ellas ston vegnir pajadas cumplettamain er en ina sanaziun da debits (Caritas).', // TODO(rm): provisorisch — deutscher Rückfall (27.09.2026)
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    tier2Reason: 'Far baud — ina dumonda da relasch per la taglia federala directa vegn mo tractada, sch’ella è inoltrada avant il cumond da pajament per questa taglia (Lescha federala davart la taglia federala directa, DBG art. 167 al. 4). Per taglias chantunalas e communalas vala il dretg chantunal.', // TODO(rm): provisorisch — deutscher Rückfall (27.09.2026)
     tier3Reason: 'En la successiun tschernida.',
     // TODO(rm): provisorisch — Gegenlese (Du-Fassung neu, K124, 24.09.2026)
     helpTitle: { sie: 'Vus na stuais betg far quai sulet/a', du: 'Ti na stos betg far quai sulet/a' },
-    helpBody: 'In post renconuschì da cussegliaziun da debits gida gratuitamain e confidenzialmain — la Cussegliaziun da debits Svizra e la Caritas han in post en mintga chantun.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    helpBody: 'In post renconuschì da cussegliaziun da debits gida gratuitamain e confidenzialmain — la Cussegliaziun da debits Svizra e la Caritas han posts spezialisads en blers chantuns.',
     situationLink: 'Guardar la situaziun «indebità u en scussiun»',
     mahnungLink: 'Admoniziun retschavida — tge far?', // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
-    notYetDue: 'Noch nicht fällig', // TODO(rm): provisorisch — deutscher Rückfall (27.09.2026)
-    noDueDate: 'Offen, ohne Fälligkeitsdatum', // TODO(rm): provisorisch — deutscher Rückfall (27.09.2026)
-    betreibungSumme: 'Erfasste offene Betreibungen: {amount} — das sind rund {monate} Monatseinkommen (so wie im Kapitel Finanzen erfasst).', // TODO(rm): provisorisch — deutscher Rückfall (27.09.2026)
-    betreibungOhneEinkommen: 'Erfasste Betreibungen: {amount}. Mit einem Einkommen im Kapitel Finanzen zeigen wir, wie vielen Monatseinkommen das entspricht.', // TODO(rm): provisorisch — deutscher Rückfall (27.09.2026)
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    notYetDue: 'Anc betg scadent', // TODO(rm): provisorisch — deutscher Rückfall (27.09.2026)
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    noDueDate: 'Avert, senza data da scadenza', // TODO(rm): provisorisch — deutscher Rückfall (27.09.2026)
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    betreibungSumme: 'Scussiuns avertas registradas: {amount} — quai èn radund {monate} entradas mensilas (sco registrà en il chapitel Finanzas).', // TODO(rm): provisorisch — deutscher Rückfall (27.09.2026)
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    betreibungOhneEinkommen: 'Scussiuns registradas: {amount}. Cun ina entrada en il chapitel Finanzas mussain nus, a quantas entradas mensilas che quai correspunda.', // TODO(rm): provisorisch — deutscher Rückfall (27.09.2026)
     plan: {
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-      rateLabel: { sie: 'Wie viel können Sie monatlich für Schulden einsetzen? (CHF)', du: 'Wie viel kannst du monatlich für Schulden einsetzen? (CHF)' },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      rateLabel: { sie: 'Quant pudais Vus impunder mintga mais per debits? (CHF)', du: 'Quant pos ti impunder mintga mais per debits? (CHF)' },
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-      rateHilfe: 'Nur was nach Miete, Krankenkasse und dem Lebensbedarf übrig bleibt.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      rateHilfe: 'Mo quai che resta suenter il tschains da locaziun, la cassa da malsauns ed il basegn per viver.',
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-      ohne: 'Betrag eintragen, dann erscheint ein Richtwert.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      ohne: 'Endatar l’import, lura cumpara ina valur indicativa.',
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-      ergebnis: 'Mit {rate} pro Monat wären diese Schulden nach rund {monate} Monaten bezahlt; Zinsen insgesamt rund {zins}.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      ergebnis: 'Cun {rate} per mais fissan quests debits pajads suenter radund {monate} mais; tschains en tut radund {zins}.',
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-      zuWenig: '{rate} pro Monat reichen nicht für die Zinsen (rund {zins} pro Monat) — die Schulden würden wachsen. Eine Schuldenberatung hilft, einen Weg zu finden.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      zuWenig: '{rate} per mais na bastan betg per ils tschains (radund {zins} per mais) — ils debits creschessan. Ina cussegliaziun da debits gida a chattar ina via.',
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-      zuLang: 'Mit {rate} pro Monat dauert es länger als 30 Jahre. Eine Schuldenberatung hilft, einen Weg zu finden.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      zuLang: 'Cun {rate} per mais dura quai pli ditg che 30 onns. Ina cussegliaziun da debits gida a chattar ina via.',
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-      fertigIn: '{name}: bezahlt nach rund {monate} Monaten',
-      ergebnisEins: 'Mit {rate} pro Monat wären diese Schulden in rund einem Monat bezahlt; Zinsen insgesamt rund {zins}.', // TODO(rm): provisorisch — deutscher Rückfall (27.09.2026)
-      fertigInEins: '{name}: bezahlt in rund einem Monat', // TODO(rm): provisorisch — deutscher Rückfall (27.09.2026)
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      fertigIn: '{name}: pajà suenter radund {monate} mais',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      ergebnisEins: 'Cun {rate} per mais fissan quests debits pajads en radund in mais; tschains en tut radund {zins}.', // TODO(rm): provisorisch — deutscher Rückfall (27.09.2026)
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      fertigInEins: '{name}: pajà en radund in mais', // TODO(rm): provisorisch — deutscher Rückfall (27.09.2026)
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-      vereinfacht: 'Richtwert, vereinfacht: Die ganze Rate geht jeweils an die erste offene Schuld in der Reihenfolge oben; die Zinsen der übrigen laufen weiter. Gebühren und Verzugszinsen sind nicht eingerechnet.',
-      ausBudget: { sie: 'Vorschlag aus Ihrem Budget: Einnahmen {einnahmen} minus Ausgaben {ausgaben} (ohne die heutigen Schuldenraten) — rund {vorschlag}.', du: 'Vorschlag aus deinem Budget: Einnahmen {einnahmen} minus Ausgaben {ausgaben} (ohne die heutigen Schuldenraten) — rund {vorschlag}.' }, // TODO(rm): provisorisch — deutscher Rückfall (27.09.2026)
-      budgetFehlt: 'Für einen Vorschlag aus dem Budget fehlt noch: {was}.', // TODO(rm): provisorisch — deutscher Rückfall (27.09.2026)
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      vereinfacht: 'Valur indicativa, simplifitgada: l’entira rata va mintgamai a l’emprim debit avert en la successiun survart; ils tschains dals auters curran vinavant. Taxas e tschains da retard n’èn betg quintads.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      ausBudget: { sie: 'Proposta or da Voss budget: entradas {einnahmen} main expensas {ausgaben} (senza las ratas da debits actualas) — radund {vorschlag}.', du: 'Proposta or da tes budget: entradas {einnahmen} main expensas {ausgaben} (senza las ratas da debits actualas) — radund {vorschlag}.' }, // TODO(rm): provisorisch — deutscher Rückfall (27.09.2026)
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      budgetFehlt: 'Per ina proposta or dal budget manca anc: {was}.', // TODO(rm): provisorisch — deutscher Rückfall (27.09.2026)
       fehlt: {
         // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-        wohnen: 'Miete oder Hypothek',
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+        wohnen: 'Tschains da locaziun u ipoteca',
         // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-        krankenkasse: 'Krankenkassenprämie',
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+        krankenkasse: 'Premia da la cassa da malsauns',
         // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-        lebensmittel: 'Lebensmittel',
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+        lebensmittel: 'Victualias',
       }, // TODO(rm): provisorisch — deutscher Rückfall (27.09.2026)
       budget: {
         // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-        keinEinkommen: 'Mit einem Einkommen im Budget schlagen wir hier einen Betrag vor.',
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+        keinEinkommen: 'Cun ina entrada en il budget proponin nus qua in import.',
         // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-        keinNetto: 'Einen Vorschlag aus dem Budget machen wir nur, wenn der Lohn als Nettolohn erfasst ist.',
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+        keinNetto: 'Ina proposta or dal budget faschain nus mo, sch’il salari è registrà sco salari net.',
         // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-        nichtsUebrig: 'Laut Budget bleibt nach den laufenden Ausgaben nichts für Schulden übrig. Eine Schuldenberatung hilft, einen Weg zu finden.',
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+        nichtsUebrig: 'Tenor il budget na resta suenter las expensas currentas nagut per ils debits. Ina cussegliaziun da debits gida a chattar ina via.',
       }, // TODO(rm): provisorisch — deutscher Rückfall (27.09.2026)
-      zurueck: 'Vorschlag wieder einsetzen', // TODO(rm): provisorisch — deutscher Rückfall (27.09.2026)
-      zumBudget: 'Budget ergänzen', // TODO(rm): provisorisch — deutscher Rückfall (27.09.2026)
-      reserve: { sie: 'Eine Reserve für Unvorhergesehenes ist nicht eingerechnet — setzen Sie die Rate lieber etwas tiefer an, damit Sie sie halten können.', du: 'Eine Reserve für Unvorhergesehenes ist nicht eingerechnet — setz die Rate lieber etwas tiefer an, damit du sie halten kannst.' }, // TODO(rm): provisorisch — deutscher Rückfall (27.09.2026)
-      steuerFehlt: { sie: 'Steuern sind im Budget nicht erfasst; ziehen Sie sie noch ab — ausser sie werden schon vom Lohn abgezogen (Quellensteuer).', du: 'Steuern sind im Budget nicht erfasst; zieh sie noch ab — ausser sie werden schon vom Lohn abgezogen (Quellensteuer).' }, // TODO(rm): provisorisch — deutscher Rückfall (27.09.2026)
-      heutigeRaten: { sie: 'Ihre heutigen Schuldenraten ({amount}) sind als verfügbar gezählt; enthalten sie Raten für Schulden, die nicht in dieser Liste stehen (etwa Leasing), ziehen Sie diese ab.', du: 'Deine heutigen Schuldenraten ({amount}) sind als verfügbar gezählt; enthalten sie Raten für Schulden, die nicht in dieser Liste stehen (etwa Leasing), zieh diese ab.' }, // TODO(rm): provisorisch — deutscher Rückfall (27.09.2026)
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      zurueck: 'Puspè inserir la proposta', // TODO(rm): provisorisch — deutscher Rückfall (27.09.2026)
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      zumBudget: 'Cumplettar il budget', // TODO(rm): provisorisch — deutscher Rückfall (27.09.2026)
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      reserve: { sie: 'Ina reserva per nunprevis n’è betg quintada — fixai la rata plitost in pau pli bassa, per che Vus la possias tegnair.', du: 'Ina reserva per nunprevis n’è betg quintada — fixescha la rata plitost in pau pli bassa, per che ti la possias tegnair.' }, // TODO(rm): provisorisch — deutscher Rückfall (27.09.2026)
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      steuerFehlt: { sie: 'Taglias n’èn betg registradas en il budget; deducì anc ellas — nun ch’ellas vegnian gia deducidas dal salari (taglia a la funtauna).', du: 'Taglias n’èn betg registradas en il budget; deducescha anc ellas — nun ch’ellas vegnian gia deducidas dal salari (taglia a la funtauna).' }, // TODO(rm): provisorisch — deutscher Rückfall (27.09.2026)
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      heutigeRaten: { sie: 'Vossas ratas da debits actualas ({amount}) èn quintadas sco disponiblas; sch’ellas cuntegnan ratas per debits che na stattan betg en questa glista (per exempel leasing), deducì quellas.', du: 'Tias ratas da debits actualas ({amount}) èn quintadas sco disponiblas; sch’ellas cuntegnan ratas per debits che na stattan betg en questa glista (per exempel leasing), deducescha quellas.' }, // TODO(rm): provisorisch — deutscher Rückfall (27.09.2026)
     }, // TODO(rm): provisorisch — deutscher Rückfall (27.09.2026)
     steuer: {
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-      title: 'Und die Steuern?',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      title: 'E las taglias?',
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-      text: { sie: "Private Schuldzinsen — etwa für einen Kredit oder die Kreditkarte — lassen sich vom Einkommen abziehen, bis zur Höhe der steuerbaren Vermögenserträge plus 50’000 Franken (Bundesgesetz über die direkte Bundessteuer, DBG Art. 33 Abs. 1 Bst. a; für die Kantons- und Gemeindesteuern StHG Art. 9 Abs. 2 Bst. a). Die Rückzahlung selbst ist nicht abziehbar (DBG Art. 34 Bst. c). Bei privaten Schulden sind auch Betreibungskosten und Mahngebühren nicht abziehbar (DBG Art. 34; StHG Art. 9 Abs. 4). Ob Verzugszinsen als Schuldzinsen gelten, sagt das Gesetz nicht ausdrücklich — fragen Sie beim Steueramt. Für die Vermögenssteuer der Kantone ist das Reinvermögen steuerbar, also das Vermögen abzüglich der Schulden (StHG Art. 13 Abs. 1).", du: "Private Schuldzinsen — etwa für einen Kredit oder die Kreditkarte — lassen sich vom Einkommen abziehen, bis zur Höhe der steuerbaren Vermögenserträge plus 50’000 Franken (Bundesgesetz über die direkte Bundessteuer, DBG Art. 33 Abs. 1 Bst. a; für die Kantons- und Gemeindesteuern StHG Art. 9 Abs. 2 Bst. a). Die Rückzahlung selbst ist nicht abziehbar (DBG Art. 34 Bst. c). Bei privaten Schulden sind auch Betreibungskosten und Mahngebühren nicht abziehbar (DBG Art. 34; StHG Art. 9 Abs. 4). Ob Verzugszinsen als Schuldzinsen gelten, sagt das Gesetz nicht ausdrücklich — frag beim Steueramt. Für die Vermögenssteuer der Kantone ist das Reinvermögen steuerbar, also das Vermögen abzüglich der Schulden (StHG Art. 13 Abs. 1)." },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      text: { sie: 'Tschains da debits privats — per exempel per in credit u la carta da credit — pon vegnir deducids da l’entrada, fin a l’autezza dals retgavs da facultad taxabels plus 50’000 francs (Lescha federala davart la taglia federala directa, DBG art. 33 al. 1 lit. a; per las taglias chantunalas e communalas StHG art. 9 al. 2 lit. a). Il pajament enavos sez n’è betg deducibel (DBG art. 34 lit. c). Tar debits privats n’èn er custs da scussiun e taxas d’admoniziun betg deducibels (DBG art. 34; StHG art. 9 al. 4). Sche tschains da retard valan sco tschains da debits, na di la lescha betg explicitamain — dumandai tar l’uffizi da taglia. Per la taglia sin la facultad dals chantuns è taxabla la facultad netta, pia la facultad suenter deducziun dals debits (StHG art. 13 al. 1).', du: 'Tschains da debits privats — per exempel per in credit u la carta da credit — pon vegnir deducids da l’entrada, fin a l’autezza dals retgavs da facultad taxabels plus 50’000 francs (Lescha federala davart la taglia federala directa, DBG art. 33 al. 1 lit. a; per las taglias chantunalas e communalas StHG art. 9 al. 2 lit. a). Il pajament enavos sez n’è betg deducibel (DBG art. 34 lit. c). Tar debits privats n’èn er custs da scussiun e taxas d’admoniziun betg deducibels (DBG art. 34; StHG art. 9 al. 4). Sche tschains da retard valan sco tschains da debits, na di la lescha betg explicitamain — dumonda tar l’uffizi da taglia. Per la taglia sin la facultad dals chantuns è taxabla la facultad netta, pia la facultad suenter deducziun dals debits (StHG art. 13 al. 1).' },
     }, // TODO(rm): provisorisch — deutscher Rückfall (27.09.2026)
-    planQuelle: 'Quellen: [[schuldeninfo.ch, «Weiterleben mit Schulden» (2011)|https://www.schuldeninfo.ch/files/_documents/stichwoerter/weiterleben_mit_schulden.pdf]], [[Caritas, Ratgeber Schuldensanierung|https://caritas-regio.ch/angebote/soziale-rechtliche-unterstuetzung/schuldenberatung/ratgeber-schuldensanierung]], [[DBG Art. 33|https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de#art_33]], [[DBG Art. 34|https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de#art_34]], [[DBG Art. 167|https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de#art_167]], [[StHG Art. 9|https://www.fedlex.admin.ch/eli/cc/1991/1256_1256_1256/de#art_9]], [[StHG Art. 13|https://www.fedlex.admin.ch/eli/cc/1991/1256_1256_1256/de#art_13]] (gelesen im September 2026).', // TODO(rm): provisorisch — deutscher Rückfall (27.09.2026)
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+    planQuelle: 'Funtaunas: [[schuldeninfo.ch, «Weiterleben mit Schulden» (2011)|https://www.schuldeninfo.ch/files/_documents/stichwoerter/weiterleben_mit_schulden.pdf]], [[Caritas, Ratgeber Schuldensanierung|https://caritas-regio.ch/angebote/soziale-rechtliche-unterstuetzung/schuldenberatung/ratgeber-schuldensanierung]], [[DBG Art. 33|https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de#art_33]], [[DBG Art. 34|https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de#art_34]], [[DBG Art. 167|https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de#art_167]], [[StHG Art. 9|https://www.fedlex.admin.ch/eli/cc/1991/1256_1256_1256/de#art_9]], [[StHG Art. 13|https://www.fedlex.admin.ch/eli/cc/1991/1256_1256_1256/de#art_13]] (legì en settember 2026).', // TODO(rm): provisorisch — deutscher Rückfall (27.09.2026)
     verlustschein: {
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-      title: 'Was ein Verlustschein bedeutet',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      title: 'Tge ch’in attestat da deficit munta',
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-      text: { sie: "Ein Verlustschein entsteht, wenn eine Pfändung die Forderung nicht deckt (Bundesgesetz über Schuldbetreibung und Konkurs, SchKG Art. 149 Abs. 1). Er gilt als Schuldanerkennung (Abs. 2). Die Forderung verjährt 20 Jahre nach der Ausstellung (Art. 149a Abs. 1). Bezahlen können Sie jederzeit auch beim Betreibungsamt, das den Verlustschein ausgestellt hat (Abs. 2). Nach der Tilgung wird der Eintrag im Register gelöscht (Abs. 3). Aus einem Verlustschein nach einem Konkurs ist eine neue Betreibung nur möglich, wenn Sie zu neuem Vermögen gekommen sind (Art. 265 Abs. 2). Das müssen Sie mit dem Rechtsvorschlag geltend machen (Art. 265a Abs. 1). Der Brief «Rechtsvorschlag erheben» hat dafür ein eigenes Feld.", du: "Ein Verlustschein entsteht, wenn eine Pfändung die Forderung nicht deckt (Bundesgesetz über Schuldbetreibung und Konkurs, SchKG Art. 149 Abs. 1). Er gilt als Schuldanerkennung (Abs. 2). Die Forderung verjährt 20 Jahre nach der Ausstellung (Art. 149a Abs. 1). Bezahlen kannst du jederzeit auch beim Betreibungsamt, das den Verlustschein ausgestellt hat (Abs. 2). Nach der Tilgung wird der Eintrag im Register gelöscht (Abs. 3). Aus einem Verlustschein nach einem Konkurs ist eine neue Betreibung nur möglich, wenn du zu neuem Vermögen gekommen bist (Art. 265 Abs. 2). Das musst du mit dem Rechtsvorschlag geltend machen (Art. 265a Abs. 1). Der Brief «Rechtsvorschlag erheben» hat dafür ein eigenes Feld." },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      text: { sie: 'In attestat da deficit (Verlustschein) resulta, sch’in pegnerament na cuvra betg la pretensiun (Lescha federala davart la scussiun ed il concurs, SchKG art. 149 al. 1). El vala sco renconuschientscha da debit (al. 2). La pretensiun suranna 20 onns suenter l’emissiun (art. 149a al. 1). Pajar pudais Vus da tut temp er tar l’uffizi da scussiun che ha emess l’attestat da deficit (al. 2). Suenter il pajament cumplet vegn l’inscripziun en il register stizzada (al. 3). Or d’in attestat da deficit suenter in concurs è ina nova scussiun mo pussaivla, sche Vus essas vegnì/vegnida tar nova facultad (art. 265 al. 2). Quai stuais Vus far valair cun l’opposiziun (art. 265a al. 1). La brev «Far opposiziun» ha per quai in agen champ.', du: 'In attestat da deficit (Verlustschein) resulta, sch’in pegnerament na cuvra betg la pretensiun (Lescha federala davart la scussiun ed il concurs, SchKG art. 149 al. 1). El vala sco renconuschientscha da debit (al. 2). La pretensiun suranna 20 onns suenter l’emissiun (art. 149a al. 1). Pajar pos ti da tut temp er tar l’uffizi da scussiun che ha emess l’attestat da deficit (al. 2). Suenter il pajament cumplet vegn l’inscripziun en il register stizzada (al. 3). Or d’in attestat da deficit suenter in concurs è ina nova scussiun mo pussaivla, sche ti es vegnì/vegnida tar nova facultad (art. 265 al. 2). Quai stos ti far valair cun l’opposiziun (art. 265a al. 1). La brev «Far opposiziun» ha per quai in agen champ.' },
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-      quelle: 'Quellen: [[SchKG Art. 149|https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de#art_149]], [[SchKG Art. 149a|https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de#art_149_a]], [[SchKG Art. 265|https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de#art_265]], [[SchKG Art. 265a|https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de#art_265_a]] (geprüft im September 2026).',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      quelle: 'Funtaunas: [[SchKG Art. 149|https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de#art_149]], [[SchKG Art. 149a|https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de#art_149_a]], [[SchKG Art. 265|https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de#art_265]], [[SchKG Art. 265a|https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de#art_265_a]] (controllà en settember 2026).',
       // TODO(rm): provisorisch — Gegenlese (Schulden R2, 05.10.2026)
       rolle: {
-        label: 'Rolle', waehlen: 'Rolle wählen', schulde: 'Ich schulde', geschuldet: 'Mir wird geschuldet',
-        fehlt: 'Rolle noch nicht gewählt — unter «Bearbeiten» festhalten.',
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+        label: 'Rolla', waehlen: 'Tscherner la rolla', schulde: 'Jau debitesch', geschuldet: 'Insatgi ma debitescha',
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+        fehlt: 'Rolla anc betg tschernida — fixar sut «Modifitgar».',
         hilfe: {
-          schulde: { sie: 'Der Verlustschein lautet auf Sie. Tragen Sie ein, wem Sie schulden.', du: 'Der Verlustschein lautet auf dich. Trag ein, wem du schuldest.' },
-          geschuldet: { sie: 'Sie besitzen einen Verlustschein gegen eine andere Person. Tragen Sie ein, wer Ihnen schuldet.', du: 'Du besitzt einen Verlustschein gegen eine andere Person. Trag ein, wer dir schuldet.' },
+          // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+          schulde: { sie: 'L’attestat da deficit è emess sin Voss num. Endatai a tgi che Vus debitais daners.', du: 'L’attestat da deficit è emess sin tes num. Endatescha a tgi che ti debitas daners.' },
+          // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+          geschuldet: { sie: 'Vus possedais in attestat da deficit cunter in’autra persuna. Endatai tgi che As debitescha daners.', du: 'Ti possedas in attestat da deficit cunter in’autra persuna. Endatescha tgi che ta debitescha daners.' },
         },
       },
       // SchKG Art. 149 Abs. 4 — nur für die schuldende Person, nie pauschal (swiss-precision-pruefer 05.10.2026).
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-      zinslos: { sie: 'SchKG Art. 149 Abs. 4: «Der Schuldner hat … keine Zinsen zu zahlen.» Das gilt für Sie als schuldende Person. Mitschuldnerinnen, Mitschuldner und Bürgschaftsgebende, die an Ihrer Stelle Zinsen zahlen müssen, können sie nicht von Ihnen zurückverlangen.', du: 'SchKG Art. 149 Abs. 4: «Der Schuldner hat … keine Zinsen zu zahlen.» Das gilt für dich als schuldende Person. Mitschuldnerinnen, Mitschuldner und Bürgschaftsgebende, die an deiner Stelle Zinsen zahlen müssen, können sie nicht von dir zurückverlangen.' },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      zinslos: { sie: 'Tenor SchKG art. 149 al. 4 na sto la persuna debitura pajar nagins tschains. Quai vala per Vus sco persuna debitura. Condebituras, condebiturs e persunas che han dà ina garanzia e che ston pajar tschains en Voss lieu, na pon betg pretender quels enavos da Vus.', du: 'Tenor SchKG art. 149 al. 4 na sto la persuna debitura pajar nagins tschains. Quai vala per tai sco persuna debitura. Condebituras, condebiturs e persunas che han dà ina garanzia e che ston pajar tschains en tes lieu, na pon betg pretender quels enavos da tai.' },
       // SchKG Art. 149a Abs. 1 inkl. Erben-Regel.
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-      verjaehrung: { sie: 'SchKG Art. 149a Abs. 1: Die Forderung «verjährt 20 Jahre nach der Ausstellung des Verlustscheines; gegenüber den Erben des Schuldners jedoch verjährt sie spätestens ein Jahr nach Eröffnung des Erbganges.» Die Achse rechnet nur die 20 Jahre ab dem erfassten Ausstellungsdatum. Ob sich die Frist in Ihrem Fall verändert hat, kann Ihnen das Betreibungsamt sagen.', du: 'SchKG Art. 149a Abs. 1: Die Forderung «verjährt 20 Jahre nach der Ausstellung des Verlustscheines; gegenüber den Erben des Schuldners jedoch verjährt sie spätestens ein Jahr nach Eröffnung des Erbganges.» Die Achse rechnet nur die 20 Jahre ab dem erfassten Ausstellungsdatum. Ob sich die Frist in deinem Fall verändert hat, kann dir das Betreibungsamt sagen.' },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      verjaehrung: { sie: 'Tenor SchKG art. 149a al. 1 suranna la pretensiun 20 onns suenter l’emissiun da l’attestat da deficit; envers ils ertavels da la persuna debitura suranna ella dentant il pli tard in onn suenter l’avertura da la successiun. L’axa quinta mo ils 20 onns a partir da la data d’emissiun registrada. Sch’il termin è sa midà en Voss cas, As po dir l’uffizi da scussiun.', du: 'Tenor SchKG art. 149a al. 1 suranna la pretensiun 20 onns suenter l’emissiun da l’attestat da deficit; envers ils ertavels da la persuna debitura suranna ella dentant il pli tard in onn suenter l’avertura da la successiun. L’axa quinta mo ils 20 onns a partir da la data d’emissiun registrada. Sch’il termin è sa midà en tes cas, ta po dir l’uffizi da scussiun.' },
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-      verjaehrt: '20 Jahre nach Ausstellung: {datum}',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      verjaehrt: '20 onns suenter l’emissiun: {datum}',
       // Ausgestellt vor dem 1.1.1997: Übergangsregel, kein errechnetes Datum (swiss-precision-pruefer 13.10.2026).
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-      vor1997: { sie: 'Ausgestellt vor 1997 — für diese Verlustscheine gilt eine Übergangsregel. Das Betreibungsamt kann Ihnen das Datum sagen.', du: 'Ausgestellt vor 1997 — für diese Verlustscheine gilt eine Übergangsregel. Das Betreibungsamt kann dir das Datum sagen.' },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      vor1997: { sie: 'Emess avant il 1997 — per quests attestats da deficit vala ina regla transitorica. L’uffizi da scussiun As po dir la data.', du: 'Emess avant il 1997 — per quests attestats da deficit vala ina regla transitorica. L’uffizi da scussiun ta po dir la data.' },
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-      ausgestellt: 'ausgestellt am {datum}',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      ausgestellt: 'emess ils {datum}',
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-      ohneDatum: 'Ohne Ausstellungsdatum — die Verjährung lässt sich so nicht angeben.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      ohneDatum: 'Senza data d’emissiun — uschia na po la surannaziun betg vegnir inditgada.',
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-      datum: 'Ausstellungsdatum',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      datum: 'Data d’emissiun',
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-      bearbeiten: 'Bearbeiten',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      bearbeiten: 'Modifitgar',
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-      fertig: 'Fertig',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      fertig: 'Fatg',
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-      zeitachse: { titel: 'Verjährung auf einen Blick', label: 'Verjährung je Verlustschein, einer pro Zeile', achse: 'Jahr', heute: 'Der senkrechte Strich zeigt heute ({datum}).' },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      zeitachse: { titel: 'Surannaziun en in’egliada', label: 'Surannaziun per attestat da deficit, in per lingia', achse: 'Onn', heute: 'La lingia verticala mussa oz ({datum}).' },
     }, // TODO(rm): provisorisch — deutscher Rückfall (27.09.2026)
     // TODO(rm): provisorisch — Gegenlese (Schulden R2, 05.10.2026)
     betreibung: {
-      auszugRegel: { sie: 'Dritte sehen eine Betreibung im Auszug bis fünf Jahre nach Abschluss des Verfahrens (SchKG Art. 8a Abs. 4). Wann Ihr Verfahren als abgeschlossen gilt, kann Ihnen das Betreibungsamt sagen. Behörden mit einem hängigen Verfahren können auch danach noch Auszüge verlangen.', du: 'Dritte sehen eine Betreibung im Auszug bis fünf Jahre nach Abschluss des Verfahrens (SchKG Art. 8a Abs. 4). Wann dein Verfahren als abgeschlossen gilt, kann dir das Betreibungsamt sagen. Behörden mit einem hängigen Verfahren können auch danach noch Auszüge verlangen.' },
-      verbinden: 'Verbunden mit',
-      verbindenKeine: 'Keine Schuld',
-      verbundenMit: 'Verbunden mit: {name}',
-      keineVerbindung: 'Die verbundene Schuld gibt es nicht mehr.',
-      ohneDatum: 'Registerdatum nicht erfasst',
-      bearbeiten: 'Bearbeiten',
-      fertig: 'Fertig',
-      zeitleiste: { titel: 'Erfasste Registerdaten', label: 'Registerdatum je Betreibung, eine pro Zeile', achse: 'Jahr', eingetragen: 'eingetragen am {datum}', heute: 'Der senkrechte Strich zeigt heute ({datum}).' },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      auszugRegel: { sie: 'Terzas persunas vesan ina scussiun en l’extract fin tschintg onns suenter la fin da la procedura (SchKG art. 8a al. 4). Cura che Vossa procedura vala sco terminada, As po dir l’uffizi da scussiun. Autoritads cun ina procedura pendenta pon er suenter anc pretender extracts.', du: 'Terzas persunas vesan ina scussiun en l’extract fin tschintg onns suenter la fin da la procedura (SchKG art. 8a al. 4). Cura che tia procedura vala sco terminada, ta po dir l’uffizi da scussiun. Autoritads cun ina procedura pendenta pon er suenter anc pretender extracts.' },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      verbinden: 'Collià cun',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      verbindenKeine: 'Nagin debit',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      verbundenMit: 'Collià cun: {name}',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      keineVerbindung: 'Il debit collià n’exista betg pli.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      ohneDatum: 'Data dal register betg registrada',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      bearbeiten: 'Modifitgar',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      fertig: 'Fatg',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      zeitleiste: { titel: 'Datas dal register registradas', label: 'Data dal register per scussiun, ina per lingia', achse: 'Onn', eingetragen: 'inscrit ils {datum}', heute: 'La lingia verticala mussa oz ({datum}).' },
     },
     bussen: {
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-      title: 'Bussen und Geldstrafen',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      title: 'Multas e painas pecuniaras',
       // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
-      quelle: 'Quellen: [[StGB Art. 35|https://www.fedlex.admin.ch/eli/cc/54/757_781_799/de#art_35]], [[StGB Art. 36|https://www.fedlex.admin.ch/eli/cc/54/757_781_799/de#art_36]], [[StGB Art. 79a|https://www.fedlex.admin.ch/eli/cc/54/757_781_799/de#art_79_a]], [[StGB Art. 106|https://www.fedlex.admin.ch/eli/cc/54/757_781_799/de#art_106]] (geprüft im September 2026).',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      quelle: 'Funtaunas: [[StGB Art. 35|https://www.fedlex.admin.ch/eli/cc/54/757_781_799/de#art_35]], [[StGB Art. 36|https://www.fedlex.admin.ch/eli/cc/54/757_781_799/de#art_36]], [[StGB Art. 79a|https://www.fedlex.admin.ch/eli/cc/54/757_781_799/de#art_79_a]], [[StGB Art. 106|https://www.fedlex.admin.ch/eli/cc/54/757_781_799/de#art_106]] (controllà en settember 2026).',
     }, // TODO(rm): provisorisch — deutscher Rückfall (27.09.2026)
     // TODO(rm): provisorisch — Gegenlese (Schulden R2, 05.10.2026)
     posten: {
-      ausserdem: 'Ausserdem offen: {anzahl} Arztrechnungen · {betrag}',
-      ausserdemEins: 'Ausserdem offen: eine Arztrechnung · {betrag}',
-      naechsteFrist: 'nächste Zahlungsfrist {datum}',
-      zumTracker: 'zu den Arztrechnungen',
-      titel: 'Offene Posten',
-      gruppeArzt: 'Arztrechnungen',
-      gruppeForderungen: 'Schulden · im Schuldenmanager',
-      rechnungVom: 'Arztrechnung vom {datum}',
-      ohneDatum: 'Arztrechnung ohne Datum',
-      frist: 'Zahlungsfrist {datum}',
-      fristAbgelaufen: 'Zahlungsfrist abgelaufen ({datum})',
-      ausArzt: 'aus einer Arztrechnung',
-      ohneName: 'Ohne Namen',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      ausserdem: 'Ultra da quai avert: {anzahl} quints da medi · {betrag}',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      ausserdemEins: 'Ultra da quai avert: in quint da medi · {betrag}',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      naechsteFrist: 'proxim termin da pajament {datum}',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      zumTracker: 'als quints da medi',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      titel: 'Posiziuns avertas',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      gruppeArzt: 'Quints da medi',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      gruppeForderungen: 'Debits · en l’administraziun da debits',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      rechnungVom: 'Quint da medi dals {datum}',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      ohneDatum: 'Quint da medi senza data',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      frist: 'Termin da pajament {datum}',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      fristAbgelaufen: 'Termin da pajament scadì ({datum})',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      ausArzt: 'or d’in quint da medi',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      ohneName: 'Senza num',
       summe: 'Total',
     },
     // Bilder im Schuldenmanager (Dataviz-Runde 27.09.2026, components/SchuldenBilder.jsx).
     // TODO(rm): deutscher Rückfall (Dataviz-Runde 27.09.2026), Romanisch fehlt noch.
     bild: {
-      offen: 'Noch offen',
-      ueberfaellig: 'Fälligkeit überschritten: {amount}',
-      ohneDatum: 'Ohne Fälligkeitsdatum: {amount}',
-      bezahlt: 'Bereits bezahlt: {amount}',
-      balkenLabel: 'Noch offen, nach Reihenfolge',
-      naechstes: 'Als Erstes in der Reihenfolge: {name}.',
-      achse: 'Monat',
-      imMonat: 'im {n}. Monat',
-      vonBis: 'Monat {von} bis {bis}',
-      zeitachseLabel: 'Wann welche Forderung bezahlt wäre',
-      stufenTitel: 'Wo jede Forderung steht',
-      stufeOffen: 'Stand nicht erfasst',
-      ausForderungen: 'Unter «Schulden» ist bei {namen} ein Zahlungsbefehl vermerkt. Hier lässt sich die Betreibung dazu erfassen.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      offen: 'Anc avert',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      ueberfaellig: 'Scadenza surpassada: {amount}',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      ohneDatum: 'Senza data da scadenza: {amount}',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      bezahlt: 'Gia pajà: {amount}',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      balkenLabel: 'Anc avert, tenor la successiun',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      naechstes: 'Sco emprim en la successiun: {name}.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      achse: 'Mais',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      imMonat: 'en il {n}. mais',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      vonBis: 'Mais {von} fin {bis}',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      zeitachseLabel: 'Cura che mintga pretensiun fiss pajada',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      stufenTitel: 'Nua che mintga pretensiun stat',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      stufeOffen: 'Stadi betg registrà',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      ausForderungen: 'Sut «Debits» è notà in cumond da pajament tar {namen}. Qua po vegnir registrada la scussiun latiers.',
     },
     stufe: { // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
       label: 'Stadi',
@@ -4840,10 +4986,8 @@ export default {
 
   beistand: {
     wegweiserTitle: { sie: 'Sche Vus na pudais ina giada betg pli decider sezs', du: 'Sche ti na pos ina giada betg pli decider sez' },
-    wegweiserBody: {
-      sie: 'Cun in mandat da prevenziun determinais Vus sez tgi che agescha per Vus, sche Vus daventais ina giada incapabels da giuditgar. Senza mandat examinescha en cas serius la KESB la situaziun ed ordinescha — sche necessari — ina Beistandschaft.',
-      du: 'Cun in mandat da prevenziun determineschas ti sez tgi che agescha per Tai, sche ti daventas ina giada incapabel da giuditgar. Senza mandat examinescha en cas serius la KESB la situaziun ed ordinescha — sche necessari — ina Beistandschaft.',
-    },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    wegweiserBody: { sie: 'Cun in mandat da prevenziun determinais Vus sez tgi che agescha per Vus, sche Vus daventais ina giada incapabels da giuditgar. Senza mandat examinescha en cas serius la KESB la situaziun ed ordinescha — sche necessari — ina Beistandschaft.', du: 'Cun in mandat da prevenziun determineschas ti sez tgi che agescha per tai, sche ti daventas ina giada incapabel da giuditgar. Senza mandat examinescha en cas serius la KESB la situaziun ed ordinescha — sche necessari — ina Beistandschaft.' },
     wegweiserLink: 'Protecziun da creschids simpel declerada (KOKES)',
   },
 
@@ -5918,7 +6062,8 @@ export default {
     // TODO(rm): Gegenlese — Gruppe B Gestaltung A (11.11.2026)
     formTitel: 'Brev: {name}',
     title: 'Models da brev',
-    intro: { sie: 'Models svizzers da brevs, precumplenids cun Vossas datas. Avant il spediziun controllar e adattar per plaschair.', du: 'Models svizzers da brevs, precumplenids cun Tes datas. Avant il spediziun controllar e adattar per plaschair.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    intro: { sie: 'Models svizzers da brevs, precumplenids cun Vossas datas. Avant la spediziun controllar e adattar per plaschair.', du: 'Models svizzers da brevs, precumplenids cun tias datas. Avant la spediziun controllar e adattar per plaschair.' },
     backToUnterlagen: 'Enavos tar Mes documents',
     recipientPlaceholder: '[Endatar il destinatur qua]',
     fillIn: '[per plaschair cumplettar]',
@@ -5926,16 +6071,22 @@ export default {
     hidePreview: 'Serrar la prevista',
     printLetter: 'Stampar la brev / PDF',
     // TODO(rm): Gegenlese Muttersprachler:in
-    disclaimer: { sie: 'Quests models èn in orientament, betg ina cussegliaziun giuridica. La brev è en Vossa responsabladad — examinai la avant il tramess. En cas delicats: brev recumandada, ed en cas da dubi ina post spezialisada.', du: 'Quests models èn in orientament, betg ina cussegliaziun giuridica. La brev è en tia responsabladad — examinescha la avant il tramess. En cas delicats: brev recumandada, ed en cas da dubi ina post spezialisada.' },
-    dataNote: { sie: 'Vossas datas memorisadas vegnan endatadas automaticamain. Indicaziuns mancantes èn marcadas.', du: 'Tes datas memorisadas vegnan endatadas automaticamain. Indicaziuns mancantes èn marcadas.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    disclaimer: { sie: 'Quests models èn in orientament, betg ina cussegliaziun giuridica. Controllai per plaschair la brev avant la spediziun. En cas delicats: brev recumandada, ed en cas da dubi in post spezialisà.', du: 'Quests models èn in orientament, betg ina cussegliaziun giuridica. Controllescha per plaschair la brev avant la spediziun. En cas delicats: brev recumandada, ed en cas da dubi in post spezialisà.' },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    dataNote: { sie: 'Vossas datas memorisadas vegnan endatadas automaticamain. Indicaziuns mancantes èn marcadas.', du: 'Tias datas memorisadas vegnan endatadas automaticamain. Indicaziuns mancantes èn marcadas.' },
     // TODO(rm): sauberes Romanisch nachziehen — bewusster DE-Fallback
     afterPrint: {
-      title: 'Brief erstellt — und jetzt?',
-      text: { sie: 'Sobald Sie ihn unterschrieben und versendet haben, scannen Sie ihn und legen ihn im Lebensordner ab — so liegt alles am richtigen Ort.', du: 'Sobald du ihn unterschrieben und versendet hast, scanne ihn und lege ihn im Lebensordner ab — so liegt alles am richtigen Ort.' },
-      toTresor: 'Im Lebensordner ablegen',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      title: 'Brev fatga — e ussa?',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      text: { sie: 'Uschespert che Vus avais suttascrit e tramess ella, scannai la brev e deponì ella en l’organisatur da vita — uschia è tut al dretg lieu.', du: 'Uschespert che ti has suttascrit e tramess ella, scannescha la brev e deponescha ella en l’organisatur da vita — uschia è tut al dretg lieu.' },
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      toTresor: 'Deponer en l’organisatur da vita',
     },
     kkBelegPicker: {
-      title: 'Tge quints contestais Vus?',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      title: 'Tge quints contestar?',
       intro: { sie: 'Tscherni ils quints contestads — data ed import vegnan surpigliads en la brev. Senza tscherna resta in champ per cumplettar.', du: 'Tscherna ils quints contestads — data ed import vegnan surpigliads en la brev. Senza tscherna resta in champ per cumplettar.' },
       empty: { sie: 'Anc nagins quints registrads. Vus pudais als agiuntar en il tracker dals custs da sanadad — u cumplettar la brev a maun.', du: 'Anc nagins quints registrads. Ti pos als agiuntar en il tracker dals custs da sanadad — u cumplettar la brev a maun.' },
       undated: 'senza data',
@@ -5965,9 +6116,11 @@ export default {
       description: 'Disditga ordinaria dal contract da locaziun cun ils termins legals.',
       subject: 'Disditga dal contract da locaziun',
       salutation: 'Stimadas dunnas e stimads signurs,',
-      body1: 'cun quai disdi jau il contract da locaziun per la abitaziun surmnada ordinaramain e en il termin sin il proxim termin pussaivel.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      body1: 'cun quai disdi jau ordinariamain ed observond il termin il contract da locaziun per la suandanta abitaziun, sin il proxim termin pussaivel.',
       body2: "Object da locaziun: {address}",
-      body3: 'Jau As rog da confermar la recepziun da questa disditga per scrit e da fixar in termin per la surdat da la abitaziun.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      body3: 'Jau As rog da confermar la recepziun da questa disditga per scrit e da fixar in termin per la surdada da l’abitaziun.',
       closing: 'Cun salids amicaivels',
       legalNote: "Indicaziun: Disditgas da locaziun ston tenor OR art. 266l al. 1 succeder per scrit. Sche l’abitaziun serva a la famiglia, dovra la disditga il consentiment explicit da la conjugada u dal conjugà resp. da la partenaria registrada u dal partenari registrà (OR art. 266m). Resguardai per plaschair ils termins da disditga fixads en il contract.", // TODO(rm): Gegenlese Muttersprache (letzter Satz ergänzt 15.09.2026, Parität mit de/en/fr/it; OR-266m-Satz provisorisch übersetzt 16.11.2026)
         // TODO(rm): provisorisch — Gegenlese (Übersetzung aus de, 16.11.2026)
@@ -5978,7 +6131,8 @@ export default {
       zustimmungUnterschrift: 'Num, lieu, data e suttascripziun',
       // TODO(rm): provisorisch — Gegenlese (Briefe-Prüfung 29.11.2026)
       felder: {
-        mietobjekt: { label: 'Abitaziun disditga (via e numer)', hilfe: 'L’abitaziun che vegn disditga. Sch’il profil cuntegna gia la nova adressa, inscriva qua la veglia.' },
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        mietobjekt: { label: 'Abitaziun disditga (via e numer)', hilfe: 'L’abitaziun che vegn disditga. Sch’il profil cuntegna gia la nova adressa, inscriver qua la veglia.' },
         vermieter: { label: 'Locatur u administraziun', hilfe: 'Tgi che dat a fit l’abitaziun disditga, betg il nov locatur.' },
       },
         // TODO(rm): provisorisch — Gegenlese (Übersetzung aus de, 16.11.2026)
@@ -5986,7 +6140,8 @@ export default {
         title: 'Avant la spediziun',
         // TODO(rm): provisorisch — Gegenlese (PartG Art. 14 Abs. 2 und OR 266m Abs. 3 ergänzt, Fachpunkte 17.11.2026)
         zustimmung: { sie: 'Sche Vus vivais en matrimoni u en partenadi registrà e l’abitaziun serva a la famiglia, dovra la disditga il consentiment explicit da l’autra persuna; senza quel è ella nulla (OR art. 266m, 266o). La brev ha perquai ina segunda suttascripziun. Sch’il consentiment n’è betg da survegnir u vegn refusà senza motiv valaivel, po vegnir appellada la dretgira (OR art. 266m al. 2 e 3, ZGB art. 169 al. 2, PartG art. 14 al. 2).', du: 'Sche ti vivas en matrimoni u en partenadi registrà e l’abitaziun serva a la famiglia, dovra la disditga il consentiment explicit da l’autra persuna; senza quel è ella nulla (OR art. 266m, 266o). La brev ha perquai ina segunda suttascripziun. Sch’il consentiment n’è betg da survegnir u vegn refusà senza motiv valaivel, po vegnir appellada la dretgira (OR art. 266m al. 2 e 3, ZGB art. 169 al. 2, PartG art. 14 al. 2).' },
-        form: 'Suttascriver a maun (OR art. 266l al. 1, art. 14 al. 1) e trametter recumandà. La disditga sto esser tar il locatur u la locatura avant il cumenzament dal termin da disditga (termin: OR art. 266c, u pli lung tenor il contract).',
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        form: 'Suttascriver a maun (OR art. 266l al. 1, art. 14 al. 1). Trametter recumandà n’è betg prescrit, cumprova dentant la spediziun. La disditga sto esser tar il locatur u la locatura avant il cumenzament dal termin da disditga (termin: OR art. 266c, u pli lung tenor il contract).',
       },
     },
     taxExtension: {
@@ -6012,15 +6167,20 @@ export default {
       policyRef: 'Numer da polizza: {number}',
       body2: 'Jau As rog da ma trametter ina conferma scritta da la disditga.',
       closing: 'Cun salids amicaivels',
-      legalNote: "Indicaziun: La disditga da l'assicuranza da basa per la fin da l'onn sto tenor LAMal art. 7 al. 2 arrivar tar l'assicurader il pli tard ils 30 da november. Recumandà: trametter per posta recumandada.", // TODO(rm): Gegenlese Muttersprache (al. 2 + Einschreiben ergänzt 15.09.2026)
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      legalNote: 'Indicaziun: Suenter la communicaziun da la nova premia vala per la midada per la fin da l’onn in termin da disditga d’in mais (LAMal art. 7 al. 2): la disditga sto arrivar tar l’assicuradur fin ils 30 da november. Sche quest di croda sin ina fin d’emna u in di da festa, inditgescha l’UFSP l’ultim di da lavur avant. L’assicuranza actuala finescha pir, cur che la nova cassa ha annunzià l’admissiun (LAMal art. 7 al. 5). Trametter recumandà n’è betg prescrit, cumprova dentant la spediziun.', // TODO(rm): Gegenlese Muttersprache (al. 2 + Einschreiben ergänzt 15.09.2026)
         // TODO(rm): provisorisch — Gegenlese (Übersetzung aus de, 16.11.2026)
       hinweis: {
         title: 'Avant la disditga',
-        frist: 'La disditga sto arrivar fin ils {frist} tar la cassa (KVG art. 7 al. 2).',
-        nachFrist: 'Per ina midada per la fin da {verpasstJahr} è il termin scadì ils {verpasstFrist}. La brev disda perquai per la fin da {jahr}; ella sto arrivar fin ils {frist} tar la cassa. Vus pudais era spetgar fin la communicaziun da las premias en l’atun.',
-        semester: 'En il model da basa cun franschisa ordinaria (persunas creschidas 300 francs, uffants nagina) è era ina midada per la fin da zercladur pussaivla: arrivada fin ils 31 da mars (KVG art. 7 al. 1). Cun in model da medi da chasa, HMO u Telmed, cun ina assicuranza da bonus u cun ina franschisa elegibla mo per la fin da l’onn (KVV art. 94 al. 2, 100 al. 3).',
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        frist: 'La disditga sto arrivar tar la cassa fin ils {frist}: in mais termin da disditga per la fin da l’onn (KVG art. 7 al. 2); sch’ils 30 da november crodan sin ina fin d’emna u in di da festa, il di da lavur avant (indicaziun UFSP).',
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        nachFrist: 'Per ina midada per la fin da {verpasstJahr} è il termin scadì ils {verpasstFrist}. La brev disdi perquai per la fin da {jahr}; ella sto arrivar fin ils {frist} tar la cassa. Spetgar fin la communicaziun da las premias l’atun va tuttina bain.',
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        semester: 'En il model da basa cun franschisa ordinaria (persunas creschidas 300 francs, uffants nagina) è era ina midada per la fin da zercladur pussaivla: arrivada fin ils 31 da mars (KVG art. 7 al. 1). Cun in model da medi da chasa, HMO u Telmed, cun ina assicuranza da bonus u cun ina franschisa elegibla mo per la fin da l’onn (KVV art. 94 al. 2, 100 al. 3). Questa brev disdi per la fin da december; per la fin da zercladur dovri ina disditga cun questa data.',
         anmelden: 'L’emprim s’annunziar tar la nova cassa: L’assicuranza actuala finescha pir, cur che la nova cassa ha annunzià l’admissiun (KVG art. 7 al. 5).',
-        ausstaende: 'Sch’i restan premias, participaziuns als custs, tschains da retard u custs da scussiun avertas, è ina midada mo pussaivla, sche tut è pajà fin la fin dal termin da disditga (KVG art. 64a al. 6, KVV art. 105l).',
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        ausstaende: 'Sche premias, participaziuns als custs u tschains da retard admonids èn averts, ha la disditga mo effect, sch’els èn pajads cumplettamain, inclus ils custs da scussiun, fin a la scadenza dal termin da disditga (KVG art. 64a al. 6, KVV art. 105l al. 1 e 2). Pajaments averts mo per uffants n’impedeschan betg l’atgna midada.',
       },
     },
     kkReklamation: {
@@ -6028,7 +6188,8 @@ export default {
       description: 'Sche la cassa n’ha betg quintà ina prestaziun, u l’ha fatg fauss.',
       subject: 'Contestaziun da Voss quint',
       salutation: 'Stimadas dunnas, stimads signurs,',
-      body1: 'jau sun assicurà en l’assicuranza da basa tar {insurer} ed hai retschavì Voss quint. Cun la verifica hai jau constatà ina incoerenza.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      body1: 'jau hai mia assicuranza da basa tar {insurer} ed hai retschavì Voss quint. Tar la controlla hai jau constatà ina incoerenza.',
       body2intro: 'Concret pertutga quai la/las suandanta/s posiziun/s dal quint:',
       position: 'Quint dals {date} da CHF {amount}',
       body2detail: '[supplir p.pl.: tge ch’è betg vegnì quintà u quintà fauss — e la differenza che resulta]',
@@ -6042,22 +6203,27 @@ export default {
         falschePerson: 'Quest quint na pertutga betg mai.',
       },
       positionScaffold: '[supplir p.pl. — data, import e tge ch’è betg vegnì u fauss quintà]',
-      body2request: 'Jau Vus prej da verifitgar e corriger il quint.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      body2request: 'Jau As prej da verifitgar e corriger il quint.',
       // TODO(rm): provisorisch — Gegenlese (aus aktuellem de neu übertragen, vorher veraltet, 16.11.2026)
-      body3: "Infurmai mai p.pl. en scrit davart il resultat da Vossa verificaziun. Sche Vus mantegnis il quint, As rog jau per ina disposiziun contestabla (art. 49 al. 1 e 51 al. 2 LPGA). Per dumondas stun jau gugent a disposiziun.",
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      body3: 'M’infurmai per plaschair en scrit davart il resultat da Vossa verificaziun. Sche Vus mantegnais il quint, As rog jau per ina disposiziun contestabla (art. 49 al. 1 e 51 al. 2 LPGA). Per dumondas stun jau gugent a disposiziun.',
       closing: 'Cordials salids',
       legalNote: 'Nota: en cas d’ina disposiziun formala da la cassa importa il termin d’objecziun 30 dis (LPGA art. 52). Questa templata è in agid d’orientaziun, betg ina cussegliaziun giuridica. Recumandaziun: posta recumandada.',
     },
     wageClaim: {
       title: 'Dumonda da salari (sut il salari minimal)',
-      description: 'Dumonda curteschia al patrun cur ch’il salari per ura è sut il salari minimal chantunal.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      description: 'Dumonda curtaschaivla al patrun cur ch’il salari per ura è sut il salari minimal chantunal.',
       subject: 'Dumonda da verificar ed adattar mes salari',
       salutation: 'Stimadas dunnas, stimads signurs,',
-      body1: 'jau lavur tar {employer}. Cun verificar mes quen da salari hai jau constatà ch’il salari per ura pudess esser sut il salari minimal legal en vigur en il chantun {canton}. Jau part da la premissa ch’i sa tracta d’ina sbagliada e vuless cleritgar quai cun Vus.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      body1: 'jau lavur tar {employer}. Cun verificar mes quint da salari hai jau constatà ch’il salari per ura pudess esser sut il salari minimal legal en vigur en il chantun {canton}. Jau part da la premissa ch’i sa tracta d’ina sbagliada e vuless clerifitgar quai cun Vus.',
       figuresLohn: 'Salari per ura actual: CHF {amount}',
       figuresMindest: 'Salari minimal legal, chantun {canton}{jahr}: CHF {amount}',
       figuresDiff: 'Differenza per mais: circa CHF {amount}',
-      body2request: 'Jau Vus prej da verificar mia classificaziun e dad augmentar mes salari — sch’el è memia bass — sin il salari minimal legal, cun il pajament posteriur da la differenza accumulada. Jau m’allegrass d’ina resposta fin ils {frist}; jau stun gugent a disposiziun per in discurs.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      body2request: 'Jau As prej da verificar mia classificaziun e dad augmentar mes salari — sch’el è memia bass — sin il salari minimal legal, cun il pajament posteriur da la differenza accumulada. Jau m’allegrass d’ina resposta fin ils {frist}; jau stun gugent a disposiziun per in discurs.',
       closing: 'Cordials salids',
       legalNote: 'Basa: obligaziun dal patrun da pajar il salari (OR art. 322) sco er {gesetz} (chantun {canton}). En cas da mancanza d’accord po l’organ cumpetent vegnir contactà: {stelle}. Questa templata è in agid d’orientaziun, betg ina cussegliaziun giuridica. Recumandaziun: posta recumandada.',
       gesetzFallback: 'il salari minimal legal en vigur',
@@ -6065,12 +6231,15 @@ export default {
       reminderTitle: 'Resposta spetgada — dumonda da salari',
     },
     unpaidWage: {
-      title: 'Salari nunpajà (recumond)',
-      description: 'Recumond curteschi al patrun cur ch’il salari duì na vegn betg pajà.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      title: 'Salari nunpajà (admoniziun)',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      description: 'Admoniziun curtaschaivla al patrun cur ch’il salari scadì na vegn betg pajà.',
       subject: 'Salari pendent — dumonda da versament',
       salutation: 'Stimadas dunnas, stimads signurs,',
       monthlyHint: '(Mes salari mensil brutt importa CHF {amount}.)', // TODO(rm): Gegenlese
-      body1: 'mes salari per {months}, da l’import brutt da CHF {amount}, n’è betg entrà enfin oz. Jau Vus prej da versar l’import pendent fin ils {frist}. Jau Vus fiss engraztgaivel per ina curta resposta.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      body1: 'mes salari per {months}, da l’import brutt da CHF {amount}, n’è betg entrà enfin oz. Jau As prej da versar l’import pendent fin ils {frist}. Jau As fiss engraziaivel/engraziaivla per ina curta resposta.',
       closing: 'Cordials salids',
       // TODO(rm): provisorisch — Gegenlese (aus aktuellem de neu übertragen, vorher veraltet, 16.11.2026)
       legalNote: "Basa: exigibladad dal salari (OR art. 323). Sch’il pajament na succeda betg, maina la via tras l’autoritad da conciliaziun en chaussas da dretg da lavur resp. il tribunal da lavur al lieu, nua che Vus lavurais per ordinari, u al domicil resp. a la sedia dal patrun (ZPO art. 34 al. 1), eventualmain tras ina scussiun. Ina retenziun da la lavur (OR art. 82) u ina disditga immediata è mo cussegliabla suenter avair consultà in post spezialisà. Questa templata è in agid d’orientaziun, betg ina cussegliaziun giuridica. Recumandaziun: posta recumandada.",
@@ -6078,12 +6247,17 @@ export default {
     },
     // ─── Brevs per eveniments da la vita (26.09.2026) — funtaunas en de.js.
     angaben: {
-      title: 'Indicaziuns per quest brev', // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
-      intro: 'Questas indicaziuns stattan mo en il brev e na vegnan betg memorisadas. Champs vids restan marcads en il brev cun «[per plaschair cumplettar]».', // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
-      betragErkannt: 'En il brev stat: CHF {amount}', // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
-      betragUnklar: 'Quest import na pudain nus betg leger segir — en il brev resta «[per plaschair cumplettar]». Mo cifras, p.ex. 1250.50 u 1\'250.50.', // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      title: 'Indicaziuns per questa brev', // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      intro: 'Questas indicaziuns stattan mo en la brev e na vegnan betg memorisadas. Champs vids restan marcads en la brev cun «[per plaschair cumplettar]».', // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      betragErkannt: 'En la brev stat: CHF {amount}', // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      betragUnklar: "Quest import na pudain nus betg leger segir — en la brev resta «[per plaschair cumplettar]». Mo cifras, p.ex. 1250.50 u 1'250.50.", // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
       // TODO(rm): provisorisch — Gegenlese (Deploy-Gate 27.09.2026)
-      rmDeutsch: 'Quest brev n’è anc betg vegnì controllà per rumantsch. Il brev sez vegn perquai fatg per tudestg.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      rmDeutsch: 'Questa brev n’è anc betg vegnida controllada per rumantsch. La brev sezza vegn perquai fatga per tudestg.',
     },
     ablaufLink: {
       // TODO(rm): provisorisch — Gegenlese (Briefe-Prüfung 29.11.2026)
@@ -6094,8 +6268,10 @@ export default {
       debtObjection: 'Brev: far opposiziun cunter in cumond da pajament', // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
       deathNotice: 'Brev: annunziar in cas da mort', // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
       paymentReminder: 'Brev: scriver in’admoniziun', // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
-      claimDispute: 'Brief: Forderung bestreiten', // TODO(rm): provisorisch — deutscher Rückfall (27.09.2026)
-      installmentRequest: 'Brief: Ratenzahlung vorschlagen', // TODO(rm): provisorisch — deutscher Rückfall (27.09.2026)
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      claimDispute: 'Brev: contestar ina pretensiun', // TODO(rm): provisorisch — deutscher Rückfall (27.09.2026)
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: neu übersetzt, vorher deutsch)
+      installmentRequest: 'Brev: proponer in pajament en ratas', // TODO(rm): provisorisch — deutscher Rückfall (27.09.2026)
     },
     workReference: {
       title: 'Dumandar in attestat da lavur', // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
@@ -6120,9 +6296,12 @@ export default {
       },
       salutation: 'Stimadas dunnas, stimads signurs,', // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
       body: {
-        zwischen: 'cun quai As prej jau d’in attestat da lavur intermediar che s’exprima davart il gener e la durada da mes lavurar sco er davart mias prestaziuns e mes cumportament.', // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
-        schluss: 'cun quai As prej jau d’in attestat da lavur che s’exprima davart il gener e la durada da mes lavurar sco er davart mias prestaziuns e mes cumportament.', // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
-        bestaetigung: 'cun quai As prej jau d’ina conferma da lavur. Ella duai sa restrenscher a las indicaziuns davart il gener e la durada da mes lavurar.', // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        zwischen: 'cun quai As prej jau d’in attestat da lavur intermediar che s’exprima davart il gener e la durada da mia relaziun da lavur sco er davart mias prestaziuns e mes cumportament.', // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        schluss: 'cun quai As prej jau d’in attestat da lavur che s’exprima davart il gener e la durada da mia relaziun da lavur sco er davart mias prestaziuns e mes cumportament.', // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        bestaetigung: 'cun quai As prej jau d’ina conferma da lavur. Ella duai sa restrenscher a las indicaziuns davart il gener e la durada da mia relaziun da lavur.', // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
       },
       body2: 'Jau As engraziel ordavant per la tramessa e stun gugent a disposiziun per dumondas.', // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
       closing: 'Cordials salids', // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
@@ -6132,12 +6311,15 @@ export default {
       title: 'Protesta cunter la disditga', // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
       description: 'Protesta en scrit tar il patrun, sch’ina disditga pudess esser abusiva — avant la fin dal termin da disditga.', // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
       felder: {
-        kuendigungsdatum: { label: 'Data dal brev da disditga' }, // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
-        ende: { label: 'Fin da la relaziun da lavur tenor la disditga (mo per ils termins — na stat betg en il brev)' }, // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        kuendigungsdatum: { label: 'Data da la brev da disditga' }, // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        ende: { label: 'Fin da la relaziun da lavur tenor la disditga (mo per ils termins — na stat betg en la brev)' }, // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
         begruendung: { label: 'Dumandar a medem temp ina motivaziun en scrit da la disditga (OR art. 335 al. 2)' }, // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
         einschaetzung: {
           label: { sie: 'Vossa stimaziun (facultativ)', du: 'Tia stimaziun (facultativ)' }, // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
-          hilfe: { sie: 'Cumpara en il brev explicitamain sco Vossa stimaziun, betg sco fatg. Formulai ella objectivamain e senza reproschas; nums ed accusas na tutgan betg en quest brev. Laschar vid è tuttina valid — la protesta na basegna nagina motivaziun.', du: 'Cumpara en il brev explicitamain sco tia stimaziun, betg sco fatg. Formulescha ella objectivamain e senza reproschas; nums ed accusas na tutgan betg en quest brev. Laschar vid è tuttina valid — la protesta na basegna nagina motivaziun.' }, // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
+          // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+          hilfe: { sie: 'Cumpara en la brev explicitamain sco Vossa stimaziun, betg sco fatg. Formulai ella objectivamain e senza reproschas; nums ed accusas na tutgan betg en questa brev. Laschar vid è tuttina valid — la protesta na basegna nagina motivaziun.', du: 'Cumpara en la brev explicitamain sco tia stimaziun, betg sco fatg. Formulescha ella objectivamain e senza reproschas; nums ed accusas na tutgan betg en questa brev. Laschar vid è tuttina valid — la protesta na basegna nagina motivaziun.' }, // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
         },
       },
       frist: {
@@ -6145,14 +6327,19 @@ export default {
         einsprache: { sie: 'La protesta sto esser en scrit tar il patrun il pli tard fin a la fin dal termin da disditga (OR art. 336b al. 1). Tramettai ella baud e recumandà.', du: 'La protesta sto esser en scrit tar il patrun il pli tard fin a la fin dal termin da disditga (OR art. 336b al. 1). Trametta ella baud e recumandà.' }, // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
         einspracheDatum: 'Fin tenor l’endataziun: {date} — la protesta sto esser tar il patrun il pli tard quest di, meglier bler pli baud.', // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
         // TODO(rm): provisorisch — Gegenlese (Deploy-Gate 27.09.2026)
-        einspracheVorbei: { sie: 'Fin tenor l’endataziun: {date} — tenor noss quint è quest di passà. Ina protesta vegniss pia forsa memia tard (OR art. 336b al. 1). Laschai As cussegliar immediatamain, avant che trametter insatge.', du: 'Fin tenor l’endataziun: {date} — tenor noss quint è quest di passà. Ina protesta vegniss pia forsa memia tard (OR art. 336b al. 1). Lascha ta cussegliar immediatamain, avant che trametter insatge.' },
-        klage: 'Sche las partidas na sa cunvegnan betg davart la cuntinuaziun, sto vegnir fatga pendenta ina plant entaifer 180 dis suenter la fin da la relaziun da lavur, uschiglio scada il dretg sin indemnisaziun (OR art. 336b al. 2). Pendenta è ella gia cun la dumonda a l’autoritad da conciliaziun (ZPO art. 62 al. 1).', // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        einspracheVorbei: { sie: 'Fin tenor l’endataziun: {date} — tenor noss quint è quest di passà. Ina protesta vegniss pia forsa memia tard (OR art. 336b al. 1). Laschai As cussegliar uschè baud sco pussaivel, avant che Vus tramettais insatge.', du: 'Fin tenor l’endataziun: {date} — tenor noss quint è quest di passà. Ina protesta vegniss pia forsa memia tard (OR art. 336b al. 1). Lascha ta cussegliar uschè baud sco pussaivel, avant che ti tramettas insatge.' },
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        klage: 'Sche las partidas na sa cunvegnan betg davart la cuntinuaziun, sto vegnir fatg pendent in plant entaifer 180 dis suenter la fin da la relaziun da lavur, uschiglio scada il dretg sin indemnisaziun (OR art. 336b al. 2). Pendent è el gia cun la dumonda a l’autoritad da conciliaziun (ZPO art. 62 al. 1).', // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
         klageDatum: 'Ultim di tenor noss quint: {date}. Sche la fin sa spustescha (per exempel pervia da malsogna, OR art. 336c), è il termin pli tard — nus quintain intenziunadamain senza prolungaziun. Sche la disditga è vegnida dada durant ina malsogna, in accident u ina gravidanza, po ella schizunt esser nunvalaivla (OR art. 336c al. 2) — lura meglier tschertgar cussegl.', // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
         // TODO(rm): provisorisch — Gegenlese (Deploy-Gate 27.09.2026)
-        klageVorbei: { sie: 'Tenor noss quint era l’ultim di il {date}. Il termin per la plant è pia forsa scadì (OR art. 336b al. 2). Laschai As cussegliar immediatamain.', du: 'Tenor noss quint era l’ultim di il {date}. Il termin per la plant è pia forsa scadì (OR art. 336b al. 2). Lascha ta cussegliar immediatamain.' },
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        klageVorbei: { sie: 'Tenor noss quint era l’ultim di il {date}. Il termin per il plant è pia forsa scadì (OR art. 336b al. 2). Laschai As cussegliar uschè baud sco pussaivel.', du: 'Tenor noss quint era l’ultim di il {date}. Il termin per il plant è pia forsa scadì (OR art. 336b al. 2). Lascha ta cussegliar uschè baud sco pussaivel.' },
         // TODO(rm): provisorisch — Gegenlese (Deploy-Gate 27.09.2026)
-        klageNurMitEinsprache: 'La plant per indemnisaziun premetta che la protesta saja stada a temp tar il patrun (OR art. 336b al. 1). Sch’ella è vegnida manchentada, na gida questa data betg pli — meglier sa laschar cussegliar immediatamain.',
-        fristlos: 'Tar ina relaschada immediata valan autras reglas — lura main tschertgar cussegl.', // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        klageNurMitEinsprache: 'Il plant per indemnisaziun premetta che la protesta saja stada a temp tar il patrun (OR art. 336b al. 1). Sch’ella è vegnida manchentada, na gida questa data betg pli — ina cussegliaziun uschè baud sco pussaivel gida vinavant.',
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        fristlos: 'Tar ina relaschada immediata valan autras reglas — lura meglier l’emprim tschertgar cussegl.', // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
         beratung: 'Cussegl porschan sindicats, posts da cussegliaziun giuridica e l’autoritad da conciliaziun en chaussas da dretg da lavur dal chantun.', // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
       },
       subject: 'Protesta cunter la disditga dals {date}', // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
@@ -6187,9 +6374,11 @@ export default {
         title: 'Termin: 10 dis suenter la consegna', // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
         text: 'L’opposiziun sto vegnir declerada a l’uffizi da scussiun entaifer 10 dis suenter la consegna dal cumond da pajament; il di da la consegna na vegn betg quintà (SchKG art. 74 al. 1, art. 31 en connex cun ZPO art. 142 al. 1).', // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
         muendlich: 'I va er senza brev: immediatamain a bucca a la persuna che consegna il cumond da pajament, u entaifer il termin a bucca a l’uffizi da scussiun.', // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
-        post: { sie: 'En scrit basta quai, sch’il brev è consegnà a la Posta svizra il pli tard l’ultim di dal termin (SchKG art. 31, ZPO art. 143 al. 1). Tramettai el recumandà — la quittanza è Voss mussament.', du: 'En scrit basta quai, sch’il brev è consegnà a la Posta svizra il pli tard l’ultim di dal termin (SchKG art. 31, ZPO art. 143 al. 1). Trametta el recumandà — la quittanza è tes mussament.' }, // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        post: { sie: 'En scrit basta quai, sch’la brev è consegnada a la Posta svizra il pli tard l’ultim di dal termin (SchKG art. 31, ZPO art. 143 al. 1). Tramettai ella recumandà — la quittanza è Voss mussament.', du: 'En scrit basta quai, sch’la brev è consegnada a la Posta svizra il pli tard l’ultim di dal termin (SchKG art. 31, ZPO art. 143 al. 1). Trametta ella recumandà — la quittanza è tes mussament.' }, // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
         // TODO(rm): provisorisch — Gegenlese (Deploy-Gate 27.09.2026)
-        sprache: { sie: 'Scrivai l’opposiziun en ina lingua uffiziala da l’uffizi da scussiun. Sch’il brev è en in’autra lingua, dumandai l’emprim a l’uffizi, sch’el l’accepta — u declerai l’opposiziun a bucca.', du: 'Scriva l’opposiziun en ina lingua uffiziala da l’uffizi da scussiun. Sch’il brev è en in’autra lingua, dumonda l’emprim a l’uffizi, sch’el l’accepta — u decleria l’opposiziun a bucca.' },
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        sprache: { sie: 'Scrivai l’opposiziun en ina lingua uffiziala da l’uffizi da scussiun. Sche la brev è en in’autra lingua, dumandai l’emprim a l’uffizi, sch’el accepta ella — u declerai l’opposiziun a bucca.', du: 'Scriva l’opposiziun en ina lingua uffiziala da l’uffizi da scussiun. Sche la brev è en in’autra lingua, dumonda l’emprim a l’uffizi, sch’el accepta ella — u declera l’opposiziun a bucca.' },
         datum: 'Ultim di tenor noss quint: {date}. Fin d’emna, dis da festa e vacanzas da scussiun pon prolungar il termin — nus quintain intenziunadamain senza; pli baud n’è mai fallà.', // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
         vorbei: { sie: 'Tenor noss quint è il termin forsa scadì ils {date}. Fin d’emna, dis da festa u vacanzas da scussiun al pon avair prolungà. Dumandai immediatamain tar l’uffizi da scussiun e faschai en cas da dubi tuttina opposiziun.', du: 'Tenor noss quint è il termin forsa scadì ils {date}. Fin d’emna, dis da festa u vacanzas da scussiun al pon avair prolungà. Dumonda immediatamain tar l’uffizi da scussiun e fa en cas da dubi tuttina opposiziun.' }, // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
         ohne: { sie: 'Endatai sutvart il di da la consegna, lura mussain nus l’ultim di dal termin.', du: 'Endatescha sutvart il di da la consegna, lura mussain nus l’ultim di dal termin.' }, // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
@@ -6239,7 +6428,8 @@ export default {
       },
       hinweis: {
         title: 'L’emprim amiaivlamain', // TODO(rm): provisorisch — Gegenlese (Mahnung-Briefe, 28.09.2026)
-        text: { sie: 'Savens è in pajament simplamain ì en emblida. Cumenzai cun ina regurdada da pajament; er ella è gia in’admoniziun en il senn da OR art. 102. L’admoniziun cun tschains da retard è il segund pass. In emprest senza termin da restituziun concordà sto vegnir restituì pir entaifer sis emnas a partir da l’emprima dumonda (OR art. 318) — na fixai lura nagin termin pli curt. Tramettai la brev uschia che Vus pudais cumprovar la spediziun, e tegnai enavos ina copia.', du: 'Savens è in pajament simplamain ì en emblida. Cumenza cun ina regurdada da pajament; er ella è gia in’admoniziun en il senn da OR art. 102. L’admoniziun cun tschains da retard è il segund pass. In emprest senza termin da restituziun concordà sto vegnir restituì pir entaifer sis emnas a partir da l’emprima dumonda (OR art. 318) — na fixescha lura nagin termin pli curt. Tramette la brev uschia che ti pos cumprovar la spediziun, e tegna enavos ina copia.' }, // TODO(rm): provisorisch — Gegenlese (Mahnung-Briefe, 28.09.2026)
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        text: { sie: 'Savens è in pajament simplamain ì en emblida. Cumenzai cun ina regurdada da pajament; er ella è gia in’admoniziun en il senn da OR art. 102. L’admoniziun cun tschains da retard è il segund pass. In emprest senza termin da restituziun concordà sto vegnir restituì pir entaifer sis emnas a partir da l’emprima dumonda (OR art. 318) — na fixai lura nagin termin pli curt. Tramettai la brev uschia che Vus pudais cumprovar la spediziun, e tegnai enavos ina copia.', du: 'Savens è in pajament simplamain ì en emblida. Cumenza cun ina regurdada da pajament; er ella è gia in’admoniziun en il senn da OR art. 102. L’admoniziun cun tschains da retard è il segund pass. In emprest senza termin da restituziun concordà sto vegnir restituì pir entaifer sis emnas a partir da l’emprima dumonda (OR art. 318) — na fixescha lura nagin termin pli curt. Trametta la brev uschia che ti pos cumprovar la spediziun, e tegna enavos ina copia.' }, // TODO(rm): provisorisch — Gegenlese (Mahnung-Briefe, 28.09.2026)
       },
       recipient: '[Num ed adressa da la debitura u dal debitur]', // TODO(rm): provisorisch — Gegenlese (Mahnung-Briefe, 28.09.2026)
       subject: { // TODO(rm): provisorisch — Gegenlese (Mahnung-Briefe, 28.09.2026)
@@ -6360,8 +6550,10 @@ export default {
       erbe: {
         title: 'Impurtant uschè ditg che l’ierta è averta', // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
         text: 'Tgi che s’maschaida avant la scadenza dal termin da renunzia en las fatschentas da l’ierta, fa acziuns che van sur la simpla administraziun ora, u prenda u zuppa chaussas da l’ierta, na po betg pli renunziar a l’ierta (ZGB art. 571 al. 2) — per exempel tgi che paja debits ord la relaschada, renconuscha pretensiuns u dispona da la facultad da la persuna morta. Tge ch’è anc «simpla administraziun», dumonda ins en cas da dubi tar l’autoritad d’ierta. Il termin importa trais mais; per ertavels legals cumenza el per regla, cur ch’els vegnan a savair da la mort, per ertavels instituids cun la communicaziun uffiziala (ZGB art. 567).', // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
-        brief: { sie: 'Quest brev è perquai ina simpla communicaziun cun dumondas. Na cumplettai el betg cun ina empermischun da pajament, ina disditga u in’instrucziun — en cas da dubi dumandai l’emprim tar l’autoritad d’ierta u tar in post spezialisà.', du: 'Quest brev è perquai ina simpla communicaziun cun dumondas. Na cumpletta el betg cun ina empermischun da pajament, ina disditga u in’instrucziun — en cas da dubi dumonda l’emprim tar l’autoritad d’ierta u tar in post spezialisà.' }, // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
-        miete: 'Contract da fittanza: ils ertavels pon desdir cun il termin legal sin il proxim termin legal (OR art. 266i). Ils ertavels ageschan per regla communablamain (ZGB art. 602 al. 2). Sch’igl è raschunaivel da far quai avant la decisiun davart l’ierta, sclerescha ins meglier ordavant cun l’autoritad cumpetenta u cun in post spezialisà — questa templata na desda perquai betg.', // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        brief: { sie: 'Questa brev è perquai ina simpla communicaziun cun dumondas. Na cumplettai ella betg cun ina empermischun da pajament, ina disditga u in’instrucziun — en cas da dubi dumandai l’emprim tar l’autoritad d’ierta u tar in post spezialisà.', du: 'Questa brev è perquai ina simpla communicaziun cun dumondas. Na cumpletta ella betg cun ina empermischun da pajament, ina disditga u in’instrucziun — en cas da dubi dumonda l’emprim tar l’autoritad d’ierta u tar in post spezialisà.' }, // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
+        // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+        miete: 'Contract da fittanza: ils ertavels pon desdir cun il termin legal sin il proxim termin legal (OR art. 266i). Ils ertavels ageschan per regla communablamain (ZGB art. 602 al. 2). Sch’igl è raschunaivel da far quai avant la decisiun davart l’ierta, sclerescha ins meglier ordavant cun l’autoritad cumpetenta u cun in post spezialisà — questa templata na disdi perquai betg.', // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
       },
       subject: 'Communicaziun d’in cas da mort — {name}', // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
       salutation: 'Stimadas dunnas, stimads signurs,', // TODO(rm): provisorisch — Gegenlese (Briefe Lebensereignisse, 26.09.2026)
@@ -6378,7 +6570,8 @@ export default {
       cta: 'Agiuntar il termin al chalender',
       added: 'Notà en il chalender',
       notesWageClaim: 'En cas da nagina resposta: proxim pass tar l’organ chantunal cumpetent.',
-      notesUnpaid: 'En cas da nagin pajament: autoritad da conciliaziun / tribunal da lavur al lieu da lavur, eventualmain execuziun.',
+      // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+      notesUnpaid: 'En cas da nagin pajament: autoritad da conciliaziun en chaussas da dretg da lavur / tribunal da lavur al lieu da lavur, eventualmain scussiun.',
     },
   },
 
@@ -8025,7 +8218,8 @@ export default {
     ergebnis_bringt: 'Questa carta porta var {betrag} per onn.',
     ergebnis_kostet: 'Questa carta custa var {betrag} per onn.',
     ergebnis_ausgeglichen: 'Questa carta va circa si — plus u main in pèr francs per onn.',
-    ergebnis_brauchtAusgaben: 'Cur che las expensas per mais èn endatadas, pon ins calcular.',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    ergebnis_brauchtAusgaben: 'Cur che las expensas per mais èn endatadas, po ins calcular.',
     nichtGezaehlt: 'Betg quintà: {liste} — gia assicurà autrò u betg necessari.',
     basis: 'Calculà cun {ausgaben} expensas per onn.',
     saldoHinweis: 'En il profil stat in saldo avert da la carta da {betrag}. Sch’i dat tschains, tutgan quels en il quint survart.',
@@ -8461,7 +8655,8 @@ export default {
     uvg: 'Assicuranza d\'accidents',
     bvg: 'Cassa da pensiun (BVG)',
     haftpflicht: 'Responsabladad civila',
-    hausrat: 'Economia da chasa',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    hausrat: 'Inventari da chasa',
     covered: 'endatà',
     open: 'betg endatà',
     allCovered: 'tut endatà',
@@ -9095,11 +9290,14 @@ export default {
     cantonLink: { sie: "Voss chantun: {canton} → chattar il RAV e ils posts da contact", du: "Tes chantun: {canton} → chattar il RAV e ils posts da contact" },
   },
   alimentInfo: {
-    title: "Alimentaziun / mantegniment",
-    summaryNA: { sie: "na pertucca actualmain betg a Vus — tutga per explorar", du: "na pertucca actualmain betg a Ti — tutga per explorar" },
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    title: 'Aliments / mantegniment',
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    summaryNA: { sie: 'na pertutga actualmain betg Vus — tutgai per explorar', du: 'na pertutga actualmain betg tai — tutga per explorar' },
     summaryActive: "Orientaziun davart il mantegniment dals uffants",
     noFormula: "Il mantegniment dals uffants vegn fixà individualmain — tut tenor l'entrada da omadus geniturs, il dumber e l'età dals uffants sco era la tgira. I na dat nagina formla simpla.",
-    magnitude: "Grossezza approximativa dals pirs custs da l'uffant (basegns directs, BETG la contribuziun da mantegniment): radund CHF 1’200–1’900 per mais ed uffant tut tenor l'età (tabella turitgaisa dals custs dals uffants, l'ultima giada 2025).",
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    magnitude: "Grossezza approximativa dals custs purs da l'uffant (basegns directs, BETG la contribuziun da mantegniment): radund CHF 1’200–1’900 per mais ed uffant tut tenor l'età (tabella turitgaisa dals custs dals uffants, l'ultima giada 2025).",
     binding: "La contribuziun da mantegniment effectiva dependa da la situaziun concreta. Il tribunal cumpetent, l'APEA u in post spezialisà decidan obligatoricamain.",
     linkLabel: "Quint dal mantegniment declerà (tribunals ZH)",
   },
@@ -9282,7 +9480,8 @@ export default {
     title: { sie: 'Insatgi As debita daners', du: 'Insatgi ta debita daners' },
     // TODO(rm): provisorisch — Gegenlese (F7, 27.10.2026)
     step1Title: '1 · Admonir',
-    step1Text: { sie: 'Cun in’admoniziun mettais Vus la persuna en retard, sche la pretensiun è scadida (OR art. 102 al. 1); a partir da lura pudais Vus pretender tschains da retard da 5 % l’onn (OR art. 104 al. 1). Cumenzai amiaivlamain cun ina regurdada da pajament, fixai in termin cler e tramettai l’admoniziun uschia che Vus pudais cumprovar la spediziun.', du: 'Cun in’admoniziun mettas ti la persuna en retard, sche la pretensiun è scadida (OR art. 102 al. 1); a partir da lura pos ti pretender tschains da retard da 5 % l’onn (OR art. 104 al. 1). Cumenza amiaivlamain cun ina regurdada da pajament, fixescha in termin cler e tramette l’admoniziun uschia che ti pos cumprovar la spediziun.' }, // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
+    // TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: geändert)
+    step1Text: { sie: 'Cun in’admoniziun mettais Vus la persuna en retard, sche la pretensiun è scadida (Dretg d’obligaziuns, OR art. 102 al. 1); a partir da lura pudais Vus pretender tschains da retard da 5 % l’onn (OR art. 104 al. 1). Cumenzai amiaivlamain cun ina regurdada da pajament, fixai in termin cler e tramettai l’admoniziun uschia che Vus pudais cumprovar la spediziun.', du: 'Cun in’admoniziun mettas ti la persuna en retard, sche la pretensiun è scadida (Dretg d’obligaziuns, OR art. 102 al. 1); a partir da lura pos ti pretender tschains da retard da 5 % l’onn (OR art. 104 al. 1). Cumenza amiaivlamain cun ina regurdada da pajament, fixescha in termin cler e trametta l’admoniziun uschia che ti pos cumprovar la spediziun.' }, // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
     quelle: 'Funtaunas: [[OR Art. 102|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_102]], [[OR Art. 104|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_104]] (controllà en settember 2026).',
   },
 };
