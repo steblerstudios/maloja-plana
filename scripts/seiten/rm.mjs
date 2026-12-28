@@ -2,6 +2,8 @@
 //
 // Übersetzung des deutschen Originals in `scripts/seiten-inhalt.mjs`.
 // 🛑 NICHT von einem Menschen gegengelesen — `freigegeben: false`.
+// TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026: ganze Datei gegen das Deutsche gelesen, rund 55 Stellen
+// geändert). Das ersetzt die Gegenlese durch eine Person nicht.
 //
 // 🛑 DIESE FASSUNG IST DIE UNSICHERSTE DER VIER. Das gehört hierher und nicht
 // in eine Fussnote: Rumantsch Grischun ist die Sprache, in der im Studio
@@ -37,13 +39,13 @@ export const SEITEN = [
       'En Svizra è il sustegn repartì sin la Confederaziun, ils chantuns e las vischnancas — bler resta nunduvrà, perquai ch’ins n’al enconuscha betg. Ina survista, tema per tema.',
     brotkrume: 'A tge hai jau dretg?',
     vorspann:
-      'En Svizra na vegn il sustegn betg d’ina sula cascha, mabain da bleras pitschnas — repartidas sin la Confederaziun, ils chantuns e las vischnancas. Tgi che ha dretg a tge dependa perquai ferm dal lieu da domicil. Il motiv il pli frequent per tge che prestaziuns na vegnan betg dumandadas n’è betg in dretg che manca. Igl è il fatg da betg savair ch’ellas existan.',
+      'En Svizra na vegn il sustegn betg d’ina sula cascha, mabain da bleras pitschnas — repartidas sin la Confederaziun, ils chantuns e las vischnancas. Tgi che ha dretg a tge dependa perquai ferm dal lieu da domicil. Sch’ina prestaziun na vegn betg retratga, n’è quai betg adina perquai ch’il dretg manca — mintgatant na san ins simplamain betg ch’ella exista.',
     abschnitte: [
       {
         titel: 'Trais nivels che na s’accordan betg',
         absaetze: [
           'La <strong>Confederaziun</strong> fixescha tar bleras prestaziuns mo il rom: ella prescriva che i stoppia dar insatge e lascha per gronda part la concepziun als chantuns. Quai vala per exempel per la reducziun da premi.',
-          'Ils <strong>chantuns</strong> emplenischan quest rom — cun agens limits, agens formulars, agens termins. Duas chasadas cun las medemas cifras pon vegnir tractadas differentamain en dus chantuns. Quai n’è betg in sbagl dal sistem, quai è il sistem.',
+          'Ils <strong>chantuns</strong> emplenischan quest rom — cun agens limits, agens formulars, agens termins. Duas chasadas cun las medemas cifras pon vegnir tractadas differentamain en dus chantuns. Il federalissem lubescha questas differenzas a posta.',
           'Las <strong>vischnancas</strong> exequeschan en pliras secziuns quai ch’il chantun decida — en l’agid social èn ellas savens il post cun il qual ins ha propi da far.',
           'En pratica vul quai dir: ina resposta generala a la dumonda «hai jau dretg a quai?» n’exista betg. I dat mo la resposta per Voss lieu da domicil, Vossa situaziun e Voss onn.',
         ],
@@ -51,38 +53,38 @@ export const SEITEN = [
       {
         titel: 'Ils temas en detagl',
         absaetze: [
-          'Trais secziuns pertutgan la gronda part da las persunas, e tar tut trais vala ei la paina da guardar era sche ins crai che quai na pertutgia betg:',
+          'Trais secturs pertutgan la gronda part da las persunas. Tar tut trais po ei valair la paina da guardar, era sche Vus pensais che quai na As pertutgia betg:',
         ],
         verweise: ['praemienverbilligung', 'sozialhilfe', 'steuern'],
       },
       {
         titel: 'Pertge che uschè bler resta si',
         absaetze: [
-          'In dretg dal qual nagin na sa, na vegn betg fatg valair. Vi da quai vegnan impediments che n’han nagut da far cun il dretg sez: formulars en ina lingua ch’ins sto emprim emprender. Termins che na stattan enninqua ensemen. La tema da far insatge fallà. Ed il supposiziun derasada ch’il sustegn saja insatge per auters.',
-          'Nagut da quai na mida insatge al dretg. Ma tut quai maina a quai ch’el na vegn betg fatg valair.',
+          'In dretg dal qual nagin na sa, na vegn betg fatg valair. Vi da quai vegnan impediments che n’han nagut da far cun il dretg sez: formulars en ina lingua ch’ins sto emprim emprender. Termins che na stattan nagliur ensemen. La tema da far insatge fallà. E la supposiziun derasada ch’il sustegn saja insatge per auters.',
+          'Nagut da quai na mida las premissas d’ina prestaziun. Ma mintgin da quests impediments po manar a quai ch’ina dumonda na vegn gnanc inoltrada.',
         ],
       },
     ],
     faq: [
       {
-        frage: 'Co chattai jau or a tge ch’jau hai dretg?',
+        frage: 'Co chat jau or a tge che jau pudess avair dretg?',
         antwort:
           'La via la pli fidada maina tras il post che decida propi — pia tras l’agen chantun respectivamain l’agna vischnanca. Calculaturs e survistas sco quels colliads qua dattan in emprim orientament, sche ina dumonda vala la paina. Decisiva è adina mo la disposiziun dal post cumpetent.',
       },
       {
         frage: 'Pertge è quai different tenor chantun?',
         antwort:
-          'Perquai che la Confederaziun fixescha a posta mo il rom tar bleras prestaziuns e ch’ils chantuns l’emplenischan. Els fixeschan agens limits d’entrada, agnas proceduras ed agens termins. Ina müdada sur il cunfin chantunal po perquai midar il dretg, era sche nagut auter n’è midà.',
+          'Perquai che la Confederaziun fixescha a posta mo il rom tar bleras prestaziuns e ch’ils chantuns l’emplenischan. Els fixeschan agens limits d’entrada, agnas proceduras ed agens termins. Ina midada sur il cunfin chantunal po perquai midar il dretg, era sche nagut auter n’è midà.',
       },
       {
         frage: 'Stoss jau inoltrar dapertut sez ina dumonda?',
         antwort:
-          'Quai varieschia tenor prestaziun e chantun. Tar tschertas prestaziuns s’annunzian ils posts da sasez, tar autras na capita nagut senza dumonda. En cas da dubi vala: dumandar na custa nagut, ed ina dumonda betg inoltrada na vegn mai approvada. Senza pass svizzer vala ina excepziun per l’agid social: il retratg po avair consequenzas per la permissiun da dimora; laschai cussegliar Vus avant la dumonda (dapli sin la pagina Agid social).',
+          'Quai varieschia tenor prestaziun e chantun. Tar tschertas prestaziuns s’annunzian ils posts da sasez, tar autras na capita nagut senza dumonda. En cas da dubi dumandai tar il post — ina dumonda betg inoltrada na vegn mai approvada. Senza pass svizzer vala ina excepziun per l’agid social: il retratg po avair consequenzas per la permissiun da dimora; laschai As cussegliar avant la dumonda (dapli sin la pagina Agid social).',
       },
       {
         frage: 'Tge custa Maloja Plana?',
         antwort:
-          'Nagut. Maloja Plana è gratuit e da funtauna averta. I na dat nagin conto, nagina reclama e nagin traçar; tut las indicaziuns restan sin l’agen apparat.',
+          'Nagut. Maloja Plana è gratuit e da funtauna averta. I na dat nagin conto, nagina reclama e nagin tracking; tut las indicaziuns restan sin l’agen apparat.',
       },
     ],
     quellen: ['bwoKantone', 'bsvEL', 'ahvMerkblatt'],
@@ -91,7 +93,7 @@ export const SEITEN = [
   // ─── Reducziun da premi ───────────────────────────────────────────────────
   {
     pfad: 'praemienverbilligung',
-    titel: 'Reducziun da premi: tgi che ha dretg',
+    titel: 'Reducziun da premi: tgi che la po survegnir',
     beschreibung:
       'La reducziun individuala da premi è ina contribuziun al premi da la cassa da malsauns. La Confederaziun fixescha il rom, ils chantuns decidan — tge che quai munta per Vus.',
     brotkrume: 'Reducziun da premi',
@@ -101,12 +103,12 @@ export const SEITEN = [
       {
         titel: 'Tge che la Confederaziun prescriva e tge ch’il chantun decida',
         absaetze: [
-          'La Confederaziun prescriva <em>che</em> i stoppia dar ina reducziun da premi, fixescha per quai pretensiuns minimalas e sa participescha al finanziament. En il rom da questas pretensiuns decida il chantun tgi ch’la survegn e quant bler.',
+          'La Confederaziun prescriva <em>che</em> i stoppia dar ina reducziun da premi, fixescha per quai pretensiuns minimalas e sa participescha al finanziament. En il rom da questas pretensiuns decida il chantun tgi che la survegn e quant bler.',
           // TODO(rm): provisorisch — Gegenlese (Gruppe D, 11.11.2026)
           'Trais prescripziuns valan dapertut. Per entradas bassas e mesaunas reduceschan ils chantuns las premias dals uffants per almain 80 pertschient e quellas dals giuvens creschids en furmaziun per almain 50 pertschient (art. 65 al. 1bis LAMal). Mintga chantun fixescha tge part da l’entrada disponibla che la premia dastga far il pli (art. 65 al. 1ter LAMal). Ed uschespert ch’il dretg è constatà, sto il pajament succeder uschia che Vus na stuais betg pajar ordavant la premia (art. 65 al. 3 LAMal).',
           'Concretamain differeschan da chantun a chantun: ils limits d’entrada e da facultad, la moda co che l’entrada decisiva vegn insumma calculada, sche ins sto inoltrar ina dumonda u sche ins vegn contactà, ed ils termins.',
           'Dapertut medem è percunter <strong>nua ch’ils daners van</strong>: il chantun paja la contribuziun directamain a la cassa da malsauns, betg a la persuna assicurada. Quai stat en la LAMal e n’è betg spazi da moviment chantunal.',
-          'Perquai na maina la frasa «tar nus survegn ins quai a partir d’ina entrada da X» rara vart. Ella vala il pli auter per in chantun, e là mo per in onn.',
+          'Perquai gida la frasa «tar nus survegn ins quai a partir d’ina entrada da X» darar vinavant. Ella vala il pli per in chantun, e là er mo per in onn.',
         ],
       },
       {
@@ -117,7 +119,7 @@ export const SEITEN = [
         ],
       },
       {
-        titel: 'Il sbagl il pli frequent',
+        titel: 'Dus sbagls frequents',
         absaetze: [
           'Blers supponan ch’ins na survegnia per princip nagut cun ina entrada da lavur. Quai n’è betg il cas: la reducziun da premi n’è betg ina prestaziun mo per persunas senza lavur. Famiglias cun uffants, persunas en furmaziun e chasadas cun entrada media tumban en blers chantuns sutvart.',
           'Il segund sbagl frequent è che ina dumonda refusada ina giada valia per adina. Ella vala per ses onn. Sche l’entrada, la chasada u il chantun da domicil midan, è quai ina nova dumonda.',
@@ -128,7 +130,7 @@ export const SEITEN = [
       {
         frage: 'Hai jau dretg a la reducziun da premi?',
         antwort:
-          'Quai dependa dal chantun da domicil, da l’entrada e da la facultad decisivas e da la grondezza da la chasada — tut trais vegnan ponderads differentamain tenor chantun. In limit che vala dapertut n’exista betg. Decisiv decida il post cumpetent: per il pli la cassa da cumpensaziun chantunala u l’institut chantunal d’assicuranzas socialas, en singuls chantuns l’administraziun da taglia u la vischnanca da domicil. Ina excepziun vala en il sectur d’asil: cun permiss N u S è il dretg suspendì, uschè ditg ch’i vegn retratg agid social dal tut u per part (art. 82a al. 7 LAsil). Il medem vala cun permiss F, auter che sche l’entrada è stada avant dapli che set onns (art. 86 al. 2 LEI, art. 5b OAsil 2). Per fugitivs admess provisoricamain pon valair autras reglas; quai sclerescha il post chantunal.',
+          'Quai dependa dal chantun da domicil, da l’entrada e da la facultad decisivas e da la grondezza da la chasada — tut trais vegnan ponderads differentamain tenor chantun. In limit che vala dapertut n’exista betg. Decisiv decida il post cumpetent: per il pli la cassa da cumpensaziun chantunala u l’institut chantunal d’assicuranzas socialas, en singuls chantuns l’administraziun da taglia u la vischnanca da domicil. Ina excepziun vala en il sectur d’asil: cun permiss N u S è il dretg suspendì, uschè ditg ch’i vegn retratg agid social dal tut u per part (art. 82a al. 7 LAsil). Il medem vala cun permiss F, auter che sche l’entrada en Svizra è stada avant dapli che set onns (art. 86 al. 2 LEI, art. 5b OAsil 2). Per fugitivs admess provisoricamain pon valair autras reglas; quai sclerescha il post chantunal.',
       },
       {
         frage: 'Stoss jau inoltrar ina dumonda?',
@@ -141,9 +143,9 @@ export const SEITEN = [
           'Per regla ina entrada derivada da la taxaziun fiscala, savens d’in onn pli vegl, e savens cun supplements e deducziuns chantunalas. L’entrada bruta dal mais current n’è quasi mai la cifra decisiva.',
       },
       {
-        frage: 'E sche mia entrada è sedruccada fermamain?',
+        frage: 'E sche mia entrada è sa sbassada fermamain?',
         antwort:
-          'Lura vala ei particularmain la paina da dumandar. La LAMal pretenda ch’ils chantuns resguardian, tar la verificaziun dal dretg, las relaziuns d’entrada e da famiglia las pli actualas, en spezial sin dumonda (art. 65 al. 3 LAMal). Voss chantun regla ils detagls, per exempel las cundiziuns, ils mussaments, ils termins e l’entrada en vigur. Da quai na resulta betg automaticamain in dretg a la reducziun. Dumandai tar il post cumpetent, era sche la taxaziun determinanta mussa anc ina entrada pli auta.',
+          'Lura po ei valair la paina da dumandar. La LAMal pretenda ch’ils chantuns resguardian, tar la verificaziun dal dretg, las relaziuns d’entrada e da famiglia las pli actualas, en spezial sin dumonda (art. 65 al. 3 LAMal). Voss chantun regla ils detagls, per exempel las cundiziuns, ils mussaments, ils termins e l’entrada en vigur. Da quai na resulta betg automaticamain in dretg a la reducziun. Dumandai tar il post cumpetent, era sche la taxaziun determinanta mussa anc ina entrada pli auta.',
       },
     ],
     quellen: ['priminfo', 'fedlexKvgArt65'],
@@ -157,49 +159,49 @@ export const SEITEN = [
       'Tgi che decida davart l’agid social, da tge ch’el sa cumpona e pertge che las directivas da la SKOS n’èn betg automaticamain lescha. In inquadrament senza cifras.',
     brotkrume: 'Agid social',
     vorspann:
-      'L’agid social è il grad il pli bass da la rait svizra — el interveglia là nua che tut auter na basta betg u na basta betg pli. Cumpetents n’èn betg la Confederaziun, mabain ils chantuns e, en blers da quels, las vischnancas.',
+      'L’agid social è il grad il pli bass da la rait svizra — el intervegn là nua che tut auter na basta betg u na basta betg pli. Cumpetents n’èn betg la Confederaziun, mabain ils chantuns e, en blers da quels, las vischnancas.',
     abschnitte: [
       {
         titel: 'Subsidiar vul dir: emprim tut auter',
         absaetze: [
-          'L’agid social è <strong>subsidiar</strong>. Avant ch’el vegn en dumonda, vegnan examinads auters dretgs: salari, indemnisaziun da dischoccupaziun, rentas, prestaziuns cumplementaras, reducziun da premi, contribuziuns d’mantegniment, stipendis. Era l’agna facultad vegn resguardada, cun quai ch’ils chantuns enconuschan ina franchisa da la quala l’import differeschia.',
+          'L’agid social è <strong>subsidiar</strong>. Avant ch’el vegn en dumonda, vegnan examinads auters dretgs: salari, indemnisaziun da dischoccupaziun, rentas, prestaziuns cumplementaras, reducziun da premi, contribuziuns da mantegniment, stipendis. Era l’agna facultad vegn resguardada, cun quai ch’ils chantuns enconuschan ina franchisa da la quala l’import differeschia.',
           'Quai è il motiv pertge ch’ina annunzia cumenza savens cun bleras dumondas davart prestaziuns dal tut autras. I na va betg per malfidanza, mabain per l’urden prescrit da la lescha.',
           // TODO(rm): provisorisch — Gegenlese (Gruppe D, 11.11.2026)
-          'Senza pass svizzer po il retratg d’agid social avair consequenzas per la dimora. Cun ina permissiun da dimora u da curta durada (B, L) po el esser in motiv da revocar la permissiun; cun ina permissiun da domicil (C), sch’il retratg è durabel ed en grond dimensiun (art. 62 al. 1 lit. e ed art. 63 al. 1 lit. c LEI). Cun permiss F po el engrevgiar ina dumonda posteriura per reuniun da famiglia u per ina permissiun da dimora (art. 85c al. 1 lit. c ed art. 84 al. 5 LEI). Per burgais da stadis da la UE/AELS valan per part autras reglas. Laschai cussegliar Vus ordavant tar in post da cussegliaziun u tar il servetsch social. Independentamain dal status da dimora avais Vus en ina situaziun da basegn dretg sin il minimum per viver (art. 12 CF, pli giu).',
+          'Senza pass svizzer po il retratg d’agid social avair consequenzas per la dimora. Cun ina permissiun da dimora u da curta durada (B, L) po el esser in motiv da revocar la permissiun; cun ina permissiun da domicil (C), sch’il retratg è durabel ed en gronda dimensiun (art. 62 al. 1 lit. e ed art. 63 al. 1 lit. c LEI). Cun permiss F po el engrevgiar ina dumonda posteriura per reuniun da famiglia u per ina permissiun da dimora (art. 85c al. 1 lit. c ed art. 84 al. 5 LEI). Per burgais da stadis da la UE/AELS valan per part autras reglas. Laschai As cussegliar ordavant tar in post da cussegliaziun u tar il servetsch social. Independentamain dal status da dimora avais Vus en ina situaziun da basegn dretg sin il minimum per viver (art. 12 CF, pli giu).',
         ],
       },
       {
         titel: 'Las directivas da la SKOS èn recumandaziuns, betg lescha',
         absaetze: [
-          'Quai è il punct il pli savens surpassà. Las directivas da la Conferenza svizra da l’agid social (SKOS) èn <strong>recumandaziuns</strong>. Ellas daventan obligatoricas pir uschenavant ch’in chantun las surpiglia en ses agen dretg — ed ils chantuns fan quai en dimensiun differenta.',
+          'Quest punct vegn savens confundì. Las directivas da la Conferenza svizra da l’agid social (SKOS) èn <strong>recumandaziuns</strong>. Ellas daventan liantas pir uschenavant ch’in chantun las surpiglia en ses agen dretg — ed ils chantuns fan quai en dimensiun differenta.',
           'En pratica vul quai dir: in calculatur da la SKOS dat in bun emprim orientament, ma el n’è betg ina promissa. Tge che vala en Voss cas stat en la lescha chantunala davart l’agid social ed en la disposiziun dal post cumpetent.',
         ],
       },
       {
         titel: 'Da tge ch’il sustegn sa cumpona tipicamain',
         absaetze: [
-          'En la gronda part dals chantuns èn quai trais elements: in <strong>basegn da basa</strong> per il mantegniment, ils <strong>custs da abitar</strong> en il rom usità dal lieu, e la <strong>provediment medicinal da basa</strong>. Vi da quai pon vegnir prestaziuns tenor la situaziun.',
+          'En la gronda part dals chantuns èn quai trais elements: in <strong>basegn da basa</strong> per il mantegniment, ils <strong>custs d’abitar</strong> en il rom usità dal lieu, ed il <strong>provediment medicinal da basa</strong>. Vi da quai pon vegnir prestaziuns tenor la situaziun.',
           'Ils imports na numnain nus qua a posta betg: els differeschan tenor chantun e grondezza da la chasada e vegnan adattads regularmain. Ina cifra sin ina pagina sco questa fiss faussa suenter pauc temp.',
         ],
       },
       {
         titel: 'Dretg d’agid en situaziuns da basegn', // Randtitel BV Art. 12 (Fedlex, Fassung 3.3.2024); vorher absolut, vgl. BGE 130 I 71 E. 4.3 und 6
         absaetze: [
-          'Independentamain da tut quai survart stat en la <strong>Constituziun federala, artitgel 12</strong>, il dretg da survegnir agid en situaziuns d’basegn: tgi che vegn en basegn e n’è betg abel da procurar per sasez, ha il dretg da vegnir agidà ed assistì e da survegnir ils meds ch’èn indispensabels per ina existenza degna da l’uman.',
+          'Independentamain da tut quai survart stat en la <strong>Constituziun federala, artitgel 12</strong>, il dretg da survegnir agid en situaziuns da basegn: tgi che vegn en basegn e n’è betg abel da procurar per sasez, ha il dretg da vegnir agidà ed assistì e da survegnir ils meds ch’èn indispensabels per ina existenza degna da l’uman.',
           'Quest dretg tutga a mintga persuna en Svizra. El n’è betg il medem sco l’agid social e cuvra damain — ma el è il limit il pli bass sut il qual ins na dastga betg ir.',
         ],
       },
     ],
     faq: [
       {
-        frage: 'Quant agid social hai jau dretg?',
+        frage: 'Co vegn l’agid social calculà?',
         antwort:
-          'Quai sa mesira tenor il lieu da domicil, la grondezza da la chasada, l’entrada, la facultad ed ils custs effectivs da abitar e da sanadad — e quai sa drizza tenor il dretg chantunal. Ina cifra che vala dapertut n’exista betg. In orientament provisoric dattan ils calculaturs d’agid social; decisiva è la disposiziun dal post cumpetent.',
+          'Quai sa mesira tenor il lieu da domicil, la grondezza da la chasada, l’entrada, la facultad ed ils custs effectivs d’abitar e da sanadad — e quai sa drizza tenor il dretg chantunal. Ina cifra che vala dapertut n’exista betg. In orientament provisoric dattan ils calculaturs d’agid social; decisiva è la disposiziun dal post cumpetent.',
       },
       {
         frage: 'Èn las directivas da la SKOS lescha?',
         antwort:
-          'Na. Quai èn recumandaziuns da la Conferenza svizra da l’agid social. Ellas èn obligatoricas mo uschenavant ch’in chantun las ha surpiglià en ses agen dretg. Perquai po la medema situaziun vegnir giuditgada differentamain tenor chantun.',
+          'Na. Quai èn recumandaziuns da la Conferenza svizra da l’agid social. Ellas èn liantas mo uschenavant ch’in chantun las ha surpiglià en ses agen dretg. Perquai po la medema situaziun vegnir giuditgada differentamain tenor chantun.',
       },
       {
         frage: 'Stoss jau emprim consumar mia facultad?',
@@ -209,18 +211,18 @@ export const SEITEN = [
       {
         frage: 'Tge è la differenza a las prestaziuns cumplementaras?',
         antwort:
-          'Las prestaziuns cumplementaras tutgan al emprim pitgel e vegnan per regla en dumonda, sche ina prestaziun da l’AVS u da l’AI na cuvra betg il basegn existenzial. Ellas èn regladas dal dretg federal e n’èn betg agid social. In dretg a las prestaziuns cumplementaras va avant a l’agid social.',
+          'Las prestaziuns cumplementaras tutgan al emprim pitgel e vegnan per regla en dumonda, sche ina prestaziun da l’AVS u da l’AI na cuvra betg il basegn existenzial, pia il pli necessari per viver. Ellas èn regladas dal dretg federal e n’èn betg agid social. In dretg a las prestaziuns cumplementaras va avant a l’agid social.',
       },
       // TODO(rm): provisorisch — Gegenlese (Gruppe D, 11.11.2026)
       {
         frage: 'Ha l’agid social consequenzas per mia permissiun da dimora?',
         antwort:
-          'Senza pass svizzer po el avair. Cun permiss B u L po il retratg esser in motiv da revocar la permissiun, cun permiss C sch’el è durabel ed en grond dimensiun (art. 62 al. 1 lit. e ed art. 63 al. 1 lit. c LEI). Cun permiss F po el engrevgiar ina dumonda posteriura per reuniun da famiglia u per ina permissiun da dimora (art. 85c al. 1 lit. c ed art. 84 al. 5 LEI). Cun permiss N u S e cun permiss F durant ils emprims set onns suenter l’entrada è ultra da quai la reducziun da premi suspendida, uschè ditg ch’i vegn retratg agid social (art. 82a al. 7 LAsil, art. 5b OAsil 2). Laschai cussegliar Vus ordavant tar in post da cussegliaziun u tar il servetsch social.',
+          'Senza pass svizzer po el avair. Cun permiss B u L po il retratg esser in motiv da revocar la permissiun, cun permiss C sch’el è durabel ed en gronda dimensiun (art. 62 al. 1 lit. e ed art. 63 al. 1 lit. c LEI). Cun permiss F po el engrevgiar ina dumonda posteriura per reuniun da famiglia u per ina permissiun da dimora (art. 85c al. 1 lit. c ed art. 84 al. 5 LEI). Cun permiss N u S e cun permiss F durant ils emprims set onns suenter l’entrada è ultra da quai la reducziun da premi suspendida, uschè ditg ch’i vegn retratg agid social (art. 82a al. 7 LAsil, art. 5b OAsil 2). Laschai As cussegliar ordavant tar in post da cussegliaziun u tar il servetsch social.',
       },
       {
         frage: 'Stoss jau restituir l’agid social?',
         antwort:
-          'Sch’e cura, regla il chantun — per exempel sch’i vegn pli tard ina ierta u ina facultad pli gronda. Ultra da quai pon parents en lingia directa, per exempel geniturs, uffants, tats e biadis, vegnir obligads da sustegnair, sch’els vivan en bunas relaziuns (art. 328 al. 1 CCS). Tge che vala en Voss cas, di il post cumpetent.',
+          'Sche e cura, regla il chantun — per exempel sch’i vegn pli tard ina ierta u ina facultad pli gronda. Ultra da quai pon parents en lingia directa, per exempel geniturs, uffants, tats e biadis, vegnir obligads da sustegnair, sch’els vivan en bunas relaziuns (art. 328 al. 1 CCS). Tge che vala en Voss cas, di il post cumpetent.',
       },
     ],
     quellen: ['skosRechner', 'bsvEL', 'bwoKantone'],
@@ -256,14 +258,14 @@ export const SEITEN = [
       {
         titel: 'Tge che vegn deducì da l’entrada',
         absaetze: [
-          'Taxà na vegn betg il salari, mabain l’<strong>entrada taxabla</strong> — pia quai che resta suenter las deducziuns admessas. Vi da quai tutgan tenor la situaziun expensas professiunalas, contribuziuns al pitgel 3a, custs da malsagna sur ina limita, deducziuns per uffants e per lur tgira ed ulteriuras.',
-          'Tge deducziuns ch’èn admessas ed en tge dimensiun differeschia tranter la Confederaziun ed il chantun e tranter ils chantuns. Savens va qua daners a perder — betg tras indicaziuns faussas, mabain tras deducziuns che nagin n’ha inscrit.',
+          'Taxà na vegn betg il salari, mabain l’<strong>entrada taxabla</strong> — pia quai che resta suenter las deducziuns admessas. Vi da quai tutgan tenor la situaziun expensas professiunalas, contribuziuns al pitgel 3a, custs da malsogna sur ina limita, deducziuns per uffants e per lur tgira ed ulteriuras.',
+          'Tge deducziuns ch’èn admessas ed en tge dimensiun differeschia tranter la Confederaziun ed il chantun e tranter ils chantuns. Tge deducziuns ch’èn pussaivlas e tge mussaments ch’i dovra, stat en la directiva da Voss chantun.',
         ],
       },
     ],
     faq: [
       {
-        frage: 'Pertge pai jau autramain ch’insatgi en il chantun vischin?',
+        frage: 'Pertge paj jau autramain ch’insatgi en il chantun vischin?',
         antwort:
           'Perquai ch’il chantun fixescha la tarifa e ch’il chantun e la vischnanca decidan mintgin ses agen pe da taglia. Mo la taglia federala directa è dapertut la medema. Il medem salari po uschia menar a quints considerablamain differents tenor il lieu da domicil.',
       },
@@ -275,7 +277,7 @@ export const SEITEN = [
       {
         frage: 'Tge deducziuns poss jau far?',
         antwort:
-          'Quai dependa da la situaziun e dal chantun — frequentas èn expensas professiunalas, contribuziuns al pitgel 3a, custs da malsagna e d’accident sur ina limita sco era deducziuns per uffants e per lur tgira. L’import e las premissas differeschan tranter la Confederaziun ed il chantun; decisiva è la directiva dal agen chantun.',
+          'Quai dependa da la situaziun e dal chantun — frequentas èn expensas professiunalas, contribuziuns al pitgel 3a, custs da malsogna e d’accident sur ina limita sco era deducziuns per uffants e per lur tgira. L’import e las premissas differeschan tranter la Confederaziun ed il chantun; decisiva è la directiva da l’agen chantun.',
       },
       {
         frage: 'Nua poss jau quintar liantamain?',
@@ -303,7 +305,7 @@ export const SEITEN = [
         absaetze: [
           'Las PC premettan ina prestaziun da l’AVS u da l’AI: ina renta da vegliadetgna u da survivents da l’AVS, era ina renta anticipada, ina renta da l’AI, ina indemnisaziun d’impotenza da l’AI u in pajament per di da l’AI che vegn pajà senza interrupziun dapi almain sis mais. Ultra da quai èn necessaris il domicil e la dimora usitada en Svizra (art. 4 LPC).',
           'Per persunas estras vala ultra da quai ina durada minimala da dimora: per regla diesch onns senza interrupziun en Svizra, tschintg onns per fugitivs e persunas senza naziunalitad (art. 5 LPC). Per persunas burgaisas d’in stadi da l’UE u da l’AECL na vala ella betg.',
-          'Tgi che n’ha nagina renta mo perquai ch’i mancan onns da contribuziun, po survegnir tuttina PC sut tschertas premissas (art. 4 LPC). Tgi che croda en basegns senza nagina prestaziun da l’AVS u da l’AI, sa drizza a l’agid social da la vischnanca da domicil.',
+          'Tgi che n’ha nagina renta mo perquai ch’i mancan onns da contribuziun, po survegnir tuttina PC sut tschertas premissas (art. 4 LPC). Tgi che croda en basegn senza nagina prestaziun da l’AVS u da l’AI, sa drizza a l’agid social da la vischnanca da domicil.',
         ],
       },
       {
@@ -335,7 +337,7 @@ export const SEITEN = [
         absaetze: [
           'Las PC vegnan savens confundidas cun l’agid social. Ellas èn insatge auter: in dretg tenor il dretg federal, calculà tenor reglas che valan en tut la Svizra. In dretg sin PC ha la precedenza envers l’agid social.',
           'Durant Vossa vita na stuais Vus betg restituir PC retratgas legalmain. Suenter la mort vegnan ellas restituidas da l’ierta, ma mo da la part che surpassa in import liber legal; tar pèrs maridads pir da l’ierta da la persuna che mora sco segunda (art. 16a LPC).',
-          'Senza pass svizzer e senza la naziunalitad d’in stadi da l’UE u da l’AECL na vegn la reuniun da la famiglia per regla betg permessa, sche Vus retschavais PC annualas u las retschavessas pervia da la reuniun (art. 43 al. 1 lit. e ed art. 44 al. 1 lit. e LEI). Laschai Vus cussegliar ordavant en quest cas.',
+          'Senza pass svizzer e senza la naziunalitad d’in stadi da l’UE u da l’AECL na vegn la reuniun da la famiglia per regla betg permessa, sche Vus retschavais PC annualas u las retschavessas pervia da la reuniun (art. 43 al. 1 lit. e ed art. 44 al. 1 lit. e LEI). Laschai As cussegliar ordavant en quest cas.',
         ],
       },
     ],
@@ -343,7 +345,7 @@ export const SEITEN = [
       {
         frage: 'Hai jau dretg sin prestaziuns cumplementaras?',
         antwort:
-          'Quai dependa da quai, sche Vus retschavais ina prestaziun da l’AVS u da l’AI, nua che Vus abitais e co che Vossas entradas, expensas e Vossa facultad vesan ora. Ina limita valaivla per tuts na datti betg, perquai ch’il tschains, la premia e la chasada quintan era. In’emprima orientaziun dat il calculatur da PC da l’AVS/AI; obligatorica è la disposiziun dal post da PC da Voss chantun.',
+          'Quai dependa da quai, sche Vus retschavais ina prestaziun da l’AVS u da l’AI, nua che Vus abitais e co che Vossas entradas, expensas e Vossa facultad vesan ora. Ina limita valaivla per tuts na datti betg, perquai ch’il tschains, la premia e la chasada quintan era. In’emprima orientaziun dat il calculatur da PC da l’AVS/AI; lianta è la disposiziun dal post da PC da Voss chantun.',
       },
       {
         frage: 'Datti PC era avant la vegliadetgna da renta?',
@@ -358,7 +360,7 @@ export const SEITEN = [
       {
         frage: 'Tge vala, sche jau stoss ir en ina chasa da tgira?',
         antwort:
-          'Lura vegn la PC calculada tenor agens reglas: empè dal basegn da viver e dal tschains quintan la taxa dal di da la chasa da tgira, per la quala il chantun po fixar in maximum, ed in import per expensas persunalas che fixescha il chantun (art. 10 al. 2 LPC). S’annunziai entaifer sis mais suenter l’entrada; lura po il dretg cumenzar gia a partir dal mais da l’entrada, sche las autras premissas èn ademplidas (art. 12 al. 2 LPC).',
+          'Lura vegn la PC calculada tenor agens reglas: empè dal basegn da viver e dal tschains quintan la taxa dal di da la chasa da tgira, per la quala il chantun po fixar in maximum, ed in import per expensas persunalas che fixescha il chantun (art. 10 al. 2 LPC). As annunziai entaifer sis mais suenter l’entrada; lura po il dretg cumenzar gia a partir dal mais da l’entrada, sche las autras premissas èn ademplidas (art. 12 al. 2 LPC).',
       },
       {
         frage: 'Stoss jau annunziar midadas?',
@@ -392,14 +394,14 @@ export const SEITEN = [
         absaetze: [
           'Dretg sin indemnisaziun da dischoccupaziun ha tranter auter tgi ch’è dischoccupà dal tuttafatg u per part, ha ina perdita da lavur imputabla, abita en Svizra, n’ha anc betg cuntanschì la vegliadetgna da referenza e na retschaiva nagina renta da vegliadetgna da l’AVS, ha avunda temp da contribuziun u è liberà da quel, è abel d’intermediar e satisfa a las prescripziuns da controlla (art. 8 LACI). Tgi che anticipescha la renta da l’AVS perda perquai il dretg.',
           'Temp da contribuziun vul dir: en in tschert temp avant la dischoccupaziun avais Vus lavurà avunda ditg sco emploiada u emploià e pajà contribuziuns (art. 13 LACI). Tgi che n’era betg emploià en quest temp pervia da scolaziun, malsogna, accident u maternitad, u tgi che sto tschertgar ina plazza suenter ina separaziun, in divorzi u la mort dal consort u da la consorta, era en partenadi registrà, po esser liberà dal temp da contribuziun (art. 14 LACI).',
-          'Persunas cun activitad da gudogn independenta n’èn betg assicuradas cunter la dischoccupaziun per lur activitad independenta; activitad independenta na quinta betg sco temp da contribuziun. Senza pass svizzer fa part da l’abilitad d’intermediar che Vus dastgais lavurar en Svizra (art. 15 LACI). Laschai Vus cussegliar tar dumondas davart la permissiun.',
+          'Persunas cun activitad da gudogn independenta n’èn betg assicuradas cunter la dischoccupaziun per lur activitad independenta; activitad independenta na quinta betg sco temp da contribuziun. Senza pass svizzer fa part da l’abilitad d’intermediar che Vus dastgais lavurar en Svizra (art. 15 LACI). Laschai As cussegliar tar dumondas davart la permissiun.',
         ],
       },
       {
         titel: 'S’annunziar tar il RAV, e baud',
         absaetze: [
-          'Pajaments per di datti il pli baud a partir dal di da l’annunzia, betg retroactivamain. S’annunziai perquai il pli tard l’emprim di, per il qual Vus pretendais pajaments per di, tar il RAV cumpetent, online sur arbeit.swiss u persunalmain (art. 10 e 17 LACI).',
-          'Gia durant il termin da disdetga stuais Vus tschertgar ina nova plazza e documentar Voss sforzs. Sch’els mancan u na tanschan betg, datti dis da suspensiun, quai vul dir dis senza pajament per di (art. 17 e 30 LACI).',
+          'Pajaments per di datti il pli baud a partir dal di da l’annunzia, betg retroactivamain. As annunziai perquai il pli tard l’emprim di, per il qual Vus pretendais pajaments per di, tar il RAV cumpetent, online sur arbeit.swiss u persunalmain (art. 10 e 17 LACI).',
+          'Gia durant il termin da disditga stuais Vus tschertgar ina nova plazza e documentar Voss sforzs. Sch’els mancan u na tanschan betg, datti dis da suspensiun, quai vul dir dis senza pajament per di (art. 17 e 30 LACI).',
           'Suenter l’annunzia cumenza il pajament per di per regla pir suenter in pèr dis da spetga; quants dependa da l’entrada da fin qua e d’obligaziuns da mantegniment envers uffants. Per persunas liberadas dal temp da contribuziun po valair in temp da spetga spezial (art. 18 LACI).',
         ],
       },
@@ -407,8 +409,8 @@ export const SEITEN = [
         titel: 'Il pajament per di remplazza ina part da la paja',
         absaetze: [
           'Il pajament per di sa drizza tenor il <strong>gudogn assicurà</strong>, quai vul dir la paja da fin qua fin ad in maximum legal (art. 23 LACI). Pajada vegn ina part da quel; la part è pli auta, sche Vus avais obligaziuns da mantegniment envers uffants, avevas ina paja bassa u retschavais ina renta da l’AI a partir d’in tschert grad d’invaliditad (art. 22 LACI).',
-          'Quants pajaments per di ch’i dat il pli, dependa dal temp da contribuziun e da la vegliadetgna; els vegnan pajads entaifer in termin da basa (art. 9 e 27 LACI). Nus na numnain qua intenziunadamain ni las quotas ni ils dumbers maximals. Vossa cassa da dischoccupaziun als calcula en moda obligatorica.',
-          'Sco da la paja vegnan deducidas era dal pajament per di contribuziuns, per exempel per l’AVS (art. 22a LACI). El è entrada da substituziun e vegn taglià sco la paja (art. 23 lit. a LIFD).',
+          'Quants pajaments per di ch’i dat il pli, dependa dal temp da contribuziun e da la vegliadetgna; els vegnan pajads entaifer in termin da basa (art. 9 e 27 LACI). Nus na numnain qua intenziunadamain ni las quotas ni ils dumbers maximals. Vossa cassa da dischoccupaziun als calcula en moda lianta.',
+          'Sco da la paja vegnan deducidas era dal pajament per di contribuziuns, per exempel per l’AVS (art. 22a LACI). El è entrada da substituziun e vegn taxà sco la paja (art. 23 lit. a LIFD).',
         ],
       },
       {
@@ -416,7 +418,7 @@ export const SEITEN = [
         absaetze: [
           'Sche Vus gudagnais insatge durant la dischoccupaziun, vala quai sco gudogn intermediar. Sch’el è pli bass che Voss gudogn assicurà, cumpensescha la cassa da dischoccupaziun ina part da la differenza; ensemen survegnis Vus uschia per il solit dapli ch’il pajament per di sulet. Sco paja quinta almain quai ch’è usità al lieu per questa lavur (art. 24 LACI).',
           'Per princip stuais Vus acceptar mintga lavur supportabla. Betg supportabla è ina plazza per exempel, sch’ella na correspunda betg a las cundiziuns usitadas dal lieu e da la professiun, n’è betg adequata a Vossa vegliadetgna, a Vossas relaziuns persunalas u a Vossa sanadad, u pretenda in viadi da lavur fitg lung (art. 16 LACI).',
-          'Tgi che refusa ina plazza supportabla u disdi sez la plazza senza motiv impurtant, vegn suspendì: tenor la culpa na datti durant in tschert temp nagin pajament per di (art. 30 LACI). Laschai Vus cussegliar avant che disdir sez.',
+          'Tgi che refusa ina plazza supportabla u disdi sez la plazza senza motiv impurtant, vegn suspendì: tenor la culpa na datti durant in tschert temp nagin pajament per di (art. 30 LACI). Laschai As cussegliar avant che disdir sez.',
         ],
       },
       {
@@ -432,12 +434,12 @@ export const SEITEN = [
       {
         frage: 'Survegn jau pajaments per di, sche jau hai disdì sez?',
         antwort:
-          'Gea, ma per il solit pir suenter ina suspensiun: tgi che disdi senza garanzia d’ina nova plazza na survegn durant in tschert temp nagin pajament per di. Quai vala per regla sco culpa greva, il stgalim il pli aut, cun 31 fin 60 dis da suspensiun. Excepziun fa tgi che na pudeva betg raschunaivlamain restar en la plazza (art. 30 LACI, art. 44 e 45 OACI). Laschai Vus cussegliar ordavant.',
+          'Gea, ma per il solit pir suenter ina suspensiun: tgi che disdi senza garanzia d’ina nova plazza na survegn durant in tschert temp nagin pajament per di. Quai vala per regla sco culpa greva, il stgalim il pli aut, cun 31 fin 60 dis da suspensiun. Excepziun fa tgi che na pudeva betg raschunaivlamain restar en la plazza (art. 30 LACI, art. 44 e 45 OACI). Laschai As cussegliar ordavant.',
       },
       {
         frage: 'Poss jau m’annunziar gia avant la fin da la plazza?',
         antwort:
-          'Gea, e quai è raschunaivel. Il pli tard stuais Vus s’annunziar l’emprim di, per il qual Vus pretendais pajaments per di (art. 17 LACI). Sforzs da tschertgar lavur vegnan pretendids gia per il temp dal termin da disdetga.',
+          'Gea, e quai è raschunaivel. Il pli tard stuais Vus s’annunziar l’emprim di, per il qual Vus pretendais pajaments per di (art. 17 LACI). Sforzs da tschertgar lavur vegnan pretendids gia per il temp dal termin da disditga.',
       },
       {
         frage: 'Sun jau assicurà cunter accidents durant la dischoccupaziun?',
@@ -499,7 +501,7 @@ export const SEITEN = [
         absaetze: [
           'La renta po vegnir <strong>anticipada</strong> dal tut u per part, il pli baud a partir dal sessantatravel anniversari, pli baud per dunnas da la generaziun da transiziun. La part anticipada vegn reducida per tut la vita, era suenter la vegliadetgna da referenza (art. 40 e 40a LAVS). Durant l’anticipaziun na datti naginas rentas d’uffants. L’anticipaziun stuais Vus dumandar il pli tard il mais avant il cumenzament giavischà; retroactivamain na va quai betg (fegl d’infurmaziun 3.04).',
           'Vus pudais era <strong>spustar</strong> la renta dal tut u per part, per almain in e maximalmain tschintg onns; ella vegn lura augmentada per tut la vita (art. 39 LAVS). Il spustament declerais Vus il pli tard in onn suenter avair cuntanschì la vegliadetgna da referenza, uschiglio vegn la renta pajada senza augment (art. 55quater RAVS).',
-          'Ina anticipaziun po avair consequenzas ch’ins na vesa betg dalunga: tgi ch’è dischoccupà perda cun l’anticipaziun il dretg sin pajaments per di, e tgi che retschaiva prestaziuns transitoricas era (art. 8 LACI, art. 5 al. 3 LPtra). Laschai Vus cussegliar ordavant da Vossa cassa da cumpensaziun.',
+          'Ina anticipaziun po avair consequenzas ch’ins na vesa betg dalunga: tgi ch’è dischoccupà perda cun l’anticipaziun il dretg sin pajaments per di, e tgi che retschaiva prestaziuns transitoricas era (art. 8 LACI, art. 5 al. 3 LPtra). Laschai As cussegliar ordavant da Vossa cassa da cumpensaziun.',
         ],
       },
       {
@@ -515,7 +517,7 @@ export const SEITEN = [
       {
         frage: 'Quant auta vegn mia renta da l’AVS?',
         antwort:
-          'Quai dependa da Voss onns da contribuziun, da Vossas entradas e da Vossas bonificaziuns. Per regla sa lascha la renta calcular en moda obligatorica pir cun cuntanscher la vegliadetgna da referenza (fegl d’infurmaziun 3.01). In quint ordavant pudais Vus dumandar tar Vossa cassa da cumpensaziun.',
+          'Quai dependa da Voss onns da contribuziun, da Vossas entradas e da Vossas bonificaziuns. Per regla sa lascha la renta calcular en moda lianta pir cun cuntanscher la vegliadetgna da referenza (fegl d’infurmaziun 3.01). In quint ordavant pudais Vus dumandar tar Vossa cassa da cumpensaziun.',
       },
       {
         frage: 'Tge vala per pèrs maridads?',
@@ -658,7 +660,7 @@ export const SEITEN = [
         absaetze: [
           'En cas d’accident paja per regla l’assicuranza cunter accidents, en cas da malsogna la cassa da malsauns. Perquai vala la paina da savair tge che vala sco accident.',
           'In <strong>accident</strong> è l’effect nuschaivel, subit e betg intenziunà d’in factur extern nunusità sin il corp, che donnegia la sanadad u maina a la mort (art. 4 LPGA). Sch’insatge era «nunusità», è savens precis la dumonda davart la quala ins disputa.',
-          'Ina <strong>malsogna</strong> è mintga donn a la sanadad corporala, mentala u psichica che n’è betg la consequenza d’in accident e che pretenda ina examinaziun u in tractament u chaschuna ina inabilitad da lavurar (art. 3 al. 1 LPGA). Ina excepziun è la <strong>malsogna professiunala</strong>: tgi che vegn malsaun pervia da la lavur, per exempel pervia da substanzas cun las qualas el u ella lavura, è savens protegì tras l’assicuranza cunter accidents sco en cas d’accident. La cumprova è severa: sche las substanzas u las lavurs stattan sin la glista dal Cussegl federal, sto la malsogna esser chaschunada principalmain da quellas; tar autras malsognas sto ella esser chaschunada per gronda part da la lavur (art. 9 al. 1, 2 e 3 LAA).',
+          'Ina <strong>malsogna</strong> è mintga donn a la sanadad corporala, mentala u psichica che n’è betg la consequenza d’in accident e che pretenda ina examinaziun u in tractament u chaschuna ina inabilitad da lavurar (art. 3 al. 1 LPGA). Ina excepziun è la <strong>malsogna professiunala</strong>: tgi che vegn malsaun pervia da la lavur, per exempel pervia da substanzas cun las qualas el u ella lavura, è savens protegì tras l’assicuranza cunter accidents sco en cas d’accident. La cumprova è severa: sche las substanzas u las lavurs stattan sin la glista dal Cussegl federal, sto la malsogna esser chaschunada principalmain da quellas; tar autras malsognas sto la lavur l’avair chaschunà en moda cleramain predominanta (art. 9 al. 1, 2 e 3 LAA).',
           'Tranteren datti ina glista che surprenda blers: rumpaduras d’ossa, dislocaziuns da giugadiras, sfendaduras dal menisc, sfendaduras da musculs, stiraduras da musculs, sfendaduras da tendinas, blessuras da ligaments e blessuras dal timpan paja l’assicuranza cunter accidents era senza accident en il senn stretg, uschenavant ch’ellas na derivan betg principalmain d’usira u d’ina malsogna (art. 6 al. 2 LAA).',
           'La cassa da malsauns paja en cas da malsogna, da maternitad e d’accident, uschenavant che nagina assicuranza cunter accidents na surpiglia ils custs (art. 1a al. 2 LAMal).',
         ],
@@ -680,7 +682,7 @@ export const SEITEN = [
           'L’assicuranza da basa paja quai ch’è efficazi, adequat ed economic, e las prestaziuns èn las medemas tar tut las cassas. Ina part purtais Vus sez; co che quai funcziuna cun franchisa e part da custs, stat sin la pagina davart la cassa da malsauns.',
           'L’assicuranza da basa surpiglia las prestaziuns che servan a la diagnosa u al tractament d’ina malsogna e da sias consequenzas (art. 25 al. 1 LAMal), sch’ellas èn efficazias, adequatas ed economicas (art. 32 al. 1 LAMal). Autras prestaziuns na dastga ella betg surpigliar (art. 34 al. 1 LAMal). Tge prestaziuns ch’i èn precisamain, stat en l’ordinaziun da la Confederaziun davart las prestaziuns da l’assicuranza da malsauns.',
           'Tractaments dentals paja l’assicuranza da basa mo en cas stretgs, per exempel tar ina malsogna greva e betg evitabla dal sistem da masticar, pervia d’ina malsogna generala greva u suenter in accident, per il qual nagina assicuranza cunter accidents na paja (art. 31 LAMal).',
-          'Tge che va sur quai ora, per exempel ina stanza singula en l’ospital, cuvra il pli ina assicuranza supplementara facultativa. Là stuais Vus respunder avant la conclusiun las dumondas davart Vossa sanadad onestamain e cumplettamain, e l’assicuranza decida silsuenter, sch’e cun tge cundiziuns ch’ella Vus accepta (art. 4 al. 1 e 2 LCA).',
+          'Tge che va sur quai ora, per exempel ina stanza singula en l’ospital, cuvra il pli ina assicuranza supplementara facultativa. Là stuais Vus respunder avant la conclusiun las dumondas davart Vossa sanadad onestamain e cumplettamain, e l’assicuranza decida silsuenter, sche e cun tge cundiziuns ch’ella As accepta (art. 4 al. 1 e 2 LCA).',
           'Senza autra cunvegna stuais Vus pajar sez il quint dal medi e retschavais ils daners enavos da la cassa. Sche la cassa e la pratica han fixà che la cassa pajia directamain, survegnis Vus senza dumandar ina copia dal quint che Vus pudais controllar (art. 42 al. 1, 2 e 3 LAMal). Tar ina dimora en l’ospital paja la cassa sia part adina directamain (art. 42 al. 2 LAMal). Perquai paran ils quints differents.',
         ],
       },
@@ -691,18 +693,18 @@ export const SEITEN = [
           '<strong>En cas da malsogna:</strong> Sche la relaziun da lavur ha durà dapli che trais mais u è vegnida fatga per dapli che trais mais, paja la patruna u il patrun la paja vinavant per in temp limità: l’emprim onn da servetsch trais emnas, suenter in temp adequatamain pli lung (art. 324a al. 1 e 2 CO). Quant ditg che quai è, na di betg la lescha; quai dependa da la pratica da las dretgiras, dal contract da lavur u d’in contract collectiv da lavur. Tras ina cunvegna en scrit u in contract collectiv da lavur po valair empè ina assicuranza da pajaments per di en cas da malsogna, sch’ella è almain equivalenta (art. 324a al. 4 CO). La lescha na prescriva betg ina tala assicuranza (art. 1a al. 1 ed art. 67 al. 1 LAMal). Sche Vus avais ina, stat en il contract da lavur u en il contract collectiv da lavur.',
           '<strong>En cas d’accident:</strong> L’assicuranza cunter accidents paja in pajament per di a partir dal terz di suenter il di da l’accident (art. 16 al. 2 LAA): tar inabilitad da lavurar totala ina quota dal gudogn assicurà fixada en la lescha, tar inabilitad parziala correspundentamain main (art. 17 al. 1 LAA). Decisiva è l’ultima paja avant l’accident, fin ad in limit maximal legal (art. 15 al. 2 e 3 LAA). Persunas dischoccupadas survegnan tant sco da la cassa da dischoccupaziun (art. 17 al. 2 LAA). Per il temp d’aspectanza fin al pajament per di paja la patruna u il patrun almain quatter tschintgavels da la paja (art. 324b al. 3 CO). Sch’il pajament per di è pli bass che quatter tschintgavels da la paja, per exempel pervia dal limit maximal, paja la patruna u il patrun la differenza per il temp limità sco en cas da malsogna (art. 324b al. 1 e 2 CO).',
           'Sche Voss uffant, Vossa partenaria, Voss partenari u in auter commember da la famiglia è malsaun, dastgais Vus restar davent da la lavur per la tgira necessaria cun l’entira paja: fin a trais dis per cas ed il pli diesch dis per onn (art. 329h CO).',
-          'Sche Vus na pudais betg lavurar dal tut u per part pervia da malsogna u accident senza atgna culpa, na dastga la patruna u il patrun betg disdir durant in tschert temp suenter il temp d’emprova: l’emprim onn da servetsch 30 dis, dal segund fin al tschintgavel onn 90 dis, a partir dal sisavel onn 180 dis. Ina disdetga durant quest temp na vala betg; sch’ella è vegnida avant, stat il termin da disdetga airi e cuntinuescha suenter (art. 336c al. 1 lit. b ed al. 2 CO). Laschai Vus cussegliar en quest cas.',
+          'Sche Vus na pudais betg lavurar dal tut u per part pervia da malsogna u accident senza atgna culpa, na dastga la patruna u il patrun betg disdir durant in tschert temp suenter il temp d’emprova: l’emprim onn da servetsch 30 dis, dal segund fin al tschintgavel onn 90 dis, a partir dal sisavel onn 180 dis. Ina disditga durant quest temp na vala betg; sch’ella è vegnida avant, stat il termin da disditga airi e cuntinuescha suenter (art. 336c al. 1 lit. b ed al. 2 CO). Laschai As cussegliar en quest cas.',
           'Sco inabel da lavurar vala tgi che na po betg pli prestar dal tut u per part lavur supportabla en la professiun da fin qua. Sch’i dura ditg, quinta era quai che fiss supportabel en in’autra professiun (art. 6 LPGA). A partir da cura che Vus duvrais in attest medicinal, reglan il contract da lavur, il reglament dal persunal u il contract collectiv da lavur.',
         ],
       },
       {
         titel: 'Sch’i dura pli ditg: l’AI',
         absaetze: [
-          'Inoltrai baud ina dumonda tar l’AI. Ella emprova emprim da Vus tegnair en la vita da lavur ed examinescha pir suenter ina renta.',
-          'Tgi ch’è inabel da lavurar u ristga da daventar quai per pli ditg, po s’annunziar tar l’AI u vegnir annunzià (art. 3abis al. 2 LAI), era da confamigliars en la medema chasada, da la patruna u dal patrun, da la medica u dal medi, da l’assicuranza da pajaments per di en cas da malsogna u da l’assicuranza cunter accidents (art. 3b al. 2 LAI). Tgi che Vus annunzia, sto Vus infurmar ordavant (art. 3b al. 3 LAI). <strong>Questa annunzia na remplazza betg la dumonda:</strong> Prestaziuns da l’AI, era ina renta, datti pir, sche Vus inoltrais cun il formular ina dumonda tar il post da l’AI, ed ina renta cumenza il pli baud sis mais suenter questa dumonda (art. 29 al. 1 LPGA; art. 29 al. 1 LAI). Sch’il post da l’AI Vus envida d’inoltrar ina dumonda e Vus na faschais betg quai immediatamain, pon prestaziuns ultra da quai vegnir reducidas u refusadas (art. 3c al. 6 ed art. 7b al. 2 lit. a LAI).',
+          'Inoltrai baud ina dumonda tar l’AI. Ella emprova emprim da As tegnair en la vita da lavur ed examinescha pir suenter ina renta.',
+          'Tgi ch’è inabel da lavurar u ristga da daventar quai per pli ditg, po s’annunziar tar l’AI u vegnir annunzià (art. 3abis al. 2 LAI), era da confamigliars en la medema chasada, da la patruna u dal patrun, da la medica u dal medi, da l’assicuranza da pajaments per di en cas da malsogna u da l’assicuranza cunter accidents (art. 3b al. 2 LAI). Tgi che As annunzia, sto As infurmar ordavant (art. 3b al. 3 LAI). <strong>Questa annunzia na remplazza betg la dumonda:</strong> Prestaziuns da l’AI, era ina renta, datti pir, sche Vus inoltrais cun il formular ina dumonda tar il post da l’AI, ed ina renta cumenza il pli baud sis mais suenter questa dumonda (art. 29 al. 1 LPGA; art. 29 al. 1 LAI). Sch’il post da l’AI As envida d’inoltrar ina dumonda e Vus na faschais betg quai immediatamain, pon prestaziuns ultra da quai vegnir reducidas u refusadas (art. 3c al. 6 ed art. 7b al. 2 lit. a LAI).',
           'Emprim vegnan mesiras, per che Vus pudais restabilir, mantegnair u meglierar Vossa capacitad da gudogn (art. 8 al. 1 LAI). Ina renta datti pir, sche quai na tanscha betg, sche Vus essas stà durant in onn senza interrupziun essenziala en media inabel da lavurar en ina mesira minimala fixada en la lescha e suenter essas invalid en ina mesira minimala fixada en la lescha (art. 28 al. 1 LAI), ed il pli baud sis mais suenter la dumonda, betg suenter l’annunzia (art. 29 al. 1 LAI).',
           'L’autezza da la renta suonda il grad d’invaliditad: a partir d’in tschert grad datti ina renta entira, sutvart ina part (art. 28 al. 1 lit. c ed art. 28b al. 2, 3 e 4 LAI).',
-          'Avant che l’AI decida, trametta ella in preavis. Sche Vus n’essas betg d’accord, preschentai Voss obiecziuns entaifer 30 dis (art. 57a al. 3 LAI). Cunter la decisiun na datti nagina opposiziun: Vus faschais entaifer 30 dis directamain recurs tar la dretgira chantunala d’assicuranzas (art. 69 al. 1 lit. a LAI; art. 60 al. 1 LPGA). La procedura davant dretgira custa ina taxa; tgi ch’ha pauc daners, po dumandar ina represchentanza gratuita (art. 69 al. 1bis LAI; art. 61 LPGA).',
+          'Avant che l’AI decida, trametta ella in preavis. Sche Vus n’essas betg d’accord, preschentai Voss objecziuns entaifer 30 dis (art. 57a al. 3 LAI). Cunter la decisiun na datti nagina opposiziun: Vus faschais entaifer 30 dis directamain recurs tar la dretgira chantunala d’assicuranzas (art. 69 al. 1 lit. a LAI; art. 60 al. 1 LPGA). La procedura davant dretgira custa ina taxa; tgi ch’ha pauc daners, po dumandar ina represchentanza gratuita (art. 69 al. 1bis LAI; art. 61 LPGA).',
           'Dasperas pon ulteriuras prestaziuns currer parallel. Suenter in accident po l’assicuranza cunter accidents pajar ina agna renta d’invaliditad, a partir d’in tschert grad d’invaliditad, sche l’accident è capità avant la vegliadetgna da referenza (art. 18 al. 1 LAA). Sche Vus eras assicurà en ina cassa da pensiun, paja quella prestaziuns d’invaliditad, sche Vus essas invalid en il senn da l’AI en ina mesira minimala fixada en la lescha e sche Vus eras assicurà là al cumenzament da l’inabilitad da lavurar (art. 23 lit. a LPP). Sche l’entrada na tanscha betg, entran en dumonda prestaziuns cumplementaras a l’AI, reducziun da premi ed agid social. Quai èn dretgs, betg ina favur.',
         ],
       },
@@ -716,7 +718,7 @@ export const SEITEN = [
       {
         frage: 'La cassa da malsauns e l’assicuranza cunter accidents sa stumplan il quint. Tgi che paja en il fratemp?',
         antwort:
-          'Sch’igl è dispità, sche l’assicuranza da malsauns, cunter accidents, militara u d’invaliditad paja, pudais Vus pretender che la cassa da malsauns pajia provisoricamain il tractament, ed in pajament per di, sche Vus avais tar la cassa ina assicuranza da pajaments per di tenor la LAMal (art. 70 al. 1 ed al. 2 lit. a LPGA). S’annunziai per quai tar tut las assicuranzas che vegnan en dumonda (art. 70 al. 3 LPGA).',
+          'Sch’igl è dispità, sche l’assicuranza da malsauns, cunter accidents, militara u d’invaliditad paja, pudais Vus pretender che la cassa da malsauns pajia provisoricamain il tractament, ed in pajament per di, sche Vus avais tar la cassa ina assicuranza da pajaments per di tenor la LAMal (art. 70 al. 1 ed al. 2 lit. a LPGA). As annunziai per quai tar tut las assicuranzas che vegnan en dumonda (art. 70 al. 3 LPGA).',
       },
       {
         frage: 'Jau lavur main che 8 uras per emna. Sun jau assicurà en il temp liber?',
@@ -736,7 +738,7 @@ export const SEITEN = [
       {
         frage: 'Insatgi auter ha chaschunà l’accident. Stoss jau disputar sez cun la cuntrapart?',
         antwort:
-          'Per quai che Vossa assicuranza paja, na. Ella paja tuttina e pretenda suenter sezza ils daners enavos da la persuna responsabla u da sia assicuranza; fin a l’autezza da sias prestaziuns passan Voss dretgs sin ella (art. 72 al. 1 LPGA). Quai che va sur quai ora, per exempel Vossa agna participaziun als custs, in donn material u ina satisfacziun, stuais Vus far valair sez; laschai Vus cussegliar per quai.',
+          'Per quai che Vossa assicuranza paja, na. Ella paja tuttina e pretenda suenter sezza ils daners enavos da la persuna responsabla u da sia assicuranza; fin a l’autezza da sias prestaziuns passan Voss dretgs sin ella (art. 72 al. 1 LPGA). Quai che va sur quai ora, per exempel Vossa agna participaziun als custs, in donn material u ina satisfacziun, stuais Vus far valair sez; laschai As cussegliar per quai.',
       },
       {
         frage: 'Jau hai gì en il temp liber in accident pervia da levsenn. Paja l’assicuranza cunter accidents tuttina?',
@@ -746,7 +748,7 @@ export const SEITEN = [
       {
         frage: 'Tgi ma gida tar la procedura da l’AI?',
         antwort:
-          'Il post da l’AI da Voss chantun da domicil dat infurmaziuns. Era posts da cussegliaziun per persunas cun impediment, per exempel Pro Infirmis, cusseglian; dumandai là tge ch’i custa e sch’els gidan a scriver obiecziuns.',
+          'Il post da l’AI da Voss chantun da domicil dat infurmaziuns. Era posts da cussegliaziun per persunas cun impediment, per exempel Pro Infirmis, cusseglian; dumandai là tge ch’i custa e sch’els gidan a scriver objecziuns.',
       },
     ],
     quellen: ['ahvMerkblattUvg', 'ahvMerkblattIvRente', 'bsvIV'],
@@ -762,10 +764,10 @@ export const SEITEN = [
     pfad: 'schulden',
     titel: 'Debits, admoniziun, scussiun: tge che munta mintga stgalim',
     beschreibung:
-      'Tge ch’in’admoniziun munta, tge ch’in cumond da pajament è, tge termin che quinta, tge che resta tar in pegnerament e nua ch’i dat agid. In’orientaziun quieta senza imports.',
+      'Tge ch’in’admoniziun munta, tge ch’in cumond da pajament è, tge termin che quinta, tge che resta tar in pegnerament e nua ch’i dat agid. In’orientaziun senza imports.',
     brotkrume: 'Debits e scussiun',
     vorspann:
-      'En Svizra na vegn in quint avert betg dad oz a damaun davant dretgira. I dat stgalims: per il solit l’emprim il quint ed in’admoniziun, pir suenter forsa ina scussiun tar l’uffizi da scussiun. Sin mintga stgalim datti vias, e las bleras restan avertas, sch’ins reagescha. Quai è reglà en il dretg d’obligaziuns (CO) ed en la lescha federala davart la scussiun e davart il concurs (LP); omaduas valan en tut la Svizra.',
+      'En Svizra na maina in quint avert betg dad oz a damaun ad ina scussiun. I dat stgalims: per il solit l’emprim il quint ed in’admoniziun, pir suenter forsa ina scussiun tar l’uffizi da scussiun. Sin mintga stgalim datti vias, e las bleras restan avertas, sch’ins reagescha. Quai è reglà en il dretg d’obligaziuns (CO) ed en la lescha federala davart la scussiun e davart il concurs (LP); omaduas valan en tut la Svizra.',
     quellenHinweis:
       'Maloja Plana n’ha nagina colliaziun cun quests posts. La colliaziun na munta nagina collavuraziun e nagina approvaziun. Betg tut èn autoritads: K-Tipp e SRF èn medias, Schuldenberatung Schweiz è ina associaziun da posts spezialisads. Lur valitaziuns n’èn naginas infurmaziuns uffizialas.',
     abschnitte: [
@@ -820,9 +822,9 @@ export const SEITEN = [
       {
         titel: 'L’attestat da deficit, e co ch’i va vinavant',
         absaetze: [
-          'Sche quai ch’è pegnerà na tanscha betg, survegn la partida che scuda in attestat da deficit. La pretensiun che resulta da quel surannescha ventg onns suenter l’emissiun, tschains n’èn betg debitads sin quella (art. 149 al. 4 e 149a al. 1 LP). Er in concurs privat na stizza betg ils debits (art. 265 al. 2). Laschai Vus cussegliar d’ina cussegliaziun da debits avant mintga pass.',
+          'Sche quai ch’è pegnerà na tanscha betg, survegn la partida che scuda in attestat da deficit. La pretensiun che resulta da quel surannescha ventg onns suenter l’emissiun, tschains n’èn betg debitads sin quella (art. 149 al. 4 e 149a al. 1 LP). Er in concurs privat na stizza betg ils debits (art. 265 al. 2). Laschai As cussegliar d’ina cussegliaziun da debits avant mintga pass.',
           'Sch’i n’era insumma nagut pegnerabel, vala il document da pegnerament (Pfändungsurkunde) sez sco attestat da deficit; sch’i na tanscheva mo betg, vala el sco attestat provisoric (art. 115). Sche la pretensiun vegn pajada tar l’uffizi da scussiun che ha emess l’attestat da deficit, vegn l’inscripziun stizzada (art. 149a al. 2 e 3).',
-          'Ultra da la cussegliaziun datti duas vias cun la dretgira: la reglaziun privata dals debits en enclegientscha (einvernehmliche private Schuldenbereinigung) tar la dretgira da concordat (Nachlassgericht) (art. 333) e la decleraziun d’insolvenza, il concurs privat (Privatkonkurs). La dretgira al avra mo, sch’i na dat nagina perspectiva d’ina reglaziun dals debits, e la dretgira po pretender in’anticipaziun dals custs (Kostenvorschuss) (art. 191, 194 al. 1 e 169). In concurs privat na stizza betg ils debits: sin basa dals attestats da deficit po puspè vegnir fatga ina scussiun, uschespert che nova facultad è avant maun (art. 265 al. 2). Il parlament ha decidì ina procedura da sanaziun (Sanierungsverfahren) per persunas privatas; ella n’è anc betg en vigur. Laschai Vus cussegliar d’ina cussegliaziun da debits avant mintgin da quests pass.',
+          'Ultra da la cussegliaziun datti duas vias cun la dretgira: la reglaziun privata dals debits en enclegientscha (einvernehmliche private Schuldenbereinigung) tar la dretgira da concordat (Nachlassgericht) (art. 333) e la decleraziun d’insolvenza, il concurs privat (Privatkonkurs). La dretgira al avra mo, sch’i na dat nagina perspectiva d’ina reglaziun dals debits, e la dretgira po pretender in’anticipaziun dals custs (Kostenvorschuss) (art. 191, 194 al. 1 e 169). In concurs privat na stizza betg ils debits: sin basa dals attestats da deficit po puspè vegnir fatga ina scussiun, uschespert che nova facultad è avant maun (art. 265 al. 2). Il parlament ha decidì ina procedura da sanaziun (Sanierungsverfahren) per persunas privatas; ella n’è anc betg en vigur.',
         ],
       },
       {
@@ -846,9 +848,9 @@ export const SEITEN = [
           'Il dretg d’obligaziuns na prevesa nagina taxa d’admoniziun. Tenor K-Tipp e SRF Kassensturz èn taxas per regla mo debitadas, sch’ellas èn vegnidas cunvegnidas ordavant. In ulteriur donn stuess la partida che scuda cumprovar (art. 106 CO). En cas da dispita decida ina dretgira.',
       },
       {
-        frage: 'Jau hai mancà ils diesch dis. È tut pers?',
+        frage: 'Jau hai mancà ils diesch dis. Tge è anc pussaivel?',
         antwort:
-          'Betg per forza, ma uss quinta il temp: la partida che scuda po pretender la cuntinuaziun. In restabiliment dal termin (Wiederherstellung) datti mo tar in impediment senza atgna culpa, cun ina dumonda motivada a l’autoritad da surveglianza u a la dretgira, entaifer il medem termin a partir da la fin da l’impediment (art. 33 al. 4 LP). I restan autras vias: l’annullaziun u la suspensiun tras la dretgira, sche Vus cumprovais cun documents ch’il debit, inclusiv tschains e custs, è pajà u ch’i è vegnida concedida ina prolungaziun dal termin da pajament (Stundung) (art. 85), la plant da constataziun (Feststellungsklage) (art. 85a) e la restituziun d’in import pajà ch’ins na deva betg (Nichtschuld) entaifer in onn (art. 86). Dumandai svelt tar ina cussegliaziun da debits.',
+          'La partida che scuda po ussa pretender la cuntinuaziun; perquai vala la paina da dumandar svelt. In restabiliment dal termin (Wiederherstellung) datti mo tar in impediment senza atgna culpa, cun ina dumonda motivada a l’autoritad da surveglianza u a la dretgira, entaifer il medem termin a partir da la fin da l’impediment (art. 33 al. 4 LP). I restan autras vias: l’annullaziun u la suspensiun tras la dretgira, sche Vus cumprovais cun documents ch’il debit, inclusiv tschains e custs, è pajà u ch’i è vegnida concedida ina prolungaziun dal termin da pajament (Stundung) (art. 85), la plant da constataziun (Feststellungsklage) (art. 85a) e la restituziun d’in import pajà ch’ins na deva betg (Nichtschuld) entaifer in onn (art. 86). Dumandai svelt tar ina cussegliaziun da debits.',
       },
       {
         frage: 'Po l’entir salari vegnir pegnerà?',
@@ -858,7 +860,7 @@ export const SEITEN = [
       {
         frage: 'Po insatgi far ina scussiun cunter mai, er sche jau na stun debit nagut?',
         antwort:
-          'Pretender ina scussiun po mintga persuna. Ella sto inditgar a l’uffizi da scussiun il document da la pretensiun u il motiv da la pretensiun (art. 67 al. 1 cifra 4 LP). Sche la pretensiun exista, decida pir ina dretgira u, tar autoritads e tar la cassa da malsauns, ina decisiun, sche Vus faschais opposiziun (art. 79 fin 84). Perquai è l’opposiziun entaifer diesch dis impurtanta. Suenter pudais Vus sut tschertas circumstanzas pretender che terzas persunas na vesian betg pli la scussiun (art. 8a al. 3 lit. d). Cunter decisiuns da l’uffizi da scussiun datti il recurs a l’autoritad da surveglianza entaifer diesch dis (art. 17 al. 2). Ina scussiun nulla constatescha l’autoritad da surveglianza er senza recurs (art. 22 al. 1).',
+          'Gea, quai è pussaivel: pretender ina scussiun po mintga persuna. La persuna che scuda sto inditgar a l’uffizi da scussiun il document da la pretensiun u il motiv da la pretensiun (art. 67 al. 1 cifra 4 LP). Sche la pretensiun exista, decida pir ina dretgira u, tar autoritads e tar la cassa da malsauns, ina decisiun, sche Vus faschais opposiziun (art. 79 fin 84). Perquai è l’opposiziun entaifer diesch dis impurtanta. Suenter pudais Vus sut tschertas circumstanzas pretender che terzas persunas na vesian betg pli la scussiun (art. 8a al. 3 lit. d). Cunter decisiuns da l’uffizi da scussiun datti il recurs a l’autoritad da surveglianza entaifer diesch dis (art. 17 al. 2). Ina scussiun nulla constatescha l’autoritad da surveglianza er senza recurs (art. 22 al. 1).',
       },
       {
         frage: 'Nua chat jau ina cussegliaziun da debits, e quant custa ella?',
@@ -920,7 +922,7 @@ export const SEITEN = [
         absaetze: [
           'Omadus geniturs procuran tenor lur forzas per il mantegniment da l’uffant, cun daners, ma era cun tgira ed assistenza (art. 276 CCS). Quant ch’in genitur paja, sa drizza tenor ils basegns da l’uffant e tenor quai ch’ils geniturs pon prestar (art. 285 CCS). Il mantegniment tutga a l’uffant (art. 289 CCS).',
           'Liant daventa el cun in contract da mantegniment che l’autoritad per la protecziun d’uffants approvescha, u tras la dretgira, per exempel en la protecziun da la lètg (art. 176 e 287 CCS).',
-          'Sch’il mantegniment na vegn betg pajà, gida in post spezialisà dal chantun sin dumonda e gratuitamain d’al incassar (art. 290 CCS). Sch’e quant ch’il chantun anticipescha, regla mintga chantun sez (art. 293 CCS); quant aut che l’anticipaziun è il pli, mussa il Kantonsatlas. Tar las taglias taglia il genitur las contribuziuns da mantegniment, ch’el retschaiva per in uffant minorenn sut sia autoritad parentala, e tgi che las paja, las deducescha (art. 23 lit. f e art. 33 al. 1 lit. c LIFD).',
+          'Sch’il mantegniment na vegn betg pajà, gida in post spezialisà dal chantun sin dumonda e gratuitamain d’al incassar (art. 290 CCS). Sche e quant ch’il chantun anticipescha, regla mintga chantun sez (art. 293 CCS); quant aut che l’anticipaziun è il pli, mussa il Kantonsatlas. Tar las taglias paja taglia sin las contribuziuns da mantegniment il genitur che las retschaiva per in uffant minorenn sut sia autoritad parentala; tgi che las paja, las deducescha (art. 23 lit. f e art. 33 al. 1 lit. c LIFD).',
         ],
       },
     ],
@@ -995,7 +997,7 @@ export const SONDERSEITEN = [
         titel: 'Contact per e-mail',
         absaetze: [
           'Sche Vus scrivais a <a href="mailto:info@malojaplana.ch">info@malojaplana.ch</a>, elavurain nus Vossa adressa, il cuntegn dal messadi ed eventualas agiuntas per pudair respunder. La chascha da posta sa chatta tar Infomaniak en Svizra. La correspondenza resta uschè ditg sco la dumonda e las dumondas consuetas da suandar quai pretendan, lura vegn ella stizzada. Ella na vegn betg transmessa a terzas persunas, nun ch’il dretg pretenda quai.',
-          '<strong>Glista da spetga:</strong> Sche Vus ans scrivais per vegnir sin la glista da spetga, conservain nus Voss messadi e Vossa adressa dad e-mail mo per quest intent. Nus Vus scrivain il pli duas giadas: cura che la beta finescha e, sche quai capita, cura che Maloja Plana cumpara en l’App Store. Silsuenter stizzain nus il messadi e l’adressa, il pli tard ils 31 da december 2027, er sch’i na dat fin lura nagina versiun per l’App Store. Sin giavisch als stizzain nus immediatamain; ina resposta cun «abmelden» basta. Nus na duvrain l’adressa per nagut auter, er betg per in newsletter.',
+          '<strong>Glista da spetga:</strong> Sche Vus ans scrivais per vegnir sin la glista da spetga, conservain nus Voss messadi e Vossa adressa dad e-mail mo per quest intent. Nus As scrivain il pli duas giadas: cura che la beta finescha e, sche quai capita, cura che Maloja Plana cumpara en l’App Store. Silsuenter stizzain nus il messadi e l’adressa, il pli tard ils 31 da december 2027, er sch’i na dat fin lura nagina versiun per l’App Store. Sin giavisch als stizzain nus immediatamain; ina resposta cun «abmelden» basta. Nus na duvrain l’adressa per nagut auter, er betg per in newsletter.',
         ],
       },
       {
@@ -1009,7 +1011,7 @@ export const SONDERSEITEN = [
       {
         titel: 'Proprietad intellectuala',
         absaetze: [
-          'Il code stat sut <a href="https://www.gnu.org/licenses/agpl-3.0.html" rel="noopener">AGPL-3.0</a>, consultabel sin <a href="https://github.com/steblerstudios/maloja-plana" rel="noopener">GitHub</a>. «Maloja Plana» è ina denominaziun da project da Sophie Stebler. Per l’utilisaziun commerziala datti in duebel sistem da licenza — dumondas a l’adressa numnada survart.',
+          'Il code stat sut <a href="https://www.gnu.org/licenses/agpl-3.0.html" rel="noopener">AGPL-3.0</a>, consultabel sin <a href="https://github.com/steblerstudios/maloja-plana" rel="noopener">GitHub</a>. «Maloja Plana» è ina denominaziun da project da Sophie Stebler. Per l’utilisaziun commerziala datti in dubel sistem da licenza — dumondas a l’adressa numnada survart.',
         ],
       },
       {
