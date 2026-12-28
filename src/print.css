@@ -62,6 +62,13 @@
   .mp-belege-liste[hidden] {
     display: block !important;
   }
+  /* §-Marken (Pilot «Miete steigt», 21.12.2026): auf Papier steht der Verweis ausgeschrieben. */
+  .mp-paragraf-text[hidden] {
+    display: inline !important;
+  }
+  .mp-paragraf {
+    display: none !important;
+  }
   [aria-controls][aria-expanded] > span[aria-hidden="true"] {
     display: none !important;
   }
