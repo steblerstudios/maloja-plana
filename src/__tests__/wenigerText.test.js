@@ -104,11 +104,11 @@ describe('Hinter «Mehr dazu» liegt keine Frist', () => {
     'unfallKrankheit.step2UnfallText': ['Beleg', 'belegAchtung', [/sofort melden/, /der Krankenkasse melden/, /31\. Tag/, /sofort die Krankenkasse informieren/, /nicht den Lohnausfall/]],
     'zusammenziehen.step3Text': ['Beleg', 'belegAchtung', [/ganz von Hand/, /Testament oder Erbvertrag/]],
     'zusammenziehen.step3Vorsorge': ['Beleg', 'belegAchtung', [/Reglement/, /Meldung/, /fünf Jahren/, /Ehe geht vor/]],
-    'mieteSteigt.step2Text': ['Beleg', null, [/Formular/, /Begründung/, /angedroht/]],
+    'mieteSteigt.step2Text': ['Beleg', null, [/Formular/, /Begründung/, /angedroht/, /weniger als zehn Tage/]],
     'mieteSteigt.step3Text': ['Beleg', null, [/höchstens 3 %/, /höchstens 40 %/, /Übersetzter Ertrag/]],
-    'mieteSteigt.step5Text': ['Fristenweg', 'fristAchtung', [/ab Empfang der Antwort/, /30 Tage für das Gericht/, /Kommt keine/, /Staffelmiete/]],
+    'mieteSteigt.step5Text': ['Fristenweg', 'fristAchtung', [/ab Empfang der Antwort/, /30 Tage für das Gericht/, /Kommt keine, laufen/, /Staffelmiete/]],
     'ausweis.step1Text': ['Dauerbalken', 'dauerAchtung', [/über das Reiseende hinaus/]],
-    'ausweis.step4Text': ['Beleg', 'belegAchtung', [/innert 30 Arbeitstagen nach Empfang/, /65 Franken/, /innert 10/]],
+    'ausweis.step4Text': ['Beleg', 'belegAchtung', [/innert 30 Arbeitstagen nach Empfang/, /65 Franken/, /innert 10/, /Zuschlag/]],
     'betreibung.step3Text': ['Beleg', null, [/Existenzminimum bleibt/, /unpfändbar/, /Schuldenberatung hilft/]],
   };
   for (const [key, [bild, achtung, kern]] of Object.entries(GEDECKT)) {
