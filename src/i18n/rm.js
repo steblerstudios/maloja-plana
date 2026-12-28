@@ -4718,6 +4718,8 @@ export default {
     ergebnisOffen: 'Cun questas indicaziuns na pon ins betg dir, sch’i exista in dretg sin reducziun da premias. Las vias sutvart cuvran dapli.',
     // TODO(rm): provisorisch — Gegenlese (28.12.2026)
     angabe: { geburtsdatum: 'data da naschientscha', praemie: 'premia da la cassa da malsauns', plz: 'numer postal' },
+    // TODO(rm): provisorisch — Gegenlese (28.12.2026)
+    angabenErgaenzen: 'Cumplettar las indicaziuns',
     // TODO(rm): provisorisch — Gegenlese (F7, 27.10.2026)
     ergebnisEiner: 'Cun questas indicaziuns sa mussa ina via pussaivla: {weg}.',
     // TODO(rm): provisorisch — Gegenlese (F7, 27.10.2026)

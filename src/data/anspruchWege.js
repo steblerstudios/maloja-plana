@@ -123,10 +123,11 @@ export function satzOhneWeg(probe) {
   } catch { return keiner; }
 }
 
-// Derselbe Satz als Text, für beide Orte (Lebenssituationen.jsx, Schnellcheck.jsx).
+// Derselbe Satz als Text, für beide Orte (Lebenssituationen.jsx, Schnellcheck.jsx). `ergaenzen`: es fehlen Angaben,
+// die der Prämien-Rechner abfragt — dann steht darunter der Link dorthin.
 export function textOhneWeg(probe, t) {
   const { key, felder = [] } = satzOhneWeg(probe);
-  return t(key, { angaben: felder.map((f) => t('wasStehtMirZu.angabe.' + f)).join(', ') });
+  return { text: t(key, { angaben: felder.map((f) => t('wasStehtMirZu.angabe.' + f)).join(', ') }), ergaenzen: felder.length > 0 };
 }
 
 // Sozialhilfe-Pegel: braucht Kanton, Einkommen und Miete, sonst wäre der Bedarf unvollständig.

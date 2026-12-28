@@ -71,6 +71,7 @@ export const Schnellcheck = ({ palette, t, data, onNavigate, onProbeChange }) =>
   // Eine aus brutto GESCHÄTZTE Zahl geht nicht mit — nur eingetippte (25.09.2026).
   const uebergabe = uebergabeAusProbe(e.geschaetzt ? { ...probe, finanzen: { ...probe.finanzen, monthlyIncome: 0 } } : probe);
   const { wege } = wegeAusProbe(probe);
+  const ohneWeg = erfasst && canton && wege.length === 0 ? textOhneWeg(probe, t) : null;
   // Peilung: dieselbe Funktion wie in der Übersicht (B-R2, 11.11.2026).
   const kompass = leistungsKompass(probe, wege);
   const benefits = wege.map((w) => (
@@ -272,7 +273,13 @@ export const Schnellcheck = ({ palette, t, data, onNavigate, onProbeChange }) =>
               React.createElement('div', { style: { marginTop: space.md + 'px' } }, benefits.map(benefitRow))
             )
           : React.createElement('div', { style: { ...s.section, color: palette.mid, fontSize: text.sm, lineHeight: leading.relaxed } },
-              canton ? textOhneWeg(probe, t) : t('schnellcheck.noResultNoCanton'))
+              canton ? ohneWeg?.text : t('schnellcheck.noResultNoCanton'),
+              // Es fehlen Angaben: der Rechner fragt sie ab, das eingetippte Netto geht mit (B-1/E22).
+              ohneWeg?.ergaenzen && React.createElement('button', {
+                type: 'button', className: 'mp-link', 'data-weg': 'angaben-ergaenzen',
+                style: { ...linkStil(palette), display: 'flex', alignItems: 'center', minHeight: '44px', fontSize: text.sm, fontWeight: weight.medium, textAlign: 'left' },
+                onClick: () => onNavigate && onNavigate('premium', undefined, uebergabe),
+              }, t('wasStehtMirZu.angabenErgaenzen') + ' ›'))
         )
       : React.createElement('div', { style: { ...s.section, color: palette.mid, fontSize: text.sm } }, t('schnellcheck.enterIncome')),
 

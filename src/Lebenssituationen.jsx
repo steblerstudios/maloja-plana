@@ -336,9 +336,10 @@ const Lebenssituationen = ({ palette, t, data, onNavigate }) => {
   // Der Ergebnis-Satz: «Mit diesen Angaben zeigt sich …» — nur positive Wege, nie ein Verdikt.
   // Sozialhilfe ohne Betrag sagt den Grund, wie der Schnellcheck (Fachprüfung d18ef9f6).
   const labels = w.wege.map((x) => wegLabel[x.key] + (x.key === 'soz' && x.qualitative ? ' (' + t(x.renteFehlt ? 'sozialhilfe.renteNichtErfasst' : 'sozialhilfe.einkommenNichtErfasst') + ')' : ''));
+  const ohneWeg = erfasst && canton && labels.length === 0 && ipvA.art !== 'laden' ? textOhneWeg(probe, t) : null;
   const satz = !erfasst ? t('schnellcheck.enterIncome')
     : !canton ? t('schnellcheck.noResultNoCanton')
-    : labels.length === 0 ? (ipvA.art === 'laden' ? null : textOhneWeg(probe, t)) // «Laden» steht schon in der Ablesung
+    : labels.length === 0 ? ohneWeg?.text // «Laden» steht schon in der Ablesung
     : labels.length === 1 ? t('wasStehtMirZu.ergebnisEiner', { weg: labels[0] })
     : t('wasStehtMirZu.ergebnisMehrere', { wege: labels.join(', ') });
 
@@ -378,6 +379,11 @@ const Lebenssituationen = ({ palette, t, data, onNavigate }) => {
       // Restprämienübernahme ZH (18.11.2026): der Weg ohne Sozialhilfe und ohne Meldung ans Migrationsamt.
       w.wege.some((x) => x.key === 'soz') && h(ZhRestpraemie, { palette, t, canton, data }),
       w.ipvSubsumed && w.ipvAmount > 0 && h('p', { style: s.fuss }, t('schnellcheck.ipvSubsumed', { amount: fmt(w.ipvAmount) }))),
+    // Es fehlen Angaben: der Rechner fragt sie ab, das eingetippte Netto geht mit (B-1/E22).
+    ohneWeg?.ergaenzen && h('button', {
+      type: 'button', className: 'mp-link', 'data-weg': 'angaben-ergaenzen', style: { ...s.link, marginTop: space.xs + 'px' },
+      onClick: () => onNavigate && onNavigate('premium', undefined, uebergabe),
+    }, t('wasStehtMirZu.angabenErgaenzen') + ' ›'),
     // Wege zu den Rechnern — ausserhalb der Live-Region, damit sie nicht bei jeder Eingabe vorgelesen werden.
     w.wege.length > 0 && erfasst && canton && h('div', { style: { marginTop: space.xs + 'px' } },
       w.wege.map((x) => h('button', {

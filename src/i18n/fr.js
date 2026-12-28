@@ -1818,6 +1818,7 @@ export default {
     ergebnisAngabenFehlen: 'Pour la réduction des primes, il manque encore des données : {angaben}. Sans elles, impossible de dire si un droit existe.',
     ergebnisOffen: 'Ces données ne permettent pas de dire s’il existe un droit à la réduction des primes. Les pistes ci-dessous couvrent davantage.',
     angabe: { geburtsdatum: 'date de naissance', praemie: 'prime d’assurance-maladie', plz: 'code postal' },
+    angabenErgaenzen: 'Compléter les données',
     ergebnisEiner: 'Avec ces données, une piste possible apparaît : {weg}.',
     ergebnisMehrere: 'Avec ces données, des pistes possibles apparaissent : {wege}.',
     sozBewilligung: { sie: 'Sans passeport suisse, le recours à l’aide sociale peut avoir des conséquences sur l’autorisation de séjour ; faites-vous conseiller au préalable par un service de conseil ou par le service social.', du: 'Sans passeport suisse, le recours à l’aide sociale peut avoir des conséquences sur l’autorisation de séjour ; fais-toi conseiller au préalable par un service de conseil ou par le service social.' },

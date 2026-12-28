@@ -1818,6 +1818,7 @@ export default {
     ergebnisAngabenFehlen: 'Per la riduzione dei premi mancano ancora dei dati: {angaben}. Senza di essi non si può dire se esiste un diritto.',
     ergebnisOffen: 'Con questi dati non si può dire se esiste un diritto alla riduzione dei premi. Le vie qui sotto coprono di più.',
     angabe: { geburtsdatum: 'data di nascita', praemie: 'premio della cassa malati', plz: 'codice postale' },
+    angabenErgaenzen: 'Completare i dati',
     ergebnisEiner: 'Con questi dati emerge una via possibile: {weg}.',
     ergebnisMehrere: 'Con questi dati emergono vie possibili: {wege}.',
     sozBewilligung: { sie: 'Senza passaporto svizzero, percepire l’aiuto sociale può avere conseguenze per il permesso di soggiorno; si faccia consigliare prima da un servizio di consulenza o dal servizio sociale.', du: 'Senza passaporto svizzero, percepire l’aiuto sociale può avere conseguenze per il permesso di soggiorno; fatti consigliare prima da un servizio di consulenza o dal servizio sociale.' },

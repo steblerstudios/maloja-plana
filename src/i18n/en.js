@@ -1818,6 +1818,7 @@ export default {
     ergebnisAngabenFehlen: 'For the premium reduction, some details are still missing: {angaben}. Without them, it is not possible to say whether there is an entitlement.',
     ergebnisOffen: 'These details are not enough to say whether there is an entitlement to a premium reduction. The paths below cover more.',
     angabe: { geburtsdatum: 'date of birth', praemie: 'health insurance premium', plz: 'postal code' },
+    angabenErgaenzen: 'Add the missing details',
     ergebnisEiner: 'With these details, one possible path shows up: {weg}.',
     ergebnisMehrere: 'With these details, possible paths show up: {wege}.',
     sozBewilligung: 'Without a Swiss passport, receiving social assistance can affect your residence permit; get advice beforehand from a counselling service or the social services office.',

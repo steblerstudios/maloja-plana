@@ -1828,6 +1828,7 @@ export default {
     ergebnisAngabenFehlen: 'Für die Prämienverbilligung fehlen noch Angaben: {angaben}. Ohne sie lässt sich nicht sagen, ob ein Anspruch besteht.',
     ergebnisOffen: 'Ob ein Anspruch auf Prämienverbilligung besteht, lässt sich mit diesen Angaben nicht sagen. Die Wege unten decken mehr ab.',
     angabe: { geburtsdatum: 'Geburtsdatum', praemie: 'Krankenkassenprämie', plz: 'Postleitzahl' },
+    angabenErgaenzen: 'Angaben ergänzen',
     ergebnisEiner: 'Mit diesen Angaben zeigt sich ein möglicher Weg: {weg}.',
     ergebnisMehrere: 'Mit diesen Angaben zeigen sich mögliche Wege: {wege}.',
     sozBewilligung: { sie: 'Falls Sie keinen Schweizer Pass haben: Der Bezug von Sozialhilfe kann Folgen für die Aufenthalts- oder Niederlassungsbewilligung haben. Eine unabhängige Beratungsstelle kann Ihre Lage einschätzen, auch schon vor einem Gesuch.', du: 'Falls du keinen Schweizer Pass hast: Der Bezug von Sozialhilfe kann Folgen für die Aufenthalts- oder Niederlassungsbewilligung haben. Eine unabhängige Beratungsstelle kann deine Lage einschätzen, auch schon vor einem Gesuch.' },

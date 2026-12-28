@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeAll } from 'vitest';
+import { describe, it, expect, beforeAll, vi } from 'vitest';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import Lebenssituationen from '../Lebenssituationen.jsx';
@@ -84,6 +84,43 @@ describe('mit geladenen Kantonsmodellen', () => {
     expect(zeichne(Lebenssituationen, data)).not.toContain(KEINER);
   });
 
+  // Der Link unter dem Satz: führt zum Rechner, der die fehlenden Angaben abfragt, und nimmt das Netto mit.
+  // Gezeichnet wird ohne Browser, darum wird der Knopf beim Zeichnen abgefangen und sein onClick gerufen.
+  const klickErgaenzen = (Teil, data) => {
+    const spy = vi.spyOn(React, 'createElement');
+    const onNavigate = vi.fn();
+    try {
+      renderToStaticMarkup(React.createElement(Teil, { palette: LIGHT_PALETTE, t, data, onNavigate }));
+      const knopf = spy.mock.calls.find(([typ, props]) => typ === 'button' && props?.['data-weg'] === 'angaben-ergaenzen');
+      if (!knopf) return null;
+      knopf[1].onClick();
+      return onNavigate.mock.calls;
+    } finally { spy.mockRestore(); }
+  };
+
+  it.each([['Lebenssituationen', Lebenssituationen], ['Schnellcheck', Schnellcheck]])('%s: «Angaben ergänzen» öffnet den Rechner mit dem Einkommen', (_, Teil) => {
+    expect(zeichne(Teil, profil())).toContain('Angaben ergänzen');
+    expect(klickErgaenzen(Teil, profil())).toEqual([['premium', undefined, { schnellcheck: { monthlyIncome: 2600 } }]]);
+  });
+
+  it('ein aus brutto geschätztes Netto geht nicht mit (E22), die eingetippte Miete schon', () => {
+    const data = profil();
+    data.finanzen.incomeType = 'brutto';
+    data.wohnen.rentAmount = 500;
+    expect(klickErgaenzen(Lebenssituationen, data)).toEqual([['premium', undefined, { schnellcheck: { rentAmount: 500 } }]]);
+  });
+
+  it('mit Prämie steht schon der Weg «Prämienverbilligung ›» da: kein zweiter Link', () => {
+    const data = profil({ kk: 520 });
+    expect(klickErgaenzen(Lebenssituationen, data)).toBe(null);
+    expect(zeichne(Lebenssituationen, data)).toContain(de.schnellcheck.ipv + ' ›');
+  });
+
+  it('kein Link, wo nichts zu ergänzen ist (über der Grenze, Paar)', () => {
+    expect(klickErgaenzen(Lebenssituationen, profil({ dob: '1986-05-12', kk: 520, einkommen: 9000 }))).toBe(null);
+    expect(klickErgaenzen(Lebenssituationen, profil({ dob: '1986-05-12', kk: 520, basis: { maritalStatus: 'married', household: { adults: 2, children: [] } } }))).toBe(null);
+  });
+
   it('die angenommenen Werte bleiben draussen: das Profil ist danach unverändert', () => {
     const data = profil();
     const vorher = JSON.stringify(data);
@@ -98,5 +135,7 @@ describe('mit geladenen Kantonsmodellen', () => {
     expect(html).not.toContain('{angaben}');
     expect(html).not.toContain('wasStehtMirZu.');
     expect(w.ergebnisOffen).toBeTruthy();
+    expect(w.angabenErgaenzen).toBeTruthy();
+    expect(html).toContain(w.angabenErgaenzen);
   });
 });
