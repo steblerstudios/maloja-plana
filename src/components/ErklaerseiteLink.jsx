@@ -101,8 +101,8 @@ export const ErklaerseiteLink = ({ palette, t, view, kanton, kantonName }) => {
 
 // ─── C-A · «Zum Verstehen» und «Auf der Karte» am Ende der Kapitelseite (Entscheid 07.11.2026) ───────────
 // Dieselbe Zuordnung wie im Organigramm (docs/design/seiten-architektur-organigramm.html): Erklärseiten zu
-// einem Thema an ihrem Kapitel, die Karten des Kantonsatlas nach Thema. Behörden hat weder Erklärseite
-// noch Karte — dort steht keine Zeile. Gesundheit (Kapitelschlüssel `notfall`) hat seit 06.12.2026 die
+// einem Thema an ihrem Kapitel, die Karten des Kantonsatlas nach Thema. Behörden seit 10.12.2026:
+// Aufenthalt und Politik erklärt, vier Atlas-Karten (docs/entscheide/erklaerseite-aufenthalt-2026-12.md, G4). Gesundheit (Kapitelschlüssel `notfall`) hat seit 06.12.2026 die
 // Seite «Krank oder verunfallt» und seit 07.12.2026 vier Atlas-Karten im Teil «Gesundheit». Namen deutsch wie im Beta-Tor; die Kartennamen sind die
 // Titel über den Karten (Wächter appZurErklaerseite.test.js vergleicht sie mit der Seite).
 // Steht UNTER «Passend zu diesem Bereich», weil dort laut Regel nur Ziele in der App stehen, und nicht oben,
@@ -140,6 +140,10 @@ export const ZUM_VERSTEHEN = {
   notfall: {
     seiten: [['/krank-oder-verunfallt/', 'Krank oder verunfallt'], ['/vorsorgeauftrag/', 'Vorsorgeauftrag und Patientenverfügung']],
     karten: [[ATLAS + 'ivquote', 'IV-Rentenquote'], [ATLAS + 'okpkosten', 'Kosten der Grundversicherung je Person'], [ATLAS + 'taxpunkt', 'Taxpunktwert in der Arztpraxis'], [ATLAS + 'mammografie', 'Mammografie-Programm']],
+  },
+  behoerden: {
+    seiten: [['/aufenthalt/', 'Aufenthalt in der Schweiz'], ['/politsystem/', 'Wie die Schweiz entscheidet']],
+    karten: [[ATLAS + 'auslaender', 'Ausländische Wohnbevölkerung'], [ATLAS + 'niederlassung', 'Niederlassung C'], [ATLAS + 'einbuergerung', 'Einbürgerungen'], [ATLAS + 'ausweisf', 'Ausweis F und Arbeit']],
   },
 };
 
@@ -188,6 +192,8 @@ export const MEHR_DAZU = {
   vorsorge: ['/drei-saeulen/', 'Die drei Säulen'],
   // 10.12.2026: Ablauf «Lehre beginnen», Schritt 5 (Ausbildungszulage, Stipendien, Prämienverbilligung).
   stipendien: ['/stipendien/', 'Stipendien: Geld für die Ausbildung'],
+  // 10.12.2026: an Bewilligung, Zuzug, Einbürgerung und Wegzug (Konzept Aufenthalt, Teil d). Asyl bekommt später /asyl/ (G1).
+  aufenthalt: ['/aufenthalt/', 'Aufenthalt in der Schweiz'],
 };
 
 export const MehrDazu = ({ palette, t, seite }) => {
@@ -289,7 +295,9 @@ const Aufklapper = ({ palette, t, titel, teil, laden, props }) => {
 // («Kind»: Kinderzulage, Kita-Abzug; «Trennung»: Alimente). Ein Ablauf kann so mehrere Karten zeigen.
 // Kartennamen für den Titel des Aufklappers, wenn ein Ablauf mehrere Karten zeigt (a11y-Prüfung 16.11.2026:
 // zweimal «Ihr Kanton auf der Karte» war für Vorlese-Programme nicht zu unterscheiden). Deutsch wie im Atlas.
-export const KARTEN_NAME = { kinderzulage: 'Kinderzulage', kita: 'Abzug für Kinderbetreuung', alimente: 'Alimentenbevorschussung', ausbildungszulage: 'Ausbildungszulage' };
+export const KARTEN_NAME = { kinderzulage: 'Kinderzulage', kita: 'Abzug für Kinderbetreuung', alimente: 'Alimentenbevorschussung', ausbildungszulage: 'Ausbildungszulage',
+  // Behörden (10.12.2026): Abläufe «Neu in der Schweiz» und «Einbürgerung».
+  auslaender: 'Ausländische Wohnbevölkerung', einbuergerung: 'Einbürgerungen' };
 
 export const VerstehenImWerkzeug = ({ palette, t, view, karte, kanton, altersklasse }) => {
   const v = karte ? { karte } : VERSTEHEN[view];

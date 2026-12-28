@@ -102,6 +102,7 @@ const THEMEN = [
   { k: 5, x: '34.9%', y: '69.3%', berichte: [   // Behörden · Strassenpunkt (558 | 453)
     ['/was-steht-mir-zu/', 'Was steht mir zu?', 'Warum Unterstützung auf Bund, Kantone und Gemeinden verteilt ist.'],
     ['/politsystem/', 'Wie die Schweiz entscheidet', 'Wie in der Schweiz ein Gesetz entsteht und wo Sie mitreden.'],
+    ['/aufenthalt/', 'Aufenthalt in der Schweiz', 'Welcher Ausweis was erlaubt, und wie es bis zur Einbürgerung weitergeht.'],
     ['/kantone-im-vergleich/', 'Kantone im Vergleich', 'Die Zahlen der 26 Kantone nebeneinander, mit Quelle und Stand, ohne Rangliste.'],
   ] },
   { k: 3, x: '54.6%', y: '71.5%', berichte: [   // Versicherungen · (874 | 475)
@@ -1216,7 +1217,7 @@ ${SITUATIONEN.map(([, text], i) => `        <div class="tafel t${i + 1}"><p clas
     <section id="atlas" aria-labelledby="t-atlas">
       <p class="augenbraue">Kantonsatlas</p>
       <h2 id="t-atlas">Die Kantone auf der Karte.</h2>
-      <p class="unterzeile">Prämie, Steuern, Miete, Familie, Arbeit, Ausbildung, Unterstützung, Betreibungen und Gesundheit: ${ATLAS_KARTEN_WORT} Karten der 26 Kantone aus öffentlichen Statistiken, frei zugänglich und ohne Rangliste. Welche Karten wichtig sind, hängt von der Frage ab. Vier Beispiele:</p>
+      <p class="unterzeile">Prämie, Steuern, Miete, Familie, Arbeit, Ausbildung, Unterstützung, Betreibungen, Gesundheit und Aufenthalt: ${ATLAS_KARTEN_WORT} Karten der 26 Kantone aus öffentlichen Statistiken, frei zugänglich und ohne Rangliste. Welche Karten wichtig sind, hängt von der Frage ab. Vier Beispiele:</p>
       <figure class="atlas-bild">
         <a href="/kantonsatlas/#karte-praemie"><img src="/kantonsatlas/karte-praemie.svg" width="${KARTE_MASS.w}" height="${KARTE_MASS.h}" loading="lazy" decoding="async" alt="Karte der 26 Kantone: mittlere Monatsprämie für Erwachsene 2027, in vier Stufen von tief bis hoch. Zur Karte im Kantonsatlas, mit den Werten jedes Kantons."></a>
         <figcaption>Ein Beispiel: die mittlere Monatsprämie 2027. Werte und Quelle stehen im Kantonsatlas.</figcaption>
@@ -1366,6 +1367,7 @@ ${GERAETE.map((g, i) => `            <label for="g${i + 1}" style="--x:${g.x}; -
             <li><a href="/schulden/">Schulden und Betreibung</a></li>
             <li><a href="/drei-saeulen/">Die drei Säulen</a></li>
             <li><a href="/krank-oder-verunfallt/">Krank oder verunfallt</a></li>
+            <li><a href="/aufenthalt/">Aufenthalt in der Schweiz</a></li>
           </ul>
         </nav>
         <nav aria-labelledby="f-recht">

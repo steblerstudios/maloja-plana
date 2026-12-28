@@ -177,9 +177,9 @@ describe('Werkzeuge verlinken ihre Erklärseite', () => {
     const atlas = fs.readFileSync(path.resolve(process.cwd(), 'public', 'kantonsatlas', 'index.html'), 'utf8');
     const kopf = (anker) => (atlas.match(new RegExp(`<figure class="abb atlas" id="${anker}"[^>]*>[\\s\\S]*?<p class="abb-kopf"[^>]*><span>[^<]*</span><span>([^<]*)</span>`)) || [])[1];
 
-    it('sechs Kapitel, Behörden ohne Zeile (Gesundheit seit 06.12.2026 mit «Krank oder verunfallt»)', () => {
-      expect(Object.keys(ZUM_VERSTEHEN).sort()).toEqual(['ausbildung', 'basis', 'finanzen', 'notfall', 'versicherungen', 'wohnen']);
-      for (const k of ['behoerden']) expect(renderToStaticMarkup(React.createElement(ZumVerstehen, { palette: LIGHT_PALETTE, t, kapitel: k }))).toBe('');
+    it('alle sieben Kapitel haben eine Zeile (Behörden seit 10.12.2026 mit «Aufenthalt», Gesundheit seit 06.12.2026 mit «Krank oder verunfallt»)', () => {
+      expect(Object.keys(ZUM_VERSTEHEN).sort()).toEqual(['ausbildung', 'basis', 'behoerden', 'finanzen', 'notfall', 'versicherungen', 'wohnen']);
+      expect(renderToStaticMarkup(React.createElement(ZumVerstehen, { palette: LIGHT_PALETTE, t, kapitel: 'behoerden' }))).toContain('/aufenthalt/');
       // 07.12.2026: Gesundheit (`notfall`) zeigt auch die Seite Vorsorgeauftrag.
       expect(renderToStaticMarkup(React.createElement(ZumVerstehen, { palette: LIGHT_PALETTE, t, kapitel: 'notfall' }))).toContain('/vorsorgeauftrag/');
     });
@@ -191,7 +191,7 @@ describe('Werkzeuge verlinken ihre Erklärseite', () => {
       // Wohnen: Miete und Leerwohnungen seit 08.12.2026 zusätzlich als Link (Entscheid Konzept Umziehen, Frage 4).
       // Gesundheit seit 07.12.2026 mit vier Karten, Finanzen seit 21.12.2026 mit den Zahlungsbefehlen, Basis seit
       // 07.12.2026 mit Geburts-/Adoptionszulage und Alimenten.
-      expect(karten.length).toBe(19); // +2 seit 10.12.2026: Stipendienquote, Ausbildungszulage
+      expect(karten.length).toBe(23); // +4 Behörden (Konzept Aufenthalt, G4) und +2 seit 10.12.2026: Stipendienquote, Ausbildungszulage
       for (const [href, name] of karten) expect(kopf(href.split('#')[1]), href).toBe(name);
     });
 
@@ -226,7 +226,8 @@ describe('Werkzeuge verlinken ihre Erklärseite', () => {
 
   // D-A (07.11.2026): «Mehr dazu: <Seite>» am passenden Schritt.
   describe('Abläufe: Mehr dazu', () => {
-    it.each([['Einbuergerung.jsx', 'politsystem'], ['ZuzugAusland.jsx', 'politsystem'], ['UmzugAblauf.jsx', 'kantone'], ['Pensionierung.jsx', 'vorsorge']])('%s → %s', (datei, seite) => {
+    it.each([['Einbuergerung.jsx', 'politsystem'], ['ZuzugAusland.jsx', 'politsystem'], ['UmzugAblauf.jsx', 'kantone'], ['Pensionierung.jsx', 'vorsorge'],
+      ['BewilligungFristen.jsx', 'aufenthalt'], ['ZuzugAusland.jsx', 'aufenthalt'], ['Einbuergerung.jsx', 'aufenthalt'], ['Wegzug.jsx', 'aufenthalt']])('%s → %s', (datei, seite) => {
       expect(quelle(datei)).toContain(`MehrDazu, { `);
       expect(quelle(datei)).toContain(`seite: '${seite}'`);
       const html = renderToStaticMarkup(React.createElement(MehrDazu, { palette: LIGHT_PALETTE, t, seite }));

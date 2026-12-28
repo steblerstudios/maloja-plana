@@ -25,9 +25,9 @@ describe('Vorstellungsseite: Abschnitt Kantonsatlas', () => {
   });
 
   it('die Zahl der Karten kommt aus den Brillen, ausgeschrieben wie «sieben Kapitel»', () => {
-    expect(new Set(BRILLEN.flatMap((b) => b.karten)).size).toBe(20); // Stipendien, Ausbildungszulage, Geburts-/Adoptionszulage, Betreibungen und Gesundheit seit Dezember 2026
-    expect(abschnitt).toContain('<a class="knopf zweit" href="/kantonsatlas/">Alle zwanzig Karten ansehen</a>');
-    expect(abschnitt).toContain('zwanzig Karten der 26 Kantone');
+    expect(new Set(BRILLEN.flatMap((b) => b.karten)).size).toBe(24); // Aufenthalt, Stipendien, Ausbildungszulage, Geburts-/Adoptionszulage, Betreibungen und Gesundheit seit Dezember 2026
+    expect(abschnitt).toContain('<a class="knopf zweit" href="/kantonsatlas/">Alle vierundzwanzig Karten ansehen</a>');
+    expect(abschnitt).toContain('vierundzwanzig Karten der 26 Kantone');
   });
 
   it('die Wege in den Atlas und «Zum Nachlesen» sind gross genug zum Tippen (44 px)', () => {

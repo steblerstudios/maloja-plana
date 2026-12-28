@@ -42,7 +42,10 @@ export const APP_KARTEN = ['praemie', 'lastNachIpv', 'steuer', 'miete', 'alq', '
   // 14.11.2026 (Stebler Studios «Ja, Kapitel», alle vier): Abläufe «Kind» und «Trennung», Werkzeug Stundenlohn.
   'kinderzulage', 'kita', 'alimente', 'mindestlohn',
   // 10.12.2026 (Erklärseite /stipendien/): Werkzeug Stipendien und Ablauf «Lehre beginnen».
-  'stipendien', 'ausbildungszulage'];
+  'stipendien', 'ausbildungszulage',
+  // 10.12.2026 (Konzept Aufenthalt G4b, «Ja, diese zwei»): Abläufe «Neu in der Schweiz» und «Einbürgerung».
+  // Niederlassung C und Ausweis F bewusst nur im Atlas: neben der eigenen Lage läsen sie sich wie eine Prognose.
+  'auslaender', 'einbuergerung'];
 // Zu welcher Karte die App eine zweite Zahl daneben stellt (Stebler Studios 09.11.2026, «beides?»): bei der Last nach
 // Verbilligung auch die Last davor. Nur als Zahl, nicht als zweite Karte: Der Atlas teilt jede Karte in eigene
 // Viertel; zwei Karten hätten zwei Farbskalen, und ein Kanton könnte vorher und nachher gleich aussehen.
