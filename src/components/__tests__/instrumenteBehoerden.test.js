@@ -52,7 +52,7 @@ describe('Kachel-Regeln', () => {
     expect(panel).toMatch(/const fristZeigen = fristAb && \(!fristAb\.vorbei \|\| fristVorbei\);/);
   });
   it('Gänge zählen mit derselben Erledigt-Regel wie das Kapitel', () => {
-    expect(panel).toMatch(/GAENGE\.filter\(\(g\) => gangErledigt\(g\.id, gespeicherteHaken\(\), bh\)\)/);
+    expect(panel).toMatch(/GAENGE\.filter\(\(g\) => gangErledigt\(g\.id, gespeicherteHaken\(vorlaeufig\), bh\)\)/);
   });
   it('Kalenderblatt in der App-Sprache', () => {
     expect(panel).toMatch(/h\(Kalenderblatt, \{ iso: fristIso, palette, locale: blattLocale/);

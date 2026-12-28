@@ -3,7 +3,7 @@ import React from 'react';
 import fs from 'node:fs';
 import path from 'node:path';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { createT } from '../i18n/index.js';
+import { createT, I18nContext } from '../i18n/index.js';
 import de from '../i18n/de.js';
 import { VorlaeufigContext } from '../hooks/vorlaeufigContext.js';
 
@@ -135,5 +135,34 @@ describe('Kalender: Beispieleinträge nur im Beispiel', () => {
   });
   it('echt: nie Beispieltermine', async () => {
     expect(await render(false, true)).not.toContain(de.calendar.beispiel.velo);
+  });
+});
+
+describe('«Nächste Frist» auf dem Dashboard im Beispiel', () => {
+  // Befund 28.12.2026 (PR #1004): die Zeile las die echten Erinnerungen auch im Beispiel und in der Probe und
+  // zeigte Titel und Datum. Dieselbe Regel wie Banner und Kalender (Entscheid 18.10.2026).
+  const t = createT({ de }, 'de', 'sie');
+  const palette = new Proxy({}, { get: () => '#888888' });
+  const echt = [{ id: '1', title: 'Echter Zahnarzttermin', dueDate: '2099-01-15', category: 'health', recurrence: 'once', notes: '', done: false, completedDate: null, createdDate: '2026-10-01' }];
+  const render = async (vorlaeufig, data) => {
+    const { DashboardComplete } = await import('../Dashboard.jsx');
+    const { getChapters } = await import('../config/constants.js');
+    store.or5_reminders = JSON.stringify(echt);
+    return renderToStaticMarkup(React.createElement(VorlaeufigContext.Provider, { value: vorlaeufig },
+      React.createElement(I18nContext.Provider, { value: { lang: 'de', t, anrede: 'sie', setLang: () => {}, setAnrede: () => {} } },
+        React.createElement(DashboardComplete, { palette, t, chapters: getChapters(t), data, onSelectChapter: () => {}, onNavigate: () => {}, completion: {}, onEnterDemo: () => {} }))));
+  };
+  const daten = { basis: { firstName: 'Test', canton: 'BE' } };
+
+  it('echt: die eigene Erinnerung steht da', async () => {
+    expect(await render(false, daten)).toContain('Echter Zahnarzttermin');
+  });
+  it('vorläufig: die echte Erinnerung bleibt unsichtbar', async () => {
+    const html = await render(true, daten);
+    expect(html).toContain(t('dashboard.glanceDeadline')); // die Zeile selbst bleibt
+    expect(html).not.toContain('Echter Zahnarzttermin');
+  });
+  it('vorläufig: die Steuerfrist aus den gezeigten Angaben steht weiter da', async () => {
+    expect(await render(true, { ...daten, behoerden: { taxFilingDeadline: '2098-03-31' } })).toContain(t('behördenStatus.taxDeadline'));
   });
 });

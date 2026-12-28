@@ -40,6 +40,7 @@ import { hausarztName, hausarztTelefon } from './utils/hausarzt.js';
 import { weitereAerzteAusListe } from './utils/weitereAerzte.js';
 import { htmlSprache } from './utils/htmlSprache.js';
 import { mitEchtenBetraegen } from './utils/geld.js';
+import { gespeicherteHaken } from './utils/behoerdenGaenge.js';
 
 
 // ─── Druckfarben (K53) ────────────────────────────────────
@@ -834,7 +835,7 @@ function generateNotfallDossierRoh(data, chapters, t) {
 // Comprehensive dossier for meetings with authorities:
 // personal data + all calculation results (Sozialhilfe, IPV, Steuern).
 
-function getBehoerdenSections(data, chapters, t, calculations) {
+function getBehoerdenSections(data, chapters, t, calculations, vorlaeufig = false) {
   const d = (chapterKey, fieldKey) => (data[chapterKey] || {})[fieldKey] || '';
   const sel = (chapterKey, fieldKey) => resolveSelect(chapters, chapterKey, fieldKey, d(chapterKey, fieldKey));
   const chf = (chapterKey, fieldKey) => formatCHF(d(chapterKey, fieldKey));
@@ -1016,9 +1017,8 @@ function getBehoerdenSections(data, chapters, t, calculations) {
   }
 
   try {
-    const checklistRaw = localStorage.getItem('or5_behoerden_checklist');
-    if (checklistRaw) {
-      const checked = JSON.parse(checklistRaw);
+    const checked = gespeicherteHaken(vorlaeufig);
+    if (Object.keys(checked).length > 0) {
       const items = [
         { id: 'betreibungsauszug', key: 'checklist.betreibungsauszug' },
         { id: 'steuererklaerung', key: 'checklist.steuererklaerung' },
@@ -1220,8 +1220,8 @@ function generateBehoerdenJSONRoh(data, calculations, t) {
   return dossier;
 }
 
-export function getBehoerdenDossierPreview(data, chapters, t, calculations) {
-  const sections = getBehoerdenSections(data, chapters, t, calculations);
+export function getBehoerdenDossierPreview(data, chapters, t, calculations, vorlaeufig = false) {
+  const sections = getBehoerdenSections(data, chapters, t, calculations, vorlaeufig);
   const filledSections = sections.filter(s => s.rows.length > 0 || s.status);
 
   return {
@@ -1235,8 +1235,8 @@ export function getBehoerdenDossierPreview(data, chapters, t, calculations) {
 // Textblock neben dem Feldnamen. Ab dieser Länge stehen sie linksbündig unter dem Feldnamen.
 export const BD_LANGER_WERT = 60;
 
-function generateBehoerdenDossierRoh(data, chapters, t, calculations) {
-  const sections = getBehoerdenSections(data, chapters, t, calculations);
+function generateBehoerdenDossierRoh(data, chapters, t, calculations, vorlaeufig = false) {
+  const sections = getBehoerdenSections(data, chapters, t, calculations, vorlaeufig);
   const name = getFullName(data.basis) || t('lebensmappe.untitled');
   const now = new Date();
   const dateStr = [

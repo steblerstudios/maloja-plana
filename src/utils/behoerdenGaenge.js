@@ -38,7 +38,23 @@ export const erledigtesSteuerjahr = (behoerden, heute = new Date()) => {
 export const gangErledigt = (id, checked, behoerden, heute) =>
   checked[id] !== undefined ? !!checked[id] : (id === 'steuererklaerung' && erledigtesSteuerjahr(behoerden, heute) != null);
 
-// Gespeicherte Haken der Behördengänge (wie Dashboard und Kapitel). Blockierter Speicher → keine Haken.
-export const gespeicherteHaken = () => {
-  try { return JSON.parse(localStorage.getItem('or5_behoerden_checklist') || '{}') || {}; } catch { return {}; }
+// Die Haken der Behördengänge: EIN Weg zum Speicher für Kapitel, Dashboard, Instrumente und Behörden-Dossier.
+// `vorlaeufig` (Beispiel oder Probe): die echten Haken bleiben unsichtbar und unberührt, vorläufige leben nur im
+// Arbeitsspeicher und nur für diesen Besuch (main.jsx vergisst sie beim Wechsel des Datenstands). Wie
+// utils/lebenszustaendeSpeicher.js; Wächter: behoerdenHakenImBeispiel.test.js.
+const HAKEN_KEY = 'or5_behoerden_checklist';
+let vorlaeufigeHaken = {};
+
+// Blockierter Speicher → keine Haken.
+export const gespeicherteHaken = (vorlaeufig = false) => {
+  if (vorlaeufig) return { ...vorlaeufigeHaken };
+  try { return JSON.parse(localStorage.getItem(HAKEN_KEY) || '{}') || {}; } catch { return {}; }
 };
+
+export const sichereHaken = (haken, vorlaeufig = false) => {
+  if (vorlaeufig) { vorlaeufigeHaken = { ...haken }; return 'vorlaeufig'; }
+  try { localStorage.setItem(HAKEN_KEY, JSON.stringify(haken)); return 'gespeichert'; }
+  catch { return false; } // privat: nur im Speicher der Ansicht
+};
+
+export const vergissVorlaeufigeHaken = () => { vorlaeufigeHaken = {}; };

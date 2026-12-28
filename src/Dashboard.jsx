@@ -18,6 +18,7 @@ import { auswahlLabel } from './utils/auswahlLabel.js';
 import { lohnIstNetto } from './utils/jahreslohnAusProfil.js';
 import { sumAllExpenses, eigeneEinnahmen } from './utils/monatsrechnung.js';
 import { steuerfristVorbei } from './utils/steuerfrist.js';
+import { useVorlaeufig } from './hooks/vorlaeufigContext.js';
 import { GAENGE, gangErledigt, gespeicherteHaken } from './utils/behoerdenGaenge.js';
 import { kalenderdatum, zeitpunktDatum } from './utils/datumAnzeige.js';
 
@@ -49,7 +50,7 @@ function fmtCHF(v) {
   return n && !isNaN(n) ? betrag(n, { hoechstens: 2 }) : null;
 }
 
-export function buildSnippet(chapterKey, chData, allData, t, lang) {
+export function buildSnippet(chapterKey, chData, allData, t, lang, vorlaeufig = false) {
   if (chapterKey === 'basis') {
     const name = [(chData.firstName || ''), (chData.lastName || '')].filter(Boolean).join(' ');
     if (!name) return null;
@@ -102,7 +103,7 @@ export function buildSnippet(chapterKey, chData, allData, t, lang) {
     if (chData.taxFilingDeadline) parts.push(t('synthesis.taxDeadline', { date: kalenderdatum(chData.taxFilingDeadline, lang) }));
     // Dieselben Gänge und dieselbe Erledigt-Regel wie im Kapitel (utils/behoerdenGaenge.js) — nicht alle Haken im
     // Speicher und nicht gegen eine feste Zahl.
-    const done = GAENGE.filter((g) => gangErledigt(g.id, gespeicherteHaken(), chData)).length;
+    const done = GAENGE.filter((g) => gangErledigt(g.id, gespeicherteHaken(vorlaeufig), chData)).length;
     if (done > 0) parts.push(t('synthesis.checklistDone', { n: done, total: GAENGE.length }));
     return parts.join(' · ') + '.';
   }
@@ -183,6 +184,7 @@ export const DashboardComplete = ({ palette, t, chapters, data, onSelectChapter,
 
   const chapterCompletions = chapters.map(ch => kapitelVollstaendigkeit(ch, data[ch.key]).pct);
 
+  const vorlaeufig = useVorlaeufig();
   let lastBackupRaw = null;
   try { lastBackupRaw = localStorage.getItem('or5_lastBackup'); } catch { /* Storage blockiert (Privat-Modus) — Render darf nicht crashen */ }
   // In der App-Sprache, mit Rückfall; ein unlesbarer Wert zeigt nichts statt «Invalid Date».
@@ -359,9 +361,10 @@ export const DashboardComplete = ({ palette, t, chapters, data, onSelectChapter,
         // Neben den Erinnerungen auch die Steuerfrist aus dem Kapitel Behörden — bis
         // 27.09.2026 stand hier «keine offene», während das Kapitel dieselbe Frist
         // «in 3 Tagen» zeigte. Sie ist die einzige Frist, die ein Kapitel als Datum führt.
+        // Im Beispiel und in der Probe ohne die echten Erinnerungen, wie Banner und Kalender (Entscheid 18.10.2026).
         const today = inDays(0);
         const steuerfrist = data.behoerden && data.behoerden.taxFilingDeadline;
-        const kandidaten = loadReminders().filter((r) => !r.done && r.dueDate);
+        const kandidaten = (vorlaeufig ? [] : loadReminders()).filter((r) => !r.done && r.dueDate);
         if (steuerfrist) kandidaten.push({ title: t('behördenStatus.taxDeadline'), dueDate: steuerfrist });
         const kvgFrist = festeFristenModul?.kvgFristImFenster(data, today);
         if (kvgFrist) kandidaten.push({ title: t('calendar.jahreskreis.kvgTitle'), dueDate: kvgFrist });
@@ -421,7 +424,7 @@ export const DashboardComplete = ({ palette, t, chapters, data, onSelectChapter,
           { titel: t('dashboard.tierSupporting'), kapitel: [3, 4] },
           { titel: t('dashboard.tierProtective'), kapitel: [5, 6] },
         ],
-        zusammenfassung: (key) => buildSnippet(key, data[key] || {}, data, t, lang),
+        zusammenfassung: (key) => buildSnippet(key, data[key] || {}, data, t, lang, vorlaeufig),
         instrumentFuer: (key) => INSTRUMENTE_JE_KAPITEL[key] && React.createElement(React.Suspense, { fallback: null },
           React.createElement(InstrumentePanel, { palette, t, data, onNavigate, nur: INSTRUMENTE_JE_KAPITEL[key], dokumente, grundordnungStand: mvo })),
       })

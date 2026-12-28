@@ -30,6 +30,8 @@ import { NotfallImKapitel, NotfallErnstfallKnopf } from './components/NotfallImK
 import { NOTFALL_ANGABEN } from './bereiche/notfall/notfall.js';
 import { useIsMobile } from './hooks/useIsMobile.js';
 import { useVorlesenContext } from './hooks/vorlesenContext.js';
+import { useVorlaeufig } from './hooks/vorlaeufigContext.js';
+import { gespeicherteHaken, sichereHaken } from './utils/behoerdenGaenge.js';
 import { PLZAutocomplete } from './PLZAutocomplete.jsx';
 import { ItemizedAmount } from './ItemizedAmount.jsx';
 import { GlossarText } from './GlossarBegriff.jsx';
@@ -154,6 +156,7 @@ export const weitereBereicheAnfang = (hatDaten, gespeichert) => hatDaten || gesp
 
 export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allData, onUpdate, onUpdateIn, onAddDocument, onNavigate, demoMode, simpleView, nextChapter, onNext, isDarkMode, anfangsOffen, chapters, onSelectChapter, lang, onEnterSandbox }) => {
   const vorlesen = useVorlesenContext();
+  const vorlaeufig = useVorlaeufig(); // Beispiel oder Probe: nichts in den echten Speicher
   const isMobile = useIsMobile();
   const [expandedSection, setExpandedSection] = useState('fields');
   // Nebenerwerb: offen, wenn beim ersten Zeigen schon etwas erfasst ist — danach hält das
@@ -227,7 +230,7 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
   const toggleSecondary = () => {
     const next = !showSecondary;
     setShowSecondary(next);
-    try { localStorage.setItem(storageKey, String(next)); } catch {}
+    try { if (!vorlaeufig) localStorage.setItem(storageKey, String(next)); } catch {}
   };
 
   // K64: ohne t kein roher Schlüssel mehr — Rückfall auf den I18n-Kontext, sonst
@@ -1191,12 +1194,12 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
     const jetzt = { key: chapter.key, anzahl: filledCount };
     try {
       if (ankunftZeigen(prevFilledRef.current, jetzt, !!localStorage.getItem(ankunftKey))) {
-        localStorage.setItem(ankunftKey, Date.now().toString());
+        if (!vorlaeufig) localStorage.setItem(ankunftKey, Date.now().toString());
         setShowAnkunft(true);
       }
     } catch {}
     prevFilledRef.current = jetzt;
-  }, [filledCount, ankunftKey, chapter.key]);
+  }, [filledCount, ankunftKey, chapter.key, vorlaeufig]);
   // Der Timer hängt am Zeigen selbst: ein zweites Feld innerhalb von 6 s löscht ihn nicht mehr
   // (vorher blieb der Satz dann stehen, Bugsuche B-13).
   useEffect(() => {
@@ -1207,10 +1210,11 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
   // Der Satz gehört zum Kapitel, in dem er erschien.
   useEffect(() => { setShowAnkunft(false); }, [chapter.key]);
 
-  const CHECKLIST_STORAGE_KEY = 'or5_behoerden_checklist';
-  const [checklistChecked, setChecklistChecked] = useState(() => {
-    try { return JSON.parse(localStorage.getItem(CHECKLIST_STORAGE_KEY)) || {}; } catch { return {}; }
-  });
+  // Haken der Behördengänge (utils/behoerdenGaenge.js). Das Kapitel bleibt eingehängt, wenn jemand die Probe auf
+  // derselben Seite verlässt: dann hier im Render neu lesen, sonst schriebe der nächste Haken die vorläufigen
+  // über die echten (wie der Befund vom 27.12.2026, speicherImBeispiel.test.js).
+  const [haken, setHaken] = useState(() => ({ vorlaeufig, liste: gespeicherteHaken(vorlaeufig) }));
+  if (haken.vorlaeufig !== vorlaeufig) setHaken({ vorlaeufig, liste: gespeicherteHaken(vorlaeufig) });
 
   const introText = tr('chapters.' + chapter.key + '.intro');
   const hasIntro = introText && introText !== 'chapters.' + chapter.key + '.intro';
@@ -2392,11 +2396,11 @@ export const ChapterViewComplete = ({ palette, t: tEingang, chapter, data, allDa
     chapter.key === 'behoerden' && React.createElement(React.Suspense, { key: 'behoerden-instrument', fallback: null },
       React.createElement(BehoerdenInstrument, {
         allData,
-        palette, t: tr, behoerden: data, onNavigate, lang, checked: checklistChecked, isDarkMode, angaben: angabenAmBild,
+        palette, t: tr, behoerden: data, onNavigate, lang, checked: haken.liste, isDarkMode, angaben: angabenAmBild,
         onToggle: (id, wert) => {
-          const next = { ...checklistChecked, [id]: wert };
-          setChecklistChecked(next);
-          try { localStorage.setItem(CHECKLIST_STORAGE_KEY, JSON.stringify(next)); } catch { /* privat: nur im Speicher */ }
+          const liste = { ...haken.liste, [id]: wert };
+          setHaken({ vorlaeufig, liste });
+          sichereHaken(liste, vorlaeufig);
         },
       })
     ),

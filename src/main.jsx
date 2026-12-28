@@ -16,6 +16,7 @@ import { useVorlesen } from './hooks/useVorlesen.js';
 import { VorlesenContext } from './hooks/vorlesenContext.js';
 import { VorlaeufigContext } from './hooks/vorlaeufigContext.js';
 import { vergissVorlaeufigeLebenszustaende } from './utils/lebenszustaendeSpeicher.js';
+import { vergissVorlaeufigeHaken } from './utils/behoerdenGaenge.js';
 import { migrateData } from './utils/dataMigration.js';
 import { speichereFallsOffen, beimVerlassenSpeichern, hoechstWarteRest, AUTOSAVE_RUHE_MS } from './utils/autoSave.js';
 import { gesamtVollstaendigkeit, naechsterSchritt } from './utils/vollstaendigkeit.js';
@@ -628,13 +629,14 @@ const AppInner = ({ demo }) => {
   // blieb der Schuldenmanager eingehängt, hielt die Beispiel-Listen und schrieb sie beim nächsten
   // Speichern über die ECHTEN Schulden, Betreibungen und Verlustscheine.
   const datenModus = demoMode && demoData ? 'beispiel' : sandboxActive ? 'probe' : 'echt';
-  // Wechsel des Datenstands: die vorläufige Auswahl der Lebenslagen gehört nur zu dem Besuch, in dem sie
-  // getroffen wurde. Hier im Render, nicht in einem Effekt: die Ansichten unten bauen im selben Durchgang
+  // Wechsel des Datenstands: die vorläufige Auswahl der Lebenslagen und die vorläufigen Haken der
+  // Behördengänge gehören nur zu dem Besuch, in dem sie gesetzt wurden. Hier im Render, nicht in einem Effekt: die Ansichten unten bauen im selben Durchgang
   // neu auf (key: datenModus) und sollen schon den geräumten Stand lesen (speicherImBeispiel.test.js).
   const letzterDatenModus = useRef(datenModus);
   if (letzterDatenModus.current !== datenModus) {
     letzterDatenModus.current = datenModus;
     vergissVorlaeufigeLebenszustaende();
+    vergissVorlaeufigeHaken();
   }
   // Für «Gespeichert»-Zeilen: in beiden Fällen bleibt nichts dauerhaft (GespeichertZeile).
   const vorlaeufig = demoMode || !!sandboxActive;
