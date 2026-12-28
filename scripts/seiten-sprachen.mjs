@@ -119,6 +119,9 @@ export const freigegebeneSprachen = () => SPRACHEN.filter((s) => s.freigegeben);
 
 export const RAHMEN = {
   de: {
+    // Erklärseiten mit drei Schichten (Mieten, 27.12.2026): Text am Aufklapper und Name der Wege-Leiste.
+    ausfuehrlich: 'Ausführlich lesen',
+    weiterVon: 'Weiter von:',
     krumeLabel: 'Sie sind hier',
     start: 'Start',
     faqTitel: 'Häufige Fragen',
@@ -193,6 +196,9 @@ export const RAHMEN = {
   },
 
   fr: {
+    // Erklärseiten mit drei Schichten (Mieten, 27.12.2026): Text am Aufklapper und Name der Wege-Leiste.
+    ausfuehrlich: 'Lire en détail',
+    weiterVon: 'Pour continuer depuis :',
     krumeLabel: 'Vous êtes ici',
     start: 'Accueil',
     faqTitel: 'Questions fréquentes',
@@ -246,6 +252,9 @@ export const RAHMEN = {
   },
 
   it: {
+    // Erklärseiten mit drei Schichten (Mieten, 27.12.2026): Text am Aufklapper und Name der Wege-Leiste.
+    ausfuehrlich: 'Leggere in dettaglio',
+    weiterVon: 'Per continuare da:',
     krumeLabel: 'Si trova qui',
     start: 'Inizio',
     faqTitel: 'Domande frequenti',
@@ -296,6 +305,9 @@ export const RAHMEN = {
   },
 
   en: {
+    // Erklärseiten mit drei Schichten (Mieten, 27.12.2026): Text am Aufklapper und Name der Wege-Leiste.
+    ausfuehrlich: 'Read in full',
+    weiterVon: 'Continue from:',
     krumeLabel: 'You are here',
     start: 'Home',
     faqTitel: 'Frequently asked questions',
@@ -345,6 +357,9 @@ export const RAHMEN = {
   },
 
   rm: {
+    // Erklärseiten mit drei Schichten (Mieten, 27.12.2026): Text am Aufklapper und Name der Wege-Leiste.
+    ausfuehrlich: 'Leger en detagl',
+    weiterVon: 'Per cuntinuar da:',
     krumeLabel: 'Vus essas qua',
     start: 'Entrada',
     faqTitel: 'Dumondas frequentas',

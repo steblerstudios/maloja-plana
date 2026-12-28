@@ -79,6 +79,8 @@ const WERKZEUG_IN_DER_APP = {
   stipendien: 'stipendien',
   // Aufenthalt (10.12.2026): der Ablauf «Aufenthaltsbewilligung verlängern», von dem die übrigen vier abzweigen.
   aufenthalt: 'bewilligung',
+  // Mieten (07.12.2026): der Rechner «Mietbeiträge»; die beiden Abläufe stehen als Knöpfe in den Teilen.
+  mieten: 'mietzins',
   'kantone-im-vergleich': 'praemien',
   // E-A (Wege durch Maloja, 07.11.2026): dieselben Daten wie Kantone im Vergleich, erste Karte ist die Prämie.
   // Politsystem bleibt bei der Startseite: kein Werkzeug rechnet Politik.
@@ -266,6 +268,7 @@ function hinweisOben(sprache) {
 // etwas zeigt. `wege` nennt Pfade; der Text ist die Brotkrume der Zielseite.
 function schichtAbschnitt(a, sprache) {
   const inhalt = inhaltFuer(sprache.code);
+  const R = RAHMEN[sprache.code];
   const rest = a.absaetze.filter((_, i) => i !== a.kurzAbsatz).map((p) => `          <p>${p}</p>`).join('\n');
   // Ein Weg ist ein Pfad oder { pfad, anker, text }, wenn er zu einer bestimmten Karte führt.
   const wege = (a.wege || []).map((w) => {
@@ -273,7 +276,11 @@ function schichtAbschnitt(a, sprache) {
     const z = inhalt.seiten.find((s) => s.pfad === p) || HINTERGRUND.find((h) => h.pfad === p);
     if (!z) throw new Error(`Weg zu unbekannter Seite ${p}`);
     return `<a class="weg" href="${pfadIntern(z.pfad, sprache)}${w.anker ? `#${w.anker}` : ''}"><span aria-hidden="true">→</span> ${esc(w.text || z.brotkrume)}</a>`;
-  }).join('');
+  }).join('') +
+  // Knöpfe in die App an einem Teil (Mieten, Entscheid Stebler Studios 06.12.2026): [Ansicht, Text]. Gleiche
+  // Adresse wie «Beispiel ansehen» — ohne Code das Beispiel, mit Code die eigene App (seiten-ziele.mjs).
+  (a.app || []).map(([view, text]) =>
+    `<a class="weg" href="${esc(appBeispiel(view))}"><span aria-hidden="true">→</span> ${esc(text)}</a>`).join('');
   // Verweise (Karten zu den Themen) sind selbst das Bild, wenn kein eigenes da ist.
   const karten = !a.bild && a.verweise ? `<ul class="weiter">\n${a.verweise.map((p) => {
     const z = inhalt.seiten.find((s) => s.pfad === p);
@@ -285,10 +292,10 @@ function schichtAbschnitt(a, sprache) {
   const bildHtml = bild ? `\n        <div class="schicht-bild">${bild}</div>` : '';
   return `        <h2${a.id ? ` id="${a.id}"` : ''}>${esc(a.titel)}</h2>${karten ? kurz + bildHtml : bildHtml + kurz}${rest ? `
         <details class="schicht-mehr">
-          <summary>Ausführlich lesen</summary>
+          <summary>${esc(R.ausfuehrlich)}</summary>
 ${rest}
         </details>` : ''}${wege ? `
-        <nav class="wege" aria-label="Weiter von: ${esc(a.titel)}">${wege}</nav>` : ''}`;
+        <nav class="wege" aria-label="${esc(R.weiterVon)} ${esc(a.titel)}">${wege}</nav>` : ''}`;
 }
 
 function seiteBauen(seite, sprache) {
@@ -310,8 +317,10 @@ function seiteBauen(seite, sprache) {
   // Feste Zahlen aus einem Konkordat (`zahlen`, /stipendien/, 10.12.2026): nur im deutschen Original,
   // die Übersetzungen haben das Feld nicht und behalten den allgemeinen Hinweis.
   const zahlen = seite.zahlen;
-  const kurzhinweis = betraege ? R.kurzhinweisBetraege : saetze ? R.kurzhinweisSaetze : zahlen ? R.kurzhinweisZahlen : (bund || mitBetraegen) ? R.kurzhinweisBund : R.kurzhinweis;
-  const vorbehalt = betraege ? R.vorbehaltBetraege : saetze ? R.vorbehaltSaetze : zahlen ? R.vorbehaltZahlen : (bund || mitBetraegen) ? R.vorbehaltBund : R.vorbehalt;
+  // Eine Seite kann eigene Hinweise tragen (Mieten, Rechtsprüfung 06.12.2026: Privatrecht, keine «Verfügung»,
+  // strenge Fristen). Dann gelten ihre, in jeder Sprache aus dem Eintrag dieser Sprache.
+  const kurzhinweis = seite.kurzhinweis ? seite.kurzhinweis : betraege ? R.kurzhinweisBetraege : saetze ? R.kurzhinweisSaetze : zahlen ? R.kurzhinweisZahlen : (bund || mitBetraegen) ? R.kurzhinweisBund : R.kurzhinweis;
+  const vorbehalt = seite.vorbehalt ? seite.vorbehalt : betraege ? R.vorbehaltBetraege : saetze ? R.vorbehaltSaetze : zahlen ? R.vorbehaltZahlen : (bund || mitBetraegen) ? R.vorbehaltBund : R.vorbehalt;
   // Seiten-Datum vor dem gemeinsamen; ohne Freigabe der Sprache gar keins.
   const geprueft = pruefdatum(seite, sprache);
   const andere = inhalt.seiten.filter((s) => s.pfad !== seite.pfad);

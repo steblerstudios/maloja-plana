@@ -45,7 +45,9 @@ export const APP_KARTEN = ['praemie', 'lastNachIpv', 'steuer', 'miete', 'alq', '
   'stipendien', 'ausbildungszulage',
   // 10.12.2026 (Konzept Aufenthalt G4b, «Ja, diese zwei»): Abläufe «Neu in der Schweiz» und «Einbürgerung».
   // Niederlassung C und Ausweis F bewusst nur im Atlas: neben der eigenen Lage läsen sie sich wie eine Prognose.
-  'auslaender', 'einbuergerung'];
+  'auslaender', 'einbuergerung',
+  // 07.12.2026 (Erklärseite Mieten, Entscheid Stebler Studios 06.12.2026): Leerwohnungsziffer im Ablauf «Wohnung gekündigt».
+  'leer'];
 // Zu welcher Karte die App eine zweite Zahl daneben stellt (Stebler Studios 09.11.2026, «beides?»): bei der Last nach
 // Verbilligung auch die Last davor. Nur als Zahl, nicht als zweite Karte: Der Atlas teilt jede Karte in eigene
 // Viertel; zwei Karten hätten zwei Farbskalen, und ein Kanton könnte vorher und nachher gleich aussehen.

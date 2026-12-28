@@ -48,6 +48,10 @@ export const ERKLAERSEITE = {
   kvg: '/krank-oder-verunfallt/',
   // 10.12.2026: Werkzeug Stipendien → Erklärseite /stipendien/ (docs/entscheide/erklaerseite-stipendien-2026-12.md).
   stipendien: '/stipendien/',
+  // Mieten (07.12.2026): der Rechner und die beiden Abläufe führen auf dieselbe Seite.
+  mietzins: '/mieten/',
+  wohnunggekuendigt: '/mieten/',
+  mietesteigt: '/mieten/',
 };
 
 // Ergänzung A (Wege durch Maloja, Entscheid Stebler Studios 07.11.2026): aus dem Werkzeug zur passenden Karte
@@ -117,9 +121,9 @@ export const ZUM_VERSTEHEN = {
   },
   // Wohnen: Miete und Leerwohnungen stehen seit 20.11.2026 als Bilder im Kapitel (Dreier-Set, bereiche/wohnen/zuhause.jsx).
   // 08.12.2026 (Entscheid Stebler Studios, Konzept Umziehen Frage 4): trotzdem auch unten als Link, damit die
-  // Leerwohnungsziffer einen Weg aus der App hat. Dazu die Erklärseite; «Mieten» kommt aus der eigenen Sitzung dazu.
+  // Leerwohnungsziffer einen Weg aus der App hat. Dazu die Erklärseiten Mieten und Umziehen.
   wohnen: {
-    seiten: [['/umziehen/', 'Umziehen']],
+    seiten: [['/mieten/', 'Mieten'], ['/umziehen/', 'Umziehen']],
     karten: [[ATLAS + 'miete', 'Miete 3 Zimmer'], [ATLAS + 'leer', 'Leerwohnungsziffer']],
   },
   finanzen: {
@@ -295,7 +299,7 @@ const Aufklapper = ({ palette, t, titel, teil, laden, props }) => {
 // («Kind»: Kinderzulage, Kita-Abzug; «Trennung»: Alimente). Ein Ablauf kann so mehrere Karten zeigen.
 // Kartennamen für den Titel des Aufklappers, wenn ein Ablauf mehrere Karten zeigt (a11y-Prüfung 16.11.2026:
 // zweimal «Ihr Kanton auf der Karte» war für Vorlese-Programme nicht zu unterscheiden). Deutsch wie im Atlas.
-export const KARTEN_NAME = { kinderzulage: 'Kinderzulage', kita: 'Abzug für Kinderbetreuung', alimente: 'Alimentenbevorschussung', ausbildungszulage: 'Ausbildungszulage',
+export const KARTEN_NAME = { kinderzulage: 'Kinderzulage', kita: 'Abzug für Kinderbetreuung', alimente: 'Alimentenbevorschussung', leer: 'Leerwohnungsziffer', ausbildungszulage: 'Ausbildungszulage',
   // Behörden (10.12.2026): Abläufe «Neu in der Schweiz» und «Einbürgerung».
   auslaender: 'Ausländische Wohnbevölkerung', einbuergerung: 'Einbürgerungen' };
 

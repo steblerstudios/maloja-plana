@@ -1368,6 +1368,7 @@ ${GERAETE.map((g, i) => `            <label for="g${i + 1}" style="--x:${g.x}; -
             <li><a href="/drei-saeulen/">Die drei Säulen</a></li>
             <li><a href="/krank-oder-verunfallt/">Krank oder verunfallt</a></li>
             <li><a href="/aufenthalt/">Aufenthalt in der Schweiz</a></li>
+            <li><a href="/mieten/">Mieten</a></li>
           </ul>
         </nav>
         <nav aria-labelledby="f-recht">
