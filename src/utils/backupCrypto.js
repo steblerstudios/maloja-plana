@@ -212,14 +212,9 @@ export function detectBackupType(arrayBuffer) {
   return 'unknown';
 }
 
-// K61: der Schnappschuss liegt in ./prerestore.js, damit auch die Auto-Sicherung
-// ihn nutzt, ohne den Krypto-Code zu laden.
-export { createPreRestoreSnapshot } from './prerestore.js';
-import { createPreRestoreSnapshot } from './prerestore.js';
-
 /**
  * Restore from a validated backup object.
- * MUST call createPreRestoreSnapshot() before this.
+ * Der Rückweg entsteht vorher in autoBackup.js (ersetzeMitRueckweg).
  * Returns { success, restored: string[], error }
  */
 export async function applyBackup(backup) {
@@ -227,7 +222,7 @@ export async function applyBackup(backup) {
   // Schreiben am Speicher, waren die Angaben ersetzt, die Dokumente alt, und die Meldung sagte
   // nur «fehlgeschlagen». Jetzt: (1) zuerst die Dateien nach IndexedDB — dort wird der Speicher
   // am ehesten knapp; (2) dann alle Listen; scheitert eines, werden die in diesem Lauf
-  // geschriebenen Schlüssel auf ihren alten Wert zurückgesetzt (wie createPreRestoreSnapshot).
+  // geschriebenen Schlüssel auf ihren alten Wert zurückgesetzt (Zurückrollen).
   // Schon geschriebene Dateien bleiben in IndexedDB liegen: ohne Eintrag in or5_docs zeigt sie
   // niemand an, und eine gleiche id gehört zum selben Dokument.
   const docs = backup.docs === undefined ? undefined : (Array.isArray(backup.docs) ? backup.docs : []);
@@ -277,9 +272,8 @@ export async function applyBackup(backup) {
 }
 
 /**
- * Validierung als Barriere, dann Snapshot, dann Schreiben — in DIESER Reihenfolge.
- * Schlägt validateBackupPayload fehl, wird nichts angefasst: kein Snapshot,
- * kein applyBackup. Die UI prüft zusätzlich vor dem Bestätigungs-Dialog,
+ * Validierung als Barriere, dann Schreiben. Schlägt validateBackupPayload fehl, wird nichts
+ * angefasst. Nie direkt aus der Oberfläche aufrufen: den Rückweg legt autoBackup.js an. Die UI prüft zusätzlich vor dem Bestätigungs-Dialog,
  * damit niemand einen aussichtslosen Restore bestätigen muss; die Barriere
  * hier gilt aber unabhängig vom Aufrufer.
  * Returns { success, blocked, errors, restored, error }
@@ -288,13 +282,6 @@ export async function restoreBackup(backup) {
   const validation = validateBackupPayload(backup);
   if (!validation.valid) {
     return { success: false, blocked: true, errors: validation.errors, restored: [], error: null };
-  }
-  // Scheitert der Schnappschuss (z. B. Speicher voll), wird nichts überschrieben —
-  // ohne Schnappschuss kein Wiederherstellen (R4, Predeploy-Gate 16.09.2026).
-  try {
-    createPreRestoreSnapshot();
-  } catch (e) {
-    return { success: false, blocked: false, errors: [], restored: [], error: (e && e.message) || String(e) };
   }
   const result = await applyBackup(backup);
   // Gelungen: bis zum Neuladen schreibt das Auto-Save den alten Stand nicht mehr zurück

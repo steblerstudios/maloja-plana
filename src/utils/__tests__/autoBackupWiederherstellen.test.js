@@ -140,12 +140,12 @@ describe('createBackup — Erfolg erst, wenn die Transaktion festgeschrieben ist
 });
 
 describe('restoreBackup (Auto-Sicherung) — derselbe geprüfte Weg wie der Datei-Import', () => {
-  it('stellt wieder her: Angaben, Datei nach IndexedDB, nur Metadaten in or5_docs, Schnappschuss davor', async () => {
+  it('stellt wieder her: Angaben, Datei nach IndexedDB, nur Metadaten in or5_docs, keine Kopie in localStorage', async () => {
     backupDb.snapshots.set('backup_1', schnappschuss());
     const r = await restoreBackup('backup_1');
     expect(r.success).toBe(true);
     expect(JSON.parse(localStorage.getItem('or5_data'))).toEqual(NACHHER);
-    expect(JSON.parse(localStorage.getItem('or5_data_prerestore'))).toEqual(VORHER);
+    expect([...map.keys()].filter((k) => k.includes('prerestore'))).toEqual([]);
     expect(idbMap.get('d1')).toEqual({ file: 'data:application/pdf;base64,AAAA' });
     expect(JSON.parse(localStorage.getItem('or5_docs'))[0].data).toBeUndefined();
   });

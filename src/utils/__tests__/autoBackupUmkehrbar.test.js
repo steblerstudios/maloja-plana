@@ -1,5 +1,5 @@
 // Zurückholen ist umkehrbar (28.12.2026). Bis dahin ersetzte eine alte Sicherung neuere Eingaben
-// ohne Rückweg in der App: die Kopie or5_*_prerestore liest keine Stelle zurück.
+// ohne Rückweg in der App: die damalige Kopie or5_*_prerestore las keine Stelle zurück.
 // Jetzt kommt der jetzige Stand samt Dokumenten vorher als eigener Eintrag in die Liste;
 // gelingt das nicht, wird nichts ersetzt. Beim Aufräumen auf fünf bleibt die gewählte Sicherung.
 import { describe, it, expect, beforeEach, vi } from 'vitest';

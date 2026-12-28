@@ -1,46 +1,19 @@
-// Schnappschuss vor dem Wiederherstellen (K61). Genutzt von backupCrypto.js
-// (Datei-Sicherung) und autoBackup.js (automatische Sicherung).
+// Bis 28.12.2026 legte jede Wiederherstellung Kopien or5_*_prerestore in localStorage an. Keine Stelle
+// der App las sie zurück; seither steht der bisherige Stand in der Liste «Automatische Sicherungen»
+// (autoBackup.js, ersetzeMitRueckweg). Hier werden nur noch die alten Reste auf den Geräten entfernt.
+
+const RESTE = ['or5_data', 'or5_docs', 'or5_reminders', 'or5_contacts', 'or5_merkliste'].map((k) => k + '_prerestore');
+const DATUM = 'or5_prerestore_date';
+const SCHONFRIST_MS = 30 * 24 * 60 * 60 * 1000;
 
 /**
- * Create a pre-restore snapshot of current data.
- * Stored in localStorage as or5_data_prerestore, or5_docs_prerestore, or5_reminders_prerestore.
+ * Alte Kopien entfernen. Jünger als 30 Tage bleiben sie noch liegen: für einen Import von vor dem
+ * Update sind sie der einzige Rest des damaligen Stands. Ohne lesbares Datum gelten sie als alt.
  */
-export function createPreRestoreSnapshot() {
-  // K61: erst alles lesen, dann alles schreiben. Scheitert ein Schreiben
-  // (z. B. QuotaExceededError), werden die in DIESEM Lauf geschriebenen
-  // Schlüssel auf ihren vorherigen Wert zurückgesetzt (bzw. entfernt) und der
-  // Fehler weitergeworfen — kein Schnappschuss aus zwei Ständen.
-  const snapshot = {};
-  const writes = [];
-  for (const key of ['or5_data', 'or5_docs', 'or5_reminders', 'or5_contacts', 'or5_merkliste']) {
-    const val = localStorage.getItem(key);
-    if (val) {
-      writes.push([key + '_prerestore', val]);
-      snapshot[key] = true;
-    } else {
-      // Leer → eine ältere Kopie aus einem früheren Lauf entfernen, sonst stünde
-      // sie neben den neuen (Vorab-Prüfung 0.1.32, sechs Prüfer).
-      writes.push([key + '_prerestore', null]);
-    }
-  }
-  writes.push(['or5_prerestore_date', new Date().toISOString()]);
-  const before = writes.map(([k]) => [k, localStorage.getItem(k)]);
-  let done = 0;
+export function raeumeAlteKopienAuf(jetzt = Date.now()) {
   try {
-    for (const [k, v] of writes) {
-      if (v === null) localStorage.removeItem(k);
-      else localStorage.setItem(k, v);
-      done++;
-    }
-  } catch (e) {
-    // Auch der gescheiterte Schlüssel wird zurückgesetzt (Teil-Schreiben möglich).
-    for (const [k, prev] of before.slice(0, done + 1)) {
-      try {
-        if (prev === null) localStorage.removeItem(k);
-        else localStorage.setItem(k, prev);
-      } catch { /* bestmöglich */ }
-    }
-    throw e;
-  }
-  return snapshot;
+    const alter = jetzt - Date.parse(localStorage.getItem(DATUM) || '');
+    if (alter < SCHONFRIST_MS) return;
+    for (const k of [...RESTE, DATUM]) localStorage.removeItem(k);
+  } catch { /* Speicher gesperrt: beim nächsten Start wieder */ }
 }

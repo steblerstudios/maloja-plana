@@ -16,7 +16,7 @@ How data moves through Maloja Plana. All flows are local — no data leaves the 
 | localStorage | string | `or5_last_backup` | Last auto-backup timestamp (`autoBackup.js`) |
 | localStorage | string | `or5_lastBackup` | Last downloaded backup file (`ZipExport.jsx`; shown on dashboard and in settings) |
 | localStorage | JSON | `or5_data_premigration` | Safety snapshot before data migration |
-| localStorage | JSON | `or5_data_prerestore` | Safety snapshot before backup restore |
+| localStorage | JSON | `or5_data_prerestore` | Legacy only (no longer written since 28.12.2026); leftovers are removed at start once 30 days old |
 | IndexedDB | binary/JSON | `maloja-plana-documents` (formerly `ordnung-ruhe-documents`) | Uploaded document files |
 | IndexedDB | JSON | `maloja-plana-backups` (formerly `ordnung-ruhe-backups`) | Rolling auto-backup snapshots (max 5, at most one per 12 h, unencrypted — see `backup-strategy.md`) |
 
@@ -64,9 +64,8 @@ How data moves through Maloja Plana. All flows are local — no data leaves the 
 4. `validateBackupPayload()` checks structure, reports warnings
 5. In-page confirmation before any data is written
 6. `importiereSicherung()` adds the current state, documents included, to the automatic backups (IndexedDB `maloja-plana-backups`); if that fails, nothing is replaced
-7. `createPreRestoreSnapshot()` saves current data to `*_prerestore` keys
-8. `applyBackup()` writes restored data to localStorage and document files to IndexedDB
-9. Page reloads to clean state
+7. `applyBackup()` writes restored data to localStorage and document files to IndexedDB
+8. Page reloads to clean state
 
 ## Network Calls
 

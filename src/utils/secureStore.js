@@ -174,7 +174,7 @@ async function writeStoresDehydrated(bundle) {
 }
 
 // Entfernt ALLE Klartext-Spuren: die Tresor-Stores, die zugehörigen Doc-Blobs in
-// IndexedDB und die or5_*_prerestore-Klartext-Kopien (aus createPreRestoreSnapshot)
+// IndexedDB und die or5_*_prerestore-Klartext-Kopien (Altbestand, siehe prerestore.js)
 // — sonst überlebte ein vollständiger unverschlüsselter Datensatz neben dem
 // Chiffrat (🔴 Vorbedingung 2). `hydratedDocs` sind die schon hydrierten Docs,
 // deren Blobs wir gezielt aus idb löschen.

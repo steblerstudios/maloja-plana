@@ -10,7 +10,8 @@ import { idb } from './storage.js';
 import { JETZT_SPEICHERN } from './autoSave.js';
 import { openIDB, openIDBWithStore } from './idbUtils.js';
 // Wiederherstellen läuft über backupCrypto.restoreBackup (nachgeladen in ersetzeMitRueckweg unten):
-// dort Prüfung, Schnappschuss vor dem Wiederherstellen (prerestore.js) und Schreibsperre.
+// dort Prüfung, ganz-oder-gar-nicht-Schreiben und Schreibsperre.
+import { raeumeAlteKopienAuf } from './prerestore.js';
 
 const BACKUP_DB_NAME = 'maloja-plana-backups';
 const OLD_BACKUP_DB_NAME = 'ordnung-ruhe-backups';
@@ -169,6 +170,7 @@ function shouldBackup() {
  * Returns { success, id, error }
  */
 export async function createBackup() {
+  raeumeAlteKopienAuf(); // läuft bei jedem Start, im Beispiel nicht (main.jsx)
   if (!shouldBackup()) {
     return { success: false, id: null, error: 'too_soon' };
   }
@@ -373,7 +375,7 @@ export async function importiereSicherung(sicherung) {
  * schrieb diese Funktion die Schlüssel einzeln, ohne validateBackupPayload, ohne
  * Rückrollen, und legte bei einem Fehler die Dokumente samt Inhalt in localStorage.
  * Jetzt: Schnappschuss lesen → in die Sicherungsform bringen → backupCrypto.restoreBackup
- * (Prüfung, Schnappschuss vor dem Wiederherstellen, ganz oder gar nicht, Schreibsperre).
+ * (Prüfung, ganz oder gar nicht, Schreibsperre).
  * Nachgeladen, damit der Krypto-Code nicht mit der Auto-Sicherung startet.
  *
  * IMPORTANT: This overwrites current or5_data and or5_docs.
