@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { einnahmenErfasst } from './utils/unterstuetzungseinheit.js';
 import { text, weight, leading, space, radius, ease, duration } from './config/tokens.js';
 import { getCantonName, getHouseholdInfo, calculateSozialhilfe, ladeIPVModelle } from './config/cantonalData.js';
-import { wegeAusProbe, ipvAnzeige, sozialhilfeAnzeige } from './data/anspruchWege.js';
+import { wegeAusProbe, ipvAnzeige, sozialhilfeAnzeige, textOhneWeg } from './data/anspruchWege.js';
 import { uebergabeAusProbe } from './data/schnellcheckUebergabe.js';
 import { ANSPRUCH_GRUPPEN } from './data/anspruchLandkarte.js';
 import { useEinkommen, EinkommenFeld, istKnapp } from './components/EinkommenFeld.jsx';
@@ -336,9 +336,10 @@ const Lebenssituationen = ({ palette, t, data, onNavigate }) => {
   // Der Ergebnis-Satz: «Mit diesen Angaben zeigt sich …» — nur positive Wege, nie ein Verdikt.
   // Sozialhilfe ohne Betrag sagt den Grund, wie der Schnellcheck (Fachprüfung d18ef9f6).
   const labels = w.wege.map((x) => wegLabel[x.key] + (x.key === 'soz' && x.qualitative ? ' (' + t(x.renteFehlt ? 'sozialhilfe.renteNichtErfasst' : 'sozialhilfe.einkommenNichtErfasst') + ')' : ''));
+  const ohneWeg = erfasst && canton && labels.length === 0 && ipvA.art !== 'laden' ? textOhneWeg(probe, t) : null;
   const satz = !erfasst ? t('schnellcheck.enterIncome')
     : !canton ? t('schnellcheck.noResultNoCanton')
-    : labels.length === 0 ? t('wasStehtMirZu.ergebnisKeiner')
+    : labels.length === 0 ? ohneWeg?.text // «Laden» steht schon in der Ablesung
     : labels.length === 1 ? t('wasStehtMirZu.ergebnisEiner', { weg: labels[0] })
     : t('wasStehtMirZu.ergebnisMehrere', { wege: labels.join(', ') });
 
@@ -372,12 +373,17 @@ const Lebenssituationen = ({ palette, t, data, onNavigate }) => {
       knappSoz && h('div', { style: { fontSize: text.xs, color: palette.skyDeep, marginTop: space.xs + 'px' } }, t('einkommensfeld.knapp')),
       // Gruppe A L2: IPV ruht für F/N/S, solange Sozialhilfe bezogen wird (AsylG Art. 82a Abs. 7) — wie im Schnellcheck.
       ipvTeil && hatAusweisFNS(data) && h('p', { style: s.fuss, 'data-hinweis': 'ipv-ruht' }, t('ipv.ruhtMitSozialhilfe')),
-      h('p', { style: s.satz }, satz),
+      satz && h('p', { style: s.satz }, satz),
       // Gruppe A L1: Sozialhilfe als Weg — ohne Schweizer Pass mit dem Hinweis auf die Bewilligung.
       w.wege.some((x) => x.key === 'soz') && sozHinweisSchluessel(data) && h('p', { style: s.fuss, 'data-hinweis': 'soz-bewilligung' }, t(sozHinweisSchluessel(data))),
       // Restprämienübernahme ZH (18.11.2026): der Weg ohne Sozialhilfe und ohne Meldung ans Migrationsamt.
       w.wege.some((x) => x.key === 'soz') && h(ZhRestpraemie, { palette, t, canton, data }),
       w.ipvSubsumed && w.ipvAmount > 0 && h('p', { style: s.fuss }, t('schnellcheck.ipvSubsumed', { amount: fmt(w.ipvAmount) }))),
+    // Es fehlen Angaben: der Rechner fragt sie ab, das eingetippte Netto geht mit (B-1/E22).
+    ohneWeg?.ergaenzen && h('button', {
+      type: 'button', className: 'mp-link', 'data-weg': 'angaben-ergaenzen', style: { ...s.link, marginTop: space.xs + 'px' },
+      onClick: () => onNavigate && onNavigate('premium', undefined, uebergabe),
+    }, t('wasStehtMirZu.angabenErgaenzen') + ' ›'),
     // Wege zu den Rechnern — ausserhalb der Live-Region, damit sie nicht bei jeder Eingabe vorgelesen werden.
     w.wege.length > 0 && erfasst && canton && h('div', { style: { marginTop: space.xs + 'px' } },
       w.wege.map((x) => h('button', {

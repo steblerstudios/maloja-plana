@@ -119,7 +119,10 @@ describe('Beispiel Maria: dieselben Ergebnisse wie das Kapitel Finanzen', () => 
 });
 
 describe('Aufbau der Seite (Fassung-5-Form)', () => {
-  const html = zeichne(DEMO_DATA);
+  // Erst in beforeAll zeichnen: im describe-Rumpf liefe es schon beim Einlesen der Datei, stiesse das Laden der
+  // Kantonsmodelle an und überholte in der CI den Block «vor dem Laden» (rot am 28.12.2026).
+  let html;
+  beforeAll(() => { html = zeichne(DEMO_DATA); });
 
   it('Reihenfolge: Mit Ihren Angaben → Nach Ihrer Lebenslage → Weitere Wege → Schritt für Schritt → Hinweise', () => {
     const stellen = [

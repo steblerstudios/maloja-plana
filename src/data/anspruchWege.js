@@ -7,6 +7,7 @@ import { calculateIPV, calculateSozialhilfe, checkELEligibility } from '../confi
 import { pegelState, sozialhilfePegelState } from './pegel.js';
 import { ipvAbzug, IPV_ABZUG_GRUND } from './ipvAbzug.js';
 import { einnahmenErfasst } from '../utils/unterstuetzungseinheit.js';
+import { geburtsjahr } from '../config/kantonsModell.js';
 import { kompassBearing } from './leistungsKompass.js';
 
 // Die möglichen Wege aus einem Satz Angaben (`probe`: Profil mit den hier angepassten Zahlen).
@@ -86,6 +87,47 @@ export function ipvAnzeige(probe) {
   const pegel = pegelState(probe);
   const passt = ipv.eligible ? (pegel.mode === 'clear' || pegel.mode === 'edge') : pegel.mode === 'over';
   return passt ? { art: 'pegel', ipv, pegel, fristVorbei } : { art: 'ohneGlas', ipv, fristVorbei };
+}
+
+// Der Satz, wenn kein Weg herauskommt. «Kein klarer Geld-Anspruch» darf nur stehen, wenn die IPV gerechnet
+// ist. Bis 28.12.2026 stand er auch da, wenn nur Angaben fehlten: BS, eine Person, 2'600 netto — mit
+// Geburtsdatum und Prämie sind dort 237 im Monat möglich.
+// Die Kantonsmodelle melden immer nur die ERSTE Lücke. Damit alle auf einmal dastehen, wird eine gemeldete
+// Lücke mit einem angenommenen Wert gefüllt und nochmals gefragt. Der angenommene Wert dient nur dazu, die
+// nächste Lücke zu finden; ein Betrag daraus verlässt diese Funktion nie.
+// Grenze: für eine fehlende PLZ wird nichts angenommen. Eine Prämie, die erst danach gefragt wird (z. B. ZH, BE),
+// steht darum erst da, wenn die PLZ erfasst ist.
+//   → { key, felder? }, felder: 'geburtsdatum' | 'praemie' | 'plz'
+export function satzOhneWeg(probe) {
+  const keiner = { key: 'wasStehtMirZu.ergebnisKeiner' };
+  try {
+    const art = ipvAnzeige(probe).art;
+    if (art === 'laden') return { key: 'common.loading' };
+    if (art !== 'offen') return keiner;
+    const felder = [];
+    let p = probe;
+    for (let i = 0; i < 3; i += 1) {
+      const { offen } = calculateIPV(p);
+      if (offen === 'alter' && !geburtsjahr(p.basis)) {
+        felder.push('geburtsdatum');
+        p = { ...p, basis: { ...p.basis, dateOfBirth: (new Date().getFullYear() - 40) + '-01-01' } };
+      } else if (offen === 'praemie' && !felder.includes('praemie')) {
+        felder.push('praemie');
+        p = { ...p, versicherungen: { ...p.versicherungen, kkPremium: 400 } };
+      } else {
+        if (offen === 'region' && !/^\d{4}$/.test(String(p.wohnen?.postalCode || '').trim())) felder.push('plz');
+        break;
+      }
+    }
+    return felder.length ? { key: 'wasStehtMirZu.ergebnisAngabenFehlen', felder } : { key: 'wasStehtMirZu.ergebnisOffen' };
+  } catch { return keiner; }
+}
+
+// Derselbe Satz als Text, für beide Orte (Lebenssituationen.jsx, Schnellcheck.jsx). `ergaenzen`: es fehlen Angaben,
+// die der Prämien-Rechner abfragt — dann steht darunter der Link dorthin.
+export function textOhneWeg(probe, t) {
+  const { key, felder = [] } = satzOhneWeg(probe);
+  return { text: t(key, { angaben: felder.map((f) => t('wasStehtMirZu.angabe.' + f)).join(', ') }), ergaenzen: felder.length > 0 };
 }
 
 // Sozialhilfe-Pegel: braucht Kanton, Einkommen und Miete, sonst wäre der Bedarf unvollständig.
