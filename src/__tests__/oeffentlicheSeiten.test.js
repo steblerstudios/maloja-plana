@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { SEITEN, SONDERSEITEN, QUELLEN, BASIS, GEPRUEFT } from '../../scripts/seiten-inhalt.mjs';
+import { SEITEN, SONDERSEITEN, QUELLEN, BASIS, GEPRUEFT, pruefdatum } from '../../scripts/seiten-inhalt.mjs';
 import { SPRACHEN } from '../../scripts/seiten-sprachen.mjs';
 import { HINTERGRUND } from '../../scripts/seiten/hintergrund.mjs';
 import { KANTONSSEITEN } from '../../scripts/seiten/praemienverbilligung-kantone.mjs';
@@ -92,8 +92,9 @@ describe('Öffentliche Erklärseiten', () => {
       // September 2026»). Es kam auf Empfehlung der Rechtsprüfung dazu, weil die
       // Seiten Recht erklären, das jährlich ändert. Die Ausnahme ist der exakte
       // String, nicht ein aufgeweichtes Muster — sonst wäre die Regel offen für
-      // jede Jahreszahl.
-      const ausnahme = `Inhaltlich geprüft: ${GEPRUEFT}.`;
+      // jede Jahreszahl. Seit 08.12.2026 kann eine Seite ein eigenes Datum
+      // tragen (`geprueft` am Eintrag); dann gilt genau dieses als Ausnahme.
+      const ausnahme = `Inhaltlich geprüft: ${pruefdatum(seite, { geprueft: GEPRUEFT })}.`;
       expect(text, 'Prüfdatum fehlt — dann darf auch die Ausnahme nicht gelten')
         .toContain(ausnahme);
       let zuPruefen = text.split(ausnahme).join(' ');
