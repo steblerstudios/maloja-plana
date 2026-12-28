@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { ErklaerseiteLink, ERKLAERSEITE, KANTONSKARTE, ZUM_VERSTEHEN, ZumVerstehen, MEHR_DAZU, MehrDazu } from '../components/ErklaerseiteLink.jsx';
+import { ErklaerseiteLink, ERKLAERSEITE, KANTONSKARTE, ZUM_VERSTEHEN, ZumVerstehen, MEHR_DAZU, MehrDazu, KARTEN_NAME } from '../components/ErklaerseiteLink.jsx';
 import { createT } from '../i18n/index.js';
 import de from '../i18n/de.js';
 import fr from '../i18n/fr.js';
@@ -20,14 +20,17 @@ const quelle = (datei) => fs.readFileSync(path.resolve(__dirname, '..', datei), 
 const t = createT({ de }, 'de', 'sie');
 
 describe('Werkzeuge verlinken ihre Erklärseite', () => {
-  it('sieben Werkzeuge, je eine Erklärseite, die es gibt', () => {
-    expect(ERKLAERSEITE).toEqual({ sozialhilfe: '/sozialhilfe/', tax: '/steuern/', premium: '/praemienverbilligung/', praemien: '/krankenkasse/', ergaenzungsleistungen: '/ergaenzungsleistungen/', alv: '/arbeitslosigkeit/', pensionierung: '/ahv-pensionierung/' });
+  it('zehn Werkzeuge und Abläufe, je eine Erklärseite, die es gibt', () => {
+    expect(ERKLAERSEITE).toEqual({ sozialhilfe: '/sozialhilfe/', tax: '/steuern/', premium: '/praemienverbilligung/', praemien: '/krankenkasse/', ergaenzungsleistungen: '/ergaenzungsleistungen/', alv: '/arbeitslosigkeit/', pensionierung: '/ahv-pensionierung/',
+      // Mieten (07.12.2026): Rechner und beide Abläufe auf dieselbe Seite.
+      mietzins: '/mieten/', wohnunggekuendigt: '/mieten/', mietesteigt: '/mieten/' });
     for (const pfad of Object.values(ERKLAERSEITE)) {
       expect(fs.existsSync(path.resolve(process.cwd(), 'public', pfad.slice(1), 'index.html')), pfad).toBe(true);
     }
   });
 
-  it.each([['SozialhilfeView.jsx', 'sozialhilfe'], ['TaxCalculator.jsx', 'tax'], ['PremiumSubsidy.jsx', 'premium'], ['PraemienOrientierung.jsx', 'praemien'], ['Ergaenzungsleistungen.jsx', 'ergaenzungsleistungen'], ['AlvRechner.jsx', 'alv'], ['Pensionierung.jsx', 'pensionierung']])(
+  it.each([['SozialhilfeView.jsx', 'sozialhilfe'], ['TaxCalculator.jsx', 'tax'], ['PremiumSubsidy.jsx', 'premium'], ['PraemienOrientierung.jsx', 'praemien'], ['Ergaenzungsleistungen.jsx', 'ergaenzungsleistungen'], ['AlvRechner.jsx', 'alv'], ['Pensionierung.jsx', 'pensionierung'],
+    ['MietzinsOrientierung.jsx', 'mietzins'], ['WohnungGekuendigt.jsx', 'wohnunggekuendigt'], ['MieteSteigt.jsx', 'mietesteigt']])(
     '%s zeigt den Link', (datei, view) => {
       expect(quelle(datei)).toContain(`ErklaerseiteLink, { palette, t, view: '${view}' }`);
     });
@@ -98,8 +101,8 @@ describe('Werkzeuge verlinken ihre Erklärseite', () => {
       const alle = Object.values(ZUM_VERSTEHEN);
       for (const [href] of alle.flatMap((z) => z.seiten)) expect(fs.existsSync(path.resolve(process.cwd(), 'public', href.slice(1), 'index.html')), href).toBe(true);
       const karten = alle.flatMap((z) => z.karten);
-      // Wohnen seit 20.11.2026 ohne Atlas-Links: Miete und Leerwohnungen stehen als Bilder im Kapitel (Dreier-Set).
-      expect(karten.length).toBe(8);
+      // Wohnen: seit 08.12.2026 wieder mit Atlas-Links (Miete, Leerwohnungen), zusätzlich zu den Bildern im Kapitel.
+      expect(karten.length).toBe(10);
       for (const [href, name] of karten) expect(kopf(href.split('#')[1]), href).toBe(name);
     });
 
@@ -121,9 +124,23 @@ describe('Werkzeuge verlinken ihre Erklärseite', () => {
     });
 
     // Seit 20.11.2026 zeigt das Kapitel Wohnen Miete und Leerwohnungen selbst (Dreier-Set): keine Zeile, keine leere Sektion.
-    it('Wohnen: keine Links mehr, und keine leere Sektion', () => {
+    // Seit 07.12.2026 die Erklärseite Mieten, seit 08.12.2026 dazu Miete und Leerwohnungen im Atlas.
+    it('Wohnen: die Erklärseite Mieten und zwei Karten', () => {
       const html = renderToStaticMarkup(React.createElement(ZumVerstehen, { palette: LIGHT_PALETTE, t, kapitel: 'wohnen' }));
-      expect(html).toBe('');
+      expect(html).toContain(t('erklaerseite.zumVerstehen'));
+      expect(html).toContain(t('erklaerseite.aufDerKarte'));
+      expect((html.match(/<a /g) || []).length).toBe(3);
+      expect(html).toContain('href="/mieten/"');
+      expect(html).toContain('href="/kantonsatlas/#karte-miete"');
+      expect(html).toContain('href="/kantonsatlas/#karte-leer"');
+    });
+
+    // Leerwohnungsziffer (Entscheid Stebler Studios 06.12.2026): bis dahin ohne Weg aus der App.
+    it('Wohnung gekündigt zeigt die Leerwohnungsziffer beim Schritt «Nächste Wohnung»', () => {
+      const q = quelle('WohnungGekuendigt.jsx');
+      expect(q).toContain("VerstehenImWerkzeug, { palette, t, karte: 'leer'");
+      expect(q.indexOf("karte: 'leer'")).toBeGreaterThan(q.indexOf('step5Title'));
+      expect(KARTEN_NAME.leer).toBe(kopf('karte-leer'));
     });
   });
 

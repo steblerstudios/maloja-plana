@@ -523,6 +523,172 @@ export const SEITEN = [
     ],
     quellen: ['ahvMerkblatt', 'ahvMerkblattFlex'],
   },
+
+  // ─── Locazione ────────────────────────────────────────────────────────────
+  // OR → CO · VMWG → OLAL · ZPO → CPC · ELG → LPC · BGE → DTF.
+  // Schlichtungsbehörde = autorità di conciliazione · Kündigung = disdetta · Mietzins = pigione ·
+  // Erstreckung = protrazione · Vermieterschaft = parte locatrice · Referenzzinssatz = tasso di riferimento ·
+  // Mietbeiträge = contributi alla pigione (alle aus `src/i18n/it.js`).
+  // Entscheidvorschlag = proposta di decisione (Wortlaut CPC; die App schreibt «proposta di decisione»).
+  // Das Zitat aus der VMWG (Art. 2) ist hier bewusst umschrieben, nicht als wörtliches Zitat gesetzt.
+  {
+    pfad: 'mieten',
+    titel: 'Locazione: disdetta, aumento della pigione e contributi alla pigione',
+    beschreibung:
+      'Che cosa vale in caso di disdetta o di aumento della pigione, perché conta il termine di 30 giorni e dove esiste un aiuto per la pigione. Un orientamento senza importi.',
+    brotkrume: 'Locazione',
+    vorspann:
+      'Il diritto della locazione si trova nel Codice delle obbligazioni (art. 253–273c CO). È diritto federale e vale in tutta la Svizzera; i moduli e singole procedure sono stabiliti dal Cantone. Protegge le conduttrici e i conduttori da pigioni e disdette abusive. Chi vuole far esaminare una disdetta o un aumento si rivolge all’autorità di conciliazione, e di regola entro 30 giorni. I contributi alla pigione, invece, sono di competenza dei Cantoni e dei Comuni ed esistono soltanto in singoli luoghi.',
+    kurzhinweis:
+      'Orientamento, non consulenza giuridica o finanziaria — fa stato il servizio competente. Questa pagina non indica importi. I termini nel diritto della locazione sono rigorosi: nel dubbio chieda all’autorità di conciliazione prima della scadenza del termine.',
+    vorbehalt:
+      'Questa pagina è un <strong>aiuto all’orientamento basato su informazioni pubbliche — non una consulenza giuridica o finanziaria</strong>; Maloja Plana non esamina alcun caso singolo. Volutamente non indica importi né il tasso di riferimento: cambiano regolarmente. Indica i termini là dove la legge li fissa. Questi termini sono rigorosi; un termine mancato di regola non si può recuperare. Nel dubbio chieda all’autorità di conciliazione prima della scadenza del termine; essa presta consulenza in materia di locazione. Fanno stato la legge, l’autorità di conciliazione e il tribunale, per i contributi alla pigione l’informazione del servizio competente del Cantone o del Comune.',
+    schichten: true,
+    abschnitte: [
+      {
+        id: 'frist',
+        bild: `<ol class="zeit kern" role="list" aria-label="Il percorso dopo una lettera della parte locatrice">
+          <li><span class="jahr">Lettera</span><span class="was">Arriva la disdetta o l’aumento, spesso per raccomandata</span></li>
+          <li><span class="jahr">30 giorni</span><span class="was">Tempo per contestare presso l’autorità di conciliazione</span></li>
+          <li><span class="jahr">Udienza</span><span class="was">Accordo, proposta dell’autorità o via al tribunale</span></li>
+        </ol>`,
+        kurzAbsatz: 0,
+        app: [['wohnunggekuendigt', 'Calcolare il termine: disdetta dell’appartamento'], ['mietesteigt', 'Calcolare il termine: la pigione aumenta']],
+        titel: 'L’unico termine: di regola 30 giorni dalla ricezione',
+        absaetze: [
+          'Chi vuole contestare una disdetta o un aumento della pigione presenta la domanda all’autorità di conciliazione di regola entro 30 giorni dalla ricezione. Per farlo non deve ancora sapere se ha ragione: rispettare il termine basta per cominciare. Un termine mancato di regola non si può recuperare.',
+          'In caso di disdetta il termine vale per la contestazione e per la domanda di protrazione, cioè di più tempo per lasciare l’abitazione (art. 273 cpv. 1 e cpv. 2 lett. a CO). Per un contratto di durata determinata la protrazione va chiesta al più tardi 60 giorni prima della scadenza del contratto (art. 273 cpv. 2 lett. b CO).',
+          'In caso di aumento i 30 giorni valgono per la contestazione, e così pure quando la parte locatrice introduce nuove spese accessorie oppure riduce o sopprime prestazioni finora fornite (art. 270b CO).',
+          'Il giorno in cui una lettera è considerata ricevuta non è sempre lo stesso. Secondo il Tribunale federale una disdetta per raccomandata è considerata ricevuta di regola il giorno successivo all’avviso di ritiro, anche durante le vacanze (DTF 143 III 15). Per un aumento, in caso di raccomandata il termine può terminare qualche giorno più tardi (DTF 137 III 208, 140 III 244). È prudente contare dal giorno in cui la lettera o l’avviso di ritiro si trovava nella bucalettere.',
+        ],
+      },
+      {
+        id: 'form',
+        bild: `<div class="kern">
+          <p class="unter" id="form-chips">Che cosa deve rispettare la parte locatrice:</p>
+          <ul class="chips" role="list" aria-labelledby="form-chips">
+            <li>per iscritto</li><li>modulo del Cantone, tranne per la pigione scalare</li><li>per l’abitazione familiare: a entrambi separatamente</li><li>per l’aumento: con motivazione</li>
+          </ul>
+        </div>`,
+        kurzAbsatz: 2,
+        titel: 'La forma è rigorosa — il termine vale comunque',
+        absaetze: [
+          'Una disdetta data dalla parte locatrice deve arrivare per iscritto e con un modulo approvato dal Cantone. Se l’abitazione è l’abitazione familiare, deve essere notificata separatamente a entrambi i coniugi o partner registrati. Se manca uno di questi elementi, la disdetta è nulla (art. 266l, 266n, 266o CO).',
+          'Un aumento deve arrivare sul modulo e con una motivazione. È nullo se manca il modulo o la motivazione, oppure se la parte locatrice nel contempo minaccia la disdetta o la dà (art. 269d cpv. 2 CO). Deve essere comunicato almeno dieci giorni prima dell’inizio del termine di preavviso (art. 269d cpv. 1 CO); se arriva troppo tardi, vale soltanto per la scadenza successiva (DTF 107 II 189). Per una pigione scalare basta la forma scritta (art. 269d cpv. 5 CO).',
+          'Se una disdetta o un aumento è nullo lo chiarisce l’autorità di conciliazione. I 30 giorni valgono comunque: chi fa affidamento su un vizio di forma e non intraprende nulla rischia di lasciar scadere il termine.',
+          'Chi ritiene sbagliato un aumento può contestarlo. Pagare semplicemente di meno può portare a un arretrato, e chi è in mora con la pigione o con le spese accessorie può ricevere una diffida e la disdetta (art. 257d CO).',
+        ],
+      },
+      {
+        id: 'kuendigung',
+        bild: `<ul class="irrtum" role="list">
+          <li><span class="falsch"><span class="sr-only">Errore: </span>Una disdetta senza motivazione non è valida.</span><span class="richtig"><span class="sr-only">Corretto: </span>La parte locatrice deve motivarla su richiesta. È contestabile una disdetta contraria alle regole della buona fede.</span></li>
+          <li><span class="falsch"><span class="sr-only">Errore: </span>Dopo una disdetta bisogna lasciare subito l’abitazione.</span><span class="richtig"><span class="sr-only">Corretto: </span>Vale la scadenza di disdetta, e una protrazione può dare più tempo.</span></li>
+        </ul>`,
+        kurzAbsatz: 0,
+        app: [['wohnunggekuendigt', 'Al percorso «Disdetta dell’appartamento»']],
+        titel: 'Quando una disdetta è contestabile — e più tempo per lasciare l’abitazione',
+        absaetze: [
+          'Una disdetta è contestabile se è contraria alle regole della buona fede; su richiesta deve essere motivata (art. 271 CO). La legge cita esempi, come una disdetta data perché lei fa valere in buona fede pretese derivanti dalla locazione, o durante una procedura di conciliazione o giudiziaria relativa alla locazione (art. 271a CO).',
+          'Fino a tre anni dopo una tale procedura una disdetta è ugualmente contestabile se la parte locatrice è rimasta in ampia misura soccombente, ha ritirato o ridotto considerevolmente la sua pretesa, ha rinunciato ad adire il tribunale o ha raggiunto un accordo con lei. Queste protezioni non valgono, tra l’altro, in caso di urgente bisogno proprio o di mora nel pagamento (art. 271a cpv. 3 CO).',
+          'Se la disdetta comporta per lei o per la sua famiglia effetti gravosi che gli interessi della parte locatrice non giustificano, può chiedere una protrazione, cioè più tempo fino alla partenza (art. 272, 272b CO). È esclusa, tra l’altro, dopo una disdetta per mora nel pagamento, grave violazione degli obblighi o fallimento della conduttrice o del conduttore (art. 272a CO).',
+        ],
+      },
+      {
+        id: 'erhoehung',
+        bild: `<ol class="zeit kern" role="list" aria-label="Tasso di riferimento e pigione">
+          <li><span class="jahr">Il tasso sale</span><span class="was">un aumento può essere giustificato, con un limite massimo</span></li>
+          <li><span class="jahr">Il tasso scende</span><span class="was">può chiedere una riduzione, per iscritto</span></li>
+        </ol>`,
+        kurzAbsatz: 0,
+        app: [['mietesteigt', 'Al percorso «La pigione aumenta»']],
+        titel: 'Quando un aumento della pigione è abusivo — e quando si può chiedere una riduzione',
+        absaetze: [
+          'È abusiva una pigione che procura alla parte locatrice un reddito sproporzionato o che si fonda su un prezzo d’acquisto manifestamente eccessivo (art. 269 CO). Di regola non è abusiva se, per esempio, rientra nei limiti delle pigioni in uso nella località o nel quartiere, è giustificata da un aumento dei costi o da prestazioni supplementari, oppure compensa soltanto il rincaro (art. 269a CO).',
+          'Due motivi frequenti hanno limiti massimi: la variazione del tasso di riferimento e il rincaro (art. 13, 16 OLAL). La Confederazione rende noto ogni trimestre il tasso di riferimento attuale (art. 12a OLAL); si trova presso l’Ufficio federale delle abitazioni. Qui non lo indichiamo, perché cambia.',
+          'Se i costi diminuiscono notevolmente, per esempio perché scende il tasso di riferimento, può chiedere una riduzione per la prossima scadenza di disdetta. La domanda va dapprima presentata per iscritto alla parte locatrice, che ha 30 giorni per rispondere. Se rifiuta, riduce solo in parte o non risponde, può adire l’autorità di conciliazione entro 30 giorni (art. 270a CO).',
+          'Con una pigione scalare il contratto indica di quale importo e quando aumenta la pigione; si può allora contestare soltanto la pigione iniziale. Con una pigione indicizzata la pigione segue l’indice nazionale dei prezzi al consumo (art. 269b, 269c, 270c, 270d CO). Anche la pigione iniziale può essere contestata entro 30 giorni dalla consegna dell’abitazione, ma solo in due casi: in caso di necessità personale o familiare o di penuria di abitazioni nella località, oppure se è stata aumentata in modo rilevante rispetto alla pigione precedente (art. 270 cpv. 1 CO).',
+          'Deve pagare spese accessorie soltanto se sono state specialmente pattuite nel contratto; sono conteggiate le spese effettive, e lei può consultare i giustificativi (art. 257a, 257b CO). Se paga acconti, riceve un conteggio almeno una volta all’anno (art. 4 OLAL). Chi contesta un conteggio fa bene a farlo per iscritto e a pagare gli importi non contestati.',
+          'Le regole sull’ammontare della pigione non valgono per ogni abitazione: ne sono esclusi gli appartamenti e le case unifamiliari di lusso con sei o più locali, cucina non compresa, come pure le abitazioni promosse dall’ente pubblico le cui pigioni sono controllate da un’autorità (art. 253b CO, art. 2 OLAL). La protezione dalla disdetta e la protrazione valgono anche in questi casi.',
+        ],
+      },
+      {
+        id: 'schlichtung',
+        bild: `<ol class="zeit kern" role="list" aria-label="La procedura presso l’autorità di conciliazione">
+          <li><span class="jahr">Istanza</span><span class="was">firmata su carta oppure oralmente, non per semplice e-mail</span></li>
+          <li><span class="jahr">Udienza</span><span class="was">comparire di persona</span></li>
+          <li><span class="jahr">Dopo</span><span class="was">accordo, proposta dell’autorità (20 giorni) o autorizzazione ad agire (30 giorni)</span></li>
+        </ol>`,
+        kurzAbsatz: 0,
+        titel: 'L’autorità di conciliazione: senza spese processuali, con termini dopo',
+        absaetze: [
+          'È competente l’autorità di conciliazione del luogo dell’abitazione (art. 33 CPC); è indicata sul modulo. È composta da rappresentanti di entrambe le parti e, in materia di locazione, è anche servizio di consulenza giuridica (art. 200, 201 CPC). Nella procedura di conciliazione, per le locazioni di abitazioni non sono riscosse spese processuali; un’avvocata o un avvocato proprio resta però a suo carico (art. 113 CPC).',
+          'Presenti l’istanza firmata su carta, per via elettronica solo con una firma elettronica qualificata, oppure la faccia mettere a verbale oralmente; una semplice e-mail non basta (art. 130, 202 CPC). Si presenti all’udienza: se chi ha presentato l’istanza non compare, l’istanza è considerata ritirata (art. 206 CPC).',
+          'L’autorità può formulare una proposta di decisione. Essa vale se nessuno la rifiuta entro 20 giorni. Chi la rifiuta riceve l’autorizzazione ad agire e deve adire il tribunale entro 30 giorni, altrimenti la proposta vale comunque, anche in caso di aumento (art. 210, 211 CPC).',
+          'Se non si giunge a un accordo e l’autorità non formula una proposta, in caso di aumento l’autorizzazione ad agire è rilasciata alla parte locatrice, negli altri casi alla parte che ha presentato l’istanza. Chi la riceve e vuole mantenere la propria richiesta promuove l’azione davanti al tribunale entro 30 giorni (art. 209 CPC). Davanti al tribunale possono sorgere spese; si informi prima (art. 95, 106, 114 CPC).',
+          'Durante la procedura il contratto di locazione in vigore continua a valere invariato (art. 270e CO).',
+        ],
+      },
+      {
+        id: 'mietbeitraege',
+        bild: `<div class="kern">
+          <p class="unter" id="beitraege-chips">In Maloja sono registrati programmi cantonali in:</p>
+          <ul class="chips" role="list" aria-labelledby="beitraege-chips">
+            <li>Basilea Città</li><li>Basilea Campagna, solo con figli</li><li>Ginevra, per determinate abitazioni</li><li>Zugo, per abitazioni promosse</li>
+          </ul>
+          <p class="unter">Altrove chiedere al Comune o al Cantone: i Comuni possono avere programmi propri.</p>
+        </div>`,
+        kurzAbsatz: 0,
+        app: [['mietzins', 'Verificare i contributi alla pigione per il suo Cantone']],
+        wege: ['sozialhilfe', 'ergaenzungsleistungen'],
+        titel: 'Quando la pigione diventa troppo pesante: contributi alla pigione',
+        absaetze: [
+          'I contributi alla pigione sono disciplinati autonomamente dai Cantoni e dai Comuni. A differenza della riduzione dei premi, il diritto federale non li impone a tutti i Cantoni; esistono soltanto in singoli Cantoni e Comuni.',
+          'In Maloja Plana sono registrati quattro programmi cantonali: Basilea Città, Basilea Campagna (solo per le economie domestiche con figli), Ginevra (solo per determinate abitazioni riconosciute dal Cantone) e Zugo (solo per le abitazioni promosse secondo la legge cantonale sulla promozione dell’alloggio). Se il suo Cantone manca in questo elenco, non significa che non esista nulla: chieda al Comune o al Cantone. Se lei riceve qualcosa lo decide sempre il servizio competente.',
+          'Se il denaro non basta comunque, il servizio sociale del Comune offre consulenza. A chi percepisce una rendita dell’AVS o dell’AI e vive a casa, le prestazioni complementari computano la pigione, spese accessorie comprese, fino a un importo massimo (art. 10 LPC).',
+        ],
+      },
+    ],
+    faq: [
+      {
+        frage: 'Posso pagare di meno se ritengo sbagliato l’aumento?',
+        antwort:
+          'Senza contestazione l’aumento vale a partire dalla scadenza, e chi paga di meno cade in mora (art. 257d CO). Chi contesta entro 30 giorni continua a pagare la pigione attuale durante la procedura (art. 270e CO). Mettere da parte la differenza è prudente, nel caso l’aumento venga confermato.',
+      },
+      {
+        frage: 'Dopo una disdetta devo lasciare subito l’abitazione?',
+        antwort:
+          'Di regola no: la locazione termina alla scadenza per la quale è stata data la disdetta; una disdetta data con un termine troppo breve vale per la scadenza successiva (art. 266a cpv. 2 CO). Con una protrazione può durare più a lungo (art. 272 CO). Dopo una disdetta per mora nel pagamento il termine è breve, e una protrazione è esclusa (art. 257d cpv. 2, 272a CO).',
+      },
+      {
+        frage: 'Quanto costa la procedura presso l’autorità di conciliazione?',
+        antwort:
+          'Per le locazioni di abitazioni, nella procedura di conciliazione non sono riscosse spese processuali. Un’avvocata o un avvocato proprio resta a suo carico (art. 113 CPC). Davanti al tribunale possono sorgere spese.',
+      },
+      {
+        frage: 'Siamo in due nel contratto di locazione. Che cosa vale?',
+        antwort:
+          'Un aumento lo contestate insieme, e firmano tutti; se contesta una sola persona, l’aumento può comunque diventare valido (DTF 136 III 431). Una disdetta può essere contestata anche da una persona sola, se coinvolge nella procedura le altre persone che figurano nel contratto (DTF 140 III 598).',
+      },
+      {
+        frage: 'Voglio dare io la disdetta. Che cosa vale?',
+        antwort:
+          'Per le abitazioni vale, per iscritto, un termine di tre mesi per una scadenza secondo l’uso locale, salvo che il contratto preveda un termine più lungo o un’altra scadenza; per l’abitazione familiare occorre il consenso espresso del coniuge o della o del partner registrato (art. 266a, 266c, 266l, 266m CO). La riconsegna dell’abitazione e il deposito di garanzia fanno parte del trasloco.',
+      },
+      {
+        frage: 'Vale anche per la mia casa unifamiliare?',
+        antwort:
+          'L’eccezione per gli appartamenti di lusso e le grandi case unifamiliari riguarda soltanto l’ammontare della pigione (art. 253b CO, art. 2 OLAL). La protezione dalla disdetta e la protrazione valgono anche in questi casi. Nel dubbio rispetti i 30 giorni e chieda all’autorità di conciliazione.',
+      },
+      {
+        frage: 'Chi mi aiuta?',
+        antwort:
+          'L’autorità di conciliazione presta consulenza in materia di locazione (art. 201 CPC). L’associazione degli inquilini (ASI) è un’associazione che difende gli interessi delle conduttrici e dei conduttori; offre consulenza, in parte solo ai membri. In caso di preoccupazioni finanziarie offre consulenza il servizio sociale del Comune.',
+      },
+    ],
+    quellen: ['fedlexOrMiete', 'fedlexVmwg', 'fedlexZpo', 'bwoReferenzzins', 'bwoSchlichtung', 'bwoKantone'],
+    hintergrund: ['kantonsatlas', 'kantone-im-vergleich'],
+  },
 ];
 
 export const SONDERSEITEN = [

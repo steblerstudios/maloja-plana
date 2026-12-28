@@ -270,6 +270,80 @@ export const QUELLEN = {
       rm: 'Fegl d’infurmaziun 3.01 «Rentas da vegliadetgna ed indemnisaziuns d’impotenza da l’AVS»',
     },
   },
+  // ─── Mieten (07.12.2026) ───────────────────────────────────────────────────
+  // Fedlex: ELI am 06.12.2026 gegen die Erlasse geprüft (link-checker); die Seite selbst liefert per curl
+  // nur die SPA-Hülle (s. o.), Anker und Sprachen sind darum nicht per curl belegt. Wortlaut gelesen aus den
+  // amtlichen Fedlex-Dateien: OR Fassung 01.10.2026, VMWG 01.10.2025, ZPO 01.07.2026 (swiss-precision 06.12.2026).
+  // fr/it: dasselbe ELI-Muster wie fedlexKvgArt65 und fedlexUwgArt3; en/rm bewusst nicht verlinkt.
+  fedlexOrMiete: {
+    url: 'https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_253',
+    text: 'Obligationenrecht, Achter Titel: Die Miete, Art. 253–273c (SR 220, Systematische Sammlung)',
+    sprachen: {
+      fr: 'https://www.fedlex.admin.ch/eli/cc/27/317_321_377/fr#art_253',
+      it: 'https://www.fedlex.admin.ch/eli/cc/27/317_321_377/it#art_253',
+    },
+    texte: {
+      fr: 'Code des obligations, titre huitième : Du bail à loyer, art. 253–273c (RS 220, recueil systématique)',
+      it: 'Codice delle obbligazioni, titolo ottavo: Della locazione, art. 253–273c (RS 220, raccolta sistematica)',
+      en: 'Swiss Code of Obligations, Title Eight: Lease, Art. 253–273c (SR 220)',
+      rm: 'Dretg d’obligaziuns, titel otg: La locaziun, art. 253–273c (CS 220)',
+    },
+  },
+  fedlexVmwg: {
+    url: 'https://www.fedlex.admin.ch/eli/cc/1990/835_835_835/de',
+    text: 'Verordnung über die Miete und Pacht von Wohn- und Geschäftsräumen (VMWG, SR 221.213.11)',
+    sprachen: {
+      fr: 'https://www.fedlex.admin.ch/eli/cc/1990/835_835_835/fr',
+      it: 'https://www.fedlex.admin.ch/eli/cc/1990/835_835_835/it',
+    },
+    texte: {
+      fr: 'Ordonnance sur le bail à loyer et le bail à ferme d’habitations et de locaux commerciaux (OBLF, RS 221.213.11)',
+      it: 'Ordinanza concernente la locazione e l’affitto di locali d’abitazione o commerciali (OLAL, RS 221.213.11)',
+      en: 'Ordinance on the Lease of Residential and Commercial Premises (VMWG, SR 221.213.11)',
+      rm: 'Ordinaziun davart la locaziun e la fittanza da localitads d’abitar e da fatschenta (VMWG, CS 221.213.11)',
+    },
+  },
+  fedlexZpo: {
+    url: 'https://www.fedlex.admin.ch/eli/cc/2010/262/de#art_197',
+    text: 'Zivilprozessordnung, Schlichtungsverfahren und Kosten (ZPO, SR 272)',
+    sprachen: {
+      fr: 'https://www.fedlex.admin.ch/eli/cc/2010/262/fr#art_197',
+      it: 'https://www.fedlex.admin.ch/eli/cc/2010/262/it#art_197',
+    },
+    texte: {
+      fr: 'Code de procédure civile, procédure de conciliation et frais (CPC, RS 272)',
+      it: 'Codice di procedura civile, procedura di conciliazione e spese (CPC, RS 272)',
+      en: 'Swiss Civil Procedure Code, conciliation procedure and costs (CPC, SR 272)',
+      rm: 'Urden da procedura civila, procedura da cunciliaziun e custs (CPC, CS 272)',
+    },
+  },
+  // BWO, am 06.12.2026 per curl gemessen (link-checker): 200 mit passendem Titel, Gegenprobe erfundener Pfad 404.
+  // fr/it-Adressen nicht gemessen → nur deutsch, mit sichtbarem Vermerk.
+  bwoReferenzzins: {
+    url: 'https://www.bwo.admin.ch/de/referenzzinssatz',
+    text: 'Hypothekarischer Referenzzinssatz, Bundesamt für Wohnungswesen',
+    sprachen: {},
+    texte: {
+      fr: 'Taux d’intérêt de référence, Office fédéral du logement',
+      it: 'Tasso d’interesse di riferimento, Ufficio federale delle abitazioni',
+      en: 'Reference interest rate, Federal Housing Office',
+      rm: 'Tschains da referenza, Uffizi federal d’abitaziun',
+    },
+  },
+  // Alte Adresse /bwo/de/home/mietrecht/schlichtungsbehoerden.html leitet hierher um. Die Seite verlinkt die
+  // Adressliste der Schlichtungsbehörden (PDF, Stand 4.12.2026); auf die Seite verlinkt, weil der PDF-Name das
+  // Datum trägt und bei jeder Neuauflage wechselt.
+  bwoSchlichtung: {
+    url: 'https://www.bwo.admin.ch/de/schlichtungsverfahren',
+    text: 'Schlichtungsverfahren Miete und Pacht, mit den Adressen der Schlichtungsbehörden (Bundesamt für Wohnungswesen)',
+    sprachen: {},
+    texte: {
+      fr: 'Procédure de conciliation en matière de bail, avec les adresses des autorités de conciliation (Office fédéral du logement)',
+      it: 'Procedura di conciliazione in materia di locazione, con gli indirizzi delle autorità di conciliazione (Ufficio federale delle abitazioni)',
+      en: 'Conciliation procedure for leases, with the addresses of the conciliation authorities (Federal Housing Office)',
+      rm: 'Procedura da cunciliaziun per locaziuns, cun las adressas da las autoritads da cunciliaziun (Uffizi federal d’abitaziun)',
+    },
+  },
 };
 
 // Eine Quelle in einer Sprache. Gibt es die Adresse dort nicht, kommt die
@@ -1080,6 +1154,181 @@ export const SEITEN = [
     ],
     quellen: ['ahvMerkblatt', 'ahvMerkblattFlex'],
     hintergrund: ['kantonsatlas'],
+  },
+
+  // ─── Mieten ───────────────────────────────────────────────────────────────
+  // Konzept docs/entscheide/erklaerseite-mieten-2026-12.md (Fach-, Rechts- und Link-Prüfung 06.12.2026),
+  // Entscheide und Bau-Ja Stebler Studios 06./07.12.2026. Kapitel Wohnen & Leben, «Zum Verstehen».
+  // Spiegelt die App-Seiten `wohnunggekuendigt`, `mietesteigt` und `mietzins`.
+  //
+  // Belegt an den fachgeprüften App-Texten `wohnungGekuendigt.*` (24.09. und 23.11.2026), `mieteSteigt.*`
+  // (Fassung 3, 23.11.2026), `schlichtungMiete.*` und `mietzins.*` mit src/data/mietzinsbeitraege.js.
+  // Neu gegenüber der App, darum besonders zu prüfen: OR Art. 253–273c als Fundstelle, OR Art. 266a Abs. 2
+  // (zu kurz bemessene Kündigung), ZPO Art. 33 (Ort der Wohnung), BGE 140 III 598 (Kündigung bei uneinigen
+  // Mitmietenden), BGE 143 III 15 E. 4.1 (Empfang «en règle générale le lendemain»), der Vergleich mit der
+  // Prämienverbilligung in «Mietbeiträge».
+  //
+  // Eigener Vorbehalt statt des Bundes-Vorbehalts (Rechtsprüfung 06.12.2026): das Mietrecht ist Privatrecht,
+  // es gibt keine «Verfügung», und eine verpasste Frist lässt sich meist nicht nachholen.
+  // Abgrenzung zu «Umziehen» (Entscheid Stebler Studios 07.12.2026, zwei Seiten): selbst kündigen,
+  // Wohnungsabgabe und Kaution stehen dort; hier nur ein Satz.
+  {
+    pfad: 'mieten',
+    titel: 'Mieten: Kündigung, Mieterhöhung und Mietbeiträge',
+    beschreibung:
+      'Was bei einer Kündigung oder Mieterhöhung gilt, warum die Frist von 30 Tagen zählt und wo es Hilfe an die Miete gibt. Eine Einordnung ohne Beträge.',
+    brotkrume: 'Mieten',
+    vorspann:
+      'Das Mietrecht steht im Obligationenrecht (OR Art. 253–273c). Es ist Bundesrecht und gilt in der ganzen Schweiz; die Formulare und einzelne Abläufe bestimmt der Kanton. Es schützt Mieterinnen und Mieter vor missbräuchlichen Mietzinsen und Kündigungen. Wer eine Kündigung oder eine Erhöhung prüfen lassen will, wendet sich an die Schlichtungsbehörde, und zwar in der Regel innert 30 Tagen. Mietbeiträge dagegen sind Sache der Kantone und Gemeinden und gibt es nur an einzelnen Orten.',
+    kurzhinweis:
+      'Orientierung, keine Rechts- oder Finanzberatung — massgebend ist die zuständige Stelle. Diese Seite nennt keine Beträge. Die Fristen im Mietrecht sind streng: Im Zweifel fragen Sie vor Ablauf der Frist die Schlichtungsbehörde.',
+    vorbehalt:
+      'Diese Seite ist eine <strong>Orientierungshilfe auf Basis öffentlicher Informationen — keine Rechts- oder Finanzberatung</strong>; Maloja Plana prüft keinen Einzelfall. Sie nennt bewusst keine Beträge und keinen Referenzzinssatz: die ändern regelmässig. Fristen nennt sie, wo das Gesetz sie festlegt. Diese Fristen sind streng, eine verpasste Frist lässt sich in der Regel nicht nachholen. Im Zweifel fragen Sie vor Ablauf der Frist die Schlichtungsbehörde; sie berät in Mietsachen. Massgebend sind das Gesetz, die Schlichtungsbehörde und das Gericht, bei den Mietbeiträgen die Auskunft der zuständigen Stelle von Kanton oder Gemeinde.',
+    schichten: true,
+    abschnitte: [
+      {
+        id: 'frist',
+        bild: `<ol class="zeit kern" role="list" aria-label="Der Weg nach einem Brief der Vermieterschaft">
+          <li><span class="jahr">Brief</span><span class="was">Kündigung oder Erhöhung kommt an, oft als Einschreiben</span></li>
+          <li><span class="jahr">30 Tage</span><span class="was">Zeit, um bei der Schlichtungsbehörde anzufechten</span></li>
+          <li><span class="jahr">Verhandlung</span><span class="was">Einigung, Vorschlag der Behörde oder Weg ans Gericht</span></li>
+        </ol>`,
+        kurzAbsatz: 0,
+        app: [['wohnunggekuendigt', 'Frist ausrechnen: Wohnung gekündigt'], ['mietesteigt', 'Frist ausrechnen: Die Miete steigt']],
+        titel: 'Die eine Frist: in der Regel 30 Tage ab Empfang',
+        absaetze: [
+          'Wer eine Kündigung oder eine Mieterhöhung anfechten will, reicht das Begehren in der Regel innert 30 Tagen nach Empfang bei der Schlichtungsbehörde ein. Sie müssen dafür noch nicht wissen, ob Sie im Recht sind: Die Frist zu wahren genügt für den Anfang. Eine verpasste Frist lässt sich in der Regel nicht nachholen.',
+          'Bei einer Kündigung gilt die Frist für die Anfechtung und für das Begehren um Erstreckung, also um mehr Zeit für den Auszug (OR Art. 273 Abs. 1 und Abs. 2 Bst. a). Bei einem befristeten Vertrag verlangt man die Erstreckung spätestens 60 Tage vor Ablauf der Vertragsdauer (OR Art. 273 Abs. 2 Bst. b).',
+          'Bei einer Erhöhung gelten die 30 Tage für die Anfechtung, ebenso wenn die Vermieterschaft neue Nebenkosten einführt oder bisherige Leistungen vermindert oder streicht (OR Art. 270b).',
+          'Wann ein Brief als empfangen gilt, ist nicht immer derselbe Tag. Eine Kündigung per Einschreiben gilt nach dem Bundesgericht in der Regel am Tag nach der Abholungseinladung als empfangen, auch während der Ferien (BGE 143 III 15). Bei einer Erhöhung kann die Frist bei einem Einschreiben einige Tage später enden (BGE 137 III 208, 140 III 244). Vorsichtig ist, ab dem Tag zu zählen, an dem der Brief oder die Abholungseinladung im Briefkasten lag.',
+        ],
+      },
+      {
+        id: 'form',
+        bild: `<div class="kern">
+          <p class="unter" id="form-chips">Was die Vermieterschaft einhalten muss:</p>
+          <ul class="chips" role="list" aria-labelledby="form-chips">
+            <li>schriftlich</li><li>Formular des Kantons, ausser bei der Staffelmiete</li><li>bei der Familienwohnung: an beide separat</li><li>bei der Erhöhung: mit Begründung</li>
+          </ul>
+        </div>`,
+        kurzAbsatz: 2,
+        titel: 'Die Form ist streng — die Frist gilt trotzdem',
+        absaetze: [
+          'Eine Kündigung durch die Vermieterschaft muss schriftlich und mit einem vom Kanton genehmigten Formular kommen. Ist die Wohnung die Familienwohnung, muss sie beiden Ehe- oder eingetragenen Partnern separat zugestellt werden. Fehlt eines davon, ist die Kündigung nichtig (OR Art. 266l, 266n, 266o).',
+          'Eine Erhöhung muss auf dem Formular und mit Begründung kommen. Nichtig ist sie, wenn das Formular oder die Begründung fehlt oder wenn die Vermieterschaft im selben Zug mit der Kündigung droht oder kündigt (OR Art. 269d Abs. 2). Sie muss mindestens zehn Tage vor Beginn der Kündigungsfrist mitgeteilt werden (OR Art. 269d Abs. 1); kommt sie zu spät, gilt sie erst auf den nächsten Termin (BGE 107 II 189). Bei einer Staffelmiete genügt die schriftliche Form (OR Art. 269d Abs. 5).',
+          'Ob eine Kündigung oder eine Erhöhung nichtig ist, klärt die Schlichtungsbehörde. Die 30 Tage gelten trotzdem: Wer sich auf einen Formfehler verlässt und nichts unternimmt, riskiert, die Frist zu verpassen.',
+          'Wer eine Erhöhung für falsch hält, kann sie anfechten. Einfach weniger zu zahlen, kann zu einem Rückstand führen, und wer mit Mietzinsen oder Nebenkosten im Rückstand ist, kann gemahnt und gekündigt werden (OR Art. 257d).',
+        ],
+      },
+      {
+        id: 'kuendigung',
+        bild: `<ul class="irrtum" role="list">
+          <li><span class="falsch"><span class="sr-only">Irrtum: </span>Eine Kündigung ohne Begründung gilt nicht.</span><span class="richtig"><span class="sr-only">Richtig: </span>Begründen muss die Vermieterschaft auf Verlangen. Anfechtbar ist eine Kündigung, die gegen Treu und Glauben verstösst.</span></li>
+          <li><span class="falsch"><span class="sr-only">Irrtum: </span>Nach einer Kündigung muss man sofort ausziehen.</span><span class="richtig"><span class="sr-only">Richtig: </span>Es gilt der Kündigungstermin, und eine Erstreckung kann mehr Zeit geben.</span></li>
+        </ul>`,
+        kurzAbsatz: 0,
+        app: [['wohnunggekuendigt', 'Zum Ablauf «Wohnung gekündigt»']],
+        titel: 'Wann eine Kündigung anfechtbar ist — und mehr Zeit zum Auszug',
+        absaetze: [
+          'Eine Kündigung ist anfechtbar, wenn sie gegen Treu und Glauben verstösst; auf Verlangen muss sie begründet werden (OR Art. 271). Das Gesetz nennt Beispiele, etwa eine Kündigung, weil Sie nach Treu und Glauben Ansprüche aus dem Mietverhältnis geltend machen, oder während eines Schlichtungs- oder Gerichtsverfahrens zum Mietverhältnis (OR Art. 271a).',
+          'Bis drei Jahre nach einem solchen Verfahren ist eine Kündigung ebenfalls anfechtbar, wenn die Vermieterseite zu einem erheblichen Teil unterlag, ihre Forderung zurückzog oder erheblich einschränkte, auf das Gericht verzichtete oder sich mit Ihnen einigte. Diese Sperren gelten unter anderem nicht bei dringendem Eigenbedarf oder Zahlungsrückstand (OR Art. 271a Abs. 3).',
+          'Bedeutet die Kündigung für Sie oder Ihre Familie eine Härte, die sich durch die Interessen der Vermieterschaft nicht rechtfertigen lässt, können Sie eine Erstreckung verlangen, also mehr Zeit bis zum Auszug (OR Art. 272, 272b). Ausgeschlossen ist sie unter anderem nach einer Kündigung wegen Zahlungsrückstand, schwerer Pflichtverletzung oder Konkurs der Mieterin oder des Mieters (OR Art. 272a).',
+        ],
+      },
+      {
+        id: 'erhoehung',
+        bild: `<ol class="zeit kern" role="list" aria-label="Referenzzinssatz und Miete">
+          <li><span class="jahr">Satz steigt</span><span class="was">eine Erhöhung kann begründet sein, mit Obergrenze</span></li>
+          <li><span class="jahr">Satz sinkt</span><span class="was">Sie können eine Senkung verlangen, schriftlich</span></li>
+        </ol>`,
+        kurzAbsatz: 0,
+        app: [['mietesteigt', 'Zum Ablauf «Die Miete steigt»']],
+        titel: 'Wann eine Mieterhöhung missbräuchlich ist — und wann man eine Senkung verlangen kann',
+        absaetze: [
+          'Missbräuchlich ist ein Mietzins, der der Vermieterschaft einen übersetzten Ertrag bringt oder auf einem offensichtlich übersetzten Kaufpreis beruht (OR Art. 269). Nicht missbräuchlich ist er in der Regel, wenn er etwa im Rahmen der orts- oder quartierüblichen Mieten liegt, durch gestiegene Kosten oder Mehrleistungen begründet ist oder nur die Teuerung ausgleicht (OR Art. 269a).',
+          'Zwei häufige Gründe haben Obergrenzen: die Änderung des Referenzzinssatzes und die Teuerung (VMWG Art. 13, 16). Den aktuellen Referenzzinssatz gibt der Bund vierteljährlich bekannt (VMWG Art. 12a); er steht beim Bundesamt für Wohnungswesen. Wir nennen ihn hier nicht, weil er sich ändert.',
+          'Sinken die Kosten wesentlich, etwa weil der Referenzzinssatz sinkt, können Sie eine Senkung auf den nächsten Kündigungstermin verlangen. Das Begehren geht zuerst schriftlich an die Vermieterschaft; sie hat 30 Tage für eine Antwort. Lehnt sie ab, senkt sie nur teilweise oder antwortet sie nicht, können Sie innert 30 Tagen die Schlichtungsbehörde anrufen (OR Art. 270a).',
+          'Bei einer Staffelmiete steht im Vertrag, um welchen Betrag die Miete wann steigt; anfechten lässt sich dann nur der Mietzins beim Einzug. Bei einer Indexmiete folgt die Miete dem Landesindex der Konsumentenpreise (OR Art. 269b, 269c, 270c, 270d). Auch den Mietzins beim Einzug kann man innert 30 Tagen nach Übernahme anfechten, aber nur in zwei Fällen: bei einer persönlichen oder familiären Notlage oder Wohnungsnot am Ort, oder wenn er gegenüber der Vormiete erheblich gestiegen ist (OR Art. 270 Abs. 1).',
+          'Nebenkosten schulden Sie nur, wenn sie im Vertrag besonders vereinbart sind; abgerechnet werden die tatsächlichen Aufwendungen, und Sie dürfen die Belege einsehen (OR Art. 257a, 257b). Bei Akontozahlungen kommt mindestens einmal im Jahr eine Abrechnung (VMWG Art. 4). Wer eine Abrechnung bestreitet, tut das am besten schriftlich und zahlt die unbestrittenen Beträge.',
+          'Nicht für jede Wohnung gelten die Regeln zur Höhe der Miete: ausgenommen sind «luxuriöse Wohnungen und Einfamilienhäuser mit sechs oder mehr Wohnräumen (ohne Anrechnung der Küche)» sowie Wohnungen, die von der öffentlichen Hand gefördert sind und deren Mietzinse eine Behörde kontrolliert (OR Art. 253b, VMWG Art. 2). Kündigungsschutz und Erstreckung gelten auch dort.',
+        ],
+      },
+      {
+        id: 'schlichtung',
+        bild: `<ol class="zeit kern" role="list" aria-label="Das Verfahren bei der Schlichtungsbehörde">
+          <li><span class="jahr">Gesuch</span><span class="was">unterschrieben auf Papier oder mündlich, nicht per gewöhnlicher E-Mail</span></li>
+          <li><span class="jahr">Verhandlung</span><span class="was">persönlich erscheinen</span></li>
+          <li><span class="jahr">Danach</span><span class="was">Einigung, Vorschlag der Behörde (20 Tage) oder Klagebewilligung (30 Tage)</span></li>
+        </ol>`,
+        kurzAbsatz: 0,
+        titel: 'Die Schlichtungsbehörde: ohne Gerichtskosten, mit Fristen danach',
+        absaetze: [
+          'Zuständig ist die Schlichtungsbehörde am Ort der Wohnung (ZPO Art. 33); sie steht auf dem Formular. Sie ist mit Vertretungen beider Seiten besetzt und in Mietsachen auch Rechtsberatungsstelle (ZPO Art. 200, 201). Im Schlichtungsverfahren werden bei Wohnungsmieten keine Gerichtskosten erhoben; eine eigene Anwältin oder einen eigenen Anwalt zahlen Sie aber selbst (ZPO Art. 113).',
+          'Reichen Sie das Gesuch unterschrieben auf Papier ein, elektronisch nur mit qualifizierter elektronischer Signatur, oder geben Sie es mündlich zu Protokoll; eine gewöhnliche E-Mail genügt nicht (ZPO Art. 130, 202). Erscheinen Sie zur Verhandlung: Wer das Gesuch gestellt hat und nicht kommt, dessen Gesuch gilt als zurückgezogen (ZPO Art. 206).',
+          'Die Behörde kann einen Entscheidvorschlag machen. Er gilt, wenn ihn niemand innert 20 Tagen ablehnt. Wer ihn ablehnt, erhält die Klagebewilligung und muss innert 30 Tagen ans Gericht, sonst gilt der Vorschlag doch, auch bei einer Erhöhung (ZPO Art. 210, 211).',
+          'Kommt keine Einigung zustande und macht die Behörde keinen Vorschlag, erhält bei einer Erhöhung die Vermieterschaft die Klagebewilligung, sonst die Partei, die das Gesuch gestellt hat. Wer sie erhält und an der Sache festhalten will, klagt innert 30 Tagen beim Gericht (ZPO Art. 209). Vor Gericht können Kosten entstehen; fragen Sie vorher nach (ZPO Art. 95, 106, 114).',
+          'Während des Verfahrens gilt der bisherige Mietvertrag unverändert weiter (OR Art. 270e).',
+        ],
+      },
+      {
+        id: 'mietbeitraege',
+        bild: `<div class="kern">
+          <p class="unter" id="beitraege-chips">In Maloja erfasst sind kantonale Programme in:</p>
+          <ul class="chips" role="list" aria-labelledby="beitraege-chips">
+            <li>Basel-Stadt</li><li>Basel-Landschaft, nur mit Kindern</li><li>Genf, für bestimmte Wohnungen</li><li>Zug, für geförderte Wohnungen</li>
+          </ul>
+          <p class="unter">Anderswo bei der Gemeinde oder beim Kanton nachfragen: Gemeinden können eigene Programme haben.</p>
+        </div>`,
+        kurzAbsatz: 0,
+        app: [['mietzins', 'Mietbeiträge für Ihren Kanton prüfen']],
+        wege: ['sozialhilfe', 'ergaenzungsleistungen'],
+        titel: 'Wenn die Miete zu schwer wird: Mietbeiträge',
+        absaetze: [
+          'Mietbeiträge regeln Kantone und Gemeinden selbst. Anders als bei der Prämienverbilligung schreibt das Bundesrecht sie nicht allen Kantonen vor; es gibt sie nur in einzelnen Kantonen und Gemeinden.',
+          'In Maloja Plana erfasst sind vier kantonale Programme: Basel-Stadt, Basel-Landschaft (nur für Haushalte mit Kindern), Genf (nur für bestimmte, vom Kanton anerkannte Wohnungen) und Zug (nur für Wohnungen, die nach dem kantonalen Wohnraumförderungsgesetz gefördert sind). Fehlt Ihr Kanton in dieser Liste, heisst das nicht, dass es nichts gibt: Fragen Sie bei der Gemeinde oder beim Kanton nach. Ob Sie etwas erhalten, entscheidet immer die zuständige Stelle.',
+          'Reicht das Geld trotzdem nicht, berät der Sozialdienst der Gemeinde. Wer eine Rente der AHV oder IV bezieht und zu Hause lebt, dem rechnen die Ergänzungsleistungen die Miete samt Nebenkosten bis zu einem Höchstbetrag an (ELG Art. 10).',
+        ],
+      },
+    ],
+    faq: [
+      {
+        frage: 'Darf ich weniger zahlen, wenn ich die Erhöhung für falsch halte?',
+        antwort:
+          'Ohne Anfechtung gilt die Erhöhung ab dem Termin, und wer weniger zahlt, gerät in Rückstand (OR Art. 257d). Wer innert 30 Tagen anficht, zahlt während des Verfahrens die bisherige Miete weiter (OR Art. 270e). Die Differenz zur Seite zu legen ist vorsichtig, falls die Erhöhung bestätigt wird.',
+      },
+      {
+        frage: 'Muss ich nach einer Kündigung sofort ausziehen?',
+        antwort:
+          'In der Regel nicht: Das Mietverhältnis endet auf den Termin, auf den gekündigt wurde; eine zu kurz bemessene Kündigung gilt auf den nächsten Termin (OR Art. 266a Abs. 2). Mit einer Erstreckung kann es länger werden (OR Art. 272). Nach einer Kündigung wegen Zahlungsrückstand ist die Frist kurz, und eine Erstreckung ist ausgeschlossen (OR Art. 257d Abs. 2, 272a).',
+      },
+      {
+        frage: 'Was kostet das Verfahren bei der Schlichtungsbehörde?',
+        antwort:
+          'Bei Wohnungsmieten werden im Schlichtungsverfahren keine Gerichtskosten erhoben. Eine eigene Anwältin oder einen eigenen Anwalt zahlen Sie selbst (ZPO Art. 113). Vor Gericht können Kosten entstehen.',
+      },
+      {
+        frage: 'Wir stehen zu zweit im Mietvertrag. Was gilt?',
+        antwort:
+          'Eine Erhöhung fechten Sie gemeinsam an, und alle unterschreiben; ficht nur eine Person an, kann die Erhöhung trotzdem gültig werden (BGE 136 III 431). Eine Kündigung darf eine Person auch allein anfechten, wenn sie die übrigen Mitmietenden mit ins Verfahren nimmt (BGE 140 III 598).',
+      },
+      {
+        frage: 'Ich will selbst kündigen. Was gilt?',
+        antwort:
+          'Bei Wohnungen gilt schriftlich eine Frist von drei Monaten auf einen ortsüblichen Termin, sofern der Vertrag keine längere Frist oder keinen anderen Termin vorsieht; bei der Familienwohnung braucht es die ausdrückliche Zustimmung der Ehe- oder eingetragenen Partnerin oder des Partners (OR Art. 266a, 266c, 266l, 266m). Wohnungsabgabe und Kaution gehören zum Umzug.',
+      },
+      {
+        frage: 'Gilt das auch für mein Einfamilienhaus?',
+        antwort:
+          'Die Ausnahme für luxuriöse Wohnungen und grosse Einfamilienhäuser betrifft nur die Höhe der Miete (OR Art. 253b, VMWG Art. 2). Kündigungsschutz und Erstreckung gelten auch dort. Im Zweifel wahren Sie die 30 Tage und fragen bei der Schlichtungsbehörde nach.',
+      },
+      {
+        frage: 'Wer hilft mir?',
+        antwort:
+          'Die Schlichtungsbehörde berät in Mietsachen (ZPO Art. 201). Der Mieterinnen- und Mieterverband ist ein Interessenverband der Mietenden; er berät, teils nur Mitglieder. Bei Geldsorgen berät der Sozialdienst der Gemeinde.',
+      },
+    ],
+    quellen: ['fedlexOrMiete', 'fedlexVmwg', 'fedlexZpo', 'bwoReferenzzins', 'bwoSchlichtung', 'bwoKantone'],
+    hintergrund: ['kantonsatlas', 'kantone-im-vergleich'],
   },
 ];
 
