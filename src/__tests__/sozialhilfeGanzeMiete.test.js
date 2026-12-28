@@ -104,6 +104,8 @@ describe('Kein Leser zeigt Sozialhilfe ohne Zusatz', () => {
     // F7-A3 (27.10.2026): die Gates des Schnellchecks stehen in data/anspruchWege.js, für ihn und «Was steht mir zu?».
     '../data/anspruchWege.js': 'reicht das Flag an Schnellcheck.jsx weiter; der Pegel trägt es auf «Was steht mir zu?»',
     '../Lebenssituationen.jsx': 'rechnet nur «knapp» (istKnapp), den Betrag zeigt der Pegel mit dem Zusatz',
+    // Schwelleneffekt-Simulator (06.12.2026): liest nur bedarfUngedeckt/betragOffen als Sperre, zeigt nie einen Betrag.
+    '../bereiche/finanzen/schwelle.js': 'Sperre ohne Betrag: kommt Sozialhilfe in Frage, gibt es keinen Gesamtbetrag',
   };
   const LESER = [
     '../Schnellcheck.jsx', '../components/Leistungsliste.jsx', '../AnspruchCheck.jsx', '../BudgetSync.jsx',
