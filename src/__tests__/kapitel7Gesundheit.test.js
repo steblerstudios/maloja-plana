@@ -69,8 +69,32 @@ describe('L4, L5, L8, L9 · KVG-Sätze am Volltext', () => {
   });
   it('L8 Mutterschaftsleistungen während der ganzen Schwangerschaft ohne Kostenbeteiligung (Art. 64 Abs. 7)', () => {
     expect(t('kvg.schwangerschaftDetail2')).toContain('während der ganzen Schwangerschaft ohne Franchise und Selbstbehalt');
-    expect(t('kvg.schwangerschaftDetail2')).toContain('ab der 13. Schwangerschaftswoche');
     for (const k of ['schwangerschaftNote', 'mutterschaftNote']) expect(t('kvg.' + k)).not.toContain('franchisefrei');
+  });
+  // Art. 64 Abs. 7 Bst. b KVG, Fassung vom 21.3.2025, in Kraft seit 1.1.2027 (AS 2026 294, 724). Der Satz nennt
+  // beide Zeiträume und stimmt darum vor und nach dem Jahreswechsel; Rechnungen für 2026 kommen auch 2027 noch.
+  it('L8 andere Behandlungen: ab 2027 ab Beginn der Schwangerschaft, bis Ende 2026 ab der 13. Woche', () => {
+    for (const anrede of ['sie', 'du']) {
+      const tt = createT({ de }, 'de', anrede);
+      for (const k of ['schwangerschaftDetail2', 'franchiseExplain']) {
+        const satz = tt('kvg.' + k);
+        expect(satz, k).toMatch(/ab 1\. Januar 2027 .*ab Beginn der Schwangerschaft bis (8|acht) Wochen nach der Geburt oder dem Ende der Schwangerschaft/);
+        expect(satz, k).toMatch(/bis Ende 2026 .*ab der 13\. Schwangerschaftswoche/);
+      }
+    }
+  });
+  it('L8 beide Zeiträume stehen in allen fünf Sprachen und in beiden Anreden', () => {
+    for (const [lang, d] of Object.entries(SPRACHEN)) {
+      for (const anrede of ['sie', 'du']) {
+        const tt = createT({ [lang]: d }, lang, anrede);
+        for (const k of ['schwangerschaftDetail2', 'franchiseExplain']) {
+          const satz = tt('kvg.' + k);
+          expect(satz.indexOf('2027'), `${lang} ${anrede} ${k}`).toBeGreaterThan(-1);
+          expect(satz.indexOf('2026'), `${lang} ${anrede} ${k}`).toBeGreaterThan(satz.indexOf('2027'));
+          expect(satz.slice(satz.indexOf('2026')), `${lang} ${anrede} ${k}`).toContain('13');
+        }
+      }
+    }
   });
   it('L9 nach dem Höchstbetrag nicht «100 %»', () => {
     expect(t('kvg.selbstbehaltDone')).not.toContain('100');
