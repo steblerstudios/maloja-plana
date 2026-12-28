@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeAll, afterEach, vi } from 'vitest';
-import { IPV_AR, ipvAppenzellAusserrhodenRechnen, arKinderabzugSteuer } from '../ipvAppenzellAusserrhoden.js';
+import { IPV_AR, ipvAppenzellAusserrhodenRechnen, arKinderabzugSteuer, IPV_AR_2027, IPV_AR_JAHRE, arWerte } from '../ipvAppenzellAusserrhoden.js';
 import { calculateIPV, preloadPLZ, CANTONAL_IPV, IPV_MODULE } from '../cantonalData.js';
 import { ipvAbzug, IPV_ABZUG_GRUND } from '../../data/ipvAbzug.js';
 import { praemienBelegState } from '../../data/praemienBeleg.js';
@@ -248,8 +248,44 @@ describe('K31 calculateIPV für AR (App-Angaben → Modell)', () => {
       expect(texte).toContain('ipv.arFristNichtAbgezogen');
       expect(texte).not.toContain('budget.ipvHintLuFristVorbei');
     });
-    it('ab 2027 keine Zahl mehr', () => {
+    it('am 31.12.2026 noch mit den Werten 2026: 4 493', () => {
+      vi.useFakeTimers(); vi.setSystemTime(new Date('2026-12-31T12:00:00'));
+      expect(calculateIPV(person({ monthlyIncome: 2000 }))).toMatchObject({ belegt: true, jahr: 2026, annual: 4493 });
+    });
+    it('am 01.01.2027 mit den Werten 2027 [7]: 6 302.40 − 61 % × 3 000 = 4 472, Frist läuft, keine Grenze genannt', () => {
       vi.useFakeTimers(); vi.setSystemTime(new Date('2027-01-01T12:00:00'));
+      const r = calculateIPV(person({ monthlyIncome: 2000 }));
+      expect(r).toMatchObject({ belegt: true, jahr: 2027, annual: 4472, maxAnnual: 6302, noteKey: 'ipv.arFristLaeuft', noteParams: { jahr: 2027, folgejahr: 2028 }, anmeldefristVorbei: false });
+      expect(r.cantonData.maxIncome).toBe(null);
+    });
+    it('«kein Anspruch» nennt den Selbstbehalt des Jahres: 46 / 61 Prozent (Fachprüfung 28.12.2026, B1)', () => {
+      vi.useFakeTimers(); vi.setSystemTime(new Date('2026-12-31T12:00:00'));
+      expect(calculateIPV(person({ monthlyIncome: 3000 }))).toMatchObject({ noteKey: 'ipv.arKeinAnspruch', noteParams: { prozent: 46 } });
+      vi.setSystemTime(new Date('2027-01-01T12:00:00'));
+      expect(calculateIPV(person({ monthlyIncome: 3000 }))).toMatchObject({ noteKey: 'ipv.arKeinAnspruch', noteParams: { prozent: 61 } });
+    });
+    it('2027 mit einem Kind (Geburt 2019): 48 000 − 7 400 → 6 302.40 − 61 % × 7 100 + 1 166.40 = 3 138; Grenze 46 200', () => {
+      vi.useFakeTimers(); vi.setSystemTime(new Date('2027-01-01T12:00:00'));
+      const r = calculateIPV(person({ monthlyIncome: 4000, children: [{ birthDate: '2019-06-01' }] }));
+      expect(r).toMatchObject({ jahr: 2027, annual: 3138 });
+      expect(r.cantonData.maxIncome).toBe(46200);
+    });
+    it('2027: der Kinderabzug folgt dem Steuerjahr 2025 — Kind 2025 geboren hat ihn, 2026 geboren nicht', () => {
+      vi.useFakeTimers(); vi.setSystemTime(new Date('2027-01-01T12:00:00'));
+      // 42 000 − 5 300 = 36 700 → 6 302.40 − 61 % × 3 200 + 1 166.40 = 5 516.80 · ohne Abzug: − 61 % × 8 500 → 2 283.80
+      expect(calculateIPV(person({ monthlyIncome: 3500, children: [{ birthDate: '2025-06-01' }] })).annual).toBe(5517);
+      expect(calculateIPV(person({ monthlyIncome: 3500, children: [{ birthDate: '2026-06-01' }] })).annual).toBe(2284);
+    });
+    it('2027: Jahrgang 2001 erwachsen, 2002 nicht; Kinder «Jahrgänge 2009 - 2027» [8]', () => {
+      vi.useFakeTimers(); vi.setSystemTime(new Date('2027-01-01T12:00:00'));
+      expect(calculateIPV(person({ monthlyIncome: 2000, dob: '2001-12-31' })).belegt).toBe(true);
+      expect(calculateIPV(person({ dob: '2002-01-01' }))).toMatchObject({ belegt: false, offen: 'alter' });
+      expect(calculateIPV(person({ children: [{ birthDate: '2008-12-31' }] }))).toMatchObject({ offen: 'haushalt' });
+    });
+    it('ab 01.04.2027 verwirkt; ab 2028 keine Zahl mehr', () => {
+      vi.useFakeTimers(); vi.setSystemTime(new Date('2027-04-01T12:00:00'));
+      expect(calculateIPV(person({ monthlyIncome: 2000 }))).toMatchObject({ jahr: 2027, noteKey: 'ipv.arFristVorbei', anmeldefristVorbei: true });
+      vi.setSystemTime(new Date('2028-01-01T12:00:00'));
       expect(calculateIPV(person({ monthlyIncome: 2000 }))).toMatchObject({ belegt: false, amount: null, offen: 'jahr' });
     });
   });
@@ -264,5 +300,38 @@ describe('K31 calculateIPV für AR — vor dem Laden', () => {
       finanzen: { monthlyIncome: 2000 }, versicherungen: { kkPremium: 450 },
     });
     expect(r).toMatchObject({ belegt: false, amount: null, offen: 'laden' });
+  });
+});
+
+// ── Werte 2027 ──
+//   [7] SOVAR, Merkblatt über die Verbilligung der Prämien … im Jahr 2027 — gelesen 28.12.2026
+describe('K31 AR 2027: Werte aus [7]', () => {
+  it('Richtprämien, Kinder, Selbstbehalt, Lebensbedarf, Obergrenzen, Frist', () => {
+    expect(IPV_AR_2027).toMatchObject({
+      jahr: 2027, richtpraemie: { e: 6302.40, j: 4548 }, kinderBetrag: 1166.40, selbstbehalt: 0.61,
+      lebensbedarf: { alleinstehend: 21000, mitKindern: 31500 }, abzugJeKind: 2000,
+      obergrenzeEinkommen: [null, 46200, 47000, 50400, 56700, 63000], obergrenzeVermoegen: 120000,
+      steuerjahr: 2025, frist: { ordentlich: '2027-03-31', haertefall: '2027-04-30' },
+    });
+    for (const k of ['vermoegenAnteil', 'vermoegenFreibetrag', 'kinderabzugSteuer', 'mindestbetrag']) expect(IPV_AR_2027[k], k).toEqual(IPV_AR[k]);
+  });
+  it('Auswahl nach Kalenderjahr, sonst null', () => {
+    expect(IPV_AR_JAHRE).toEqual({ 2026: IPV_AR, 2027: IPV_AR_2027 });
+    expect(arWerte(2027)).toBe(IPV_AR_2027);
+    expect(arWerte(2028)).toBe(null);
+  });
+  it('🛑 Obergrenze ohne Kinder nicht publiziert — und ohne Wirkung: Nullpunkt 31 331.80 < 31 500 (Art. 12 Abs. 1/2 [1]: 35 000 − 10 %)', () => {
+    const tiefste = 35000 * 0.9;
+    expect(21000 + 6302.40 / 0.61).toBeLessThan(tiefste);
+    const r = (me) => ipvAppenzellAusserrhodenRechnen({ me, werte: IPV_AR_2027 });
+    expect(r(31290).total).toBeGreaterThan(0);
+    expect(r(tiefste)).toMatchObject({ total: 0, grund: 'ueberGrenze', obergrenze: null });
+    expect(r(200000)).toMatchObject({ total: 0, grund: 'ueberGrenze' });
+  });
+  it('mit Kindern schneidet die Obergrenze ab; im Band davor unklar', () => {
+    const r = (me) => ipvAppenzellAusserrhodenRechnen({ me, kinderZahl: 1, werte: IPV_AR_2027 });
+    expect(r(43000).total).toBeCloseTo(6302.40 - 0.61 * 9500 + 1166.40, 6);
+    expect(r(45000).unklar).toBe(true);
+    expect(r(46201)).toMatchObject({ total: 0, grund: 'ueberGrenze' });
   });
 });

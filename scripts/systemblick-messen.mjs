@@ -35,6 +35,7 @@ const GRUND = {
   neJeuneAdulte: 'Junge erwachsene Person: eigene Kategorie, rechnet Maloja nicht.',
   vsJungeErwachsene: 'Junge erwachsene Person: eigene Kategorie, rechnet Maloja nicht.',
   tgSteuerbetrag: 'Der Kanton rechnet mit dem Steuerbetrag; den kann Maloja nicht verlässlich schätzen.',
+  tgSteuerbetrag2027: 'Der Kanton rechnet mit dem Steuerbetrag; den kann Maloja nicht verlässlich schätzen.',
   steuerbaresEinkommen: 'Der Kanton rechnet mit dem steuerbaren Einkommen; das kann Maloja nicht verlässlich schätzen.',
   soSkalaUnklarFristVorbei: 'Maloja zeigt hier nur eine Spanne, keinen Einzelbetrag; die Gesuchsfrist für 2026 ist zudem vorbei.',
   soSkalaUnklar: 'Maloja zeigt hier nur eine Spanne, keinen Einzelbetrag.',

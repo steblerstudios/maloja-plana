@@ -1,4 +1,4 @@
-// Prämienverbilligung (IPV) Kanton Nidwalden — amtliches Selbstbehalt-Modell, Jahr 2026 (K31).
+// Prämienverbilligung (IPV) Kanton Nidwalden — amtliches Selbstbehalt-Modell, Jahre 2026 und 2027 (K31).
 // Auf dem gemeinsamen Rahmen (config/kantonsModell.js).
 //
 // Belege (an der Quelle gelesen 28.09.2026, jede Adresse mit Gegenprobe), Wortlaute in
@@ -22,6 +22,15 @@
 //       Art. 26 Abs. 1 Ziff. 6 (erhaltene Unterhaltsbeiträge): steuerbar. «Aktuelle Version in
 //       Kraft seit: 01.01.2026 (Beschlussdatum: 02.12.2025)»; Fassung 01.01.2023–31.12.2024
 //       (`versions/1107`, Bemessungsjahr 2024) für diese Artikel gleich.
+//   [5] NG 742.111 Verordnung zur Prämienverbilligung für das Jahr 2027, Version 1551 «Zukünftige Version
+//       in Kraft ab: 01.01.2027 (Beschlussdatum: 07.12.2026)», Fundstelle 2026-042, gelesen 28.12.2026:
+//       https://gesetze.nw.ch/api/de/versions/1551/pdf_file. Paragraf für Paragraf gegen [1] verglichen:
+//       anders sind nur die Richtprämien (§ 2) und die Jahre in §§ 1–4; § 5 (Fr. 100) gleich.
+//   Für 2027 unverändert, je am 28.12.2026 nachgesehen: das kKVG [2] (Version 1409 seit 31.12.2025, ohne
+//   Enddatum, keine künftige Version) und im StG [4] für die Steuerperiode 2025 (Version 1337) Art. 19, 20,
+//   26, 27 und Art. 35 Abs. 1 Ziff. 3 und 5 wortgleich mit der Fassung 2026. Ein Merkblatt 2027 der
+//   Ausgleichskasse gibt es am 28.12.2026 nicht («…-2027.pdf» → 404): die Jahrgänge 2027 («2001 und älter»,
+//   Kinder «2009 und jünger») sind darum die Regel von [3] ein Jahr weiter, nicht abgeschrieben.
 //   Kein amtlich durchgerechnetes Beispiel gefunden; der Online-Rechner der AK rechnet auf dem
 //   Server (Formular) und wurde bewusst nicht abgeschickt.
 //
@@ -129,9 +138,33 @@ export const IPV_NW = {
   mindestbetrag: 100,
 };
 
+// Werte 2027, wörtlich aus [5]; alles Übrige unverändert (siehe Kopf).
+export const IPV_NW_2027 = {
+  ...IPV_NW,
+  jahr: 2027,
+  // [5] § 2 Abs. 2: «für Erwachsene Fr. 5'544.–, für junge Erwachsene Fr. 3'912.– und für Kinder
+  // Fr. 1'260.–». Nicht Abs. 1 (6'216 / 4'452 / 1'452) — das sind die Richtprämien bei EL.
+  richtpraemie: { e: 5544, j: 3912, k: 1260 },
+  // [5] § 1 Abs. 1: «Der Selbstbehalt für das Jahr 2027 beträgt 10 Prozent.»
+  selbstbehalt: 0.10,
+  // [5] § 1 Abs. 2: «… Anteil des anrechenbaren Reinvermögens beträgt 20 Prozent.»
+  vermoegenAnteil: 0.20,
+  // [5] § 3: «ist die Steuerperiode 2025 massgebend».
+  basisjahrAbstand: 2,
+};
+
+// Werte je Anspruchsjahr, gewählt nach dem Kalenderjahr (Muster wie IPV_SH_JAHRE). Fehlt ein Jahr,
+// rechnet die App nicht — der Jahres-Riegel. Für 2028: erst eintragen, wenn die Verordnung beschlossen ist.
+export const IPV_NW_JAHRE = { 2026: IPV_NW, 2027: IPV_NW_2027 };
+
+export function nwWerte(jahr = new Date().getFullYear()) {
+  return IPV_NW_JAHRE[jahr] || null;
+}
+
 // Die Rechnung — ohne App-Daten. `sw` = Summe der Steuerwerte. Jahresbeträge in CHF.
-export function ipvNidwaldenRechnen({ kinderZahl = 0, sw }) {
-  const p = IPV_NW;
+// `werte`: Datensatz des Anspruchsjahres (Vorgabe 2026).
+export function ipvNidwaldenRechnen({ kinderZahl = 0, sw, werte = IPV_NW }) {
+  const p = werte;
   const r = p.richtpraemie;
   const sw0 = Math.max(0, sw);
   const selbstbehalt = p.selbstbehalt * sw0;
@@ -167,13 +200,11 @@ export function ipvNidwaldenRechnen({ kinderZahl = 0, sw }) {
 export function ipvNidwalden(data, hh, ipvData, youngAdultsCount, orientierung) {
   const b = data.basis || {};
   const f = data.finanzen || {};
-  const jahr = IPV_NW.jahr;
-  // Die Verordnung gilt «für das Jahr 2026»; die für 2027 war am 28.09.2026 nicht publiziert.
-  // ⟨2027 geprüft am 29.11.2026: weiter nicht publiziert. NG 742.111 ohne künftige Version, letzte
-  // Änderung «2025-055» vom 16.12.2025 (https://gesetze.nw.ch/api/de/texts_of_law/742.111/show_as_json);
-  // AK Nidwalden führt nur das Merkblatt 2026, «…Merkblatt-Praemienverbilligung-2027.pdf» → 404.
-  // Es fehlen alle Werte 2027 (Richtprämien, Selbstbehalt, Vermögensanteil). Die Verordnung kam
-  // in den Vorjahren jeweils Anfang/Mitte Dezember.⟩
+  // Die Verordnung gilt je für ein Jahr (2026 [1], 2027 [5]). Anspruchsjahr = laufendes Kalenderjahr;
+  // für ein Jahr ohne Eintrag lieber keine Zahl als eine aus veralteten Sätzen.
+  const p = nwWerte();
+  if (!p) return orientierung('jahr');
+  const jahr = p.jahr;
   if (jahrVorbei(jahr)) return orientierung('jahr');
   if (mehrereErwachsene(hh, b)) return orientierung('haushalt');
   // [3] «Erwachsene Jahrgang 2000 und älter» — Jahrgangstabelle für genau dieses Jahr.
@@ -194,7 +225,7 @@ export function ipvNidwalden(data, hh, ipvData, youngAdultsCount, orientierung) 
   const zusatzUnlesbar = zusatz.some((x) => x != null && x !== '' && !Number.isFinite(Number(x)));
   if (!Number.isFinite(rohesEinkommenJahr(f)) || !Number.isFinite(vermoegenSumme(f)) || zusatzUnlesbar) return orientierung('eingabeUnlesbar');
   if (rohesEinkommenJahr(f) < 0) return orientierung('einkommenNegativ');
-  const jahre = { bemessungsjahr: jahr - IPV_NW.basisjahrAbstand, anspruchsjahr: jahr };
+  const jahre = { bemessungsjahr: jahr - p.basisjahrAbstand, anspruchsjahr: jahr };
   // Die 3a wird ganz herausgenommen — das trägt nur, wenn sie aus dem erfassten Einkommen stammt.
   if (SAEULE_3A.abgezogen.widerlegt(f, rohesEinkommenJahr(f), jahre)) return orientierung('saeule3aUeberEinkommen');
 
@@ -208,9 +239,9 @@ export function ipvNidwalden(data, hh, ipvData, youngAdultsCount, orientierung) 
   const zulagenJahr = 12 * Math.max(0, Number(f.familienzulagen) || 0);
   const reineinkommen = Math.max(0, einkommenJahr(f, SAEULE_3A.abgezogen, jahre) - unterhaltJahr + unterhaltErhaltenJahr + zulagenJahr);
   // Art. 12 Abs. 2 Ziff. 6 [2]: Prozentsatz «des gesamten Reinvermögens» — ohne Freibetrag.
-  const sw = reineinkommen + IPV_NW.vermoegenAnteil * vermoegenSumme(f);
+  const sw = reineinkommen + p.vermoegenAnteil * vermoegenSumme(f);
 
-  const r = ipvNidwaldenRechnen({ kinderZahl, sw });
+  const r = ipvNidwaldenRechnen({ kinderZahl, sw, werte: p });
   if (r.unklar) return orientierung('mindestanspruch');
   // Art. 20a [2]: höchstens die tatsächlich geschuldete Prämie.
   const praemie = praemieJahr(data);
@@ -228,10 +259,10 @@ export function ipvNidwalden(data, hh, ipvData, youngAdultsCount, orientierung) 
   // Mindestbetrag § 5 [1] nur auf dem ungekürzten Anspruch (`r.grund`); die Monatskürzung ist der
   // Deckel des Versicherers (Art. 20a [2]) und fällt nicht erneut unter § 5 (Re-Review #486).
   const annual = r.grund ? 0 : deckelnProPerson(summe, r.anteilErwachsen, praemie);
-  const maxAnnual = deckelnProPerson(r.maximal, IPV_NW.richtpraemie.e, praemie);
+  const maxAnnual = deckelnProPerson(r.maximal, p.richtpraemie.e, praemie);
   // Keine publizierte Einkommensgrenze für Erwachsene; die 100 000 betreffen nur die Kinder.
   const cantonData = { ...ipvData, maxIncome: null };
-  const basisjahr = jahr - IPV_NW.basisjahrAbstand;
+  const basisjahr = jahr - p.basisjahrAbstand;
   const gemeinsam = {
     canton: 'NW', cantonData, jahr, vorbehaltKey: 'ipv.vorbehaltNW',
     extra: { basisjahr, jahrKey: 'ipv.jahrNW' },

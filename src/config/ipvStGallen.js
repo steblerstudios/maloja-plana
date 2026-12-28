@@ -1,4 +1,4 @@
-// Prämienverbilligung (IPV) Kanton St.Gallen — amtliches Belastungsgrenzen-Modell, Jahr 2026 (K31).
+// Prämienverbilligung (IPV) Kanton St.Gallen — amtliches Belastungsgrenzen-Modell, Jahre 2026 und 2027 (K31).
 // Fünfter Kanton mit eigenem Modell, erster, der von Anfang an auf dem gemeinsamen Rahmen
 // (config/kantonsModell.js) steht.
 //
@@ -14,6 +14,27 @@
 //       Art. 14: Kinderabzug Fr. 4000 · Art. 19 Abs. 2: Minimalgarantie 80 % / 50 % ·
 //       Art. 20: Mindestbetrag Fr. 100 · Art. 21: Aufteilung im Haushalt.
 //   [3] Merkblatt IPV 2026, Form. 4100 01.26, SVA St.Gallen.
+//   [4] Regierungsbeschluss über die Prämienverbilligung 2027 (sGS 331.538, nGS 2026-080), vom
+//       8. Dezember 2026, in Vollzug ab 1. Januar 2027 (Fassung 3990), gelesen 28.12.2026:
+//       https://www.gesetzessammlung.sg.ch/api/de/versions/3990/pdf_file_with_annexes
+//       Art. 2: Belastungsgrenzen · Art. 3: Obergrenzen. 🛑 KEINE Referenzprämien mehr — die Artikel
+//       sind gegenüber [1] neu nummeriert (Art. 5 → 2, Art. 6 → 3, Art. 7 → 4).
+//   [5] Verordnung sGS 331.111 in der Fassung ab 1. Januar 2027 (Fassung 3939, XXXVIII. Nachtrag, nGS
+//       2026-033, vom 1.9.2026), gelesen 28.12.2026. Neu Art. 18a Abs. 3: «Die Referenzprämie für eine
+//       Altersgruppe in einer Prämienregion entspricht der günstigsten Prämie der ordentlichen
+//       obligatorischen Krankenpflegeversicherung mit Unfalleinschluss für diese Altersgruppe und
+//       Prämienregion. Massgebend ist die günstigste ordentliche Prämie am 1. Januar des
+//       Bezugsjahres.» Art. 18b: Region nach dem Wohnsitz am 1. Januar. Art. 12, 14, 19 Abs. 2, 20
+//       und 21 gegenüber 2026 unverändert (Volltext-Vergleich mit Fassung 3827).
+//   [6] Merkblatt IPV 2027, Form. 4100 01.27, SVA St.Gallen (PDF vom 15.12.2026), Ziff. 4.1: die
+//       Referenzprämien 2027 als Zahl; Ziff. 3.1: Steuerperiode 2025; Frist 31. März 2027.
+//       https://www.svasg.ch/online-schalter/pdf/form_4100.pdf
+//       Gegengerechnet 28.12.2026: alle neun Zahlen sind auf den Rappen das Zwölffache der günstigsten
+//       BAG-Prämie 2027 (Standardmodell, Franchise 300 bzw. 0, mit Unfall) in data/praemienDetail.js —
+//       der Test hält das fest.
+//       ⚠️ Das Rechenbeispiel in Ziff. 6 geht nicht auf: «15,04 Prozent von CHF 10 000.00» wären
+//       1'504, dort steht 1'540 (Summe 5'186 statt 5'222). Massgebend ist der Beschluss [4] mit
+//       «15,04 Prozent»; die App rechnet 5'222.
 //
 // DAS MODELL IN EINEM SATZ
 // Verbilligt wird die regionale Referenzprämie, soweit sie die Belastungsgrenze übersteigt —
@@ -105,6 +126,37 @@ export const IPV_SG = {
   mindestbetrag: 100,
 };
 
+// Werte 2027 aus [4] und [6]; Vermögen, Kinderabzug, Minimalgarantie und Mindestbetrag unverändert [5].
+export const IPV_SG_2027 = {
+  ...IPV_SG,
+  jahr: 2027,
+  // [6] Ziff. 4.1 nach der Regel in [5] Art. 18a Abs. 3 (siehe Kopf). «Erwachsene ab 2001» heisst dort
+  // Jahrgang 2001 und älter, «Junge Erwachsene 2002 – 2008», «Kinder bis 2009» Jahrgang 2009 und jünger.
+  referenz: {
+    erwachsen: { 1: 6726.00, 2: 6118.80, 3: 5856.00 },
+    jungeErwachsene: { 1: 4538.40, 2: 4428.00, 3: 4218.00 },
+    kind: { 1: 1479.60, 2: 1346.40, 3: 1288.80 },
+  },
+  belastung: {
+    // [4] Art. 2 Abs. 1: «15,04 Prozent … um je 0,0002 Prozentpunkte für jeden Franken, um den es
+    // Fr. 18'700.– übersteigt».
+    alleinOhneKinder: { ...IPV_SG.belastung.alleinOhneKinder, satz: 15.04 },
+    // [4] Art. 2 Abs. 3: «13,84 Prozent»; Sockel und Zuwachs wie 2026.
+    alleinMitKindern: { ...IPV_SG.belastung.alleinMitKindern, satz: 13.84 },
+  },
+  // [4] Art. 3 Abs. 1 Bst. a–f.
+  obergrenzeGarantieAllein: [42700, 67200, 67200, 72200, 77200, 82200],
+};
+
+// Werte je Anspruchsjahr, gewählt nach dem Kalenderjahr (Muster wie IPV_SH_JAHRE). Fehlt ein Jahr,
+// rechnet die App nicht — der Jahres-Riegel. Für 2028 zusätzlich beachten: [5] Art. 12 Abs. 2 Ziff. 2
+// (Säule 3a) ändert ab 1.1.2028 (Fassung 3940).
+export const IPV_SG_JAHRE = { 2026: IPV_SG, 2027: IPV_SG_2027 };
+
+export function sgWerte(jahr = new Date().getFullYear()) {
+  return IPV_SG_JAHRE[jahr] || null;
+}
+
 // Art. 1 [1]: «regionale Referenzprämien nach Massgabe der vom Bundesamt für Gesundheit
 // festgelegten Prämienregionen» — darum die BAG-Daten der App.
 // Gegen die SVA-Liste `form_4050` (Stand 01.23) stichprobenweise geprüft (20.09.2026,
@@ -117,15 +169,16 @@ export function sgRegion(bfsNr) {
   return getRegion(bfsNr);
 }
 
-// Belastungsgrenze in PROZENTPUNKTEN. Art. 5 Abs. 1 und 3 [1].
+// Belastungsgrenze in PROZENTPUNKTEN. Art. 5 Abs. 1 und 3 [1], 2027: Art. 2 Abs. 1 und 3 [4].
+// `werte`: Datensatz des Anspruchsjahres (Vorgabe 2026).
 // Junge Erwachsene sind im Modell vorgesehen, aber die App erfasst sie nicht (siehe Kopf) —
 // der Parameter bleibt darum 0 und ist nur da, damit die Formel vollständig lesbar ist.
-export function sgBelastungsgrenze({ me, kinderZahl = 0, jungeErwachsene = 0 }) {
+export function sgBelastungsgrenze({ me, kinderZahl = 0, jungeErwachsene = 0, werte = IPV_SG }) {
   if (kinderZahl === 0 && jungeErwachsene === 0) {
-    const b = IPV_SG.belastung.alleinOhneKinder;
+    const b = werte.belastung.alleinOhneKinder;
     return b.satz + b.zuwachs * Math.max(0, me - b.sockel);
   }
-  const b = IPV_SG.belastung.alleinMitKindern;
+  const b = werte.belastung.alleinMitKindern;
   const sockel = b.sockel + b.sockelJungeErwachsene * jungeErwachsene + b.sockelKind * kinderZahl;
   const zuwachs = Math.min(
     b.zuwachs + b.zuwachsJungeErwachsene * jungeErwachsene + b.zuwachsKind * kinderZahl,
@@ -143,13 +196,13 @@ export function sgBelastungsgrenze({ me, kinderZahl = 0, jungeErwachsene = 0 }) 
 // ⟨korrigiert 20.09.2026 nach der Fachprüfung: vorher wurde `me` verglichen, also das
 // Einkommen NACH Kinderabzug. Die Garantie griff dadurch bis 4'000 je Kind zu weit oben —
 // und das wirkte nach oben, auf CHF 1'170 je Kind an der Kante.⟩
-export function ipvStGallenRechnen({ region, personen, me, meVorKinderabzug = me }) {
+export function ipvStGallenRechnen({ region, personen, me, meVorKinderabzug = me, werte = IPV_SG }) {
   const kinderZahl = personen.filter((p) => p === 'k').length;
-  const referenzErwachsen = IPV_SG.referenz.erwachsen[region];
-  const referenzKind = IPV_SG.referenz.kind[region];
+  const referenzErwachsen = werte.referenz.erwachsen[region];
+  const referenzKind = werte.referenz.kind[region];
   const referenzSumme = referenzErwachsen + kinderZahl * referenzKind;
 
-  const grenzeProzent = sgBelastungsgrenze({ me, kinderZahl });
+  const grenzeProzent = sgBelastungsgrenze({ me, kinderZahl, werte });
   const eigenanteil = (grenzeProzent / 100) * me;
   const gruppe = Math.max(0, referenzSumme - eigenanteil);
 
@@ -162,16 +215,16 @@ export function ipvStGallenRechnen({ region, personen, me, meVorKinderabzug = me
   // Art. 19 Abs. 2 [2] ist ein BODEN, kein Deckel: das Kind erhält mindestens 80 % seiner
   // Referenzprämie — aber nur bis zur Obergrenze nach Art. 6 [1]. Darüber gilt allein der
   // anteilige Betrag.
-  const obergrenze = IPV_SG.obergrenzeGarantieAllein[
-    Math.min(kinderZahl, IPV_SG.obergrenzeGarantieAllein.length - 1)
+  const obergrenze = werte.obergrenzeGarantieAllein[
+    Math.min(kinderZahl, werte.obergrenzeGarantieAllein.length - 1)
   ];
   const garantieGilt = kinderZahl > 0 && meVorKinderabzug <= obergrenze;
-  const garantieKind = IPV_SG.minimalgarantie.kind * referenzKind;
+  const garantieKind = werte.minimalgarantie.kind * referenzKind;
   const kindBetrag = garantieGilt ? Math.max(anteilKind, garantieKind) : anteilKind;
 
   // Art. 20 [2]: unter Fr. 100 je Person und Jahr wird nichts ausgerichtet — je Person
   // geprüft, nicht auf der Summe.
-  const proPerson = (betrag) => (betrag < IPV_SG.mindestbetrag ? 0 : betrag);
+  const proPerson = (betrag) => (betrag < werte.mindestbetrag ? 0 : betrag);
   const total = proPerson(anteilErwachsen) + kinderZahl * proPerson(kindBetrag);
 
   // Vergleichsgrösse «höchstens möglich»: dieselbe Rechnung bei massgebendem Einkommen 0.
@@ -200,16 +253,12 @@ export function ipvStGallenRechnen({ region, personen, me, meVorKinderabzug = me
 export function ipvStGallen(data, hh, ipvData, youngAdultsCount, orientierung, lookupPLZ) {
   const b = data.basis || {};
   const f = data.finanzen || {};
-  const jahr = IPV_SG.jahr;
-  // Die Regierung legt die Werte jährlich bis 15. Dezember fürs Folgejahr fest (Art. 19
-  // Abs. 1 [2]). Für 2027 lag am 20.09.2026 kein Beschluss vor — ab dem 01.01. des
-  // Folgejahres darum lieber keine Zahl als eine aus veralteten Sätzen.
-  // 2027 geprüft am 29.11.2026: NICHT publiziert. sGS 331.538 in der Gesetzessammlung (API
-  // https://www.gesetzessammlung.sg.ch/api/de/texts_of_law/331.538): aktuelle Fassung weiterhin der
-  // «Regierungsbeschluss über die Prämienverbilligung 2026» (Erlass 09.12.2025), keine künftige Fassung.
-  // SVA St.Gallen (https://www.svasg.ch/produkte/ipv/): allgemeines Merkblatt nur «IPV 2026» (Form. 4100);
-  // Form. 4400 01.27 (Zuzüger 2027) nennt nur die Frist 31.03.2027, keine Werte; «ipv-referenzpraemien.pdf»
-  // ist noch der Auszug 2026. Referenzprämien, Belastungsgrenzen und Obergrenzen 2027 fehlen — nichts eingetragen.
+  // Die Regierung legt die Werte jährlich bis 15. Dezember fürs Folgejahr fest ([2] Art. 19 Abs. 1,
+  // ab 2027 [5] Art. 18 Abs. 2 und 19 Abs. 1bis); 2027: Beschluss vom 8.12.2026 [4]. Anspruchsjahr =
+  // laufendes Kalenderjahr; für ein Jahr ohne Eintrag lieber keine Zahl als eine aus veralteten Sätzen.
+  const p = sgWerte();
+  if (!p) return orientierung('jahr');
+  const jahr = p.jahr;
   if (jahrVorbei(jahr)) return orientierung('jahr');
   if (mehrereErwachsene(hh, b)) return orientierung('haushalt');
   // Der Beschluss nennt einen Stichtag nur für die Prämienregion (Art. 2 Abs. 1 [1]:
@@ -232,8 +281,8 @@ export function ipvStGallen(data, hh, ipvData, youngAdultsCount, orientierung, l
   const vermoegen = vermoegenSumme(f);
   // Art. 12 Abs. 3 [2]: Grenze steigt je Kind, höchstens bis 150'000.
   const vermoegensgrenze = Math.min(
-    IPV_SG.vermoegen.grenze + IPV_SG.vermoegen.jeKind * kinderZahl,
-    IPV_SG.vermoegen.maximal,
+    p.vermoegen.grenze + p.vermoegen.jeKind * kinderZahl,
+    p.vermoegen.maximal,
   );
   if (vermoegen > vermoegensgrenze) return orientierung('vermoegen');
 
@@ -246,21 +295,21 @@ export function ipvStGallen(data, hh, ipvData, youngAdultsCount, orientierung, l
   // zu wenig bei 3'000 Einzahlung; bei 12'000 fiel der Anspruch auf null.)
   // 🛑 Die App kennt nicht das steuerbare Gesamtvermögen, sondern die Summe der erfassten
   // Posten — derselbe Vorbehalt wie in den anderen Kantonen, er steht in der Anzeige.
-  const meVorKinderabzug = einkommenJahr(f, SAEULE_3A.voll) + IPV_SG.vermoegenAnteil * vermoegen;
-  const me = Math.max(0, meVorKinderabzug - IPV_SG.kinderabzug * kinderZahl);
+  const meVorKinderabzug = einkommenJahr(f, SAEULE_3A.voll) + p.vermoegenAnteil * vermoegen;
+  const me = Math.max(0, meVorKinderabzug - p.kinderabzug * kinderZahl);
 
   // 🛑 Hier ruft jeder andere Kanton `praemieFehlt`. St.Gallen nicht — und zwar begründet:
   // siehe KEIN_PRAEMIENDECKEL.SG. Die Zeile steht da, damit das Auslassen sichtbar ist.
   void KEIN_PRAEMIENDECKEL.SG;
 
   const r = ipvStGallenRechnen({
-    region, personen: ['e', ...kinderJahre.map(() => 'k')], me, meVorKinderabzug,
+    region, personen: ['e', ...kinderJahre.map(() => 'k')], me, meVorKinderabzug, werte: p,
   });
   const annual = Math.round(r.total);
   const maxAnnual = Math.round(r.maximal);
   // Keine publizierte Einkommensgrenze (siehe Kopf) — `maxIncome` bleibt bewusst null.
   const cantonData = { ...ipvData, maxIncome: null };
-  const basisjahr = jahr - IPV_SG.basisjahrAbstand;
+  const basisjahr = jahr - p.basisjahrAbstand;
   const gemeinsam = {
     canton: 'SG', cantonData, jahr, vorbehaltKey: 'ipv.vorbehaltSG',
     extra: { region, basisjahr },

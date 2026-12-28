@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeAll, afterEach, vi } from 'vitest';
-import { IPV_TG, ipvThurgauRechnen } from '../ipvThurgau.js';
+import { IPV_TG, IPV_TG_2027, IPV_TG_JAHRE, tgWerte, ipvThurgauRechnen } from '../ipvThurgau.js';
 import { calculateIPV, preloadPLZ, CANTONAL_IPV, IPV_MODULE } from '../cantonalData.js';
 
 // K31 — Prämienverbilligung Kanton Thurgau 2026.
@@ -91,8 +91,32 @@ describe('K31 calculateIPV für TG — belegt, zeigt bewusst keine Zahl', () => 
     expect(calculateIPV(person({ kkPremium: null })).anspruchMoeglich).toBe(false);
   });
 
-  it('ab 2027: Grund «jahr» (der Grund-Text nennt die Beträge 2026)', () => {
-    vi.useFakeTimers(); vi.setSystemTime(new Date('2027-01-01T12:00:00'));
+  it('der Grund-Text folgt dem Jahr: 31.12.2026 Ansätze 2026, 01.01.2027 Ansätze 2027, ab 2028 «jahr»', () => {
+    vi.useFakeTimers(); vi.setSystemTime(new Date('2026-12-31T12:00:00'));
+    expect(calculateIPV(person())).toMatchObject({ belegt: false, amount: null, offen: 'tgSteuerbetrag' });
+    vi.setSystemTime(new Date('2027-01-01T12:00:00'));
+    expect(calculateIPV(person())).toMatchObject({ belegt: false, amount: null, offen: 'tgSteuerbetrag2027' });
+    vi.setSystemTime(new Date('2028-01-01T12:00:00'));
     expect(calculateIPV(person())).toMatchObject({ belegt: false, amount: null, offen: 'jahr' });
+  });
+});
+
+// ── Ansätze 2027 ──
+//   [4] TG KVV RB 832.10, Version 3075 (Beschluss 24.11.2026, in Kraft ab 01.01.2027), § 14 Abs. 1
+//   [5] Amt für Gesundheit TG, Information zur Prämienverbilligung 2027 — gelesen 28.12.2026
+describe('K31 TG 2027: § 14 Abs. 1 [4] und Tabelle [5]', () => {
+  it('Kat. A–D wörtlich; Grenzen, Vermögen und Basisjahr wie 2026', () => {
+    expect(IPV_TG_2027.erwachsene).toEqual([
+      { kat: 'A', bisSteuer: 400, betrag: 3516 },
+      { kat: 'B', bisSteuer: 600, betrag: 2640 },
+      { kat: 'C', bisSteuer: 800, betrag: 1764 },
+    ]);
+    expect(IPV_TG_2027.kinder).toEqual({ kat: 'D', bisSteuer: 1600, betrag: 1296 });
+    expect(IPV_TG_2027).toMatchObject({ jahr: 2027, vermoegenGrenze: 0, basisjahrAbstand: 1 });
+  });
+  it('Auswahl und Rechnung', () => {
+    expect(IPV_TG_JAHRE).toEqual({ 2026: IPV_TG, 2027: IPV_TG_2027 });
+    expect(tgWerte(2028)).toBe(null);
+    expect(ipvThurgauRechnen({ einfacheSteuer: 400, steuerbaresVermoegen: 0, kinderZahl: 2, werte: IPV_TG_2027 }).total).toBe(3516 + 2 * 1296);
   });
 });

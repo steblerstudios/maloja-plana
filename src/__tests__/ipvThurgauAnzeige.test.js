@@ -53,12 +53,13 @@ describe('K31 IPV-Rechner, Kanton Thurgau', () => {
     for (const z of ['48000', '48’000', '2400', '2’400']) expect(html).not.toContain(z);
   });
 
-  it('der Grund-Text in allen fünf Sprachen, mit den Ansätzen 2026 und der Frist', async () => {
+  it('der Grund-Text in allen fünf Sprachen, mit den Ansätzen des Jahres und der Frist', async () => {
+    for (const [schluessel, betraege] of [['tgSteuerbetrag', ['2026', '3 408', '2 556', '1 704', '1 236']], ['tgSteuerbetrag2027', ['2027', '3 516', '2 640', '1 764', '1 296']]])
     for (const sprache of ['de', 'fr', 'it', 'en', 'rm']) {
       const texte = TEXTE[sprache];
-      const g = texte.ipv.offenGrund.tgSteuerbetrag;
-      expect(typeof g, `${sprache}: offenGrund.tgSteuerbetrag`).toBe('string');
-      for (const z of ['3 408', '2 556', '1 704', '1 236', '1 600', '100 000', '200 000', '30', 'Krankenkassenkontrollstelle']) expect(g, `${sprache}: ${z}`).toContain(z);
+      const g = texte.ipv.offenGrund[schluessel];
+      expect(typeof g, `${sprache}: offenGrund.${schluessel}`).toBe('string');
+      for (const z of [...betraege, '1 600', '100 000', '200 000', '30', 'Krankenkassenkontrollstelle']) expect(g, `${sprache}: ${z}`).toContain(z);
       // Mit Kontext gepinnt (Prüfung #474, 💡 2): «600» steckt sonst schon in «1 600», «31» fast überall.
       const kontext = {
         de: ['Fr. 400 ', 'Fr. 600 ', 'Fr. 800 ', '31. Dezember'], en: ['CHF 400,', 'CHF 600,', 'CHF 800,', '31 December'],

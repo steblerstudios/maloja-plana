@@ -25,7 +25,9 @@ export default {
     // 12.12.2025: «werden von den Sozialversicherungen Appenzell Ausserrhoden angeschrieben». Der Zusatz
     // «oder wie im Schreiben der SOVAR angegeben» folgt dem Prüfbefund 09.11.2026; das Schreiben selbst
     // liegt nicht als Quelle vor, der Zusatz behauptet deshalb keinen anderen Weg, er verweist nur darauf.
-    'Den Antrag reichen Sie bei der AHV-Zweigstelle der Gemeinde ein, in der Sie am 1. Januar gewohnt haben, oder wie im Schreiben der SOVAR angegeben.',
+    // ⟨28.12.2026⟩ Antragsformular 2027 der SOVAR: «bis spätestens am 31. März 2027 bei uns einreichen» — die
+    // Verordnung nennt weiter die Gemeindezweigstelle; die Seite folgt dem Formular der vollziehenden Kasse.
+    'Den Antrag reichen Sie direkt bei der SOVAR ein, so steht es auf dem Antragsformular.',
     // Merkblatt «Sonderfälle»: «Bei Bezügern von Ergänzungsleistungen erfolgt die Vergütung der
     // Prämie … durch die Ergänzungsleistungen direkt an den Krankenversicherer (Art. 21a ELG) ohne
     // zusätzliche Antragsstellung.»
@@ -48,8 +50,8 @@ export default {
       'Sie haben kein Schreiben der SOVAR erhalten, vermuten aber einen Anspruch.',
       'Sie sind aus dem Ausland zugezogen. Dafür gibt es ein eigenes Antragsformular der SOVAR. Der Anspruch beginnt mit dem Monat, in dem Sie den Antrag einreichen.',
     ],
-    // Merkblatt «Weitere Informationen»: «Die Wohngemeinde erteilt Ihnen gerne weitere Auskünfte.»
-    schluss: 'Im Zweifel gibt Ihre Wohngemeinde Auskunft.',
+    // Merkblatt 2027 «Weitere Informationen» verweist auf die SOVAR; der Satz zur Wohngemeinde ist gestrichen.
+    schluss: 'Im Zweifel gibt die SOVAR Auskunft.',
   },
   // Merkblatt «Frist für Antragsstellung»: «Der Anspruch auf Prämienverbilligung verwirkt für das
   // Bezugsjahr, wenn das Gesuch nach Ablauf der Frist gestellt wird oder die … erforderlichen
@@ -61,11 +63,11 @@ export default {
   // Monat der Antragstellung»; SOVAR-Seite: «ab dem Monat …, in dem sie ihren Antrag im laufenden
   // Antragsjahr eingereicht haben».
   fristSatz: 'Für den Antrag gilt eine feste Frist in den ersten Monaten des Jahres. Wer sie verpasst oder verlangte Unterlagen nicht rechtzeitig nachreicht, verliert den Anspruch für das ganze Jahr. In Härtefällen kann die SOVAR die Frist nur um kurze Zeit verlängern. Die Daten stehen im Merkblatt der SOVAR. Ausgenommen ist der Zuzug aus dem Ausland, siehe oben.',
-  stelle: 'AHV-Zweigstelle Ihrer Wohngemeinde',
+  stelle: 'Sozialversicherungen Appenzell Ausserrhoden (SOVAR)',
   // V zum KVG Art. 11 (Vorprüfung durch die AHV-Gemeindezweigstelle, Weiterleitung an die
   // Ausgleichskasse); EG zum KVG Art. 6 Abs. 1 lit. b (Ausgleichskasse vollzieht die
   // Prämienverbilligung); Merkblatt «Auszahlung»: «direkt an den entsprechenden Krankenversicherer».
-  stelleSatz: 'Die Zweigstelle prüft, ob der Antrag vollständig ist, und leitet ihn an die SOVAR weiter. Die SOVAR ist die kantonale Ausgleichskasse. Sie berechnet den Anspruch und zahlt ihn direkt an Ihre Krankenkasse.',
+  stelleSatz: 'Die SOVAR ist die kantonale Ausgleichskasse. Sie berechnet den Anspruch und zahlt ihn direkt an Ihre Krankenkasse.',
   amtsseite: 'Seite des Kantons zu den Sozialversicherungen Appenzell Ausserrhoden',
   besonders: [
     // EG zum KVG Art. 12 und Art. 16 Abs. 1 lit. d; Merkblatt «Obergrenzen der Bezugsberechtigung»:
