@@ -172,7 +172,10 @@ describe('Öffentliche Erklärseiten', () => {
       // Und zwar auch WEIT OBEN: der ausführliche Vorbehalt steht nach dem FAQ und
       // der Werbekarte. Die Rechtsprüfung wollte eine kurze Zeile direkt unter dem
       // Vorspann — sonst liest ihn kaum jemand.
-      const oben = text.slice(0, 700);
+      // Gezählt ab der Hauptüberschrift (21.12.2026): Der Kopf nach Studio-Standard (#939) bringt
+      // «Zum Inhalt springen» und die Sprachwahl vor den Inhalt; Navigation zählt nicht zur Lesestrecke.
+      const h1 = text.indexOf(seite.titel, text.indexOf(seite.titel) + 1);
+      const oben = text.slice(Math.max(0, h1), Math.max(0, h1) + 700);
       expect(oben).toContain('keine Rechts- oder Finanzberatung');
     });
 
