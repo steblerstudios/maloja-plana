@@ -249,7 +249,7 @@ export const NotfallImKapitel = ({ palette, t, data, chapters, onNavigate, onUpd
       kachel('notfallpass', t('notfallpass.title'), t('notfallKapitel.passSub'), 'handy', () => onNavigate('notfallpass')),
       kachel('notfalldossier', t('notfallDossier.title'), t('notfallKapitel.dossierSub'), 'documents', () => onNavigate('notfalldossier')),
       kachel('portemonnaie', t('notfallKapitel.portemonnaie'), karteMoeglich ? t('notfallKapitel.portemonnaieSub') : t('notfallKapitel.portemonnaieLeer'), 'document', onKarteDrucken, !karteMoeglich),
-      // «Wer übernimmt, wenn ich ausfalle?» (Entscheid Sophie 21.12.2026, Variante A): für Menschen, die jemanden
+      // «Wer übernimmt, wenn ich ausfalle?» (Entscheid Stebler Studios 21.12.2026, Variante A): für Menschen, die jemanden
       // betreuen. Zählt nicht zu «Bereit» — wer niemanden betreut, lässt die Kachel liegen.
       kachel('vertretung', t('vertretung.title'), t(vertretungHatInhalt((alle.notfall || {}).vertretung) ? 'notfallKapitel.vertretungSubDa' : 'notfallKapitel.vertretungSub'), 'ereignisPflege', () => onNavigate('vertretung'), false, true)),
     karteVorschau || null

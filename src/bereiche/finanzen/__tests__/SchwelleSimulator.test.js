@@ -131,14 +131,14 @@ describe('SchwelleSimulator: Beträge in Sätzen mit Sichtschutz', () => {
 
   it('ohne Sichtschutz: der Satz mit formatiertem Betrag', () => {
     const html = renderToStaticMarkup(React.createElement('p', null, satzMitBetrag(t, 'chapters.finanzen.schwelle.vonZusatz', 2000)));
-    expect(html).toContain('CHF 2’000');
+    expect(html).toContain('CHF\u00a02’000');
   });
 
   it('mit Sichtschutz: «Betrag verborgen» für den Bildschirmleser statt Punkte als Text', () => {
     globalThis.document = { documentElement: { dataset: { betraege: 'aus' } } };
     const html = renderToStaticMarkup(React.createElement('p', null, satzMitBetrag(t, 'chapters.finanzen.schwelle.davonPk', 18)));
     expect(html).toContain(t('common.betragVerborgen'));
-    expect(html).toMatch(/<span aria-hidden="true">CHF ···<\/span>/);
+    expect(html).toMatch(/<span aria-hidden="true">CHF\u00a0···<\/span>/);
     expect(html).not.toContain('18');
   });
 });

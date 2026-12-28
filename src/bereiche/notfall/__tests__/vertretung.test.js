@@ -5,7 +5,7 @@ import de from '../../../i18n/de.js';
 import { vertretungLesen, vertretungBereinigt, vertretungHatInhalt, vertretungDruckHtml, VERTRETUNG_MAX } from '../vertretung.js';
 import { Vertretungsblatt } from '../vertretungsblatt.jsx';
 
-// «Wer übernimmt, wenn ich ausfalle?» (Entscheid Sophie 21.12.2026, Variante A).
+// «Wer übernimmt, wenn ich ausfalle?» (Entscheid Stebler Studios 21.12.2026, Variante A).
 const t = (schluessel, p) => {
   const wert = String(schluessel).split('.').reduce((o, k) => (o == null ? undefined : o[k]), de);
   let text = wert && typeof wert === 'object' ? (wert.sie ?? Object.values(wert)[0]) : wert;

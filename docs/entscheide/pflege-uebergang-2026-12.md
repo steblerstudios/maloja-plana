@@ -40,14 +40,14 @@ muss so heissen.
 
 ## Entscheide
 
-- [x] **Ort des Blatts:** Sophie 21.12.2026 (Auswahl-Dialog, nach Rückfrage «welches ist am besten und warum?»):
+- [x] **Ort des Blatts:** Stebler Studios 21.12.2026 (Auswahl-Dialog, nach Rückfrage «welches ist am besten und warum?»):
   **A**, fünfte Zeile unter «Ihre Notfall-Unterlagen» im Kapitel Gesundheit, eigene Seite mit Formular und Druck;
   Weg aus dem Pflege-Ablauf Schritt 6. «Ja, A und a bauen».
-- [x] **Erinnerung:** Sophie 21.12.2026: **a**, jährlich im Januar, als Vorschlag beschriftet, nicht als Frist.
+- [x] **Erinnerung:** Stebler Studios 21.12.2026: **a**, jährlich im Januar, als Vorschlag beschriftet, nicht als Frist.
 
 ## Stand 22.12.2026, früh
 
-- #968 und #972 als Entwurf offen, CI grün. Merge und Deploy: Sophie.
+- #968 und #972 als Entwurf offen, CI grün. Merge und Deploy: Stebler Studios.
 - Offen für später: «Was zusammenkommt» (pflegeUebersicht.js) teilt bei mitbetreuendem Ehepartner wie der
   Vorsorge-Rechner vor #968; KSBGS-Nummer 318.104.01 und Rz 2003 am PDF prüfen; rm gegenlesen; Hellmodus der
   neuen Seite im Browser ansehen.

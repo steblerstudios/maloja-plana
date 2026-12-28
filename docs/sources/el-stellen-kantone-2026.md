@@ -78,7 +78,7 @@ Vorbereitungsblatt EL (Punkt A, `docs/entscheide/weplus-luecken-2026-12.md`).
 Das Blatt nennt nur Belege, die in den folgenden amtlichen Listen vorkommen (alle in BE, JU und VD,
 ausser «Aufenthaltsbewilligung»: BE und VD), zeigt sie je nach Lage (Lohn nur mit Lohn, Miete oder
 Eigentum, Bewilligung nur ohne Schweizer Staatsangehörigkeit) und sagt dazu, dass das Formular des
-Kantons massgebend ist. Entscheid zur Gestaltung: Sophie, 21.12.2026, Variante 1 (Stelle in
+Kantons massgebend ist. Entscheid zur Gestaltung: Stebler Studios, 21.12.2026, Variante 1 (Stelle in
 Schritt 3, Kästchen nur bei den Belegen), nach Vorschau im echten Maloja (Beispiel Maria, 375 px,
 hell und dunkel).
 

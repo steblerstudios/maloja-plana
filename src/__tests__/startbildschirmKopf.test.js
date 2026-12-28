@@ -1,4 +1,4 @@
-// Startbildschirm am Handy: Zeichen in der Kopfzeile statt Kärtchen im Bergbild (Sophie 28.11.2026,
+// Startbildschirm am Handy: Zeichen in der Kopfzeile statt Kärtchen im Bergbild (Stebler Studios 28.11.2026,
 // Variante D). Das Kärtchen rutschte bei langem Titel (320 px, fr) auf die Kapitel-Stationen.
 // Geprüft wird der Quelltext, wie bei den anderen Kopfzeilen-Wächtern (main.jsx ist zu gross zum Rendern).
 import { describe, it, expect } from 'vitest';
@@ -37,7 +37,7 @@ describe('Startbildschirm-Zeichen in der Kopfzeile', () => {
     for (const sprache of [de, fr, it_, rm, en]) expect(sprache.install.navSub).toBeTruthy();
   });
   it('unter 360 px Logo 150 und Abstand 6, damit Logo und drei Knöpfe auf eine Zeile passen', () => {
-    // Sophie 28.11.2026 «Logo etwas schmaler»: 8 + 150 + 8 + 3 × 44 + 2 × 6 + 8 = 318 ≤ 320.
+    // Stebler Studios 28.11.2026 «Logo etwas schmaler»: 8 + 150 + 8 + 3 × 44 + 2 × 6 + 8 = 318 ≤ 320.
     expect(main).toMatch(/const eng = vw < 360;/);
     expect(main).toMatch(/MarkenLogo, \{ palette, breite: eng \? 150 : 180 \}/);
     expect(main).toMatch(/padding: eng \? '16px 8px' : '16px 12px'/);

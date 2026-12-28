@@ -33,7 +33,7 @@ export function zahl(n, { stellen, hoechstens } = {}) {
 }
 
 // Prozent mit schmalem, nicht umbrechendem Leerzeichen (U+202F), Schweizer Satz «12 %».
-// Entscheid Sophie 23.11.2026 (Rundgang Grössen/Weissraum, E5): vorher stand ein normales
+// Entscheid Stebler Studios 23.11.2026 (Rundgang Grössen/Weissraum, E5): vorher stand ein normales
 // Leerzeichen oder keines («75%»), und «12» konnte am Zeilenende stehen bleiben, «%» darunter.
 // Lexend und Hanken führen U+202F (unicode-range U+2000-206F in tokens.css).
 // prozent(12.34, { hoechstens: 1 }) → "12.3 %"; mit Vorzeichen bauen die Aufrufer selbst und hängen PROZENT an.
@@ -51,7 +51,7 @@ export function betragEcht(n, optionen = {}) {
   if (n === null || n === undefined || !Number.isFinite(x)) return '–';
   const z = zahl(Math.abs(x), optionen);
   const negativ = x < 0 && z !== '0' && !/^0(\.0+)?$/.test(z);
-  // Geschützte Leerzeichen (U+00A0, Sophie 23.11.2026 E5): «CHF» und Betrag, Minus und «CHF» trennen nie am Zeilenende.
+  // Geschützte Leerzeichen (U+00A0, Stebler Studios 23.11.2026 E5): «CHF» und Betrag, Minus und «CHF» trennen nie am Zeilenende.
   return (negativ ? MINUS + '\u00a0' : '') + 'CHF\u00a0' + z;
 }
 

@@ -1,10 +1,10 @@
 # Vorbereitungsblatt Hilflosenentschädigung · Grundlage · 21.12.2026
 
-Punkt **B** aus `docs/entscheide/weplus-luecken-2026-12.md` (Zweig `claude/weplus-luecken`). Ansatz nach Sophies
+Punkt **B** aus `docs/entscheide/weplus-luecken-2026-12.md` (Zweig `claude/weplus-luecken`). Ansatz nach Stebler Studios’
 Entscheid vom 21.12.2026: Maloja füllt kein amtliches Formular aus, sondern erzeugt lokal ein eigenes Blatt
 (Beilage). Die Person überträgt es ins amtliche Formular und unterschreibt dort selbst. Nichts verlässt das Gerät.
 
-**Art:** Grundlage und Variantenwahl. Gebaut wird erst auf Sophies «bauen».
+**Art:** Grundlage und Variantenwahl. Gebaut wird erst auf Stebler Studios’ «bauen».
 
 ---
 
@@ -97,7 +97,7 @@ sie in «Zahlungsverbindung», das bleibt dem Formular).
 
 ## 4. Entscheide
 
-- [x] **Gestaltung «Hilfe im Alltag»:** Sophie 21.12.2026, Auswahl-Dialog mit drei Varianten (im echten Maloja,
+- [x] **Gestaltung «Hilfe im Alltag»:** Stebler Studios 21.12.2026, Auswahl-Dialog mit drei Varianten (im echten Maloja,
   Beispiel Maria, 375 px gezeigt) → **C · Karten** (Empfehlung): je Verrichtung eine nummerierte Karte mit ja/nein,
   «Welche Hilfe» (2 Linien), «Seit» und «Wie oft». Verworfen: A Liste (ja/nein bricht bei langen Titeln um),
   B Tabelle (läuft am Handy über den Rand, wenig Schreibplatz).

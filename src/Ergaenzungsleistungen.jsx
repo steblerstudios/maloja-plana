@@ -2,7 +2,7 @@ import React from 'react';
 import { AblaufContainer, AblaufStep, AblaufLink, EreignisFrist, AblaufFooter, ablaufStyles } from './AblaufSchale.jsx';
 import { plusMonate } from './utils/fristen.js';
 import { ErklaerseiteLink, VerstehenImWerkzeug } from './components/ErklaerseiteLink.jsx';
-// Punkt A (21.12.2026, Sophie wählte Variante 1): Stelle des Wohnkantons und Vorbereitungsblatt in Schritt 3.
+// Punkt A (21.12.2026, Stebler Studios wählte Variante 1): Stelle des Wohnkantons und Vorbereitungsblatt in Schritt 3.
 import { ElAnmeldungVorbereiten } from './components/ElAnmeldungVorbereiten.jsx';
 
 // Ergänzungsleistungen beantragen — geführter Ablauf, gebaut 25.09.2026 auf Wunsch von Stebler Studios.

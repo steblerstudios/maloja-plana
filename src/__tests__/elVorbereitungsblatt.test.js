@@ -80,7 +80,7 @@ describe('Vorbereitungsblatt EL', () => {
     const person = inhalt.abschnitte.find((a) => a.key === 'person');
     expect(person.zeilen.find((z) => z.label === 'Zivilstand').wert).toBe('');
     const renten = inhalt.abschnitte.find((a) => a.key === 'renten');
-    expect(renten.zeilen[0].wert).toBe('CHF 1’234.50');
+    expect(renten.zeilen[0].wert).toBe('CHF\u00a01’234.50');
     expect(renten.zeilen[3].wert).toBe('');
   });
 
@@ -108,7 +108,7 @@ describe('Vorbereitungsblatt EL', () => {
     const leer = { basis: { canton: 'BE' }, wohnen: { rentAmount: '0' }, finanzen: { ahvRente: '' } };
     const html = elVorbereitungsblatt(leer, t, { lang: 'de', heute });
     expect(html).toContain('el-linie');
-    expect(html).not.toMatch(/CHF 0\b/);
+    expect(html).not.toMatch(/CHF[ \u00a0]0\b/);
     expect(html).toContain(t('elBlatt.ohneName'));
     expect(html).toContain(EL_STELLEN.BE.formular);
   });

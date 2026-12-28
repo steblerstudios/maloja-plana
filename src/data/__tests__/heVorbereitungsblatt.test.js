@@ -77,7 +77,7 @@ describe('Vorbereitungsblatt HE — Druck', () => {
     expect(beilage).not.toContain('CHF');
     expect(beilage).not.toContain('heBlatt.begleit.schaetzung');
     expect(begleit).toContain('heBlatt.begleit.schaetzung');
-    expect(begleit).toMatch(/CHF 1’2[0-9]{2}/); // 2026: 1 260, 2027: 1 280 (gerechnet)
+    expect(begleit).toMatch(/CHF\u00a01’2[0-9]{2}/); // 2026: 1 260, 2027: 1 280 (gerechnet)
   });
 
   it('ohne Grad: nur die Spanne, kein Einzelbetrag', () => {
@@ -166,10 +166,10 @@ describe('Vorbereitungsblatt HE — Schätzung wie im Rechner gekennzeichnet', (
   it('2027: gerechnete Werte tragen den Hinweis «gerechnet»', () => {
     const h27 = heBlattHtml({ daten, rechner: { person: 'iv', grad: 'mittel' }, t, heute: new Date(2027, 1, 1) });
     expect(h27).toContain('hilflos.gerechnetNote');
-    expect(h27).toMatch(/CHF 1’280.*2027/);
+    expect(h27).toMatch(/CHF\u00a01’280.*2027/);
     const h26 = heBlattHtml({ daten, rechner: { person: 'iv', grad: 'mittel' }, t, heute: new Date(2026, 11, 21) });
     expect(h26).not.toContain('hilflos.gerechnetNote');
-    expect(h26).toMatch(/CHF 1’260.*2026/);
+    expect(h26).toMatch(/CHF\u00a01’260.*2026/);
   });
 
   it('kein Betrag: der Grund aus dem Rechner steht da (AHV leicht im Heim, Kind im Heim)', () => {

@@ -10,7 +10,7 @@ import { elVorbereitungsblatt } from '../utils/elVorbereitungsblatt.js';
 
 // EL-Stelle des Wohnkantons und Vorbereitungsblatt (Punkt A, Plan weplus-luecken-2026-12.md).
 // Liest nur `data`, schreibt nichts: kein Speicher, kein Netz. Das Blatt öffnet als Druckfenster.
-// Gestaltung: Variante 1 aus dem Vergleich vom 21.12.2026 (Sophie): Stelle in Schritt 3, darunter der Knopf.
+// Gestaltung: Variante 1 aus dem Vergleich vom 21.12.2026 (Stebler Studios): Stelle in Schritt 3, darunter der Knopf.
 export const ElAnmeldungVorbereiten = ({ palette, t, data }) => {
   const canton = data?.basis?.canton || '';
   const stelle = canton ? elStelleFuer(canton, data?.wohnen?.city) : null;

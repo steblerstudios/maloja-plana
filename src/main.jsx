@@ -536,7 +536,7 @@ const AppInner = ({ demo }) => {
   // nicht mehr in eine Reihe → Sekundär-Bedienelemente wandern ins ☰-Menü.
   const isMobile = vw < 560;
   // Unter 360 px (z. B. iPhone SE 1) Logo 150 statt 180 und etwas weniger Abstand, damit Logo und drei
-  // Kopfknöpfe auf eine Zeile passen (Sophie 28.11.2026: «Logo etwas schmaler»): 8+150+8+3·44+2·6+8 = 318.
+  // Kopfknöpfe auf eine Zeile passen (Stebler Studios 28.11.2026: «Logo etwas schmaler»): 8+150+8+3·44+2·6+8 = 318.
   const eng = vw < 360;
   const contentMax = vw >= 1024 ? '780px' : isTablet ? '680px' : '520px';
 
@@ -631,7 +631,7 @@ const AppInner = ({ demo }) => {
 
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
-  // Startbildschirm-Zeichen in der Kopfzeile, nur am Handy (Sophie 28.11.2026, Variante D): das
+  // Startbildschirm-Zeichen in der Kopfzeile, nur am Handy (Stebler Studios 28.11.2026, Variante D): das
   // Kärtchen im Bergbild rutschte bei langem Titel (320 px, fr) auf die Stationen. Das Zeichen führt
   // zur Anleitung und geht danach weg; der Weg bleibt im Menü. Nicht, wenn Maloja schon als App läuft
   // oder das Kärtchen früher weggeklickt wurde. Bewusst ohne geraetErkennung.js (Startbündel).

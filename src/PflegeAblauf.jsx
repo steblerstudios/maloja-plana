@@ -25,7 +25,7 @@ export const PflegeAblauf = ({ palette, t, lang, data, onNavigate }) => {
     // Schritt 1 — Betreuungsgutschrift der AHV (hebt die eigene spätere Rente)
     React.createElement(AblaufStep, { palette, title: t('pflege.step1Title'), icon: 'vorsorge' },
       React.createElement('p', { style: s.stepText }, t('pflege.step1Text')),
-      // Jährliche Erinnerung (Entscheid Sophie 21.12.2026, Variante a): 15. Januar als Vorschlag, kein Stichtag.
+      // Jährliche Erinnerung (Entscheid Stebler Studios 21.12.2026, Variante a): 15. Januar als Vorschlag, kein Stichtag.
       React.createElement('p', { style: s.stepText }, t('pflege.erinnerung.text')),
       React.createElement(FristButton, {
         palette, t, onNavigate,

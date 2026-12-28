@@ -1,5 +1,5 @@
 // «Wer übernimmt, wenn ich ausfalle?» · Vertretungsblatt für Menschen, die jemanden betreuen.
-// Entscheid Sophie 21.12.2026 (docs/entscheide/pflege-uebergang-2026-12.md): Variante A, fünfte Notfall-Unterlage
+// Entscheid Stebler Studios 21.12.2026 (docs/entscheide/pflege-uebergang-2026-12.md): Variante A, fünfte Notfall-Unterlage
 // im Kapitel Gesundheit. Idee aus dem Vergleich mit We+ (Notfallplan), kein Text und kein Code übernommen.
 //
 // Gespeichert in data.notfall.vertretung, nur auf dem Gerät:

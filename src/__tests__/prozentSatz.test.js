@@ -1,4 +1,4 @@
-// Prozent-Satz (Sophie 23.11.2026, Rundgang Grössen/Weissraum, E5): zwischen Zahl und «%» steht das
+// Prozent-Satz (Stebler Studios 23.11.2026, Rundgang Grössen/Weissraum, E5): zwischen Zahl und «%» steht das
 // schmale, nicht umbrechende Leerzeichen U+202F — nie ein normales, sonst bleibt «12» am Zeilenende
 // stehen und «%» rutscht in die nächste Zeile. Eine Quelle: PROZENT / prozent() in utils/geld.js.
 import { describe, it, expect } from 'vitest';
@@ -44,7 +44,7 @@ describe('kein normales Leerzeichen vor %', () => {
   });
 });
 
-// CHF und Betrag (Sophie 23.11.2026, E5): geschütztes Leerzeichen U+00A0, nie Umbruch zwischen «CHF» und Zahl.
+// CHF und Betrag (Stebler Studios 23.11.2026, E5): geschütztes Leerzeichen U+00A0, nie Umbruch zwischen «CHF» und Zahl.
 // Ausnahme: die Text-Sicherung (zipExport.js) setzt «CHF » selbst — eine Datei, in der man suchen können soll.
 import { betrag, betragEcht, VERBORGEN } from '../utils/geld.js';
 import { createT } from '../i18n/index.js';

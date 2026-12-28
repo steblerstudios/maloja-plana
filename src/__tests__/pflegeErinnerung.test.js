@@ -8,7 +8,7 @@ import en from '../i18n/en.js';
 import rm from '../i18n/rm.js';
 import { PflegeAblauf } from '../PflegeAblauf.jsx';
 
-// Jährliche Erinnerung Betreuungsgutschrift (Entscheid Sophie 21.12.2026, Variante a). Der 15. Januar ist ein
+// Jährliche Erinnerung Betreuungsgutschrift (Entscheid Stebler Studios 21.12.2026, Variante a). Der 15. Januar ist ein
 // Vorschlag; der Text muss sagen, dass es keinen Stichtag gibt, und die Fünf-Jahres-Regel nennen (AHVG 29septies Abs. 5).
 const palette = new Proxy({}, { get: (_, k) => (typeof k === 'string' ? '#777777' : undefined) });
 const tVon = (d) => (schluessel, p) => {

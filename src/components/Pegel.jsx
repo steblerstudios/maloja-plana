@@ -78,7 +78,7 @@ export const Pegel = ({ palette, t, state, nurGlas = false, fuellFarbe }) => {
     h('line', { x1: 30, y1: 146, x2: 98, y2: 146, stroke: palette.border, strokeWidth: 3, strokeLinecap: 'round' })
   );
 
-  // Legende unter dem Glas (Sophie 23.11.2026, Schriftskala): die Namen standen mit 8 Einheiten im Glas,
+  // Legende unter dem Glas (Stebler Studios 23.11.2026, Schriftskala): die Namen standen mit 8 Einheiten im Glas,
   // am Schirm rund 7 px. In 14 px passen sie dort nicht, darum hier, mit Musterstrich wie im Bild.
   const muster = (kind, wort, farbe) => h('div', { key: wort, style: { display: 'flex', alignItems: 'center', gap: '4px', fontSize: text.xs, lineHeight: leading.tight, color: farbe, overflowWrap: 'break-word', minWidth: 0 } },
     h('svg', { width: 14, height: 10, viewBox: '0 0 14 10', 'aria-hidden': true, style: { flexShrink: 0 } }, kind),

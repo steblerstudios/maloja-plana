@@ -87,7 +87,7 @@ describe('A · kein Milchglas', () => {
 
 describe('B · Mindestschrift', () => {
   it('der kleinste Schritt der Skala ist 14 px', () => {
-    // Sophie 23.11.2026 (Rundgang Grössen/Weissraum, E2): Untergrenze 14, Lesetext 16.
+    // Stebler Studios 23.11.2026 (Rundgang Grössen/Weissraum, E2): Untergrenze 14, Lesetext 16.
     expect(textPx.xs).toBe(14);
     // text (rem) und textPx (Zahl) sind dieselbe Skala.
     for (const [k, v] of Object.entries(textPx)) expect(parseFloat(text[k]) * 16).toBe(v);

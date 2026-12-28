@@ -1,6 +1,6 @@
 // Vorbereitungsblatt Hilflosenentschädigung — eine Beilage zum amtlichen Formular, kein Formular.
 //
-// Entscheid Sophie 21.12.2026 (docs/entscheide/weplus-luecken-2026-12.md): Maloja füllt keine amtlichen
+// Entscheid Stebler Studios 21.12.2026 (docs/entscheide/weplus-luecken-2026-12.md): Maloja füllt keine amtlichen
 // PDFs aus. Es ordnet, was schon in Maloja steht; die Person überträgt es ins amtliche Formular, reicht es
 // selbst ein und kann dieses Blatt beilegen. Erzeugt wird alles hier auf dem Gerät, nichts wird gesendet.
 // Grundlage und Quellen: docs/entscheide/he-vorbereitungsblatt-2026-12.md (gelesen 21.12.2026).
@@ -115,7 +115,7 @@ const linien = (anzahl) => '<div class="he-linien">' + '<span></span>'.repeat(an
 // Ankreuzfeld als gezeichnetes Kästchen, nicht als Zeichen ☐ (Glyphen-Wächter, docs/ICON_KONVENTION.md).
 const kaestchen = (label) => `<span class="he-box"><span class="he-kasten" aria-hidden="true"></span>${esc(label)}</span>`;
 
-// Hilfe im Alltag als nummerierte Karten (Variante C, Sophie 21.12.2026 im Auswahl-Dialog; A Liste und B Tabelle
+// Hilfe im Alltag als nummerierte Karten (Variante C, Stebler Studios 21.12.2026 im Auswahl-Dialog; A Liste und B Tabelle
 // verworfen: die Tabelle lief am Handy über den Rand). Je Verrichtung: ja/nein, welche Hilfe, seit wann, wie oft —
 // die Angaben, nach denen die Formulare fragen.
 function verrichtungenHtml(blatt, t) {

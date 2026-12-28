@@ -9,7 +9,7 @@ import { openPrintWindow, formatDE, inDays } from '../../utils/helpers.js';
 import { useVorlaeufig } from '../../hooks/vorlaeufigContext.js';
 import { vertretungLesen, vertretungBereinigt, vertretungHatInhalt, vertretungDruckHtml, VERTRETUNG_MAX } from './vertretung.js';
 
-// «Wer übernimmt, wenn ich ausfalle?» (Entscheid Sophie 21.12.2026, Variante A): fünfte Notfall-Unterlage im
+// «Wer übernimmt, wenn ich ausfalle?» (Entscheid Stebler Studios 21.12.2026, Variante A): fünfte Notfall-Unterlage im
 // Kapitel Gesundheit. Vier Fragen: wen ich betreue · was täglich nötig ist · wer einspringt · wo die Unterlagen
 // liegen. Gespeichert in data.notfall.vertretung, nur auf dem Gerät; im Beispiel und beim Ausprobieren bleibt
 // nichts (main.jsx `updateData` schreibt dann nicht). Druck als eigenes Blatt, leere Teile als Linien.
