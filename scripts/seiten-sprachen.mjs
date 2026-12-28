@@ -133,6 +133,12 @@ export const RAHMEN = {
       'Orientierung, keine Rechts- oder Finanzberatung — massgebend ist die zuständige Stelle. Diese Seite nennt bewusst keine Beträge; Fristen nur, wo das Bundesrecht sie für alle gleich festlegt.',
     vorbehaltBund:
       'Diese Seite ist eine <strong>Orientierungshilfe auf Basis öffentlicher Informationen — keine Rechts- oder Finanzberatung</strong>. Sie nennt bewusst keine Beträge, Sätze oder Einkommensgrenzen: die ändern regelmässig. Fristen und Altersgrenzen nennt sie nur, wo das Bundesrecht sie für die ganze Schweiz gleich festlegt. Massgebend ist immer die Auskunft beziehungsweise die Verfügung der zuständigen Stelle.',
+    // Seiten mit benannten Beträgen (`betraege`, Entscheid Stebler Studios 07.12.2026): nur im deutschen Original.
+    kurzhinweisBetraege:
+      'Orientierung, keine Rechts- oder Finanzberatung — massgebend ist die zuständige Stelle. Beträge nennt diese Seite nur, wo das Bundesrecht einen Mindestbetrag für alle festlegt, und dann mit Stand.',
+    vorbehaltBetraege:
+      'Diese Seite ist eine <strong>Orientierungshilfe auf Basis öffentlicher Informationen — keine Rechts- oder Finanzberatung</strong>. Beträge nennt sie nur, wo das Bundesrecht einen Mindestbetrag für die ganze Schweiz festlegt, mit dem Stand darüber; was Ihr Kanton zahlt, kann höher sein. Fristen und feste Sätze nennt sie, wo das Bundesrecht sie für alle gleich festlegt. Massgebend ist immer die Auskunft beziehungsweise die Verfügung der zuständigen Stelle.',
+    betraegeStandLabel: 'Stand der Beträge',
     // Bundesrecht-Seiten, die feste Sätze aus dem Gesetz nennen (`saetze` im deutschen Original,
     // Entscheid Stebler Studios 06.12.2026 «Prozente, auch bei Arbeitslosigkeit»). Nur Deutsch: die
     // Übersetzungen nennen die Sätze nicht und tragen weiter kurzhinweisBund / vorbehaltBund.

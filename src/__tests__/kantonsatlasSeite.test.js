@@ -49,9 +49,10 @@ describe('/kantonsatlas/', () => {
     expect(abschnitt).toContain('SchKG Art. 74');
   });
 
-  // Sonderformen ohne Stufen aus EBENEN: Mindestlohn (14.11.2026), Taxpunktwert und Mammografie (07.12.2026).
-  it('zeigt siebzehn Karten, jede mit allen 26 Kantonen', () => {
-    expect((html.match(/<figure class="abb atlas"/g) || []).length).toBe(KARTEN.length + 3);
+  // Sonderformen ohne Stufen aus EBENEN: Mindestlohn (14.11.2026), Geburts-/Adoptionszulage, Taxpunktwert und
+  // Mammografie (07.12.2026).
+  it('zeigt achtzehn Karten, jede mit allen 26 Kantonen', () => {
+    expect((html.match(/<figure class="abb atlas"/g) || []).length).toBe(KARTEN.length + 4);
     for (const key of KARTEN) {
       const uses = [...karte(key).matchAll(/<use href="#ka-([A-Z]{2})" class="k(\d)"\/>/g)];
       expect(uses.map((u) => u[1]).sort(), key).toEqual([...KANTONE].sort());
