@@ -21,6 +21,8 @@ export const ERKLAERSEITE = {
   ergaenzungsleistungen: '/ergaenzungsleistungen/',
   alv: '/arbeitslosigkeit/',
   pensionierung: '/ahv-pensionierung/',
+  // 07.12.2026: Hintergrundseite «Vorsorgeauftrag und Patientenverfügung» am Ablauf Vorsorgeauftrag.
+  vorsorgeauftrag: '/vorsorgeauftrag/',
   // 07.12.2026: Hintergrundseite «Wenn jemand stirbt» am Ablauf Todesfall.
   todesfall: '/todesfall/',
   // 06.12.2026: eine Seite für vier App-Seiten (docs/entscheide/erklaerseite-schulden-2026-12.md).
@@ -89,8 +91,10 @@ export const ZUM_VERSTEHEN = {
     karten: [[ATLAS + 'praemie', 'Prämie Erwachsene'], [ATLAS + 'lastnachipv', 'Prämienlast nach Verbilligung'], [ATLAS + 'el', 'Ergänzungsleistungen zur AHV']],
   },
   ausbildung: { seiten: [['/arbeitslosigkeit/', 'Arbeitslosigkeit']], karten: [[ATLAS + 'alq', 'Arbeitslosenquote']] },
+  // Gesundheit (Schlüssel `notfall`): «Krank oder verunfallt» (06.12.2026) und Vorsorgeauftrag (07.12.2026), dazu die
+  // vier Atlas-Karten im Teil «Gesundheit» (07.12.2026).
   notfall: {
-    seiten: [['/krank-oder-verunfallt/', 'Krank oder verunfallt']],
+    seiten: [['/krank-oder-verunfallt/', 'Krank oder verunfallt'], ['/vorsorgeauftrag/', 'Vorsorgeauftrag und Patientenverfügung']],
     karten: [[ATLAS + 'ivquote', 'IV-Rentenquote'], [ATLAS + 'okpkosten', 'Kosten der Grundversicherung je Person'], [ATLAS + 'taxpunkt', 'Taxpunktwert in der Arztpraxis'], [ATLAS + 'mammografie', 'Mammografie-Programm']],
   },
 };

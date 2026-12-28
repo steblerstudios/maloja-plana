@@ -14,4 +14,7 @@ import { KANTONSATLAS } from './kantonsatlas.mjs';
 // 07.12.2026: Wenn jemand stirbt (Entscheid Stebler Studios 06.12.2026). Eigene Prüfungen: todesfallSeite.test.js.
 import { TODESFALL } from './todesfall.mjs';
 
-export const HINTERGRUND = [KRANKENKASSE, KANTONE_IM_VERGLEICH, POLITSYSTEM, KANTONSATLAS, TODESFALL];
+// 07.12.2026: Vorsorgeauftrag und Patientenverfügung (Bau-Ja Stebler Studios 07.12.2026). Eigene Prüfungen: vorsorgeauftragSeite.test.js.
+import { VORSORGEAUFTRAG } from './vorsorgeauftrag.mjs';
+
+export const HINTERGRUND = [KRANKENKASSE, KANTONE_IM_VERGLEICH, POLITSYSTEM, KANTONSATLAS, TODESFALL, VORSORGEAUFTRAG];

@@ -37,7 +37,7 @@ const text = sichtbar(html);
 
 describe('/politsystem/', () => {
   it('steht in der Liste der Hintergrundseiten, nach Krankenkasse und Kantonsvergleich', () => {
-    expect(HINTERGRUND.map((h) => h.pfad)).toEqual(['krankenkasse', 'kantone-im-vergleich', 'politsystem', 'kantonsatlas', 'todesfall']);
+    expect(HINTERGRUND.map((h) => h.pfad)).toEqual(['krankenkasse', 'kantone-im-vergleich', 'politsystem', 'kantonsatlas', 'todesfall', 'vorsorgeauftrag']);
   });
 
   it('ist noch nicht über ihr Prüfdatum hinaus', () => {
