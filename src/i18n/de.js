@@ -2887,6 +2887,17 @@ export default {
     vorsorgeImNotfall: "Vorsorge im Kapitel Notfall",
   },
   // Kapitel Behörden nach Bauplan (Stebler Studios 21.11.2026, Szene «Gemeindehaus»).
+  // Finanzen · «Kanton im Vergleich» (Stebler Studios 29.11.2026, BAUPLAN-FINANZEN.md)
+  finanzenVergleich: {
+    titel: "Steuern im Vergleich",
+    einstieg: "{kanton} im Vergleich: wie viel Steuern eine ledige Person bei 80’000 Franken Bruttolohn zahlt.",
+    einstiegOhne: "Die Kantone im Vergleich: Steuern bei 80’000 Franken Lohn.",
+    steuerAria: "Steuern bei 80’000 Franken Lohn, alle Kantone der Höhe nach, {kanton}: {wert}",
+    steuerRangLegende: "Jeder Stapel ein Kanton, der Höhe nach. Für die ganze Schweiz gibt es hier keinen Wert.",
+    hoeher: "{n} von {von} Kantonen liegen höher.",
+    hoeherEins: "Ein Kanton von {von} liegt höher.",
+    hoechster: "Kein Kanton liegt höher.",
+  },
   // Kapitel Ausbildung & Arbeit nach Bauplan (29.11.2026): Szene Treppenhaus — Meterstab, Treppe, Fenster mit Sonne.
   // Namen der Feiertage (Schlüssel aus src/data/feiertage.js, Kantonsatlas/SECO).
   feiertage: {
@@ -7198,6 +7209,15 @@ export default {
     selbstbehalt: 'Selbstbehalt',
   },
   instrumente: {
+    // Bauplan Finanzen (Entwurf 20.11.2026): Steuer als Münzbalken, gemessen am Nettoeinkommen.
+    steuerMuenzZeile: '≈ {betrag} im Jahr · ≈ {pct} % vom Einkommen',
+    steuerMuenzLegende: 'Eine Münze = 1 % · grau: Bund',
+    vermoegenMuenzZeile: '≈ {pct} % vom Einkommen im Jahr',
+    muenzRegel: 'Eine Münze = 1 % vom Einkommen im Jahr',
+    lohnAusprobieren: 'Ausprobieren: anderer Lohn',
+    lohnReglerLabel: 'Nettolohn im Monat',
+    lohnZurueck: 'Zurück auf den heutigen Lohn',
+    steuerKarteSatz: { sie: 'Gerechnet für 80\'000 Franken brutto, ledig, im Hauptort — darum nicht dieselbe Zahl wie Ihr Stapel oben.', du: 'Gerechnet für 80\'000 Franken brutto, ledig, im Hauptort — darum nicht dieselbe Zahl wie dein Stapel oben.' },
     title: { sie: 'Ihre Instrumente', du: 'Deine Instrumente' },
     intro: { sie: 'Vier ruhige Selbstchecks auf einen Blick — tippen Sie eines an.', du: 'Vier ruhige Selbstchecks auf einen Blick — tippe eines an.' },
     tacho: 'Franchise-Kreuz',

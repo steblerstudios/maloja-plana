@@ -2869,6 +2869,17 @@ export default {
     vorsorgeImNotfall: "Advance planning in the Emergency chapter",
   },
   // Authorities chapter by blueprint (21.11.2026, scene "town hall").
+  // Finanzen · «Kanton im Vergleich» (Stebler Studios 29.11.2026, BAUPLAN-FINANZEN.md)
+  finanzenVergleich: {
+    titel: "Taxes compared",
+    einstieg: "{kanton} compared: how much tax a single person pays on a gross salary of CHF 80,000.",
+    einstiegOhne: "The cantons compared: taxes on a CHF 80,000 salary.",
+    steuerAria: "Taxes on a CHF 80,000 salary, all cantons ranked by height, {kanton}: {wert}",
+    steuerRangLegende: "Each stack is one canton, ranked by height. There is no figure for Switzerland as a whole here.",
+    hoeher: "{n} of {von} cantons are higher.",
+    hoeherEins: "One of {von} cantons is higher.",
+    hoechster: "No canton is higher.",
+  },
   // Kapitel Ausbildung & Arbeit nach Bauplan (29.11.2026): Szene Treppenhaus — Meterstab, Treppe, Fenster mit Sonne.
   // Namen der Feiertage (Schlüssel aus src/data/feiertage.js, Kantonsatlas/SECO).
   feiertage: {
@@ -7109,6 +7120,15 @@ export default {
     selbstbehalt: 'Co-payment',
   },
   instrumente: {
+    // Bauplan Finanzen (Entwurf 20.11.2026): Steuer als Münzbalken, gemessen am Nettoeinkommen.
+    steuerMuenzZeile: '≈ {betrag} a year · ≈ {pct} % of net income',
+    steuerMuenzLegende: 'One coin = 1 % · grey: federal',
+    vermoegenMuenzZeile: '≈ {pct} % of annual income',
+    muenzRegel: 'One coin = 1 % of annual income',
+    lohnAusprobieren: 'Try it: a different salary',
+    lohnReglerLabel: 'Net salary per month',
+    lohnZurueck: 'Back to the current salary',
+    steuerKarteSatz: 'Calculated for CHF 80,000 gross, single, in the cantonal capital — so not the same figure as your stack above.',
     title: 'Your instruments',
     intro: 'Four calm self-checks at a glance — tap one.',
     tacho: 'Deductible cross',

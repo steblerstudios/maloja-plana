@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Behörden · dritter Kantonsvergleich · drei Möglichkeiten</title>
+<style>
+  :root { --text:#2B2F36; --mid:#5E6670; --bg:#FAF8F4; --karte:#FFFFFF; --linie:#E4E0D8;
+          --z1:#D9DDE2; --z2:#A5ADB8; --z3:#7A8593; --z4:#4F5966; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:24px 16px 40px; background:var(--bg); color:var(--text);
+         font:15px/1.5 -apple-system, "Segoe UI", system-ui, sans-serif; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  .unter { color:var(--mid); margin:0 0 20px; max-width:70ch; }
+  .reihe { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:16px; }
+  .wahl { background:var(--karte); border:1px solid var(--linie); border-radius:10px; padding:16px; }
+  .wahl h2 { font-size:16px; margin:0 0 2px; }
+  .wahl .frage { color:var(--mid); margin:0 0 12px; font-size:14px; }
+  svg { width:100%; height:auto; display:block; }
+  .legende { display:flex; flex-wrap:wrap; gap:4px 12px; margin:8px 0 10px; font-size:13px; color:var(--mid); }
+  .legende span { display:inline-flex; align-items:center; gap:5px; }
+  .legende i { width:14px; height:11px; border-radius:2px; display:inline-block; }
+  .gut, .acht { font-size:13px; margin:4px 0; }
+  .gut::before { content:"＋ "; color:#4A5E1F; font-weight:600; }
+  .acht::before { content:"– "; color:#8A4B2E; font-weight:600; }
+  .quelle { font-size:12px; color:var(--mid); margin-top:10px; border-top:1px solid var(--linie); padding-top:8px; }
+  .hinweis { margin-top:20px; font-size:13px; color:var(--mid); max-width:75ch; }
+</style>
+</head>
+<body>
+<h1>Behörden · welcher dritte Vergleich?</h1>
+<p class="unter">Behörden zeigt schon die Sozialhilfequote (Schirm) und die EL (Puzzle). Hier sind die drei Möglichkeiten,
+die nach der Fachprüfung übrig bleiben. Alles in Zwetschge, als einfache Kachelkarte gezeichnet, nur zum Vergleichen.
+Die richtige Bildart käme danach.</p>
+
+<div class="reihe">
+  <section class="wahl">
+    <h2>B4 · Anzahl Gemeinden</h2>
+    <p class="frage">Wie viele Gemeinden hat mein Kanton?</p>
+    <svg id="b4" viewBox="0 0 250 182" role="img" aria-label="Kachelkarte Anzahl Gemeinden je Kanton"></svg>
+    <div class="legende" id="b4l"></div>
+    <p class="gut">Für alle 26 Kantone amtlich belegt, ein Abruf.</p>
+    <p class="acht">Sagt für eine Person wenig. Ändert sich jedes Jahr am 1. Januar durch Fusionen.</p>
+    <p class="quelle">BFS, Amtliches Gemeindeverzeichnis, Stichtag 29.11.2026. Total 2110 Gemeinden.</p>
+  </section>
+
+  <section class="wahl">
+    <h2>B6 · SKOS-Richtlinien in der Sozialhilfe</h2>
+    <p class="frage">Wie fest gelten die SKOS-Richtlinien in meinem Kanton?</p>
+    <svg id="b6" viewBox="0 0 250 182" role="img" aria-label="Kachelkarte Verankerung der SKOS-Richtlinien je Kanton"></svg>
+    <div class="legende" id="b6l"></div>
+    <p class="gut">Passt fachlich direkt neben die Sozialhilfequote.</p>
+    <p class="acht">Die Quelle widerspricht sich bei 6 Kantonen (gestrichelt). Erst bei der SKOS nachfragen.</p>
+    <p class="quelle">SKOS, Monitoring Sozialhilfe 2024, Tabelle 1 (Stand Januar 2025). Der Anhang vom Januar 2026 weicht ab bei UR, TI, VS, NE, BS, BL.</p>
+  </section>
+
+  <section class="wahl">
+    <h2>B3 · Stimmrecht für Ausländer:innen</h2>
+    <p class="frage">Dürfen Ausländer:innen bei uns abstimmen?</p>
+    <svg id="b3" viewBox="0 0 250 182" role="img" aria-label="Kachelkarte Stimmrecht für Ausländerinnen und Ausländer, teilweise belegt"></svg>
+    <div class="legende" id="b3l"></div>
+    <p class="gut">Starke, alltagsnahe Frage für viele Menschen.</p>
+    <p class="acht">Belegt sind erst 9 Kantone, 17 fehlen noch (Fragezeichen). Ab 1.1.2027 gilt in Appenzell Ausserrhoden eine neue Verfassung.</p>
+    <p class="quelle">Kantonsverfassungen auf Fedlex: NE Art. 37; FR Art. 48; VD Art. 142; GE Art. 48; GR Art. 9; BS § 40; AR Art. 105 (Fassung 1995). JU: Gesetz nicht gelesen.</p>
+  </section>
+</div>
+
+<p class="hinweis">Skizze vom 29.11.2026 für die Matrix «Kantonsvergleich je Kapitel» (docs/design/kantonsvergleich-matrix.md).
+Keine Zahl ist neu; alle stammen aus der Fachprüfung. In der App wird hier nichts gebaut.</p>
+
+<script>
+const LAGE = { SH:[0,4], BS:[1,2], BL:[1,3], AG:[1,4], ZH:[1,5], TG:[1,6],
+  JU:[2,1], SO:[2,2], LU:[2,3], ZG:[2,4], SZ:[2,5], SG:[2,6], AR:[2,7],
+  NE:[3,1], BE:[3,2], OW:[3,3], NW:[3,4], UR:[3,5], GL:[3,6], AI:[3,7],
+  VD:[4,1], FR:[4,2], VS:[4,3], TI:[4,5], GR:[4,6], GE:[5,0] };
+const Z = ['#D9DDE2','#A5ADB8','#7A8593','#4F5966'];
+const NS = 'http://www.w3.org/2000/svg';
+function karte(id, farbe) {
+  const svg = document.getElementById(id);
+  for (const [k,[r,c]] of Object.entries(LAGE)) {
+    const f = farbe(k), x = c*30+2, y = r*30+2;
+    const rect = document.createElementNS(NS,'rect');
+    Object.entries({x, y, width:27, height:27, rx:3, fill:f.fill, stroke:f.strich||'none', 'stroke-width':f.strich?2:0, 'stroke-dasharray':f.gestrichelt?'3 2':''}).forEach(([a,v])=>rect.setAttribute(a,v));
+    svg.appendChild(rect);
+    const t = document.createElementNS(NS,'text');
+    t.setAttribute('x', x+13.5); t.setAttribute('y', y+(f.zahl!=null?11:17));
+    t.setAttribute('text-anchor','middle'); t.setAttribute('font-size','8.5'); t.setAttribute('font-weight','600');
+    t.setAttribute('fill', f.hell ? '#FFFFFF' : '#2B2F36'); t.textContent = k; svg.appendChild(t);
+    if (f.zahl != null) {
+      const z = document.createElementNS(NS,'text');
+      z.setAttribute('x', x+13.5); z.setAttribute('y', y+22); z.setAttribute('text-anchor','middle');
+      z.setAttribute('font-size','8'); z.setAttribute('fill', f.hell ? '#FFFFFF' : '#2B2F36'); z.textContent = f.zahl; svg.appendChild(z);
+    }
+  }
+}
+function legende(id, eintraege) {
+  document.getElementById(id).innerHTML = eintraege.map(([f,txt,extra]) =>
+    `<span><i style="background:${f};${extra||''}"></i>${txt}</span>`).join('');
+}
+// B4
+const G = {BE:334,VD:300,AG:231,ZH:151,VS:142,FR:119,SO:104,TI:100,BL:86,GR:82,TG:80,SG:75,LU:51,JU:51,GE:45,SZ:30,SH:26,NE:24,AR:20,UR:19,NW:11,ZG:11,OW:7,AI:5,GL:3,BS:3};
+const stufe4 = n => n<=11?0 : n<=51?1 : n<=119?2 : 3;
+karte('b4', k => { const s=stufe4(G[k]); return {fill:Z[s], hell:s>=2, zahl:G[k]}; });
+legende('b4l', [[Z[0],'3 bis 11'],[Z[1],'19 bis 51'],[Z[2],'75 bis 119'],[Z[3],'142 bis 334']]);
+// B6
+const GES=['AR','BL','BS','FR','GE','GL','LU','SO','TI','UR','VD','VS'], VO=['AG','BE','GR','NE','NW','OW','SZ','TG','ZG','ZH'], HB=['AI','JU','SG','SH'];
+const WID=['UR','TI','VS','NE','BS','BL'];
+karte('b6', k => { const s = GES.includes(k)?3 : VO.includes(k)?2 : 0; return {fill:Z[s], hell:s>=2, strich:WID.includes(k)?'#B0524C':null, gestrichelt:WID.includes(k)}; });
+legende('b6l', [[Z[3],'im Gesetz'],[Z[2],'in einer Verordnung'],[Z[0],'nur Handbuch, Reglement'],['transparent','Quelle widersprüchlich','border:2px dashed #B0524C']]);
+// B3
+const KAN=['NE'], GEM=['FR','VD','GE'], OPT=['GR','BS','AR'], OFF=['JU'];
+karte('b3', k => {
+  if (KAN.includes(k)) return {fill:Z[3], hell:true};
+  if (GEM.includes(k)) return {fill:Z[2], hell:true};
+  if (OPT.includes(k)) return {fill:Z[1]};
+  if (OFF.includes(k)) return {fill:'#FFFFFF', strich:Z[2], gestrichelt:true, zahl:'offen'};
+  return {fill:'#FFFFFF', strich:'#D9DDE2', zahl:'?'};
+});
+legende('b3l', [[Z[3],'im Kanton'],[Z[2],'in allen Gemeinden'],[Z[1],'Gemeinden dürfen es einführen'],['#FFFFFF','noch nicht belegt','border:1px solid #A5ADB8']]);
+</script>
+</body>
+</html>

@@ -5185,8 +5185,20 @@ export default {
   },
   // Chapitel Autoritads tenor plan (21.11.2026, scena «chasa communala»). rm ungeprüft.
   // TODO(rm): provisorisch — Gegenlese behoerdenZuhause.* (Kapitel Behörden nach Bauplan, Runden 1–3 und Vergleich, 21.–23.11.2026).
+  // Finanzen · «Kanton im Vergleich» (Stebler Studios 29.11.2026, BAUPLAN-FINANZEN.md) — rm: Gegenlese offen
+  finanzenVergleich: {
+    titel: "Taglias en cumparegliaziun",
+    einstieg: "{kanton} en cumparegliaziun: quantas taglias che ina persuna betg maridada paja cun in salari brut da 80 000 francs.",
+    einstiegOhne: "Ils chantuns en cumparegliaziun: taglias per in salari da 80 000 francs.",
+    steuerAria: "Taglias per in salari da 80 000 francs, tut ils chantuns tenor l’autezza, {kanton}: {wert}",
+    steuerRangLegende: "Mintga stiva è in chantun, tenor l’autezza. Qua na datti nagina valur per l’entira Svizra.",
+    hoeher: "{n} da {von} chantuns èn pli auts.",
+    hoeherEins: "In chantun da {von} è pli aut.",
+    hoechster: "Nagin chantun n’è pli aut.",
+  },
   // Kapitel Ausbildung & Arbeit nach Bauplan (29.11.2026): Szene Treppenhaus — Meterstab, Treppe, Fenster mit Sonne. rm: Entwurf, Gegenlesung offen.
   // Namen der Feiertage (Schlüssel aus src/data/feiertage.js, Kantonsatlas/SECO). rm: Entwurf, Gegenlesung offen.
+  // TODO(rm): provisorisch — Gegenlese feiertage.* (Kapitel Ausbildung & Arbeit nach Bauplan, 29.11.2026)
   feiertage: {
     neujahr: "Di da bun onn",
     berchtold: "Di da Sontg Berchtold",
@@ -5303,7 +5315,7 @@ export default {
     auszugBestellen: "Empustar l’extract",
     vergleich: {
       titel: "Taglias e sustegn en cumparegliaziun",
-      einstieg: "{kanton} en cumparegliaziun: las taglias d’ina persuna nubila sin ina paja bruta da 80’000 francs, quantas persunas retschaivan agid social e quantas persunas cun renta da vegliadetgna prestaziuns cumplementaras.",
+      einstieg: "{kanton} en cumparegliaziun: las taglias d’ina persuna betg maridada sin ina paja bruta da 80’000 francs, quantas persunas retschaivan agid social e quantas persunas cun renta da vegliadetgna prestaziuns cumplementaras.",
       einstiegOhne: "Ils chantuns en cumparegliaziun: taglias sin ina paja da 80’000 francs, agid social e prestaziuns supplementaras.",
       fehler: "La cumparegliaziun na po betg vegnir chargiada ussa.",
       aria: "{titel} tenor chantun, {kanton}: {wert}",
@@ -8363,6 +8375,15 @@ export default {
     selbstbehalt: 'Quota da participaziun',
   },
   instrumente: {
+    // Bauplan Finanzen (Entwurf 20.11.2026): Steuer als Münzbalken, gemessen am Nettoeinkommen.
+    steuerMuenzZeile: '≈ {betrag} per onn · ≈ {pct} % da las entradas nettas',
+    steuerMuenzLegende: 'Ina munaida = 1 % · grisch: Confederaziun',
+    vermoegenMuenzZeile: '≈ {pct} % da las entradas annualas', // rm: Gegenlese offen (20.11.2026)
+    muenzRegel: 'Ina munaida = 1 % da las entradas annualas', // rm: Gegenlese offen (20.11.2026)
+    lohnAusprobieren: 'Empruvar: in auter salari', // rm: Gegenlese offen (21.11.2026)
+    lohnReglerLabel: 'Salari net per mais', // rm: Gegenlese offen (21.11.2026)
+    lohnZurueck: 'Enavos al salari actual', // rm: Gegenlese offen (21.11.2026)
+    steuerKarteSatz: { sie: 'Quintà per 80\'000 francs brut, nunmaridà, en la chapitala — perquai betg la medema cifra sco Vossa pigna survart.', du: 'Quintà per 80\'000 francs brut, nunmaridà, en la chapitala — perquai betg la medema cifra sco tia pigna survart.' }, // rm: Gegenlese offen (20.11.2026)
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
     title: { sie: 'Voss instruments', du: 'Tes instruments' },
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
