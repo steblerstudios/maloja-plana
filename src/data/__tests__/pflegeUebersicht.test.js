@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { berechnePflegeUebersicht as uebersicht, GUTSCHRIFT_STATUS as S } from '../pflegeUebersicht.js';
+import { berechnePflegeUebersicht as uebersicht, GUTSCHRIFT_STATUS as S, naechsteAnmeldeErinnerung } from '../pflegeUebersicht.js';
 import { berechneHilflosenentschaedigung } from '../hilflosenentschaedigung.js';
 
 const he = (p, person = p.traeger || 'iv') => ({ ...berechneHilflosenentschaedigung({ stichtag: 2026, ...p }), person });
@@ -18,6 +18,21 @@ describe('Pflege-Übersicht · Betreuungsgutschrift (AHVG 29septies)', () => {
     const r = uebersicht({ he: he({ traeger: 'iv', grad: 'schwer' }), ...alleJa, stichtag: 2027 });
     expect(r.gutschrift.betragJahr).toBe(46080);
     expect(r.jahr).toBe(2027);
+  });
+  // Fachprüfung 21.12.2026 (gleicher Befund wie im Vorsorge-Rechner, PR #968): betreut die Ehepartnerin oder der
+  // Ehepartner mit, erhalten beide je 1 ÷ Anzahl; beide Anteile werden hälftig geteilt (Abs. 6) → auf dem eigenen
+  // Konto wieder 1 ÷ Anzahl, nicht 1 ÷ (2 × Anzahl).
+  it('verheiratet, zu zweit, Ehepartner betreut mit → ½, nicht ¼', () => {
+    const mit = uebersicht({ he: he({ traeger: 'iv', grad: 'mittel' }), verheiratet: true, anzahlBetreuende: 2, partnerBetreutMit: true, ...alleJa }).gutschrift;
+    expect(mit.betragJahr).toBe(22680);
+    expect(mit.partnerBetreutMit).toBe(true);
+    const ohne = uebersicht({ he: he({ traeger: 'iv', grad: 'mittel' }), verheiratet: true, anzahlBetreuende: 2, ...alleJa }).gutschrift;
+    expect(ohne.betragJahr).toBe(11340);
+    expect(ohne.partnerBetreutMit).toBe(false);
+  });
+  it('Ehepartner-Schalter wirkt nur verheiratet und ab zwei Betreuenden', () => {
+    expect(uebersicht({ he: he({ traeger: 'iv', grad: 'mittel' }), verheiratet: true, partnerBetreutMit: true, ...alleJa }).gutschrift.betragJahr).toBe(22680);
+    expect(uebersicht({ he: he({ traeger: 'iv', grad: 'mittel' }), anzahlBetreuende: 2, partnerBetreutMit: true, ...alleJa }).gutschrift.betragJahr).toBe(22680);
   });
   it('verheiratet → hälftig (Abs. 6)', () => {
     const r = uebersicht({ he: he({ traeger: 'iv', grad: 'mittel' }), verheiratet: true, ...alleJa });
@@ -86,5 +101,20 @@ describe('Pflege-Übersicht · getrennte Töpfe, kein Gesamttotal', () => {
   });
   it('Ergebnis-Art ist SCHÄTZUNG', () => {
     expect(uebersicht({ stichtag: 2026 }).ergebnis.art).toBe('schaetzung');
+  });
+});
+
+describe('naechsteAnmeldeErinnerung (Vorschlag 15. Januar, kein Stichtag)', () => {
+  it('im Dezember: Januar des nächsten Jahres', () => {
+    expect(naechsteAnmeldeErinnerung(new Date(2026, 11, 21))).toBe('2027-01-15');
+  });
+  it('am 15. Januar selbst: heute', () => {
+    expect(naechsteAnmeldeErinnerung(new Date(2027, 0, 15, 18, 30))).toBe('2027-01-15');
+  });
+  it('am 16. Januar: nächstes Jahr', () => {
+    expect(naechsteAnmeldeErinnerung(new Date(2027, 0, 16))).toBe('2028-01-15');
+  });
+  it('Anfang Januar: dieses Jahr', () => {
+    expect(naechsteAnmeldeErinnerung(new Date(2027, 0, 2))).toBe('2027-01-15');
   });
 });
