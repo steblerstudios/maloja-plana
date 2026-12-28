@@ -1531,6 +1531,39 @@ export default {
   mahnung: {
     title: 'Admoniziun retschavida — tge far?', // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
     intro: 'In’admoniziun è ina regurdada, anc nagina scussiun. Ussa è il spazi d’agir il pli grond: controllar, dumandar, proponer ratas. Qua la survista calma.', // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
+    // Bilder im Ablauf (Probe «Bildsprache», 28.12.2026): Fristenweg, Kostenbeleg, Dauerbalken.
+    // TODO(rm): provisorisch — Gegenlese (Bildsprache Mahnung, 28.12.2026)
+    bild: {
+      fristTitel: 'Tschains da fittanza en retard: ils pass',
+      halt1: 'La brev arriva',
+      halt1Text: 'Ella fixescha in termin da pajament e smanatscha la disditga.',
+      strecke1: 'almain 30 dis',
+      halt2: 'Ultim di per pajar',
+      halt2Text: 'Suenter po la locatura disdir.',
+      strecke2: 'a partir da la disditga almain 30 dis',
+      halt3: 'Il contract da fittanza finescha',
+      halt3Text: 'Adina per la fin d’in mais.',
+      fristAchtung: 'Tractar questa admoniziun l’emprim: i va per l’abitaziun.',
+      belegTitel: 'Tge è debità?',
+      forderung: 'Quint',
+      forderungWert: 'gea',
+      forderungText: 'Sch’el è correct.',
+      zins: 'Tschains da retard',
+      zinsWert: '5 % l’onn',
+      zinsText: 'Dapli mo, sch’il contract al prevesa.',
+      gebuehr: 'Taxas d’admoniziun e d’incasso',
+      gebuehrWert: 'per regla na',
+      gebuehrText: 'Mo sch’ins ha consentì explicitamain ordavant, cun in import cifrà.',
+      belegNotiz: 'Per autoritads, cassa da malsauns e scussiun valan atgnas reglas.',
+      belegAchtung: { sie: 'Pajais Vus mo il quint ed il tschains? Lura notai tar il pajament il numer dal quint e «Pretensiun e tschains da retard, taxas contestadas». Contestai las taxas era en scrit.', du: 'Pajas ti mo il quint ed il tschains? Lura notescha tar il pajament il numer dal quint e «Pretensiun e tschains da retard, taxas contestadas». Contestescha las taxas era en scrit.' },
+      dauerTitel: 'Cura suranna ina pretensiun?',
+      dauer5: 'Fittanza, artisans, quints da medis',
+      dauer10: 'Las bleras autras',
+      dauer20: 'Attest da mancanza da bains',
+      jahre: '{n} onns',
+      dauerNotiz: 'Quintà a partir da la scadenza, tar l’attest da mancanza da bains a partir da l’emissiun.',
+      dauerAchtung: 'In pajament parzial u ina renconuschientscha da debit lascha cumenzar da nov il termin. Perquai l’emprim controllar, lura pajar u suttascriver. La dretgira resguarda la surannaziun mo, sch’ins la fa valair sez.',
+    },
     step1Title: '1 · Tge ch’in’admoniziun munta', // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
     step1Text: { sie: 'Sch’in quint è scadì, As metta l’admoniziun en retard da pajament; sch’in di da pajament fix era concordà, essas Vus gia en retard suenter quel di (OR art. 102). Ina scussiun n’è quai anc betg — ella cumenza pir cun in cumond da pajament da l’uffizi da scussiun (SchKG art. 38 al. 2). Il termin da pajament sin l’admoniziun fixescha il creditur, betg la lescha (excepziuns: fittanza e cassa da malsauns, guardai pass 4). S’annunziai entaifer quest termin — quai tegna avertas las bleras vias.', du: 'Sch’in quint è scadì, ta metta l’admoniziun en retard da pajament; sch’in di da pajament fix era concordà, es ti gia en retard suenter quel di (OR art. 102). Ina scussiun n’è quai anc betg — ella cumenza pir cun in cumond da pajament da l’uffizi da scussiun (SchKG art. 38 al. 2). Il termin da pajament sin l’admoniziun fixescha il creditur, betg la lescha (excepziuns: fittanza e cassa da malsauns, guarda pass 4). T’annunzia entaifer quest termin — quai tegna avertas las bleras vias.' }, // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
     step1LinkBetreibung: 'Gia arrivà in cumond da pajament? Scussiun retschavida', // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)

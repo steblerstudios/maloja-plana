@@ -90,11 +90,31 @@ describe('Hinter «Mehr dazu» liegt keine Frist', () => {
     expect(ansichten.map(([f]) => f)).toContain('MieteSteigt.jsx');
   });
 
+  // Bewusste Ausnahmen (Probe «Bildsprache», 28.12.2026): der Absatz darf zuklappen, weil sein Kern
+  // sichtbar bleibt, im Bild und in der Warnung. Der Test unten verlangt genau das.
+  const GEDECKT = {
+    'mahnung.step2Verjaehrung': { bild: 'Dauerbalken', warnung: 'mahnung.bild.dauerAchtung', kern: [/Anzahlung/, /Schuldanerkennung/, /selbst geltend/] },
+    'mahnung.step4Miete': { bild: 'Fristenweg', warnung: 'mahnung.bild.fristAchtung', kern: [/zuerst/, /Wohnung/] },
+    'mahnung.step3Text': { bild: 'Kostenbeleg', warnung: 'mahnung.bild.belegAchtung', kern: [/Rechnungsnummer/, /Gebühren bestritten/, /schriftlich/] },
+  };
+  it('jede Ausnahme steht sichtbar daneben: Bild und Warnung', () => {
+    const src = Object.fromEntries(ansichten)['MahnungErhalten.jsx'];
+    const imMehr = [...src.matchAll(/\bmehr\(([^)]*)\)/g)].map((m) => m[1]).join();
+    for (const [key, g] of Object.entries(GEDECKT)) {
+      expect(imMehr, key).toContain(key);
+      expect(imMehr, key).not.toContain(g.warnung);
+      expect(src, key).toContain('createElement(' + g.bild + ',');
+      expect(src, key).toContain("warnung('" + g.warnung + "')");
+      for (const re of g.kern) expect(sie(de.mahnung.bild[g.warnung.split('.')[2]]), key).toMatch(re);
+    }
+  });
+
   for (const [datei, src] of ansichten) {
     it(datei, () => {
       const schluessel = [...src.matchAll(/\bmehr\(([^)]*)\)/g)].flatMap((m) => [...m[1].matchAll(/'([\w.]+)'/g)].map((x) => x[1]));
       expect(schluessel.length).toBeGreaterThan(0);
       const fristen = schluessel.filter((k) => {
+        if (GEDECKT[k]) return false;
         const [ns, key] = k.split('.');
         return /\binnert\b|\binnerhalb\b|\bgilt als\b/.test(sie(de[ns][key]));
       });

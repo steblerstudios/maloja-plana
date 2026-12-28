@@ -462,6 +462,8 @@ html.mp-readable body {
 /* ─── Micro-feedback animations ────────────────────────── */
 /* Drittel-Haus (11.11.2026): die Füllung steigt beim Erscheinen. Still bei «weniger Bewegung» (Block unten). */
 @keyframes mp-steigen { from { transform: scaleY(0); } }
+/* Dauerbalken (Mahnung, 28.12.2026): der Balken wächst einmal nach rechts. */
+@keyframes mp-strecken { from { transform: scaleX(0); } }
 
 @keyframes mp-stamp {
   0% { transform: scale(1.04); opacity: 0.6; }
