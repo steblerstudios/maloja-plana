@@ -21,6 +21,8 @@ export const ERKLAERSEITE = {
   ergaenzungsleistungen: '/ergaenzungsleistungen/',
   alv: '/arbeitslosigkeit/',
   pensionierung: '/ahv-pensionierung/',
+  // 07.12.2026: Hintergrundseite «Wenn jemand stirbt» am Ablauf Todesfall.
+  todesfall: '/todesfall/',
   // 06.12.2026: eine Seite für vier App-Seiten (docs/entscheide/erklaerseite-schulden-2026-12.md).
   schulden: '/schulden/',
   mahnung: '/schulden/',
@@ -75,7 +77,7 @@ export const ErklaerseiteLink = ({ palette, t, view }) => {
 // weil der Vorspann vor dem Inhalt am 27.09.2026 bewusst entfiel.
 const ATLAS = '/kantonsatlas/#karte-';
 export const ZUM_VERSTEHEN = {
-  basis: { seiten: [], karten: [[ATLAS + 'kinderzulage', 'Kinderzulage'], [ATLAS + 'kita', 'Abzug für Kinderbetreuung']] },
+  basis: { seiten: [['/todesfall/', 'Todesfall']], karten: [[ATLAS + 'kinderzulage', 'Kinderzulage'], [ATLAS + 'kita', 'Abzug für Kinderbetreuung']] },
   // Wohnen: Miete und Leerwohnungen stehen seit 20.11.2026 als Bilder im Kapitel (Dreier-Set, bereiche/wohnen/zuhause.jsx).
   wohnen: { seiten: [], karten: [] },
   finanzen: {
