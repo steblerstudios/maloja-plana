@@ -1,5 +1,5 @@
 // Zurückholen ist umkehrbar (28.12.2026). Bis dahin ersetzte eine alte Sicherung neuere Eingaben
-// ohne Rückweg in der App: die Kopie or5_*_prerestore liest keine Stelle zurück.
+// ohne Rückweg in der App: die damalige Kopie or5_*_prerestore las keine Stelle zurück.
 // Jetzt kommt der jetzige Stand samt Dokumenten vorher als eigener Eintrag in die Liste;
 // gelingt das nicht, wird nichts ersetzt. Beim Aufräumen auf fünf bleibt die gewählte Sicherung.
 import { describe, it, expect, beforeEach, vi } from 'vitest';
@@ -22,6 +22,7 @@ vi.mock('../storage.js', () => ({
 // Nachbau der Sicherungs-Datenbank: Schreiben und Löschen gelten erst mit tx.oncomplete.
 const eintraege = new Map();
 let speicherVoll = false;
+let sicherungenOffen = true;
 const db = {
   objectStoreNames: { contains: () => true },
   transaction() {
@@ -58,10 +59,10 @@ const db = {
 };
 vi.mock('../idbUtils.js', () => ({
   openIDB: () => Promise.resolve(db),
-  openIDBWithStore: () => Promise.resolve(db),
+  openIDBWithStore: () => (sicherungenOffen ? Promise.resolve(db) : Promise.reject(new Error('Backup DB open failed'))),
 }));
 
-import { createBackup, listBackups, restoreBackup, STAND_NICHT_GESICHERT } from '../autoBackup.js';
+import { createBackup, importiereSicherung, listBackups, restoreBackup, STAND_NICHT_GESICHERT } from '../autoBackup.js';
 import { JETZT_SPEICHERN } from '../autoSave.js';
 import { _entsperrenFuerTests } from '../schreibSperre.js';
 
@@ -93,6 +94,7 @@ beforeEach(() => {
   dateienOffen = true;
   lesenScheitert = false;
   speicherVoll = false;
+  sicherungenOffen = true;
   _entsperrenFuerTests();
   for (const art of ['info', 'warn', 'error']) vi.spyOn(console, art).mockImplementation(() => {});
   localStorage.setItem('or5_data', JSON.stringify(JETZT));
@@ -228,5 +230,95 @@ describe('Fünf Einträge sind schon da', () => {
     expect((await createBackup()).success).toBe(true);
     expect(eintraege.size).toBe(5);
     expect(eintraege.has('backup_1')).toBe(false);
+  });
+});
+
+// Import einer Sicherungsdatei: derselbe Rückweg (28.12.2026).
+describe('Import einer Sicherungsdatei', () => {
+  const datei = (felder = {}) => ({
+    created: '2026-06-01T08:00:00.000Z', version: '5.1',
+    data: { basis: { canton: 'GE' } },
+    docs: [{ id: 'd9', type: 'id', data: PDF }],
+    reminders: [], contacts: [{ id: 'k1', name: 'Amt' }], merkliste: [],
+    ...felder,
+  });
+
+  // Steht zuerst: die geöffnete Datenbank bleibt danach im Modul gemerkt.
+  describe('die Liste lässt sich nicht öffnen', () => {
+    const frisch = async () => { vi.resetModules(); return import('../autoBackup.js'); };
+
+    it('mit Angaben auf dem Gerät: nichts wird ersetzt', async () => {
+      const m = await frisch();
+      sicherungenOffen = false;
+      expect(await m.importiereSicherung(datei())).toMatchObject({ success: false, error: STAND_NICHT_GESICHERT });
+      expect(daten()).toEqual(JETZT);
+    });
+
+    it('auf einem leeren Gerät gibt es nichts zu verlieren: der Import geht', async () => {
+      const m = await frisch();
+      sicherungenOffen = false;
+      localStorage.removeItem('or5_data');
+      localStorage.removeItem('or5_docs');
+      expect((await m.importiereSicherung(datei())).success).toBe(true);
+      expect(daten().basis.canton).toBe('GE');
+    });
+  });
+
+  it('Erfolg: der bisherige Stand steht samt Dokumenten zuoberst in der Liste und lässt sich zurückholen', async () => {
+    fuelle(2);
+    expect((await importiereSicherung(datei())).success).toBe(true);
+    expect(daten().basis.canton).toBe('GE');
+    const [kopie] = neue();
+    expect(JSON.parse(kopie.data)).toEqual(JETZT);
+    expect(JSON.parse(kopie.docs)).toEqual([{ id: 'd1', type: 'id', data: PDF }]);
+    expect((await listBackups())[0].id).toBe(kopie.id);
+
+    _entsperrenFuerTests();
+    expect((await restoreBackup(kopie.id)).success).toBe(true);
+    expect(daten()).toEqual(JETZT);
+    expect(JSON.parse(localStorage.getItem('or5_docs'))).toEqual([{ id: 'd1', type: 'id' }]);
+    expect(JSON.parse(localStorage.getItem('or5_contacts'))).toEqual([]);
+  });
+
+  it('nimmt eine noch nicht gespeicherte Eingabe mit', async () => {
+    globalThis.window = new EventTarget();
+    window.addEventListener(JETZT_SPEICHERN, () => localStorage.setItem('or5_data', JSON.stringify({ basis: { canton: 'BE' } })));
+    await importiereSicherung(datei());
+    expect(JSON.parse(neue()[0].data)).toEqual({ basis: { canton: 'BE' } });
+  });
+
+  it('Speicher voll: nichts wird ersetzt, die Liste ist wie vorher', async () => {
+    fuelle(5);
+    speicherVoll = true;
+    expect(await importiereSicherung(datei())).toMatchObject({ success: false, error: STAND_NICHT_GESICHERT });
+    expect(daten()).toEqual(JETZT);
+    expect(dateien.has('d9')).toBe(false);
+    expect([...eintraege.keys()]).toEqual(['backup_1', 'backup_2', 'backup_3', 'backup_4', 'backup_5']);
+  });
+
+  it('fünf Einträge sind schon da: der älteste geht, der bisherige Stand bleibt', async () => {
+    fuelle(5);
+    expect((await importiereSicherung(datei())).success).toBe(true);
+    expect(eintraege.size).toBe(5);
+    expect(eintraege.has('backup_1')).toBe(false);
+    expect(JSON.parse(neue()[0].data)).toEqual(JETZT);
+  });
+
+  it('passt der Aufbau nicht, bleibt keine Kopie zurück', async () => {
+    fuelle(5);
+    const r = await importiereSicherung(datei({ data: 'kaputt' }));
+    expect(r).toMatchObject({ success: false, blocked: true });
+    expect(r.errors.length).toBeGreaterThan(0);
+    expect(daten()).toEqual(JETZT);
+    expect(eintraege.size).toBe(5);
+    expect(neue()).toHaveLength(0);
+  });
+
+  it('scheitert das Schreiben danach, ist alles wie vorher', async () => {
+    fuelle(5);
+    schreibfehler = (k, v) => k === 'or5_data' && v.includes('GE');
+    expect((await importiereSicherung(datei())).success).toBe(false);
+    expect(daten()).toEqual(JETZT);
+    expect([...eintraege.keys()].sort()).toEqual(['backup_1', 'backup_2', 'backup_3', 'backup_4', 'backup_5']);
   });
 });

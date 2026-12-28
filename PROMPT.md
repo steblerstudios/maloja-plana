@@ -104,8 +104,10 @@ or5_theme · or5_tour_done · or5_tresor · or5_vorlesen · or5_vorsorge_lastvis
 grep -rho "or5_[a-zA-Z0-9_]*" src | sort -u
 ```
 
-Auffällig und wichtig: die `_prerestore`- und `_premigration`-Schlüssel sind **Rückfallstände**
-vor Wiederherstellung und Datenumzug. Nicht als Altlast entfernen — sie sind der Rückweg.
+Auffällig und wichtig: der `_premigration`-Schlüssel ist ein **Rückfallstand** vor dem Datenumzug.
+Nicht als Altlast entfernen — er ist der Rückweg. Die `_prerestore`-Schlüssel entstehen seit 28.12.2026 nicht
+mehr: der Rückweg ist die Liste «Automatische Sicherungen», Reste räumt
+`src/utils/prerestore.js` nach 30 Tagen auf.
 
 ### IndexedDB
 

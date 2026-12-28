@@ -9,8 +9,9 @@ import { hydrateDocs } from './docBlobs.js';
 import { idb } from './storage.js';
 import { JETZT_SPEICHERN } from './autoSave.js';
 import { openIDB, openIDBWithStore } from './idbUtils.js';
-// Wiederherstellen läuft über backupCrypto.restoreBackup (nachgeladen in restoreBackup unten):
-// dort Prüfung, Schnappschuss vor dem Wiederherstellen (prerestore.js) und Schreibsperre.
+// Wiederherstellen läuft über backupCrypto.restoreBackup (nachgeladen in ersetzeMitRueckweg unten):
+// dort Prüfung, ganz-oder-gar-nicht-Schreiben und Schreibsperre.
+import { raeumeAlteKopienAuf } from './prerestore.js';
 
 const BACKUP_DB_NAME = 'maloja-plana-backups';
 const OLD_BACKUP_DB_NAME = 'ordnung-ruhe-backups';
@@ -169,6 +170,7 @@ function shouldBackup() {
  * Returns { success, id, error }
  */
 export async function createBackup() {
+  raeumeAlteKopienAuf(); // läuft bei jedem Start, im Beispiel nicht (main.jsx)
   if (!shouldBackup()) {
     return { success: false, id: null, error: 'too_soon' };
   }
@@ -298,7 +300,7 @@ const roherStand = () =>
  * sonst liesse der Rückweg Listen stehen, die es vorher nicht gab; und eine Datei, die sich nicht
  * lesen lässt, ist ein Fehler statt eines stillen Lochs.
  */
-async function sichereJetzigenStand(db, roh) {
+async function sichereJetzigenStand(roh) {
   const felder = Object.fromEntries(Object.entries(FELDER).map(([f, [, leer]]) => [f, roh[f] || leer]));
   if (Object.entries(FELDER).every(([f, [, leer]]) => felder[f] === leer)) return null;
 
@@ -313,23 +315,67 @@ async function sichereJetzigenStand(db, roh) {
   }
 
   const snapshot = alsSnapshot(felder);
-  await schreibeSnapshot(db, snapshot, 'Backup write failed');
+  await schreibeSnapshot(await openBackupDB(), snapshot, 'Backup write failed');
   return snapshot;
+}
+
+/**
+ * Der eine Weg, den Stand auf dem Gerät zu ersetzen, für die automatische Sicherung und für die Datei:
+ * jetzigen Stand sichern → geprüft ersetzen → aufräumen. `gewaehlt` = id der zurückgeholten Sicherung.
+ * Gelingt die Kopie nicht, wird nichts ersetzt (error: STAND_NICHT_GESICHERT). Aufgeräumt wird erst
+ * nach dem Gelingen; scheitert das Ersetzen, geht die eben angelegte Kopie wieder weg.
+ */
+async function ersetzeMitRueckweg(sicherung, gewaehlt = null) {
+  const { restoreBackup: geprueftWiederherstellen } = await import('./backupCrypto.js');
+
+  // Das Auto-Save wartet bis zu 5 s: eine eben getippte Eingabe zuerst in den Speicher holen.
+  if (typeof window !== 'undefined') window.dispatchEvent(new Event(JETZT_SPEICHERN));
+  const vorher = roherStand();
+  let kopie;
+  try {
+    kopie = await sichereJetzigenStand(vorher);
+  } catch (e) {
+    console.error('[backup] Current state not saved, nothing restored:', e.message);
+    return { success: false, blocked: false, errors: [], error: STAND_NICHT_GESICHERT };
+  }
+
+  const { success, blocked, errors, error } = await geprueftWiederherstellen(sicherung);
+  if (kopie && success) {
+    await pruneOldBackups(await openBackupDB(), { gewaehlt, kopie });
+  } else if (kopie) {
+    // Steht der Stand unverändert da, braucht es die Kopie nicht. Sonst bleibt sie als Rückweg.
+    const jetzt = roherStand();
+    if (Object.keys(FELDER).every((f) => jetzt[f] === vorher[f])) {
+      await loescheSnapshots(await openBackupDB(), [kopie.id]).catch((e) => console.error('[backup] Cleanup failed:', e.message));
+    }
+  }
+  return { success, blocked, errors, error };
+}
+
+/**
+ * Eine gelesene Sicherungsdatei einspielen (ZipExport.jsx), umkehrbar wie restoreBackup unten.
+ * Returns { success, blocked, errors, error }. Vorher nachfragen, nachher neu laden.
+ */
+export async function importiereSicherung(sicherung) {
+  try {
+    return await ersetzeMitRueckweg(sicherung);
+  } catch (e) {
+    console.error('[backup] Import failed:', e.message);
+    return { success: false, blocked: false, errors: [], error: e.message };
+  }
 }
 
 /**
  * Restore a backup by ID.
  * Returns { success, blocked, errors, error }
  *
- * Umkehrbar (28.12.2026): zuerst kommt der jetzige Stand als eigener Eintrag in die Liste. Gelingt
- * das nicht, wird nichts ersetzt (error: STAND_NICHT_GESICHERT). Aufgeräumt wird erst nach dem
- * Gelingen; scheitert das Zurückholen, geht die eben angelegte Kopie wieder weg.
+ * Umkehrbar (28.12.2026): siehe ersetzeMitRueckweg.
  *
  * Ein Weg für alle Wiederherstellungen (Architektur-Durchsicht 29.11.2026): bis dahin
  * schrieb diese Funktion die Schlüssel einzeln, ohne validateBackupPayload, ohne
  * Rückrollen, und legte bei einem Fehler die Dokumente samt Inhalt in localStorage.
  * Jetzt: Schnappschuss lesen → in die Sicherungsform bringen → backupCrypto.restoreBackup
- * (Prüfung, Schnappschuss vor dem Wiederherstellen, ganz oder gar nicht, Schreibsperre).
+ * (Prüfung, ganz oder gar nicht, Schreibsperre).
  * Nachgeladen, damit der Krypto-Code nicht mit der Auto-Sicherung startet.
  *
  * IMPORTANT: This overwrites current or5_data and or5_docs.
@@ -359,31 +405,9 @@ export async function restoreBackup(backupId) {
       return { success: false, blocked: true, errors: ['Snapshot is not valid JSON'], error: null };
     }
 
-    const { restoreBackup: geprueftWiederherstellen } = await import('./backupCrypto.js');
-
-    // Das Auto-Save wartet bis zu 5 s: eine eben getippte Eingabe zuerst in den Speicher holen.
-    if (typeof window !== 'undefined') window.dispatchEvent(new Event(JETZT_SPEICHERN));
-    const vorher = roherStand();
-    let kopie;
-    try {
-      kopie = await sichereJetzigenStand(db, vorher);
-    } catch (e) {
-      console.error('[backup] Current state not saved, nothing restored:', e.message);
-      return { success: false, blocked: false, errors: [], error: STAND_NICHT_GESICHERT };
-    }
-
-    const result = await geprueftWiederherstellen(sicherung);
-    if (result.success) {
-      await pruneOldBackups(db, { gewaehlt: backupId, kopie });
-      console.info('[backup] Restored:', backupId);
-    } else if (kopie) {
-      // Steht der Stand unverändert da, braucht es die Kopie nicht. Sonst bleibt sie als Rückweg.
-      const jetzt = roherStand();
-      if (Object.keys(FELDER).every((f) => jetzt[f] === vorher[f])) {
-        await loescheSnapshots(db, [kopie.id]).catch((e) => console.error('[backup] Cleanup failed:', e.message));
-      }
-    }
-    return { success: result.success, blocked: result.blocked, errors: result.errors, error: result.error };
+    const ergebnis = await ersetzeMitRueckweg(sicherung, backupId);
+    if (ergebnis.success) console.info('[backup] Restored:', backupId);
+    return ergebnis;
 
   } catch (e) {
     console.error('[backup] Restore failed:', e.message);

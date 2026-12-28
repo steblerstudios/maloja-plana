@@ -39,7 +39,7 @@ Risiko:
 - Storage eviction
 
 Minderung — gebaut:
-- **Backup Export**: manuell als JSON / CSV / `.maloja` (`src/ZipExport.jsx`); automatische Schnappschüsse in der IndexedDB `maloja-plana-backups`, rollierend max. 5 (`src/utils/autoBackup.js` Z. 11–14); Sicherheitskopien `or5_*_prerestore` vor jedem Import (`backupCrypto.js` Z. 216–227).
+- **Backup Export**: manuell als JSON / CSV / `.maloja` (`src/ZipExport.jsx`); automatische Schnappschüsse in der IndexedDB `maloja-plana-backups`, rollierend max. 5 (`src/utils/autoBackup.js` Z. 16–19), auch vor jedem Zurückholen und Import mit dem bisherigen Stand.
 - **Storage Monitor**: `src/utils/storageMonitor.js` (Test-Schreibvorgang, fängt `QuotaExceededError`, Z. 82).
 - **Export Erinnerungen**: das Dashboard zeigt das Datum des letzten Backups (`or5_lastBackup`, `src/Dashboard.jsx` Z. 748–750; gesetzt in `ZipExport.jsx` Z. 58, 86). Ob daraus eine aktive Erinnerung wird (Hinweis nach Ablauf einer Frist), ist hier nicht geprüft.
 
