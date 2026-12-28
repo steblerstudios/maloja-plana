@@ -74,7 +74,13 @@ export function druckKnoepfeVerdrahten(win) {
   return knoepfe.length;
 }
 
-export function openPrintWindow(html) {
+// Ist das Druckfenster blockiert, wird das Dokument als HTML-Datei gespeichert. Das geschah bis 22.12.2026
+// still — mit AHV-Nummer und Vermögen in einer Datei, deren Name nicht sagt, was drin ist (Rechtsprüfung
+// EL-Blatt). Jetzt meldet die Funktion es der App (Ereignis `maloja:druck-als-datei`, Band in main.jsx),
+// ausser die Aufrufstelle sagt es selbst (`{ meldet: false }`, z. B. der Lebenslauf).
+export const DRUCK_ALS_DATEI = 'maloja:druck-als-datei';
+
+export function openPrintWindow(html, { meldet = true } = {}) {
   const win = window.open('', '_blank');
   if (win) {
     win.document.write(html);
@@ -88,6 +94,10 @@ export function openPrintWindow(html) {
   a.href = url;
   a.download = 'maloja-plana-' + toLocalISO(new Date()) + '.html';
   a.click();
-  URL.revokeObjectURL(url);
+  // Nicht sofort freigeben: manche Browser brechen den Download sonst ab (Fachprüfung 22.12.2026).
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+  if (meldet && typeof window.dispatchEvent === 'function' && typeof CustomEvent === 'function') {
+    window.dispatchEvent(new CustomEvent(DRUCK_ALS_DATEI));
+  }
   return null;
 }

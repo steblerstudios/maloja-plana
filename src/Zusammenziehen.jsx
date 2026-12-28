@@ -1,5 +1,6 @@
 import React from 'react';
 import { AblaufContainer, AblaufStep, AblaufLink, AblaufFooter, ablaufStyles } from './AblaufSchale.jsx';
+import { ErklaerseiteLink } from './components/ErklaerseiteLink.jsx';
 
 // Zusammenziehen ohne Trauschein — geführter Ablauf, gebaut 25.09.2026 auf Wunsch von Stebler Studios.
 // Inhalt aus der Fachprüfung (swiss-precision) vom 25.09.2026, jede Aussage am Gesetzeswortlaut
@@ -17,7 +18,9 @@ export const Zusammenziehen = ({ palette, t, chapters, onNavigate }) => {
     React.createElement(AblaufStep, { palette, title: t('zusammenziehen.step1Title') },
       React.createElement('p', { style: s.stepText }, t('zusammenziehen.step1Text')),
       onNavigate && React.createElement(AblaufLink, { palette, label: t('zusammenziehen.step1LinkUmzug'), onClick: () => onNavigate('umzug') }),
-      onNavigate && React.createElement(AblaufLink, { palette, label: t('zusammenziehen.step1LinkMietzins'), onClick: () => onNavigate('mietzins') })
+      onNavigate && React.createElement(AblaufLink, { palette, label: t('zusammenziehen.step1LinkMietzins'), onClick: () => onNavigate('mietzins') }),
+      // 08.12.2026: Rückweg zu Teil 8 der Hintergrundseite «Umziehen».
+      React.createElement(ErklaerseiteLink, { palette, t, view: 'zusammenziehen' })
     ),
     React.createElement(AblaufStep, { palette, title: t('zusammenziehen.step2Title') },
       React.createElement('p', { style: s.stepText }, t('zusammenziehen.step2Text'))

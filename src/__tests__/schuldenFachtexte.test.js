@@ -40,18 +40,19 @@ describe('A · amtlicher Wortlaut fr/it (Fedlex)', () => {
     for (const s of beide(vs(fr).zinslos)) expect(s).toContain('Les personnes codébitrices et les cautions');
     for (const s of beide(vs(it_).zinslos)) expect(s).toContain('Le persone condebitrici e i fideiussori');
   });
-  it('de: Mitschuldner-Satz geschlechtergerecht, Gesetzessatz unverändert; rm = de', () => {
+  it('de: Mitschuldner-Satz geschlechtergerecht, Gesetzessatz unverändert; rm mit gleichem Artikel', () => {
     expect(vs(de).zinslos.sie).toContain('«Der Schuldner hat … keine Zinsen zu zahlen.»');
     expect(vs(de).zinslos.sie).toContain('Mitschuldnerinnen, Mitschuldner und Bürgschaftsgebende, die an Ihrer Stelle Zinsen zahlen müssen, können sie nicht von Ihnen zurückverlangen.');
     expect(vs(de).zinslos.du).toContain('Mitschuldnerinnen, Mitschuldner und Bürgschaftsgebende, die an deiner Stelle Zinsen zahlen müssen, können sie nicht von dir zurückverlangen.');
-    expect(vs(rm).zinslos).toEqual(vs(de).zinslos);
+    // rm ist seit 28.12.2026 provisorisch übersetzt (vorher deutscher Rückfall).
+    for (const s of beide(vs(rm).zinslos)) expect(s).toContain('SchKG art. 149 al. 4');
   });
 });
 
 describe('B · Verjährung nur rechnerisch', () => {
   it('Lesezeile «20 Jahre nach Ausstellung» statt «verjährt am»', () => {
     expect(vs(de).verjaehrt).toBe('20 Jahre nach Ausstellung: {datum}');
-    expect(vs(rm).verjaehrt).toBe('20 Jahre nach Ausstellung: {datum}');
+    expect(vs(rm).verjaehrt).toBe('20 onns suenter l’emissiun: {datum}');
     expect(vs(en).verjaehrt).toBe('20 years after issue: {datum}');
     expect(vs(fr).verjaehrt).toBe('20 ans après la délivrance : {datum}');
     expect(vs(it_).verjaehrt).toBe('20 anni dopo il rilascio: {datum}');
@@ -88,7 +89,8 @@ describe('B · Ausstellung vor 1997', () => {
     expect(typeof vs(en).vor1997).toBe('string');
     expect(vs(fr).vor1997.sie).toContain('1997');
     expect(vs(it_).vor1997.du).toContain('1997');
-    expect(vs(rm).vor1997).toEqual(vs(de).vor1997);
+    expect(vs(rm).vor1997.sie).toContain('1997');
+    expect(vs(rm).vor1997.du).toContain('ta po dir la data');
   });
   const rendern = (e) => renderToStaticMarkup(React.createElement(SchuldenManager, {
     palette, t: (k, v) => k + (v ? JSON.stringify(v) : ''), data: { schulden: [], betreibung: [], verlustscheine: [e], finanzen: {}, basis: {} }, onSave: () => {}, onNavigate: () => {}, startView: 'verlustscheine',

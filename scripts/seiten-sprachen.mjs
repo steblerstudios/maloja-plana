@@ -133,6 +133,20 @@ export const RAHMEN = {
       'Orientierung, keine Rechts- oder Finanzberatung — massgebend ist die zuständige Stelle. Diese Seite nennt bewusst keine Beträge; Fristen nur, wo das Bundesrecht sie für alle gleich festlegt.',
     vorbehaltBund:
       'Diese Seite ist eine <strong>Orientierungshilfe auf Basis öffentlicher Informationen — keine Rechts- oder Finanzberatung</strong>. Sie nennt bewusst keine Beträge, Sätze oder Einkommensgrenzen: die ändern regelmässig. Fristen und Altersgrenzen nennt sie nur, wo das Bundesrecht sie für die ganze Schweiz gleich festlegt. Massgebend ist immer die Auskunft beziehungsweise die Verfügung der zuständigen Stelle.',
+    // Seiten mit benannten Beträgen (`betraege`, Entscheid Stebler Studios 07.12.2026): nur im deutschen Original.
+    kurzhinweisBetraege:
+      'Orientierung, keine Rechts- oder Finanzberatung — massgebend ist die zuständige Stelle. Beträge nennt diese Seite nur, wo das Bundesrecht einen Mindestbetrag für alle festlegt, und dann mit Stand.',
+    vorbehaltBetraege:
+      'Diese Seite ist eine <strong>Orientierungshilfe auf Basis öffentlicher Informationen — keine Rechts- oder Finanzberatung</strong>. Beträge nennt sie nur, wo das Bundesrecht einen Mindestbetrag für die ganze Schweiz festlegt, mit dem Stand darüber; was Ihr Kanton zahlt, kann höher sein. Fristen und feste Sätze nennt sie, wo das Bundesrecht sie für alle gleich festlegt. Massgebend ist immer die Auskunft beziehungsweise die Verfügung der zuständigen Stelle.',
+    betraegeStandLabel: 'Stand der Beträge',
+    // Bundesrecht-Seiten, die feste Sätze aus dem Gesetz nennen (`saetze` im deutschen Original,
+    // Entscheid Stebler Studios 06.12.2026 «Prozente, auch bei Arbeitslosigkeit»). Nur Deutsch: die
+    // Übersetzungen nennen die Sätze nicht und tragen weiter kurzhinweisBund / vorbehaltBund.
+    kurzhinweisSaetze:
+      'Orientierung, keine Rechts- oder Finanzberatung — massgebend ist die zuständige Stelle. Diese Seite nennt bewusst keine Frankenbeträge; feste Sätze, Anzahlen und Fristen nur, wo das Bundesrecht sie für alle gleich festlegt.',
+    vorbehaltSaetze:
+      'Diese Seite ist eine <strong>Orientierungshilfe auf Basis öffentlicher Informationen — keine Rechts- oder Finanzberatung</strong>. Sie nennt bewusst keine Frankenbeträge oder Einkommensgrenzen: die ändern regelmässig. Feste Sätze, Anzahlen, Fristen und Altersgrenzen nennt sie nur, wo das Bundesrecht sie für die ganze Schweiz gleich festlegt. Auch diese können sich mit einer Gesetzesänderung ändern; welchen Stand sie haben, steht oben. Massgebend ist immer die Auskunft beziehungsweise die Verfügung der zuständigen Stelle, beim Taggeld die Verfügung Ihrer Arbeitslosenkasse.',
+    saetzeStandLabel: 'Stand der Sätze',
     karteTitel: 'Mit Ihren Angaben lässt sich das in der App durchrechnen.',
     karteText:
       'Ein Schweizer Lebensordner — Steuern, Prämienverbilligung, Sozialhilfe, Mindestlohn, ' +
@@ -160,7 +174,8 @@ export const RAHMEN = {
     geprueftLabel: 'Inhaltlich geprüft',
     rechtlichesLink: 'Impressum, Datenschutz und Haftungsausschluss',
     meldenLink: 'Problem melden',
-    fussProjekt: 'Maloja Plana ist ein Projekt von Stebler Studios, Basel',
+    fussProjekt: 'Ein unabhängiges Angebot von Stebler Studios',
+    sprungLabel: 'Zum Inhalt springen',
     fussQuelloffen: 'Quelloffen unter',
     fussQuellcode: 'Quellcode auf GitHub',
     fussOhneCode: 'ohne Zugangscode lesbar.',
@@ -210,7 +225,8 @@ export const RAHMEN = {
     originalGeprueft: 'Le contenu suit la version allemande, vérifiée sur le fond et sur le plan juridique.',
     rechtlichesLink: 'Mentions légales, protection des données et clause de non-responsabilité',
     meldenLink: 'Signaler un problème',
-    fussProjekt: 'Maloja Plana est un projet de Stebler Studios, Bâle',
+    fussProjekt: 'Une offre indépendante de Stebler Studios',
+    sprungLabel: 'Aller au contenu',
     fussQuelloffen: 'Code source ouvert sous',
     fussQuellcode: 'Code source sur GitHub',
     fussOhneCode: 'consultable sans code d’accès.',
@@ -260,7 +276,8 @@ export const RAHMEN = {
     originalGeprueft: 'Il contenuto segue la versione tedesca, verificata nel merito e sul piano giuridico.',
     rechtlichesLink: 'Impressum, protezione dei dati ed esclusione di responsabilità',
     meldenLink: 'Segnalare un problema',
-    fussProjekt: 'Maloja Plana è un progetto di Stebler Studios, Basilea',
+    fussProjekt: 'Un’offerta indipendente di Stebler Studios',
+    sprungLabel: 'Vai al contenuto',
     fussQuelloffen: 'Open source con licenza',
     fussQuellcode: 'Codice sorgente su GitHub',
     fussOhneCode: 'consultabile senza codice d’accesso.',
@@ -308,7 +325,8 @@ export const RAHMEN = {
     originalGeprueft: 'The content follows the German version, which has been reviewed for substance and legal accuracy.',
     rechtlichesLink: 'Legal notice, data protection and disclaimer',
     meldenLink: 'Report a problem',
-    fussProjekt: 'Maloja Plana is a project by Stebler Studios, Basel',
+    fussProjekt: 'An independent offering by Stebler Studios',
+    sprungLabel: 'Skip to content',
     fussQuelloffen: 'Open source under',
     fussQuellcode: 'Source code on GitHub',
     fussOhneCode: 'readable without an access code.',
@@ -333,11 +351,11 @@ export const RAHMEN = {
       'In’orientaziun, betg ina cussegliaziun giuridica u finanziala — decisiv è il post cumpetent. Questa pagina numna a posta nagins imports; termins mo là, nua ch’il dretg federal als fixescha per tuts en il medem moda.',
     vorbehaltBund:
       'Questa pagina è in <strong>agid d’orientaziun sin fundament d’infurmaziuns publicas — betg ina cussegliaziun giuridica u finanziala</strong>. Ella numna a posta nagins imports, naginas quotas e nagins limits d’entrada: quels midan regularmain. Termins e limits da vegliadetgna numna ella mo là, nua ch’il dretg federal als fixescha per tut la Svizra en il medem moda. Decisiv è adina l’infurmaziun respectivamain la disposiziun dal post cumpetent.',
-    karteTitel: 'Maloja Plana calculescha quai per Vossa situaziun.',
+    karteTitel: 'Cun Vossas indicaziuns sa lascha quai calcular en l’applicaziun.',
     karteText:
       'In classeur da vita svizzer — taglias, reducziun da premi, agid social, salari minimal, ' +
       'prevenziun e carta d’urgenza en in lieu. Tut las indicaziuns restan sin Voss apparat: nagin ' +
-      'conto, nagina transmissiun ad in server, nagin traçar. Gratuit e da funtauna averta.',
+      'conto, nagina transmissiun ad in server, nagin tracking. Gratuit e da funtauna averta.',
     karteBeta:
       'L’applicaziun è actualmain en ina <strong>beta serrada</strong> e dovra in code d’access. ' +
       '<strong>Senza code sa laschar guardar in exempel</strong> — cun datas inventadas, i na vegn ' +
@@ -356,7 +374,8 @@ export const RAHMEN = {
     geprueftLabel: 'Cuntegn verifitgà',
     rechtlichesLink: 'Impressum, protecziun da datas e exclusiun da responsabladad',
     meldenLink: 'Annunziar in problem',
-    fussProjekt: 'Maloja Plana è in project da Stebler Studios, Basilea',
+    fussProjekt: 'Ina purschida independenta da Stebler Studios', // TODO(rm): Absender gegenlesen (29.11.2026, «purschida»/«independent» aus src/i18n/rm.js)
+    sprungLabel: 'Siglir al cuntegn',
     fussQuelloffen: 'Da funtauna averta sut',
     fussQuellcode: 'Code da funtauna sin GitHub',
     fussOhneCode: 'legibel senza code d’access.',

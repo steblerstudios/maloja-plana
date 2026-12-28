@@ -9,7 +9,7 @@ Dieses Dokument beschreibt die wiederkehrenden Abläufe („Loops"), mit denen a
 
 ## 1. Prüf-Agenten (Entwicklungs-Rollen, read-only)
 
-`.claude/agents/*.md` — spezialisierte Reviewer. Sie lesen und melden, sie ändern nichts, und sie delegieren nicht weiter (eine Ebene, keine Kaskaden). Modell: sonnet, Tools: Bash/Read/Grep/Glob.
+`.claude/agents/*.md` — spezialisierte Reviewer. Sie lesen und melden, sie ändern nichts, und sie delegieren nicht weiter (eine Ebene, keine Kaskaden). Modell: steht im Frontmatter jeder Datei (`grep -n "^model:" .claude/agents/*.md`); die meisten laufen auf sonnet, `rechts-pruefer`, `sicherheits-pruefer`, `sozio-pruefer` und `swiss-precision-pruefer` auf opus. Tools: Bash/Read/Grep/Glob.
 
 | Agent | Rolle (Manifest) | Prüft |
 |---|---|---|

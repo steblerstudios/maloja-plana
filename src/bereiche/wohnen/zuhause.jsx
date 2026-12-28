@@ -15,6 +15,9 @@ import { calcDuration, addressLine } from '../../MirrorCards.jsx';
 import { wohnkostenRechnung, anteilText, wohnkostenSatzKey, drittelSatzKey, mieteLage, mietVorbehalte, mietzinsHilfe, beitragAnteil, lageWert } from './rechnung.js';
 import { DrittelHaus, Vergleichshaus, MoeglichKnopf, Kachelkarte, HaeuserRang } from './bilder.jsx';
 import { getCantonName } from '../../config/kantonPLZ.js';
+import { FadenWeg } from '../../components/Faden.jsx';
+import { useGemeinde } from '../../hooks/useGemeinde.js';
+import { gespeicherteHaken, gangErledigt } from '../../utils/behoerdenGaenge.js';
 
 // Lebensbereich Wohnen · die Orte (Bauplan Lebensbereich, Stebler Studios 18.11.2026).
 //   WohnenZuhause   Kapitel Wohnen, gross 256
@@ -30,7 +33,8 @@ export const REGLER_SCHRITT = 50;
 export const reglerMax = (heute) => Math.max(REGLER_MAX, Math.ceil(heute / REGLER_SCHRITT) * REGLER_SCHRITT);
 const aufRegler = (v, max) => Math.min(max, Math.max(REGLER_MIN, Math.round(v / REGLER_SCHRITT) * REGLER_SCHRITT));
 
-const zahlStil = { fontSize: text['2xl'], fontWeight: weight.semi, lineHeight: 1.1, fontVariantNumeric: 'tabular-nums' };
+// Grösser, wie bei Ausbildung & Arbeit (Stebler Studios 29.11.2026: «die Zahlen grösser» → «Ja, angleichen»).
+const zahlStil = { fontSize: text['3xl'], fontWeight: weight.semi, lineHeight: 1.1, fontVariantNumeric: 'tabular-nums' };
 const BILDHOEHE = { gross: 190, mittel: 128 };
 
 // Die Szene. `r` = wohnkostenRechnung, `ml` = mieteLage, `hilfe` = mietzinsHilfe. Der Wegweiser führt im Kapitel
@@ -184,7 +188,7 @@ const MarktSet = ({ palette, t, kanton, hilfe, hilfeText = null, isDarkMode }) =
       gross: h(React.Fragment, null,
         // Der Satz zu den Mietbeiträgen steht seit 21.11.2026 hier, in der aufgeklappten Kachel (Wortlaut unverändert).
         hilfeText && h('p', { 'data-teil': 'hilfe-satz', style: { margin: '0 0 ' + space.sm + 'px', fontSize: text.sm, color: palette.text, lineHeight: leading.normal } }, hilfeText),
-        h(Kachelkarte, { palette, t, kanton, gefuellt: PROGRAMM_KANTONE, isDarkMode }),
+        h(Kachelkarte, { palette, t, kanton, gefuellt: PROGRAMM_KANTONE, isDarkMode, kuerzelGross: true }),
         h('p', { style: { ...klein, margin: space.xs + 'px 0 0' } }, t('mietzinsSzene.karteLegende'))),
     },
     miete && {
@@ -193,7 +197,7 @@ const MarktSet = ({ palette, t, kanton, hilfe, hilfeText = null, isDarkMode }) =
       zahl: betrag(mieteIhr ?? atlasZahl(miete.ch)),
       satz: mieteIhr != null ? t('wohnenKarten.mieteSatz', { ch: schweizer(miete.ch) }) : t('wohnenKarten.schweiz'),
       gross: h(React.Fragment, null,
-        h(Kachelkarte, { palette, t, kanton, isDarkMode, farbe: mieteFarbe, teil: 'markt-miete', aria: t('wohnenKarten.mieteAria', { kanton: name || '–' }) }),
+        h(Kachelkarte, { palette, t, kanton, isDarkMode, kuerzelGross: true, farbe: mieteFarbe, teil: 'markt-miete', aria: t('wohnenKarten.mieteAria', { kanton: name || '–' }) }),
         legendeMiete),
     },
     w && {
@@ -226,7 +230,7 @@ const MarktSet = ({ palette, t, kanton, hilfe, hilfeText = null, isDarkMode }) =
         },
           h('span', { style: { fontSize: text.xs, fontWeight: weight.semi, color: palette.mid, lineHeight: leading.tight } }, x.titel),
           h('span', { 'aria-hidden': 'true', style: { display: 'flex', alignItems: 'flex-end', justifyContent: 'center', minHeight: 0 } }, x.mini),
-          h('span', { style: { fontSize: text.lg, fontWeight: weight.semi, color: palette.text, fontVariantNumeric: 'tabular-nums', lineHeight: leading.tight } }, x.zahl),
+          h('span', { style: { fontSize: text['2xl'], fontWeight: weight.semi, color: palette.text, fontVariantNumeric: 'tabular-nums', lineHeight: leading.tight } }, x.zahl),
           h('span', { style: { ...klein, lineHeight: leading.tight } }, x.satz || ''));
       })),
     h('div', { 'data-teil': 'markt-offen', 'data-offen': offen.key, style: { marginTop: space.sm + 'px', border: '1px solid ' + palette.border, borderRadius: radius.lg + 'px', padding: space.md + 'px' } }, offen.gross),
@@ -261,6 +265,8 @@ export const WohnenZuhause = ({ palette, t, wohnen, allData, isDarkMode, onNavig
   const h = React.createElement;
   const [probe, setProbe] = useState(null);
   const [jahr, setJahr] = useState(false);
+  // Behörden-Faden 1 (28.11.2026): die Gemeinde unter der Adresse, dieselbe wie die Tür im Gemeindehaus.
+  const gemeinde = useGemeinde(wohnen?.postalCode);
   const { r, ml, hilfe } = szene(allData, wohnen, probe);
   // Ohne erfasste Wohnkosten bleibt das Instrument weg — das Formular darunter ist der Ort zum Eintragen.
   if (r.kosten <= 0) return null;
@@ -337,8 +343,10 @@ export const WohnenZuhause = ({ palette, t, wohnen, allData, isDarkMode, onNavig
     type: 'button', className: 'mp-link', onClick: ziel,
     style: { ...linkStil(palette), minHeight: '44px', fontSize: text.sm, padding: 0, textAlign: 'left' },
   }, label + ' ›');
-  const randStueck = (teil, bild, ...inhalt) => h('div', { 'data-rand': teil, style: { display: 'flex', gap: space.sm + 'px', alignItems: 'center', flex: '1 1 220px', minWidth: 0 } },
-    h('div', { 'aria-hidden': 'true', style: { flex: '0 0 auto', display: 'flex' } }, bild), h('div', { style: { minWidth: 0 } }, ...inhalt));
+  // Oben ausgerichtet (Zeichendurchgang 28.11.2026): seit den Fäden sind die Stücke höher, mittig schwebte das Zeichen neben
+  // der Adresse statt neben der Überschrift.
+  const randStueck = (teil, bild, ...inhalt) => h('div', { 'data-rand': teil, style: { display: 'flex', gap: space.sm + 'px', alignItems: 'flex-start', flex: '1 1 220px', minWidth: 0 } },
+    h('div', { 'aria-hidden': 'true', style: { flex: '0 0 auto', display: 'flex', marginTop: '2px' } }, bild), h('div', { style: { minWidth: 0 } }, ...inhalt));
   const randZahl = (s) => h('div', { style: { fontSize: text.lg, fontWeight: weight.semi, color: palette.text } }, s);
   const dauer = calcDuration(w.moveInDate, t);
   const hausrat = v.householdInsurance === 'yes' || v.householdInsurance === 'no';
@@ -347,6 +355,14 @@ export const WohnenZuhause = ({ palette, t, wohnen, allData, isDarkMode, onNavig
   const praemien = [v.householdInsurance === 'yes' && Number(v.householdInsuranceAmount) > 0 && betrag(Number(v.householdInsuranceAmount)),
     v.liabilityInsurance === 'yes' && Number(v.liabilityPremium) > 0 && betrag(Number(v.liabilityPremium))].filter(Boolean);
   const telefon = String(w.landlordPhone || '').trim();
+  // Behörden-Fäden (Stebler Studios 28.11.2026, «Alle vier bauen»): was bei Wohnen eine Stelle braucht, trägt das kleine
+  // Gemeindehaus in Behördenfarbe vor dem Weg. Gegenstücke in bereiche/behoerden/zuhause.jsx (kleines Haus in Wohnenfarbe).
+  const zuBehoerden = () => onNavigate('chapter', CHAPTER_KEYS.indexOf('behoerden'));
+  const faden = (teil, label, ziel) => onNavigate && h(FadenWeg, { key: teil, palette, art: 'amt', farbe: behoerden, label, onClick: ziel, teil });
+  const fadenZeile = (teil, ...kinder) => h('div', { 'data-teil': teil, style: { display: 'flex', gap: '0 ' + space.md + 'px', flexWrap: 'wrap' } }, ...kinder);
+  const gemeindeName = gemeinde.state === 'eindeutig' ? gemeinde.gemeinde : null;
+  // Derselbe Stand wie das Fenster «Wohnsitz» im Gemeindehaus (eigener Haken, gespeichert wie Kapitel und Dashboard).
+  const wohnsitzGeholt = gangErledigt('wohnsitzbestaetigung', gespeicherteHaken(), allData?.behoerden || {});
   const rand = [
     (dauer || angaben) && randStueck('wohndauer', dauer ? h(Kalenderblatt, { iso: String(w.moveInDate).slice(0, 10), palette, klein: true }) : h(Icon, { name: 'wohnen', size: 40, color: fuell }),
       // Die Dauer allein (Nominativ wie «Wohndauer 5 Jahre, 3 Monate»); «seit» stünde im Dativ.
@@ -356,19 +372,30 @@ export const WohnenZuhause = ({ palette, t, wohnen, allData, isDarkMode, onNavig
       h('div', { style: satz }, [wohnform, dauer && t('wohnenKopf.seitDatum', { datum: String(w.moveInDate).slice(0, 10).split('-').reverse().join('.') })].filter(Boolean).join(' · ')
         || (adresse ? '' : t('wohnenKopf.nochLeer'))),
       h('div', { style: { display: 'flex', gap: space.md + 'px', flexWrap: 'wrap' } },
-        weg(t('wohnenKopf.umzug'), () => onNavigate('umzug')), aendern('address', adresse ? 'adresseAendern' : 'ergaenzen'))),
+        weg(t('wohnenKopf.umzug'), () => onNavigate('umzug')), aendern('address', adresse ? 'adresseAendern' : 'ergaenzen')),
+      // Faden 1 (Gemeinde, nur eindeutig wie die Tür) und Faden 4 (Wohnsitzbestätigung): beide führen zu Behörden.
+      adresse && onNavigate && fadenZeile('faeden-adresse',
+        gemeindeName && faden('gemeinde', t('faeden.gemeinde', { name: gemeindeName }), zuBehoerden),
+        faden('wohnsitz', t(wohnsitzGeholt ? 'faeden.wohnsitzGeholt' : 'faeden.wohnsitzOffen'), zuBehoerden))),
     (hausrat || haftpflicht) && randStueck('zuhause-versichert', h(Icon, { name: 'versicherungen', size: 44, color: bereichFillColor('versicherungen', isDarkMode) || palette.text }),
       randZahl([hausrat && t('wohnenKopf.hausrat') + status(v.householdInsurance), haftpflicht && t('wohnenKopf.haftpflicht') + status(v.liabilityInsurance)].filter(Boolean).join(' · ')),
       (v.householdInsurance === 'yes' || v.liabilityInsurance === 'yes') && h('div', { style: satz },
         [t('wohnenKopf.versichert'), praemien.length > 0 && praemien.join(' + ') + ' ' + t('wohnenKopf.imJahr')].filter(Boolean).join(' · ')),
       weg(t('chapters.versicherungen.title'), () => onNavigate('chapter', CHAPTER_KEYS.indexOf('versicherungen')))),
-    (w.landlord || angaben) && randStueck('vermieterschaft', h(Icon, { name: 'phone', size: 36, color: palette.text }),
+    // Zeichendurchgang 28.11.2026: die Vermieterschaft ist eine Person («contacts»); «Anrufen ›» trägt die Handlung (vorher «phone»).
+    (w.landlord || angaben) && randStueck('vermieterschaft', h(Icon, { name: 'contacts', size: 36, color: palette.text }),
       randZahl(w.landlord || t('wohnenKopf.vermieterschaft')),
       (telefon || !w.landlord) && h('div', { style: satz }, telefon || t('wohnenKopf.nochLeer')),
       h('div', { style: { display: 'flex', gap: space.md + 'px', flexWrap: 'wrap' } },
         telefon && h('a', { href: 'tel:' + telefon.replace(/[^+\d]/g, ''), className: 'mp-link',
           style: { ...linkStil(palette), display: 'inline-flex', alignItems: 'center', minHeight: '44px', fontSize: text.sm } }, t('wohnenKopf.anrufen') + ' ›'),
-        aendern('landlord', w.landlord ? 'aendern' : 'ergaenzen'))),
+        aendern('landlord', w.landlord ? 'aendern' : 'ergaenzen')),
+      // Faden 3: Mietzinserhöhung und Kündigung anfechten geht zuerst an die Schlichtungsbehörde. Nur zur Miete.
+      r.zurMiete && onNavigate && h('div', { 'data-teil': 'faden-schlichtung' },
+        h('div', { style: { ...satz, marginTop: space.xs + 'px' } }, t('faeden.schlichtung')),
+        fadenZeile('faeden-schlichtung',
+          faden('mietesteigt', t('nav.mietesteigt'), () => onNavigate('mietesteigt')),
+          faden('wohnunggekuendigt', t('nav.wohnunggekuendigt'), () => onNavigate('wohnunggekuendigt'))))),
   ].filter(Boolean);
 
   // Erklärungen zum Aufklappen, je unter ihrem Haus (Stebler Studios 21.11.2026, statt «Mehr dazu»): Wortlaut unverändert.
@@ -383,13 +410,19 @@ export const WohnenZuhause = ({ palette, t, wohnen, allData, isDarkMode, onNavig
   const erklLage = ml && erklaerung('wie-verglichen', t('wohnenKopf.wieVerglichen'),
     h(MieteSaetze, { palette, t, ml, imKapitel: true, ohneQuelle: true, ohneEigenen: true }),
     ml.ausland && h(InternationalHinweis, { palette, t, ohneQuelle: true }));
+  // Faden 2: die Tür im Vergleichshaus ist das Fass der Mietbeiträge und steht schon in Behördenfarbe; jetzt sagt sie
+  // auch, dass es ein Gesuch bei einer Stelle ist. Nur wo der Kanton ein Programm hat (wie die Tür).
+  const fadenMiete = r.zurMiete && hilfe && hilfe.programm && onNavigate && h('div', { 'data-teil': 'faden-mietbeitraege' },
+    faden('mietbeitraege', t('faeden.mietbeitraege'), () => onNavigate('mietzins')),
+    h('div', { style: { ...klein, marginTop: '-6px' } }, t('faeden.mietbeitraegeSatz')));
+  const unterVergleich = (fadenMiete || erklLage) ? h(React.Fragment, null, fadenMiete, erklLage) : null;
   // Alle Quellen der Strasse in einer Zeile im Hausstil.
   const eu = ml && ml.ausland ? eurostat(t) : null;
   const strassenQuellen = [ml && QUELLE_MIETE, mitViertel && QUELLE_BUDGET, eu].filter(Boolean);
 
   return h('section', { 'data-teil': 'wohnkosten', style: { marginBottom: space.lg + 'px' } },
     kopf,
-    h(WohnenStrasse, { palette, t, r, ml, hilfe, groesse: 'gross', isDarkMode, onNavigate, ausprobiert, kapitel: true, unterDrittel: erklDrittel, unterVergleich: erklLage }),
+    h(WohnenStrasse, { palette, t, r, ml, hilfe, groesse: 'gross', isDarkMode, onNavigate, ausprobiert, kapitel: true, unterDrittel: erklDrittel, unterVergleich }),
 
     // Drittel und Viertel stehen seit 21.11.2026 als Fahnen im Drittel-Haus; die Sätze dazu unter dem Haus.
     r.beitrag && h(BeitragLegende, { palette, t, hoechst: r.beitrag.hoechst, farbe: behoerden }),

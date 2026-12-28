@@ -1,18 +1,1 @@
-[
- "lebenszustaende.rentnerin.frage",
- "bewilligung.step2Text",
- "fuehrerausweis.step1Text",
- "anspruchCheck.resultEmptySituation",
- "budgetImport.selectCsvOrExcel",
- "onboarding.needsSubtitle",
- "notifications.blockedHint",
- "backupVoreinstellung.hinweisUnverschluesselt",
- "notfallkarte.step2Title",
- "notfallkarte.step2Text",
- "notfallkarte.sayWhereEmpty",
- "notfallkarte.loc_denied",
- "notfallkarte.loc_error",
- "notfallkarte.loc_unsupported",
- "notfallkarte.step3Text",
- "gepaeck.intro"
-]
+[]

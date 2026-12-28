@@ -185,7 +185,8 @@ describe('Kapitelseite', () => {
   it('B: Kopf, Szene, Gang-Karte und Rand, keine Überschriften unter der Kapitelüberschrift', () => {
     const h = renderToStaticMarkup(React.createElement(BehoerdenInstrument, { palette: LIGHT_PALETTE, t, behoerden: DEMO_DATA.behoerden, onNavigate: () => {}, onToggle: () => {} }));
     expect(h).not.toMatch(/<h[34]/);
-    for (const teil of ['behoerden-kopf', 'behoerden-strasse', 'gang-karte', 'behoerden-rand']) expect(h, teil).toContain('data-teil="' + teil + '"');
+    // Seit 28.11.2026 zeigt die Karte unter dem Haus anfangs die Steuerfrist; der Rahmen der Karte heisst weiter «behoerdengaenge».
+    for (const teil of ['behoerden-kopf', 'behoerden-strasse', 'behoerdengaenge', 'behoerden-rand']) expect(h, teil).toContain('data-teil="' + teil + '"');
   });
   it('C: kein Intro mehr, das «Ansprechpersonen» verspricht', () => {
     expect(nurText(kapitel())).not.toContain('Ansprechpersonen');

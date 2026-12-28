@@ -3,13 +3,14 @@ import { AblaufContainer, AblaufStep, AblaufLink, FristButton, EreignisFrist, Ab
 import { plusTage } from './utils/fristen.js';
 import { inDays, formatDE } from './utils/helpers.js';
 import { HilflosenRechner } from './HilflosenRechner.jsx';
+import { ErklaerseiteLink } from './components/ErklaerseiteLink.jsx';
 
 // Krankheit & IV — geführter Ablauf bei längerer Arbeitsunfähigkeit/Einschränkung.
 // Mit reduzierter Energie lesbar: Lohn & Taggeld, IV früh anmelden (Eingliederung vor
 // Rente), Existenz sichern (EL/IPV/Sozialhilfe = Anspruch, kein Almosen), Entlastung.
 // Kein Rat — Orientierung, keine Rechts- oder Medizinberatung.
 
-export const IvVerfahren = ({ palette, t, onNavigate }) => {
+export const IvVerfahren = ({ palette, t, lang, data, onNavigate }) => {
   const s = ablaufStyles(palette);
   const deadline = inDays(30); // IV-Anmeldung früh prüfen (Orientierung, kein fixes Datum)
 
@@ -31,7 +32,9 @@ export const IvVerfahren = ({ palette, t, onNavigate }) => {
         calendarLabel: t('iv.step2CalendarLink'),
         onNavigate,
         reminder: { title: t('iv.reminderTitle'), dueDate: deadline, category: 'admin', recurrence: 'once' },
-      })
+      }),
+      // Gesundheit (06.12.2026): die Erklärseite, Teil «Wenn es länger dauert».
+      React.createElement(ErklaerseiteLink, { palette, t, view: 'iv' })
     ),
     React.createElement(AblaufStep, { palette, title: t('iv.step3Title'), icon: 'ergaenzungsleistungen' },
       React.createElement('p', { style: s.stepText }, t('iv.step3Text')),
@@ -41,7 +44,7 @@ export const IvVerfahren = ({ palette, t, onNavigate }) => {
     // Lebenssituationen; bis 26.10.2026 stand hier nichts dazu, die Links führten ins Leere).
     React.createElement(AblaufStep, { palette, title: t('iv.stepHeTitle'), icon: 'ergaenzungsleistungen' },
       React.createElement('p', { style: s.stepText }, t('iv.stepHeText')),
-      React.createElement(HilflosenRechner, { palette, t })
+      React.createElement(HilflosenRechner, { palette, t, lang, data, fuerStandard: 'ich' })
     ),
     // Kapitel 7, L6 (10.11.2026): der Rechtsweg. Einwände zum Vorbescheid innert 30 Tagen (IVG Art. 57a Abs. 3),
     // gegen die Verfügung direkt Beschwerde ans kantonale Versicherungsgericht, keine Einsprache (IVG Art. 69 Abs. 1

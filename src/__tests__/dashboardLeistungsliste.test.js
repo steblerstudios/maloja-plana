@@ -28,7 +28,7 @@ const palette = new Proxy({}, { get: (_, k) => (typeof k === 'string' ? '#777777
 const t = (k, p) => (p && typeof p === 'object' && Object.keys(p).length ? k + '(' + Object.values(p).join('|') + ')' : k);
 const render = (props) => renderToStaticMarkup(React.createElement(QuickCheck, { palette, t, onNavigate: () => {}, ...props }));
 // Dieselbe Formatierung wie die Anzeige (Schweizer Tausender-Apostroph ’).
-const betrag = (n) => '≈ CHF ' + zahl(n, { hoechstens: 2 });
+const betrag = (n) => '≈ CHF\u00a0' + zahl(n, { hoechstens: 2 });
 
 const profil = (monthlyIncome) => ({
   basis: { canton: 'GE', household: { adults: 1, children: [] } }, // (BS und VD seit 28.09.2026 mit eigenem Modell, darum GE — noch ohne Modul; Musterwerte 60 000 / 3 600 / 7 200 / 1 800)
@@ -81,8 +81,10 @@ describe('Instrument Steuer-Säulen', () => {
     expect(erwartet).toBeGreaterThan(0);
     const kachel = (d) => renderToStaticMarkup(React.createElement(InstrumentePanel, { palette, t, data: d, onNavigate: () => {}, eingebettet: true }));
     const mit = kachel(data);
-    // F7-K5-1: die ganze Steuer, dieselbe Zahl wie das Kapitel Finanzen, mit Bund-Anteil.
-    expect(mit).toContain('instrumente.steuerGanz(' + zahl(st.kanton.kantonal.total) + ')');
+    // F7-K5-1: die ganze Steuer, dieselbe Zahl wie das Kapitel Finanzen, mit Bund-Anteil. Seit 20.11.2026 (Münzstapel statt
+    // Säule) steht die Gesamtzahl als grosse Zahl der Kachel; der Satz «steuerGanz» stand nur im Hover-Titel der Säule.
+    expect(mit).toContain(zahl(st.kanton.kantonal.total));
+    expect(mit).toContain('data-bild="steuer-muenzen"');
     expect(mit).toContain('instrumente.steuerDavon(' + zahl(erwartet) + ')');
     // Fachprüfung 01.11.2026: mögliche Quellensteuer und pensioniert ohne Zahl (Sperre in der Rechnung selbst).
     const quelle = kachel({ ...data, ausbildung: { workPermit: 'b' } });

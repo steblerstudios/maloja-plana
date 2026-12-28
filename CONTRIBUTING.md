@@ -21,7 +21,7 @@ npm run dev
 ## Regeln
 
 - **Kein JSX** — wir nutzen `React.createElement()` direkt
-- **4 Sprachen synchron** — DE, EN, FR, IT immer gleichzeitig ändern
+- **5 Sprachen synchron** — DE, EN, FR, IT, RM immer gleichzeitig ändern (RM: ungeprüfte Stellen mit `TODO(rm)` markieren)
 - **Keine neuen Dependencies** ohne Absprache
 - **Local-first** — keine Cloud-Verbindungen, kein Tracking
 - **Tests** — `npm test -- --run` muss grün sein

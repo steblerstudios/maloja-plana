@@ -24,9 +24,11 @@
 import { writeFileSync, readFileSync, mkdirSync, existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BASIS, SEITEN, SONDERSEITEN, GEPRUEFT, inhaltFuer, quelleFuer } from './seiten-inhalt.mjs';
+import { BASIS, SEITEN, SONDERSEITEN, GEPRUEFT, inhaltFuer, quelleFuer, pruefdatum } from './seiten-inhalt.mjs';
 import { SPRACHEN, RAHMEN, SPRACHNAME } from './seiten-sprachen.mjs';
 import { HINTERGRUND } from './seiten/hintergrund.mjs';
+import { POLITSYSTEM } from './seiten/politsystem.mjs';
+import { kugelbahnTeile, KUGELBAHN_BASIS, seitePfad } from './seiten/politsystem-bewegt.mjs';
 import { zahlen, einsetzen, BLOECKE as BLOECKE_FIGUREN, BEWEGT, bewegtSkripte, bewegtGemeinsam, praemieBuehneSvg } from './seiten-figuren.mjs';
 import { vergleichZahlen, BLOECKE_VERGLEICH } from './seiten-vergleich.mjs';
 import { vorstellungBauen } from './seiten/vorstellung.mjs';
@@ -64,10 +66,25 @@ const WERKZEUG_IN_DER_APP = {
   arbeitslosigkeit: 'alv',
   // E3 (16.11.2026): der Ablauf «Pensionierung».
   'ahv-pensionierung': 'pensionierung',
+  // Kinder und Geld (07.12.2026): der EO-Rechner, das einzige Werkzeug der fünf Familien-Seiten der App.
+  familie: 'eo',
+  // 06.12.2026: «Rechnung offen» — die Ansicht fragt zuerst, ob eine Mahnung oder ein Zahlungsbefehl kam.
+  schulden: 'mahnung',
+  // Vorsorge (07.12.2026): der Vorsorge-Rechner (AHV, Pensionskasse, Säule 3a, Kapitalsteuer).
+  'drei-saeulen': 'vorsorge',
+  // Gesundheit (06.12.2026): der Ablauf «Unfall oder Krankheit». Knöpfe je Teil (kvg, iv) folgen mit
+  // der eigenen Aufgabe «Erklärseiten: Knöpfe je Teil in die App».
+  'krank-oder-verunfallt': 'unfallkrankheit',
   'kantone-im-vergleich': 'praemien',
   // E-A (Wege durch Maloja, 07.11.2026): dieselben Daten wie Kantone im Vergleich, erste Karte ist die Prämie.
   // Politsystem bleibt bei der Startseite: kein Werkzeug rechnet Politik.
   kantonsatlas: 'praemien',
+  // 08.12.2026: der Ablauf «Umzug».
+  umziehen: 'umzug',
+  // 07.12.2026: der Ablauf «Vorsorgeauftrag und Patientenverfügung».
+  vorsorgeauftrag: 'vorsorgeauftrag',
+  // 07.12.2026: der Ablauf «Todesfall im Umfeld».
+  todesfall: 'todesfall',
 };
 // Seit dem Umzug nach /app/ (Plan PR 3) direkt ins Beispiel: /app/?beispiel öffnet es ohne Klick (BetaGate).
 // Die Adresse kommt aus einer Quelle (scripts/seiten-ziele.mjs).
@@ -189,6 +206,23 @@ const stil = `
     footer .sprachen{ margin-top:16px }
     footer .sprachen a{ text-decoration:underline }
     footer .sprachen span[aria-current]{ color:var(--text); font-weight:600 }
+    /* Kopf und Fuss nach dem Studio-Standard (stebler-studios/marke/fuss-standard.md, 29.11.2026). */
+    /* Zum Inhalt springen (wie Vorstellungsseite und App, .mp-skip-link): erst beim Fokus sichtbar. */
+    .sprung{ position:absolute; z-index:20; left:16px; top:-80px; padding:10px 16px; border-radius:10px;
+      background:var(--flaeche); color:var(--text); font-weight:600; border:2px solid var(--sand-tief) }
+    .sprung:focus{ top:12px }
+    main:focus{ outline:none }
+    /* Sprache im Kopf: rechts neben der Marke, am Handy darunter. Leise, gleiche Tippfläche wie die Brotkrume. */
+    .kopfzeile{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0 16px }
+    nav.sprachwahl{ font-size:13px; color:var(--leise) }
+    nav.sprachwahl a{ color:var(--leise); padding:12px 2px }
+    nav.sprachwahl span[aria-current]{ color:var(--text); font-weight:600 }
+    /* Fuss: Hilfe am deutlichsten, Pflichtangaben als Liste, Absender zuletzt. */
+    footer .fuss-hilfe{ font-size:15px; color:var(--text) }
+    footer .fuss-hilfe a{ color:var(--text) }
+    footer ul.fuss-recht{ list-style:none; margin:8px 0 0; padding:0 }
+    footer ul.fuss-recht li{ margin-bottom:0 }
+    footer .absender{ margin-top:16px }
     /* Nur sichtbar, solange eine Sprache nicht gegengelesen ist. Ruhig, aber
        nicht übersehbar: wer hier liest, soll wissen, woran er ist. Hinweisstreifen: 6 px (kleinste Rolle). */
     .entwurf{ border:1px solid var(--sand); border-radius:6px; padding:12px 16px;
@@ -198,6 +232,8 @@ const stil = `
     /* Kantonsliste auf der Hauptseite: zweispaltig, solange Platz ist (24 Einträge). */
     ul.kantone{ columns:2; column-gap:32px }
     ul.kantone li{ break-inside:avoid }
+    /* Eigenständige Linkliste: 44 px Zielhöhe (a11y-Prüfung 29.11.2026, Hauptseite und Kantonsatlas). */
+    ul.kantone a{ display:inline-flex; align-items:center; min-height:44px }
     @media (max-width:600px){ h1{ font-size:28px } .vorspann{ font-size:16px } h2{ font-size:19px; margin-top:32px }
       .karte{ padding:24px } ul.kantone{ columns:1 } }`;
 
@@ -257,8 +293,18 @@ function seiteBauen(seite, sprache) {
   // Seiten zu reinem Bundesrecht (EL, ALV, AHV) tragen einen eigenen Hinweis: dort gelten Fristen und
   // Altersgrenzen überall gleich (Rechtsprüfung 16.11.2026). Das Merkmal steht nur im deutschen Original.
   const bund = !!(SEITEN.find((s) => s.pfad === seite.pfad) || {}).bundesrecht;
-  const kurzhinweis = bund ? R.kurzhinweisBund : R.kurzhinweis;
-  const vorbehalt = bund ? R.vorbehaltBund : R.vorbehalt;
+  // Seiten mit benannten Beträgen (`betraege`, Entscheid 07.12.2026, nur im deutschen Original): eigener
+  // Hinweis und eine sichtbare Stand-Zeile. Die Übersetzungen nennen die Beträge nicht, wohl aber die Fristen
+  // aus dem Bundesrecht; sie tragen darum den Hinweis der Bundesrechts-Seiten, nicht «keine Fristen».
+  const mitBetraegen = !!(SEITEN.find((s) => s.pfad === seite.pfad) || {}).betraege;
+  const betraege = sprache.code === 'de' && mitBetraegen ? seite.betraege : null;
+  // Feste Sätze aus dem Gesetz (`saetze`, 06.12.2026): steht nur im deutschen Original, die Übersetzungen
+  // haben das Feld nicht und behalten den Bundesrecht-Hinweis.
+  const saetze = seite.saetze;
+  const kurzhinweis = betraege ? R.kurzhinweisBetraege : saetze ? R.kurzhinweisSaetze : (bund || mitBetraegen) ? R.kurzhinweisBund : R.kurzhinweis;
+  const vorbehalt = betraege ? R.vorbehaltBetraege : saetze ? R.vorbehaltSaetze : (bund || mitBetraegen) ? R.vorbehaltBund : R.vorbehalt;
+  // Seiten-Datum vor dem gemeinsamen; ohne Freigabe der Sprache gar keins.
+  const geprueft = pruefdatum(seite, sprache);
   const andere = inhalt.seiten.filter((s) => s.pfad !== seite.pfad);
 
   const abschnitte = seite.abschnitte.map((a) => {
@@ -352,7 +398,7 @@ function seiteBauen(seite, sprache) {
   };
 
   return `${kopf({
-    seite, sprache, seitenUrl, ld,
+    seite, sprache, seitenUrl, ld, sprachen: sprachWaehler(seite.pfad, sprache),
     quelle: sprache.code === 'de' ? 'scripts/seiten-inhalt.mjs' : `scripts/seiten/${sprache.code}.mjs`,
     hreflang: hreflangRing(seite.pfad),
     // Bereichsfarbe Versicherungen (Heidelbeere) wie auf den Hintergrundseiten.
@@ -362,11 +408,13 @@ function seiteBauen(seite, sprache) {
     .sr-only{ position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }` + STIL_SCHICHTEN } : {}),
   })}
 
-    <main>
+    <main id="inhalt" tabindex="-1">
 ${hinweisOben(sprache)}      <h1>${esc(seite.titel)}</h1>
       <p class="vorspann">${seite.vorspann}</p>
-${istErklaerseite ? `      <p class="hinweis">${esc(kurzhinweis)}${sprache.geprueft
-        ? `<br>\n      <strong class="stand">${esc(R.geprueftLabel)}: ${esc(sprache.geprueft)}.</strong>` : ''}</p>` : ''}
+${istErklaerseite ? `      <p class="hinweis">${esc(kurzhinweis)}${geprueft
+        ? `<br>\n      <strong class="stand">${esc(R.geprueftLabel)}: ${esc(geprueft)}.</strong>` : ''}${saetze
+        ? `<br>\n      <strong class="stand">${esc(R.saetzeStandLabel)}:</strong> ${esc(saetze.stand)}.` : ''}${betraege
+        ? `<br>\n      <strong class="stand">${esc(R.betraegeStandLabel)}: ${esc(betraege.stand)}.</strong>` : ''}</p>` : ''}
 
 ${abschnitte}${kantonsBlock}
 
@@ -385,10 +433,10 @@ ${istErklaerseite ? `      <div class="karte">
       <ul>
 ${quellen}
       </ul>
-      <p class="leise">${esc((!seite.quellen.some((s) => s.startsWith('skos')) && R.quellenLeiseOhneSkos) || R.quellenLeise)}</p>` : ''}
+      <p class="leise">${esc(seite.quellenHinweis || (!seite.quellen.some((s) => s.startsWith('skos')) && R.quellenLeiseOhneSkos) || R.quellenLeise)}</p>` : ''}
 
-${istErklaerseite ? `      <p class="vorbehalt">${vorbehalt}${sprache.geprueft
-        ? `<br>\n      <strong>${esc(R.geprueftLabel)}: ${esc(sprache.geprueft)}.</strong>${R.originalGeprueft ? ` ${esc(R.originalGeprueft)}` : ''}` : ''}</p>` : ''}
+${istErklaerseite ? `      <p class="vorbehalt">${vorbehalt}${geprueft
+        ? `<br>\n      <strong>${esc(R.geprueftLabel)}: ${esc(geprueft)}.</strong>${R.originalGeprueft ? ` ${esc(R.originalGeprueft)}` : ''}` : ''}</p>` : ''}
 
       <h2>${esc(R.weiterlesenTitel)}</h2>
       <ul>
@@ -429,9 +477,9 @@ function sprachStartBauen(sprache) {
       isPartOf: { '@id': `${BASIS}/#website` }, publisher: { '@id': `${BASIS}/#org` }, about: { '@id': `${BASIS}/#app` },
     }],
   };
-  return `${kopf({ seite, sprache, seitenUrl, ld, quelle: `scripts/seiten/${sprache.code}.mjs (Rahmen + Seitenliste)`, hreflang: '' })}
+  return `${kopf({ seite, sprache, seitenUrl, ld, quelle: `scripts/seiten/${sprache.code}.mjs (Rahmen + Seitenliste)`, hreflang: '', sprachen: waehler })}
 
-    <main>
+    <main id="inhalt" tabindex="-1">
 ${hinweisOben(sprache)}      <h1>Maloja Plana</h1>
       <p class="vorspann">${esc(R.karteText)}</p>
 
@@ -455,7 +503,9 @@ ${fuss(sprache, `${esc(R.spracheLabel)}: ${waehler}`)}`;
 // ─── Kopf und Fuss — gemeinsam für Erklär- und Hintergrundseiten ─────────────
 const CSP = "default-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'none'";
 
-function kopf({ seite, sprache, seitenUrl, ld, quelle, hreflang, robots, robotsNotiz, extraStil = '', csp = CSP, krumeMitte = null }) {
+// `sprachen`: derselbe Umschalter wie im Fuss, auch im Kopf (Studio-Standard 29.11.2026: wer die Seite in der
+// falschen Sprache vor sich hat, scrollt nicht bis zum Fuss). Leer bei Seiten, die es nur auf Deutsch gibt.
+function kopf({ seite, sprache, seitenUrl, ld, quelle, hreflang, robots, robotsNotiz, extraStil = '', csp = CSP, krumeMitte = null, sprachen = '' }) {
   const R = RAHMEN[sprache.code];
   const index = robots ?? (sprache.freigegeben ? 'index, follow' : 'noindex, follow');
   const notiz = robotsNotiz ?? (sprache.freigegeben
@@ -507,9 +557,13 @@ ${JSON.stringify(ld, null, 2).split('\n').map((l) => '  ' + l).join('\n')}
   </style>
 </head>
 <body>
+  <a class="sprung" href="#inhalt">${esc(R.sprungLabel)}</a>
   <div class="rahmen">
     <header>
-      <a class="marke" href="/">${MARKE}Maloja&nbsp;Plana</a>
+      <div class="kopfzeile">
+        <a class="marke" href="/">${MARKE}Maloja&nbsp;Plana</a>${sprachen ? `
+        <nav class="sprachwahl" aria-label="${esc(R.spracheLabel)}">${sprachen}</nav>` : ''}
+      </div>
       <nav class="krume" aria-label="${esc(R.krumeLabel)}">
         <a href="/">${esc(R.start)}</a> › ${krumeMitte ? `<a href="${krumeMitte.href}">${esc(krumeMitte.text)}</a> › ` : ''}${esc(seite.brotkrume)}
       </nav>
@@ -518,20 +572,21 @@ ${JSON.stringify(ld, null, 2).split('\n').map((l) => '  ' + l).join('\n')}
 
 function fuss(sprache, sprachZeile) {
   const R = RAHMEN[sprache.code];
+  // Fuss nach dem Studio-Standard (stebler-studios/marke/fuss-standard.md, 29.11.2026):
+  // Hilfe zuerst · Pflicht als Liste · Absender zuletzt und am leisesten.
   return `    <footer>
-      <p>${esc(R.fussProjekt)} ·
-      <a href="mailto:info@malojaplana.ch">info@malojaplana.ch</a></p>
-      <p>${esc(R.fussQuelloffen)}
-      <a href="https://www.gnu.org/licenses/agpl-3.0.html" rel="noopener">AGPL-3.0</a> ·
-      <a href="https://github.com/steblerstudios/maloja-plana" rel="noopener">${esc(R.fussQuellcode)}</a></p>
-      <p><a href="${pfadIntern('rechtliches', sprache)}">${esc(R.rechtlichesLink)}</a> —
-      ${esc(R.fussOhneCode)}</p>
-      <!-- Melde-Weg VOR dem Beta-Gate. Die Adresse steht schon oben als Kontakt; hier
-           mit Betreff, damit eine Meldung im Postfach als solche erkennbar ist und nicht
-           zwischen allgemeinen Anfragen untergeht. Kein Formular: das waere ein
-           Datenabfluss und widerspricht local-first / CSP self-only. -->
-      <p><a href="mailto:info@malojaplana.ch?subject=${encodeURIComponent('Maloja Plana: ' + R.meldenLink)}">${esc(R.meldenLink)}</a></p>
-      <p class="sprachen">${sprachZeile}</p>
+      <!-- Melde-Weg VOR dem Beta-Gate: die Adresse sichtbar als Text, dazu der Link mit Betreff,
+           damit eine Meldung im Postfach als solche erkennbar ist und nicht zwischen allgemeinen
+           Anfragen untergeht. Kein Formular: das waere ein Datenabfluss und widerspricht
+           local-first / CSP self-only. -->
+      <p class="fuss-hilfe"><a href="mailto:info@malojaplana.ch">info@malojaplana.ch</a> ·
+      <a href="mailto:info@malojaplana.ch?subject=${encodeURIComponent('Maloja Plana: ' + R.meldenLink)}">${esc(R.meldenLink)}</a></p>
+      <ul class="fuss-recht">
+        <li><a href="${pfadIntern('rechtliches', sprache)}">${esc(R.rechtlichesLink)}</a> — ${esc(R.fussOhneCode)}</li>
+        <li>${esc(R.fussQuelloffen)} <a href="https://www.gnu.org/licenses/agpl-3.0.html" rel="noopener">AGPL-3.0</a></li>
+        <li><a href="https://github.com/steblerstudios/maloja-plana" rel="noopener">${esc(R.fussQuellcode)}</a></li>
+      </ul>
+${sprachZeile ? `      <p class="sprachen">${sprachZeile}</p>\n` : ''}      <p class="absender">${esc(R.fussProjekt)}</p>
     </footer>
   </div>
 </body>
@@ -802,7 +857,8 @@ const STIL_SCHICHTEN = `
 function hintergrundBauen(seite) {
   // Schalter für eine bewegte Fassung ohne Dateien dahinter: lieber abbrechen
   // als einen toten Link ausliefern (scripts/seiten/politsystem.mjs).
-  if (seite.bewegtVerlinken) throw new Error(`${seite.pfad}: bewegtVerlinken ist gesetzt, aber es gibt keine bewegte Fassung im Repo`);
+  // Eine bewegte Fassung gibt es bisher nur fürs Politsystem (scripts/seiten/politsystem-bewegt.mjs).
+  if (seite.bewegtVerlinken && seite.pfad !== 'politsystem') throw new Error(`${seite.pfad}: bewegtVerlinken ist gesetzt, aber es gibt keine bewegte Fassung im Repo`);
   const sprache = SPRACHEN.find((s) => s.code === 'de');
   const R = RAHMEN.de;
   // Eigene Zahlen und Bilder je Seite (z. B. scripts/seiten/politsystem.mjs);
@@ -884,7 +940,7 @@ ${seite.abschnitte.map((a) => `          <li><a href="#${a.id}">${esc(a.titel.re
     ...(seite.bewegtEinbetten ? { csp: CSP.replace("default-src 'none';", "default-src 'none'; frame-src 'self';") } : {}),
   })}
 
-    <main>
+    <main id="inhalt" tabindex="-1">
       <p class="kicker">${esc(seite.kicker || seite.brotkrume)}</p>
       <h1>${esc(titel)}</h1>
       <p class="vorspann">${z(seite.vorspann)}</p>
@@ -1001,7 +1057,7 @@ function kantonsseiteBauen(k) {
     krumeMitte: { href: `/${haupt.pfad}/`, text: haupt.brotkrume },
   })}
 
-    <main>
+    <main id="inhalt" tabindex="-1">
       <h1>${esc(k.titel)}</h1>
       <p class="vorspann">Die Prämienverbilligung ist ein Beitrag an die Krankenkassenprämie. Wie sie allgemein funktioniert, steht auf der Seite <a href="/${haupt.pfad}/">${esc(haupt.brotkrume)}</a>. Hier steht, was im Kanton ${esc(k.name)} gilt.</p>
       <p class="hinweis">${esc(KANTON_HINWEIS.kurz)}</p>
@@ -1056,6 +1112,7 @@ ${k.quellen.map((q) => (q.url
       <ul>
           <li><a href="/${haupt.pfad}/">${esc(haupt.brotkrume)}: so funktioniert sie in der ganzen Schweiz</a></li>
           <li><a href="/${haupt.pfad}/#kantone">Prämienverbilligung in den anderen Kantonen</a></li>
+          <li><a href="/kantonsatlas/#karte-lastnachipv">Kantonsatlas: die Prämienlast nach der Verbilligung in allen Kantonen</a></li>
           <li><a href="${pfadIntern('rechtliches', sprache)}">${esc(R.rechtlichesLink)}</a></li>
       </ul>
     </main>
@@ -1091,7 +1148,7 @@ const stilBewegt = `
     .im-rahmen main{ padding:0 } .im-rahmen .nur-allein{ display:none }
     /* Gruppe D, Gestaltung B (11.11.2026): allein geöffnet im selben Rahmen wie die Hauptseite
        (Kopf, Brotkrume, Fusszeile mit Impressum); in der Hauptseite eingebettet ohne. */
-    .im-rahmen .rahmen{ max-width:none; padding:0 } .im-rahmen header, .im-rahmen footer{ display:none }
+    .im-rahmen .rahmen{ max-width:none; padding:0 } .im-rahmen header, .im-rahmen footer{ display:none } .im-rahmen .sprung{ display:none }
     .hinweis-b a{ display:inline-block; padding:12px 0; margin:-12px 0 }`;
 
 function bewegtSeiteBauen(name) {
@@ -1129,6 +1186,7 @@ function bewegtSeiteBauen(name) {
   </style>
 </head>
 <body>
+  <a class="sprung" href="#inhalt">${esc(RAHMEN.de.sprungLabel)}</a>
   <div class="rahmen">
     <header>
       <a class="marke" href="/">${MARKE}Maloja&nbsp;Plana</a>
@@ -1136,7 +1194,7 @@ function bewegtSeiteBauen(name) {
         <a href="/">${esc(RAHMEN.de.start)}</a> › <a href="/krankenkasse/">Krankenkasse erklärt</a> › ${esc(b.titel)}
       </nav>
     </header>
-  <main>
+  <main id="inhalt" tabindex="-1">
     <p class="zurueck-b nur-allein"><a href="/krankenkasse/#abb-${name}">Zurück zu «Warum die Krankenkasse so viel kostet»</a></p>
     <h1 class="titel-b nur-allein">${esc(b.titel)}</h1>${buehne}
     <p class="hinweis-b nur-allein">Teil der Seite ${zurueck} · Maloja Plana</p>
@@ -1144,6 +1202,167 @@ function bewegtSeiteBauen(name) {
 ${pfade.map((pf) => `  <script src="/krankenkasse/bewegt/${pf}"></script>`).join('\n')}
 ${fuss(SPRACHEN.find((s) => s.code === 'de'), esc(RAHMEN.de.nurDeutsch))}
 `;
+}
+
+// ─── Wie die Schweiz entscheidet: zum Ausprobieren · /politsystem/bewegt/ ────
+// Entscheide Stebler Studios 30.11.2026: «Nur die Figuren, im Rahmen», «neuer Name»,
+// «die Seite einzeln». Je Figur eine Seite unter /politsystem/bewegt/<frage>/ im Rahmen
+// der Hintergrundseiten (Kopf, Brotkrume, Fusszeile, Malojas Farben), dazu eine Übersicht.
+// Gedacht als Eingangstor: verstehen (Bild) → mit Quellen lesen (/politsystem/) →
+// in der App ausprobieren (Einbürgerung, Neu in der Schweiz) → Maloja holen.
+// Inhalt aus scripts/seiten/politsystem-bewegt.mjs, Prüfung docs/entscheide/kugelbahn-pruefung-2026-11-30.md.
+const AUSPROBIEREN = 'Zum Ausprobieren';
+const AUSPROBIEREN_TITEL = `${POLITSYSTEM.titel}: zum Ausprobieren`;
+// Eigene Hinweise, wo die Werkstatt keinen hatte (Prüfung 30.11.2026).
+const KB_HINWEIS = {
+  bundesrat: 'Den Vorsitz wählt die Bundesversammlung jedes Jahr neu (Bundesverfassung Art. 176). Die Reihenfolge der Räder ist ein Beispiel.',
+  ebenen: 'Sieben Beispiele. Wer was übernimmt, regelt die Bundesverfassung; die Kantone verteilen weiter an die Gemeinden.',
+};
+const ABKUERZUNGEN = 'BV: Bundesverfassung · BPR: Bundesgesetz über die politischen Rechte · ParlG: Parlamentsgesetz · USG: Umweltschutzgesetz.';
+
+const stilKugelbahn = `
+    main.kb-teil{ padding:8px 0 16px }
+    .kb-teil h1{ margin:0 0 12px } .kb-teil .vorspann{ margin:0 0 20px }
+    .kb-teil .kicker{ margin:0 0 6px }
+    /* Der Kasten: dieselbe Karte wie die Abbildungen auf /politsystem/ (Fläche, Haarlinie, 16 px). */
+    .kb-kasten{ background:var(--flaeche); border:1px solid var(--rand); border-radius:16px; padding:14px 16px 10px; margin:0 0 16px }
+    .kb-kasten .figur.breit{ width:auto; margin:8px 0 4px }
+    .kb-kasten .figur svg{ display:block; width:100%; height:auto; max-height:520px }
+    .kb-kasten label{ display:inline-block; margin-top:8px; font-size:15px; color:var(--text) }
+    .kb-kasten p{ margin:0 0 10px }
+    .kb-kasten #aufgabe-text, .kb-kasten #fall-text, .kb-kasten #wahl-zahl{ color:var(--text) }
+    /* Auswahl-Chips wie im Brand Book: Haarlinie, gewählt Sand gefüllt (Form und Farbe). */
+    .kb-teil .faelle button{ border:1px solid var(--rand); border-radius:10px; color:var(--text) }
+    .kb-teil .faelle button[aria-pressed="true"]{ background:var(--sand); border-color:var(--sand); color:var(--auf-sand); font-weight:600 }
+    .kb-teil .faelle button[aria-pressed="true"]::before{ content:"✓ " }
+    .kb-teil .hinweis{ font-size:15px; color:var(--leise) }
+    .kb-teil button:focus-visible, .kb-teil a:focus-visible, .kb-teil input:focus-visible, .kb-teil select:focus-visible{ outline:2px solid var(--text); outline-offset:3px }
+    /* Begriffsfenster: Haarlinie statt Schatten, bleibt bei Zoom und Querformat ganz lesbar. */
+    .fenster{ border:1px solid var(--rand); box-shadow:none; max-height:calc(100vh - 32px); overflow-y:auto; overscroll-behavior:contain }
+    .mehr-lesen{ margin:8px 0 0; font-size:15px } .mehr-lesen a{ display:inline-flex; align-items:center; min-height:44px }
+    nav.kb-blaettern{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 16px; margin:24px 0 8px; padding-top:12px; border-top:1px solid var(--rand); font-size:15px }
+    nav.kb-blaettern a{ display:inline-flex; align-items:center; min-height:44px }
+    nav.inhalt.kb-liste ol{ columns:1 } nav.inhalt.kb-liste li{ align-items:flex-start; padding:6px 0 }
+    nav.inhalt.kb-liste li a{ font-weight:600 } nav.inhalt.kb-liste li span{ display:block; color:var(--leise); font-size:14px; font-weight:400 }
+    .kb-abk{ font-size:13px; color:var(--leise); margin:24px 0 0 }`;
+
+function kugelbahnKopf({ titel, beschreibung, krume, teile }) {
+  const csp = CSP.replace("default-src 'none';", "default-src 'none'; script-src 'self';");
+  const R = RAHMEN.de;
+  return `<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Skript nur hier, als Dateien von der eigenen Adresse (script-src 'self'). -->
+  <meta http-equiv="Content-Security-Policy" content="${csp}">
+  <!-- ERZEUGT — nicht von Hand bearbeiten. Quelle: scripts/seiten/figuren/bewegt/politsystem/kugelbahn-werkstatt.html
+       (zerlegt von scripts/seiten/politsystem-bewegt.mjs) · Generator: scripts/build-seiten.mjs
+       Engine: Anatomy-Kit, MIT, Text unter /licenses/. -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="noindex, follow">
+  <meta name="description" content="${esc(beschreibung)}">
+  <meta name="author" content="Stebler Studios">
+  <title>${esc(titel)} — Maloja Plana</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <style>${stil}${stilHintergrund}${stilBewegt}${POLITSYSTEM.stilZusatz || ''}
+${teile.stil}${stilKugelbahn}
+  </style>
+</head>
+<body class="iso"><script src="${KUGELBAHN_BASIS}farbe.js"></script>
+  <div class="rahmen">
+    <header>
+      <a class="marke" href="/">${MARKE}Maloja&nbsp;Plana</a>
+      <nav class="krume" aria-label="${esc(R.krumeLabel)}">
+        <a href="/">${esc(R.start)}</a> › <a href="/politsystem/">${esc(POLITSYSTEM.brotkrume)}</a> › ${krume}
+      </nav>
+    </header>`;
+}
+
+// Weiter: in die App (Einbürgerung, Neu in der Schweiz), dann Maloja holen.
+function kugelbahnWeiter() {
+  const R = RAHMEN.de;
+  return `
+    <div class="karte">
+      <p><strong>Wo Ihnen das im Leben begegnet</strong></p>
+      <p>Wer sich einbürgern lässt oder neu in die Schweiz zieht, braucht genau dieses Wissen. In Maloja Plana führen die Abläufe «Einbürgerung» und «Neu in der Schweiz» Schritt für Schritt durch, mit Ihren Angaben, auf Ihrem Gerät: kein Konto, keine Übermittlung an einen Server.</p>
+      <p>${R.karteBeta}</p>
+      <p><a class="knopf" href="${appBeispiel('einbuergerung')}">${esc(R.karteKnopf)}</a></p>
+      <p><a href="${appBeispiel('zuzug')}">Beispiel «Neu in der Schweiz» ansehen</a></p>
+    </div>`;
+}
+
+function kugelbahnEnde(teile) {
+  const R = RAHMEN.de;
+  return `
+  </main>
+${teile.fenster}
+  <script type="module" src="${KUGELBAHN_BASIS}kugelbahn.js"></script>
+${fuss(SPRACHEN.find((s) => s.code === 'de'), esc(R.nurDeutsch))}
+`;
+}
+
+function kugelbahnUebersichtBauen(teile) {
+  const liste = teile.kapitel.map((k) =>
+    `          <li><div><a href="${seitePfad(k.frage)}">${esc(k.titel)}</a><span>${esc(k.zeigt)}</span></div></li>`).join('\n');
+  return `${kugelbahnKopf({ titel: AUSPROBIEREN_TITEL, beschreibung: 'Sechs bewegte Bilder zum Schweizer Politsystem: Bund und Kantone, der Weg einer Vorlage, Bundesrat, doppeltes Mehr, Nationalrat und Ständerat.', krume: AUSPROBIEREN, teile })}
+  <main class="kb-teil">
+    <p class="kicker">${esc(POLITSYSTEM.kicker)}</p>
+    <h1>${esc(AUSPROBIEREN_TITEL)}</h1>
+    <p class="vorspann">Sechs bewegte Bilder zu den Fragen der Seite <a href="/politsystem/">«${esc(POLITSYSTEM.titel)}»</a>. Sie wählen einen Fall, öffnen einen Turm oder schieben einen Regler. Die Regeln mit Quellen stehen auf der Seite selbst.</p>
+      <nav class="inhalt kb-liste" aria-label="Sechs Bilder">
+        <p>Sechs Bilder</p>
+        <ol role="list">
+${liste}
+        </ol>
+      </nav>
+${kugelbahnWeiter()}
+    <p class="kb-abk">Orientierung, keine Rechtsberatung. Massgebend sind Bundesverfassung und Gesetze.</p>${kugelbahnEnde(teile)}`;
+}
+
+function kugelbahnSeiteBauen(teile, i) {
+  const k = teile.kapitel[i];
+  const n = teile.kapitel.length;
+  const zurueck = teile.kapitel[i - 1], vor = teile.kapitel[i + 1];
+  const hinweise = [...k.hinweise, ...(KB_HINWEIS[k.frage] ? [`<p class="hinweis">${esc(KB_HINWEIS[k.frage])}</p>`] : [])];
+  return `${kugelbahnKopf({ titel: `${k.titel} · ${AUSPROBIEREN}`, beschreibung: `${k.zeigt} Ein bewegtes Bild zur Seite «${POLITSYSTEM.titel}».`, krume: `<a href="${KUGELBAHN_BASIS}">${AUSPROBIEREN}</a> › ${esc(k.kurz)}`, teile })}
+  <main class="kb-teil">
+    <p class="kicker">${AUSPROBIEREN} · Bild ${i + 1} von ${n}</p>
+    <h1>${esc(k.titel)}</h1>
+    <p class="vorspann">${k.satz}</p>
+    <section class="kb-kasten" id="${k.werk}" aria-label="${esc(k.kurz)}, zum Ausprobieren">
+      ${k.kasten}
+    </section>
+    ${hinweise.join('\n    ')}
+    <p class="mehr-lesen"><a href="/politsystem/#${k.frage}">Ausführlich mit Quellen: ${esc(k.titel)}</a></p>
+    <nav class="kb-blaettern" aria-label="Weitere Bilder">
+      ${zurueck ? `<a href="${seitePfad(zurueck.frage)}">← ${esc(zurueck.kurz)}</a>` : `<a href="${KUGELBAHN_BASIS}">← Alle sechs Bilder</a>`}
+      ${vor ? `<a href="${seitePfad(vor.frage)}">${esc(vor.kurz)} →</a>` : `<a href="${KUGELBAHN_BASIS}">Alle sechs Bilder →</a>`}
+    </nav>
+${kugelbahnWeiter()}
+    <p class="kb-abk">${esc(ABKUERZUNGEN)} Orientierung, keine Rechtsberatung.</p>${kugelbahnEnde(teile)}`;
+}
+
+// Das Standbild der Kugelbahn als eigene SVG-Datei (Startseite, <img>): Die Farben
+// stehen im Bild selbst, weil ein <img> den Stil der Seite nicht sieht. Dieselben
+// Regeln und Töne wie auf /politsystem/ (stilHintergrund, Granit), hell und dunkel.
+function kugelbahnBildDatei() {
+  const roh = readFileSync(resolve(WURZEL, 'scripts', 'seiten', 'figuren', 'politsystem-bahn.svg'), 'utf8');
+  const a = stilHintergrund.indexOf('/* Isometrische Figur (Anatomy)');
+  const e = stilHintergrund.indexOf('.iso svg .iso-dots[data-tone="faint"] circle{ opacity:.12 }');
+  if (a < 0 || e < 0) throw new Error('kugelbahn.svg: Iso-Regeln in stilHintergrund nicht gefunden');
+  const zusatz = (POLITSYSTEM.stilZusatz || '').split('\n').filter((z) => /\.iso\{|\.iso svg circle/.test(z)).join('\n');
+  const regeln = (stilHintergrund.slice(a, e) + '.iso svg .iso-dots[data-tone="faint"] circle{ opacity:.12 }\n' + zusatz)
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/\.iso svg /g, '')
+    .replace(/\.iso\{/g, 'svg{');
+  const kopf = roh.match(/^<svg\b[^>]*>/)[0];
+  const innen = roh.slice(kopf.length, roh.lastIndexOf('</svg>'));
+  if (/<script|<foreignObject|<image|\bon[a-z]+\s*=\s*"|javascript:|https?:\/\/(?!www\.w3\.org)/i.test(innen)) throw new Error('kugelbahn.svg: Ausführbares oder Fremdverweis');
+  const vb = kopf.match(/viewBox="([^"]+)"/)[1];
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" role="img" aria-label="Eine Kugelbahn: der Weg einer Vorlage durch Bundesrat, Parlament und Volk">` +
+    `<!-- ERZEUGT — nicht von Hand bearbeiten. Quelle: scripts/seiten/figuren/politsystem-bahn.svg · Generator: scripts/build-seiten.mjs -->` +
+    `<style>${regeln.replace(/\s+/g, ' ')}</style>${innen}</svg>\n`;
 }
 
 // Die Sitemap kommt aus derselben Quelle wie die Seiten. Von Hand gepflegt ist
@@ -1245,6 +1464,18 @@ for (const name of Object.keys(BEWEGT)) {
   if (figur) seitenAusgaben.push(bewegtDatei(`${name}/figur.js`, figur));
 }
 
+// Die bewegte Kugelbahn (Handy-Test 30.11.2026), nur wenn /politsystem/ sie verlinkt.
+if (POLITSYSTEM.bewegtVerlinken) {
+  const teile = kugelbahnTeile();
+  const kb = (datei, inhalt) => seitenAusgaben.push({ ziel: resolve(WURZEL, 'public', 'politsystem', 'bewegt', ...datei.split('/')), inhalt, name: `politsystem/bewegt/${datei}` });
+  kb('index.html', kugelbahnUebersichtBauen(teile));
+  teile.kapitel.forEach((k, i) => kb(`${k.frage}/index.html`, kugelbahnSeiteBauen(teile, i)));
+  kb('farbe.js', teile['farbe.js']);
+  kb('kugelbahn.js', teile['kugelbahn.js']);
+}
+// Standbild der Kugelbahn als eigene Datei für die Startseite (Abschnitt «Politik erklärt»).
+seitenAusgaben.push({ ziel: resolve(WURZEL, 'public', 'politsystem', 'kugelbahn.svg'), inhalt: kugelbahnBildDatei(), name: 'politsystem/kugelbahn.svg' });
+
 for (const h of HINTERGRUND) {
   seitenAusgaben.push({
     ziel: resolve(WURZEL, 'public', h.pfad, 'index.html'),
@@ -1336,11 +1567,12 @@ function rahmenSeiteBauen(name) {
   </style>
 </head>
 <body>
+  <a class="sprung" href="#inhalt">${esc(RAHMEN.de.sprungLabel)}</a>
   <div class="rahmen">
     <header>
       <a class="marke" href="/">${MARKE}Maloja&nbsp;Plana</a>
     </header>
-    <main>
+    <main id="inhalt" tabindex="-1">
       <h1>${esc(s.satz)}</h1>
       <p class="vorspann">${esc(s.vorspann)}</p>${s.notiz ? `
       <p>${esc(s.notiz)}</p>` : ''}
@@ -1349,13 +1581,7 @@ function rahmenSeiteBauen(name) {
 ${Object.entries(s.sprachen).map(([l, x]) => `        <span lang="${l}">${esc(x)}</span>`).join('\n')}
       </p>
     </main>
-    <footer>
-      <p><a href="/rechtliches/">${esc(RAHMEN.de.rechtlichesLink)}</a> · <a href="mailto:info@malojaplana.ch">info@malojaplana.ch</a></p>
-    </footer>
-  </div>
-</body>
-</html>
-`;
+${fuss(SPRACHEN.find((x) => x.code === 'de'), '')}`;
 }
 
 const ausgaben = [

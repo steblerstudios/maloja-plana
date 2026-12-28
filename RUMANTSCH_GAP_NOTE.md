@@ -1,11 +1,22 @@
 # Rätoromanisch (rm) — Gegenlese-Stand
 
-**Aktualisiert:** 2026-07-08
+**Aktualisiert:** 2026-12-28 (Nachtrag unten, der Rest ist Stand 2026-07-08)
 **Status:** Aktiviert und live. Übersetzung noch unvollständig (Best-Effort aus DE-first-Bau).
 
 > Diese Notiz war bis 2026-07-08 veraltet (behauptete `rm.js` sei leer / nicht
 > aktiviert). Rumantsch ist längst live in `SUPPORTED` und im Sprachumschalter.
 > Der echte offene Punkt ist nicht die Aktivierung, sondern die **Gegenlese**.
+
+## Nachtrag 28.12.2026: ganzer Durchgang gegen das Deutsche
+
+Auftrag Stebler Studios vom 28.12.2026 («alles rm durch»). Er löst den Entscheid vom 08.07.2026 («geparkt, nicht
+maschinell füllen») ab, weil ab Januar 2027 eine Person gegenliest.
+
+- Alle Texte in `rm.js` gegen `de.js` gelesen, Sinnfehler behoben, deutsche und französische Reste provisorisch übersetzt.
+- **Das ersetzt die Gegenlese nicht.** Jede geänderte Stelle trägt `TODO(rm): provisorisch — Gegenlese (Durchgang 28.12.2026 …)`.
+  Marken erst entfernen, wenn eine Person gelesen hat. Ältere Marken «deutscher Rückfall» darüber bleiben bis dahin stehen.
+- Bewusst noch deutsch: `ipv.vorbehaltVD`, `ipv.vdVermoegen2027`, `ipv.vorbehaltVD2027` (Deploy-Tor 21.10.2026).
+- Fachwörter schwanken weiter. Die Wahl trifft die Gegenlese, nicht ein Suchen-und-Ersetzen.
 
 ---
 

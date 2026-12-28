@@ -43,7 +43,7 @@ describe('13 · Statusansage beim Löschen (beide Tabs)', () => {
   it('Schlüssel in allen fünf Sprachen mit {name}', () => {
     for (const l of [de, en, fr, it_, rm]) expect(l.schulden.ansageGeloescht).toContain('{name}');
     expect(de.schulden.ansageGeloescht).toBe('{name} gelöscht');
-    expect(rm.schulden.ansageGeloescht).toBe('{name} gelöscht');
+    expect(rm.schulden.ansageGeloescht).toBe('{name} stizzà');
     expect(en.schulden.ansageGeloescht).toBe('{name} deleted');
   });
 });

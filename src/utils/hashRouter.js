@@ -27,6 +27,7 @@ export const VALID_VIEWS = new Set([
   'settings', 'taxImport', 'legal', 'installApp',
   'versicherungskapitel', 'notfallvorsorge', 'testament',
   'impfausweis', 'karteikarten', 'blister', 'fieber',
+  'vertretung', // «Wer übernimmt, wenn ich ausfalle?» (21.12.2026)
 ]);
 // Nur Design-Vorschau (Tresor 2b-UI): der Eintrag existiert ausschliesslich in DEV,
 // damit der Prod-Build byte-neutral bleibt (der Render-Branch in main.jsx ist ebenso DEV-gated).

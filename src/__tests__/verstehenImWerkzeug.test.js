@@ -13,6 +13,7 @@ import { STUFEN_FARBEN as ATLAS_FARBEN, LEGENDE, KARTEN_FRUCHT } from '../../scr
 import { createT } from '../i18n/index.js';
 import de from '../i18n/de.js';
 import { LIGHT_PALETTE, DARK_PALETTE } from '../config/constants.js';
+import { bekommt } from './_ansichten.js';
 
 // C + D, Entscheid Stebler Studios 09.11.2026 («Ja, C + D bauen»): Karte mit dem eigenen Kanton und
 // Erklärfigur direkt im Werkzeug, Pilot Kapitel Versicherungen. Die Daten erzeugt
@@ -210,7 +211,7 @@ describe('Die Erklärfigur (D)', () => {
   it('lang="de" nicht auf der ganzen Figur, nur auf den deutschen Teilen', () => {
     const html = renderToStaticMarkup(React.createElement(ErklaerFigurKlein, { palette: P, t, figur: 'kostenteil' }));
     expect(html).toMatch(/^<figure data-teil="erklaerfigur-klein" style/);
-    expect(html).toContain(`<p lang="de" style="margin:4px 0 0;font-size:15px;color:${P.text}">${ERKLAERFIGUREN.kostenteil.legende.replace(/'/g, '&#x27;')}</p>`);
+    expect(html).toContain(`<p lang="de" style="margin:4px 0 0;font-size:1rem;color:${P.text}">${ERKLAERFIGUREN.kostenteil.legende.replace(/'/g, '&#x27;')}</p>`);
   });
 });
 
@@ -256,7 +257,8 @@ describe('Erst beim Aufklappen geladen', () => {
   // Qualitätsprüfung: Der alte Wächter las nur einzeilige Importe in src/*.jsx.
   it('kein statischer Import der beiden Teile oder ihrer Daten, nirgends in src/', () => {
     const statisch = /(^|\n)\s*import[^(]*?from\s*['"][^'"]*(KantonsKarteKlein|ErklaerFigurKlein|data\/kantonskarten|data\/erklaerfiguren)(\.jsx?)?['"]/;
-    const erlaubt = new Set(['components/KantonsKarteKlein.jsx', 'components/ErklaerFigurKlein.jsx']);
+    // bereiche/finanzen/verstehen.jsx (Münz-Kachelkarte, 20.11.2026) wird selbst nur nachgeladen — Prüfung unten.
+    const erlaubt = new Set(['components/KantonsKarteKlein.jsx', 'components/ErklaerFigurKlein.jsx', 'bereiche/finanzen/verstehen.jsx']);
     const lauf = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
       const p = path.join(dir, e.name);
       if (e.isDirectory()) return e.name === '__tests__' ? [] : lauf(p);
@@ -269,6 +271,9 @@ describe('Erst beim Aufklappen geladen', () => {
       if (erlaubt.has(rel)) continue;
       expect(fs.readFileSync(d, 'utf8'), rel).not.toMatch(statisch);
     }
+    // Die erlaubte Finanzen-Datei darf ihrerseits nirgends statisch importiert werden.
+    const finanzenVerstehen = /(^|\n)\s*import[^(]*?from\s*['"][^'"]*finanzen\/verstehen(\.jsx)?['"]/;
+    for (const d of dateien) expect(fs.readFileSync(d, 'utf8'), path.relative(SRC, d)).not.toMatch(finanzenVerstehen);
     // die Probe: der Ausdruck erkennt auch mehrzeilige Importe
     expect("import {\n  KARTEN,\n} from '../data/kantonskarten.js';").toMatch(statisch);
   });
@@ -309,8 +314,11 @@ describe('Atlas in den Kapiteln: Kind, Trennung, Mietbeiträge, Stundenlohn', ()
     expect(quelle('KindBekommen.jsx')).toContain("VerstehenImWerkzeug, { palette, t, karte: 'kinderzulage', kanton })");
     expect(quelle('KindBekommen.jsx')).toContain("VerstehenImWerkzeug, { palette, t, karte: 'kita', kanton })");
     expect(quelle('Trennung.jsx')).toContain("VerstehenImWerkzeug, { palette, t, karte: 'alimente', kanton })");
-    expect(quelle('main.jsx')).toContain("React.createElement(KindBekommen, { palette, t, onNavigate: handleNavigate, kanton: activeData?.basis?.canton })");
-    expect(quelle('main.jsx')).toContain("React.createElement(Trennung, { palette, t, onNavigate: handleNavigate, kanton: activeData?.basis?.canton })");
+    // Beide stehen seit 29.11.2026 in ANSICHTEN (Standard-Angabe «kanton» = Profilkanton).
+    const main = quelle('main.jsx');
+    expect(bekommt(main, 'kind', 'kanton')).toBe(true);
+    expect(bekommt(main, 'trennung', 'kanton')).toBe(true);
+    expect(main).toContain('kanton: activeData?.basis?.canton');
     const html = renderToStaticMarkup(React.createElement(VerstehenImWerkzeug, { palette: P, t, karte: 'alimente', kanton: 'VD' }));
     expect(html).toContain('data-teil="aufklapper-karte"');
   });

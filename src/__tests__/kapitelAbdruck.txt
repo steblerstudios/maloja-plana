@@ -676,34 +676,34 @@ en   doc k=organ_card label~269afc58
 en   doc k=blood_card label~76ec1811
 # rm: 7 Kapitel
 rm kapitel=basis title~958580ad short~a8bc3244 description~9ae54d92 felder=14 docs=2
-rm   k=firstName type="text" required=true mvo=true autoComplete="given-name" section~6cd54fb1 label~4a59a5ae sectionIntro~33dfaa3d
+rm   k=firstName type="text" required=true mvo=true autoComplete="given-name" section~6cd54fb1 label~4a59a5ae sectionIntro~de3714fa
 rm   k=middleName type="text" autoComplete="additional-name" label~0a9354c2
 rm   k=lastName type="text" required=true mvo=true autoComplete="family-name" label~0f2ad073
 rm   k=academicTitle type="text" autoComplete="honorific-prefix" hint~e88f4920 label~09ea0d77
 rm   k=dateOfBirth type="date" required=true mvo=true autoComplete="bday" label~a6c806f4
 rm   k=gender type="select" label~b13d1481 options=3 optWerte~c41e840c optLabels~f9fef624
-rm   k=pronouns type="select" label~95fee8e7 options=4 optWerte~a161f8e0 optLabels~e3b81092
-rm   k=nationality type="select" label~494e375f options=6 optWerte~4fd616d7 optLabels~bf2c4bf1
+rm   k=pronouns type="select" label~95fee8e7 options=4 optWerte~a161f8e0 optLabels~69f78663
+rm   k=nationality type="select" label~494e375f options=6 optWerte~4fd616d7 optLabels~d455bb07
 rm   k=canton type="select" mvo=true label~e2ba5408 options=26 optWerte~25f3960d optLabels~635a07c4
-rm   k=phone type="tel" recommended=true naOk=true autoComplete="tel" section~73ac94c3 placeholder~ba44eeab label~9efa9d9c sectionIntro~e5a49c43
+rm   k=phone type="tel" recommended=true naOk=true autoComplete="tel" section~73ac94c3 placeholder~ba44eeab label~9efa9d9c sectionIntro~bc05557c
 rm   k=email type="email" recommended=true naOk=true autoComplete="email" label~31bb94b0
 rm   k=ahv type="text" orientation~db4c1084 hint~302dc2a1 placeholder~6fc297e9 label~e8c0ae54
-rm   k=maritalStatus type="select" section~35531553 label~1a688031 sectionIntro~aa315ee9 options=7 optWerte~ea8bd93f optLabels~2633a683
+rm   k=maritalStatus type="select" section~35531553 label~1a688031 sectionIntro~3eae087b options=7 optWerte~ea8bd93f optLabels~c00088ce
 rm   k=household type="household" label~cd8a2627
 rm   doc k=id label~f0f43f8d
 rm   doc k=ahv_card label~d21e2241
 rm kapitel=wohnen title~d5f9a20c short~168e1c30 description~04493667 felder=14 docs=3
-rm   k=address type="text" mvo=true autoComplete="street-address" section~232a90da label~42e49d53 sectionIntro~ad6a0264
+rm   k=address type="text" mvo=true autoComplete="street-address" section~232a90da label~42e49d53 sectionIntro~57bfde5b
 rm   k=postalCode type="text" mvo=true autoComplete="postal-code" label~68a67b16
 rm   k=city type="text" mvo=true autoComplete="address-level2" label~87fc1024
 rm   k=moveInDate type="date" label~65b7de99
-rm   k=residenceType type="select" orientation~d05c45dc label~1a65f040 options=3 optWerte~2d45a5d5 optLabels~ce9ca02b
-rm   k=rentAmount type="currency" section~971fe0e3 orientation~ca0d4cff label~5b3c87e7 sectionIntro~e8ffab2d
+rm   k=residenceType type="select" orientation~09ba6adf label~1a65f040 options=3 optWerte~2d45a5d5 optLabels~ce9ca02b
+rm   k=rentAmount type="currency" section~971fe0e3 orientation~ca0d4cff label~5b3c87e7 sectionIntro~32b7cbcf
 rm   k=utilities type="currency" label~0cd5ec4b
-rm   k=rooms type="text" label~daf855ab
-rm   k=landlord type="text" section~11547214 label~9a73e919 sectionIntro~448c85c8
-rm   k=landlordPhone type="tel" label~b0e3cc3a
-rm   k=mortgageStatus type="select" section~b0e30033 label~cafafdbe sectionIntro~cb62daa4 options=3 optWerte~0cea95a2 optLabels~689a9eb0 weitere=secondary
+rm   k=rooms type="text" label~8cdb88c5
+rm   k=landlord type="text" section~46de66e5 label~37084c92 sectionIntro~f109a167
+rm   k=landlordPhone type="tel" label~b3f9167f
+rm   k=mortgageStatus type="select" section~b0e30033 label~cafafdbe sectionIntro~851f5228 options=3 optWerte~0cea95a2 optLabels~689a9eb0 weitere=secondary
 rm   k=mortgagePayment type="currency" label~5b364e60 weitere=secondary
 rm   k=propertyValue type="currency" label~67c628ce weitere=secondary
 rm   k=buildingsInsurance type="currency" label~f5fd0b3d weitere=jahr+secondary
@@ -711,7 +711,7 @@ rm   doc k=lease label~979d8b95
 rm   doc k=insurance label~d41a893d
 rm   doc k=deposit label~86bb601e
 rm kapitel=finanzen title~49686d10 short~b0f0f7cd description~3497eb10 felder=42 docs=3
-rm   k=monthlyIncome type="currency" mvo=true section~49e53544 orientation~0e46c773 hint~31a8010b label~6cefbb57 sectionIntro~1bba8649
+rm   k=monthlyIncome type="currency" mvo=true section~49e53544 orientation~ea673dd8 hint~2f6cf357 label~6cefbb57 sectionIntro~0f8a2646
 rm   k=sideIncome type="currency" hint~18739de3 label~845dbcee
 rm   k=sideEmployer type="text" hint~84a4df84 label~c5d6aeaa
 rm   k=sideEmployerAddress type="textarea" hint~f3b9ba8e label~b8cb9d86
@@ -722,31 +722,31 @@ rm   k=incomeType type="select" label~146bcd0e options=2 optWerte~808c757b optLa
 rm   k=dreizehnter type="select" label~52c28702 options=2 optWerte~2bfd19fd optLabels~1534032f
 rm   k=employer type="text" recommended=true naOk=true label~ae80e17b
 rm   k=employerAddress type="textarea" naOk=true hint~c961f130 label~3b999ae7
-rm   k=workCanton type="select" naOk=true hint~7aac077d label~2f8f7d04 options=26 optWerte~25f3960d optLabels~635a07c4
+rm   k=workCanton type="select" naOk=true hint~20c56268 label~ac0da9b5 options=26 optWerte~25f3960d optLabels~635a07c4
 rm   k=employmentType type="select" label~979ec471 options=5 optWerte~2b10a5aa optLabels~ebc18f49
-rm   k=startDate type="date" naOk=true label~60fff5d7
-rm   k=familienzulagen type="currency" naOk=true hint~9175bb32 label~5fd44950
+rm   k=startDate type="date" naOk=true label~16b4e2ec
+rm   k=familienzulagen type="currency" naOk=true hint~aaf60a1e label~5fd44950
 rm   k=alimenteReceived type="currency" naOk=true hint~157230a0 label~b6402f7c
-rm   k=monthlyTax type="currency" section~4a5bbcd5 orientation~ebfd1252 hint~b3eb42e5 label~15b3b0ee sectionIntro~f144466d
+rm   k=monthlyTax type="currency" section~4a5bbcd5 orientation~016c3a23 hint~b3eb42e5 label~15b3b0ee sectionIntro~f144466d
 rm   k=groceries type="currency" hint~96a2baab label~0ea7c630 weitere=itemized
 rm   k=communication type="currency" hint~c0da8267 label~865f462e weitere=itemized
 rm   k=mobility type="currency" hint~e1116852 label~bb5d7a87
 rm   k=childcare type="currency" naOk=true hint~4d6c8b35 label~20c81933
-rm   k=otherInsurance type="currency" hint~e43612e8 label~39b0be85
+rm   k=otherInsurance type="currency" hint~53c1e9b3 label~39b0be85
 rm   k=debtPayments type="currency" section~d2cd2dde orientation~c14b0328 hint~4691c531 label~261014b0 sectionIntro~680cae36
 rm   k=alimentePaid type="currency" naOk=true hint~b5d07461 label~c7569653
-rm   k=savingsGoal type="currency" section~ed670258 label~6e17cfc1 sectionIntro~10de038a
+rm   k=savingsGoal type="currency" section~ed670258 label~6e17cfc1 sectionIntro~25de170d
 rm   k=savingsAccount type="currency" label~7fcc0507
 rm   k=bankName type="text" label~f81b9e5b
-rm   k=securitiesValue type="currency" section~2e9d112d hint~64ca8ef9 label~71350396 sectionIntro~2e8ad2b8
+rm   k=securitiesValue type="currency" section~2e9d112d hint~64ca8ef9 label~71350396 sectionIntro~662daa21
 rm   k=otherAssets type="currency" hint~f06405c4 label~2e2530f7
-rm   k=creditCard type="select" section~5e27c4a4 label~aafec8a2 sectionIntro~4a987a08 options=3 optWerte~040349ee optLabels~5af4a660
-rm   k=creditCardLimit type="currency" hint~22740fa9 label~25922bb7
-rm   k=creditCardBalance type="currency" hint~d0d2f065 label~b83031db
-rm   k=loans type="currency" label~655f7754
-rm   k=pension3a type="currency" section~9067c1a5 orientation~d037ec79 label~b25df0ea sectionIntro~d5548bf7 weitere=jahr+secondary
+rm   k=creditCard type="select" section~5e27c4a4 label~aafec8a2 sectionIntro~080ceea7 options=3 optWerte~040349ee optLabels~5af4a660
+rm   k=creditCardLimit type="currency" hint~9fbd74a9 label~25922bb7
+rm   k=creditCardBalance type="currency" hint~d16e8f54 label~b83031db
+rm   k=loans type="currency" label~c47e5200
+rm   k=pension3a type="currency" section~9067c1a5 orientation~6432f47a label~b25df0ea sectionIntro~d5548bf7 weitere=jahr+secondary
 rm   k=pension3aBalance type="currency" hint~28562c7a label~213cc08d weitere=secondary
-rm   k=ivBezug type="select" naOk=true hint~29c9d4f9 label~1b18a73d options=3 optWerte~2def05cf optLabels~9b923f6a weitere=secondary
+rm   k=ivBezug type="select" naOk=true hint~da6e504a label~1b18a73d options=3 optWerte~2def05cf optLabels~9b923f6a weitere=secondary
 rm   k=ahvRente type="currency" hint~d5f409d9 label~42245daf weitere=secondary
 rm   k=ivRente type="currency" hint~88cca060 label~c402f203 weitere=secondary
 rm   k=bvgRente type="currency" hint~ba86d74b label~351f52b7 weitere=secondary
@@ -758,29 +758,29 @@ rm   doc k=income_proof label~7074109f
 rm   doc k=bank_statement label~c8787c08
 rm kapitel=versicherungen title~f6230c0e short~93d1bf3b description~33573315 felder=30 docs=5
 rm   k=kkInsurer type="text" mvo=true section~6200cabf orientation~55cd8b83 link~8ce59537 placeholder~72b164ea label~fc7dfbfd sectionIntro~bda20a42
-rm   k=kkModel type="select" label~8285e8fa options=7 optWerte~e61b141c optLabels~bd304914
-rm   k=kkPremium type="currency" mvo=true hint~262d15d4 label~45705432
-rm   k=franchise type="select" mvo=true orientation~d25c257f label~c5887ae4 options=10 optWerte~98b76529 optLabels~6fdc5753
+rm   k=kkModel type="select" label~f0b2901a options=7 optWerte~e61b141c optLabels~216b73da
+rm   k=kkPremium type="currency" mvo=true hint~262d15d4 label~26fb36e3
+rm   k=franchise type="select" mvo=true orientation~d25c257f label~ddd120a7 options=10 optWerte~98b76529 optLabels~9a237633
 rm   k=kkCardNumber type="text" label~dcc7ad86
 rm   k=policyNumber type="text" hint~e509e3b0 label~655a1464
 rm   k=kkZusatz type="text" placeholder~f2b6e130 label~0104df8f
 rm   k=kkZusatzPremium type="currency" label~15e4a47c
 rm   k=bvgInsurer type="text" naOk=true naMit=["bvgContribution","bvgBalance"] section~4c4badb1 orientation~89ab7ff7 hint~06aca0aa label~d316306d sectionIntro~f7185a40
 rm   k=bvgContribution type="currency" naVon="bvgInsurer" hint~43e3fad1 label~8496554b
-rm   k=bvgBalance type="currency" naVon="bvgInsurer" hint~5c37bdec label~2f73bf1b
+rm   k=bvgBalance type="currency" naVon="bvgInsurer" hint~c2322527 label~2f73bf1b
 rm   k=lifeInsurance type="select" label~edfe7cec options=2 optWerte~2bfd19fd optLabels~1534032f
 rm   k=lifeInsurancePremium type="currency" label~b297fa70 weitere=jahr
-rm   k=freizuegigkeit type="text" placeholder~81d1e23c label~b3d2ed86
-rm   k=uvg type="select" section~60e418d6 orientation~87e1a4b4 label~b0dcebd1 sectionIntro~85053986 options=4 optWerte~7a7294d0 optLabels~6b3cb96f
+rm   k=freizuegigkeit type="text" placeholder~b8526f9d label~b3d2ed86
+rm   k=uvg type="select" section~60e418d6 orientation~6fbde319 label~b0dcebd1 sectionIntro~f156be65 options=4 optWerte~7a7294d0 optLabels~6b3cb96f
 rm   k=uvgZusatz type="select" label~89c9f246 options=2 optWerte~ed5d4f23 optLabels~3404c696
 rm   k=uvgZusatzPremium type="currency" hint~11cc33ee label~f7568ebb weitere=jahr
-rm   k=ktg type="select" orientation~6184a7ec hint~cd591d44 label~e3e6cd98 options=3 optWerte~b282c309 optLabels~29bf4322
-rm   k=liabilityInsurance type="select" orientation~52006704 label~5a1e266e options=2 optWerte~2bfd19fd optLabels~1534032f
+rm   k=ktg type="select" orientation~63de5e8f hint~9f742069 label~e3e6cd98 options=3 optWerte~b282c309 optLabels~29bf4322
+rm   k=liabilityInsurance type="select" orientation~09a8695f label~5a1e266e options=2 optWerte~2bfd19fd optLabels~1534032f
 rm   k=liabilityAmount type="currency" label~87e338d0
 rm   k=liabilityPremium type="currency" hint~31dd5bf0 label~796d2edf weitere=jahr
-rm   k=legalInsurance type="select" orientation~6a925686 label~755e6aa4 options=2 optWerte~2bfd19fd optLabels~1534032f
+rm   k=legalInsurance type="select" orientation~efb14544 label~755e6aa4 options=2 optWerte~2bfd19fd optLabels~1534032f
 rm   k=childInsurance type="select" label~bc500ed2 options=2 optWerte~2bfd19fd optLabels~1534032f
-rm   k=householdInsurance type="select" section~da1aa5ec orientation~17971227 label~c55b07ec sectionIntro~f67d889e options=2 optWerte~2bfd19fd optLabels~1534032f weitere=secondary
+rm   k=householdInsurance type="select" section~da1aa5ec orientation~edc00da9 label~c55b07ec sectionIntro~f67d889e options=2 optWerte~2bfd19fd optLabels~1534032f weitere=secondary
 rm   k=householdInsuranceAmount type="currency" hint~31dd5bf0 label~3240b782 weitere=jahr+secondary
 rm   k=travelInsurance type="select" label~fd43f88d options=2 optWerte~2bfd19fd optLabels~1534032f weitere=secondary
 rm   k=cyberInsurance type="select" label~ccb9967a options=2 optWerte~2bfd19fd optLabels~1534032f weitere=secondary
@@ -794,7 +794,7 @@ rm   doc k=household_policy label~54bb275b
 rm   doc k=auto_policy label~761d8cdb
 rm kapitel=ausbildung title~e5e735d4 short~0b659f5e description~38016dfc felder=14 docs=3
 rm   k=schoolName type="text" section~0b659f5e label~4e704d48 sectionIntro~dcb20faf
-rm   k=educationLevel type="select" label~c526f347 options=9 optWerte~a331cdd8 optLabels~cab4d38c
+rm   k=educationLevel type="select" label~c526f347 options=9 optWerte~a331cdd8 optLabels~ead0a4af
 rm   k=efzNumber type="text" label~f02fd5c6
 rm   k=certifications type="textarea" label~45a82a6f
 rm   k=employer type="text" naOk=true section~26b41c7f label~ae80e17b sectionIntro~d8cd068b
@@ -810,17 +810,17 @@ rm   k=languages type="textarea" section~ee5d4fe8 label~ee5d4fe8 sectionIntro~52
 rm   doc k=diploma label~aaded0b0
 rm   doc k=certificates label~41ce1b52
 rm   doc k=cv_file label~6ffb39cb
-rm kapitel=behoerden title~6daf42eb short~e7bce7bd description~62d0eaa0 felder=11 docs=4
-rm   k=cantoneOfTaxation type="select" mvo=true section~fda928f7 orientation~7cfcecd6 label~094b02ef sectionIntro~c2084392 options=26 optWerte~25f3960d optLabels~635a07c4
+rm kapitel=behoerden title~6daf42eb short~e7bce7bd description~59f76a88 felder=11 docs=4
+rm   k=cantoneOfTaxation type="select" mvo=true section~fda928f7 orientation~daee3ba0 label~094b02ef sectionIntro~c2084392 options=26 optWerte~25f3960d optLabels~635a07c4
 rm   k=taxId type="text" label~a398d9f7
 rm   k=taxFilingDeadline type="date" label~91e2c20e
-rm   k=pendingTaxReturns type="text" label~20d6ba57
-rm   k=registryOffice type="text" section~5165a563 label~cc446faa sectionIntro~63c171ce
-rm   k=betreibungsStatus type="select" orientation~8fb40474 label~00044cb2 options=6 optWerte~a05dcace optLabels~15ed2fd0
+rm   k=pendingTaxReturns type="text" label~ba0749f7
+rm   k=registryOffice type="text" section~2eeb5a9f label~cc446faa sectionIntro~63c171ce
+rm   k=betreibungsStatus type="select" orientation~4b6b5ec7 label~3aa0d74c options=6 optWerte~a05dcace optLabels~4be9d3ef
 rm   k=courtCases type="select" label~ecccbeb4 options=2 optWerte~2bfd19fd optLabels~1534032f
 rm   k=legalRepresentative type="text" section~2fc92f34 label~c55bf97d sectionIntro~130b06d6
 rm   k=representativePhone type="tel" label~4f1460dc
-rm   k=willMade type="select" orientation~3c7ca434 link~2c2317f6 label~343cbd22 options=6 optWerte~d51cb516 optLabels~c894eab4
+rm   k=willMade type="select" orientation~1385c8e0 link~2c2317f6 label~343cbd22 options=6 optWerte~d51cb516 optLabels~c7e8d558
 rm   k=gemeindeWebsite type="text" section~b227c213 label~23dfb911 sectionIntro~811c9dc5 weitere=inputMode
 rm   doc k=betreibungsauszug label~8328c5f6
 rm   doc k=will label~aa111790
@@ -829,16 +829,16 @@ rm   doc k=patientenverfuegung label~1b62ec66
 rm kapitel=notfall title~07115d7d short~07115d7d description~c37667b6 felder=13 docs=3
 rm   k=emergencyContact type="text" mvo=true naOk=true naMit=["emergencyPhone"] section~eee87d0e label~eee87d0e sectionIntro~ec019f18
 rm   k=emergencyPhone type="tel" mvo=true naVon="emergencyContact" label~74e527b1
-rm   k=bloodType type="select" section~40cccc7c label~20a1bc58 sectionIntro~9a87c1c0 options=17 optWerte~47314723 optLabels~ad41972d
+rm   k=bloodType type="select" section~40cccc7c label~20a1bc58 sectionIntro~ef13bead options=17 optWerte~47314723 optLabels~ad41972d
 rm   k=allergies type="textarea" label~514ffcdb
-rm   k=medications type="textarea" naOk=true label~3df944cd
+rm   k=medications type="textarea" naOk=true label~50bf8786
 rm   k=chronicDiseases type="textarea" label~5fd1cb1e
 rm   k=doctor type="text" section~349f10cb label~058b8411 sectionIntro~3c4142db
 rm   k=doctorPhone type="tel" label~fa642349
 rm   k=hospital type="text" label~62c0b242
-rm   k=organDonor type="select" section~9067c1a5 label~a492285b sectionIntro~76157cc4 options=5 optWerte~7020aec1 optLabels~7d9f7c4f weitere=secondary
+rm   k=organDonor type="select" section~45ed1ce2 label~a492285b sectionIntro~b6b9031f options=5 optWerte~7020aec1 optLabels~7d9f7c4f weitere=secondary
 rm   k=patientenverfuegung type="select" orientation~13e510af link~3fad1fbd hint~7fd023e6 label~3a34ad40 options=2 optWerte~ed5d4f23 optLabels~5e3acdd8 weitere=nurImBlock+secondary
-rm   k=vorsorgeauftrag type="select" orientation~e17779e7 hint~a6c15f34 label~1020900b options=2 optWerte~ed5d4f23 optLabels~5e3acdd8 weitere=secondary
+rm   k=vorsorgeauftrag type="select" orientation~dd096f73 hint~25fddfaa label~1020900b options=2 optWerte~ed5d4f23 optLabels~5e3acdd8 weitere=secondary
 rm   k=bestattungswuensche type="select" hint~3be73053 label~d2ea1648 options=2 optWerte~ed5d4f23 optLabels~5e3acdd8 weitere=secondary
 rm   doc k=advance_directive label~1b62ec66
 rm   doc k=organ_card label~d1ce2e30

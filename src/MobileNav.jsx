@@ -6,7 +6,7 @@ import { Schalter } from './components/Schalter.jsx';
 import { useFocusTrap } from './hooks/useFocusTrap.js';
 import { useWischSchliessen } from './hooks/useWischSchliessen.js';
 import { MENUE_WERKZEUGE, werkzeugKey } from './data/werkzeugRegister.js';
-import { suchTreffer, oeffneTreffer, eintragKey } from './config/suche.js';
+import { suchTreffer, oeffneTreffer, eintragKey, passtAnfrage } from './config/suche.js';
 import { laeuftAlsApp } from './utils/geraetErkennung.js';
 import { getBereichForChapter } from './data/lebensbereiche.js';
 import { kachelZeichenFarbe } from './utils/lebensbereichFruechte.js';
@@ -69,7 +69,7 @@ export const MobileNav = ({ palette, t, isOpen, onClose, onNavigate, activeChapt
         onClick: (e) => e.stopPropagation(),
       },
         React.createElement('div', { style: { padding: '24px 24px 16px 24px', borderBottom: '1px solid ' + palette.border, display: 'flex', justifyContent: 'space-between', alignItems: 'center' } },
-          React.createElement('div', { style: { fontSize: text.body + 1, fontWeight: weight.semi, letterSpacing: '0.3px' } }, settingsLabel || t('nav.settings')),
+          React.createElement('div', { style: { fontSize: '1.0625rem', fontWeight: weight.semi, letterSpacing: '0.3px' } }, settingsLabel || t('nav.settings')),
           React.createElement('button', { onClick: onClose, 'aria-label': t('common.close'), style: { background: 'none', border: 'none', cursor: 'pointer', color: palette.mid, fontSize: '18px', lineHeight: 1, padding: '2px 8px', minWidth: '44px', minHeight: '44px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' } }, '×')
         ),
         // Beschriftete, gruppierte Zeilen (Anzeige & Sprache / Barrierefreiheit) statt
@@ -214,7 +214,7 @@ export const MobileNav = ({ palette, t, isOpen, onClose, onNavigate, activeChapt
       },
     }, renderIcon(icon, '24px')),
     React.createElement('span', { style: { minWidth: 0, display: 'flex', flexDirection: 'column', gap: '2px' } },
-      React.createElement('span', { style: { fontFamily: fontFamilyDisplay, fontSize: text.body + 1, fontWeight: weight.bold, color: palette.text, lineHeight: 1.25 } }, label),
+      React.createElement('span', { style: { fontFamily: fontFamilyDisplay, fontSize: '1.0625rem', fontWeight: weight.bold, color: palette.text, lineHeight: 1.25 } }, label),
       satz ? React.createElement('span', { style: { fontSize: text.xs, color: palette.mid, lineHeight: 1.35 } }, satz) : null
     )
   );
@@ -242,16 +242,14 @@ export const MobileNav = ({ palette, t, isOpen, onClose, onNavigate, activeChapt
 
   const suchErgebnisse = (q) => {
     const results = [];
-    if (t('nav.dashboard').toLowerCase().includes(q)) {
+    if (passtAnfrage(q, [t('nav.dashboard')])) {
       results.push(navItem('dashboard', t('nav.dashboard'), 'feldstecher', geh('dashboard'), activeView === 'dashboard'));
     }
-    (chapters || []).forEach((ch, idx) => {
-      const match = ch.title.toLowerCase().includes(q) || (ch.description || '').toLowerCase().includes(q) || ch.key.toLowerCase().includes(q);
-      if (match) {
-        results.push(navItem(ch.key, ch.title, chapterIcons[ch.key],
-          () => { onNavigate('chapter', idx); onClose(); },
-          activeView === 'chapter' && activeChapter === idx));
-      }
+    // Kapitel mit derselben Regel wie die Lupe («Zürich» = «Zuerich», 22.12.2026).
+    suchTreffer(q, t, chapters || []).kapitel.forEach(({ ch, idx }) => {
+      results.push(navItem(ch.key, ch.title, chapterIcons[ch.key],
+        () => { onNavigate('chapter', idx); onClose(); },
+        activeView === 'chapter' && activeChapter === idx));
     });
     // Eine Suche für Lupe und Menü (config/suche.js, F9-D1): dieselbe Liste, dieselbe Regel.
     suchTreffer(q, t).werkzeuge.forEach((v) => {
