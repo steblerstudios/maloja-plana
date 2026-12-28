@@ -35,6 +35,9 @@ const A = {
   kita: lies('kita_abzug'),
   alimente: lies('alimente'),
   feiertage: lies('feiertage'),
+  // Gesundheit (07.12.2026): nur auf /kantonsatlas/, nicht auf /kantone-im-vergleich/.
+  ivQuote: lies('iv_quote'),
+  okpKosten: lies('okp_kosten'),
 };
 export { A as ATLAS_DATEN };
 
@@ -79,6 +82,11 @@ export const EBENEN = {
   // verschieden (`jahr`), VD nicht gesichert (`sicher: false`, Befund B1) — beides steht in der Tabelle.
   alimente: { titel: 'Alimentenbevorschussung', einheit: 'Fr. im Monat je Kind, höchstens', kurz: 'Höchster Vorschuss',
     wert: (k) => A.alimente[k].chf, ch: null, fmt: fr, quelle: 'alimente', nurAtlas: true }, // Quellen je Kanton nur auf /kantonsatlas/
+  // Gesundheit (Entscheid Stebler Studios 06.12.2026, gebaut 07.12.2026). Nur im Atlas, Teil «Gesundheit».
+  ivQuote: { titel: 'IV-Rentenquote', einheit: '% der versicherten Bevölkerung', kurz: 'IV-Rentenquote',
+    wert: (k) => A.ivQuote[k].q, ch: A.ivQuote.CH.q, fmt: (n) => pz(n, 2), quelle: 'bsvIvStat', nurAtlas: true },
+  okpKosten: { titel: 'Kosten der Grundversicherung je Person', einheit: 'Fr. im Jahr, vor Abzug der Kostenbeteiligung', kurz: 'Kosten je Person',
+    wert: (k) => A.okpKosten[k].brutto, ch: A.okpKosten.CH.brutto, fmt: fr, quelle: 'efind', nurAtlas: true },
 };
 
 // Stand und wichtigster Vorbehalt je Zahl, für die Punktstreifen, die zuerst
@@ -292,6 +300,8 @@ export const BLOECKE_VERGLEICH = {
   'TAB:vkita': () => tabelle(['kita'], { caption: 'Höchster Abzug für Kinderbetreuung durch Dritte, Steuerjahr 2026, in Franken je Kind',
     zusatz: (k) => (k === null ? 'Hinweis' : KITA_NICHT_VERGLICHEN.includes(k) ? 'Wert 2025, auf Elternbeiträge begrenzt' : '') }),
   'TAB:valq': () => tabelle(['alq'], { caption: 'Arbeitslosenquote September 2026' }),
+  'TAB:vivquote': () => tabelle(['ivQuote'], { caption: 'Anteil der IV-Rentenbeziehenden an der versicherten Bevölkerung, Dezember 2025' }),
+  'TAB:vokpkosten': () => tabelle(['okpKosten'], { caption: 'Leistungen der Grundversicherung je versicherte Person 2024, in Franken im Jahr, vor Abzug der Kostenbeteiligung, ohne Kantonsanteil am Spital' }),
   'TAB:valimente': () => tabelle(['alimente'], { caption: 'Höchster Vorschuss für Kinderalimente je Kind und Monat, in Franken',
     zusatz: (k) => (k === null ? 'Stand und Hinweis'
       : `${A.alimente[k].jahr}${A.alimente[k].einheit ? ` · ${A.alimente[k].einheit}` : ''}${A.alimente[k].sicher === false ? ' · <strong>nicht gesichert</strong>' : ''} [[q:alimente${k}]]`) }),
