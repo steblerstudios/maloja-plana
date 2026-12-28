@@ -39,9 +39,11 @@ describe('Erklärseiten zu Bundesrecht: eigener Hinweis', () => {
         // Feste Sätze (`saetze`, 06.12.2026) nur auf Deutsch; die Übersetzungen nennen sie nicht.
         const eigen = seite.betraege && s.code === 'de';
         const mitSaetzen = seite.saetze && s.code === 'de';
+        // Feste Konkordatszahlen (`zahlen`, /stipendien/, 10.12.2026) nur auf Deutsch.
+        const mitZahlen = seite.zahlen && s.code === 'de';
         const wieBund = seite.bundesrecht || (seite.betraege && s.code !== 'de');
-        const kurz = eigen ? R.kurzhinweisBetraege : mitSaetzen ? R.kurzhinweisSaetze : wieBund ? R.kurzhinweisBund : R.kurzhinweis;
-        const vor = eigen ? R.vorbehaltBetraege : mitSaetzen ? R.vorbehaltSaetze : wieBund ? R.vorbehaltBund : R.vorbehalt;
+        const kurz = eigen ? R.kurzhinweisBetraege : mitSaetzen ? R.kurzhinweisSaetze : mitZahlen ? R.kurzhinweisZahlen : wieBund ? R.kurzhinweisBund : R.kurzhinweis;
+        const vor = eigen ? R.vorbehaltBetraege : mitSaetzen ? R.vorbehaltSaetze : mitZahlen ? R.vorbehaltZahlen : wieBund ? R.vorbehaltBund : R.vorbehalt;
         expect(html.replace(/&amp;/g, '&'), `${s.code} kurz`).toContain(kurz);
         expect(ohneTags(html), `${s.code} Vorbehalt`).toContain(ohneTags(vor));
       }

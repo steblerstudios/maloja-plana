@@ -39,6 +39,8 @@ const A = {
   // Gesundheit (07.12.2026): nur auf /kantonsatlas/, nicht auf /kantone-im-vergleich/.
   ivQuote: lies('iv_quote'),
   okpKosten: lies('okp_kosten'),
+  // Stipendien 2025 (10.12.2026): BFS-Bildungsindikator «Stipendien nach Wohnkanton», aus der xlsx erzeugt.
+  stipendien: lies('stipendien'),
 };
 export { A as ATLAS_DATEN };
 
@@ -97,6 +99,14 @@ export const EBENEN = {
     wert: (k) => A.ivQuote[k].q, ch: A.ivQuote.CH.q, fmt: (n) => pz(n, 2), quelle: 'bsvIvStat', nurAtlas: true },
   okpKosten: { titel: 'Kosten der Grundversicherung je Person', einheit: 'Fr. im Jahr, vor Abzug der Kostenbeteiligung', kurz: 'Kosten je Person',
     wert: (k) => A.okpKosten[k].brutto, ch: A.okpKosten.CH.brutto, fmt: fr, quelle: 'efind', nurAtlas: true },
+  // Ausbildungszulage 2026 (10.12.2026, Erklärseite /stipendien/ Teil «Lehre»): dieselbe BSV-Tabelle wie die
+  // Kinderzulage (familienzulagen.json, Feld `ausb`), erster Ansatz. Gesetzliches Minimum: FamZG Art. 5 Abs. 2.
+  ausbildungszulage: { titel: 'Ausbildungszulage', einheit: 'Fr. im Monat je Kind', kurz: 'Ausbildungszulage',
+    wert: (k) => A.famz[k].ausb, ch: null, fmt: fr, quelle: 'bsvFamz', nurAtlas: true },
+  // Stipendienquote 2025 (10.12.2026): Bezügerinnen und Bezüger von Stipendien in % der Personen in
+  // nachobligatorischer Ausbildung, nach Wohnkanton. Amtliche Kennzahl des BFS, keine eigene Rechnung.
+  stipendien: { titel: 'Stipendienquote', einheit: '% der Personen in Ausbildung', kurz: 'Stipendienquote',
+    wert: (k) => A.stipendien[k].q, ch: A.stipendien.CH.q, fmt: (n) => pz(n), quelle: 'bfsStip', nurAtlas: true },
 };
 
 // Stand und wichtigster Vorbehalt je Zahl, für die Punktstreifen, die zuerst
@@ -150,7 +160,7 @@ function tabelle(keys, { caption, sortiere = keys[0], zusatz = null }) {
   const legende = keys.length > 1
     ? `<p class="leise legende" aria-hidden="true">${keys.map((key, i) => `<span class="b${i}"></span> ${EBENEN[key].titel}`).join(' · ')}</p>` : '';
   return `${legende}
-        <div class="tabelle zahlen" tabindex="0" role="region" aria-label="${caption.replace(/<[^>]+>/g, '')}"><table>
+        <div class="tabelle zahlen${zusatz ? ' zweiwerte' : ''}" tabindex="0" role="region" aria-label="${caption.replace(/<[^>]+>/g, '')}"><table>
           <caption>${caption}, sortiert nach ${EBENEN[sortiere].titel}</caption>
           <tr><th scope="col">Kanton</th><th scope="col"><span class="sr-only">Balken</span></th>${kopf}${zusatz ? `<th scope="col" class="n">${zusatz(null)}</th>` : ''}</tr>
 ${zeilen}${chZeile}
@@ -313,6 +323,9 @@ export const BLOECKE_VERGLEICH = {
   'TAB:vbetreibung': () => tabelle(['betreibungen', 'verlustscheine'], { caption: 'Zahlungsbefehle und Pfändungsverlustscheine 2025 je 1000 Einwohnerinnen und Einwohner. Gezählt werden Fälle, nicht Personen. Einen Verlustschein stellt das Amt aus, wenn eine Pfändung die Forderung nicht deckt; Verlustscheine betreffen nicht dieselben Fälle wie die Zahlungsbefehle desselben Jahres', sortiere: 'betreibungen' }),
   'TAB:vivquote': () => tabelle(['ivQuote'], { caption: 'Anteil der IV-Rentenbeziehenden an der versicherten Bevölkerung, Dezember 2025' }),
   'TAB:vokpkosten': () => tabelle(['okpKosten'], { caption: 'Leistungen der Grundversicherung je versicherte Person 2024, in Franken im Jahr, vor Abzug der Kostenbeteiligung, ohne Kantonsanteil am Spital' }),
+  'TAB:vstipendien': () => tabelle(['stipendien'], { caption: 'Stipendienquote 2025: Anteil der Personen in Ausbildung nach der obligatorischen Schule, die ein Stipendium beziehen, nach Wohnkanton. Daneben der Median des Stipendiums je Bezügerin und Bezüger',
+    zusatz: (k) => (k === null ? 'Median, Fr. im Jahr' : fr(A.stipendien[k].median)) }),
+  'TAB:vausbildungszulage': () => tabelle(['ausbildungszulage'], { caption: 'Ausbildungszulage 2026 je Kind und Monat (erster Ansatz), in Franken' }),
   'TAB:valimente': () => tabelle(['alimente'], { caption: 'Höchster Vorschuss für Kinderalimente je Kind und Monat, in Franken',
     zusatz: (k) => (k === null ? 'Stand und Hinweis'
       : `${A.alimente[k].jahr}${A.alimente[k].einheit ? ` · ${A.alimente[k].einheit}` : ''}${A.alimente[k].sicher === false ? ' · <strong>nicht gesichert</strong>' : ''} [[q:alimente${k}]]`) }),

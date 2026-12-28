@@ -238,7 +238,9 @@
     .tabelle.zahlen:focus-visible, .tabelle.breit:focus-visible, .tabelle[role="region"]:focus-visible{ outline:2px solid var(--text); outline-offset:2px }
     /* Breite Tabelle: die Kantonsspalte bleibt beim Verschieben stehen. */
     .tabelle.breit th[scope="row"], .tabelle.breit tr > th:first-child{ position:sticky; left:0; background:var(--bg); z-index:1 }
-    @media (max-width:600px){ .zahlen th[scope="row"]{ white-space:normal } }
+    @media (max-width:600px){ .zahlen th[scope="row"], .zahlen th.n{ white-space:normal } }
+    /* Tabelle mit zweitem Wert (Median): auf dem Handy ohne Balken, sonst liegen die Zahlen ausserhalb. */
+    @media (max-width:600px){ .zahlen.zweiwerte tr > :nth-child(2){ display:none } .zahlen.zweiwerte th[scope="row"]{ white-space:normal } }
     /* Kontrastmodus und Druck: Balken nicht nur als Hintergrund. */
     @media (forced-colors:active){ .zahlen td.balken span.b0, .legende span.b0{ background:CanvasText; forced-color-adjust:none } }
     .zahlen td.balken span, .legende span{ -webkit-print-color-adjust:exact; print-color-adjust:exact }
@@ -968,6 +970,7 @@
           <li><a href="/steuern/">Steuern</a></li>
           <li><a href="/ergaenzungsleistungen/">Ergänzungsleistungen</a></li>
           <li><a href="/arbeitslosigkeit/">Arbeitslosigkeit</a></li>
+          <li><a href="/stipendien/">Stipendien</a></li>
           <li><a href="/ahv-pensionierung/">AHV und Pensionierung</a></li>
           <li><a href="/drei-saeulen/">Die drei Säulen</a></li>
           <li><a href="/krank-oder-verunfallt/">Krank oder verunfallt</a></li>

@@ -20,6 +20,26 @@ export const STIPENDIEN_OFFICIAL = {
   sbfiFederal: 'https://www.sbfi.admin.ch/de/stipendien',
 };
 
+// Feste Zahlen aus dem Stipendien-Konkordat der EDK (Interkantonale Vereinbarung zur Harmonisierung von
+// Ausbildungsbeiträgen vom 18.6.2009, in Kraft 1.3.2013), für die Erklärseite /stipendien/.
+// Entscheid Stebler Studios 07.12. und 10.12.2026: «Regeln und Franken», mit Wartungstermin. Die Beträge stehen
+// wörtlich in Art. 15 Abs. 1 und 2 und gelten seit 2009 unverändert; anpassen kann sie nur die Konferenz der
+// Vereinbarungskantone an die Teuerung (Art. 15 Abs. 3, Art. 20). Einen solchen Beschluss haben wir nicht
+// gefunden (EDK-Fassung auf edudoc und EDK-Kurzinfo 27.10.2022 nennen weiter diese Beträge).
+// Es sind Mindestregeln für das Kantonsrecht (der tiefste erlaubte Höchstbetrag), keine Beträge, die jemand erhält.
+// Gelten nur in den 22 Konkordatskantonen (EDK-Liste Stand 2.9.2021; nicht beigetreten: AI, NW, SO, SZ).
+// Wartung: Register src/data/datenstand.js, Eintrag «stipendien-konkordat», alle 6 Monate ab `stand`;
+// der Wächter in oeffentlicheSeiten.test.js wird nach `pruefenBis` rot.
+export const STIPENDIEN_KONKORDAT = {
+  stand: '2026-12-10',
+  pruefenBis: '2027-06-10',
+  quelle: 'https://edudoc.ch/record/106358/files/Konkordat_Stip_d.pdf',
+  hoechstansatzSekII: 12000, // Art. 15 Abs. 1 Bst. a: mindestens CHF 12'000 pro Jahr
+  hoechstansatzTertiaer: 16000, // Art. 15 Abs. 1 Bst. b: mindestens CHF 16'000 pro Jahr
+  zuschlagProKind: 4000, // Art. 15 Abs. 2: plus CHF 4'000 pro Kind, für Unterhaltspflichtige
+  alterslimiteMindestens: 35, // Art. 12 Abs. 2: Alterslimite nicht unter 35 Jahren bei Ausbildungsbeginn
+};
+
 // Stipendien-Seite je Kanton. Adressen aus der EDK-Liste «Kantonale Stellen», Weiterleitungen aufgelöst,
 // Abruf 02.11.2026. JU: jura.ch/bourses statt des Fragebogens aus der EDK-Liste. Keine Fristen und Beträge,
 // die ändern jährlich. Zuständig ist in der Regel der Wohnsitzkanton der Eltern, darum bleibt daneben das

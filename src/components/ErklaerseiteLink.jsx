@@ -46,6 +46,8 @@ export const ERKLAERSEITE = {
   unfallkrankheit: '/krank-oder-verunfallt/',
   iv: '/krank-oder-verunfallt/',
   kvg: '/krank-oder-verunfallt/',
+  // 10.12.2026: Werkzeug Stipendien → Erklärseite /stipendien/ (docs/entscheide/erklaerseite-stipendien-2026-12.md).
+  stipendien: '/stipendien/',
 };
 
 // Ergänzung A (Wege durch Maloja, Entscheid Stebler Studios 07.11.2026): aus dem Werkzeug zur passenden Karte
@@ -62,6 +64,7 @@ export const KANTONSKARTE = {
   stundenlohn: '/kantonsatlas/#karte-mindestlohn', // 14.11.2026
   // Gesundheit (07.12.2026): nur die Karte, mit der das Werkzeug selbst rechnet (Arztrechnung).
   kvg: '/kantonsatlas/#karte-taxpunkt',
+  stipendien: '/kantonsatlas/#karte-stipendien', // 10.12.2026
 };
 
 // Kantonswege (29.11.2026): Die App kennt den Kanton (basis.canton). Im Werkzeug Prämienverbilligung führt
@@ -127,7 +130,11 @@ export const ZUM_VERSTEHEN = {
     seiten: [['/krankenkasse/', 'Krankenkasse'], ['/praemienverbilligung/', 'Prämienverbilligung'], ['/ergaenzungsleistungen/', 'Ergänzungsleistungen'], ['/ahv-pensionierung/', 'AHV und Pensionierung'], ['/drei-saeulen/', 'Die drei Säulen']],
     karten: [[ATLAS + 'praemie', 'Prämie Erwachsene'], [ATLAS + 'lastnachipv', 'Prämienlast nach Verbilligung'], [ATLAS + 'el', 'Ergänzungsleistungen zur AHV']],
   },
-  ausbildung: { seiten: [['/arbeitslosigkeit/', 'Arbeitslosigkeit']], karten: [[ATLAS + 'alq', 'Arbeitslosenquote']] },
+  // 10.12.2026: Stipendien-Seite und die zwei neuen Karten (Stipendienquote, Ausbildungszulage).
+  ausbildung: {
+    seiten: [['/arbeitslosigkeit/', 'Arbeitslosigkeit'], ['/stipendien/', 'Stipendien']],
+    karten: [[ATLAS + 'alq', 'Arbeitslosenquote'], [ATLAS + 'stipendien', 'Stipendienquote'], [ATLAS + 'ausbildungszulage', 'Ausbildungszulage']],
+  },
   // Gesundheit (Schlüssel `notfall`): «Krank oder verunfallt» (06.12.2026) und Vorsorgeauftrag (07.12.2026), dazu die
   // vier Atlas-Karten im Teil «Gesundheit» (07.12.2026).
   notfall: {
@@ -179,6 +186,8 @@ export const MEHR_DAZU = {
   kantone: ['/kantone-im-vergleich/', 'Kantone im Vergleich'],
   // Vorsorge (07.12.2026): Pensionierung, Schritt «Pensionskasse: Rente oder Kapital».
   vorsorge: ['/drei-saeulen/', 'Die drei Säulen'],
+  // 10.12.2026: Ablauf «Lehre beginnen», Schritt 5 (Ausbildungszulage, Stipendien, Prämienverbilligung).
+  stipendien: ['/stipendien/', 'Stipendien: Geld für die Ausbildung'],
 };
 
 export const MehrDazu = ({ palette, t, seite }) => {
@@ -207,6 +216,7 @@ export const VERSTEHEN = {
   sozialhilfe: { karte: 'sozialhilfe' },
   ergaenzungsleistungen: { karte: 'el' },
   stundenlohn: { karte: 'mindestlohn' }, // 14.11.2026
+  stipendien: { karte: 'stipendien' }, // 10.12.2026
 };
 
 // Die beiden Teile werden nur dynamisch importiert (Wächter verstehenImWerkzeug.test.js).
@@ -279,7 +289,7 @@ const Aufklapper = ({ palette, t, titel, teil, laden, props }) => {
 // («Kind»: Kinderzulage, Kita-Abzug; «Trennung»: Alimente). Ein Ablauf kann so mehrere Karten zeigen.
 // Kartennamen für den Titel des Aufklappers, wenn ein Ablauf mehrere Karten zeigt (a11y-Prüfung 16.11.2026:
 // zweimal «Ihr Kanton auf der Karte» war für Vorlese-Programme nicht zu unterscheiden). Deutsch wie im Atlas.
-export const KARTEN_NAME = { kinderzulage: 'Kinderzulage', kita: 'Abzug für Kinderbetreuung', alimente: 'Alimentenbevorschussung' };
+export const KARTEN_NAME = { kinderzulage: 'Kinderzulage', kita: 'Abzug für Kinderbetreuung', alimente: 'Alimentenbevorschussung', ausbildungszulage: 'Ausbildungszulage' };
 
 export const VerstehenImWerkzeug = ({ palette, t, view, karte, kanton, altersklasse }) => {
   const v = karte ? { karte } : VERSTEHEN[view];

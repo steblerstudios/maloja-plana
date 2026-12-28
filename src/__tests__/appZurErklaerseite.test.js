@@ -30,7 +30,7 @@ describe('Werkzeuge verlinken ihre Erklärseite', () => {
       schulden: '/schulden/', mahnung: '/schulden/', betreibung: '/schulden/', selbstmahnen: '/schulden/#selbst-mahnen', betreibungsauszug: '/schulden/#register',
       todesfall: '/todesfall/', vorsorgeauftrag: '/vorsorgeauftrag/',
       eo: '/familie/', kind: '/familie/', adoption: '/familie/', trennung: '/familie/#unterhalt',
-      umzug: '/umziehen/', zusammenziehen: '/umziehen/#zusammenziehen' });
+      umzug: '/umziehen/', zusammenziehen: '/umziehen/#zusammenziehen', stipendien: '/stipendien/' });
     for (const ziel of Object.values(ERKLAERSEITE)) {
       const [pfad, anker] = ziel.split('#');
       const datei = path.resolve(process.cwd(), 'public', pfad.slice(1), 'index.html');
@@ -113,7 +113,7 @@ describe('Werkzeuge verlinken ihre Erklärseite', () => {
     const atlas = fs.readFileSync(path.resolve(process.cwd(), 'public', 'kantonsatlas', 'index.html'), 'utf8');
     const WERKZEUGE = [['PraemienOrientierung.jsx', 'praemien'], ['PremiumSubsidy.jsx', 'premium'], ['TaxCalculator.jsx', 'tax'],
       ['MietzinsOrientierung.jsx', 'mietzins'], ['AlvRechner.jsx', 'alv'], ['SozialhilfeView.jsx', 'sozialhilfe'], ['Ergaenzungsleistungen.jsx', 'ergaenzungsleistungen'],
-      ['Stundenlohn.jsx', 'stundenlohn'], ['KVGLeistungen.jsx', 'kvg']]; // Stundenlohn seit 14.11.2026, KVG (Taxpunktwert) seit 07.12.2026
+      ['Stundenlohn.jsx', 'stundenlohn'], ['KVGLeistungen.jsx', 'kvg'], ['StipendienView.jsx', 'stipendien']]; // Stundenlohn seit 14.11.2026, KVG (Taxpunktwert) seit 07.12.2026, Stipendien seit 10.12.2026
 
     it('neun Werkzeuge, jedes Ziel ist eine Karte, die auf der Seite steht', () => {
       expect(Object.keys(KANTONSKARTE).sort()).toEqual(WERKZEUGE.map(([, v]) => v).sort());
@@ -191,7 +191,7 @@ describe('Werkzeuge verlinken ihre Erklärseite', () => {
       // Wohnen: Miete und Leerwohnungen seit 08.12.2026 zusätzlich als Link (Entscheid Konzept Umziehen, Frage 4).
       // Gesundheit seit 07.12.2026 mit vier Karten, Finanzen seit 21.12.2026 mit den Zahlungsbefehlen, Basis seit
       // 07.12.2026 mit Geburts-/Adoptionszulage und Alimenten.
-      expect(karten.length).toBe(17);
+      expect(karten.length).toBe(19); // +2 seit 10.12.2026: Stipendienquote, Ausbildungszulage
       for (const [href, name] of karten) expect(kopf(href.split('#')[1]), href).toBe(name);
     });
 
