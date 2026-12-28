@@ -208,11 +208,11 @@ describe('Vorstellungsseite: Die Reise (A–F)', () => {
       return 0.2126 * k[0] + 0.7152 * k[1] + 0.0722 * k[2];
     };
     const kontrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
-    expect(stil).toContain('.nagel .schild > *{ fill:#FCF0E4;');
+    expect(stil).toContain('.nagel .schild > *{ fill:#F7F2E8;');
     const dunkel = stil.slice(stil.indexOf('@media (prefers-color-scheme: dark)'));
     for (let i = 0; i < 7; i++) {
       const wert = stil.match(new RegExp(`--p${i}:(#[0-9A-F]{6});`))[1];
-      expect(kontrast(wert, '#FCF0E4'), `Kapitel ${i + 1}`).toBeGreaterThanOrEqual(3);
+      expect(kontrast(wert, '#F7F2E8'), `Kapitel ${i + 1}`).toBeGreaterThanOrEqual(3);
       expect(dunkel.slice(0, dunkel.indexOf('}\n')), `--p${i} nicht im Dunkeln überschrieben`).not.toContain(`--p${i}:`);
     }
   });
@@ -313,9 +313,9 @@ describe('Vorstellungsseite: Kopf, Leiste, Fuss', () => {
   // Design-Durchgang 10.11.2026 (Stebler Studios «Ja, alle so», Befunde A–M), Brand Book §7e.
   it('A · eine Seitenfarbe: die Creme des Passbilds, auch Ausklang und Hero-Schleier; kein Granit-Grau mehr', () => {
     const wurzel = stil.match(/:root\{([\s\S]*?)\n {4}\}/)[1];
-    expect(wurzel).toContain('--bg:#FCF0E4;');
-    expect(wurzel).toContain('--himmel:#FCF0E4;');
-    expect(wurzel).toContain('--schleier:252,240,228;');
+    expect(wurzel).toContain('--bg:#F7F2E8;');
+    expect(wurzel).toContain('--himmel:#F7F2E8;');
+    expect(wurzel).toContain('--schleier:247,242,232;');
     const regeln = stil.replace(/\/\*[\s\S]*?\*\//g, '');   // Kommentare nennen die alten Töne als Historie
     expect(regeln).not.toMatch(/rgba\(244,240,230/);
     expect(regeln).not.toMatch(/#F2F2F0/i);
@@ -457,7 +457,7 @@ describe('Vorstellungsseite: Kopf, Leiste, Fuss', () => {
     const e = buch.slice(buch.indexOf('### 7e.'), buch.indexOf('## 8.'));
     for (const zeile of ['| **Seitenfarbe** |', '| **App holen (O)** |', '| **Schluss (N)** |', '| **Telefon an der Kehre (A)**', '| **Situationen mit Telefon (C/D)**', '| **Ausweg (B)**', '| **Einblenden nach der Reise (D)**', '| **Zwei Höhenbilder mit Aufgabe (D/E)**']) expect(e).toContain(zeile);
     expect(e).toContain('**in der Farbe der Kehre**');
-    expect(e).toContain('`#FCF0E4`');
+    expect(e).toContain('`#F7F2E8`');
   });
 
   // «Ein Blick hinein» vereint mit Reise und Situationen (Stebler Studios 10.11.2026: «A, dazu C und D»).
@@ -487,7 +487,7 @@ describe('Vorstellungsseite: Kopf, Leiste, Fuss', () => {
   });
 
   it('Browserleiste hell nach der Seitenfarbe, dunkel nach Granit', () => {
-    expect(html).toContain('<meta name="theme-color" content="#FCF0E4" media="(prefers-color-scheme: light)">');
+    expect(html).toContain('<meta name="theme-color" content="#F7F2E8" media="(prefers-color-scheme: light)">');
     expect(html).toContain('<meta name="theme-color" content="#22211F" media="(prefers-color-scheme: dark)">');
   });
 

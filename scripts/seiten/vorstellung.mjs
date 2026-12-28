@@ -170,18 +170,19 @@ const STIL = `
     :root{
       /* A · Eine Seitenfarbe (Design-Durchgang 10.11.2026): die Creme des Passbilds, «unser Stil». Vorher vier Töne
          (#F2F2F0 Seite, #FCF0E4 Ausklang, #F4F0E6 Hero-Schleier, #FBFBFA Leiste) — man sah die Naht nach der Reise.
-         Flächen darauf (Karten, Leiste, Knöpfe) ein warmes Papier #FFF8F0. Kontraste gemessen: Text 13,5:1, leise 6,1:1,
-         Gold 5,3:1. Die App bleibt Granit. */
-      --bg:#FCF0E4; --flaeche:#FFF8F0; --text:#24262A; --leise:#575B61;
+         Seit 28.12.2026 (Stebler Studios «Ja, rechts»): #F7F2E8, gemessen am Himmel von landschaft.webp; davor #FCF0E4, rosiger.
+         Flächen darauf (Karten, Leiste, Knöpfe) ein warmes Papier #FFF8F0. Kontraste gemessen: Text 13,6:1, leise 6,1:1,
+         Gold 5,4:1. Die App bleibt Granit. */
+      --bg:#F7F2E8; --flaeche:#FFF8F0; --text:#24262A; --leise:#575B61;
       --rand:#E6DACB;
-      --himmel:#FCF0E4;                 /* Himmel der Landschaft = Seitenfarbe — der Einstieg bleibt immer hell */
-      --schleier:252,240,228;           /* dieselbe Creme als RGB für die hellen Schichten über dem Bild */
+      --himmel:#F7F2E8;                 /* Himmel der Landschaft = Seitenfarbe — der Einstieg bleibt immer hell */
+      --schleier:247,242,232;           /* dieselbe Farbe als RGB für die hellen Schichten über dem Bild */
       --gehaeuse:#1B1A18; --gehaeuse-rand:#3A3936; --insel:#0E0E0D; --schirm:#22211F;
       --radius-m:12px;
       --abstand-m:32px; --abstand-l:96px;  /* 96 = 64 × 1.5, Kapitelstufe der Startseite (§7a B) */
 ${KAPITEL.map((k, i) => `      --k${i}:${k.farbe};`).join('\n')}
       /* Plakette (a11y-Reste 16.11.2026): die Plakette bleibt creme, also auch im Dunkeln die hellen Kapitelfarben —
-         die dunklen lagen bei 1,73–3,24:1. Gold und Gesundheit dunkler, damit alle ≥ 3:1 auf #FCF0E4 (Polygrafin). */
+         die dunklen lagen bei 1,73–3,24:1. Gold und Gesundheit dunkler, damit alle ≥ 3:1 auf #F7F2E8 (Polygrafin). */
 ${KAPITEL.map((k, i) => `      --p${i}:${k.plakette || k.farbe};`).join('\n')}
       --pinsel:${PINSEL};
       --sand:#C4A06A; --auf-sand:#2A2620; --sand-tief:#7A5F30; --radius-knopf:10px;
@@ -339,7 +340,7 @@ ${SITUATIONEN.map((_, i) => `    #l${i + 1}:checked ~ .tafeln .t${i + 1}{ displa
     .reise-luft{ position:absolute; inset:0; z-index:3; pointer-events:none; overflow:hidden }
     .reise-luft > div{ position:absolute; inset:0; opacity:0 }
     .reise-luft i{ position:absolute; top:-4%; left:var(--x); width:var(--g); height:var(--g); border-radius:50%; background:currentColor; opacity:var(--o) }
-    .reise-luft .gold{ color:#E3CB8E } .reise-luft .hell{ color:#FCF0E4 } .reise-luft .schnee{ color:#FBFBFA }
+    .reise-luft .gold{ color:#E3CB8E } .reise-luft .hell{ color:#F7F2E8 } .reise-luft .schnee{ color:#FBFBFA }
     .js .reise-buehne:is([data-hier="0"], [data-hier="1"], [data-hier="2"]) .gold,
     .js .reise-buehne:is([data-hier="3"], [data-hier="4"], [data-hier="5"]) .hell,
     .js .reise-buehne[data-hier="6"] .schnee{ opacity:1 }
@@ -407,14 +408,14 @@ ${KAPITEL.map((_, i) => `    .reise-buehne[data-hier="${i}"]{ --ton:color-mix(in
     .reise-stock .holz{ fill:#C9B48E } .reise-stock .schatten{ fill:#A8936E }
     .reise-stock .riemen{ fill:#486054 } .reise-stock .spitze{ fill:#546C60 }
     .nagel{ transform-box:fill-box; transform-origin:50% 50% }
-    .nagel .schild > *{ fill:#FCF0E4; stroke:inherit; stroke-width:3 }
+    .nagel .schild > *{ fill:#F7F2E8; stroke:inherit; stroke-width:3 }
     /* Auf jedem Stocknagel das Kapitel-Zeichen der App in der Kapitelfarbe, auf heller Plakette mit farbigem Rand
        (wie ein emailliertes Stockschild). Weiss auf Farbe ginge nicht: der Fünfliber hat weisse Details. */
     .js .nagel{ opacity:0 } .js .nagel.dran{ opacity:1 }
     /* A · Motion 11.11.2026 («Stardust»): setzt sich ein Aufkleber, rieseln ein paar Sandkörner von ihm ab und ein
        Lichtring in Creme scheint kurz auf (Vorbild Fuji: der Stempel leuchtet, ohne zu wachsen). Ruhend unsichtbar. */
-    .nagel .schein{ fill:none; stroke:#FCF0E4; stroke-width:2.5; opacity:0 }
-    .nagel .staub circle{ fill:#FCF0E4; opacity:0; transform-box:fill-box }
+    .nagel .schein{ fill:none; stroke:#F7F2E8; stroke-width:2.5; opacity:0 }
+    .nagel .staub circle{ fill:#F7F2E8; opacity:0; transform-box:fill-box }
     /* C · Motion 11.11.2026: der Titel jeder Kehre setzt sich Buchstabe für Buchstabe. Das Skript teilt ihn nur ohne
        «weniger Bewegung» auf; vorgelesen wird der ganze Titel (unsichtbare Kopie), die Buchstaben sind aria-hidden. */
     .reise-text h3 .wort{ display:inline-block; white-space:nowrap }
@@ -437,8 +438,8 @@ ${KAPITEL.map((_, i) => `    .reise-buehne[data-hier="${i}"]{ --ton:color-mix(in
        Die gemalten Kehren und die wirklichen finden so zusammen. Erst danach geht es ins Papier der Seite. */
     /* Seit 10.11. abends vier Höhenlinien-Bilder: C (Blick, Salbei) + A (Karte, Salbei) nach Kehre 7, D (Blick, Papier)
        vor «App holen», B (Karte, Papier) vor dem Fuss. Der Ausklang verläuft darum ins Creme des Himmels von C. */
-    .reise-ausklang{ height:45vh; background:linear-gradient(rgba(252,240,228,0), #FCF0E4 85%) }
-    .pass-blick{ background:#FCF0E4 }
+    .reise-ausklang{ height:45vh; background:linear-gradient(rgba(247,242,232,0), #F7F2E8 85%) }
+    .pass-blick{ background:#F7F2E8 }
     .pass-blick img, .pass-band img{ display:block; width:100%; height:auto }
     .pass-band{ position:relative; margin:64px 0 }
     .pass-band .quelle{ font-size:13px; color:var(--leise); padding-top:8px }
@@ -585,8 +586,8 @@ ${KAPITEL.map((_, i) => `    .reise-buehne[data-hier="${i}"]{ --ton:color-mix(in
        darunter nur die gewählte Tafel. Ohne Skript. Hell fest (Creme), darum Schrift fest dunkel, auch im dunklen Modus.
        D: heller Blick (Papier), Wahl mit Kapitel-Zeichen. E: Karte von oben (Salbei), Wahl ohne Zeichen (eigene Icon-Frage). */
     .js .reise-ablauf .nach-reise{ pointer-events:auto }
-    .nach-reise{ background:#FCF0E4 } .nach-reise > section{ padding:64px 0 0 }   /* deckend: sonst schimmert die Bühne durch */
-    .bildwahl{ color:#24262A; --bg:#FCF0E4; --flaeche:#FFF8F0; --text:#24262A; --leise:#575B61; --sand-tief:#7A5F30 }
+    .nach-reise{ background:#F7F2E8 } .nach-reise > section{ padding:64px 0 0 }   /* deckend: sonst schimmert die Bühne durch */
+    .bildwahl{ color:#24262A; --bg:#F7F2E8; --flaeche:#FFF8F0; --text:#24262A; --leise:#575B61; --sand-tief:#7A5F30 }
     .bildwahl fieldset{ border:0; min-width:0; margin:0 auto }
     /* Die unsichtbaren Auswahlfelder liegen in der Bildmitte: oben im Abschnitt zog der Fokus die Seite beim Tippen
        um rund 70 px hoch (im Browser gemessen). */
@@ -621,7 +622,7 @@ ${KAPITEL.map((_, i) => `    .reise-buehne[data-hier="${i}"]{ --ton:color-mix(in
     .bildwahl-salbei .bildwahl-ebene .zeichen{ color:inherit }
     .bildwahl-salbei .bildwahl-ebene .zeichen svg{ fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round }
     .bildwahl-punkt{ position:absolute; left:var(--x); top:var(--y); width:12px; height:12px; margin:-6px 0 0 -6px; border-radius:50%;
-      background:#55685A; box-shadow:0 0 0 2px #FCF0E4 }
+      background:#55685A; box-shadow:0 0 0 2px #F7F2E8 }
     /* D · Die Berichte eines Themas ploppen im Bild auf: Karte oben rechts über den Bergkämmen (Papier, Ecke 16, Haarlinie).
        Über dem Thema selbst deckte sie den Titel zu (im Browser gesehen); welches Thema offen ist, zeigen Knopf und Sandring. */
     .bildwahl-pop{ display:none; position:absolute; z-index:2; right:0; top:4%;
@@ -640,12 +641,12 @@ ${KAPITEL.map((_, i) => `    .reise-buehne[data-hier="${i}"]{ --ton:color-mix(in
 ${[1, 2, 3, 4, 5].map((i) => `    #n${i}:checked ~ .bildwahl-blick .bildwahl-pop.t${i}{ display:block }
     #n${i}:checked ~ .bildwahl-blick [for=n${i}]{ background:var(--sand); border-color:var(--sand); color:var(--auf-sand) }
     #n${i}:checked ~ .bildwahl-blick [for=n${i}] .zeichen{ color:var(--auf-sand) }
-    #n${i}:checked ~ .bildwahl-blick .p${i}{ box-shadow:0 0 0 2px #FCF0E4, 0 0 0 5px var(--sand) }
+    #n${i}:checked ~ .bildwahl-blick .p${i}{ box-shadow:0 0 0 2px #F7F2E8, 0 0 0 5px var(--sand) }
     #n${i}:focus-visible ~ .bildwahl-blick [for=n${i}]{ outline:2px solid #7A5F30; outline-offset:3px }`).join('\n')}
 ${[1, 2, 3, 4, 5].map((i) => `    #v${i}:checked ~ .bildwahl-blick .bildwahl-tafel.t${i}{ display:block }
     #v${i}:checked ~ .bildwahl-blick [for=v${i}]{ background:var(--sand); border-color:var(--sand); color:var(--auf-sand) }
     #v${i}:checked ~ .bildwahl-blick [for=v${i}] .zeichen{ color:var(--auf-sand) }
-    #v${i}:checked ~ .bildwahl-blick .p${i}{ box-shadow:0 0 0 2px #FCF0E4, 0 0 0 5px var(--sand) }
+    #v${i}:checked ~ .bildwahl-blick .p${i}{ box-shadow:0 0 0 2px #F7F2E8, 0 0 0 5px var(--sand) }
     #v${i}:focus-visible ~ .bildwahl-blick [for=v${i}]{ outline:2px solid #7A5F30; outline-offset:3px }`).join('\n')}
 
     /* Bis 900 px stehen die Wahlen als Zeile unter dem Bild (wie «App holen» am Handy): im Bild berührten sie sich sonst.
@@ -997,7 +998,7 @@ export function vorstellungBauen() {
   <meta name="robots" content="index, follow">
   <meta name="author" content="Stebler Studios">
   <!-- Browserleiste je Farbschema (hell: Creme des Passbilds, §7e A; dunkel: Granit) -->
-  <meta name="theme-color" content="#FCF0E4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#F7F2E8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#22211F" media="(prefers-color-scheme: dark)">
   <title>${esc(VORSTELLUNG.titel)}</title>
   <meta name="description" content="${esc(VORSTELLUNG.beschreibung)}">
