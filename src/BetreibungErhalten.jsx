@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { AblaufStep, AblaufLink, EreignisFrist, AblaufFooter, ablaufStyles } from './AblaufSchale.jsx';
+import { AblaufStep, AblaufLink, EreignisFrist, AblaufFooter, ablaufStyles, ablaufTexte } from './AblaufSchale.jsx';
+import { Fristenweg, Beleg } from './components/AblaufBilder.jsx';
 import { plusTage } from './utils/fristen.js';
 
 // Betreibung erhalten — geführter Ablauf als ruhige Anti-Panik-Orientierung. Die
@@ -13,6 +14,7 @@ import { plusTage } from './utils/fristen.js';
 // seiten-buendeln.md Gruppe E). Schritte, Frist, Texte und Quellen unverändert.
 export const BetreibungTeil = ({ palette, t, onNavigate }) => {
   const s = ablaufStyles(palette);
+  const { absatz, warnung, mehr } = ablaufTexte(palette, t);
   // Zustelldatum hier gehalten, damit der Rechtsvorschlag-Brief dasselbe Datum übernimmt.
   const [zustelldatum, setZustelldatum] = useState('');
 
@@ -33,7 +35,10 @@ export const BetreibungTeil = ({ palette, t, onNavigate }) => {
 
     // Schritt 2 — Stimmt die Forderung? (zahlen/Raten vs. Rechtsvorschlag)
     React.createElement(AblaufStep, { palette, title: t('betreibung.step2Title') },
-      React.createElement('p', { style: s.stepText }, t('betreibung.step2Text')),
+      absatz('betreibung.bild.kern'),
+      React.createElement(Fristenweg, { palette, t, ns: 'betreibung' }),
+      warnung('betreibung.bild.fristAchtung'),
+      mehr('betreibung.step2Text'),
       onNavigate && React.createElement(AblaufLink, { palette, label: t('betreibung.step2Link'), onClick: () => onNavigate('schulden') }),
       // Rückweg zur Stufe davor (27.09.2026): wer erst eine Mahnung hat, ist hier zu früh.
       onNavigate && React.createElement(AblaufLink, { palette, label: t('betreibung.step2LinkMahnung'), onClick: () => onNavigate('mahnung') })
@@ -42,7 +47,9 @@ export const BetreibungTeil = ({ palette, t, onNavigate }) => {
     // Schritt 3 — Budget/Existenzminimum schützen + kostenlose Beratung + Brücke zum
     // andauernden Lebenszustand „Verschuldet oder in Betreibung" (sammelt die Tiefe)
     React.createElement(AblaufStep, { palette, title: t('betreibung.step3Title') },
-      React.createElement('p', { style: s.stepText }, t('betreibung.step3Text')),
+      React.createElement(Beleg, { palette, t, ns: 'betreibung', posten: [['lohn', 'offen'], ['erspartes', 'ja'], ['rente', 'nein'], ['sachen', 'nein']], neutral: true }),
+      absatz('betreibung.bild.beratung'),
+      mehr('betreibung.step3Text'),
       onNavigate && React.createElement(AblaufLink, { palette, label: t('betreibung.step3Link'), onClick: () => onNavigate('sync') }),
       onNavigate && React.createElement(AblaufLink, { palette, label: t('betreibung.step3LinkSituation'), onClick: () => onNavigate('situationen') })
     ),

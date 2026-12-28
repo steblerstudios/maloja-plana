@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { AblaufStep, AblaufLink, AblaufFooter, ablaufStyles } from './AblaufSchale.jsx';
+import { AblaufStep, AblaufLink, AblaufFooter, ablaufStyles, ablaufTexte } from './AblaufSchale.jsx';
+import { Fristenweg, Beleg, Dauerbalken } from './components/AblaufBilder.jsx';
 import { leseBetrag } from './briefGenerator.js';
 import { verzugszins, zinsEingabeStatus, SATZ_GESETZ } from './utils/verzugszins.js';
 import { zahl } from './utils/geld.js';
@@ -50,27 +51,35 @@ const ZinsRechner = ({ palette, t }) => {
 // seiten-buendeln.md Gruppe E). Schritte, Texte und Quellen unverändert.
 export const MahnungTeil = ({ palette, t, onNavigate }) => {
   const s = ablaufStyles(palette);
+  // Probe «Bildsprache» (28.12.2026): Bild statt Absatz, der volle Wortlaut unverändert unter «Mehr dazu».
+  // Was Geld oder Rechte kostet, steht sichtbar im Bild oder in der Warnung daneben (Wächter: wenigerText.test.js,
+  // GEDECKT). Verweise im Satz → §-Marke, wie bei «Die Miete steigt».
+  const { absatz, warnung, mehr } = ablaufTexte(palette, t);
   const brief = (template) => () => onNavigate('briefe', undefined, { template });
   return React.createElement(React.Fragment, null,
     // Schritt 1 — Einordnen: Verzug ja, Betreibung nein (OR 102, SchKG 38 Abs. 2)
     React.createElement(AblaufStep, { palette, title: t('mahnung.step1Title') },
-      React.createElement('p', { style: s.stepText }, t('mahnung.step1Text')),
+      absatz('mahnung.step1Text'),
       onNavigate && React.createElement(AblaufLink, { palette, label: t('mahnung.step1LinkBetreibung'), onClick: () => onNavigate('betreibung') })
     ),
 
     // Schritt 2 — Stimmt die Forderung? Inkl. Verjährung und die Falle «Anzahlung = Anerkennung»
     React.createElement(AblaufStep, { palette, title: t('mahnung.step2Title') },
       React.createElement('p', { style: s.stepText }, t('mahnung.step2Text')),
-      React.createElement('p', { style: { ...s.stepText, marginTop: '8px' } }, t('mahnung.step2Verjaehrung')),
+      React.createElement(Dauerbalken, { palette, t, ns: 'mahnung', dauern: [5, 10, 20] }),
+      warnung('mahnung.bild.dauerAchtung'),
+      mehr('mahnung.step2Verjaehrung'),
       onNavigate && React.createElement(AblaufLink, { palette, label: t('briefe.ablaufLink.claimDispute'), onClick: brief('claimDispute') })
     ),
 
     // Schritt 3 — Was dazukommen darf (Verzugszins 5 %, kein Zinseszins, Gebühren nur mit Grundlage)
     React.createElement(AblaufStep, { palette, title: t('mahnung.step3Title') },
-      React.createElement('p', { style: s.stepText }, t('mahnung.step3Text')),
+      React.createElement(Beleg, { palette, t, ns: 'mahnung', posten: [['forderung', 'ja'], ['zins', 'ja'], ['gebuehr', 'nein']] }),
+      warnung('mahnung.bild.belegAchtung'),
+      mehr('mahnung.step3Text'),
       // Inkassobüro statt Gläubiger: Vollmacht verlangen, nur Forderung + Zins + Betreibungskosten
       // (schuldeninfo.ch «Inkassobüros» 04.2024; SchKG Art. 27 Abs. 2, Fassung 1.1.2018)
-      React.createElement('p', { style: { ...s.stepText, marginTop: '8px' } }, t('mahnung.step3Inkasso')),
+      absatz('mahnung.step3Inkasso'),
       React.createElement(ZinsRechner, { palette, t }),
       onNavigate && React.createElement(AblaufLink, { palette, label: t('mahnung.step3LinkSchulden'), onClick: () => onNavigate('schulden') })
     ),
@@ -78,14 +87,16 @@ export const MahnungTeil = ({ palette, t, onNavigate }) => {
     // Schritt 4 — Sonderfälle mit festen Regeln: Miete (OR 257d, Kündigungsandrohung),
     // Krankenkasse (KVG 64a, KVV 105a/105b) + IPV, direkte Bundessteuer (DBG 163–167)
     React.createElement(AblaufStep, { palette, title: t('mahnung.step4Title') },
-      React.createElement('p', { style: s.stepText }, t('mahnung.step4Miete')),
+      React.createElement(Fristenweg, { palette, t, ns: 'mahnung' }),
+      warnung('mahnung.bild.fristAchtung'),
+      mehr('mahnung.step4Miete'),
       onNavigate && React.createElement(AblaufLink, { palette, label: t('mahnung.step4LinkWohnung'), onClick: () => onNavigate('wohnunggekuendigt') }),
-      React.createElement('p', { style: { ...s.stepText, marginTop: '8px' } }, t('mahnung.step4Kk')),
+      absatz('mahnung.step4Kk'),
       onNavigate && React.createElement(AblaufLink, { palette, label: t('mahnung.step4LinkIpv'), onClick: () => onNavigate('premium') }),
       // Bussen und Geldstrafen (27.09.2026): StGB 35, 36, 79a, 106.
-      React.createElement('p', { style: { ...s.stepText, marginTop: '8px' } }, t('mahnung.step4Bussen')),
+      absatz('mahnung.step4Bussen'),
       // Steuern (27.09.2026): DBG 163/164/166/167 — Erlass nur VOR dem Zahlungsbefehl (167 Abs. 4).
-      React.createElement('p', { style: { ...s.stepText, marginTop: '8px' } }, t('mahnung.step4Steuer')),
+      absatz('mahnung.step4Steuer'),
       onNavigate && React.createElement(AblaufLink, { palette, label: t('mahnung.step4LinkSteuer'), onClick: () => onNavigate('tax') })
     ),
 

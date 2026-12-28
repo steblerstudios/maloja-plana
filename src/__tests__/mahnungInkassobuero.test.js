@@ -48,6 +48,7 @@ describe('Mahnung Schritt 3 — Inkassobüro', () => {
 
   it('der Ablauf zeigt den Absatz unter Schritt 3', () => {
     const src = readFileSync(join(here, '..', 'MahnungErhalten.jsx'), 'utf8');
-    expect(src).toContain("t('mahnung.step3Inkasso')");
+    // seit 28.12.2026 über absatz(…) (RechtsText, §-Marke): sichtbar, nicht hinter «Mehr dazu»
+    expect(src).toContain("absatz('mahnung.step3Inkasso')");
   });
 });

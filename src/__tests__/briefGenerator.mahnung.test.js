@@ -228,7 +228,7 @@ describe('Ablauf «Mahnung erhalten»', () => {
     expect(html).toContain('Art. 79a Abs. 2'); // nach der Umwandlung keine gemeinnützige Arbeit mehr
   });
   it('Verlustschein: zinsfrei (SchKG 149 Abs. 4)', () => {
-    expect(html).toContain('Zinsen sind darauf keine geschuldet (Art. 149 Abs. 4)');
+    expect(html).toContain('Zinsen sind darauf keine geschuldet');
   });
   it('Bestreitungsbrief «nur Gebühren»: eigener Satz, kein Widerspruch zur ganzen Forderung', () => {
     // Auch wenn noch «ganz»/«teil» aus einer früheren Wahl übrig ist: bei «nur Gebühren» zählt es nicht.

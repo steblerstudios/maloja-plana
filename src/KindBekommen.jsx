@@ -1,5 +1,6 @@
 import React from 'react';
-import { AblaufContainer, AblaufStep, AblaufLink, EreignisFrist, AblaufFooter, ablaufStyles } from './AblaufSchale.jsx';
+import { AblaufContainer, AblaufStep, AblaufLink, EreignisFrist, AblaufFooter, ablaufStyles, ablaufTexte } from './AblaufSchale.jsx';
+import { Dauerbalken } from './components/AblaufBilder.jsx';
 import { plusMonate } from './utils/fristen.js';
 import { VerstehenImWerkzeug } from './components/ErklaerseiteLink.jsx';
 
@@ -12,6 +13,7 @@ import { VerstehenImWerkzeug } from './components/ErklaerseiteLink.jsx';
 // Karten des Kantonsatlas an den Schritten 3 und 4 (14.11.2026): Kinderzulage, Abzug für Kinderbetreuung.
 export const KindBekommen = ({ palette, t, onNavigate, kanton }) => {
   const s = ablaufStyles(palette);
+  const { warnung, mehr } = ablaufTexte(palette, t);
 
   return React.createElement(AblaufContainer, {
     palette, t, onNavigate, ablauf: 'kind', icon: 'ereignisGeburt',
@@ -36,7 +38,9 @@ export const KindBekommen = ({ palette, t, onNavigate, kanton }) => {
       React.createElement(VerstehenImWerkzeug, { palette, t, karte: 'kinderzulage', kanton })
     ),
     React.createElement(AblaufStep, { palette, title: t('kind.step4Title') },
-      React.createElement('p', { style: s.stepText }, t('kind.step4Text')),
+      React.createElement(Dauerbalken, { palette, t, ns: 'kind', dauern: [14, 2] }),
+      warnung('kind.bild.dauerAchtung'),
+      mehr('kind.step4Text'),
       React.createElement(VerstehenImWerkzeug, { palette, t, karte: 'kita', kanton }),
       onNavigate && React.createElement(AblaufLink, { palette, label: t('kind.step4Link'), onClick: () => onNavigate('eo') })
     ),

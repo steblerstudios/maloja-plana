@@ -616,6 +616,29 @@ werden. Stand 11.11.:
 - 1 Zuhause zeigt ein anderes Bild als die Kachel: Bereit (B-F1).
 - ~~9~~ 6 Instrumente haben kein Zuhause (Arbeit seit 11.11. gross im Kapitel).
 
+### 7g. Bilder in den Abläufen — Beleg, Dauerbalken, Fristenweg *(28.12.2026)*
+
+Stebler Studios 28.12.2026: «Ja, B und C als Muster», nach dem Ansehen «Stil passt». Das sind keine Instrumente
+(§7f): Sie zeigen keinen eigenen Stand, sondern ersetzen in einem Ablauf einen langen Absatz.
+Bauteil: `src/components/AblaufBilder.jsx`, Texte je Ablauf unter `<ns>.bild`.
+
+| Frage im Absatz | Muster | Gestalt |
+|---|---|---|
+| Was gilt, was nicht? Was kostet es? | **Beleg** | Zeilen mit gestrichelter Trennlinie. Haken = ja, Strich im gestrichelten Kreis = nein, Welle = kommt darauf an. Das Wort steht immer daneben. Preisliste ohne Zeichen |
+| Wie lange, im Vergleich? | **Dauerbalken** | Balken im wahren Verhältnis zur längsten Dauer, Zahl rechts. Nur zum Vergleichen; eine einzelne laufende Dauer bleibt «Weg mit Marke» (§7f) |
+| Welche Frist folgt auf welche? | **Fristenweg** | Senkrecht, Blau wie beim Kalenderblatt, das Ende ist ein Viereck. **Nur ab zwei Fristen hintereinander**; eine einzelne Frist bekommt das Kalenderblatt |
+
+1. **Ein Bild nur, wo der Inhalt dazu passt.** Sonst bleibt der Absatz. Kein Bild als Schmuck.
+2. **Reihenfolge:** Bild → Warnsatz → «Mehr dazu» mit dem vollen, unveränderten Wortlaut.
+3. **Was Geld oder Rechte kostet, bleibt sichtbar**, im Bild oder im Warnsatz. Wächter: `wenigerText.test.js` (`GEDECKT`).
+4. **Haken ohne Grün** (`neutral`), wo «ja» für die Person nichts Gutes heisst, etwa bei der Pfändung.
+5. **Bewegung einmal** beim Erscheinen, dann still. Bei «weniger Bewegung» steht das Bild sofort da.
+6. **Kurz ist nicht genau.** Jeder Bildtext geht vor dem Merge durch die Fachprüfung am Gesetz: Beim ersten Durchgang
+   stimmten alle Zahlen, aber mehrere Verkürzungen führten in die Irre. Wird ein Bild dadurch länger als der Absatz, darf es das.
+7. **Gleiche Zahlen in allen Sprachen.** Wächter: `ablaufBilder.test.js`.
+
+Stand 28.12.2026 (Entwurf, nicht gemergt): 15 Bilder in 9 Abläufen. Vorerst keine neuen.
+
 ## 8. Calm-UX-Prinzipien
 
 - **Entschlacken via Disclosure/Dropdown — nie löschen.** Die Bergketten-Landkarte ist Identität;

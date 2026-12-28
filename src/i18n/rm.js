@@ -369,6 +369,27 @@ export default {
   },
   // TODO(rm): provisorischer DE-Fallback für unfallKrankheit — sauberes Romanisch nachziehen.
   unfallKrankheit: {
+    // Bilder im Ablauf (Bildsprache, 28.12.2026, components/AblaufBilder.jsx).
+    // TODO(rm): Deutsch wie der Nachbartext, Übersetzung und Gegenlese offen (Bildsprache, 28.12.2026)
+    bild: {
+      belegTitel: 'Zahlt die Unfallversicherung?',
+      arbeit: 'Unfall bei der Arbeit',
+      arbeitWert: 'ja',
+      arbeitText: 'Für alle Angestellten.',
+      ab8: 'In der Freizeit, ab 8 Stunden pro Woche',
+      ab8Wert: 'ja',
+      ab8Text: 'Bei derselben Arbeitgeberin oder demselben Arbeitgeber.',
+      unter8: 'In der Freizeit, unter 8 Stunden pro Woche',
+      unter8Wert: 'nein',
+      unter8Text: 'Die Krankenkasse zahlt die Behandlung, nicht den Lohnausfall. Der Arbeitsweg zählt aber als Berufsunfall.',
+      ohne: 'Selbständig oder nicht erwerbstätig',
+      ohneWert: 'in der Regel nein',
+      ohneText: 'Die Krankenkasse zahlt die Behandlung, nicht den Lohnausfall.',
+      alv: 'Arbeitslos mit Anspruch auf Taggeld',
+      alvWert: 'ja',
+      alvText: 'Über die Suva, bis zum 31. Tag nach dem letzten Anspruch oder Bezug. Endet der Anspruch, sofort die Krankenkasse informieren.',
+      belegAchtung: 'Den Unfall sofort melden: Angestellte bei der Arbeitgeberin oder beim Arbeitgeber, Arbeitslose bei der Arbeitslosenversicherung oder der Suva. Zahlt die Unfallversicherung nicht, den Unfall der Krankenkasse melden, auch wenn die Unfalldeckung dort ausgeschlossen war.',
+    },
     quelle: 'Quellen: [[UVG Art. 45|https://www.fedlex.admin.ch/eli/cc/1982/1676_1676_1676/de#art_45]], [[KVG Art. 8|https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de#art_8]] (geprüft im September 2026).',
     title: 'Unfall oder Krankheit — was tun?',
     intro: 'Wenn etwas passiert, zählt zuerst die Hilfe — dann die Administration. Hier der Überblick: Notfall, wer zahlt, Arbeitsunfähigkeit, Belege.',
@@ -395,7 +416,7 @@ export default {
     step3Title: { sie: '3 · Wenn Sie nicht arbeiten können', du: '3 · Wenn du nicht arbeiten kannst' },
     // TODO(rm): DE-Fallback — Sie-Fassung aus de übernommen (K124, 24.09.2026)
     // TODO(rm): provisorisch — deutscher Rückfall nach Fachkorrektur, rm-Fassung fehlt (24.09.2026)
-    step3Text: { sie: 'Informieren Sie Ihre Arbeitgeberin oder Ihren Arbeitgeber und holen Sie ein Arztzeugnis — ab wann es nötig ist, regeln Arbeitsvertrag, Personalreglement oder GAV. Den Lohnausfall federt die Lohnfortzahlung oder ein Krankentaggeld (KTG) ab — bei einem Unfall die Unfallversicherung.', du: 'Informiere deine Arbeitgeberin oder deinen Arbeitgeber und hol ein Arztzeugnis — ab wann es nötig ist, regeln Arbeitsvertrag, Personalreglement oder GAV. Den Lohnausfall federt die Lohnfortzahlung oder ein Krankentaggeld (KTG) ab — bei einem Unfall die Unfallversicherung.' },
+    step3Text: { sie: 'Informieren Sie Ihre Arbeitgeberin oder Ihren Arbeitgeber und holen Sie ein Arztzeugnis — ab wann es nötig ist, regeln Arbeitsvertrag, Personalreglement oder GAV. Den Lohnausfall federt die Lohnfortzahlung oder ein Krankentaggeld (KTG) ab — bei einem Unfall die Unfallversicherung, wenn sie zuständig ist.', du: 'Informiere deine Arbeitgeberin oder deinen Arbeitgeber und hol ein Arztzeugnis — ab wann es nötig ist, regeln Arbeitsvertrag, Personalreglement oder GAV. Den Lohnausfall federt die Lohnfortzahlung oder ein Krankentaggeld (KTG) ab — bei einem Unfall die Unfallversicherung, wenn sie zuständig ist.' },
     step3Link: 'Versicherungen ansehen',
     step3LinkIv: 'Dauert es länger: Krankheit & IV',
     step4Title: '4 · Belege sammeln & ablegen',
@@ -649,6 +670,24 @@ export default {
     linkAhv: 'Fegl d’infurmaziun 3.01 «Altersrenten und Hilflosenentschädigungen der AHV» (tudestg)',
   },
   iv: {
+    // Bilder im Ablauf (Bildsprache, 28.12.2026, components/AblaufBilder.jsx).
+    // TODO(rm): Deutsch wie der Nachbartext, Übersetzung und Gegenlese offen (Bildsprache, 28.12.2026)
+    bild: {
+      fristTitel: 'Nicht einverstanden: der Weg',
+      halt1: 'Der Vorbescheid kommt an',
+      halt1Text: 'Er zeigt, wie die IV entscheiden will.',
+      strecke1: '30 Tage',
+      halt2: 'Letzter Tag für Einwände',
+      halt2Text: 'Bei der IV.',
+      strecke2: 'danach entscheidet die IV, auch ohne Einwände',
+      halt3: 'Der Entscheid (Verfügung) kommt an',
+      halt3Text: 'Eine Einsprache bei der IV gibt es nicht.',
+      strecke3: '30 Tage',
+      halt4: 'Letzter Tag für die Beschwerde',
+      halt4Text: 'Direkt beim kantonalen Versicherungsgericht.',
+      fristAchtung: 'Ohne Beschwerde innert 30 Tagen gilt der Entscheid.',
+      kosten: 'Das Gericht legt Kosten von 200 bis 1000 Franken fest. Bei knappen Mitteln ist ein unentgeltlicher Rechtsbeistand möglich. Eine Beratungsstelle hilft beim Schreiben.',
+    },
     // TODO(rm): provisorisch — deutscher Rückfall, Marke nachgetragen (26.10.2026)
     quelle: 'Quellen: [[IVG Art. 28|https://www.fedlex.admin.ch/eli/cc/1959/827_857_845/de#art_28]], [[IVG Art. 29|https://www.fedlex.admin.ch/eli/cc/1959/827_857_845/de#art_29]], [[OR Art. 324a|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_324_a]], [[IVG Art. 42|https://www.fedlex.admin.ch/eli/cc/1959/827_857_845/de#art_42]], [[IVG Art. 48|https://www.fedlex.admin.ch/eli/cc/1959/827_857_845/de#art_48]], [[IVG Art. 42ter|https://www.fedlex.admin.ch/eli/cc/1959/827_857_845/de#art_42_ter]], [[IVG Art. 57a|https://www.fedlex.admin.ch/eli/cc/1959/827_857_845/de#art_57_a]], [[IVG Art. 69|https://www.fedlex.admin.ch/eli/cc/1959/827_857_845/de#art_69]] (geprüft im September 2026 · Art. 42ter geprüft im Oktober 2026).',
     title: 'Malsogna & AI',
@@ -790,6 +829,16 @@ export default {
     footerNote: 'In contract da maridaglia (regim dals bains) è facultativ, ma po esser sensà — surtut cun proprietad u independenza. Quai è orientaziun, betg cussegl giuridic.',
   },
   kind: {
+    // Bilder im Ablauf (Bildsprache, 28.12.2026, components/AblaufBilder.jsx).
+    // TODO(rm): Deutsch wie der Nachbartext, Übersetzung und Gegenlese offen (Bildsprache, 28.12.2026)
+    bild: {
+      dauerTitel: 'Zeit mit Erwerbsersatz nach der Geburt',
+      dauer14: 'Mutter',
+      dauer2: 'Anderer Elternteil',
+      dauerEinheit: '{n} Wochen',
+      dauerNotiz: 'Über die EO. Für beide gelten Bedingungen zu AHV-Versicherung und Erwerb. Auch bei Arbeitslosigkeit ist ein Anspruch möglich.',
+      dauerAchtung: 'Die 2 Wochen innert sechs Monaten nach der Geburt beziehen, sonst verfallen sie. Nötig ist, dass man rechtlich Elternteil ist: Unverheiratete Väter müssen das Kind anerkennen.',
+    },
     // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
     fristVorbei: 'Die drei Monate sind am {date} abgelaufen. Das Kind trotzdem sofort anmelden: Die Deckung beginnt dann mit der Anmeldung, und die Kasse kann einen Prämienzuschlag verlangen (KVG Art. 5).',
     // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
@@ -893,6 +942,23 @@ export default {
   },
   // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
   wohnungGekuendigt: {
+    // Bilder im Ablauf (Bildsprache, 28.12.2026, components/AblaufBilder.jsx).
+    // TODO(rm): Deutsch wie der Nachbartext, Übersetzung und Gegenlese offen (Bildsprache, 28.12.2026)
+    bild: {
+      fristTitel: 'Kündigung anfechten: der Weg',
+      halt1: 'Die Kündigung kommt an',
+      halt1Text: 'Ab jetzt läuft die erste Frist.',
+      strecke1: '30 Tage',
+      halt2: 'Letzter Tag für das Gesuch',
+      halt2Text: 'Bei der Schlichtungsbehörde: anfechten, mehr Zeit verlangen oder beides.',
+      strecke2: 'Verhandlung',
+      halt3: 'Ohne Einigung: die Klagebewilligung',
+      halt3Text: 'Macht die Behörde einen Entscheidvorschlag, gilt er, wenn ihn niemand innert 20 Tagen ablehnt. Wer ablehnt, muss auch klagen.',
+      strecke3: '30 Tage',
+      halt4: 'Letzter Tag für die Klage',
+      halt4Text: 'Beim Gericht.',
+      fristAchtung: 'Mit dem Gesuch allein ist die Sache nicht erledigt: Ohne Klage innert 30 Tagen nach der Klagebewilligung ist die Anfechtung oder die Erstreckung in der Regel verloren. Zur Verhandlung unbedingt erscheinen, sonst ist die Frist zum Anfechten in der Regel vorbei.',
+    },
     title: 'Wohnung gekündigt — was tun?',
     // TODO(rm): provisorisch — deutscher Rückfall auf aktuellen de-Stand gezogen (vorher veraltet, 16.11.2026)
     intro: { sie: "Eine Kündigung ist zuerst ein Brief mit klaren Regeln — und Sie haben Rechte und Zeit. Zuerst zählt die 30-Tage-Frist ab Empfang. Hier der ruhige Überblick.", du: "Eine Kündigung ist zuerst ein Brief mit klaren Regeln — und du hast Rechte und Zeit. Zuerst zählt die 30-Tage-Frist ab Empfang. Hier der ruhige Überblick." },
@@ -950,6 +1016,52 @@ export default {
   },
   // TODO(rm): provisorisch — deutscher Rückfall (neue Seite 21.11.2026), Gegenlese offen
   mieteSteigt: {
+    // Bilder im Ablauf (Bildsprache, 28.12.2026, components/AblaufBilder.jsx).
+    // TODO(rm): Deutsch, Übersetzung und Gegenlese offen (Bildsprache, 28.12.2026)
+    bild: {
+      belegTitel: 'Ist die Erhöhung nichtig?',
+      formular: 'Kein amtliches Formular',
+      formularWert: 'ja',
+      formularText: 'Es muss vom Kanton genehmigt sein.',
+      grund: 'Keine Begründung',
+      grundWert: 'ja',
+      grundText: 'Sie steht auf dem Formular oder im Begleitschreiben, auf das es hinweist.',
+      drohung: 'Mit einer Kündigung verbunden',
+      drohungWert: 'ja',
+      drohungText: 'Auch wenn sie nur angedroht ist.',
+      spaet: 'Zu spät mitgeteilt',
+      spaetWert: 'nein',
+      spaetText: 'Also weniger als zehn Tage vor Beginn der Kündigungsfrist. Sie gilt dann erst auf den nächsten zulässigen Kündigungstermin.',
+      belegNotiz: 'Bei einer Staffelmiete genügt die schriftliche Mitteilung ohne Formular.',
+      grenzeTitel: 'Ist der Grund erlaubt?',
+      ortsueblich: 'Übliche Miete am Ort oder im Quartier',
+      ortsueblichWert: 'in der Regel ja',
+      ortsueblichText: 'Die neue Miete liegt in diesem Rahmen.',
+      kosten: 'Höhere Kosten oder Mehrleistungen',
+      kostenWert: 'in der Regel ja',
+      kostenText: 'Die Erhöhung muss sich damit begründen lassen.',
+      zins: 'Höherer Referenzzinssatz',
+      zinsWert: 'höchstens 3 %',
+      zinsText: 'In der Regel, je Viertelprozentpunkt, solange der Satz unter 5 Prozent liegt.',
+      teuerung: 'Teuerung',
+      teuerungWert: 'höchstens 40 % davon',
+      teuerungText: 'Gemessen am Landesindex der Konsumentenpreise. Nicht bei einer Indexmiete.',
+      ertrag: 'Übersetzter Ertrag',
+      ertragWert: 'nein',
+      ertragText: 'Auch nicht bei einem offensichtlich übersetzten Kaufpreis.',
+      grenzeNotiz: 'Im Streitfall prüft das die Schlichtungsbehörde, allenfalls das Gericht.',
+      kern: 'Sinken die Kosten wesentlich, etwa der Referenzzinssatz, lässt sich eine Senkung auf den nächstmöglichen Kündigungstermin verlangen. Nicht bei einer Staffelmiete. Bei einer Indexmiete zählt nur der Index.',
+      fristTitel: 'Senkung verlangen: der Weg',
+      halt1: 'Das Begehren kommt an',
+      halt1Text: 'Schriftlich, bei der Vermieterschaft.',
+      strecke1: '30 Tage',
+      halt2: 'Letzter Tag für ihre Antwort',
+      halt2Text: 'Kommt keine, laufen die nächsten 30 Tage trotzdem.',
+      strecke2: '30 Tage',
+      halt3: 'Letzter Tag für das Gesuch',
+      halt3Text: 'Bei der Schlichtungsbehörde.',
+      fristAchtung: 'Kommt früher ein Nein oder nur eine teilweise Senkung, laufen die 30 Tage schon ab Empfang der Antwort. Nach einer Klagebewilligung bleiben 30 Tage für das Gericht.',
+    },
     title: 'Die Miete steigt — was tun?',
     intro: { sie: 'Eine Mietzinserhöhung muss klare Regeln einhalten — und Sie können sie prüfen lassen; das Schlichtungsverfahren kostet keine Gerichtskosten. Zuerst zählt die 30-Tage-Frist ab Empfang. Dazu: was gilt, wenn der Referenzzinssatz sinkt, und wie Sie die Nebenkostenabrechnung prüfen.', du: 'Eine Mietzinserhöhung muss klare Regeln einhalten — und du kannst sie prüfen lassen; das Schlichtungsverfahren kostet keine Gerichtskosten. Zuerst zählt die 30-Tage-Frist ab Empfang. Dazu: was gilt, wenn der Referenzzinssatz sinkt, und wie du die Nebenkostenabrechnung prüfst.' },
     step1Title: '1 · Die Frist: 30 Tage ab Empfang',
@@ -1195,6 +1307,27 @@ export default {
   },
   // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
   zusammenziehen: {
+    // Bilder im Ablauf (Bildsprache, 28.12.2026, components/AblaufBilder.jsx).
+    // TODO(rm): Deutsch wie der Nachbartext, Übersetzung und Gegenlese offen (Bildsprache, 28.12.2026)
+    bild: {
+      belegTitel: 'Ohne Trauschein: Was gilt im Todesfall?',
+      erbe: 'Gesetzliches Erbe',
+      erbeWert: 'nein',
+      erbeText: 'Nur mit Testament oder Erbvertrag. Pflichtteile beachten.',
+      witwen: 'Witwen- oder Witwerrente der AHV',
+      witwenWert: 'nein',
+      witwenText: 'Nur nach Ehe oder eingetragener Partnerschaft.',
+      pk: 'Leistung der Pensionskasse',
+      pkWert: 'je nach Kasse',
+      pkText: 'Das Reglement entscheidet. Jetzt nachfragen, ob es eine Meldung zu Lebzeiten braucht.',
+      s3a: 'Säule 3a',
+      s3aWert: 'unter Bedingungen',
+      s3aText: 'Nach fünf Jahren Zusammenleben bis zum Tod oder mit gemeinsamen Kindern, für die man aufkommen muss. Eine bestehende Ehe geht vor.',
+      waisen: 'Waisenrente für gemeinsame Kinder',
+      waisenWert: 'ja',
+      waisenText: 'Auch ohne Ehe, wenn die verstorbene Person rechtlich Elternteil war.',
+      belegAchtung: 'Ein eigenhändiges Testament gilt nur, wenn es ganz von Hand geschrieben, datiert und unterschrieben ist.',
+    },
     title: 'Zusammenziehen ohne Trauschein',
     intro: 'Zusammenziehen ist schön — und rechtlich weniger geregelt, als viele denken. Für Paare ohne Trauschein gelten viele Regeln der Ehe nicht: beim Erben, bei der Rente, im Ernstfall. Vieles lässt sich aber selbst ordnen. Hier der ruhige Überblick.',
     step1Title: '1 · Der Mietvertrag',
@@ -1311,6 +1444,33 @@ export default {
   },
   // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
   ausweis: {
+    // Bilder im Ablauf (Bildsprache, 28.12.2026, components/AblaufBilder.jsx).
+    // TODO(rm): Deutsch, Übersetzung und Gegenlese offen (Bildsprache, 28.12.2026)
+    bild: {
+      dauerTitel: 'Wie lange gilt er?',
+      dauer10: 'Ab 18 Jahren beim Antrag',
+      dauer5: 'Unter 18 Jahren beim Antrag',
+      dauer2: 'In der Regel nach drei oder mehr Verlusten derselben Ausweisart in 5 Jahren',
+      dauerEinheit: '{n} Jahre',
+      dauerNotiz: 'Pass und Identitätskarte. Verlängern geht in der Regel nicht, es braucht einen neuen Ausweis.',
+      dauerAchtung: 'Vor einer Reise prüfen: Manche Länder verlangen, dass der Ausweis über das Reiseende hinaus gilt.',
+      belegTitel: 'Was kostet er?',
+      idk: 'Identitätskarte',
+      idkWert: '65 Franken',
+      idkText: 'Unter 18 Jahren 30 Franken.',
+      reisepass: 'Pass',
+      reisepassWert: '140 Franken',
+      reisepassText: 'Unter 18 Jahren 60 Franken.',
+      beide: 'Beide zusammen',
+      beideWert: '148 Franken',
+      beideText: 'Unter 18 Jahren 68 Franken.',
+      notpass: 'Notpass',
+      notpassWert: '100 Franken',
+      notpassText: 'Nur in dringenden Fällen. Am Flughafen, am Wochenende, an Feiertagen und ausserhalb der Bürozeiten kommt ein Zuschlag von 25 oder 50 Franken dazu.',
+      belegNotiz: 'Stand November 2026. Dazu kommen Auslagen wie Porto. Bezahlt wird vor Ort.',
+      belegAchtung: 'Den neuen Ausweis sofort prüfen: Wer einen Fehler innert 30 Arbeitstagen nach Empfang meldet, bekommt kostenlos Ersatz.',
+      lieferung: 'Er kommt nach der Genehmigung im Inland innert 10, im Ausland innert 30 Arbeitstagen.',
+    },
     title: 'Pass oder Identitätskarte erneuern',
     intro: { sie: 'Pass und Identitätskarte laufen ab — und manchmal gehen sie verloren. Beides ist gut geregelt. Hier der Überblick: wann erneuern, wo beantragen, was es kostet und was bei Verlust zu tun ist. Er gilt für Schweizer Staatsangehörige (AwG Art. 1 Abs. 1); einen Ausländerausweis verlängern Sie über den Ablauf «Bewilligung».', du: 'Pass und Identitätskarte laufen ab — und manchmal gehen sie verloren. Beides ist gut geregelt. Hier der Überblick: wann erneuern, wo beantragen, was es kostet und was bei Verlust zu tun ist. Er gilt für Schweizer Staatsangehörige (AwG Art. 1 Abs. 1); einen Ausländerausweis verlängerst du über den Ablauf «Bewilligung».' },
     introLinkBewilligung: 'Ausländerausweis: Bewilligung verlängern',
@@ -1531,6 +1691,39 @@ export default {
   mahnung: {
     title: 'Admoniziun retschavida — tge far?', // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
     intro: 'In’admoniziun è ina regurdada, anc nagina scussiun. Ussa è il spazi d’agir il pli grond: controllar, dumandar, proponer ratas. Qua la survista calma.', // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
+    // Bilder im Ablauf (Probe «Bildsprache», 28.12.2026): Fristenweg, Kostenbeleg, Dauerbalken.
+    // TODO(rm): provisorisch — Gegenlese (Bildsprache Mahnung, 28.12.2026)
+    bild: {
+      fristTitel: 'Abitaziun: tschains da fittanza u custs accessorics en retard',
+      halt1: 'La brev arriva',
+      halt1Text: 'Ella fixescha in termin da pajament e smanatscha la disditga, sch’i na vegn betg pajà.',
+      strecke1: 'almain 30 dis',
+      halt2: 'Ultim di per pajar',
+      halt2Text: 'I vala il termin en la brev. Sche betg tut è pajà lura, po la locatura disdir.',
+      strecke2: 'a partir da la disditga almain 30 dis',
+      halt3: 'Suenter ina disditga finescha il contract da fittanza',
+      halt3Text: 'Adina per la fin d’in mais.',
+      fristAchtung: 'Tractar questa admoniziun l’emprim e betg spetgar fin l’ultim di: i va per l’abitaziun.',
+      belegTitel: 'Tge è debità?',
+      forderung: 'Quint',
+      forderungWert: 'gea',
+      forderungText: 'Sch’el è correct.',
+      zins: 'Tschains da retard',
+      zinsWert: '5 % l’onn',
+      zinsText: 'A partir dal retard. Dapli mo, sch’il contract al prevesa. Sin in attest da mancanza da bains: nagin tschains.',
+      gebuehr: 'Taxas d’admoniziun e d’incasso',
+      gebuehrWert: 'per regla na',
+      gebuehrText: 'Mo sch’ellas èn vegnidas concordadas ordavant, cun in import. Quai po era star en las cundiziuns dal contract.',
+      belegNotiz: 'Per autoritads, cassa da malsauns e scussiun valan atgnas reglas.',
+      belegAchtung: { sie: 'Pajais Vus mo il quint ed il tschains? Lura notai tar il pajament il numer dal quint e «Pretensiun e tschains da retard, taxas contestadas». Contestai las taxas era en scrit. Eran las taxas tuttina concordadas, resta in rest avert.', du: 'Pajas ti mo il quint ed il tschains? Lura notescha tar il pajament il numer dal quint e «Pretensiun e tschains da retard, taxas contestadas». Contestescha las taxas era en scrit. Eran las taxas tuttina concordadas, resta in rest avert.' },
+      dauerTitel: 'Cura suranna ina pretensiun?',
+      dauer5: 'Fittanza, cumpras en butia, artisans, medi, abunaments',
+      dauer10: 'Nua che la lescha na di nagut auter',
+      dauer20: 'Attest da mancanza da bains',
+      dauerEinheit: '{n} onns',
+      dauerNotiz: 'Quintà a partir da la scadenza, tar l’attest da mancanza da bains a partir da l’emissiun. Per taglias e cassa da malsauns valan atgnas reglas.',
+      dauerAchtung: 'Sch’il termin curra anc, al lascha in pajament parzial, ina renconuschientscha da debit u ina scussiun cumenzar da nov. Suenter ina renconuschientscha da debit suttascritta èn quai adina 10 onns. Perquai l’emprim controllar, lura pajar u suttascriver. La dretgira resguarda la surannaziun mo, sch’ins la fa valair sez.',
+    },
     step1Title: '1 · Tge ch’in’admoniziun munta', // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
     step1Text: { sie: 'Sch’in quint è scadì, As metta l’admoniziun en retard da pajament; sch’in di da pajament fix era concordà, essas Vus gia en retard suenter quel di (OR art. 102). Ina scussiun n’è quai anc betg — ella cumenza pir cun in cumond da pajament da l’uffizi da scussiun (SchKG art. 38 al. 2). Il termin da pajament sin l’admoniziun fixescha il creditur, betg la lescha (excepziuns: fittanza e cassa da malsauns, guardai pass 4). S’annunziai entaifer quest termin — quai tegna avertas las bleras vias.', du: 'Sch’in quint è scadì, ta metta l’admoniziun en retard da pajament; sch’in di da pajament fix era concordà, es ti gia en retard suenter quel di (OR art. 102). Ina scussiun n’è quai anc betg — ella cumenza pir cun in cumond da pajament da l’uffizi da scussiun (SchKG art. 38 al. 2). Il termin da pajament sin l’admoniziun fixescha il creditur, betg la lescha (excepziuns: fittanza e cassa da malsauns, guarda pass 4). T’annunzia entaifer quest termin — quai tegna avertas las bleras vias.' }, // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
     step1LinkBetreibung: 'Gia arrivà in cumond da pajament? Scussiun retschavida', // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
@@ -1569,6 +1762,36 @@ export default {
     quelle: "Quellen: [[OR Art. 102|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_102]], [[OR Art. 104|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_104]], [[OR Art. 105|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_105]], [[OR Art. 106|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_106]], [[OR Art. 127|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_127]], [[OR Art. 128|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_128]], [[OR Art. 130|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_130]], [[OR Art. 135|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_135]], [[OR Art. 137|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_137]], [[OR Art. 142|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_142]], [[OR Art. 257d|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_257_d]], [[SchKG Art. 38|https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de#art_38]], [[SchKG Art. 149a|https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de#art_149_a]], [[KVG Art. 64a|https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328/de#art_64_a]], [[KVV Art. 105a|https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de#art_105_a]], [[KVV Art. 105b|https://www.fedlex.admin.ch/eli/cc/1995/3867_3867_3867/de#art_105_b]], [[DBG Art. 2|https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de#art_2]], [[DBG Art. 163|https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de#art_163]], [[DBG Art. 164|https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de#art_164]], [[DBG Art. 166|https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de#art_166]], [[DBG Art. 167|https://www.fedlex.admin.ch/eli/cc/1991/1184_1184_1184/de#art_167]], [[schuldeninfo.ch, «Weiterleben mit Schulden» (2011)|https://www.schuldeninfo.ch/files/_documents/stichwoerter/weiterleben_mit_schulden.pdf]], [[OR Art. 85|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_85]], [[SchKG Art. 68|https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de#art_68]], [[OR Art. 86|https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_86]], [[SchKG Art. 149|https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de#art_149]], [[StGB Art. 35|https://www.fedlex.admin.ch/eli/cc/54/757_781_799/de#art_35]], [[StGB Art. 79a|https://www.fedlex.admin.ch/eli/cc/54/757_781_799/de#art_79_a]], [[StGB Art. 106|https://www.fedlex.admin.ch/eli/cc/54/757_781_799/de#art_106]], [[K-Tipp Rechtsschutz, «Muss ich die Mahngebühren zahlen?» (2022)|https://www.ktipprechtsschutz.ch/service/ihre-rechte/muss-ich-die-mahngebuehren/]], [[SRF Kassensturz, Inkassogebühren (2025)|https://www.srf.ch/sendungen/kassensturz-espresso/rechtsfragen/kaufrecht/inkassogebuehren-keine-rechnung-bekommen-muss-ich-inkassogebuehren-bezahlen]], [[schuldeninfo.ch (Berner Schuldenberatung), Stichwort «Inkassobüros» (04.2024)|https://www.schuldeninfo.ch/Schulden-ABC.html#inkassob]], [[SchKG Art. 27|https://www.fedlex.admin.ch/eli/cc/11/529_488_529/de#art_27]] (geprüft im September 2026).", // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
   },
   betreibung: {
+    // Bilder im Ablauf (Bildsprache, 28.12.2026, components/AblaufBilder.jsx).
+    // TODO(rm): Deutsch wie der Nachbartext, Übersetzung und Gegenlese offen (Bildsprache, 28.12.2026)
+    bild: {
+      fristTitel: 'Ohne Rechtsvorschlag: der Weg',
+      halt1: 'Der Zahlungsbefehl kommt an',
+      halt1Text: 'Ab jetzt laufen die Fristen.',
+      strecke1: '10 Tage',
+      halt2: 'Letzter Tag für den Rechtsvorschlag',
+      halt2Text: 'Der Rechtsvorschlag stoppt die Betreibung vorerst. Eine Begründung braucht es nicht.',
+      strecke2: 'frühestens 20 Tage nach der Zustellung',
+      halt3: 'Ohne Rechtsvorschlag geht es weiter',
+      halt3Text: 'Die Gläubigerseite kann die Fortsetzung verlangen. Dann folgt in der Regel die Pfändung. Bei einer Einzelfirma im Handelsregister ist es meist der Weg zum Konkurs.',
+      kern: 'Ist die Forderung berechtigt: zahlen oder Raten vereinbaren. Ist sie es nicht: Rechtsvorschlag erheben, bei einem Teil den bestrittenen Betrag nennen.',
+      fristAchtung: 'Auch nach dem Rechtsvorschlag auf Post achten. Erteilt das Gericht die provisorische Rechtsöffnung, bleiben nach dem Entscheid 20 Tage für die eigene Klage, sonst wird sie definitiv. Eine Verfügung, etwa vom Amt oder von der Krankenkasse, muss man rechtzeitig anfechten, sonst kann der Rechtsvorschlag wegfallen. Nach dem Zahlen darum bitten, dass die Betreibung zurückgezogen wird, sonst bleibt sie im Register sichtbar.',
+      belegTitel: 'Was darf gepfändet werden?',
+      lohn: 'Lohn, Taggelder, Rente der Pensionskasse',
+      lohnWert: 'zum Teil',
+      lohnText: 'Das betreibungsrechtliche Existenzminimum bleibt.',
+      erspartes: 'Erspartes',
+      rente: 'AHV- und IV-Renten, Ergänzungsleistungen, Sozialhilfe',
+      sachen: 'Unentbehrliche persönliche Gegenstände',
+      belegNotiz: 'Das Existenzminimum legt das Betreibungsamt fest. Es ist nicht dieselbe Zahl wie der Grundbedarf im Budget.',
+      beratung: 'Eine gemeinnützige Schuldenberatung hilft, oft kostenlos. Je früher, desto mehr Spielraum.',
+      erspartesWert: 'ja',
+      erspartesText: 'Etwa Geld auf dem Konto. Das Nötigste für zwei Monate Essen und Heizen bleibt.',
+      renteWert: 'nein',
+      renteText: 'Sie sind unpfändbar.',
+      sachenWert: 'nein',
+      sachenText: 'Was man im Alltag wirklich braucht.',
+    },
     // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
     fristVorbei: { sie: 'Die 10 Tage sind am {date} abgelaufen. Fragen Sie beim Betreibungsamt nach, was jetzt noch möglich ist.', du: 'Die 10 Tage sind am {date} abgelaufen. Frag beim Betreibungsamt nach, was jetzt noch möglich ist.' },
     // TODO(rm): provisorisch — deutscher Rückfall, rm-Fassung fehlt (24.09.2026)
@@ -1589,7 +1812,7 @@ export default {
     reminderTitle: 'Far opposiziun — termin da 10 dis',
     step2Title: '2 · È la pretensiun correcta?',
     // TODO(rm): provisorisch — Gegenlese (Sie-Fassung neu, K124, 24.09.2026)
-    step2Text: {"sie": "Ist die Forderung berechtigt, können Sie zahlen oder mit der Gläubigerseite eine Ratenzahlung vereinbaren — das ist oft möglich. Ist sie ganz oder teilweise unberechtigt, erheben Sie Rechtsvorschlag; bestreiten Sie nur einen Teil, nennen Sie den bestrittenen Betrag (SchKG Art. 74 Abs. 2). Danach muss die Gläubigerseite handeln, um die Betreibung fortzusetzen. Liegt eine unterschriebene Schuldanerkennung vor, kann sie beim Gericht die provisorische Rechtsöffnung verlangen (SchKG Art. 82); erteilt das Gericht sie, müssen Sie innert 20 Tagen nach dem Entscheid selbst klagen (Aberkennungsklage, SchKG Art. 83 Abs. 2), wenn Sie die Forderung weiter bestreiten. Bei Forderungen von Behörden und aus der Grundversicherung der Krankenkasse genügt oft eine Verfügung: Die Stelle hebt den Rechtsvorschlag damit selbst auf, oder das Gericht erteilt gestützt darauf die definitive Rechtsöffnung (SchKG Art. 79, 80). Wer die Verfügung bestreitet, muss rechtzeitig Einsprache oder Beschwerde erheben. Erheben Sie keinen Rechtsvorschlag, kann die Gläubigerseite frühestens 20 Tage nach der Zustellung des Zahlungsbefehls die Fortsetzung verlangen (SchKG Art. 88 Abs. 1); dann folgt in der Regel die Pfändung (wer im Handelsregister eingetragen ist, erhält meist eine Konkursandrohung). Wer zahlt, bittet die Gläubigerseite am besten, die Betreibung zurückzuziehen — sonst bleibt sie im Register sichtbar. Behalten Sie den Überblick über offene Forderungen.", "du": "Ist die Forderung berechtigt, kannst du zahlen oder mit der Gläubigerseite eine Ratenzahlung vereinbaren — das ist oft möglich. Ist sie ganz oder teilweise unberechtigt, erhebst du Rechtsvorschlag; bestreitest du nur einen Teil, nenn den bestrittenen Betrag (SchKG Art. 74 Abs. 2). Danach muss die Gläubigerseite handeln, um die Betreibung fortzusetzen. Liegt eine unterschriebene Schuldanerkennung vor, kann sie beim Gericht die provisorische Rechtsöffnung verlangen (SchKG Art. 82); erteilt das Gericht sie, musst du innert 20 Tagen nach dem Entscheid selbst klagen (Aberkennungsklage, SchKG Art. 83 Abs. 2), wenn du die Forderung weiter bestreitest. Bei Forderungen von Behörden und aus der Grundversicherung der Krankenkasse genügt oft eine Verfügung: Die Stelle hebt den Rechtsvorschlag damit selbst auf, oder das Gericht erteilt gestützt darauf die definitive Rechtsöffnung (SchKG Art. 79, 80). Wer die Verfügung bestreitet, muss rechtzeitig Einsprache oder Beschwerde erheben. Erhebst du keinen Rechtsvorschlag, kann die Gläubigerseite frühestens 20 Tage nach der Zustellung des Zahlungsbefehls die Fortsetzung verlangen (SchKG Art. 88 Abs. 1); dann folgt in der Regel die Pfändung (wer im Handelsregister eingetragen ist, erhält meist eine Konkursandrohung). Wer zahlt, bittet die Gläubigerseite am besten, die Betreibung zurückzuziehen — sonst bleibt sie im Register sichtbar. Behalte den Überblick über offene Forderungen."}, // TODO(rm): Sinnfehler in der rm-Fassung (Sprach-Prüfung 10.11.2026), deutsch bis zur Gegenlese
+    step2Text: {"sie": "Ist die Forderung berechtigt, können Sie zahlen oder mit der Gläubigerseite eine Ratenzahlung vereinbaren — das ist oft möglich. Ist sie ganz oder teilweise unberechtigt, erheben Sie Rechtsvorschlag; bestreiten Sie nur einen Teil, nennen Sie den bestrittenen Betrag (SchKG Art. 74 Abs. 2). Danach muss die Gläubigerseite handeln, um die Betreibung fortzusetzen. Liegt eine unterschriebene Schuldanerkennung vor, kann sie beim Gericht die provisorische Rechtsöffnung verlangen (SchKG Art. 82); erteilt das Gericht sie, müssen Sie innert 20 Tagen nach dem Entscheid selbst klagen (Aberkennungsklage, SchKG Art. 83 Abs. 2), wenn Sie die Forderung weiter bestreiten. Bei Forderungen von Behörden und aus der Grundversicherung der Krankenkasse genügt oft eine Verfügung: Die Stelle hebt den Rechtsvorschlag damit selbst auf, oder das Gericht erteilt gestützt darauf die definitive Rechtsöffnung (SchKG Art. 79, 80). Wer die Verfügung bestreitet, muss rechtzeitig Einsprache oder Beschwerde erheben. Erheben Sie keinen Rechtsvorschlag, kann die Gläubigerseite frühestens 20 Tage nach der Zustellung des Zahlungsbefehls die Fortsetzung verlangen (SchKG Art. 88 Abs. 1); dann folgt in der Regel die Pfändung (wer zum Beispiel mit einer Einzelfirma im Handelsregister eingetragen ist, erhält meist eine Konkursandrohung). Wer zahlt, bittet die Gläubigerseite am besten, die Betreibung zurückzuziehen — sonst bleibt sie im Register sichtbar. Behalten Sie den Überblick über offene Forderungen.", "du": "Ist die Forderung berechtigt, kannst du zahlen oder mit der Gläubigerseite eine Ratenzahlung vereinbaren — das ist oft möglich. Ist sie ganz oder teilweise unberechtigt, erhebst du Rechtsvorschlag; bestreitest du nur einen Teil, nenn den bestrittenen Betrag (SchKG Art. 74 Abs. 2). Danach muss die Gläubigerseite handeln, um die Betreibung fortzusetzen. Liegt eine unterschriebene Schuldanerkennung vor, kann sie beim Gericht die provisorische Rechtsöffnung verlangen (SchKG Art. 82); erteilt das Gericht sie, musst du innert 20 Tagen nach dem Entscheid selbst klagen (Aberkennungsklage, SchKG Art. 83 Abs. 2), wenn du die Forderung weiter bestreitest. Bei Forderungen von Behörden und aus der Grundversicherung der Krankenkasse genügt oft eine Verfügung: Die Stelle hebt den Rechtsvorschlag damit selbst auf, oder das Gericht erteilt gestützt darauf die definitive Rechtsöffnung (SchKG Art. 79, 80). Wer die Verfügung bestreitet, muss rechtzeitig Einsprache oder Beschwerde erheben. Erhebst du keinen Rechtsvorschlag, kann die Gläubigerseite frühestens 20 Tage nach der Zustellung des Zahlungsbefehls die Fortsetzung verlangen (SchKG Art. 88 Abs. 1); dann folgt in der Regel die Pfändung (wer zum Beispiel mit einer Einzelfirma im Handelsregister eingetragen ist, erhält meist eine Konkursandrohung). Wer zahlt, bittet die Gläubigerseite am besten, die Betreibung zurückzuziehen — sonst bleibt sie im Register sichtbar. Behalte den Überblick über offene Forderungen."}, // TODO(rm): Sinnfehler in der rm-Fassung (Sprach-Prüfung 10.11.2026), deutsch bis zur Gegenlese
     step2Link: 'Ordinar las debitas',
     step2LinkMahnung: 'Anc nagin cumond da pajament, pir in’admoniziun? Admoniziun retschavida', // TODO(rm): provisorisch — Gegenlese (Mahnung, 28.09.2026)
     step3Title: '3 · Proteger il budget & tschertgar cussegl',
@@ -9180,6 +9403,7 @@ export default {
   },
   // Ablauf-Schale (W), F7-A1/A4, 27.10.2026.
   ablauf: {
+    trenner: ': ', // zwischen Posten und Antwort im Beleg
     // TODO(rm): provisorisch — Gegenlese (F7, 27.10.2026)
     weiter: 'Fatg, vinavant ›',
     // TODO(rm): provisorisch — Gegenlese (F7, 27.10.2026)
@@ -9202,6 +9426,10 @@ export default {
     verwandtTitel: 'Eveniments parents',
     // TODO(rm): provisorisch — Gegenlese (F7, 27.10.2026)
     kapitelLink: 'Al chapitel {name}',
+    // TODO(rm): Gegenlese durch Muttersprache (Pilot 21.12.2026).
+    // «Dapli davart quai» wie erklaerseite.mehrDazu; «Funtauna» wie die Quellenzeilen in rm.js.
+    mehrDazu: 'Dapli davart quai',
+    beleg: 'Funtauna',
   },
   // F7-A10 (27.10.2026): eigener Ablauf «Jemand schuldet Geld» — Text und Quellen 1:1 aus mahnung.step6*.
   selbstMahnen: {
