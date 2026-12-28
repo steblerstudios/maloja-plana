@@ -79,6 +79,8 @@ export const DATENSAETZE = [
     async () => ausTabelle((await import('./saeule3a.js')).SAEULE3A_HOECHSTABZUG_JE_STEUERJAHR)),
   D('skos-grundbedarf', 'SKOS-Grundbedarf', 'src/data/skosGrundbedarf.js', ['SKOS_GBL_JE_JAHR'],
     async () => ausTabelle((await import('./skosGrundbedarf.js')).SKOS_GBL_JE_JAHR)),
+  D('grundbedarf-kanton', 'Grundbedarf Sozialhilfe je Kanton (ältester Beleg)', 'src/data/grundbedarfKanton.js', ['GBL_KANTON_BELEGT_BIS'],
+    async () => ({ abgedecktBis: Math.min(...Object.values((await import('./grundbedarfKanton.js')).GBL_KANTON_BELEGT_BIS).map((d) => Number(d.slice(0, 4)))), quelle: null })),
   D('skos-sozialhilfe', 'Sozialhilfe-Rechner (SKOS-Richtlinien)', 'src/data/sozialhilfeRechner.js', ['SKOS_DATA_VERSION'],
     async () => ausStempel((await import('./sozialhilfeRechner.js')).SKOS_DATA_VERSION)),
   D('armutsgrenze', 'Armutsgrenze', 'src/data/sozialhilfeRechner.js', ['ARMUTSGRENZE_DATA_VERSION'],

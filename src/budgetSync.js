@@ -4,6 +4,8 @@ import { getFullName } from './config/constants.js';
 import { calculateIPV } from './config/cantonalData.js';
 import { ipvAbzug, IPV_ABZUG_GRUND, fristHinweisKey } from './data/ipvAbzug.js';
 import { grundbedarfFuerHaushalt } from './data/sozialhilfeRechner.js';
+import { gblHinweis } from './data/skosGrundbedarf.js';
+import { integrationsForfait } from './data/grundbedarfKanton.js';
 import { haushaltsEinnahmen } from './data/haushaltsEinnahmen.js';
 import { monatsAusgaben, zahltBeitraegeSelbst } from './utils/monatsrechnung.js';
 import { mitEchtenBetraegen } from './utils/geld.js';
@@ -178,13 +180,14 @@ const syncBudgetFromChapters = (data) => {
     adults,
     children,
     isRetired: !!household?.isRetired,
-    skosGrundbedarf: grundbedarfFuerHaushalt(householdSize),
+    skosGrundbedarf: grundbedarfFuerHaushalt(householdSize, undefined, data.basis?.canton) + integrationsForfait(data.basis?.canton, adults),
+    gblHinweis: gblHinweis(data.basis?.canton),
   };
 
   return budget;
 };
 
-// `wohnen` (optional, 11.11.2026): `{ ueberDrittel }` aus der einen Wohnkosten-Rechnung (data/wohnkosten.js),
+// `wohnen` (optional, 11.11.2026): `{ ueberDrittel }` aus der einen Wohnkosten-Rechnung (bereiche/wohnen/rechnung.js),
 // vom Budget-Bildschirm mitgegeben. Ohne Angabe kein Wohn-Hinweis — keine eigene Schwelle hier.
 export const calculateMonthlyBudget = (data, t, wohnen) => {
   const budget = syncBudgetFromChapters(data);
@@ -205,7 +208,7 @@ export const calculateMonthlyBudget = (data, t, wohnen) => {
 const getBudgetRecommendations = (budget, t, wohnen) => {
   const recommendations = [];
 
-  // Wohnkosten: dieselbe Regel wie Kapitel Wohnen, Mietzins und Drittel-Haus (data/wohnkosten.js) —
+  // Wohnkosten: dieselbe Regel wie Kapitel Wohnen, Mietzins und Drittel-Haus (bereiche/wohnen/rechnung.js) —
   // mehr als ein Drittel der eigenen Einnahmen, mit Partner/in kein Urteil. Bis 11.11.2026 stand hier eine
   // vierte Regel: nur die Miete ÷ Haushaltseinkommen, Schwelle 40 %.
   if (wohnen?.ueberDrittel) {

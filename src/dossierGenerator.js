@@ -920,8 +920,8 @@ function getBehoerdenSections(data, chapters, t, calculations) {
       ...(sozialhilfe.hinweise || []).map((k) => t(k)),
       sozialhilfe.erwerbsunkostenOffen && t('sozialhilfe.erwerbsunkostenNichtEingerechnet'),
       sozialhilfe.effectiveRent > 0 && t('sozialhilfe.rentLimitDossier'),
-      // Werte 2027 (Fachprüfung 26.10.2026): Grundbedarf eines Vorjahres — gehört aufs Blatt an die Behörde.
-      sozialhilfe.gblBelegt === false && t('sh.gblNichtBelegt', { jahr: sozialhilfe.gblJahr, laufend: new Date().getFullYear() }),
+      // Grundbedarf eines Vorjahres oder kantonal nicht bestätigt — gehört aufs Blatt an die Behörde.
+      sozialhilfe.gblHinweis && t(sozialhilfe.gblHinweis.key, sozialhilfe.gblHinweis.params),
     ].filter(Boolean);
     const status = sozialhilfe.einkommenFehlt ? t(sozialhilfe.renteFehlt ? 'sozialhilfe.renteNichtErfasst' : 'sozialhilfe.einkommenNichtErfasst')
       : sozialhilfe.eligible

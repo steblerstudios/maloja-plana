@@ -348,10 +348,13 @@ export const LohnEinordnung = ({ palette, t, data, isDarkMode, embedded, branchM
       style: { fontSize: text.xs, color: mlBreached ? palette.roseDeep : palette.mid, marginTop: space.xs + 'px', lineHeight: leading.normal },
     },
       t('lohnEinordnung.mindestlohnLine', { amount: fmt(mindestlohn.monatVollzeit), stunde: zahl(mindestlohn.chfStunde, { stellen: 2 }), jahr: mindestlohn.jahr }),
+      // Der Unterschreitungs-Satz sagt «darunter» und gehört darum direkt hinter den Mindestlohn; erst danach der
+      // Branchensatz, sonst bezöge sich «darunter» auf dessen Obergrenze (Text-Befund zu #960).
+      mlBreached ? ' ' + t('lohnEinordnung.mindestlohnBreachedLine') : '',
       // Tessin: gestufter Satz — sonst stünde der tiefste Satz da, als wäre er der Mindestlohn aller Branchen
       // (Befund swiss-precision-pruefer 17.12.2026).
       mindestlohn.obergrenze ? ' ' + t('lohnEinordnung.mindestlohnBranche', { obergrenze: zahl(mindestlohn.obergrenze, { stellen: 2 }) }) : '',
-      mlBreached ? ' ' + t('lohnEinordnung.mindestlohnBreachedLine') + ' ' + t('lohnCheck.ausnahmen') : '',
+      mlBreached ? ' ' + t('lohnCheck.ausnahmen') : '',
       // Qualifiziert konform: Basislohn unter dem vollen, aber über dem reduzierten Boden —
       // gesetzeskonform, SOFERN der 13. angerechnet wird (in BS nur anteilig-monatlich).
       konformMit13 ? ' ' + t('lohnEinordnung.konformMit13Line') : '',
