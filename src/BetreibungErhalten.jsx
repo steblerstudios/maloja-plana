@@ -47,7 +47,7 @@ export const BetreibungTeil = ({ palette, t, onNavigate }) => {
     // Schritt 3 — Budget/Existenzminimum schützen + kostenlose Beratung + Brücke zum
     // andauernden Lebenszustand „Verschuldet oder in Betreibung" (sammelt die Tiefe)
     React.createElement(AblaufStep, { palette, title: t('betreibung.step3Title') },
-      React.createElement(Beleg, { palette, t, ns: 'betreibung', posten: [['lohn', 'offen'], ['erspartes', 'ja'], ['rente', 'nein'], ['sachen', 'nein']] }),
+      React.createElement(Beleg, { palette, t, ns: 'betreibung', posten: [['lohn', 'offen'], ['erspartes', 'ja'], ['rente', 'nein'], ['sachen', 'nein']], neutral: true }),
       absatz('betreibung.bild.beratung'),
       mehr('betreibung.step3Text'),
       onNavigate && React.createElement(AblaufLink, { palette, label: t('betreibung.step3Link'), onClick: () => onNavigate('sync') }),

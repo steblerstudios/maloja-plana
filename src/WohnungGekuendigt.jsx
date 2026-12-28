@@ -45,7 +45,7 @@ export const WohnungGekuendigt = ({ palette, t, onNavigate }) => {
     React.createElement(AblaufStep, { palette, title: t('wohnungGekuendigt.step4Title') },
       React.createElement(Fristenweg, { palette, t, ns: 'wohnungGekuendigt', halte: 4 }),
       warnung('wohnungGekuendigt.bild.fristAchtung'),
-      React.createElement('p', { style: s.stepText }, t('wohnungGekuendigt.step4Text')),
+      absatz('wohnungGekuendigt.step4Text'),
       absatz('schlichtungMiete.form'),
       absatz('schlichtungMiete.kosten'),
       absatz('wohnungGekuendigt.step4Anwalt'),

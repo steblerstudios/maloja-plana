@@ -52,14 +52,16 @@ export const Fristenweg = ({ palette, t, ns, halte = 3 }) => {
 
 // ── Beleg ───────────────────────────────────────────────────────────────────
 // `posten`: [[schlüssel, stand]], stand 'ja' (Haken) · 'nein' (Strich) · 'offen' (Welle, kommt darauf an).
+// `neutral`: Haken ohne Grün, wo «ja» nichts Gutes heisst (Pfändung).
 // Texte je Posten: <schlüssel>, <schlüssel>Wert (das Wort zum Zeichen), <schlüssel>Text.
 const ZEICHEN = {
   ja: () => h(Icon, { name: 'check', size: 14 }),
   nein: () => h('span', { style: { width: '10px', height: '2px', background: 'currentColor' } }),
   offen: () => h('svg', { width: 12, height: 6, viewBox: '0 0 12 6', focusable: 'false' }, h('path', { d: 'M1 4C2.5 1 4.5 1 6 3S9.5 5 11 2', fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round' })),
 };
-export const Beleg = ({ palette, t, ns, posten, titel = 'belegTitel', notizKey = 'belegNotiz' }) => {
+export const Beleg = ({ palette, t, ns, posten, titel = 'belegTitel', notizKey = 'belegNotiz', neutral = false }) => {
   const b = (k) => t(ns + '.bild.' + k);
+  const jaFarbe = neutral ? palette.text : palette.sageDeep;
   return h(Rahmen, { palette, teil: 'beleg', titel: b(titel) },
     h('ul', { role: 'list', style: liste }, posten.map(([key, stand], i) => h('li', {
       key, 'data-posten': key, 'data-stand': stand,
@@ -67,7 +69,7 @@ export const Beleg = ({ palette, t, ns, posten, titel = 'belegTitel', notizKey =
     },
       h('span', { 'aria-hidden': 'true', style: {
         flexShrink: 0, width: '24px', height: '24px', boxSizing: 'border-box', borderRadius: radius.full + 'px', display: 'grid', placeItems: 'center',
-        border: '1.5px ' + (stand === 'nein' ? 'dashed ' + palette.mid : 'solid ' + (stand === 'ja' ? palette.sageDeep : palette.mid)), color: stand === 'ja' ? palette.sageDeep : palette.mid,
+        border: '1.5px ' + (stand === 'nein' ? 'dashed ' + palette.mid : 'solid ' + (stand === 'ja' ? jaFarbe : palette.mid)), color: stand === 'ja' ? jaFarbe : palette.mid,
       } }, ZEICHEN[stand]()),
       h('div', { style: { minWidth: 0, fontSize: text.sm, lineHeight: leading.normal } },
         h('div', { style: { color: palette.text } }, b(key) + t('ablauf.trenner'), h('strong', { style: { fontWeight: weight.semi } }, b(key + 'Wert'))),

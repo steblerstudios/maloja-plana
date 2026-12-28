@@ -12,7 +12,7 @@ import { HilflosenRechner } from './HilflosenRechner.jsx';
 
 export const IvVerfahren = ({ palette, t, onNavigate }) => {
   const s = ablaufStyles(palette);
-  const { warnung, mehr } = ablaufTexte(palette, t);
+  const { absatz, warnung, mehr } = ablaufTexte(palette, t);
   const deadline = inDays(30); // IV-Anmeldung früh prüfen (Orientierung, kein fixes Datum)
 
   return React.createElement(AblaufContainer, {
@@ -53,6 +53,7 @@ export const IvVerfahren = ({ palette, t, onNavigate }) => {
     React.createElement(AblaufStep, { palette, title: t('iv.stepRechtTitle') },
       React.createElement(Fristenweg, { palette, t, ns: 'iv', halte: 4 }),
       warnung('iv.bild.fristAchtung'),
+      absatz('iv.bild.kosten'),
       mehr('iv.stepRechtText'),
       React.createElement(EreignisFrist, {
         palette, t, onNavigate, id: 'iv-vorbescheid', frist: (d) => plusTage(d, 30),
